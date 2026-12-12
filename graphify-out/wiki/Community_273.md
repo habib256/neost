@@ -1,52 +1,49 @@
 # Community 273
 
-> 19 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **size_t** (10 connections)
-- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **machineHasWakeState()** (6 connections) — `src/core/MachineType.hpp`
-- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ramForced** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **restarts** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **rom** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **tosOverride** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **triedTos** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **valid** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Parser** (16 connections) — `src/audio/MidiMessageParser.hpp`
+- **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
+- **shortMessageLength()** (4 connections) — `src/audio/MidiMessageParser.hpp`
+- **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (4 connections) — `CHANGELOG.md`
+- **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
+- **dataBytesFor()** (3 connections) — `src/audio/MidiMessageParser.hpp`
+- **Quatre bugs d'outillage que Windows a mis au jour** (2 connections) — `CHANGELOG.md`
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **data_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **got_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **inSysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **kMaxSysex** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **needed_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **status_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **sysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **sysexTooLong_** (1 connections) — `src/audio/MidiMessageParser.hpp`
 
 ## Relationships
 
-- [Community 79](Community_79.md) (10 shared connections)
-- [Community 609](Community_609.md) (5 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 239](Community_239.md) (2 shared connections)
-- [Community 394](Community_394.md) (2 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
+- [Community 118](Community_118.md) (3 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 220](Community_220.md) (3 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/MachineType.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `CHANGELOG.md`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiMessageParser.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (81%)
-- INFERRED: 9 (19%)
+- EXTRACTED: 24 (71%)
+- INFERRED: 10 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

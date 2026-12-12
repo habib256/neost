@@ -4,44 +4,35 @@
 
 ## Key Concepts
 
-- **testMediaState()** (17 connections) — `tests/libretro_frontier_logic.cpp`
-- **.render()** (5 connections) — `src/audio/DriveSound.hpp`
-- **.onEvent()** (5 connections) — `src/audio/DriveSoundMix.hpp`
-- **writeFile()** (5 connections) — `tests/libretro_frontier_logic.cpp`
-- **.mix()** (4 connections) — `src/audio/DriveSoundMix.hpp`
-- **.setMotor()** (4 connections) — `src/audio/DriveSoundMix.hpp`
-- **readFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
-- **.setInterval()** (3 connections) — `src/core/Rewind.hpp`
-- **makeImage()** (3 connections) — `tests/libretro_frontier_logic.cpp`
-- **vector** (3 connections)
-- **string** (2 connections)
+- **.catchUpCpuTx()** (11 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::resetHw()** (9 connections) — `src/io/Ikbd.cpp`
+- **.clockSciRx()** (6 connections) — `src/io/Ikbd.hpp`
+- **.bootRom()** (5 connections) — `src/io/Ikbd.hpp`
+- **.advanceTx()** (4 connections) — `src/io/Ikbd.hpp`
+- **.nextTxClock()** (4 connections) — `src/io/Ikbd.hpp`
+- **.scheduleCpuTx()** (4 connections) — `src/io/Ikbd.hpp`
+- **.aciaFrameBit()** (3 connections) — `src/io/Ikbd.hpp`
+- **.aciaFrameBits()** (3 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::exitExeMode()** (3 connections) — `src/io/Ikbd.cpp`
+- **.sciFramingError()** (2 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 86](Community_86.md) (5 shared connections)
-- [Community 389](Community_389.md) (4 shared connections)
-- [Community 47](Community_47.md) (4 shared connections)
-- [Community 213](Community_213.md) (3 shared connections)
-- [Community 594](Community_594.md) (2 shared connections)
-- [Community 662](Community_662.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
-- [Community 571](Community_571.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 194](Community_194.md) (1 shared connections)
-- [Community 294](Community_294.md) (1 shared connections)
+- [Community 26](Community_26.md) (13 shared connections)
+- [Community 7](Community_7.md) (11 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 467](Community_467.md) (3 shared connections)
+- [Community 437](Community_437.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.hpp`
-- `src/audio/DriveSoundMix.hpp`
-- `src/core/Rewind.hpp`
-- `tests/libretro_frontier_logic.cpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (62%)
-- INFERRED: 15 (38%)
+- EXTRACTED: 27 (63%)
+- INFERRED: 16 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

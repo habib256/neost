@@ -1,60 +1,44 @@
 # Community 293
 
-> 34 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **run_cdrom.py** (32 connections) — `tools/run_cdrom.py`
-- **iso_image()** (15 connections) — `tools/run_cdrom.py`
-- **main()** (15 connections) — `tools/run_cdrom.py`
-- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
-- **math** (10 connections)
-- **audio_track()** (8 connections) — `tools/run_cdrom.py`
-- **audio_body()** (6 connections) — `tools/run_cdrom.py`
-- **judge()** (6 connections) — `tools/run_cdrom.py`
-- **judge_audio()** (6 connections) — `tools/run_cdrom.py`
-- **judge_sound()** (6 connections) — `tools/run_cdrom.py`
-- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
-- **read_wav()** (5 connections) — `tools/run_cdrom.py`
-- **audio_commands()** (4 connections) — `tools/run_cdrom.py`
-- **both16()** (4 connections) — `tools/run_cdrom.py`
-- **both32()** (4 connections) — `tools/run_cdrom.py`
-- **dir_record()** (4 connections) — `tools/run_cdrom.py`
-- **commands()** (3 connections) — `tools/run_cdrom.py`
-- **falcon_mic_preamble()** (3 connections) — `tools/run_cdrom.py`
-- **falcon_unmute_preamble()** (3 connections) — `tools/run_cdrom.py`
-- **run()** (3 connections) — `tools/run_cdrom.py`
-- **body()** (1 connections) — `tools/run_cdrom.py`
-- **put()** (1 connections) — `tools/run_cdrom.py`
-- **want()** (1 connections) — `tools/run_cdrom.py`
-- **want()** (1 connections) — `tools/run_cdrom.py`
-- **psg_adc()** (1 connections) — `tools/run_libretro.py`
-- *... and 9 more nodes in this community*
+- **Dsp56001::Core::write_memory()** (13 connections) — `src/io/Dsp56001.cpp`
+- **Dsp56001::Core::read_memory()** (9 connections) — `src/io/Dsp56001.cpp`
+- **Dsp56001::Core::sciIrq()** (4 connections) — `src/io/Dsp56001Sci.cpp`
+- **.dsp_set_interrupt_mask()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiClearSeqAccess()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_hostport_dspread()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_hostport_dspwrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_setPortCDataRegister()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_readRX()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_writeTSR()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_writeTX()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_setInterruptIPL()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciRead()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciWrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiReadSr()** (2 connections) — `src/io/Dsp56001Core.hpp`
 
 ## Relationships
 
-- [Community 204](Community_204.md) (12 shared connections)
-- [Community 646](Community_646.md) (11 shared connections)
-- [Community 3](Community_3.md) (8 shared connections)
-- [Community 142](Community_142.md) (4 shared connections)
-- [Community 58](Community_58.md) (3 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
-- [Community 412](Community_412.md) (2 shared connections)
-- [Community 186](Community_186.md) (2 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 31](Community_31.md) (17 shared connections)
+- [Community 77](Community_77.md) (5 shared connections)
+- [Community 119](Community_119.md) (1 shared connections)
+- [Community 386](Community_386.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_cdrom.py`
-- `tools/run_libretro.py`
+- `src/io/Dsp56001.cpp`
+- `src/io/Dsp56001Core.hpp`
+- `src/io/Dsp56001Sci.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 105 (95%)
-- INFERRED: 5 (5%)
+- EXTRACTED: 40 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

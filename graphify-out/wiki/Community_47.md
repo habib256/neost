@@ -1,65 +1,73 @@
 # Community 47
 
-> 44 nodes
+> 87 nodes
 
 ## Key Concepts
 
+- **main()** (99 connections) — `src/headless/main_headless.cpp`
 - **Rewind** (35 connections) — `src/core/Rewind.hpp`
-- **drawStatusBar()** (20 connections) — `src/gui/AppLoop.cpp`
+- **Tracer** (25 connections) — `src/core/Tracer.hpp`
+- **.parkedInInstruction()** (18 connections) — `src/core/Machine.hpp`
+- **testMediaState()** (17 connections) — `tests/libretro_frontier_logic.cpp`
 - **.onFrame()** (16 connections) — `src/core/Rewind.hpp`
 - **.stepBack()** (16 connections) — `src/core/Rewind.hpp`
 - **.blocker()** (15 connections) — `src/core/Rewind.hpp`
+- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
 - **Rewind.cpp** (11 connections) — `src/core/Rewind.cpp`
-- **Snap** (8 connections) — `src/core/Rewind.hpp`
-- **.active()** (7 connections) — `src/io/GemdosHd.hpp`
-- **machineForcedByTos()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
+- **serialLoopbackSelfTest()** (7 connections) — `src/headless/main_headless.cpp`
+- **Machine::requestParkedAbort()** (6 connections) — `src/core/Machine.cpp`
 - **.setBudget()** (6 connections) — `src/core/Rewind.hpp`
-- **.mediaCopyGeneration()** (5 connections) — `src/io/Fdc.hpp`
+- **falconCpuName()** (6 connections) — `src/core/MachineType.hpp`
+- **argKeys()** (6 connections) — `src/headless/main_headless.cpp`
+- **stScancode()** (6 connections) — `src/headless/main_headless.cpp`
+- **presetQuery()** (6 connections) — `src/web/main_web.cpp`
+- **.isStateWithMedia()** (5 connections) — `src/core/Machine.hpp`
+- **.open()** (5 connections) — `src/core/Tracer.hpp`
+- **produceAudioFrame()** (5 connections) — `src/android/main_android.cpp`
+- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
+- **writeFile()** (5 connections) — `tests/libretro_frontier_logic.cpp`
+- **EmuFiber::synchronous()** (4 connections) — `src/core/EmuFiber.cpp`
 - **.acsiActive()** (4 connections) — `src/io/Fdc.hpp`
-- **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
-- **.trim()** (3 connections) — `src/core/Rewind.hpp`
-- **.stxWrites()** (3 connections) — `src/io/Fdc.hpp`
-- **size_t** (3 connections)
-- **Machine** (3 connections)
-- **.trim()** (2 connections) — `src/core/Rewind.hpp`
-- **.mediaGeneration()** (2 connections) — `src/io/Fdc.hpp`
-- **.stxCommandActive()** (2 connections) — `src/io/Fdc.hpp`
-- **Rewind::clear()** (2 connections) — `src/core/Rewind.cpp`
-- **.taken()** (2 connections) — `src/core/Rewind.hpp`
-- **Rewind::trim()** (2 connections) — `src/core/Rewind.cpp`
-- **set** (2 connections)
-- **.bytes()** (1 connections) — `src/core/Rewind.hpp`
-- *... and 19 more nodes in this community*
+- *... and 62 more nodes in this community*
 
 ## Relationships
 
-- [Community 594](Community_594.md) (12 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 54](Community_54.md) (8 shared connections)
-- [Community 12](Community_12.md) (6 shared connections)
-- [Community 573](Community_573.md) (5 shared connections)
-- [Community 410](Community_410.md) (4 shared connections)
-- [Community 62](Community_62.md) (4 shared connections)
-- [Community 499](Community_499.md) (3 shared connections)
-- [Community 69](Community_69.md) (3 shared connections)
-- [Community 196](Community_196.md) (3 shared connections)
-- [Community 371](Community_371.md) (2 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
+- [Community 594](Community_594.md) (22 shared connections)
+- [Community 127](Community_127.md) (14 shared connections)
+- [Community 70](Community_70.md) (14 shared connections)
+- [Community 54](Community_54.md) (13 shared connections)
+- [Community 10](Community_10.md) (11 shared connections)
+- [Community 62](Community_62.md) (8 shared connections)
+- [Community 91](Community_91.md) (8 shared connections)
+- [Community 196](Community_196.md) (7 shared connections)
+- [Community 6](Community_6.md) (6 shared connections)
+- [Community 9](Community_9.md) (5 shared connections)
+- [Community 79](Community_79.md) (5 shared connections)
+- [Community 220](Community_220.md) (5 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `src/android/main_android.cpp`
+- `src/core/Bus.hpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 - `src/core/Rewind.cpp`
 - `src/core/Rewind.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/ConfigWindow.cpp`
+- `src/core/Tracer.cpp`
+- `src/core/Tracer.hpp`
+- `src/headless/main_headless.cpp`
 - `src/io/Fdc.hpp`
-- `src/io/GemdosHd.hpp`
+- `src/web/main_web.cpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 78 (55%)
-- INFERRED: 65 (45%)
+- EXTRACTED: 191 (56%)
+- INFERRED: 152 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

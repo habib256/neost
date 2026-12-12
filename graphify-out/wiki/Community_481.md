@@ -1,73 +1,63 @@
 # Community 481
 
-> 55 nodes
+> 42 nodes
 
 ## Key Concepts
 
-- **.hardReset()** (58 connections) — `src/core/Machine.hpp`
-- **.reconfigure()** (54 connections) — `src/core/Machine.hpp`
-- **.reset()** (52 connections) — `src/core/Machine.hpp`
-- **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (21 connections) — `CHANGELOG.md`
 - **Divergences NeoST ↔ Hatari — inventaire par sous-système** (21 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.reset()** (14 connections) — `src/core/Blitter.hpp`
-- **.resetFalconIo()** (10 connections) — `src/core/Bus.hpp`
-- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (10 connections) — `docs/IMPLEMENTED.md`
-- **.setMegaSteSpeed()** (9 connections) — `src/core/Cpu68k.hpp`
-- **.reset()** (9 connections) — `src/core/DmaSound.hpp`
-- **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.syncPrinterLine_()** (8 connections) — `src/core/Machine.hpp`
-- **.onCpuSpeedChange()** (6 connections) — `src/io/Fdc.hpp`
-- **.megaSteReset()** (6 connections) — `src/core/Bus.hpp`
-- **.wrMsteCtl()** (5 connections) — `src/core/Bus.hpp`
-- **.abortParked_()** (5 connections) — `src/core/Machine.hpp`
-- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
+- **7. Bus, mémoire, bus error — `Bus.cpp` ↔ `ioMem*.c`, `cpu/memory.c`, `stMemory.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.writeShifterRes()** (8 connections) — `src/core/Shifter.hpp`
+- **.rdMfp()** (7 connections) — `src/core/Bus.hpp`
+- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.wrMfp()** (6 connections) — `src/core/Bus.hpp`
+- **12. CPU 68000 et intégration — `Cpu68k.cpp`, `extern/moira` ↔ `cpu/newcpu.c`, `gencpu.c`, `hatari-glue.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **P3 — Comportement / protocole (IRQ, registres, resets)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 - **10. RTC RP5C15 (Mega ST, Mega STE) — `Rtc.cpp` ↔ `rtc.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
 - **11. FPU MC68881 (Mega STE) — `Fpu.cpp`, `SoftFloatX80.hpp`, `SoftFloatFpsp.hpp`, `SoftFloatDecimal.hpp` ↔ `fpp.c`, `softfloat/`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
 - **14. TOS et configuration — `Machine.cpp` ↔ `tos.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Refermés** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.megaSteCacheFlush()** (4 connections) — `src/core/Bus.hpp`
-- **.powerOnDsp()** (4 connections) — `src/core/Machine.hpp`
-- **.CpuRig()** (4 connections) — `tests/fdc_timing_logic.cpp`
-- *... and 30 more nodes in this community*
+- **Faux positifs** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **docs/HATARI_DIVERGENCES.md** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.addMfpWaitCycles()** (2 connections) — `src/core/Cpu68k.hpp`
+- **Commentaires code (signalés au passage)** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **DEV.md** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Annexe — où sont passées les anciennes sections** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Verrous du cœur : verdicts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **CHANGELOG.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **docs/CYCLE_ACCURACY.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **TODO.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (21 shared connections)
-- [Community 6](Community_6.md) (15 shared connections)
-- [Community 594](Community_594.md) (14 shared connections)
-- [Community 14](Community_14.md) (12 shared connections)
-- [Community 9](Community_9.md) (11 shared connections)
-- [Community 27](Community_27.md) (10 shared connections)
-- [Community 71](Community_71.md) (8 shared connections)
-- [Community 25](Community_25.md) (8 shared connections)
-- [Community 467](Community_467.md) (8 shared connections)
-- [Community 13](Community_13.md) (7 shared connections)
-- [Community 408](Community_408.md) (6 shared connections)
-- [Community 20](Community_20.md) (6 shared connections)
+- [Community 14](Community_14.md) (10 shared connections)
+- [Community 9](Community_9.md) (6 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 13](Community_13.md) (4 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 272](Community_272.md) (2 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `src/core/Blitter.hpp`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/Crossbar.hpp`
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.hpp`
-- `src/core/PsgAdcTap.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/Scc.hpp`
-- `src/io/Scu.hpp`
-- `tests/fdc_timing_logic.cpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 104 (33%)
-- INFERRED: 210 (67%)
+- EXTRACTED: 60 (62%)
+- INFERRED: 37 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,42 +1,41 @@
 # Community 327
 
-> 19 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Sector** (21 connections) — `src/io/StxImage.hpp`
-- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
-- **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
-- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
-- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
-- **idCrc** (1 connections) — `src/io/StxImage.hpp`
-- **idHead** (1 connections) — `src/io/StxImage.hpp`
-- **idSector** (1 connections) — `src/io/StxImage.hpp`
-- **idSize** (1 connections) — `src/io/StxImage.hpp`
-- **idTrack** (1 connections) — `src/io/StxImage.hpp`
-- **pData** (1 connections) — `src/io/StxImage.hpp`
-- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
-- **pTiming** (1 connections) — `src/io/StxImage.hpp`
-- **readTime** (1 connections) — `src/io/StxImage.hpp`
-- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
-- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
+- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
+- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
+- **App::loadDongleTable()** (4 connections) — `src/gui/App.cpp`
+- **vector** (2 connections)
+- **Device** (2 connections)
+- **string** (1 connections)
+- **cart** (1 connections) — `src/io/DongleTable.hpp`
+- **dev** (1 connections) — `src/io/DongleTable.hpp`
+- **key** (1 connections) — `src/io/DongleTable.hpp`
+- **pattern** (1 connections) — `src/io/DongleTable.hpp`
+- **port** (1 connections) — `src/io/DongleTable.hpp`
+- **dev** (1 connections) — `src/io/DongleTable.hpp`
+- **key** (1 connections) — `src/io/DongleTable.hpp`
+- **Port** (1 connections)
 
 ## Relationships
 
-- [Community 561](Community_561.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 183](Community_183.md) (5 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `src/gui/App.cpp`
+- `src/io/DongleTable.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,42 +1,40 @@
 # Community 152
 
-> 30 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **Track** (34 connections) — `src/io/StxImage.hpp`
+- **Track** (35 connections) — `src/io/StxImage.hpp`
+- **Sector** (21 connections) — `src/io/StxImage.hpp`
+- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
+- **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
+- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
+- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **pData** (1 connections) — `src/io/StxImage.hpp`
+- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
+- **pTiming** (1 connections) — `src/io/StxImage.hpp`
+- **readTime** (1 connections) — `src/io/StxImage.hpp`
+- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
+- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
 - **added** (1 connections) — `src/io/StxImage.hpp`
 - **blockSize** (1 connections) — `src/io/StxImage.hpp`
 - **capturedDensity** (1 connections) — `src/io/StxImage.hpp`
 - **capturedTrackCycles** (1 connections) — `src/io/StxImage.hpp`
 - **capturedTrackStable** (1 connections) — `src/io/StxImage.hpp`
-- **captureTurns** (1 connections) — `src/io/StxImage.hpp`
-- **flags** (1 connections) — `src/io/StxImage.hpp`
-- **fuzzySize** (1 connections) — `src/io/StxImage.hpp`
-- **mfmSize** (1 connections) — `src/io/StxImage.hpp`
-- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
-- **pSectorsImage** (1 connections) — `src/io/StxImage.hpp`
-- **pTiming** (1 connections) — `src/io/StxImage.hpp`
-- **pTimingData** (1 connections) — `src/io/StxImage.hpp`
-- **pTrackData** (1 connections) — `src/io/StxImage.hpp`
-- **pTrackImage** (1 connections) — `src/io/StxImage.hpp`
-- **recordType** (1 connections) — `src/io/StxImage.hpp`
-- **revolutionBytes** (1 connections) — `src/io/StxImage.hpp`
-- **saveTrackIndex** (1 connections) — `src/io/StxImage.hpp`
-- **sectors** (1 connections) — `src/io/StxImage.hpp`
-- **sectorsCount** (1 connections) — `src/io/StxImage.hpp`
-- **timingFlags** (1 connections) — `src/io/StxImage.hpp`
-- **timingSize** (1 connections) — `src/io/StxImage.hpp`
-- **trackImageSize** (1 connections) — `src/io/StxImage.hpp`
-- **trackImageSyncPos** (1 connections) — `src/io/StxImage.hpp`
-- *... and 5 more nodes in this community*
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 561](Community_561.md) (2 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
 
 ## Source Files
 
@@ -44,7 +42,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 34 (100%)
+- EXTRACTED: 55 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

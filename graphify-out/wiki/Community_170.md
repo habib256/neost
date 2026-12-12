@@ -1,10 +1,10 @@
 # Community 170
 
-> 40 nodes
+> 44 nodes
 
 ## Key Concepts
 
-- **videl_logic.cpp** (34 connections) — `tests/videl_logic.cpp`
+- **videl_logic.cpp** (33 connections) — `tests/videl_logic.cpp`
 - **testVerticalLive()** (23 connections) — `tests/videl_logic.cpp`
 - **testScan()** (21 connections) — `tests/videl_logic.cpp`
 - **program()** (19 connections) — `tests/videl_logic.cpp`
@@ -13,6 +13,7 @@
 - **testCounter()** (15 connections) — `tests/videl_logic.cpp`
 - **testGeometry()** (15 connections) — `tests/videl_logic.cpp`
 - **.renderLine()** (14 connections) — `src/core/Videl.hpp`
+- **.write8()** (14 connections) — `src/core/Videl.hpp`
 - **.frameLayout()** (14 connections) — `src/core/Videl.hpp`
 - **testRender()** (14 connections) — `tests/videl_logic.cpp`
 - **testSerialize()** (14 connections) — `tests/videl_logic.cpp`
@@ -24,27 +25,26 @@
 - **w16()** (11 connections) — `tests/videl_logic.cpp`
 - **.read8()** (10 connections) — `src/core/Videl.hpp`
 - **.serialize()** (10 connections) — `src/core/Videl.hpp`
-- **Shifter::videlFrameShown()** (10 connections) — `src/core/Shifter.cpp`
 - **.pictureWidth()** (10 connections) — `src/core/Videl.hpp`
 - **checkMode()** (10 connections) — `tests/videl_logic.cpp`
 - **testFraming()** (10 connections) — `tests/videl_logic.cpp`
 - **w8()** (9 connections) — `tests/videl_logic.cpp`
-- *... and 15 more nodes in this community*
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 162](Community_162.md) (28 shared connections)
-- [Community 167](Community_167.md) (15 shared connections)
-- [Community 360](Community_360.md) (10 shared connections)
-- [Community 214](Community_214.md) (8 shared connections)
-- [Community 225](Community_225.md) (6 shared connections)
-- [Community 662](Community_662.md) (5 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
+- [Community 162](Community_162.md) (26 shared connections)
+- [Community 167](Community_167.md) (23 shared connections)
+- [Community 214](Community_214.md) (11 shared connections)
+- [Community 360](Community_360.md) (11 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
 - [Community 316](Community_316.md) (3 shared connections)
 - [Community 357](Community_357.md) (3 shared connections)
-- [Community 5](Community_5.md) (3 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 662](Community_662.md) (3 shared connections)
 - [Community 597](Community_597.md) (3 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 144 (55%)
-- INFERRED: 119 (45%)
+- EXTRACTED: 147 (55%)
+- INFERRED: 121 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

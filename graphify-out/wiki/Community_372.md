@@ -19,7 +19,8 @@
 
 ## Relationships
 
-- [Community 68](Community_68.md) (12 shared connections)
+- [Community 68](Community_68.md) (11 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 70](Community_70.md) (1 shared connections)
 

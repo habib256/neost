@@ -1,36 +1,32 @@
 # Community 510
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
-- **main()** (7 connections) — `tools/drive_memdiff.py`
-- **Server** (6 connections) — `tools/drive_memdiff.py`
-- **runs()** (3 connections) — `tools/drive_memdiff.py`
-- **.cmd()** (3 connections) — `tools/drive_memdiff.py`
-- **.dump()** (3 connections) — `tools/drive_memdiff.py`
-- **parse_hex()** (2 connections) — `tools/drive_memdiff.py`
-- **read_word()** (2 connections) — `tools/drive_memdiff.py`
-- **.close()** (2 connections) — `tools/drive_memdiff.py`
-- **.__init__()** (1 connections) — `tools/drive_memdiff.py`
-- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/drive_memdiff.py`
-- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/drive_memdiff.py`
+- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **DateTime** (2 connections)
+- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **Rtc** (1 connections)
 
 ## Relationships
 
-- [Community 142](Community_142.md) (3 shared connections)
-- [Community 412](Community_412.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/drive_memdiff.py`
+- `tests/rtc_long_elapsed_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

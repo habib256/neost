@@ -1,41 +1,32 @@
 # Community 509
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
-- **.setFalconCpu()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.setFalcon040()** (4 connections) — `src/core/Bus.hpp`
-- **.setFalconCpu()** (4 connections) — `src/core/Bus.hpp`
-- **Cpu68k::falconCpu()** (3 connections) — `src/core/Cpu68k.cpp`
-- **Dfb1** (1 connections) — `src/core/MachineType.hpp`
-- **Mc68030** (1 connections) — `src/core/MachineType.hpp`
-- **Mc68040** (1 connections) — `src/core/MachineType.hpp`
-- **Mc68LC040** (1 connections) — `src/core/MachineType.hpp`
+- **Meta** (10 connections) — `src/io/GemdosContent.hpp`
+- **.operator==()** (1 connections) — `src/io/GemdosContent.hpp`
+- **ctime** (1 connections) — `src/io/GemdosContent.hpp`
+- **dev** (1 connections) — `src/io/GemdosContent.hpp`
+- **ino** (1 connections) — `src/io/GemdosContent.hpp`
+- **mtime** (1 connections) — `src/io/GemdosContent.hpp`
+- **ok** (1 connections) — `src/io/GemdosContent.hpp`
+- **size** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 594](Community_594.md) (6 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 481](Community_481.md) (2 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
+- [Community 306](Community_306.md) (1 shared connections)
+- [Community 333](Community_333.md) (1 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/MachineType.hpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (82%)
-- INFERRED: 5 (18%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

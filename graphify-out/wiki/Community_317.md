@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **Channel** (13 connections) — `src/core/Crossbar.hpp`
+- **Channel** (12 connections) — `src/core/Crossbar.hpp`
 - **active** (1 connections) — `src/core/Crossbar.hpp`
 - **addr** (1 connections) — `src/core/Crossbar.hpp`
 - **fifo** (1 connections) — `src/core/Crossbar.hpp`
@@ -19,7 +19,6 @@
 
 ## Relationships
 
-- [Community 138](Community_138.md) (1 shared connections)
 - [Community 133](Community_133.md) (1 shared connections)
 
 ## Source Files
@@ -28,7 +27,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

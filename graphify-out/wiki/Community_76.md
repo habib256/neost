@@ -1,47 +1,50 @@
 # Community 76
 
-> 19 nodes
+> 58 nodes
 
 ## Key Concepts
 
-- **TtLan** (18 connections) — `src/headless/TtLan.hpp`
-- **TtLan.hpp** (7 connections) — `src/headless/TtLan.hpp`
-- **TtLan.hpp** (7 connections) — `src/headless/TtLan.hpp`
-- **.open()** (6 connections) — `src/headless/TtLan.hpp`
-- **Scc** (5 connections) — `src/headless/TtLan.hpp`
-- **YM2149** (5 connections) — `src/headless/TtLan.hpp`
-- **.send()** (5 connections) — `src/headless/TtLan.hpp`
-- **TtLan::poll()** (4 connections) — `src/headless/TtLan.cpp`
-- **.lanSelected()** (3 connections) — `src/headless/TtLan.hpp`
-- **.TtLan()** (3 connections) — `src/headless/TtLan.hpp`
-- **.TtLan()** (3 connections) — `src/headless/TtLan.hpp`
-- **endpoint()** (3 connections) — `src/headless/TtLan.cpp`
-- **.lanSelected()** (1 connections) — `src/headless/TtLan.hpp`
-- **.poll()** (1 connections) — `src/headless/TtLan.hpp`
-- **.poll()** (1 connections) — `src/headless/TtLan.hpp`
-- **.operator=()** (1 connections) — `src/headless/TtLan.hpp`
-- **vector** (1 connections)
-- **sockaddr_in** (1 connections)
-- **socket_** (1 connections) — `src/headless/TtLan.hpp`
+- **.dsp_sub56()** (48 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_abs56()** (13 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_asl56()** (10 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_asr56()** (8 connections) — `src/io/Dsp56001Core.hpp`
+- **Dsp56001::Core::dsp_cmpm_a_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_b_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_x0_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_x0_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_x1_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_x1_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_y0_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_y0_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_y1_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_y1_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_div()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_norm()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_subl_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_subl_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_subr_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_subr_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_abs_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_abs_b()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_asl_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_asl_b()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_asr_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 70](Community_70.md) (6 shared connections)
-- [Community 573](Community_573.md) (5 shared connections)
-- [Community 594](Community_594.md) (2 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 33](Community_33.md) (110 shared connections)
+- [Community 31](Community_31.md) (58 shared connections)
 
 ## Source Files
 
-- `src/headless/TtLan.cpp`
-- `src/headless/TtLan.hpp`
+- `src/io/Dsp56001Core.hpp`
+- `src/io/Dsp56001Ops.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (87%)
-- INFERRED: 6 (13%)
+- EXTRACTED: 239 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,31 +1,28 @@
 # Community 549
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
-- **cart** (1 connections) — `src/core/Machine.hpp`
-- **colorMonitor** (1 connections) — `src/core/Machine.hpp`
-- **falconBattery** (1 connections) — `src/core/Machine.hpp`
-- **falconMonitor** (1 connections) — `src/core/Machine.hpp`
-- **fpu** (1 connections) — `src/core/Machine.hpp`
-- **fpu68881** (1 connections) — `src/core/Machine.hpp`
-- **ttBattery** (1 connections) — `src/core/Machine.hpp`
+- **Comparaison des cœurs libretro** (7 connections) — `docs/LIBRETRO.md`
+- **Bureau sur Mega STE, TT et Falcon** (1 connections) — `docs/LIBRETRO.md`
+- **Configuration matérielle par liste** (1 connections) — `docs/LIBRETRO.md`
+- **Mesure sur Atari ST** (1 connections) — `docs/LIBRETRO.md`
+- **Récupération après arrêt du CPU** (1 connections) — `docs/LIBRETRO.md`
+- **Réglages de la souris relative** (1 connections) — `docs/LIBRETRO.md`
+- **État de réveil vidéo ST** (1 connections) — `docs/LIBRETRO.md`
 
 ## Relationships
 
-- [Community 594](Community_594.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
+- `docs/LIBRETRO.md`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

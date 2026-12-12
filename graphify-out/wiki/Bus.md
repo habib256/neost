@@ -1,13 +1,12 @@
 # Bus
 
-> God node · 332 connections · `src/core/Bus.hpp`
+> God node · 319 connections · `src/core/Bus.hpp`
 
 **Community:** [Community 14](Community_14.md)
 
 ## Connections by Relation
 
 ### contains
-- Bus.hpp `EXTRACTED`
 - Bus.hpp `EXTRACTED`
 - MmioSlot `EXTRACTED`
 - IoBlock `EXTRACTED`
@@ -23,6 +22,7 @@
 - dspHostChanged `EXTRACTED`
 - kTtRamBase `EXTRACTED`
 - ttScsi `EXTRACTED`
+- falconTrace `EXTRACTED`
 - gameCart `EXTRACTED`
 - shifter `EXTRACTED`
 - psg `EXTRACTED`
@@ -35,8 +35,7 @@
 - blitter `EXTRACTED`
 - blitterWinStart `EXTRACTED`
 - blitterWinEnd `EXTRACTED`
-- blitterMasterAccess `EXTRACTED`
-- *…and 52 more `defines` connection(s) not listed (lowest-degree first to go)*
+- *…and 53 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
 - .write16() `EXTRACTED`
@@ -44,22 +43,22 @@
 - .write8() `EXTRACTED`
 - .read8() `EXTRACTED`
 - .read16() `EXTRACTED`
-- .videl() `EXTRACTED`
 - .normalizeAddress() `EXTRACTED`
 - .mmuTranslate() `EXTRACTED`
+- .videl() `EXTRACTED`
 - .read8Slow() `EXTRACTED`
 - .wide32() `EXTRACTED`
 - .busFault() `EXTRACTED`
 - .peek8() `EXTRACTED`
+- .read32() `EXTRACTED`
 - .dmaWrite8() `EXTRACTED`
 - .mmioWrite8() `EXTRACTED`
 - .ttRtc() `EXTRACTED`
-- .read32() `EXTRACTED`
 - .dmaRead8() `EXTRACTED`
 - .falconNvram() `EXTRACTED`
 - Bus::peripheralReset() `EXTRACTED`
 - .serialize() `EXTRACTED`
-- *…and 184 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 171 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - main() `EXTRACTED`
@@ -76,12 +75,12 @@
 - TtScsi `EXTRACTED`
 - testMmuMapping() `INFERRED`
 - .stateMatchesSession_() `INFERRED`
+- FalconTrace `EXTRACTED`
 - drawStatusBar() `INFERRED`
 - testFalconScsi() `INFERRED`
 - Scu `EXTRACTED`
 - FalconCpu `EXTRACTED`
 - namedRanges() `INFERRED`
-- CartDevice `EXTRACTED`
 - *…and 29 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---

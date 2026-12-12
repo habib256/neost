@@ -4,32 +4,34 @@
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/ikbd_acia_init_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
-- **.ready()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
-- **.data()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_acia_init_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_acia_init_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_acia_init_logic.cpp`
-- **scheduler** (1 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
+- **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
+- **.frame()** (4 connections) — `src/net/NatBackend.cpp`
+- **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
+- **.qname()** (3 connections) — `src/net/NatBackend.cpp`
+- **string** (3 connections)
+- **.rd16()** (2 connections) — `src/net/NatBackend.cpp`
+- **map** (1 connections)
+- **time_point** (1 connections)
+- **asked** (1 connections) — `src/net/NatBackend.cpp`
+- **on** (1 connections) — `src/net/NatBackend.cpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
+- [Community 40](Community_40.md) (4 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_acia_init_logic.cpp`
+- `src/net/NatBackend.cpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (80%)
-- INFERRED: 3 (20%)
+- EXTRACTED: 21 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

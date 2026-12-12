@@ -1,6 +1,6 @@
 # Community 357
 
-> 28 nodes
+> 25 nodes
 
 ## Key Concepts
 
@@ -17,33 +17,32 @@
 - **.read8Const()** (4 connections) — `src/core/Videl.hpp`
 - **bitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
 - **bitmapWidthPx()** (4 connections) — `src/core/BitmapView.cpp`
-- **ttBitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
-- **.ttVideoPalette()** (3 connections) — `src/core/Bus.hpp`
 - **.falconPaletteByte()** (3 connections) — `src/core/Videl.hpp`
 - **bitmapBytes()** (3 connections) — `src/core/BitmapView.cpp`
 - **bitmapGrayPalette()** (3 connections) — `src/core/BitmapView.cpp`
 - **bitmapPixelIndex()** (3 connections) — `src/core/BitmapView.cpp`
 - **ttBitmapLayout()** (3 connections) — `src/core/BitmapView.cpp`
 - **Interfaces** (3 connections) — `docs/FALCON_BRINGUP.md`
-- **Bus** (2 connections)
 - **Videl** (2 connections)
 - **size_t** (1 connections)
 - **height** (1 connections) — `src/core/BitmapView.hpp`
-- *... and 3 more nodes in this community*
+- **planes** (1 connections) — `src/core/BitmapView.hpp`
+- **strideBytes** (1 connections) — `src/core/BitmapView.hpp`
+- **Shifter** (1 connections)
 
 ## Relationships
 
 - [Community 162](Community_162.md) (6 shared connections)
-- [Community 662](Community_662.md) (4 shared connections)
+- [Community 127](Community_127.md) (4 shared connections)
 - [Community 170](Community_170.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
 - [Community 167](Community_167.md) (2 shared connections)
 - [Community 42](Community_42.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
 - [Community 46](Community_46.md) (2 shared connections)
-- [Community 255](Community_255.md) (2 shared connections)
-- [Community 91](Community_91.md) (2 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 662](Community_662.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
-- [Community 360](Community_360.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
 - [Community 225](Community_225.md) (1 shared connections)
 
 ## Source Files
@@ -52,13 +51,12 @@
 - `docs/FALCON_BRINGUP.md`
 - `src/core/BitmapView.cpp`
 - `src/core/BitmapView.hpp`
-- `src/core/Bus.hpp`
 - `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (71%)
-- INFERRED: 22 (29%)
+- EXTRACTED: 53 (74%)
+- INFERRED: 19 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

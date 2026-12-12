@@ -1,50 +1,52 @@
 # Community 169
 
-> 24 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
-- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
-- **Blitter** (2 connections)
-- **Bus** (2 connections)
-- **Cpu68k** (2 connections)
-- **Scheduler** (2 connections)
+- **Rig** (27 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.data()** (4 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
 - **Mfp** (1 connections)
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeBeforeService** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **live** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **psg** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **sched** (1 connections) — `tests/stx_deleted_track_logic.cpp`
 
 ## Relationships
 
-- [Community 71](Community_71.md) (4 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
+- [Community 195](Community_195.md) (5 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
+- [Community 454](Community_454.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 - [Community 467](Community_467.md) (1 shared connections)
-- [Community 194](Community_194.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_rmw_logic.cpp`
+- `tests/stx_deleted_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 36 (77%)
+- INFERRED: 11 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

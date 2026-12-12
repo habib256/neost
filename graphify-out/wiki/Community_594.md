@@ -1,24 +1,24 @@
 # Community 594
 
-> 114 nodes
+> 159 nodes
 
 ## Key Concepts
 
-- **main()** (99 connections) — `src/headless/main_headless.cpp`
 - **appInit()** (87 connections) — `src/gui/AppInit.cpp`
+- **MachineType** (82 connections) — `src/core/MachineType.hpp`
 - **consumeMediaRequests()** (53 connections) — `src/gui/AppLoop.cpp`
+- **drawConfigWindow()** (45 connections) — `src/gui/ConfigWindow.cpp`
 - **App::applyConfig()** (43 connections) — `src/gui/App.cpp`
-- **.restartLostSession_()** (36 connections) — `src/core/Machine.hpp`
-- **applyRequests()** (19 connections) — `src/gui/AppLoop.cpp`
+- **Machine::Machine()** (25 connections) — `src/core/Machine.cpp`
 - **string** (18 connections)
-- **.setDirectory()** (17 connections) — `src/io/GemdosHd.hpp`
+- **TosInfo** (17 connections) — `src/core/TosChoice.hpp`
+- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
 - **machineName()** (17 connections) — `src/core/MachineType.hpp`
 - **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
 - **resolveData()** (16 connections) — `src/gui/App.cpp`
-- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
+- **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
 - **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
-- **.falconNvram()** (14 connections) — `src/core/Bus.hpp`
-- **string** (14 connections)
+- **.adjustMachineForTos()** (14 connections) — `src/core/Machine.hpp`
 - **.setTtRamSize()** (13 connections) — `src/core/Machine.hpp`
 - **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
 - **.falconFastRam()** (13 connections) — `src/core/Bus.hpp`
@@ -26,53 +26,53 @@
 - **.resolvePath()** (12 connections) — `src/gui/App.hpp`
 - **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
 - **consumeStorageRequests()** (12 connections) — `src/gui/AppLoop.cpp`
+- **CpuCore** (11 connections) — `src/core/Cpu68k.hpp`
+- **.resolveQuartz()** (11 connections) — `src/core/Machine.hpp`
 - **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
-- **.abortParked_()** (10 connections) — `src/core/Machine.hpp`
-- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
-- *... and 89 more nodes in this community*
+- *... and 134 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (56 shared connections)
-- [Community 573](Community_573.md) (52 shared connections)
-- [Community 54](Community_54.md) (49 shared connections)
-- [Community 14](Community_14.md) (27 shared connections)
-- [Community 196](Community_196.md) (27 shared connections)
-- [Community 79](Community_79.md) (21 shared connections)
-- [Community 19](Community_19.md) (20 shared connections)
-- [Community 27](Community_27.md) (16 shared connections)
-- [Community 9](Community_9.md) (16 shared connections)
-- [Community 42](Community_42.md) (16 shared connections)
-- [Community 481](Community_481.md) (14 shared connections)
-- [Community 1](Community_1.md) (12 shared connections)
+- [Community 54](Community_54.md) (71 shared connections)
+- [Community 573](Community_573.md) (54 shared connections)
+- [Community 10](Community_10.md) (50 shared connections)
+- [Community 14](Community_14.md) (49 shared connections)
+- [Community 609](Community_609.md) (37 shared connections)
+- [Community 9](Community_9.md) (33 shared connections)
+- [Community 47](Community_47.md) (22 shared connections)
+- [Community 91](Community_91.md) (20 shared connections)
+- [Community 6](Community_6.md) (18 shared connections)
+- [Community 62](Community_62.md) (16 shared connections)
+- [Community 27](Community_27.md) (13 shared connections)
+- [Community 64](Community_64.md) (12 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/HYPOTHESES_ST.md`
 - `docs/IMPLEMENTED.md`
+- `src/audio/MidiOutHost.cpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
-- `src/core/Rewind.hpp`
+- `src/core/TosChoice.cpp`
+- `src/core/TosChoice.hpp`
 - `src/gui/App.cpp`
 - `src/gui/App.hpp`
+- `src/gui/AppConfig.hpp`
 - `src/gui/AppInit.cpp`
 - `src/gui/AppLoop.cpp`
 - `src/gui/ConfigWindow.cpp`
+- `src/gui/HeatMapHarness.cpp`
 - `src/gui/MachineSummary.hpp`
-- `src/gui/PrinterWindow.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/GemdosHd.hpp`
-- `src/io/Mfp.hpp`
-- `src/libretro/neost_libretro.cpp`
-- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 324 (38%)
-- INFERRED: 527 (62%)
+- EXTRACTED: 446 (50%)
+- INFERRED: 450 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

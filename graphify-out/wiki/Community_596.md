@@ -1,18 +1,22 @@
 # Community 596
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
-- **hi** (1 connections) — `src/core/Bus.hpp`
-- **lo** (1 connections) — `src/core/Bus.hpp`
-- **machines** (1 connections) — `src/core/Bus.hpp`
-- **name** (1 connections) — `src/core/Bus.hpp`
+- **HeatPause** (5 connections) — `src/core/Bus.hpp`
+- **.heatSink()** (5 connections) — `src/core/Bus.hpp`
+- **.HeatPause()** (2 connections) — `src/core/Bus.hpp`
+- **HeatMap** (2 connections)
+- **.~HeatPause()** (1 connections) — `src/core/Bus.hpp`
+- **saved** (1 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
 - [Community 14](Community_14.md) (3 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
+- [Community 468](Community_468.md) (1 shared connections)
 
 ## Source Files
 
@@ -20,8 +24,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (73%)
+- INFERRED: 3 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

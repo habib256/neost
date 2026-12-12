@@ -1,78 +1,69 @@
 # Community 412
 
-> 154 nodes
+> 89 nodes
 
 ## Key Concepts
 
-- **sys** (174 connections)
-- **pathlib** (143 connections)
-- **check_compare_titles.py** (30 connections) — `tools/check_compare_titles.py`
 - **io** (29 connections)
-- **run_cyprian_blitter.py** (27 connections) — `tools/run_cyprian_blitter.py`
-- **test_timing_oracle.py** (23 connections) — `tools/test_timing_oracle.py`
-- **check_net_helpers.py** (19 connections) — `tools/check_net_helpers.py`
+- **import_atari_legend.py** (19 connections) — `tools/import_atari_legend.py`
 - **contextlib** (19 connections)
-- **check_shell_tools.py** (16 connections) — `tools/check_shell_tools.py`
-- **check_suite_result.py** (16 connections) — `tools/check_suite_result.py`
-- **unittest** (16 connections)
+- **FetchCases** (16 connections) — `tools/check_fetch_disk.py`
 - **check_fetch_disk.py** (15 connections) — `tools/check_fetch_disk.py`
+- **LegendCases** (14 connections) — `tools/check_atari_legend.py`
+- **import_demozoo.py** (14 connections) — `tools/import_demozoo.py`
+- **.export()** (13 connections) — `tools/check_atari_legend.py`
 - **check_atari_legend.py** (13 connections) — `tools/check_atari_legend.py`
 - **fetch_etalons.py** (13 connections) — `tools/fetch_etalons.py`
 - **check_cyclebench.py** (12 connections) — `tools/check_cyclebench.py`
 - **check_demozoo.py** (12 connections) — `tools/check_demozoo.py`
 - **check_floppy_dats.py** (12 connections) — `tools/check_floppy_dats.py`
-- **check_hd_image.py** (12 connections) — `tools/check_hd_image.py`
 - **check_perfbench.py** (12 connections) — `tools/check_perfbench.py`
 - **unittest_mock** (12 connections)
-- **main()** (11 connections) — `tools/run_cyprian_blitter.py`
-- **run_mfp_iack_probe.py** (11 connections) — `tools/run_mfp_iack_probe.py`
-- **run_printer.py** (11 connections) — `tools/run_printer.py`
+- **.fetch()** (10 connections) — `tools/check_fetch_disk.py`
 - **check_spec512_verdicts.py** (10 connections) — `tools/check_spec512_verdicts.py`
-- **parse_p6()** (9 connections) — `tools/check_ppm_nonuniform.py`
-- *... and 129 more nodes in this community*
+- **main()** (9 connections) — `tools/import_atari_legend.py`
+- **check_gemdos_ab.py** (9 connections) — `tools/check_gemdos_ab.py`
+- **csv** (9 connections)
+- **gzip** (8 connections)
+- **make_catalogue()** (7 connections) — `tools/import_atari_legend.py`
+- **main()** (7 connections) — `tools/import_demozoo.py`
+- **adopt_download()** (6 connections) — `tools/fetch_etalons.py`
+- **read_export()** (6 connections) — `tools/import_atari_legend.py`
+- *... and 64 more nodes in this community*
 
 ## Relationships
 
-- [Community 142](Community_142.md) (89 shared connections)
-- [Community 81](Community_81.md) (46 shared connections)
-- [Community 3](Community_3.md) (32 shared connections)
-- [Community 565](Community_565.md) (30 shared connections)
-- [Community 41](Community_41.md) (25 shared connections)
-- [Community 48](Community_48.md) (20 shared connections)
+- [Community 142](Community_142.md) (23 shared connections)
 - [Community 18](Community_18.md) (20 shared connections)
-- [Community 131](Community_131.md) (20 shared connections)
-- [Community 24](Community_24.md) (18 shared connections)
-- [Community 204](Community_204.md) (17 shared connections)
-- [Community 61](Community_61.md) (11 shared connections)
-- [Community 23](Community_23.md) (10 shared connections)
+- [Community 48](Community_48.md) (20 shared connections)
+- [Community 41](Community_41.md) (11 shared connections)
+- [Community 131](Community_131.md) (11 shared connections)
+- [Community 565](Community_565.md) (7 shared connections)
+- [Community 81](Community_81.md) (7 shared connections)
+- [Community 23](Community_23.md) (5 shared connections)
+- [Community 61](Community_61.md) (4 shared connections)
+- [Community 401](Community_401.md) (3 shared connections)
+- [Community 95](Community_95.md) (3 shared connections)
+- [Community 30](Community_30.md) (2 shared connections)
 
 ## Source Files
 
-- `linux/src/ataboot/patch_ataboot.py`
-- `linux/src/mkinitrd.py`
-- `tools/appimage_ls.py`
-- `tools/audit_citations.py`
 - `tools/check_atari_legend.py`
-- `tools/check_compare_titles.py`
 - `tools/check_cyclebench.py`
 - `tools/check_demozoo.py`
-- `tools/check_doc_anchors.py`
 - `tools/check_fetch_disk.py`
 - `tools/check_floppy_dats.py`
-- `tools/check_game_replays.py`
 - `tools/check_gemdos_ab.py`
-- `tools/check_hd_image.py`
-- `tools/check_net_helpers.py`
 - `tools/check_perfbench.py`
-- `tools/check_ppm_nonuniform.py`
-- `tools/check_shell_tools.py`
 - `tools/check_spec512_verdicts.py`
-- `tools/check_suite_result.py`
+- `tools/fetch_etalons.py`
+- `tools/import_atari_legend.py`
+- `tools/import_demozoo.py`
 
 ## Audit Trail
 
-- EXTRACTED: 771 (100%)
-- INFERRED: 3 (0%)
+- EXTRACTED: 289 (99%)
+- INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,65 +1,32 @@
 # Community 296
 
-> 26 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **machineHas68030()** (46 connections) — `src/core/MachineType.hpp`
-- **.width()** (15 connections) — `src/core/Shifter.hpp`
-- **.height()** (13 connections) — `src/core/Shifter.hpp`
-- **.pixels()** (12 connections) — `src/core/Shifter.hpp`
-- **frameRect()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **frameScale()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **.activeWidth()** (8 connections) — `src/core/Shifter.hpp`
-- **beginDraw()** (8 connections) — `src/gui/AppLoop.cpp`
-- **applyPointer()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **geometryFor()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **presentVideo()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **sendFrame()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **aspectFor()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **presentFrame()** (8 connections) — `src/web/main_web.cpp`
 - **deliverScreenshot()** (7 connections) — `src/web/main_web.cpp`
-- **.desktopMousePosition()** (6 connections) — `src/core/Machine.hpp`
-- **.activeTop()** (6 connections) — `src/core/Shifter.hpp`
-- **fillAvInfo()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **Rect** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
-- **presentPaused()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **FrameScale** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **geometry** (1 connections) — `src/libretro/libretro.h`
-- **timing** (1 connections) — `src/libretro/libretro.h`
-- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 1 more nodes in this community*
+- **displaySize()** (3 connections) — `src/web/main_web.cpp`
+- **neost_screenshot()** (3 connections) — `src/web/main_web.cpp`
+- **syncCanvasSize()** (3 connections) — `src/web/main_web.cpp`
+- **drawScreen()** (2 connections) — `src/web/main_web.cpp`
+- **uploadFrame()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 609](Community_609.md) (14 shared connections)
-- [Community 245](Community_245.md) (14 shared connections)
-- [Community 14](Community_14.md) (8 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 262](Community_262.md) (7 shared connections)
-- [Community 594](Community_594.md) (7 shared connections)
-- [Community 79](Community_79.md) (6 shared connections)
-- [Community 102](Community_102.md) (6 shared connections)
-- [Community 5](Community_5.md) (5 shared connections)
-- [Community 19](Community_19.md) (4 shared connections)
-- [Community 62](Community_62.md) (3 shared connections)
-- [Community 352](Community_352.md) (3 shared connections)
+- [Community 68](Community_68.md) (8 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 252](Community_252.md) (2 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/Shifter.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/libretro/libretro.h`
-- `src/libretro/neost_libretro.cpp`
 - `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 74 (44%)
-- INFERRED: 95 (56%)
+- EXTRACTED: 17 (81%)
+- INFERRED: 4 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

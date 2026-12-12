@@ -1,61 +1,61 @@
 # Community 79
 
-> 83 nodes
+> 45 nodes
 
 ## Key Concepts
 
-- **loadContent()** (96 connections) — `src/libretro/neost_libretro.cpp`
-- **string** (50 connections)
-- **mountHardDisk()** (26 connections) — `src/libretro/neost_libretro.cpp`
-- **notify()** (26 connections) — `src/libretro/neost_libretro.cpp`
-- **optionValue()** (23 connections) — `src/libretro/neost_libretro.cpp`
-- **unpackArchive()** (21 connections) — `src/libretro/neost_libretro.cpp`
-- **adoptStateMachine()** (18 connections) — `src/libretro/neost_libretro.cpp`
-- **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **checkMissingHardware()** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **chooseTos()** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **Path** (17 connections)
-- **extOf()** (16 connections) — `src/libretro/neost_libretro.cpp`
-- **logf()** (15 connections) — `src/libretro/neost_libretro.cpp`
-- **Machine** (15 connections)
-- **floppyFile()** (14 connections) — `src/libretro/neost_libretro.cpp`
-- **checkBootFailed()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **readM3u()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **checkMissingMemory()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **mountCd()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **mountInstalledDisks()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **vector** (12 connections)
-- **lower()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **machineLabel()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **tosLabel()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **fallbackFirmware()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 58 more nodes in this community*
+- **MidiRing** (43 connections) — `src/net/MidiRing.hpp`
+- **main()** (12 connections) — `tests/midi_ring_logic.cpp`
+- **hostileChecks()** (8 connections) — `tests/midi_ring_logic.cpp`
+- **.ingest()** (7 connections) — `src/net/MidiRing.hpp`
+- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
+- **.encode()** (6 connections) — `src/net/MidiRing.hpp`
+- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
+- **.tryPop()** (6 connections) — `src/net/MidiRing.hpp`
+- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
+- **.poll()** (5 connections) — `src/net/MidiRing.hpp`
+- **App::midiRingApply()** (5 connections) — `src/gui/App.cpp`
+- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
+- **.open()** (4 connections) — `src/net/MidiRing.hpp`
+- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
+- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
+- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
+- **string** (3 connections)
+- **be32()** (2 connections) — `src/net/MidiRing.cpp`
+- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
+- **.close()** (1 connections) — `src/net/MidiRing.hpp`
+- **.close()** (1 connections) — `src/net/MidiRing.hpp`
+- **.ok()** (1 connections) — `src/net/MidiRing.hpp`
+- **vector** (1 connections)
+- **deque** (1 connections)
+- **string** (1 connections)
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 609](Community_609.md) (112 shared connections)
-- [Community 594](Community_594.md) (21 shared connections)
-- [Community 262](Community_262.md) (16 shared connections)
-- [Community 461](Community_461.md) (15 shared connections)
-- [Community 10](Community_10.md) (14 shared connections)
-- [Community 19](Community_19.md) (12 shared connections)
-- [Community 273](Community_273.md) (10 shared connections)
-- [Community 99](Community_99.md) (7 shared connections)
-- [Community 103](Community_103.md) (7 shared connections)
-- [Community 235](Community_235.md) (7 shared connections)
-- [Community 42](Community_42.md) (6 shared connections)
-- [Community 296](Community_296.md) (6 shared connections)
+- [Community 70](Community_70.md) (15 shared connections)
+- [Community 47](Community_47.md) (5 shared connections)
+- [Community 118](Community_118.md) (3 shared connections)
+- [Community 25](Community_25.md) (3 shared connections)
+- [Community 571](Community_571.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.hpp`
-- `src/libretro/neost_libretro.cpp`
-- `src/util/ImageKey.hpp`
+- `src/gui/App.cpp`
+- `src/net/MidiRing.cpp`
+- `src/net/MidiRing.hpp`
+- `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 445 (81%)
-- INFERRED: 103 (19%)
+- EXTRACTED: 68 (70%)
+- INFERRED: 29 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

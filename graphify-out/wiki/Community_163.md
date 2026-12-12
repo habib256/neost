@@ -1,11 +1,10 @@
 # Community 163
 
-> 90 nodes
+> 88 nodes
 
 ## Key Concepts
 
 - **dsp56001_logic.cpp** (72 connections) — `tests/dsp56001_logic.cpp`
-- **.ok()** (32 connections) — `src/core/StateArchive.hpp`
 - **testDsp56001()** (30 connections) — `tests/dsp56001_logic.cpp`
 - **check()** (29 connections) — `tests/dsp56001_logic.cpp`
 - **.reg()** (25 connections) — `src/io/Dsp56001.hpp`
@@ -29,22 +28,23 @@
 - **testSpinSkip()** (16 connections) — `tests/dsp56001_logic.cpp`
 - **testSsi()** (16 connections) — `tests/dsp56001_logic.cpp`
 - **testHostileStates()** (15 connections) — `tests/dsp56001_logic.cpp`
-- *... and 65 more nodes in this community*
+- **.cycles()** (14 connections) — `src/io/Dsp56001.hpp`
+- *... and 63 more nodes in this community*
 
 ## Relationships
 
 - [Community 179](Community_179.md) (35 shared connections)
-- [Community 128](Community_128.md) (31 shared connections)
-- [Community 621](Community_621.md) (16 shared connections)
-- [Community 292](Community_292.md) (14 shared connections)
-- [Community 214](Community_214.md) (14 shared connections)
-- [Community 10](Community_10.md) (12 shared connections)
+- [Community 128](Community_128.md) (29 shared connections)
+- [Community 9](Community_9.md) (17 shared connections)
+- [Community 621](Community_621.md) (14 shared connections)
+- [Community 292](Community_292.md) (12 shared connections)
+- [Community 214](Community_214.md) (12 shared connections)
 - [Community 77](Community_77.md) (11 shared connections)
-- [Community 9](Community_9.md) (7 shared connections)
 - [Community 20](Community_20.md) (6 shared connections)
-- [Community 481](Community_481.md) (6 shared connections)
-- [Community 594](Community_594.md) (4 shared connections)
-- [Community 26](Community_26.md) (4 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
 
 ## Source Files
 
@@ -52,11 +52,12 @@
 - `src/core/StateArchive.hpp`
 - `src/io/Dsp56001.hpp`
 - `tests/dsp56001_logic.cpp`
+- `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 321 (54%)
-- INFERRED: 276 (46%)
+- EXTRACTED: 318 (56%)
+- INFERRED: 249 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

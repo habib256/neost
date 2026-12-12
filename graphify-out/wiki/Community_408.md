@@ -1,6 +1,6 @@
 # Community 408
 
-> 22 nodes
+> 23 nodes
 
 ## Key Concepts
 
@@ -11,6 +11,7 @@
 - **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
 - **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
 - **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.setFalconWiring()** (4 connections) — `src/io/Mfp.hpp`
 - **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
 - **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
 - **.setPclkHz()** (3 connections) — `src/io/Scc.hpp`
@@ -30,17 +31,17 @@
 ## Relationships
 
 - [Community 12](Community_12.md) (9 shared connections)
-- [Community 481](Community_481.md) (6 shared connections)
+- [Community 9](Community_9.md) (5 shared connections)
 - [Community 28](Community_28.md) (4 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 594](Community_594.md) (2 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 - [Community 85](Community_85.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
+- [Community 225](Community_225.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,12 +51,13 @@
 - `src/core/PsgAdcTap.hpp`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
+- `src/io/Mfp.hpp`
 - `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (63%)
-- INFERRED: 22 (37%)
+- EXTRACTED: 39 (62%)
+- INFERRED: 24 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

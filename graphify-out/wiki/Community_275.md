@@ -1,48 +1,47 @@
 # Community 275
 
-> 22 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **live** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **main_android.cpp** (55 connections) — `src/android/main_android.cpp`
+- **compile()** (4 connections) — `src/android/main_android.cpp`
+- **stScancodeForSdl()** (4 connections) — `src/android/main_android.cpp`
+- **drawScreen()** (3 connections) — `src/android/main_android.cpp`
+- **initGl()** (3 connections) — `src/android/main_android.cpp`
+- **positionalForSdl()** (3 connections) — `src/android/main_android.cpp`
+- **audioCallback()** (2 connections) — `src/android/main_android.cpp`
+- **displaySize()** (2 connections) — `src/android/main_android.cpp`
+- **SDL_Keysym** (1 connections)
+- **SDL_Scancode** (1 connections)
+- **GLenum** (1 connections)
+- **GLuint** (1 connections)
+- **Uint8** (1 connections)
+- **imgui_impl_opengl3** (1 connections)
+- **imgui_impl_sdl2** (1 connections)
+- **sdl** (1 connections)
+- **sdl_opengles2** (1 connections)
 
 ## Relationships
 
-- [Community 195](Community_195.md) (5 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 537](Community_537.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 62](Community_62.md) (26 shared connections)
+- [Community 573](Community_573.md) (6 shared connections)
+- [Community 475](Community_475.md) (5 shared connections)
+- [Community 127](Community_127.md) (4 shared connections)
+- [Community 139](Community_139.md) (2 shared connections)
+- [Community 662](Community_662.md) (1 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
+- [Community 234](Community_234.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `src/android/main_android.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (77%)
-- INFERRED: 9 (23%)
+- EXTRACTED: 66 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

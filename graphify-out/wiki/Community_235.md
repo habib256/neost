@@ -1,12 +1,13 @@
 # Community 235
 
-> 23 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **ArchiveDisks.cpp** (27 connections) — `src/util/ArchiveDisks.cpp`
 - **unpackArchive()** (23 connections) — `src/util/ArchiveDisks.cpp`
 - **string** (11 connections)
+- **Path** (11 connections)
 - **unpackGemdos()** (10 connections) — `src/util/ArchiveDisks.cpp`
 - **lowerOf()** (7 connections) — `src/util/ArchiveDisks.cpp`
 - **vector** (7 connections)
@@ -24,22 +25,24 @@
 - **isArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
 - **isFloppyArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
 - **size_t** (1 connections)
+- **uintmax_t** (1 connections)
 - **Reader** (1 connections)
 - **index** (1 connections) — `src/util/ArchiveDisks.cpp`
 - **rel** (1 connections) — `src/util/ArchiveDisks.cpp`
 
 ## Relationships
 
-- [Community 79](Community_79.md) (7 shared connections)
 - [Community 376](Community_376.md) (7 shared connections)
-- [Community 573](Community_573.md) (5 shared connections)
-- [Community 461](Community_461.md) (3 shared connections)
-- [Community 86](Community_86.md) (3 shared connections)
+- [Community 609](Community_609.md) (4 shared connections)
+- [Community 127](Community_127.md) (4 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
 - [Community 166](Community_166.md) (2 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 662](Community_662.md) (1 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
 - [Community 428](Community_428.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 75 (85%)
-- INFERRED: 13 (15%)
+- EXTRACTED: 80 (86%)
+- INFERRED: 13 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

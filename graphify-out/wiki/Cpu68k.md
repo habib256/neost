@@ -1,6 +1,6 @@
 # Cpu68k
 
-> God node · 314 connections · `src/core/Cpu68k.hpp`
+> God node · 317 connections · `src/core/Cpu68k.hpp`
 
 **Community:** [Community 27](Community_27.md)
 
@@ -65,7 +65,7 @@
 - dspTab() `INFERRED`
 - .retargetTimerB() `INFERRED`
 - checkMissingHardware() `INFERRED`
-- *…and 93 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 96 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

@@ -1,6 +1,6 @@
 # Community 294
 
-> 33 nodes
+> 38 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **testLibretroInputEdgeCases()** (10 connections) — `tests/libretro_frontier_logic.cpp`
 - **readOptions()** (7 connections) — `src/libretro/InputMap.cpp`
 - **selectProfile()** (7 connections) — `src/libretro/InputMap.cpp`
+- **.step()** (6 connections) — `tests/blitter_rmw_logic.cpp`
 - **appendOptions()** (6 connections) — `src/libretro/InputMap.cpp`
 - **findRoute()** (5 connections) — `src/libretro/InputMap.cpp`
 - **vector** (5 connections)
@@ -19,6 +20,7 @@
 - **loadProfiles()** (4 connections) — `src/libretro/InputMap.cpp`
 - **normalizeName()** (4 connections) — `src/libretro/InputMap.cpp`
 - **resolvedPortsSwapped()** (4 connections) — `src/libretro/InputMap.cpp`
+- **testMouseScale()** (4 connections) — `tests/selftest_logic.cpp`
 - **addMouseStick()** (3 connections) — `src/libretro/InputMap.cpp`
 - **keep()** (3 connections) — `src/libretro/InputMap.cpp`
 - **resetRuntime()** (3 connections) — `src/libretro/InputMap.cpp`
@@ -26,35 +28,35 @@
 - **stemOf()** (3 connections) — `src/libretro/InputMap.cpp`
 - **trim()** (3 connections) — `src/libretro/InputMap.cpp`
 - **validOn()** (3 connections) — `src/libretro/InputMap.cpp`
-- **get32()** (2 connections) — `src/libretro/InputMap.cpp`
-- **loadState()** (2 connections) — `src/libretro/InputMap.cpp`
-- **mouseStickSpeed()** (2 connections) — `src/libretro/InputMap.cpp`
-- *... and 8 more nodes in this community*
+- **applyTurbo()** (2 connections) — `src/libretro/InputMap.cpp`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
 - [Community 425](Community_425.md) (24 shared connections)
 - [Community 212](Community_212.md) (12 shared connections)
-- [Community 573](Community_573.md) (5 shared connections)
+- [Community 127](Community_127.md) (5 shared connections)
 - [Community 482](Community_482.md) (4 shared connections)
 - [Community 432](Community_432.md) (3 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 194](Community_194.md) (2 shared connections)
-- [Community 662](Community_662.md) (2 shared connections)
-- [Community 91](Community_91.md) (2 shared connections)
-- [Community 329](Community_329.md) (1 shared connections)
-- [Community 410](Community_410.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
 - `src/libretro/InputMap.cpp`
+- `tests/blitter_rmw_logic.cpp`
 - `tests/libretro_frontier_logic.cpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 129 (94%)
-- INFERRED: 8 (6%)
+- EXTRACTED: 136 (92%)
+- INFERRED: 12 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

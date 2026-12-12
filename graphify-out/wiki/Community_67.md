@@ -1,59 +1,63 @@
 # Community 67
 
-> 33 nodes
+> 101 nodes
 
 ## Key Concepts
 
-- **StxImage** (65 connections) — `src/io/StxImage.hpp`
-- **.adoptCompanion()** (2 connections) — `src/io/StxImage.hpp`
-- **.sides()** (1 connections) — `src/io/StxImage.hpp`
-- **.tracksPerSide()** (1 connections) — `src/io/StxImage.hpp`
-- **.revision()** (1 connections) — `src/io/StxImage.hpp`
-- **.tracksCount()** (1 connections) — `src/io/StxImage.hpp`
-- **.valid()** (1 connections) — `src/io/StxImage.hpp`
-- **deque** (1 connections)
-- **optional** (1 connections)
-- **string** (1 connections)
-- **unique_ptr** (1 connections)
-- **buf_** (1 connections) — `src/io/StxImage.hpp`
-- **captures_** (1 connections) — `src/io/StxImage.hpp`
-- **companionPath_** (1 connections) — `src/io/StxImage.hpp`
-- **companionUnread_** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_CRC** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_FUZZY** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_LOST_DATA** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_RECORD_TYPE** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_RNF** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_VARIABLE_TIME** (1 connections) — `src/io/StxImage.hpp`
-- **hostCompanion_** (1 connections) — `src/io/StxImage.hpp`
-- **imagingTool_** (1 connections) — `src/io/StxImage.hpp`
-- **keptBlocks_** (1 connections) — `src/io/StxImage.hpp`
-- **kMaxCaptureTurns** (1 connections) — `src/io/StxImage.hpp`
-- *... and 8 more nodes in this community*
+- **StxImage** (67 connections) — `src/io/StxImage.hpp`
+- **StxImage.cpp** (46 connections) — `src/io/StxImage.cpp`
+- **Disquette (FDC WD1772 + DMA)** (22 connections) — `docs/IMPLEMENTED.md`
+- **SaveSector** (17 connections) — `src/io/StxImage.hpp`
+- **.loadOverlayBytes()** (13 connections) — `src/io/StxImage.hpp`
+- **.parse()** (11 connections) — `src/io/StxImage.hpp`
+- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
+- **.findTrack()** (9 connections) — `src/io/StxImage.hpp`
+- **.readLogicalSector()** (8 connections) — `src/io/Fdc.hpp`
+- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
+- **Track** (8 connections)
+- **.hasSttSignature()** (7 connections) — `src/io/StxImage.hpp`
+- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
+- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
+- **string** (7 connections)
+- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
+- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
+- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
+- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
+- **vector** (6 connections)
+- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
+- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
+- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
+- *... and 76 more nodes in this community*
 
 ## Relationships
 
-- [Community 359](Community_359.md) (10 shared connections)
-- [Community 635](Community_635.md) (6 shared connections)
+- [Community 12](Community_12.md) (11 shared connections)
+- [Community 499](Community_499.md) (8 shared connections)
+- [Community 152](Community_152.md) (5 shared connections)
+- [Community 127](Community_127.md) (4 shared connections)
+- [Community 377](Community_377.md) (4 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
 - [Community 662](Community_662.md) (4 shared connections)
-- [Community 561](Community_561.md) (3 shared connections)
-- [Community 262](Community_262.md) (2 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 428](Community_428.md) (2 shared connections)
+- [Community 609](Community_609.md) (2 shared connections)
 - [Community 57](Community_57.md) (1 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
-- [Community 504](Community_504.md) (1 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
 - [Community 176](Community_176.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/IMPLEMENTED.md`
+- `docs/LIBRETRO.md`
+- `src/io/Fdc.hpp`
+- `src/io/StxImage.cpp`
 - `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (94%)
-- INFERRED: 4 (6%)
+- EXTRACTED: 185 (73%)
+- INFERRED: 70 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---
