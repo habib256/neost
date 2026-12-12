@@ -25,13 +25,13 @@ def shareware_resources(base):
             instruments = False
         if instruments or name == b'^BADMOOD' or name in titles or name in tracks:
             resources[name] = data[offset:offset + size]
-    if (titles | tracks | {b'DSBEEP', b'DSPBASS2'}) - resources.keys():
+    if (titles | tracks | {b'^BADMOOD', b'DSBEEP', b'DSPBASS2'}) - resources.keys():
         raise ValueError('Ressources audiovisuelles BadMooD 2.01 manquantes')
     payload = bytearray()
     entries = bytearray()
-    for name, image in resources.items():
-        entries.extend(struct.pack('<II8s', 12 + len(payload), len(image), name))
-        payload.extend(image)
+    for name, data in resources.items():
+        entries.extend(struct.pack('<II8s', 12 + len(payload), len(data), name))
+        payload.extend(data)
     return struct.pack('<4sII', b'PWAD', len(resources), 12 + len(payload)) + payload + entries
 
 
@@ -81,8 +81,9 @@ def make_disk(base, accel, wad, notice, output, drive_export=None):
             if drive.read('C/DOOM1.WAD') != wad or drive.read('C/BADMOOD.TOS') != program:
                 raise ValueError('Le cache doit provenir de cette installation shareware')
             for name in drive.namelist():
-                if re.fullmatch(r'C/BMC/(?:02029169|0202B492)/((?:TEX|SPR|FLT)/[A-Za-z0-9_]{1,8}\.BM[TF])', name):
-                    files['BMC/0202B492/' + name.split('/', 3)[3]] = drive.read(name)
+                match = re.fullmatch(r'C/BMC/(?:02029169|0202B492)/((?:TEX|SPR|FLT)/[A-Za-z0-9_]{1,8}\.BM[TF])', name)
+                if match:
+                    files['BMC/0202B492/' + match[1]] = drive.read(name)
     with ZipFile(output, 'w') as archive:
         for name, data in sorted(files.items()):
             archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
