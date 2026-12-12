@@ -9,7 +9,7 @@
 
 ## Relationships
 
-- [Community 32](Community_32.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
 - [Community 586](Community_586.md) (1 shared connections)
 
 ## Source Files

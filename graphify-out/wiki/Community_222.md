@@ -1,45 +1,53 @@
 # Community 222
 
-> 20 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
-- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
-- **.data()** (3 connections) — `tests/fdc_acsi_logic.cpp`
-- **.ack()** (3 connections) — `tests/fdc_acsi_logic.cpp`
-- **.advance()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.start()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.irq()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **live** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **SRes** (44 connections) — `extern/lzma/7zTypes.h`
+- **7zStream.c** (19 connections) — `extern/lzma/7zStream.c`
+- **ILookInStreamPtr** (9 connections)
+- **LookInStream_SeekTo()** (5 connections) — `extern/lzma/7zStream.c`
+- **LookToRead2_Seek()** (5 connections) — `extern/lzma/7zStream.c`
+- **memSeek()** (5 connections) — `src/util/Archive.cpp`
+- **LookInStream_LookRead()** (4 connections) — `extern/lzma/7zStream.c`
+- **LookInStream_Read()** (4 connections) — `extern/lzma/7zStream.c`
+- **LookInStream_Read2()** (4 connections) — `extern/lzma/7zStream.c`
+- **SecToLook_Read()** (4 connections) — `extern/lzma/7zStream.c`
+- **SeqInStream_ReadByte()** (4 connections) — `extern/lzma/7zStream.c`
+- **ISeqInStreamPtr** (4 connections)
+- **LookToRead2_Look_Exact()** (3 connections) — `extern/lzma/7zStream.c`
+- **LookToRead2_Look_Lookahead()** (3 connections) — `extern/lzma/7zStream.c`
+- **LookToRead2_Read()** (3 connections) — `extern/lzma/7zStream.c`
+- **LookToRead2_Skip()** (3 connections) — `extern/lzma/7zStream.c`
+- **SecToRead_Read()** (3 connections) — `extern/lzma/7zStream.c`
+- **SeqInStream_ReadMax()** (3 connections) — `extern/lzma/7zStream.c`
+- **memRead()** (3 connections) — `src/util/Archive.cpp`
+- **ESzSeek** (3 connections) — `extern/lzma/7zTypes.h`
+- **Int64** (3 connections) — `extern/lzma/7zTypes.h`
+- **ISeekInStreamPtr** (2 connections)
 
 ## Relationships
 
-- [Community 187](Community_187.md) (5 shared connections)
-- [Community 467](Community_467.md) (2 shared connections)
-- [Community 499](Community_499.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 349](Community_349.md) (14 shared connections)
+- [Community 285](Community_285.md) (8 shared connections)
+- [Community 145](Community_145.md) (7 shared connections)
+- [Community 164](Community_164.md) (6 shared connections)
+- [Community 376](Community_376.md) (4 shared connections)
+- [Community 409](Community_409.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 305](Community_305.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_acsi_logic.cpp`
+- `extern/lzma/7zStream.c`
+- `extern/lzma/7zTypes.h`
+- `src/util/Archive.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 90 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1009,10 +1009,11 @@ EMSCRIPTEN_KEEPALIVE void neost_set_fullscreen(int on) { g_fullscreen = (on != 0
 // Le couper redonne le buffer entier, bordures noires comprises.
 EMSCRIPTEN_KEEPALIVE void neost_set_auto_zoom(int on) { g_autoZoom = (on != 0); }
 
-EMSCRIPTEN_KEEPALIVE void neost_audio_open(int rate, int cushionMs) {
+EMSCRIPTEN_KEEPALIVE void neost_audio_open(int rate, int cushionMs, float midiGain) {
     if (rate <= 0) return;
     if (!g_midiSynth.isOpen() && !g_midiSynth.open("/roms/gm/TimGM6mb.sf2", uint32_t(rate)))
         std::fprintf(stderr, "[gm] %s\n", g_midiSynth.lastError().c_str());
+    g_midiSynth.setGain(midiGain >= 0.0f && midiGain <= 1.0f ? midiGain : 0.9f);
     if (cushionMs < 20)  cushionMs = 20;
     if (cushionMs > 250) cushionMs = 250;
     g_audioRate     = static_cast<uint32_t>(rate);

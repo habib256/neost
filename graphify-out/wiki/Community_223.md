@@ -1,47 +1,63 @@
 # Community 223
 
-> 17 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **SampleRing** (15 connections) — `src/audio/SampleRing.hpp`
-- **.render()** (6 connections) — `src/audio/Audio.hpp`
-- **Audio::start()** (4 connections) — `src/audio/Audio.cpp`
-- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.clear()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.pull()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.push()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.reset()** (2 connections) — `src/core/Pacing.hpp`
-- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
-- **atomic** (1 connections)
-- **vector** (1 connections)
-- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
-- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
-- **r_** (1 connections) — `src/audio/SampleRing.hpp`
-- **w_** (1 connections) — `src/audio/SampleRing.hpp`
+- **Moira.cpp** (51 connections) — `extern/moira/Moira/Moira.cpp`
+- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
+- **Moira.h** (17 connections) — `extern/moira/Moira/Moira.h`
+- **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
+- **MoiraSerialization.h** (13 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **bit** (9 connections)
+- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
+- **MoiraConfig.h** (7 connections) — `extern/moira/Moira/MoiraConfig.h`
+- **cassert** (7 connections)
+- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
+- **stdexcept** (5 connections)
+- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
+- **type_traits** (4 connections)
+- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **vector** (3 connections)
+- **MoiraCore68000.cpp** (1 connections) — `extern/moira/Moira/MoiraCore68000.cpp`
+- **MoiraCore68010.cpp** (1 connections) — `extern/moira/Moira/MoiraCore68010.cpp`
+- **MoiraCore68020.cpp** (1 connections) — `extern/moira/Moira/MoiraCore68020.cpp`
+- **extern_moira_moira_fpu_fpu** (1 connections)
 
 ## Relationships
 
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 466](Community_466.md) (2 shared connections)
-- [Community 118](Community_118.md) (2 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 111](Community_111.md) (1 shared connections)
+- [Community 16](Community_16.md) (19 shared connections)
+- [Community 134](Community_134.md) (15 shared connections)
+- [Community 475](Community_475.md) (10 shared connections)
+- [Community 284](Community_284.md) (9 shared connections)
+- [Community 424](Community_424.md) (7 shared connections)
+- [Community 462](Community_462.md) (7 shared connections)
+- [Community 32](Community_32.md) (7 shared connections)
+- [Community 391](Community_391.md) (6 shared connections)
+- [Community 98](Community_98.md) (6 shared connections)
+- [Community 466](Community_466.md) (4 shared connections)
+- [Community 370](Community_370.md) (4 shared connections)
+- [Community 557](Community_557.md) (4 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.cpp`
-- `src/audio/Audio.hpp`
-- `src/audio/SampleRing.hpp`
-- `src/core/Pacing.hpp`
+- `extern/moira/Moira/Moira.cpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraConfig.h`
+- `extern/moira/Moira/MoiraCore68000.cpp`
+- `extern/moira/Moira/MoiraCore68010.cpp`
+- `extern/moira/Moira/MoiraCore68020.cpp`
+- `extern/moira/Moira/MoiraCore_cpp.h`
+- `extern/moira/Moira/MoiraDebugger.h`
+- `extern/moira/Moira/MoiraSerialization.h`
+- `tests/stx_writetrack_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (72%)
-- INFERRED: 8 (28%)
+- EXTRACTED: 156 (99%)
+- INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

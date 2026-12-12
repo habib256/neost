@@ -4,31 +4,33 @@
 
 ## Key Concepts
 
-- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
-- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
-- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconOutput** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttFastRam** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttHd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttMem** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttOutput** (1 connections) — `src/android/AndroidRoms.hpp`
+- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ramForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **restarts** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **rom** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **tosOverride** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **triedTos** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **valid** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 537](Community_537.md) (7 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
+- [Community 47](Community_47.md) (3 shared connections)
+- [Community 157](Community_157.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidRoms.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
+- EXTRACTED: 17 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

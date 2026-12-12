@@ -1,46 +1,34 @@
 # Community 415
 
-> 18 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
-- **main()** (8 connections) — `tools/run_glue_sweep.py`
-- **probe_vroom_intro_glue.py** (8 connections) — `tools/probe_vroom_intro_glue.py`
-- **main()** (7 connections) — `tools/probe_vroom_intro_glue.py`
-- **run_neost()** (5 connections) — `tools/run_glue_sweep.py`
-- **run_rtl()** (5 connections) — `tools/run_glue_sweep.py`
-- **one()** (4 connections) — `tools/run_glue_sweep.py`
-- **writes_of()** (4 connections) — `tools/run_glue_sweep.py`
-- **as_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
-- **logical_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
-- **line_pieces()** (3 connections) — `tools/run_glue_sweep.py`
-- **compare()** (2 connections) — `tools/run_glue_sweep.py`
-- **experiments()** (2 connections) — `tools/run_glue_sweep.py`
-- **rtl_plan_line()** (2 connections) — `tools/run_glue_sweep.py`
-- **Path** (1 connections)
-- **Sonde des deux séquences horizontales de l'intro Elite : NeoST et GSTMCU. Les…** (1 connections) — `tools/probe_vroom_intro_glue.py`
-- **Écritures en coordonnées de la GLUE : ligne, cycle, résolution ?, valeur.** (1 connections) — `tools/run_glue_sweep.py`
-- **Morceaux de DE (début, fin, octets) des deux lignes qui suivent, en cycles…** (1 connections) — `tools/run_glue_sweep.py`
+- **Port** (7 connections) — `src/audio/MidiAlsa.hpp`
+- **enumerate()** (6 connections) — `src/audio/MidiAlsa.hpp`
+- **endpoints()** (4 connections) — `src/audio/MidiAlsa.hpp`
+- **cardLongname()** (3 connections) — `src/audio/MidiAlsa.hpp`
+- **vector** (2 connections)
+- **string** (1 connections)
+- **snd_seq_t** (1 connections)
+- **client** (1 connections) — `src/audio/MidiAlsa.hpp`
+- **ep** (1 connections) — `src/audio/MidiAlsa.hpp`
+- **port** (1 connections) — `src/audio/MidiAlsa.hpp`
 
 ## Relationships
 
-- [Community 101](Community_101.md) (4 shared connections)
-- [Community 165](Community_165.md) (4 shared connections)
-- [Community 576](Community_576.md) (4 shared connections)
-- [Community 478](Community_478.md) (3 shared connections)
-- [Community 213](Community_213.md) (2 shared connections)
-- [Community 543](Community_543.md) (1 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/probe_vroom_intro_glue.py`
-- `tools/run_glue_sweep.py`
+- `src/audio/MidiAlsa.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 16 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

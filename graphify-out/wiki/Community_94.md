@@ -1,78 +1,63 @@
 # Community 94
 
-> 138 nodes
+> 82 nodes
 
 ## Key Concepts
 
-- **appInit()** (85 connections) — `src/gui/AppInit.cpp`
 - **Audio** (62 connections) — `src/audio/Audio.hpp`
-- **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
-- **App::applyConfig()** (43 connections) — `src/gui/App.cpp`
-- **consumeProfileRequests()** (30 connections) — `src/gui/AppLoop.cpp`
-- **string** (18 connections)
-- **resolveData()** (16 connections) — `src/gui/App.cpp`
-- **FalconAudio** (15 connections) — `src/core/AudioMix.hpp`
-- **machineHasDmaScsi()** (13 connections) — `src/core/MachineType.hpp`
-- **.resolvePath()** (12 connections) — `src/gui/App.hpp`
-- **.loadTos()** (11 connections) — `src/core/Bus.hpp`
-- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
-- **consumeApplyRequests()** (10 connections) — `src/gui/AppLoop.cpp`
-- **consumeMachineRequests()** (10 connections) — `src/gui/AppLoop.cpp`
-- **romLoadable()** (9 connections) — `src/gui/App.cpp`
-- **parseCommandLine()** (9 connections) — `src/gui/AppInit.cpp`
-- **joyResolveRoles()** (9 connections) — `src/gui/JoyMap.cpp`
-- **.setFastFdc()** (8 connections) — `src/io/Fdc.hpp`
-- **romUnloadableReason()** (8 connections) — `src/gui/App.cpp`
+- **SampleRing** (15 connections) — `src/audio/SampleRing.hpp`
 - **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
-- **.loadCart()** (7 connections) — `src/core/Machine.hpp`
-- **archiveCacheRoot()** (7 connections) — `src/gui/App.cpp`
-- **archiveFloppies()** (7 connections) — `src/gui/App.cpp`
-- **fileExists()** (7 connections) — `src/gui/App.cpp`
-- **JoyMap.cpp** (7 connections) — `src/gui/JoyMap.cpp`
-- *... and 113 more nodes in this community*
+- **.render()** (6 connections) — `src/audio/Audio.hpp`
+- **Audio::Audio()** (5 connections) — `src/audio/Audio.cpp`
+- **.setLatencyMs()** (5 connections) — `src/audio/Audio.hpp`
+- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
+- **GmSynth** (4 connections) — `src/audio/Audio.hpp`
+- **Mt32Synth** (4 connections) — `src/audio/Audio.hpp`
+- **.setDmaGate()** (4 connections) — `src/audio/Audio.hpp`
+- **.setFalconSource()** (4 connections) — `src/audio/Audio.hpp`
+- **.setGm()** (4 connections) — `src/audio/Audio.hpp`
+- **.setMt32()** (4 connections) — `src/audio/Audio.hpp`
+- **Audio::start()** (4 connections) — `src/audio/Audio.cpp`
+- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
+- **function** (3 connections)
+- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
+- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
+- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
+- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
+- **.start()** (2 connections) — `src/audio/Audio.hpp`
+- **.stop()** (2 connections) — `src/audio/Audio.hpp`
+- **Audio::stop()** (2 connections) — `src/audio/Audio.cpp`
+- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.clear()** (2 connections) — `src/audio/SampleRing.hpp`
+- *... and 57 more nodes in this community*
 
 ## Relationships
 
-- [Community 136](Community_136.md) (55 shared connections)
-- [Community 32](Community_32.md) (34 shared connections)
-- [Community 10](Community_10.md) (26 shared connections)
-- [Community 19](Community_19.md) (18 shared connections)
-- [Community 118](Community_118.md) (14 shared connections)
-- [Community 85](Community_85.md) (11 shared connections)
-- [Community 6](Community_6.md) (11 shared connections)
-- [Community 1](Community_1.md) (9 shared connections)
-- [Community 389](Community_389.md) (9 shared connections)
-- [Community 142](Community_142.md) (8 shared connections)
-- [Community 373](Community_373.md) (8 shared connections)
-- [Community 677](Community_677.md) (6 shared connections)
+- [Community 65](Community_65.md) (13 shared connections)
+- [Community 19](Community_19.md) (9 shared connections)
+- [Community 136](Community_136.md) (7 shared connections)
+- [Community 118](Community_118.md) (6 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
+- [Community 111](Community_111.md) (2 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 471](Community_471.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `TODO.md`
 - `packaging/raspberry/README.md`
 - `src/audio/Audio.cpp`
 - `src/audio/Audio.hpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/audio/MidiTimecode.hpp`
-- `src/core/AudioMix.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppConfig.hpp`
-- `src/gui/AppInit.cpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/HeatMapHarness.cpp`
-- `src/gui/JoyMap.cpp`
-- `src/io/Fdc.hpp`
+- `src/audio/SampleRing.hpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 266 (50%)
-- INFERRED: 270 (50%)
+- EXTRACTED: 111 (81%)
+- INFERRED: 26 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

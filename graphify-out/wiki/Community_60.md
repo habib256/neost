@@ -1,12 +1,13 @@
 # Community 60
 
-> 110 nodes
+> 113 nodes
 
 ## Key Concepts
 
 - **HeatWindow** (126 connections) — `src/gui/HeatMapWindowState.hpp`
-- **Layout** (2 connections)
+- **HarnessStep** (4 connections) — `src/gui/HeatMapWindowState.hpp`
 - **deque** (1 connections)
+- **function** (1 connections)
 - **pair** (1 connections)
 - **size_t** (1 connections)
 - **unique_ptr** (1 connections)
@@ -28,23 +29,21 @@
 - **dockWatch** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **dragArmed** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **dragButton** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **dragging** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- *... and 85 more nodes in this community*
+- *... and 88 more nodes in this community*
 
 ## Relationships
 
-- [Community 82](Community_82.md) (3 shared connections)
+- [Community 242](Community_242.md) (4 shared connections)
 - [Community 388](Community_388.md) (2 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
-- [Community 306](Community_306.md) (2 shared connections)
-- [Community 242](Community_242.md) (2 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 233](Community_233.md) (2 shared connections)
+- [Community 206](Community_206.md) (2 shared connections)
+- [Community 539](Community_539.md) (1 shared connections)
 - [Community 683](Community_683.md) (1 shared connections)
-- [Community 635](Community_635.md) (1 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
-- [Community 658](Community_658.md) (1 shared connections)
 - [Community 391](Community_391.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
+- [Community 468](Community_468.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +51,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 127 (100%)
+- EXTRACTED: 129 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,41 +1,53 @@
 # Community 275
 
-> 15 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **testSccRxErrorIrq()** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **scc_rx_error_irq_logic.cpp** (6 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.pending()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.vector()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.overflow()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.ErrorIrqRig()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **main()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **Scc** (1 connections)
-- **channel** (1 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **scc** (1 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **Labels** (10 connections) — `src/io/Ncr5380.hpp`
+- **.serializeIdentity()** (10 connections) — `src/io/Ncr5380.hpp`
+- **.serializeIdentity()** (9 connections) — `src/io/FalconIde.hpp`
+- **.imageFingerprint()** (7 connections) — `src/io/Acsi.hpp`
+- **.serializeIdentity()** (6 connections) — `src/io/TtScsi.hpp`
+- **.writeOverlay()** (3 connections) — `src/io/Acsi.hpp`
+- **.acsiImageFingerprint()** (3 connections) — `src/io/Fdc.hpp`
+- **.imageFingerprint()** (2 connections) — `src/io/FalconIde.hpp`
+- **.imageFingerprint()** (2 connections) — `src/io/Ncr5380.hpp`
+- **StateArchive** (2 connections)
+- **bounds** (1 connections) — `src/io/Ncr5380.hpp`
+- **changed** (1 connections) — `src/io/Ncr5380.hpp`
+- **media** (1 connections) — `src/io/Ncr5380.hpp`
+- **protocol** (1 connections) — `src/io/Ncr5380.hpp`
+- **size** (1 connections) — `src/io/Ncr5380.hpp`
+- **writeMode** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 289](Community_289.md) (4 shared connections)
-- [Community 642](Community_642.md) (3 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 292](Community_292.md) (7 shared connections)
+- [Community 548](Community_548.md) (4 shared connections)
+- [Community 103](Community_103.md) (3 shared connections)
+- [Community 64](Community_64.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
+- [Community 53](Community_53.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 272](Community_272.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_rx_error_irq_logic.cpp`
+- `src/io/Acsi.hpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (77%)
-- INFERRED: 9 (23%)
+- EXTRACTED: 26 (59%)
+- INFERRED: 18 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

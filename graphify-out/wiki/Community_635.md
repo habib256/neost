@@ -1,28 +1,25 @@
 # Community 635
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **RangeSummary** (8 connections) — `src/core/HeatMapView.hpp`
-- **anyTouched** (1 connections) — `src/core/HeatMapView.hpp`
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **counts** (1 connections) — `src/core/HeatMapView.hpp`
-- **touched** (1 connections) — `src/core/HeatMapView.hpp`
+- **Checks** (4 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.equal()** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **count** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **failures** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
 
 ## Relationships
 
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `tests/machine_timer_b_aer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

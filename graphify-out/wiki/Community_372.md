@@ -1,42 +1,37 @@
 # Community 372
 
-> 14 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **.core()** (11 connections) — `src/io/Dsp56001.hpp`
-- **dsp_lockstep_neost.cpp** (8 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **Mem** (7 connections) — `tools/dsp_lockstep/snap.hpp`
-- **neostRead()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **neostReadMem()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **neostWrite()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **neostWriteMem()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **Dsp56001** (5 connections)
-- **neostBootRomPending()** (4 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **hatariReadMem()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **Core** (2 connections)
-- **Snap** (2 connections)
-- **ramext** (1 connections) — `tools/dsp_lockstep/snap.hpp`
-- **ramint** (1 connections) — `tools/dsp_lockstep/snap.hpp`
+- **setMouseCaptured()** (6 connections) — `src/web/main_web.cpp`
+- **neost_rewind()** (4 connections) — `src/web/main_web.cpp`
+- **onKey()** (4 connections) — `src/web/main_web.cpp`
+- **onPointerLockChange()** (4 connections) — `src/web/main_web.cpp`
+- **stepRewind()** (4 connections) — `src/web/main_web.cpp`
+- **Retour arrière sur le web et Android (2026-11-11)** (4 connections) — `CHANGELOG.md`
+- **neost_set_mouse_capture()** (3 connections) — `src/web/main_web.cpp`
+- **neost_set_rewind()** (3 connections) — `src/web/main_web.cpp`
+- **onMouseButton()** (3 connections) — `src/web/main_web.cpp`
+- **GLFWwindow** (3 connections)
+- **EM_BOOL** (1 connections)
+- **EmscriptenPointerlockChangeEvent** (1 connections)
 
 ## Relationships
 
-- [Community 621](Community_621.md) (7 shared connections)
-- [Community 466](Community_466.md) (5 shared connections)
-- [Community 163](Community_163.md) (4 shared connections)
-- [Community 179](Community_179.md) (2 shared connections)
+- [Community 68](Community_68.md) (12 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.hpp`
-- `tools/dsp_lockstep/dsp_lockstep.cpp`
-- `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- `tools/dsp_lockstep/snap.hpp`
+- `CHANGELOG.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (66%)
-- INFERRED: 14 (34%)
+- EXTRACTED: 24 (89%)
+- INFERRED: 3 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,11 +1,10 @@
 # Community 667
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
 - **ExportType** (7 connections) — `src/core/HeatMapView.hpp`
-- **ageText()** (3 connections) — `src/core/HeatMapView.cpp`
 - **string** (3 connections)
 - **Png** (1 connections) — `src/core/HeatMapView.hpp`
 - **Ppm** (1 connections) — `src/core/HeatMapView.hpp`
@@ -13,19 +12,17 @@
 
 ## Relationships
 
+- [Community 82](Community_82.md) (3 shared connections)
 - [Community 557](Community_557.md) (2 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
 - `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (91%)
-- INFERRED: 1 (9%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

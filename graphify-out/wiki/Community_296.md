@@ -4,7 +4,6 @@
 
 ## Key Concepts
 
-- **joy_core()** (14 connections) — `tools/run_libretro.py`
 - **press()** (13 connections) — `tools/run_libretro.py`
 - **case_input_autofire()** (7 connections) — `tools/run_libretro.py`
 - **case_input_devices()** (7 connections) — `tools/run_libretro.py`
@@ -17,6 +16,7 @@
 - **keyboard_modifiers()** (6 connections) — `tools/run_libretro.py`
 - **osk_flags()** (6 connections) — `tools/run_libretro.py`
 - **case_input_generic_analog()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_media_menu()** (5 connections) — `tools/run_libretro.py`
 - **case_osk_shared_key()** (5 connections) — `tools/run_libretro.py`
 - **descriptor()** (5 connections) — `tools/run_libretro.py`
 - **case_keyboard_shared_sources()** (4 connections) — `tools/run_libretro.py`
@@ -33,10 +33,9 @@
 
 ## Relationships
 
-- [Community 646](Community_646.md) (22 shared connections)
+- [Community 646](Community_646.md) (24 shared connections)
+- [Community 146](Community_146.md) (8 shared connections)
 - [Community 153](Community_153.md) (6 shared connections)
-- [Community 146](Community_146.md) (5 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
 - [Community 473](Community_473.md) (1 shared connections)
 - [Community 69](Community_69.md) (1 shared connections)
 
@@ -46,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 85 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 84 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

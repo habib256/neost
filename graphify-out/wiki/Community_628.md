@@ -1,14 +1,13 @@
 # Community 628
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_audio_sample_multi_callback** (5 connections) — `src/libretro/libretro.h`
-- **retro_audio_sample_batch_multi_float_t** (1 connections)
-- **retro_audio_sample_batch_multi_int16_t** (1 connections)
-- **batch_float** (1 connections) — `src/libretro/libretro.h`
-- **batch_int16** (1 connections) — `src/libretro/libretro.h`
+- **retro_vr_eye** (4 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_EYE_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_EYE_LEFT** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_EYE_RIGHT** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
@@ -20,7 +19,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

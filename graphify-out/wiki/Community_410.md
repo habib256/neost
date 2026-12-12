@@ -1,9 +1,11 @@
 # Community 410
 
-> 14 nodes
+> 17 nodes
 
 ## Key Concepts
 
+- **fallbackFirmware()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **firmwarePath()** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **retro_init()** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **systemNeostDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **size** (9 connections) — `src/libretro/neost_libretro.cpp`
@@ -12,6 +14,7 @@
 - **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **tosAvailableFor()** (5 connections) — `src/libretro/neost_libretro.cpp`
 - **buildOptions()** (3 connections) — `src/libretro/neost_libretro.cpp`
 - **registerDiskControl()** (2 connections) — `src/libretro/neost_libretro.cpp`
 - **retro_environment_t** (1 connections)
@@ -21,9 +24,12 @@
 
 ## Relationships
 
-- [Community 47](Community_47.md) (15 shared connections)
-- [Community 158](Community_158.md) (13 shared connections)
-- [Community 583](Community_583.md) (1 shared connections)
+- [Community 47](Community_47.md) (17 shared connections)
+- [Community 158](Community_158.md) (15 shared connections)
+- [Community 298](Community_298.md) (3 shared connections)
+- [Community 157](Community_157.md) (3 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 189](Community_189.md) (2 shared connections)
 - [Community 99](Community_99.md) (1 shared connections)
 
 ## Source Files
@@ -32,8 +38,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 51 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 67 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

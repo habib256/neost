@@ -1,9 +1,10 @@
 # Community 39
 
-> 116 nodes
+> 117 nodes
 
 ## Key Concepts
 
+- **os** (97 connections)
 - **libretro_bench.py** (35 connections) — `tools/libretro_bench.py`
 - **time** (23 connections)
 - **run_perfbench.py** (22 connections) — `tools/run_perfbench.py`
@@ -28,23 +29,22 @@
 - **sandbox()** (7 connections) — `tools/libretro_bench.py`
 - **run()** (7 connections) — `tools/run_perfbench.py`
 - **platform** (7 connections)
-- **SystemInfo** (6 connections) — `tools/libretro_frontend.py`
-- *... and 91 more nodes in this community*
+- *... and 92 more nodes in this community*
 
 ## Relationships
 
-- [Community 576](Community_576.md) (33 shared connections)
-- [Community 101](Community_101.md) (14 shared connections)
-- [Community 213](Community_213.md) (13 shared connections)
-- [Community 165](Community_165.md) (12 shared connections)
-- [Community 543](Community_543.md) (11 shared connections)
-- [Community 48](Community_48.md) (7 shared connections)
-- [Community 565](Community_565.md) (7 shared connections)
-- [Community 146](Community_146.md) (6 shared connections)
-- [Community 193](Community_193.md) (4 shared connections)
-- [Community 478](Community_478.md) (4 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
+- [Community 576](Community_576.md) (52 shared connections)
+- [Community 213](Community_213.md) (21 shared connections)
+- [Community 101](Community_101.md) (17 shared connections)
+- [Community 37](Community_37.md) (17 shared connections)
+- [Community 48](Community_48.md) (11 shared connections)
+- [Community 543](Community_543.md) (10 shared connections)
+- [Community 565](Community_565.md) (9 shared connections)
+- [Community 30](Community_30.md) (7 shared connections)
+- [Community 8](Community_8.md) (6 shared connections)
+- [Community 195](Community_195.md) (5 shared connections)
+- [Community 146](Community_146.md) (5 shared connections)
+- [Community 61](Community_61.md) (5 shared connections)
 
 ## Source Files
 
@@ -58,7 +58,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 339 (97%)
+- EXTRACTED: 427 (97%)
 - INFERRED: 12 (3%)
 - AMBIGUOUS: 0 (0%)
 

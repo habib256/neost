@@ -1,38 +1,31 @@
 # Community 508
 
-> 11 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **fdc_sector_size_switch_logic.cpp** (15 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **testFdcSectorSizeSwitch()** (6 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **saveImage()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **sourceImage()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.equal()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **vector** (2 connections)
-- **path** (1 connections)
-- **count** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **presetAt()** (6 connections) — `src/web/main_web.cpp`
+- **presetQuery()** (6 connections) — `src/web/main_web.cpp`
+- **neost_preset_query()** (4 connections) — `src/web/main_web.cpp`
+- **neost_preset_id()** (3 connections) — `src/web/main_web.cpp`
+- **neost_preset_label()** (3 connections) — `src/web/main_web.cpp`
+- **neost_preset_note()** (3 connections) — `src/web/main_web.cpp`
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 475](Community_475.md) (6 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 677](Community_677.md) (1 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
+- [Community 68](Community_68.md) (10 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 18 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

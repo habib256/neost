@@ -1,6 +1,6 @@
 # Community 111
 
-> 28 nodes
+> 26 nodes
 
 ## Key Concepts
 
@@ -16,9 +16,7 @@
 - **.due()** (5 connections) — `src/core/Pacing.hpp`
 - **A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)** (4 connections) — `CHANGELOG.md`
 - **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
-- **.fps()** (3 connections) — `src/core/Pacing.hpp`
 - **.advance()** (3 connections) — `src/core/Pacing.hpp`
-- **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
 - **cpuHzInt()** (3 connections) — `src/core/Pacing.hpp`
 - **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
 - **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
@@ -29,22 +27,24 @@
 - **kMaxAdjust** (1 connections) — `src/core/Pacing.hpp`
 - **kServoDivisor** (1 connections) — `src/core/Pacing.hpp`
 - **volSmooth_** (1 connections) — `src/core/Pacing.hpp`
-- *... and 3 more nodes in this community*
+- **armed_** (1 connections) — `src/core/Pacing.hpp`
+- **kMaxCatchUp** (1 connections) — `src/core/Pacing.hpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 475](Community_475.md) (7 shared connections)
-- [Community 18](Community_18.md) (4 shared connections)
+- [Community 475](Community_475.md) (6 shared connections)
+- [Community 20](Community_20.md) (4 shared connections)
 - [Community 130](Community_130.md) (3 shared connections)
 - [Community 94](Community_94.md) (2 shared connections)
 - [Community 118](Community_118.md) (2 shared connections)
 - [Community 583](Community_583.md) (2 shared connections)
 - [Community 272](Community_272.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
 - [Community 41](Community_41.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 45 (61%)
-- INFERRED: 29 (39%)
+- EXTRACTED: 43 (61%)
+- INFERRED: 27 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

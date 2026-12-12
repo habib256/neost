@@ -27,24 +27,24 @@
 - **.render()** (4 connections) — `src/audio/GmSynth.hpp`
 - **GmSynth::available()** (4 connections) — `src/audio/GmSynth.cpp`
 - **.lastError()** (4 connections) — `src/audio/GmSynth.hpp`
-- **.delivered()** (4 connections) — `src/audio/MidiInHost.hpp`
 - **Mt32Synth::available()** (4 connections) — `src/audio/Mt32Synth.cpp`
+- **.lastError()** (4 connections) — `src/audio/Mt32Synth.hpp`
 - *... and 96 more nodes in this community*
 
 ## Relationships
 
-- [Community 94](Community_94.md) (14 shared connections)
 - [Community 136](Community_136.md) (14 shared connections)
-- [Community 38](Community_38.md) (10 shared connections)
-- [Community 32](Community_32.md) (8 shared connections)
-- [Community 44](Community_44.md) (6 shared connections)
-- [Community 466](Community_466.md) (4 shared connections)
+- [Community 38](Community_38.md) (11 shared connections)
+- [Community 19](Community_19.md) (10 shared connections)
+- [Community 32](Community_32.md) (9 shared connections)
+- [Community 220](Community_220.md) (7 shared connections)
+- [Community 94](Community_94.md) (6 shared connections)
+- [Community 44](Community_44.md) (5 shared connections)
 - [Community 475](Community_475.md) (3 shared connections)
 - [Community 13](Community_13.md) (3 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 19](Community_19.md) (3 shared connections)
-- [Community 220](Community_220.md) (3 shared connections)
 - [Community 1](Community_1.md) (2 shared connections)
+- [Community 111](Community_111.md) (2 shared connections)
+- [Community 70](Community_70.md) (2 shared connections)
 
 ## Source Files
 
@@ -52,10 +52,8 @@
 - `src/audio/Audio.hpp`
 - `src/audio/GmSynth.cpp`
 - `src/audio/GmSynth.hpp`
-- `src/audio/MidiInHost.hpp`
 - `src/audio/MidiMessageParser.hpp`
 - `src/audio/MidiOutHost.cpp`
-- `src/audio/MidiOutHost.hpp`
 - `src/audio/Mt32Synth.cpp`
 - `src/audio/Mt32Synth.hpp`
 - `src/core/Rewind.hpp`
@@ -65,8 +63,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 180 (70%)
-- INFERRED: 78 (30%)
+- EXTRACTED: 181 (70%)
+- INFERRED: 77 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

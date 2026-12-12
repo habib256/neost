@@ -1,6 +1,6 @@
 # Community 179
 
-> 69 nodes
+> 68 nodes
 
 ## Key Concepts
 
@@ -10,8 +10,6 @@
 - **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
 - **Run** (6 connections) — `src/io/Dsp56001.hpp`
 - **Space** (6 connections) — `src/io/Dsp56001.hpp`
-- **.ssiReceive()** (6 connections) — `src/io/Dsp56001.hpp`
-- **.ssiRxFrameSync()** (6 connections) — `src/io/Dsp56001.hpp`
 - **.debugBreakHit()** (6 connections) — `src/core/Machine.hpp`
 - **nvramTab()** (6 connections) — `src/gui/ChipWindows.cpp`
 - **reportText()** (6 connections) — `src/gui/ChipWindows.cpp`
@@ -29,22 +27,24 @@
 - **.resumeFromBreak()** (3 connections) — `src/io/Dsp56001.hpp`
 - **.setBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
 - **.setHreqListener()** (3 connections) — `src/io/Dsp56001.hpp`
-- *... and 44 more nodes in this community*
+- **viewLabel()** (3 connections) — `src/gui/ChipWindows.cpp`
+- **DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- *... and 43 more nodes in this community*
 
 ## Relationships
 
-- [Community 163](Community_163.md) (35 shared connections)
-- [Community 133](Community_133.md) (11 shared connections)
-- [Community 77](Community_77.md) (9 shared connections)
+- [Community 163](Community_163.md) (31 shared connections)
+- [Community 133](Community_133.md) (9 shared connections)
+- [Community 77](Community_77.md) (7 shared connections)
 - [Community 32](Community_32.md) (6 shared connections)
 - [Community 128](Community_128.md) (5 shared connections)
-- [Community 677](Community_677.md) (3 shared connections)
-- [Community 185](Community_185.md) (3 shared connections)
-- [Community 372](Community_372.md) (2 shared connections)
-- [Community 621](Community_621.md) (2 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 621](Community_621.md) (4 shared connections)
+- [Community 557](Community_557.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 136](Community_136.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 124 (71%)
-- INFERRED: 51 (29%)
+- EXTRACTED: 122 (73%)
+- INFERRED: 44 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

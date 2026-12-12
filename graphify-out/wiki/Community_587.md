@@ -1,29 +1,31 @@
 # Community 587
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Stats** (7 connections) — `src/net/MidiRing.hpp`
-- **accepted** (1 connections) — `src/net/MidiRing.hpp`
-- **duplicate** (1 connections) — `src/net/MidiRing.hpp`
-- **foreign** (1 connections) — `src/net/MidiRing.hpp`
-- **lost** (1 connections) — `src/net/MidiRing.hpp`
-- **malformed** (1 connections) — `src/net/MidiRing.hpp`
-- **overflow** (1 connections) — `src/net/MidiRing.hpp`
+- **.anchor()** (7 connections) — `src/audio/MidiOutHost.hpp`
+- **.injectAt_()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **.whenFor_()** (4 connections) — `src/audio/MidiOutHost.hpp`
+- **.setCpuHz()** (3 connections) — `src/audio/MidiTimecode.hpp`
+- **time_point** (2 connections)
 
 ## Relationships
 
-- [Community 70](Community_70.md) (1 shared connections)
+- [Community 105](Community_105.md) (4 shared connections)
+- [Community 23](Community_23.md) (3 shared connections)
+- [Community 44](Community_44.md) (3 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.hpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/audio/MidiTimecode.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (56%)
+- INFERRED: 7 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 163
 
-> 80 nodes
+> 83 nodes
 
 ## Key Concepts
 
@@ -29,25 +29,27 @@
 - **testSpinSkip()** (16 connections) — `tests/dsp56001_logic.cpp`
 - **testSsi()** (16 connections) — `tests/dsp56001_logic.cpp`
 - **testHostileStates()** (15 connections) — `tests/dsp56001_logic.cpp`
-- *... and 55 more nodes in this community*
+- *... and 58 more nodes in this community*
 
 ## Relationships
 
-- [Community 128](Community_128.md) (39 shared connections)
-- [Community 179](Community_179.md) (35 shared connections)
-- [Community 18](Community_18.md) (14 shared connections)
-- [Community 292](Community_292.md) (12 shared connections)
+- [Community 128](Community_128.md) (40 shared connections)
+- [Community 179](Community_179.md) (31 shared connections)
+- [Community 292](Community_292.md) (13 shared connections)
+- [Community 621](Community_621.md) (11 shared connections)
+- [Community 18](Community_18.md) (10 shared connections)
 - [Community 77](Community_77.md) (9 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
+- [Community 142](Community_142.md) (7 shared connections)
+- [Community 230](Community_230.md) (7 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
 - [Community 133](Community_133.md) (5 shared connections)
-- [Community 499](Community_499.md) (5 shared connections)
 - [Community 42](Community_42.md) (4 shared connections)
-- [Community 372](Community_372.md) (4 shared connections)
-- [Community 230](Community_230.md) (4 shared connections)
-- [Community 142](Community_142.md) (4 shared connections)
+- [Community 499](Community_499.md) (4 shared connections)
 
 ## Source Files
 
+- `src/core/Blitter.cpp`
+- `src/core/Bus.hpp`
 - `src/core/DebugReport.cpp`
 - `src/core/StateArchive.hpp`
 - `src/io/Dsp56001.hpp`
@@ -55,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 313 (57%)
-- INFERRED: 236 (43%)
+- EXTRACTED: 316 (56%)
+- INFERRED: 248 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

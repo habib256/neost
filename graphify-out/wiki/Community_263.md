@@ -1,6 +1,6 @@
 # Community 263
 
-> 41 nodes
+> 42 nodes
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - **CPU_IsSupported_SSE()** (3 connections) — `extern/lzma/CpuArch.c`
 - **CPU_IsSupported_SSE2()** (3 connections) — `extern/lzma/CpuArch.c`
 - **CPU_IsSupported_SSE41()** (3 connections) — `extern/lzma/CpuArch.c`
-- *... and 16 more nodes in this community*
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
@@ -45,11 +45,12 @@
 
 - `extern/lzma/7zCrc.c`
 - `extern/lzma/7zTypes.h`
+- `extern/lzma/7zWindows.h`
 - `extern/lzma/CpuArch.c`
 
 ## Audit Trail
 
-- EXTRACTED: 103 (99%)
+- EXTRACTED: 104 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

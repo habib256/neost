@@ -1,21 +1,20 @@
 # Community 658
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **HarnessStep** (4 connections) — `src/gui/HeatMapWindowState.hpp`
-- **function** (1 connections)
-- **act** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **delay** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **case_state_replay()** (4 connections) — `tools/run_libretro.py`
+- **scripted()** (1 connections) — `tools/run_libretro.py`
+- **Un état repris rejoue à l'identique (exécution anticipée, retour arrière,…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 60](Community_60.md) (1 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapWindowState.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 

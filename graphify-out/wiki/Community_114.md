@@ -1,6 +1,6 @@
 # Community 114
 
-> 23 nodes
+> 24 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **.commitScanline()** (4 connections) — `src/core/Shifter.hpp`
 - **3. Ce qui est ACQUIS (phases 0-6 + extensions)** (4 connections) — `docs/CYCLE_ACCURACY.md`
 - **Geometry** (3 connections) — `tools/libretro_frontend.py`
+- **.detectPhaseScroll()** (3 connections) — `src/core/Shifter.hpp`
 - **.glueSelfTest()** (2 connections) — `src/core/Shifter.hpp`
 - **P1 — Registres vidéo STE : 2 restes** (2 connections) — `docs/CYCLE_ACCURACY.md`
 - **P2 — Restes vidéo « plan »** (2 connections) — `docs/CYCLE_ACCURACY.md`
@@ -30,18 +31,18 @@
 
 ## Relationships
 
-- [Community 10](Community_10.md) (3 shared connections)
 - [Community 169](Community_169.md) (2 shared connections)
 - [Community 5](Community_5.md) (2 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
+- [Community 321](Community_321.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 214](Community_214.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
 - [Community 13](Community_13.md) (2 shared connections)
 - [Community 39](Community_39.md) (1 shared connections)
-- [Community 321](Community_321.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
 - [Community 499](Community_499.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 26 (54%)
-- INFERRED: 22 (46%)
+- EXTRACTED: 27 (54%)
+- INFERRED: 23 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

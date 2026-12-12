@@ -9,6 +9,7 @@
 - **compare_screenshot.py** (26 connections) — `tools/compare_screenshot.py`
 - **main()** (15 connections) — `tools/run_falcon_video.py`
 - **_read_ppm()** (14 connections) — `tools/compare_screenshot.py`
+- **run_falcon_boot.py** (14 connections) — `tools/run_falcon_boot.py`
 - **main()** (11 connections) — `tools/run_cyprian_blitter.py`
 - **compare()** (10 connections) — `tools/compare_screenshot.py`
 - **parse_p6()** (9 connections) — `tools/check_ppm_nonuniform.py`
@@ -20,31 +21,30 @@
 - **raster_program()** (8 connections) — `tools/run_falcon_video.py`
 - **scan_program()** (8 connections) — `tools/run_falcon_video.py`
 - **load_member()** (7 connections) — `tools/run_cyprian_blitter.py`
+- **main()** (7 connections) — `tools/run_falcon_boot.py`
 - **check_raster()** (7 connections) — `tools/run_falcon_video.py`
 - **expected()** (7 connections) — `tools/run_falcon_video.py`
 - **image_bytes()** (7 connections) — `tools/run_falcon_video.py`
 - **palette_rgb()** (7 connections) — `tools/run_falcon_video.py`
 - **raster_color()** (7 connections) — `tools/run_falcon_video.py`
 - **vscan_program()** (7 connections) — `tools/run_falcon_video.py`
-- **check_ppm_nonuniform.py** (7 connections) — `tools/check_ppm_nonuniform.py`
 - **write_png()** (6 connections) — `tools/run_cyprian_blitter.py`
-- **find_active()** (6 connections) — `tools/run_falcon_video.py`
 - *... and 67 more nodes in this community*
 
 ## Relationships
 
-- [Community 576](Community_576.md) (26 shared connections)
-- [Community 101](Community_101.md) (12 shared connections)
+- [Community 576](Community_576.md) (39 shared connections)
 - [Community 3](Community_3.md) (9 shared connections)
-- [Community 543](Community_543.md) (7 shared connections)
-- [Community 478](Community_478.md) (5 shared connections)
+- [Community 101](Community_101.md) (8 shared connections)
+- [Community 646](Community_646.md) (8 shared connections)
+- [Community 39](Community_39.md) (5 shared connections)
 - [Community 195](Community_195.md) (4 shared connections)
-- [Community 165](Community_165.md) (3 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
-- [Community 193](Community_193.md) (2 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
+- [Community 48](Community_48.md) (4 shared connections)
+- [Community 52](Community_52.md) (3 shared connections)
+- [Community 150](Community_150.md) (2 shared connections)
+- [Community 543](Community_543.md) (2 shared connections)
 - [Community 30](Community_30.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,11 +52,12 @@
 - `tools/check_ppm_nonuniform.py`
 - `tools/compare_screenshot.py`
 - `tools/run_cyprian_blitter.py`
+- `tools/run_falcon_boot.py`
 - `tools/run_falcon_video.py`
 
 ## Audit Trail
 
-- EXTRACTED: 248 (99%)
+- EXTRACTED: 261 (99%)
 - INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
