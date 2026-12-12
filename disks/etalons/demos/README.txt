@@ -40,5 +40,5 @@ VibeCoding (Defence Force, Sommarhack 2025 ; code AIScene et Dbug, logo Evl, mus
 defence-force.org/download/atari/VibeCoding.prg 461138 octets, inchangé dans un conteneur FAT12 (AUTO/VIBE.PRG). E605 (Light, décembre 1992) : pouet.net 14448.
 
 La référence de non-régression ne valide pas le rendu matériel.
-Ika présente actuellement des rayures à la place du busdisplay attendu.
+Ika : motifs busdisplay et texte corrects depuis le 2026-11-15 ; phase à confirmer sur un vrai ST.
 Consulter docs/TEST_SOFTWARE.md et tools/etalons.json pour les scènes couvertes.

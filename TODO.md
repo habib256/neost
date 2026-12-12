@@ -189,6 +189,13 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   bord gauche masqué (une à deux dizaines de colonnes) suivent le modèle du Shifter. Sur un vrai STE, la même logique
   donne le bon bord pour le retrait court (VibeCoding) ; pour la ligne de 230 octets elle n'est pas vérifiée. Tranché
   par : une capture de Tekila ou d'E605 où l'on voit la bordure gauche.
+- **Delirious Demos IV : Vodka et Fulltrax plantent** · P2 ⭘ · [F] — Tekila et La Miga Demo tournent. Vodka se décompresse
+  par-dessus son décompacteur (`$61A`, A5 descend jusqu'à `$61E`), Fulltrax saute en `$400A` sur des données ; même
+  arrêt avec 1, 2 et 4 Mo, et pour quatre angles de disquette (`--fdc-seed`). Hatari donne les deux écrans en défaut. Le
+  chargeur écrit le numéro de secteur après la commande de lecture ([D] Hatari `fdc.c:4715-4717 @ 36a8acf0`). Les deux
+  images connues (no-fragments, Fujiology) sont identiques piste par piste. Comparer les secteurs lus au catalogue du
+  disque, puis dater l'écriture de `$FF8604` face à l'en-tête trouvé. Chemin : Espace, double-clic sur DISQUE A, Espace,
+  puis sur la carte flèche gauche à 14040 (32 trames) et Espace à 14121 pour Vodka.
 - **STE : juger NeoST sur les vidéos de vrais Atari de la VideoDB de DHS** · P2 ⭘ · [A] rapporté — 252 captures
   ([`data/dhs_videodb_atari.tsv`](data/dhs_videodb_atari.tsv) : 148 ST, STE et Mega STE, 104 Falcon). Concordent le 2026-12-12 : *Death of the
   Left Border* et *{Closure}* (STE, au cinquième de pixel), *Pacemaker* (STE) et *Bad Taste* (Mega STE), scène par scène
@@ -371,6 +378,16 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   quartz de 4 MHz, soit 1026,7 cycles du CPU PAL : 27 cycles de plus par octet. Tranche : le
   quartz sur le schéma de la carte ST, ou le document Atari du protocole IKBD ; puis A/B de la
   porte et des parcours.
+- **Cœur HD6301 du clavier** · P2 ⭘ *(piste 6 de l'auteur, 2026-12-12)* — exécuter le vrai programme du clavier au lieu de
+  l'imiter. Supprime les deux dernières rustines par titre de NeoST ([inventaire](docs/RUSTINES.md)) : les programmes envoyés au
+  6301 (Froggies, Transbeauce 2, Dragonnels, Chaos A.D., Audio Sculpture), reconnus par empreinte, et le paquet de `$14`.
+  - **Puce** : HD6301V1, 4 Ko de ROM, 128 octets de RAM, SCI, timer, ports 1 à 4 ; jeu d'instructions et cycles dans la
+    fiche Hitachi ([B], déjà citée dans `src/io/Ikbd.cpp`).
+  - **ROM** : elle appartient à Atari et reste locale, comme les TOS. Sans elle, garder le modèle actuel, qui reste
+    le réglage par défaut ; l'option se propose quand l'image est là (empreinte vérifiée).
+  - **Étapes** : cœur et autotests par instruction ; ROM seule contre le modèle actuel sur tous les octets des bancs
+    `ikbd-*` ; puis les cinq titres sans leur empreinte ; enfin Utopos et Double Bubble.
+  - **Clôture** : les cinq titres et les deux jeux passent, empreintes retirées quand la ROM est présente.
 - **Firmware IKBD, restes face à la ROM** · P3 ⭘ — `$19` suit la ROM depuis le 2026-11-12. Restent : code 6301
   custom (`Execute`) sans cœur HD6301 ; délais de `$18` comptés sur la ROM, pas mesurés sur un IKBD ; [F] latence
   du tour de boucle de `$19` et valeur de `$9F` à l'entrée. Pour `$14`, remplacer l'émission immédiate et la scrutation espacée par l'anti-rebond sur les tics OCF de la ROM ([C] HD6301V1, `$F681–$F6C0`, `$FE67–$FE6C`, `$FA47–$FA58`) ; vérifier la latence et rejouer Utopos et Double Bubble.
