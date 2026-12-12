@@ -1,38 +1,36 @@
 # Community 416
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **StKeysSymbolic.cpp** (7 connections) — `src/gui/StKeysSymbolic.cpp`
-- **StKeys.cpp** (6 connections) — `src/gui/StKeys.cpp`
-- **scancodeFor()** (5 connections) — `src/gui/StKeys.cpp`
-- **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
-- **hostKeyName()** (3 connections) — `src/gui/StKeys.cpp`
-- **utf8First()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
-- **positionalScancode()** (2 connections) — `src/gui/StKeys.cpp`
-- **setKeyNameHook()** (2 connections) — `src/gui/StKeys.cpp`
-- **symbolicDefault()** (2 connections) — `src/gui/StKeysSymbolic.cpp`
-- **KeyNameHook** (2 connections) — `src/gui/StKeys.hpp`
+- **WatchSpec.hpp** (12 connections) — `src/core/WatchSpec.hpp`
+- **Spec** (6 connections) — `src/core/WatchSpec.hpp`
+- **parse()** (4 connections) — `src/core/WatchSpec.hpp`
+- **parseHex()** (4 connections) — `src/core/WatchSpec.hpp`
+- **parseAddressOrSymbol()** (3 connections) — `src/core/WatchSpec.hpp`
+- **string_view** (3 connections)
+- **kindText()** (1 connections) — `src/core/WatchSpec.hpp`
+- **hi** (1 connections) — `src/core/WatchSpec.hpp`
+- **kind** (1 connections) — `src/core/WatchSpec.hpp`
+- **lo** (1 connections) — `src/core/WatchSpec.hpp`
+- **range** (1 connections) — `src/core/WatchSpec.hpp`
 
 ## Relationships
 
-- [Community 397](Community_397.md) (4 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
 - [Community 475](Community_475.md) (1 shared connections)
 - [Community 466](Community_466.md) (1 shared connections)
+- [Community 315](Community_315.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StKeys.cpp`
-- `src/gui/StKeys.hpp`
-- `src/gui/StKeysSymbolic.cpp`
+- `src/core/WatchSpec.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (78%)
-- INFERRED: 5 (22%)
+- EXTRACTED: 22 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

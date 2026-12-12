@@ -1,6 +1,6 @@
 # Community 171
 
-> 23 nodes
+> 28 nodes
 
 ## Key Concepts
 
@@ -17,37 +17,43 @@
 - **dimUsedCases()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stImage()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stxReadOnlyCase()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **DiskImageCodec.hpp** (6 connections) — `src/io/DiskImageCodec.hpp`
+- **TempDir** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **readFile()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stxImage()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **bareMachine()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **vector** (4 connections)
 - **noDiskCases()** (3 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.~TempDir()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **path** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.TempDir()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **.equal()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **unique_ptr** (1 connections)
-- **count** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **Machine** (1 connections)
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 475](Community_475.md) (8 shared connections)
-- [Community 397](Community_397.md) (5 shared connections)
-- [Community 18](Community_18.md) (4 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 698](Community_698.md) (2 shared connections)
+- [Community 475](Community_475.md) (7 shared connections)
+- [Community 32](Community_32.md) (7 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 122](Community_122.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
 - [Community 402](Community_402.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 122](Community_122.md) (1 shared connections)
 
 ## Source Files
 
+- `src/io/DiskImageCodec.hpp`
 - `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 90 (97%)
+- EXTRACTED: 99 (97%)
 - INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 

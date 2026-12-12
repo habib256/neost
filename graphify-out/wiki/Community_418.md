@@ -1,47 +1,50 @@
 # Community 418
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **gemdos_content_logic.cpp** (24 connections) — `tests/gemdos_content_logic.cpp`
-- **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
-- **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
-- **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
-- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
-- **put()** (8 connections) — `tests/gemdos_content_logic.cpp`
-- **path** (8 connections)
-- **.load()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.save()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **eq()** (5 connections) — `tests/gemdos_content_logic.cpp`
-- **get()** (5 connections) — `tests/gemdos_content_logic.cpp`
-- **Bytes** (3 connections) — `tests/gemdos_content_logic.cpp`
+- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
+- **.setFalconCpu()** (10 connections) — `src/core/Machine.hpp`
+- **falconCpuIs040()** (7 connections) — `src/core/MachineType.hpp`
+- **.setFalconCpu()** (5 connections) — `src/core/Cpu68k.hpp`
+- **.falcon040()** (5 connections) — `src/core/Bus.hpp`
+- **.falconCpuConfig_()** (5 connections) — `src/core/Machine.hpp`
+- **.setFalcon040()** (4 connections) — `src/core/Bus.hpp`
+- **.setFalconCpu()** (4 connections) — `src/core/Bus.hpp`
+- **Cpu68k::falconCpu()** (3 connections) — `src/core/Cpu68k.cpp`
+- **Dfb1** (1 connections) — `src/core/MachineType.hpp`
+- **Mc68030** (1 connections) — `src/core/MachineType.hpp`
+- **Mc68040** (1 connections) — `src/core/MachineType.hpp`
+- **Mc68LC040** (1 connections) — `src/core/MachineType.hpp`
 
 ## Relationships
 
-- [Community 430](Community_430.md) (21 shared connections)
-- [Community 397](Community_397.md) (6 shared connections)
-- [Community 332](Community_332.md) (4 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 466](Community_466.md) (2 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 333](Community_333.md) (1 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
-- [Community 561](Community_561.md) (1 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
+- [Community 70](Community_70.md) (2 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_content_logic.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 78 (89%)
-- INFERRED: 10 (11%)
+- EXTRACTED: 29 (59%)
+- INFERRED: 20 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

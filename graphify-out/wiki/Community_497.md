@@ -1,30 +1,29 @@
 # Community 497
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Rig** (9 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **vector** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **mfp** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **scheduler** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **sent** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **CustomW** (8 connections) — `src/io/Ikbd.hpp`
+- **CW_AS** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_BOOT** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_DRAGONNELS** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_FROGGIES** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_IGNORE** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_NONE** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_internal_loopback_logic.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

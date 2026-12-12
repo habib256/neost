@@ -1,43 +1,47 @@
 # Community 290
 
-> 19 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Sector** (21 connections) — `src/io/StxImage.hpp`
-- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
-- **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
-- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
-- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
-- **idCrc** (1 connections) — `src/io/StxImage.hpp`
-- **idHead** (1 connections) — `src/io/StxImage.hpp`
-- **idSector** (1 connections) — `src/io/StxImage.hpp`
-- **idSize** (1 connections) — `src/io/StxImage.hpp`
-- **idTrack** (1 connections) — `src/io/StxImage.hpp`
-- **pData** (1 connections) — `src/io/StxImage.hpp`
-- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
-- **pTiming** (1 connections) — `src/io/StxImage.hpp`
-- **readTime** (1 connections) — `src/io/StxImage.hpp`
-- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
-- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
+- **.onBrgEvent()** (16 connections) — `src/io/Scc.hpp`
+- **.updateBrg()** (12 connections) — `src/io/Scc.hpp`
+- **.asyncBaud()** (6 connections) — `src/io/Scc.hpp`
+- **.rtxcClock()** (6 connections) — `src/io/Scc.hpp`
+- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **PinClock** (5 connections) — `src/io/Scc.hpp`
+- **.pclkHz()** (5 connections) — `src/io/Scc.hpp`
+- **brgSource()** (5 connections) — `src/io/Scc.cpp`
+- **.nextBrgPeriod()** (4 connections) — `src/io/Scc.hpp`
+- **.updateTtClock()** (4 connections) — `src/io/Scc.hpp`
+- **.trxcClock()** (3 connections) — `src/io/Scc.hpp`
+- **Source** (2 connections)
+- **ttClock_** (2 connections) — `src/io/Scc.hpp`
+- **div** (1 connections) — `src/io/Scc.hpp`
+- **hz** (1 connections) — `src/io/Scc.hpp`
 
 ## Relationships
 
-- [Community 572](Community_572.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 24](Community_24.md) (27 shared connections)
+- [Community 6](Community_6.md) (7 shared connections)
+- [Community 642](Community_642.md) (4 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 154](Community_154.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 275](Community_275.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Scc.cpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 29 (48%)
+- INFERRED: 32 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

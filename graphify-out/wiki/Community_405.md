@@ -4,47 +4,37 @@
 
 ## Key Concepts
 
-- **Modèle d'horloge (`Machine::runFrame`)** (17 connections) — `DEV.md`
-- **DEV.md — Guide développeur NeoST** (14 connections) — `DEV.md`
-- **Architecture** (8 connections) — `DEV.md`
-- **.timerBPos()** (5 connections) — `src/core/Machine.hpp`
-- **.timerBLinePos()** (5 connections) — `src/core/Shifter.hpp`
-- **.runFrame()** (4 connections) — `src/core/Machine.hpp`
-- **.endTimeslice()** (3 connections) — `src/core/Cpu68k.hpp`
-- **.requestParkedAbort()** (2 connections) — `src/core/Machine.hpp`
-- **.lastRunFrames()** (2 connections) — `src/core/Machine.hpp`
-- **Ajouter / modifier un composant** (1 connections) — `DEV.md`
-- **Bisect** (1 connections) — `DEV.md`
-- **Builds spécialisés** (1 connections) — `DEV.md`
-- **Chaîne d'interruption (subtile)** (1 connections) — `DEV.md`
-- **Pièges matériels (vérifiés en debug)** (1 connections) — `DEV.md`
+- **ErrorModeRig** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **testSccRxErrorMode()** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **scc_rx_error_mode_logic.cpp** (6 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.lockError()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.pending()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.pop()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.resetError()** (3 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.ErrorModeRig()** (2 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **main()** (2 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **Scc** (1 connections)
+- **channel** (1 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **scc** (1 connections) — `tests/scc_rx_error_mode_logic.cpp`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 154](Community_154.md) (2 shared connections)
-- [Community 111](Community_111.md) (2 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 215](Community_215.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 143](Community_143.md) (1 shared connections)
+- [Community 642](Community_642.md) (4 shared connections)
+- [Community 275](Community_275.md) (3 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `src/core/Cpu68k.hpp`
-- `src/core/Machine.hpp`
-- `src/core/Shifter.hpp`
+- `tests/scc_rx_error_mode_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (44%)
-- INFERRED: 28 (56%)
+- EXTRACTED: 28 (76%)
+- INFERRED: 9 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

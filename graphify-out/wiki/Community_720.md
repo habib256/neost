@@ -1,25 +1,29 @@
 # Community 720
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
-- **StateArchive** (1 connections)
+- **FrameMixBuffers** (8 connections) — `src/core/AudioMix.hpp`
+- **vector** (1 connections)
+- **st** (1 connections) — `src/core/AudioMix.hpp`
+- **ym** (1 connections) — `src/core/AudioMix.hpp`
 
 ## Relationships
 
-- [Community 106](Community_106.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StePads.hpp`
+- `src/core/AudioMix.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 42
 
-> 33 nodes
+> 36 nodes
 
 ## Key Concepts
 
@@ -29,20 +29,20 @@
 - **falconModeText()** (3 connections) — `src/core/DebugReport.cpp`
 - **nvramChecksumOk()** (3 connections) — `src/core/DebugReport.cpp`
 - **nvramFixChecksum()** (3 connections) — `src/core/DebugReport.cpp`
-- *... and 8 more nodes in this community*
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 136](Community_136.md) (7 shared connections)
-- [Community 389](Community_389.md) (5 shared connections)
+- [Community 136](Community_136.md) (10 shared connections)
+- [Community 389](Community_389.md) (6 shared connections)
 - [Community 27](Community_27.md) (5 shared connections)
+- [Community 32](Community_32.md) (5 shared connections)
 - [Community 133](Community_133.md) (4 shared connections)
 - [Community 179](Community_179.md) (4 shared connections)
 - [Community 64](Community_64.md) (4 shared connections)
-- [Community 461](Community_461.md) (4 shared connections)
-- [Community 327](Community_327.md) (4 shared connections)
 - [Community 24](Community_24.md) (3 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
+- [Community 155](Community_155.md) (3 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
 - [Community 6](Community_6.md) (2 shared connections)
 - [Community 357](Community_357.md) (2 shared connections)
 
@@ -50,10 +50,11 @@
 
 - `src/core/DebugReport.cpp`
 - `src/core/DebugReport.hpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 112 (73%)
+- EXTRACTED: 115 (73%)
 - INFERRED: 42 (27%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,40 +1,38 @@
 # Community 452
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
-- **vector** (5 connections)
-- **.send()** (3 connections) — `tests/selftest_logic.cpp`
-- **.run()** (3 connections) — `tests/selftest_logic.cpp`
-- **Ikbd** (3 connections)
-- **Mfp** (3 connections)
-- **.drain()** (2 connections) — `tests/selftest_logic.cpp`
-- **initializer_list** (2 connections)
-- **.IkbdRig()** (1 connections) — `tests/selftest_logic.cpp`
-- **ikbd** (1 connections) — `tests/selftest_logic.cpp`
-- **mfp** (1 connections) — `tests/selftest_logic.cpp`
-- **sched** (1 connections) — `tests/selftest_logic.cpp`
+- **stx_sector_rewrite_logic.cpp** (16 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **testStxSectorRewrite()** (7 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **formattedTrack()** (3 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **main()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **failures** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
 
 ## Relationships
 
-- [Community 18](Community_18.md) (5 shared connections)
-- [Community 233](Community_233.md) (2 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
-- [Community 134](Community_134.md) (1 shared connections)
-- [Community 398](Community_398.md) (1 shared connections)
-- [Community 169](Community_169.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 475](Community_475.md) (6 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 72](Community_72.md) (2 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_logic.cpp`
+- `tests/stx_sector_rewrite_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

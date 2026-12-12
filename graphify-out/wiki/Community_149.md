@@ -1,6 +1,6 @@
 # Community 149
 
-> 25 nodes
+> 27 nodes
 
 ## Key Concepts
 
@@ -18,26 +18,25 @@
 - **.newPage()** (4 connections) — `src/io/EscpPrinter.hpp`
 - **.beginGraphics()** (3 connections) — `src/io/EscpPrinter.hpp`
 - **.need()** (3 connections) — `src/io/EscpPrinter.hpp`
+- **.defaultTabs()** (2 connections) — `src/io/EscpPrinter.hpp`
 - **.finishArgs()** (2 connections) — `src/io/EscpPrinter.hpp`
 - **.horizontalTab()** (2 connections) — `src/io/EscpPrinter.hpp`
 - **.setTabs()** (2 connections) — `src/io/EscpPrinter.hpp`
 - **EscpPrinter::eject()** (2 connections) — `src/io/EscpPrinter.cpp`
+- **EscpPrinter::initialize()** (2 connections) — `src/io/EscpPrinter.cpp`
 - **EscpPrinter::setTabs()** (2 connections) — `src/io/EscpPrinter.cpp`
 - **EscpPrinter::EscpPrinter()** (1 connections) — `src/io/EscpPrinter.cpp`
 - **EscpPrinter::carriageReturn()** (1 connections) — `src/io/EscpPrinter.cpp`
 - **EscpPrinter::charAdvance()** (1 connections) — `src/io/EscpPrinter.cpp`
 - **EscpPrinter::defaultTabs()** (1 connections) — `src/io/EscpPrinter.cpp`
-- **EscpPrinter::horizontalTab()** (1 connections) — `src/io/EscpPrinter.cpp`
-- **EscpPrinter::newPage()** (1 connections) — `src/io/EscpPrinter.cpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 115](Community_115.md) (15 shared connections)
-- [Community 575](Community_575.md) (5 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
+- [Community 115](Community_115.md) (16 shared connections)
+- [Community 575](Community_575.md) (4 shared connections)
+- [Community 466](Community_466.md) (2 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
 - [Community 648](Community_648.md) (1 shared connections)
 
 ## Source Files
@@ -47,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 41 (62%)
-- INFERRED: 25 (38%)
+- EXTRACTED: 42 (62%)
+- INFERRED: 26 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -5,6 +5,7 @@
 ## Key Concepts
 
 - **videl_logic.cpp** (30 connections) — `tests/videl_logic.cpp`
+- **.videl()** (24 connections) — `src/core/Bus.hpp`
 - **testVerticalLive()** (23 connections) — `tests/videl_logic.cpp`
 - **testScan()** (21 connections) — `tests/videl_logic.cpp`
 - **testBorders()** (19 connections) — `tests/videl_logic.cpp`
@@ -17,13 +18,12 @@
 - **.renderLine()** (14 connections) — `src/core/Videl.hpp`
 - **testRender()** (14 connections) — `tests/videl_logic.cpp`
 - **testSerialize()** (14 connections) — `tests/videl_logic.cpp`
+- **.write8()** (13 connections) — `src/core/Videl.hpp`
 - **.picture()** (12 connections) — `src/core/Videl.hpp`
 - **Shifter::finishVidelFrame()** (11 connections) — `src/core/Shifter.cpp`
 - **.pictureWidth()** (11 connections) — `src/core/Videl.hpp`
 - **testRegisters()** (11 connections) — `tests/videl_logic.cpp`
 - **testVidel()** (11 connections) — `tests/videl_logic.cpp`
-- **.read8()** (10 connections) — `src/core/Videl.hpp`
-- **.serialize()** (10 connections) — `src/core/Videl.hpp`
 - **.frameTiming()** (10 connections) — `src/core/Videl.hpp`
 - **check()** (10 connections) — `tests/videl_logic.cpp`
 - **checkMode()** (10 connections) — `tests/videl_logic.cpp`
@@ -33,22 +33,23 @@
 
 ## Relationships
 
-- [Community 162](Community_162.md) (32 shared connections)
-- [Community 183](Community_183.md) (16 shared connections)
-- [Community 18](Community_18.md) (9 shared connections)
+- [Community 162](Community_162.md) (27 shared connections)
+- [Community 183](Community_183.md) (23 shared connections)
+- [Community 292](Community_292.md) (10 shared connections)
 - [Community 5](Community_5.md) (8 shared connections)
-- [Community 292](Community_292.md) (8 shared connections)
-- [Community 466](Community_466.md) (6 shared connections)
+- [Community 466](Community_466.md) (7 shared connections)
+- [Community 18](Community_18.md) (7 shared connections)
 - [Community 14](Community_14.md) (6 shared connections)
-- [Community 475](Community_475.md) (4 shared connections)
+- [Community 114](Community_114.md) (4 shared connections)
 - [Community 316](Community_316.md) (3 shared connections)
-- [Community 186](Community_186.md) (3 shared connections)
-- [Community 357](Community_357.md) (3 shared connections)
+- [Community 42](Community_42.md) (3 shared connections)
 - [Community 597](Community_597.md) (3 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `src/core/Bus.hpp`
 - `src/core/Shifter.cpp`
 - `src/core/Shifter.hpp`
 - `src/core/Videl.hpp`
@@ -56,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 145 (52%)
-- INFERRED: 135 (48%)
+- EXTRACTED: 148 (51%)
+- INFERRED: 145 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

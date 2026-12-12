@@ -1,42 +1,44 @@
 # Community 246
 
-> 25 nodes
+> 40 nodes
 
 ## Key Concepts
 
+- **FatImage** (16 connections) — `tests/selftest_logic.cpp`
 - **FloppyCatalog** (15 connections) — `src/io/FloppyCatalog.hpp`
 - **FloppyCatalog.cpp** (11 connections) — `src/io/FloppyCatalog.cpp`
 - **FloppyEntry** (7 connections) — `src/io/FloppyCatalog.hpp`
 - **pickAutoStartProgram()** (7 connections) — `src/io/FloppyCatalog.cpp`
 - **readFloppyCatalog()** (6 connections) — `src/io/FloppyCatalog.cpp`
 - **upper()** (6 connections) — `src/io/FloppyCatalog.cpp`
+- **.fat()** (4 connections) — `tests/selftest_logic.cpp`
+- **.folder()** (4 connections) — `tests/selftest_logic.cpp`
 - **isProgram()** (4 connections) — `src/io/FloppyCatalog.cpp`
 - **isUtility()** (4 connections) — `src/io/FloppyCatalog.cpp`
 - **string** (4 connections)
+- **.entry()** (3 connections) — `tests/selftest_logic.cpp`
+- **.file()** (3 connections) — `tests/selftest_logic.cpp`
+- **.catalog()** (3 connections) — `tests/selftest_logic.cpp`
+- **.pick()** (3 connections) — `tests/selftest_logic.cpp`
 - **parseEntry()** (3 connections) — `src/io/FloppyCatalog.cpp`
+- **.FatImage()** (2 connections) — `tests/selftest_logic.cpp`
+- **.autoFolder()** (2 connections) — `tests/selftest_logic.cpp`
 - **le16()** (2 connections) — `src/io/FloppyCatalog.cpp`
 - **string** (2 connections)
 - **SectorReader** (2 connections) — `src/io/FloppyCatalog.hpp`
 - **2026-11-25 — Libretro : campagne de compatibilité, autorun et machine automatique revus** (2 connections) — `CHANGELOG.md`
+- **.bootable()** (1 connections) — `tests/selftest_logic.cpp`
 - **pair** (1 connections)
-- **vector** (1 connections)
-- **autoFolder** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **bootable** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **folders** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **foldersTruncated** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **root** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **attr** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **name** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **size** (1 connections) — `src/io/FloppyCatalog.hpp`
-- **bitset** (1 connections)
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 475](Community_475.md) (5 shared connections)
-- [Community 718](Community_718.md) (1 shared connections)
-- [Community 398](Community_398.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
+- [Community 32](Community_32.md) (5 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
@@ -44,11 +46,12 @@
 - `CHANGELOG.md`
 - `src/io/FloppyCatalog.cpp`
 - `src/io/FloppyCatalog.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 70 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

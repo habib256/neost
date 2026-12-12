@@ -1,64 +1,57 @@
 # Community 558
 
-> 90 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **tempfile** (180 connections)
 - **run_falcon_demos.py** (32 connections) — `tools/run_falcon_demos.py`
-- **check_headless_options.py** (31 connections) — `tools/check_headless_options.py`
-- **main()** (19 connections) — `tools/check_headless_options.py`
-- **rc_of()** (18 connections) — `tools/check_headless_options.py`
-- **check()** (17 connections) — `tools/check_headless_options.py`
-- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
-- **lot_2026_11_12()** (11 connections) — `tools/check_headless_options.py`
 - **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
 - **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
-- **run_determinism.py** (10 connections) — `tools/run_determinism.py`
-- **run_auto()** (8 connections) — `tools/run_hatari_suite.py`
-- **check_floppy_companion_destinations()** (8 connections) — `tools/check_headless_options.py`
-- **check_output_errors()** (8 connections) — `tools/check_headless_options.py`
 - **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
-- **check_media_destinations()** (7 connections) — `tools/check_headless_options.py`
-- **check_state_file_writes()** (7 connections) — `tools/check_headless_options.py`
-- **lot_2026_12_03()** (7 connections) — `tools/check_headless_options.py`
-- **lot_2026_12_04_debug()** (7 connections) — `tools/check_headless_options.py`
 - **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
 - **case_relative_open()** (7 connections) — `tools/run_falcon_demos.py`
 - **run()** (7 connections) — `tools/run_falcon_demos.py`
-- **check_cli_edge_cases()** (6 connections) — `tools/check_headless_options.py`
-- **check_debugger_completion()** (6 connections) — `tools/check_headless_options.py`
-- **check_input_scripts()** (6 connections) — `tools/check_headless_options.py`
-- *... and 65 more nodes in this community*
+- **run_title()** (6 connections) — `tools/run_falcon_demos.py`
+- **falcon_nvram_hex()** (5 connections) — `tools/run_falcon_demos.py`
+- **frame_hash()** (5 connections) — `tools/run_falcon_demos.py`
+- **dominant_share()** (4 connections) — `tools/run_falcon_demos.py`
+- **fread_all_program()** (4 connections) — `tools/run_falcon_demos.py`
+- **main()** (4 connections) — `tools/run_falcon_demos.py`
+- **case_desk_mode()** (3 connections) — `tools/run_falcon_demos.py`
+- **case_user_inf()** (3 connections) — `tools/run_falcon_demos.py`
+- **launcher_program()** (3 connections) — `tools/run_falcon_demos.py`
+- **mode_program()** (3 connections) — `tools/run_falcon_demos.py`
+- **relative_open_program()** (3 connections) — `tools/run_falcon_demos.py`
+- **Path** (2 connections)
+- **one()** (1 connections) — `tools/run_falcon_demos.py`
+- **TOS 4.0x : Fread avec une longueur de -1 lit jusqu'à la fin du fichier. [C] TOS…** (1 connections) — `tools/run_falcon_demos.py`
+- **TOS 4.0x : le bureau de --auto s'ouvre en ST basse, quel que soit le mode de…** (1 connections) — `tools/run_falcon_demos.py`
+- **Vsetmode(-1) relu par un programme lancé du bureau : mot en $600, « MODE » en…** (1 connections) — `tools/run_falcon_demos.py`
+- **Mode Vsetmode du bureau de --auto (RGB, NVRAM $00A2) ; None si le programme n'a…** (1 connections) — `tools/run_falcon_demos.py`
+- **Démos de la scène sur le STE, le Falcon030 et le TT030 : lancement par le…** (1 connections) — `tools/run_falcon_demos.py`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 576](Community_576.md) (51 shared connections)
-- [Community 565](Community_565.md) (30 shared connections)
-- [Community 165](Community_165.md) (29 shared connections)
-- [Community 415](Community_415.md) (26 shared connections)
-- [Community 401](Community_401.md) (12 shared connections)
-- [Community 48](Community_48.md) (10 shared connections)
-- [Community 543](Community_543.md) (10 shared connections)
-- [Community 61](Community_61.md) (8 shared connections)
-- [Community 204](Community_204.md) (8 shared connections)
-- [Community 3](Community_3.md) (6 shared connections)
-- [Community 273](Community_273.md) (6 shared connections)
-- [Community 646](Community_646.md) (5 shared connections)
+- [Community 576](Community_576.md) (11 shared connections)
+- [Community 79](Community_79.md) (6 shared connections)
+- [Community 565](Community_565.md) (5 shared connections)
+- [Community 48](Community_48.md) (4 shared connections)
+- [Community 273](Community_273.md) (2 shared connections)
+- [Community 401](Community_401.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
+- [Community 165](Community_165.md) (2 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_gui_captures.py`
-- `tools/check_headless_options.py`
-- `tools/run_determinism.py`
 - `tools/run_falcon_demos.py`
-- `tools/run_hatari_suite.py`
-- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 426 (98%)
-- INFERRED: 8 (2%)
+- EXTRACTED: 84 (94%)
+- INFERRED: 5 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

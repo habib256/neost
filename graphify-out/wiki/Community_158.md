@@ -1,6 +1,6 @@
 # Community 158
 
-> 42 nodes
+> 44 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **diskControlDrive()** (13 connections) — `src/libretro/neost_libretro.cpp`
 - **RETRO_CALLCONV diskReplace()** (13 connections) — `src/libretro/neost_libretro.cpp`
 - **trayIndex()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **changeCd()** (11 connections) — `src/libretro/neost_libretro.cpp`
 - **diskLabel()** (11 connections) — `src/libretro/neost_libretro.cpp`
 - **mediaMenuAction()** (10 connections) — `src/libretro/neost_libretro.cpp`
 - **restoreTray()** (10 connections) — `src/libretro/neost_libretro.cpp`
@@ -28,35 +29,33 @@
 - **MediaAction** (6 connections) — `src/libretro/Osk.hpp`
 - **.setDiskHostWriteBack()** (6 connections) — `src/io/Fdc.hpp`
 - **protectDrive()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **stepMediaMenu()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 17 more nodes in this community*
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 718](Community_718.md) (40 shared connections)
-- [Community 47](Community_47.md) (26 shared connections)
-- [Community 12](Community_12.md) (8 shared connections)
+- [Community 47](Community_47.md) (68 shared connections)
+- [Community 12](Community_12.md) (9 shared connections)
+- [Community 583](Community_583.md) (9 shared connections)
 - [Community 9](Community_9.md) (7 shared connections)
-- [Community 123](Community_123.md) (6 shared connections)
-- [Community 8](Community_8.md) (6 shared connections)
+- [Community 189](Community_189.md) (6 shared connections)
+- [Community 389](Community_389.md) (5 shared connections)
 - [Community 136](Community_136.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 248](Community_248.md) (2 shared connections)
 - [Community 99](Community_99.md) (2 shared connections)
 - [Community 32](Community_32.md) (1 shared connections)
 - [Community 201](Community_201.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 718](Community_718.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `src/io/Fdc.hpp`
 - `src/libretro/Osk.hpp`
 - `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 175 (83%)
-- INFERRED: 36 (17%)
+- EXTRACTED: 184 (81%)
+- INFERRED: 43 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

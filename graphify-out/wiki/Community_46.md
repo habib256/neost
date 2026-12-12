@@ -1,53 +1,55 @@
 # Community 46
 
-> 55 nodes
+> 45 nodes
 
 ## Key Concepts
 
-- **** (60 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80** (39 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float_status** (37 connections) — `src/io/SoftFloatFpsp.hpp`
-- **packFloatx80()** (27 connections) — `src/io/SoftFloatFpsp.hpp`
-- **propagateFloatx80NaNOneArg()** (25 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Exp()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Frac()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Sign()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float_raise()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_etox()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_logn()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float64_to_floatx80()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_lognp1()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_sinh()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **resetPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **setPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float32_to_floatx80()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_add()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_etoxm1()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_mul()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_tan()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_acos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_asin()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_atan()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_cos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- *... and 30 more nodes in this community*
+- **FdcRig** (16 connections) — `tests/selftest_logic.cpp`
+- **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
+- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
+- **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
+- **vector** (5 connections)
+- **Bus** (5 connections)
+- **Scheduler** (4 connections)
+- **.send()** (3 connections) — `tests/selftest_logic.cpp`
+- **.run()** (3 connections) — `tests/selftest_logic.cpp`
+- **initializer_list** (3 connections)
+- **Blitter** (3 connections)
+- **DmaSound** (3 connections)
+- **Fdc** (3 connections)
+- **Ikbd** (3 connections)
+- **Mfp** (3 connections)
+- **YM2149** (3 connections)
+- **.drain()** (2 connections) — `tests/selftest_logic.cpp`
+- **.BlitRig()** (1 connections) — `tests/selftest_logic.cpp`
+- **.poke16()** (1 connections) — `tests/selftest_logic.cpp`
+- **.peek16()** (1 connections) — `tests/selftest_logic.cpp`
+- **.program()** (1 connections) — `tests/selftest_logic.cpp`
+- **.SndRig()** (1 connections) — `tests/selftest_logic.cpp`
+- **.setStart()** (1 connections) — `tests/selftest_logic.cpp`
+- **.setEnd()** (1 connections) — `tests/selftest_logic.cpp`
+- **.FdcRig()** (1 connections) — `tests/selftest_logic.cpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 15](Community_15.md) (15 shared connections)
-- [Community 711](Community_711.md) (3 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 143](Community_143.md) (1 shared connections)
-- [Community 222](Community_222.md) (1 shared connections)
-- [Community 596](Community_596.md) (1 shared connections)
+- [Community 18](Community_18.md) (13 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 464](Community_464.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 134](Community_134.md) (1 shared connections)
+- [Community 246](Community_246.md) (1 shared connections)
+- [Community 169](Community_169.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/SoftFloatFpsp.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 469 (97%)
-- INFERRED: 15 (3%)
+- EXTRACTED: 72 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

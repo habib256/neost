@@ -1,13 +1,12 @@
 # Community 5
 
-> 150 nodes
+> 143 nodes
 
 ## Key Concepts
 
 - **Shifter** (295 connections) — `src/core/Shifter.hpp`
 - **.geometryFor()** (8 connections) — `src/core/Shifter.hpp`
 - **function** (6 connections)
-- **Mode** (5 connections) — `src/core/Shifter.hpp`
 - **Shifter::beginTtFrame()** (5 connections) — `src/core/Shifter.cpp`
 - **Shifter::geometry()** (5 connections) — `src/core/Shifter.cpp`
 - **.configureTtFrame()** (3 connections) — `src/core/Shifter.hpp`
@@ -29,22 +28,23 @@
 - **Shifter::traceSyncWrites()** (2 connections) — `src/core/VideoCounter.cpp`
 - **Shifter::ttVideoCounter()** (2 connections) — `src/core/VideoCounter.cpp`
 - **Geometry** (2 connections)
-- *... and 125 more nodes in this community*
+- **Geometry** (2 connections)
+- *... and 118 more nodes in this community*
 
 ## Relationships
 
-- [Community 169](Community_169.md) (37 shared connections)
-- [Community 215](Community_215.md) (35 shared connections)
+- [Community 169](Community_169.md) (38 shared connections)
+- [Community 215](Community_215.md) (30 shared connections)
 - [Community 466](Community_466.md) (15 shared connections)
-- [Community 120](Community_120.md) (14 shared connections)
-- [Community 594](Community_594.md) (13 shared connections)
+- [Community 319](Community_319.md) (13 shared connections)
+- [Community 241](Community_241.md) (10 shared connections)
+- [Community 214](Community_214.md) (10 shared connections)
+- [Community 114](Community_114.md) (9 shared connections)
+- [Community 6](Community_6.md) (9 shared connections)
 - [Community 155](Community_155.md) (8 shared connections)
-- [Community 114](Community_114.md) (7 shared connections)
-- [Community 214](Community_214.md) (6 shared connections)
-- [Community 396](Community_396.md) (4 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
+- [Community 396](Community_396.md) (3 shared connections)
+- [Community 120](Community_120.md) (3 shared connections)
 - [Community 86](Community_86.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
 
 ## Source Files
 
@@ -55,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 311 (93%)
+- EXTRACTED: 308 (93%)
 - INFERRED: 22 (7%)
 - AMBIGUOUS: 0 (0%)
 

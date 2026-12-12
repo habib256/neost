@@ -1,6 +1,6 @@
 # Community 122
 
-> 31 nodes
+> 30 nodes
 
 ## Key Concepts
 
@@ -15,7 +15,6 @@
 - **seedCorpus()** (6 connections) — `tests/fuzz_diskimage.cpp`
 - **seedZip()** (6 connections) — `tests/fuzz_diskimage.cpp`
 - **writeBytes()** (6 connections) — `tests/fuzz_diskimage.cpp`
-- **DiskImageCodec.hpp** (6 connections) — `src/io/DiskImageCodec.hpp`
 - **deflateStored()** (5 connections) — `tests/fuzz_diskimage.cpp`
 - **formatStream()** (5 connections) — `tests/fuzz_diskimage.cpp`
 - **put16()** (5 connections) — `tests/fuzz_diskimage.cpp`
@@ -29,30 +28,28 @@
 - **fuzzArchive()** (3 connections) — `tests/fuzz_diskimage.cpp`
 - **fuzzIpf()** (3 connections) — `tests/fuzz_diskimage.cpp`
 - **wrBe32()** (3 connections) — `tests/fuzz_diskimage.cpp`
-- *... and 6 more nodes in this community*
+- **rdBe32()** (2 connections) — `tests/fuzz_diskimage.cpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 475](Community_475.md) (8 shared connections)
-- [Community 32](Community_32.md) (6 shared connections)
-- [Community 397](Community_397.md) (4 shared connections)
-- [Community 241](Community_241.md) (3 shared connections)
+- [Community 32](Community_32.md) (8 shared connections)
+- [Community 475](Community_475.md) (6 shared connections)
+- [Community 187](Community_187.md) (3 shared connections)
+- [Community 466](Community_466.md) (3 shared connections)
 - [Community 376](Community_376.md) (2 shared connections)
-- [Community 466](Community_466.md) (2 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
 - [Community 166](Community_166.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
 - [Community 171](Community_171.md) (1 shared connections)
-- [Community 302](Community_302.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/DiskImageCodec.hpp`
 - `tests/fuzz_diskimage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 109 (96%)
+- EXTRACTED: 104 (96%)
 - INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 

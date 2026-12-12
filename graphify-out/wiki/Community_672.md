@@ -20,10 +20,10 @@
 - [Community 96](Community_96.md) (1 shared connections)
 - [Community 475](Community_475.md) (1 shared connections)
 - [Community 373](Community_373.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 533](Community_533.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 560](Community_560.md) (1 shared connections)
 - [Community 281](Community_281.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
+- [Community 561](Community_561.md) (1 shared connections)
 
 ## Source Files
 

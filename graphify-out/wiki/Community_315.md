@@ -1,13 +1,12 @@
 # Community 315
 
-> 47 nodes
+> 35 nodes
 
 ## Key Concepts
 
 - **watchrange_logic.cpp** (30 connections) — `tests/watchrange_logic.cpp`
 - **check()** (12 connections) — `tests/watchrange_logic.cpp`
 - **testWatchRanges()** (12 connections) — `tests/watchrange_logic.cpp`
-- **WatchSpec.hpp** (12 connections) — `src/core/WatchSpec.hpp`
 - **runStops()** (11 connections) — `tests/watchrange_logic.cpp`
 - **boot()** (10 connections) — `tests/watchrange_logic.cpp`
 - **stopsAt()** (10 connections) — `tests/watchrange_logic.cpp`
@@ -17,7 +16,6 @@
 - **accessProgram()** (7 connections) — `tests/watchrange_logic.cpp`
 - **boot030()** (7 connections) — `tests/watchrange_logic.cpp`
 - **testListAndGuards()** (7 connections) — `tests/watchrange_logic.cpp`
-- **Spec** (6 connections) — `src/core/WatchSpec.hpp`
 - **testAliases030()** (6 connections) — `tests/watchrange_logic.cpp`
 - **testKinds()** (6 connections) — `tests/watchrange_logic.cpp`
 - **testMovemExtraRead()** (6 connections) — `tests/watchrange_logic.cpp`
@@ -26,32 +24,32 @@
 - **vector** (6 connections)
 - **testBounds()** (5 connections) — `tests/watchrange_logic.cpp`
 - **timedFrames()** (5 connections) — `tests/watchrange_logic.cpp`
-- **.watchRangeHit()** (4 connections) — `src/core/Cpu68k.hpp`
-- **parse()** (4 connections) — `src/core/WatchSpec.hpp`
-- **parseHex()** (4 connections) — `src/core/WatchSpec.hpp`
-- *... and 22 more nodes in this community*
+- **testCost()** (4 connections) — `tests/watchrange_logic.cpp`
+- **bootRom()** (3 connections) — `tests/watchrange_logic.cpp`
+- **loopProgram()** (3 connections) — `tests/watchrange_logic.cpp`
+- **testAddressOrSymbol()** (3 connections) — `tests/watchrange_logic.cpp`
+- **testSpec()** (3 connections) — `tests/watchrange_logic.cpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 397](Community_397.md) (5 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 475](Community_475.md) (4 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 - [Community 18](Community_18.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
+- [Community 416](Community_416.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
-- `src/core/WatchSpec.hpp`
 - `tests/watchrange_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 128 (96%)
-- INFERRED: 5 (4%)
+- EXTRACTED: 105 (96%)
+- INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---
