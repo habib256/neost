@@ -808,6 +808,19 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
 - **Symboles DWARF** · P2 ⭘ — `--symbols` lit les tables `nm` et les symboles DRI et GST, pas le DWARF. Lire la
   correspondance adresse → fichier et ligne d'un ELF de gcc-m68k ou de vasm, puis l'afficher dans le débogueur, les
   traces et la carte de chaleur. Clôture : s'arrêter sur `fichier.c:ligne`.
+- **NatFeats (Native Features)** · P2 ⭘ *(demandé par l'auteur le 2026-12-12)* — n'existe pas dans NeoST. Interface
+  commune à ARAnyM et Hatari : un programme de l'Atari appelle l'émulateur par deux opcodes illégaux, `$7300` (demander
+  l'identifiant d'une fonction par son nom) et `$7301` (l'appeler), arguments sur la pile, résultat dans D0. [D] Hatari
+  `src/debug/natfeats.c:295-420 @ 36a8acf0`.
+  - **D'abord** `NF_NAME`, `NF_VERSION`, `NF_STDERR`, `NF_CYCLES`, `NF_EXIT`, `NF_SHUTDOWN`, `NF_DEBUGGER` et
+    `NF_FASTFORWARD`. EmuTOS, FreeMiNT et Linux/m68k savent y écrire leurs messages : un journal de démarrage
+    lisible, et des tests qui s'arrêtent seuls avec un code de retour.
+  - **Ensuite, au choix** : disque (`NF_SCSIDRV` d'Hatari), réseau et fichiers de l'hôte (côté ARAnyM).
+  - **Contraintes** : désactivé par défaut, car un vrai 68000 prend une exception « instruction illégale » sur ces
+    opcodes ; brancher par l'exception, sans toucher à Moira ; contrôler chaque adresse reçue, MMU comprise ; garder les
+    appels réservés au superviseur ; jamais de commande de l'hôte (`NF_COMMAND` est désactivé chez Hatari aussi).
+  - **Clôture** : le programme de test d'Hatari (`extern/hatari/tests/natfeats`) passe, EmuTOS écrit dans le journal, et
+    sans l'option l'exception reste celle du vrai processeur.
 - **Exemples par chaîne d'outils** · P3 ⭘ — vasm, gcc-m68k et rmac/rln : un projet minimal et une commande qui
   assemble, lance NeoST, s'arrête sur un symbole et lit une variable.
 - **Installer son TOS sans chercher** · P3 ⭘ *(proposé)* — les paquets livrent EmuTOS et aucun TOS d'Atari, sous droits :
