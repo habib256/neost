@@ -917,7 +917,7 @@ async function main() {
       check(JSON.stringify(names) === JSON.stringify(['C/', 'C/TOOLS/', 'C/TOOLS/WRITE.PRG', 'D/', 'D/RESULT.TXT'])
             && bad.length === 0 && eocd === names.length && String(body['D/RESULT.TXT']) === 'OK!\r\n',
             'Hard disk: .zip export holds C: and D:, CRCs and contents right');
-      await cdp.ev("window.confirm = () => true; document.getElementById('btnHdOff').click(); 1");
+      await cdp.ev("(() => { window.confirm = () => true; document.getElementById('btnHdOff').click(); })()");
       check(!(await cdp.ev("Module.FS.analyzePath('/hd').exists")) &&
             JSON.stringify(await btnState()) === '[true,true]' && logsHave(/GEMDOS HDD unmounted/),
             'Hard disk: remove unmounts and discards the files');
