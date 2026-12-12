@@ -103,8 +103,8 @@ On **Windows**, SmartScreen warns on first launch (*More info* → *Run anyway*)
 
 1. **Launch NeoST.** It starts EmuTOS, or the last ROM you used.
 2. **Pick a model** in the toolbar: 520 ST, 1040 ST, Mega ST, 520 STE, 1040 STE, Mega STE,
-   TT030, Falcon 030, Falcon030 + DFB1 or Falcon 040. One click sets the machine, RAM, fast RAM, CPU, the
-   monitor it shipped with and a matching ROM, then restarts.
+   TT030, Falcon 030, Falcon030 + DFB1 or Falcon 040. One click sets the machine, RAM,
+   fast RAM, CPU, the monitor it shipped with and a matching ROM, then restarts.
 3. **Insert a floppy.** Drop a `.st`, `.msa`, `.dim`, `.stt`, `.stx` or `.ipf` on the window, or
    open **Disk Library** for the [bundled disks](#bundled-disks) and your own
    library.
@@ -413,8 +413,8 @@ cmake --build build-libretro -j --target neost_libretro
 - The ST, Mega ST, STE and Mega STE run on Dirk W. Hoffmann's Moira 6.0b1 68000
   interpreter; the TT030 and Falcon030 on its 68030.
   [Migration and verification results](docs/MIGRATION_MOIRA_070.md)
-- 0.7.6 writes **v93 save states** and loads those of 0.7.5 (v91). To resume an older state, open it with the build that
-  created it.
+- 0.7.6 writes **v93 save states** and loads those of 0.7.5 (v91). To resume an older
+  state, open it with the build that created it.
 - macOS and Linux are the development platforms; the Windows package is verified in CI
   only, the Android package under QEMU only.
 - What is open is listed, not hidden: [`TODO.md`](TODO.md) and
