@@ -1,66 +1,60 @@
 # Community 102
 
-> 30 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
-- **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (11 connections) — `docs/HATARI_DIVERGENCES.md`
-- **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
-- **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
-- **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
-- **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
-- **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
-- **.setFalconWiring()** (4 connections) — `src/io/Mfp.hpp`
-- **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
-- **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
-- **.setPclkHz()** (3 connections) — `src/io/Scc.hpp`
-- **.onFalconScsiEvent()** (2 connections) — `src/io/Fdc.hpp`
-- **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
-- **SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner)** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **YM2149** (1 connections)
-- **acc_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **accN_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **dc_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **kHpfPerStep** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **kMaxStepsPerSample** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **last_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **primed_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- *... and 5 more nodes in this community*
+- **applyLiveOptions()** (21 connections) — `src/libretro/neost_libretro.cpp`
+- **mountDisk()** (19 connections) — `src/libretro/neost_libretro.cpp`
+- **emptyTrayIndex()** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **setupDriveB()** (15 connections) — `src/libretro/neost_libretro.cpp`
+- **insertCompanionDisk()** (14 connections) — `src/libretro/neost_libretro.cpp`
+- **diskControlDrive()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **RETRO_CALLCONV diskReplace()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **trayIndex()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **diskLabel()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **mediaMenuAction()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **restoreTray()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **RETRO_CALLCONV diskSetEject()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **trayOpen()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **.driveEnabled()** (9 connections) — `src/io/Fdc.hpp`
+- **.inserted()** (9 connections) — `src/io/Fdc.hpp`
+- **diskControlAvailable()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **skipDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **diskFits()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **mediaMenu()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **floppyBadges()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **RETRO_CALLCONV diskSetIndex()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **.setDiskHostWriteBack()** (6 connections) — `src/io/Fdc.hpp`
+- **protectDrive()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **stepMediaMenu()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **toggleDiskControlDrive()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 9](Community_9.md) (5 shared connections)
-- [Community 142](Community_142.md) (5 shared connections)
-- [Community 12](Community_12.md) (4 shared connections)
-- [Community 28](Community_28.md) (4 shared connections)
-- [Community 187](Community_187.md) (2 shared connections)
-- [Community 321](Community_321.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 158](Community_158.md) (38 shared connections)
+- [Community 47](Community_47.md) (26 shared connections)
+- [Community 12](Community_12.md) (8 shared connections)
+- [Community 9](Community_9.md) (7 shared connections)
+- [Community 410](Community_410.md) (6 shared connections)
+- [Community 383](Community_383.md) (6 shared connections)
+- [Community 189](Community_189.md) (5 shared connections)
+- [Community 136](Community_136.md) (3 shared connections)
+- [Community 99](Community_99.md) (2 shared connections)
+- [Community 201](Community_201.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 718](Community_718.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `TODO.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `src/core/PsgAdcTap.hpp`
-- `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/Scc.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (62%)
-- INFERRED: 30 (38%)
+- EXTRACTED: 166 (82%)
+- INFERRED: 36 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

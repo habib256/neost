@@ -85,6 +85,36 @@ int testArchiveTotal() {
     eq("une disquette", int64_t(disks.size()), 1);
     // Plus gros qu'une image montable (Fdc::loadImage, 8 Mo) : pas extrait.
     eq("membre de 9 Mo", unpack({"big.st"}, 9u << 20, 9u << 20, disks), false);
+
+    auto media = [&](const std::vector<std::string>& names, std::string& folder) {
+        const Bytes zip = sharedZip(names, 512, 512);
+        const fs::path path = dir / "media.zip";
+        std::ofstream(path, std::ios::binary).write(reinterpret_cast<const char*>(zip.data()), zip.size());
+        return neost::archive::unpackMedia(path.string(), (dir / "cache").string(), disks, folder);
+    };
+    std::string folder;
+    eq("ZIP mixte : la disquette prime", media({"GAME.ST", "GAME.PRG"}, folder) &&
+       folder.empty() && disks.size() == 1, true);
+    const std::vector<std::string> game = {"Demo/", "Demo/DEMO.ToS", "Demo/EMPTY/", "Demo/DATA/LEVEL.DAT",
+                                           "__MACOSX/._DEMO.TOS", "../outside.PRG", ".DS_Store"};
+    const bool mounted = media(game, folder);
+    eq("ZIP de programme : lecteur GEMDOS", mounted && !folder.empty() && disks.empty(), true);
+    if (mounted && !folder.empty()) {
+        const fs::path root(folder);
+        eq("GEMDOS : dossier d'emballage retiré et données conservées",
+           fs::is_regular_file(root / "DEMO.ToS") && fs::is_regular_file(root / "DATA/LEVEL.DAT")
+           && fs::is_directory(root / "EMPTY") && !fs::exists(root / "outside.PRG")
+           && !fs::exists(root / "__MACOSX"), true);
+        std::ofstream(root / "DATA/LEVEL.DAT") << "SAVED";
+        fs::remove(root / "DEMO.ToS");
+        eq("GEMDOS : écritures et suppressions conservées à la réouverture",
+           media(game, folder) && fs::path(folder) == root &&
+           fs::file_size(root / "DATA/LEVEL.DAT") == 5 && !fs::exists(root / "DEMO.ToS"), true);
+    }
+    eq("GEMDOS : chemin ambigu refusé sans dossier partiel",
+       !media({"DEMO.PRG", "DATA", "DATA/LEVEL.DAT"}, folder) && folder.empty(), true);
+    eq("GEMDOS : les métadonnées ne sont pas un programme",
+       !media({"README.TXT", "__MACOSX/DEMO.PRG"}, folder) && folder.empty(), true);
     // Chasse du 2026-12-08 : l'archive était lue en entier avant tout contrôle. Un fichier
     // creux de plus de 1 Gio occupait autant de mémoire avant d'être refusé comme « pas un
     // zip » ; un dossier nommé .zip passait pour un fichier illisible. Échoue sans le

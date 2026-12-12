@@ -1,34 +1,30 @@
 # Community 509
 
-> 10 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
-- **.write()** (2 connections) — `tests/psg_reset_logic.cpp`
-- **vector** (1 connections)
-- **Bus** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/psg_reset_logic.cpp`
-- **portACalls** (1 connections) — `tests/psg_reset_logic.cpp`
-- **portBCalls** (1 connections) — `tests/psg_reset_logic.cpp`
-- **printed** (1 connections) — `tests/psg_reset_logic.cpp`
-- **psg** (1 connections) — `tests/psg_reset_logic.cpp`
+- **Phase** (8 connections) — `src/io/Ncr5380.hpp`
+- **Command** (1 connections) — `src/io/Ncr5380.hpp`
+- **DataIn** (1 connections) — `src/io/Ncr5380.hpp`
+- **DataOut** (1 connections) — `src/io/Ncr5380.hpp`
+- **Free** (1 connections) — `src/io/Ncr5380.hpp`
+- **MessageIn** (1 connections) — `src/io/Ncr5380.hpp`
+- **MessageOut** (1 connections) — `src/io/Ncr5380.hpp`
+- **Status** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/psg_reset_logic.cpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

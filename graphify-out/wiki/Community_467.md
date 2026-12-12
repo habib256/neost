@@ -1,54 +1,55 @@
 # Community 467
 
-> 76 nodes
+> 130 nodes
 
 ## Key Concepts
 
+- **.runTo()** (102 connections) — `src/core/Scheduler.hpp`
 - **.setCallback()** (95 connections) — `src/core/Scheduler.hpp`
 - **.write8()** (73 connections) — `src/io/Mfp.hpp`
+- **.read8()** (69 connections) — `src/io/Mfp.hpp`
 - **.setLiveClock()** (65 connections) — `src/core/Scheduler.hpp`
+- **.nextDue()** (57 connections) — `src/core/Scheduler.hpp`
 - **.reset()** (40 connections) — `src/io/Fdc.hpp`
 - **.reset()** (34 connections) — `src/core/YM2149.hpp`
+- **.now()** (31 connections) — `src/core/Scheduler.hpp`
 - **.setScheduler()** (27 connections) — `src/io/Fdc.hpp`
 - **.setPortASink()** (26 connections) — `src/core/YM2149.hpp`
 - **.write8()** (23 connections) — `src/io/Ikbd.hpp`
 - **.setHostWriteBack()** (23 connections) — `src/io/Fdc.hpp`
+- **.setScheduler()** (23 connections) — `src/io/Mfp.hpp`
+- **testMfpAsyncBreak()** (21 connections) — `tests/mfp_async_break_logic.cpp`
+- **.serialize()** (20 connections) — `src/io/Mfp.hpp`
+- **testDmaSoundMono()** (20 connections) — `tests/dmasound_mono_logic.cpp`
 - **testFdcTiming()** (18 connections) — `tests/fdc_timing_logic.cpp`
+- **testMfpTurnaround()** (18 connections) — `tests/mfp_turnaround_logic.cpp`
+- **testMfpRxTiming()** (17 connections) — `tests/mfp_rx_timing_logic.cpp`
+- **.receiveByte()** (16 connections) — `src/io/Mfp.hpp`
 - **.setSoundSink()** (16 connections) — `src/io/Fdc.hpp`
 - **.setScheduler()** (16 connections) — `src/io/Ikbd.hpp`
-- **.MegaSteRig()** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **.FdcRig()** (12 connections) — `tests/fuzz_diskimage.cpp`
-- **.Rig()** (12 connections) — `tests/fdc_live_media_logic.cpp`
-- **.Rig()** (12 connections) — `tests/fdc_media_change_logic.cpp`
-- **.Rig()** (12 connections) — `tests/fdc_selection_logic.cpp`
-- **.Rig()** (12 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.Rig()** (12 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **.Rig()** (12 connections) — `tests/stx_written_track_logic.cpp`
-- **.Rig()** (12 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.Rig()** (12 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.Rig()** (12 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.Rig()** (12 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.Rig()** (12 connections) — `tests/stx_read_address_crc_logic.cpp`
-- *... and 51 more nodes in this community*
+- **testMfpRxEnable()** (16 connections) — `tests/mfp_rx_enable_logic.cpp`
+- **testMfpUnderrunClear()** (16 connections) — `tests/mfp_underrun_clear_logic.cpp`
+- *... and 105 more nodes in this community*
 
 ## Relationships
 
-- [Community 499](Community_499.md) (69 shared connections)
-- [Community 6](Community_6.md) (57 shared connections)
-- [Community 12](Community_12.md) (33 shared connections)
-- [Community 7](Community_7.md) (26 shared connections)
-- [Community 13](Community_13.md) (11 shared connections)
-- [Community 28](Community_28.md) (11 shared connections)
-- [Community 187](Community_187.md) (10 shared connections)
-- [Community 71](Community_71.md) (6 shared connections)
-- [Community 334](Community_334.md) (6 shared connections)
-- [Community 191](Community_191.md) (6 shared connections)
-- [Community 642](Community_642.md) (6 shared connections)
-- [Community 230](Community_230.md) (5 shared connections)
+- [Community 6](Community_6.md) (98 shared connections)
+- [Community 18](Community_18.md) (92 shared connections)
+- [Community 12](Community_12.md) (37 shared connections)
+- [Community 475](Community_475.md) (32 shared connections)
+- [Community 334](Community_334.md) (31 shared connections)
+- [Community 7](Community_7.md) (23 shared connections)
+- [Community 499](Community_499.md) (20 shared connections)
+- [Community 287](Community_287.md) (17 shared connections)
+- [Community 191](Community_191.md) (17 shared connections)
+- [Community 13](Community_13.md) (17 shared connections)
+- [Community 25](Community_25.md) (16 shared connections)
+- [Community 20](Community_20.md) (16 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Bus.hpp`
 - `src/core/DmaSound.hpp`
 - `src/core/Scheduler.hpp`
 - `src/core/YM2149.hpp`
@@ -67,12 +68,11 @@
 - `tests/fdc_force_interrupt_logic.cpp`
 - `tests/fdc_live_media_logic.cpp`
 - `tests/fdc_media_change_logic.cpp`
-- `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 102 (16%)
-- INFERRED: 544 (84%)
+- EXTRACTED: 212 (19%)
+- INFERRED: 903 (81%)
 - AMBIGUOUS: 0 (0%)
 
 ---

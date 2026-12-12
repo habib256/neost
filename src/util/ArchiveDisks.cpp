@@ -116,8 +116,95 @@ std::string cachedUnpackDir(const std::string& archive, const std::string& cache
     return fs::is_directory(dir, ec) ? dir.string() : std::string();
 }
 
-bool unpackFloppies(const std::string& archive, const std::string& cacheRoot,
-                    std::vector<std::string>& disks, std::string* err) {
+namespace {
+
+struct ArchiveEntry { fs::path rel; std::size_t index; };
+
+#ifdef _WIN32
+bool usableArchivePath(const fs::path& path) {
+    for (const auto& part : path) {
+        const std::string name = part.string();
+        if (name.find_first_of("<>:\"|?*") != std::string::npos || name.back() == '.' || name.back() == ' ')
+            return false;
+        auto base = lowerOf(name.substr(0, name.find('.')));
+        base.erase(base.find_last_not_of(' ') + 1);
+        if (base == "con" || base == "prn" || base == "aux" || base == "nul" ||
+            base == "conin$" || base == "conout$" ||
+            (base.size() == 4 && (base.compare(0, 3, "com") == 0 || base.compare(0, 3, "lpt") == 0)
+             && base[3] >= '0' && base[3] <= '9')) return false;
+    }
+    return true;
+}
+#endif
+
+bool unpackGemdos(Reader& reader, const std::vector<ArchiveEntry>& entries,
+                  const fs::path& root, std::string& gemdosDir, std::string& err) {
+    const auto& members = reader.members();
+    uint64_t size = 0;
+    for (const auto& entry : entries) size += members[entry.index].size;
+    if (size > Reader::kMaxUnpacked) { err = "GEMDOS archive too large"; return false; }
+
+    // Comme dans le lecteur web, retire le dossier d'emballage d'un seul jeu,
+    // sauf s'il désigne une lettre de lecteur GEMDOS.
+    const fs::path top = *entries.front().rel.begin();
+    const std::string letter = lowerOf(top.string());
+    const bool driveLetter = letter.size() == 1 && letter[0] >= 'c' && letter[0] <= 'z';
+    const bool unwrap = !driveLetter && std::all_of(entries.begin(), entries.end(), [&](const ArchiveEntry& e) {
+        return *e.rel.begin() == top && (e.rel != top || members[e.index].directory);
+    });
+
+    const fs::path drive = root / "drive";
+    std::error_code ec;
+    if (fs::is_directory(fs::symlink_status(drive, ec))) { gemdosDir = drive.string(); return true; }
+    err = "cannot create the GEMDOS archive cache";
+    fs::create_directories(root.parent_path(), ec);
+    if (ec) return false;
+    // Une extraction complète devient visible en un seul renommage. Le dossier
+    // « drive » distingue une copie publiée, même si le jeu a effacé son contenu.
+    fs::path stage;
+    for (int i = 0; i < 128; ++i) {
+        const auto candidate = root.string() + ".part-" + std::to_string(i);
+        if (fs::create_directory(candidate, ec)) { stage = candidate; break; }
+        if (ec && ec != std::errc::file_exists) return false;
+    }
+    if (stage.empty()) return false;
+    struct Cleanup {
+        fs::path path;
+        ~Cleanup() { std::error_code ignored; if (!path.empty()) fs::remove_all(path, ignored); }
+    } cleanup{stage};
+    if (!fs::create_directory(stage / "drive", ec)) return false;
+    std::vector<uint8_t> data;
+    for (const auto& entry : entries) {
+        if (unwrap && entry.rel == top) continue;
+        const fs::path path = stage / "drive" / (unwrap ? entry.rel.lexically_relative(top) : entry.rel);
+        err = "cannot write " + entry.rel.generic_string();
+        if (members[entry.index].directory) {
+            fs::create_directories(path, ec);
+            if (ec) return false;
+            continue;
+        }
+        fs::create_directories(path.parent_path(), ec);
+        if (ec) return false;
+        const bool exists = fs::exists(path, ec);
+        if (exists || ec) return false;
+        if (!reader.extract(entry.index, data, &err)) return false;
+        std::ofstream file(path, std::ios::binary);
+        if (!data.empty()) file.write(reinterpret_cast<const char*>(data.data()), std::streamsize(data.size()));
+        file.close();
+        if (!file) { err = "cannot write " + entry.rel.generic_string(); return false; }
+    }
+    fs::rename(stage, root, ec);
+    if (!ec) cleanup.path.clear();
+    else if (!fs::is_directory(fs::symlink_status(drive, ec))) {
+        err = "cannot publish the GEMDOS archive cache";
+        return false;
+    }
+    gemdosDir = drive.string();
+    return true;
+}
+
+bool unpackArchive(const std::string& archive, const std::string& cacheRoot,
+                   std::vector<std::string>& disks, std::string* gemdosDir, std::string* err) {
     disks.clear();
     auto fail = [&](const std::string& why) { if (err) *err = why; return false; };
     std::vector<uint8_t> raw;
@@ -144,15 +231,34 @@ bool unpackFloppies(const std::string& archive, const std::string& cacheRoot,
     if (!reader.open(raw, &e)) return fail(e);
     struct Found { std::string key, rel; std::size_t index; };
     std::vector<Found> found;
+    std::vector<ArchiveEntry> entries;
+    const bool allowGemdos = gemdosDir && isZip(raw);
+    bool hasFloppy = false, hasProgram = false;
     for (std::size_t i = 0; i < reader.members().size(); ++i) {
         const Member& m = reader.members()[i];
-        if (m.directory) continue;
         const std::string rel = safeMemberPath(m.name);
-        if (rel.empty() || isMacMetadata(rel) || !romprobe::isFloppyImageName(rel)) continue;
-        if (m.size > kMaxFloppyBytes) continue;          // Fdc::loadImage ne le monterait pas
-        found.push_back({lowerOf(rel), rel, i});
+        if (rel.empty() || isMacMetadata(rel)) continue;
+        if (!m.directory && romprobe::isFloppyImageName(rel)) {
+            hasFloppy = true;
+            if (m.size <= kMaxFloppyBytes) found.push_back({lowerOf(rel), rel, i});
+        }
+        if (allowGemdos && rel.find(':') == std::string::npos && fs::path(rel).filename() != ".DS_Store") {
+#ifdef _WIN32
+            if (!usableArchivePath(rel)) continue;
+#endif
+            entries.push_back({fs::path(rel), i});
+            if (!m.directory) {
+                const std::string ext = extOf(rel);
+                hasProgram = hasProgram || ext == ".prg" || ext == ".tos";
+            }
+        }
     }
-    if (found.empty()) return fail("no floppy image in the archive");
+    if (!hasFloppy && allowGemdos && hasProgram) {
+        const auto gemdosRoot = cacheGroup(archive, fs::path(cacheRoot) / "gemdos", raw.size()) / key;
+        return unpackGemdos(reader, entries, gemdosRoot, *gemdosDir, e) ? true : fail(e);
+    }
+    if (found.empty()) return fail(allowGemdos && !hasFloppy
+        ? "no floppy image or PRG/TOS program in the archive" : "no floppy image in the archive");
     std::sort(found.begin(), found.end(), [](const Found& a, const Found& b) { return a.key < b.key; });
     std::string lastErr;
     for (const Found& f : found) {
@@ -170,6 +276,19 @@ bool unpackFloppies(const std::string& archive, const std::string& cacheRoot,
     }
     if (disks.empty()) return fail(lastErr.empty() ? std::string("no floppy could be unpacked") : lastErr);
     return true;
+}
+
+}  // namespace
+
+bool unpackFloppies(const std::string& archive, const std::string& cacheRoot,
+                    std::vector<std::string>& disks, std::string* err) {
+    return unpackArchive(archive, cacheRoot, disks, nullptr, err);
+}
+
+bool unpackMedia(const std::string& archive, const std::string& cacheRoot,
+                 std::vector<std::string>& disks, std::string& gemdosDir, std::string* err) {
+    gemdosDir.clear();
+    return unpackArchive(archive, cacheRoot, disks, &gemdosDir, err);
 }
 
 std::vector<std::string> unpackedFloppies(const std::string& dir) {

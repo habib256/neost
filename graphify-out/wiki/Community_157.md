@@ -1,65 +1,60 @@
 # Community 157
 
-> 26 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **MachineType** (82 connections) — `src/core/MachineType.hpp`
-- **TosInfo** (17 connections) — `src/core/TosChoice.hpp`
-- **.switchTos()** (10 connections) — `src/core/Machine.hpp`
-- **.adjustMachineForTosVersion()** (9 connections) — `src/core/Machine.hpp`
-- **2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur** (9 connections) — `CHANGELOG.md`
-- **.finishTosSwitch_()** (7 connections) — `src/core/Machine.hpp`
-- **machineLabel()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
-- **tt_ciin_logic.cpp** (6 connections) — `tests/tt_ciin_logic.cpp`
-- **effectiveNtsc()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **versionRank()** (3 connections) — `src/core/TosChoice.cpp`
-- **testCiin()** (3 connections) — `tests/tt_ciin_logic.cpp`
-- **testTtCiin()** (3 connections) — `tests/tt_ciin_logic.cpp`
-- **vector** (1 connections)
-- **size_t** (1 connections)
-- **Falcon** (1 connections) — `src/core/MachineType.hpp`
-- **MegaSt** (1 connections) — `src/core/MachineType.hpp`
-- **MegaSte** (1 connections) — `src/core/MachineType.hpp`
-- **St** (1 connections) — `src/core/MachineType.hpp`
-- **Ste** (1 connections) — `src/core/MachineType.hpp`
-- **Tt** (1 connections) — `src/core/MachineType.hpp`
-- **country** (1 connections) — `src/core/TosChoice.hpp`
-- **emuTos** (1 connections) — `src/core/TosChoice.hpp`
-- **ntsc** (1 connections) — `src/core/TosChoice.hpp`
-- **size** (1 connections) — `src/core/TosChoice.hpp`
-- *... and 1 more nodes in this community*
+- **bus030_logic.cpp** (21 connections) — `tests/bus030_logic.cpp`
+- **testBus030Cycles()** (18 connections) — `tests/bus030_logic.cpp`
+- **romWith()** (17 connections) — `tests/bus030_logic.cpp`
+- **stepTimes()** (17 connections) — `tests/bus030_logic.cpp`
+- **expect()** (15 connections) — `tests/bus030_logic.cpp`
+- **testFalconMoveCache()** (8 connections) — `tests/bus030_logic.cpp`
+- **testFalconDspWordRead()** (7 connections) — `tests/bus030_logic.cpp`
+- **testFalconFieaCache()** (6 connections) — `tests/bus030_logic.cpp`
+- **testFalconFullFormatCache()** (6 connections) — `tests/bus030_logic.cpp`
+- **testFalconOperands()** (6 connections) — `tests/bus030_logic.cpp`
+- **testTtCompareDisplacement()** (6 connections) — `tests/bus030_logic.cpp`
+- **testTtImmediateRegister()** (6 connections) — `tests/bus030_logic.cpp`
+- **testTtMovepStRam()** (6 connections) — `tests/bus030_logic.cpp`
+- **testTtSubroutineStack()** (6 connections) — `tests/bus030_logic.cpp`
+- **testFalcon()** (5 connections) — `tests/bus030_logic.cpp`
+- **testFalconCacheCase()** (5 connections) — `tests/bus030_logic.cpp`
+- **testFalconDspStreamResume()** (5 connections) — `tests/bus030_logic.cpp`
+- **testFalconDspWordWrite()** (5 connections) — `tests/bus030_logic.cpp`
+- **testTt()** (5 connections) — `tests/bus030_logic.cpp`
+- **10. Suites du Falcon et travaux communs** (5 connections) — `TODO.md`
+- **2026-12-10 — MOVE du 68030 au tableau du manuel, port du DSP recalé** (3 connections) — `CHANGELOG.md`
+- **MC68030, comparaisons et appels de sous-programmes (2026-12-11)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- **vector** (2 connections)
+- **2026-12-04 — Cycles de bus du 68030 sur le Falcon et le TT** (2 connections) — `CHANGELOG.md`
+- **MC68030 : MOVE et MOVEA au tableau du 68030 (2026-12-10)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
 
 ## Relationships
 
-- [Community 19](Community_19.md) (17 shared connections)
-- [Community 10](Community_10.md) (16 shared connections)
-- [Community 47](Community_47.md) (14 shared connections)
-- [Community 41](Community_41.md) (9 shared connections)
-- [Community 142](Community_142.md) (7 shared connections)
-- [Community 85](Community_85.md) (4 shared connections)
-- [Community 475](Community_475.md) (4 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 537](Community_537.md) (3 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
-- [Community 410](Community_410.md) (3 shared connections)
-- [Community 462](Community_462.md) (3 shared connections)
+- [Community 293](Community_293.md) (8 shared connections)
+- [Community 189](Community_189.md) (2 shared connections)
+- [Community 112](Community_112.md) (2 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/TosChoice.cpp`
-- `src/core/TosChoice.hpp`
-- `src/libretro/neost_libretro.cpp`
-- `tests/tt_ciin_logic.cpp`
+- `TODO.md`
+- `extern/moira/NEOST_VENDOR.md`
+- `tests/bus030_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 124 (83%)
-- INFERRED: 26 (17%)
+- EXTRACTED: 86 (82%)
+- INFERRED: 19 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

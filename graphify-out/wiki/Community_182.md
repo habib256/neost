@@ -1,51 +1,65 @@
 # Community 182
 
-> 16 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
-- **.toInt32Truncated()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **Int** (4 connections) — `extern/moira/Moira/StrWriter.h`
-- **.toInt32()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.Ims()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **.Int()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **divisor** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **quotient** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **rem** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **small** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **unit** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **sz** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
+- **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (11 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
+- **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
+- **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
+- **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
+- **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
+- **.rdFalconNvram()** (4 connections) — `src/core/Bus.hpp`
+- **.setFalconWiring()** (4 connections) — `src/io/Mfp.hpp`
+- **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
+- **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
+- **.setPclkHz()** (3 connections) — `src/io/Scc.hpp`
+- **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
+- **YM2149** (1 connections)
+- **acc_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **accN_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **dc_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **kHpfPerStep** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **kMaxStepsPerSample** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **last_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **primed_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **step_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **ym_** (1 connections) — `src/core/PsgAdcTap.hpp`
 
 ## Relationships
 
-- [Community 98](Community_98.md) (8 shared connections)
-- [Community 63](Community_63.md) (7 shared connections)
-- [Community 36](Community_36.md) (4 shared connections)
-- [Community 202](Community_202.md) (4 shared connections)
-- [Community 74](Community_74.md) (4 shared connections)
-- [Community 109](Community_109.md) (3 shared connections)
-- [Community 424](Community_424.md) (3 shared connections)
-- [Community 112](Community_112.md) (2 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 97](Community_97.md) (2 shared connections)
-- [Community 2](Community_2.md) (1 shared connections)
+- [Community 12](Community_12.md) (8 shared connections)
+- [Community 19](Community_19.md) (4 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 28](Community_28.md) (4 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 187](Community_187.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.cpp`
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/Moira/StrWriter.h`
+- `CHANGELOG.md`
+- `TODO.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Bus.hpp`
+- `src/core/PsgAdcTap.hpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (95%)
-- INFERRED: 3 (5%)
+- EXTRACTED: 41 (60%)
+- INFERRED: 27 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

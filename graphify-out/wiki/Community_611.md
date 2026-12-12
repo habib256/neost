@@ -1,28 +1,26 @@
 # Community 611
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Rig** (7 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **.Rig()** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **Blitter** (1 connections)
-- **Bus** (1 connections)
-- **blitter** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **5. Cartouche de diagnostic Atari, RTC RP5C15, SCC Z85C30** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Relationships
 
-- [Community 557](Community_557.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 692](Community_692.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_reset_retention_logic.cpp`
+- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

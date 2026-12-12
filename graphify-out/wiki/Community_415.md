@@ -1,34 +1,40 @@
 # Community 415
 
-> 10 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Port** (7 connections) — `src/audio/MidiAlsa.hpp`
-- **enumerate()** (6 connections) — `src/audio/MidiAlsa.hpp`
-- **endpoints()** (4 connections) — `src/audio/MidiAlsa.hpp`
-- **cardLongname()** (3 connections) — `src/audio/MidiAlsa.hpp`
-- **vector** (2 connections)
-- **string** (1 connections)
-- **snd_seq_t** (1 connections)
-- **client** (1 connections) — `src/audio/MidiAlsa.hpp`
-- **ep** (1 connections) — `src/audio/MidiAlsa.hpp`
-- **port** (1 connections) — `src/audio/MidiAlsa.hpp`
+- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
+- **.hostRxPending()** (5 connections) — `src/io/Mfp.hpp`
+- **.serialBaud()** (3 connections) — `src/io/Mfp.hpp`
+- **Mfp** (3 connections)
+- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
+- **.rxRoom()** (2 connections) — `src/net/HayesModem.cpp`
+- **.baud()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
+- **size_t** (2 connections)
+- **lines_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 93](Community_93.md) (2 shared connections)
-- [Community 633](Community_633.md) (1 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 467](Community_467.md) (3 shared connections)
+- [Community 58](Community_58.md) (2 shared connections)
+- [Community 154](Community_154.md) (1 shared connections)
+- [Community 400](Community_400.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiAlsa.hpp`
+- `src/io/Mfp.hpp`
+- `src/net/HayesModem.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 16 (67%)
+- INFERRED: 8 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

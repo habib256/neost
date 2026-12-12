@@ -1,57 +1,52 @@
 # Community 177
 
-> 28 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **CrtEffectStack.cpp** (20 connections) — `src/gui/CrtEffectStack.cpp`
-- **OpenGLShader.cpp** (17 connections) — `src/gui/OpenGLShader.cpp`
-- **compileShaderProgram()** (6 connections) — `src/gui/OpenGLShader.cpp`
-- **GlslDialect** (4 connections) — `src/gui/OpenGLShader.cpp`
-- **CrtEffectStack::initialize()** (4 connections) — `src/gui/CrtEffectStack.cpp`
-- **framebufferTexture2DCompat()** (4 connections) — `src/gui/CrtEffectStack.cpp`
-- **glslDialects()** (4 connections) — `src/gui/OpenGLShader.cpp`
-- **GLuint** (4 connections)
-- **bindFramebufferCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
-- **deleteFramebuffersCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
-- **genFramebuffersCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
-- **compileOne()** (3 connections) — `src/gui/OpenGLShader.cpp`
-- **loadEntryPoints()** (3 connections) — `src/gui/OpenGLShader.cpp`
-- **OpenGLShader.h** (3 connections) — `src/gui/OpenGLShader.h`
-- **GLenum** (3 connections)
-- **gl** (3 connections)
-- **glext** (3 connections)
-- **checkFramebufferStatusCompat()** (2 connections) — `src/gui/CrtEffectStack.cpp`
-- **loadEntryPoints()** (2 connections) — `src/gui/CrtEffectStack.cpp`
-- **string** (2 connections)
-- **GLsizei** (2 connections)
-- **gl3** (2 connections)
-- **CrtEffectStack::CrtEffectStack()** (1 connections) — `src/gui/CrtEffectStack.cpp`
-- **shaderRunningOnGLES()** (1 connections) — `src/gui/OpenGLShader.cpp`
-- **vector** (1 connections)
-- *... and 3 more nodes in this community*
+- **Rig** (27 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.data()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **live** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **psg** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **sched** (1 connections) — `tests/stx_sector_dam_logic.cpp`
 
 ## Relationships
 
-- [Community 32](Community_32.md) (8 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 466](Community_466.md) (3 shared connections)
-- [Community 470](Community_470.md) (2 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
-- [Community 430](Community_430.md) (1 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
-- [Community 462](Community_462.md) (1 shared connections)
+- [Community 467](Community_467.md) (6 shared connections)
+- [Community 287](Community_287.md) (3 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 187](Community_187.md) (2 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtEffectStack.cpp`
-- `src/gui/OpenGLShader.cpp`
-- `src/gui/OpenGLShader.h`
+- `tests/stx_sector_dam_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 61 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 37 (77%)
+- INFERRED: 11 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

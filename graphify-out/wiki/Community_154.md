@@ -13,12 +13,12 @@
 - **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
 - **.listen()** (8 connections) — `src/net/HayesModem.hpp`
 - **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
-- **.out()** (7 connections) — `src/net/HayesModem.hpp`
 - **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
 - **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
 - **string** (7 connections)
 - **dial_** (6 connections) — `src/net/HayesModem.hpp`
 - **.dropIncoming()** (6 connections) — `src/net/HayesModem.hpp`
+- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
 - **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
 - **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
 - **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
@@ -32,18 +32,18 @@
 
 ## Relationships
 
-- [Community 56](Community_56.md) (25 shared connections)
-- [Community 333](Community_333.md) (9 shared connections)
-- [Community 400](Community_400.md) (5 shared connections)
-- [Community 174](Community_174.md) (3 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
+- [Community 56](Community_56.md) (21 shared connections)
+- [Community 333](Community_333.md) (7 shared connections)
+- [Community 32](Community_32.md) (5 shared connections)
+- [Community 19](Community_19.md) (4 shared connections)
+- [Community 552](Community_552.md) (4 shared connections)
+- [Community 731](Community_731.md) (4 shared connections)
+- [Community 38](Community_38.md) (3 shared connections)
 - [Community 76](Community_76.md) (2 shared connections)
 - [Community 24](Community_24.md) (2 shared connections)
-- [Community 65](Community_65.md) (2 shared connections)
 - [Community 475](Community_475.md) (2 shared connections)
 - [Community 557](Community_557.md) (2 shared connections)
 - [Community 551](Community_551.md) (2 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 93 (73%)
-- INFERRED: 35 (27%)
+- EXTRACTED: 92 (72%)
+- INFERRED: 36 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,25 +1,27 @@
 # Community 673
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **case_disk_control_state()** (5 connections) — `tools/run_libretro.py`
-- **legacy()** (1 connections) — `tools/run_libretro.py`
-- **tray()** (1 connections) — `tools/run_libretro.py`
-- **Les états rétablissent le disque monté, le tiroir et la sélection en attente.** (1 connections) — `tools/run_libretro.py`
+- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
+- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
+- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
+- **vector** (1 connections)
+- **Sector** (1 connections)
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/io/WrittenTrack.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

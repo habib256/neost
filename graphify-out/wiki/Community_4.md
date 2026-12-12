@@ -1,6 +1,6 @@
 # Community 4
 
-> 97 nodes
+> 85 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,7 @@
 - **.sync()** (16 connections) — `src/core/Cpu68k.cpp`
 - **.bus030Cycle()** (14 connections) — `src/core/Cpu68k.cpp`
 - **.faultOrHalt()** (14 connections) — `src/core/Cpu68k.cpp`
-- **.getPC0()** (12 connections) — `extern/moira/Moira/Moira.h`
+- **.willAccessBus()** (14 connections) — `src/core/Cpu68k.cpp`
 - **.latchDb()** (12 connections) — `src/core/Cpu68k.cpp`
 - **.read8()** (12 connections) — `src/core/Cpu68k.cpp`
 - **.write16()** (12 connections) — `src/core/Cpu68k.cpp`
@@ -29,40 +29,37 @@
 - **.busDiag()** (8 connections) — `src/core/Cpu68k.cpp`
 - **.card040Cycle()** (8 connections) — `src/core/Cpu68k.cpp`
 - **.dspHostDone()** (8 connections) — `src/core/Cpu68k.cpp`
-- *... and 72 more nodes in this community*
+- *... and 60 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (53 shared connections)
-- [Community 125](Community_125.md) (15 shared connections)
+- [Community 2](Community_2.md) (45 shared connections)
 - [Community 27](Community_27.md) (14 shared connections)
-- [Community 370](Community_370.md) (12 shared connections)
-- [Community 292](Community_292.md) (10 shared connections)
-- [Community 284](Community_284.md) (10 shared connections)
-- [Community 112](Community_112.md) (10 shared connections)
-- [Community 16](Community_16.md) (8 shared connections)
-- [Community 41](Community_41.md) (6 shared connections)
-- [Community 230](Community_230.md) (3 shared connections)
-- [Community 499](Community_499.md) (3 shared connections)
+- [Community 125](Community_125.md) (14 shared connections)
+- [Community 16](Community_16.md) (11 shared connections)
+- [Community 370](Community_370.md) (10 shared connections)
+- [Community 292](Community_292.md) (9 shared connections)
+- [Community 112](Community_112.md) (9 shared connections)
+- [Community 284](Community_284.md) (9 shared connections)
+- [Community 19](Community_19.md) (4 shared connections)
+- [Community 499](Community_499.md) (4 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
 - [Community 66](Community_66.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
 - `docs/PERFORMANCE.md`
-- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - `extern/moira/Moira/Moira.cpp`
 - `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
 - `src/core/Cpu68k.cpp`
 - `src/core/Crossbar.hpp`
 - `src/io/GemdosHd.hpp`
+- `tools/moira_bare_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 320 (76%)
-- INFERRED: 100 (24%)
+- EXTRACTED: 298 (76%)
+- INFERRED: 92 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,14 +1,13 @@
 # Community 376
 
-> 43 nodes
+> 41 nodes
 
 ## Key Concepts
 
 - **Archive.cpp** (31 connections) — `src/util/Archive.cpp`
-- **unpackFloppies()** (17 connections) — `src/util/ArchiveDisks.cpp`
 - **Reader::SevenZip** (16 connections) — `src/util/Archive.cpp`
 - **.open()** (13 connections) — `src/util/Archive.hpp`
-- **.extract()** (11 connections) — `src/util/Archive.hpp`
+- **.extract()** (12 connections) — `src/util/Archive.hpp`
 - **vector** (11 connections)
 - **extractZip()** (10 connections) — `src/util/Archive.cpp`
 - **gunzip()** (10 connections) — `src/util/Archive.cpp`
@@ -20,46 +19,45 @@
 - **inflateRaw()** (5 connections) — `src/util/Archive.cpp`
 - **utf16ToUtf8()** (5 connections) — `src/util/Archive.cpp`
 - **isGzip()** (4 connections) — `src/util/Archive.cpp`
+- **isZip()** (4 connections) — `src/util/Archive.cpp`
 - **le16()** (4 connections) — `src/util/Archive.cpp`
 - **le32()** (4 connections) — `src/util/Archive.cpp`
 - **safeMemberPath()** (4 connections) — `src/util/Archive.cpp`
 - **szError()** (4 connections) — `src/util/Archive.cpp`
-- **2026-11-27 — Restes de la chasse : TAI au RESET, états forgés, web, fuzz des archives** (4 connections) — `CHANGELOG.md`
 - **LookToRead2_CreateVTable()** (3 connections) — `extern/lzma/7zStream.c`
 - **is7z()** (3 connections) — `src/util/Archive.cpp`
-- **isZip()** (3 connections) — `src/util/Archive.cpp`
 - **size_t** (3 connections)
-- *... and 18 more nodes in this community*
+- **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
+- **size** (2 connections) — `src/util/Archive.cpp`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 503](Community_503.md) (11 shared connections)
-- [Community 166](Community_166.md) (5 shared connections)
-- [Community 222](Community_222.md) (4 shared connections)
-- [Community 47](Community_47.md) (3 shared connections)
-- [Community 466](Community_466.md) (3 shared connections)
+- [Community 196](Community_196.md) (7 shared connections)
+- [Community 164](Community_164.md) (5 shared connections)
+- [Community 32](Community_32.md) (5 shared connections)
+- [Community 166](Community_166.md) (4 shared connections)
 - [Community 285](Community_285.md) (2 shared connections)
 - [Community 122](Community_122.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 164](Community_164.md) (2 shared connections)
+- [Community 466](Community_466.md) (2 shared connections)
+- [Community 362](Community_362.md) (2 shared connections)
 - [Community 9](Community_9.md) (2 shared connections)
 - [Community 349](Community_349.md) (1 shared connections)
-- [Community 462](Community_462.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
+- [Community 222](Community_222.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `DEV.md`
 - `extern/lzma/7zStream.c`
 - `extern/lzma/7zTypes.h`
 - `src/util/Archive.cpp`
 - `src/util/Archive.hpp`
-- `src/util/ArchiveDisks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 114 (84%)
-- INFERRED: 22 (16%)
+- EXTRACTED: 105 (85%)
+- INFERRED: 18 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

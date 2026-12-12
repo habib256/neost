@@ -1,61 +1,66 @@
 # Community 114
 
-> 24 nodes
+> 36 nodes
 
 ## Key Concepts
 
+- **.geometry()** (25 connections) — `src/core/Shifter.hpp`
+- **.read8()** (16 connections) — `src/core/Shifter.hpp`
 - **Vidéo (Shifter)** (15 connections) — `docs/IMPLEMENTED.md`
-- **4. Ce qui RESTE — l'angle « précision cycle »** (8 connections) — `docs/CYCLE_ACCURACY.md`
-- **Précision cycle — modèle, acquis, restant (oracle : Hatari)** (7 connections) — `docs/CYCLE_ACCURACY.md`
-- **2. Le modèle d'Hatari (l'architecture cible)** (6 connections) — `docs/CYCLE_ACCURACY.md`
-- **.syncFrameEnd_()** (5 connections) — `src/core/Machine.hpp`
-- **.commitScanline()** (4 connections) — `src/core/Shifter.hpp`
-- **3. Ce qui est ACQUIS (phases 0-6 + extensions)** (4 connections) — `docs/CYCLE_ACCURACY.md`
-- **Geometry** (3 connections) — `tools/libretro_frontend.py`
-- **.detectPhaseScroll()** (3 connections) — `src/core/Shifter.hpp`
-- **.glueSelfTest()** (2 connections) — `src/core/Shifter.hpp`
-- **P1 — Registres vidéo STE : 2 restes** (2 connections) — `docs/CYCLE_ACCURACY.md`
-- **P2 — Restes vidéo « plan »** (2 connections) — `docs/CYCLE_ACCURACY.md`
-- **P3 — Précision « démos extrêmes »** (2 connections) — `docs/CYCLE_ACCURACY.md`
-- **1. Pourquoi — le timing au cycle change le comportement** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **2.1 Une horloge globale, des compteurs par instruction (`cycles.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **2.2 Ordonnanceur d'événements datés (`cycInt.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **2.3 Unité interne CPU↔MFP (anti-arrondi)** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **2.4 Vidéo au cycle (`video.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **2.5 MFP (`mfp.c`) et FDC (`fdc.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **5. Décisions rouvertes (2026-11-03)** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **6. Méthode de validation** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **✅ Beam-sync : CLOS (2026-07-09, complété 2026-08-06) — ex-P1 de tête** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **P2 — Blitter non-hog (`blitter.c:251,395`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **P3 — Horloges & divers** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **Shifter::endVideoLine()** (14 connections) — `src/core/VideoCounter.cpp`
+- **lineLenAttrEnv()** (12 connections) — `src/core/ShifterInternal.hpp`
+- **.videoCounter()** (10 connections) — `src/core/Shifter.hpp`
+- **Shifter::videoCounter()** (7 connections) — `src/core/VideoCounter.cpp`
+- **Shifter::writeVideoCounterByte()** (7 connections) — `src/core/VideoCounter.cpp`
+- **VideoGlue::replayGlue()** (7 connections) — `src/core/VideoGlue.cpp`
+- **envFlag()** (7 connections) — `src/core/ShifterInternal.hpp`
+- **A32 — le Shifter perd 1 586 lignes, le GLUE vidéo retrouve son nom (2026-08-28)** (7 connections) — `CHANGELOG.md`
+- **Bug hunt multi-agents (2026-07-29)** (7 connections) — `CHANGELOG.md`
+- **Shifter::timerBFrameCycleForLine()** (6 connections) — `src/core/VideoGlue.cpp`
+- **.commitAnchor()** (5 connections) — `src/core/Shifter.hpp`
+- **.timerBPosForLine()** (4 connections) — `src/core/Shifter.hpp`
+- **Shifter::beamPos()** (4 connections) — `src/core/VideoCounter.cpp`
+- **Shifter::lineLenEnv()** (4 connections) — `src/core/Shifter.cpp`
+- **Shifter::lineStoppedOver()** (4 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::realLinePos()** (4 connections) — `src/core/VideoGlue.cpp`
+- **glueLineLenFor()** (4 connections) — `src/core/VideoGlue.cpp`
+- **beamClock_** (4 connections) — `src/core/Shifter.hpp`
+- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
+- **.rdShifter()** (3 connections) — `src/core/Bus.hpp`
+- **.beamLineActive()** (3 connections) — `src/core/Shifter.hpp`
+- **.syncCpuBus()** (3 connections) — `src/core/Shifter.hpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 169](Community_169.md) (2 shared connections)
-- [Community 5](Community_5.md) (2 shared connections)
-- [Community 396](Community_396.md) (2 shared connections)
-- [Community 321](Community_321.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
+- [Community 5](Community_5.md) (19 shared connections)
+- [Community 466](Community_466.md) (14 shared connections)
+- [Community 169](Community_169.md) (11 shared connections)
+- [Community 19](Community_19.md) (8 shared connections)
+- [Community 215](Community_215.md) (6 shared connections)
+- [Community 214](Community_214.md) (6 shared connections)
+- [Community 130](Community_130.md) (6 shared connections)
+- [Community 41](Community_41.md) (5 shared connections)
+- [Community 120](Community_120.md) (5 shared connections)
+- [Community 396](Community_396.md) (5 shared connections)
+- [Community 353](Community_353.md) (4 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
 
 ## Source Files
 
-- `docs/CYCLE_ACCURACY.md`
+- `CHANGELOG.md`
 - `docs/IMPLEMENTED.md`
-- `src/core/Machine.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Shifter.cpp`
 - `src/core/Shifter.hpp`
-- `tools/libretro_frontend.py`
+- `src/core/ShifterInternal.hpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (54%)
-- INFERRED: 23 (46%)
+- EXTRACTED: 84 (52%)
+- INFERRED: 78 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

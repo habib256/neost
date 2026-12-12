@@ -1,47 +1,51 @@
 # Community 196
 
-> 20 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **FdcRig** (22 connections) — `tests/fuzz_diskimage.cpp`
-- **.data()** (6 connections) — `tests/fuzz_diskimage.cpp`
-- **.finish()** (6 connections) — `tests/fuzz_diskimage.cpp`
-- **.mode()** (5 connections) — `tests/fuzz_diskimage.cpp`
-- **.reg()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **.dma()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **.cmd()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **.irq()** (3 connections) — `tests/fuzz_diskimage.cpp`
-- **.select()** (2 connections) — `tests/fuzz_diskimage.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **fdc** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **live** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **mfp** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **psg** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **sched** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **unpackArchive()** (23 connections) — `src/util/ArchiveDisks.cpp`
+- **string** (11 connections)
+- **unpackGemdos()** (10 connections) — `src/util/ArchiveDisks.cpp`
+- **path** (9 connections)
+- **lowerOf()** (7 connections) — `src/util/ArchiveDisks.cpp`
+- **vector** (7 connections)
+- **ArchiveEntry** (6 connections) — `src/util/ArchiveDisks.cpp`
+- **extOf()** (6 connections) — `src/util/ArchiveDisks.cpp`
+- **cacheGroup()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackedFloppies()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **cachedUnpackDir()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **isMacMetadata()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **readAll()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackFloppies()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackMedia()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **usableArchivePath()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **writeIfAbsent()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **isArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **isFloppyArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **size_t** (1 connections)
+- **uintmax_t** (1 connections)
+- **Reader** (1 connections)
+- **index** (1 connections) — `src/util/ArchiveDisks.cpp`
+- **rel** (1 connections) — `src/util/ArchiveDisks.cpp`
 
 ## Relationships
 
-- [Community 187](Community_187.md) (4 shared connections)
-- [Community 122](Community_122.md) (3 shared connections)
-- [Community 499](Community_499.md) (3 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
+- [Community 32](Community_32.md) (16 shared connections)
+- [Community 376](Community_376.md) (7 shared connections)
+- [Community 410](Community_410.md) (4 shared connections)
+- [Community 166](Community_166.md) (2 shared connections)
+- [Community 401](Community_401.md) (2 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fuzz_diskimage.cpp`
+- `src/util/ArchiveDisks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (78%)
-- INFERRED: 9 (22%)
+- EXTRACTED: 67 (84%)
+- INFERRED: 13 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

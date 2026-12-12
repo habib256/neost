@@ -1,59 +1,60 @@
 # Community 85
 
-> 34 nodes
+> 55 nodes
 
 ## Key Concepts
 
-- **MachinePreset** (28 connections) — `src/core/MachinePresets.hpp`
-- **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
-- **PresetMonitor** (8 connections) — `src/core/MachinePresets.hpp`
-- **pickTosForPreset()** (8 connections) — `src/core/MachinePresets.cpp`
-- **matchMachinePreset()** (7 connections) — `src/core/MachinePresets.cpp`
-- **ramOf()** (6 connections) — `src/core/MachinePresets.cpp`
-- **atariRank()** (5 connections) — `src/core/MachinePresets.cpp`
-- **presetHasFpuSocket()** (4 connections) — `src/core/MachinePresets.cpp`
-- **findMachinePreset()** (3 connections) — `src/core/MachinePresets.cpp`
-- **machinePresets()** (3 connections) — `src/core/MachinePresets.cpp`
-- **neost_boot_rom()** (3 connections) — `src/web/main_web.cpp`
-- **size_t** (3 connections)
-- **2026-12-09 — Modèles en un clic, résolution de démarrage du Falcon** (3 connections) — `CHANGELOG.md`
-- **presetFalconMonitorId()** (2 connections) — `src/core/MachinePresets.cpp`
-- **string** (1 connections)
-- **vector** (1 connections)
-- **emuTosOnly** (1 connections) — `src/core/MachinePresets.hpp`
-- **falconBootMode** (1 connections) — `src/core/MachinePresets.hpp`
-- **falconCpu** (1 connections) — `src/core/MachinePresets.hpp`
-- **falconMhz** (1 connections) — `src/core/MachinePresets.hpp`
-- **fastRamMiB** (1 connections) — `src/core/MachinePresets.hpp`
-- **fpu** (1 connections) — `src/core/MachinePresets.hpp`
-- **fpuModel** (1 connections) — `src/core/MachinePresets.hpp`
-- **id** (1 connections) — `src/core/MachinePresets.hpp`
-- **label** (1 connections) — `src/core/MachinePresets.hpp`
-- *... and 9 more nodes in this community*
+- **GmSynth** (41 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth.cpp** (17 connections) — `src/audio/GmSynth.cpp`
+- **Parser** (16 connections) — `src/audio/MidiMessageParser.hpp`
+- **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
+- **.open()** (5 connections) — `src/audio/GmSynth.hpp`
+- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
+- **Event** (4 connections) — `src/audio/GmSynth.hpp`
+- **.apply()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.byteAt()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.render()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.lastError()** (4 connections) — `src/audio/GmSynth.hpp`
+- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
+- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
+- **GmSynth::panic()** (3 connections) — `src/audio/GmSynth.cpp`
+- **.soundFont()** (3 connections) — `src/audio/GmSynth.hpp`
+- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
+- **string** (3 connections)
+- **GmSynth::clearEvents()** (2 connections) — `src/audio/GmSynth.cpp`
+- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
+- **path** (2 connections)
+- **tsf** (2 connections)
+- **.available()** (1 connections) — `src/audio/GmSynth.hpp`
+- **.available()** (1 connections) — `src/audio/GmSynth.hpp`
+- **.clearEvents()** (1 connections) — `src/audio/GmSynth.hpp`
+- **.clearEvents()** (1 connections) — `src/audio/GmSynth.hpp`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 19](Community_19.md) (6 shared connections)
-- [Community 157](Community_157.md) (4 shared connections)
-- [Community 41](Community_41.md) (4 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
-- [Community 508](Community_508.md) (2 shared connections)
-- [Community 68](Community_68.md) (2 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 462](Community_462.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 38](Community_38.md) (11 shared connections)
+- [Community 32](Community_32.md) (5 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 145](Community_145.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/MachinePresets.cpp`
-- `src/core/MachinePresets.hpp`
-- `src/web/main_web.cpp`
+- `src/audio/GmSynth.cpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/MidiMessageParser.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (90%)
-- INFERRED: 7 (10%)
+- EXTRACTED: 83 (81%)
+- INFERRED: 19 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

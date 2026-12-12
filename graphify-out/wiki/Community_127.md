@@ -1,59 +1,53 @@
 # Community 127
 
-> 30 nodes
+> 55 nodes
 
 ## Key Concepts
 
-- **FpuFormats.cpp** (27 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
-- **.toPacked()** (23 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **.fromPacked()** (20 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **RoundingMode** (19 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **FpuFormats** (15 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **BinFloat** (10 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
-- **round64()** (9 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
-- **roundMagnitude()** (9 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
-- **powerOfTen()** (8 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
-- **.fromExtended()** (6 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **.toExtended()** (6 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **.roundingMode()** (6 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **mul()** (6 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
-- **roundInteger()** (6 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
-- **digitCount()** (5 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
-- **div()** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
-- **factorMode()** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
-- **incrementsMagnitude()** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
-- **bcd()** (3 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
-- **integerPowerOfTen()** (3 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
-- **DOWN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **NEAREST** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **UP** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **exp** (1 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
-- *... and 5 more nodes in this community*
+- **** (60 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80** (39 connections) — `src/io/SoftFloatFpsp.hpp`
+- **float_status** (37 connections) — `src/io/SoftFloatFpsp.hpp`
+- **packFloatx80()** (27 connections) — `src/io/SoftFloatFpsp.hpp`
+- **propagateFloatx80NaNOneArg()** (25 connections) — `src/io/SoftFloatFpsp.hpp`
+- **extractFloatx80Exp()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
+- **extractFloatx80Frac()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
+- **extractFloatx80Sign()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
+- **float_raise()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_etox()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_logn()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
+- **float64_to_floatx80()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_lognp1()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_sinh()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **resetPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **setPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **float32_to_floatx80()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_add()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_etoxm1()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_mul()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_tan()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_acos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_asin()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_atan()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_cos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 98](Community_98.md) (29 shared connections)
-- [Community 36](Community_36.md) (16 shared connections)
-- [Community 63](Community_63.md) (14 shared connections)
-- [Community 2](Community_2.md) (7 shared connections)
-- [Community 194](Community_194.md) (5 shared connections)
-- [Community 202](Community_202.md) (3 shared connections)
-- [Community 182](Community_182.md) (2 shared connections)
-- [Community 462](Community_462.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 15](Community_15.md) (15 shared connections)
+- [Community 676](Community_676.md) (3 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 143](Community_143.md) (1 shared connections)
+- [Community 289](Community_289.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `extern/moira/Moira/FPU/FpuFormats.cpp`
-- `extern/moira/Moira/FPU/FpuFormats.h`
+- `src/io/SoftFloatFpsp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 110 (78%)
-- INFERRED: 31 (22%)
+- EXTRACTED: 469 (97%)
+- INFERRED: 15 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

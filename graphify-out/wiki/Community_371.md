@@ -1,45 +1,38 @@
 # Community 371
 
-> 11 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **areSiblingImages()** (9 connections) — `src/io/MediaScan.cpp`
-- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
-- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
-- **7. 📦 Livraison et interface** (5 connections) — `TODO.md`
-- **string** (4 connections)
-- **2026-11-25 — Libretro : le cœur `neost_libretro`** (4 connections) — `CHANGELOG.md`
-- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
-- **lowerOf()** (3 connections) — `src/io/MediaScan.cpp`
-- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
+- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
+- **condition_variable** (1 connections)
+- **mutex** (1 connections)
 - **size_t** (1 connections)
-- **vector** (1 connections)
+- **pthread_t** (1 connections)
+- **cv** (1 connections) — `src/core/EmuFiber.cpp`
+- **fiber** (1 connections) — `src/core/EmuFiber.cpp`
+- **fiberTurn** (1 connections) — `src/core/EmuFiber.cpp`
+- **host** (1 connections) — `src/core/EmuFiber.cpp`
+- **m** (1 connections) — `src/core/EmuFiber.cpp`
+- **map** (1 connections) — `src/core/EmuFiber.cpp`
+- **mapBytes** (1 connections) — `src/core/EmuFiber.cpp`
+- **quit** (1 connections) — `src/core/EmuFiber.cpp`
+- **thread** (1 connections) — `src/core/EmuFiber.cpp`
+- **ucontext_t** (1 connections)
 
 ## Relationships
 
-- [Community 32](Community_32.md) (5 shared connections)
-- [Community 189](Community_189.md) (3 shared connections)
-- [Community 92](Community_92.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 111](Community_111.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `TODO.md`
-- `src/android/AndroidMenu.cpp`
-- `src/io/MediaScan.cpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (62%)
-- INFERRED: 12 (38%)
+- EXTRACTED: 16 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,30 +1,37 @@
 # Community 561
 
-> 6 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
-- **delay()** (4 connections) — `tools/make_blankline_test.py`
-- **relative()** (4 connections) — `tools/make_blankline_test.py`
-- **label()** (3 connections) — `tools/make_blankline_test.py`
-- **w()** (3 connections) — `tools/make_blankline_test.py`
-- **Path** (1 connections)
+- **fdc_written_marks_logic.cpp** (15 connections) — `tests/fdc_written_marks_logic.cpp`
+- **testFdcWrittenMarks()** (6 connections) — `tests/fdc_written_marks_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_written_marks_logic.cpp`
+- **crc16()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
+- **field()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
+- **main()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
+- **vector** (2 connections)
+- **.equal()** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **count** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_written_marks_logic.cpp`
 
 ## Relationships
 
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 576](Community_576.md) (1 shared connections)
+- [Community 475](Community_475.md) (6 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 159](Community_159.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_blankline_test.py`
+- `tests/fdc_written_marks_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 24 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

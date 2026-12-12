@@ -1,6 +1,6 @@
 # Community 165
 
-> 40 nodes
+> 41 nodes
 
 ## Key Concepts
 
@@ -29,29 +29,28 @@
 - **_png_dims()** (3 connections) — `tools/run_etalons.py`
 - **rom_is_free()** (3 connections) — `tools/run_etalons.py`
 - **_run_one_buffered()** (3 connections) — `tools/run_etalons.py`
-- *... and 15 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 576](Community_576.md) (8 shared connections)
-- [Community 213](Community_213.md) (4 shared connections)
-- [Community 101](Community_101.md) (3 shared connections)
-- [Community 37](Community_37.md) (3 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 150](Community_150.md) (2 shared connections)
-- [Community 253](Community_253.md) (1 shared connections)
+- [Community 213](Community_213.md) (12 shared connections)
+- [Community 576](Community_576.md) (4 shared connections)
+- [Community 101](Community_101.md) (4 shared connections)
+- [Community 401](Community_401.md) (2 shared connections)
 - [Community 91](Community_91.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
+- [Community 253](Community_253.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/HATARI_AUTOMATION.md`
 - `tools/check_suite_result.py`
 - `tools/run_etalons.py`
 
 ## Audit Trail
 
-- EXTRACTED: 105 (96%)
+- EXTRACTED: 106 (96%)
 - INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 

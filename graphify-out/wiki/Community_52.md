@@ -1,6 +1,6 @@
 # Community 52
 
-> 72 nodes
+> 73 nodes
 
 ## Key Concepts
 
@@ -29,16 +29,17 @@
 - **to_smf()** (5 connections) — `tools/midi_compare.py`
 - **clamp_tempo()** (5 connections) — `tools/midi_simplify.py`
 - **short_name()** (5 connections) — `tools/midi_simplify.py`
-- *... and 47 more nodes in this community*
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
-- [Community 101](Community_101.md) (17 shared connections)
-- [Community 576](Community_576.md) (9 shared connections)
+- [Community 101](Community_101.md) (13 shared connections)
+- [Community 213](Community_213.md) (9 shared connections)
 - [Community 3](Community_3.md) (7 shared connections)
+- [Community 401](Community_401.md) (4 shared connections)
 - [Community 61](Community_61.md) (3 shared connections)
 - [Community 565](Community_565.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
+- [Community 576](Community_576.md) (2 shared connections)
 
 ## Source Files
 
@@ -48,7 +49,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 177 (97%)
+- EXTRACTED: 179 (97%)
 - INFERRED: 6 (3%)
 - AMBIGUOUS: 0 (0%)
 

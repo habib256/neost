@@ -534,10 +534,10 @@ std::string resolveData(const std::string& given, const std::string& exeDir);
 // « <dossier de neost.cfg>/archives/v2/<nom>/<taille>/<empreinte>/ », jamais réécrites (le jeu y garde
 // ce qu'il écrit), triées par nom. Vide si rien n'est montable : A.stateMsg dit pourquoi.
 std::string archiveCacheRoot(const std::string& exeDir);
-std::vector<std::string> archiveFloppies(App& A, const std::string& archive);
+std::vector<std::string> archiveDisks(App& A, const std::string& archive, std::string* gemdosDir = nullptr);
 // Chemin de montage : une archive est remplacée par sa première disquette ; tout autre
 // chemin est rendu tel quel. Vide si l'archive ne donne rien.
-std::string mountableFloppy(App& A, const std::string& path);
+std::string mountableFloppy(App& A, const std::string& path, std::string* gemdosDir = nullptr);
 // ROM par défaut d'un modèle : EmuTOS 256 Ko pour STE/MegaSTE, 192 Ko sinon.
 std::string pickTosForMachine(const std::string& machine, const std::string& current,
                               const std::string& exeDir, const std::string& romsDir);

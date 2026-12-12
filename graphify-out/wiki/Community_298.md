@@ -1,50 +1,45 @@
 # Community 298
 
-> 14 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **adoptStateMachine()** (18 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_unserialize()** (16 connections) — `src/libretro/neost_libretro.cpp`
-- **.wakestate()** (15 connections) — `src/core/Shifter.hpp`
-- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **size_t** (10 connections)
-- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **undoRestartFor()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **machineHasWakeState()** (6 connections) — `src/core/MachineType.hpp`
-- **parseRam()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **2026-11-27 — Trois passes adversariales de chasse aux défauts : cinq corrigés** (6 connections) — `CHANGELOG.md`
-- **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **restoreAudioFilter()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
 
 ## Relationships
 
-- [Community 158](Community_158.md) (19 shared connections)
-- [Community 47](Community_47.md) (14 shared connections)
-- [Community 10](Community_10.md) (10 shared connections)
-- [Community 19](Community_19.md) (5 shared connections)
-- [Community 169](Community_169.md) (3 shared connections)
-- [Community 5](Community_5.md) (3 shared connections)
-- [Community 410](Community_410.md) (3 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
-- [Community 241](Community_241.md) (2 shared connections)
-- [Community 321](Community_321.md) (2 shared connections)
-- [Community 157](Community_157.md) (2 shared connections)
-- [Community 272](Community_272.md) (2 shared connections)
+- [Community 467](Community_467.md) (4 shared connections)
+- [Community 287](Community_287.md) (3 shared connections)
+- [Community 187](Community_187.md) (2 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/MachineType.hpp`
-- `src/core/Shifter.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `tests/acsi_write_destination_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 68 (66%)
-- INFERRED: 35 (34%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

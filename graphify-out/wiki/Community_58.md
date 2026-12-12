@@ -8,12 +8,13 @@
 - **PortDevices.cpp** (25 connections) — `src/io/PortDevices.cpp`
 - **Model** (17 connections) — `src/io/CartridgeKey.hpp`
 - **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
+- **autoDongleSync()** (16 connections) — `src/gui/App.cpp`
 - **Device** (15 connections) — `src/io/PortDevices.hpp`
 - **.at()** (15 connections) — `src/io/PortDevices.hpp`
 - **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
 - **.fits()** (12 connections) — `src/io/PortDevices.hpp`
 - **.portsApply()** (12 connections) — `src/core/Machine.hpp`
-- **.sessionConfig()** (10 connections) — `src/core/Machine.hpp`
+- **.plugPort()** (11 connections) — `src/core/Machine.hpp`
 - **Port** (9 connections) — `src/io/PortDevices.hpp`
 - **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
 - **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
@@ -28,43 +29,41 @@
 - **.pressButton()** (7 connections) — `src/io/PortDevices.hpp`
 - **.installGpipHook()** (7 connections) — `src/core/Machine.hpp`
 - **string** (7 connections)
-- **sstream** (7 connections)
 - *... and 93 more nodes in this community*
 
 ## Relationships
 
-- [Community 49](Community_49.md) (18 shared connections)
-- [Community 6](Community_6.md) (12 shared connections)
-- [Community 19](Community_19.md) (10 shared connections)
-- [Community 32](Community_32.md) (9 shared connections)
-- [Community 10](Community_10.md) (8 shared connections)
-- [Community 272](Community_272.md) (7 shared connections)
-- [Community 174](Community_174.md) (7 shared connections)
-- [Community 142](Community_142.md) (6 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
-- [Community 92](Community_92.md) (4 shared connections)
-- [Community 462](Community_462.md) (4 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
+- [Community 49](Community_49.md) (17 shared connections)
+- [Community 32](Community_32.md) (11 shared connections)
+- [Community 38](Community_38.md) (10 shared connections)
+- [Community 62](Community_62.md) (9 shared connections)
+- [Community 19](Community_19.md) (8 shared connections)
+- [Community 6](Community_6.md) (8 shared connections)
+- [Community 136](Community_136.md) (7 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 186](Community_186.md) (4 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 1](Community_1.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/EXTENSIONS.md`
 - `src/core/Machine.hpp`
+- `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
 - `src/io/CartridgeKey.hpp`
 - `src/io/DongleTable.cpp`
 - `src/io/DongleTable.hpp`
-- `src/io/Fdc.hpp`
 - `src/io/Mfp.hpp`
 - `src/io/PortDevices.cpp`
 - `src/io/PortDevices.hpp`
-- `src/net/HayesModem.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 254 (80%)
-- INFERRED: 65 (20%)
+- EXTRACTED: 254 (78%)
+- INFERRED: 70 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

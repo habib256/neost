@@ -1,62 +1,57 @@
 # Community 293
 
-> 55 nodes
+> 31 nodes
 
 ## Key Concepts
 
 - **Moira — copie vendorisée (fork NeoST)** (42 connections) — `extern/moira/NEOST_VENDOR.md`
-- **bus030_logic.cpp** (21 connections) — `tests/bus030_logic.cpp`
-- **testBus030Cycles()** (18 connections) — `tests/bus030_logic.cpp`
-- **romWith()** (17 connections) — `tests/bus030_logic.cpp`
-- **stepTimes()** (17 connections) — `tests/bus030_logic.cpp`
-- **expect()** (15 connections) — `tests/bus030_logic.cpp`
-- **testFalconMoveCache()** (8 connections) — `tests/bus030_logic.cpp`
-- **testFalconDspWordRead()** (7 connections) — `tests/bus030_logic.cpp`
-- **testFalconFieaCache()** (6 connections) — `tests/bus030_logic.cpp`
-- **testFalconFullFormatCache()** (6 connections) — `tests/bus030_logic.cpp`
-- **testFalconOperands()** (6 connections) — `tests/bus030_logic.cpp`
-- **testTtCompareDisplacement()** (6 connections) — `tests/bus030_logic.cpp`
-- **testTtImmediateRegister()** (6 connections) — `tests/bus030_logic.cpp`
-- **testTtMovepStRam()** (6 connections) — `tests/bus030_logic.cpp`
-- **testTtSubroutineStack()** (6 connections) — `tests/bus030_logic.cpp`
-- **testFalcon()** (5 connections) — `tests/bus030_logic.cpp`
-- **testFalconCacheCase()** (5 connections) — `tests/bus030_logic.cpp`
-- **testFalconDspStreamResume()** (5 connections) — `tests/bus030_logic.cpp`
-- **testFalconDspWordWrite()** (5 connections) — `tests/bus030_logic.cpp`
-- **testTt()** (5 connections) — `tests/bus030_logic.cpp`
-- **.checkForIrq()** (3 connections) — `extern/moira/Moira/Moira.h`
-- **2026-12-10 — MOVE du 68030 au tableau du manuel, port du DSP recalé** (3 connections) — `CHANGELOG.md`
 - **MC68030 : BRA et remise du cache de données sur le calcul d'adresse (2026-12-04)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **MC68030, comparaisons et appels de sous-programmes (2026-12-11)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
 - **MC68030 : numéro du transfert d'opérande pour l'hôte (2026-12-05)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- *... and 30 more nodes in this community*
+- **Donnée relative au PC distinguée du flux d'instructions (2026-11-29)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030 : cycles physiques du parcours PMMU (2026-11-28)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030, immédiats vers registre de données (2026-12-11)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030, recouvrement interne de MOVE.W (2026-12-10)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030, registres de traduction transparente avec TC.E à zéro** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030 : remise du cache de données selon la forme fiea (2026-12-05, lot fin)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030, transferts MOVEP (2026-12-11)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030 : écriture partielle et write allocation (2026-11-28)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Patch local : instruction illégale délégable (`illegalOpcodeHook`) (2026-10-01)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Patch local : reset gardé (2026-07-08)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **ANDI/ORI/EORI #,SR/#,CCR et MOVE to CCR : double rechargement (2026-10-20)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Bornes bus et trace d'instruction (2026-10-19)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Contenu conservé** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- **DIVS : valeurs absolues sans comportement indéfini (2026-10-20)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- **DIVU/DIVS : cycles internes avant le préfetch (2026-10-20)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- **En-têtes standard explicites (2026-11-09)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030 : défaut de prefetch, adresse de l'étage B et cible d'un changement de flot (2026-12-04)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030 : défaut à la cible de JSR, BSR, RTD et du gestionnaire d'exception ; étage B (2026-12-05)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030 : images des étages lues sans effet de bord (2026-12-05, lot fin)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- **~~MC68040 : écriture fautive terminée, pas relancée~~ et ~~MMU : accès à cheval sur deux pages~~ (2026-12-09)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Ordre des accès, d'après le banc fx68k (2026-11-03)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Patch local : diagnostic d'exception (`NEOST_EXC_DIAG`)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 125](Community_125.md) (5 shared connections)
+- [Community 157](Community_157.md) (8 shared connections)
+- [Community 16](Community_16.md) (5 shared connections)
 - [Community 391](Community_391.md) (4 shared connections)
+- [Community 125](Community_125.md) (2 shared connections)
 - [Community 134](Community_134.md) (2 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
-- [Community 112](Community_112.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 167](Community_167.md) (2 shared connections)
-- [Community 499](Community_499.md) (2 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 217](Community_217.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `extern/moira/Moira/Moira.h`
 - `extern/moira/NEOST_VENDOR.md`
-- `tests/bus030_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 127 (84%)
-- INFERRED: 24 (16%)
+- EXTRACTED: 42 (75%)
+- INFERRED: 14 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,24 +1,27 @@
 # Community 94
 
-> 82 nodes
+> 105 nodes
 
 ## Key Concepts
 
 - **Audio** (62 connections) — `src/audio/Audio.hpp`
+- **.produceFrame()** (25 connections) — `src/audio/Audio.hpp`
+- **mixEmulatedFrame()** (20 connections) — `src/core/AudioMix.cpp`
+- **FalconAudio** (15 connections) — `src/core/AudioMix.hpp`
 - **SampleRing** (15 connections) — `src/audio/SampleRing.hpp`
+- **FrameMixBuffers** (8 connections) — `src/core/AudioMix.hpp`
 - **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
 - **.render()** (6 connections) — `src/audio/Audio.hpp`
 - **Audio::Audio()** (5 connections) — `src/audio/Audio.cpp`
-- **.setLatencyMs()** (5 connections) — `src/audio/Audio.hpp`
 - **2. Installation** (5 connections) — `packaging/raspberry/README.md`
 - **GmSynth** (4 connections) — `src/audio/Audio.hpp`
-- **Mt32Synth** (4 connections) — `src/audio/Audio.hpp`
 - **.setDmaGate()** (4 connections) — `src/audio/Audio.hpp`
 - **.setFalconSource()** (4 connections) — `src/audio/Audio.hpp`
 - **.setGm()** (4 connections) — `src/audio/Audio.hpp`
-- **.setMt32()** (4 connections) — `src/audio/Audio.hpp`
 - **Audio::start()** (4 connections) — `src/audio/Audio.cpp`
+- **.clearEvents()** (4 connections) — `src/core/DmaSound.hpp`
 - **.available()** (4 connections) — `src/audio/SampleRing.hpp`
+- **.clearEvents()** (4 connections) — `src/core/YM2149.hpp`
 - **function** (3 connections)
 - **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
 - **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
@@ -26,24 +29,22 @@
 - **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
 - **.start()** (2 connections) — `src/audio/Audio.hpp`
 - **.stop()** (2 connections) — `src/audio/Audio.hpp`
-- **Audio::stop()** (2 connections) — `src/audio/Audio.cpp`
-- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.clear()** (2 connections) — `src/audio/SampleRing.hpp`
-- *... and 57 more nodes in this community*
+- *... and 80 more nodes in this community*
 
 ## Relationships
 
-- [Community 65](Community_65.md) (13 shared connections)
-- [Community 19](Community_19.md) (9 shared connections)
-- [Community 136](Community_136.md) (7 shared connections)
-- [Community 118](Community_118.md) (6 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 111](Community_111.md) (2 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 471](Community_471.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
+- [Community 38](Community_38.md) (18 shared connections)
+- [Community 65](Community_65.md) (14 shared connections)
+- [Community 13](Community_13.md) (7 shared connections)
+- [Community 32](Community_32.md) (5 shared connections)
+- [Community 111](Community_111.md) (4 shared connections)
+- [Community 118](Community_118.md) (3 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
+- [Community 136](Community_136.md) (3 shared connections)
+- [Community 133](Community_133.md) (3 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
 
 ## Source Files
 
@@ -51,13 +52,19 @@
 - `packaging/raspberry/README.md`
 - `src/audio/Audio.cpp`
 - `src/audio/Audio.hpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/Mt32Synth.hpp`
 - `src/audio/SampleRing.hpp`
+- `src/core/AudioMix.cpp`
+- `src/core/AudioMix.hpp`
+- `src/core/DmaSound.hpp`
 - `src/core/Pacing.hpp`
+- `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 111 (81%)
-- INFERRED: 26 (19%)
+- EXTRACTED: 139 (70%)
+- INFERRED: 59 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

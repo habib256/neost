@@ -7,7 +7,7 @@
 - **Reader** (15 connections) — `src/util/Archive.hpp`
 - **ZipMember** (12 connections) — `src/util/Archive.hpp`
 - **Member** (7 connections) — `src/util/Archive.hpp`
-- **.members()** (5 connections) — `src/util/Archive.hpp`
+- **.members()** (6 connections) — `src/util/Archive.hpp`
 - **string** (2 connections)
 - **vector** (2 connections)
 - **.Reader()** (1 connections) — `src/util/Archive.hpp`
@@ -31,8 +31,9 @@
 
 ## Relationships
 
-- [Community 376](Community_376.md) (5 shared connections)
-- [Community 503](Community_503.md) (3 shared connections)
+- [Community 376](Community_376.md) (4 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
 - [Community 122](Community_122.md) (1 shared connections)
 
 ## Source Files
@@ -41,8 +42,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 33 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 33 (92%)
+- INFERRED: 3 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---
