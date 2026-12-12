@@ -44,8 +44,6 @@ using neost::appconfig::Config;
 // enchaîner un reset et persister neost.cfg.
 // ─────────────────────────────────────────────────────────────────────────────
 
-// Page « Disquettes » : lecteurs A et B + la ludothèque de disks/.
-// mountedA/mountedB = chemins montés (vides si lecteur vide).
 // ─────────────────────────────────────────────────────────────────────────────
 // Fenêtre « Configuration » — réglages de la machine.
 //
@@ -91,6 +89,9 @@ struct ConfigUi {
 
     // Requêtes sortantes (toutes consommées puis remises à zéro par l'appelant).
     std::string reqMountA, reqMountB, reqMountCart, reqMountGemdos, reqMountAcsi, reqMountScsi;
+    std::string reqToggleLibraryFavorite;
+    bool reqBootLibraryFloppy = false;
+    bool reqLibraryFloppyOnly = false;
     std::string reqFloppyProfile;  // image à insérer en A avant le redémarrage conseillé
     bool reqEjectA = false, reqEjectB = false, reqEjectCart = false;
     bool reqEjectGemdos = false, reqEjectAcsi = false, reqEjectScsi = false;
@@ -194,7 +195,7 @@ const char* machineLabel(MachineType t);
 // conseillait… de choisir STE — une boucle sans issue.
 bool machineForcedByTos(const std::string& requested, MachineType real,
                         std::string& why, std::string& advice);
-void drawFloppyWindow(App& A, ConfigUi& ui);
+void drawDiskLibraryWindow(App& A, ConfigUi& ui);
 void drawConfigWindow(App& A, ConfigUi& ui);
 // TOS de `romsDir` pour un modèle de la barre d'outils (core/MachinePresets.hpp,
 // pickTosForPreset) : TOS d'Atari d'origine, à défaut l'EmuTOS de sa taille ; "" si aucun.

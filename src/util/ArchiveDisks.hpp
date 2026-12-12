@@ -26,6 +26,7 @@ bool isMacMetadata(const std::filesystem::path& rel);
 
 // Une archive, à son extension : .zip, .7z, .gz (casse indifférente).
 bool isArchiveName(const std::string& path);
+bool isZipArchiveName(const std::string& path);
 
 // Une archive qui vaut la peine d'être proposée dans une ludothèque sans l'ouvrir :
 // tout .zip et tout .7z, mais un .gz seulement s'il emballe une image (« jeu.st.gz ») —
@@ -46,6 +47,11 @@ bool unpackFloppies(const std::string& archive, const std::string& cacheRoot,
 // PRG ou un TOS, extrait aussi ses données et rend le dossier à monter en GEMDOS.
 bool unpackMedia(const std::string& archive, const std::string& cacheRoot,
                  std::vector<std::string>& disks, std::string& gemdosDir, std::string* err = nullptr);
+
+// Choix explicite du montage GEMDOS. Les membres restent des fichiers du disque
+// dur invité, même quand leur nom désigne une image disquette.
+bool unpackGemdosZip(const std::string& archive, const std::string& cacheRoot,
+                     std::string& gemdosDir, std::string* err = nullptr);
 
 // Les images déjà extraites sous `dir`, triées comme unpackFloppies, sans relire
 // l'archive. Vide si le dossier n'existe pas.

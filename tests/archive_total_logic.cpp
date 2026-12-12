@@ -115,6 +115,31 @@ int testArchiveTotal() {
        !media({"DEMO.PRG", "DATA", "DATA/LEVEL.DAT"}, folder) && folder.empty(), true);
     eq("GEMDOS : les métadonnées ne sont pas un programme",
        !media({"README.TXT", "__MACOSX/DEMO.PRG"}, folder) && folder.empty(), true);
+    auto gemdosZip = [&](const std::vector<std::string>& names) {
+        const Bytes zip = sharedZip(names, 512, 512);
+        const fs::path path = dir / "hard-disk.ZIP";
+        std::ofstream(path, std::ios::binary).write(reinterpret_cast<const char*>(zip.data()), zip.size());
+        return neost::archive::unpackGemdosZip(path.string(), (dir / "cache").string(), folder);
+    };
+    const std::vector<std::string> hdFiles = {"Disk/DATA.TXT", "Disk/COPY.ST"};
+    const bool mountedHd = gemdosZip(hdFiles);
+    eq("HD ZIP : fichiers de données et image disquette comme fichiers GEMDOS",
+       mountedHd && fs::is_regular_file(fs::path(folder) / "DATA.TXT")
+       && fs::is_regular_file(fs::path(folder) / "COPY.ST"), true);
+    if (mountedHd) {
+        const fs::path data = fs::path(folder) / "DATA.TXT";
+        std::ofstream(data) << "SAVED";
+        std::error_code ec;
+        eq("HD ZIP : les écritures restent dans le même cache",
+           gemdosZip(hdFiles) && fs::path(folder) == data.parent_path() && fs::file_size(data, ec) == 5,
+           true);
+    }
+    eq("HD ZIP : arborescence à lettres conservée",
+       gemdosZip({"Archive/C/README.TXT", "Archive/D/WORK.TXT"})
+       && fs::is_regular_file(fs::path(folder) / "C/README.TXT")
+       && fs::is_regular_file(fs::path(folder) / "D/WORK.TXT"), true);
+    eq("HD ZIP : métadonnées seules refusées",
+       !gemdosZip({"__MACOSX/DATA.TXT", ".DS_Store", "../outside"}) && folder.empty(), true);
     // Chasse du 2026-12-08 : l'archive était lue en entier avant tout contrôle. Un fichier
     // creux de plus de 1 Gio occupait autant de mémoire avant d'être refusé comme « pas un
     // zip » ; un dossier nommé .zip passait pour un fichier illisible. Échoue sans le

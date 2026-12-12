@@ -231,7 +231,7 @@ static bool isPathKey(const std::string& line) {
         return true;
     static const char* const keys[] = {
         "rom=", "disk=", "diskb=", "cart=", "gemdos=", "acsi=", "scsi=", "ide=", "ide2=", "gm_soundfont=",
-        "ide_cd=", "ide2_cd=", "scsi_cd=",
+        "ide_cd=", "ide2_cd=", "scsi_cd=", "library_favorite=", "library_recent=",
         "mt32_roms=", "usb1=", "usb2=", "sd2=", "kiosk_romdir=" };
     for (const char* k : keys)
         if (line.rfind(k, 0) == 0) return true;
@@ -266,6 +266,11 @@ void parseConfigLine(Config& c, std::string line) {
     if      (line.rfind("rom=", 0)  == 0) c.rom  = line.substr(4);
     else if (line.rfind("disk=", 0) == 0) c.disk = line.substr(5);
     else if (line.rfind("cart=", 0) == 0) c.cart = line.substr(5);
+    else if (line.rfind("library_favorite=", 0) == 0 && line.size() > 17)
+        c.libraryFavorites.push_back(line.substr(17));
+    else if (line.rfind("library_recent=", 0) == 0 && line.size() > 15
+             && c.libraryRecent.size() < Config::kLibraryRecentLimit)
+        c.libraryRecent.push_back(line.substr(15));
     else if (line.rfind("gemdos=", 0) == 0) c.gemdos = line.substr(7);
     else if (line.rfind("gemdos_ro=", 0) == 0) c.gemdosRo = (line.substr(10) == "1");
     else if (line.rfind("scsi=", 0) == 0) c.scsi = line.substr(5);
@@ -638,7 +643,9 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
             f << '|' << escapeField(neost::midi::formatZones(w.midiInDevices[i].zones));
     }
     f << "\n";
-    if (full)
+    if (full) {
+        for (const auto& path : w.libraryFavorites) f << "library_favorite=" << oneLine(path) << "\n";
+        for (const auto& path : w.libraryRecent) f << "library_recent=" << oneLine(path) << "\n";
         f << "showHex=" << (w.showHex ? 1 : 0)
           << "\nshowCpu=" << (w.showCpu ? 1 : 0)
           << "\nshowBitmap=" << (w.showBitmap ? 1 : 0)
@@ -654,6 +661,7 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
           << "\nshowFloppy=" << (w.showFloppy ? 1 : 0)
           << "\nuiVersion=" << w.uiVersion
           << "\ndock=" << (w.dock ? 1 : 0) << "\n";
+    }
     f << "mousespeed=" << w.mouseSpeed << "\n";
     f << "desktop_mouse=" << (w.desktopMouse ? 1 : 0) << "\n";
     f << "autozoom=" << (w.autoZoom ? 1 : 0)
@@ -817,6 +825,7 @@ bool loadProfileInto(const std::string& dir, const std::string& name, Config& c)
     bool inputDeclared = false, outputDeclared = false;
     while (std::getline(f, line)) {
         trimConfigLine(line);
+        if (line.rfind("library_favorite=", 0) == 0 || line.rfind("library_recent=", 0) == 0) continue;
         // Les clés MIDI historiques sont répétables dans le fichier, mais le
         // premier appareil d'un profil inaugure une nouvelle liste.
         if (line.rfind("midi_in_devices=", 0) == 0) inputDeclared = true;

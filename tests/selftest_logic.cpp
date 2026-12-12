@@ -2064,6 +2064,24 @@ static void testConfigParser() {
     using namespace neost::appconfig;
     std::printf("neost.cfg (analyse / écriture)\n");
     {
+        Config saved;
+        saved.libraryFavorites = {"hd/Compilation; II.zip", "carts/Test.rom "};
+        saved.libraryRecent = {"hd/Disc.cue", "disks/Game.st", "hd/Compilation; II.zip"};
+        std::ostringstream stream;
+        writeConfigKeys(stream, saved, true);
+        std::istringstream input(stream.str());
+        Config loaded;
+        for (std::string line; std::getline(input, line);) parseConfigLine(loaded, std::move(line));
+        checkBool("bibliothèque : les favoris conservent leurs chemins",
+                  loaded.libraryFavorites == saved.libraryFavorites, true);
+        checkBool("bibliothèque : les montages récents conservent leur ordre",
+                  loaded.libraryRecent == saved.libraryRecent, true);
+        std::ostringstream profile;
+        writeConfigKeys(profile, saved, false);
+        checkBool("bibliothèque : les profils restent indépendants des favoris et de l’historique",
+                  profile.str().find("library_") == std::string::npos, true);
+    }
+    {
         Config c;
         parseConfigLine(c, "\xef\xbb\xbfmachine=tt\r");
         checkStr("cfg audit : la première clé UTF-8 avec BOM est lue", c.machine, "tt");

@@ -162,35 +162,118 @@ bool drawFloppyCompatibility(const FloppyCompatibility& profile, const std::stri
     return ImGui::Button(restart);
 }
 
-void drawFloppyPage(const std::string& disksDir,
-                    const std::string& mountedA, const std::string& mountedB,
-                    std::string& reqMountA, std::string& reqMountB,
-                    bool& reqEjectA, bool& reqEjectB,
-                    const neost::CompDiskCatalog* catalog,
-                    const std::string& archiveCache,
-                    ConfigUi* ui) {
-    auto driveRow = [](const char* letter, const std::string& mounted, bool& reqEject) {
-        if (!mounted.empty()) {
-            ImGui::PushID(letter);
-            if (IconButton(ICON_FA_EJECT, "Eject")) reqEject = true;
-            ImGui::PopID();
-            ImGui::SameLine();
-            ImGui::Text("%s: %s", letter, fs::path(mounted).filename().string().c_str());
-        } else {
-            ImGui::Text("%s: ", letter); ImGui::SameLine();
-            ImGui::TextDisabled("(empty)");
-        }
+namespace {
+
+enum class LibraryMedia { All, Floppy, HardDisk, Gemdos, Cartridge, Cd, Archive };
+constexpr const char* libraryMediaNames[] = {
+    "All media", "Floppy", "Hard disk", "GEMDOS", "Cartridge", "CD-ROM", "Archive"
+};
+
+bool hardDiskImageExtension(std::string_view ext) {
+    return ext == ".img" || ext == ".hd" || ext == ".acsi" || ext == ".vhd" ||
+           ext == ".raw" || ext == ".scsi" || ext == ".ide";
+}
+
+bool cdImageExtension(std::string_view ext) {
+    return ext == ".iso" || ext == ".cue";
+}
+
+bool cartridgeExtension(std::string_view ext) {
+    return ext == ".bin" || ext == ".img" || ext == ".rom" || ext == ".stc";
+}
+
+std::string libraryPath(const std::string& path) {
+    if (path.empty()) return {};
+    std::error_code ec;
+    const auto absolute = fs::absolute(path, ec);
+    return (ec ? fs::path(path) : absolute).lexically_normal().string();
+}
+
+struct LibraryDrive {
+    LibraryMedia media;
+    std::string name, mounted;
+    std::string* mount = nullptr;
+    bool* eject = nullptr;
+    CdRequest* cd = nullptr;
+    int connect = -2;
+    bool locked = false;
+};
+
+std::vector<LibraryDrive> libraryDrives(ConfigUi& ui) {
+    using Media = LibraryMedia;
+    auto& m = *ui.machine;
+    const auto type = m.machineType();
+    auto& scsi = m.bus.ttScsi;
+    std::vector<LibraryDrive> drives = {
+        {Media::Floppy, "A:", m.fdc.mountedPath(0), &ui.reqMountA, &ui.reqEjectA},
+        {Media::Floppy, "B:", m.fdc.mountedPath(1), &ui.reqMountB, &ui.reqEjectB},
+        {Media::Gemdos, "GEMDOS", m.gemdos.active() ? ui.curGemdos : "", &ui.reqMountGemdos, &ui.reqEjectGemdos},
+        {Media::Cartridge, "Cartridge", m.bus.mountedCartPath(), &ui.reqMountCart, &ui.reqEjectCart}
     };
-    driveRow("A", mountedA, reqEjectA);
-    driveRow("B", mountedB, reqEjectB);
-    ImGui::Separator();
-    ImGui::TextDisabled("Images in %s/", disksDir.c_str());
+    if (type == MachineType::Falcon) {
+        for (int unit = 0; unit < 2; ++unit) {
+            const char* label = unit ? "IDE slave" : "IDE master";
+            if (!m.ide.isCdRom(unit))
+                drives.push_back({Media::HardDisk, label, m.ide.mountedPath(unit),
+                                  &ui.reqMountIde[unit], &ui.reqEjectIde[unit]});
+            auto& cd = ui.reqIdeCd[unit];
+            if (m.ide.isCdRom(unit))
+                drives.push_back({Media::Cd, label, m.ide.cdRom(unit).path(),
+                                  &cd.insert, &cd.eject, &cd, -2, m.ide.cdRom(unit).removalPrevented()});
+            else if (!m.ide.present(unit))
+                drives.push_back({Media::Cd, label, "", &cd.insert, &cd.eject, &cd, unit});
+        }
+    }
+    if (type == MachineType::Tt || machineHasDmaScsi(type)) {
+        auto& cd = ui.reqScsiCd;
+        for (int id = 0; id < TtScsi::kInitiatorId; ++id) {
+            const auto label = "SCSI " + std::to_string(id);
+            if (id == scsi.cdRomId()) {
+                drives.push_back({Media::Cd, label, scsi.cdRom().path(), &cd.insert, &cd.eject,
+                                  &cd, -2, scsi.cdRom().removalPrevented()});
+                continue;
+            }
+            drives.push_back({Media::HardDisk, label, scsi.mountedPath(id),
+                              id ? &ui.reqMountScsiIds[id] : &ui.reqMountScsi,
+                              id ? &ui.reqEjectScsiIds[id] : &ui.reqEjectScsi});
+            if (scsi.cdRomId() < 0 && scsi.mountedPath(id).empty())
+                drives.push_back({Media::Cd, label, "", &cd.insert, &cd.eject, &cd, id});
+        }
+    }
+    if (type != MachineType::Falcon)
+        drives.push_back({Media::HardDisk, "ACSI 0", m.fdc.acsiMountedPath(0), &ui.reqMountAcsi, &ui.reqEjectAcsi});
+    for (auto& drive : drives) drive.mounted = libraryPath(drive.mounted);
+    return drives;
+}
+
+}  // namespace
+
+void drawDiskLibraryPage(ConfigUi& ui, const std::string& archiveCache, std::string_view status) {
+    using Media = LibraryMedia;
+    const auto& disksDir = ui.disksDir;
+    const auto* catalog = ui.compDisks;
+    const auto drives = libraryDrives(ui);
+
+    if (ImGui::CollapsingHeader("Mounted media", ImGuiTreeNodeFlags_DefaultOpen)) {
+        bool any = false;
+        for (const auto& drive : drives) {
+            if (drive.mounted.empty()) continue;
+            any = true;
+            ImGui::PushID(drive.eject);
+            ImGui::BeginDisabled(drive.locked);
+            if (IconButton(ICON_FA_EJECT, "Eject")) *drive.eject = true;
+            ImGui::EndDisabled();
+            if (drive.locked && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+                ImGui::SetTooltip("Disc locked by the Atari");
+            ImGui::SameLine();
+            ImGui::Text("%s  %s", drive.name.c_str(), fs::path(drive.mounted).filename().string().c_str());
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", drive.mounted.c_str());
+            ImGui::PopID();
+        }
+        if (!any) ImGui::TextDisabled("No media mounted");
+    }
 
     std::error_code ec;
-    if (!fs::is_directory(disksDir, ec)) {
-        ImGui::TextDisabled("(disks/ folder not found)");
-        return;
-    }
     const fs::path base(disksDir);
     // Récolte RÉCURSIVE des images .st/.msa/.dim/.stx/.ipf, triées par ordre alphabétique de
     // DOSSIER puis de FICHIER (insensible à la casse) sur le chemin relatif à disks/.
@@ -205,7 +288,9 @@ void drawFloppyPage(const std::string& disksDir,
     struct Entry {
         std::string path, rel, key;
         const neost::CompDiskInfo* compilation;
+        Media media;
         const FloppyCompatibility* compatibility;
+        std::string mountedAlias;
     };
     struct Result {
         std::size_t index;
@@ -213,21 +298,34 @@ void drawFloppyPage(const std::string& disksDir,
     };
     static std::vector<Entry> cache;
     static std::vector<Result> results;
-    static std::string  cacheDir;
-    static std::string  cachedArchiveRoot;
+    static std::array<std::string, 5> cachedDirs;
+    static std::string cachedGemdos;
     static const neost::CompDiskCatalog* cachedCatalog = nullptr;
-    static double       cacheTime = -1.0;
-    static char         search[256] = {};
-    static std::string  profileDisk;
+    static double cacheTime = -1.0;
+    static char search[256] = {};
+    static std::string profileDisk;
     static const FloppyCompatibility* selectedProfile = nullptr;
+    static int mediaFilter = 0;
+    static int collection = 0;
+    static std::vector<std::string> favorites, recent;
+    constexpr const char* collections[] = {"Collection", "Favorites", "Recent"};
+    const std::array dirs = {disksDir, ui.hdDir, ui.cartsDir, ui.gemdosDir, archiveCache};
     const double now = ImGui::GetTime();
-    bool refresh = cacheDir != disksDir || cachedArchiveRoot != archiveCache
-        || cachedCatalog != catalog || cacheTime < 0.0 || (now - cacheTime) > 2.0;
+    bool refresh = cachedDirs != dirs || cachedGemdos != ui.curGemdos ||
+                   cachedCatalog != catalog || cacheTime < 0.0 || now - cacheTime > 2.0;
+
+    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 8);
+    bool filterChanged = ImGui::Combo("##MediaType", &mediaFilter, libraryMediaNames, IM_ARRAYSIZE(libraryMediaNames));
+    ImGui::SameLine();
+    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 8);
+    filterChanged |= ImGui::Combo("##Collection", &collection, collections, IM_ARRAYSIZE(collections));
+    ImGui::SameLine();
+    if (ImGui::Button("Refresh")) refresh = true;
 
     const auto& style = ImGui::GetStyle();
     const float clearWidth = ImGui::CalcTextSize("Clear").x + 2 * style.FramePadding.x;
     ImGui::SetNextItemWidth(std::max(1.0f, ImGui::GetContentRegionAvail().x - clearWidth - style.ItemSpacing.x));
-    bool searchChanged = ImGui::InputTextWithHint("##floppySearch", "Search games, compilations or files",
+    bool searchChanged = ImGui::InputTextWithHint("##DiskLibrarySearch", "Search titles, compilations or files",
                                                  search, sizeof search, ImGuiInputTextFlags_EscapeClearsAll);
     ImGui::SameLine();
     ImGui::BeginDisabled(search[0] == '\0');
@@ -236,63 +334,108 @@ void drawFloppyPage(const std::string& disksDir,
         searchChanged = true;
     }
     ImGui::EndDisabled();
-    if (ImGui::SmallButton("Refresh")) refresh = true;
     if (refresh) {
         cache.clear();
-        cacheDir  = disksDir;
-        cachedArchiveRoot = archiveCache;
+        cachedDirs = dirs;
+        cachedGemdos = ui.curGemdos;
         cachedCatalog = catalog;
         cacheTime = now;
+        auto add = [&](const std::string& path, std::string rel, Media media,
+                       const neost::CompDiskInfo* info = nullptr) {
+            std::string key = floppySearchKey(rel);
+            std::string alias;
+            const fs::path gemdos(libraryPath(ui.curGemdos));
+            if ((media == Media::Gemdos || media == Media::Archive) && neost::archive::isZipArchiveName(path) &&
+                gemdos.filename() == "drive" &&
+                gemdos.parent_path().parent_path().parent_path().filename() == fs::path(path).filename()) {
+                const auto cached = neost::archive::cachedUnpackDir(path, (fs::path(archiveCache) / "gemdos").string());
+                if (!cached.empty()) alias = libraryPath((fs::path(cached) / "drive").string());
+            }
+            cache.push_back({libraryPath(path), std::move(rel), std::move(key), info, media,
+                             media == Media::Floppy ? findFloppyCompatibility(path) : nullptr,
+                             std::move(alias)});
+        };
         // Itération manuelle : le range-for lancerait filesystem_error sur un
         // sous-dossier/symlink illisible.
         fs::recursive_directory_iterator dit(base, fs::directory_options::skip_permission_denied, ec), dend;
         while (!ec && dit != dend) {
             const fs::directory_entry& e = *dit;
             std::error_code ec2;
-            if (e.is_regular_file(ec2)) {
-                std::string ext = e.path().extension().string();
-                for (auto& ch : ext) ch = (char)std::tolower((unsigned char)ch);
-                auto add = [&](const std::string& path, std::string rel, const neost::CompDiskInfo* info) {
-                    std::string key = floppySearchKey(rel);
-                    cache.push_back({path, std::move(rel), std::move(key), info, findFloppyCompatibility(path)});
-                };
-                const std::string path = e.path().string();
-                const std::string rel = e.path().lexically_relative(base).generic_string();
+            if (e.is_regular_file(ec2) && !neost::archive::isMacMetadata(e.path().lexically_relative(base))) {
+                const auto ext = floppySearchKey(e.path().extension().string());
+                const auto path = e.path().string();
+                const auto rel = e.path().lexically_relative(base).generic_string();
                 if (neost::romprobe::isFloppyImageExtension(ext)) {
-                    add(path, rel, catalog ? catalog->find(path) : nullptr);
+                    add(path, rel, Media::Floppy, catalog ? catalog->find(path) : nullptr);
+                } else if (cdImageExtension(ext)) {
+                    add(path, rel, Media::Cd);
                 } else if (!archiveCache.empty() && neost::archive::isFloppyArchiveName(path)) {
-                    // Archive : ses disquettes une fois extraites (« Jeu.zip > DISK2.ST »,
-                    // chacune montable dans l'un ou l'autre lecteur), sinon l'archive
-                    // elle-même, que le montage extrait.
-                    const std::string dir = neost::archive::cachedUnpackDir(path, archiveCache);
-                    const std::vector<std::string> disks = neost::archive::unpackedFloppies(dir);
+                    const auto dir = neost::archive::cachedUnpackDir(path, archiveCache);
+                    const auto disks = neost::archive::unpackedFloppies(dir);
                     const auto* archiveInfo = catalog ? catalog->find(ext == ".gz" ? e.path().stem().string() : path)
                                                       : nullptr;
-                    if (disks.empty()) add(path, rel, archiveInfo);
-                    for (const std::string& d : disks) {
+                    add(path, rel, Media::Archive, archiveInfo);
+                    for (const auto& d : disks) {
                         const auto* info = catalog ? catalog->find(d) : nullptr;
                         if (!info && disks.size() == 1) info = archiveInfo;
-                        add(d, rel + " > " + fs::path(d).lexically_relative(dir).generic_string(), info);
+                        add(d, rel + " > " + fs::path(d).lexically_relative(dir).generic_string(), Media::Floppy, info);
                     }
                 }
             }
             dit.increment(ec);
         }
         ec.clear();
-        std::sort(cache.begin(), cache.end(),
-                  [](const Entry& a, const Entry& b) { return a.key < b.key; });
+        if (!ui.gemdosDir.empty() && fs::is_directory(ui.gemdosDir, ec))
+            add(ui.gemdosDir, "gemdos/", Media::Gemdos);
+        ec.clear();
+        const fs::path hd(ui.hdDir);
+        // Un sous-dossier de hd/ est un volume GEMDOS. Ses fichiers restent dans ce volume.
+        for (fs::directory_iterator it(hd, fs::directory_options::skip_permission_denied, ec), end;
+             !ec && it != end; it.increment(ec)) {
+            const auto& entry = *it;
+            std::error_code entryError;
+            const auto path = entry.path().string();
+            const auto name = entry.path().filename().string();
+            if (entry.is_directory(entryError)) {
+                if (!name.empty() && name.front() != '.') add(path, name + "/", Media::Gemdos);
+            } else if (entry.is_regular_file(entryError) && !neost::archive::isMacMetadata(entry.path().filename())) {
+                const auto ext = floppySearchKey(entry.path().extension().string());
+                if (ext == ".zip") add(path, name, Media::Gemdos);
+                else if (hardDiskImageExtension(ext)) add(path, name, Media::HardDisk);
+                else if (cdImageExtension(ext)) add(path, name, Media::Cd);
+            }
+        }
+        ec.clear();
+        const fs::path carts(ui.cartsDir);
+        for (fs::recursive_directory_iterator it(carts, fs::directory_options::skip_permission_denied, ec), end;
+             !ec && it != end; it.increment(ec)) {
+            std::error_code entryError;
+            const auto rel = it->path().lexically_relative(carts);
+            if (it->is_regular_file(entryError) && !neost::archive::isMacMetadata(rel) &&
+                cartridgeExtension(floppySearchKey(it->path().extension().string())))
+                add(it->path().string(), rel.generic_string(), Media::Cartridge);
+        }
+        std::stable_sort(cache.begin(), cache.end(),
+                         [](const Entry& a, const Entry& b) { return a.key < b.key; });
     }
 
     std::string_view term(search);
     const auto first = term.find_first_not_of(" \t");
     const bool searching = first != std::string_view::npos;
-    if (refresh || searchChanged) {
+    if (refresh || searchChanged || filterChanged || favorites != ui.cfg->libraryFavorites ||
+        recent != ui.cfg->libraryRecent) {
+        favorites = ui.cfg->libraryFavorites;
+        recent = ui.cfg->libraryRecent;
         results.clear();
         const std::string query = searching
             ? floppySearchKey(std::string(term.substr(first, term.find_last_not_of(" \t") - first + 1)))
             : std::string();
         for (std::size_t i = 0; i < cache.size(); ++i) {
             const auto& entry = cache[i];
+            if (mediaFilter != 0 && entry.media != static_cast<Media>(mediaFilter) &&
+                !(entry.media == Media::Archive && mediaFilter == static_cast<int>(Media::Floppy))) continue;
+            if (collection == 1 && std::find(favorites.begin(), favorites.end(), entry.path) == favorites.end()) continue;
+            if (collection == 2 && std::find(recent.begin(), recent.end(), entry.path) == recent.end()) continue;
             std::string games;
             if (searching && entry.compilation) games = matchingFloppyGames(entry.compilation->games, query);
             if (searching && games.empty() && entry.key.find(query) == std::string::npos) {
@@ -302,70 +445,101 @@ void drawFloppyPage(const std::string& disksDir,
             }
             results.push_back({i, std::move(games)});
         }
-        if (searching) {
+        if (collection == 2) {
+            std::sort(results.begin(), results.end(), [&](const Result& a, const Result& b) {
+                return std::find(recent.begin(), recent.end(), cache[a.index].path) <
+                       std::find(recent.begin(), recent.end(), cache[b.index].path);
+            });
+        } else if (searching) {
             // Les titres de jeux passent devant les correspondances de noms de
             // fichiers. Chaque groupe conserve l'ordre des chemins.
             std::stable_partition(results.begin(), results.end(), [](const Result& r) { return !r.games.empty(); });
         }
     }
-    ImGui::SameLine();
-    if (searching) ImGui::TextDisabled("(%zu of %zu images)", results.size(), cache.size());
-    else           ImGui::TextDisabled("(%zu images)", cache.size());
-    if (results.empty()) {
-        ImGui::TextDisabled("%s", searching ? "No matching images in this folder." : "No floppy images found.");
-    }
+    if (results.empty())
+        ImGui::TextDisabled("%s", search[0] ? "No matching media." : "No media in this view.");
 
     bool openProfile = false;
     auto drawImage = [&](const Result& result) {
         const auto& en = cache[result.index];
-        const bool hasAdvice = ui && ui->machine && en.compatibility
-            && floppyProfileAffected(*en.compatibility, *ui->machine);
+        const Media physical = en.media == Media::Archive ? Media::Floppy : en.media;
+        const bool hasAdvice = en.compatibility && floppyProfileAffected(*en.compatibility, *ui.machine);
         auto showAdvice = [&] {
             profileDisk = en.path;
             selectedProfile = en.compatibility;
             openProfile = true;
         };
-        ImGui::PushID(en.path.c_str());
-        // Chemin COMPLET et non nom de fichier : le scan est récursif, et deux
-        // dumps homonymes dans deux sous-dossiers (« Xenon/DISK1.ST », « Gods/
-        // DISK1.ST » — nommage très courant) étaient tous deux marqués « montée »,
-        // aucun n'offrant plus le bouton Monter : le second devenait inaccessible.
-        const bool inA = !mountedA.empty() && en.path == mountedA;
-        const bool inB = !mountedB.empty() && en.path == mountedB;
-        // Une image déjà montée dans un lecteur ne se propose pas pour l'autre : deux
-        // lecteurs réécrivant le même fichier hôte détruisent la disquette (cf. le
-        // refus dans consumeMediaRequests, qui reste le garde-fou de tous les chemins).
-        auto otherDriveButton = [](const char* label, const char* busy) {
-            ImGui::BeginDisabled();
-            ImGui::SmallButton(label);
-            ImGui::EndDisabled();
-            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
-                ImGui::SetTooltip("Already in drive %s: one image cannot be in both drives", busy);
+        const LibraryDrive* mounted = nullptr;
+        const LibraryDrive* preferred = nullptr;
+        const auto ext = floppySearchKey(fs::path(en.path).extension().string());
+        for (const auto& drive : drives) {
+            const bool matches = !drive.mounted.empty() &&
+                (en.path == drive.mounted || en.mountedAlias == drive.mounted);
+            if (matches && (drive.media == physical || (en.media == Media::Archive && drive.media == Media::Gemdos)))
+                mounted = &drive;
+            if (drive.media != physical) continue;
+            if (physical == Media::Cd && drive.locked) continue;
+            if (!preferred) preferred = &drive;
+            if (physical == Media::Cd && drive.connect == -2 && preferred->connect != -2)
+                preferred = &drive;
+            if (physical == Media::HardDisk &&
+                ((ext == ".scsi" && drive.name == "SCSI 0") || (ext == ".acsi" && drive.name == "ACSI 0")))
+                preferred = &drive;
+        }
+        const bool alreadyInA = mounted && mounted->mount == &ui.reqMountA;
+        const bool quickMount = preferred && (!mounted || alreadyInA);
+        auto submit = [&](const LibraryDrive& drive) {
+            *drive.mount = en.path;
+            if (drive.cd) drive.cd->drive = drive.connect;
         };
-        if (inA)      ImGui::TextDisabled("●A");
-        else if (inB) otherDriveButton("A", "B");
-        else if (ImGui::SmallButton("A")) {
-            if (hasAdvice) showAdvice();
-            else           reqMountA = en.path;
-        }
-        ImGui::SameLine(0.0f, 4.0f);
-        if (inB)      ImGui::TextDisabled("●B");
-        else if (inA) otherDriveButton("B", "A");
-        else if (ImGui::SmallButton("B")) reqMountB = en.path;
-        ImGui::SameLine();
-        if (hasAdvice) {
-            if (ImGui::SmallButton("Compatibility")) showAdvice();
-            ImGui::SameLine();
-        }
-        // Les titres trouvés restent visibles à gauche même si le chemin est long.
+        auto launch = [&] {
+            if (!quickMount) return;
+            if (hasAdvice) {
+                showAdvice();
+                return;
+            }
+            submit(*preferred);
+            ui.reqBootLibraryFloppy = physical == Media::Floppy;
+        };
+
         std::string label = en.rel;
         if (const auto* info = en.compilation) {
             if (searching) label = info->name + "  |  " + label;
             else           label += "  |  " + info->name;
             if (!result.games.empty()) label = result.games + "  |  " + label;
         }
-        ImGui::TextUnformatted(label.c_str());
-        if (ImGui::IsItemHovered() && ImGui::BeginTooltip()) {
+        const bool favorite = std::find(favorites.begin(), favorites.end(), en.path) != favorites.end();
+        ImGui::PushID(en.path.c_str());
+        ImGui::TableNextRow();
+        ImGui::TableNextColumn();
+        // Keep the ID independent of the filename, which can contain ImGui label tokens.
+        const ImVec2 rowStart = ImGui::GetCursorScreenPos();
+        if (ImGui::Selectable("##Name", mounted != nullptr, ImGuiSelectableFlags_AllowDoubleClick,
+                              ImVec2(0, ImGui::GetFrameHeight())) && ImGui::IsMouseDoubleClicked(0)) launch();
+        const auto rowEnd = ImGui::GetItemRectMax();
+        const bool nameHovered = ImGui::IsItemHovered();
+        ImGui::GetWindowDrawList()->PushClipRect(rowStart, rowEnd, true);
+        ImGui::GetWindowDrawList()->AddText(ImVec2(rowStart.x, rowStart.y + style.FramePadding.y),
+                                           ImGui::GetColorU32(ImGuiCol_Text), label.c_str());
+        ImGui::GetWindowDrawList()->PopClipRect();
+        if (ImGui::BeginPopupContextItem("Media actions")) {
+            for (const auto& drive : drives) {
+                if (drive.media != physical) continue;
+                ImGui::PushID(drive.name.c_str());
+                std::string action = drive.name;
+                if (physical == Media::Floppy) action = "Insert floppy in " + action;
+                else if (physical == Media::Cd) action = (drive.connect == -2 ? "Insert in " : "Connect and insert in ") + action;
+                if (ImGui::MenuItem(action.c_str(), nullptr, false, !mounted && !drive.locked)) {
+                    submit(drive);
+                    ui.reqLibraryFloppyOnly = en.media == Media::Archive;
+                }
+                ImGui::PopID();
+            }
+            if (hasAdvice && ImGui::MenuItem("Compatibility")) showAdvice();
+            if (ImGui::MenuItem(favorite ? "Remove from favorites" : "Add to favorites"))
+                ui.reqToggleLibraryFavorite = en.path;
+            ImGui::EndPopup();
+        } else if (nameHovered && ImGui::BeginTooltip()) {
             ImGui::PushTextWrapPos(ImGui::GetFontSize() * 36.0f);
             ImGui::TextUnformatted(en.rel.c_str());
             if (const auto* info = en.compilation) {
@@ -375,32 +549,72 @@ void drawFloppyPage(const std::string& disksDir,
             ImGui::PopTextWrapPos();
             ImGui::EndTooltip();
         }
+
+        ImGui::TableNextColumn();
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted(libraryMediaNames[static_cast<int>(en.media)]);
+        ImGui::TableNextColumn();
+        if (mounted && !alreadyInA) {
+            ImGui::AlignTextToFramePadding();
+            ImGui::TextDisabled("%s", mounted->name.c_str());
+        } else {
+            const char* action = physical == Media::Floppy ? (alreadyInA ? "Boot A:" : "Boot")
+                               : physical == Media::Cartridge ? "Plug in"
+                               : physical == Media::Cd ? "Insert" : "Mount";
+            ImGui::BeginDisabled(!quickMount);
+            if (ImGui::Button(action)) launch();
+            ImGui::EndDisabled();
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
+                if (!preferred && physical == Media::Cd)
+                    ImGui::SetTooltip("A Falcon or TT with an available CD-ROM drive is required");
+                else if (preferred)
+                    ImGui::SetTooltip("%s", preferred->name.c_str());
+            }
+        }
+
+        ImGui::TableNextColumn();
+        if (!favorite) ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
+        if (IconButton(ICON_FA_STAR, favorite ? "Remove from favorites" : "Add to favorites"))
+            ui.reqToggleLibraryFavorite = en.path;
+        if (!favorite) ImGui::PopStyleColor();
         ImGui::PopID();
     };
 
-    if (searchChanged) ImGui::SetNextWindowScroll(ImVec2(0, 0));
-    if (ImGui::BeginChild("FloppyImages", ImVec2(0, 0), 0, ImGuiWindowFlags_HorizontalScrollbar)) {
+    const float footer = status.empty() ? 0.0f : -ImGui::GetTextLineHeightWithSpacing();
+    if (ImGui::BeginTable("Library media", 4, ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable |
+                         ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerV, ImVec2(0, footer))) {
+        ImGui::TableSetupColumn("Title", ImGuiTableColumnFlags_WidthStretch);
+        ImGui::TableSetupColumn("Medium", ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 5);
+        ImGui::TableSetupColumn("Drive", ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 5);
+        ImGui::TableSetupColumn("Favorite", ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 3.8f);
+        ImGui::TableSetupScrollFreeze(0, 1);
+        ImGui::TableHeadersRow();
+        if (searchChanged || filterChanged) ImGui::SetScrollY(0);
         ImGuiListClipper clipper;
         clipper.Begin(static_cast<int>(results.size()));
         while (clipper.Step()) {
             for (int i = clipper.DisplayStart; i < clipper.DisplayEnd; ++i)
                 drawImage(results[i]);
         }
+        ImGui::EndTable();
     }
-    ImGui::EndChild();
+    if (!status.empty()) {
+        ImGui::TextUnformatted(status.data(), status.data() + status.size());
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%.*s", static_cast<int>(status.size()), status.data());
+    }
     if (openProfile) ImGui::OpenPopup("Floppy compatibility");
     if (ImGui::BeginPopupModal("Floppy compatibility", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
-        if (selectedProfile && ui) {
-            const bool inDriveB = profileDisk == mountedB;
-            if (drawFloppyCompatibility(*selectedProfile, ui->romsDir, !inDriveB)) {
-                ui->reqFloppyProfile = profileDisk;
+        if (selectedProfile) {
+            const bool inDriveB = profileDisk == drives[1].mounted;
+            if (drawFloppyCompatibility(*selectedProfile, ui.romsDir, !inDriveB)) {
+                ui.reqFloppyProfile = profileDisk;
                 ImGui::CloseCurrentPopup();
             }
             if (inDriveB) ImGui::TextDisabled("Eject this disk from drive B to start it from A.");
             else ImGui::TextDisabled("Restarting changes the active machine settings.");
             ImGui::BeginDisabled(inDriveB);
             if (ImGui::Button("Mount in A only")) {
-                reqMountA = profileDisk;
+                ui.reqMountA = profileDisk;
                 ImGui::CloseCurrentPopup();
             }
             ImGui::EndDisabled();
@@ -441,7 +655,7 @@ void drawCartPage(const std::string& cartsDir, const std::string& mounted,
             if (e.is_regular_file(ec2)) {
                 std::string ext = e.path().extension().string();
                 for (auto& ch : ext) ch = (char)std::tolower((unsigned char)ch);
-                if (ext == ".bin" || ext == ".img" || ext == ".rom" || ext == ".stc") {
+                if (cartridgeExtension(ext)) {
                     const std::string name = e.path().filename().string();
                     ImGui::PushID(name.c_str());
                     if (name == mountedName) {
@@ -484,7 +698,7 @@ void drawCartPage(const std::string& cartsDir, const std::string& mounted,
 // le champ pendant la frappe, et Entrée vaut clic.
 //
 // Un seul stat() par trame sur une chaîne courte : sans commune mesure avec le scan de
-// dossier que cette page met en cache (cf. la note de drawFloppyPage).
+// dossier que cette page met en cache (cf. la note de drawDiskLibraryPage).
 static bool pathEntryRow(const char* id, const char* hint, char* buf, std::size_t bufSz,
                          bool wantDir) {
     ImGui::SetNextItemWidth(-70.0f);
@@ -500,10 +714,10 @@ static bool pathEntryRow(const char* id, const char* hint, char* buf, std::size_
     // part en infobulle, qui, elle, n'est pas contrainte par la largeur.
     if (ImGui::IsItemHovered())
         ImGui::SetTooltip("%s", wantDir
-            ? "Absolute path to a host folder, e.g. /home/you/atari-stuff\n"
+            ? "Absolute path to a host folder or ZIP archive\n"
               "Simple folders use C:, or the drive after ACSI partitions.\n"
               "Enter or Mount validates.\n"
-              "Tip: a folder dropped in hd/ is listed above, no typing needed.\n"
+              "Tip: folders and ZIP archives in hd/ are listed above.\n"
               "Note: typing only reaches this field when the mouse is NOT captured\n"
               "(middle-click or Ctrl+Alt+G releases it)."
             : "Absolute path to a hard disk image (.img .hd .acsi .vhd .raw)\n"
@@ -512,11 +726,13 @@ static bool pathEntryRow(const char* id, const char* hint, char* buf, std::size_
 
     if (buf[0]) {
         std::error_code ec;
-        const bool ok = wantDir ? fs::is_directory(buf, ec) : fs::is_regular_file(buf, ec);
+        const bool ok = wantDir
+            ? fs::is_directory(buf, ec) || (neost::archive::isZipArchiveName(buf) && fs::is_regular_file(buf, ec))
+            : fs::is_regular_file(buf, ec);
         if (ok) ImGui::TextColored(ImVec4(0.45f, 0.95f, 0.55f, 1.f),
-                                   wantDir ? "folder OK — Mount or Enter" : "file OK — Mount or Enter");
+                                   "Mount or Enter");
         else    ImGui::TextColored(ImVec4(1.f, 0.5f, 0.4f, 1.f),
-                                   wantDir ? "no such folder" : "no such file");
+                                   wantDir ? "no such folder or ZIP" : "no such file");
         if (!ok) return false;                      // on ne propose pas un montage voué à l'échec
     } else {
         ImGui::TextDisabled("absolute path, or drop it in hd/");
@@ -551,7 +767,7 @@ void drawHardDiskPage(ConfigUi& ui) {
     const uint32_t gemdosDrives = machine.gemdos.driveMask();
     // Scan mis en cache 2 s, comme la page Disquettes : la fenêtre peut rester ouverte
     // et un parcours de dossier par trame coûte le budget PAL entier sur une grosse
-    // ludothèque (cf. la note de drawFloppyPage).
+    // ludothèque (cf. la note de drawDiskLibraryPage).
     struct Cand { std::string path, label; };
     static std::vector<Cand> gemCands, acsiCands, isoCands;
     static std::string cacheDir;
@@ -578,14 +794,15 @@ void drawHardDiskPage(ConfigUi& ui) {
                 } else if (e.is_regular_file(ec2)) {
                     std::string ext = e.path().extension().string();
                     for (auto& ch : ext) ch = (char)std::tolower((unsigned char)ch);
-                    if (ext == ".img" || ext == ".hd" || ext == ".acsi" ||
-                        ext == ".vhd" || ext == ".raw" || ext == ".scsi") {
+                    if (ext == ".zip")
+                        gemCands.push_back({e.path().string(), e.path().filename().string()});
+                    else if (hardDiskImageExtension(ext)) {
                         acsiCands.push_back({ e.path().string(),
                                               e.path().filename().string() });
                     }
                     // Images de CD-ROM, pour les lecteurs du TT et du Falcon : .iso (données) ou
                     // feuille .cue (pistes de données et audio).
-                    if (ext == ".iso" || ext == ".cue")
+                    if (cdImageExtension(ext))
                         isoCands.push_back({ e.path().string(), e.path().filename().string() });
                 }
                 it.increment(ec);
@@ -608,7 +825,7 @@ void drawHardDiskPage(ConfigUi& ui) {
     };
 
     // ── GEMDOS ────────────────────────────────────────────────────────────
-    ImGui::TextDisabled(ICON_FA_FOLDER_OPEN " GEMDOS — host folder");
+    ImGui::TextDisabled(ICON_FA_FOLDER_OPEN " GEMDOS — folders and ZIP archives");
     if (gemdosActive) {
         // PushID OBLIGATOIRE : IconButton dérive son ID du seul texte de l'icône, et
         // cette page affiche jusqu'à TROIS ICON_FA_EJECT (GEMDOS, ACSI, slot 2). Deux
@@ -637,7 +854,7 @@ void drawHardDiskPage(ConfigUi& ui) {
         ImGui::TextUnformatted(c.label.c_str());
         ImGui::PopID();
     }
-    if (pathEntryRow("##gdPath", "path to a host folder…", g_gdBuf, sizeof g_gdBuf, true))
+    if (pathEntryRow("##gdPath", "path to a host folder or ZIP…", g_gdBuf, sizeof g_gdBuf, true))
         ui.reqMountGemdos = g_gdBuf;
 
     ImGui::Separator();
@@ -815,7 +1032,7 @@ void drawHardDiskPage(ConfigUi& ui) {
                               "2.2.2.1), heard wherever the PSG is heard.");
     }
     if (gemCands.empty() && acsiCands.empty() && isoCands.empty())
-        ImGui::TextDisabled("(nothing in %s/ — drop a folder or an image there)", hdDir.c_str());
+        ImGui::TextDisabled("(nothing in %s/ — add a folder, ZIP or image)", hdDir.c_str());
 
     // UltraSatan (extension NeoST) : l'interface SD de Jookie sur les IDs 0-1. Le
     // slot 1 EST l'image ACSI ci-dessus (ID 0) ; le slot 2 (ID 1) se monte ici.

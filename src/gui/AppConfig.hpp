@@ -44,6 +44,8 @@ namespace neost::appconfig {
 // démarre toujours OFF (elle avale flèches + Alt droit, ce qui « casse » le
 // clavier des jeux — Cuddly, Captain Blood…) ; F11/menu l'activent à la session.
 struct Config { std::string rom; std::string disk; std::string diskb; std::string cart; bool mono = false;
+                std::vector<std::string> libraryFavorites, libraryRecent;
+                static constexpr std::size_t kLibraryRecentLimit = 24;
                 std::string gemdos;   // HD GEMDOS : dossier hôte monté en C: (vide = off)
                 bool gemdosRo = false; // HD GEMDOS protégé en écriture (EWRPRO, hôte intact)
                 std::string scsi;     // image SCSI cible 0 du TT
