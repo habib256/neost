@@ -1,29 +1,26 @@
 # Community 667
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **ExtendedRig** (7 connections) — `tests/scc_extended_read_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_extended_read_logic.cpp`
-- **.extended()** (2 connections) — `tests/scc_extended_read_logic.cpp`
-- **.ExtendedRig()** (2 connections) — `tests/scc_extended_read_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_extended_read_logic.cpp`
+- **MenuKey** (4 connections) — `src/android/AndroidMenu.hpp`
+- **click** (1 connections) — `src/android/AndroidMenu.hpp`
+- **label** (1 connections) — `src/android/AndroidMenu.hpp`
+- **scancode** (1 connections) — `src/android/AndroidMenu.hpp`
 
 ## Relationships
 
-- [Community 85](Community_85.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_extended_read_logic.cpp`
+- `src/android/AndroidMenu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

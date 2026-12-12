@@ -1,78 +1,68 @@
 # Community 557
 
-> 110 nodes
+> 51 nodes
 
 ## Key Concepts
 
-- **Machine.hpp** (92 connections) — `src/core/Machine.hpp`
-- **filesystem** (86 connections)
-- **memory** (66 connections)
-- **fstream** (52 connections)
 - **Cpu68k.hpp** (29 connections) — `src/core/Cpu68k.hpp`
-- **gemdos_content_logic.cpp** (24 connections) — `tests/gemdos_content_logic.cpp`
 - **Cpu68k.hpp** (20 connections) — `src/core/Cpu68k.hpp`
-- **cdrom_logic.cpp** (18 connections) — `tests/cdrom_logic.cpp`
-- **tt_scsi_overlay_logic.cpp** (18 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **state_lost_logic.cpp** (18 connections) — `tests/state_lost_logic.cpp`
-- **falcon_ide_logic.cpp** (17 connections) — `tests/falcon_ide_logic.cpp`
+- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
+- **GemdosHd.hpp** (17 connections) — `src/io/GemdosHd.hpp`
+- **map** (17 connections)
 - **gemdos_process_logic.cpp** (16 connections) — `tests/gemdos_process_logic.cpp`
-- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
-- **falcon_scsi_logic.cpp** (13 connections) — `tests/falcon_scsi_logic.cpp`
-- **unistd** (13 connections)
+- **GemdosHd.hpp** (14 connections) — `src/io/GemdosHd.hpp`
 - **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **acsi_partitions_logic.cpp** (12 connections) — `tests/acsi_partitions_logic.cpp`
-- **gemdos_dta_reuse_logic.cpp** (12 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **acsi_capacity_limit_logic.cpp** (12 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **acsi_large_bounds_logic.cpp** (12 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **tt_scsi_dmac_logic.cpp** (12 connections) — `tests/tt_scsi_dmac_logic.cpp`
-- **gemdos_names_logic.cpp** (12 connections) — `tests/gemdos_names_logic.cpp`
+- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
+- **GemdosContent.hpp** (12 connections) — `src/io/GemdosContent.hpp`
 - **gemdos_drive_mapping_logic.cpp** (11 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **tt_scsi_target_logic.cpp** (11 connections) — `tests/tt_scsi_target_logic.cpp`
-- **gemdos_snapshot_logic.cpp** (10 connections) — `tests/gemdos_snapshot_logic.cpp`
-- *... and 85 more nodes in this community*
+- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
+- **psg_odd_write_logic.cpp** (8 connections) — `tests/psg_odd_write_logic.cpp`
+- **cerrno** (8 connections)
+- **testPsgOddWrite()** (6 connections) — `tests/psg_odd_write_logic.cpp`
+- **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Checks** (4 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **testGemdosDirectoryEntries()** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **verilated** (4 connections)
+- **Bus** (3 connections) — `src/io/GemdosHd.hpp`
+- **Cpu68k** (3 connections) — `src/io/GemdosHd.hpp`
+- **testGemdosDriveMapping()** (3 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **testGemdosProcess()** (3 connections) — `tests/gemdos_process_logic.cpp`
+- **halfCycle()** (3 connections) — `tools/stblitter_bench.cpp`
+- **observe()** (3 connections) — `tools/stblitter_bench.cpp`
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 475](Community_475.md) (95 shared connections)
-- [Community 127](Community_127.md) (92 shared connections)
-- [Community 573](Community_573.md) (59 shared connections)
-- [Community 398](Community_398.md) (21 shared connections)
-- [Community 9](Community_9.md) (18 shared connections)
-- [Community 402](Community_402.md) (17 shared connections)
-- [Community 10](Community_10.md) (11 shared connections)
-- [Community 103](Community_103.md) (11 shared connections)
-- [Community 470](Community_470.md) (10 shared connections)
-- [Community 214](Community_214.md) (9 shared connections)
-- [Community 301](Community_301.md) (7 shared connections)
-- [Community 487](Community_487.md) (6 shared connections)
+- [Community 573](Community_573.md) (39 shared connections)
+- [Community 475](Community_475.md) (29 shared connections)
+- [Community 127](Community_127.md) (19 shared connections)
+- [Community 398](Community_398.md) (10 shared connections)
+- [Community 296](Community_296.md) (8 shared connections)
+- [Community 17](Community_17.md) (4 shared connections)
+- [Community 214](Community_214.md) (4 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 183](Community_183.md) (3 shared connections)
+- [Community 594](Community_594.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
 
 ## Source Files
 
 - `src/core/Cpu68k.hpp`
-- `src/core/Machine.hpp`
-- `tests/acsi_capacity_limit_logic.cpp`
-- `tests/acsi_large_bounds_logic.cpp`
-- `tests/acsi_partitions_logic.cpp`
-- `tests/blitter_reset_instruction_logic.cpp`
-- `tests/cdrom_logic.cpp`
-- `tests/cpu_glue_logic.cpp`
-- `tests/desktop_mouse_logic.cpp`
-- `tests/falcon_ide_logic.cpp`
-- `tests/falcon_nvram_logic.cpp`
-- `tests/falcon_scsi_logic.cpp`
-- `tests/gemdos_content_logic.cpp`
+- `src/headless/Server.cpp`
+- `src/io/GemdosContent.hpp`
+- `src/io/GemdosHd.hpp`
 - `tests/gemdos_directory_entries_logic.cpp`
 - `tests/gemdos_drive_mapping_logic.cpp`
-- `tests/gemdos_dta_reuse_logic.cpp`
-- `tests/gemdos_names_logic.cpp`
 - `tests/gemdos_process_logic.cpp`
-- `tests/gemdos_snapshot_logic.cpp`
-- `tests/hog_rig.hpp`
+- `tests/psg_odd_write_logic.cpp`
+- `tools/stblitter_bench.cpp`
+- `tools/stcpu_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 667 (97%)
-- INFERRED: 23 (3%)
+- EXTRACTED: 211 (97%)
+- INFERRED: 7 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

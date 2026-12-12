@@ -1,55 +1,47 @@
 # Community 233
 
-> 24 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Fpu** (56 connections) — `src/io/Fpu.hpp`
-- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
-- **.trace()** (2 connections) — `src/io/Fpu.hpp`
-- **.stateValid()** (2 connections) — `src/io/Fpu.hpp`
-- **BASE** (1 connections) — `src/io/Fpu.hpp`
-- **buf_** (1 connections) — `src/io/Fpu.hpp`
-- **bufIn_** (1 connections) — `src/io/Fpu.hpp`
-- **bufLen_** (1 connections) — `src/io/Fpu.hpp`
-- **bufPos_** (1 connections) — `src/io/Fpu.hpp`
-- **cmd_** (1 connections) — `src/io/Fpu.hpp`
-- **END** (1 connections) — `src/io/Fpu.hpp`
-- **excVector_** (1 connections) — `src/io/Fpu.hpp`
-- **fp_** (1 connections) — `src/io/Fpu.hpp`
-- **fpcr_** (1 connections) — `src/io/Fpu.hpp`
-- **fpiar_** (1 connections) — `src/io/Fpu.hpp`
-- **fpsr_** (1 connections) — `src/io/Fpu.hpp`
-- **latch_** (1 connections) — `src/io/Fpu.hpp`
-- **pad0_** (1 connections) — `src/io/Fpu.hpp`
-- **pad1_** (1 connections) — `src/io/Fpu.hpp`
-- **pad2_** (1 connections) — `src/io/Fpu.hpp`
-- **pad3_** (1 connections) — `src/io/Fpu.hpp`
-- **present** (1 connections) — `src/io/Fpu.hpp`
-- **response_** (1 connections) — `src/io/Fpu.hpp`
-- **traceCount_** (1 connections) — `src/io/Fpu.hpp`
+- **SoftFloatDecimal.hpp** (20 connections) — `src/io/SoftFloatDecimal.hpp`
+- **toDecimalRaw()** (18 connections) — `src/io/SoftFloatDecimal.hpp`
+- **fromDecimalRaw()** (13 connections) — `src/io/SoftFloatDecimal.hpp`
+- **Status** (11 connections)
+- **div128by128()** (9 connections) — `src/io/SoftFloatDecimal.hpp`
+- **getDecimalExponent()** (9 connections) — `src/io/SoftFloatDecimal.hpp`
+- **mul128by128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
+- **tentoint128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
+- **mul128by128round()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
+- **toPacked()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
+- **clz64()** (6 connections) — `src/io/SoftFloatX80.hpp`
+- **fromDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
+- **fromPacked()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
+- **toDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
+- **float128toint64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
+- **round128to64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
+- **shift128RightJamming()** (4 connections) — `src/io/SoftFloatX80.hpp`
+- **mul128To256()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
+- **setRoundingMode()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
+- **mul128By64To192()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
+- **tentointdec()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
 
 ## Relationships
 
-- [Community 143](Community_143.md) (26 shared connections)
-- [Community 744](Community_744.md) (2 shared connections)
-- [Community 624](Community_624.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 625](Community_625.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 15](Community_15.md) (38 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 143](Community_143.md) (1 shared connections)
+- [Community 394](Community_394.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `src/io/SoftFloatDecimal.hpp`
+- `src/io/SoftFloatX80.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (92%)
-- INFERRED: 5 (8%)
+- EXTRACTED: 64 (67%)
+- INFERRED: 31 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

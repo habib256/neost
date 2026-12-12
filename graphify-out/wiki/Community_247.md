@@ -1,54 +1,45 @@
 # Community 247
 
-> 22 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **CompDisks.cpp** (27 connections) — `src/io/CompDisks.cpp`
-- **string** (22 connections)
-- **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
-- **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
-- **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
-- **.find()** (8 connections) — `src/io/CompDisks.hpp`
-- **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
-- **.load()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadSupplement()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadFromText()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLegendIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLocalIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadFingerprints()** (5 connections) — `src/io/CompDisks.hpp`
-- **.loadLgdIndex()** (5 connections) — `src/io/CompDisks.hpp`
-- **lowerAscii()** (5 connections) — `src/io/CompDisks.cpp`
-- **normalizedStem()** (5 connections) — `src/io/CompDisks.cpp`
-- **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
-- **stemOf()** (5 connections) — `src/io/CompDisks.cpp`
-- **diskLetters()** (4 connections) — `src/io/CompDisks.cpp`
-- **normalizedSuperGauStem()** (4 connections) — `src/io/CompDisks.cpp`
-- **readText()** (4 connections) — `src/io/CompDisks.cpp`
-- **LocalIndex** (1 connections)
+- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
 
 ## Relationships
 
-- [Community 300](Community_300.md) (15 shared connections)
-- [Community 281](Community_281.md) (11 shared connections)
-- [Community 54](Community_54.md) (6 shared connections)
-- [Community 402](Community_402.md) (5 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 266](Community_266.md) (1 shared connections)
+- [Community 195](Community_195.md) (5 shared connections)
+- [Community 467](Community_467.md) (2 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.cpp`
-- `src/io/CompDisks.hpp`
-- `tests/selftest_logic.cpp`
+- `tests/acsi_write_destination_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 90 (82%)
-- INFERRED: 20 (18%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

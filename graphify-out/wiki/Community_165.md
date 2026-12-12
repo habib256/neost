@@ -1,63 +1,55 @@
 # Community 165
 
-> 51 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **MachinePreset** (28 connections) — `src/core/MachinePresets.hpp`
-- **TosInfo** (17 connections) — `src/core/TosChoice.hpp`
-- **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
-- **tosRunsMachine()** (9 connections) — `src/core/TosChoice.cpp`
-- **TosChoice.cpp** (9 connections) — `src/core/TosChoice.cpp`
-- **PresetMonitor** (8 connections) — `src/core/MachinePresets.hpp`
-- **pickTosForPreset()** (8 connections) — `src/core/MachinePresets.cpp`
-- **readTosInfo()** (8 connections) — `src/core/TosChoice.cpp`
-- **matchMachinePreset()** (7 connections) — `src/core/MachinePresets.cpp`
-- **nativeEmuTos()** (7 connections) — `src/core/MachinePresets.cpp`
-- **ramOf()** (6 connections) — `src/core/MachinePresets.cpp`
-- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
-- **atariRank()** (5 connections) — `src/core/MachinePresets.cpp`
-- **pickMachineForTos()** (5 connections) — `src/core/TosChoice.cpp`
-- **system_error** (5 connections)
-- **presetHasFpuSocket()** (4 connections) — `src/core/MachinePresets.cpp`
-- **findMachinePreset()** (3 connections) — `src/core/MachinePresets.cpp`
-- **machinePresets()** (3 connections) — `src/core/MachinePresets.cpp`
-- **versionRank()** (3 connections) — `src/core/TosChoice.cpp`
-- **size_t** (3 connections)
-- **2026-12-09 — Modèles en un clic, résolution de démarrage du Falcon** (3 connections) — `CHANGELOG.md`
-- **presetFalconMonitorId()** (2 connections) — `src/core/MachinePresets.cpp`
-- **string** (1 connections)
-- **vector** (1 connections)
-- **size_t** (1 connections)
-- *... and 26 more nodes in this community*
+- **DriveSoundMix** (23 connections) — `src/audio/DriveSoundMix.hpp`
+- **DriveSoundMix.cpp** (15 connections) — `src/audio/DriveSoundMix.cpp`
+- **.load()** (10 connections) — `src/audio/DriveSoundMix.hpp`
+- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
+- **Voice** (5 connections) — `src/audio/DriveSoundMix.hpp`
+- **.render()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.onEvent()** (5 connections) — `src/audio/DriveSoundMix.hpp`
+- **.mix()** (4 connections) — `src/audio/DriveSoundMix.hpp`
+- **.setMotor()** (4 connections) — `src/audio/DriveSoundMix.hpp`
+- **joinLoop()** (3 connections) — `src/audio/DriveSoundMix.cpp`
+- **shapeClip()** (3 connections) — `src/audio/DriveSoundMix.cpp`
+- **vector** (3 connections)
+- **.reset()** (2 connections) — `src/audio/DriveSoundMix.hpp`
+- **.loaded()** (2 connections) — `src/audio/DriveSoundMix.hpp`
+- **DriveSoundMix::reset()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- **le16()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- **le32()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- **string** (2 connections)
+- **vector** (2 connections)
+- **click_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **mixGain_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **motor_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **motorLevel_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **motorRamp_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **seek_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 594](Community_594.md) (18 shared connections)
-- [Community 573](Community_573.md) (6 shared connections)
-- [Community 68](Community_68.md) (3 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 609](Community_609.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 174](Community_174.md) (4 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 398](Community_398.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/MachinePresets.cpp`
-- `src/core/MachinePresets.hpp`
-- `src/core/TosChoice.cpp`
-- `src/core/TosChoice.hpp`
+- `src/audio/DriveSound.hpp`
+- `src/audio/DriveSoundMix.cpp`
+- `src/audio/DriveSoundMix.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 99 (87%)
-- INFERRED: 15 (13%)
+- EXTRACTED: 54 (83%)
+- INFERRED: 11 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

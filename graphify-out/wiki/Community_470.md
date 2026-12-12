@@ -1,44 +1,30 @@
 # Community 470
 
-> 13 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
-- **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
-- **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
-- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
-- **put()** (8 connections) — `tests/gemdos_content_logic.cpp`
-- **path** (8 connections)
-- **.load()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.save()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **eq()** (5 connections) — `tests/gemdos_content_logic.cpp`
-- **get()** (5 connections) — `tests/gemdos_content_logic.cpp`
-- **Bytes** (3 connections) — `tests/gemdos_content_logic.cpp`
+- **Snap** (8 connections) — `src/core/Rewind.hpp`
+- **shared_ptr** (1 connections)
+- **vector** (1 connections)
+- **MediaCopy** (1 connections)
+- **MediaCopy** (1 connections)
+- **disk** (1 connections) — `src/core/Rewind.hpp`
+- **state** (1 connections) — `src/core/Rewind.hpp`
+- **stxWrites** (1 connections) — `src/core/Rewind.hpp`
 
 ## Relationships
 
-- [Community 430](Community_430.md) (20 shared connections)
-- [Community 557](Community_557.md) (10 shared connections)
-- [Community 333](Community_333.md) (4 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
-- [Community 410](Community_410.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_content_logic.cpp`
+- `src/core/Rewind.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (86%)
-- INFERRED: 10 (14%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

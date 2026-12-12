@@ -7,6 +7,7 @@
 - **Endpoint** (18 connections) — `src/audio/MidiEndpoint.hpp`
 - **OpenEndpoint** (15 connections) — `src/audio/MidiEndpoint.hpp`
 - **testHostFrontend()** (13 connections) — `tests/host_frontend_logic.cpp`
+- **testMidiHomonymes()** (11 connections) — `tests/selftest_logic.cpp`
 - **needsReconnect()** (9 connections) — `src/audio/MidiEndpoint.hpp`
 - **Appareils MIDI de l'hôte — le câble DIN du ST vers du vrai matériel** (9 connections) — `docs/EXTENSIONS.md`
 - **KeyGate** (8 connections) — `src/gui/StKeys.hpp`
@@ -27,24 +28,23 @@
 - **MenuInputGate** (3 connections) — `src/gui/NavRepeat.hpp`
 - **.midiLearnUids()** (3 connections) — `src/gui/App.hpp`
 - **.filter()** (3 connections) — `src/gui/NavRepeat.hpp`
-- **.release()** (3 connections) — `src/gui/StKeys.hpp`
 - **cardLongname()** (3 connections) — `src/audio/MidiAlsa.hpp`
 - *... and 28 more nodes in this community*
 
 ## Relationships
 
 - [Community 573](Community_573.md) (18 shared connections)
-- [Community 402](Community_402.md) (8 shared connections)
-- [Community 220](Community_220.md) (3 shared connections)
-- [Community 686](Community_686.md) (3 shared connections)
+- [Community 214](Community_214.md) (5 shared connections)
+- [Community 220](Community_220.md) (4 shared connections)
+- [Community 44](Community_44.md) (3 shared connections)
 - [Community 11](Community_11.md) (2 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
+- [Community 264](Community_264.md) (2 shared connections)
 - [Community 54](Community_54.md) (2 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 264](Community_264.md) (1 shared connections)
 - [Community 118](Community_118.md) (1 shared connections)
 - [Community 134](Community_134.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,11 +56,12 @@
 - `src/gui/NavRepeat.hpp`
 - `src/gui/StKeys.hpp`
 - `tests/host_frontend_logic.cpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 95 (77%)
-- INFERRED: 29 (23%)
+- EXTRACTED: 98 (77%)
+- INFERRED: 30 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

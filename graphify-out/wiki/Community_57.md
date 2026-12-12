@@ -1,6 +1,6 @@
 # Community 57
 
-> 50 nodes
+> 49 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **StOverrideTrack** (9 connections) — `src/io/Fdc.hpp`
 - **ImgFormat** (4 connections) — `src/io/Fdc.hpp`
 - **TransitionPhase** (4 connections) — `src/io/Fdc.hpp`
-- **.computeFloppyDensity()** (4 connections) — `src/io/Fdc.hpp`
 - **ImgType** (3 connections) — `src/io/Fdc.hpp`
 - **Fdc::stOverrideHere()** (3 connections) — `src/io/Fdc.cpp`
 - **vector** (3 connections)
@@ -29,15 +28,16 @@
 - **IMG_STX** (1 connections) — `src/io/Fdc.hpp`
 - **msaSides** (1 connections) — `src/io/Fdc.hpp`
 - **msaSpt** (1 connections) — `src/io/Fdc.hpp`
-- *... and 25 more nodes in this community*
+- **path** (1 connections) — `src/io/Fdc.hpp`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 26](Community_26.md) (9 shared connections)
-- [Community 499](Community_499.md) (7 shared connections)
-- [Community 12](Community_12.md) (4 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
+- [Community 499](Community_499.md) (14 shared connections)
+- [Community 12](Community_12.md) (3 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 71 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 69 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

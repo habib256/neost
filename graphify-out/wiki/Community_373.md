@@ -1,13 +1,13 @@
 # Community 373
 
-> 45 nodes
+> 46 nodes
 
 ## Key Concepts
 
 - **AppConfig.cpp** (46 connections) — `src/gui/AppConfig.cpp`
 - **parseConfigLine()** (29 connections) — `src/gui/AppConfig.cpp`
 - **string** (27 connections)
-- **parseTtRamMiB()** (14 connections) — `src/core/MachineType.hpp`
+- **Frontend & outillage** (17 connections) — `docs/IMPLEMENTED.md`
 - **testConfigParser()** (14 connections) — `tests/selftest_logic.cpp`
 - **writeConfigKeys()** (13 connections) — `src/gui/AppConfig.cpp`
 - **writeConfigAtomic()** (11 connections) — `src/gui/AppConfig.cpp`
@@ -15,9 +15,11 @@
 - **loadProfileInto()** (8 connections) — `src/gui/AppConfig.cpp`
 - **configFloat()** (7 connections) — `src/gui/AppConfig.cpp`
 - **trimConfigLine()** (7 connections) — `src/gui/AppConfig.cpp`
+- **testConfigWriteCreatesDir()** (7 connections) — `tests/selftest_logic.cpp`
 - **parseRtcConfig()** (6 connections) — `src/gui/AppConfig.cpp`
 - **persistableConfig()** (6 connections) — `src/gui/AppConfig.cpp`
 - **saveProfile()** (6 connections) — `src/gui/AppConfig.cpp`
+- **testChannelMask()** (6 connections) — `tests/selftest_logic.cpp`
 - **Profils de réglages nommés (2026-08-10)** (6 connections) — `CHANGELOG.md`
 - **completeNumber()** (5 connections) — `src/gui/AppConfig.cpp`
 - **configDecimal()** (5 connections) — `src/gui/AppConfig.cpp`
@@ -27,37 +29,35 @@
 - **stateFilePath()** (5 connections) — `src/gui/AppConfig.cpp`
 - **configInt()** (4 connections) — `src/gui/AppConfig.cpp`
 - **crtF()** (4 connections) — `src/gui/AppConfig.cpp`
-- **decodeRecords()** (4 connections) — `src/gui/AppConfig.cpp`
-- **formatChannelMask()** (4 connections) — `src/gui/AppConfig.cpp`
-- *... and 20 more nodes in this community*
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 402](Community_402.md) (16 shared connections)
 - [Community 54](Community_54.md) (13 shared connections)
+- [Community 214](Community_214.md) (13 shared connections)
+- [Community 573](Community_573.md) (11 shared connections)
 - [Community 21](Community_21.md) (9 shared connections)
 - [Community 594](Community_594.md) (8 shared connections)
-- [Community 130](Community_130.md) (8 shared connections)
-- [Community 573](Community_573.md) (6 shared connections)
-- [Community 398](Community_398.md) (3 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
+- [Community 130](Community_130.md) (7 shared connections)
+- [Community 402](Community_402.md) (5 shared connections)
+- [Community 398](Community_398.md) (4 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 134](Community_134.md) (2 shared connections)
+- [Community 185](Community_185.md) (2 shared connections)
+- [Community 43](Community_43.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/TT_BRINGUP.md`
-- `src/core/MachineType.hpp`
+- `docs/IMPLEMENTED.md`
+- `src/core/Shifter.hpp`
 - `src/gui/AppConfig.cpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 131 (65%)
-- INFERRED: 71 (35%)
+- EXTRACTED: 137 (64%)
+- INFERRED: 76 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

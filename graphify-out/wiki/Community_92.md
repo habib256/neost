@@ -1,15 +1,10 @@
 # Community 92
 
-> 45 nodes
+> 38 nodes
 
 ## Key Concepts
 
 - **AndroidMenu** (44 connections) — `src/android/AndroidMenu.hpp`
-- **.draw()** (12 connections) — `src/android/AndroidMenu.hpp`
-- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
-- **main()** (3 connections) — `tests/android_menu_preview.cpp`
-- **.refreshDrives()** (2 connections) — `src/android/AndroidMenu.hpp`
-- **dragScroll()** (2 connections) — `src/android/AndroidMenu.cpp`
 - **.refresh()** (1 connections) — `src/android/AndroidMenu.hpp`
 - **string** (1 connections)
 - **vector** (1 connections)
@@ -29,26 +24,28 @@
 - **keysPage** (1 connections) — `src/android/AndroidMenu.hpp`
 - **mounted** (1 connections) — `src/android/AndroidMenu.hpp`
 - **open** (1 connections) — `src/android/AndroidMenu.hpp`
-- *... and 20 more nodes in this community*
+- **portDev** (1 connections) — `src/android/AndroidMenu.hpp`
+- **reqCartKey** (1 connections) — `src/android/AndroidMenu.hpp`
+- **reqClick** (1 connections) — `src/android/AndroidMenu.hpp`
+- **reqHw** (1 connections) — `src/android/AndroidMenu.hpp`
+- **reqKeyPress** (1 connections) — `src/android/AndroidMenu.hpp`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 196](Community_196.md) (4 shared connections)
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 604](Community_604.md) (3 shared connections)
-- [Community 533](Community_533.md) (2 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 289](Community_289.md) (4 shared connections)
+- [Community 354](Community_354.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 533](Community_533.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.cpp`
 - `src/android/AndroidMenu.hpp`
-- `tests/android_menu_preview.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (90%)
-- INFERRED: 6 (10%)
+- EXTRACTED: 43 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

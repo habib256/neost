@@ -1,78 +1,69 @@
 # Community 142
 
-> 146 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **subprocess** (233 connections)
-- **argparse** (180 connections)
-- **os** (97 connections)
-- **libretro_bench.py** (35 connections) — `tools/libretro_bench.py`
-- **time** (23 connections)
-- **run_perfbench.py** (22 connections) — `tools/run_perfbench.py`
-- **bench_badmood.py** (19 connections) — `tools/bench_badmood.py`
-- **run_tt_boot.py** (19 connections) — `tools/run_tt_boot.py`
-- **run_stblitter_bench.py** (16 connections) — `tools/run_stblitter_bench.py`
-- **bench_badmood_dfb1.py** (15 connections) — `tools/bench_badmood_dfb1.py`
-- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
-- **run_falcon_boot.py** (14 connections) — `tools/run_falcon_boot.py`
-- **main()** (13 connections) — `tools/bench_badmood.py`
-- **run_closure_intro_guard.py** (13 connections) — `tools/run_closure_intro_guard.py`
-- **main()** (11 connections) — `tools/drive_oracle.py`
-- **main()** (11 connections) — `tools/run_stblitter_bench.py`
-- **test_fpu_transcendental_oracle.py** (11 connections) — `tools/test_fpu_transcendental_oracle.py`
-- **host_info()** (10 connections) — `tools/run_perfbench.py`
-- **audit_tos_patches.py** (10 connections) — `tools/audit_tos_patches.py`
-- **drive_oracle.py** (10 connections) — `tools/drive_oracle.py`
-- **main()** (9 connections) — `tools/run_closure_intro_guard.py`
-- **main()** (9 connections) — `tools/run_tt_boot.py`
-- **check_fmovecr_oracle.py** (9 connections) — `tools/check_fmovecr_oracle.py`
-- **test_fpu_arithmetic_oracle.py** (9 connections) — `tools/test_fpu_arithmetic_oracle.py`
-- **test_fpu_decimal_oracle.py** (9 connections) — `tools/test_fpu_decimal_oracle.py`
-- *... and 121 more nodes in this community*
+- **.write8()** (19 connections) — `src/core/Shifter.hpp`
+- **.read8()** (16 connections) — `src/core/Shifter.hpp`
+- **.videoCounter()** (10 connections) — `src/core/Shifter.hpp`
+- **.writeShifterRes()** (8 connections) — `src/core/Shifter.hpp`
+- **2. Vidéo (GLUE, MMU, Shifter) — `Shifter.cpp`, `VideoGlue.cpp`, `VideoCounter.cpp` ↔ `video.c`, `spec512.c`** (8 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Refermés** (8 connections) — `docs/HATARI_DIVERGENCES.md`
+- **envFlag()** (7 connections) — `src/core/ShifterInternal.hpp`
+- **A32 — le Shifter perd 1 586 lignes, le GLUE vidéo retrouve son nom (2026-08-28)** (7 connections) — `CHANGELOG.md`
+- **Bug hunt multi-agents (2026-07-29)** (7 connections) — `CHANGELOG.md`
+- **.recordSyncWrite()** (6 connections) — `src/core/Shifter.hpp`
+- **.wrShifter()** (5 connections) — `src/core/Bus.hpp`
+- **.syncFrameEnd_()** (5 connections) — `src/core/Machine.hpp`
+- **Cycle 5 (2026-08-12) — LE FIX : datation par parité d'`into` ; la démo VIT** (5 connections) — `docs/CLOSURE_CHANTIER.md`
+- **2. Vidéo / Shifter / Glue (video.c, spec512.c, conv_st.c)** (5 connections) — `docs/HATARI_MAPPING.md`
+- **Shifter::lineLenEnv()** (4 connections) — `src/core/Shifter.cpp`
+- **Écarts voulus — ne pas réaligner** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
+- **.rdShifter()** (3 connections) — `src/core/Bus.hpp`
+- **.lineStoppedOver()** (3 connections) — `src/core/Shifter.hpp`
+- **.syncCpuBus()** (3 connections) — `src/core/Shifter.hpp`
+- **.writeVideoCounterByte()** (3 connections) — `src/core/Shifter.hpp`
+- **A32 : l'état du compteur vidéo n'est plus écrit que par ses méthodes (2026-11-11)** (3 connections) — `CHANGELOG.md`
+- **Closure (Sync) boote : datation des écritures freq/res par parité d'accès (2026-08-12)** (3 connections) — `CHANGELOG.md`
+- **.restartVideoCounter()** (2 connections) — `src/core/Shifter.hpp`
+- **.baseWritten()** (2 connections) — `src/core/Shifter.hpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 36](Community_36.md) (111 shared connections)
-- [Community 454](Community_454.md) (74 shared connections)
-- [Community 51](Community_51.md) (55 shared connections)
-- [Community 81](Community_81.md) (37 shared connections)
-- [Community 565](Community_565.md) (36 shared connections)
-- [Community 204](Community_204.md) (29 shared connections)
-- [Community 18](Community_18.md) (27 shared connections)
-- [Community 131](Community_131.md) (27 shared connections)
-- [Community 3](Community_3.md) (17 shared connections)
-- [Community 39](Community_39.md) (17 shared connections)
-- [Community 24](Community_24.md) (15 shared connections)
-- [Community 30](Community_30.md) (15 shared connections)
+- [Community 5](Community_5.md) (16 shared connections)
+- [Community 242](Community_242.md) (12 shared connections)
+- [Community 594](Community_594.md) (7 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 46](Community_46.md) (5 shared connections)
+- [Community 130](Community_130.md) (5 shared connections)
+- [Community 398](Community_398.md) (4 shared connections)
+- [Community 396](Community_396.md) (4 shared connections)
+- [Community 353](Community_353.md) (3 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 120](Community_120.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/audit_citations.py`
-- `tools/audit_tos_patches.py`
-- `tools/bench_badmood.py`
-- `tools/bench_badmood_dfb1.py`
-- `tools/check_fmovecr_oracle.py`
-- `tools/check_frame_grid.py`
-- `tools/drive.py`
-- `tools/drive_explore.py`
-- `tools/drive_oracle.py`
-- `tools/libretro_bench.py`
-- `tools/make_blitter_programs.py`
-- `tools/make_selftest_cart.py`
-- `tools/probe_video_load.py`
-- `tools/run_closure_intro_guard.py`
-- `tools/run_falcon_boot.py`
-- `tools/run_fpu_oracles.py`
-- `tools/run_fullscreen_tabs.py`
-- `tools/run_midi_sequencer.py`
-- `tools/run_perfbench.py`
-- `tools/run_stblitter_bench.py`
+- `CHANGELOG.md`
+- `docs/CLOSURE_CHANTIER.md`
+- `docs/CYCLE_ACCURACY.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/ShifterInternal.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 929 (100%)
-- INFERRED: 4 (0%)
+- EXTRACTED: 47 (38%)
+- INFERRED: 76 (62%)
 - AMBIGUOUS: 0 (0%)
 
 ---

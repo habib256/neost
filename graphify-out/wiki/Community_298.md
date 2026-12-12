@@ -26,11 +26,11 @@
 
 - [Community 88](Community_88.md) (22 shared connections)
 - [Community 67](Community_67.md) (10 shared connections)
-- [Community 275](Community_275.md) (3 shared connections)
-- [Community 499](Community_499.md) (2 shared connections)
+- [Community 499](Community_499.md) (3 shared connections)
 - [Community 12](Community_12.md) (2 shared connections)
+- [Community 275](Community_275.md) (2 shared connections)
 - [Community 549](Community_549.md) (2 shared connections)
-- [Community 402](Community_402.md) (2 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
 - [Community 471](Community_471.md) (1 shared connections)
 
 ## Source Files

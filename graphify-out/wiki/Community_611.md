@@ -1,64 +1,29 @@
 # Community 611
 
-> 36 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **retro_run()** (34 connections) — `src/libretro/neost_libretro.cpp`
-- **Machine** (15 connections)
-- **mountCd()** (12 connections) — `src/libretro/neost_libretro.cpp`
 - **FloppyActivity** (10 connections) — `src/io/Fdc.hpp`
-- **.inserted()** (10 connections) — `src/io/Fdc.hpp`
-- **Face à hatariB (2026-12-03)** (10 connections) — `docs/LIBRETRO.md`
-- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **.motorOn()** (7 connections) — `src/io/Fdc.hpp`
-- **.falconAudio()** (7 connections) — `src/core/Machine.hpp`
-- **ttNvramFromMachine()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **bootPhase()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **cheatBanks()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **hasBatteryNvram()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **ttNvramToMachine()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **updateDriveLeds()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **Synchronisation CPU dans Vector Rally et Obsession** (5 connections) — `docs/LIBRETRO.md`
-- **.onSlice()** (4 connections) — `src/core/Blitter.hpp`
-- **applyCheats()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **ttNvramAttach()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **2026-11-25 — Libretro : le cœur `neost_libretro`** (4 connections) — `CHANGELOG.md`
-- **2026-11-27 — Restes de la chasse : TAI au RESET, états forgés, web, fuzz des archives** (4 connections) — `CHANGELOG.md`
-- **performanceEnabled()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_memory_data()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_memory_size()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 11 more nodes in this community*
+- **Idle** (1 connections) — `src/io/Fdc.hpp`
+- **Motor** (1 connections) — `src/io/Fdc.hpp`
+- **Read** (1 connections) — `src/io/Fdc.hpp`
+- **Write** (1 connections) — `src/io/Fdc.hpp`
 
 ## Relationships
 
-- [Community 609](Community_609.md) (23 shared connections)
-- [Community 48](Community_48.md) (11 shared connections)
-- [Community 182](Community_182.md) (10 shared connections)
-- [Community 377](Community_377.md) (6 shared connections)
-- [Community 12](Community_12.md) (4 shared connections)
-- [Community 42](Community_42.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 594](Community_594.md) (3 shared connections)
-- [Community 69](Community_69.md) (3 shared connections)
-- [Community 446](Community_446.md) (3 shared connections)
-- [Community 46](Community_46.md) (3 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
+- [Community 609](Community_609.md) (2 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/LIBRETRO.md`
-- `src/core/Blitter.hpp`
-- `src/core/Machine.hpp`
 - `src/io/Fdc.hpp`
-- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 92 (61%)
-- INFERRED: 58 (39%)
+- EXTRACTED: 7 (78%)
+- INFERRED: 2 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

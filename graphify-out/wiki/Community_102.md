@@ -1,64 +1,63 @@
 # Community 102
 
-> 43 nodes
+> 31 nodes
 
 ## Key Concepts
 
 - **main_android.cpp** (55 connections) — `src/android/main_android.cpp`
-- **AudioMix.hpp** (17 connections) — `src/core/AudioMix.hpp`
-- **Audio.hpp** (14 connections) — `src/audio/Audio.hpp`
-- **Audio.hpp** (13 connections) — `src/audio/Audio.hpp`
-- **atomic** (13 connections)
-- **HostFile.cpp** (11 connections) — `src/util/HostFile.cpp`
-- **SampleRing.hpp** (10 connections) — `src/audio/SampleRing.hpp`
-- **AudioMix.hpp** (10 connections) — `src/core/AudioMix.hpp`
-- **AndroidMenu.hpp** (9 connections) — `src/android/AndroidMenu.hpp`
-- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
-- **MenuKey** (4 connections) — `src/android/AndroidMenu.hpp`
+- **StKeys.hpp** (23 connections) — `src/gui/StKeys.hpp`
+- **StKeysSymbolic.cpp** (7 connections) — `src/gui/StKeysSymbolic.cpp`
+- **testStKeysCountries()** (6 connections) — `tests/selftest_logic.cpp`
+- **StKeys.cpp** (6 connections) — `src/gui/StKeys.cpp`
+- **scancodeFor()** (5 connections) — `src/gui/StKeys.cpp`
 - **compile()** (4 connections) — `src/android/main_android.cpp`
 - **stScancodeForSdl()** (4 connections) — `src/android/main_android.cpp`
-- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
-- **string** (4 connections)
-- **Crossbar** (3 connections) — `src/core/AudioMix.hpp`
-- **DmaSound** (3 connections) — `src/audio/Audio.hpp`
-- **YM2149** (3 connections) — `src/audio/Audio.hpp`
+- **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
 - **drawScreen()** (3 connections) — `src/android/main_android.cpp`
 - **initGl()** (3 connections) — `src/android/main_android.cpp`
 - **positionalForSdl()** (3 connections) — `src/android/main_android.cpp`
-- **probeWritableDirectory()** (3 connections) — `src/util/HostFile.cpp`
-- **DmaSound** (2 connections) — `src/core/AudioMix.hpp`
-- **YM2149** (2 connections) — `src/core/AudioMix.hpp`
+- **hostKeyName()** (3 connections) — `src/gui/StKeys.cpp`
+- **setCountryFromTos()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
+- **utf8First()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
 - **audioCallback()** (2 connections) — `src/android/main_android.cpp`
-- *... and 18 more nodes in this community*
+- **displaySize()** (2 connections) — `src/android/main_android.cpp`
+- **positionalScancode()** (2 connections) — `src/gui/StKeys.cpp`
+- **setKeyNameHook()** (2 connections) — `src/gui/StKeys.cpp`
+- **symbolicDefault()** (2 connections) — `src/gui/StKeysSymbolic.cpp`
+- **KeyNameHook** (2 connections) — `src/gui/StKeys.hpp`
+- **vector** (1 connections)
+- **SDL_Keysym** (1 connections)
+- **SDL_Scancode** (1 connections)
+- **GLenum** (1 connections)
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
 - [Community 69](Community_69.md) (26 shared connections)
-- [Community 127](Community_127.md) (20 shared connections)
-- [Community 573](Community_573.md) (19 shared connections)
-- [Community 94](Community_94.md) (12 shared connections)
-- [Community 475](Community_475.md) (10 shared connections)
-- [Community 557](Community_557.md) (5 shared connections)
-- [Community 398](Community_398.md) (2 shared connections)
-- [Community 604](Community_604.md) (2 shared connections)
+- [Community 573](Community_573.md) (15 shared connections)
+- [Community 475](Community_475.md) (6 shared connections)
+- [Community 127](Community_127.md) (5 shared connections)
+- [Community 398](Community_398.md) (4 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
 - [Community 139](Community_139.md) (2 shared connections)
-- [Community 174](Community_174.md) (2 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
+- [Community 216](Community_216.md) (2 shared connections)
+- [Community 264](Community_264.md) (2 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 604](Community_604.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.hpp`
 - `src/android/main_android.cpp`
-- `src/audio/Audio.hpp`
-- `src/audio/SampleRing.hpp`
-- `src/core/AudioMix.hpp`
-- `src/util/HostFile.cpp`
+- `src/gui/StKeys.cpp`
+- `src/gui/StKeys.hpp`
+- `src/gui/StKeysSymbolic.cpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 167 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 107 (95%)
+- INFERRED: 6 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

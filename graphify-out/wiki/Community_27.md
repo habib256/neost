@@ -1,6 +1,6 @@
 # Community 27
 
-> 203 nodes
+> 208 nodes
 
 ## Key Concepts
 
@@ -26,35 +26,36 @@
 - **.clearWatchRange()** (5 connections) — `src/core/Cpu68k.hpp`
 - **.normalizeWatchRange()** (5 connections) — `src/core/Cpu68k.hpp`
 - **.setHeatMap()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
 - **Cpu68k::Cpu68k()** (5 connections) — `src/core/Cpu68k.cpp`
 - **Cpu68k::updateIplNow()** (5 connections) — `src/core/Cpu68k.cpp`
-- *... and 178 more nodes in this community*
+- **Fdc::registerWait()** (5 connections) — `src/io/Fdc.cpp`
+- *... and 183 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (23 shared connections)
-- [Community 402](Community_402.md) (19 shared connections)
-- [Community 594](Community_594.md) (17 shared connections)
-- [Community 6](Community_6.md) (16 shared connections)
-- [Community 9](Community_9.md) (15 shared connections)
-- [Community 125](Community_125.md) (13 shared connections)
+- [Community 402](Community_402.md) (27 shared connections)
+- [Community 14](Community_14.md) (20 shared connections)
+- [Community 54](Community_54.md) (18 shared connections)
+- [Community 125](Community_125.md) (14 shared connections)
+- [Community 9](Community_9.md) (13 shared connections)
+- [Community 6](Community_6.md) (12 shared connections)
 - [Community 71](Community_71.md) (11 shared connections)
-- [Community 371](Community_371.md) (11 shared connections)
-- [Community 66](Community_66.md) (9 shared connections)
-- [Community 179](Community_179.md) (8 shared connections)
+- [Community 371](Community_371.md) (10 shared connections)
+- [Community 594](Community_594.md) (9 shared connections)
+- [Community 179](Community_179.md) (9 shared connections)
 - [Community 121](Community_121.md) (8 shared connections)
-- [Community 25](Community_25.md) (7 shared connections)
+- [Community 66](Community_66.md) (7 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `DEV.md`
+- `extern/moira/Moira/Moira.h`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.cpp`
 - `src/core/Cpu68k.hpp`
 - `src/core/EmuFiber.hpp`
 - `src/core/Machine.cpp`
-- `src/core/Tracer.hpp`
 - `src/gui/DebugWindows.cpp`
 - `src/io/Dsp56001.hpp`
 - `src/io/Fdc.cpp`
@@ -62,8 +63,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 405 (66%)
-- INFERRED: 207 (34%)
+- EXTRACTED: 411 (66%)
+- INFERRED: 210 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

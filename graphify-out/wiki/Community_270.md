@@ -1,40 +1,48 @@
 # Community 270
 
-> 15 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **ScreenGeometry** (12 connections) — `src/core/HeatMapView.hpp`
-- **ScreenSpot** (10 connections) — `src/core/HeatMapView.hpp`
-- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
-- **base** (1 connections) — `src/core/HeatMapView.hpp`
-- **fetchBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **lines** (1 connections) — `src/core/HeatMapView.hpp`
-- **planes** (1 connections) — `src/core/HeatMapView.hpp`
-- **shiftPx** (1 connections) — `src/core/HeatMapView.hpp`
-- **strideBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **block** (1 connections) — `src/core/HeatMapView.hpp`
-- **line** (1 connections) — `src/core/HeatMapView.hpp`
-- **plane** (1 connections) — `src/core/HeatMapView.hpp`
-- **shown** (1 connections) — `src/core/HeatMapView.hpp`
-- **skipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
+- **StateArchive** (37 connections) — `src/core/StateArchive.hpp`
+- **vector** (7 connections)
+- **.appendBytes()** (5 connections) — `src/core/StateArchive.hpp`
+- **.backupSaver()** (5 connections) — `src/core/StateArchive.hpp`
+- **.backupLoader()** (4 connections) — `src/core/StateArchive.hpp`
+- **.blankSaver()** (4 connections) — `src/core/StateArchive.hpp`
+- **.saveData()** (4 connections) — `src/core/StateArchive.hpp`
+- **.trialLoader()** (4 connections) — `src/core/StateArchive.hpp`
+- **.blankLoader()** (3 connections) — `src/core/StateArchive.hpp`
+- **.operator()()** (2 connections) — `src/core/StateArchive.hpp`
+- **.rejected()** (2 connections) — `src/core/StateArchive.hpp`
+- **.sizer()** (2 connections) — `src/core/StateArchive.hpp`
+- **capacity_** (1 connections) — `src/core/StateArchive.hpp`
+- **checked_** (1 connections) — `src/core/StateArchive.hpp`
+- **fixed_** (1 connections) — `src/core/StateArchive.hpp`
+- **in_** (1 connections) — `src/core/StateArchive.hpp`
+- **inEnd_** (1 connections) — `src/core/StateArchive.hpp`
+- **out_** (1 connections) — `src/core/StateArchive.hpp`
+- **written_** (1 connections) — `src/core/StateArchive.hpp`
 
 ## Relationships
 
-- [Community 662](Community_662.md) (4 shared connections)
-- [Community 141](Community_141.md) (3 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
+- [Community 402](Community_402.md) (14 shared connections)
+- [Community 292](Community_292.md) (12 shared connections)
+- [Community 214](Community_214.md) (6 shared connections)
+- [Community 187](Community_187.md) (4 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 430](Community_430.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `src/core/StateArchive.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 59 (94%)
+- INFERRED: 4 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,75 +1,60 @@
 # Community 174
 
-> 54 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **runDueFrames()** (42 connections) — `src/gui/AppLoop.cpp`
 - **DriveSound** (30 connections) — `src/audio/DriveSound.hpp`
-- **mixEmulatedFrame()** (21 connections) — `src/core/AudioMix.cpp`
 - **FdcSound** (14 connections) — `src/io/Fdc.hpp`
-- **.enabled()** (11 connections) — `src/io/Ne2000.hpp`
-- **FrameMixBuffers** (8 connections) — `src/core/AudioMix.hpp`
-- **.setJoystick()** (7 connections) — `src/io/Ikbd.hpp`
 - **.init()** (6 connections) — `src/audio/DriveSound.hpp`
-- **.setStePadInput()** (6 connections) — `src/core/Bus.hpp`
-- **.setJoysticks()** (6 connections) — `src/core/Machine.hpp`
-- **applyJoy()** (6 connections) — `src/headless/Server.cpp`
 - **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
 - **.shutdown()** (4 connections) — `src/audio/DriveSound.hpp`
-- **.clearEvents()** (4 connections) — `src/core/DmaSound.hpp`
-- **.setStePads()** (4 connections) — `src/core/Machine.hpp`
-- **.dropped()** (4 connections) — `src/audio/MidiInHost.hpp`
-- **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
-- **.clearEvents()** (4 connections) — `src/core/YM2149.hpp`
-- **.resumeFromBreak()** (3 connections) — `src/io/Dsp56001.hpp`
-- **.ok()** (3 connections) — `src/audio/Audio.hpp`
 - **.~DriveSound()** (3 connections) — `src/audio/DriveSound.hpp`
 - **.shutdown()** (2 connections) — `src/audio/DriveSound.hpp`
-- **.setStePadButtons()** (2 connections) — `src/core/Bus.hpp`
 - **.setGain()** (2 connections) — `src/audio/DriveSound.hpp`
 - **.setMotor()** (2 connections) — `src/audio/DriveSound.hpp`
-- *... and 29 more nodes in this community*
+- **.setSpeed()** (2 connections) — `src/audio/DriveSound.hpp`
+- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
+- **.DriveSound()** (1 connections) — `src/audio/DriveSound.hpp`
+- **.operator=()** (1 connections) — `src/audio/DriveSound.hpp`
+- **string** (1 connections)
+- **array** (1 connections)
+- **atomic** (1 connections)
+- **device_** (1 connections) — `src/audio/DriveSound.hpp`
+- **enabled_** (1 connections) — `src/audio/DriveSound.hpp`
+- **events_** (1 connections) — `src/audio/DriveSound.hpp`
+- **gain_** (1 connections) — `src/audio/DriveSound.hpp`
+- **kEventCapacity** (1 connections) — `src/audio/DriveSound.hpp`
+- **mixer_** (1 connections) — `src/audio/DriveSound.hpp`
+- **motor_** (1 connections) — `src/audio/DriveSound.hpp`
+- **read_** (1 connections) — `src/audio/DriveSound.hpp`
+- **speed_** (1 connections) — `src/audio/DriveSound.hpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (12 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 47](Community_47.md) (5 shared connections)
-- [Community 62](Community_62.md) (5 shared connections)
-- [Community 94](Community_94.md) (4 shared connections)
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 69](Community_69.md) (4 shared connections)
-- [Community 220](Community_220.md) (4 shared connections)
-- [Community 133](Community_133.md) (4 shared connections)
-- [Community 79](Community_79.md) (4 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
-- [Community 594](Community_594.md) (3 shared connections)
+- [Community 54](Community_54.md) (7 shared connections)
+- [Community 165](Community_165.md) (4 shared connections)
+- [Community 398](Community_398.md) (3 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
+- [Community 96](Community_96.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/audio/Audio.hpp`
 - `src/audio/DriveSound.cpp`
 - `src/audio/DriveSound.hpp`
-- `src/audio/MidiInHost.hpp`
-- `src/core/AudioMix.cpp`
-- `src/core/AudioMix.hpp`
-- `src/core/Bus.hpp`
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/headless/Server.cpp`
-- `src/io/Dsp56001.hpp`
 - `src/io/Fdc.hpp`
-- `src/io/Ikbd.hpp`
-- `src/io/Ne2000.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 81 (47%)
-- INFERRED: 92 (53%)
+- EXTRACTED: 46 (81%)
+- INFERRED: 11 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---
