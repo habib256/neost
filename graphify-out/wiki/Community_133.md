@@ -1,6 +1,6 @@
 # Community 133
 
-> 170 nodes
+> 193 nodes
 
 ## Key Concepts
 
@@ -23,43 +23,46 @@
 - **.rate()** (8 connections) — `src/core/Crossbar.hpp`
 - **.sourceClock()** (8 connections) — `src/core/Crossbar.hpp`
 - **.toDspRecv()** (8 connections) — `src/core/Crossbar.hpp`
+- **Output** (7 connections) — `src/core/Crossbar.hpp`
+- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
 - **.notifyNext()** (7 connections) — `src/core/Crossbar.hpp`
 - **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
 - **.ssiTransmit()** (7 connections) — `src/io/Dsp56001.hpp`
 - **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
-- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.recordHandshakeFromDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- *... and 145 more nodes in this community*
+- *... and 168 more nodes in this community*
 
 ## Relationships
 
+- [Community 32](Community_32.md) (8 shared connections)
+- [Community 128](Community_128.md) (8 shared connections)
 - [Community 292](Community_292.md) (7 shared connections)
-- [Community 359](Community_359.md) (7 shared connections)
-- [Community 128](Community_128.md) (7 shared connections)
-- [Community 327](Community_327.md) (6 shared connections)
-- [Community 179](Community_179.md) (6 shared connections)
-- [Community 32](Community_32.md) (5 shared connections)
-- [Community 163](Community_163.md) (5 shared connections)
+- [Community 163](Community_163.md) (7 shared connections)
+- [Community 28](Community_28.md) (5 shared connections)
+- [Community 179](Community_179.md) (5 shared connections)
+- [Community 77](Community_77.md) (4 shared connections)
+- [Community 142](Community_142.md) (4 shared connections)
 - [Community 218](Community_218.md) (4 shared connections)
 - [Community 42](Community_42.md) (4 shared connections)
-- [Community 640](Community_640.md) (3 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
 - [Community 630](Community_630.md) (3 shared connections)
-- [Community 604](Community_604.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `TODO.md`
 - `docs/FALCON_BRINGUP.md`
+- `src/core/Bus.hpp`
 - `src/core/Crossbar.cpp`
 - `src/core/Crossbar.hpp`
 - `src/core/DebugReport.cpp`
 - `src/io/Dsp56001.hpp`
+- `src/io/Ikbd.hpp`
+- `tests/crossbar_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 290 (64%)
-- INFERRED: 166 (36%)
+- EXTRACTED: 311 (64%)
+- INFERRED: 178 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

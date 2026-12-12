@@ -1,45 +1,61 @@
 # Community 49
 
-> 14 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **random** (9 connections)
-- **Server** (8 connections) — `tools/drive_explore.py`
-- **main()** (8 connections) — `tools/drive_explore.py`
-- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
-- **build()** (5 connections) — `tools/make_blitter_programs.py`
-- **.cmd()** (4 connections) — `tools/drive_explore.py`
-- **.fields()** (3 connections) — `tools/drive_explore.py`
-- **.close()** (2 connections) — `tools/drive_explore.py`
-- **.tail()** (2 connections) — `tools/drive_explore.py`
-- **key_of()** (1 connections) — `tools/drive_explore.py`
-- **score_of()** (1 connections) — `tools/drive_explore.py`
-- **.__init__()** (1 connections) — `tools/drive_explore.py`
-- **Le serveur NeoST au bout d'un tuyau : une commande, une réponse.** (1 connections) — `tools/drive_explore.py`
-- **Réponse « frame=… screen=… ram=… nom=0x… » → dictionnaire.** (1 connections) — `tools/drive_explore.py`
+- **CartridgeKey** (54 connections) — `src/io/CartridgeKey.hpp`
+- **CartridgeKey.cpp** (12 connections) — `src/io/CartridgeKey.cpp`
+- **.cartRead()** (6 connections) — `src/io/CartridgeKey.hpp`
+- **.setModel()** (6 connections) — `src/io/CartridgeKey.hpp`
+- **.clockN()** (5 connections) — `src/io/CartridgeKey.hpp`
+- **.replay()** (5 connections) — `src/io/CartridgeKey.hpp`
+- **.rom4Listen()** (5 connections) — `src/io/CartridgeKey.hpp`
+- **.udsCycle()** (5 connections) — `src/io/CartridgeKey.hpp`
+- **.clock2()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.clock3()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.rom3Read()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.ster()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **Dongles, 2e passe : oracle de rejeu, un périphérique par port, port cartouche abstrait (2026-08-23)** (3 connections) — `CHANGELOG.md`
+- **.outputByte()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **.reset()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **.reset()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **CartridgeKey::outputByte()** (2 connections) — `src/io/CartridgeKey.cpp`
+- **CartridgeKey::reset()** (2 connections) — `src/io/CartridgeKey.cpp`
+- **.rom4Read()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **.setLog()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **.state()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **.wantsUds()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **FILE** (2 connections)
+- **.outputByte()** (1 connections) — `src/io/CartridgeKey.hpp`
+- **.armed()** (1 connections) — `src/io/CartridgeKey.hpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 576](Community_576.md) (4 shared connections)
-- [Community 73](Community_73.md) (3 shared connections)
-- [Community 415](Community_415.md) (2 shared connections)
-- [Community 165](Community_165.md) (2 shared connections)
-- [Community 466](Community_466.md) (2 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 718](Community_718.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 80](Community_80.md) (1 shared connections)
+- [Community 58](Community_58.md) (6 shared connections)
+- [Community 40](Community_40.md) (6 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
+- [Community 272](Community_272.md) (2 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/drive_explore.py`
-- `tools/make_blitter_programs.py`
+- `CHANGELOG.md`
+- `src/io/CartridgeKey.cpp`
+- `src/io/CartridgeKey.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 66 (74%)
+- INFERRED: 23 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

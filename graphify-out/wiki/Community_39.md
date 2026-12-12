@@ -1,6 +1,6 @@
 # Community 39
 
-> 75 nodes
+> 76 nodes
 
 ## Key Concepts
 
@@ -17,6 +17,7 @@
 - **ctypes** (8 connections)
 - **.run()** (7 connections) — `tools/libretro_bench.py`
 - **sandbox()** (7 connections) — `tools/libretro_bench.py`
+- **multiprocessing** (7 connections)
 - **SystemInfo** (6 connections) — `tools/libretro_frontend.py`
 - **.wait_drive_quiet()** (6 connections) — `tools/libretro_bench.py`
 - **run_pass()** (6 connections) — `tools/libretro_bench.py`
@@ -28,21 +29,21 @@
 - **.wait_title()** (5 connections) — `tools/libretro_bench.py`
 - **host_label()** (5 connections) — `tools/libretro_bench.py`
 - **markdown()** (5 connections) — `tools/libretro_bench.py`
-- **module_sizes()** (5 connections) — `tools/libretro_bench.py`
-- *... and 50 more nodes in this community*
+- *... and 51 more nodes in this community*
 
 ## Relationships
 
-- [Community 576](Community_576.md) (18 shared connections)
+- [Community 576](Community_576.md) (14 shared connections)
+- [Community 20](Community_20.md) (11 shared connections)
 - [Community 165](Community_165.md) (8 shared connections)
-- [Community 146](Community_146.md) (6 shared connections)
-- [Community 558](Community_558.md) (5 shared connections)
-- [Community 415](Community_415.md) (5 shared connections)
+- [Community 8](Community_8.md) (7 shared connections)
+- [Community 146](Community_146.md) (5 shared connections)
 - [Community 79](Community_79.md) (2 shared connections)
 - [Community 48](Community_48.md) (2 shared connections)
 - [Community 80](Community_80.md) (2 shared connections)
-- [Community 193](Community_193.md) (2 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
+- [Community 711](Community_711.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 186 (95%)
+- EXTRACTED: 191 (95%)
 - INFERRED: 10 (5%)
 - AMBIGUOUS: 0 (0%)
 

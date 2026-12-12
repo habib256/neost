@@ -1,29 +1,31 @@
 # Community 678
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
-- **HeatMap** (2 connections)
-- **Machine** (1 connections)
-- **Options** (1 connections)
+- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
+- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
+- **Machine** (2 connections)
+- **unique_ptr** (1 connections)
 
 ## Relationships
 
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 143](Community_143.md) (3 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `src/headless/HeatReport.hpp`
+- `tests/cpu_glue_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (71%)
-- INFERRED: 2 (29%)
+- EXTRACTED: 13 (76%)
+- INFERRED: 4 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

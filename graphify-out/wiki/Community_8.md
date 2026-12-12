@@ -1,63 +1,66 @@
 # Community 8
 
-> 31 nodes
+> 98 nodes
 
 ## Key Concepts
 
-- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_unserialize()** (16 connections) — `src/libretro/neost_libretro.cpp`
-- **.wakestate()** (15 connections) — `src/core/Shifter.hpp`
-- **changeCd()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **size_t** (10 connections)
-- **Face à hatariB (2026-12-03)** (10 connections) — `docs/LIBRETRO.md`
-- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **machineHasWakeState()** (6 connections) — `src/core/MachineType.hpp`
-- **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **Synchronisation CPU dans Vector Rally et Obsession** (5 connections) — `docs/LIBRETRO.md`
-- **.onSlice()** (4 connections) — `src/core/Blitter.hpp`
-- **restoreAudioFilter()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **Coût des accès du blitter après entraînement PGO** (3 connections) — `docs/LIBRETRO.md`
-- **Coût du chemin courant de synchronisation** (2 connections) — `docs/LIBRETRO.md`
-- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ramForced** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **restarts** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **rom** (1 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 6 more nodes in this community*
+- **shutil** (102 connections)
+- **compare_titles.py** (35 connections) — `tools/compare_titles.py`
+- **check_compare_titles.py** (30 connections) — `tools/check_compare_titles.py`
+- **compare_sound.py** (27 connections) — `tools/compare_sound.py`
+- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
+- **title_cmd.py** (20 connections) — `tools/title_cmd.py`
+- **compare()** (13 connections) — `tools/compare_sound.py`
+- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
+- **main()** (12 connections) — `tools/check_compare_titles.py`
+- **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
+- **build_parser()** (11 connections) — `tools/title_cmd.py`
+- **one()** (11 connections) — `tools/compare_titles.py`
+- **hatari_shots()** (10 connections) — `tools/compare_titles.py`
+- **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
+- **main()** (9 connections) — `tools/compare_titles.py`
+- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
+- **run_auto()** (8 connections) — `tools/run_hatari_suite.py`
+- **finish_args()** (8 connections) — `tools/title_cmd.py`
+- **best_match()** (8 connections) — `tools/compare_titles.py`
+- **neost_frames()** (8 connections) — `tools/compare_titles.py`
+- **read_neost_frames()** (8 connections) — `tools/compare_titles.py`
+- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
+- **neost_cmd()** (8 connections) — `tools/title_cmd.py`
+- **main()** (8 connections) — `tools/trace_tos206_boot.py`
+- **Path** (8 connections)
+- *... and 73 more nodes in this community*
 
 ## Relationships
 
-- [Community 47](Community_47.md) (15 shared connections)
-- [Community 718](Community_718.md) (14 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 158](Community_158.md) (6 shared connections)
-- [Community 389](Community_389.md) (5 shared connections)
-- [Community 327](Community_327.md) (4 shared connections)
-- [Community 169](Community_169.md) (4 shared connections)
-- [Community 215](Community_215.md) (3 shared connections)
-- [Community 5](Community_5.md) (3 shared connections)
-- [Community 239](Community_239.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
+- [Community 576](Community_576.md) (58 shared connections)
+- [Community 165](Community_165.md) (35 shared connections)
+- [Community 101](Community_101.md) (17 shared connections)
+- [Community 565](Community_565.md) (17 shared connections)
+- [Community 20](Community_20.md) (14 shared connections)
+- [Community 48](Community_48.md) (10 shared connections)
+- [Community 37](Community_37.md) (8 shared connections)
+- [Community 39](Community_39.md) (7 shared connections)
+- [Community 3](Community_3.md) (6 shared connections)
+- [Community 213](Community_213.md) (6 shared connections)
+- [Community 131](Community_131.md) (5 shared connections)
+- [Community 543](Community_543.md) (4 shared connections)
 
 ## Source Files
 
-- `docs/LIBRETRO.md`
-- `src/core/Blitter.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/Shifter.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `docs/CASE_STUDIES.md`
+- `tools/check_compare_titles.py`
+- `tools/compare_sound.py`
+- `tools/compare_titles.py`
+- `tools/libretro_sync_campaign.py`
+- `tools/run_hatari_suite.py`
+- `tools/title_cmd.py`
+- `tools/trace_tos206_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 78 (68%)
-- INFERRED: 37 (32%)
+- EXTRACTED: 420 (97%)
+- INFERRED: 11 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

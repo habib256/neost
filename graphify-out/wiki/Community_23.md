@@ -1,13 +1,13 @@
 # Community 23
 
-> 47 nodes
+> 49 nodes
 
 ## Key Concepts
 
 - **MidiOutHost.cpp** (50 connections) — `src/audio/MidiOutHost.cpp`
 - **.setDestinations()** (15 connections) — `src/audio/MidiOutHost.hpp`
+- **OpenDest** (11 connections) — `src/audio/MidiOutHost.hpp`
 - **.closeDest_()** (8 connections) — `src/audio/MidiOutHost.hpp`
-- **SysExJob** (7 connections) — `src/audio/MidiOutHost.cpp`
 - **.emit()** (7 connections) — `src/audio/MidiOutHost.hpp`
 - **.sendTo()** (7 connections) — `src/audio/MidiOutHost.hpp`
 - **MidiOutHost::destinations()** (7 connections) — `src/audio/MidiOutHost.cpp`
@@ -29,22 +29,22 @@
 - **.ensurePort_()** (3 connections) — `src/audio/MidiOutHost.hpp`
 - **.updateTimerRes_()** (3 connections) — `src/audio/MidiOutHost.hpp`
 - **MidiOutHost::closeVirtualPort()** (3 connections) — `src/audio/MidiOutHost.cpp`
-- *... and 22 more nodes in this community*
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 44](Community_44.md) (35 shared connections)
+- [Community 44](Community_44.md) (34 shared connections)
 - [Community 220](Community_220.md) (6 shared connections)
+- [Community 93](Community_93.md) (4 shared connections)
 - [Community 136](Community_136.md) (4 shared connections)
-- [Community 397](Community_397.md) (4 shared connections)
 - [Community 105](Community_105.md) (4 shared connections)
-- [Community 93](Community_93.md) (3 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
 - [Community 118](Community_118.md) (2 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 126](Community_126.md) (1 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 466](Community_466.md) (2 shared connections)
+- [Community 664](Community_664.md) (2 shared connections)
+- [Community 303](Community_303.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 121 (84%)
-- INFERRED: 23 (16%)
+- EXTRACTED: 126 (85%)
+- INFERRED: 23 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

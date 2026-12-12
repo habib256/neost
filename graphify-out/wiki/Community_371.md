@@ -1,45 +1,52 @@
 # Community 371
 
-> 20 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
-- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
-- **.data()** (3 connections) — `tests/fdc_acsi_logic.cpp`
-- **.ack()** (3 connections) — `tests/fdc_acsi_logic.cpp`
-- **.advance()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.start()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.irq()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **live** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **Frontend & outillage** (17 connections) — `docs/IMPLEMENTED.md`
+- **areSiblingImages()** (9 connections) — `src/io/MediaScan.cpp`
+- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
+- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
+- **7. 📦 Livraison et interface** (5 connections) — `TODO.md`
+- **string** (4 connections)
+- **2026-11-25 — Libretro : le cœur `neost_libretro`** (4 connections) — `CHANGELOG.md`
+- **.bordersOpen()** (3 connections) — `src/core/Shifter.hpp`
+- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
+- **lowerOf()** (3 connections) — `src/io/MediaScan.cpp`
+- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
+- **Le zoom auto cadrait Enchanted Land sur 416 px de large pour une image de 320 (2026-09-02)** (2 connections) — `CHANGELOG.md`
+- **size_t** (1 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 399](Community_399.md) (5 shared connections)
-- [Community 467](Community_467.md) (2 shared connections)
-- [Community 499](Community_499.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
+- [Community 583](Community_583.md) (3 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 537](Community_537.md) (2 shared connections)
+- [Community 373](Community_373.md) (2 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_acsi_logic.cpp`
+- `CHANGELOG.md`
+- `TODO.md`
+- `docs/IMPLEMENTED.md`
+- `src/android/AndroidMenu.cpp`
+- `src/core/Shifter.hpp`
+- `src/io/MediaScan.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 23 (45%)
+- INFERRED: 28 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

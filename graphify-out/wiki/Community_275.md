@@ -1,61 +1,63 @@
 # Community 275
 
-> 37 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **CartridgeKey** (54 connections) — `src/io/CartridgeKey.hpp`
-- **CartridgeKey.cpp** (12 connections) — `src/io/CartridgeKey.cpp`
-- **.cartRead()** (6 connections) — `src/io/CartridgeKey.hpp`
-- **.setModel()** (6 connections) — `src/io/CartridgeKey.hpp`
-- **.clockN()** (5 connections) — `src/io/CartridgeKey.hpp`
-- **.replay()** (5 connections) — `src/io/CartridgeKey.hpp`
-- **.rom4Listen()** (5 connections) — `src/io/CartridgeKey.hpp`
-- **.udsCycle()** (5 connections) — `src/io/CartridgeKey.hpp`
-- **.clock2()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.clock3()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.rom3Read()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.ster()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **Dongles, 2e passe : oracle de rejeu, un périphérique par port, port cartouche abstrait (2026-08-23)** (3 connections) — `CHANGELOG.md`
-- **.outputByte()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **.reset()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **.reset()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **CartridgeKey::outputByte()** (2 connections) — `src/io/CartridgeKey.cpp`
-- **CartridgeKey::reset()** (2 connections) — `src/io/CartridgeKey.cpp`
-- **.rom4Read()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **.setLog()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **.state()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **.wantsUds()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **FILE** (2 connections)
-- **.outputByte()** (1 connections) — `src/io/CartridgeKey.hpp`
-- **.armed()** (1 connections) — `src/io/CartridgeKey.hpp`
-- *... and 12 more nodes in this community*
+- **.read8()** (43 connections) — `src/io/Scc.hpp`
+- **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **testSccRxErrorIrq()** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **Bus::runTtSccDma()** (8 connections) — `src/core/Bus.cpp`
+- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.BrgControlRig()** (6 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **testSccSync()** (6 connections) — `tests/scc_sync_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.pending()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.vector()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **scc_sync_logic.cpp** (4 connections) — `tests/scc_sync_logic.cpp`
+- **.dmaRequestA()** (3 connections) — `src/io/Scc.hpp`
+- **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.overflow()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.ErrorIrqRig()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **main()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **main()** (2 connections) — `tests/scc_sync_logic.cpp`
+- **vector** (1 connections)
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 58](Community_58.md) (5 shared connections)
-- [Community 461](Community_461.md) (5 shared connections)
-- [Community 40](Community_40.md) (4 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
-- [Community 272](Community_272.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 633](Community_633.md) (1 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
+- [Community 642](Community_642.md) (18 shared connections)
+- [Community 475](Community_475.md) (8 shared connections)
+- [Community 24](Community_24.md) (8 shared connections)
+- [Community 18](Community_18.md) (7 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 641](Community_641.md) (2 shared connections)
+- [Community 398](Community_398.md) (2 shared connections)
+- [Community 428](Community_428.md) (2 shared connections)
+- [Community 360](Community_360.md) (2 shared connections)
+- [Community 549](Community_549.md) (2 shared connections)
+- [Community 474](Community_474.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/CartridgeKey.cpp`
-- `src/io/CartridgeKey.hpp`
+- `src/core/Bus.cpp`
+- `src/io/Scc.hpp`
+- `tests/scc_echo_brg_control_logic.cpp`
+- `tests/scc_rx_error_irq_logic.cpp`
+- `tests/scc_sync_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 66 (74%)
-- INFERRED: 23 (26%)
+- EXTRACTED: 62 (52%)
+- INFERRED: 57 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

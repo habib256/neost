@@ -1,44 +1,49 @@
 # Community 319
 
-> 17 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Dsp56001::Core::write_memory()** (13 connections) — `src/io/Dsp56001.cpp`
-- **Dsp56001::Core::read_memory()** (9 connections) — `src/io/Dsp56001.cpp`
-- **Dsp56001::Core::sciIrq()** (4 connections) — `src/io/Dsp56001Sci.cpp`
-- **.dsp_set_interrupt_mask()** (3 connections) — `src/io/Dsp56001Core.hpp`
-- **.ssiClearSeqAccess()** (3 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_hostport_dspread()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_hostport_dspwrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_setPortCDataRegister()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_ssi_readRX()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_ssi_writeTSR()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_ssi_writeTX()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_setInterruptIPL()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.sciPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.sciRead()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.sciWrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.ssiPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.ssiReadSr()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **stContentRegion()** (18 connections) — `src/core/Framing.cpp`
+- **.hasNativeFrame()** (17 connections) — `src/core/Shifter.hpp`
+- **.pixels()** (10 connections) — `src/core/Shifter.hpp`
+- **.activeWidth()** (8 connections) — `src/core/Shifter.hpp`
+- **.activeHeight()** (7 connections) — `src/core/Shifter.hpp`
+- **.activeTop()** (6 connections) — `src/core/Shifter.hpp`
+- **.snapLiveTop()** (6 connections) — `src/core/Shifter.hpp`
+- **.activeLeft()** (4 connections) — `src/core/Shifter.hpp`
+- **.palTopBackgroundRows()** (4 connections) — `src/core/Shifter.hpp`
+- **.snapLiveHeight()** (4 connections) — `src/core/Shifter.hpp`
+- **.snapBordersOpen()** (3 connections) — `src/core/Shifter.hpp`
+- **.snapSideTrickLines()** (3 connections) — `src/core/Shifter.hpp`
+- **.snapSideBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
+- **.snapVertBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
+- **Shifter** (2 connections)
 
 ## Relationships
 
-- [Community 31](Community_31.md) (17 shared connections)
-- [Community 77](Community_77.md) (5 shared connections)
-- [Community 119](Community_119.md) (1 shared connections)
-- [Community 386](Community_386.md) (1 shared connections)
+- [Community 5](Community_5.md) (13 shared connections)
+- [Community 86](Community_86.md) (9 shared connections)
+- [Community 583](Community_583.md) (6 shared connections)
+- [Community 594](Community_594.md) (4 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 169](Community_169.md) (2 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 215](Community_215.md) (2 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 155](Community_155.md) (1 shared connections)
+- [Community 272](Community_272.md) (1 shared connections)
+- [Community 352](Community_352.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.cpp`
-- `src/io/Dsp56001Core.hpp`
-- `src/io/Dsp56001Sci.cpp`
+- `src/core/Framing.cpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 37 (52%)
+- INFERRED: 34 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

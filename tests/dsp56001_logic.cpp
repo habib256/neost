@@ -485,6 +485,22 @@ void testInterrupts() {
         check("SWI : fin", runToPc(d, 0x45), 1);
         check("SWI : routine exécutée", d.reg(Y1), 0x110000);
     }
+    {   // Une IRQ remplace l'extension de JCLR : pas de lecture HRX avant le vecteur.
+        Fresh f; Dsp56001& d = f.d;
+        load(d, {enc::jmp(0x40)});
+        load(d, {enc::NOP, enc::NOP}, 0x06);
+        load(d, {enc::SWI, enc::NOP, enc::jclrPp(0x2b, 0), 0x48}, 0x40);
+        d.hostWrite8(Dsp56001::TXL, 0);
+        d.step(); d.step(); d.step();  // JMP, SWI, NOP
+        check("IRQ : préchargement interrompu", d.step(), 2);
+        check("IRQ : PC au vecteur SWI", d.pc(), 6);
+        check("IRQ : HRX toujours plein", d.peek(Dsp56001::X, 0xffe9) & 1, 1);
+        d.step(); d.step();
+        check("IRQ : reprise sur le premier mot du JCLR", d.pc(), 0x42);
+        d.step();
+        check("IRQ : saut exécuté après le retour", d.pc(), 0x48);
+        check("IRQ : HRX lu à la reprise", d.peek(Dsp56001::X, 0xffe9) & 1, 0);
+    }
     {   // ILLEGAL : vecteur P:$003E, 8 cycles (UM A-75).
         Fresh f; Dsp56001& d = f.d;
         load(d, {enc::ILLEGAL, enc::NOP, enc::NOP, enc::NOP, enc::jmp(4)});

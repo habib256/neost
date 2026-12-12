@@ -1,60 +1,64 @@
 # Community 37
 
-> 86 nodes
+> 54 nodes
 
 ## Key Concepts
 
-- **Fdc.cpp** (161 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateReadTrack()** (17 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateWriteTrack()** (17 connections) — `src/io/Fdc.cpp`
-- **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
-- **.nowCyc()** (15 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
-- **.readTrackStx()** (14 connections) — `src/io/Fdc.hpp`
-- **.writeSectorST()** (14 connections) — `src/io/Fdc.hpp`
-- **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
-- **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
-- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
-- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
-- **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
-- **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
-- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
-- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
-- **.updateFloppyDensity()** (11 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
-- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
-- **.setIntrqLine()** (10 connections) — `src/io/Fdc.hpp`
-- **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
-- *... and 61 more nodes in this community*
+- **P** (18 connections) — `tools/make_stcpu_rom.py`
+- **audit_vbl_witness.py** (16 connections) — `tools/audit_vbl_witness.py`
+- **run_stcpu_raster.py** (15 connections) — `tools/run_stcpu_raster.py`
+- **run_stcpu_bench.py** (14 connections) — `tools/run_stcpu_bench.py`
+- **run_vbl_entry_probe.py** (14 connections) — `tools/run_vbl_entry_probe.py`
+- **make_stcpu_rom.py** (13 connections) — `tools/make_stcpu_rom.py`
+- **main()** (11 connections) — `tools/audit_vbl_witness.py`
+- **make_stcpu_raster.py** (10 connections) — `tools/make_stcpu_raster.py`
+- **main()** (9 connections) — `tools/run_stcpu_bench.py`
+- **build_stcpu_bench.py** (9 connections) — `tools/build_stcpu_bench.py`
+- **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
+- **movebi()** (8 connections) — `tools/make_stcpu_rom.py`
+- **build()** (7 connections) — `tools/make_stcpu_raster.py`
+- **one()** (7 connections) — `tools/run_stcpu_raster.py`
+- **make_stcpu_snd.py** (7 connections) — `tools/make_stcpu_snd.py`
+- **check_dma_sound()** (6 connections) — `tools/run_stcpu_bench.py`
+- **main()** (6 connections) — `tools/run_stcpu_raster.py`
+- **main()** (6 connections) — `tools/run_vbl_entry_probe.py`
+- **program()** (6 connections) — `tools/run_vbl_entry_probe.py`
+- **make_rtl_screen.py** (6 connections) — `tools/make_rtl_screen.py`
+- **build()** (5 connections) — `tools/build_stcpu_bench.py`
+- **screen_words()** (5 connections) — `tools/make_rtl_screen.py`
+- **build()** (5 connections) — `tools/make_stcpu_rom.py`
+- **build()** (5 connections) — `tools/make_stcpu_snd.py`
+- **execute()** (4 connections) — `tools/audit_vbl_witness.py`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (119 shared connections)
-- [Community 9](Community_9.md) (48 shared connections)
-- [Community 100](Community_100.md) (17 shared connections)
-- [Community 399](Community_399.md) (7 shared connections)
-- [Community 57](Community_57.md) (7 shared connections)
-- [Community 292](Community_292.md) (6 shared connections)
-- [Community 397](Community_397.md) (6 shared connections)
-- [Community 32](Community_32.md) (6 shared connections)
-- [Community 88](Community_88.md) (5 shared connections)
-- [Community 475](Community_475.md) (5 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 466](Community_466.md) (4 shared connections)
+- [Community 165](Community_165.md) (26 shared connections)
+- [Community 576](Community_576.md) (20 shared connections)
+- [Community 3](Community_3.md) (10 shared connections)
+- [Community 8](Community_8.md) (8 shared connections)
+- [Community 48](Community_48.md) (4 shared connections)
+- [Community 20](Community_20.md) (4 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `tools/audit_vbl_witness.py`
+- `tools/build_stcpu_bench.py`
+- `tools/make_rtl_screen.py`
+- `tools/make_stcpu_raster.py`
+- `tools/make_stcpu_rom.py`
+- `tools/make_stcpu_snd.py`
+- `tools/run_stcpu_bench.py`
+- `tools/run_stcpu_raster.py`
+- `tools/run_vbl_entry_probe.py`
+- `tools/test_stcpu_driver.py`
 
 ## Audit Trail
 
-- EXTRACTED: 406 (79%)
-- INFERRED: 105 (21%)
+- EXTRACTED: 172 (98%)
+- INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

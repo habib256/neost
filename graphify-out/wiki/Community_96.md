@@ -1,19 +1,14 @@
 # Community 96
 
-> 40 nodes
+> 34 nodes
 
 ## Key Concepts
 
 - **Fdc.hpp** (52 connections) — `src/io/Fdc.hpp`
-- **WrittenTrack.hpp** (8 connections) — `src/io/WrittenTrack.hpp`
 - **Bus** (4 connections) — `src/io/Fdc.hpp`
 - **Mfp** (4 connections) — `src/io/Fdc.hpp`
 - **YM2149** (4 connections) — `src/io/Fdc.hpp`
 - **.Fdc()** (4 connections) — `src/io/Fdc.hpp`
-- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
-- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
-- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
-- **vector** (1 connections)
 - **CMD_BIT_HEADLOAD** (1 connections) — `src/io/Fdc.cpp`
 - **CMD_BIT_MULTI** (1 connections) — `src/io/Fdc.cpp`
 - **CMD_BIT_SPINUP** (1 connections) — `src/io/Fdc.cpp`
@@ -29,30 +24,28 @@
 - **INT_COND_IP** (1 connections) — `src/io/Fdc.cpp`
 - **IRQ_COMPLETE** (1 connections) — `src/io/Fdc.cpp`
 - **IRQ_FORCED** (1 connections) — `src/io/Fdc.cpp`
-- *... and 15 more nodes in this community*
+- **IRQ_HDC** (1 connections) — `src/io/Fdc.cpp`
+- **IRQ_INDEX** (1 connections) — `src/io/Fdc.cpp`
+- **IRQ_OTHER** (1 connections) — `src/io/Fdc.cpp`
+- **STR_BUSY** (1 connections) — `src/io/Fdc.cpp`
+- **STR_CRC** (1 connections) — `src/io/Fdc.cpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 475](Community_475.md) (10 shared connections)
-- [Community 12](Community_12.md) (6 shared connections)
-- [Community 32](Community_32.md) (6 shared connections)
-- [Community 397](Community_397.md) (5 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
+- [Community 32](Community_32.md) (13 shared connections)
+- [Community 12](Community_12.md) (7 shared connections)
+- [Community 475](Community_475.md) (6 shared connections)
 - [Community 672](Community_672.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 436](Community_436.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
-- `src/io/WrittenTrack.cpp`
-- `src/io/WrittenTrack.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (100%)
+- EXTRACTED: 62 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

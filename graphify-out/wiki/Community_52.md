@@ -6,12 +6,15 @@
 
 - **Rtc** (63 connections) — `src/io/Rtc.hpp`
 - **Rtc.cpp** (20 connections) — `src/io/Rtc.cpp`
+- **.setDateTime()** (16 connections) — `src/io/Rtc.hpp`
+- **.advanceSeconds()** (9 connections) — `src/io/Rtc.hpp`
 - **.advanceWholeSeconds()** (8 connections) — `src/io/Rtc.hpp`
 - **.loadDateTime()** (6 connections) — `src/io/Rtc.hpp`
 - **.setDigits()** (6 connections) — `src/io/Rtc.hpp`
 - **.setHour24()** (6 connections) — `src/io/Rtc.hpp`
 - **.catchUp()** (5 connections) — `src/io/Rtc.hpp`
 - **Rtc::getDateTime()** (5 connections) — `src/io/Rtc.cpp`
+- **TtRtc::advanceCalendar()** (5 connections) — `src/io/TtRtc.cpp`
 - **.hour24()** (4 connections) — `src/io/Rtc.hpp`
 - **.rebaseClock()** (4 connections) — `src/io/Rtc.hpp`
 - **.setFalconCalendar()** (4 connections) — `src/io/Rtc.hpp`
@@ -19,13 +22,10 @@
 - **DateTime** (4 connections)
 - **.advanceDays()** (3 connections) — `src/io/Rtc.hpp`
 - **.catchUp()** (3 connections) — `src/io/Rtc.hpp`
-- **.restartSecond()** (3 connections) — `src/io/Rtc.hpp`
-- **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
 - **Rtc::catchUp()** (3 connections) — `src/io/Rtc.cpp`
 - **Rtc::initFromHostTime()** (3 connections) — `src/io/Rtc.cpp`
 - **Rtc::subsecondTicks()** (3 connections) — `src/io/Rtc.cpp`
 - **Rtc::hour24()** (2 connections) — `src/io/Rtc.cpp`
-- **function** (2 connections)
 - **.getDateTime()** (1 connections) — `src/io/Rtc.hpp`
 - **.getDateTime()** (1 connections) — `src/io/Rtc.hpp`
 - **.hour24()** (1 connections) — `src/io/Rtc.hpp`
@@ -34,27 +34,28 @@
 ## Relationships
 
 - [Community 736](Community_736.md) (22 shared connections)
-- [Community 116](Community_116.md) (7 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
-- [Community 124](Community_124.md) (3 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
+- [Community 116](Community_116.md) (10 shared connections)
+- [Community 124](Community_124.md) (6 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
+- [Community 136](Community_136.md) (3 shared connections)
+- [Community 605](Community_605.md) (2 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
 - [Community 53](Community_53.md) (1 shared connections)
 - [Community 686](Community_686.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 461](Community_461.md) (1 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 29](Community_29.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/Rtc.cpp`
 - `src/io/Rtc.hpp`
+- `src/io/TtRtc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 84 (74%)
-- INFERRED: 29 (26%)
+- EXTRACTED: 85 (65%)
+- INFERRED: 45 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

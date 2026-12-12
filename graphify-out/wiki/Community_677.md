@@ -4,23 +4,22 @@
 
 ## Key Concepts
 
-- **Line** (4 connections) — `src/gui/HeatMapWindow.cpp`
-- **.put()** (4 connections) — `src/gui/HeatMapWindow.cpp`
-- **first** (1 connections) — `src/gui/HeatMapWindow.cpp`
-- **right** (1 connections) — `src/gui/HeatMapWindow.cpp`
+- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
+- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **saved** (1 connections) — `src/core/Bus.cpp`
 
 ## Relationships
 
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapWindow.cpp`
+- `src/core/Bus.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

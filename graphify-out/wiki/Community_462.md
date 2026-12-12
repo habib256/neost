@@ -1,34 +1,43 @@
 # Community 462
 
-> 9 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **archive_total_logic.cpp** (13 connections) — `tests/archive_total_logic.cpp`
-- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
-- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
-- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
-- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
-- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
+- **ArchiveDisks.cpp** (22 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackFloppies()** (17 connections) — `src/util/ArchiveDisks.cpp`
+- **string** (8 connections)
+- **cacheGroup()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **extOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **lowerOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackedFloppies()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **cachedUnpackDir()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **isMacMetadata()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **readAll()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **writeIfAbsent()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **vector** (4 connections)
+- **isArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **isFloppyArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **path** (3 connections)
+- **uintmax_t** (1 connections)
 
 ## Relationships
 
-- [Community 397](Community_397.md) (4 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 32](Community_32.md) (7 shared connections)
+- [Community 590](Community_590.md) (5 shared connections)
+- [Community 376](Community_376.md) (5 shared connections)
+- [Community 466](Community_466.md) (2 shared connections)
+- [Community 166](Community_166.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/archive_total_logic.cpp`
+- `src/util/ArchiveDisks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 49 (83%)
+- INFERRED: 10 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,61 +1,47 @@
 # Community 62
 
-> 54 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **GmSynth** (41 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth.cpp** (17 connections) — `src/audio/GmSynth.cpp`
-- **Parser** (16 connections) — `src/audio/MidiMessageParser.hpp`
-- **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
-- **.open()** (5 connections) — `src/audio/GmSynth.hpp`
-- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
-- **Event** (4 connections) — `src/audio/GmSynth.hpp`
-- **.apply()** (4 connections) — `src/audio/GmSynth.hpp`
-- **.byteAt()** (4 connections) — `src/audio/GmSynth.hpp`
-- **.render()** (4 connections) — `src/audio/GmSynth.hpp`
-- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
-- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
-- **GmSynth::panic()** (3 connections) — `src/audio/GmSynth.cpp`
-- **.soundFont()** (3 connections) — `src/audio/GmSynth.hpp`
-- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
-- **string** (3 connections)
-- **GmSynth::clearEvents()** (2 connections) — `src/audio/GmSynth.cpp`
-- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
-- **path** (2 connections)
-- **tsf** (2 connections)
-- **.available()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.available()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.clearEvents()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.clearEvents()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.close()** (1 connections) — `src/audio/GmSynth.hpp`
-- *... and 29 more nodes in this community*
+- **KeyboardWindow.cpp** (12 connections) — `src/gui/KeyboardWindow.cpp`
+- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **drawArrow()** (5 connections) — `src/gui/KeyboardWindow.cpp`
+- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
+- **KeyboardWindow.hpp** (4 connections) — `src/gui/KeyboardWindow.hpp`
+- **cfloat** (4 connections)
+- **Machine** (3 connections)
+- **Machine** (2 connections) — `src/gui/KeyboardWindow.hpp`
+- **isArrow()** (2 connections) — `src/gui/KeyboardWindow.cpp`
+- **KeyboardWindow.hpp** (2 connections) — `src/gui/KeyboardWindow.hpp`
+- **ImDrawList** (1 connections)
+- **Machine** (1 connections)
+- **ImU32** (1 connections)
+- **ImVec2** (1 connections)
 
 ## Relationships
 
-- [Community 118](Community_118.md) (7 shared connections)
-- [Community 397](Community_397.md) (6 shared connections)
-- [Community 136](Community_136.md) (4 shared connections)
-- [Community 640](Community_640.md) (3 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 502](Community_502.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 136](Community_136.md) (7 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 374](Community_374.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/GmSynth.cpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/MidiMessageParser.hpp`
+- `src/gui/InputCallbacks.cpp`
+- `src/gui/KeyboardWindow.cpp`
+- `src/gui/KeyboardWindow.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 83 (83%)
-- INFERRED: 17 (17%)
+- EXTRACTED: 33 (80%)
+- INFERRED: 8 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

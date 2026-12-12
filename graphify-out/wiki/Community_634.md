@@ -1,32 +1,30 @@
 # Community 634
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Dev** (10 connections) — `src/libretro/InputMap.hpp`
-- **Jagpad** (1 connections) — `src/libretro/InputMap.hpp`
-- **Joystick** (1 connections) — `src/libretro/InputMap.hpp`
-- **Keyboard** (1 connections) — `src/libretro/InputMap.hpp`
-- **Mouse** (1 connections) — `src/libretro/InputMap.hpp`
-- **NetMouse** (1 connections) — `src/libretro/InputMap.hpp`
-- **None** (1 connections) — `src/libretro/InputMap.hpp`
-- **Paddles** (1 connections) — `src/libretro/InputMap.hpp`
-- **Parallel** (1 connections) — `src/libretro/InputMap.hpp`
+- **ComposeStats** (9 connections) — `src/core/HeatMapView.hpp`
+- **missingDetail** (1 connections) — `src/core/HeatMapView.hpp`
+- **pagesSkipped** (1 connections) — `src/core/HeatMapView.hpp`
+- **pageVisits** (1 connections) — `src/core/HeatMapView.hpp`
+- **rowsComposed** (1 connections) — `src/core/HeatMapView.hpp`
+- **stampCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **valueCells** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.hpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

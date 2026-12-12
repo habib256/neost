@@ -8,22 +8,31 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
-def title_wad(base):
-    """Isole les trois illustrations originales, dans leurs formats Falcon natifs."""
+def shareware_resources(base):
+    """Extrait les titres, les instruments et les partitions Falcon du premier épisode."""
     data = base.read('BM102U.WAD')
     count, directory = struct.unpack_from('<II', data, 4)
-    titles = {}
+    resources = {}
+    instruments = False
+    tracks = {f'Z_E1M{i}'.encode() for i in range(1, 10)}
+    tracks.update((b'Z_WIB', b'Z_INTRO', b'Z_VICTOR', b'Z_READ_M', b'Z_GLOAD'))
+    titles = {b'TITLE320', b'TITLE384', b'TITLE416'}
     for offset, size, name in struct.iter_unpack('<II8s', data[directory:directory + 16 * count]):
-        if name in (b'TITLE320', b'TITLE384', b'TITLE416'):
-            titles[name] = data[offset:offset + size]
-    if len(titles) != 3:
-        raise ValueError('Illustrations BadMooD 2.01 manquantes')
+        name = name.rstrip(b'\0')
+        if name == b'^S_INST':
+            instruments = True
+        elif name == b'^BMZ':
+            instruments = False
+        if instruments or name == b'^BADMOOD' or name in titles or name in tracks:
+            resources[name] = data[offset:offset + size]
+    if (titles | tracks | {b'DSBEEP', b'DSPBASS2'}) - resources.keys():
+        raise ValueError('Ressources audiovisuelles BadMooD 2.01 manquantes')
     payload = bytearray()
     entries = bytearray()
-    for name, image in titles.items():
+    for name, image in resources.items():
         entries.extend(struct.pack('<II8s', 12 + len(payload), len(image), name))
         payload.extend(image)
-    return struct.pack('<4sII', b'PWAD', len(titles), 12 + len(payload)) + payload + entries
+    return struct.pack('<4sII', b'PWAD', len(resources), 12 + len(payload)) + payload + entries
 
 
 def make_disk(base, accel, wad, notice, output, drive_export=None):
@@ -55,7 +64,7 @@ def make_disk(base, accel, wad, notice, output, drive_export=None):
     cfg = cfg.replace(b'xdetaillevel 1', b'xdetaillevel 0')
     cfg = cfg.replace(b'vga_refresh_tweaks 1', b'vga_refresh_tweaks 0')
     files = {
-        'BM102U.WAD': title_wad(base), 'DOOM1.WAD': wad, 'BADMOOD.TOS': program, 'DEFAULT.CFG': cfg,
+        'BM102U.WAD': shareware_resources(base), 'DOOM1.WAD': wad, 'BADMOOD.TOS': program, 'DEFAULT.CFG': cfg,
         'DOOM-LIC.TXT': notice, 'ACCEL.TXT': accel.read('accel.txt'),
         'CREDITS.TXT': (b'BadMooD 2.01 by Doug Little and contributors.\r\n'
                         b'https://www.leonik.net/dml/sec_bm.py\r\n'
@@ -66,14 +75,14 @@ def make_disk(base, accel, wad, notice, output, drive_export=None):
         files[name.upper()] = base.read(name)
     # Le moteur construit ses ressources à la demande dans ces répertoires.
     for name in ('FLT/', 'SPR/', 'TEX/', 'MUS/', 'VALID.TAG'):
-        files['BMC/02029169/' + name] = b''
+        files['BMC/0202B492/' + name] = b''
     if drive_export:
         with ZipFile(drive_export) as drive:
             if drive.read('C/DOOM1.WAD') != wad or drive.read('C/BADMOOD.TOS') != program:
                 raise ValueError('Le cache doit provenir de cette installation shareware')
             for name in drive.namelist():
-                if re.fullmatch(r'C/BMC/02029169/(?:TEX|SPR|FLT)/[A-Za-z0-9_]{1,8}\.BM[TF]', name):
-                    files[name[2:]] = drive.read(name)
+                if re.fullmatch(r'C/BMC/(?:02029169|0202B492)/((?:TEX|SPR|FLT)/[A-Za-z0-9_]{1,8}\.BM[TF])', name):
+                    files['BMC/0202B492/' + name.split('/', 3)[3]] = drive.read(name)
     with ZipFile(output, 'w') as archive:
         for name, data in sorted(files.items()):
             archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)

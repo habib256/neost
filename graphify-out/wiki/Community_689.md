@@ -1,25 +1,26 @@
 # Community 689
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **.equal()** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **count** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **Source** (6 connections) — `src/core/Crossbar.hpp`
+- **Adc** (1 connections) — `src/core/Crossbar.hpp`
+- **DmaPlay** (1 connections) — `src/core/Crossbar.hpp`
+- **DspXmit** (1 connections) — `src/core/Crossbar.hpp`
+- **ExtIn** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/acsi_large_bounds_logic.cpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,54 +1,62 @@
 # Community 145
 
-> 26 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **fuzz_state.cpp** (27 connections) — `tests/fuzz_state.cpp`
-- **fuzzMedia()** (15 connections) — `tests/fuzz_state.cpp`
-- **fuzzBody()** (10 connections) — `tests/fuzz_state.cpp`
-- **Rng** (7 connections) — `tests/fuzz_state.cpp`
-- **withDriveAPath()** (7 connections) — `tests/fuzz_state.cpp`
-- **fixMediaCrc()** (6 connections) — `tests/fuzz_state.cpp`
-- **makeMachine()** (6 connections) — `tests/fuzz_state.cpp`
-- **mediaCrcAt()** (6 connections) — `tests/fuzz_state.cpp`
-- **vector** (6 connections)
-- **le32()** (5 connections) — `tests/fuzz_state.cpp`
-- **set32()** (5 connections) — `tests/fuzz_state.cpp`
-- **fail()** (4 connections) — `tests/fuzz_state.cpp`
-- **readAll()** (4 connections) — `tests/fuzz_state.cpp`
-- **writeAll()** (4 connections) — `tests/fuzz_state.cpp`
-- **size_t** (4 connections)
-- **path** (4 connections)
-- **blankSt()** (3 connections) — `tests/fuzz_state.cpp`
-- **main()** (3 connections) — `tests/fuzz_state.cpp`
-- **onlyExpected()** (3 connections) — `tests/fuzz_state.cpp`
-- **.Rng()** (1 connections) — `tests/fuzz_state.cpp`
-- **.below()** (1 connections) — `tests/fuzz_state.cpp`
-- **.next()** (1 connections) — `tests/fuzz_state.cpp`
-- **string** (1 connections)
-- **unique_ptr** (1 connections)
-- **Machine** (1 connections)
-- *... and 1 more nodes in this community*
+- **7zDec.c** (21 connections) — `extern/lzma/7zDec.c`
+- **SzFolder_Decode2()** (14 connections) — `extern/lzma/7zDec.c`
+- **SzAr_DecodeFolder()** (11 connections) — `extern/lzma/7zDec.c`
+- **Bcj2.h** (9 connections) — `extern/lzma/Bcj2.h`
+- **UInt64** (9 connections) — `extern/lzma/7zTypes.h`
+- **SzDecodeCopy()** (6 connections) — `extern/lzma/7zDec.c`
+- **ILookInStreamPtr** (6 connections)
+- **IS_MAIN_METHOD()** (5 connections) — `extern/lzma/7zDec.c`
+- **IS_SUPPORTED_CODER()** (5 connections) — `extern/lzma/7zDec.c`
+- **Lzma2Dec.h** (5 connections) — `extern/lzma/Lzma2Dec.h`
+- **CheckSupportedFolder()** (4 connections) — `extern/lzma/7zDec.c`
+- **LzmaDec.h** (4 connections) — `extern/lzma/LzmaDec.h`
+- **7z.h** (4 connections) — `extern/lzma/7z.h`
+- **Bcj2.c** (4 connections) — `extern/lzma/Bcj2.c`
+- **ReadByte()** (3 connections) — `extern/lzma/7zDec.c`
+- **Bcj2Dec_Init()** (3 connections) — `extern/lzma/Bcj2.c`
+- **typedef()** (2 connections) — `extern/lzma/Lzma2Dec.h`
+- **CSzFolder** (2 connections)
+- **UInt32** (2 connections)
+- **CBcj2Dec** (2 connections) — `extern/lzma/Bcj2.h`
+- **ELzma2ParseStatus** (2 connections) — `extern/lzma/Lzma2Dec.h`
+- **CSzCoderInfo** (1 connections)
+- **CSzAr** (1 connections)
+- **CBcj2Enc** (1 connections) — `extern/lzma/Bcj2.h`
+- **CBcj2Enc_ip_signed** (1 connections) — `extern/lzma/Bcj2.h`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 397](Community_397.md) (6 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 466](Community_466.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 349](Community_349.md) (18 shared connections)
+- [Community 164](Community_164.md) (10 shared connections)
+- [Community 409](Community_409.md) (5 shared connections)
+- [Community 305](Community_305.md) (4 shared connections)
+- [Community 285](Community_285.md) (3 shared connections)
+- [Community 263](Community_263.md) (2 shared connections)
+- [Community 437](Community_437.md) (2 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fuzz_state.cpp`
+- `extern/lzma/7z.h`
+- `extern/lzma/7zDec.c`
+- `extern/lzma/7zTypes.h`
+- `extern/lzma/Bcj2.c`
+- `extern/lzma/Bcj2.h`
+- `extern/lzma/Lzma2Dec.h`
+- `extern/lzma/LzmaDec.h`
 
 ## Audit Trail
 
-- EXTRACTED: 74 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 85 (96%)
+- INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

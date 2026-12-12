@@ -1,36 +1,45 @@
 # Community 161
 
-> 12 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
-- **main()** (7 connections) — `tools/drive_memdiff.py`
-- **Server** (6 connections) — `tools/drive_memdiff.py`
-- **runs()** (3 connections) — `tools/drive_memdiff.py`
-- **.cmd()** (3 connections) — `tools/drive_memdiff.py`
-- **.dump()** (3 connections) — `tools/drive_memdiff.py`
-- **parse_hex()** (2 connections) — `tools/drive_memdiff.py`
-- **read_word()** (2 connections) — `tools/drive_memdiff.py`
-- **.close()** (2 connections) — `tools/drive_memdiff.py`
-- **.__init__()** (1 connections) — `tools/drive_memdiff.py`
-- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/drive_memdiff.py`
-- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/drive_memdiff.py`
+- **CrtParams** (22 connections) — `src/gui/CrtParams.h`
+- **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
+- **barrel** (1 connections) — `src/gui/CrtParams.h`
+- **brightness** (1 connections) — `src/gui/CrtParams.h`
+- **centerLighting** (1 connections) — `src/gui/CrtParams.h`
+- **contrast** (1 connections) — `src/gui/CrtParams.h`
+- **hue** (1 connections) — `src/gui/CrtParams.h`
+- **luminanceGain** (1 connections) — `src/gui/CrtParams.h`
+- **persistence** (1 connections) — `src/gui/CrtParams.h`
+- **phosphorGamma** (1 connections) — `src/gui/CrtParams.h`
+- **saturation** (1 connections) — `src/gui/CrtParams.h`
+- **scanlines** (1 connections) — `src/gui/CrtParams.h`
+- **shadowMaskStrength** (1 connections) — `src/gui/CrtParams.h`
+- **sharpness** (1 connections) — `src/gui/CrtParams.h`
 
 ## Relationships
 
-- [Community 415](Community_415.md) (2 shared connections)
-- [Community 165](Community_165.md) (2 shared connections)
-- [Community 576](Community_576.md) (2 shared connections)
+- [Community 43](Community_43.md) (2 shared connections)
+- [Community 695](Community_695.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
+- [Community 533](Community_533.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
+- [Community 583](Community_583.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/drive_memdiff.py`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/CrtParams.h`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (91%)
+- INFERRED: 2 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

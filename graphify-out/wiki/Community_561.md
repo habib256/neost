@@ -1,28 +1,42 @@
 # Community 561
 
-> 5 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Lines** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.count()** (2 connections) — `tests/gemdos_content_logic.cpp`
-- **.Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
-- **.~Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
-- **all** (1 connections) — `tests/gemdos_content_logic.cpp`
+- **testMediaState()** (17 connections) — `tests/libretro_frontier_logic.cpp`
+- **writeFile()** (5 connections) — `tests/libretro_frontier_logic.cpp`
+- **readFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
+- **.mix()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **.setMotor()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **.setInterval()** (3 connections) — `src/core/Rewind.hpp`
+- **makeImage()** (3 connections) — `tests/libretro_frontier_logic.cpp`
+- **vector** (3 connections)
+- **string** (2 connections)
 
 ## Relationships
 
-- [Community 430](Community_430.md) (2 shared connections)
-- [Community 418](Community_418.md) (1 shared connections)
+- [Community 174](Community_174.md) (4 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
+- [Community 560](Community_560.md) (3 shared connections)
+- [Community 281](Community_281.md) (2 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 672](Community_672.md) (1 shared connections)
+- [Community 294](Community_294.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_content_logic.cpp`
+- `src/audio/DriveSoundMix.hpp`
+- `src/core/Rewind.hpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (62%)
+- INFERRED: 12 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

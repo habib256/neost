@@ -1,10 +1,9 @@
 # Community 607
 
-> 10 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **MidiTimecode.hpp** (17 connections) — `src/audio/MidiTimecode.hpp`
 - **Timecode** (9 connections) — `src/audio/MidiTimecode.hpp`
 - **fullFrame()** (4 connections) — `src/audio/MidiTimecode.hpp`
 - **quarterFrameData()** (4 connections) — `src/audio/MidiTimecode.hpp`
@@ -17,10 +16,8 @@
 
 ## Relationships
 
-- [Community 105](Community_105.md) (7 shared connections)
-- [Community 397](Community_397.md) (5 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
+- [Community 105](Community_105.md) (3 shared connections)
 
 ## Source Files
 
@@ -28,7 +25,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 29 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

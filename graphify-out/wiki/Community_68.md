@@ -1,6 +1,6 @@
 # Community 68
 
-> 54 nodes
+> 52 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **EMSCRIPTEN_KEEPALIVE** (54 connections)
 - **whenUnparked()** (17 connections) — `src/web/main_web.cpp`
 - **presetAt()** (6 connections) — `src/web/main_web.cpp`
-- **presetQuery()** (6 connections) — `src/web/main_web.cpp`
 - **Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30)** (5 connections) — `CHANGELOG.md`
 - **announceDriveA()** (4 connections) — `src/web/main_web.cpp`
 - **neost_hard_reset()** (4 connections) — `src/web/main_web.cpp`
@@ -29,7 +28,8 @@
 - **neost_set_cart_key()** (3 connections) — `src/web/main_web.cpp`
 - **neost_set_dongles()** (3 connections) — `src/web/main_web.cpp`
 - **neost_set_joy_deadzone()** (3 connections) — `src/web/main_web.cpp`
-- *... and 29 more nodes in this community*
+- **neost_set_mono()** (3 connections) — `src/web/main_web.cpp`
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
@@ -37,14 +37,14 @@
 - [Community 573](Community_573.md) (12 shared connections)
 - [Community 628](Community_628.md) (10 shared connections)
 - [Community 655](Community_655.md) (9 shared connections)
-- [Community 397](Community_397.md) (6 shared connections)
-- [Community 475](Community_475.md) (4 shared connections)
-- [Community 85](Community_85.md) (3 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
+- [Community 32](Community_32.md) (6 shared connections)
+- [Community 466](Community_466.md) (3 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
+- [Community 70](Community_70.md) (2 shared connections)
 - [Community 636](Community_636.md) (2 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 186 (95%)
-- INFERRED: 9 (5%)
+- EXTRACTED: 184 (96%)
+- INFERRED: 7 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

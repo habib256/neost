@@ -1,6 +1,6 @@
 # Community 116
 
-> 56 nodes
+> 57 nodes
 
 ## Key Concepts
 
@@ -22,29 +22,29 @@
 - **daysFromCivil()** (4 connections) — `src/io/FalconNvram.cpp`
 - **fromLinear()** (4 connections) — `src/io/FalconNvram.cpp`
 - **linearSecond()** (4 connections) — `src/io/FalconNvram.cpp`
+- **.restartSecond()** (3 connections) — `src/io/Rtc.hpp`
 - **FalconNvram::batteryImage()** (3 connections) — `src/io/FalconNvram.cpp`
 - **FalconNvram::factoryImage()** (3 connections) — `src/io/FalconNvram.cpp`
 - **FalconNvram::running()** (3 connections) — `src/io/FalconNvram.cpp`
 - **.select()** (3 connections) — `src/io/FalconNvram.hpp`
 - **civilFromDays()** (3 connections) — `src/io/FalconNvram.cpp`
 - **sunday()** (3 connections) — `src/io/FalconNvram.cpp`
-- **.decode()** (2 connections) — `src/io/FalconNvram.hpp`
-- *... and 31 more nodes in this community*
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 52](Community_52.md) (7 shared connections)
-- [Community 32](Community_32.md) (5 shared connections)
-- [Community 230](Community_230.md) (5 shared connections)
+- [Community 52](Community_52.md) (10 shared connections)
+- [Community 32](Community_32.md) (6 shared connections)
+- [Community 230](Community_230.md) (6 shared connections)
 - [Community 14](Community_14.md) (3 shared connections)
-- [Community 461](Community_461.md) (2 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 736](Community_736.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
 - [Community 660](Community_660.md) (1 shared connections)
 - [Community 165](Community_165.md) (1 shared connections)
 - [Community 185](Community_185.md) (1 shared connections)
+- [Community 212](Community_212.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 106 (80%)
+- EXTRACTED: 108 (80%)
 - INFERRED: 27 (20%)
 - AMBIGUOUS: 0 (0%)
 

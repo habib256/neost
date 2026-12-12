@@ -1,51 +1,62 @@
 # Community 167
 
-> 20 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
-- **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **follow()** (8 connections) — `tests/hog_rig.hpp`
-- **state_refusal_logic.cpp** (8 connections) — `tests/state_refusal_logic.cpp`
-- **unpark()** (7 connections) — `tests/hog_rig.hpp`
-- **park()** (6 connections) — `tests/hog_rig.hpp`
-- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
-- **bare()** (5 connections) — `tests/hog_rig.hpp`
-- **boot()** (5 connections) — `tests/hog_rig.hpp`
-- **Machine** (5 connections)
-- **Checks** (4 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
-- **resign()** (3 connections) — `tests/hog_rig.hpp`
-- **testMachineTimerBAer()** (3 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **DataCycle** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **ByteReader** (9 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **ByteWriter** (8 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`** (6 connections) — `extern/moira/NEOST_VENDOR.md`
+- **.halt()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **.coreChecksum()** (4 connections) — `src/core/Cpu68k.hpp`
+- **.ByteReader()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.data()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.size()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **size_t** (4 connections)
 - **vector** (3 connections)
-- **main()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **unique_ptr** (2 connections)
-- **.equal()** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **count** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **failures** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **MC68030 : trame de bus error autoportante et bit RM (2026-11-30)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- **.consumed()** (2 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **2026-11-30 — Moira amont : `67e7a468` → `57a7035f`** (2 connections) — `CHANGELOG.md`
+- **Patch local : reset gardé (2026-07-08)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **buffer** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **length** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **position** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **buffer** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **addr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **completed** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **data** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **ssw** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 
 ## Relationships
 
-- [Community 397](Community_397.md) (8 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 475](Community_475.md) (5 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 466](Community_466.md) (3 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
+- [Community 424](Community_424.md) (5 shared connections)
+- [Community 284](Community_284.md) (4 shared connections)
+- [Community 16](Community_16.md) (3 shared connections)
+- [Community 2](Community_2.md) (2 shared connections)
+- [Community 217](Community_217.md) (2 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
+- [Community 370](Community_370.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/hog_rig.hpp`
-- `tests/machine_timer_b_aer_logic.cpp`
-- `tests/state_refusal_logic.cpp`
+- `CHANGELOG.md`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraSerialization.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/NEOST_VENDOR.md`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (75%)
-- INFERRED: 16 (25%)
+- EXTRACTED: 40 (75%)
+- INFERRED: 13 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

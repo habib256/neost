@@ -405,6 +405,10 @@ Récit, traces et recettes de chacun : [`docs/CASE_STUDIES.md`](docs/CASE_STUDIE
 
 ### Campagnes à mener
 
+- **VirtualCD et BetaDOS sur STE** · P2 ⭘ — Sous EmuTOS, monter un ISO puis un CUE mixte depuis l’accessoire GEM et vérifier la lecture d’un fichier depuis le bureau.
+  Essayer aussi une piste audio et un WAV. BlankVector rapporte un essai réussi sur STE réel sans préciser les médias ni les fonctions exercées.
+  [Distribution et configuration](https://www.yaronet.com/topics/199891-teasing-virtualcd#post-6) · [Retour sur STE réel](https://www.yaronet.com/topics/199891-teasing-virtualcd#post-12).
+
 - **Logithèque jouée** · P2 ◐ — `tools/run_game_replay.py` garde 29 parcours de compatibilité
   contre Hatari (médias originaux, changements de disquette, souris et glisser-déposer) ; le
   diagnostic Magic Pockets est exclu par défaut. À étendre : parties plus longues, disques STE.

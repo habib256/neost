@@ -1,66 +1,61 @@
 # Community 189
 
-> 24 nodes
+> 46 nodes
 
 ## Key Concepts
 
-- **.onSerialEvent()** (27 connections) — `src/io/Scc.hpp`
-- **.onBrgEvent()** (16 connections) — `src/io/Scc.hpp`
-- **.updateBrg()** (12 connections) — `src/io/Scc.hpp`
-- **.setScheduler()** (12 connections) — `src/io/Scc.hpp`
-- **.resetChannel()** (9 connections) — `src/io/Scc.hpp`
-- **.setSerialSink()** (9 connections) — `src/io/Scc.hpp`
-- **.BrgEchoRig()** (6 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.BrgControlRig()** (6 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.EchoClockRig()** (6 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.StopRig()** (6 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.Rig()** (6 connections) — `tests/scc_serial_logic.cpp`
-- **serialSource()** (6 connections) — `src/io/Scc.cpp`
-- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **brgSource()** (5 connections) — `src/io/Scc.cpp`
-- **function** (5 connections)
-- **.nextBrgPeriod()** (4 connections) — `src/io/Scc.hpp`
-- **.updateRR2()** (4 connections) — `src/io/Scc.hpp`
-- **.Rig()** (4 connections) — `tests/selftest_scc.cpp`
-- **.setTtClock()** (4 connections) — `src/io/Scc.hpp`
-- **.updateTtClock()** (4 connections) — `src/io/Scc.hpp`
-- **SCC Z85C30 (Mega STE)** (4 connections) — `docs/MAME_DIVERGENCES.md`
-- **.setDmaRequestSink()** (2 connections) — `src/io/Scc.hpp`
-- **Source** (2 connections)
-- **Scheduler** (2 connections)
+- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_unserialize()** (16 connections) — `src/libretro/neost_libretro.cpp`
+- **.wakestate()** (15 connections) — `src/core/Shifter.hpp`
+- **PerfWindow** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **size_t** (10 connections)
+- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **applyPolledKeys()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **array** (7 connections)
+- **OutputFilter** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **machineHasWakeState()** (6 connections) — `src/core/MachineType.hpp`
+- **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **polledKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **updateHostKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **readKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **releaseKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **RETRO_CALLCONV onKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **restoreAudioFilter()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **resyncKeyboard()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **scancodeFor()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **setKeyboardKey()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **.add()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_set_controller_port_device()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 24](Community_24.md) (45 shared connections)
-- [Community 18](Community_18.md) (14 shared connections)
-- [Community 6](Community_6.md) (11 shared connections)
-- [Community 467](Community_467.md) (6 shared connections)
-- [Community 408](Community_408.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 644](Community_644.md) (2 shared connections)
-- [Community 360](Community_360.md) (2 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 647](Community_647.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 642](Community_642.md) (1 shared connections)
+- [Community 47](Community_47.md) (35 shared connections)
+- [Community 158](Community_158.md) (6 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 239](Community_239.md) (4 shared connections)
+- [Community 583](Community_583.md) (4 shared connections)
+- [Community 5](Community_5.md) (3 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
+- [Community 410](Community_410.md) (2 shared connections)
+- [Community 169](Community_169.md) (2 shared connections)
+- [Community 241](Community_241.md) (2 shared connections)
+- [Community 114](Community_114.md) (2 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/io/Scc.cpp`
-- `src/io/Scc.hpp`
-- `tests/scc_echo_brg_config_logic.cpp`
-- `tests/scc_echo_brg_control_logic.cpp`
-- `tests/scc_echo_tx_clock_logic.cpp`
-- `tests/scc_rx_stop_logic.cpp`
-- `tests/scc_serial_logic.cpp`
-- `tests/selftest_scc.cpp`
+- `src/core/MachineType.hpp`
+- `src/core/Shifter.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (37%)
-- INFERRED: 83 (63%)
+- EXTRACTED: 111 (82%)
+- INFERRED: 24 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

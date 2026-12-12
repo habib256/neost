@@ -1,29 +1,35 @@
 # Community 590
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Oracle** (7 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **.bit()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **.raw()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **left** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **state** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **value** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **ImageKey.hpp** (13 connections) — `src/util/ImageKey.hpp`
+- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
+- **hashImageBytes()** (7 connections) — `src/util/ImageKey.hpp`
+- **imageKey()** (5 connections) — `src/util/ImageKey.hpp`
+- **imageNameHash()** (5 connections) — `src/util/ImageKey.hpp`
+- **path** (2 connections)
+- **string** (2 connections)
+- **size_t** (1 connections)
 
 ## Relationships
 
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 47](Community_47.md) (7 shared connections)
+- [Community 462](Community_462.md) (5 shared connections)
+- [Community 32](Community_32.md) (5 shared connections)
+- [Community 158](Community_158.md) (1 shared connections)
 - [Community 475](Community_475.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_sci_reset_logic.cpp`
+- `src/util/ImageKey.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 22 (67%)
+- INFERRED: 11 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---
