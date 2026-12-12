@@ -923,7 +923,7 @@ async function main() {
             'Hard disk: remove unmounts and discards the files');
 
       const single = deflateZip([['HELLO.PRG', Buffer.from(gemdosWriter())]]);
-      const singleOk = await cdp.ev(`hdImportZip(Uint8Array.from(atob('${single.toString('base64')}'), c => c.charCodeAt(0)))
+      const singleOk = await cdp.ev(`hdLoadZip(Uint8Array.from(atob('${single.toString('base64')}'), c => c.charCodeAt(0)), 'single.zip')
         .then(letters => letters.join() === 'C' && Module.FS.analyzePath('/hd/C/HELLO.PRG').exists)`);
       check(singleOk, 'Hard disk: a single root file is imported on C:');
 
@@ -963,6 +963,57 @@ async function main() {
         check(got2 === 'OK!\r\n' && mono === true && readyFlag === 'resolved',
               'Hard disk: course link (?mono=1&hd=&boot=) runs the program from C: and writes D:');
       } finally { fs.rmSync(served, { force: true }); }
+
+      const uploadZip = (name, bytes, picker = false) => cdp.ev(`(() => {
+        const dt = new DataTransfer();
+        dt.items.add(new File([Uint8Array.from(atob('${bytes.toString('base64')}'), c => c.charCodeAt(0))], ${JSON.stringify(name)}));
+        if (${picker}) {
+          const input = document.getElementById('fileHdZip');
+          input.files = dt.files;
+          input.dispatchEvent(new Event('change'));
+        } else {
+          document.getElementById('bezel').dispatchEvent(new DragEvent('drop', { dataTransfer: dt, bubbles: true }));
+        }
+        return true;
+      })()`);
+      const waitFor = async (expr, timeout = 25000) => {
+        const end = Date.now() + timeout;
+        let value;
+        while (!(value = await cdp.ev(expr)) && Date.now() < end) await sleep(100);
+        return value;
+      };
+      await loadPage(cdp, base, '?machine=st&mem=1m', {});
+      await uploadZip('run.zip', deflateZip([
+        ['C/RUN.PRG', Buffer.from(gemdosWriter())], ['C/README.TXT', Buffer.from('data')], ['D/', null],
+      ]), true);
+      check(await waitFor(result) === 'OK!\r\n' &&
+            await cdp.ev("document.getElementById('hdAuto').value") === 'C:\\RUN.PRG' &&
+            await cdp.ev("Module.FS.analyzePath('/hd/C/README.TXT').exists"),
+            'Hard disk: ZIP picker starts a root PRG and keeps its files on C:');
+
+      await loadPage(cdp, base, '?machine=falcon&mem=4m', {});
+      const tosArchive = deflateZip([
+        ['Package/C/COPY.PRG', Buffer.from(gemdosWriter())],
+        ['Package/C/LONGFOLD/DATA.TXT', Buffer.from('collision')],
+        ['Package/C/LongFolderName/PlayDemoLong.TOS', Buffer.from(gemdosWriter())],
+        ['Package/C/LongFolderName/DATA.TXT', Buffer.from('data')],
+        ['Package/D/', null],
+        ['__MACOSX/IGNORED.ST', Buffer.from('junk')],
+      ]);
+      await uploadZip('PlayDemoLong.zip', tosArchive);
+      const ranTos = await waitFor(result);
+      const tosPath = await cdp.ev("document.getElementById('hdAuto').value");
+      check(ranTos === 'OK!\r\n' && /^C:\\[^\\]*~1\\PLAYDEMO\.TOS$/.test(tosPath) &&
+            await cdp.ev("Module.FS.analyzePath('/hd/C/LongFolderName/DATA.TXT').exists"),
+            'Hard disk: on Falcon, dropped ZIP runs the matching nested TOS through its 8.3 alias');
+
+      await uploadZip('mixed.zip', deflateZip([
+        ['package/BOOT.PRG', Buffer.from(gemdosWriter())],
+        ['package/DISK.ST', Buffer.alloc(720 * 1024)],
+      ]));
+      check(await waitFor("/^\\/uploads\\/DISK\\.st$/.test(driveA)", 8000) &&
+            await cdp.ev("document.getElementById('hdAuto').value") === tosPath,
+            'Hard disk: mixed ZIP mounts its floppy in A:');
       if (verbose) console.log(cdp.logs.join('\n'));
     }
     if (want('statedisk')) {

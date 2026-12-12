@@ -77,6 +77,8 @@ public:
     bool setAutoStart(const std::string& name);
     // Même validation que --auto, sans modifier la machine. Vide si refusé.
     static std::string normalizeAutoStartProgram(const std::string& name);
+    // Noms 8.3 vus par l'invité, alias compris, avant même le montage du lecteur.
+    std::string atariPathForHost(const std::string& root, const std::string& relative);
     // À appeler avant le boot. Retire la cartouche si elle servait uniquement l'INF.
     void clearAutoStart();
     const std::string& autoStartProgram() const { return autoPrg_; }
