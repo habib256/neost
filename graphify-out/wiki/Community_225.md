@@ -1,15 +1,12 @@
 # Community 225
 
-> 20 nodes
+> 17 nodes
 
 ## Key Concepts
 
 - **Falcon030** (18 connections) — `docs/FALCON_BRINGUP.md`
-- **testFalconHostBusCycles()** (13 connections) — `tests/dsp56001_logic.cpp`
 - **Cycles de bus du 68030** (5 connections) — `docs/FALCON_BRINGUP.md`
 - **Falcon à 68040 générique** (4 connections) — `docs/FALCON_BRINGUP.md`
-- **Port hôte vu du 68030** (3 connections) — `docs/FALCON_BRINGUP.md`
-- **2026-12-04 — Falcon030 : le port hôte du DSP au rythme du 68030** (2 connections) — `CHANGELOG.md`
 - **Audio CD** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Démarrer jusqu’au bureau** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Lecteur de CD-ROM** (2 connections) — `docs/FALCON_BRINGUP.md`
@@ -27,29 +24,27 @@
 
 ## Relationships
 
-- [Community 163](Community_163.md) (3 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 128](Community_128.md) (2 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
 - [Community 112](Community_112.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
+- [Community 411](Community_411.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
+- [Community 673](Community_673.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 357](Community_357.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `docs/FALCON_BRINGUP.md`
-- `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (65%)
-- INFERRED: 15 (35%)
+- EXTRACTED: 23 (82%)
+- INFERRED: 5 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

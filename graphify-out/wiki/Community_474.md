@@ -1,29 +1,31 @@
 # Community 474
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Phase** (8 connections) — `src/io/Ncr5380.hpp`
-- **Command** (1 connections) — `src/io/Ncr5380.hpp`
-- **DataIn** (1 connections) — `src/io/Ncr5380.hpp`
-- **DataOut** (1 connections) — `src/io/Ncr5380.hpp`
-- **Free** (1 connections) — `src/io/Ncr5380.hpp`
-- **MessageIn** (1 connections) — `src/io/Ncr5380.hpp`
-- **MessageOut** (1 connections) — `src/io/Ncr5380.hpp`
-- **Status** (1 connections) — `src/io/Ncr5380.hpp`
+- **ScreenFit** (10 connections) — `src/gui/StScreenView.cpp`
+- **fullH** (1 connections) — `src/gui/StScreenView.cpp`
+- **fullW** (1 connections) — `src/gui/StScreenView.cpp`
+- **h** (1 connections) — `src/gui/StScreenView.cpp`
+- **u0** (1 connections) — `src/gui/StScreenView.cpp`
+- **u1** (1 connections) — `src/gui/StScreenView.cpp`
+- **v0** (1 connections) — `src/gui/StScreenView.cpp`
+- **v1** (1 connections) — `src/gui/StScreenView.cpp`
+- **w** (1 connections) — `src/gui/StScreenView.cpp`
 
 ## Relationships
 
-- [Community 548](Community_548.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ncr5380.hpp`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

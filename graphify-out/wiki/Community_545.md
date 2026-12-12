@@ -1,28 +1,29 @@
 # Community 545
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **DateTime** (7 connections) — `src/io/UltraSatan.hpp`
-- **day** (1 connections) — `src/io/UltraSatan.hpp`
-- **hour** (1 connections) — `src/io/UltraSatan.hpp`
-- **min** (1 connections) — `src/io/UltraSatan.hpp`
-- **month** (1 connections) — `src/io/UltraSatan.hpp`
-- **sec** (1 connections) — `src/io/UltraSatan.hpp`
-- **year** (1 connections) — `src/io/UltraSatan.hpp`
+- **DateTime** (8 connections) — `src/io/Rtc.hpp`
+- **day** (1 connections) — `src/io/Rtc.hpp`
+- **hour** (1 connections) — `src/io/Rtc.hpp`
+- **min** (1 connections) — `src/io/Rtc.hpp`
+- **month** (1 connections) — `src/io/Rtc.hpp`
+- **sec** (1 connections) — `src/io/Rtc.hpp`
+- **wday** (1 connections) — `src/io/Rtc.hpp`
+- **year** (1 connections) — `src/io/Rtc.hpp`
 
 ## Relationships
 
-- [Community 29](Community_29.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/UltraSatan.hpp`
+- `src/io/Rtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

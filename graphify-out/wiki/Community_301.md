@@ -1,58 +1,61 @@
 # Community 301
 
-> 26 nodes
+> 29 nodes
 
 ## Key Concepts
 
 - **Tt** (15 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
 - **testTtScsiOverlay()** (9 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.reg()** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **Bytes** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.write()** (7 connections) — `src/io/TtScsi.hpp`
+- **.Tt()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.read()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.read()** (6 connections) — `src/io/TtScsi.hpp`
 - **.command()** (6 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.setOverlayStandalone()** (5 connections) — `src/io/Acsi.hpp`
 - **.write()** (5 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.finish()** (5 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.out()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.save()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.load()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.in()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.setOverlayOrigin()** (4 connections) — `src/io/Ncr5380.hpp`
+- **.setWriteOverlay()** (4 connections) — `src/io/Ncr5380.hpp`
 - **readAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **writeAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **Bus** (4 connections)
+- **.setOverlayStandalone()** (3 connections) — `src/io/Ncr5380.hpp`
 - **sector()** (3 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **path** (3 connections)
+- **.setAcsiOverlayStandalone()** (2 connections) — `src/io/Fdc.hpp`
 - **check()** (2 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **string** (2 connections)
 - **initializer_list** (1 connections)
-- **unique_ptr** (1 connections)
-- **Machine** (1 connections)
-- **based** (1 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- *... and 1 more nodes in this community*
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
 - [Community 573](Community_573.md) (7 shared connections)
-- [Community 69](Community_69.md) (5 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
-- [Community 402](Community_402.md) (3 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 548](Community_548.md) (2 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
+- [Community 103](Community_103.md) (3 shared connections)
+- [Community 548](Community_548.md) (3 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 560](Community_560.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 533](Community_533.md) (1 shared connections)
+- [Community 509](Community_509.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/TtScsi.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ncr5380.hpp`
 - `tests/tt_scsi_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (79%)
+- EXTRACTED: 60 (79%)
 - INFERRED: 16 (21%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,48 +1,45 @@
 # Community 270
 
-> 19 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **StateArchive** (37 connections) — `src/core/StateArchive.hpp`
-- **vector** (7 connections)
-- **.appendBytes()** (5 connections) — `src/core/StateArchive.hpp`
-- **.backupSaver()** (5 connections) — `src/core/StateArchive.hpp`
-- **.backupLoader()** (4 connections) — `src/core/StateArchive.hpp`
-- **.blankSaver()** (4 connections) — `src/core/StateArchive.hpp`
-- **.saveData()** (4 connections) — `src/core/StateArchive.hpp`
+- **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
+- **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
+- **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
+- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
+- **put()** (8 connections) — `tests/gemdos_content_logic.cpp`
+- **path** (8 connections)
+- **.load()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **.save()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **eq()** (5 connections) — `tests/gemdos_content_logic.cpp`
+- **get()** (5 connections) — `tests/gemdos_content_logic.cpp`
 - **.trialLoader()** (4 connections) — `src/core/StateArchive.hpp`
-- **.blankLoader()** (3 connections) — `src/core/StateArchive.hpp`
-- **.operator()()** (2 connections) — `src/core/StateArchive.hpp`
-- **.rejected()** (2 connections) — `src/core/StateArchive.hpp`
-- **.sizer()** (2 connections) — `src/core/StateArchive.hpp`
-- **capacity_** (1 connections) — `src/core/StateArchive.hpp`
-- **checked_** (1 connections) — `src/core/StateArchive.hpp`
-- **fixed_** (1 connections) — `src/core/StateArchive.hpp`
-- **in_** (1 connections) — `src/core/StateArchive.hpp`
-- **inEnd_** (1 connections) — `src/core/StateArchive.hpp`
-- **out_** (1 connections) — `src/core/StateArchive.hpp`
-- **written_** (1 connections) — `src/core/StateArchive.hpp`
+- **Bytes** (3 connections) — `tests/gemdos_content_logic.cpp`
 
 ## Relationships
 
-- [Community 402](Community_402.md) (14 shared connections)
-- [Community 292](Community_292.md) (12 shared connections)
-- [Community 214](Community_214.md) (6 shared connections)
-- [Community 187](Community_187.md) (4 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
-- [Community 430](Community_430.md) (1 shared connections)
+- [Community 430](Community_430.md) (20 shared connections)
+- [Community 573](Community_573.md) (10 shared connections)
+- [Community 333](Community_333.md) (5 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 509](Community_509.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/StateArchive.hpp`
+- `tests/gemdos_content_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 59 (94%)
-- INFERRED: 4 (6%)
+- EXTRACTED: 67 (87%)
+- INFERRED: 10 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,48 +1,45 @@
 # Community 381
 
-> 11 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **7. IKBD / ACIA / MIDI (acia.c, ikbd.c, midi.c)** (11 connections) — `docs/HATARI_MAPPING.md`
-- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
-- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
-- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
-- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
-- **crc32Reset()** (5 connections) — `src/io/Ikbd.cpp`
-- **.peripheralReset()** (4 connections) — `src/core/Bus.hpp`
-- **Ikbd::armCommonBootForTest()** (3 connections) — `src/io/Ikbd.cpp`
-- **.resbReset()** (2 connections) — `src/core/DmaSound.hpp`
-- **.resetHw()** (2 connections) — `src/io/Ikbd.hpp`
-- **size_t** (2 connections)
+- **random** (9 connections)
+- **Server** (8 connections) — `tools/drive_explore.py`
+- **main()** (8 connections) — `tools/drive_explore.py`
+- **build()** (5 connections) — `tools/make_blitter_programs.py`
+- **.cmd()** (4 connections) — `tools/drive_explore.py`
+- **.fields()** (3 connections) — `tools/drive_explore.py`
+- **.close()** (2 connections) — `tools/drive_explore.py`
+- **.tail()** (2 connections) — `tools/drive_explore.py`
+- **key_of()** (1 connections) — `tools/drive_explore.py`
+- **score_of()** (1 connections) — `tools/drive_explore.py`
+- **.__init__()** (1 connections) — `tools/drive_explore.py`
+- **Le serveur NeoST au bout d'un tuyau : une commande, une réponse.** (1 connections) — `tools/drive_explore.py`
+- **Réponse « frame=… screen=… ram=… nom=0x… » → dictionnaire.** (1 connections) — `tools/drive_explore.py`
 
 ## Relationships
 
-- [Community 86](Community_86.md) (6 shared connections)
-- [Community 7](Community_7.md) (5 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 364](Community_364.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 590](Community_590.md) (1 shared connections)
+- [Community 36](Community_36.md) (4 shared connections)
+- [Community 73](Community_73.md) (3 shared connections)
+- [Community 398](Community_398.md) (2 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
+- [Community 80](Community_80.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `src/core/Bus.hpp`
-- `src/core/DmaSound.hpp`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `tools/drive_explore.py`
+- `tools/make_blitter_programs.py`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (63%)
-- INFERRED: 14 (37%)
+- EXTRACTED: 31 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

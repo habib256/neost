@@ -4,35 +4,32 @@
 
 ## Key Concepts
 
-- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
-- **main()** (6 connections) — `tools/run_server_equiv.py`
-- **EmulatorFailed** (5 connections) — `tools/run_server_equiv.py`
-- **run_bin()** (5 connections) — `tools/run_server_equiv.py`
-- **run_cli()** (5 connections) — `tools/run_server_equiv.py`
-- **run_server()** (4 connections) — `tools/run_server_equiv.py`
-- **check()** (2 connections) — `tools/run_server_equiv.py`
-- **md5()** (2 connections) — `tools/run_server_equiv.py`
-- **Exception** (1 connections)
-- **Session serveur : rend la liste des réponses.** (1 connections) — `tools/run_server_equiv.py`
-- **Le binaire est sorti ≠ 0 : le message du binaire DOIT remonter, sinon le…** (1 connections) — `tools/run_server_equiv.py`
-- **Boucle --frames : la référence.** (1 connections) — `tools/run_server_equiv.py`
+- **VideoGeometry** (10 connections) — `src/core/Shifter.hpp`
+- **Frame** (6 connections) — `src/core/Shifter.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
+- **displayLines** (1 connections) — `src/core/Shifter.hpp`
+- **dispStartLine** (1 connections) — `src/core/Shifter.hpp`
+- **lineEndCycle** (1 connections) — `src/core/Shifter.hpp`
+- **linesPerFrame** (1 connections) — `src/core/Shifter.hpp`
+- **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
+- **geo** (1 connections) — `src/core/Shifter.hpp`
+- **mode** (1 connections) — `src/core/Shifter.hpp`
+- **startRes** (1 connections) — `src/core/Shifter.hpp`
+- **sync** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 36](Community_36.md) (3 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_server_equiv.py`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (93%)
+- INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 26
 
-> 32 nodes
+> 66 nodes
 
 ## Key Concepts
 
@@ -9,50 +9,55 @@
 - **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
 - **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
 - **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
+- **.readTrackStx()** (14 connections) — `src/io/Fdc.hpp`
+- **.writeSectorST()** (14 connections) — `src/io/Fdc.hpp`
 - **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
 - **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
 - **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
 - **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
 - **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
+- **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
+- **4. FDC / DMA disque / ACSI (fdc.c, floppy.c, floppies/*, hdc.c)** (13 connections) — `docs/HATARI_MAPPING.md`
+- **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
+- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
 - **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
 - **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
 - **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
 - **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
+- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
 - **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
+- **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
+- **.readSectorST()** (9 connections) — `src/io/Fdc.hpp`
 - **.bufferSize()** (9 connections) — `src/io/Fdc.hpp`
-- **.bytesPerTrack()** (7 connections) — `src/io/Fdc.hpp`
-- **.bufferReset()** (7 connections) — `src/io/Fdc.hpp`
-- **.emitSound()** (7 connections) — `src/io/Fdc.hpp`
-- **.wprt()** (7 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateMotorStop()** (5 connections) — `src/io/Fdc.cpp`
-- **.canHandleDensity()** (4 connections) — `src/io/Fdc.hpp`
-- **.fifoPull()** (4 connections) — `src/io/Fdc.hpp`
-- **.nextIndexCycles()** (4 connections) — `src/io/Fdc.hpp`
-- **.ttDriveStep()** (4 connections) — `src/io/Fdc.hpp`
-- *... and 7 more nodes in this community*
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [Community 499](Community_499.md) (48 shared connections)
-- [Community 12](Community_12.md) (38 shared connections)
-- [Community 195](Community_195.md) (5 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
-- [Community 57](Community_57.md) (1 shared connections)
+- [Community 12](Community_12.md) (71 shared connections)
+- [Community 499](Community_499.md) (57 shared connections)
+- [Community 560](Community_560.md) (5 shared connections)
+- [Community 195](Community_195.md) (4 shared connections)
+- [Community 275](Community_275.md) (3 shared connections)
+- [Community 57](Community_57.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 103](Community_103.md) (2 shared connections)
+- [Community 298](Community_298.md) (2 shared connections)
+- [Community 462](Community_462.md) (1 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/HATARI_MAPPING.md`
+- `src/core/Machine.hpp`
+- `src/io/Acsi.hpp`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 154 (81%)
-- INFERRED: 35 (19%)
+- EXTRACTED: 241 (72%)
+- INFERRED: 95 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

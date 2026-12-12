@@ -7,6 +7,7 @@
 - **Moira — copie vendorisée (fork NeoST)** (42 connections) — `extern/moira/NEOST_VENDOR.md`
 - **MC68030 : BRA et remise du cache de données sur le calcul d'adresse (2026-12-04)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
 - **MC68030 : numéro du transfert d'opérande pour l'hôte (2026-12-05)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Patch local : STOP niveau-sensible (2026-07-03)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
 - **Donnée relative au PC distinguée du flux d'instructions (2026-11-29)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
 - **MC68030 : cycles physiques du parcours PMMU (2026-11-28)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
 - **MC68030, immédiats vers registre de données (2026-12-11)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
@@ -17,7 +18,6 @@
 - **MC68030, transferts MOVEP (2026-12-11)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
 - **MC68030 : écriture partielle et write allocation (2026-11-28)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
 - **Patch local : instruction illégale délégable (`illegalOpcodeHook`) (2026-10-01)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Patch local : reset gardé (2026-07-08)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
 - **ANDI/ORI/EORI #,SR/#,CCR et MOVE to CCR : double rechargement (2026-10-20)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
 - **Bornes bus et trace d'instruction (2026-10-19)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
 - **Contenu conservé** (1 connections) — `extern/moira/NEOST_VENDOR.md`
@@ -34,16 +34,15 @@
 ## Relationships
 
 - [Community 411](Community_411.md) (8 shared connections)
-- [Community 391](Community_391.md) (4 shared connections)
+- [Community 391](Community_391.md) (6 shared connections)
 - [Community 41](Community_41.md) (3 shared connections)
-- [Community 154](Community_154.md) (2 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 134](Community_134.md) (2 shared connections)
+- [Community 16](Community_16.md) (3 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 - [Community 125](Community_125.md) (1 shared connections)
 - [Community 284](Community_284.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
+- [Community 134](Community_134.md) (1 shared connections)
 - [Community 217](Community_217.md) (1 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 42 (74%)
-- INFERRED: 15 (26%)
+- EXTRACTED: 42 (72%)
+- INFERRED: 16 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

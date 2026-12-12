@@ -1,26 +1,25 @@
 # Community 641
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Options** (6 connections) — `src/net/NatBackend.hpp`
-- **allowDomains** (1 connections) — `src/net/NatBackend.hpp`
-- **allowHostLoopback** (1 connections) — `src/net/NatBackend.hpp`
-- **forwards** (1 connections) — `src/net/NatBackend.hpp`
-- **restricted** (1 connections) — `src/net/NatBackend.hpp`
+- **retro_system_content_info_override** (4 connections) — `src/libretro/libretro.h`
+- **extensions** (1 connections) — `src/libretro/libretro.h`
+- **need_fullpath** (1 connections) — `src/libretro/libretro.h`
+- **persistent_data** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 40](Community_40.md) (2 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

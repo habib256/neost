@@ -1,70 +1,78 @@
 # Community 10
 
-> 213 nodes
+> 303 nodes
 
 ## Key Concepts
 
 - **Machine** (364 connections) — `src/core/Machine.hpp`
-- **string** (14 connections)
-- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
+- **Machine.cpp** (110 connections) — `src/core/Machine.cpp`
+- **appInit()** (87 connections) — `src/gui/AppInit.cpp`
+- **App::applyConfig()** (43 connections) — `src/gui/App.cpp`
+- **.restartLostSession_()** (36 connections) — `src/core/Machine.hpp`
+- **.stateMatchesSession_()** (24 connections) — `src/core/Machine.hpp`
+- **Machine::wireCrossbar()** (23 connections) — `src/core/Machine.cpp`
+- **.loadStateBody_()** (22 connections) — `src/core/Machine.hpp`
+- **.loadStateWithMedia()** (21 connections) — `src/core/Machine.hpp`
+- **.saveState()** (21 connections) — `src/core/Machine.hpp`
+- **.loadState()** (19 connections) — `src/core/Machine.hpp`
+- **.parkedInInstruction()** (18 connections) — `src/core/Machine.hpp`
+- **machineName()** (17 connections) — `src/core/MachineType.hpp`
+- **switchRom()** (16 connections) — `src/android/main_android.cpp`
+- **size_t** (16 connections)
+- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
+- **.adjustMachineForTos()** (14 connections) — `src/core/Machine.hpp`
+- **.falconNvram()** (14 connections) — `src/core/Bus.hpp`
+- **.setClocks()** (13 connections) — `src/core/Machine.hpp`
+- **.setTtRamSize()** (13 connections) — `src/core/Machine.hpp`
+- **.falconFastRam()** (13 connections) — `src/core/Bus.hpp`
 - **SessionConfig** (12 connections) — `src/core/Machine.hpp`
-- **.setPrinterFile()** (10 connections) — `src/core/Machine.hpp`
-- **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
-- **.changeScsiCdRom()** (9 connections) — `src/core/Machine.hpp`
-- **.connectScsiCdRom()** (8 connections) — `src/core/Machine.hpp`
-- **.syncPrinterLine_()** (8 connections) — `src/core/Machine.hpp`
-- **printerApply()** (8 connections) — `src/gui/PrinterWindow.cpp`
-- **neost_insert_cd()** (8 connections) — `src/web/main_web.cpp`
-- **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
-- **.setPrinterPages()** (7 connections) — `src/core/Machine.hpp`
-- **.setTtRingIndicator()** (7 connections) — `src/core/Machine.hpp`
-- **.cdAudioRouteNamed()** (7 connections) — `src/core/Machine.hpp`
-- **.connectIdeCdRom()** (7 connections) — `src/core/Machine.hpp`
-- **Machine::runFrame()** (7 connections) — `src/core/Machine.cpp`
-- **.syncDsp()** (6 connections) — `src/core/Machine.hpp`
-- **Machine::abortParked_()** (6 connections) — `src/core/Machine.cpp`
-- **Machine::applyDspReset()** (6 connections) — `src/core/Machine.cpp`
-- **.loadDisk()** (6 connections) — `src/core/Machine.hpp`
-- **testPrinterCapture()** (6 connections) — `tests/selftest_logic.cpp`
-- **.abortParked_()** (5 connections) — `src/core/Machine.hpp`
-- **.setPrinterModel()** (5 connections) — `src/core/Machine.hpp`
-- **.disconnectScsiCdRom()** (5 connections) — `src/core/Machine.hpp`
-- *... and 188 more nodes in this community*
+- **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
+- **CpuCore** (11 connections) — `src/core/Cpu68k.hpp`
+- **Quartz** (11 connections) — `src/core/Pacing.hpp`
+- *... and 278 more nodes in this community*
 
 ## Relationships
 
-- [Community 402](Community_402.md) (67 shared connections)
-- [Community 6](Community_6.md) (31 shared connections)
-- [Community 54](Community_54.md) (29 shared connections)
-- [Community 594](Community_594.md) (27 shared connections)
-- [Community 69](Community_69.md) (21 shared connections)
-- [Community 609](Community_609.md) (15 shared connections)
-- [Community 214](Community_214.md) (10 shared connections)
-- [Community 79](Community_79.md) (6 shared connections)
-- [Community 49](Community_49.md) (6 shared connections)
-- [Community 196](Community_196.md) (6 shared connections)
-- [Community 573](Community_573.md) (6 shared connections)
-- [Community 27](Community_27.md) (6 shared connections)
+- [Community 594](Community_594.md) (78 shared connections)
+- [Community 292](Community_292.md) (57 shared connections)
+- [Community 6](Community_6.md) (53 shared connections)
+- [Community 54](Community_54.md) (43 shared connections)
+- [Community 24](Community_24.md) (36 shared connections)
+- [Community 27](Community_27.md) (36 shared connections)
+- [Community 14](Community_14.md) (31 shared connections)
+- [Community 48](Community_48.md) (24 shared connections)
+- [Community 87](Community_87.md) (18 shared connections)
+- [Community 196](Community_196.md) (16 shared connections)
+- [Community 573](Community_573.md) (16 shared connections)
+- [Community 157](Community_157.md) (14 shared connections)
 
 ## Source Files
 
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/TT_BRINGUP.md`
+- `src/android/main_android.cpp`
+- `src/audio/GmSynth.hpp`
 - `src/core/Blitter.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/EmuFiber.cpp`
 - `src/core/EmuFiber.hpp`
+- `src/core/FalconTrace.hpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/Pacing.hpp`
 - `src/core/Shifter.hpp`
 - `src/gui/App.cpp`
+- `src/gui/AppInit.cpp`
 - `src/gui/PrinterWindow.cpp`
-- `src/io/Dsp56001.hpp`
-- `src/web/main_web.cpp`
-- `tests/selftest_logic.cpp`
+- `src/io/CdRom.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 439 (79%)
-- INFERRED: 120 (21%)
+- EXTRACTED: 730 (58%)
+- INFERRED: 520 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

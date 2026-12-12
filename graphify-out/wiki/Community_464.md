@@ -1,38 +1,36 @@
 # Community 464
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Écarts voulus — ne pas réaligner** (10 connections) — `docs/HATARI_DIVERGENCES.md`
-- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.bootRom()** (2 connections) — `src/io/Ikbd.hpp`
-- **.resetHw()** (2 connections) — `src/io/Ikbd.hpp`
-- **.sciFramingError()** (2 connections) — `src/io/Ikbd.hpp`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
+- **run_auto()** (8 connections) — `tools/run_hatari_suite.py`
+- **headless_failed()** (6 connections) — `tools/run_hatari_suite.py`
+- **run_case()** (6 connections) — `tools/run_hatari_suite.py`
+- **run_console_case()** (6 connections) — `tools/run_hatari_suite.py`
+- **run_serial_case()** (6 connections) — `tools/run_hatari_suite.py`
+- **main()** (4 connections) — `tools/run_hatari_suite.py`
+- **expected_lines()** (3 connections) — `tools/run_hatari_suite.py`
+- **CompletedProcess** (2 connections)
+- **Path** (2 connections)
+- **Le headless a-t-il échoué ? Son code de sortie était ignoré : une capture…** (1 connections) — `tools/run_hatari_suite.py`
+- **serial/ : le programme émet sur son port, l'octet qui sort doit égaler…** (1 connections) — `tools/run_hatari_suite.py`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (3 shared connections)
-- [Community 25](Community_25.md) (3 shared connections)
-- [Community 402](Community_402.md) (2 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 481](Community_481.md) (1 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
-- [Community 590](Community_590.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 36](Community_36.md) (8 shared connections)
+- [Community 304](Community_304.md) (2 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Ikbd.hpp`
+- `tools/run_hatari_suite.py`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (38%)
-- INFERRED: 13 (62%)
+- EXTRACTED: 35 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

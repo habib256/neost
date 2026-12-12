@@ -13,11 +13,11 @@
 - **Rig** (12 connections) — `tests/ikbd_acia_init_logic.cpp`
 - **Rig** (12 connections) — `tests/ikbd_acia_reset_logic.cpp`
 - **Rig** (12 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **testIkbdMonitor()** (7 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.cmd()** (3 connections) — `tests/ikbd_pause_logic.cpp`
 - **.command()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
 - **.due()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.data()** (3 connections) — `tests/ikbd_response_logic.cpp`
-- **.data()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
 - **.at()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
 - **.send()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
 - **.at()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
@@ -33,16 +33,14 @@
 
 ## Relationships
 
-- [Community 214](Community_214.md) (27 shared connections)
-- [Community 475](Community_475.md) (11 shared connections)
-- [Community 467](Community_467.md) (11 shared connections)
-- [Community 364](Community_364.md) (4 shared connections)
-- [Community 86](Community_86.md) (3 shared connections)
-- [Community 438](Community_438.md) (2 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
+- [Community 214](Community_214.md) (29 shared connections)
+- [Community 7](Community_7.md) (12 shared connections)
+- [Community 475](Community_475.md) (10 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 509](Community_509.md) (2 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
 
 ## Source Files
 
@@ -58,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 125 (74%)
-- INFERRED: 43 (26%)
+- EXTRACTED: 119 (73%)
+- INFERRED: 44 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

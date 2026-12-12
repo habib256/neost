@@ -1,51 +1,60 @@
 # Community 206
 
-> 19 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
-- **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
-- **default_module()** (10 connections) — `tools/run_libretro.py`
-- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
-- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
-- **main()** (7 connections) — `tools/libretro_corpus.py`
-- **worker()** (7 connections) — `tools/libretro_sync_campaign.py`
-- **multiprocessing** (7 connections)
-- **apply()** (5 connections) — `tools/libretro_sync_campaign.py`
-- **h()** (5 connections) — `tools/libretro_sync_campaign.py`
-- **run_runahead()** (5 connections) — `tools/libretro_sync_campaign.py`
-- **make_core()** (4 connections) — `tools/libretro_sync_campaign.py`
-- **run_plain()** (4 connections) — `tools/libretro_sync_campaign.py`
-- **inputs()** (3 connections) — `tools/libretro_sync_campaign.py`
-- **contact_sheet()** (2 connections) — `tools/libretro_corpus.py`
-- **Campagne de compatibilité du cœur libretro sur une collection de disquettes.…** (1 connections) — `tools/libretro_corpus.py`
-- **Anticipation simulée ; rend la première trame où la RAM diffère de `ref`, ou…** (1 connections) — `tools/libretro_sync_campaign.py`
-- **Campagne de synchronisation du cœur libretro sur une collection de disquettes.…** (1 connections) — `tools/libretro_sync_campaign.py`
-- **Entrées, fonction de la trame seule : de quoi passer des écrans titres (Espace,…** (1 connections) — `tools/libretro_sync_campaign.py`
+- **DmaSound.cpp** (50 connections) — `src/core/DmaSound.cpp`
+- **.mixSegment()** (9 connections) — `src/core/DmaSound.hpp`
+- **.mix()** (8 connections) — `src/core/DmaSound.hpp`
+- **.mixStereo()** (8 connections) — `src/core/DmaSound.hpp`
+- **DmaSound::updateDac()** (6 connections) — `src/core/DmaSound.cpp`
+- **dacHz()** (6 connections) — `src/core/DmaSound.cpp`
+- **dacRatio()** (6 connections) — `src/core/DmaSound.cpp`
+- **.capPullLR()** (5 connections) — `src/core/DmaSound.hpp`
+- **.applyToneStereo()** (4 connections) — `src/core/DmaSound.hpp`
+- **.capPush()** (4 connections) — `src/core/DmaSound.hpp`
+- **.capRenderAvail()** (4 connections) — `src/core/DmaSound.hpp`
+- **.applyTone()** (3 connections) — `src/core/DmaSound.hpp`
+- **.lmcYmFactor()** (3 connections) — `src/core/DmaSound.hpp`
+- **.lowPassPull()** (3 connections) — `src/core/DmaSound.hpp`
+- **.capAvail()** (3 connections) — `src/core/DmaSound.hpp`
+- **DmaSound::onTaiRise()** (3 connections) — `src/core/DmaSound.cpp`
+- **DmaSound::startNewFrame()** (3 connections) — `src/core/DmaSound.cpp`
+- **shelf1()** (3 connections) — `src/core/DmaSound.cpp`
+- **.applyHpfMono()** (2 connections) — `src/core/DmaSound.hpp`
+- **.fifoPull()** (2 connections) — `src/core/DmaSound.hpp`
+- **.syncAudioFromCpu()** (2 connections) — `src/core/DmaSound.hpp`
+- **DmaSound::decodeMicrowire()** (2 connections) — `src/core/DmaSound.cpp`
+- **DmaSound::fifoSetStereo()** (2 connections) — `src/core/DmaSound.cpp`
+- **DmaSound::gainLeft()** (2 connections) — `src/core/DmaSound.cpp`
+- **DmaSound::gainRight()** (2 connections) — `src/core/DmaSound.cpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 36](Community_36.md) (17 shared connections)
-- [Community 327](Community_327.md) (6 shared connections)
-- [Community 58](Community_58.md) (6 shared connections)
-- [Community 51](Community_51.md) (5 shared connections)
-- [Community 646](Community_646.md) (3 shared connections)
-- [Community 81](Community_81.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 80](Community_80.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
+- [Community 13](Community_13.md) (25 shared connections)
+- [Community 6](Community_6.md) (10 shared connections)
+- [Community 187](Community_187.md) (7 shared connections)
+- [Community 635](Community_635.md) (4 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 398](Community_398.md) (3 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_corpus.py`
-- `tools/libretro_sync_campaign.py`
-- `tools/run_libretro.py`
+- `src/core/DmaSound.cpp`
+- `src/core/DmaSound.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 79 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 89 (82%)
+- INFERRED: 20 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,53 +1,64 @@
 # Community 139
 
-> 26 nodes
+> 43 nodes
 
 ## Key Concepts
 
-- **Touch** (18 connections) — `src/android/main_android.cpp`
-- **handleTouch()** (9 connections) — `src/android/main_android.cpp`
-- **Finger** (6 connections) — `src/android/main_android.cpp`
-- **2026-11-18 — Web : commandes tactiles et plein écran sur iPhone** (4 connections) — `CHANGELOG.md`
-- **.slotOf()** (3 connections) — `src/android/main_android.cpp`
-- **SDL_FingerID** (3 connections)
-- **.freeSlot()** (2 connections) — `src/android/main_android.cpp`
-- **.promote()** (2 connections) — `src/android/main_android.cpp`
-- **Chasse round 3 : trois axes rendent ZÉRO, et la lentille de régression démolit deux de mes correctifs (2026-09-01)** (2 connections) — `CHANGELOG.md`
-- **SDL_Event** (1 connections)
-- **active** (1 connections) — `src/android/main_android.cpp`
-- **count** (1 connections) — `src/android/main_android.cpp`
-- **f** (1 connections) — `src/android/main_android.cpp`
-- **id** (1 connections) — `src/android/main_android.cpp`
-- **used** (1 connections) — `src/android/main_android.cpp`
-- **x** (1 connections) — `src/android/main_android.cpp`
-- **y** (1 connections) — `src/android/main_android.cpp`
-- **kMax** (1 connections) — `src/android/main_android.cpp`
-- **mover** (1 connections) — `src/android/main_android.cpp`
-- **moverOk** (1 connections) — `src/android/main_android.cpp`
-- **peak** (1 connections) — `src/android/main_android.cpp`
-- **remX** (1 connections) — `src/android/main_android.cpp`
-- **remY** (1 connections) — `src/android/main_android.cpp`
-- **startMs** (1 connections) — `src/android/main_android.cpp`
-- **travel** (1 connections) — `src/android/main_android.cpp`
-- *... and 1 more nodes in this community*
+- **Crossbar.cpp** (60 connections) — `src/core/Crossbar.cpp`
+- **.slotDmaPlay()** (16 connections) — `src/core/Crossbar.hpp`
+- **.write8()** (16 connections) — `src/core/Crossbar.hpp`
+- **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
+- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.notifyNext()** (7 connections) — `src/core/Crossbar.hpp`
+- **.playRefill()** (7 connections) — `src/core/Crossbar.hpp`
+- **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
+- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.endOfFrame()** (6 connections) — `src/core/Crossbar.hpp`
+- **.read8()** (6 connections) — `src/core/Crossbar.hpp`
+- **.recordFlush()** (6 connections) — `src/core/Crossbar.hpp`
+- **.hsDspShift()** (6 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::reset()** (6 connections) — `src/core/Crossbar.cpp`
+- **.peek8()** (5 connections) — `src/core/Crossbar.hpp`
+- **.stopRecord()** (5 connections) — `src/core/Crossbar.hpp`
+- **.attachSsi()** (5 connections) — `src/io/Dsp56001.hpp`
+- **10. Suites du Falcon et travaux communs** (5 connections) — `TODO.md`
+- **.rdCrossbar()** (4 connections) — `src/core/Bus.hpp`
+- **.decodes()** (4 connections) — `src/core/Crossbar.hpp`
+- **.regRead()** (4 connections) — `src/core/Crossbar.hpp`
+- **.setExternalClockHz()** (4 connections) — `src/core/Crossbar.hpp`
+- **.startRecord()** (4 connections) — `src/core/Crossbar.hpp`
+- **.stopPlay()** (4 connections) — `src/core/Crossbar.hpp`
+- **.mode16()** (4 connections) — `src/core/Crossbar.hpp`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 69](Community_69.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
+- [Community 133](Community_133.md) (39 shared connections)
+- [Community 182](Community_182.md) (29 shared connections)
+- [Community 617](Community_617.md) (5 shared connections)
+- [Community 128](Community_128.md) (4 shared connections)
+- [Community 673](Community_673.md) (4 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 218](Community_218.md) (2 shared connections)
+- [Community 448](Community_448.md) (2 shared connections)
+- [Community 179](Community_179.md) (2 shared connections)
+- [Community 77](Community_77.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/main_android.cpp`
+- `TODO.md`
+- `src/core/Bus.hpp`
+- `src/core/Crossbar.cpp`
+- `src/core/Crossbar.hpp`
+- `src/io/Dsp56001.hpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (89%)
-- INFERRED: 4 (11%)
+- EXTRACTED: 113 (62%)
+- INFERRED: 70 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

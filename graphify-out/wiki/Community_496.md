@@ -4,29 +4,31 @@
 
 ## Key Concepts
 
-- **make_poll_test.py** (9 connections) — `tools/make_poll_test.py`
-- **w()** (4 connections) — `tools/make_poll_test.py`
-- **dbra()** (3 connections) — `tools/make_poll_test.py`
-- **lea_pc()** (3 connections) — `tools/make_poll_test.py`
-- **bra_s()** (2 connections) — `tools/make_poll_test.py`
-- **l()** (2 connections) — `tools/make_poll_test.py`
-- **label()** (2 connections) — `tools/make_poll_test.py`
-- **wsum()** (2 connections) — `tools/make_poll_test.py`
+- **7zBuf.c** (5 connections) — `extern/lzma/7zBuf.c`
+- **7zBuf.h** (4 connections) — `extern/lzma/7zBuf.h`
+- **Buf_Create()** (3 connections) — `extern/lzma/7zBuf.c`
+- **Buf_Free()** (3 connections) — `extern/lzma/7zBuf.c`
+- **CBuf** (3 connections)
+- **Buf_Init()** (2 connections) — `extern/lzma/7zBuf.c`
+- **typedef()** (2 connections) — `extern/lzma/7zBuf.h`
+- **EXTERN_C_BEGIN** (1 connections)
 
 ## Relationships
 
-- [Community 95](Community_95.md) (4 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
+- [Community 349](Community_349.md) (2 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 285](Community_285.md) (1 shared connections)
+- [Community 164](Community_164.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_poll_test.py`
+- `extern/lzma/7zBuf.c`
+- `extern/lzma/7zBuf.h`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 14 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

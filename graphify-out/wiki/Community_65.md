@@ -1,59 +1,59 @@
 # Community 65
 
-> 39 nodes
+> 55 nodes
 
 ## Key Concepts
 
-- **SRes** (44 connections) — `extern/lzma/7zTypes.h`
-- **7zDec.c** (21 connections) — `extern/lzma/7zDec.c`
-- **7zStream.c** (19 connections) — `extern/lzma/7zStream.c`
-- **SzFolder_Decode2()** (14 connections) — `extern/lzma/7zDec.c`
-- **SzAr_DecodeFolder()** (11 connections) — `extern/lzma/7zDec.c`
-- **SzDecodeLzma()** (11 connections) — `extern/lzma/7zDec.c`
-- **SzDecodeLzma2()** (10 connections) — `extern/lzma/7zDec.c`
-- **ILookInStreamPtr** (9 connections)
-- **UInt64** (9 connections) — `extern/lzma/7zTypes.h`
-- **SzDecodeCopy()** (6 connections) — `extern/lzma/7zDec.c`
-- **ILookInStreamPtr** (6 connections)
-- **IS_MAIN_METHOD()** (5 connections) — `extern/lzma/7zDec.c`
-- **IS_SUPPORTED_CODER()** (5 connections) — `extern/lzma/7zDec.c`
-- **LookInStream_SeekTo()** (5 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Seek()** (5 connections) — `extern/lzma/7zStream.c`
-- **memSeek()** (5 connections) — `src/util/Archive.cpp`
-- **CheckSupportedFolder()** (4 connections) — `extern/lzma/7zDec.c`
-- **LookInStream_LookRead()** (4 connections) — `extern/lzma/7zStream.c`
-- **LookInStream_Read()** (4 connections) — `extern/lzma/7zStream.c`
-- **LookInStream_Read2()** (4 connections) — `extern/lzma/7zStream.c`
-- **SecToLook_Read()** (4 connections) — `extern/lzma/7zStream.c`
-- **SeqInStream_ReadByte()** (4 connections) — `extern/lzma/7zStream.c`
-- **ISeqInStreamPtr** (4 connections)
-- **ReadByte()** (3 connections) — `extern/lzma/7zDec.c`
-- **LookToRead2_Look_Exact()** (3 connections) — `extern/lzma/7zStream.c`
-- *... and 14 more nodes in this community*
+- **string** (50 connections)
+- **unpackArchive()** (21 connections) — `src/libretro/neost_libretro.cpp`
+- **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **extOf()** (16 connections) — `src/libretro/neost_libretro.cpp`
+- **floppyFile()** (14 connections) — `src/libretro/neost_libretro.cpp`
+- **readM3u()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **privateCopy()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
+- **lower()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **neostSaveDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **resolveForeignDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_init()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **selectCartridge()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **siblingDisks()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **systemNeostDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **size** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **contentHasHardDisk()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **isFloppyExt()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **insideSaveDir()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **hashImageBytes()** (7 connections) — `src/util/ImageKey.hpp`
+- **isArchiveExt()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 349](Community_349.md) (35 shared connections)
-- [Community 285](Community_285.md) (10 shared connections)
-- [Community 164](Community_164.md) (8 shared connections)
-- [Community 101](Community_101.md) (6 shared connections)
-- [Community 305](Community_305.md) (5 shared connections)
-- [Community 376](Community_376.md) (4 shared connections)
-- [Community 263](Community_263.md) (2 shared connections)
-- [Community 413](Community_413.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
+- [Community 48](Community_48.md) (57 shared connections)
+- [Community 609](Community_609.md) (37 shared connections)
+- [Community 165](Community_165.md) (19 shared connections)
+- [Community 99](Community_99.md) (4 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 235](Community_235.md) (4 shared connections)
+- [Community 510](Community_510.md) (3 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 677](Community_677.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zDec.c`
-- `extern/lzma/7zStream.c`
-- `extern/lzma/7zTypes.h`
-- `src/util/Archive.cpp`
+- `CHANGELOG.md`
+- `src/libretro/neost_libretro.cpp`
+- `src/util/ImageKey.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 153 (94%)
-- INFERRED: 10 (6%)
+- EXTRACTED: 246 (95%)
+- INFERRED: 13 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

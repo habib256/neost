@@ -1,47 +1,43 @@
 # Community 290
 
-> 21 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.reg()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.command()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.finish()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.select()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
+- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.EchoClockRig()** (6 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **vector** (1 connections)
+- **Scc** (1 connections)
 - **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **live** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **psg** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **sched** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **Source** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
 
 ## Relationships
 
-- [Community 195](Community_195.md) (5 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
+- [Community 114](Community_114.md) (3 shared connections)
+- [Community 509](Community_509.md) (2 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_data_crc_write_logic.cpp`
+- `tests/scc_echo_tx_clock_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (76%)
-- INFERRED: 9 (24%)
+- EXTRACTED: 24 (75%)
+- INFERRED: 8 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

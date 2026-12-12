@@ -1,37 +1,32 @@
 # Community 556
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **tt_ciin_logic.cpp** (6 connections) — `tests/tt_ciin_logic.cpp`
-- **testTtCback()** (5 connections) — `tests/tt_ciin_logic.cpp`
-- **Machine** (5 connections)
-- **testCiin()** (3 connections) — `tests/tt_ciin_logic.cpp`
-- **testTtCiin()** (3 connections) — `tests/tt_ciin_logic.cpp`
-- **2026-12-04 — Cache du TT après un DMA SCSI, CD-ROM dans le GUI et libretro** (2 connections) — `CHANGELOG.md`
+- **make_respulse_test.py** (9 connections) — `tools/make_respulse_test.py`
+- **w()** (4 connections) — `tools/make_respulse_test.py`
+- **dbra()** (3 connections) — `tools/make_respulse_test.py`
+- **lea_pc()** (3 connections) — `tools/make_respulse_test.py`
+- **bra_s()** (2 connections) — `tools/make_respulse_test.py`
+- **l()** (2 connections) — `tools/make_respulse_test.py`
+- **label()** (2 connections) — `tools/make_respulse_test.py`
+- **wsum()** (2 connections) — `tools/make_respulse_test.py`
 
 ## Relationships
 
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 411](Community_411.md) (2 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
-- [Community 234](Community_234.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 95](Community_95.md) (4 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `tests/tt_ciin_logic.cpp`
+- `tools/make_respulse_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (72%)
-- INFERRED: 5 (28%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -40,7 +40,7 @@
 - [Community 43](Community_43.md) (1 shared connections)
 - [Community 11](Community_11.md) (1 shared connections)
 - [Community 196](Community_196.md) (1 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files

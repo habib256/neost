@@ -1,6 +1,6 @@
 # Community 174
 
-> 31 nodes
+> 28 nodes
 
 ## Key Concepts
 
@@ -8,12 +8,9 @@
 - **FdcSound** (14 connections) — `src/io/Fdc.hpp`
 - **.init()** (6 connections) — `src/audio/DriveSound.hpp`
 - **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
-- **.shutdown()** (4 connections) — `src/audio/DriveSound.hpp`
+- **.shutdown()** (3 connections) — `src/audio/DriveSound.hpp`
 - **.~DriveSound()** (3 connections) — `src/audio/DriveSound.hpp`
 - **.shutdown()** (2 connections) — `src/audio/DriveSound.hpp`
-- **.setGain()** (2 connections) — `src/audio/DriveSound.hpp`
-- **.setMotor()** (2 connections) — `src/audio/DriveSound.hpp`
-- **.setSpeed()** (2 connections) — `src/audio/DriveSound.hpp`
 - **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
 - **.DriveSound()** (1 connections) — `src/audio/DriveSound.hpp`
 - **.operator=()** (1 connections) — `src/audio/DriveSound.hpp`
@@ -29,21 +26,23 @@
 - **motor_** (1 connections) — `src/audio/DriveSound.hpp`
 - **read_** (1 connections) — `src/audio/DriveSound.hpp`
 - **speed_** (1 connections) — `src/audio/DriveSound.hpp`
-- *... and 6 more nodes in this community*
+- **write_** (1 connections) — `src/audio/DriveSound.hpp`
+- **Index** (1 connections) — `src/io/Fdc.hpp`
+- **MotorOff** (1 connections) — `src/io/Fdc.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (7 shared connections)
-- [Community 165](Community_165.md) (4 shared connections)
-- [Community 398](Community_398.md) (3 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 54](Community_54.md) (5 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 - [Community 96](Community_96.md) (1 shared connections)
 - [Community 475](Community_475.md) (1 shared connections)
 - [Community 373](Community_373.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 46 (81%)
-- INFERRED: 11 (19%)
+- EXTRACTED: 46 (87%)
+- INFERRED: 7 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,28 +1,25 @@
 # Community 640
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Stats** (7 connections) — `src/net/MidiRing.hpp`
-- **accepted** (1 connections) — `src/net/MidiRing.hpp`
-- **duplicate** (1 connections) — `src/net/MidiRing.hpp`
-- **foreign** (1 connections) — `src/net/MidiRing.hpp`
-- **lost** (1 connections) — `src/net/MidiRing.hpp`
-- **malformed** (1 connections) — `src/net/MidiRing.hpp`
-- **overflow** (1 connections) — `src/net/MidiRing.hpp`
+- **retro_message_target** (4 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TARGET_ALL** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TARGET_LOG** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TARGET_OSD** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 213](Community_213.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

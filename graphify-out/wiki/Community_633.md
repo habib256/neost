@@ -1,28 +1,30 @@
 # Community 633
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **OutputFilter** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **dc** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **highHz** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **low** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **lowHz** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Démos Falcon et TT (2026-12-04)** (6 connections) — `docs/CASE_STUDIES.md`
+- **Sonolumineszenz et Electric Night : la VBL du VIDEL au VBB (2026-12-09)** (3 connections) — `docs/CASE_STUDIES.md`
+- **Lockup : traits au transfert DSP → 68030 (2026-12-12)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Obnoxious : la démo programme son Timer D sans l'arrêter (2026-12-05, lot fin)** (1 connections) — `docs/CASE_STUDIES.md`
 
 ## Relationships
 
-- [Community 609](Community_609.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 139](Community_139.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `docs/CASE_STUDIES.md`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 4 (50%)
+- INFERRED: 4 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

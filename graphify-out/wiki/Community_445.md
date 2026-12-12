@@ -1,6 +1,6 @@
 # Community 445
 
-> 12 nodes
+> 9 nodes
 
 ## Key Concepts
 
@@ -8,10 +8,7 @@
 - **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
 - **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
 - **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
-- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
 - **coldBoot()** (4 connections) — `src/web/main_web.cpp`
-- **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
-- **.normalizeAutoStartProgram()** (3 connections) — `src/io/GemdosHd.hpp`
 - **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
 - **warmBoot()** (2 connections) — `src/web/main_web.cpp`
 - **function** (2 connections)
@@ -19,26 +16,24 @@
 
 ## Relationships
 
-- [Community 68](Community_68.md) (14 shared connections)
-- [Community 609](Community_609.md) (2 shared connections)
-- [Community 446](Community_446.md) (2 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
+- [Community 68](Community_68.md) (11 shared connections)
+- [Community 256](Community_256.md) (2 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
 - [Community 252](Community_252.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/io/GemdosHd.hpp`
 - `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (80%)
-- INFERRED: 7 (20%)
+- EXTRACTED: 20 (74%)
+- INFERRED: 7 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

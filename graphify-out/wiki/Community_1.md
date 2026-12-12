@@ -1,6 +1,6 @@
 # Community 1
 
-> 222 nodes
+> 225 nodes
 
 ## Key Concepts
 
@@ -21,30 +21,30 @@
 - **.midiInApply()** (1 connections) — `src/gui/App.hpp`
 - **.midiInApply()** (1 connections) — `src/gui/App.hpp`
 - **.midiLearnUids()** (1 connections) — `src/gui/App.hpp`
+- **.midiLearnUids()** (1 connections) — `src/gui/App.hpp`
 - **.midiOutApply()** (1 connections) — `src/gui/App.hpp`
 - **.midiOutApply()** (1 connections) — `src/gui/App.hpp`
 - **.midiRingApply()** (1 connections) — `src/gui/App.hpp`
 - **.midiRingApply()** (1 connections) — `src/gui/App.hpp`
 - **.neBackend()** (1 connections) — `src/gui/App.hpp`
+- **.neBackend()** (1 connections) — `src/gui/App.hpp`
 - **.soundOutputApply()** (1 connections) — `src/gui/App.hpp`
-- **.toggleFullscreen()** (1 connections) — `src/gui/App.hpp`
-- **.toggleFullscreen()** (1 connections) — `src/gui/App.hpp`
-- *... and 197 more nodes in this community*
+- *... and 200 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (19 shared connections)
 - [Community 573](Community_573.md) (17 shared connections)
-- [Community 49](Community_49.md) (5 shared connections)
+- [Community 54](Community_54.md) (13 shared connections)
+- [Community 319](Community_319.md) (7 shared connections)
+- [Community 196](Community_196.md) (3 shared connections)
 - [Community 79](Community_79.md) (3 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
 - [Community 43](Community_43.md) (2 shared connections)
-- [Community 196](Community_196.md) (2 shared connections)
 - [Community 62](Community_62.md) (2 shared connections)
 - [Community 220](Community_220.md) (2 shared connections)
-- [Community 402](Community_402.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 21](Community_21.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 377](Community_377.md) (1 shared connections)
 
 ## Source Files
 

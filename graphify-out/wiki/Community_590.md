@@ -1,45 +1,37 @@
 # Community 590
 
-> 14 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
-- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
-- **.mouseEvent()** (8 connections) — `src/io/Ikbd.hpp`
-- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
-- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
-- **.sendAbsMousePos()** (6 connections) — `src/io/Ikbd.hpp`
-- **.sendAutoJoysticks()** (5 connections) — `src/io/Ikbd.hpp`
-- **.sendOnMouseAction()** (5 connections) — `src/io/Ikbd.hpp`
-- **.effectiveButtons()** (4 connections) — `src/io/Ikbd.hpp`
-- **.lineFree()** (4 connections) — `src/io/Ikbd.hpp`
-- **.sendAutoJoysticksMonitoring()** (4 connections) — `src/io/Ikbd.hpp`
-- **.updateInternalAbsPos()** (3 connections) — `src/io/Ikbd.hpp`
+- **testMfpGpipComposite()** (10 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **.setMfp()** (5 connections) — `src/core/DmaSound.hpp`
+- **.setHasDmaSound()** (4 connections) — `src/io/Mfp.hpp`
+- **mfp_gpip_composite_logic.cpp** (4 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **main()** (2 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **Mfp** (1 connections)
 
 ## Relationships
 
-- [Community 86](Community_86.md) (17 shared connections)
-- [Community 7](Community_7.md) (14 shared connections)
-- [Community 423](Community_423.md) (6 shared connections)
-- [Community 438](Community_438.md) (2 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 106](Community_106.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 381](Community_381.md) (1 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
+- [Community 214](Community_214.md) (4 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `src/core/DmaSound.hpp`
+- `src/io/Mfp.hpp`
+- `tests/mfp_gpip_composite_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (65%)
-- INFERRED: 24 (35%)
+- EXTRACTED: 9 (45%)
+- INFERRED: 11 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

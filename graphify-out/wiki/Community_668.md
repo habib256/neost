@@ -1,28 +1,25 @@
 # Community 668
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
-- **encode()** (2 connections) — `src/io/Mc146818.hpp`
-- **encodeHour()** (2 connections) — `src/io/Mc146818.hpp`
-- **alarmMatches()** (1 connections) — `src/io/Mc146818.hpp`
-- **periodicTicks()** (1 connections) — `src/io/Mc146818.hpp`
+- **case_touch_mouse_handoff()** (5 connections) — `tools/run_libretro.py`
+- **early_frame()** (1 connections) — `tools/run_libretro.py`
+- **left_down()** (1 connections) — `tools/run_libretro.py`
+- **La souris relative reste disponible avant GEM et reprend le bouton au…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 124](Community_124.md) (1 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Mc146818.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

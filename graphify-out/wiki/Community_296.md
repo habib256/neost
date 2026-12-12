@@ -1,69 +1,61 @@
 # Community 296
 
-> 46 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **run()** (26 connections) — `src/headless/Server.cpp`
-- **.width()** (16 connections) — `src/core/Shifter.hpp`
-- **Machine::finalizeFrame_()** (14 connections) — `src/core/Machine.cpp`
-- **.height()** (14 connections) — `src/core/Shifter.hpp`
-- **.pixels()** (13 connections) — `src/core/Shifter.hpp`
-- **frameRect()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **frameScale()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
 - **Slot** (8 connections) — `src/headless/Server.cpp`
-- **beginDraw()** (8 connections) — `src/gui/AppLoop.cpp`
-- **geometryFor()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **presentVideo()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **sendFrame()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **aspectFor()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **deliverScreenshot()** (7 connections) — `src/web/main_web.cpp`
+- **.setJoystick()** (7 connections) — `src/io/Ikbd.hpp`
 - **.setStePadInput()** (6 connections) — `src/core/Bus.hpp`
-- **screenHash()** (6 connections) — `src/headless/Observe.hpp`
+- **.setJoysticks()** (6 connections) — `src/core/Machine.hpp`
 - **applyJoy()** (6 connections) — `src/headless/Server.cpp`
-- **fillAvInfo()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **Rect** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
 - **arity()** (5 connections) — `src/headless/Server.cpp`
-- **presentPaused()** (5 connections) — `src/libretro/neost_libretro.cpp`
 - **string** (5 connections)
-- **FrameScale** (4 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 21 more nodes in this community*
+- **words()** (4 connections) — `src/headless/Server.cpp`
+- **parseLong()** (3 connections) — `src/headless/Server.cpp`
+- **reply()** (3 connections) — `src/headless/Server.cpp`
+- **splitFirst()** (3 connections) — `src/headless/Server.cpp`
+- **vector** (3 connections)
+- **.hostJoystick()** (2 connections) — `src/io/Ikbd.hpp`
+- **Machine** (2 connections)
+- **data** (2 connections) — `src/headless/Server.cpp`
+- **size_t** (1 connections)
+- **Options** (1 connections)
+- **frame** (1 connections) — `src/headless/Server.cpp`
+- **joy0** (1 connections) — `src/headless/Server.cpp`
+- **joy1** (1 connections) — `src/headless/Server.cpp`
+- **joyKnown** (1 connections) — `src/headless/Server.cpp`
+- **used** (1 connections) — `src/headless/Server.cpp`
+- **iostream** (1 connections)
 
 ## Relationships
 
-- [Community 609](Community_609.md) (21 shared connections)
-- [Community 54](Community_54.md) (11 shared connections)
-- [Community 245](Community_245.md) (11 shared connections)
-- [Community 557](Community_557.md) (8 shared connections)
-- [Community 402](Community_402.md) (4 shared connections)
-- [Community 69](Community_69.md) (4 shared connections)
-- [Community 5](Community_5.md) (4 shared connections)
-- [Community 352](Community_352.md) (4 shared connections)
-- [Community 594](Community_594.md) (4 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 79](Community_79.md) (3 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 54](Community_54.md) (5 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 245](Community_245.md) (3 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
+- [Community 352](Community_352.md) (2 shared connections)
+- [Community 70](Community_70.md) (2 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/Bus.hpp`
-- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/Shifter.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/headless/Observe.hpp`
 - `src/headless/Server.cpp`
 - `src/io/Ikbd.hpp`
-- `src/libretro/libretro.h`
-- `src/libretro/neost_libretro.cpp`
-- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 102 (56%)
-- INFERRED: 79 (44%)
+- EXTRACTED: 48 (62%)
+- INFERRED: 30 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

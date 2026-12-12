@@ -1,6 +1,6 @@
 # Community 42
 
-> 34 nodes
+> 36 nodes
 
 ## Key Concepts
 
@@ -19,6 +19,7 @@
 - **nvramStore()** (8 connections) — `src/core/DebugReport.cpp`
 - **string** (8 connections)
 - **NvramImage** (8 connections) — `src/core/DebugReport.hpp`
+- **mfpView()** (6 connections) — `src/core/DebugReport.cpp`
 - **available()** (5 connections) — `src/core/DebugReport.cpp`
 - **fpuView()** (5 connections) — `src/core/DebugReport.cpp`
 - **scuView()** (5 connections) — `src/core/DebugReport.cpp`
@@ -28,23 +29,22 @@
 - **falconModeText()** (3 connections) — `src/core/DebugReport.cpp`
 - **nvramChecksumOk()** (3 connections) — `src/core/DebugReport.cpp`
 - **nvramFixChecksum()** (3 connections) — `src/core/DebugReport.cpp`
-- **onOff()** (3 connections) — `src/core/DebugReport.cpp`
-- *... and 9 more nodes in this community*
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (7 shared connections)
-- [Community 69](Community_69.md) (5 shared connections)
+- [Community 24](Community_24.md) (6 shared connections)
+- [Community 54](Community_54.md) (6 shared connections)
+- [Community 85](Community_85.md) (5 shared connections)
 - [Community 27](Community_27.md) (5 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
 - [Community 133](Community_133.md) (4 shared connections)
 - [Community 179](Community_179.md) (4 shared connections)
-- [Community 85](Community_85.md) (4 shared connections)
 - [Community 64](Community_64.md) (4 shared connections)
-- [Community 402](Community_402.md) (4 shared connections)
-- [Community 594](Community_594.md) (4 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
 - [Community 170](Community_170.md) (3 shared connections)
+- [Community 594](Community_594.md) (3 shared connections)
 - [Community 127](Community_127.md) (3 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 114 (74%)
-- INFERRED: 40 (26%)
+- EXTRACTED: 115 (73%)
+- INFERRED: 42 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

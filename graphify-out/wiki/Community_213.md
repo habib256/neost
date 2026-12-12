@@ -4,51 +4,60 @@
 
 ## Key Concepts
 
-- **MidiRing** (43 connections) — `src/net/MidiRing.hpp`
-- **.close()** (1 connections) — `src/net/MidiRing.hpp`
-- **.close()** (1 connections) — `src/net/MidiRing.hpp`
-- **.ok()** (1 connections) — `src/net/MidiRing.hpp`
-- **deque** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
-- **fd_** (1 connections) — `src/net/MidiRing.hpp`
-- **haveOldSession_** (1 connections) — `src/net/MidiRing.hpp`
-- **haveSrc_** (1 connections) — `src/net/MidiRing.hpp`
-- **jitter_** (1 connections) — `src/net/MidiRing.hpp`
-- **kDefaultListen** (1 connections) — `src/net/MidiRing.hpp`
-- **kHeader** (1 connections) — `src/net/MidiRing.hpp`
-- **kMaxPayload** (1 connections) — `src/net/MidiRing.hpp`
-- **kRelatchMs** (1 connections) — `src/net/MidiRing.hpp`
-- **lastRxMs_** (1 connections) — `src/net/MidiRing.hpp`
-- **lastSeq_** (1 connections) — `src/net/MidiRing.hpp`
-- **oldSession_** (1 connections) — `src/net/MidiRing.hpp`
-- **peerAddr_** (1 connections) — `src/net/MidiRing.hpp`
-- **peerAddrLen_** (1 connections) — `src/net/MidiRing.hpp`
-- **src_** (1 connections) — `src/net/MidiRing.hpp`
-- **srcSession_** (1 connections) — `src/net/MidiRing.hpp`
-- **tx_** (1 connections) — `src/net/MidiRing.hpp`
-- **txSeq_** (1 connections) — `src/net/MidiRing.hpp`
-- **txSession_** (1 connections) — `src/net/MidiRing.hpp`
+- **.geometry()** (25 connections) — `src/core/Shifter.hpp`
+- **Machine::onHbl()** (24 connections) — `src/core/Machine.cpp`
+- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
+- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
+- **.lineStartAt_()** (9 connections) — `src/core/Machine.hpp`
+- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
+- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlGrid()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
+- **.geometry()** (6 connections) — `src/core/Shifter.hpp`
+- **.frameTimingChanged()** (6 connections) — `src/core/Shifter.hpp`
+- **.liveLineLength()** (6 connections) — `src/core/Shifter.hpp`
+- **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
+- **Shifter::timerBFrameCycleForLine()** (6 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
+- **.timerBLinePos()** (5 connections) — `src/core/Shifter.hpp`
+- **.timerBPosForLine()** (4 connections) — `src/core/Shifter.hpp`
+- **.frame()** (4 connections) — `src/core/Shifter.hpp`
+- **.liveTop()** (4 connections) — `src/core/Shifter.hpp`
+- **.videlVblAt()** (4 connections) — `src/core/Shifter.hpp`
+- **.videlLiveLines()** (3 connections) — `src/core/Shifter.hpp`
+- **.videlStartLine()** (3 connections) — `src/core/Shifter.hpp`
+- **.retimeVidelLine_()** (2 connections) — `src/core/Machine.hpp`
+- **.liveHeight()** (2 connections) — `src/core/Shifter.hpp`
 - *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 562](Community_562.md) (7 shared connections)
-- [Community 699](Community_699.md) (3 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 614](Community_614.md) (2 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 640](Community_640.md) (1 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
+- [Community 5](Community_5.md) (24 shared connections)
+- [Community 6](Community_6.md) (18 shared connections)
+- [Community 10](Community_10.md) (10 shared connections)
+- [Community 46](Community_46.md) (9 shared connections)
+- [Community 242](Community_242.md) (9 shared connections)
+- [Community 170](Community_170.md) (5 shared connections)
+- [Community 256](Community_256.md) (4 shared connections)
+- [Community 245](Community_245.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 120](Community_120.md) (2 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 594](Community_594.md) (2 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (88%)
-- INFERRED: 5 (12%)
+- EXTRACTED: 88 (62%)
+- INFERRED: 53 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

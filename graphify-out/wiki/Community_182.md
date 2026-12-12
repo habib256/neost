@@ -1,56 +1,63 @@
 # Community 182
 
-> 29 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **run_gstmcu_bench.py** (19 connections) — `tools/run_gstmcu_bench.py`
-- **appimage_ls.py** (9 connections) — `tools/appimage_ls.py`
-- **zlib** (9 connections)
-- **names_of()** (7 connections) — `tools/appimage_ls.py`
-- **metadata()** (6 connections) — `tools/appimage_ls.py`
-- **squashfs()** (6 connections) — `tools/check_net_helpers.py`
-- **main()** (6 connections) — `tools/run_gstmcu_bench.py`
-- **write_ref()** (6 connections) — `tools/run_gstmcu_bench.py`
-- **AppImageCases** (5 connections) — `tools/check_net_helpers.py`
-- **.names()** (5 connections) — `tools/check_net_helpers.py`
-- **analyse()** (5 connections) — `tools/run_gstmcu_bench.py`
-- **make_screen()** (5 connections) — `tools/run_gstmcu_bench.py`
-- **superblock()** (4 connections) — `tools/appimage_ls.py`
-- **.test_inflated_block_is_bounded()** (4 connections) — `tools/check_net_helpers.py`
-- **.test_names_are_listed()** (3 connections) — `tools/check_net_helpers.py`
-- **.test_tables_outside_the_file()** (3 connections) — `tools/check_net_helpers.py`
-- **build()** (3 connections) — `tools/run_gstmcu_bench.py`
-- **falling()** (3 connections) — `tools/run_gstmcu_bench.py`
-- **physical()** (3 connections) — `tools/run_gstmcu_bench.py`
-- **main()** (2 connections) — `tools/appimage_ls.py`
-- **check_dtack()** (2 connections) — `tools/run_gstmcu_bench.py`
-- **rising()** (2 connections) — `tools/run_gstmcu_bench.py`
-- **runs()** (1 connections) — `tools/run_gstmcu_bench.py`
-- **Path** (1 connections)
-- **Offset du superbloc squashfs 4.0/gzip, ou None.** (1 connections) — `tools/appimage_ls.py`
-- *... and 4 more nodes in this community*
+- **.dspRecvStart()** (14 connections) — `src/core/Crossbar.hpp`
+- **.deliver()** (13 connections) — `src/core/Crossbar.hpp`
+- **.processSlot()** (12 connections) — `src/core/Crossbar.hpp`
+- **.event()** (12 connections) — `src/core/FalconTrace.hpp`
+- **.sourceNeedsClock()** (11 connections) — `src/core/Crossbar.hpp`
+- **.slotDspXmit()** (10 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::reconfigure()** (10 connections) — `src/core/Crossbar.cpp`
+- **.dspXmitLoad()** (9 connections) — `src/core/Crossbar.hpp`
+- **.sourceWords()** (9 connections) — `src/core/Crossbar.hpp`
+- **.toDspRecv()** (9 connections) — `src/core/Crossbar.hpp`
+- **.rate()** (8 connections) — `src/core/Crossbar.hpp`
+- **.sourceClock()** (8 connections) — `src/core/Crossbar.hpp`
+- **.recordWord()** (7 connections) — `src/core/Crossbar.hpp`
+- **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
+- **.recordHandshakeFromDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.slotAdc()** (6 connections) — `src/core/Crossbar.hpp`
+- **.toRecord()** (6 connections) — `src/core/Crossbar.hpp`
+- **.dspRecvConnected()** (6 connections) — `src/core/Crossbar.hpp`
+- **Source** (6 connections)
+- **dspSync_** (6 connections) — `src/core/Crossbar.hpp`
+- **.divisorFor()** (5 connections) — `src/core/Crossbar.hpp`
+- **.slotExtIn()** (5 connections) — `src/core/Crossbar.hpp`
+- **.ssiRxWordStart()** (5 connections) — `src/io/Dsp56001.hpp`
+- **Crossbar::dspSlots()** (5 connections) — `src/core/Crossbar.cpp`
+- **.ssiMatrixDrives()** (4 connections) — `src/io/Dsp56001.hpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 36](Community_36.md) (10 shared connections)
-- [Community 3](Community_3.md) (8 shared connections)
-- [Community 131](Community_131.md) (3 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
-- [Community 61](Community_61.md) (2 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
+- [Community 133](Community_133.md) (31 shared connections)
+- [Community 139](Community_139.md) (29 shared connections)
+- [Community 179](Community_179.md) (4 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 163](Community_163.md) (3 shared connections)
+- [Community 128](Community_128.md) (2 shared connections)
+- [Community 673](Community_673.md) (2 shared connections)
+- [Community 621](Community_621.md) (2 shared connections)
+- [Community 77](Community_77.md) (2 shared connections)
+- [Community 138](Community_138.md) (2 shared connections)
+- [Community 617](Community_617.md) (1 shared connections)
+- [Community 630](Community_630.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/appimage_ls.py`
-- `tools/check_net_helpers.py`
-- `tools/run_gstmcu_bench.py`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Crossbar.cpp`
+- `src/core/Crossbar.hpp`
+- `src/core/FalconTrace.hpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 76 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 79 (49%)
+- INFERRED: 81 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

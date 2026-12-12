@@ -1,6 +1,6 @@
 # Community 113
 
-> 21 nodes
+> 20 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **judge_audio()** (6 connections) — `tools/run_cdrom.py`
 - **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
 - **audio_commands()** (4 connections) — `tools/run_cdrom.py`
-- **case_playlist_cd_without_drive()** (4 connections) — `tools/run_libretro.py`
 - **falcon_mic_preamble()** (3 connections) — `tools/run_cdrom.py`
 - **falcon_unmute_preamble()** (3 connections) — `tools/run_cdrom.py`
 - **body()** (1 connections) — `tools/run_cdrom.py`
@@ -29,14 +28,13 @@
 ## Relationships
 
 - [Community 204](Community_204.md) (20 shared connections)
-- [Community 646](Community_646.md) (9 shared connections)
+- [Community 646](Community_646.md) (8 shared connections)
+- [Community 159](Community_159.md) (4 shared connections)
 - [Community 3](Community_3.md) (3 shared connections)
-- [Community 58](Community_58.md) (3 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
 - [Community 81](Community_81.md) (1 shared connections)
 - [Community 176](Community_176.md) (1 shared connections)
 - [Community 111](Community_111.md) (1 shared connections)
-- [Community 80](Community_80.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,8 +43,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 62 (93%)
-- INFERRED: 5 (7%)
+- EXTRACTED: 59 (92%)
+- INFERRED: 5 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

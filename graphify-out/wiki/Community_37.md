@@ -1,56 +1,60 @@
 # Community 37
 
-> 33 nodes
+> 53 nodes
 
 ## Key Concepts
 
-- **run_falcon_demos.py** (32 connections) — `tools/run_falcon_demos.py`
+- **run_falcon_demos.py** (35 connections) — `tools/run_falcon_demos.py`
+- **demo_corpus.py** (22 connections) — `tools/demo_corpus.py`
 - **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
 - **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
 - **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
+- **fetch()** (7 connections) — `tools/demo_corpus.py`
 - **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
 - **case_relative_open()** (7 connections) — `tools/run_falcon_demos.py`
+- **fetch_corpus()** (7 connections) — `tools/run_falcon_demos.py`
 - **run()** (7 connections) — `tools/run_falcon_demos.py`
-- **run_title()** (6 connections) — `tools/run_falcon_demos.py`
+- **run_title()** (7 connections) — `tools/run_falcon_demos.py`
+- **download()** (5 connections) — `tools/demo_corpus.py`
 - **falcon_nvram_hex()** (5 connections) — `tools/run_falcon_demos.py`
 - **frame_hash()** (5 connections) — `tools/run_falcon_demos.py`
+- **main()** (5 connections) — `tools/run_falcon_demos.py`
+- **fat12_root_files()** (4 connections) — `tools/demo_corpus.py`
+- **msa_to_st()** (4 connections) — `tools/demo_corpus.py`
+- **resolve()** (4 connections) — `tools/demo_corpus.py`
+- **unreadable()** (4 connections) — `tools/demo_corpus.py`
 - **dominant_share()** (4 connections) — `tools/run_falcon_demos.py`
 - **fread_all_program()** (4 connections) — `tools/run_falcon_demos.py`
-- **main()** (4 connections) — `tools/run_falcon_demos.py`
+- **digest()** (3 connections) — `tools/demo_corpus.py`
 - **case_desk_mode()** (3 connections) — `tools/run_falcon_demos.py`
 - **case_user_inf()** (3 connections) — `tools/run_falcon_demos.py`
 - **launcher_program()** (3 connections) — `tools/run_falcon_demos.py`
-- **mode_program()** (3 connections) — `tools/run_falcon_demos.py`
-- **relative_open_program()** (3 connections) — `tools/run_falcon_demos.py`
-- **one()** (1 connections) — `tools/run_falcon_demos.py`
-- **TOS 4.0x : Fread avec une longueur de -1 lit jusqu'à la fin du fichier. [C] TOS…** (1 connections) — `tools/run_falcon_demos.py`
-- **TOS 4.0x : le bureau de --auto s'ouvre en ST basse, quel que soit le mode de…** (1 connections) — `tools/run_falcon_demos.py`
-- **Vsetmode(-1) relu par un programme lancé du bureau : mot en $600, « MODE » en…** (1 connections) — `tools/run_falcon_demos.py`
-- **Mode Vsetmode du bureau de --auto (RGB, NVRAM $00A2) ; None si le programme n'a…** (1 connections) — `tools/run_falcon_demos.py`
-- **Démos de la scène sur le STE, le Falcon030 et le TT030 : lancement par le…** (1 connections) — `tools/run_falcon_demos.py`
-- **--desk-mode : bureau de TOS 4 dans un mode Falcon (Cycedelic Knockout refuse le…** (1 connections) — `tools/run_falcon_demos.py`
-- *... and 8 more nodes in this community*
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 36](Community_36.md) (15 shared connections)
-- [Community 32](Community_32.md) (6 shared connections)
+- [Community 36](Community_36.md) (18 shared connections)
+- [Community 81](Community_81.md) (7 shared connections)
+- [Community 159](Community_159.md) (6 shared connections)
 - [Community 565](Community_565.md) (5 shared connections)
-- [Community 81](Community_81.md) (4 shared connections)
-- [Community 159](Community_159.md) (2 shared connections)
+- [Community 304](Community_304.md) (4 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 632](Community_632.md) (2 shared connections)
 - [Community 171](Community_171.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
 - [Community 51](Community_51.md) (2 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
+- [Community 412](Community_412.md) (2 shared connections)
 
 ## Source Files
 
+- `tools/demo_corpus.py`
 - `tools/run_falcon_demos.py`
 
 ## Audit Trail
 
-- EXTRACTED: 84 (94%)
-- INFERRED: 5 (6%)
+- EXTRACTED: 133 (96%)
+- INFERRED: 5 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

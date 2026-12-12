@@ -1,6 +1,6 @@
 # Community 411
 
-> 23 nodes
+> 25 nodes
 
 ## Key Concepts
 
@@ -23,6 +23,8 @@
 - **testFalconDspStreamResume()** (5 connections) — `tests/bus030_logic.cpp`
 - **testFalconDspWordWrite()** (5 connections) — `tests/bus030_logic.cpp`
 - **testTt()** (5 connections) — `tests/bus030_logic.cpp`
+- **Machine** (5 connections)
+- **initializer_list** (3 connections)
 - **2026-12-10 — MOVE du 68030 au tableau du manuel, port du DSP recalé** (3 connections) — `CHANGELOG.md`
 - **MC68030, comparaisons et appels de sous-programmes (2026-12-11)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
 - **vector** (2 connections)
@@ -31,14 +33,16 @@
 ## Relationships
 
 - [Community 153](Community_153.md) (8 shared connections)
-- [Community 556](Community_556.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
 - [Community 475](Community_475.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
-- [Community 155](Community_155.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
 - [Community 225](Community_225.md) (1 shared connections)
 - [Community 41](Community_41.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
+- [Community 139](Community_139.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 171](Community_171.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 - [Community 112](Community_112.md) (1 shared connections)
 
 ## Source Files
@@ -49,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 84 (84%)
-- INFERRED: 16 (16%)
+- EXTRACTED: 89 (85%)
+- INFERRED: 16 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

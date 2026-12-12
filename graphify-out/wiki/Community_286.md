@@ -1,6 +1,6 @@
 # Community 286
 
-> 25 nodes
+> 24 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **Amorçage avec EmuTOS** (2 connections) — `docs/TT_BRINGUP.md`
 - **ROM et trace** (2 connections) — `docs/TT_BRINGUP.md`
 - **Son DMA et cache des E/S** (2 connections) — `docs/TT_BRINGUP.md`
-- **Trames SDLC sur le port LAN** (2 connections) — `docs/TT_BRINGUP.md`
 - **Balayage TT, moniteur et palette** (1 connections) — `docs/TT_BRINGUP.md`
 - **Bureau GEM en TT-low** (1 connections) — `docs/TT_BRINGUP.md`
 - **Bureau GEM en TT-medium** (1 connections) — `docs/TT_BRINGUP.md`
@@ -35,10 +34,10 @@
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 406](Community_406.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 509](Community_509.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 604](Community_604.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 27 (87%)
-- INFERRED: 4 (13%)
+- EXTRACTED: 27 (90%)
+- INFERRED: 3 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

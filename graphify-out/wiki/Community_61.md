@@ -1,6 +1,6 @@
 # Community 61
 
-> 91 nodes
+> 92 nodes
 
 ## Key Concepts
 
@@ -29,20 +29,21 @@
 - **check_ppm_nonuniform.py** (7 connections) — `tools/check_ppm_nonuniform.py`
 - **write_png()** (6 connections) — `tools/run_cyprian_blitter.py`
 - **find_active()** (6 connections) — `tools/run_falcon_video.py`
-- *... and 66 more nodes in this community*
+- *... and 67 more nodes in this community*
 
 ## Relationships
 
-- [Community 36](Community_36.md) (39 shared connections)
-- [Community 3](Community_3.md) (12 shared connections)
+- [Community 36](Community_36.md) (30 shared connections)
+- [Community 51](Community_51.md) (12 shared connections)
+- [Community 3](Community_3.md) (9 shared connections)
 - [Community 18](Community_18.md) (7 shared connections)
-- [Community 51](Community_51.md) (4 shared connections)
+- [Community 19](Community_19.md) (4 shared connections)
 - [Community 327](Community_327.md) (3 shared connections)
 - [Community 81](Community_81.md) (2 shared connections)
-- [Community 182](Community_182.md) (2 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
 - [Community 32](Community_32.md) (2 shared connections)
 - [Community 30](Community_30.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
 - [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
@@ -55,7 +56,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 247 (99%)
+- EXTRACTED: 248 (99%)
 - INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 

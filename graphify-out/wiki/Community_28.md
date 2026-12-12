@@ -1,62 +1,62 @@
 # Community 28
 
-> 80 nodes
+> 93 nodes
 
 ## Key Concepts
 
 - **YM2149** (107 connections) — `src/core/YM2149.hpp`
 - **.write8()** (40 connections) — `src/core/YM2149.hpp`
+- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
 - **.synthesizeFrame()** (12 connections) — `src/core/YM2149.hpp`
 - **.doSamples250()** (8 connections) — `src/core/YM2149.hpp`
 - **.ym250Hz()** (7 connections) — `src/core/YM2149.hpp`
-- **serialLoopbackSelfTest()** (7 connections) — `src/headless/main_headless.cpp`
+- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
 - **.nextResampleWeightedN()** (6 connections) — `src/core/YM2149.hpp`
 - **.renderHost()** (6 connections) — `src/core/YM2149.hpp`
 - **.tapRaw()** (6 connections) — `src/core/YM2149.hpp`
+- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
 - **.ensureMargin()** (5 connections) — `src/core/YM2149.hpp`
+- **.synthBlock()** (5 connections) — `src/core/YM2149.hpp`
+- **.synthesize()** (5 connections) — `src/core/YM2149.hpp`
+- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
+- **.rdPsg()** (4 connections) — `src/core/Bus.hpp`
+- **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
+- **.read8()** (4 connections) — `src/core/YM2149.hpp`
 - **YM2149::tick250()** (4 connections) — `src/core/YM2149.cpp`
 - **.applyPwm250()** (3 connections) — `src/core/YM2149.hpp`
 - **.dacTable()** (3 connections) — `src/core/YM2149.hpp`
 - **.tick250()** (3 connections) — `src/core/YM2149.hpp`
 - **.dacRaw()** (3 connections) — `src/core/YM2149.hpp`
-- **portALineSink_** (3 connections) — `src/core/YM2149.hpp`
-- **.envWaves()** (2 connections) — `src/core/YM2149.hpp`
-- **.setFalconClk2()** (2 connections) — `src/core/YM2149.hpp`
-- **.setPortReadHook()** (2 connections) — `src/core/YM2149.hpp`
-- **fixedToSample()** (2 connections) — `src/core/YM2149.cpp`
-- **rndCompute()** (2 connections) — `src/core/YM2149.cpp`
-- **sampleToFixed()** (2 connections) — `src/core/YM2149.cpp`
-- **cycleClock_** (2 connections) — `src/core/YM2149.hpp`
-- **portAsink_** (2 connections) — `src/core/YM2149.hpp`
-- **portBsink_** (2 connections) — `src/core/YM2149.hpp`
-- *... and 55 more nodes in this community*
+- **YM2149::dacTable()** (3 connections) — `src/core/YM2149.cpp`
+- **YM2149::tapApplyRegs()** (3 connections) — `src/core/YM2149.cpp`
+- *... and 68 more nodes in this community*
 
 ## Relationships
 
-- [Community 398](Community_398.md) (21 shared connections)
-- [Community 13](Community_13.md) (10 shared connections)
-- [Community 467](Community_467.md) (9 shared connections)
-- [Community 214](Community_214.md) (8 shared connections)
-- [Community 635](Community_635.md) (4 shared connections)
-- [Community 54](Community_54.md) (4 shared connections)
-- [Community 408](Community_408.md) (4 shared connections)
-- [Community 594](Community_594.md) (2 shared connections)
+- [Community 14](Community_14.md) (8 shared connections)
+- [Community 87](Community_87.md) (7 shared connections)
+- [Community 248](Community_248.md) (7 shared connections)
+- [Community 214](Community_214.md) (6 shared connections)
+- [Community 428](Community_428.md) (5 shared connections)
+- [Community 635](Community_635.md) (5 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 408](Community_408.md) (3 shared connections)
+- [Community 195](Community_195.md) (3 shared connections)
+- [Community 398](Community_398.md) (3 shared connections)
 - [Community 196](Community_196.md) (2 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 471](Community_471.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `src/core/Bus.hpp`
 - `src/core/YM2149.cpp`
 - `src/core/YM2149.hpp`
-- `src/headless/main_headless.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 133 (67%)
-- INFERRED: 66 (33%)
+- EXTRACTED: 158 (68%)
+- INFERRED: 73 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---
