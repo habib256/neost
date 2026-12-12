@@ -195,24 +195,33 @@ std::string archiveCacheRoot(const std::string& exeDir) {
     return (std::filesystem::path(cfgPath(exeDir)).parent_path() / "archives").string();
 }
 
-std::vector<std::string> archiveFloppies(App& A, const std::string& archive) {
+std::vector<std::string> archiveDisks(App& A, const std::string& archive, std::string* gemdosDir) {
     namespace ar = neost::archive;
     const std::string name = std::filesystem::path(archive).filename().string();
     std::vector<std::string> disks;
     std::string err = "cannot read the archive";
-    if (!ar::unpackFloppies(archive, archiveCacheRoot(A.exeDir), disks, &err)) {
-        A.stateMsg = "No floppy from " + name + ": " + err;
+    const auto cache = archiveCacheRoot(A.exeDir);
+    std::string folder;
+    const bool ok = gemdosDir ? ar::unpackMedia(archive, cache, disks, folder, &err)
+                              : ar::unpackFloppies(archive, cache, disks, &err);
+    if (!ok) {
+        A.stateMsg = "Cannot mount " + name + ": " + err;
         A.stateMsgFrames = 300;
         std::fprintf(stderr, "[archive] %s: %s\n", archive.c_str(), err.c_str());
+        return {};
+    }
+    if (!folder.empty()) {
+        *gemdosDir = std::move(folder);
+        std::fprintf(stderr, "[archive] %s: GEMDOS folder %s\n", archive.c_str(), gemdosDir->c_str());
         return {};
     }
     std::fprintf(stderr, "[archive] %s: %zu floppy image(s), first: %s\n", archive.c_str(), disks.size(), disks.front().c_str());
     return disks;
 }
 
-std::string mountableFloppy(App& A, const std::string& path) {
+std::string mountableFloppy(App& A, const std::string& path, std::string* gemdosDir) {
     if (!neost::archive::isArchiveName(path)) return path;
-    const std::vector<std::string> disks = archiveFloppies(A, path);
+    const std::vector<std::string> disks = archiveDisks(A, path, gemdosDir);
     if (disks.empty()) return {};
     if (disks.size() > 1) {
         A.stateMsg = std::filesystem::path(path).filename().string() + ": disk 1 of "

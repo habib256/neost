@@ -2566,9 +2566,9 @@ static void handleDrops(App& A, Frame& F) {
             if (neost::romprobe::isFloppyImageExtension(ext)) {
                 addFloppy(d);
             } else if (neost::archive::isArchiveName(d)) {
-                // Archive : ses disquettes, extraites une fois, comme si on les avait
-                // déposées une à une — la 1re en A, la 2e en B (jeu à deux disques).
-                for (const std::string& f : archiveFloppies(A, d)) addFloppy(f);
+                // Les disquettes passent en A/B. Un ZIP de programmes fournit
+                // le même dossier GEMDOS qu'un dépôt direct de ce dossier.
+                for (const std::string& f : archiveDisks(A, d, &reqMountGemdos)) addFloppy(f);
             } else if (ext == ".hd" || ext == ".acsi" || ext == ".vhd" || ext == ".raw") {
                 (ext == ".acsi" && !falcon ? F.reqMountAcsi : defaultDisk) = d;
             } else if (ext == ".scsi" && (tt || falcon)) {
@@ -2662,8 +2662,10 @@ static void consumeMediaRequests(App& A, Frame& F) {
     }
     // Une archive (ludothèque, borne, profil) se monte par sa première disquette,
     // extraite une fois : c'est ce chemin qui entre dans le lecteur et dans `cfg`.
-    if (!reqMount.empty())  reqMount  = mountableFloppy(A, reqMount);
-    if (!reqMountB.empty()) reqMountB = mountableFloppy(A, reqMountB);
+    if (!reqMount.empty())
+        reqMount = mountableFloppy(A, reqMount, A.kiosk || A.kioskLaunched || profile ? nullptr : &reqMountGemdos);
+    if (!reqMountB.empty())
+        reqMountB = mountableFloppy(A, reqMountB, A.kiosk || A.kioskLaunched ? nullptr : &reqMountGemdos);
     // UNE image, UN lecteur : Fdc::loadImage le refuse lui-même ([D] Hatari
     // floppy.c:403-408 @ f0736b24) ; la GUI le teste AVANT pour afficher pourquoi.
     // Les deux lecteurs changent dans la même trame (profil, dépôt de deux images) :

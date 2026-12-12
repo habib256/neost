@@ -42,6 +42,11 @@ std::string cachedUnpackDir(const std::string& archive, const std::string& cache
 bool unpackFloppies(const std::string& archive, const std::string& cacheRoot,
                     std::vector<std::string>& disks, std::string* err = nullptr);
 
+// Même priorité aux disquettes. Pour un ZIP sans disquette qui contient un
+// PRG ou un TOS, extrait aussi ses données et rend le dossier à monter en GEMDOS.
+bool unpackMedia(const std::string& archive, const std::string& cacheRoot,
+                 std::vector<std::string>& disks, std::string& gemdosDir, std::string* err = nullptr);
+
 // Les images déjà extraites sous `dir`, triées comme unpackFloppies, sans relire
 // l'archive. Vide si le dossier n'existe pas.
 std::vector<std::string> unpackedFloppies(const std::string& dir);

@@ -438,8 +438,6 @@ int appInit(App& A, int argc, char** argv) {
                     return 2;
                 }
                 floppyArg = pos[0];
-                std::fprintf(stderr, "[main] '%s' is a floppy image: inserted in drive A "
-                                     "(ROM: %s)\n", pos[0].c_str(), defRom.c_str());
                 break;
             case Positional::Invalid:
                 std::fprintf(stderr, "[main] '%s' is neither a TOS ROM image ($601E/$602E "
@@ -462,9 +460,14 @@ int appInit(App& A, int argc, char** argv) {
         }
     }
     const std::string defDisk  = cfg.disk.empty() ? std::string("disks/diskA.st") : cfg.disk;
-    // Une archive (argument, ou disk= laissé par un profil) : sa première disquette.
+    // Une archive de programmes peut fournir le dossier GEMDOS dès le démarrage.
+    std::string archiveGemdosDir;
     const std::string diskPath = mountableFloppy(A, resolveData(!floppyArg.empty() ? floppyArg
-                                             : pos.size() > 1 ? pos[1] : defDisk, exeDir));
+                                             : pos.size() > 1 ? pos[1] : defDisk, exeDir),
+                                             A.kiosk ? nullptr : &archiveGemdosDir);
+    if (!floppyArg.empty() && !diskPath.empty())
+        std::fprintf(stderr, "[main] '%s' is a floppy image: inserted in drive A "
+                             "(ROM: %s)\n", floppyArg.c_str(), defRom.c_str());
     const std::string cartPath = cfg.cart.empty() ? std::string() : resolveData(cfg.cart, exeDir);
     A.disksDir = resolveData("disks", exeDir);   // dossier pour la Disk Library
     A.compDisks.load(resolveData("data/compdisks/CompDisks.json", exeDir));
@@ -585,7 +588,7 @@ int appInit(App& A, int argc, char** argv) {
     }
     neost::stkeys::setCountryFromTos(machine.bus.rom);    // pays du TOS → surcharges keymap (FR/DE/UK…)
     if (!neost::log::verbose()) std::fprintf(stderr, "%s\n", neost::machineSummary(machine, tosPath).c_str());
-    if (!machine.loadDisk(diskPath))
+    if (archiveGemdosDir.empty() && !machine.loadDisk(diskPath))
         std::fprintf(stderr, "[main] No floppy mounted (%s).\n", diskPath.c_str());
     // Lecteur B mémorisé (diskb=) : remonté au démarrage comme le A. Silencieux si
     // l'image a disparu — un second lecteur vide est un état parfaitement normal. Un
@@ -610,6 +613,8 @@ int appInit(App& A, int argc, char** argv) {
     A.envOverrides.savedCart   = cfg.cart;
     if (const char* gd = std::getenv("NEOST_GEMDOS_DIR"); gd && *gd) {
         A.envOverrides.gemdos = gd; cfg.gemdos = gd;
+    } else if (!archiveGemdosDir.empty()) {
+        cfg.gemdos = archiveGemdosDir;
     }
     if (const char* hd = std::getenv("NEOST_ACSI_IMG"); hd && *hd) {
         A.envOverrides.acsi = hd; cfg.acsi = hd;

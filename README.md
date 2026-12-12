@@ -249,9 +249,11 @@ too: its images are unpacked once into `archives/` next to `neost.cfg`, the firs
 a second in B. IPF uses NeoST's own decoder, no libcapsimage.
 
 **Hard disks.** Drop a *folder* on the window and it becomes **C:** through GEMDOS
-redirection — your real files, no controller involved. Or mount a disk image: ACSI on the
-ST family, SCSI on the TT, IDE or SCSI on the Falcon, with `.iso`/`.cue` CD-ROMs on the
-last two. To boot a floppy-only demo such as *Closure* or *No Cooper* with a hard disk
+redirection. A ZIP with a `.prg` or `.tos` and no floppy image is unpacked and
+mounted the same way, with its companion files. Open the program from the Atari desktop.
+NeoST also accepts ACSI disk images on the ST family, SCSI on the TT, and IDE or
+SCSI on the Falcon, with `.iso`/`.cue` CD-ROMs on the TT and Falcon.
+To boot a floppy-only demo such as *Closure* or *No Cooper* with a hard disk
 mounted, press **Alt** on the EmuTOS startup screen after **Machine → Hard Reset**.
 
 **Network.** `--ethernec --nat`, or the Network page, gives the ST a NE2000 behind
