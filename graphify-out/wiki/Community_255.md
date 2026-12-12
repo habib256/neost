@@ -4,50 +4,41 @@
 
 ## Key Concepts
 
-- **Scu** (17 connections) — `src/io/Scu.hpp`
-- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
-- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
-- **.wrScu()** (4 connections) — `src/core/Bus.hpp`
-- **.rdScu()** (3 connections) — `src/core/Bus.hpp`
-- **.read8()** (3 connections) — `src/io/Scu.hpp`
-- **.write8()** (2 connections) — `src/io/Scu.hpp`
-- **tag** (1 connections) — `src/core/Bus.hpp`
-- **valid** (1 connections) — `src/core/Bus.hpp`
-- **value** (1 connections) — `src/core/Bus.hpp`
-- **gpr1** (1 connections) — `src/io/Scu.hpp`
-- **gpr2** (1 connections) — `src/io/Scu.hpp`
-- **sysInterrupter** (1 connections) — `src/io/Scu.hpp`
-- **sysIntMask** (1 connections) — `src/io/Scu.hpp`
-- **sysIntState** (1 connections) — `src/io/Scu.hpp`
-- **vmeInterrupter** (1 connections) — `src/io/Scu.hpp`
-- **vmeIntMask** (1 connections) — `src/io/Scu.hpp`
-- **vmeIntState** (1 connections) — `src/io/Scu.hpp`
+- **run_fx68k_bench.py** (22 connections) — `tools/run_fx68k_bench.py`
+- **main()** (14 connections) — `tools/run_fx68k_bench.py`
+- **ipl_sweep()** (7 connections) — `tools/run_fx68k_bench.py`
+- **compare()** (5 connections) — `tools/run_fx68k_bench.py`
+- **run_one()** (5 connections) — `tools/run_fx68k_bench.py`
+- **build_fx68k()** (4 connections) — `tools/run_fx68k_bench.py`
+- **parse()** (4 connections) — `tools/run_fx68k_bench.py`
+- **first_frame_write()** (3 connections) — `tools/run_fx68k_bench.py`
+- **cut()** (2 connections) — `tools/run_fx68k_bench.py`
+- **fmt()** (2 connections) — `tools/run_fx68k_bench.py`
+- **need_rebuild()** (2 connections) — `tools/run_fx68k_bench.py`
+- **signature()** (2 connections) — `tools/run_fx68k_bench.py`
+- **skip()** (2 connections) — `tools/run_fx68k_bench.py`
+- **variants()** (2 connections) — `tools/run_fx68k_bench.py`
+- **Path** (2 connections)
+- **Même suite d'accès, puis mêmes INTERVALLES entre accès consécutifs. Comparer…** (1 connections) — `tools/run_fx68k_bench.py`
+- **(PC empilé, date de la 1re écriture de trame), la date étant relative au 1er…** (1 connections) — `tools/run_fx68k_bench.py`
+- **Pour chaque instant T de montée de la broche : quelle frontière prend l'IRQ,…** (1 connections) — `tools/run_fx68k_bench.py`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 677](Community_677.md) (2 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
-- [Community 640](Community_640.md) (1 shared connections)
-- [Community 562](Community_562.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 143](Community_143.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 258](Community_258.md) (1 shared connections)
+- [Community 576](Community_576.md) (5 shared connections)
+- [Community 37](Community_37.md) (4 shared connections)
+- [Community 107](Community_107.md) (4 shared connections)
+- [Community 101](Community_101.md) (2 shared connections)
+- [Community 213](Community_213.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Bus.hpp`
-- `src/io/Scu.hpp`
+- `tools/run_fx68k_bench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (62%)
-- INFERRED: 15 (38%)
+- EXTRACTED: 49 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,34 +1,35 @@
 # Community 445
 
-> 11 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Action** (12 connections) — `src/io/FalconIde.hpp`
-- **BlockIn** (1 connections) — `src/io/FalconIde.hpp`
-- **BlockOut** (1 connections) — `src/io/FalconIde.hpp`
-- **BlockWritten** (1 connections) — `src/io/FalconIde.hpp`
-- **Complete** (1 connections) — `src/io/FalconIde.hpp`
-- **None** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketChunk** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketDone** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketExec** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketReady** (1 connections) — `src/io/FalconIde.hpp`
-- **ResetDone** (1 connections) — `src/io/FalconIde.hpp`
+- **presentFrame()** (8 connections) — `src/web/main_web.cpp`
+- **deliverScreenshot()** (4 connections) — `src/web/main_web.cpp`
+- **Plein écran WASM : zoom adaptatif (2026-08-11)** (4 connections) — `CHANGELOG.md`
+- **displaySize()** (3 connections) — `src/web/main_web.cpp`
+- **neost_screenshot()** (3 connections) — `src/web/main_web.cpp`
+- **neost_set_fullscreen()** (3 connections) — `src/web/main_web.cpp`
+- **syncCanvasSize()** (3 connections) — `src/web/main_web.cpp`
+- **drawScreen()** (2 connections) — `src/web/main_web.cpp`
+- **uploadFrame()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 217](Community_217.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
+- [Community 68](Community_68.md) (10 shared connections)
+- [Community 288](Community_288.md) (2 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 470](Community_470.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FalconIde.hpp`
+- `CHANGELOG.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (87%)
+- INFERRED: 3 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

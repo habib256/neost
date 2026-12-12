@@ -1,35 +1,27 @@
 # Community 574
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **NamedRange** (11 connections) — `src/core/HeatMapView.hpp`
-- **rangeAt()** (7 connections) — `src/core/HeatMapView.cpp`
-- **hi** (1 connections) — `src/core/HeatMapView.hpp`
-- **lo** (1 connections) — `src/core/HeatMapView.hpp`
-- **name** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **tag** (1 connections) — `src/core/HeatMapView.hpp`
+- **4. Disquette : WD1772 + DMA, captures de préservation, mesures de timing** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Relationships
 
-- [Community 221](Community_221.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
+- [Community 692](Community_692.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (82%)
-- INFERRED: 3 (18%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

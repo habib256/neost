@@ -1,12 +1,13 @@
 # Community 373
 
-> 41 nodes
+> 44 nodes
 
 ## Key Concepts
 
 - **AppConfig.cpp** (46 connections) — `src/gui/AppConfig.cpp`
 - **parseConfigLine()** (29 connections) — `src/gui/AppConfig.cpp`
 - **string** (27 connections)
+- **Frontend & outillage** (17 connections) — `docs/IMPLEMENTED.md`
 - **testConfigParser()** (14 connections) — `tests/selftest_logic.cpp`
 - **writeConfigKeys()** (13 connections) — `src/gui/AppConfig.cpp`
 - **writeConfigAtomic()** (11 connections) — `src/gui/AppConfig.cpp`
@@ -28,34 +29,35 @@
 - **crtF()** (4 connections) — `src/gui/AppConfig.cpp`
 - **decodeRecords()** (4 connections) — `src/gui/AppConfig.cpp`
 - **formatChannelMask()** (4 connections) — `src/gui/AppConfig.cpp`
-- **listProfiles()** (4 connections) — `src/gui/AppConfig.cpp`
-- *... and 16 more nodes in this community*
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 18](Community_18.md) (15 shared connections)
+- [Community 20](Community_20.md) (15 shared connections)
+- [Community 19](Community_19.md) (11 shared connections)
+- [Community 136](Community_136.md) (10 shared connections)
 - [Community 21](Community_21.md) (9 shared connections)
-- [Community 94](Community_94.md) (8 shared connections)
-- [Community 136](Community_136.md) (7 shared connections)
-- [Community 130](Community_130.md) (6 shared connections)
-- [Community 466](Community_466.md) (5 shared connections)
-- [Community 32](Community_32.md) (5 shared connections)
-- [Community 677](Community_677.md) (3 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 226](Community_226.md) (2 shared connections)
-- [Community 161](Community_161.md) (2 shared connections)
+- [Community 130](Community_130.md) (7 shared connections)
+- [Community 32](Community_32.md) (6 shared connections)
+- [Community 462](Community_462.md) (3 shared connections)
+- [Community 466](Community_466.md) (3 shared connections)
+- [Community 134](Community_134.md) (2 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 75](Community_75.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Shifter.hpp`
 - `src/gui/AppConfig.cpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 126 (67%)
-- INFERRED: 62 (33%)
+- EXTRACTED: 129 (63%)
+- INFERRED: 77 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

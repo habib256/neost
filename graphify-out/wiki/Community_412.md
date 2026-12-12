@@ -4,33 +4,39 @@
 
 ## Key Concepts
 
-- **fpu_decimal_oracle.cpp** (14 connections) — `tests/fpu_decimal_oracle.cpp`
-- **check()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **main()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **packedOutput()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **raw()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **oracleStatus()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
-- **packedInput()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
-- **flags()** (4 connections) — `tests/fpu_decimal_oracle.cpp`
-- **random64()** (2 connections) — `tests/fpu_decimal_oracle.cpp`
-- **softfloat** (1 connections)
+- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
+- **Disque dur GEMDOS (émulation HD façon Hatari)** (6 connections) — `docs/IMPLEMENTED.md`
+- **neost_set_autostart()** (5 connections) — `src/web/main_web.cpp`
+- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
+- **coldBoot()** (4 connections) — `src/web/main_web.cpp`
+- **configureMegaCpu()** (4 connections) — `src/web/main_web.cpp`
+- **neost_load_tos()** (4 connections) — `src/web/main_web.cpp`
+- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
+- **warmBoot()** (2 connections) — `src/web/main_web.cpp`
+- **function** (2 connections)
 
 ## Relationships
 
-- [Community 15](Community_15.md) (3 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 466](Community_466.md) (2 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
+- [Community 68](Community_68.md) (13 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 583](Community_583.md) (1 shared connections)
+- [Community 288](Community_288.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 389](Community_389.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fpu_decimal_oracle.cpp`
+- `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 23 (74%)
+- INFERRED: 8 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

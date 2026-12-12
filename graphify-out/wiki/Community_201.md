@@ -1,11 +1,10 @@
 # Community 201
 
-> 26 nodes
+> 24 nodes
 
 ## Key Concepts
 
 - **run()** (26 connections) — `src/headless/Server.cpp`
-- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
 - **Slot** (8 connections) — `src/headless/Server.cpp`
 - **.setStePadInput()** (6 connections) — `src/core/Bus.hpp`
 - **.setJoysticks()** (6 connections) — `src/core/Machine.hpp`
@@ -29,22 +28,21 @@
 - **joy1** (1 connections) — `src/headless/Server.cpp`
 - **joyKnown** (1 connections) — `src/headless/Server.cpp`
 - **used** (1 connections) — `src/headless/Server.cpp`
-- *... and 1 more nodes in this community*
 
 ## Relationships
 
+- [Community 76](Community_76.md) (8 shared connections)
 - [Community 136](Community_136.md) (6 shared connections)
 - [Community 10](Community_10.md) (6 shared connections)
 - [Community 158](Community_158.md) (3 shared connections)
-- [Community 86](Community_86.md) (3 shared connections)
-- [Community 352](Community_352.md) (3 shared connections)
 - [Community 14](Community_14.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
+- [Community 321](Community_321.md) (2 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 272](Community_272.md) (1 shared connections)
+- [Community 262](Community_262.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 48 (62%)
-- INFERRED: 29 (38%)
+- EXTRACTED: 38 (57%)
+- INFERRED: 29 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

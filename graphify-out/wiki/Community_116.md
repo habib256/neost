@@ -1,73 +1,61 @@
 # Community 116
 
-> 154 nodes
+> 56 nodes
 
 ## Key Concepts
 
-- **Rtc** (63 connections) — `src/io/Rtc.hpp`
 - **FalconNvram** (46 connections) — `src/io/FalconNvram.hpp`
 - **FalconNvram.cpp** (27 connections) — `src/io/FalconNvram.cpp`
-- **Rtc.cpp** (20 connections) — `src/io/Rtc.cpp`
-- **.setDateTime()** (16 connections) — `src/io/Rtc.hpp`
-- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
-- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
-- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
 - **.write()** (11 connections) — `src/io/FalconNvram.hpp`
-- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
 - **.daylightSaving()** (10 connections) — `src/io/FalconNvram.hpp`
-- **.write8()** (10 connections) — `src/io/Rtc.hpp`
-- **.setSecondCycles()** (10 connections) — `src/io/Rtc.hpp`
-- **.advanceSeconds()** (9 connections) — `src/io/Rtc.hpp`
-- **.setClock()** (9 connections) — `src/io/Rtc.hpp`
-- **DateTime** (8 connections) — `src/io/Rtc.hpp`
 - **.read()** (8 connections) — `src/io/FalconNvram.hpp`
-- **.advanceWholeSeconds()** (8 connections) — `src/io/Rtc.hpp`
 - **.internal()** (7 connections) — `src/io/FalconNvram.hpp`
 - **.userCopy()** (7 connections) — `src/io/FalconNvram.hpp`
-- **.read8()** (7 connections) — `src/io/Rtc.hpp`
-- **Machine::beginFrame_()** (7 connections) — `src/core/Machine.cpp`
-- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- *... and 129 more nodes in this community*
+- **Rtc** (7 connections)
+- **.catchUp()** (6 connections) — `src/io/FalconNvram.hpp`
+- **.setInternal()** (6 connections) — `src/io/FalconNvram.hpp`
+- **DateTime** (5 connections)
+- **.rdFalconNvram()** (4 connections) — `src/core/Bus.hpp`
+- **.wrFalconNvram()** (4 connections) — `src/core/Bus.hpp`
+- **.loadBatteryImage()** (4 connections) — `src/io/FalconNvram.hpp`
+- **daysFromCivil()** (4 connections) — `src/io/FalconNvram.cpp`
+- **fromLinear()** (4 connections) — `src/io/FalconNvram.cpp`
+- **linearSecond()** (4 connections) — `src/io/FalconNvram.cpp`
+- **.restartSecond()** (3 connections) — `src/io/Rtc.hpp`
+- **FalconNvram::batteryImage()** (3 connections) — `src/io/FalconNvram.cpp`
+- **FalconNvram::factoryImage()** (3 connections) — `src/io/FalconNvram.cpp`
+- **FalconNvram::running()** (3 connections) — `src/io/FalconNvram.cpp`
+- **.select()** (3 connections) — `src/io/FalconNvram.hpp`
+- **civilFromDays()** (3 connections) — `src/io/FalconNvram.cpp`
+- **sunday()** (3 connections) — `src/io/FalconNvram.cpp`
+- **.decode()** (2 connections) — `src/io/FalconNvram.hpp`
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 475](Community_475.md) (17 shared connections)
-- [Community 292](Community_292.md) (15 shared connections)
-- [Community 18](Community_18.md) (14 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 124](Community_124.md) (7 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 677](Community_677.md) (4 shared connections)
-- [Community 557](Community_557.md) (3 shared connections)
-- [Community 499](Community_499.md) (3 shared connections)
-- [Community 142](Community_142.md) (3 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 466](Community_466.md) (2 shared connections)
+- [Community 87](Community_87.md) (10 shared connections)
+- [Community 292](Community_292.md) (7 shared connections)
+- [Community 557](Community_557.md) (4 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 462](Community_462.md) (1 shared connections)
+- [Community 124](Community_124.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
+- [Community 213](Community_213.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/Bus.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
 - `src/io/FalconNvram.cpp`
 - `src/io/FalconNvram.hpp`
-- `src/io/Mc146818.hpp`
-- `src/io/Rtc.cpp`
 - `src/io/Rtc.hpp`
-- `src/io/TtRtc.cpp`
-- `tests/rtc_bank_logic.cpp`
-- `tests/rtc_elapsed_differential_logic.cpp`
-- `tests/rtc_long_elapsed_logic.cpp`
-- `tests/rtc_long_phase_logic.cpp`
-- `tests/rtc_timer_logic.cpp`
-- `tests/rtc_write_only_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 272 (71%)
-- INFERRED: 112 (29%)
+- EXTRACTED: 103 (79%)
+- INFERRED: 27 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

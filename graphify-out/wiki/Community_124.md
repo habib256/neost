@@ -1,6 +1,6 @@
 # Community 124
 
-> 56 nodes
+> 58 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **.ticksAt()** (6 connections) — `src/io/TtRtc.hpp`
 - **.write()** (6 connections) — `src/io/TtRtc.hpp`
 - **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
+- **charconv** (6 connections)
 - **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
 - **.updating()** (5 connections) — `src/io/TtRtc.hpp`
 - **.writeCalendar()** (5 connections) — `src/io/TtRtc.hpp`
@@ -28,22 +29,22 @@
 - **.encode()** (2 connections) — `src/io/TtRtc.hpp`
 - **.periodicTicks()** (2 connections) — `src/io/TtRtc.hpp`
 - **.dividerRunning()** (2 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::periodicTicks()** (2 connections) — `src/io/TtRtc.cpp`
-- *... and 31 more nodes in this community*
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (7 shared connections)
-- [Community 116](Community_116.md) (7 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 87](Community_87.md) (6 shared connections)
 - [Community 557](Community_557.md) (5 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
+- [Community 462](Community_462.md) (4 shared connections)
+- [Community 321](Community_321.md) (3 shared connections)
 - [Community 660](Community_660.md) (2 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
+- [Community 300](Community_300.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 110 (86%)
-- INFERRED: 18 (14%)
+- EXTRACTED: 115 (86%)
+- INFERRED: 19 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

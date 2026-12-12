@@ -1,13 +1,15 @@
 # Community 371
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
 - **areSiblingImages()** (9 connections) — `src/io/MediaScan.cpp`
 - **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
 - **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
+- **7. 📦 Livraison et interface** (5 connections) — `TODO.md`
 - **string** (4 connections)
+- **2026-11-25 — Libretro : le cœur `neost_libretro`** (4 connections) — `CHANGELOG.md`
 - **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
 - **lowerOf()** (3 connections) — `src/io/MediaScan.cpp`
 - **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
@@ -17,25 +19,27 @@
 ## Relationships
 
 - [Community 32](Community_32.md) (5 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
-- [Community 583](Community_583.md) (1 shared connections)
-- [Community 161](Community_161.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 189](Community_189.md) (3 shared connections)
+- [Community 92](Community_92.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 - [Community 142](Community_142.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 111](Community_111.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `TODO.md`
 - `src/android/AndroidMenu.cpp`
 - `src/io/MediaScan.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (68%)
-- INFERRED: 8 (32%)
+- EXTRACTED: 20 (62%)
+- INFERRED: 12 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

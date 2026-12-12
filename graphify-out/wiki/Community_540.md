@@ -1,11 +1,10 @@
 # Community 540
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
 - **`linux/` — Linux/m68k sur Falcon030, Falcon à 68040 et TT030** (7 connections) — `linux/README.md`
-- **Réseau et SSH (`--net`)** (2 connections) — `linux/README.md`
 - **Ce que ce chantier a établi** (1 connections) — `linux/README.md`
 - **Contenu de `hd/`** (1 connections) — `linux/README.md`
 - **Les machines** (1 connections) — `linux/README.md`
@@ -23,8 +22,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 7 (88%)
-- INFERRED: 1 (12%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

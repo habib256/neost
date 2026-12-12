@@ -1,53 +1,61 @@
 # Community 87
 
-> 29 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **Device** (16 connections) — `src/audio/MidiInHost.hpp`
-- **KeyZone** (14 connections) — `src/audio/MidiZones.hpp`
-- **Want** (9 connections) — `src/audio/MidiInHost.hpp`
-- **formatZones()** (5 connections) — `src/audio/MidiZones.hpp`
-- **parseZones()** (5 connections) — `src/audio/MidiZones.hpp`
-- **routeVoice()** (3 connections) — `src/audio/MidiZones.hpp`
-- **string** (3 connections)
-- **vector** (3 connections)
-- **vector** (3 connections)
-- **string** (2 connections)
-- **.operator==()** (1 connections) — `src/audio/MidiZones.hpp`
-- **closing** (1 connections) — `src/audio/MidiInHost.hpp`
-- **configIndex** (1 connections) — `src/audio/MidiInHost.hpp`
-- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
-- **hdrs** (1 connections) — `src/audio/MidiInHost.hpp`
-- **name** (1 connections) — `src/audio/MidiInHost.hpp`
-- **owner** (1 connections) — `src/audio/MidiInHost.hpp`
-- **parser** (1 connections) — `src/audio/MidiInHost.hpp`
-- **src** (1 connections) — `src/audio/MidiInHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
-- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
-- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
-- **name** (1 connections) — `src/audio/MidiInHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
-- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
-- *... and 4 more nodes in this community*
+- **Rtc** (63 connections) — `src/io/Rtc.hpp`
+- **Rtc.cpp** (20 connections) — `src/io/Rtc.cpp`
+- **.setDateTime()** (16 connections) — `src/io/Rtc.hpp`
+- **.advanceSeconds()** (9 connections) — `src/io/Rtc.hpp`
+- **.advanceWholeSeconds()** (8 connections) — `src/io/Rtc.hpp`
+- **.loadDateTime()** (6 connections) — `src/io/Rtc.hpp`
+- **.setDigits()** (6 connections) — `src/io/Rtc.hpp`
+- **.setHour24()** (6 connections) — `src/io/Rtc.hpp`
+- **.catchUp()** (5 connections) — `src/io/Rtc.hpp`
+- **Rtc::getDateTime()** (5 connections) — `src/io/Rtc.cpp`
+- **TtRtc::advanceCalendar()** (5 connections) — `src/io/TtRtc.cpp`
+- **.hour24()** (4 connections) — `src/io/Rtc.hpp`
+- **.rebaseClock()** (4 connections) — `src/io/Rtc.hpp`
+- **.setFalconCalendar()** (4 connections) — `src/io/Rtc.hpp`
+- **Rtc::tickOneSecond()** (4 connections) — `src/io/Rtc.cpp`
+- **DateTime** (4 connections)
+- **.advanceDays()** (3 connections) — `src/io/Rtc.hpp`
+- **.catchUp()** (3 connections) — `src/io/Rtc.hpp`
+- **Rtc::catchUp()** (3 connections) — `src/io/Rtc.cpp`
+- **Rtc::initFromHostTime()** (3 connections) — `src/io/Rtc.cpp`
+- **Rtc::subsecondTicks()** (3 connections) — `src/io/Rtc.cpp`
+- **Rtc::hour24()** (2 connections) — `src/io/Rtc.cpp`
+- **.getDateTime()** (1 connections) — `src/io/Rtc.hpp`
+- **.getDateTime()** (1 connections) — `src/io/Rtc.hpp`
+- **.hour24()** (1 connections) — `src/io/Rtc.hpp`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 220](Community_220.md) (8 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
+- [Community 100](Community_100.md) (20 shared connections)
+- [Community 116](Community_116.md) (10 shared connections)
+- [Community 124](Community_124.md) (6 shared connections)
+- [Community 142](Community_142.md) (5 shared connections)
+- [Community 397](Community_397.md) (4 shared connections)
+- [Community 557](Community_557.md) (3 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 53](Community_53.md) (1 shared connections)
+- [Community 477](Community_477.md) (1 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
+- [Community 29](Community_29.md) (1 shared connections)
+- [Community 462](Community_462.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiZones.hpp`
+- `src/io/Rtc.cpp`
+- `src/io/Rtc.hpp`
+- `src/io/TtRtc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 85 (65%)
+- INFERRED: 45 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

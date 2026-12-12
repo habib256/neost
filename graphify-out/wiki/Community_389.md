@@ -1,71 +1,47 @@
 # Community 389
 
-> 67 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **TtScsi** (41 connections) — `src/io/TtScsi.hpp`
-- **Bus::peripheralReset()** (14 connections) — `src/core/Bus.cpp`
-- **string** (14 connections)
-- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
-- **.mount()** (12 connections) — `src/io/TtScsi.hpp`
-- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
-- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
-- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
-- **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
-- **.cdRom()** (9 connections) — `src/io/FalconIde.hpp`
-- **.changeScsiCdRom()** (9 connections) — `src/core/Machine.hpp`
-- **.connectScsiCdRom()** (8 connections) — `src/core/Machine.hpp`
-- **printerApply()** (8 connections) — `src/gui/PrinterWindow.cpp`
-- **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
-- **.write()** (7 connections) — `src/io/TtScsi.hpp`
-- **.isCdRom()** (7 connections) — `src/io/FalconIde.hpp`
-- **.cdAudioRouteNamed()** (7 connections) — `src/core/Machine.hpp`
-- **.connectIdeCdRom()** (7 connections) — `src/core/Machine.hpp`
-- **Machine::wireCdRoms()** (7 connections) — `src/core/Machine.cpp`
-- **.unmount()** (7 connections) — `src/io/TtScsi.hpp`
-- **.falconAudioIn()** (6 connections) — `src/core/Machine.hpp`
-- **.read()** (6 connections) — `src/io/TtScsi.hpp`
-- **Machine::cdAudioPlaying()** (6 connections) — `src/core/Machine.cpp`
-- **.loadDisk()** (6 connections) — `src/core/Machine.hpp`
-- *... and 42 more nodes in this community*
+- **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (19 connections) — `CHANGELOG.md`
+- **.fileName2HardDriveID()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.findDriveNumber()** (5 connections) — `src/io/GemdosHd.hpp`
+- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
+- **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **fsfirst_match()** (4 connections) — `src/io/GemdosHd.cpp`
+- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.isDriveEmulated()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.currentDrive()** (2 connections) — `src/io/GemdosHd.hpp`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (31 shared connections)
-- [Community 136](Community_136.md) (14 shared connections)
-- [Community 272](Community_272.md) (10 shared connections)
-- [Community 94](Community_94.md) (9 shared connections)
-- [Community 548](Community_548.md) (8 shared connections)
-- [Community 158](Community_158.md) (7 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 557](Community_557.md) (6 shared connections)
-- [Community 47](Community_47.md) (6 shared connections)
-- [Community 64](Community_64.md) (6 shared connections)
-- [Community 42](Community_42.md) (5 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
+- [Community 487](Community_487.md) (6 shared connections)
+- [Community 17](Community_17.md) (5 shared connections)
+- [Community 723](Community_723.md) (3 shared connections)
+- [Community 499](Community_499.md) (3 shared connections)
+- [Community 211](Community_211.md) (2 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 143](Community_143.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/DebugReport.cpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/Shifter.hpp`
-- `src/gui/App.cpp`
-- `src/gui/PrinterWindow.cpp`
-- `src/io/CdRom.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/TtScsi.cpp`
-- `src/io/TtScsi.hpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 136 (53%)
-- INFERRED: 121 (47%)
+- EXTRACTED: 19 (43%)
+- INFERRED: 25 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

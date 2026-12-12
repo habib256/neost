@@ -1,33 +1,26 @@
 # Community 636
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **composeSet()** (10 connections) — `src/gui/HeatMapCanvas.cpp`
-- **uploadTexture()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **HeatMap** (2 connections)
-- **vector** (1 connections)
-- **GLuint** (1 connections)
+- **case_auto_insert_b()** (5 connections) — `tools/run_libretro.py`
+- **drive()** (2 connections) — `tools/run_libretro.py`
+- **swap_in_a()** (2 connections) — `tools/run_libretro.py`
+- **La disquette sœur va dans B lors de l'insertion en A et se restaure avec l'état.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 185](Community_185.md) (2 shared connections)
-- [Community 677](Community_677.md) (2 shared connections)
-- [Community 306](Community_306.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapCanvas.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

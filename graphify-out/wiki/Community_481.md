@@ -1,36 +1,32 @@
 # Community 481
 
-> 10 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/scc_serial_logic.cpp`
-- **.rr()** (4 connections) — `tests/scc_serial_logic.cpp`
-- **.wr()** (4 connections) — `tests/scc_serial_logic.cpp`
-- **.arm()** (3 connections) — `tests/scc_serial_logic.cpp`
-- **vector** (1 connections)
-- **Scc** (1 connections)
+- **Rig** (10 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **.clearPending()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **Mfp** (1 connections)
 - **Scheduler** (1 connections)
-- **output** (1 connections) — `tests/scc_serial_logic.cpp`
-- **scc** (1 connections) — `tests/scc_serial_logic.cpp`
-- **sched** (1 connections) — `tests/scc_serial_logic.cpp`
+- **live** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **mfp** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **route** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **scheduler** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
 
 ## Relationships
 
-- [Community 499](Community_499.md) (3 shared connections)
-- [Community 642](Community_642.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
-- [Community 289](Community_289.md) (1 shared connections)
+- [Community 467](Community_467.md) (2 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_serial_logic.cpp`
+- `tests/mfp_rx_overrun_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (67%)
-- INFERRED: 6 (33%)
+- EXTRACTED: 10 (91%)
+- INFERRED: 1 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

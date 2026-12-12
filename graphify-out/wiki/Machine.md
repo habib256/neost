@@ -39,8 +39,8 @@
 - .serializeState() `EXTRACTED`
 - .hardReset() `EXTRACTED`
 - .reconfigure() `EXTRACTED`
-- .machineType() `EXTRACTED`
 - .reset() `EXTRACTED`
+- .machineType() `EXTRACTED`
 - Machine::installSchedulerCallbacks() `EXTRACTED`
 - .restartLostSession_() `EXTRACTED`
 - Machine::onHbl() `EXTRACTED`

@@ -21,12 +21,11 @@
 
 ## Relationships
 
+- [Community 230](Community_230.md) (3 shared connections)
 - [Community 499](Community_499.md) (2 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 5](Community_5.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 

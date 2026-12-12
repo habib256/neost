@@ -1,35 +1,26 @@
 # Community 618
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **9. 🔁 Validation du port et questions du 68000** (5 connections) — `TODO.md`
-- **Questions du 68000** (3 connections) — `TODO.md`
-- **Dette de l'adaptateur CPU** (2 connections) — `TODO.md`
-- **runtime_error** (1 connections)
+- **compileShader()** (4 connections) — `src/web/main_web.cpp`
+- **initGl()** (2 connections) — `src/web/main_web.cpp`
+- **GLenum** (1 connections)
+- **GLuint** (1 connections)
 
 ## Relationships
 
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 68](Community_68.md) (2 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `extern/moira/Moira/MoiraSerialization.h`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (50%)
-- INFERRED: 6 (50%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

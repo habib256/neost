@@ -1,30 +1,26 @@
 # Community 640
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **1. Feuille de route du TT030 — mesures sur le fer** (6 connections) — `TODO.md`
-- **.gatedLevel()** (2 connections) — `src/io/Scu.hpp`
-- **Autres travaux du projet** (1 connections) — `TODO.md`
-- **Règles de tenue de ce fichier** (1 connections) — `TODO.md`
-- **Références du projet** (1 connections) — `TODO.md`
+- **case_ctr_floppy()** (5 connections) — `tools/run_libretro.py`
+- **pack()** (1 connections) — `tools/run_libretro.py`
+- **record()** (1 connections) — `tools/run_libretro.py`
+- **La disquette CT Raw passe par le chargement, Disc Control et les états.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 255](Community_255.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `src/io/Scu.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (71%)
-- INFERRED: 2 (29%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

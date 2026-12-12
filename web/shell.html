@@ -601,6 +601,9 @@
       { id: 'doom', title: 'Doom shareware — BadMooD (Falcon DFB1 50 MHz)', hd: 'demos/doom-shareware.zip',
         boot: 'C:\\BADMOOD.TOS', machine: 'falcon', mem: '14m', monitor: 'vga',
         params: { profile: 'dfb1', falconcpu: 'dfb1', mhz: '50', ttram: '64m', vmode: '001a' },
+        // La musique GM et les effets du DAC Falcon sont mixés dans le même bloc.
+        // Caler le synthé sur les bruitages de Hangar pour que les tirs restent audibles.
+        midiGain: 0.09,
         rom: '/roms/etos512us.img', hint: 'Press Esc for the game menu. Up/down to move, A/S to turn, Ctrl to fire, Space to open doors.' },
       { id: 'sono', title: 'Sonolumineszenz — Avena (Falcon030)', hd: 'demos/sono1_2.zip',
         boot: 'C:\\SL1_2.PRG', machine: 'falcon', mem: '4m', monitor: 'rgb',
@@ -989,7 +992,8 @@
       var rate = au.ctx.sampleRate;
       au.fadeFrames = Math.max(1, Math.round(rate * 0.003));
       au.cushionFrames = Math.round(rate * au.cushionMs / 1000);
-      Module.ccall('neost_audio_open', null, ['number', 'number'], [rate, au.cushionMs]);
+      var midiGain = demo ? (demo.midiGain ?? 0.9) : 0.9;
+      Module.ccall('neost_audio_open', null, ['number', 'number', 'number'], [rate, au.cushionMs, midiGain]);
 
       if (au.ctx.audioWorklet && typeof AudioWorkletNode === 'function') {
         var url = URL.createObjectURL(new Blob([WORKLET_SRC], { type: 'application/javascript' }));

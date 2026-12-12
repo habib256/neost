@@ -1,52 +1,51 @@
 # Community 197
 
-> 21 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **run_os_judges.py** (29 connections) — `tools/run_os_judges.py`
-- **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
-- **case_mint()** (9 connections) — `tools/run_os_judges.py`
-- **case_hddriver()** (7 connections) — `tools/run_os_judges.py`
-- **headless()** (6 connections) — `tools/run_os_judges.py`
-- **mint_tree()** (6 connections) — `tools/run_os_judges.py`
-- **judge_mint()** (5 connections) — `tools/run_os_judges.py`
-- **launcher()** (5 connections) — `tools/run_os_judges.py`
-- **main()** (5 connections) — `tools/run_os_judges.py`
-- **media()** (5 connections) — `tools/run_os_judges.py`
-- **mp_probe()** (5 connections) — `tools/run_os_judges.py`
-- **make_image()** (4 connections) — `tools/run_os_judges.py`
-- **prg()** (4 connections) — `tools/run_os_judges.py`
-- **rom()** (4 connections) — `tools/run_os_judges.py`
-- **words()** (4 connections) — `tools/run_os_judges.py`
-- **mget()** (3 connections) — `tools/run_os_judges.py`
-- **sha256()** (3 connections) — `tools/run_os_judges.py`
-- **typed()** (2 connections) — `tools/run_os_judges.py`
-- **CompletedProcess** (1 connections)
-- **Mxalloc(16 Kio, ST) ; [Mfree] ; lecture du bloc ; Cconws ; Pterm0.** (1 connections) — `tools/run_os_judges.py`
-- **PRG d'AUTO : Mshrink à 2 Kio, puis Pexec(0, path, args) et Pterm0.** (1 connections) — `tools/run_os_judges.py`
+- **.setDestinations()** (15 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiOutHost::destinations()** (7 connections) — `src/audio/MidiOutHost.cpp`
+- **.releasePort_()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiOutHost::MidiOutHost()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::closeDestinations()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **displayName()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **uniqueId()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **vector** (5 connections)
+- **MidiOutHost::openDestinations()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::openEndpoints()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::openVirtualPort()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **.closeDestinations()** (3 connections) — `src/audio/MidiOutHost.hpp`
+- **.ensurePort_()** (3 connections) — `src/audio/MidiOutHost.hpp`
+- **.updateTimerRes_()** (3 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiOutHost::closeVirtualPort()** (3 connections) — `src/audio/MidiOutHost.cpp`
+- **.closeSynth()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **.closeVirtualPort()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **.destinations()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **.workerLoop()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **string** (2 connections)
+- **Dest** (2 connections)
+- **MIDIObjectRef** (2 connections)
+- **size_t** (1 connections)
 
 ## Relationships
 
-- [Community 576](Community_576.md) (10 shared connections)
-- [Community 565](Community_565.md) (3 shared connections)
-- [Community 543](Community_543.md) (3 shared connections)
-- [Community 213](Community_213.md) (3 shared connections)
-- [Community 48](Community_48.md) (3 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
-- [Community 401](Community_401.md) (2 shared connections)
-- [Community 101](Community_101.md) (2 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 44](Community_44.md) (15 shared connections)
+- [Community 23](Community_23.md) (13 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 545](Community_545.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_os_judges.py`
+- `src/audio/MidiOutHost.cpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 76 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 50 (81%)
+- INFERRED: 12 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

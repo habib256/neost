@@ -1,78 +1,78 @@
 # Community 18
 
-> 233 nodes
+> 111 nodes
 
 ## Key Concepts
 
-- **main()** (247 connections) — `tests/selftest_logic.cpp`
 - **.saver()** (128 connections) — `src/core/StateArchive.hpp`
 - **.loader()** (127 connections) — `src/core/StateArchive.hpp`
-- **selftest_logic.cpp** (124 connections) — `tests/selftest_logic.cpp`
-- **checkBool()** (52 connections) — `tests/selftest_logic.cpp`
-- **.read8()** (37 connections) — `src/core/Bus.hpp`
-- **testMmuMapping()** (26 connections) — `tests/mmu_logic.cpp`
-- **checkStr()** (26 connections) — `tests/selftest_logic.cpp`
-- **.read16()** (24 connections) — `src/core/Bus.hpp`
-- **Disquette (FDC WD1772 + DMA)** (23 connections) — `docs/IMPLEMENTED.md`
-- **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
-- **checkInt()** (21 connections) — `tests/selftest_logic.cpp`
-- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
-- **testFalconScsi()** (18 connections) — `tests/falcon_scsi_logic.cpp`
-- **testMmioFidelity()** (13 connections) — `tests/mmio_fidelity_logic.cpp`
-- **testMfpMmioDecode()** (12 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
-- **testBusMmioMirror()** (11 connections) — `tests/bus_mmio_mirror_logic.cpp`
-- **testMidiHomonymes()** (11 connections) — `tests/selftest_logic.cpp`
-- **.read32()** (10 connections) — `src/core/Bus.hpp`
-- **.resetFalconIo()** (10 connections) — `src/core/Bus.hpp`
-- **.setColorMonitor()** (10 connections) — `src/io/Mfp.hpp`
-- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
-- **testFalconBlitterCpu030()** (10 connections) — `tests/falcon_blitter_cpu030_logic.cpp`
-- **testMfpVectorRegister()** (10 connections) — `tests/mfp_vector_register_logic.cpp`
-- *... and 208 more nodes in this community*
+- **testStxSectorDam()** (9 connections) — `tests/stx_sector_dam_logic.cpp`
+- **testAcsiWriteDestination()** (7 connections) — `tests/acsi_write_destination_logic.cpp`
+- **testFalconIde()** (7 connections) — `tests/falcon_ide_logic.cpp`
+- **testIkbdMonitor()** (7 connections) — `tests/ikbd_monitor_logic.cpp`
+- **testIkbdResponses()** (7 connections) — `tests/ikbd_response_logic.cpp`
+- **compareSci()** (7 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **testMfpStateForgery()** (7 connections) — `tests/mfp_state_forgery_logic.cpp`
+- **testSccRxFifo()** (7 connections) — `tests/scc_rx_fifo_logic.cpp`
+- **testStxDeletedTrack()** (7 connections) — `tests/stx_deleted_track_logic.cpp`
+- **testStxSectorRewrite()** (7 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **testIkbdSciFraming()** (6 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **testIkbdSciReset()** (6 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **testRtcLongPhase()** (6 connections) — `tests/rtc_long_phase_logic.cpp`
+- **testSccAckPriority()** (6 connections) — `tests/scc_ack_priority_logic.cpp`
+- **testTtSdlc()** (6 connections) — `tests/tt_sdlc_logic.cpp`
+- **mfp_rx_overrun_logic.cpp** (6 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **Checks** (5 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **testDmaSoundMicrowireByte()** (5 connections) — `tests/dmasound_microwire_byte_logic.cpp`
+- **testDmaSoundMicrowireTiming()** (5 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **testAcsiIrqTiming()** (5 connections) — `tests/fdc_acsi_logic.cpp`
+- **testFdcMediaChange()** (5 connections) — `tests/fdc_media_change_logic.cpp`
+- **testGemdosDtaReuse()** (5 connections) — `tests/gemdos_dta_reuse_logic.cpp`
+- **testIkbdAciaInit()** (5 connections) — `tests/ikbd_acia_init_logic.cpp`
+- *... and 86 more nodes in this community*
 
 ## Relationships
 
-- [Community 475](Community_475.md) (122 shared connections)
-- [Community 499](Community_499.md) (86 shared connections)
-- [Community 230](Community_230.md) (34 shared connections)
-- [Community 677](Community_677.md) (32 shared connections)
-- [Community 292](Community_292.md) (26 shared connections)
-- [Community 32](Community_32.md) (26 shared connections)
-- [Community 14](Community_14.md) (16 shared connections)
-- [Community 41](Community_41.md) (15 shared connections)
-- [Community 373](Community_373.md) (15 shared connections)
-- [Community 116](Community_116.md) (14 shared connections)
-- [Community 163](Community_163.md) (14 shared connections)
-- [Community 289](Community_289.md) (14 shared connections)
+- [Community 475](Community_475.md) (68 shared connections)
+- [Community 20](Community_20.md) (60 shared connections)
+- [Community 499](Community_499.md) (53 shared connections)
+- [Community 462](Community_462.md) (29 shared connections)
+- [Community 642](Community_642.md) (16 shared connections)
+- [Community 292](Community_292.md) (10 shared connections)
+- [Community 163](Community_163.md) (10 shared connections)
+- [Community 230](Community_230.md) (8 shared connections)
+- [Community 100](Community_100.md) (8 shared connections)
+- [Community 155](Community_155.md) (6 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 334](Community_334.md) (3 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
-- `src/audio/MidiInHost.hpp`
-- `src/core/Bus.hpp`
+- `docs/TT_BRINGUP.md`
 - `src/core/StateArchive.hpp`
-- `src/gui/StKeysSymbolic.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/Mfp.hpp`
 - `tests/acsi_write_destination_logic.cpp`
 - `tests/blitter_reset_instruction_logic.cpp`
-- `tests/bus_mmio_mirror_logic.cpp`
 - `tests/dmasound_microwire_byte_logic.cpp`
 - `tests/dmasound_microwire_timing_logic.cpp`
-- `tests/dmasound_mmio_state_logic.cpp`
 - `tests/dmasound_state_bounds_logic.cpp`
-- `tests/falcon_blitter_cpu030_logic.cpp`
 - `tests/falcon_ide_logic.cpp`
-- `tests/falcon_scsi_logic.cpp`
 - `tests/fdc_acsi_logic.cpp`
 - `tests/fdc_media_change_logic.cpp`
 - `tests/gemdos_dta_reuse_logic.cpp`
+- `tests/gemdos_snapshot_logic.cpp`
+- `tests/ikbd_acia_format_logic.cpp`
+- `tests/ikbd_acia_init_logic.cpp`
+- `tests/ikbd_acia_reset_logic.cpp`
+- `tests/ikbd_autosend_logic.cpp`
+- `tests/ikbd_monitor_logic.cpp`
+- `tests/ikbd_mouse_monitor_logic.cpp`
+- `tests/ikbd_output_capacity_logic.cpp`
+- `tests/ikbd_pause_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 826 (65%)
-- INFERRED: 452 (35%)
+- EXTRACTED: 424 (88%)
+- INFERRED: 59 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 128
 
-> 43 nodes
+> 42 nodes
 
 ## Key Concepts
 
@@ -29,30 +29,28 @@
 - **testRates()** (8 connections) — `tests/crossbar_logic.cpp`
 - **testSerialize()** (7 connections) — `tests/crossbar_logic.cpp`
 - **8. Sonolumineszenz dans le GUI d'un MacBook Air (2026-12-10)** (6 connections) — `docs/PERFORMANCE.md`
-- *... and 18 more nodes in this community*
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 163](Community_163.md) (39 shared connections)
-- [Community 133](Community_133.md) (6 shared connections)
+- [Community 163](Community_163.md) (40 shared connections)
+- [Community 133](Community_133.md) (7 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
 - [Community 179](Community_179.md) (5 shared connections)
-- [Community 466](Community_466.md) (5 shared connections)
-- [Community 677](Community_677.md) (5 shared connections)
 - [Community 77](Community_77.md) (4 shared connections)
-- [Community 102](Community_102.md) (4 shared connections)
-- [Community 18](Community_18.md) (4 shared connections)
 - [Community 475](Community_475.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
+- [Community 466](Community_466.md) (3 shared connections)
+- [Community 557](Community_557.md) (3 shared connections)
 - [Community 621](Community_621.md) (2 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/FALCON_BRINGUP.md`
 - `docs/PERFORMANCE.md`
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
 - `src/io/Dsp56001.hpp`
 - `tests/crossbar_logic.cpp`
 - `tests/dsp56001_logic.cpp`
@@ -60,8 +58,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 136 (56%)
-- INFERRED: 109 (44%)
+- EXTRACTED: 132 (54%)
+- INFERRED: 114 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

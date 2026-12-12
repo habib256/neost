@@ -1,6 +1,6 @@
 # Community 376
 
-> 42 nodes
+> 43 nodes
 
 ## Key Concepts
 
@@ -24,30 +24,31 @@
 - **le32()** (4 connections) — `src/util/Archive.cpp`
 - **safeMemberPath()** (4 connections) — `src/util/Archive.cpp`
 - **szError()** (4 connections) — `src/util/Archive.cpp`
+- **2026-11-27 — Restes de la chasse : TAI au RESET, états forgés, web, fuzz des archives** (4 connections) — `CHANGELOG.md`
 - **LookToRead2_CreateVTable()** (3 connections) — `extern/lzma/7zStream.c`
 - **is7z()** (3 connections) — `src/util/Archive.cpp`
 - **isZip()** (3 connections) — `src/util/Archive.cpp`
 - **size_t** (3 connections)
-- **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
-- *... and 17 more nodes in this community*
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 462](Community_462.md) (8 shared connections)
+- [Community 503](Community_503.md) (11 shared connections)
 - [Community 166](Community_166.md) (5 shared connections)
-- [Community 164](Community_164.md) (5 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
+- [Community 222](Community_222.md) (4 shared connections)
 - [Community 47](Community_47.md) (3 shared connections)
 - [Community 466](Community_466.md) (3 shared connections)
 - [Community 285](Community_285.md) (2 shared connections)
 - [Community 122](Community_122.md) (2 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 164](Community_164.md) (2 shared connections)
 - [Community 9](Community_9.md) (2 shared connections)
 - [Community 349](Community_349.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 145](Community_145.md) (1 shared connections)
+- [Community 462](Community_462.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `DEV.md`
 - `extern/lzma/7zStream.c`
 - `extern/lzma/7zTypes.h`
@@ -57,8 +58,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 113 (85%)
-- INFERRED: 20 (15%)
+- EXTRACTED: 114 (84%)
+- INFERRED: 22 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

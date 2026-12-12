@@ -1,11 +1,18 @@
 # Community 92
 
-> 38 nodes
+> 47 nodes
 
 ## Key Concepts
 
 - **AndroidMenu** (44 connections) — `src/android/AndroidMenu.hpp`
+- **.draw()** (13 connections) — `src/android/AndroidMenu.hpp`
+- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
+- **lowerOf()** (4 connections) — `src/android/AndroidMenu.cpp`
+- **main()** (3 connections) — `tests/android_menu_preview.cpp`
+- **.refreshDrives()** (2 connections) — `src/android/AndroidMenu.hpp`
+- **dragScroll()** (2 connections) — `src/android/AndroidMenu.cpp`
 - **.refresh()** (1 connections) — `src/android/AndroidMenu.hpp`
+- **string** (1 connections)
 - **string** (1 connections)
 - **vector** (1 connections)
 - **cartKey** (1 connections) — `src/android/AndroidMenu.hpp`
@@ -22,31 +29,26 @@
 - **hwSlot** (1 connections) — `src/android/AndroidMenu.hpp`
 - **importDir** (1 connections) — `src/android/AndroidMenu.hpp`
 - **keysPage** (1 connections) — `src/android/AndroidMenu.hpp`
-- **mounted** (1 connections) — `src/android/AndroidMenu.hpp`
-- **open** (1 connections) — `src/android/AndroidMenu.hpp`
-- **portDev** (1 connections) — `src/android/AndroidMenu.hpp`
-- **reqCartKey** (1 connections) — `src/android/AndroidMenu.hpp`
-- **reqClick** (1 connections) — `src/android/AndroidMenu.hpp`
-- **reqHw** (1 connections) — `src/android/AndroidMenu.hpp`
-- **reqKeyPress** (1 connections) — `src/android/AndroidMenu.hpp`
-- *... and 13 more nodes in this community*
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 186](Community_186.md) (3 shared connections)
-- [Community 383](Community_383.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
-- [Community 537](Community_537.md) (1 shared connections)
+- [Community 32](Community_32.md) (6 shared connections)
+- [Community 58](Community_58.md) (4 shared connections)
+- [Community 537](Community_537.md) (3 shared connections)
+- [Community 371](Community_371.md) (2 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
 
 ## Source Files
 
+- `src/android/AndroidMenu.cpp`
 - `src/android/AndroidMenu.hpp`
+- `tests/android_menu_preview.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 57 (89%)
+- INFERRED: 7 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---
