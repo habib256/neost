@@ -1,36 +1,50 @@
 # Community 325
 
-> 14 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Device** (15 connections) — `src/io/PortDevices.hpp`
-- **Bat2** (1 connections) — `src/io/PortDevices.hpp`
-- **Count** (1 connections) — `src/io/PortDevices.hpp`
-- **Cricket** (1 connections) — `src/io/PortDevices.hpp`
-- **JeanneDArc** (1 connections) — `src/io/PortDevices.hpp`
-- **LeaderBoard** (1 connections) — `src/io/PortDevices.hpp`
-- **Multiface** (1 connections) — `src/io/PortDevices.hpp`
-- **MusicMaster** (1 connections) — `src/io/PortDevices.hpp`
-- **None** (1 connections) — `src/io/PortDevices.hpp`
-- **ProSound** (1 connections) — `src/io/PortDevices.hpp`
-- **Rugby** (1 connections) — `src/io/PortDevices.hpp`
-- **Soccer** (1 connections) — `src/io/PortDevices.hpp`
-- **TenthFrame** (1 connections) — `src/io/PortDevices.hpp`
-- **Urc** (1 connections) — `src/io/PortDevices.hpp`
+- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
+- **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
+- **ym_c10_noise_logic.cpp** (8 connections) — `tests/ym_c10_noise_logic.cpp`
+- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
+- **.synthBlock()** (5 connections) — `src/core/YM2149.hpp`
+- **.synthesize()** (5 connections) — `src/core/YM2149.hpp`
+- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
+- **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
+- **setReg()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
+- **testYmC10Noise()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
+- **YM2149::dacTable()** (3 connections) — `src/core/YM2149.cpp`
+- **YM2149::tapApplyRegs()** (3 connections) — `src/core/YM2149.cpp`
+- **swing()** (3 connections) — `tests/ym_c10_noise_logic.cpp`
+- **mergeVoice()** (2 connections) — `src/core/YM2149.cpp`
+- **tonePeriod()** (2 connections) — `src/core/YM2149.cpp`
+- **array** (2 connections)
+- **vector** (2 connections)
+- **YM2149** (1 connections)
 
 ## Relationships
 
-- [Community 196](Community_196.md) (2 shared connections)
+- [Community 28](Community_28.md) (22 shared connections)
+- [Community 475](Community_475.md) (6 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 398](Community_398.md) (3 shared connections)
+- [Community 402](Community_402.md) (2 shared connections)
+- [Community 467](Community_467.md) (2 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
+- [Community 381](Community_381.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/PortDevices.hpp`
+- `src/core/YM2149.cpp`
+- `src/core/YM2149.hpp`
+- `tests/ym_c10_noise_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 58 (83%)
+- INFERRED: 12 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

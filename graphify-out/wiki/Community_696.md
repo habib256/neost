@@ -1,30 +1,28 @@
 # Community 696
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **ExtendedRig** (7 connections) — `tests/scc_extended_read_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_extended_read_logic.cpp`
-- **.read()** (3 connections) — `tests/scc_extended_read_logic.cpp`
-- **.extended()** (2 connections) — `tests/scc_extended_read_logic.cpp`
-- **.ExtendedRig()** (2 connections) — `tests/scc_extended_read_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_extended_read_logic.cpp`
+- **MediaAction** (6 connections) — `src/libretro/Osk.hpp`
+- **Next** (1 connections) — `src/libretro/Osk.hpp`
+- **Previous** (1 connections) — `src/libretro/Osk.hpp`
+- **ToggleDrive** (1 connections) — `src/libretro/Osk.hpp`
+- **ToggleTray** (1 connections) — `src/libretro/Osk.hpp`
 
 ## Relationships
 
-- [Community 270](Community_270.md) (3 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_extended_read_logic.cpp`
+- `src/libretro/Osk.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (75%)
-- INFERRED: 3 (25%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

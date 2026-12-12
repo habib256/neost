@@ -1,30 +1,28 @@
 # Community 647
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Kind** (10 connections) — `tests/ipf_image_logic.cpp`
-- **BAD_DATA_CRC** (1 connections) — `tests/ipf_image_logic.cpp`
-- **BAD_ID_CRC** (1 connections) — `tests/ipf_image_logic.cpp`
-- **DELETED** (1 connections) — `tests/ipf_image_logic.cpp`
-- **NO_DAM** (1 connections) — `tests/ipf_image_logic.cpp`
-- **NORMAL** (1 connections) — `tests/ipf_image_logic.cpp`
-- **WEAK** (1 connections) — `tests/ipf_image_logic.cpp`
-- **WEAK_BYTE** (1 connections) — `tests/ipf_image_logic.cpp`
+- **Consignes de travail pour NeoST** (6 connections) — `CLAUDE.md`
+- **Où documenter le travail** (2 connections) — `CLAUDE.md`
+- **Compilation et essais** (1 connections) — `CLAUDE.md`
+- **Fidélité matérielle et sources** (1 connections) — `CLAUDE.md`
+- **Méthode de travail** (1 connections) — `CLAUDE.md`
+- **Repères matériels et médias** (1 connections) — `CLAUDE.md`
+- **Références par sujet** (1 connections) — `CLAUDE.md`
 
 ## Relationships
 
-- [Community 78](Community_78.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ipf_image_logic.cpp`
+- `CLAUDE.md`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

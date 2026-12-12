@@ -1,28 +1,29 @@
 # Community 640
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **6. Inventaire de synthèse** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Cited Findings** (2 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Stats** (7 connections) — `src/net/MidiRing.hpp`
+- **accepted** (1 connections) — `src/net/MidiRing.hpp`
+- **duplicate** (1 connections) — `src/net/MidiRing.hpp`
+- **foreign** (1 connections) — `src/net/MidiRing.hpp`
+- **lost** (1 connections) — `src/net/MidiRing.hpp`
+- **malformed** (1 connections) — `src/net/MidiRing.hpp`
+- **overflow** (1 connections) — `src/net/MidiRing.hpp`
 
 ## Relationships
 
-- [Community 692](Community_692.md) (1 shared connections)
-- [Community 181](Community_181.md) (1 shared connections)
+- [Community 213](Community_213.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- `src/net/MidiRing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

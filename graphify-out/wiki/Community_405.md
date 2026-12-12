@@ -1,39 +1,59 @@
 # Community 405
 
-> 13 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Ext** (14 connections) — `src/io/Fpu.hpp`
-- **.genOp()** (14 connections) — `src/io/Fpu.hpp`
-- **.dToExt()** (5 connections) — `src/io/Fpu.hpp`
-- **.romConstant()** (5 connections) — `src/io/Fpu.hpp`
-- **.setCC()** (5 connections) — `src/io/Fpu.hpp`
-- **.toE()** (5 connections) — `src/io/Fpu.hpp`
-- **.toF()** (4 connections) — `src/io/Fpu.hpp`
-- **11. FPU 68881 — opérations et conversions (actualisé le 2026-10-18)** (4 connections) — `docs/HATARI_MAPPING.md`
-- **.extToD()** (3 connections) — `src/io/Fpu.hpp`
-- **.Ext()** (1 connections) — `src/io/Fpu.hpp`
-- **man** (1 connections) — `src/io/Fpu.hpp`
-- **pad_** (1 connections) — `src/io/Fpu.hpp`
-- **se** (1 connections) — `src/io/Fpu.hpp`
+- **HayesModem.cpp** (37 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
+- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
+- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
+- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
+- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
+- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
+- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
+- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
+- **string** (7 connections)
+- **dial_** (6 connections) — `src/net/HayesModem.hpp`
+- **.dropIncoming()** (6 connections) — `src/net/HayesModem.hpp`
+- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
+- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
+- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
+- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
+- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
+- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::~HayesModem()** (3 connections) — `src/net/HayesModem.cpp`
+- **.pollRing()** (2 connections) — `src/net/HayesModem.hpp`
 
 ## Relationships
 
-- [Community 143](Community_143.md) (18 shared connections)
-- [Community 177](Community_177.md) (8 shared connections)
-- [Community 15](Community_15.md) (2 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
+- [Community 56](Community_56.md) (20 shared connections)
+- [Community 572](Community_572.md) (10 shared connections)
+- [Community 466](Community_466.md) (5 shared connections)
+- [Community 537](Community_537.md) (4 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 594](Community_594.md) (3 shared connections)
+- [Community 70](Community_70.md) (2 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 551](Community_551.md) (2 shared connections)
+- [Community 227](Community_227.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `src/io/Fpu.hpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (65%)
-- INFERRED: 16 (35%)
+- EXTRACTED: 92 (73%)
+- INFERRED: 34 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

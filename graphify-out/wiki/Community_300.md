@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **CompDiskCatalog** (33 connections) — `src/io/CompDisks.hpp`
+- **CompDiskCatalog** (32 connections) — `src/io/CompDisks.hpp`
 - **CompDiskInfo** (9 connections) — `src/io/CompDisks.hpp`
 - **FingerprintCache** (6 connections) — `src/io/CompDisks.hpp`
 - **Key** (4 connections) — `src/io/CompDisks.hpp`
@@ -33,11 +33,10 @@
 
 ## Relationships
 
-- [Community 165](Community_165.md) (15 shared connections)
+- [Community 247](Community_247.md) (15 shared connections)
 - [Community 573](Community_573.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
 - [Community 11](Community_11.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
 - [Community 558](Community_558.md) (1 shared connections)
 
 ## Source Files
@@ -46,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 52 (98%)
+- EXTRACTED: 51 (98%)
 - INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 

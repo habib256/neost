@@ -1,33 +1,26 @@
 # Community 694
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **run()** (10 connections) — `tests/blitter_share_gap_logic.cpp`
-- **Slice** (5 connections) — `tests/blitter_share_gap_logic.cpp`
-- **testBlitterShareGap()** (3 connections) — `tests/blitter_share_gap_logic.cpp`
-- **vector** (1 connections)
-- **accesses** (1 connections) — `tests/blitter_share_gap_logic.cpp`
-- **last** (1 connections) — `tests/blitter_share_gap_logic.cpp`
-- **start** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **** (4 connections) — `src/io/IpfImage.hpp`
+- **CELL_0** (1 connections) — `src/io/IpfImage.hpp`
+- **CELL_1** (1 connections) — `src/io/IpfImage.hpp`
+- **CELL_WEAK** (1 connections) — `src/io/IpfImage.hpp`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 467](Community_467.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_share_gap_logic.cpp`
+- `src/io/IpfImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (67%)
-- INFERRED: 5 (33%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

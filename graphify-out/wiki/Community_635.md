@@ -1,33 +1,55 @@
 # Community 635
 
-> 8 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **Isp1160::dataPortRead()** (6 connections) — `src/io/Isp1160.cpp`
-- **.dataPortWrite()** (5 connections) — `src/io/Isp1160.hpp`
-- **.finishFifo()** (4 connections) — `src/io/Isp1160.hpp`
-- **.trace()** (4 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::poll()** (4 connections) — `src/io/Isp1160.cpp`
-- **.readReg()** (3 connections) — `src/io/Isp1160.hpp`
-- **.is32()** (3 connections) — `src/io/Isp1160.hpp`
-- **.updateIrq()** (2 connections) — `src/io/Isp1160.hpp`
+- **Cartographie Hatari ↔ NeoST — audit de correspondance** (13 connections) — `docs/HATARI_MAPPING.md`
+- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
+- **.applyHpfStereo()** (7 connections) — `src/core/DmaSound.hpp`
+- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Prochains travaux de précision** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **5. PSG / YM2149 (psg.c, sound.c)** (6 connections) — `docs/HATARI_MAPPING.md`
+- **6. Son DMA STE / Microwire / LMC1992 (dmaSnd.c)** (6 connections) — `docs/HATARI_MAPPING.md`
+- **P3 — Comportement / protocole (IRQ, registres, resets)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Audit de cartographie Hatari ↔ NeoST — tables du 2026-07-08 (archive)** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **docs/HATARI_DIVERGENCES.md** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **P4 — Audio (registre-exactitude et chaîne STE)** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.onHbl()** (2 connections) — `src/core/DmaSound.hpp`
+- **Commentaires code (signalés au passage)** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **DEV.md** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **✗ Candidats réfutés (mémo anti-faux-positifs)** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **CHANGELOG.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **docs/CYCLE_ACCURACY.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **TODO.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Suites de cet audit** (1 connections) — `docs/HATARI_MAPPING.md`
 
 ## Relationships
 
-- [Community 45](Community_45.md) (8 shared connections)
-- [Community 475](Community_475.md) (6 shared connections)
-- [Community 585](Community_585.md) (1 shared connections)
+- [Community 396](Community_396.md) (3 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 232](Community_232.md) (2 shared connections)
+- [Community 389](Community_389.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Isp1160.cpp`
-- `src/io/Isp1160.hpp`
+- `docs/HATARI_MAPPING.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (87%)
-- INFERRED: 3 (13%)
+- EXTRACTED: 32 (53%)
+- INFERRED: 28 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

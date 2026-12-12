@@ -1,23 +1,21 @@
 # Community 191
 
-> 88 nodes
+> 86 nodes
 
 ## Key Concepts
 
 - **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
 - **Source** (52 connections) — `src/core/Scheduler.hpp`
-- **Machine::stepInstruction()** (12 connections) — `src/core/Machine.cpp`
-- **Machine::runFrameBody_()** (11 connections) — `src/core/Machine.cpp`
+- **.runMfpTimersTo()** (10 connections) — `src/core/Scheduler.hpp`
+- **.scanNextDue()** (9 connections) — `src/core/Scheduler.hpp`
+- **.syncTo()** (9 connections) — `src/core/Scheduler.hpp`
 - **StateSources** (5 connections) — `src/core/Scheduler.hpp`
-- **.endRun()** (5 connections) — `src/core/Scheduler.hpp`
-- **.setDispatchHooks()** (5 connections) — `src/core/Scheduler.hpp`
 - **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
 - **function** (5 connections)
-- **.beginFrame_()** (4 connections) — `src/core/Machine.hpp`
-- **.finalizeFrame_()** (4 connections) — `src/core/Machine.hpp`
-- **.runBlitterTo()** (4 connections) — `src/core/Scheduler.hpp`
-- **.beginRun()** (3 connections) — `src/core/Scheduler.hpp`
+- **.ctz64()** (4 connections) — `src/core/Scheduler.hpp`
 - **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
+- **Super Hang-On : le vrai coupable était `MFP_UpdateTimers` — que j'avais porté puis retiré le matin même (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **3.1 Ordonnanceur — du balayage linéaire au minimum tenu à jour** (3 connections) — `docs/PERFORMANCE.md`
 - **.armedInvariant()** (2 connections) — `src/core/Scheduler.hpp`
 - **.isMfpTimer()** (2 connections) — `src/core/Scheduler.hpp`
 - **.peekNextDue()** (2 connections) — `src/core/Scheduler.hpp`
@@ -29,33 +27,35 @@
 - **SRC_COUNT** (2 connections) — `src/core/Scheduler.hpp`
 - **.Scheduler()** (1 connections) — `src/core/Scheduler.hpp`
 - **array** (1 connections)
-- *... and 63 more nodes in this community*
+- **armed_** (1 connections) — `src/core/Scheduler.hpp`
+- **cb_** (1 connections) — `src/core/Scheduler.hpp`
+- *... and 61 more nodes in this community*
 
 ## Relationships
 
 - [Community 214](Community_214.md) (20 shared connections)
-- [Community 7](Community_7.md) (10 shared connections)
-- [Community 10](Community_10.md) (10 shared connections)
+- [Community 6](Community_6.md) (16 shared connections)
 - [Community 467](Community_467.md) (6 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 179](Community_179.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 255](Community_255.md) (2 shared connections)
+- [Community 71](Community_71.md) (4 shared connections)
+- [Community 402](Community_402.md) (2 shared connections)
+- [Community 163](Community_163.md) (2 shared connections)
 - [Community 475](Community_475.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
+- [Community 487](Community_487.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
+- `CHANGELOG.md`
+- `docs/PERFORMANCE.md`
 - `src/core/Scheduler.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 135 (85%)
-- INFERRED: 24 (15%)
+- EXTRACTED: 133 (88%)
+- INFERRED: 19 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

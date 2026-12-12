@@ -1,33 +1,30 @@
 # Community 579
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **archive_total_logic.cpp** (13 connections) — `tests/archive_total_logic.cpp`
-- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
-- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
-- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
-- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
-- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
+- **Server** (8 connections) — `tools/drive_explore.py`
+- **.cmd()** (4 connections) — `tools/drive_explore.py`
+- **.fields()** (3 connections) — `tools/drive_explore.py`
+- **.close()** (2 connections) — `tools/drive_explore.py`
+- **.tail()** (2 connections) — `tools/drive_explore.py`
+- **.__init__()** (1 connections) — `tools/drive_explore.py`
+- **Le serveur NeoST au bout d'un tuyau : une commande, une réponse.** (1 connections) — `tools/drive_explore.py`
+- **Réponse « frame=… screen=… ram=… nom=0x… » → dictionnaire.** (1 connections) — `tools/drive_explore.py`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (4 shared connections)
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/archive_total_logic.cpp`
+- `tools/drive_explore.py`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

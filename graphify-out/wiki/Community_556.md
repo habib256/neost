@@ -1,30 +1,33 @@
 # Community 556
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Port** (9 connections) — `src/io/PortDevices.hpp`
-- **CartButton** (1 connections) — `src/io/PortDevices.hpp`
-- **Count** (1 connections) — `src/io/PortDevices.hpp`
-- **Joy0** (1 connections) — `src/io/PortDevices.hpp`
-- **Joy1** (1 connections) — `src/io/PortDevices.hpp`
-- **Printer** (1 connections) — `src/io/PortDevices.hpp`
-- **Rs232** (1 connections) — `src/io/PortDevices.hpp`
+- **PriorityRig** (9 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.write()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.acknowledge()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.pop()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.PriorityRig()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_ack_priority_logic.cpp`
 
 ## Relationships
 
-- [Community 196](Community_196.md) (2 shared connections)
-- [Community 562](Community_562.md) (1 shared connections)
+- [Community 85](Community_85.md) (4 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/PortDevices.hpp`
+- `tests/scc_ack_priority_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (89%)
-- INFERRED: 1 (11%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,65 +1,57 @@
 # Community 38
 
-> 60 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **time** (23 connections)
-- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
-- **run_perfbench.py** (22 connections) — `tools/run_perfbench.py`
-- **bench_badmood.py** (19 connections) — `tools/bench_badmood.py`
-- **bench_badmood_dfb1.py** (15 connections) — `tools/bench_badmood_dfb1.py`
-- **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
-- **main()** (13 connections) — `tools/bench_badmood.py`
-- **run_closure_intro_guard.py** (13 connections) — `tools/run_closure_intro_guard.py`
-- **default_module()** (10 connections) — `tools/run_libretro.py`
-- **host_info()** (10 connections) — `tools/run_perfbench.py`
-- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
-- **main()** (9 connections) — `tools/run_closure_intro_guard.py`
-- **measure()** (8 connections) — `tools/bench_badmood_dfb1.py`
-- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
-- **main()** (7 connections) — `tools/libretro_corpus.py`
-- **worker()** (7 connections) — `tools/libretro_sync_campaign.py`
-- **run()** (7 connections) — `tools/run_perfbench.py`
-- **multiprocessing** (7 connections)
-- **platform** (7 connections)
-- **launcher()** (6 connections) — `tools/bench_badmood.py`
-- **prepare_hatari()** (6 connections) — `tools/bench_badmood.py`
-- **budget()** (6 connections) — `tools/run_perfbench.py`
-- **_cpu_name()** (6 connections) — `tools/run_perfbench.py`
-- **measure_load()** (6 connections) — `tools/run_perfbench.py`
-- **apply()** (5 connections) — `tools/libretro_sync_campaign.py`
-- *... and 35 more nodes in this community*
+- **Scope** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **Precision** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **FloatFlags** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **FpuEnv.h** (8 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.setPrecision()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **MFloat80.h** (5 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **.serialize()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.serialize()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **.Scope()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.operator=()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **ALL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **DIV_BY_ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **INEXACT** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **OVFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **SIG_NAN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **UNFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **restoreFlags** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **savedFlags** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **savedLimits** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **savedMode** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **savedPrecision** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **DOUBLE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **EXTENDED** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **SINGLE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 
 ## Relationships
 
-- [Community 142](Community_142.md) (32 shared connections)
-- [Community 81](Community_81.md) (28 shared connections)
-- [Community 41](Community_41.md) (15 shared connections)
-- [Community 39](Community_39.md) (10 shared connections)
-- [Community 18](Community_18.md) (8 shared connections)
-- [Community 95](Community_95.md) (7 shared connections)
-- [Community 565](Community_565.md) (7 shared connections)
-- [Community 58](Community_58.md) (6 shared connections)
-- [Community 23](Community_23.md) (4 shared connections)
-- [Community 646](Community_646.md) (3 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
+- [Community 63](Community_63.md) (7 shared connections)
+- [Community 145](Community_145.md) (6 shared connections)
+- [Community 98](Community_98.md) (4 shared connections)
+- [Community 284](Community_284.md) (2 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 424](Community_424.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 202](Community_202.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/bench_badmood.py`
-- `tools/bench_badmood_dfb1.py`
-- `tools/libretro_corpus.py`
-- `tools/libretro_sync_campaign.py`
-- `tools/run_closure_intro_guard.py`
-- `tools/run_libretro.py`
-- `tools/run_perfbench.py`
+- `extern/moira/Moira/FPU/FPU.h`
+- `extern/moira/Moira/FPU/FpuEnv.h`
+- `extern/moira/Moira/FPU/MFloat80.h`
 
 ## Audit Trail
 
-- EXTRACTED: 238 (98%)
-- INFERRED: 4 (2%)
+- EXTRACTED: 44 (92%)
+- INFERRED: 4 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

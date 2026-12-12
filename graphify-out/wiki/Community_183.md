@@ -1,48 +1,54 @@
 # Community 183
 
-> 22 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **live** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.checkArea()** (19 connections) — `src/io/GemdosHd.hpp`
+- **ProcPaths** (11 connections) — `src/io/GemdosHd.hpp`
+- **.readLong()** (11 connections) — `src/io/GemdosHd.hpp`
+- **.ensureEntry()** (10 connections) — `src/io/GemdosHd.hpp`
+- **.chainEntry()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.currentBasepage()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.procEntry()** (7 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::reapDead()** (7 connections) — `src/io/GemdosHd.cpp`
+- **ForcedHandle** (6 connections) — `src/io/GemdosHd.hpp`
+- **.effectiveState()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.freezeChildren()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.readByte()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.setCurrentPath()** (6 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::currentDrive()** (6 connections) — `src/io/GemdosHd.cpp`
+- **.backingHandle()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.currentPath()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::currentBasepage()** (4 connections) — `src/io/GemdosHd.cpp`
+- **.getValidFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 195](Community_195.md) (5 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
-- [Community 537](Community_537.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 487](Community_487.md) (30 shared connections)
+- [Community 17](Community_17.md) (27 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 371](Community_371.md) (3 shared connections)
+- [Community 402](Community_402.md) (2 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (77%)
-- INFERRED: 9 (23%)
+- EXTRACTED: 79 (65%)
+- INFERRED: 43 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

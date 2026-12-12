@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **CLAUDE.md** (38 connections) — `CLAUDE.md`
+- **CLAUDE.md** (41 connections) — `CLAUDE.md`
 - **TODO.md** (32 connections) — `TODO.md`
 - **CHANGELOG.md** (29 connections) — `CHANGELOG.md`
 - **README.md** (22 connections) — `README.md`
@@ -19,9 +19,9 @@
 - **DEV.md** (9 connections) — `DEV.md`
 - **EXTENSIONS.md** (9 connections) — `docs/EXTENSIONS.md`
 - **FX68K_BENCH.md** (9 connections) — `docs/FX68K_BENCH.md`
+- **MIGRATION_MOIRA_070.md** (9 connections) — `docs/MIGRATION_MOIRA_070.md`
 - **PERFORMANCE.md** (9 connections) — `docs/PERFORMANCE.md`
 - **HARDWARE_SOURCES.md** (8 connections) — `docs/HARDWARE_SOURCES.md`
-- **MIGRATION_MOIRA_070.md** (8 connections) — `docs/MIGRATION_MOIRA_070.md`
 - **NETUSBEE.md** (8 connections) — `docs/NETUSBEE.md`
 - **CPU_SWAP_GATE.md** (7 connections) — `docs/CPU_SWAP_GATE.md`
 - **HATARI_MAPPING.md** (7 connections) — `docs/HATARI_MAPPING.md`
@@ -34,17 +34,17 @@
 ## Relationships
 
 - [Community 369](Community_369.md) (4 shared connections)
-- [Community 176](Community_176.md) (2 shared connections)
+- [Community 635](Community_635.md) (2 shared connections)
 - [Community 481](Community_481.md) (2 shared connections)
-- [Community 153](Community_153.md) (2 shared connections)
-- [Community 412](Community_412.md) (1 shared connections)
+- [Community 478](Community_478.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 181](Community_181.md) (1 shared connections)
-- [Community 411](Community_411.md) (1 shared connections)
+- [Community 647](Community_647.md) (1 shared connections)
+- [Community 382](Community_382.md) (1 shared connections)
 - [Community 567](Community_567.md) (1 shared connections)
+- [Community 545](Community_545.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
 - [Community 272](Community_272.md) (1 shared connections)
-- [Community 353](Community_353.md) (1 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
 
 ## Source Files
 
@@ -71,7 +71,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 234 (100%)
+- EXTRACTED: 237 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

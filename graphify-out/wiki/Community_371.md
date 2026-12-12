@@ -1,6 +1,6 @@
 # Community 371
 
-> 72 nodes
+> 71 nodes
 
 ## Key Concepts
 
@@ -17,6 +17,7 @@
 - **.write8Slow()** (14 connections) — `src/core/Bus.hpp`
 - **.busFaultN()** (14 connections) — `src/core/Bus.hpp`
 - **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
 - **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
 - **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
 - **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
@@ -28,23 +29,22 @@
 - **.protectedBusCycle()** (9 connections) — `src/core/Bus.hpp`
 - **.cartPortSelect()** (9 connections) — `src/core/Bus.hpp`
 - **Bus::heatLocate()** (9 connections) — `src/core/Bus.cpp`
-- **.ramCycleMask()** (9 connections) — `src/core/Bus.hpp`
-- *... and 47 more nodes in this community*
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (50 shared connections)
-- [Community 475](Community_475.md) (26 shared connections)
-- [Community 9](Community_9.md) (25 shared connections)
-- [Community 255](Community_255.md) (16 shared connections)
+- [Community 14](Community_14.md) (44 shared connections)
+- [Community 127](Community_127.md) (34 shared connections)
+- [Community 9](Community_9.md) (21 shared connections)
+- [Community 594](Community_594.md) (15 shared connections)
+- [Community 402](Community_402.md) (14 shared connections)
 - [Community 27](Community_27.md) (11 shared connections)
-- [Community 296](Community_296.md) (8 shared connections)
+- [Community 187](Community_187.md) (8 shared connections)
 - [Community 141](Community_141.md) (7 shared connections)
-- [Community 13](Community_13.md) (7 shared connections)
-- [Community 594](Community_594.md) (6 shared connections)
 - [Community 130](Community_130.md) (6 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
 - [Community 499](Community_499.md) (5 shared connections)
-- [Community 12](Community_12.md) (5 shared connections)
+- [Community 481](Community_481.md) (4 shared connections)
 
 ## Source Files
 
@@ -58,16 +58,13 @@
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
 - `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
 - `src/core/Shifter.hpp`
 - `src/gui/DebugWindows.cpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 159 (38%)
-- INFERRED: 258 (62%)
+- EXTRACTED: 154 (37%)
+- INFERRED: 262 (63%)
 - AMBIGUOUS: 0 (0%)
 
 ---

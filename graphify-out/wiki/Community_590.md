@@ -1,33 +1,44 @@
 # Community 590
 
-> 9 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **FirstResetRig** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.FirstResetRig()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **Scc** (1 connections)
-- **channel** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **scc** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
+- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
+- **.mouseEvent()** (8 connections) — `src/io/Ikbd.hpp`
+- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
+- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
+- **.sendAbsMousePos()** (6 connections) — `src/io/Ikbd.hpp`
+- **.sendAutoJoysticks()** (5 connections) — `src/io/Ikbd.hpp`
+- **.sendOnMouseAction()** (5 connections) — `src/io/Ikbd.hpp`
+- **.effectiveButtons()** (4 connections) — `src/io/Ikbd.hpp`
+- **.lineFree()** (4 connections) — `src/io/Ikbd.hpp`
+- **.sendAutoJoysticksMonitoring()** (4 connections) — `src/io/Ikbd.hpp`
+- **.updateInternalAbsPos()** (3 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 214](Community_214.md) (4 shared connections)
-- [Community 270](Community_270.md) (3 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 86](Community_86.md) (16 shared connections)
+- [Community 7](Community_7.md) (14 shared connections)
+- [Community 423](Community_423.md) (8 shared connections)
+- [Community 438](Community_438.md) (2 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 744](Community_744.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_first_error_reset_logic.cpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (84%)
-- INFERRED: 3 (16%)
+- EXTRACTED: 44 (65%)
+- INFERRED: 24 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

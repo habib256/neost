@@ -1,17 +1,15 @@
 # Community 382
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **NeoST** (3 connections) — `AGENTS.md`
-- **AGENTS.md** (1 connections) — `AGENTS.md`
-- **Graphify** (1 connections) — `AGENTS.md`
-- **Objectif matériel** (1 connections) — `AGENTS.md`
+- **AGENTS.md** (2 connections) — `AGENTS.md`
+- **NeoST** (1 connections) — `AGENTS.md`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
@@ -19,7 +17,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

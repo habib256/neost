@@ -1,68 +1,60 @@
 # Community 113
 
-> 39 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **.setDateTime()** (18 connections) — `src/io/Rtc.hpp`
-- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
-- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
-- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
-- **.setSecondCycles()** (12 connections) — `src/io/Rtc.hpp`
-- **.write8()** (11 connections) — `src/io/Rtc.hpp`
-- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
-- **.serialize()** (10 connections) — `src/io/Rtc.hpp`
-- **.setClock()** (10 connections) — `src/io/Rtc.hpp`
-- **testRtcSecond()** (8 connections) — `tests/selftest_logic.cpp`
-- **.read8()** (7 connections) — `src/io/Rtc.hpp`
-- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
-- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **.syncDsp()** (6 connections) — `src/core/Machine.hpp`
-- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
-- **Machine::freezeHostClocks()** (5 connections) — `src/core/Machine.cpp`
-- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
-- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
-- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
-- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
-- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_bank_logic.cpp`
-- *... and 14 more nodes in this community*
+- **run_cdrom.py** (32 connections) — `tools/run_cdrom.py`
+- **iso_image()** (15 connections) — `tools/run_cdrom.py`
+- **main()** (15 connections) — `tools/run_cdrom.py`
+- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
+- **audio_track()** (8 connections) — `tools/run_cdrom.py`
+- **audio_body()** (6 connections) — `tools/run_cdrom.py`
+- **judge()** (6 connections) — `tools/run_cdrom.py`
+- **judge_audio()** (6 connections) — `tools/run_cdrom.py`
+- **judge_sound()** (6 connections) — `tools/run_cdrom.py`
+- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
+- **read_wav()** (5 connections) — `tools/run_cdrom.py`
+- **audio_commands()** (4 connections) — `tools/run_cdrom.py`
+- **both16()** (4 connections) — `tools/run_cdrom.py`
+- **both32()** (4 connections) — `tools/run_cdrom.py`
+- **dir_record()** (4 connections) — `tools/run_cdrom.py`
+- **case_playlist_cd_without_drive()** (4 connections) — `tools/run_libretro.py`
+- **commands()** (3 connections) — `tools/run_cdrom.py`
+- **falcon_mic_preamble()** (3 connections) — `tools/run_cdrom.py`
+- **falcon_unmute_preamble()** (3 connections) — `tools/run_cdrom.py`
+- **run()** (3 connections) — `tools/run_cdrom.py`
+- **body()** (1 connections) — `tools/run_cdrom.py`
+- **put()** (1 connections) — `tools/run_cdrom.py`
+- **want()** (1 connections) — `tools/run_cdrom.py`
+- **want()** (1 connections) — `tools/run_cdrom.py`
+- **psg_adc()** (1 connections) — `tools/run_libretro.py`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 87](Community_87.md) (23 shared connections)
-- [Community 214](Community_214.md) (19 shared connections)
-- [Community 127](Community_127.md) (7 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 475](Community_475.md) (6 shared connections)
-- [Community 7](Community_7.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 255](Community_255.md) (2 shared connections)
-- [Community 467](Community_467.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
+- [Community 204](Community_204.md) (12 shared connections)
+- [Community 646](Community_646.md) (9 shared connections)
+- [Community 3](Community_3.md) (8 shared connections)
+- [Community 81](Community_81.md) (3 shared connections)
+- [Community 159](Community_159.md) (3 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
+- [Community 142](Community_142.md) (3 shared connections)
+- [Community 171](Community_171.md) (2 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 111](Community_111.md) (1 shared connections)
+- [Community 80](Community_80.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/io/Rtc.hpp`
-- `tests/rtc_bank_logic.cpp`
-- `tests/rtc_elapsed_differential_logic.cpp`
-- `tests/rtc_long_elapsed_logic.cpp`
-- `tests/rtc_long_phase_logic.cpp`
-- `tests/rtc_timer_logic.cpp`
-- `tests/rtc_write_only_logic.cpp`
-- `tests/selftest_logic.cpp`
+- `tools/run_cdrom.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 78 (49%)
-- INFERRED: 80 (51%)
+- EXTRACTED: 101 (95%)
+- INFERRED: 5 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,32 +1,51 @@
 # Community 418
 
-> 9 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **QuartzInfo** (7 connections) — `src/core/Pacing.hpp`
-- **quartzInfo()** (4 connections) — `src/core/Pacing.hpp`
-- **parseQuartz()** (3 connections) — `src/core/Pacing.hpp`
-- **setQuartzGlobal()** (3 connections) — `src/core/Pacing.hpp`
-- **busHz** (1 connections) — `src/core/Pacing.hpp`
-- **cpuHz** (1 connections) — `src/core/Pacing.hpp`
-- **label** (1 connections) — `src/core/Pacing.hpp`
-- **mclkHz** (1 connections) — `src/core/Pacing.hpp`
-- **name** (1 connections) — `src/core/Pacing.hpp`
+- **Rig** (27 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.data()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **live** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **psg** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **sched** (1 connections) — `tests/stx_sector_dam_logic.cpp`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (4 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 214](Community_214.md) (6 shared connections)
+- [Community 195](Community_195.md) (5 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Pacing.hpp`
+- `tests/stx_sector_dam_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 37 (77%)
+- INFERRED: 11 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

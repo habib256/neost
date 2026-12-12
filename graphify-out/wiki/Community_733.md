@@ -1,28 +1,25 @@
 # Community 733
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Audio::Audio()** (4 connections) — `src/audio/Audio.cpp`
-- **.stop()** (2 connections) — `src/audio/Audio.hpp`
-- **DmaSound** (1 connections)
-- **YM2149** (1 connections)
+- **retro_vfs_interface_info** (3 connections) — `src/libretro/libretro.h`
+- **iface** (1 connections) — `src/libretro/libretro.h`
+- **required_interface_version** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.cpp`
-- `src/audio/Audio.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

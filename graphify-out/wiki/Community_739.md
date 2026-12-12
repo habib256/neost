@@ -1,27 +1,24 @@
 # Community 739
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Output** (7 connections) — `src/core/Crossbar.hpp`
-- **Headphone** (1 connections) — `src/core/Crossbar.hpp`
-- **Monitor** (1 connections) — `src/core/Crossbar.hpp`
-- **Speaker** (1 connections) — `src/core/Crossbar.hpp`
+- **ScrollWrite** (3 connections) — `src/core/Shifter.hpp`
+- **count** (1 connections) — `src/core/Shifter.hpp`
+- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 609](Community_609.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

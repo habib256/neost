@@ -1,6 +1,6 @@
 # Community 565
 
-> 106 nodes
+> 103 nodes
 
 ## Key Concepts
 
@@ -10,12 +10,12 @@
 - **slang_to_glsl.py** (15 connections) — `tools/slang_to_glsl.py`
 - **check_doc_claims.py** (13 connections) — `tools/check_doc_claims.py`
 - **check_glsl.py** (13 connections) — `tools/check_glsl.py`
+- **stat** (12 connections)
 - **main()** (11 connections) — `tools/render_shaders.py`
 - **main()** (10 connections) — `tools/check_glsl.py`
 - **main()** (10 connections) — `tools/import_floppy_dats.py`
 - **check_slang.py** (10 connections) — `tools/check_slang.py`
 - **undocumented()** (9 connections) — `tools/check_release.py`
-- **check_fmovecr_oracle.py** (9 connections) — `tools/check_fmovecr_oracle.py`
 - **expand()** (8 connections) — `tools/slang_to_glsl.py`
 - **main()** (7 connections) — `tools/check_slang.py`
 - **generate()** (7 connections) — `tools/slang_to_glsl.py`
@@ -29,27 +29,26 @@
 - **render_glsl()** (6 connections) — `tools/render_shaders.py`
 - **slang_program()** (6 connections) — `tools/render_shaders.py`
 - **parse_slangp()** (6 connections) — `tools/slang_to_glsl.py`
-- *... and 81 more nodes in this community*
+- *... and 78 more nodes in this community*
 
 ## Relationships
 
-- [Community 142](Community_142.md) (52 shared connections)
-- [Community 81](Community_81.md) (37 shared connections)
-- [Community 41](Community_41.md) (12 shared connections)
-- [Community 412](Community_412.md) (10 shared connections)
-- [Community 95](Community_95.md) (9 shared connections)
-- [Community 19](Community_19.md) (8 shared connections)
-- [Community 38](Community_38.md) (7 shared connections)
-- [Community 3](Community_3.md) (6 shared connections)
+- [Community 36](Community_36.md) (43 shared connections)
+- [Community 142](Community_142.md) (36 shared connections)
+- [Community 454](Community_454.md) (27 shared connections)
+- [Community 51](Community_51.md) (10 shared connections)
+- [Community 81](Community_81.md) (9 shared connections)
+- [Community 412](Community_412.md) (7 shared connections)
 - [Community 37](Community_37.md) (5 shared connections)
 - [Community 23](Community_23.md) (4 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
 - [Community 30](Community_30.md) (3 shared connections)
+- [Community 244](Community_244.md) (3 shared connections)
+- [Community 478](Community_478.md) (3 shared connections)
+- [Community 557](Community_557.md) (3 shared connections)
 
 ## Source Files
 
 - `tools/check_doc_claims.py`
-- `tools/check_fmovecr_oracle.py`
 - `tools/check_glsl.py`
 - `tools/check_icon_glyphs.py`
 - `tools/check_licenses.py`
@@ -64,7 +63,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 355 (99%)
+- EXTRACTED: 356 (99%)
 - INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 

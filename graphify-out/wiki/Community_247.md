@@ -1,53 +1,54 @@
 # Community 247
 
-> 19 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **StateArchive** (37 connections) — `src/core/StateArchive.hpp`
-- **.raw()** (15 connections) — `src/core/StateArchive.hpp`
-- **.podVec()** (10 connections) — `src/core/StateArchive.hpp`
-- **.serializeTtVideo()** (9 connections) — `src/core/Shifter.hpp`
-- **vector** (7 connections)
-- **.backupSaver()** (5 connections) — `src/core/StateArchive.hpp`
-- **.backupLoader()** (4 connections) — `src/core/StateArchive.hpp`
-- **.blankSaver()** (4 connections) — `src/core/StateArchive.hpp`
-- **.trialLoader()** (4 connections) — `src/core/StateArchive.hpp`
-- **.blankLoader()** (3 connections) — `src/core/StateArchive.hpp`
-- **.operator()()** (2 connections) — `src/core/StateArchive.hpp`
-- **StateArchive** (2 connections)
-- **capacity_** (1 connections) — `src/core/StateArchive.hpp`
-- **checked_** (1 connections) — `src/core/StateArchive.hpp`
-- **fixed_** (1 connections) — `src/core/StateArchive.hpp`
-- **in_** (1 connections) — `src/core/StateArchive.hpp`
-- **inEnd_** (1 connections) — `src/core/StateArchive.hpp`
-- **out_** (1 connections) — `src/core/StateArchive.hpp`
-- **written_** (1 connections) — `src/core/StateArchive.hpp`
+- **CompDisks.cpp** (27 connections) — `src/io/CompDisks.cpp`
+- **string** (22 connections)
+- **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
+- **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
+- **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
+- **.find()** (8 connections) — `src/io/CompDisks.hpp`
+- **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
+- **.load()** (7 connections) — `src/io/CompDisks.hpp`
+- **.loadSupplement()** (7 connections) — `src/io/CompDisks.hpp`
+- **.loadFromText()** (6 connections) — `src/io/CompDisks.hpp`
+- **.loadLegendIndex()** (6 connections) — `src/io/CompDisks.hpp`
+- **.loadLocalIndex()** (6 connections) — `src/io/CompDisks.hpp`
+- **.loadFingerprints()** (5 connections) — `src/io/CompDisks.hpp`
+- **.loadLgdIndex()** (5 connections) — `src/io/CompDisks.hpp`
+- **lowerAscii()** (5 connections) — `src/io/CompDisks.cpp`
+- **normalizedStem()** (5 connections) — `src/io/CompDisks.cpp`
+- **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
+- **stemOf()** (5 connections) — `src/io/CompDisks.cpp`
+- **diskLetters()** (4 connections) — `src/io/CompDisks.cpp`
+- **normalizedSuperGauStem()** (4 connections) — `src/io/CompDisks.cpp`
+- **readText()** (4 connections) — `src/io/CompDisks.cpp`
+- **LocalIndex** (1 connections)
 
 ## Relationships
 
-- [Community 10](Community_10.md) (14 shared connections)
-- [Community 292](Community_292.md) (11 shared connections)
-- [Community 214](Community_214.md) (7 shared connections)
-- [Community 163](Community_163.md) (5 shared connections)
-- [Community 86](Community_86.md) (4 shared connections)
-- [Community 533](Community_533.md) (2 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 5](Community_5.md) (2 shared connections)
-- [Community 360](Community_360.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 727](Community_727.md) (1 shared connections)
-- [Community 662](Community_662.md) (1 shared connections)
+- [Community 300](Community_300.md) (15 shared connections)
+- [Community 281](Community_281.md) (11 shared connections)
+- [Community 54](Community_54.md) (6 shared connections)
+- [Community 402](Community_402.md) (5 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 266](Community_266.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
-- `src/core/StateArchive.hpp`
+- `src/io/CompDisks.cpp`
+- `src/io/CompDisks.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (76%)
-- INFERRED: 20 (24%)
+- EXTRACTED: 90 (82%)
+- INFERRED: 20 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

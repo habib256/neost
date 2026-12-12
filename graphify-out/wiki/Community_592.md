@@ -1,28 +1,30 @@
 # Community 592
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Rig** (7 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **.Rig()** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **Blitter** (1 connections)
-- **Bus** (1 connections)
-- **blitter** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **Kind** (10 connections) — `tests/ipf_image_logic.cpp`
+- **BAD_DATA_CRC** (1 connections) — `tests/ipf_image_logic.cpp`
+- **BAD_ID_CRC** (1 connections) — `tests/ipf_image_logic.cpp`
+- **DELETED** (1 connections) — `tests/ipf_image_logic.cpp`
+- **NO_DAM** (1 connections) — `tests/ipf_image_logic.cpp`
+- **NORMAL** (1 connections) — `tests/ipf_image_logic.cpp`
+- **WEAK** (1 connections) — `tests/ipf_image_logic.cpp`
+- **WEAK_BYTE** (1 connections) — `tests/ipf_image_logic.cpp`
 
 ## Relationships
 
+- [Community 78](Community_78.md) (2 shared connections)
 - [Community 475](Community_475.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_reset_retention_logic.cpp`
+- `tests/ipf_image_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

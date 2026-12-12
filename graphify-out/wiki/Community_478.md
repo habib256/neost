@@ -1,44 +1,51 @@
 # Community 478
 
-> 12 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **testHostFrontend()** (13 connections) — `tests/host_frontend_logic.cpp`
-- **KeyGate** (8 connections) — `src/gui/StKeys.hpp`
-- **MenuInputGate** (3 connections) — `src/gui/NavRepeat.hpp`
-- **.filter()** (3 connections) — `src/gui/NavRepeat.hpp`
-- **.release()** (3 connections) — `src/gui/StKeys.hpp`
-- **.hold()** (2 connections) — `src/gui/StKeys.hpp`
-- **.keep()** (2 connections) — `src/gui/StKeys.hpp`
-- **pair** (1 connections)
-- **vector** (1 connections)
-- **blocked_** (1 connections) — `src/gui/NavRepeat.hpp`
-- **holding_** (1 connections) — `src/gui/StKeys.hpp`
-- **kept_** (1 connections) — `src/gui/StKeys.hpp`
+- **run_os_judges.py** (29 connections) — `tools/run_os_judges.py`
+- **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
+- **case_mint()** (9 connections) — `tools/run_os_judges.py`
+- **case_hddriver()** (7 connections) — `tools/run_os_judges.py`
+- **headless()** (6 connections) — `tools/run_os_judges.py`
+- **mint_tree()** (6 connections) — `tools/run_os_judges.py`
+- **judge_mint()** (5 connections) — `tools/run_os_judges.py`
+- **launcher()** (5 connections) — `tools/run_os_judges.py`
+- **main()** (5 connections) — `tools/run_os_judges.py`
+- **media()** (5 connections) — `tools/run_os_judges.py`
+- **mp_probe()** (5 connections) — `tools/run_os_judges.py`
+- **make_image()** (4 connections) — `tools/run_os_judges.py`
+- **prg()** (4 connections) — `tools/run_os_judges.py`
+- **rom()** (4 connections) — `tools/run_os_judges.py`
+- **words()** (4 connections) — `tools/run_os_judges.py`
+- **mget()** (3 connections) — `tools/run_os_judges.py`
+- **sha256()** (3 connections) — `tools/run_os_judges.py`
+- **typed()** (2 connections) — `tools/run_os_judges.py`
+- **CompletedProcess** (1 connections)
+- **Mxalloc(16 Kio, ST) ; [Mfree] ; lecture du bloc ; Cconws ; Pterm0.** (1 connections) — `tools/run_os_judges.py`
+- **PRG d'AUTO : Mshrink à 2 Kio, puis Pexec(0, path, args) et Pterm0.** (1 connections) — `tools/run_os_judges.py`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 93](Community_93.md) (3 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
-- [Community 264](Community_264.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 134](Community_134.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 142](Community_142.md) (9 shared connections)
+- [Community 454](Community_454.md) (6 shared connections)
+- [Community 565](Community_565.md) (3 shared connections)
+- [Community 51](Community_51.md) (3 shared connections)
+- [Community 81](Community_81.md) (3 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 412](Community_412.md) (2 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/NavRepeat.hpp`
-- `src/gui/StKeys.hpp`
-- `tests/host_frontend_logic.cpp`
+- `tools/run_os_judges.py`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (50%)
-- INFERRED: 13 (50%)
+- EXTRACTED: 76 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

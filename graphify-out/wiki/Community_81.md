@@ -1,78 +1,69 @@
 # Community 81
 
-> 179 nodes
+> 128 nodes
 
 ## Key Concepts
 
-- **sys** (174 connections)
-- **pathlib** (143 connections)
-- **json** (106 connections)
-- **check_compare_titles.py** (30 connections) — `tools/check_compare_titles.py`
-- **io** (29 connections)
-- **run_cyprian_blitter.py** (27 connections) — `tools/run_cyprian_blitter.py`
-- **test_timing_oracle.py** (23 connections) — `tools/test_timing_oracle.py`
-- **run_all.py** (22 connections) — `tools/run_all.py`
-- **check_net_helpers.py** (19 connections) — `tools/check_net_helpers.py`
-- **contextlib** (19 connections)
-- **run_spec512_truth.py** (18 connections) — `tools/run_spec512_truth.py`
-- **check_shell_tools.py** (16 connections) — `tools/check_shell_tools.py`
-- **check_suite_result.py** (16 connections) — `tools/check_suite_result.py`
-- **run_selftests.py** (16 connections) — `tools/run_selftests.py`
-- **unittest** (16 connections)
-- **run_cyclebench.py** (15 connections) — `tools/run_cyclebench.py`
-- **run_game_replay.py** (15 connections) — `tools/run_game_replay.py`
-- **main()** (14 connections) — `tools/run_spec512_truth.py`
-- **check_atari_legend.py** (13 connections) — `tools/check_atari_legend.py`
-- **collections** (13 connections)
-- **check_cyclebench.py** (12 connections) — `tools/check_cyclebench.py`
-- **check_demozoo.py** (12 connections) — `tools/check_demozoo.py`
-- **check_floppy_dats.py** (12 connections) — `tools/check_floppy_dats.py`
-- **check_hd_image.py** (12 connections) — `tools/check_hd_image.py`
-- **check_perfbench.py** (12 connections) — `tools/check_perfbench.py`
-- *... and 154 more nodes in this community*
+- **hashlib** (64 connections)
+- **run_timing_oracle.py** (33 connections) — `tools/run_timing_oracle.py`
+- **trace_diff.py** (18 connections) — `tools/trace_diff.py`
+- **run_megaste_blitter_checks.py** (17 connections) — `tools/run_megaste_blitter_checks.py`
+- **TimingComparison** (16 connections) — `tools/test_timing_oracle.py`
+- **run_megaste_bus_oracle.py** (16 connections) — `tools/run_megaste_bus_oracle.py`
+- **make_ref_traces.py** (14 connections) — `tools/make_ref_traces.py`
+- **parse()** (12 connections) — `tools/trace_diff.py`
+- **analyze_megaste_blitter_gap.py** (12 connections) — `tools/analyze_megaste_blitter_gap.py`
+- **MegaSteTransferChecks** (11 connections) — `tools/test_timing_oracle.py`
+- **TraceRegisters** (11 connections) — `tools/test_timing_oracle.py`
+- **read_transfer_trace()** (11 connections) — `tools/run_timing_oracle.py`
+- **Insn** (10 connections) — `tools/trace_diff.py`
+- **build()** (10 connections) — `tools/make_timing_probe.py`
+- **main()** (10 connections) — `tools/run_megaste_blitter_checks.py`
+- **capture()** (10 connections) — `tools/run_timing_oracle.py`
+- **parse_hatari()** (10 connections) — `tools/trace_diff.py`
+- **math** (10 connections)
+- **capture()** (9 connections) — `tools/make_ref_traces.py`
+- **compare()** (9 connections) — `tools/run_timing_oracle.py`
+- **main()** (9 connections) — `tools/trace_diff.py`
+- **report_periods()** (9 connections) — `tools/trace_diff.py`
+- **make_badmood_shareware.py** (9 connections) — `tools/make_badmood_shareware.py`
+- **main()** (8 connections) — `tools/analyze_megaste_blitter_gap.py`
+- **identity()** (8 connections) — `tools/run_timing_oracle.py`
+- *... and 103 more nodes in this community*
 
 ## Relationships
 
-- [Community 142](Community_142.md) (120 shared connections)
-- [Community 3](Community_3.md) (43 shared connections)
-- [Community 41](Community_41.md) (42 shared connections)
-- [Community 95](Community_95.md) (41 shared connections)
-- [Community 565](Community_565.md) (37 shared connections)
-- [Community 38](Community_38.md) (28 shared connections)
-- [Community 18](Community_18.md) (28 shared connections)
-- [Community 19](Community_19.md) (25 shared connections)
-- [Community 131](Community_131.md) (25 shared connections)
-- [Community 23](Community_23.md) (18 shared connections)
-- [Community 24](Community_24.md) (17 shared connections)
-- [Community 412](Community_412.md) (17 shared connections)
+- [Community 36](Community_36.md) (42 shared connections)
+- [Community 142](Community_142.md) (37 shared connections)
+- [Community 204](Community_204.md) (21 shared connections)
+- [Community 51](Community_51.md) (10 shared connections)
+- [Community 565](Community_565.md) (9 shared connections)
+- [Community 454](Community_454.md) (9 shared connections)
+- [Community 3](Community_3.md) (8 shared connections)
+- [Community 131](Community_131.md) (4 shared connections)
+- [Community 206](Community_206.md) (4 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
+- [Community 37](Community_37.md) (4 shared connections)
+- [Community 478](Community_478.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `linux/src/mkinitrd.py`
-- `tools/audit_citations.py`
-- `tools/check_atari_legend.py`
-- `tools/check_compare_titles.py`
-- `tools/check_cyclebench.py`
-- `tools/check_demozoo.py`
-- `tools/check_doc_anchors.py`
-- `tools/check_env_locks.py`
-- `tools/check_floppy_dats.py`
-- `tools/check_game_replays.py`
-- `tools/check_gemdos_ab.py`
-- `tools/check_hd_image.py`
-- `tools/check_net_helpers.py`
-- `tools/check_perfbench.py`
-- `tools/check_ppm_nonuniform.py`
-- `tools/check_shell_tools.py`
-- `tools/check_spec512_verdicts.py`
-- `tools/check_suite_result.py`
-- `tools/drive.py`
+- `linux/src/ataboot/patch_ataboot.py`
+- `tools/analyze_megaste_blitter_gap.py`
+- `tools/make_badmood_shareware.py`
+- `tools/make_ref_traces.py`
+- `tools/make_timing_probe.py`
+- `tools/run_megaste_blitter_checks.py`
+- `tools/run_megaste_bus_oracle.py`
+- `tools/run_timing_oracle.py`
+- `tools/test_timing_oracle.py`
+- `tools/timing_extended.py`
+- `tools/trace_diff.py`
 
 ## Audit Trail
 
-- EXTRACTED: 958 (99%)
-- INFERRED: 10 (1%)
+- EXTRACTED: 402 (100%)
+- INFERRED: 2 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,10 +1,14 @@
 # Community 96
 
-> 30 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **** (31 connections) — `src/io/Fdc.cpp`
+- **Fdc.hpp** (50 connections) — `src/io/Fdc.hpp`
+- **Bus** (4 connections) — `src/io/Fdc.hpp`
+- **Mfp** (4 connections) — `src/io/Fdc.hpp`
+- **YM2149** (4 connections) — `src/io/Fdc.hpp`
+- **.Fdc()** (4 connections) — `src/io/Fdc.hpp`
 - **CMD_BIT_HEADLOAD** (1 connections) — `src/io/Fdc.cpp`
 - **CMD_BIT_MULTI** (1 connections) — `src/io/Fdc.cpp`
 - **CMD_BIT_SPINUP** (1 connections) — `src/io/Fdc.cpp`
@@ -25,24 +29,27 @@
 - **IRQ_OTHER** (1 connections) — `src/io/Fdc.cpp`
 - **STR_BUSY** (1 connections) — `src/io/Fdc.cpp`
 - **STR_CRC** (1 connections) — `src/io/Fdc.cpp`
-- **STR_DRQ** (1 connections) — `src/io/Fdc.cpp`
-- **STR_INDEX** (1 connections) — `src/io/Fdc.cpp`
-- **STR_LOST** (1 connections) — `src/io/Fdc.cpp`
-- **STR_MOTOR** (1 connections) — `src/io/Fdc.cpp`
-- *... and 5 more nodes in this community*
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
+- [Community 127](Community_127.md) (8 shared connections)
+- [Community 12](Community_12.md) (6 shared connections)
+- [Community 475](Community_475.md) (6 shared connections)
 - [Community 499](Community_499.md) (1 shared connections)
 - [Community 573](Community_573.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (100%)
+- EXTRACTED: 60 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

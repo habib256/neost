@@ -1,38 +1,40 @@
 # Community 354
 
-> 14 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **.cr()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **.send()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **.count()** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **pair** (1 connections)
-- **vector** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **got** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **k** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **m** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **s** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **HeatViewKey** (18 connections) — `src/gui/HeatMapWindowState.hpp`
+- **.operator==()** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **cumulative** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **epoch** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **frozen** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **h** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **horizon** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **layoutSig** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **maxRef** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **panX** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **panY** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **show** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **sx** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **sy** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **trail** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **w** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **zoom** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 
 ## Relationships
 
-- [Community 467](Community_467.md) (3 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 146](Community_146.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_sci_framing_logic.cpp`
+- `src/gui/HeatMapWindowState.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 18 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

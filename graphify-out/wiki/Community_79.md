@@ -1,60 +1,68 @@
 # Community 79
 
-> 44 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **MidiRing** (43 connections) — `src/net/MidiRing.hpp`
-- **main()** (12 connections) — `tests/midi_ring_logic.cpp`
-- **hostileChecks()** (8 connections) — `tests/midi_ring_logic.cpp`
-- **.ingest()** (7 connections) — `src/net/MidiRing.hpp`
-- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
-- **.encode()** (6 connections) — `src/net/MidiRing.hpp`
-- **.tryPop()** (6 connections) — `src/net/MidiRing.hpp`
-- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
-- **.poll()** (5 connections) — `src/net/MidiRing.hpp`
-- **App::midiRingApply()** (5 connections) — `src/gui/App.cpp`
-- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
-- **.open()** (4 connections) — `src/net/MidiRing.hpp`
-- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
-- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
-- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
-- **string** (3 connections)
-- **be32()** (2 connections) — `src/net/MidiRing.cpp`
-- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
-- **.close()** (1 connections) — `src/net/MidiRing.hpp`
-- **.close()** (1 connections) — `src/net/MidiRing.hpp`
-- **.ok()** (1 connections) — `src/net/MidiRing.hpp`
-- **vector** (1 connections)
-- **deque** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
-- *... and 19 more nodes in this community*
+- **run()** (26 connections) — `src/headless/Server.cpp`
+- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
+- **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
+- **.keyEvent()** (16 connections) — `src/core/Machine.hpp`
+- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
+- **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
+- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
+- **Slot** (8 connections) — `src/headless/Server.cpp`
+- **App::toggleFullscreen()** (8 connections) — `src/gui/App.cpp`
+- **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
+- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **kioskPageKeys()** (7 connections) — `src/gui/AppLoop.cpp`
+- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
+- **GLFWwindow** (7 connections)
+- **.device()** (6 connections) — `src/io/Isp1160.hpp`
+- **finishInputs()** (6 connections) — `src/gui/AppLoop.cpp`
+- **onMouseButton()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **hostButtonDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
+- **hostKeyDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
+- **drawArrow()** (5 connections) — `src/gui/KeyboardWindow.cpp`
+- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
+- **arity()** (5 connections) — `src/headless/Server.cpp`
+- **string** (5 connections)
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 70](Community_70.md) (13 shared connections)
-- [Community 54](Community_54.md) (6 shared connections)
-- [Community 196](Community_196.md) (5 shared connections)
-- [Community 25](Community_25.md) (3 shared connections)
-- [Community 571](Community_571.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 54](Community_54.md) (22 shared connections)
+- [Community 573](Community_573.md) (22 shared connections)
+- [Community 10](Community_10.md) (13 shared connections)
+- [Community 352](Community_352.md) (8 shared connections)
+- [Community 69](Community_69.md) (5 shared connections)
+- [Community 594](Community_594.md) (4 shared connections)
+- [Community 174](Community_174.md) (4 shared connections)
+- [Community 40](Community_40.md) (4 shared connections)
+- [Community 1](Community_1.md) (3 shared connections)
+- [Community 47](Community_47.md) (3 shared connections)
+- [Community 82](Community_82.md) (3 shared connections)
+- [Community 296](Community_296.md) (3 shared connections)
 
 ## Source Files
 
+- `src/core/Machine.hpp`
 - `src/gui/App.cpp`
-- `src/net/MidiRing.cpp`
-- `src/net/MidiRing.hpp`
-- `tests/midi_ring_logic.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/InputCallbacks.cpp`
+- `src/gui/KeyboardWindow.cpp`
+- `src/headless/Server.cpp`
+- `src/io/Ikbd.hpp`
+- `src/io/Isp1160.hpp`
+- `src/util/DesktopPointer.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 67 (71%)
-- INFERRED: 27 (29%)
+- EXTRACTED: 96 (48%)
+- INFERRED: 102 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

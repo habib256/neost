@@ -1,60 +1,66 @@
 # Community 187
 
-> 24 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **Cpu68k.hpp** (29 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k.hpp** (20 connections) — `src/core/Cpu68k.hpp`
-- **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **gemdos_drive_mapping_logic.cpp** (11 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **psg_odd_write_logic.cpp** (8 connections) — `tests/psg_odd_write_logic.cpp`
-- **testPsgOddWrite()** (6 connections) — `tests/psg_odd_write_logic.cpp`
-- **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Checks** (4 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **testGemdosDirectoryEntries()** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **testGemdosDriveMapping()** (3 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **Bus** (2 connections) — `src/core/Cpu68k.hpp`
-- **HeatMap** (2 connections) — `src/core/Cpu68k.hpp`
-- **Scheduler** (2 connections) — `src/core/Cpu68k.hpp`
-- **StateArchive** (2 connections) — `src/core/Cpu68k.hpp`
-- **Tracer** (2 connections) — `src/core/Cpu68k.hpp`
-- **main()** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **main()** (2 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **main()** (2 connections) — `tests/psg_odd_write_logic.cpp`
-- **count** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **.equal()** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **.equal()** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **failures** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **count** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **failures** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
+- **.mmioSlotFor()** (9 connections) — `src/core/Bus.hpp`
+- **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
+- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
+- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
+- **.write()** (7 connections) — `src/io/TtScsi.hpp`
+- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
+- **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
+- **.read()** (6 connections) — `src/io/TtScsi.hpp`
+- **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
+- **Bus::mmioTableSize()** (5 connections) — `src/core/Bus.cpp`
+- **.mbit()** (4 connections) — `src/core/Bus.hpp`
+- **.mmioChipAt()** (4 connections) — `src/core/Bus.hpp`
+- **ttBitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
+- **size_t** (4 connections)
+- **Bus** (4 connections)
+- **A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28)** (4 connections) — `CHANGELOG.md`
+- **.ttVideoPalette()** (3 connections) — `src/core/Bus.hpp`
+- **Le Bus** (3 connections) — `DEV.md`
+- **.read8()** (2 connections) — `src/core/MmuGlue.hpp`
+- **.write8()** (2 connections) — `src/core/MmuGlue.hpp`
+- **.select()** (2 connections) — `src/io/TtRtc.hpp`
+- **Bus** (2 connections)
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 475](Community_475.md) (25 shared connections)
-- [Community 573](Community_573.md) (12 shared connections)
-- [Community 27](Community_27.md) (6 shared connections)
-- [Community 127](Community_127.md) (5 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 662](Community_662.md) (2 shared connections)
-- [Community 255](Community_255.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
-- [Community 487](Community_487.md) (1 shared connections)
-- [Community 157](Community_157.md) (1 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
+- [Community 14](Community_14.md) (15 shared connections)
+- [Community 127](Community_127.md) (11 shared connections)
+- [Community 371](Community_371.md) (8 shared connections)
+- [Community 69](Community_69.md) (4 shared connections)
+- [Community 402](Community_402.md) (3 shared connections)
+- [Community 120](Community_120.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 357](Community_357.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
+- [Community 301](Community_301.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
-- `tests/gemdos_directory_entries_logic.cpp`
-- `tests/gemdos_drive_mapping_logic.cpp`
-- `tests/psg_odd_write_logic.cpp`
+- `CHANGELOG.md`
+- `DEV.md`
+- `src/core/BitmapView.cpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/MmuGlue.hpp`
+- `src/io/TtRtc.hpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 87 (94%)
-- INFERRED: 6 (6%)
+- EXTRACTED: 57 (51%)
+- INFERRED: 54 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

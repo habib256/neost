@@ -1,58 +1,63 @@
 # Community 86
 
-> 24 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **testStateLost()** (25 connections) — `tests/state_lost_logic.cpp`
-- **follow()** (8 connections) — `tests/hog_rig.hpp`
-- **unpark()** (7 connections) — `tests/hog_rig.hpp`
-- **park()** (6 connections) — `tests/hog_rig.hpp`
-- **isLoad()** (6 connections) — `tests/state_lost_logic.cpp`
-- **isRollback()** (6 connections) — `tests/state_lost_logic.cpp`
-- **provoke()** (6 connections) — `tests/state_lost_logic.cpp`
-- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
-- **How** (5 connections) — `tests/state_lost_logic.cpp`
-- **.backup()** (5 connections) — `src/core/StateArchive.hpp`
-- **bare()** (5 connections) — `tests/hog_rig.hpp`
-- **boot()** (5 connections) — `tests/hog_rig.hpp`
-- **Machine** (5 connections)
-- **.fail()** (3 connections) — `src/core/StateArchive.hpp`
-- **.trial()** (3 connections) — `src/core/StateArchive.hpp`
-- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
-- **resign()** (3 connections) — `tests/hog_rig.hpp`
-- **vector** (3 connections)
-- **StateArchive** (3 connections)
-- **logged()** (2 connections) — `tests/state_lost_logic.cpp`
-- **unique_ptr** (2 connections)
-- **Eat** (1 connections) — `tests/state_lost_logic.cpp`
-- **Fail** (1 connections) — `tests/state_lost_logic.cpp`
-- **Throw** (1 connections) — `tests/state_lost_logic.cpp`
+- **Ikbd.cpp** (91 connections) — `src/io/Ikbd.cpp`
+- **.catchUpCpuTx()** (11 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
+- **7. IKBD / ACIA / MIDI (acia.c, ikbd.c, midi.c)** (11 connections) — `docs/HATARI_MAPPING.md`
+- **Ikbd::resetHw()** (9 connections) — `src/io/Ikbd.cpp`
+- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
+- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
+- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
+- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
+- **.clockSciRx()** (6 connections) — `src/io/Ikbd.hpp`
+- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
+- **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onAutoSend()** (6 connections) — `src/io/Ikbd.cpp`
+- **.bootRom()** (5 connections) — `src/io/Ikbd.hpp`
+- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
+- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
+- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
+- **.ocfTick()** (5 connections) — `src/io/Ikbd.hpp`
+- **.sendAutoInput()** (5 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onTxEmpty()** (5 connections) — `src/io/Ikbd.cpp`
+- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
+- **crc32Reset()** (5 connections) — `src/io/Ikbd.cpp`
+- **.peripheralReset()** (4 connections) — `src/core/Bus.hpp`
+- **.advanceTx()** (4 connections) — `src/io/Ikbd.hpp`
+- **.chaosWrite()** (4 connections) — `src/io/Ikbd.hpp`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 475](Community_475.md) (14 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 247](Community_247.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 255](Community_255.md) (2 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 596](Community_596.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 7](Community_7.md) (40 shared connections)
+- [Community 423](Community_423.md) (29 shared connections)
+- [Community 6](Community_6.md) (17 shared connections)
+- [Community 590](Community_590.md) (16 shared connections)
+- [Community 467](Community_467.md) (7 shared connections)
+- [Community 364](Community_364.md) (4 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 437](Community_437.md) (3 shared connections)
+- [Community 627](Community_627.md) (3 shared connections)
+- [Community 25](Community_25.md) (3 shared connections)
+- [Community 398](Community_398.md) (3 shared connections)
+- [Community 370](Community_370.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/StateArchive.hpp`
-- `tests/hog_rig.hpp`
-- `tests/state_lost_logic.cpp`
-- `tests/state_refusal_logic.cpp`
+- `docs/HATARI_MAPPING.md`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.hpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (52%)
-- INFERRED: 39 (48%)
+- EXTRACTED: 163 (72%)
+- INFERRED: 63 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

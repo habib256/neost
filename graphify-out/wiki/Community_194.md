@@ -29,7 +29,7 @@
 ## Relationships
 
 - [Community 621](Community_621.md) (2 shared connections)
-- [Community 662](Community_662.md) (1 shared connections)
+- [Community 398](Community_398.md) (1 shared connections)
 
 ## Source Files
 
