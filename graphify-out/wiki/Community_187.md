@@ -1,13 +1,15 @@
 # Community 187
 
-> 21 nodes
+> 24 nodes
 
 ## Key Concepts
 
 - **Cpu68k.hpp** (29 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k.hpp** (19 connections) — `src/core/Cpu68k.hpp`
+- **Cpu68k.hpp** (20 connections) — `src/core/Cpu68k.hpp`
 - **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
 - **gemdos_drive_mapping_logic.cpp** (11 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **psg_odd_write_logic.cpp** (8 connections) — `tests/psg_odd_write_logic.cpp`
+- **testPsgOddWrite()** (6 connections) — `tests/psg_odd_write_logic.cpp`
 - **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
 - **Checks** (4 connections) — `tests/gemdos_drive_mapping_logic.cpp`
 - **testGemdosDirectoryEntries()** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
@@ -19,6 +21,7 @@
 - **Tracer** (2 connections) — `src/core/Cpu68k.hpp`
 - **main()** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
 - **main()** (2 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **main()** (2 connections) — `tests/psg_odd_write_logic.cpp`
 - **count** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
 - **.equal()** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
 - **.equal()** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
@@ -28,29 +31,30 @@
 
 ## Relationships
 
-- [Community 475](Community_475.md) (21 shared connections)
-- [Community 127](Community_127.md) (7 shared connections)
-- [Community 70](Community_70.md) (5 shared connections)
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
+- [Community 475](Community_475.md) (25 shared connections)
+- [Community 573](Community_573.md) (12 shared connections)
+- [Community 27](Community_27.md) (6 shared connections)
+- [Community 127](Community_127.md) (5 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
 - [Community 662](Community_662.md) (2 shared connections)
-- [Community 594](Community_594.md) (2 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 723](Community_723.md) (1 shared connections)
+- [Community 255](Community_255.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 487](Community_487.md) (1 shared connections)
+- [Community 157](Community_157.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/Cpu68k.hpp`
 - `tests/gemdos_directory_entries_logic.cpp`
 - `tests/gemdos_drive_mapping_logic.cpp`
+- `tests/psg_odd_write_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 78 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 87 (94%)
+- INFERRED: 6 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,29 +1,48 @@
 # Community 233
 
-> 7 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
-- **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
-- **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
-- **bg** (1 connections) — `src/core/HeatMapView.cpp`
-- **bgOnly** (1 connections) — `src/core/HeatMapView.cpp`
-- **flash** (1 connections) — `src/core/HeatMapView.cpp`
-- **kind** (1 connections) — `src/core/HeatMapView.cpp`
+- **SampleRing** (17 connections) — `src/audio/SampleRing.hpp`
+- **.render()** (7 connections) — `src/audio/Audio.hpp`
+- **StereoClock** (6 connections) — `src/audio/SampleRing.hpp`
+- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
+- **.pullAdaptiveStereo()** (4 connections) — `src/audio/SampleRing.hpp`
+- **.pull()** (3 connections) — `src/audio/SampleRing.hpp`
+- **.push()** (3 connections) — `src/audio/SampleRing.hpp`
+- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
+- **atomic** (1 connections)
+- **vector** (1 connections)
+- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
+- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
+- **r_** (1 connections) — `src/audio/SampleRing.hpp`
+- **gain** (1 connections) — `src/audio/SampleRing.hpp`
+- **phase** (1 connections) — `src/audio/SampleRing.hpp`
+- **speed** (1 connections) — `src/audio/SampleRing.hpp`
+- **w_** (1 connections) — `src/audio/SampleRing.hpp`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (3 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 91](Community_91.md) (3 shared connections)
+- [Community 560](Community_560.md) (2 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 25 (71%)
+- INFERRED: 10 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

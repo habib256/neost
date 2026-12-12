@@ -1,57 +1,62 @@
 # Community 59
 
-> 24 nodes
+> 48 nodes
 
 ## Key Concepts
 
 - **EmuFiber** (40 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
+- **.resume()** (5 connections) — `src/core/EmuFiber.hpp`
+- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
+- **windows** (5 connections)
+- **EM_JS()** (4 connections) — `src/core/EmuFiber.cpp`
+- **.switchToFiber()** (3 connections) — `src/core/EmuFiber.hpp`
 - **.switchToHost()** (3 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
 - **EmuFiber::runJobs()** (3 connections) — `src/core/EmuFiber.cpp`
 - **EmuFiber::yield()** (3 connections) — `src/core/EmuFiber.cpp`
+- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
 - **.yield()** (2 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::abort()** (2 connections) — `src/core/EmuFiber.cpp`
 - **.parked()** (2 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **7zWindows.h** (2 connections) — `extern/lzma/7zWindows.h`
 - **Blit HOG long sur le web et Android (2026-11-12)** (2 connections) — `CHANGELOG.md`
+- **emscripten** (2 connections)
 - **.requestAbort()** (1 connections) — `src/core/EmuFiber.hpp`
-- **.runJobs()** (1 connections) — `src/core/EmuFiber.hpp`
-- **.supported()** (1 connections) — `src/core/EmuFiber.hpp`
-- **.synchronous()** (1 connections) — `src/core/EmuFiber.hpp`
-- **.EmuFiber()** (1 connections) — `src/core/EmuFiber.hpp`
-- **.operator=()** (1 connections) — `src/core/EmuFiber.hpp`
-- **function** (1 connections)
-- **size_t** (1 connections)
-- **exception_ptr** (1 connections)
-- **aborted_** (1 connections) — `src/core/EmuFiber.hpp`
-- **abortReq_** (1 connections) — `src/core/EmuFiber.hpp`
-- **error_** (1 connections) — `src/core/EmuFiber.hpp`
-- **inside_** (1 connections) — `src/core/EmuFiber.hpp`
-- **job_** (1 connections) — `src/core/EmuFiber.hpp`
-- **kStackBytes** (1 connections) — `src/core/EmuFiber.hpp`
-- **quit_** (1 connections) — `src/core/EmuFiber.hpp`
-- **Impl** (1 connections)
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 325](Community_325.md) (7 shared connections)
-- [Community 461](Community_461.md) (4 shared connections)
-- [Community 47](Community_47.md) (3 shared connections)
+- [Community 10](Community_10.md) (10 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 288](Community_288.md) (2 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 662](Community_662.md) (2 shared connections)
 - [Community 125](Community_125.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
+- [Community 263](Community_263.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `extern/lzma/7zWindows.h`
 - `src/core/EmuFiber.cpp`
 - `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (89%)
-- INFERRED: 5 (11%)
+- EXTRACTED: 82 (89%)
+- INFERRED: 10 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

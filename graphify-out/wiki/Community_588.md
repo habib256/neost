@@ -4,31 +4,31 @@
 
 ## Key Concepts
 
-- **GlueProbe** (7 connections) — `src/core/Shifter.hpp`
-- **.glueLineBytes()** (6 connections) — `src/core/Shifter.hpp`
-- **Shifter::glueBenchLine()** (4 connections) — `src/core/VideoGlue.cpp`
-- **.lineBytes()** (2 connections) — `src/core/Shifter.hpp`
-- **bytes** (1 connections) — `src/core/Shifter.hpp`
-- **end** (1 connections) — `src/core/Shifter.hpp`
-- **lineStart** (1 connections) — `src/core/Shifter.hpp`
-- **mask** (1 connections) — `src/core/Shifter.hpp`
-- **start** (1 connections) — `src/core/Shifter.hpp`
+- **PriorityRig** (9 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.write()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.acknowledge()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.pop()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.PriorityRig()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_ack_priority_logic.cpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (4 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 242](Community_242.md) (2 shared connections)
+- [Community 270](Community_270.md) (3 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
-- `src/core/VideoGlue.cpp`
+- `tests/scc_ack_priority_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

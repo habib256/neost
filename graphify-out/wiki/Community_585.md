@@ -1,11 +1,10 @@
 # Community 585
 
-> 13 nodes
+> 10 nodes
 
 ## Key Concepts
 
 - **fuzzUsb()** (10 connections) — `tests/fuzz_devices.cpp`
-- **.attach()** (9 connections) — `src/io/Isp1160.hpp`
 - **.cartRead()** (7 connections) — `src/io/Isp1160.hpp`
 - **.keyEvent()** (4 connections) — `src/io/Isp1160.hpp`
 - **.mouseEvent()** (4 connections) — `src/io/Isp1160.hpp`
@@ -15,17 +14,16 @@
 - **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
 - **function** (2 connections)
 - **path** (2 connections)
-- **string** (1 connections)
-- **Kind** (1 connections)
 
 ## Relationships
 
-- [Community 45](Community_45.md) (10 shared connections)
-- [Community 662](Community_662.md) (6 shared connections)
-- [Community 91](Community_91.md) (5 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 548](Community_548.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 45](Community_45.md) (8 shared connections)
+- [Community 475](Community_475.md) (5 shared connections)
+- [Community 49](Community_49.md) (4 shared connections)
+- [Community 69](Community_69.md) (2 shared connections)
+- [Community 53](Community_53.md) (2 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
+- [Community 635](Community_635.md) (1 shared connections)
 
 ## Source Files
 
@@ -34,8 +32,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 21 (54%)
-- INFERRED: 18 (46%)
+- EXTRACTED: 17 (53%)
+- INFERRED: 15 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

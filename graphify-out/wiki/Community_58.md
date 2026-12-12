@@ -1,6 +1,6 @@
 # Community 58
 
-> 46 nodes
+> 50 nodes
 
 ## Key Concepts
 
@@ -21,30 +21,28 @@
 - **child()** (6 connections) — `tools/libretro_fuzz.py`
 - **case_video_formats()** (6 connections) — `tools/run_libretro.py`
 - **Log** (5 connections) — `tools/libretro_fuzz.py`
+- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
 - **.ram()** (4 connections) — `tools/libretro_frontend.py`
 - **.key()** (3 connections) — `tools/libretro_frontend.py`
 - **.set_option()** (3 connections) — `tools/libretro_frontend.py`
 - **.tap()** (3 connections) — `tools/libretro_frontend.py`
 - **.touch()** (3 connections) — `tools/libretro_frontend.py`
+- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
 - **classify()** (2 connections) — `tools/libretro_corpus.py`
-- **.info()** (2 connections) — `tools/libretro_frontend.py`
-- **.lit_fraction()** (2 connections) — `tools/libretro_frontend.py`
-- *... and 21 more nodes in this community*
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
 - [Community 646](Community_646.md) (12 shared connections)
-- [Community 159](Community_159.md) (7 shared connections)
-- [Community 80](Community_80.md) (6 shared connections)
+- [Community 80](Community_80.md) (7 shared connections)
+- [Community 38](Community_38.md) (6 shared connections)
+- [Community 39](Community_39.md) (6 shared connections)
 - [Community 111](Community_111.md) (5 shared connections)
-- [Community 39](Community_39.md) (5 shared connections)
-- [Community 48](Community_48.md) (4 shared connections)
-- [Community 38](Community_38.md) (3 shared connections)
+- [Community 159](Community_159.md) (4 shared connections)
+- [Community 76](Community_76.md) (3 shared connections)
 - [Community 32](Community_32.md) (3 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
 - [Community 82](Community_82.md) (1 shared connections)
-- [Community 587](Community_587.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 96 (70%)
-- INFERRED: 42 (30%)
+- EXTRACTED: 97 (68%)
+- INFERRED: 45 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

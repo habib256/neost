@@ -1,6 +1,6 @@
 # Community 74
 
-> 67 nodes
+> 68 nodes
 
 ## Key Concepts
 
@@ -14,6 +14,7 @@
 - **.write16()** (8 connections) — `tools/moira_bare_bench.cpp`
 - **.emit()** (8 connections) — `tools/moira_bare_bench.cpp`
 - **Moira::shift()** (8 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **IrqMode** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **.read8()** (7 connections) — `tools/moira_bare_bench.cpp`
 - **.write8()** (7 connections) — `tools/moira_bare_bench.cpp`
 - **.berrWindow()** (6 connections) — `tools/moira_bare_bench.cpp`
@@ -28,23 +29,22 @@
 - **.readIrqVector()** (4 connections) — `tools/moira_bare_bench.cpp`
 - **.read16OnReset()** (4 connections) — `tools/moira_bare_bench.cpp`
 - **Moira::bcd()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- *... and 42 more nodes in this community*
+- *... and 43 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (39 shared connections)
+- [Community 2](Community_2.md) (37 shared connections)
 - [Community 112](Community_112.md) (12 shared connections)
-- [Community 98](Community_98.md) (8 shared connections)
+- [Community 98](Community_98.md) (9 shared connections)
+- [Community 97](Community_97.md) (8 shared connections)
 - [Community 284](Community_284.md) (7 shared connections)
-- [Community 125](Community_125.md) (7 shared connections)
-- [Community 201](Community_201.md) (6 shared connections)
-- [Community 16](Community_16.md) (5 shared connections)
-- [Community 97](Community_97.md) (4 shared connections)
+- [Community 16](Community_16.md) (6 shared connections)
+- [Community 125](Community_125.md) (5 shared connections)
 - [Community 4](Community_4.md) (3 shared connections)
+- [Community 145](Community_145.md) (3 shared connections)
 - [Community 424](Community_424.md) (2 shared connections)
 - [Community 134](Community_134.md) (2 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 212 (94%)
-- INFERRED: 13 (6%)
+- EXTRACTED: 212 (95%)
+- INFERRED: 11 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

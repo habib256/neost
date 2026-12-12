@@ -1,60 +1,64 @@
 # Community 19
 
-> 34 nodes
+> 69 nodes
 
 ## Key Concepts
 
-- **MachinePreset** (28 connections) — `src/core/MachinePresets.hpp`
-- **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
-- **PresetMonitor** (8 connections) — `src/core/MachinePresets.hpp`
-- **pickTosForPreset()** (8 connections) — `src/core/MachinePresets.cpp`
-- **matchMachinePreset()** (7 connections) — `src/core/MachinePresets.cpp`
-- **ramOf()** (6 connections) — `src/core/MachinePresets.cpp`
-- **atariRank()** (5 connections) — `src/core/MachinePresets.cpp`
-- **presetHasFpuSocket()** (4 connections) — `src/core/MachinePresets.cpp`
-- **findMachinePreset()** (3 connections) — `src/core/MachinePresets.cpp`
-- **machinePresets()** (3 connections) — `src/core/MachinePresets.cpp`
-- **neost_boot_rom()** (3 connections) — `src/web/main_web.cpp`
-- **size_t** (3 connections)
-- **2026-12-09 — Modèles en un clic, résolution de démarrage du Falcon** (3 connections) — `CHANGELOG.md`
-- **presetFalconMonitorId()** (2 connections) — `src/core/MachinePresets.cpp`
-- **string** (1 connections)
-- **vector** (1 connections)
-- **emuTosOnly** (1 connections) — `src/core/MachinePresets.hpp`
-- **falconBootMode** (1 connections) — `src/core/MachinePresets.hpp`
-- **falconCpu** (1 connections) — `src/core/MachinePresets.hpp`
-- **falconMhz** (1 connections) — `src/core/MachinePresets.hpp`
-- **fastRamMiB** (1 connections) — `src/core/MachinePresets.hpp`
-- **fpu** (1 connections) — `src/core/MachinePresets.hpp`
-- **fpuModel** (1 connections) — `src/core/MachinePresets.hpp`
-- **id** (1 connections) — `src/core/MachinePresets.hpp`
-- **label** (1 connections) — `src/core/MachinePresets.hpp`
-- *... and 9 more nodes in this community*
+- **zipfile** (31 connections)
+- **FetchCases** (16 connections) — `tools/check_fetch_disk.py`
+- **fetch_disk.py** (16 connections) — `tools/fetch_disk.py`
+- **run_coremark.py** (16 connections) — `tools/run_coremark.py`
+- **check_fetch_disk.py** (15 connections) — `tools/check_fetch_disk.py`
+- **run_nembench.py** (14 connections) — `tools/run_nembench.py`
+- **fetch_etalons.py** (13 connections) — `tools/fetch_etalons.py`
+- **run_dspbench.py** (11 connections) — `tools/run_dspbench.py`
+- **.fetch()** (10 connections) — `tools/check_fetch_disk.py`
+- **download()** (9 connections) — `tools/fetch_disk.py`
+- **write_tt_placement_disks()** (8 connections) — `tools/run_coremark.py`
+- **main()** (8 connections) — `tools/run_dspbench.py`
+- **main()** (6 connections) — `tools/fetch_disk.py`
+- **adopt_download()** (6 connections) — `tools/fetch_etalons.py`
+- **launcher()** (6 connections) — `tools/run_coremark.py`
+- **run_video_benchmark()** (6 connections) — `tools/run_nembench.py`
+- **zip_of()** (5 connections) — `tools/check_fetch_disk.py`
+- **candidate_links()** (5 connections) — `tools/fetch_disk.py`
+- **find_download_links()** (5 connections) — `tools/fetch_disk.py`
+- **download_zip_member()** (5 connections) — `tools/fetch_etalons.py`
+- **fetch_entry()** (5 connections) — `tools/fetch_etalons.py`
+- **images_in()** (5 connections) — `tools/fetch_etalons.py`
+- **main()** (5 connections) — `tools/run_nembench.py`
+- **measure()** (5 connections) — `tools/run_nembench.py`
+- **is_direct_link()** (4 connections) — `tools/fetch_disk.py`
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [Community 594](Community_594.md) (7 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 68](Community_68.md) (3 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 81](Community_81.md) (25 shared connections)
+- [Community 142](Community_142.md) (13 shared connections)
+- [Community 565](Community_565.md) (8 shared connections)
+- [Community 95](Community_95.md) (5 shared connections)
+- [Community 41](Community_41.md) (5 shared connections)
+- [Community 412](Community_412.md) (4 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 171](Community_171.md) (2 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/MachinePresets.cpp`
-- `src/core/MachinePresets.hpp`
-- `src/web/main_web.cpp`
+- `tools/check_fetch_disk.py`
+- `tools/fetch_disk.py`
+- `tools/fetch_etalons.py`
+- `tools/run_coremark.py`
+- `tools/run_dspbench.py`
+- `tools/run_nembench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (90%)
-- INFERRED: 7 (10%)
+- EXTRACTED: 197 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

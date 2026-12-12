@@ -6,7 +6,6 @@
 
 - **Rtc** (65 connections) — `src/io/Rtc.hpp`
 - **Rtc.cpp** (20 connections) — `src/io/Rtc.cpp`
-- **.setDateTime()** (18 connections) — `src/io/Rtc.hpp`
 - **.advanceSeconds()** (9 connections) — `src/io/Rtc.hpp`
 - **.advanceWholeSeconds()** (8 connections) — `src/io/Rtc.hpp`
 - **.loadDateTime()** (6 connections) — `src/io/Rtc.hpp`
@@ -22,28 +21,29 @@
 - **DateTime** (4 connections)
 - **.advanceDays()** (3 connections) — `src/io/Rtc.hpp`
 - **.catchUp()** (3 connections) — `src/io/Rtc.hpp`
-- **.restartSecond()** (3 connections) — `src/io/Rtc.hpp`
+- **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
 - **Rtc::catchUp()** (3 connections) — `src/io/Rtc.cpp`
 - **Rtc::initFromHostTime()** (3 connections) — `src/io/Rtc.cpp`
 - **Rtc::subsecondTicks()** (3 connections) — `src/io/Rtc.cpp`
 - **Rtc::hour24()** (2 connections) — `src/io/Rtc.cpp`
+- **function** (2 connections)
 - **.getDateTime()** (1 connections) — `src/io/Rtc.hpp`
 - **.getDateTime()** (1 connections) — `src/io/Rtc.hpp`
 - *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 113](Community_113.md) (27 shared connections)
-- [Community 116](Community_116.md) (10 shared connections)
-- [Community 124](Community_124.md) (6 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
-- [Community 91](Community_91.md) (3 shared connections)
+- [Community 113](Community_113.md) (23 shared connections)
+- [Community 116](Community_116.md) (9 shared connections)
+- [Community 124](Community_124.md) (5 shared connections)
+- [Community 255](Community_255.md) (3 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 53](Community_53.md) (1 shared connections)
 - [Community 572](Community_572.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
 - [Community 510](Community_510.md) (1 shared connections)
-- [Community 29](Community_29.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
 - [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 85 (63%)
-- INFERRED: 50 (37%)
+- EXTRACTED: 86 (70%)
+- INFERRED: 37 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,57 +1,54 @@
 # Community 117
 
-> 38 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **FloppyCompatibility** (30 connections) — `src/gui/MediaPages.hpp`
-- **drawFloppyPage()** (12 connections) — `src/gui/MediaPages.cpp`
-- **drawHardDiskPage()** (9 connections) — `src/gui/MediaPages.cpp`
-- **string** (8 connections)
-- **findFloppyCompatibility()** (7 connections) — `src/gui/MediaPages.cpp`
-- **drawFloppyCompatibility()** (6 connections) — `src/gui/MediaPages.cpp`
-- **floppyProfileRom()** (6 connections) — `src/gui/MediaPages.cpp`
-- **floppySearchKey()** (5 connections) — `src/gui/MediaPages.cpp`
-- **IconButton()** (5 connections) — `src/gui/UiCommon.cpp`
-- **drawCartPage()** (4 connections) — `src/gui/MediaPages.cpp`
-- **hardDiskDriveLetters()** (4 connections) — `src/gui/MediaPages.cpp`
-- **matchingFloppyGames()** (4 connections) — `src/gui/MediaPages.cpp`
-- **pathEntryRow()** (3 connections) — `src/gui/MediaPages.cpp`
-- **ConfigUi** (3 connections)
-- **size_t** (1 connections)
-- **optional** (1 connections)
-- **size_t** (1 connections)
-- **optional** (1 connections)
-- **crc** (1 connections) — `src/gui/MediaPages.hpp`
-- **faultAddress** (1 connections) — `src/gui/MediaPages.hpp`
-- **faultPc** (1 connections) — `src/gui/MediaPages.hpp`
-- **filename** (1 connections) — `src/gui/MediaPages.hpp`
-- **minimumRam** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemCountry** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemEmuTos** (1 connections) — `src/gui/MediaPages.hpp`
-- *... and 13 more nodes in this community*
+- **Mt32Synth.cpp** (21 connections) — `src/audio/Mt32Synth.cpp`
+- **NeostReport** (8 connections) — `src/audio/Mt32Synth.cpp`
+- **.open()** (7 connections) — `src/audio/Mt32Synth.hpp`
+- **loadRom()** (5 connections) — `src/audio/Mt32Synth.cpp`
+- **freeRom()** (4 connections) — `src/audio/Mt32Synth.cpp`
+- **.byteAt()** (3 connections) — `src/audio/Mt32Synth.hpp`
+- **.parse()** (3 connections) — `src/audio/Mt32Synth.hpp`
+- **.render()** (3 connections) — `src/audio/Mt32Synth.hpp`
+- **Mt32Synth::close()** (3 connections) — `src/audio/Mt32Synth.cpp`
+- **report()** (3 connections) — `src/audio/Mt32Synth.cpp`
+- **.printDebug()** (2 connections) — `src/audio/Mt32Synth.cpp`
+- **Mt32Synth::clearEvents()** (2 connections) — `src/audio/Mt32Synth.cpp`
+- **Mt32Synth::panic()** (2 connections) — `src/audio/Mt32Synth.cpp`
+- **dataBytesFor()** (2 connections) — `src/audio/Mt32Synth.cpp`
+- **string** (2 connections)
+- **ROMImage** (2 connections)
+- **.showLCDMessage()** (1 connections) — `src/audio/Mt32Synth.cpp`
+- **Mt32Synth::Mt32Synth()** (1 connections) — `src/audio/Mt32Synth.cpp`
+- **path** (1 connections)
+- **ReportHandler** (1 connections)
+- **va_list** (1 connections)
+- **foreignSysexSeen_** (1 connections) — `src/audio/Mt32Synth.cpp`
+- **last_** (1 connections) — `src/audio/Mt32Synth.cpp`
+- **repeats_** (1 connections) — `src/audio/Mt32Synth.cpp`
+- **mt32emu** (1 connections)
 
 ## Relationships
 
-- [Community 573](Community_573.md) (13 shared connections)
-- [Community 594](Community_594.md) (8 shared connections)
-- [Community 54](Community_54.md) (5 shared connections)
-- [Community 548](Community_548.md) (2 shared connections)
-- [Community 300](Community_300.md) (1 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 62](Community_62.md) (7 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 560](Community_560.md) (1 shared connections)
+- [Community 173](Community_173.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/MediaPages.cpp`
-- `src/gui/MediaPages.hpp`
-- `src/gui/UiCommon.cpp`
+- `src/audio/Mt32Synth.cpp`
+- `src/audio/Mt32Synth.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (79%)
-- INFERRED: 17 (21%)
+- EXTRACTED: 46 (94%)
+- INFERRED: 3 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

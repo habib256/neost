@@ -1,35 +1,46 @@
 # Community 560
 
-> 10 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **MidiTimecode.hpp** (16 connections) — `src/audio/MidiTimecode.hpp`
-- **Timecode** (9 connections) — `src/audio/MidiTimecode.hpp`
-- **fullFrame()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **quarterFrameData()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **rateCode()** (3 connections) — `src/audio/MidiTimecode.hpp`
-- **.operator==()** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **f** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **h** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **m** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **s** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **.produceFrame()** (25 connections) — `src/audio/Audio.hpp`
+- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
+- **.setGain()** (2 connections) — `src/audio/GmSynth.hpp`
+- **.setGain()** (2 connections) — `src/audio/Mt32Synth.hpp`
+- **dmaGate_** (2 connections) — `src/audio/Audio.hpp`
+- **falconSource_** (2 connections) — `src/audio/Audio.hpp`
+- **Le synthé GM intégré cesse d'être un privilège macOS (2026-08-30)** (2 connections) — `CHANGELOG.md`
+- **Son de la démo WASM : les samples redeviennent audibles (2026-08-11)** (2 connections) — `CHANGELOG.md`
+- **Le binaire compte autant que le système** (1 connections) — `packaging/raspberry/README.md`
 
 ## Relationships
 
-- [Community 105](Community_105.md) (7 shared connections)
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 91](Community_91.md) (3 shared connections)
+- [Community 118](Community_118.md) (3 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
+- [Community 233](Community_233.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiTimecode.hpp`
+- `CHANGELOG.md`
+- `packaging/raspberry/README.md`
+- `src/audio/Audio.hpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/Mt32Synth.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (30%)
+- INFERRED: 23 (70%)
 - AMBIGUOUS: 0 (0%)
 
 ---

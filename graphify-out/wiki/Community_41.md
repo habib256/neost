@@ -1,64 +1,68 @@
 # Community 41
 
-> 81 nodes
+> 92 nodes
 
 ## Key Concepts
 
-- **shutil** (102 connections)
+- **argparse** (180 connections)
 - **compare_titles.py** (35 connections) — `tools/compare_titles.py`
-- **check_compare_titles.py** (30 connections) — `tools/check_compare_titles.py`
 - **compare_sound.py** (27 connections) — `tools/compare_sound.py`
 - **title_cmd.py** (20 connections) — `tools/title_cmd.py`
-- **sensitivity_unknown.py** (16 connections) — `tools/sensitivity_unknown.py`
-- **unittest** (16 connections)
 - **compare()** (13 connections) — `tools/compare_sound.py`
 - **main()** (12 connections) — `tools/check_compare_titles.py`
+- **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
 - **build_parser()** (11 connections) — `tools/title_cmd.py`
 - **one()** (11 connections) — `tools/compare_titles.py`
-- **concurrent_futures** (11 connections)
 - **hatari_shots()** (10 connections) — `tools/compare_titles.py`
 - **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
+- **build()** (10 connections) — `tools/make_selftest_cart.py`
 - **main()** (9 connections) — `tools/compare_titles.py`
 - **finish_args()** (8 connections) — `tools/title_cmd.py`
 - **best_match()** (8 connections) — `tools/compare_titles.py`
 - **neost_frames()** (8 connections) — `tools/compare_titles.py`
 - **read_neost_frames()** (8 connections) — `tools/compare_titles.py`
 - **neost_cmd()** (8 connections) — `tools/title_cmd.py`
+- **main()** (8 connections) — `tools/trace_tos206_boot.py`
 - **Path** (8 connections)
+- **run_fullscreen_tabs.py** (8 connections) — `tools/run_fullscreen_tabs.py`
 - **parse_mem()** (7 connections) — `tools/title_cmd.py`
 - **swap_copy()** (6 connections) — `tools/title_cmd.py`
-- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
 - **envelope()** (6 connections) — `tools/compare_sound.py`
-- *... and 56 more nodes in this community*
+- **pixel_difference()** (6 connections) — `tools/compare_titles.py`
+- *... and 67 more nodes in this community*
 
 ## Relationships
 
-- [Community 48](Community_48.md) (42 shared connections)
-- [Community 142](Community_142.md) (35 shared connections)
-- [Community 37](Community_37.md) (17 shared connections)
-- [Community 131](Community_131.md) (16 shared connections)
-- [Community 18](Community_18.md) (13 shared connections)
+- [Community 142](Community_142.md) (62 shared connections)
+- [Community 81](Community_81.md) (42 shared connections)
+- [Community 3](Community_3.md) (19 shared connections)
+- [Community 95](Community_95.md) (18 shared connections)
+- [Community 18](Community_18.md) (18 shared connections)
+- [Community 38](Community_38.md) (15 shared connections)
 - [Community 565](Community_565.md) (12 shared connections)
-- [Community 412](Community_412.md) (11 shared connections)
-- [Community 38](Community_38.md) (11 shared connections)
-- [Community 81](Community_81.md) (8 shared connections)
-- [Community 3](Community_3.md) (7 shared connections)
-- [Community 61](Community_61.md) (4 shared connections)
-- [Community 30](Community_30.md) (4 shared connections)
+- [Community 412](Community_412.md) (7 shared connections)
+- [Community 131](Community_131.md) (6 shared connections)
+- [Community 61](Community_61.md) (6 shared connections)
+- [Community 23](Community_23.md) (6 shared connections)
+- [Community 204](Community_204.md) (6 shared connections)
 
 ## Source Files
 
 - `docs/CASE_STUDIES.md`
 - `tools/check_compare_titles.py`
+- `tools/check_warum_dsp_trace.py`
 - `tools/compare_sound.py`
 - `tools/compare_titles.py`
-- `tools/sensitivity_unknown.py`
+- `tools/make_selftest_cart.py`
+- `tools/probe_video_load.py`
+- `tools/run_fullscreen_tabs.py`
 - `tools/title_cmd.py`
+- `tools/trace_tos206_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 376 (97%)
-- INFERRED: 10 (3%)
+- EXTRACTED: 430 (97%)
+- INFERRED: 12 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

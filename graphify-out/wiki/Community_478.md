@@ -1,32 +1,44 @@
 # Community 478
 
-> 9 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Rig** (13 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **Bus** (1 connections)
-- **Cpu68k** (1 connections)
-- **GemdosHd** (1 connections)
-- **bus** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **cpu** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **gemdos** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **intercepted** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **partitions** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **testHostFrontend()** (13 connections) — `tests/host_frontend_logic.cpp`
+- **KeyGate** (8 connections) — `src/gui/StKeys.hpp`
+- **MenuInputGate** (3 connections) — `src/gui/NavRepeat.hpp`
+- **.filter()** (3 connections) — `src/gui/NavRepeat.hpp`
+- **.release()** (3 connections) — `src/gui/StKeys.hpp`
+- **.hold()** (2 connections) — `src/gui/StKeys.hpp`
+- **.keep()** (2 connections) — `src/gui/StKeys.hpp`
+- **pair** (1 connections)
+- **vector** (1 connections)
+- **blocked_** (1 connections) — `src/gui/NavRepeat.hpp`
+- **holding_** (1 connections) — `src/gui/StKeys.hpp`
+- **kept_** (1 connections) — `src/gui/StKeys.hpp`
 
 ## Relationships
 
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 93](Community_93.md) (3 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
+- [Community 264](Community_264.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
+- [Community 134](Community_134.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_drive_mapping_logic.cpp`
+- `src/gui/NavRepeat.hpp`
+- `src/gui/StKeys.hpp`
+- `tests/host_frontend_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (50%)
+- INFERRED: 13 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

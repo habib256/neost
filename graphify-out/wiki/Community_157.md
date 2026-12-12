@@ -4,53 +4,51 @@
 
 ## Key Concepts
 
-- **bus030_logic.cpp** (21 connections) — `tests/bus030_logic.cpp`
-- **testBus030Cycles()** (18 connections) — `tests/bus030_logic.cpp`
-- **romWith()** (17 connections) — `tests/bus030_logic.cpp`
-- **stepTimes()** (17 connections) — `tests/bus030_logic.cpp`
-- **expect()** (15 connections) — `tests/bus030_logic.cpp`
-- **testFalconMoveCache()** (8 connections) — `tests/bus030_logic.cpp`
-- **testFalconDspWordRead()** (7 connections) — `tests/bus030_logic.cpp`
-- **testFalconFieaCache()** (6 connections) — `tests/bus030_logic.cpp`
-- **testFalconFullFormatCache()** (6 connections) — `tests/bus030_logic.cpp`
-- **testFalconOperands()** (6 connections) — `tests/bus030_logic.cpp`
-- **testTtCompareDisplacement()** (6 connections) — `tests/bus030_logic.cpp`
-- **testTtImmediateRegister()** (6 connections) — `tests/bus030_logic.cpp`
-- **testTtMovepStRam()** (6 connections) — `tests/bus030_logic.cpp`
-- **testTtSubroutineStack()** (6 connections) — `tests/bus030_logic.cpp`
-- **testFalcon()** (5 connections) — `tests/bus030_logic.cpp`
-- **testFalconCacheCase()** (5 connections) — `tests/bus030_logic.cpp`
-- **testFalconDspStreamResume()** (5 connections) — `tests/bus030_logic.cpp`
-- **testFalconDspWordWrite()** (5 connections) — `tests/bus030_logic.cpp`
-- **testTt()** (5 connections) — `tests/bus030_logic.cpp`
-- **Machine** (3 connections)
-- **2026-12-10 — MOVE du 68030 au tableau du manuel, port du DSP recalé** (3 connections) — `CHANGELOG.md`
-- **MC68030, comparaisons et appels de sous-programmes (2026-12-11)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **vector** (2 connections)
-- **2026-12-04 — Cycles de bus du 68030 sur le Falcon et le TT** (2 connections) — `CHANGELOG.md`
-- **initializer_list** (1 connections)
+- **Tracer** (25 connections) — `src/core/Tracer.hpp`
+- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
+- **.open()** (5 connections) — `src/core/Tracer.hpp`
+- **.setTracer()** (4 connections) — `src/core/Cpu68k.hpp`
+- **.close()** (3 connections) — `src/core/Tracer.hpp`
+- **.setCpu()** (3 connections) — `src/core/Tracer.hpp`
+- **.~Tracer()** (3 connections) — `src/core/Tracer.hpp`
+- **.close()** (2 connections) — `src/core/Tracer.hpp`
+- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
+- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
+- **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
+- **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
+- **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
+- **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
+- **Tracer** (2 connections)
+- **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
+- **string** (1 connections)
+- **FILE** (1 connections)
+- **count_** (1 connections) — `src/core/Tracer.hpp`
+- **cpu_** (1 connections) — `src/core/Tracer.hpp`
+- **f_** (1 connections) — `src/core/Tracer.hpp`
+- **logIrq_** (1 connections) — `src/core/Tracer.hpp`
+- **logRegs_** (1 connections) — `src/core/Tracer.hpp`
+- **logRegs030_** (1 connections) — `src/core/Tracer.hpp`
+- **ownsFile_** (1 connections) — `src/core/Tracer.hpp`
 
 ## Relationships
 
-- [Community 153](Community_153.md) (8 shared connections)
-- [Community 112](Community_112.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
-- [Community 725](Community_725.md) (1 shared connections)
+- [Community 196](Community_196.md) (6 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 662](Community_662.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `extern/moira/NEOST_VENDOR.md`
-- `tests/bus030_logic.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Tracer.cpp`
+- `src/core/Tracer.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 85 (84%)
-- INFERRED: 16 (16%)
+- EXTRACTED: 39 (83%)
+- INFERRED: 8 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -10,10 +10,10 @@
 - **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
 - **.process()** (5 connections) — `src/gui/CrtEffectStack.h`
 - **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
-- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
 - **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
 - **.createTextures()** (3 connections) — `src/gui/CrtEffectStack.h`
 - **.lastError()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
 - **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
 - **string** (2 connections)
 - **App** (2 connections)
@@ -33,15 +33,16 @@
 
 ## Relationships
 
-- [Community 245](Community_245.md) (6 shared connections)
 - [Community 573](Community_573.md) (5 shared connections)
+- [Community 245](Community_245.md) (5 shared connections)
 - [Community 150](Community_150.md) (3 shared connections)
 - [Community 1](Community_1.md) (2 shared connections)
 - [Community 373](Community_373.md) (2 shared connections)
-- [Community 594](Community_594.md) (2 shared connections)
 - [Community 21](Community_21.md) (1 shared connections)
 - [Community 377](Community_377.md) (1 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +53,7 @@
 ## Audit Trail
 
 - EXTRACTED: 83 (86%)
-- INFERRED: 14 (14%)
+- INFERRED: 13 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

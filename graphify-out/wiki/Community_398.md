@@ -1,48 +1,46 @@
 # Community 398
 
-> 11 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **7. IKBD / ACIA / MIDI (acia.c, ikbd.c, midi.c)** (11 connections) — `docs/HATARI_MAPPING.md`
-- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
-- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
-- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
-- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
-- **crc32Reset()** (5 connections) — `src/io/Ikbd.cpp`
-- **.peripheralReset()** (4 connections) — `src/core/Bus.hpp`
-- **Ikbd::armCommonBootForTest()** (3 connections) — `src/io/Ikbd.cpp`
-- **.resbReset()** (2 connections) — `src/core/DmaSound.hpp`
-- **.resetHw()** (2 connections) — `src/io/Ikbd.hpp`
-- **size_t** (2 connections)
+- **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
+- **main()** (15 connections) — `tools/run_falcon_sound.py`
+- **lod()** (5 connections) — `tools/run_falcon_dsp.py`
+- **write_audio_in()** (5 connections) — `tools/run_falcon_sound.py`
+- **wave** (5 connections)
+- **judge_adc()** (4 connections) — `tools/run_falcon_sound.py`
+- **judge_ramp()** (3 connections) — `tools/run_falcon_sound.py`
+- **sine_hz()** (3 connections) — `tools/run_falcon_sound.py`
+- **Fichier .LOD (ASCII de Motorola) : P:0 = jmp $40, le programme en P:$40 ;…** (1 connections) — `tools/run_falcon_dsp.py`
+- **Sinus de AIN_HZ à mi-échelle, WAV mono 16 bits à AIN_RATE Hz.** (1 connections) — `tools/run_falcon_sound.py`
+- **Fréquence par passages à zéro (montants) et crête d'une voie.** (1 connections) — `tools/run_falcon_sound.py`
+- **Carré du PSG sur les deux voies du tampon enregistré : rend (erreur, résumé).** (1 connections) — `tools/run_falcon_sound.py`
+- **Rampe en dent de scie sur une voie, l'opposé sur l'autre ; `period` en…** (1 connections) — `tools/run_falcon_sound.py`
+- **Falcon030 : un programme AUTO joue une rampe 16 bits stéréo par le DMA son du…** (1 connections) — `tools/run_falcon_sound.py`
 
 ## Relationships
 
-- [Community 26](Community_26.md) (8 shared connections)
-- [Community 7](Community_7.md) (5 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 364](Community_364.md) (1 shared connections)
-- [Community 370](Community_370.md) (1 shared connections)
+- [Community 151](Community_151.md) (10 shared connections)
+- [Community 154](Community_154.md) (6 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 142](Community_142.md) (4 shared connections)
+- [Community 81](Community_81.md) (3 shared connections)
+- [Community 159](Community_159.md) (2 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `src/core/Bus.hpp`
-- `src/core/DmaSound.hpp`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `tools/run_falcon_dsp.py`
+- `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (63%)
-- INFERRED: 14 (37%)
+- EXTRACTED: 54 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

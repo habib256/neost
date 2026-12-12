@@ -4,39 +4,41 @@
 
 ## Key Concepts
 
-- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
-- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
-- **App::loadDongleTable()** (4 connections) — `src/gui/App.cpp`
-- **vector** (2 connections)
-- **Device** (2 connections)
+- **ConfigPath.cpp** (10 connections) — `src/util/ConfigPath.cpp`
+- **Probe** (9 connections) — `src/util/ConfigPath.hpp`
+- **resolve()** (6 connections) — `src/util/ConfigPath.cpp`
+- **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
+- **profilesDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
+- **testConfigPath()** (4 connections) — `tests/selftest_logic.cpp`
+- **string** (4 connections)
+- **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
+- **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
+- **function** (1 connections)
 - **string** (1 connections)
-- **cart** (1 connections) — `src/io/DongleTable.hpp`
-- **dev** (1 connections) — `src/io/DongleTable.hpp`
-- **key** (1 connections) — `src/io/DongleTable.hpp`
-- **pattern** (1 connections) — `src/io/DongleTable.hpp`
-- **port** (1 connections) — `src/io/DongleTable.hpp`
-- **dev** (1 connections) — `src/io/DongleTable.hpp`
-- **key** (1 connections) — `src/io/DongleTable.hpp`
-- **Port** (1 connections)
+- **dirWritable** (1 connections) — `src/util/ConfigPath.hpp`
+- **env** (1 connections) — `src/util/ConfigPath.hpp`
+- **exists** (1 connections) — `src/util/ConfigPath.hpp`
 
 ## Relationships
 
-- [Community 183](Community_183.md) (5 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 75](Community_75.md) (3 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
+- [Community 662](Community_662.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 - [Community 594](Community_594.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.cpp`
-- `src/io/DongleTable.hpp`
+- `src/util/ConfigPath.cpp`
+- `src/util/ConfigPath.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 31 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

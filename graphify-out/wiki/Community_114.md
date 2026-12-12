@@ -1,59 +1,63 @@
 # Community 114
 
-> 25 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **HayesModem.cpp** (37 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
-- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
-- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
-- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
-- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
-- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
-- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
-- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
-- **.out()** (7 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
-- **string** (7 connections)
-- **dial_** (6 connections) — `src/net/HayesModem.hpp`
-- **.dropIncoming()** (6 connections) — `src/net/HayesModem.hpp`
-- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
-- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
-- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
-- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
-- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
-- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::~HayesModem()** (3 connections) — `src/net/HayesModem.cpp`
+- **SdlcRig** (16 connections) — `tests/tt_sdlc_logic.cpp`
+- **.setSerialSink()** (9 connections) — `src/io/Scc.hpp`
+- **.SdlcRig()** (7 connections) — `tests/tt_sdlc_logic.cpp`
+- **.event()** (7 connections) — `tests/tt_sdlc_logic.cpp`
+- **.open()** (6 connections) — `src/headless/TtLan.hpp`
+- **.Rig()** (6 connections) — `tests/scc_serial_logic.cpp`
+- **.cmd()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **.send()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **.drain()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **function** (5 connections)
+- **.rr()** (4 connections) — `tests/tt_sdlc_logic.cpp`
+- **.setSdlcSink()** (4 connections) — `src/io/Scc.hpp`
+- **.setTtClock()** (4 connections) — `src/io/Scc.hpp`
+- **.wr()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **.tx()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **.pop()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **endpoint()** (3 connections) — `src/headless/TtLan.cpp`
+- **vector** (3 connections)
+- **.setDmaRequestSink()** (2 connections) — `src/io/Scc.hpp`
+- **sockaddr_in** (1 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **scc** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **sched** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 56](Community_56.md) (25 shared connections)
-- [Community 215](Community_215.md) (9 shared connections)
-- [Community 466](Community_466.md) (5 shared connections)
+- [Community 270](Community_270.md) (8 shared connections)
+- [Community 85](Community_85.md) (8 shared connections)
 - [Community 70](Community_70.md) (4 shared connections)
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 47](Community_47.md) (3 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
-- [Community 551](Community_551.md) (2 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
-- [Community 662](Community_662.md) (1 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
+- [Community 467](Community_467.md) (2 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 381](Community_381.md) (1 shared connections)
+- [Community 389](Community_389.md) (1 shared connections)
+- [Community 299](Community_299.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `src/headless/TtLan.cpp`
+- `src/headless/TtLan.hpp`
+- `src/io/Scc.hpp`
+- `tests/scc_serial_logic.cpp`
+- `tests/tt_sdlc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 93 (73%)
-- INFERRED: 35 (27%)
+- EXTRACTED: 43 (61%)
+- INFERRED: 27 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

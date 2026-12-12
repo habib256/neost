@@ -12,6 +12,7 @@
 #include "io/WrittenTrack.hpp"
 
 #include <algorithm>
+#include <array>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -23,12 +24,16 @@ static inline uint16_t rd16le(const uint8_t* p) { return uint16_t(p[0] | (p[1] <
 static inline uint32_t rd32le(const uint8_t* p) {
     return uint32_t(p[0]) | (uint32_t(p[1]) << 8) | (uint32_t(p[2]) << 16) | (uint32_t(p[3]) << 24);
 }
+static void put16le(uint8_t* p, uint16_t v) { p[0] = uint8_t(v); p[1] = uint8_t(v >> 8); }
+static void put32le(uint8_t* p, uint32_t v) { put16le(p, uint16_t(v)); put16le(p + 2, uint16_t(v >> 16)); }
 
 // --- Constantes de disposition de piste (cf. Hatari fdc.h) ---------------------
 static constexpr int GAP1 = 60, GAP2 = 12, GAP3a = 22, GAP3b = 12, GAP4 = 40;
 static constexpr int RAW_SECTOR_512 = GAP2 + 3 + 1 + 6 + GAP3a + GAP3b + 3 + 1 + 512 + 2 + GAP4; // 614
 static constexpr uint8_t SECTOR_SIZE_512 = 2;
 static constexpr uint8_t SECTOR_SIZE_MASK = 0x03;
+static constexpr std::size_t kSttHeader = 14, kSttTrackEntry = 6, kSttSectorEntry = 10;
+static constexpr int kSttMaxTracks = 86, kSttTrackBytes = 6268;
 
 // Table de timing fixe pour les secteurs « variable » des STX révision 0 (64 o, soit
 // 2 o par bloc de 16 o sur un secteur de 512 o). Cf. stx.c:TimingDataDefault.
@@ -281,24 +286,29 @@ bool StxImage::hasSttSignature(const uint8_t* bytes, std::size_t size) {
     return size >= 4 && std::memcmp(bytes, "STEM", 4) == 0;
 }
 
+static bool sttMatches(const StxImage::Sector& sector, const wdtrack::Sector& field) {
+    return sector.idTrack == field.tr && sector.idHead == field.hd
+        && sector.idSector == field.sr && sector.idSize == field.sz && sector.idCrc == field.idCrc
+        && sector.pData && field.hasData && sector.sectorSize == field.data.size()
+        && std::equal(field.data.begin(), field.data.end(), sector.pData);
+}
+
 bool StxImage::parseStt() {
     // [D] Steem SSE 4.2.0 R10, diskman.cpp (STEM) et floppy_disk.cpp
     // (GetIDFields, GetRawTrackData, SeekSector). Le répertoire est ordonné
     // par face, les offsets de section sont relatifs au début de TRCK.
     // GetIDFields lit six octets d'ID/CRC puis quatre octets d'offset/taille.
-    constexpr std::size_t headerSize = 14, trackEntrySize = 6, sectorEntrySize = 10;
-    constexpr uint16_t nominalTrack = 6268;  // même tour DD nominal que le WD1772 de NeoST
-    if (buf_.size() < headerSize || rd16le(&buf_[4]) != 1 || !(rd16le(&buf_[8]) & 1)) return false;
+    if (buf_.size() < kSttHeader || rd16le(&buf_[4]) != 1 || !(rd16le(&buf_[8]) & 1)) return false;
     const unsigned cylinders = rd16le(&buf_[10]), heads = rd16le(&buf_[12]);
-    if (!cylinders || cylinders > 86 || !heads || heads > 2) return false;
-    const std::size_t dataStart = headerSize + trackEntrySize * cylinders * heads;
+    if (!cylinders || cylinders > kSttMaxTracks || !heads || heads > 2) return false;
+    const std::size_t dataStart = kSttHeader + kSttTrackEntry * cylinders * heads;
     if (dataStart > buf_.size()) return false;
     version_ = 1;
     imagingTool_ = tracksCountHdr_ = revision_ = 0;
 
     for (unsigned head = 0; head < heads; ++head) {
         for (unsigned cyl = 0; cyl < cylinders; ++cyl) {
-            const auto* entry = &buf_[headerSize + trackEntrySize * (head * cylinders + cyl)];
+            const auto* entry = &buf_[kSttHeader + kSttTrackEntry * (head * cylinders + cyl)];
             const std::size_t offset = rd32le(entry), length = rd16le(entry + 4);
             if (!offset) continue;  // piste non capturée
             if (offset < dataStart || offset > buf_.size() || length < 6
@@ -312,17 +322,17 @@ bool StxImage::parseStt() {
             Track& t = tracks_.back();
             t.trackNumber = uint8_t(cyl | (head << 7));
             t.flags = TRACK_FLAG_SECTOR_BLOCK;
-            t.mfmSize = nominalTrack;
+            t.mfmSize = kSttTrackBytes;
             std::size_t rawSection = 6;
             if (flags & 1) {
                 if (length < 12) return false;
                 rawSection = rd16le(p + 6);
                 const unsigned count = rd16le(p + 10);
-                const std::size_t tableEnd = 12 + count * sectorEntrySize;
+                const std::size_t tableEnd = 12 + count * kSttSectorEntry;
                 if (tableEnd > length || ((flags & 2) && rawSection < tableEnd)) return false;
                 int bytePos = GAP1 + GAP2 + 4;
                 for (unsigned index = 0; index < count; ++index) {
-                    const auto* id = p + 12 + index * sectorEntrySize;
+                    const auto* id = p + 12 + index * kSttSectorEntry;
                     const std::size_t data = rd16le(id + 6);
                     const unsigned bytes = rd16le(id + 8);
                     if (bytes && (data < tableEnd || data > length || bytes > length - data)) return false;
@@ -331,6 +341,8 @@ bool StxImage::parseStt() {
                     sector.idSector = id[2]; sector.idSize = id[3];
                     sector.idCrc = uint16_t((id[4] << 8) | id[5]);
                     sector.sectorSize = uint16_t(128 << (sector.idSize & SECTOR_SIZE_MASK));
+                    sector.sttDataLength = uint16_t(bytes);
+                    sector.dataOffset = uint32_t(offset + data);
                     sector.bitPosition = uint16_t(std::min(bytePos * 8, 0xFFFF));
                     bytePos += RAW_SECTOR_512 - 512 + sector.sectorSize;
                     const uint8_t idField[] = {0xA1, 0xA1, 0xA1, 0xFE, id[0], id[1], id[2], id[3]};
@@ -351,8 +363,8 @@ bool StxImage::parseStt() {
                 // Steem lit la table pour les secteurs quand elle existe et
                 // garde le flux brut pour READ TRACK. En son absence, seuls
                 // les champs identifiables dans le dump sont exposés au FDC.
+                auto decoded = wdtrack::parseReadback(t.pTrackImage, t.trackImageSize);
                 if (t.sectors.empty()) {
-                    auto decoded = wdtrack::parseReadback(t.pTrackImage, t.trackImageSize);
                     t.sttSectorData.reserve(decoded.size());
                     for (auto& field : decoded) {
                         Sector& sector = t.sectors.emplace_back();
@@ -369,6 +381,24 @@ bool StxImage::parseStt() {
                             if (field.deleted) sector.fdcStatus |= FLAG_RECORD_TYPE;
                         }
                     }
+                } else {
+                    // La table fournit les données à Steem. Une concordance unique
+                    // avec le dump donne aussi la position, la DAM et le CRC données.
+                    for (auto& sector : t.sectors) {
+                        const wdtrack::Sector* match = nullptr;
+                        for (const auto& field : decoded) {
+                            if (!sttMatches(sector, field)) continue;
+                            if (match) { match = nullptr; break; }
+                            match = &field;
+                        }
+                        if (!match) continue;
+                        sector.bitPosition = uint16_t(std::min((match->idPos + 1) * 8, 0xFFFF));
+                        if (match->deleted) sector.fdcStatus |= FLAG_RECORD_TYPE;
+                        if (!match->dataCrcOk) sector.fdcStatus |= FLAG_CRC;
+                    }
+                    std::stable_sort(t.sectors.begin(), t.sectors.end(), [](const Sector& a, const Sector& b) {
+                        return a.bitPosition < b.bitPosition;
+                    });
                 }
             }
             t.sectorsCount = uint16_t(t.sectors.size());
@@ -383,6 +413,155 @@ int StxImage::sides() const {
     for (const Track& t : tracks_)
         if ((t.trackNumber >> 7) & 0x01) { s = 2; break; }
     return s;
+}
+
+namespace {
+struct SttField {
+    std::array<uint8_t, 6> id;
+    std::vector<uint8_t> data;
+};
+
+std::vector<uint8_t> sttRecord(const std::vector<SttField>& fields, const std::vector<uint8_t>& raw) {
+    const std::size_t directoryEnd = 12 + kSttSectorEntry * fields.size();
+    const std::size_t dataStart = directoryEnd + (raw.empty() ? 0 : 8 + raw.size());
+    std::size_t size = dataStart;
+    for (const auto& field : fields) size += field.data.size();
+    if (size > UINT16_MAX) return {};
+    std::vector<uint8_t> record(dataStart, 0);
+    std::memcpy(record.data(), "TRCK", 4);
+    put16le(&record[4], raw.empty() ? 1 : 3);
+    put16le(&record[6], uint16_t(directoryEnd));
+    put16le(&record[10], uint16_t(fields.size()));
+    if (!raw.empty()) {
+        put16le(&record[directoryEnd], uint16_t(dataStart));
+        put16le(&record[directoryEnd + 4], uint16_t(directoryEnd + 8));
+        put16le(&record[directoryEnd + 6], uint16_t(raw.size()));
+        std::copy(raw.begin(), raw.end(), record.begin() + directoryEnd + 8);
+    }
+    record.reserve(size);
+    for (std::size_t i = 0; i < fields.size(); ++i) {
+        const auto& field = fields[i];
+        auto* entry = &record[12 + i * kSttSectorEntry];
+        std::copy(field.id.begin(), field.id.end(), entry);
+        if (field.data.empty()) continue;
+        put16le(entry + 6, uint16_t(record.size()));
+        put16le(entry + 8, uint16_t(field.data.size()));
+        record.insert(record.end(), field.data.begin(), field.data.end());
+    }
+    return record;
+}
+
+std::vector<uint8_t> sttDataField(uint8_t mark, const std::vector<uint8_t>& data) {
+    std::vector<uint8_t> field = {0xA1, 0xA1, 0xA1, mark};
+    field.insert(field.end(), data.begin(), data.end());
+    const uint16_t crc = wdtrack::crc16(field.data(), int(field.size()));
+    field.push_back(uint8_t(crc >> 8));
+    field.push_back(uint8_t(crc));
+    return field;
+}
+
+// Une table STT seule ne décrit pas la DAM. Pour WRITE DELETED DATA on ajoute
+// un tour de disposition nominale, à partir des champs présents dans la table.
+std::vector<uint8_t> sttTrackFromTable(const std::vector<SttField>& fields, unsigned deleted) {
+    std::vector<uint8_t> raw(GAP1, 0x4E);
+    for (std::size_t i = 0; i < fields.size(); ++i) {
+        const auto& field = fields[i];
+        raw.insert(raw.end(), GAP2, 0);
+        raw.insert(raw.end(), {0xA1, 0xA1, 0xA1, 0xFE});
+        raw.insert(raw.end(), field.id.begin(), field.id.end());
+        raw.insert(raw.end(), GAP3a, 0x4E);
+        raw.insert(raw.end(), GAP3b, 0);
+        const std::size_t bytes = 128u << (field.id[3] & SECTOR_SIZE_MASK);
+        if (field.data.size() >= bytes) {
+            const auto body = sttDataField(i == deleted ? 0xF8 : 0xFB,
+                                           {field.data.begin(), field.data.begin() + bytes});
+            raw.insert(raw.end(), body.begin(), body.end());
+        }
+        raw.insert(raw.end(), GAP4, 0x4E);
+        if (raw.size() > kSttTrackBytes) return {};
+    }
+    raw.resize(kSttTrackBytes, 0x4E);
+    return raw;
+}
+}  // namespace
+
+bool StxImage::replaceSttTrack(int track, int head, const std::vector<uint8_t>& record, StxImage& out) const {
+    if (!isStt() || !valid_ || track < 0 || track >= kSttMaxTracks || head < 0 || head > 1 || record.empty())
+        return false;
+    const int oldTracks = rd16le(&buf_[10]), oldHeads = rd16le(&buf_[12]);
+    const int tracks = std::max(oldTracks, track + 1), heads = std::max(oldHeads, head + 1);
+    std::vector<uint8_t> image(buf_.begin(), buf_.begin() + kSttHeader);
+    image.resize(kSttHeader + kSttTrackEntry * tracks * heads);
+    put16le(&image[10], uint16_t(tracks));
+    put16le(&image[12], uint16_t(heads));
+    for (int h = 0; h < heads; ++h) {
+        for (int t = 0; t < tracks; ++t) {
+            const uint8_t* bytes = record.data();
+            std::size_t size = record.size();
+            if (t != track || h != head) {
+                if (t >= oldTracks || h >= oldHeads) continue;
+                const auto* old = &buf_[kSttHeader + kSttTrackEntry * (h * oldTracks + t)];
+                const auto offset = rd32le(old);
+                if (!offset) continue;
+                bytes = &buf_[offset];
+                size = rd16le(old + 4);
+            }
+            auto* entry = &image[kSttHeader + kSttTrackEntry * (h * tracks + t)];
+            put32le(entry, uint32_t(image.size()));
+            put16le(entry + 4, uint16_t(size));
+            image.insert(image.end(), bytes, bytes + size);
+        }
+    }
+    return image.size() <= 8u * 1024 * 1024 && out.parse(std::move(image));
+}
+
+bool StxImage::writeSttSector(int track, int head, unsigned index, const std::vector<uint8_t>& data,
+                             uint8_t mark, StxImage& out) const {
+    const auto* t = findTrack(track, head);
+    if (!isStt() || !t || index >= t->sectors.size()) return false;
+    const auto& target = t->sectors[index];
+    if (data.size() != target.sectorSize) return false;
+    std::vector<SttField> fields;
+    fields.reserve(t->sectors.size());
+    for (const auto& s : t->sectors) {
+        SttField field{{s.idTrack, s.idHead, s.idSector, s.idSize, uint8_t(s.idCrc >> 8), uint8_t(s.idCrc)}, {}};
+        if (&s == &target) field.data = data;
+        else if (s.sttDataLength) field.data.assign(&buf_[s.dataOffset], &buf_[s.dataOffset] + s.sttDataLength);
+        else if (s.pData) field.data.assign(s.pData, s.pData + s.sectorSize);
+        fields.push_back(std::move(field));
+    }
+    std::vector<uint8_t> raw;
+    if (t->pTrackImage) {
+        raw.assign(t->pTrackImage, t->pTrackImage + t->trackImageSize);
+        int pos = -1;
+        for (const auto& field : wdtrack::parseReadback(raw.data(), int(raw.size()))) {
+            if (!sttMatches(target, field)) continue;
+            if (pos >= 0) return false;  // ancre ambiguë : ne pas écraser le mauvais champ
+            pos = field.dataPos;
+        }
+        if (pos < 0 || data.size() + 3 >= raw.size()) return false;
+        const auto replacement = sttDataField(mark, data);
+        for (std::size_t i = 3; i < replacement.size(); ++i)
+            raw[(std::size_t(pos) + i - 3) % raw.size()] = replacement[i];
+    } else if (mark == 0xF8) {
+        raw = sttTrackFromTable(fields, index);
+        if (raw.empty()) return false;
+    }
+    return replaceSttTrack(track, head, sttRecord(fields, raw), out);
+}
+
+bool StxImage::writeSttTrack(int track, int head, const std::vector<uint8_t>& flux, StxImage& out) const {
+    if (!isStt() || flux.empty()) return false;
+    const auto* old = findTrack(track, head);
+    std::vector<wdtrack::Sector> found;
+    const auto raw = wdtrack::readback(flux.data(), int(flux.size()),
+                                      std::max(int(flux.size()), old ? int(old->mfmSize) : kSttTrackBytes), &found);
+    std::vector<SttField> fields;
+    for (auto& f : found) {
+        if (!f.hasData) f.data.clear();
+        fields.push_back({{f.tr, f.hd, f.sr, f.sz, uint8_t(f.idCrc >> 8), uint8_t(f.idCrc)}, std::move(f.data)});
+    }
+    return replaceSttTrack(track, head, sttRecord(fields, raw), out);
 }
 
 int StxImage::tracksPerSide() const {

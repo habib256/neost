@@ -114,9 +114,10 @@ the whole machine, from **25%** to **400%**. The CPU, video, audio and periphera
 keep their timing relative to each other. NeoST starts at **100%**. The desktop
 also accepts `--speed PERCENT`.
 
-Steem **.STT** images mount write-protected. NeoST reads their sector directory and
-preserves raw track dumps for **Read Track**. Missing layout information uses
-nominal disk timing. Keep the image when moving a save state that refers to it.
+Steem **.STT** images support sector writes and track formatting. NeoST saves changes
+in the `.stt` file and preserves the raw data of untouched tracks. If a sector on a raw
+track cannot be located unambiguously, its write is refused. In the browser, **Download A:**
+exports the updated `.stt`. Keep the image when moving a save state that refers to it.
 
 ### ROMs
 

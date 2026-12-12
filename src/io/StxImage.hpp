@@ -46,6 +46,7 @@ public:
         uint16_t idCrc = 0;
         uint8_t  fdcStatus = 0;
         uint16_t sectorSize = 0;        // octets (128 << (idSize & 3))
+        uint16_t sttDataLength = 0;     // longueur originale de l'entrée STEM, même avec CRC d'ID faux
         const uint8_t* pData   = nullptr;  // données du secteur ou null si RNF
         const uint8_t* pFuzzy  = nullptr;  // masque fuzzy ou null
         const uint8_t* pTiming = nullptr;  // table de timing (2 o / 16 o) ou null
@@ -113,6 +114,12 @@ public:
     // Parse les octets bruts (DÉPLACÉS dans l'objet). Renvoie false si non valide.
     bool parse(std::vector<uint8_t> raw);
     static bool hasSttSignature(const uint8_t* bytes, std::size_t size);
+    bool isStt() const { return hasSttSignature(buf_.data(), buf_.size()); }
+    const std::vector<uint8_t>& sttBytes() const { return buf_; }
+    // Construit l'image modifiée dans un autre objet. Échec sans effet sur la source.
+    bool writeSttSector(int track, int head, unsigned index, const std::vector<uint8_t>& data,
+                        uint8_t mark, StxImage& out) const;
+    bool writeSttTrack(int track, int head, const std::vector<uint8_t>& flux, StxImage& out) const;
     bool valid() const { return valid_; }
 
     int  revision() const { return revision_; }
@@ -192,6 +199,7 @@ public:
 
 private:
     bool parseStt();
+    bool replaceSttTrack(int track, int head, const std::vector<uint8_t>& record, StxImage& out) const;
     std::vector<uint8_t> buf_;          // octets bruts (les pointeurs ci-dessus pointent dedans)
     // deque et non vector : addTrack ajoute des pistes en cours de session, et les
     // pointeurs Track* / writeSectors[i].pData doivent survivre à l'ajout.

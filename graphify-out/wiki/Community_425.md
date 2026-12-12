@@ -1,6 +1,6 @@
 # Community 425
 
-> 19 nodes
+> 22 nodes
 
 ## Key Concepts
 
@@ -21,6 +21,9 @@
 - **keysBefore()** (4 connections) — `src/libretro/InputMap.cpp`
 - **array** (4 connections)
 - **readsPad()** (3 connections) — `src/libretro/InputMap.cpp`
+- **applyTurbo()** (2 connections) — `src/libretro/InputMap.cpp`
+- **dpadBits()** (2 connections) — `src/libretro/InputMap.cpp`
+- **retro_environment_t** (2 connections)
 - **pair** (1 connections)
 - **Frame** (1 connections)
 
@@ -39,7 +42,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 80 (100%)
+- EXTRACTED: 83 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
