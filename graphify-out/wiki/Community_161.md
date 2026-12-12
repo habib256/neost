@@ -1,45 +1,55 @@
 # Community 161
 
-> 14 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **CrtParams** (22 connections) — `src/gui/CrtParams.h`
-- **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
-- **barrel** (1 connections) — `src/gui/CrtParams.h`
-- **brightness** (1 connections) — `src/gui/CrtParams.h`
-- **centerLighting** (1 connections) — `src/gui/CrtParams.h`
-- **contrast** (1 connections) — `src/gui/CrtParams.h`
-- **hue** (1 connections) — `src/gui/CrtParams.h`
-- **luminanceGain** (1 connections) — `src/gui/CrtParams.h`
-- **persistence** (1 connections) — `src/gui/CrtParams.h`
-- **phosphorGamma** (1 connections) — `src/gui/CrtParams.h`
-- **saturation** (1 connections) — `src/gui/CrtParams.h`
-- **scanlines** (1 connections) — `src/gui/CrtParams.h`
-- **shadowMaskStrength** (1 connections) — `src/gui/CrtParams.h`
-- **sharpness** (1 connections) — `src/gui/CrtParams.h`
+- **cpu_swap_gate.py** (29 connections) — `tools/cpu_swap_gate.py`
+- **main()** (11 connections) — `tools/cpu_swap_gate.py`
+- **Scenario** (7 connections) — `tools/cpu_swap_gate.py`
+- **scenarios()** (7 connections) — `tools/cpu_swap_gate.py`
+- **megaste_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
+- **replay_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
+- **collection_scenarios()** (5 connections) — `tools/cpu_swap_gate.py`
+- **run()** (5 connections) — `tools/cpu_swap_gate.py`
+- **assemble_at_speed()** (4 connections) — `tools/cpu_swap_gate.py`
+- **etalon_scenarios()** (4 connections) — `tools/cpu_swap_gate.py`
+- **build()** (4 connections) — `tools/cpu_swap_gate.py`
+- **__init__()** (3 connections) — `tools/cpu_swap_gate.py`
+- **compare()** (3 connections) — `tools/cpu_swap_gate.py`
+- **build()** (3 connections) — `tools/cpu_swap_gate.py`
+- **self_blit()** (3 connections) — `tools/cpu_swap_gate.py`
+- **suite_of()** (2 connections) — `tools/cpu_swap_gate.py`
+- **build()** (1 connections) — `tools/cpu_swap_gate.py`
+- **diag()** (1 connections) — `tools/cpu_swap_gate.py`
+- **build()** (1 connections) — `tools/cpu_swap_gate.py`
+- **Assemble une sonde pour le Mega STE : `move.b #$40,$FF8E0D` (SCU : MFP…** (1 connections) — `tools/cpu_swap_gate.py`
+- **Le blitter écrit sa RAM de demi-teinte ($FF8A00), le CPU la relit, puis le…** (1 connections) — `tools/cpu_swap_gate.py`
+- **(id, statut, empreintes). Statut : 'ok', ou 'skip: …', ou 'error: …'.** (1 connections) — `tools/cpu_swap_gate.py`
+- **None si accord ; sinon la description de la première divergence.** (1 connections) — `tools/cpu_swap_gate.py`
+- **dataclasses** (1 connections)
+- **typing** (1 connections)
 
 ## Relationships
 
-- [Community 43](Community_43.md) (2 shared connections)
-- [Community 588](Community_588.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
-- [Community 470](Community_470.md) (1 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 583](Community_583.md) (1 shared connections)
+- [Community 81](Community_81.md) (8 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
+- [Community 111](Community_111.md) (3 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
+- [Community 576](Community_576.md) (2 shared connections)
+- [Community 131](Community_131.md) (2 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtEffectStack.h`
-- `src/gui/CrtParams.h`
+- `tools/cpu_swap_gate.py`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 58 (87%)
+- INFERRED: 9 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

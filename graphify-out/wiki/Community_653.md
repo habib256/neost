@@ -4,28 +4,27 @@
 
 ## Key Concepts
 
-- **NamedRange** (11 connections) — `src/core/HeatMapView.hpp`
-- **hi** (1 connections) — `src/core/HeatMapView.hpp`
-- **lo** (1 connections) — `src/core/HeatMapView.hpp`
-- **name** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **tag** (1 connections) — `src/core/HeatMapView.hpp`
+- **NavRepeat** (6 connections) — `src/gui/NavRepeat.hpp`
+- **.tick()** (3 connections) — `src/gui/NavRepeat.hpp`
+- **kFirstDelayMs** (1 connections) — `src/gui/NavRepeat.hpp`
+- **kRepeatMs** (1 connections) — `src/gui/NavRepeat.hpp`
+- **next_** (1 connections) — `src/gui/NavRepeat.hpp`
+- **previous_** (1 connections) — `src/gui/NavRepeat.hpp`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (2 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/gui/NavRepeat.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (75%)
+- INFERRED: 2 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

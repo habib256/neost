@@ -1,61 +1,42 @@
 # Community 360
 
-> 60 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
-- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.setScheduler()** (12 connections) — `src/io/Scc.hpp`
-- **.setSerialSink()** (9 connections) — `src/io/Scc.hpp`
-- **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
-- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.BrgEchoRig()** (6 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.BrgControlRig()** (6 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.EchoClockRig()** (6 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.StopRig()** (6 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.Rig()** (6 connections) — `tests/scc_serial_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.Rig()** (4 connections) — `tests/selftest_scc.cpp`
-- **.transmit()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- *... and 35 more nodes in this community*
+- **areSiblingImages()** (9 connections) — `src/io/MediaScan.cpp`
+- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
+- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
+- **string** (4 connections)
+- **2026-11-25 — Libretro : le cœur `neost_libretro`** (4 connections) — `CHANGELOG.md`
+- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
+- **lowerOf()** (3 connections) — `src/io/MediaScan.cpp`
+- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
+- **size_t** (1 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 642](Community_642.md) (17 shared connections)
-- [Community 24](Community_24.md) (11 shared connections)
-- [Community 475](Community_475.md) (10 shared connections)
-- [Community 18](Community_18.md) (8 shared connections)
-- [Community 467](Community_467.md) (6 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 408](Community_408.md) (2 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
+- [Community 86](Community_86.md) (5 shared connections)
+- [Community 92](Community_92.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 262](Community_262.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `tests/scc_echo_brg_config_logic.cpp`
-- `tests/scc_echo_brg_control_logic.cpp`
-- `tests/scc_echo_tx_clock_logic.cpp`
-- `tests/scc_rx_stop_logic.cpp`
-- `tests/scc_serial_logic.cpp`
-- `tests/selftest_scc.cpp`
+- `CHANGELOG.md`
+- `src/android/AndroidMenu.cpp`
+- `src/io/MediaScan.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 89 (67%)
-- INFERRED: 44 (33%)
+- EXTRACTED: 18 (64%)
+- INFERRED: 10 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

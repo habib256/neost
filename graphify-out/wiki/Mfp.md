@@ -1,6 +1,6 @@
 # Mfp
 
-> God node · 314 connections · `src/io/Mfp.hpp`
+> God node · 315 connections · `src/io/Mfp.hpp`
 
 **Community:** [Community 6](Community_6.md)
 
@@ -51,12 +51,13 @@
 - .readTimerData() `EXTRACTED`
 - .timerA_setLineInput() `EXTRACTED`
 - .updateIrq() `EXTRACTED`
+- .setColorMonitor() `EXTRACTED`
 - .advanceSerialTx() `EXTRACTED`
 - .gpipInput() `EXTRACTED`
-- .setColorMonitor() `EXTRACTED`
 - *…and 132 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
+- testTosImageLoad() `INFERRED`
 - .hardReset() `INFERRED`
 - .reconfigure() `INFERRED`
 - .reset() `INFERRED`
@@ -76,8 +77,7 @@
 - Bus::peripheralReset() `INFERRED`
 - .Rig() `INFERRED`
 - .Rig() `INFERRED`
-- .Rig() `INFERRED`
-- *…and 37 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 38 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

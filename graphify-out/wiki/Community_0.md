@@ -33,7 +33,7 @@
 
 ## Relationships
 
-- [Community 2](Community_2.md) (150 shared connections)
+- [Community 2](Community_2.md) (151 shared connections)
 - [Community 424](Community_424.md) (4 shared connections)
 - [Community 109](Community_109.md) (2 shared connections)
 - [Community 63](Community_63.md) (2 shared connections)
@@ -41,7 +41,6 @@
 - [Community 16](Community_16.md) (1 shared connections)
 - [Community 284](Community_284.md) (1 shared connections)
 - [Community 112](Community_112.md) (1 shared connections)
-- [Community 197](Community_197.md) (1 shared connections)
 
 ## Source Files
 

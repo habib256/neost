@@ -1,26 +1,28 @@
 # Community 695
 
-> 2 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **writePpm()** (2 connections) — `src/headless/Observe.hpp`
-- **Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)** (2 connections) — `CHANGELOG.md`
+- **retro_exec_mem_alloc** (6 connections) — `src/libretro/libretro.h`
+- **mode** (1 connections) — `src/libretro/libretro.h`
+- **rw** (1 connections) — `src/libretro/libretro.h`
+- **rx** (1 connections) — `src/libretro/libretro.h`
+- **size** (1 connections) — `src/libretro/libretro.h`
+- **version** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 352](Community_352.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/headless/Observe.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

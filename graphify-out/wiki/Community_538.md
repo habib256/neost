@@ -1,34 +1,35 @@
 # Community 538
 
-> 11 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Action** (12 connections) — `src/io/FalconIde.hpp`
-- **BlockIn** (1 connections) — `src/io/FalconIde.hpp`
-- **BlockOut** (1 connections) — `src/io/FalconIde.hpp`
-- **BlockWritten** (1 connections) — `src/io/FalconIde.hpp`
-- **Complete** (1 connections) — `src/io/FalconIde.hpp`
-- **None** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketChunk** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketDone** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketExec** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketReady** (1 connections) — `src/io/FalconIde.hpp`
-- **ResetDone** (1 connections) — `src/io/FalconIde.hpp`
+- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
+- **neost_set_autostart()** (5 connections) — `src/web/main_web.cpp`
+- **coldBoot()** (4 connections) — `src/web/main_web.cpp`
+- **configureMegaCpu()** (4 connections) — `src/web/main_web.cpp`
+- **neost_load_tos()** (4 connections) — `src/web/main_web.cpp`
+- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
+- **warmBoot()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 217](Community_217.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
+- [Community 68](Community_68.md) (9 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 558](Community_558.md) (2 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 262](Community_262.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FalconIde.hpp`
+- `CHANGELOG.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (77%)
+- INFERRED: 5 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,25 +1,23 @@
 # Community 721
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_timing_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **count** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_timing_logic.cpp`
+- **EM_JS()** (2 connections) — `src/web/main_web.cpp`
+- **neost_jspi_start_loop** (1 connections)
 
 ## Relationships
 
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_timing_logic.cpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

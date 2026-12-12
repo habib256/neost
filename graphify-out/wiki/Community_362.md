@@ -1,12 +1,13 @@
 # Community 362
 
-> 44 nodes
+> 45 nodes
 
 ## Key Concepts
 
 - **Png.cpp** (21 connections) — `src/util/Png.cpp`
 - **png_logic.cpp** (17 connections) — `tests/png_logic.cpp`
 - **Crc32.hpp** (16 connections) — `src/util/Crc32.hpp`
+- **Archive.hpp** (14 connections) — `src/util/Archive.hpp`
 - **archive_total_logic.cpp** (13 connections) — `tests/archive_total_logic.cpp`
 - **BitWriter** (9 connections) — `src/util/Png.cpp`
 - **encode()** (8 connections) — `src/util/Png.cpp`
@@ -28,26 +29,26 @@
 - **le32()** (4 connections) — `tests/archive_total_logic.cpp`
 - **check()** (4 connections) — `tests/png_logic.cpp`
 - **roundTrip()** (4 connections) — `tests/png_logic.cpp`
-- **sample()** (4 connections) — `tests/png_logic.cpp`
-- *... and 19 more nodes in this community*
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 32](Community_32.md) (12 shared connections)
-- [Community 475](Community_475.md) (6 shared connections)
-- [Community 557](Community_557.md) (5 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 428](Community_428.md) (2 shared connections)
+- [Community 86](Community_86.md) (12 shared connections)
+- [Community 475](Community_475.md) (7 shared connections)
+- [Community 65](Community_65.md) (6 shared connections)
+- [Community 46](Community_46.md) (4 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 376](Community_376.md) (3 shared connections)
+- [Community 166](Community_166.md) (3 shared connections)
+- [Community 477](Community_477.md) (2 shared connections)
 - [Community 466](Community_466.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 376](Community_376.md) (2 shared connections)
-- [Community 241](Community_241.md) (1 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
-- [Community 122](Community_122.md) (1 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
+- [Community 122](Community_122.md) (2 shared connections)
+- [Community 215](Community_215.md) (2 shared connections)
 
 ## Source Files
 
+- `src/util/Archive.hpp`
 - `src/util/Crc32.hpp`
 - `src/util/Png.cpp`
 - `src/util/Png.hpp`
@@ -56,7 +57,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 126 (98%)
+- EXTRACTED: 139 (98%)
 - INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 

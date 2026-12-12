@@ -1,32 +1,26 @@
 # Community 585
 
-> 8 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
-- **w()** (4 connections) — `tools/make_overscan_lr.py`
-- **dbra()** (3 connections) — `tools/make_overscan_lr.py`
-- **lea_pc()** (3 connections) — `tools/make_overscan_lr.py`
-- **bra_s()** (2 connections) — `tools/make_overscan_lr.py`
-- **l()** (2 connections) — `tools/make_overscan_lr.py`
-- **label()** (2 connections) — `tools/make_overscan_lr.py`
-- **wsum()** (2 connections) — `tools/make_overscan_lr.py`
+- **compileShader()** (4 connections) — `src/web/main_web.cpp`
+- **initGl()** (2 connections) — `src/web/main_web.cpp`
+- **GLenum** (1 connections)
+- **GLuint** (1 connections)
 
 ## Relationships
 
-- [Community 26](Community_26.md) (4 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 213](Community_213.md) (1 shared connections)
+- [Community 68](Community_68.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/make_overscan_lr.py`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

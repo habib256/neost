@@ -1,78 +1,51 @@
 # Community 213
 
-> 162 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **sys** (174 connections)
-- **pathlib** (143 connections)
-- **json** (106 connections)
-- **check_compare_titles.py** (30 connections) — `tools/check_compare_titles.py`
-- **io** (29 connections)
-- **test_timing_oracle.py** (23 connections) — `tools/test_timing_oracle.py`
-- **run_all.py** (22 connections) — `tools/run_all.py`
-- **contextlib** (19 connections)
-- **run_spec512_truth.py** (18 connections) — `tools/run_spec512_truth.py`
-- **check_shell_tools.py** (16 connections) — `tools/check_shell_tools.py`
-- **check_suite_result.py** (16 connections) — `tools/check_suite_result.py`
-- **run_selftests.py** (16 connections) — `tools/run_selftests.py`
-- **unittest** (16 connections)
-- **check_fetch_disk.py** (15 connections) — `tools/check_fetch_disk.py`
-- **run_game_replay.py** (15 connections) — `tools/run_game_replay.py`
-- **main()** (14 connections) — `tools/run_spec512_truth.py`
-- **check_atari_legend.py** (13 connections) — `tools/check_atari_legend.py`
-- **check_doc_claims.py** (13 connections) — `tools/check_doc_claims.py`
-- **fetch_etalons.py** (13 connections) — `tools/fetch_etalons.py`
-- **check_cyclebench.py** (12 connections) — `tools/check_cyclebench.py`
-- **check_demozoo.py** (12 connections) — `tools/check_demozoo.py`
-- **check_floppy_dats.py** (12 connections) — `tools/check_floppy_dats.py`
-- **check_hd_image.py** (12 connections) — `tools/check_hd_image.py`
-- **check_perfbench.py** (12 connections) — `tools/check_perfbench.py`
-- **unittest_mock** (12 connections)
-- *... and 137 more nodes in this community*
+- **iso_image()** (15 connections) — `tools/run_cdrom.py`
+- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
+- **emutos512_core()** (11 connections) — `tools/run_libretro.py`
+- **case_cdrom_iso()** (8 connections) — `tools/run_libretro.py`
+- **audio_track()** (7 connections) — `tools/run_cdrom.py`
+- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
+- **case_scsi_targets()** (6 connections) — `tools/run_libretro.py`
+- **case_playlist_cd_without_drive()** (4 connections) — `tools/run_libretro.py`
+- **drvmap()** (4 connections) — `tools/run_libretro.py`
+- **case_tt_ram_option()** (3 connections) — `tools/run_libretro.py`
+- **put()** (1 connections) — `tools/run_cdrom.py`
+- **psg_adc()** (1 connections) — `tools/run_libretro.py`
+- **Sinus de 441 Hz ; voie droite opposée (défaut) ou en phase (in_phase : une…** (1 connections) — `tools/run_cdrom.py`
+- **Rend (image, LBA du fichier témoin). Racine au bloc 20, fichier au bloc 21.** (1 connections) — `tools/run_cdrom.py`
+- **Cœur avec EmuTOS 512 Kio (TT ou Falcon) ; None si la ROM n'est pas déposée.** (1 connections) — `tools/run_libretro.py`
+- **TT : neost_tt_ram propose les tailles du headless jusqu'à 1 024 Mio (cartes de…** (1 connections) — `tools/run_libretro.py`
+- **TT : une liste .m3u de deux disques SCSI monte les cibles 0 et 1 (copie privée…** (1 connections) — `tools/run_libretro.py`
+- **CD seul, avec deux disques SCSI sur TT, ou sur ATAPI derrière un IDE Falcon.** (1 connections) — `tools/run_libretro.py`
+- **Disques compacts dans Disc Control : une liste .m3u de deux disques (`.cue`…** (1 connections) — `tools/run_libretro.py`
+- **Une piste CD lue par le 68030, d'abord via Audio In, puis via le micro.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 576](Community_576.md) (109 shared connections)
-- [Community 401](Community_401.md) (56 shared connections)
-- [Community 101](Community_101.md) (44 shared connections)
-- [Community 565](Community_565.md) (41 shared connections)
-- [Community 48](Community_48.md) (38 shared connections)
-- [Community 3](Community_3.md) (30 shared connections)
-- [Community 37](Community_37.md) (29 shared connections)
-- [Community 61](Community_61.md) (21 shared connections)
-- [Community 204](Community_204.md) (18 shared connections)
-- [Community 8](Community_8.md) (17 shared connections)
-- [Community 165](Community_165.md) (12 shared connections)
-- [Community 193](Community_193.md) (12 shared connections)
+- [Community 646](Community_646.md) (12 shared connections)
+- [Community 234](Community_234.md) (11 shared connections)
+- [Community 123](Community_123.md) (7 shared connections)
+- [Community 186](Community_186.md) (3 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 176](Community_176.md) (2 shared connections)
+- [Community 632](Community_632.md) (1 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
+- [Community 80](Community_80.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `linux/src/mkinitrd.py`
-- `tools/check_atari_legend.py`
-- `tools/check_compare_titles.py`
-- `tools/check_cyclebench.py`
-- `tools/check_demozoo.py`
-- `tools/check_doc_anchors.py`
-- `tools/check_doc_claims.py`
-- `tools/check_env_locks.py`
-- `tools/check_fetch_disk.py`
-- `tools/check_floppy_dats.py`
-- `tools/check_game_replays.py`
-- `tools/check_gemdos_ab.py`
-- `tools/check_hd_image.py`
-- `tools/check_perfbench.py`
-- `tools/check_ppm_nonuniform.py`
-- `tools/check_shell_tools.py`
-- `tools/check_spec512_verdicts.py`
-- `tools/check_suite_result.py`
-- `tools/fetch_etalons.py`
+- `tools/run_cdrom.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 877 (99%)
-- INFERRED: 7 (1%)
+- EXTRACTED: 61 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

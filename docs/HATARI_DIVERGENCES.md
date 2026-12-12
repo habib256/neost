@@ -2791,3 +2791,10 @@ bord. Dans Lockup, compter la branche entière à ce stade retardait le mot
 suivant et produisait des traits horizontaux. Les captures Firefox montrent
 les anneaux, le logo et les cubes après correction. La phase exacte des
 transferts de cette démo reste à mesurer sur Falcon physique.
+
+Lorsque le premier saut sur bit périphérique utilise les deux prélectures
+normales, NeoST passe au vecteur à la fin de ce saut et sauve le PC qu'il a
+choisi. [B] Manuel DSP56000/DSP56001 (1990), § 8.2.3 et fig. 8-6. Hatari
+décompte encore une instruction normale dans ce cas [D]
+(`src/falcon/dsp_cpu.c:1015-1022` @ `36a8acf0`). Dans Lockup, ce retard
+permettait au 68030 de mélanger les octets de deux mots successifs.

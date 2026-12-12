@@ -1,32 +1,35 @@
 # Community 485
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Timecode** (9 connections) — `src/audio/MidiTimecode.hpp`
-- **fullFrame()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **quarterFrameData()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **rateCode()** (3 connections) — `src/audio/MidiTimecode.hpp`
-- **.operator==()** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **f** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **h** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **m** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **s** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **Rig** (12 connections) — `tests/ikbd_autosend_logic.cpp`
+- **.due()** (3 connections) — `tests/ikbd_autosend_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_autosend_logic.cpp`
 
 ## Relationships
 
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 105](Community_105.md) (3 shared connections)
+- [Community 37](Community_37.md) (3 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiTimecode.hpp`
+- `tests/ikbd_autosend_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (87%)
+- INFERRED: 2 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,30 +4,26 @@
 
 ## Key Concepts
 
-- **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **testGemdosDirectoryEntries()** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **main()** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **count** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **.equal()** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **failures** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **MegaSteBusComparison** (7 connections) — `tools/test_timing_oracle.py`
+- **.check()** (5 connections) — `tools/test_timing_oracle.py`
+- **.test_changed_program_rejected()** (2 connections) — `tools/test_timing_oracle.py`
+- **.test_exact_reference_and_probe_identity()** (2 connections) — `tools/test_timing_oracle.py`
+- **.test_missing_sample_rejected()** (2 connections) — `tools/test_timing_oracle.py`
+- **.test_one_cycle_and_clock_domain_errors_rejected()** (2 connections) — `tools/test_timing_oracle.py`
+- **.setUpClass()** (1 connections) — `tools/test_timing_oracle.py`
 
 ## Relationships
 
-- [Community 32](Community_32.md) (5 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_directory_entries_logic.cpp`
+- `tools/test_timing_oracle.py`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

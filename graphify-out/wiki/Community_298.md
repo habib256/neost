@@ -1,45 +1,36 @@
 # Community 298
 
-> 20 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **Device** (15 connections) — `src/io/PortDevices.hpp`
+- **Bat2** (1 connections) — `src/io/PortDevices.hpp`
+- **Count** (1 connections) — `src/io/PortDevices.hpp`
+- **Cricket** (1 connections) — `src/io/PortDevices.hpp`
+- **JeanneDArc** (1 connections) — `src/io/PortDevices.hpp`
+- **LeaderBoard** (1 connections) — `src/io/PortDevices.hpp`
+- **Multiface** (1 connections) — `src/io/PortDevices.hpp`
+- **MusicMaster** (1 connections) — `src/io/PortDevices.hpp`
+- **None** (1 connections) — `src/io/PortDevices.hpp`
+- **ProSound** (1 connections) — `src/io/PortDevices.hpp`
+- **Rugby** (1 connections) — `src/io/PortDevices.hpp`
+- **Soccer** (1 connections) — `src/io/PortDevices.hpp`
+- **TenthFrame** (1 connections) — `src/io/PortDevices.hpp`
+- **Urc** (1 connections) — `src/io/PortDevices.hpp`
 
 ## Relationships
 
-- [Community 467](Community_467.md) (4 shared connections)
-- [Community 287](Community_287.md) (3 shared connections)
-- [Community 187](Community_187.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/acsi_write_destination_logic.cpp`
+- `src/io/PortDevices.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 15 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

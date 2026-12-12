@@ -1,35 +1,32 @@
 # Community 445
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **presentFrame()** (8 connections) — `src/web/main_web.cpp`
-- **deliverScreenshot()** (4 connections) — `src/web/main_web.cpp`
-- **Plein écran WASM : zoom adaptatif (2026-08-11)** (4 connections) — `CHANGELOG.md`
-- **displaySize()** (3 connections) — `src/web/main_web.cpp`
-- **neost_screenshot()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_fullscreen()** (3 connections) — `src/web/main_web.cpp`
-- **syncCanvasSize()** (3 connections) — `src/web/main_web.cpp`
-- **drawScreen()** (2 connections) — `src/web/main_web.cpp`
-- **uploadFrame()** (2 connections) — `src/web/main_web.cpp`
+- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
+- **w()** (4 connections) — `tools/make_overscan_lr.py`
+- **dbra()** (3 connections) — `tools/make_overscan_lr.py`
+- **lea_pc()** (3 connections) — `tools/make_overscan_lr.py`
+- **bra_s()** (2 connections) — `tools/make_overscan_lr.py`
+- **l()** (2 connections) — `tools/make_overscan_lr.py`
+- **label()** (2 connections) — `tools/make_overscan_lr.py`
+- **wsum()** (2 connections) — `tools/make_overscan_lr.py`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (10 shared connections)
-- [Community 288](Community_288.md) (2 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 470](Community_470.md) (1 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/web/main_web.cpp`
+- `tools/make_overscan_lr.py`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (87%)
-- INFERRED: 3 (13%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,56 +1,43 @@
 # Community 52
 
-> 73 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **MeasurementCases** (42 connections) — `tools/check_compare_titles.py`
-- **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
-- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
-- **read_smf()** (10 connections) — `tools/midi_compare.py`
-- **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
-- **parse()** (10 connections) — `tools/midi_simplify.py`
-- **.smf()** (9 connections) — `tools/check_compare_titles.py`
-- **build()** (9 connections) — `tools/midi_simplify.py`
-- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
-- **compare()** (8 connections) — `tools/midi_compare.py`
-- **read_log()** (7 connections) — `tools/midi_compare.py`
-- **wr_vlq()** (7 connections) — `tools/midi_compare.py`
-- **main()** (7 connections) — `tools/midi_simplify.py`
-- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
-- **.assert_sound_option_rejected()** (6 connections) — `tools/check_compare_titles.py`
-- **.test_simplifier_keeps_default_tempo_before_first_change()** (6 connections) — `tools/check_compare_titles.py`
-- **smf_track_events()** (6 connections) — `tools/midi_compare.py`
-- **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
-- **.test_simplifier_keeps_trailing_rest()** (5 connections) — `tools/check_compare_titles.py`
-- **main()** (5 connections) — `tools/midi_compare.py`
-- **rd_vlq()** (5 connections) — `tools/midi_compare.py`
-- **smf_tracks()** (5 connections) — `tools/midi_compare.py`
-- **to_smf()** (5 connections) — `tools/midi_compare.py`
-- **clamp_tempo()** (5 connections) — `tools/midi_simplify.py`
-- **short_name()** (5 connections) — `tools/midi_simplify.py`
-- *... and 48 more nodes in this community*
+- **Device** (16 connections) — `src/audio/MidiInHost.hpp`
+- **Want** (9 connections) — `src/audio/MidiInHost.hpp`
+- **string** (3 connections)
+- **vector** (3 connections)
+- **closing** (1 connections) — `src/audio/MidiInHost.hpp`
+- **configIndex** (1 connections) — `src/audio/MidiInHost.hpp`
+- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
+- **hdrs** (1 connections) — `src/audio/MidiInHost.hpp`
+- **name** (1 connections) — `src/audio/MidiInHost.hpp`
+- **owner** (1 connections) — `src/audio/MidiInHost.hpp`
+- **parser** (1 connections) — `src/audio/MidiInHost.hpp`
+- **src** (1 connections) — `src/audio/MidiInHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
+- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
+- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
+- **name** (1 connections) — `src/audio/MidiInHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
+- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
 
 ## Relationships
 
-- [Community 101](Community_101.md) (13 shared connections)
-- [Community 213](Community_213.md) (9 shared connections)
-- [Community 3](Community_3.md) (7 shared connections)
-- [Community 401](Community_401.md) (4 shared connections)
-- [Community 61](Community_61.md) (3 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
-- [Community 576](Community_576.md) (2 shared connections)
+- [Community 220](Community_220.md) (5 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 139](Community_139.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/midi_compare.py`
-- `tools/midi_simplify.py`
+- `src/audio/MidiInHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 179 (97%)
-- INFERRED: 6 (3%)
+- EXTRACTED: 27 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

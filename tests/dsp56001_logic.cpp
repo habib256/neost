@@ -501,6 +501,20 @@ void testInterrupts() {
         check("IRQ : saut exécuté après le retour", d.pc(), 0x48);
         check("IRQ : HRX lu à la reprise", d.peek(Dsp56001::X, 0xffe9) & 1, 0);
     }
+    for (bool taken : {false, true}) {
+        // Le premier JCLR après l'arbitrage utilise les deux prélectures normales.
+        Fresh f; Dsp56001& d = f.d;
+        load(d, {enc::jmp(0x40)});
+        load(d, {enc::NOP, enc::NOP}, 0x06);
+        load(d, {enc::SWI, enc::jclrPp(0x2b, 0), 0x48}, 0x40);
+        d.hostWrite8(Dsp56001::TXL, taken ? 0 : 1);
+        d.step(); d.step(); // JMP, SWI
+        check("IRQ : le premier JCLR termine en six cycles", d.step(), 6);
+        check("IRQ : vecteur dès la fin du JCLR de deux mots", d.pc(), 6);
+        check("IRQ : le premier JCLR a lu HRX", d.peek(Dsp56001::X, 0xffe9) & 1, 0);
+        d.step(); d.step();
+        check("IRQ : reprise au PC choisi par le JCLR", d.pc(), taken ? 0x48 : 0x43);
+    }
     {   // ILLEGAL : vecteur P:$003E, 8 cycles (UM A-75).
         Fresh f; Dsp56001& d = f.d;
         load(d, {enc::ILLEGAL, enc::NOP, enc::NOP, enc::NOP, enc::jmp(4)});

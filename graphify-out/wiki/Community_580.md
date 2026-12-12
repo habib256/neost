@@ -1,34 +1,31 @@
 # Community 580
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **SystemVariable** (8 connections) — `src/core/HeatMapView.hpp`
-- **systemVariables()** (5 connections) — `src/core/HeatMapView.cpp`
-- **testSystemVariables()** (5 connections) — `tests/heatmapview_logic.cpp`
-- **systemVariableAt()** (4 connections) — `src/core/HeatMapView.cpp`
-- **addr** (1 connections) — `src/core/HeatMapView.hpp`
-- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **name** (1 connections) — `src/core/HeatMapView.hpp`
-- **what** (1 connections) — `src/core/HeatMapView.hpp`
+- **HeatMapWindow.hpp** (7 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatMapWindow.hpp** (5 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatWindowDeleter** (4 connections) — `src/gui/HeatMapWindow.hpp`
+- **App** (2 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatWindow** (2 connections) — `src/gui/HeatMapWindow.hpp`
+- **Machine** (2 connections) — `src/gui/HeatMapWindow.hpp`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (3 shared connections)
-- [Community 141](Community_141.md) (3 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 216](Community_216.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `src/gui/HeatMapWindow.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 14 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,26 +1,32 @@
 # Community 618
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **compileShader()** (4 connections) — `src/web/main_web.cpp`
-- **initGl()** (2 connections) — `src/web/main_web.cpp`
-- **GLenum** (1 connections)
-- **GLuint** (1 connections)
+- **make_respulse_test.py** (9 connections) — `tools/make_respulse_test.py`
+- **w()** (4 connections) — `tools/make_respulse_test.py`
+- **dbra()** (3 connections) — `tools/make_respulse_test.py`
+- **lea_pc()** (3 connections) — `tools/make_respulse_test.py`
+- **bra_s()** (2 connections) — `tools/make_respulse_test.py`
+- **l()** (2 connections) — `tools/make_respulse_test.py`
+- **label()** (2 connections) — `tools/make_respulse_test.py`
+- **wsum()** (2 connections) — `tools/make_respulse_test.py`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (2 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `tools/make_respulse_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

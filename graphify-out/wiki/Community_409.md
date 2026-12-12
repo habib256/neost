@@ -1,67 +1,40 @@
 # Community 409
 
-> 32 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Precomp.h** (18 connections) — `extern/lzma/Precomp.h`
-- **CpuArch.h** (11 connections) — `extern/lzma/CpuArch.h`
-- **Bcj2.h** (9 connections) — `extern/lzma/Bcj2.h`
-- **Bra.c** (8 connections) — `extern/lzma/Bra.c`
-- **Z7_BRANCH_FUNC_MAIN()** (7 connections) — `extern/lzma/Bra.c`
-- **Bcj2.c** (4 connections) — `extern/lzma/Bcj2.c`
-- **Bra86.c** (4 connections) — `extern/lzma/Bra86.c`
-- **Bra.h** (4 connections) — `extern/lzma/Bra.h`
-- **stdlib** (4 connections)
-- **Z7_CRC_NUM_TABLES_USE()** (3 connections) — `extern/lzma/7zCrcOpt.c`
-- **Bcj2Dec_Init()** (3 connections) — `extern/lzma/Bcj2.c`
-- **7zCrcOpt.c** (3 connections) — `extern/lzma/7zCrcOpt.c`
-- **Ppmd.h** (3 connections) — `extern/lzma/Ppmd.h`
-- **BranchConv_ARM64()** (2 connections) — `extern/lzma/Bra.c`
-- **BranchConv_SPARC()** (2 connections) — `extern/lzma/Bra.c`
-- **typedef()** (2 connections) — `extern/lzma/Ppmd.h`
-- **CBcj2Dec** (2 connections) — `extern/lzma/Bcj2.h`
-- **RotateDefs.h** (2 connections) — `extern/lzma/RotateDefs.h`
-- **BranchConv_ARM** (1 connections)
-- **BranchConv_ARMT** (1 connections)
-- **BranchConv_IA64** (1 connections)
-- **BranchConv_PPC** (1 connections)
-- **CRC_FUNC_PRE_BE** (1 connections)
-- **CRC_FUNC_PRE_LE** (1 connections)
-- **CBcj2Enc** (1 connections) — `extern/lzma/Bcj2.h`
-- *... and 7 more nodes in this community*
+- **AudioMix.hpp** (15 connections) — `src/core/AudioMix.hpp`
+- **AudioMix.hpp** (11 connections) — `src/core/AudioMix.hpp`
+- **FrameMixBuffers** (8 connections) — `src/core/AudioMix.hpp`
+- **Crossbar** (3 connections) — `src/core/AudioMix.hpp`
+- **DmaSound** (2 connections) — `src/core/AudioMix.hpp`
+- **YM2149** (2 connections) — `src/core/AudioMix.hpp`
+- **vector** (1 connections)
+- **st** (1 connections) — `src/core/AudioMix.hpp`
+- **ym** (1 connections) — `src/core/AudioMix.hpp`
 
 ## Relationships
 
-- [Community 222](Community_222.md) (5 shared connections)
-- [Community 349](Community_349.md) (5 shared connections)
-- [Community 164](Community_164.md) (4 shared connections)
-- [Community 531](Community_531.md) (3 shared connections)
-- [Community 305](Community_305.md) (3 shared connections)
-- [Community 285](Community_285.md) (2 shared connections)
-- [Community 413](Community_413.md) (2 shared connections)
-- [Community 263](Community_263.md) (2 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
+- [Community 86](Community_86.md) (5 shared connections)
+- [Community 94](Community_94.md) (4 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 65](Community_65.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zCrcOpt.c`
-- `extern/lzma/Bcj2.c`
-- `extern/lzma/Bcj2.h`
-- `extern/lzma/Bra.c`
-- `extern/lzma/Bra.h`
-- `extern/lzma/Bra86.c`
-- `extern/lzma/BraIA64.c`
-- `extern/lzma/Compiler.h`
-- `extern/lzma/CpuArch.h`
-- `extern/lzma/Ppmd.h`
-- `extern/lzma/Precomp.h`
-- `extern/lzma/RotateDefs.h`
+- `src/core/AudioMix.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 65 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 33 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

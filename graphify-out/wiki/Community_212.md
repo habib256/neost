@@ -1,52 +1,43 @@
 # Community 212
 
-> 28 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
-- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
-- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
-- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
-- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
-- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
-- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
-- **program()** (3 connections) — `tests/heatmap_logic.cpp`
-- **vector** (3 connections)
-- **R** (3 connections) — `tests/heatmap_logic.cpp`
-- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
-- **size_t** (2 connections)
-- **unique_ptr** (2 connections)
-- **HeatMap** (2 connections)
-- **Kind** (2 connections)
-- **Machine** (2 connections)
-- **.Asm()** (1 connections) — `tests/heatmap_logic.cpp`
-- **.here()** (1 connections) — `tests/heatmap_logic.cpp`
-- **b** (1 connections) — `tests/heatmap_logic.cpp`
-- **base** (1 connections) — `tests/heatmap_logic.cpp`
-- **bytes** (1 connections) — `tests/heatmap_logic.cpp`
-- **end** (1 connections) — `tests/heatmap_logic.cpp`
-- **fault** (1 connections) — `tests/heatmap_logic.cpp`
-- *... and 3 more nodes in this community*
+- **Bind** (13 connections) — `src/libretro/InputMap.hpp`
+- **findAction()** (9 connections) — `src/libretro/InputMap.cpp`
+- **ActionDef** (8 connections) — `src/libretro/InputMap.cpp`
+- **defaultBind()** (7 connections) — `src/libretro/InputMap.cpp`
+- **actionLabel()** (5 connections) — `src/libretro/InputMap.cpp`
+- **bindOf()** (4 connections) — `src/libretro/InputMap.cpp`
+- **actionValue()** (3 connections) — `src/libretro/InputMap.cpp`
+- **keyBind()** (3 connections) — `src/libretro/InputMap.cpp`
+- **act** (1 connections) — `src/libretro/InputMap.cpp`
+- **arg** (1 connections) — `src/libretro/InputMap.cpp`
+- **en** (1 connections) — `src/libretro/InputMap.cpp`
+- **fr** (1 connections) — `src/libretro/InputMap.cpp`
+- **value** (1 connections) — `src/libretro/InputMap.cpp`
+- **act** (1 connections) — `src/libretro/InputMap.hpp`
+- **arg** (1 connections) — `src/libretro/InputMap.hpp`
 
 ## Relationships
 
-- [Community 32](Community_32.md) (9 shared connections)
-- [Community 51](Community_51.md) (4 shared connections)
-- [Community 121](Community_121.md) (4 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 294](Community_294.md) (12 shared connections)
+- [Community 425](Community_425.md) (5 shared connections)
+- [Community 529](Community_529.md) (3 shared connections)
+- [Community 616](Community_616.md) (1 shared connections)
+- [Community 482](Community_482.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/heatmap_logic.cpp`
+- `src/libretro/InputMap.cpp`
+- `src/libretro/InputMap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 50 (94%)
-- INFERRED: 3 (6%)
+- EXTRACTED: 41 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

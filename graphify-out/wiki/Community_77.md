@@ -1,22 +1,22 @@
 # Community 77
 
-> 109 nodes
+> 110 nodes
 
 ## Key Concepts
 
-- **Dsp56001.cpp** (104 connections) — `src/io/Dsp56001.cpp`
+- **Dsp56001.cpp** (105 connections) — `src/io/Dsp56001.cpp`
 - **.dsp_set_interrupt()** (21 connections) — `src/io/Dsp56001Core.hpp`
+- **Dsp56001::Core::dsp56k_execute_instruction()** (8 connections) — `src/io/Dsp56001.cpp`
 - **Dsp56001::Core::dsp_reset()** (8 connections) — `src/io/Dsp56001Ops.cpp`
 - **Dsp56001::Core::hardwareReset()** (8 connections) — `src/io/Dsp56001.cpp`
 - **Dsp56001::Core::ssiIntRun()** (8 connections) — `src/io/Dsp56001.cpp`
 - **.ssiPinsActive()** (8 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_core_hostport_update_hreq()** (7 connections) — `src/io/Dsp56001Core.hpp`
 - **.ssiIrq()** (7 connections) — `src/io/Dsp56001Core.hpp`
-- **Dsp56001::Core::dsp56k_execute_instruction()** (7 connections) — `src/io/Dsp56001.cpp`
 - **Dsp56001::Core::dsp_core_write_host()** (7 connections) — `src/io/Dsp56001.cpp`
+- **Dsp56001::Core::dsp_postexecute_interrupts()** (7 connections) — `src/io/Dsp56001.cpp`
 - **Dsp56001::Core::dsp_write_reg()** (7 connections) — `src/io/Dsp56001.cpp`
 - **.logWarn()** (6 connections) — `src/io/Dsp56001Core.hpp`
-- **Dsp56001::Core::dsp_postexecute_interrupts()** (6 connections) — `src/io/Dsp56001.cpp`
 - **Dsp56001::Core::stepOne()** (6 connections) — `src/io/Dsp56001.cpp`
 - **Dsp56001::Core::dsp_core_host2dsp()** (5 connections) — `src/io/Dsp56001.cpp`
 - **Dsp56001::Core::dsp_core_hostport_dspread()** (5 connections) — `src/io/Dsp56001.cpp`
@@ -29,22 +29,22 @@
 - **.ssiIntSchedule()** (4 connections) — `src/io/Dsp56001Core.hpp`
 - **.ssiResetFlags()** (4 connections) — `src/io/Dsp56001Core.hpp`
 - **Dsp56001::Core::dsp_core_dsp2host()** (4 connections) — `src/io/Dsp56001.cpp`
-- *... and 84 more nodes in this community*
+- *... and 85 more nodes in this community*
 
 ## Relationships
 
-- [Community 31](Community_31.md) (89 shared connections)
+- [Community 31](Community_31.md) (84 shared connections)
 - [Community 621](Community_621.md) (9 shared connections)
 - [Community 33](Community_33.md) (8 shared connections)
 - [Community 179](Community_179.md) (8 shared connections)
 - [Community 163](Community_163.md) (8 shared connections)
 - [Community 119](Community_119.md) (6 shared connections)
+- [Community 175](Community_175.md) (5 shared connections)
 - [Community 386](Community_386.md) (4 shared connections)
-- [Community 557](Community_557.md) (4 shared connections)
-- [Community 466](Community_466.md) (3 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
+- [Community 466](Community_466.md) (4 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 65](Community_65.md) (2 shared connections)
 - [Community 128](Community_128.md) (2 shared connections)
-- [Community 173](Community_173.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 295 (98%)
+- EXTRACTED: 298 (98%)
 - INFERRED: 7 (2%)
 - AMBIGUOUS: 0 (0%)
 

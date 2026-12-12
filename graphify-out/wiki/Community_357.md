@@ -1,6 +1,6 @@
 # Community 357
 
-> 25 nodes
+> 26 nodes
 
 ## Key Concepts
 
@@ -23,24 +23,26 @@
 - **bitmapPixelIndex()** (3 connections) — `src/core/BitmapView.cpp`
 - **ttBitmapLayout()** (3 connections) — `src/core/BitmapView.cpp`
 - **Interfaces** (3 connections) — `docs/FALCON_BRINGUP.md`
+- **Bus** (2 connections)
 - **Videl** (2 connections)
 - **size_t** (1 connections)
 - **height** (1 connections) — `src/core/BitmapView.hpp`
 - **planes** (1 connections) — `src/core/BitmapView.hpp`
 - **strideBytes** (1 connections) — `src/core/BitmapView.hpp`
-- **Shifter** (1 connections)
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 557](Community_557.md) (6 shared connections)
 - [Community 162](Community_162.md) (6 shared connections)
+- [Community 466](Community_466.md) (3 shared connections)
 - [Community 155](Community_155.md) (3 shared connections)
-- [Community 41](Community_41.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
 - [Community 183](Community_183.md) (2 shared connections)
 - [Community 42](Community_42.md) (2 shared connections)
 - [Community 169](Community_169.md) (2 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 225](Community_225.md) (1 shared connections)
 
 ## Source Files
@@ -53,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 53 (74%)
+- EXTRACTED: 54 (74%)
 - INFERRED: 19 (26%)
 - AMBIGUOUS: 0 (0%)
 

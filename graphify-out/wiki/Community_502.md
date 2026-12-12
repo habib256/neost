@@ -1,32 +1,37 @@
 # Community 502
 
-> 9 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Dev** (10 connections) — `src/libretro/InputMap.hpp`
-- **Jagpad** (1 connections) — `src/libretro/InputMap.hpp`
-- **Joystick** (1 connections) — `src/libretro/InputMap.hpp`
-- **Keyboard** (1 connections) — `src/libretro/InputMap.hpp`
-- **Mouse** (1 connections) — `src/libretro/InputMap.hpp`
-- **NetMouse** (1 connections) — `src/libretro/InputMap.hpp`
-- **None** (1 connections) — `src/libretro/InputMap.hpp`
-- **Paddles** (1 connections) — `src/libretro/InputMap.hpp`
-- **Parallel** (1 connections) — `src/libretro/InputMap.hpp`
+- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **.falconAudio()** (6 connections) — `src/core/Machine.hpp`
+- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **2026-11-27 — Restes de la chasse : TAI au RESET, états forgés, web, fuzz des archives** (4 connections) — `CHANGELOG.md`
+- **filterAudio()** (2 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 557](Community_557.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 79](Community_79.md) (5 shared connections)
+- [Community 558](Community_558.md) (2 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.hpp`
+- `CHANGELOG.md`
+- `src/core/Machine.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 10 (50%)
+- INFERRED: 10 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

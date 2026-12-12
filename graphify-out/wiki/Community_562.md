@@ -1,36 +1,27 @@
 # Community 562
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **testMfpGpipComposite()** (10 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **.setMfp()** (5 connections) — `src/core/DmaSound.hpp`
-- **.setHasDmaSound()** (4 connections) — `src/io/Mfp.hpp`
-- **mfp_gpip_composite_logic.cpp** (4 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **main()** (2 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **Mfp** (1 connections)
+- **Kind** (5 connections) — `src/core/HeatMap.hpp`
+- **Exec** (1 connections) — `src/core/HeatMap.hpp`
+- **Master** (1 connections) — `src/core/HeatMap.hpp`
+- **Read** (1 connections) — `src/core/HeatMap.hpp`
+- **Write** (1 connections) — `src/core/HeatMap.hpp`
 
 ## Relationships
 
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 467](Community_467.md) (3 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DmaSound.hpp`
-- `src/io/Mfp.hpp`
-- `tests/mfp_gpip_composite_logic.cpp`
+- `src/core/HeatMap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (45%)
-- INFERRED: 11 (55%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

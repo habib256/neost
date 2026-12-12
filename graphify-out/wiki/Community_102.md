@@ -1,60 +1,62 @@
 # Community 102
 
-> 33 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **applyLiveOptions()** (21 connections) — `src/libretro/neost_libretro.cpp`
-- **mountDisk()** (19 connections) — `src/libretro/neost_libretro.cpp`
-- **emptyTrayIndex()** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **setupDriveB()** (15 connections) — `src/libretro/neost_libretro.cpp`
-- **insertCompanionDisk()** (14 connections) — `src/libretro/neost_libretro.cpp`
-- **diskControlDrive()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **RETRO_CALLCONV diskReplace()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **trayIndex()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **diskLabel()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **mediaMenuAction()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **restoreTray()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **RETRO_CALLCONV diskSetEject()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **trayOpen()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **.driveEnabled()** (9 connections) — `src/io/Fdc.hpp`
-- **.inserted()** (9 connections) — `src/io/Fdc.hpp`
-- **diskControlAvailable()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **skipDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **diskFits()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **mediaMenu()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **floppyBadges()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **RETRO_CALLCONV diskSetIndex()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **.setDiskHostWriteBack()** (6 connections) — `src/io/Fdc.hpp`
-- **protectDrive()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **stepMediaMenu()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **toggleDiskControlDrive()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 8 more nodes in this community*
+- **run()** (26 connections) — `src/headless/Server.cpp`
+- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
+- **Slot** (8 connections) — `src/headless/Server.cpp`
+- **.setStePadInput()** (6 connections) — `src/core/Bus.hpp`
+- **.setJoysticks()** (6 connections) — `src/core/Machine.hpp`
+- **applyJoy()** (6 connections) — `src/headless/Server.cpp`
+- **arity()** (5 connections) — `src/headless/Server.cpp`
+- **string** (5 connections)
+- **.setStePads()** (4 connections) — `src/core/Machine.hpp`
+- **words()** (4 connections) — `src/headless/Server.cpp`
+- **parseLong()** (3 connections) — `src/headless/Server.cpp`
+- **reply()** (3 connections) — `src/headless/Server.cpp`
+- **splitFirst()** (3 connections) — `src/headless/Server.cpp`
+- **vector** (3 connections)
+- **.setStePadButtons()** (2 connections) — `src/core/Bus.hpp`
+- **.hostJoystick()** (2 connections) — `src/io/Ikbd.hpp`
+- **Machine** (2 connections)
+- **data** (2 connections) — `src/headless/Server.cpp`
+- **size_t** (1 connections)
+- **Options** (1 connections)
+- **frame** (1 connections) — `src/headless/Server.cpp`
+- **joy0** (1 connections) — `src/headless/Server.cpp`
+- **joy1** (1 connections) — `src/headless/Server.cpp`
+- **joyKnown** (1 connections) — `src/headless/Server.cpp`
+- **used** (1 connections) — `src/headless/Server.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 158](Community_158.md) (38 shared connections)
-- [Community 47](Community_47.md) (26 shared connections)
-- [Community 12](Community_12.md) (8 shared connections)
-- [Community 9](Community_9.md) (7 shared connections)
-- [Community 410](Community_410.md) (6 shared connections)
-- [Community 383](Community_383.md) (6 shared connections)
-- [Community 189](Community_189.md) (5 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
-- [Community 99](Community_99.md) (2 shared connections)
-- [Community 201](Community_201.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
-- [Community 718](Community_718.md) (1 shared connections)
+- [Community 54](Community_54.md) (6 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 79](Community_79.md) (3 shared connections)
+- [Community 215](Community_215.md) (3 shared connections)
+- [Community 543](Community_543.md) (3 shared connections)
+- [Community 352](Community_352.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 197](Community_197.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/headless/Server.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 166 (82%)
-- INFERRED: 36 (18%)
+- EXTRACTED: 48 (62%)
+- INFERRED: 29 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

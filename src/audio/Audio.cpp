@@ -2,7 +2,7 @@
 //  Audio.cpp — Implémentation miniaudio (l'unité qui DÉFINIT miniaudio).
 //
 //  Un seul .cpp doit poser MINIAUDIO_IMPLEMENTATION dans tout le projet ; il
-//  fournit aussi l'API haut niveau ma_engine_* utilisée par DriveSound.cpp.
+//  fournit l'API ma_device utilisée par DriveSound.cpp sur une sortie hôte distincte.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
@@ -11,7 +11,6 @@
 #include "util/Log.hpp"
 
 #include "audio/Audio.hpp"
-#include "audio/DriveSound.hpp"
 #include "audio/Mt32Synth.hpp"
 #include "audio/GmSynth.hpp"
 #include "core/AudioMix.hpp"
@@ -23,40 +22,36 @@
 #include <cstdio>
 
 namespace {
-// Callback du thread audio : pUserData pointe sur l'instance Audio, qui mixe le
-// PSG et les bruits de lecteur dans le buffer de sortie.
+// Callback du thread audio : pUserData pointe sur la sortie audio de la machine.
 void dataCallback(ma_device* dev, void* output, const void* /*input*/, ma_uint32 frames) {
     static_cast<Audio*>(dev->pUserData)->render(static_cast<float*>(output), frames, dev->sampleRate);
 }
 } // namespace
 
-Audio::Audio(YM2149& psg, DriveSound* drive, DmaSound* dma)
-    : psg_(psg), drive_(drive), dma_(dma) {}
+Audio::Audio(YM2149& psg, DmaSound* dma) : psg_(psg), dma_(dma) {}
 
 Audio::~Audio() { stop(); }
 
-// CONSOMMATEUR (thread audio) : recopie l'anneau rempli par produceFrame. AMORÇAGE :
-// tant que l'anneau n'a pas atteint le coussin cible (~85 ms), on sort du SILENCE sans
-// drainer — sinon on jouerait un anneau quasi-vide en underrun permanent, où seules les
-// transitoires (drums) passent et la musique continue se perd ; l'anneau mettrait des
-// dizaines de secondes à se remplir. Après un underrun, on ne refait en revanche qu'un
-// petit coussin (~20 ms, au moins un bloc backend) : ré-attendre 85 ms avalait à elle
-// seule une percussion/note entière alors que le producteur avait déjà repris.
+// CONSOMMATEUR (thread audio) : lit l'anneau rempli par produceFrame. Pendant
+// l'amorçage il garde la réserve en cours de remplissage et sort du silence.
 void Audio::render(float* out, uint32_t frames, uint32_t /*sampleRate*/) {
     const uint32_t need = frames * 2;                       // sortie stéréo entrelacée
+    const bool adaptive = adaptiveFalcon_.load(std::memory_order_relaxed);
+    const uint32_t prime = adaptive ? falconPrimeSamples_ : primeSamples_;
     // Diagnostic : taille réelle des blocs demandés par le backend (3 premiers
     // callbacks). Un bloc PLUS GRAND que le coussin (primeSamples_) rendrait
     // l'underrun STRUCTUREL : chaque callback viderait l'anneau tout juste amorcé.
     static int dbg = 0;
     if (dbg < 3 && neost::log::verbose()) { std::fprintf(stderr, "[Audio] callback: %u frames (ring %zu floats, cushion %u frames)\n",
-                                frames, ring_.available(), primeSamples_); ++dbg; }
+                                frames, ring_.available(), prime); ++dbg; }
     bool fadeIn = false;
     if (!primed_) {
-        // Démarrage : latence cible complète. Reprise : petit coussin après un
-        // micro-décrochage, coussin complet après une vraie coupure, jamais moins que la
-        // demande courante (cf. neost::pacing::refillThreshold).
-        const uint32_t threshold = neost::pacing::refillThreshold(
-            played_, dryFrames_, frames, primeSamples_, recoverSamples_, longGapFrames_);
+        // Le Falcon retrouve sa réserve complète avant de relancer le lecteur.
+        // Sur les autres machines, un petit coussin suffit après un micro-décrochage.
+        const uint32_t threshold = adaptive
+            ? std::max(frames, prime)
+            : neost::pacing::refillThreshold(
+                played_, dryFrames_, frames, prime, recoverSamples_, longGapFrames_);
         // Un bloc plus grand que l'anneau est servi avec le silence de pull().
         const size_t needed = std::min(ring_.capacity(), size_t(threshold) * 2);
         if (ring_.available() < needed) {
@@ -69,12 +64,19 @@ void Audio::render(float* out, uint32_t frames, uint32_t /*sampleRate*/) {
         played_ = true;
         dryFrames_ = 0;
     }
-    const size_t got = ring_.pull(out, need);
-    if (fadeIn) neost::pacing::fadeStereo(out, frames, std::min<uint32_t>(frames, rate_ / 500), true);
+    if (adaptive && fadeIn) falconClock_.gain = 0.0;
+    const size_t got = adaptive
+        ? ring_.pullAdaptiveStereo(out, frames, falconClock_, prime, rate_) * 2
+        : ring_.pull(out, need);
+    if (!adaptive) {
+        falconClock_ = {};
+        if (fadeIn) neost::pacing::fadeStereo(out, frames, std::min<uint32_t>(frames, rate_ / 500), true);
+    }
     if (got < need) {                                       // underrun → on reconstitue le coussin
         // Fondu de sortie sur la fin de ce qui restait (~2 ms) : la coupure franche cliquait.
         const uint32_t validFrames = uint32_t(got / 2);
-        neost::pacing::fadeStereo(out, validFrames, std::min<uint32_t>(validFrames, rate_ / 500), false);
+        if (adaptive) falconClock_ = {0.0, 1.0, 0.0};
+        else neost::pacing::fadeStereo(out, validFrames, std::min<uint32_t>(validFrames, rate_ / 500), false);
         primed_ = false;
         dryFrames_ = frames - validFrames;                  // à sec depuis ce bloc
         underruns_.fetch_add(1, std::memory_order_relaxed); // diagnostic « son haché »
@@ -84,7 +86,7 @@ void Audio::render(float* out, uint32_t frames, uint32_t /*sampleRate*/) {
 // PRODUCTEUR (thread d'émulation, après runFrame) : génère le son de la trame et le
 // pousse dans l'anneau. Le PSG est synthétisé en REJOUANT ses écritures horodatées
 // (synthesizeFrame → modulations sous-buffer : digidrums, sync-buzzer), puis on mixe le
-// son DMA STE, le volume/tonalité LMC1992 et les bruits de lecteur, avant clamp.
+// son DMA STE, le volume et la tonalité LMC1992, avant clamp.
 void Audio::produceFrame(int64_t frameCycles, int64_t frameEndCycle) {
     if (!started_) {                                  // pas de périphérique : on draine juste les événements
         psg_.clearEvents();
@@ -114,22 +116,18 @@ void Audio::produceFrame(int64_t frameCycles, int64_t frameEndCycle) {
         } else devLostFrames_ = 0;
     }
 
-    // Nombre d'échantillons pour cette trame = durée émulée × fréquence de sortie, avec
-    // report fractionnaire (le débit moyen colle EXACTEMENT au temps émulé). Puis
-    // ASSERVISSEMENT PROPORTIONNEL : on ajuste de quelques échantillons pour ramener l'anneau
-    // vers le coussin cible (remplissage rapide à l'amorçage, recalage anti-dérive ensuite).
-    // |adj| ≤ 8 sur ~960 → ≤ 0,8 % de variation de hauteur, inaudible. Sans toucher au
-    // bridage vidéo 50 fps.
-    // A28 : le calcul vit dans neost::pacing::AudioPacer (core/Pacing.hpp) — il
-    // était recopié à l'identique ici, dans le frontend web et dans l'Android.
-    // ring_.available() est en FLOATS (entrelacé) → ÷2 pour comparer aux FRAMES.
-    const int n = pacer_.samplesForFrame(frameCycles, rate_,
-                                         int(primeSamples_), int(ring_.available() / 2));
+    const neost::FalconAudio* falcon = falconSource_ ? falconSource_() : nullptr;
+    const bool adaptive = falcon && falcon->crossbar;
+    adaptiveFalcon_.store(adaptive, std::memory_order_relaxed);
+    // Éviter de moduler le rendu du DAC d'une trame à l'autre. Le lecteur
+    // fractionnaire rattrape la dérive de l'hôte sur le flux déjà synthétisé.
+    const int n = adaptive ? pacer_.nominalSamplesForFrame(frameCycles, rate_)
+                           : pacer_.samplesForFrame(frameCycles, rate_,
+                                                    int(primeSamples_), int(ring_.available() / 2));
     // Anneau saturé : on draine PSG/DMA (un échantillon perdu ne laisse pas de trace).
     // Le MT-32, lui, est DÉLIBÉRÉMENT conservé : jeter un Note-Off laisserait une note
     // bloquée. C'est transitoire, les événements repartent à la trame suivante, et
     // kMaxPending (Mt32Synth) borne le pire cas.
-    const neost::FalconAudio* falcon = falconSource_ ? falconSource_() : nullptr;
     if (n <= 0) {
         neost::mixEmulatedFrame(psg_, dma_, false, 0, 0, frameCycles, mixBuf_, 1.0f, 1.0f, falcon);
         return;
@@ -148,20 +146,12 @@ void Audio::produceFrame(int64_t frameCycles, int64_t frameEndCycle) {
                                         uint32_t(n), rate_, frameCycles, mixBuf_, gainYm_, gainDma_,
                                         falcon);
     if (!st) return;
-    if (drive_) {                                          // (5) bruits lecteur (mono, hors LMC1992) → centrés
-        if (int(driveScratch_.size()) < n) driveScratch_.assign(n, 0.0f);
-        float* dv = driveScratch_.data();
-        std::fill(dv, dv + n, 0.0f);
-        drive_->mix(dv, uint32_t(n));
-        const float g = gainDrive_;
-        for (int i = 0; i < n; ++i) { st[2 * i] += dv[i] * g; st[2 * i + 1] += dv[i] * g; }
-    }
-    // (6) Roland MT-32/CM-32L (Munt) : événements MIDI datés de la trame → rendu → mix.
+    // Roland MT-32/CM-32L (Munt) : événements MIDI datés de la trame → rendu → mix.
     if (mt32_ && mt32_->isOpen()) {
         mt32_->setGain(0.9f * gainMt32_);
         mt32_->render(st, n, frameEndCycle >= 0 ? frameEndCycle - frameCycles : 0, frameCycles);
     }
-    // (7) Synthé GM intégré (TinySoundFont) : même contrat que le MT-32.
+    // Synthé GM intégré (TinySoundFont) : même contrat que le MT-32.
     if (gm_ && gm_->isOpen()) {
         gm_->setGain(0.9f * gainGm_);
         gm_->render(st, n, frameEndCycle >= 0 ? frameEndCycle - frameCycles : 0, frameCycles);
@@ -172,7 +162,23 @@ void Audio::produceFrame(int64_t frameCycles, int64_t frameEndCycle) {
     pacer_.applyMasterVolume(st, n, masterVol_);
     neost::pacing::AudioPacer::clampStereo(st, n);         // garde-fou anti-saturation
 
-    ring_.push(st, size_t(2 * n));                        // → thread audio (render). Surplus jeté si plein.
+    // Un périphérique suspendu peut finir par remplir l'anneau. Si une partie
+    // du signal a été perdue, amortir la reprise depuis la dernière paire
+    // effectivement mise en file, avant le rééchantillonnage de l'hôte.
+    if (adaptive && falconOutputGap_) {
+        const uint32_t blendFrames = std::min(uint32_t(n), std::max(1u, rate_ * 3 / 1000));
+        for (uint32_t i = 0; i < blendFrames; ++i) {
+            const float blend = float(i) / float(blendFrames);
+            st[2 * i] = lastQueuedLeft_ + blend * (st[2 * i] - lastQueuedLeft_);
+            st[2 * i + 1] = lastQueuedRight_ + blend * (st[2 * i + 1] - lastQueuedRight_);
+        }
+    }
+    const size_t queued = ring_.push(st, size_t(2 * n));
+    if (adaptive && queued >= 2) {
+        lastQueuedLeft_ = st[queued - 2];
+        lastQueuedRight_ = st[queued - 1];
+    }
+    falconOutputGap_ = adaptive && queued < size_t(2 * n);
 
     // Diagnostic : un underrun isolé peut arriver (chargement, déplacement de fenêtre) ;
     // RÉPÉTÉ, c'est que la boucle d'émulation ne tient pas la cadence des trames (son
@@ -204,7 +210,7 @@ void Audio::produceFrame(int64_t frameCycles, int64_t frameEndCycle) {
     }
 }
 
-bool Audio::start() {
+bool Audio::start(bool falcon) {
     if (device_) return true;
     auto* dev = new ma_device();
     ma_device_config cfg = ma_device_config_init(ma_device_type_playback);
@@ -226,12 +232,16 @@ bool Audio::start() {
     // ma_device_init.
     rate_    = dev->sampleRate ? dev->sampleRate : cfg.sampleRate;  // fréquence réelle négociée
     primeSamples_ = rate_ * latencyMs_ / 1000; // coussin ≈ latencyMs_ (défaut 85 ms) à la fréquence réelle
+    falconPrimeSamples_ = rate_ * effectiveLatencyMs(latencyMs_, true) / 1000;
+    adaptiveFalcon_.store(falcon, std::memory_order_relaxed);
     recoverSamples_ = std::max(1u, rate_ / 50); // ≈20 ms ; render() le monte à la taille du callback si besoin
     longGapFrames_  = std::max(1u, rate_ / 20); // ≈50 ms à sec = vraie coupure (cf. refillThreshold)
     dryFrames_      = 0;
     ring_.clear();
     primed_      = false;                     // ré-amorçage propre
     played_      = false;
+    falconClock_ = {0.0, 1.0, 0.0};
+    falconOutputGap_ = false;
     pacer_.reset();
     if (ma_device_start(dev) != MA_SUCCESS) {
         std::fprintf(stderr, "[Audio] ma_device_start failed\n");
@@ -242,8 +252,8 @@ bool Audio::start() {
     device_  = dev;
     started_ = true;
     if (neost::log::verbose())
-        std::printf("[Audio] miniaudio started: %u Hz STEREO, latency ~%u ms (push model: timestamped PSG + DMA L/R + drive)\n",
-                    rate_, primeSamples_ * 1000 / rate_);
+        std::printf("[Audio] miniaudio started: %u Hz STEREO, latency ~%u ms (machine output)\n",
+                    rate_, effectiveLatencyMs(latencyMs_, falcon));
     std::fflush(stdout);   // visible même si l'appli est tuée (diagnostic)
     return true;
 }

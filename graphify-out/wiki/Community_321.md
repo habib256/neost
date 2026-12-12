@@ -1,34 +1,36 @@
 # Community 321
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Rig** (9 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **.finish()** (5 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **vector** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **mfp** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **scheduler** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **sent** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **drawArrow()** (5 connections) — `src/gui/KeyboardWindow.cpp`
+- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
+- **Machine** (3 connections)
+- **isArrow()** (2 connections) — `src/gui/KeyboardWindow.cpp`
+- **ImDrawList** (1 connections)
+- **Machine** (1 connections)
+- **ImU32** (1 connections)
+- **ImVec2** (1 connections)
 
 ## Relationships
 
-- [Community 467](Community_467.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 334](Community_334.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 54](Community_54.md) (5 shared connections)
+- [Community 86](Community_86.md) (5 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_internal_loopback_logic.cpp`
+- `src/gui/InputCallbacks.cpp`
+- `src/gui/KeyboardWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (77%)
-- INFERRED: 3 (23%)
+- EXTRACTED: 18 (69%)
+- INFERRED: 8 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,29 +1,36 @@
 # Community 276
 
-> 6 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **FrameGeometry** (10 connections) — `src/core/Shifter.hpp`
-- **ah** (1 connections) — `src/core/Shifter.hpp`
-- **h** (1 connections) — `src/core/Shifter.hpp`
-- **w** (1 connections) — `src/core/Shifter.hpp`
-- **x** (1 connections) — `src/core/Shifter.hpp`
-- **y** (1 connections) — `src/core/Shifter.hpp`
+- **FloppyDatCases** (14 connections) — `tools/check_floppy_dats.py`
+- **.convert()** (12 connections) — `tools/check_floppy_dats.py`
+- **.archive()** (6 connections) — `tools/check_floppy_dats.py`
+- **.test_dat_extension_case()** (3 connections) — `tools/check_floppy_dats.py`
+- **.test_duplicate_zip_member()** (3 connections) — `tools/check_floppy_dats.py`
+- **.test_failed_import_preserves_index()** (3 connections) — `tools/check_floppy_dats.py`
+- **.test_invalid_size_among_good_rows()** (3 connections) — `tools/check_floppy_dats.py`
+- **.setUp()** (2 connections) — `tools/check_floppy_dats.py`
+- **.test_dos_path()** (2 connections) — `tools/check_floppy_dats.py`
+- **.test_multiline()** (2 connections) — `tools/check_floppy_dats.py`
+- **.test_name_last()** (2 connections) — `tools/check_floppy_dats.py`
+- **.test_partial_checksum()** (2 connections) — `tools/check_floppy_dats.py`
+- **.test_two_records_one_line()** (2 connections) — `tools/check_floppy_dats.py`
+- **.test_xml_encoding()** (2 connections) — `tools/check_floppy_dats.py`
 
 ## Relationships
 
-- [Community 370](Community_370.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `tools/check_floppy_dats.py`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 30 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

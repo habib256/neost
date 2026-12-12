@@ -1,6 +1,6 @@
 # Community 97
 
-> 39 nodes
+> 40 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **Sfc** (2 connections) — `extern/moira/Moira/StrWriter.h`
 - **.log10()** (2 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.log2()** (2 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- *... and 14 more nodes in this community*
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 98](Community_98.md) (12 shared connections)
-- [Community 36](Community_36.md) (10 shared connections)
+- [Community 98](Community_98.md) (11 shared connections)
 - [Community 74](Community_74.md) (9 shared connections)
+- [Community 36](Community_36.md) (7 shared connections)
+- [Community 63](Community_63.md) (6 shared connections)
 - [Community 109](Community_109.md) (5 shared connections)
-- [Community 63](Community_63.md) (5 shared connections)
 - [Community 424](Community_424.md) (4 shared connections)
 - [Community 2](Community_2.md) (4 shared connections)
+- [Community 112](Community_112.md) (4 shared connections)
 - [Community 202](Community_202.md) (4 shared connections)
 - [Community 16](Community_16.md) (3 shared connections)
-- [Community 112](Community_112.md) (3 shared connections)
+- [Community 412](Community_412.md) (3 shared connections)
 - [Community 284](Community_284.md) (1 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 118 (90%)
-- INFERRED: 13 (10%)
+- EXTRACTED: 118 (89%)
+- INFERRED: 14 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

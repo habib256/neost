@@ -1,64 +1,57 @@
 # Community 24
 
-> 108 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **Scc** (117 connections) — `src/io/Scc.hpp`
-- **Scc.cpp** (68 connections) — `src/io/Scc.cpp`
-- **.writeControl()** (33 connections) — `src/io/Scc.hpp`
-- **.onSerialEvent()** (27 connections) — `src/io/Scc.hpp`
-- **.updateSerial()** (22 connections) — `src/io/Scc.hpp`
-- **.updateRR0()** (18 connections) — `src/io/Scc.hpp`
-- **.queueSdlcFrame()** (17 connections) — `src/io/Scc.hpp`
-- **.receiveByte()** (17 connections) — `src/io/Scc.hpp`
-- **.onBrgEvent()** (16 connections) — `src/io/Scc.hpp`
-- **.setLoopback()** (15 connections) — `src/io/Scc.hpp`
-- **testSccRxParity()** (15 connections) — `tests/scc_rx_parity_logic.cpp`
-- **.processTX()** (14 connections) — `src/io/Scc.hpp`
-- **.serialize()** (13 connections) — `src/io/Scc.hpp`
-- **.sdlcMode()** (12 connections) — `src/io/Scc.hpp`
-- **.updateBrg()** (12 connections) — `src/io/Scc.hpp`
-- **.updateIRQ()** (12 connections) — `src/io/Scc.hpp`
-- **.writeDataReg()** (12 connections) — `src/io/Scc.hpp`
-- **.deliverByte()** (11 connections) — `src/io/Scc.hpp`
-- **.serialPeriod()** (11 connections) — `src/io/Scc.hpp`
-- **.receiveAllowed()** (10 connections) — `src/io/Scc.hpp`
-- **.updateRR3()** (10 connections) — `src/io/Scc.hpp`
-- **Scc::advanceSdlcRx()** (10 connections) — `src/io/Scc.cpp`
-- **.finishSdlcFrame()** (9 connections) — `src/io/Scc.hpp`
-- **.readControl()** (9 connections) — `src/io/Scc.hpp`
-- **.refreshRx()** (9 connections) — `src/io/Scc.hpp`
-- *... and 83 more nodes in this community*
+- **run_etalons.py** (35 connections) — `tools/run_etalons.py`
+- **main()** (15 connections) — `tools/run_etalons.py`
+- **run_one()** (14 connections) — `tools/run_etalons.py`
+- **run_timed()** (10 connections) — `tools/run_etalons.py`
+- **oracle_scan_pick()** (8 connections) — `tools/run_etalons.py`
+- **.check_cases()** (7 connections) — `tools/check_suite_result.py`
+- **Path** (7 connections)
+- **run_headless_capture()** (6 connections) — `tools/run_etalons.py`
+- **CoverageTests** (5 connections) — `tools/check_suite_result.py`
+- **compare_shots()** (5 connections) — `tools/run_etalons.py`
+- **headless_cmd()** (5 connections) — `tools/run_etalons.py`
+- **missing_disk()** (5 connections) — `tools/run_etalons.py`
+- **oracle_blocker()** (5 connections) — `tools/run_etalons.py`
+- **run_hatari_oracle()** (5 connections) — `tools/run_etalons.py`
+- **verify_refs()** (5 connections) — `tools/run_etalons.py`
+- **oracle_env()** (4 connections) — `tools/run_etalons.py`
+- **_ref_content()** (4 connections) — `tools/run_etalons.py`
+- **resolve_ref()** (4 connections) — `tools/run_etalons.py`
+- **uses_media()** (4 connections) — `tools/run_etalons.py`
+- **ensure_disk()** (3 connections) — `tools/run_etalons.py`
+- **ladder_errors()** (3 connections) — `tools/run_etalons.py`
+- **load_manifest()** (3 connections) — `tools/run_etalons.py`
+- **_png_dims()** (3 connections) — `tools/run_etalons.py`
+- **rom_is_free()** (3 connections) — `tools/run_etalons.py`
+- **_run_one_buffered()** (3 connections) — `tools/run_etalons.py`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 642](Community_642.md) (27 shared connections)
-- [Community 360](Community_360.md) (11 shared connections)
-- [Community 25](Community_25.md) (11 shared connections)
-- [Community 18](Community_18.md) (9 shared connections)
-- [Community 6](Community_6.md) (8 shared connections)
-- [Community 292](Community_292.md) (6 shared connections)
-- [Community 408](Community_408.md) (5 shared connections)
-- [Community 475](Community_475.md) (5 shared connections)
-- [Community 142](Community_142.md) (5 shared connections)
-- [Community 42](Community_42.md) (4 shared connections)
-- [Community 499](Community_499.md) (3 shared connections)
-- [Community 467](Community_467.md) (3 shared connections)
+- [Community 81](Community_81.md) (7 shared connections)
+- [Community 111](Community_111.md) (6 shared connections)
+- [Community 41](Community_41.md) (4 shared connections)
+- [Community 131](Community_131.md) (3 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
+- [Community 253](Community_253.md) (1 shared connections)
+- [Community 161](Community_161.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/io/Scc.cpp`
-- `src/io/Scc.hpp`
-- `tests/scc_rx_parity_logic.cpp`
+- `CHANGELOG.md`
+- `tools/check_suite_result.py`
+- `tools/run_etalons.py`
 
 ## Audit Trail
 
-- EXTRACTED: 233 (49%)
-- INFERRED: 240 (51%)
+- EXTRACTED: 105 (96%)
+- INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

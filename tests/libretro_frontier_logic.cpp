@@ -298,12 +298,25 @@ int testMediaState() {
               "WAV: a one-sample clip survives downsampling");
 
         neost::DriveSoundMix drive;
-        writeFile((dir / "drive_seek.wav").string(), wav);
+        auto longWav = wav;
+        longWav.resize(44 + 960, 192);
+        longWav[4] = 0xe4; longWav[5] = 3;   // 36 + 960 octets
+        longWav[40] = 0xc0; longWav[41] = 3; // 960 octets de données
+        writeFile((dir / "drive_seek.wav").string(), longWav);
         check(drive.load(dir.string(), 48000), "a standalone seek sound is recognised");
         drive.onEvent(FdcSound::Seek);
-        float seek[2] = {};
-        drive.mix(seek, 1, 1.0f);
-        check(seek[0] == 0.5f && seek[1] == 0.5f, "a standalone seek sound is played");
+        std::vector<float> seek(2 * 961, 0.0f);
+        drive.mix(seek.data(), 961, 1.0f);
+        check(seek[0] == 0.0f && seek[960] == 0.5f && seek[961] == 0.5f
+           && seek[1918] == 0.0f && seek[1920] == 0.0f,
+              "a standalone seek is played with silent endpoints");
+
+        for (int i = 0; i < 16; ++i) drive.onEvent(FdcSound::Seek);
+        std::fill(seek.begin(), seek.end(), 0.0f);
+        drive.mix(seek.data(), 961, 2.0f);
+        const float peak = *std::max_element(seek.begin(), seek.end());
+        check(peak > 0.9f && peak < 1.0f && seek[0] == 0.0f && seek[1918] == 0.0f,
+              "overlapping seek effects pass through a smooth limiter");
 
         fs::remove(dir / "drive_seek.wav", ec);
         writeFile((dir / "drive_spin.wav").string(), wav);

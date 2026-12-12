@@ -1,31 +1,37 @@
 # Community 481
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Rig** (10 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **.clearPending()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **live** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **mfp** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **route** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **scheduler** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
+- **string** (7 connections)
+- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
+- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
+- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
+- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
+- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
+- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
+- **vector** (5 connections)
+- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
+- **wr16be()** (3 connections) — `src/io/StxImage.cpp`
 
 ## Relationships
 
-- [Community 467](Community_467.md) (3 shared connections)
-- [Community 640](Community_640.md) (1 shared connections)
+- [Community 466](Community_466.md) (10 shared connections)
+- [Community 67](Community_67.md) (6 shared connections)
+- [Community 283](Community_283.md) (4 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_rx_overrun_logic.cpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (91%)
-- INFERRED: 1 (9%)
+- EXTRACTED: 31 (78%)
+- INFERRED: 9 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

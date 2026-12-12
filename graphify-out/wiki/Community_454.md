@@ -1,40 +1,32 @@
 # Community 454
 
-> 12 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
-- **follow()** (8 connections) — `tests/hog_rig.hpp`
-- **unpark()** (7 connections) — `tests/hog_rig.hpp`
-- **park()** (6 connections) — `tests/hog_rig.hpp`
-- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
-- **bare()** (5 connections) — `tests/hog_rig.hpp`
-- **boot()** (5 connections) — `tests/hog_rig.hpp`
-- **Machine** (5 connections)
-- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
-- **resign()** (3 connections) — `tests/hog_rig.hpp`
-- **vector** (3 connections)
-- **unique_ptr** (2 connections)
+- **case_audio_output_filter()** (8 connections) — `tools/run_libretro.py`
+- **case_audio_sample_callback()** (5 connections) — `tools/run_libretro.py`
+- **batch()** (2 connections) — `tools/run_libretro.py`
+- **batch()** (1 connections) — `tools/run_libretro.py`
+- **capture()** (1 connections) — `tools/run_libretro.py`
+- **swing()** (1 connections) — `tools/run_libretro.py`
+- **sample()** (1 connections) — `tools/run_libretro.py`
+- **Le rappel échantillon rend les mêmes paires PCM que le rappel par blocs.** (1 connections) — `tools/run_libretro.py`
+- **Les filtres agissent sur le PCM et conservent leur phase à la reprise.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 32](Community_32.md) (6 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
+- [Community 646](Community_646.md) (4 shared connections)
+- [Community 123](Community_123.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/hog_rig.hpp`
-- `tests/state_refusal_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (65%)
-- INFERRED: 15 (35%)
+- EXTRACTED: 10 (77%)
+- INFERRED: 3 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

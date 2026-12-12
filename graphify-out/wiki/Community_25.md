@@ -1,61 +1,61 @@
 # Community 25
 
-> 96 nodes
+> 76 nodes
 
 ## Key Concepts
 
-- **MidiAcia** (62 connections) — `src/io/MidiAcia.hpp`
-- **.schedule()** (55 connections) — `src/core/Scheduler.hpp`
-- **.cancel()** (48 connections) — `src/core/Scheduler.hpp`
-- **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
+- **MidiAcia** (63 connections) — `src/io/MidiAcia.hpp`
 - **MidiAcia.cpp** (21 connections) — `src/io/MidiAcia.cpp`
-- **.scheduleFrameEvents()** (19 connections) — `src/core/Machine.hpp`
-- **.retargetTimerB()** (18 connections) — `src/core/Machine.hpp`
+- **.setRxSource()** (12 connections) — `src/io/MidiAcia.hpp`
 - **.write8()** (12 connections) — `src/io/MidiAcia.hpp`
 - **.reset()** (12 connections) — `src/io/MidiAcia.hpp`
-- **.setRxSource()** (11 connections) — `src/io/MidiAcia.hpp`
-- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
-- **.serialize()** (11 connections) — `src/io/MidiAcia.hpp`
-- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
-- **.armTbiEdge()** (9 connections) — `src/core/Machine.hpp`
-- **.onTbiPulseMode()** (9 connections) — `src/core/Machine.hpp`
+- **7. IKBD / ACIA / MIDI (acia.c, ikbd.c, midi.c)** (11 connections) — `docs/HATARI_MAPPING.md`
+- **Écarts voulus — ne pas réaligner** (10 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.advanceTx()** (9 connections) — `src/io/MidiAcia.hpp`
-- **Machine::onTbiEdge()** (9 connections) — `src/core/Machine.cpp`
-- **.setJoystick()** (7 connections) — `src/io/Ikbd.hpp`
-- **.tbiLevelAt()** (7 connections) — `src/core/Machine.hpp`
-- **.timerBEdgeCycle()** (7 connections) — `src/core/Machine.hpp`
-- **Machine::armDspSlice()** (7 connections) — `src/core/Machine.cpp`
 - **MidiAcia::onRxPace()** (7 connections) — `src/io/MidiAcia.cpp`
 - **.setMidiSinkTimed()** (7 connections) — `src/io/MidiAcia.hpp`
-- **kHblOff()** (7 connections) — `src/core/Machine.cpp`
-- **.armCrossbar()** (6 connections) — `src/core/Machine.hpp`
-- *... and 71 more nodes in this community*
+- **.emitTx()** (6 connections) — `src/io/MidiAcia.hpp`
+- **.raiseIfReady()** (6 connections) — `src/io/MidiAcia.hpp`
+- **.read8()** (6 connections) — `src/io/MidiAcia.hpp`
+- **.txBitCycles()** (6 connections) — `src/io/MidiAcia.hpp`
+- **.rdMidi()** (5 connections) — `src/core/Bus.hpp`
+- **.nextTxEdge()** (5 connections) — `src/io/MidiAcia.hpp`
+- **App::midiRingApply()** (5 connections) — `src/gui/App.cpp`
+- **.setScheduler()** (5 connections) — `src/io/MidiAcia.hpp`
+- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Mfp** (4 connections) — `src/io/MidiAcia.hpp`
+- **.peripheralReset()** (4 connections) — `src/core/Bus.hpp`
+- **.armRxPace()** (4 connections) — `src/io/MidiAcia.hpp`
+- **.txData()** (4 connections) — `src/io/MidiAcia.hpp`
+- **.setAciaLineMidi()** (4 connections) — `src/io/Mfp.hpp`
+- **MidiAcia::onTxEmpty()** (4 connections) — `src/io/MidiAcia.cpp`
+- *... and 51 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (49 shared connections)
-- [Community 10](Community_10.md) (32 shared connections)
-- [Community 7](Community_7.md) (22 shared connections)
-- [Community 467](Community_467.md) (16 shared connections)
-- [Community 215](Community_215.md) (15 shared connections)
-- [Community 13](Community_13.md) (11 shared connections)
-- [Community 24](Community_24.md) (11 shared connections)
-- [Community 499](Community_499.md) (9 shared connections)
-- [Community 191](Community_191.md) (8 shared connections)
-- [Community 5](Community_5.md) (7 shared connections)
-- [Community 19](Community_19.md) (7 shared connections)
-- [Community 27](Community_27.md) (6 shared connections)
+- [Community 197](Community_197.md) (15 shared connections)
+- [Community 7](Community_7.md) (8 shared connections)
+- [Community 6](Community_6.md) (6 shared connections)
+- [Community 475](Community_475.md) (5 shared connections)
+- [Community 292](Community_292.md) (5 shared connections)
+- [Community 37](Community_37.md) (5 shared connections)
+- [Community 46](Community_46.md) (5 shared connections)
+- [Community 558](Community_558.md) (5 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 130](Community_130.md) (4 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/EXTENSIONS.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
 - `docs/IMPLEMENTED.md`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/Scheduler.hpp`
-- `src/core/Shifter.hpp`
-- `src/io/FalconIde.cpp`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.hpp`
+- `src/gui/App.cpp`
 - `src/io/Ikbd.hpp`
 - `src/io/Mfp.hpp`
 - `src/io/MidiAcia.cpp`
@@ -63,8 +63,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 189 (43%)
-- INFERRED: 255 (57%)
+- EXTRACTED: 124 (59%)
+- INFERRED: 85 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

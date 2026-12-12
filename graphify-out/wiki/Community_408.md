@@ -1,52 +1,63 @@
 # Community 408
 
-> 21 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **SdlcRig** (16 connections) — `tests/tt_sdlc_logic.cpp`
-- **.SdlcRig()** (7 connections) — `tests/tt_sdlc_logic.cpp`
-- **.event()** (7 connections) — `tests/tt_sdlc_logic.cpp`
-- **.cmd()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.send()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.drain()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **function** (5 connections)
-- **.rr()** (4 connections) — `tests/tt_sdlc_logic.cpp`
-- **.setSdlcSink()** (4 connections) — `src/io/Scc.hpp`
-- **.setTtClock()** (4 connections) — `src/io/Scc.hpp`
-- **.wr()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **.tx()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **.pop()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **vector** (3 connections)
-- **.setDmaRequestSink()** (2 connections) — `src/io/Scc.hpp`
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **scc** (1 connections) — `tests/tt_sdlc_logic.cpp`
-- **sched** (1 connections) — `tests/tt_sdlc_logic.cpp`
-- **wire** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
+- **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (11 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
+- **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
+- **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
+- **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
+- **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.setFalconWiring()** (4 connections) — `src/io/Mfp.hpp`
+- **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
+- **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
+- **.setPclkHz()** (3 connections) — `src/io/Scc.hpp`
+- **3.4 Son — YM2149, DMA STE, Microwire** (3 connections) — `TODO.md`
+- **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
+- **YM2149** (1 connections)
+- **acc_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **accN_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **dc_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **kHpfPerStep** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **kMaxStepsPerSample** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **last_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **primed_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **step_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **ym_** (1 connections) — `src/core/PsgAdcTap.hpp`
 
 ## Relationships
 
-- [Community 24](Community_24.md) (5 shared connections)
-- [Community 642](Community_642.md) (4 shared connections)
-- [Community 360](Community_360.md) (2 shared connections)
-- [Community 467](Community_467.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
+- [Community 558](Community_558.md) (6 shared connections)
+- [Community 12](Community_12.md) (6 shared connections)
+- [Community 28](Community_28.md) (4 shared connections)
+- [Community 499](Community_499.md) (3 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 182](Community_182.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 - [Community 19](Community_19.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `TODO.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/PsgAdcTap.hpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/Mfp.hpp`
 - `src/io/Scc.hpp`
-- `tests/tt_sdlc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (72%)
-- INFERRED: 14 (28%)
+- EXTRACTED: 39 (62%)
+- INFERRED: 24 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

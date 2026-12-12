@@ -927,9 +927,8 @@
 
     // Même lecture stéréo pour les deux sorties Web Audio. Si la réserve touche
     // à sa fin, rejoindre zéro sur 3 ms, même à cheval sur deux callbacks. À la
-    // reprise, remonter progressivement. Si le navigateur présente un retard
-    // durable et que la réserve baisse, ralentir progressivement la lecture
-    // de Lockup. Le curseur fractionnaire continue à travers les blocs.
+    // reprise, remonter progressivement. Pour Lockup, le coussin absorbe les
+    // retards et le curseur fractionnaire compense la dérive d'horloge (±1 %).
     function readStereoQueue(state, left, right) {
       if (!state.primed && state.queued < state.cushionFrames) {
         left.fill(0); right.fill(0);
@@ -937,7 +936,7 @@
       }
       state.primed = true;
       var targetRate = state.adaptiveRate
-        ? Math.max(0.5, Math.min(1, state.queued / (state.cushionFrames * 0.7))) : 1;
+        ? Math.max(0.99, Math.min(1.01, 1 + 0.04 * (state.queued / state.cushionFrames - 0.9))) : 1;
       for (var i = 0; i < left.length; i++) {
         if (!state.queued) {
           left.fill(0, i); right.fill(0, i);
@@ -949,8 +948,7 @@
           return;
         }
         var block = state.queue[0], pos = state.off * 2;
-        state.fadeLevel = Math.min(state.fadeLevel + 1, state.fadeFrames, state.queued - 1);
-        var gain = state.fadeLevel / state.fadeFrames;
+        var advance = 1;
         var l = block[pos], r = block[pos + 1];
         if (state.adaptiveRate) {
           var next = block, nextPos = pos + 2;
@@ -961,15 +959,21 @@
           }
           state.rate += (targetRate - state.rate) * state.rateSlew;
           state.phase += state.rate;
+          advance = Math.floor(state.phase);
+          state.phase -= advance;
         }
+        state.fadeLevel = advance >= state.queued ? 0
+          : Math.min(state.fadeLevel + 1, state.fadeFrames, state.queued - 1);
+        var gain = state.fadeLevel / state.fadeFrames;
         left[i] = l * gain;
         right[i] = r * gain;
-        if (state.adaptiveRate) {
-          if (state.phase < 1) continue;
-          state.phase -= 1;
+        for (; advance > 0 && state.queued > 0; advance--) {
+          state.queued--;
+          if (++state.off * 2 === state.queue[0].length) {
+            state.queue.shift();
+            state.off = 0;
+          }
         }
-        state.queued--;
-        if (++state.off * 2 === block.length) { state.queue.shift(); state.off = 0; }
       }
     }
 
@@ -1019,7 +1023,8 @@
       au.rateSlew = 1 / (rate * 0.1);
       au.cushionFrames = Math.round(rate * au.cushionMs / 1000);
       var midiGain = demo ? (demo.midiGain ?? 0.9) : 0.9;
-      Module.ccall('neost_audio_open', null, ['number', 'number', 'number'], [rate, au.cushionMs, midiGain]);
+      Module.ccall('neost_audio_open', null, ['number', 'number', 'number', 'number'],
+        [rate, au.cushionMs, midiGain, Number(au.adaptiveRate)]);
 
       if (au.ctx.audioWorklet && typeof AudioWorkletNode === 'function') {
         var url = URL.createObjectURL(new Blob([WORKLET_SRC], { type: 'application/javascript' }));
@@ -1095,7 +1100,7 @@
     // Les échantillons WAV sont embarqués dans le FS virtuel (roms/drivesound/).
     // L'AudioContext est celui de `au` (un seul pour toute la page) : bruits de
     // lecteur et son de la machine se mélangent naturellement à la destination.
-    var drive = { buf: {}, motorSrc: null, enabled: true,
+    var drive = { buf: {}, motorSrc: null, motorOn: false, enabled: true,
                   dir: '/roms/drivesound/epson_smd480l/' };
 
     // Un SEUL AudioContext pour la page, créé à la demande : au premier geste de
@@ -1139,47 +1144,74 @@
           var d = Module.FS.readFile(drive.dir + files[k]);   // Uint8Array
           var ab = d.buffer.slice(d.byteOffset, d.byteOffset + d.byteLength);
           au.ctx.decodeAudioData(ab,
-            function (b) { drive.buf[k] = b; },
+            function (b) {
+              if (k === 'spin') {
+                var overlap = Math.min(Math.floor(b.sampleRate / 100), Math.floor(b.length / 2));
+                if (overlap > 1) {
+                  var loop = au.ctx.createBuffer(b.numberOfChannels, b.length - overlap, b.sampleRate);
+                  for (var c = 0; c < b.numberOfChannels; c++) {
+                    var input = b.getChannelData(c), joined = loop.getChannelData(c);
+                    joined.set(input.subarray(overlap));
+                    for (var i = 0; i < overlap; i++) {
+                      var tail = joined.length - overlap + i;
+                      joined[tail] += (input[i] - joined[tail]) * i / (overlap - 1);
+                    }
+                  }
+                  b = loop;
+                }
+              }
+              drive.buf[k] = b;
+              if (k === 'spin' && drive.motorOn && drive.enabled) driveMotorStart();
+            },
             function (e) { console.warn('decode ' + k, e); });
         } catch (e) { console.warn('FS read ' + files[k], e); }
       });
     }
 
-    function driveOneShot(name) {
+    function driveOneShot(name, gain) {
       var b = drive.buf[name]; if (!b || !au.ctx) return;
       var s = au.ctx.createBufferSource();
-      s.buffer = b; s.connect(au.ctx.destination); s.start();
+      var volume = au.ctx.createGain(), now = au.ctx.currentTime;
+      var fade = Math.min(0.003, b.duration / 2);
+      volume.gain.setValueAtTime(0, now);
+      volume.gain.linearRampToValueAtTime(gain, now + fade);
+      volume.gain.setValueAtTime(gain, now + b.duration - fade);
+      volume.gain.linearRampToValueAtTime(0, now + b.duration);
+      s.buffer = b; s.connect(volume); volume.connect(au.ctx.destination); s.start(now);
     }
     function driveMotorStart() {
       if (drive.motorSrc || !drive.buf.spin) return;
       var s = au.ctx.createBufferSource();
       s.buffer = drive.buf.spin; s.loop = true;
-      var g = au.ctx.createGain(); g.gain.value = 0.7;
-      s.connect(g); g.connect(au.ctx.destination); s.start();
-      drive.motorSrc = s;
+      var g = au.ctx.createGain(), now = au.ctx.currentTime;
+      g.gain.setValueAtTime(0, now);
+      g.gain.linearRampToValueAtTime(0.7, now + 0.01);
+      s.connect(g); g.connect(au.ctx.destination); s.start(now);
+      drive.motorSrc = { source: s, gain: g.gain, start: now };
     }
     function driveMotorStop() {
-      if (drive.motorSrc) { try { drive.motorSrc.stop(); } catch (e) {} drive.motorSrc = null; }
-    }
-    function driveTick() {                    // « tic » d'index : clic à volume bas
-      var b = drive.buf.click; if (!b || !au.ctx) return;
-      var s = au.ctx.createBufferSource(); s.buffer = b;
-      var g = au.ctx.createGain(); g.gain.value = 0.18;
-      s.connect(g); g.connect(au.ctx.destination); s.start();
+      if (!drive.motorSrc) return;
+      var motor = drive.motorSrc, now = au.ctx.currentTime;
+      motor.gain.cancelScheduledValues(now);
+      motor.gain.setValueAtTime(0.7 * Math.min(1, (now - motor.start) / 0.01), now);
+      motor.gain.linearRampToValueAtTime(0, now + 0.01);
+      motor.source.stop(now + 0.01);
+      drive.motorSrc = null;
     }
 
     window.neostDriveSound = function (code) {
+      if (code === 0 || code === 3) drive.motorOn = code === 0;
+      if (code === 3) { driveMotorStop(); return; }
       if (!drive.enabled || !au.ctx) return;
       if (au.ctx.state === 'suspended') au.ctx.resume();   // débloque après geste
       switch (code) {
         case 0:                               // moteur ON : spin-up + boucle ronron
-          if (!drive.motorSrc) driveOneShot('startup');
+          if (!drive.motorSrc) driveOneShot('startup', 1);
           driveMotorStart();
           break;
-        case 1: driveOneShot('click'); break; // pas de tête
-        case 2: driveOneShot('seek');  break; // seek
-        case 3: driveMotorStop();      break; // moteur OFF (décidé par le cœur)
-        case 4: driveTick();           break; // impulsion d'index
+        case 1: driveOneShot('click', 1); break; // pas de tête
+        case 2: driveOneShot('seek', 1);  break; // seek
+        case 4: driveOneShot('click', 0.18); break; // impulsion d'index
       }
     };
 
@@ -1202,6 +1234,7 @@
       this.textContent = drive.enabled ? 'Drive sound: on' : 'Drive sound: off';
       this.classList.toggle('on', drive.enabled);
       if (!drive.enabled) driveMotorStop();
+      else if (drive.motorOn && au.ctx) driveMotorStart();
       focusScreen();
     });
     // Curseurs : le focus revient à l'écran au RELÂCHEMENT ('change'), pas pendant

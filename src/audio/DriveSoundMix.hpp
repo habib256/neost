@@ -1,9 +1,8 @@
 // =============================================================================
 //  DriveSoundMix.hpp — Bruits du lecteur de disquette rendus en PCM, sans dépendance.
 //
-//  Le GUI joue les échantillons de roms/drivesound/ par son propre moteur miniaudio
-//  (audio/DriveSound). Un frontend à UN seul flux son (libretro, Android) doit les
-//  mêler à la trame : c'est ce que fait ce mixeur, dans le cœur, sans bibliothèque.
+//  Rend les échantillons de roms/drivesound/ pour les frontends. Le bureau
+//  utilise une sortie hôte indépendante de l'audio de la machine.
 //
 //  · Le ronron SUIT l'état du moteur (setMotor, appelé à chaque trame entendue) plutôt
 //    que les événements MotorOn/MotorOff : après une reprise d'état ou un retour
@@ -49,6 +48,7 @@ private:
     std::size_t spinPos_ = 0;
     float motorRamp_ = 1.0f;
     float motorLevel_ = 0.0f;   // rampe d'entrée et de sortie du ronron (pas de clic)
+    float mixGain_ = 1.0f;      // rampe du volume de présentation
 };
 
 }  // namespace neost

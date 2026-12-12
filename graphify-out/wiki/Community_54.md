@@ -1,50 +1,78 @@
 # Community 54
 
-> 58 nodes
+> 142 nodes
 
 ## Key Concepts
 
-- **.dsp_sub56()** (48 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_abs56()** (13 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_asl56()** (10 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_asr56()** (8 connections) — `src/io/Dsp56001Core.hpp`
-- **Dsp56001::Core::dsp_cmpm_a_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_b_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_x0_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_x0_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_x1_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_x1_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_y0_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_y0_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_y1_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_y1_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_div()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_norm()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_subl_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_subl_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_subr_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_subr_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_abs_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_abs_b()** (4 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_asl_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_asl_b()** (4 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_asr_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
-- *... and 33 more nodes in this community*
+- **App** (47 connections)
+- **drawConfigWindow()** (45 connections) — `src/gui/ConfigWindow.cpp`
+- **saveConfig()** (40 connections) — `src/gui/App.cpp`
+- **consumeProfileRequests()** (29 connections) — `src/gui/AppLoop.cpp`
+- **appLoop()** (28 connections) — `src/gui/AppLoop.cpp`
+- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
+- **drawStatusBar()** (20 connections) — `src/gui/AppLoop.cpp`
+- **runKioskMenu()** (20 connections) — `src/gui/AppLoop.cpp`
+- **appShutdown()** (19 connections) — `src/gui/AppLoop.cpp`
+- **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
+- **.mountedPath()** (18 connections) — `src/io/Fdc.hpp`
+- **string** (18 connections)
+- **drawMenuBar()** (17 connections) — `src/gui/AppLoop.cpp`
+- **drawSideWindows()** (17 connections) — `src/gui/AppLoop.cpp`
+- **KioskNav** (16 connections) — `src/gui/AppLoop.cpp`
+- **.keyEvent()** (16 connections) — `src/core/Machine.hpp`
+- **resolveData()** (16 connections) — `src/gui/App.cpp`
+- **drawDesktopChrome()** (16 connections) — `src/gui/AppLoop.cpp`
+- **drawToolbar()** (15 connections) — `src/gui/AppLoop.cpp`
+- **.colorMonitor()** (14 connections) — `src/io/Mfp.hpp`
+- **consumeConfigRequests()** (13 connections) — `src/gui/AppLoop.cpp`
+- **drawOverlays()** (13 connections) — `src/gui/AppLoop.cpp`
+- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
+- **consumeMixMidiRequests()** (11 connections) — `src/gui/AppLoop.cpp`
+- **loadQuickState()** (11 connections) — `src/gui/AppLoop.cpp`
+- *... and 117 more nodes in this community*
 
 ## Relationships
 
-- [Community 33](Community_33.md) (110 shared connections)
-- [Community 31](Community_31.md) (58 shared connections)
+- [Community 86](Community_86.md) (80 shared connections)
+- [Community 558](Community_558.md) (52 shared connections)
+- [Community 136](Community_136.md) (21 shared connections)
+- [Community 45](Community_45.md) (18 shared connections)
+- [Community 1](Community_1.md) (17 shared connections)
+- [Community 182](Community_182.md) (15 shared connections)
+- [Community 79](Community_79.md) (14 shared connections)
+- [Community 19](Community_19.md) (14 shared connections)
+- [Community 44](Community_44.md) (13 shared connections)
+- [Community 373](Community_373.md) (13 shared connections)
+- [Community 118](Community_118.md) (12 shared connections)
+- [Community 215](Community_215.md) (11 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001Core.hpp`
-- `src/io/Dsp56001Ops.cpp`
+- `CHANGELOG.md`
+- `DEV.md`
+- `docs/CASE_STUDIES.md`
+- `extern/moira/Moira/FPU/FpuEnv.h`
+- `src/audio/Audio.hpp`
+- `src/audio/DriveSound.hpp`
+- `src/audio/GmSynth.cpp`
+- `src/audio/MidiOutHost.cpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/audio/Mt32Synth.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/core/YM2149.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/ConfigWindow.cpp`
+- `src/gui/InputCallbacks.cpp`
+- `src/gui/JoyMap.cpp`
+- `src/gui/KioskMenu.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 239 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 399 (51%)
+- INFERRED: 386 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,62 +1,54 @@
 # Community 23
 
-> 49 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **MidiOutHost.cpp** (50 connections) — `src/audio/MidiOutHost.cpp`
-- **.setDestinations()** (15 connections) — `src/audio/MidiOutHost.hpp`
-- **OpenDest** (11 connections) — `src/audio/MidiOutHost.hpp`
-- **.closeDest_()** (8 connections) — `src/audio/MidiOutHost.hpp`
-- **SysExJob** (7 connections) — `src/audio/MidiOutHost.cpp`
-- **.emit()** (7 connections) — `src/audio/MidiOutHost.hpp`
-- **.sendTo()** (7 connections) — `src/audio/MidiOutHost.hpp`
-- **MidiOutHost::destinations()** (7 connections) — `src/audio/MidiOutHost.cpp`
-- **.panicTo_()** (6 connections) — `src/audio/MidiOutHost.hpp`
-- **DWORD** (6 connections) — `extern/lzma/7zTypes.h`
-- **.parse()** (5 connections) — `src/audio/MidiOutHost.hpp`
-- **.reapSysEx_()** (5 connections) — `src/audio/MidiOutHost.hpp`
-- **.sendSysEx_()** (5 connections) — `src/audio/MidiOutHost.hpp`
-- **displayName()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **uniqueId()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **vector** (5 connections)
-- **MidiInHost::readerLoop()** (4 connections) — `src/audio/MidiInHost.cpp`
-- **MidiOutHost::openDestinations()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- **MidiOutHost::openEndpoints()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- **MidiOutHost::workerLoop()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- **MidiOutHost::destinationsAvailable()** (3 connections) — `src/audio/MidiOutHost.cpp`
-- **MidiOutHost::panic()** (3 connections) — `src/audio/MidiOutHost.cpp`
-- **MidiOutHost::portKindName()** (3 connections) — `src/audio/MidiOutHost.cpp`
-- **.byte()** (2 connections) — `src/audio/MidiOutHost.hpp`
-- **.destinations()** (2 connections) — `src/audio/MidiOutHost.hpp`
-- *... and 24 more nodes in this community*
+- **net_gateway80.py** (14 connections) — `tools/net_gateway80.py`
+- **threading** (12 connections)
+- **net_localdns.py** (9 connections) — `tools/net_localdns.py`
+- **handle()** (8 connections) — `tools/net_gateway80.py`
+- **DnsCases** (6 connections) — `tools/check_net_helpers.py`
+- **GatewayCases** (5 connections) — `tools/check_net_helpers.py`
+- **query()** (5 connections) — `tools/check_net_helpers.py`
+- **local_peer()** (5 connections) — `tools/net_gateway80.py`
+- **read_head()** (5 connections) — `tools/net_gateway80.py`
+- **serve()** (5 connections) — `tools/net_gateway80.py`
+- **upstream_address()** (5 connections) — `tools/net_gateway80.py`
+- **upstream_host()** (5 connections) — `tools/net_gateway80.py`
+- **local_peer()** (5 connections) — `tools/net_localdns.py`
+- **ipaddress** (5 connections)
+- **.test_unknown_name_is_nxdomain()** (4 connections) — `tools/check_net_helpers.py`
+- **reply()** (4 connections) — `tools/net_localdns.py`
+- **serve()** (4 connections) — `tools/net_localdns.py`
+- **.test_malformed_questions()** (3 connections) — `tools/check_net_helpers.py`
+- **.test_only_loopback_peers_are_served()** (3 connections) — `tools/check_net_helpers.py`
+- **.test_query_is_answered_with_the_gateway()** (3 connections) — `tools/check_net_helpers.py`
+- **.test_response_packet_is_never_answered()** (3 connections) — `tools/check_net_helpers.py`
+- **.test_this_machine_is_never_the_upstream()** (3 connections) — `tools/check_net_helpers.py`
+- **main()** (3 connections) — `tools/net_gateway80.py`
+- **main()** (3 connections) — `tools/net_localdns.py`
+- **.test_complete_header_is_returned()** (2 connections) — `tools/check_net_helpers.py`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 44](Community_44.md) (35 shared connections)
-- [Community 220](Community_220.md) (6 shared connections)
-- [Community 136](Community_136.md) (5 shared connections)
-- [Community 32](Community_32.md) (5 shared connections)
-- [Community 105](Community_105.md) (4 shared connections)
-- [Community 93](Community_93.md) (3 shared connections)
-- [Community 38](Community_38.md) (3 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 126](Community_126.md) (1 shared connections)
+- [Community 81](Community_81.md) (15 shared connections)
+- [Community 204](Community_204.md) (7 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 161](Community_161.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zTypes.h`
-- `src/audio/MidiInHost.cpp`
-- `src/audio/MidiOutHost.cpp`
-- `src/audio/MidiOutHost.hpp`
+- `tools/check_net_helpers.py`
+- `tools/net_gateway80.py`
+- `tools/net_localdns.py`
 
 ## Audit Trail
 
-- EXTRACTED: 120 (84%)
-- INFERRED: 23 (16%)
+- EXTRACTED: 83 (97%)
+- INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

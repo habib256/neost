@@ -40,6 +40,7 @@
 #include "audio/MidiEndpoint.hpp"
 #include "audio/MidiInHost.hpp"
 #include "audio/GmSynth.hpp"
+#include "audio/SampleRing.hpp"
 #include "io/MidiAcia.hpp"
 #include "io/Ikbd.hpp"
 #include "io/Rtc.hpp"
@@ -4667,6 +4668,56 @@ static void testNavRepeat() {
 static void testPacing() {
     std::printf("Cadence & servo audio (neost::pacing)\n");
     using namespace neost::pacing;
+
+    {
+        SampleRing ring(1024);
+        std::vector<float> padding(1018);
+        ring.push(padding.data(), padding.size());
+        ring.pull(padding.data(), padding.size()); // la paire suivante est proche du tour d'anneau
+        std::vector<float> pcm(420);
+        for (size_t i = 0; i < pcm.size() / 2; ++i) {
+            pcm[2 * i] = float(i) * 0.001f;
+            pcm[2 * i + 1] = -pcm[2 * i];
+        }
+        ring.push(pcm.data(), pcm.size());
+        SampleRing::StereoClock clock{0.5, 0.99, 1.0};
+        float output[16] = {};
+        const auto first = ring.pullAdaptiveStereo(output, 4, clock, 400, 48000);
+        const auto second = ring.pullAdaptiveStereo(output + 8, 4, clock, 400, 48000);
+        bool continuous = first == 4 && second == 4;
+        for (size_t i = 0; i < 8; ++i) {
+            const float expected = (0.5f + float(i) * 0.99f) * 0.001f;
+            continuous &= std::fabs(output[2 * i] - expected) < 0.000001f
+                       && output[2 * i + 1] == -output[2 * i];
+        }
+        checkBool("Falcon : phase stéréo continue à la jonction des callbacks et au tour de l'anneau",
+                  continuous, true);
+    }
+
+    {
+        SampleRing ring(512);
+        std::vector<float> pcm(288, 0.5f), output(288);
+        ring.push(pcm.data(), pcm.size());
+        SampleRing::StereoClock clock;
+        const auto got = ring.pullAdaptiveStereo(output.data(), 144, clock, 160, 48000);
+        checkBool("Falcon : fondu déjà nul si le DAC hôte se vide à la fin du callback",
+                  got == 144 && output[286] == 0.0f && output[287] == 0.0f, true);
+    }
+
+    {
+        SampleRing ring(32768);
+        constexpr uint32_t rate = 48000, cushion = rate * 240 / 1000, block = 480;
+        std::vector<float> pcm(2 * cushion, 0.5f), output(2 * block);
+        ring.push(pcm.data(), pcm.size());
+        SampleRing::StereoClock clock;
+        bool continuous = true;
+        for (int i = 0; i < 20; ++i) { // 200 ms sans nouvelle trame émulée
+            continuous &= ring.pullAdaptiveStereo(output.data(), block, clock, cushion, rate) == block
+                       && output.back() == 0.5f;
+        }
+        checkBool("Falcon : 200 ms de retard absorbés à hauteur stable",
+                  continuous && clock.speed >= 0.99 && clock.speed <= 1.01, true);
+    }
 
     // --- 1. La cadence suit la GÉOMÉTRIE, pas un 20 ms figé ------------------
     // PAL 313×512 = 160 256 cyc ; NTSC 263×508 = 133 604 ; mono 501×224 = 112 224.

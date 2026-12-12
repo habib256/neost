@@ -1,52 +1,52 @@
 # Community 243
 
-> 21 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **.closeFileHandle()** (12 connections) — `src/io/GemdosHd.hpp`
-- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
-- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.setAutoStart()** (4 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
-- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
-- **.replaceForcedTarget()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.unforceFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
-- **time_t** (3 connections)
-- **.closeInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.forgetInfHandles()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
-- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
-- **errno2gemdos()** (2 connections) — `src/io/GemdosHd.cpp`
-- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.onSerialEvent()** (27 connections) — `src/io/Scc.hpp`
+- **.setScheduler()** (12 connections) — `src/io/Scc.hpp`
+- **.setSerialSink()** (9 connections) — `src/io/Scc.hpp`
+- **.SdlcRig()** (7 connections) — `tests/tt_sdlc_logic.cpp`
+- **.BrgEchoRig()** (6 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.BrgControlRig()** (6 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.EchoClockRig()** (6 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.StopRig()** (6 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.Rig()** (6 connections) — `tests/scc_serial_logic.cpp`
+- **function** (5 connections)
+- **.Rig()** (4 connections) — `tests/selftest_scc.cpp`
+- **.setSdlcSink()** (4 connections) — `src/io/Scc.hpp`
+- **.setTtClock()** (4 connections) — `src/io/Scc.hpp`
+- **.setDmaRequestSink()** (2 connections) — `src/io/Scc.hpp`
+- **Scheduler** (2 connections)
 
 ## Relationships
 
-- [Community 17](Community_17.md) (13 shared connections)
-- [Community 487](Community_487.md) (11 shared connections)
-- [Community 723](Community_723.md) (3 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
+- [Community 85](Community_85.md) (23 shared connections)
+- [Community 20](Community_20.md) (15 shared connections)
+- [Community 37](Community_37.md) (7 shared connections)
+- [Community 197](Community_197.md) (4 shared connections)
+- [Community 255](Community_255.md) (2 shared connections)
+- [Community 270](Community_270.md) (2 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `src/io/Scc.hpp`
+- `tests/scc_echo_brg_config_logic.cpp`
+- `tests/scc_echo_brg_control_logic.cpp`
+- `tests/scc_echo_tx_clock_logic.cpp`
+- `tests/scc_rx_stop_logic.cpp`
+- `tests/scc_serial_logic.cpp`
+- `tests/selftest_scc.cpp`
+- `tests/tt_sdlc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (68%)
-- INFERRED: 17 (32%)
+- EXTRACTED: 27 (33%)
+- INFERRED: 54 (67%)
 - AMBIGUOUS: 0 (0%)
 
 ---

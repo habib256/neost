@@ -16,11 +16,12 @@
 - **.syncGlueFrame()** (8 connections) — `src/core/Shifter.hpp`
 - **.bordered()** (8 connections) — `src/core/Shifter.hpp`
 - **.scrollCounterAdvance()** (7 connections) — `src/core/Shifter.hpp`
-- **Shifter::glueBenchReplay()** (7 connections) — `src/core/VideoGlue.cpp`
 - **.rasterWidth()** (7 connections) — `src/core/Shifter.hpp`
 - **Shifter::renderFrame()** (7 connections) — `src/core/Shifter.cpp`
 - **2. Le profil de départ (boot TOS 1.62, 300 trames)** (7 connections) — `docs/PERFORMANCE.md`
 - **.finishFrame()** (6 connections) — `src/core/Shifter.hpp`
+- **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
+- **.commitAnchor()** (5 connections) — `src/core/Shifter.hpp`
 - **.endVideoLine()** (5 connections) — `src/core/Shifter.hpp`
 - **.resetGlue()** (5 connections) — `src/core/Shifter.hpp`
 - **Shifter::Shifter()** (5 connections) — `src/core/Shifter.cpp`
@@ -28,23 +29,22 @@
 - **.supportsPalTop()** (5 connections) — `src/core/Shifter.hpp`
 - **.beginFrame()** (4 connections) — `src/core/Shifter.hpp`
 - **.decodeWindowIndices()** (4 connections) — `src/core/Shifter.hpp`
-- **.steBorderBytes()** (4 connections) — `src/core/Shifter.hpp`
 - *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (33 shared connections)
-- [Community 466](Community_466.md) (19 shared connections)
-- [Community 114](Community_114.md) (11 shared connections)
-- [Community 41](Community_41.md) (5 shared connections)
+- [Community 5](Community_5.md) (34 shared connections)
+- [Community 466](Community_466.md) (17 shared connections)
+- [Community 214](Community_214.md) (15 shared connections)
+- [Community 114](Community_114.md) (6 shared connections)
+- [Community 19](Community_19.md) (5 shared connections)
 - [Community 120](Community_120.md) (5 shared connections)
 - [Community 292](Community_292.md) (5 shared connections)
-- [Community 215](Community_215.md) (4 shared connections)
-- [Community 189](Community_189.md) (3 shared connections)
-- [Community 19](Community_19.md) (3 shared connections)
-- [Community 396](Community_396.md) (2 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 357](Community_357.md) (2 shared connections)
+- [Community 396](Community_396.md) (3 shared connections)
+- [Community 197](Community_197.md) (3 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 262](Community_262.md) (2 shared connections)
 
 ## Source Files
 
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 136 (76%)
-- INFERRED: 42 (24%)
+- EXTRACTED: 135 (74%)
+- INFERRED: 47 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

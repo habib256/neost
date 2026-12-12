@@ -19,11 +19,11 @@
 
 ## Relationships
 
-- [Community 32](Community_32.md) (2 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
 - [Community 475](Community_475.md) (2 shared connections)
 - [Community 368](Community_368.md) (2 shared connections)
 - [Community 329](Community_329.md) (2 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
 - [Community 83](Community_83.md) (1 shared connections)
 - [Community 466](Community_466.md) (1 shared connections)
 - [Community 638](Community_638.md) (1 shared connections)

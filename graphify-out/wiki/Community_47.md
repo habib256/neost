@@ -1,60 +1,62 @@
 # Community 47
 
-> 67 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **loadContent()** (96 connections) — `src/libretro/neost_libretro.cpp`
-- **string** (50 connections)
-- **mountHardDisk()** (26 connections) — `src/libretro/neost_libretro.cpp`
-- **notify()** (26 connections) — `src/libretro/neost_libretro.cpp`
-- **optionValue()** (23 connections) — `src/libretro/neost_libretro.cpp`
-- **unpackArchive()** (21 connections) — `src/libretro/neost_libretro.cpp`
-- **adoptStateMachine()** (18 connections) — `src/libretro/neost_libretro.cpp`
-- **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **checkMissingHardware()** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **chooseTos()** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **extOf()** (16 connections) — `src/libretro/neost_libretro.cpp`
-- **logf()** (15 connections) — `src/libretro/neost_libretro.cpp`
-- **floppyFile()** (14 connections) — `src/libretro/neost_libretro.cpp`
-- **checkBootFailed()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **readM3u()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **checkMissingMemory()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **mountCd()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **mountInstalledDisks()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **vector** (12 connections)
-- **lower()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **tosLabel()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **fallbackFirmware()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **firmwareInfo()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **firmwarePath()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **selectCartridge()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 42 more nodes in this community*
+- **Rewind** (35 connections) — `src/core/Rewind.hpp`
+- **testMediaState()** (17 connections) — `tests/libretro_frontier_logic.cpp`
+- **.onFrame()** (16 connections) — `src/core/Rewind.hpp`
+- **.stepBack()** (16 connections) — `src/core/Rewind.hpp`
+- **.blocker()** (15 connections) — `src/core/Rewind.hpp`
+- **Rewind.cpp** (11 connections) — `src/core/Rewind.cpp`
+- **Snap** (8 connections) — `src/core/Rewind.hpp`
+- **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
+- **.count()** (8 connections) — `src/core/Rewind.hpp`
+- **.setBudget()** (6 connections) — `src/core/Rewind.hpp`
+- **writeFile()** (5 connections) — `tests/libretro_frontier_logic.cpp`
+- **.acsiActive()** (4 connections) — `src/io/Fdc.hpp`
+- **Rewind::bytes()** (4 connections) — `src/core/Rewind.cpp`
+- **readFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
+- **.trim()** (3 connections) — `src/core/Rewind.hpp`
+- **.stxWrites()** (3 connections) — `src/io/Fdc.hpp`
+- **.setInterval()** (3 connections) — `src/core/Rewind.hpp`
+- **makeImage()** (3 connections) — `tests/libretro_frontier_logic.cpp`
+- **size_t** (3 connections)
+- **vector** (3 connections)
+- **Machine** (3 connections)
+- **.trim()** (2 connections) — `src/core/Rewind.hpp`
+- **.mediaGeneration()** (2 connections) — `src/io/Fdc.hpp`
+- **.stxCommandActive()** (2 connections) — `src/io/Fdc.hpp`
+- **Rewind::clear()** (2 connections) — `src/core/Rewind.cpp`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 158](Community_158.md) (68 shared connections)
-- [Community 19](Community_19.md) (27 shared connections)
-- [Community 102](Community_102.md) (26 shared connections)
-- [Community 189](Community_189.md) (20 shared connections)
-- [Community 410](Community_410.md) (16 shared connections)
-- [Community 383](Community_383.md) (15 shared connections)
-- [Community 319](Community_319.md) (14 shared connections)
-- [Community 10](Community_10.md) (11 shared connections)
-- [Community 136](Community_136.md) (7 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
+- [Community 54](Community_54.md) (11 shared connections)
+- [Community 558](Community_558.md) (10 shared connections)
+- [Community 65](Community_65.md) (9 shared connections)
 - [Community 62](Community_62.md) (6 shared connections)
-- [Community 38](Community_38.md) (5 shared connections)
+- [Community 215](Community_215.md) (5 shared connections)
+- [Community 174](Community_174.md) (5 shared connections)
+- [Community 499](Community_499.md) (4 shared connections)
+- [Community 12](Community_12.md) (4 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
+- [Community 46](Community_46.md) (2 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
 
 ## Source Files
 
+- `src/core/Rewind.cpp`
+- `src/core/Rewind.hpp`
 - `src/io/Fdc.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 383 (80%)
-- INFERRED: 95 (20%)
+- EXTRACTED: 81 (57%)
+- INFERRED: 61 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

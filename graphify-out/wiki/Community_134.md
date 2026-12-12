@@ -1,6 +1,6 @@
 # Community 134
 
-> 118 nodes
+> 119 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **Guards** (41 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **isize** (25 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **WatchRanges** (18 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.disassembleRange()** (9 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.watchpointMatches()** (9 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.guardNr()** (9 connections) — `extern/moira/Moira/MoiraDebugger.h`
@@ -28,23 +29,22 @@
 - **.logEntryAbs()** (6 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.loggedInstructions()** (6 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.softstopMatches()** (6 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.isDisabledAt()** (6 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- *... and 93 more nodes in this community*
+- *... and 94 more nodes in this community*
 
 ## Relationships
 
 - [Community 2](Community_2.md) (36 shared connections)
-- [Community 16](Community_16.md) (12 shared connections)
-- [Community 475](Community_475.md) (11 shared connections)
-- [Community 284](Community_284.md) (8 shared connections)
+- [Community 284](Community_284.md) (7 shared connections)
+- [Community 16](Community_16.md) (7 shared connections)
+- [Community 391](Community_391.md) (6 shared connections)
 - [Community 370](Community_370.md) (3 shared connections)
+- [Community 373](Community_373.md) (3 shared connections)
+- [Community 125](Community_125.md) (3 shared connections)
+- [Community 424](Community_424.md) (3 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
 - [Community 74](Community_74.md) (2 shared connections)
-- [Community 373](Community_373.md) (2 shared connections)
-- [Community 424](Community_424.md) (2 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
+- [Community 153](Community_153.md) (2 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 288 (86%)
-- INFERRED: 45 (14%)
+- EXTRACTED: 295 (87%)
+- INFERRED: 45 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

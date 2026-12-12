@@ -2904,10 +2904,10 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   au cas où la destination principale est absente. La sonde de démarrage réserve
   aussi son propre temporaire. Un profil est appliqué après lecture complète d'un
   fichier ordinaire.
-- **Son du lecteur mémorisé** (`drivesound=`, 2026-08-10) : la case « Floppy drive sound »
-  ne survivait pas au relancement. Le câblage `DriveSound`→`Audio` suit désormais la
-  DISPONIBILITÉ des échantillons (`roms/drivesound/`) et non le réglage — qui reste
-  basculable à chaud ; case grisée si les échantillons manquent.
+- **Bruits du lecteur sur le bureau** (`drivesound=`) : les événements du FDC
+  déclenchent des échantillons de `roms/drivesound/` sur une sortie hôte
+  distincte de l'audio Atari. Le lecteur sélectionné doit contenir un média
+  pour jouer ces effets. Le réglage et le gain restent modifiables à chaud.
 - **`neost-headless`** : trace d'instructions façon MAME, registres, IRQ (`--irq`), capture
   PPM, injection clavier (`--keys`) / souris (`--walk-mouse`), bouclage (`--loopback`).
   C'est l'outil de débogage principal.

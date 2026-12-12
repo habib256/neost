@@ -1,6 +1,6 @@
 # Community 292
 
-> 122 nodes
+> 118 nodes
 
 ## Key Concepts
 
@@ -14,41 +14,42 @@
 - **.serialize()** (15 connections) — `src/core/Shifter.hpp`
 - **.raw()** (15 connections) — `src/core/StateArchive.hpp`
 - **.serialize()** (14 connections) — `src/core/Bus.hpp`
+- **.checkState()** (14 connections) — `src/io/Ncr5380.hpp`
 - **.arr()** (14 connections) — `src/core/StateArchive.hpp`
 - **.serialize()** (13 connections) — `src/core/DmaSound.hpp`
 - **.readMediaCopy()** (12 connections) — `src/io/Fdc.hpp`
+- **.serialize()** (12 connections) — `src/io/Ikbd.hpp`
+- **.serialize()** (12 connections) — `src/io/MidiAcia.hpp`
 - **.serialize()** (11 connections) — `src/core/Cpu68k.hpp`
 - **.serialize()** (11 connections) — `src/core/Crossbar.hpp`
 - **.serializeState()** (11 connections) — `src/core/Cpu68k.cpp`
+- **8. Blitter (blitter.c)** (11 connections) — `docs/HATARI_MAPPING.md`
 - **.serialize()** (10 connections) — `src/io/CdRom.hpp`
 - **.serialize()** (10 connections) — `src/io/FalconIde.hpp`
-- **.serializeIdentity()** (10 connections) — `src/io/Ncr5380.hpp`
 - **.serialize()** (10 connections) — `src/io/UltraSatan.hpp`
 - **.serialize()** (10 connections) — `src/io/Fdc.hpp`
 - **.serialize()** (10 connections) — `src/io/Rtc.hpp`
-- **.podVec()** (10 connections) — `src/core/StateArchive.hpp`
-- **.serializeIdentity()** (9 connections) — `src/io/FalconIde.hpp`
-- **.writeMedia()** (9 connections) — `src/io/Fdc.hpp`
-- *... and 97 more nodes in this community*
+- *... and 93 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (36 shared connections)
-- [Community 18](Community_18.md) (20 shared connections)
-- [Community 103](Community_103.md) (13 shared connections)
-- [Community 49](Community_49.md) (13 shared connections)
-- [Community 548](Community_548.md) (12 shared connections)
+- [Community 215](Community_215.md) (29 shared connections)
+- [Community 499](Community_499.md) (13 shared connections)
+- [Community 37](Community_37.md) (13 shared connections)
+- [Community 558](Community_558.md) (12 shared connections)
+- [Community 20](Community_20.md) (11 shared connections)
 - [Community 163](Community_163.md) (11 shared connections)
-- [Community 12](Community_12.md) (11 shared connections)
+- [Community 548](Community_548.md) (11 shared connections)
+- [Community 103](Community_103.md) (10 shared connections)
 - [Community 155](Community_155.md) (10 shared connections)
-- [Community 4](Community_4.md) (9 shared connections)
-- [Community 53](Community_53.md) (8 shared connections)
-- [Community 133](Community_133.md) (7 shared connections)
-- [Community 64](Community_64.md) (7 shared connections)
+- [Community 4](Community_4.md) (10 shared connections)
+- [Community 46](Community_46.md) (9 shared connections)
+- [Community 628](Community_628.md) (8 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/HATARI_MAPPING.md`
 - `src/core/Blitter.hpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.cpp`
@@ -62,7 +63,6 @@
 - `src/core/YM2149.hpp`
 - `src/io/Acsi.hpp`
 - `src/io/CartridgeKey.hpp`
-- `src/io/CdImage.hpp`
 - `src/io/CdRom.hpp`
 - `src/io/FalconIde.hpp`
 - `src/io/FalconNvram.hpp`
@@ -71,8 +71,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 250 (44%)
-- INFERRED: 319 (56%)
+- EXTRACTED: 251 (43%)
+- INFERRED: 331 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

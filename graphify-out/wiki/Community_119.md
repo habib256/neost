@@ -1,6 +1,6 @@
 # Community 119
 
-> 92 nodes
+> 89 nodes
 
 ## Key Concepts
 
@@ -29,13 +29,14 @@
 - **Dsp56001::Core::dsp_bchg_ea()** (5 connections) — `src/io/Dsp56001Ops.cpp`
 - **Dsp56001::Core::dsp_bclr_ea()** (5 connections) — `src/io/Dsp56001Ops.cpp`
 - **Dsp56001::Core::dsp_bset_ea()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- *... and 67 more nodes in this community*
+- *... and 64 more nodes in this community*
 
 ## Relationships
 
-- [Community 31](Community_31.md) (93 shared connections)
-- [Community 33](Community_33.md) (78 shared connections)
+- [Community 31](Community_31.md) (90 shared connections)
+- [Community 33](Community_33.md) (77 shared connections)
 - [Community 77](Community_77.md) (6 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 364 (100%)
+- EXTRACTED: 358 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

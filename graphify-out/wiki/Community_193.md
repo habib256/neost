@@ -1,60 +1,44 @@
 # Community 193
 
-> 60 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **check_net_helpers.py** (19 connections) — `tools/check_net_helpers.py`
-- **socket** (19 connections)
-- **net_gateway80.py** (14 connections) — `tools/net_gateway80.py`
-- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
-- **threading** (12 connections)
-- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
-- **main()** (9 connections) — `tools/run_nat_sting.py`
-- **net_localdns.py** (9 connections) — `tools/net_localdns.py`
-- **handle()** (8 connections) — `tools/net_gateway80.py`
-- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
-- **quiet()** (7 connections) — `tools/check_net_helpers.py`
-- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
-- **DnsCases** (6 connections) — `tools/check_net_helpers.py`
-- **build_prg()** (6 connections) — `tools/make_sting_test.py`
-- **GatewayCases** (5 connections) — `tools/check_net_helpers.py`
-- **build_code()** (5 connections) — `tools/make_sting_test.py`
-- **query()** (5 connections) — `tools/check_net_helpers.py`
-- **main()** (5 connections) — `tools/make_sting_test.py`
-- **local_peer()** (5 connections) — `tools/net_gateway80.py`
-- **read_head()** (5 connections) — `tools/net_gateway80.py`
-- **serve()** (5 connections) — `tools/net_gateway80.py`
-- **upstream_address()** (5 connections) — `tools/net_gateway80.py`
-- **upstream_host()** (5 connections) — `tools/net_gateway80.py`
-- **local_peer()** (5 connections) — `tools/net_localdns.py`
-- **ipaddress** (5 connections)
-- *... and 35 more nodes in this community*
+- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
+- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
+- **.data()** (3 connections) — `tests/fdc_acsi_logic.cpp`
+- **.ack()** (3 connections) — `tests/fdc_acsi_logic.cpp`
+- **.advance()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.start()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.irq()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **live** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_acsi_logic.cpp`
 
 ## Relationships
 
-- [Community 213](Community_213.md) (12 shared connections)
-- [Community 3](Community_3.md) (10 shared connections)
-- [Community 576](Community_576.md) (8 shared connections)
-- [Community 204](Community_204.md) (7 shared connections)
-- [Community 76](Community_76.md) (5 shared connections)
-- [Community 8](Community_8.md) (4 shared connections)
-- [Community 565](Community_565.md) (4 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
+- [Community 205](Community_205.md) (5 shared connections)
+- [Community 37](Community_37.md) (4 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_net_helpers.py`
-- `tools/make_sting_test.py`
-- `tools/net_gateway80.py`
-- `tools/net_localdns.py`
-- `tools/run_nat_sting.py`
+- `tests/fdc_acsi_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 156 (97%)
-- INFERRED: 5 (3%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

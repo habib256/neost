@@ -199,6 +199,10 @@ public:
     // IRQ du 5380 → HDINT → GPIP5 (Mfp::setScsiLine) : re-dérivée après un chargement d'état.
     void syncFalconScsiIrq();
     bool inserted(int drive = 0) const { return drive_[drive & 1].present(); }
+    bool selectedFloppyInserted() const {
+        const int drive = selectedDrive();
+        return drive >= 0 && inserted(drive);
+    }
     // Moteur du lecteur en marche : bit 7 du registre d'état ([B] WD177X-00, « Status
     // Register », bit S7 Motor On). Sert au témoin du lecteur et au chargement accéléré
     // du cœur libretro.

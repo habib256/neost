@@ -34,10 +34,10 @@
 
 - [Community 475](Community_475.md) (12 shared connections)
 - [Community 426](Community_426.md) (2 shared connections)
-- [Community 560](Community_560.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
+- [Community 611](Community_611.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
 - [Community 203](Community_203.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 
 ## Source Files
 

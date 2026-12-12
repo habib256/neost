@@ -395,6 +395,8 @@ static void runDueFrames(App& A) {
     Audio& audio = *A.audio;
     auto& hayesModem = A.hayesModem;
     auto& emuNext = A.emuNext;
+    A.drive->setGain(audio.masterVolume() * A.cfg.mixDrive);
+    A.drive->setMotor(machine.fdc.motorOn() && machine.fdc.selectedFloppyInserted());
     // RATTRAPAGE : on émule autant de trames que le temps réel l'exige depuis la
     // dernière itération (pattern émulateur classique). Une itération GUI coûte
     // ce qu'elle coûte (ImGui + GL + granularité de sleep macOS ≈ 22-25 ms,
@@ -404,9 +406,7 @@ static void runDueFrames(App& A) {
     // émulé suit le temps réel quel que soit le débit du GUI : tour lent → 2
     // trames émulées (l'affichage en saute une, inaperçu), tour rapide → 0 ou 1.
     // `emuNext` = échéance réelle de la PROCHAINE trame émulée ; chaque trame la
-    // repousse de SA durée émulée (géométrie 50/60/71 Hz). Garde-fou : après une
-    // longue pause (drag de fenêtre…), on abandonne le retard au-delà de 4 trames
-    // au lieu de spiraler.
+    // repousse de SA durée émulée (géométrie 50/60/71 Hz).
     // PAUSE KIOSK : menu ouvert (hors page Clavier, qui doit laisser tourner le
     // jeu pour qu'il reçoive les touches envoyées) → on gèle l'émulation. À la
     // reprise on recale l'échéance sur maintenant (aucun rattrapage en rafale).
@@ -457,9 +457,7 @@ static void runDueFrames(App& A) {
         // l'oublie ensuite, la reprise ne la compte pas deux fois.
         machine.cpu.heatFlush();
     } else {
-        // 6 trames max ≈ 120 ms de retard résorbable d'un coup : un stall GUI
-        // ponctuel (drag de fenêtre, rafale disque) plus court que ça se rattrape
-        // SANS trou audible (le coussin de l'anneau fait ~85 ms).
+        // Six trames au plus avant de rendre la main à l'interface.
         int ran = 0;
         while (clock::now() >= emuNext && ran < 6) {
 #ifdef NEOST_WITH_NET
@@ -581,7 +579,15 @@ static void runDueFrames(App& A) {
                 }
             }
         }
-        if (ran == 6 && clock::now() > emuNext) emuNext = clock::now();  // pause longue : resync
+        if (ran == 6) {
+            // Après un à-coup, garder les trames que le coussin du Falcon peut
+            // encore couvrir. Les tours suivants les produiront : effacer déjà
+            // leur échéance faisait perdre de la réserve à chaque à-coup.
+            const auto backlog = audio.ok() && machine.machineType() == MachineType::Falcon
+                ? std::chrono::milliseconds(Audio::effectiveLatencyMs(uint32_t(A.cfg.audioLatencyMs), true))
+                : std::chrono::milliseconds(0);
+            emuNext = std::max(emuNext, clock::now() - backlog);
+        }
     }
 }
 
@@ -1458,7 +1464,7 @@ static void consumeMixMidiRequests(App& A, Frame& F) {
     if (cfgUi.mixDirty) {
         cfg.mixYm = cfgUi.mixYm; cfg.mixDma = cfgUi.mixDma; cfg.mixDac = cfgUi.mixDac;
         cfg.mixDrive = cfgUi.mixDrive; cfg.mixMt32 = cfgUi.mixMt32; cfg.mixGm = cfgUi.mixGm;
-        audio.setMixGains(cfg.mixYm, cfg.mixDma, cfg.mixDrive, cfg.mixMt32, cfg.mixGm);
+        audio.setMixGains(cfg.mixYm, cfg.mixDma, cfg.mixMt32, cfg.mixGm);
         machine.psg.setPortBDacGain(cfg.mixDac);
         cfgUi.mixDirty = false;
     }
@@ -1846,7 +1852,7 @@ static void consumeProfileRequests(App& A, Frame& F) {
             // L'anneau MIDI du profil (midi_net=) aussi : midiRingApply rouvre ou
             // ferme l'anneau puis rejoue midiOutApply et midiInApply.
             A.midiRingApply();
-            audio.setMixGains(cfg.mixYm, cfg.mixDma, cfg.mixDrive, cfg.mixMt32, cfg.mixGm);
+            audio.setMixGains(cfg.mixYm, cfg.mixDma, cfg.mixMt32, cfg.mixGm);
             machine.psg.setPortBDacGain(cfg.mixDac);
             cfgUi.mixInit = false;
             cfgUi.natInit = false;
@@ -3349,6 +3355,8 @@ void appShutdown(App& A) {
     ImGui::DestroyContext();
     // Arrêt : plus aucun octet MIDI vers des objets en cours de destruction (sink → midiOut/mt32/gm).
     machine.midi.setMidiSinkTimed({});
+    machine.fdc.setSoundSink({});
+    A.drive->shutdown();
 #ifdef NEOST_WITH_NET
     // Anneau MIDI : la source MIDI IN pointe sur lui ; bilan au journal (le seul
     // témoin hors de la page MIDI de ce qui a traversé l'anneau).

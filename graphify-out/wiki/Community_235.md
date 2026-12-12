@@ -1,37 +1,54 @@
 # Community 235
 
-> 14 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **FloppyDatCases** (14 connections) — `tools/check_floppy_dats.py`
-- **.convert()** (12 connections) — `tools/check_floppy_dats.py`
-- **.archive()** (6 connections) — `tools/check_floppy_dats.py`
-- **.test_dat_extension_case()** (3 connections) — `tools/check_floppy_dats.py`
-- **.test_duplicate_zip_member()** (3 connections) — `tools/check_floppy_dats.py`
-- **.test_failed_import_preserves_index()** (3 connections) — `tools/check_floppy_dats.py`
-- **.test_invalid_size_among_good_rows()** (3 connections) — `tools/check_floppy_dats.py`
-- **.setUp()** (2 connections) — `tools/check_floppy_dats.py`
-- **.test_dos_path()** (2 connections) — `tools/check_floppy_dats.py`
-- **.test_multiline()** (2 connections) — `tools/check_floppy_dats.py`
-- **.test_name_last()** (2 connections) — `tools/check_floppy_dats.py`
-- **.test_partial_checksum()** (2 connections) — `tools/check_floppy_dats.py`
-- **.test_two_records_one_line()** (2 connections) — `tools/check_floppy_dats.py`
-- **.test_xml_encoding()** (2 connections) — `tools/check_floppy_dats.py`
+- **ArchiveDisks.cpp** (27 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackArchive()** (23 connections) — `src/util/ArchiveDisks.cpp`
+- **string** (11 connections)
+- **unpackGemdos()** (10 connections) — `src/util/ArchiveDisks.cpp`
+- **path** (9 connections)
+- **lowerOf()** (7 connections) — `src/util/ArchiveDisks.cpp`
+- **vector** (7 connections)
+- **ArchiveEntry** (6 connections) — `src/util/ArchiveDisks.cpp`
+- **extOf()** (6 connections) — `src/util/ArchiveDisks.cpp`
+- **cacheGroup()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackedFloppies()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **cachedUnpackDir()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **isMacMetadata()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **readAll()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackFloppies()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackMedia()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **usableArchivePath()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **writeIfAbsent()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **isArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **isFloppyArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **size_t** (1 connections)
+- **Reader** (1 connections)
+- **index** (1 connections) — `src/util/ArchiveDisks.cpp`
+- **rel** (1 connections) — `src/util/ArchiveDisks.cpp`
 
 ## Relationships
 
-- [Community 213](Community_213.md) (1 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
+- [Community 376](Community_376.md) (7 shared connections)
+- [Community 86](Community_86.md) (6 shared connections)
+- [Community 79](Community_79.md) (4 shared connections)
+- [Community 65](Community_65.md) (3 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 166](Community_166.md) (2 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 362](Community_362.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_floppy_dats.py`
+- `src/util/ArchiveDisks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 78 (86%)
+- INFERRED: 13 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

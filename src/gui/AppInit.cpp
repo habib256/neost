@@ -156,7 +156,7 @@ static int parseCommandLine(App& A, int argc, char** argv, std::vector<std::stri
                 "  --verbose             detailed terminal log (also NEOST_VERBOSE=1)\n"
                 "  --kiosk               kiosk (arcade cabinet) mode\n"
                 "  --kiosk-monitor N     monitor index for kiosk mode\n"
-                "  --audio-latency MS    audio cushion in ms (default 85, clamped 20-250;\n"
+                "  --audio-latency MS    audio cushion in ms (default 85, Falcon 240, clamped 20-250;\n"
                 "                        raise to 120-150 on a tight machine - an underrun\n"
                 "                        costs an audible gap, a little more latency does not)\n"
                 "  --crt                 enable CRT effects\n"
@@ -734,48 +734,34 @@ int appInit(App& A, int argc, char** argv) {
     if (A.hwValid) cfg.rom = romLogical;
     saveConfig(A, exeDir, cfg, &machine);
 
-    // Son : un seul périphérique (Audio) mixe le YM2149 ET les bruits mécaniques
-    // du lecteur. Le cœur émet des FdcSound, DriveSound joue les WAV de
-    // roms/drivesound/ (jeu « epson_smd480l » = vrai lecteur) et Audio les
-    // additionne au flux PSG (cf. Audio::render).
-    A.drive = std::make_unique<DriveSound>();
-    DriveSound& drive = *A.drive;
-    // DISPONIBILITÉ (échantillons chargés) et ACTIVATION (réglage drivesound=) sont deux
-    // choses : c'est la disponibilité qui décide du câblage — brancher DriveSound sur
-    // l'Audio et armer le sink FdcSound — car ce câblage se fait UNE fois, ici. Le
-    // réglage, lui, se rebascule à chaud (case de la page Son, chargement d'un profil) ;
-    // s'il avait décidé du câblage, démarrer son coupé aurait rendu la case sans effet
-    // pour toute la session.
-    A.driveSoundAvail = drive.init(resolveData("roms/drivesound/epson_smd480l", exeDir), 48000);
-    A.driveSoundOn    = A.driveSoundAvail && cfg.driveSound;
-    const bool driveSoundAvail = A.driveSoundAvail;
-    bool& driveSoundOn = A.driveSoundOn;
-    drive.setEnabled(driveSoundOn);
-    A.audio = std::make_unique<Audio>(machine.psg, driveSoundAvail ? &drive : nullptr, &machine.dmasnd);
+    A.audio = std::make_unique<Audio>(machine.psg, &machine.dmasnd);
     Audio& audio = *A.audio;
     audio.setMt32(&mt32);                // Roland MT-32/CM-32L (Munt) mixé dans la sortie
     audio.setGm(&gm);                    // synthé GM intégré (TSF) mixé dans la sortie
-    audio.setMixGains(cfg.mixYm, cfg.mixDma, cfg.mixDrive, cfg.mixMt32, cfg.mixGm);   // mixeur (page Sound)
+    audio.setMixGains(cfg.mixYm, cfg.mixDma, cfg.mixMt32, cfg.mixGm);   // mixeur (page Sound)
     audio.setLatencyMs(uint32_t(cfg.audioLatencyMs < 0 ? 0 : cfg.audioLatencyMs));  // AVANT start (borné dans Audio)
-    audio.start();   // échec silencieux possible (CI / pas de carte son)
-    // Le périphérique peut rendre une AUTRE fréquence que les 48 kHz demandés (44,1 kHz
-    // sur un matériel qui n'accepte que ça). Le reste de la chaîne suit déjà rate_, mais
-    // le MT-32 et les bruits de lecteur avaient été initialisés sur l'hypothèse 48 kHz :
-    // eux seuls sortiraient alors désaccordés (~8,8 % à 44,1 kHz) et dériveraient du
-    // mixage. On les réaligne — chemin rare, sans effet quand 48 kHz est accordé.
+    audio.start(machine.machineType() == MachineType::Falcon);
+    // Le synthé MIDI suit la fréquence négociée par le périphérique de la machine.
     if (audio.ok() && audio.rate() != audioRate) {
-        std::fprintf(stderr, "[Audio] device negotiated %u Hz (not %u) — realigning MT-32 "
-                             "and drive sounds\n", audio.rate(), audioRate);
+        std::fprintf(stderr, "[Audio] device negotiated %u Hz (not %u) — realigning MIDI synths\n",
+                     audio.rate(), audioRate);
         audioRate = audio.rate();
-        if (driveSoundAvail) drive.init(resolveData("roms/drivesound/epson_smd480l", exeDir), audioRate);
         if (mt32.isOpen() || gm.isOpen()) { mt32.close(); gm.close(); A.midiOutApply(); }
     }
-    // Sink FdcSound armé SEULEMENT si la sortie audio existe : sans elle, produceFrame ne
-    // draine jamais DriveSound et chaque Step/Seek/Index allouait un son miniaudio jamais
-    // recyclé (croissance mémoire non bornée sur une longue session).
-    if (driveSoundAvail && audio.ok())
-        machine.fdc.setSoundSink([&drive](FdcSound e) { drive.onEvent(e); });
     audio.setMasterVolume(cfg.volume);   // volume maître mémorisé (menu Son, neost.cfg)
+    // Effet acoustique hôte. Ouvrir la sortie de la machine d'abord pour les
+    // périphériques qui ne peuvent accepter qu'un seul flux de lecture.
+    A.drive = std::make_unique<DriveSound>();
+    DriveSound& drive = *A.drive;
+    A.driveSoundAvail = drive.init(resolveData("roms/drivesound/epson_smd480l", exeDir));
+    A.driveSoundOn = A.driveSoundAvail && cfg.driveSound;
+    drive.setEnabled(A.driveSoundOn);
+    if (A.driveSoundAvail) {
+        machine.fdc.setSoundSink([&drive, &machine](FdcSound e) {
+            if (e == FdcSound::MotorOff || machine.fdc.selectedFloppyInserted())
+                drive.onEvent(e);
+        });
+    }
     // La chaîne DMA/LMC1992 ne s'applique QUE si la machine courante a le son DMA :
     // sur ST/Mega ST le gain de rattrapage LMC (×2, compensation du ½-YM STE)
     // doublait le YM (clipping) et l'état microwire d'une session STE colorait le ST.

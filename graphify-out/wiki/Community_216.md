@@ -1,6 +1,6 @@
 # Community 216
 
-> 60 nodes
+> 57 nodes
 
 ## Key Concepts
 
@@ -19,7 +19,6 @@
 - **heatHarnessFrame()** (5 connections) — `src/gui/HeatMapHarness.cpp`
 - **injModKeys()** (5 connections) — `src/gui/HeatMapHarness.cpp`
 - **windowNamed()** (5 connections) — `src/gui/HeatMapHarness.cpp`
-- **InputCallbacks.hpp** (5 connections) — `src/gui/InputCallbacks.hpp`
 - **.watchRangeByIndex()** (4 connections) — `src/core/Cpu68k.hpp`
 - **dbgCentral()** (4 connections) — `src/gui/HeatMapHarness.cpp`
 - **injPos()** (4 connections) — `src/gui/HeatMapHarness.cpp`
@@ -28,34 +27,34 @@
 - **outsidePoint()** (4 connections) — `src/gui/HeatMapHarness.cpp`
 - **postMods()** (4 connections) — `src/gui/HeatMapHarness.cpp`
 - **push()** (4 connections) — `src/gui/HeatMapHarness.cpp`
-- **cfloat** (4 connections)
-- *... and 35 more nodes in this community*
+- **KeyChar** (3 connections) — `src/gui/HeatMapHarness.cpp`
+- **buttonByName()** (3 connections) — `src/gui/HeatMapHarness.cpp`
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 32](Community_32.md) (20 shared connections)
-- [Community 136](Community_136.md) (12 shared connections)
+- [Community 86](Community_86.md) (14 shared connections)
+- [Community 54](Community_54.md) (11 shared connections)
 - [Community 121](Community_121.md) (5 shared connections)
 - [Community 27](Community_27.md) (4 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
+- [Community 65](Community_65.md) (4 shared connections)
+- [Community 558](Community_558.md) (2 shared connections)
+- [Community 221](Community_221.md) (2 shared connections)
 - [Community 475](Community_475.md) (2 shared connections)
-- [Community 660](Community_660.md) (2 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 580](Community_580.md) (2 shared connections)
 - [Community 76](Community_76.md) (1 shared connections)
 - [Community 466](Community_466.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
+- [Community 173](Community_173.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/Cpu68k.hpp`
 - `src/gui/HeatMapHarness.cpp`
 - `src/gui/InputCallbacks.cpp`
-- `src/gui/InputCallbacks.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 167 (92%)
+- EXTRACTED: 160 (92%)
 - INFERRED: 14 (8%)
 - AMBIGUOUS: 0 (0%)
 

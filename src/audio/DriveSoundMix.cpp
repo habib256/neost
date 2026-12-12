@@ -11,6 +11,7 @@
 #include "audio/DriveSoundMix.hpp"
 
 #include <algorithm>
+#include <cmath>
 #include <fstream>
 #include <iterator>
 
@@ -23,8 +24,37 @@ uint32_t le32(const uint8_t* p) {
 uint16_t le16(const uint8_t* p) { return uint16_t(p[0] | (p[1] << 8)); }
 
 constexpr std::size_t kMaxVoices = 8;
-// Gains des one-shots, ceux du GUI (audio/DriveSound.cpp) : unité, sauf le tic d'index.
+// Gain du tic d'index, plus discret que le bruit d'un pas.
 constexpr float kIndexGain = 0.18f;
+
+void shapeClip(std::vector<float>& pcm, uint32_t rate) {
+    // Filtre léger à 6 kHz pour atténuer les impulsions les plus courtes
+    // de l'enregistrement. Le pas de la tête reste audible.
+    if (pcm.empty()) return;
+    const float alpha = 1.0f - std::exp(-37699.11f / float(rate));
+    float level = pcm.front();
+    for (float& sample : pcm) {
+        level += alpha * (sample - level);
+        sample = level;
+    }
+    const auto fade = std::min(pcm.size() / 2, std::size_t(rate * 3 / 1000));
+    for (std::size_t i = 0; i < fade; ++i) {
+        const float gain = float(i) / float(fade);
+        pcm[i] *= gain;
+        pcm[pcm.size() - 1 - i] *= gain;
+    }
+}
+
+void joinLoop(std::vector<float>& pcm, uint32_t rate) {
+    const auto overlap = std::min(pcm.size() / 2, std::size_t(rate / 100));
+    if (overlap < 2) return;
+    const auto tail = pcm.size() - overlap;
+    for (std::size_t i = 0; i < overlap; ++i) {
+        const float t = float(i) / float(overlap - 1);
+        pcm[tail + i] += t * (pcm[i] - pcm[tail + i]);
+    }
+    pcm.erase(pcm.begin(), pcm.begin() + std::ptrdiff_t(overlap));
+}
 
 }  // namespace
 
@@ -93,11 +123,16 @@ bool DriveSoundMix::readWav(const std::string& path, uint32_t rate, std::vector<
 
 bool DriveSoundMix::load(const std::string& dir, uint32_t rate) {
     reset();
+    voices_.reserve(kMaxVoices);
     motorRamp_ = rate ? 100.0f / float(rate) : 1.0f;  // 10 ms
     readWav(dir + "/drive_spin.wav", rate, spin_);
     readWav(dir + "/drive_startup.wav", rate, startup_);
     readWav(dir + "/drive_seek.wav", rate, seek_);
     readWav(dir + "/drive_click.wav", rate, click_);
+    joinLoop(spin_, rate);
+    shapeClip(startup_, rate);
+    shapeClip(seek_, rate);
+    shapeClip(click_, rate);
     return loaded();
 }
 
@@ -106,6 +141,7 @@ void DriveSoundMix::reset() {
     motor_ = false;
     spinPos_ = 0;
     motorLevel_ = 0.0f;
+    mixGain_ = 1.0f;
 }
 
 void DriveSoundMix::onEvent(FdcSound e) {
@@ -118,13 +154,12 @@ void DriveSoundMix::onEvent(FdcSound e) {
     case FdcSound::MotorOn: case FdcSound::MotorOff: return;   // le moteur suit setMotor
     }
     if (!pcm || pcm->empty()) return;
-    if (voices_.size() >= kMaxVoices) voices_.erase(voices_.begin());   // le plus ancien cède
+    if (voices_.size() >= kMaxVoices) return;   // les voix en cours vont jusqu'à leur fondu
     voices_.push_back({pcm, 0, gain});
 }
 
 void DriveSoundMix::setMotor(bool on) {
-    if (on && !motor_ && !startup_.empty()) {
-        if (voices_.size() >= kMaxVoices) voices_.erase(voices_.begin());
+    if (on && !motor_ && !startup_.empty() && voices_.size() < kMaxVoices) {
         voices_.push_back({&startup_, 0, 1.0f});
     }
     motor_ = on;
@@ -143,7 +178,16 @@ void DriveSoundMix::mix(float* stereo, int frames, float gain) {
         }
         for (Voice& v : voices_)
             if (v.pos < v.pcm->size()) s += (*v.pcm)[v.pos++] * v.gain;
-        s *= gain;
+        mixGain_ += std::clamp(gain - mixGain_, -motorRamp_, motorRamp_);
+        s *= mixGain_;
+        // Compression douce des superpositions de bruits de tête et de moteur.
+        // La pente reste continue au seuil, même lors d'une rafale du FDC.
+        constexpr float knee = 0.75f;
+        const float excess = std::abs(s) - knee;
+        if (excess > 0.0f) {
+            constexpr float room = 1.0f - knee;
+            s = std::copysign(knee + room * excess / (room + excess), s);
+        }
         stereo[2 * i] += s;
         stereo[2 * i + 1] += s;
     }

@@ -1,4 +1,4 @@
-# Community 720
+# Community 686
 
 > 4 nodes
 

@@ -1,78 +1,40 @@
 # Community 32
 
-> 204 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **string** (172 connections)
-- **algorithm** (146 connections)
-- **AppLoop.cpp** (109 connections) — `src/gui/AppLoop.cpp`
-- **cstring** (103 connections)
-- **Machine.hpp** (91 connections) — `src/core/Machine.hpp`
-- **filesystem** (86 connections)
-- **main_headless.cpp** (69 connections) — `src/headless/main_headless.cpp`
-- **AppInit.cpp** (65 connections) — `src/gui/AppInit.cpp`
-- **memory** (64 connections)
-- **App.hpp** (53 connections) — `src/gui/App.hpp`
-- **fstream** (52 connections)
-- **cmath** (42 connections)
-- **ConfigWindow.cpp** (35 connections) — `src/gui/ConfigWindow.cpp`
-- **MediaPages.cpp** (32 connections) — `src/gui/MediaPages.cpp`
-- **DebugWindows.cpp** (31 connections) — `src/gui/DebugWindows.cpp`
-- **libretro_frontier_logic.cpp** (30 connections) — `tests/libretro_frontier_logic.cpp`
-- **chrono** (29 connections)
-- **MidiEndpoint.hpp** (28 connections) — `src/audio/MidiEndpoint.hpp`
-- **ArchiveDisks.cpp** (27 connections) — `src/util/ArchiveDisks.cpp`
-- **cctype** (27 connections)
-- **gemdos_content_logic.cpp** (24 connections) — `tests/gemdos_content_logic.cpp`
-- **HeatMapWindowState.hpp** (24 connections) — `src/gui/HeatMapWindowState.hpp`
-- **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
-- **StKeys.hpp** (23 connections) — `src/gui/StKeys.hpp`
-- **AppConfig.hpp** (22 connections) — `src/gui/AppConfig.hpp`
-- *... and 179 more nodes in this community*
+- **StKeysSymbolic.cpp** (7 connections) — `src/gui/StKeysSymbolic.cpp`
+- **StKeys.cpp** (6 connections) — `src/gui/StKeys.cpp`
+- **scancodeFor()** (5 connections) — `src/gui/StKeys.cpp`
+- **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
+- **hostKeyName()** (3 connections) — `src/gui/StKeys.cpp`
+- **setCountryFromTos()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
+- **utf8First()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
+- **positionalScancode()** (2 connections) — `src/gui/StKeys.cpp`
+- **setKeyNameHook()** (2 connections) — `src/gui/StKeys.cpp`
+- **symbolicDefault()** (2 connections) — `src/gui/StKeysSymbolic.cpp`
+- **KeyNameHook** (2 connections) — `src/gui/StKeys.hpp`
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 475](Community_475.md) (221 shared connections)
-- [Community 557](Community_557.md) (213 shared connections)
-- [Community 136](Community_136.md) (59 shared connections)
-- [Community 466](Community_466.md) (48 shared connections)
-- [Community 38](Community_38.md) (43 shared connections)
-- [Community 76](Community_76.md) (37 shared connections)
-- [Community 19](Community_19.md) (35 shared connections)
-- [Community 20](Community_20.md) (34 shared connections)
-- [Community 121](Community_121.md) (29 shared connections)
-- [Community 65](Community_65.md) (28 shared connections)
-- [Community 158](Community_158.md) (21 shared connections)
-- [Community 216](Community_216.md) (20 shared connections)
+- [Community 86](Community_86.md) (4 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
 
 ## Source Files
 
-- `src/BuildInfo.hpp`
-- `src/android/AndroidMenu.cpp`
-- `src/audio/Audio.cpp`
-- `src/audio/DriveSound.hpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/MidiAlsa.hpp`
-- `src/audio/MidiDeviceProfiles.hpp`
-- `src/audio/MidiEndpoint.hpp`
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiMessageParser.hpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/audio/MidiTimecode.hpp`
-- `src/audio/MidiZones.hpp`
-- `src/audio/Mt32Synth.hpp`
-- `src/core/DebugReport.hpp`
-- `src/core/Framing.hpp`
-- `src/core/HeatMap.hpp`
-- `src/core/HeatSession.hpp`
-- `src/core/Machine.hpp`
-- `src/core/MachinePresets.hpp`
+- `src/gui/StKeys.cpp`
+- `src/gui/StKeys.hpp`
+- `src/gui/StKeysSymbolic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2174 (100%)
-- INFERRED: 9 (0%)
+- EXTRACTED: 19 (76%)
+- INFERRED: 6 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

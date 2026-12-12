@@ -379,6 +379,11 @@ bool Dsp56001::Core::interruptPending() const {
     return false;
 }
 
+static bool isPeripheralBitJump(uint32_t opcode)
+{
+    return (opcode & 0xfec080) == 0x0a8080; // JCLR, JSET, JSCLR, JSSET en adressage pp
+}
+
 void Dsp56001::Core::dsp56k_execute_instruction()
 {
 	uint32_t value;
@@ -415,7 +420,7 @@ void Dsp56001::Core::dsp56k_execute_instruction()
     // leur destination en P:PC+1. Ne pas encore lire le périphérique (HRX
     // notamment se vide à la lecture), ni avancer le PC ou la boucle DO.
     if (S.interrupt_state == DSP_INTERRUPT_DISABLED && S.interrupt_pipeline_count == 4 &&
-        !S.loop_rep && (S.cur_inst & 0xfec080) == 0x0a8080) {
+        !S.loop_rep && isPeripheralBitJump(S.cur_inst)) {
         dsp_postexecute_interrupts();
         return;
     }
@@ -668,7 +673,13 @@ void Dsp56001::Core::dsp_postexecute_interrupts()
 		switch (S.interrupt_pipeline_count) {
 			case 5:
 				S.interrupt_pipeline_count --;
-				return;
+				// [B] DSP56000/56001 UM (1990), § 8.2.3 et fig. 8-6 : le
+				// deuxième mot du saut occupe la deuxième prélecture normale.
+				// Le saut se termine avant le vecteur, avec son PC cible si pris.
+				// Retarder le vecteur d'une instruction de plus fausse le débit
+				// du port hôte, notamment dans les boucles d'attente de Lockup.
+				if (!isPeripheralBitJump(S.cur_inst)) return;
+				[[fallthrough]];
 			case 4:
 				/* Prefetch interrupt instruction 1 */
 				S.interrupt_save_pc = S.pc;
