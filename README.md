@@ -279,6 +279,12 @@ launches (`C:\DEVPAC\DEVPAC.PRG`). Nothing is uploaded: the files live in the pa
 brings that archive back. On the TT030 and Falcon030, the page also mounts a hard disk
 image and a CD image.
 
+Drop a ZIP on the screen to insert its first floppy image in A:, or hold **Shift** to
+boot from it. A ZIP with an executable **.PRG** or **.TOS** and no floppy image boots
+from GEMDOS, keeping the program and its data together. **Load .zip…** in the GEMDOS
+box also starts program archives. When several programs are present, NeoST prefers one
+with the same name as the ZIP, then a program closest to the root.
+
 <details>
 <summary><b>A course link, without writing code</b></summary>
 
@@ -291,8 +297,9 @@ index.html?machine=st&mem=1m&mono=1&hd=course.zip&boot=C:\DEVPAC\DEVPAC.PRG
 
 `hd=` loads a `.zip` (from the same site, or from one that allows it through CORS). An
 archive made of `C/`, `D/`… folders fills those drives; any other archive becomes C:; a
-single top folder around them (`Course/C/…`) is dropped. `boot=` starts a program at each
-boot, and `mono=1` selects the monochrome monitor. Students save their D: with
+single top folder around them (`Course/C/…`) is dropped. `boot=` sets the program explicitly.
+Omit it to use ZIP program detection, or pass it empty to open the desktop. `mono=1`
+selects the monochrome monitor. Students save their D: with
 **⤓ Download C:/D:** and load it back with **Load .zip…** at the next session.
 
 </details>

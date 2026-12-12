@@ -4,23 +4,22 @@
 
 ## Key Concepts
 
-- **Checks** (5 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **.equal()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **count** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **failures** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **retro_system_content_info_override** (4 connections) — `src/libretro/libretro.h`
+- **extensions** (1 connections) — `src/libretro/libretro.h`
+- **need_fullpath** (1 connections) — `src/libretro/libretro.h`
+- **persistent_data** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_sci_reset_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

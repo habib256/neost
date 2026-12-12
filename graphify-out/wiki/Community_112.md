@@ -1,6 +1,6 @@
 # Community 112
 
-> 121 nodes
+> 127 nodes
 
 ## Key Concepts
 
@@ -17,6 +17,7 @@
 - **.writeA()** (12 connections) — `extern/moira/Moira/Moira.h`
 - **.is68030()** (12 connections) — `extern/moira/Moira/Moira.h`
 - **.hasExternalFPU()** (10 connections) — `extern/moira/Moira/Moira.h`
+- **CIR** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **Moira::execMove4()** (9 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
 - **IllegalInstruction** (8 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **Moira::execFDbcc()** (8 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
@@ -28,41 +29,40 @@
 - **.changeOfFlow()** (7 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::completeBusError()** (7 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::execDbcc()** (7 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::execFMovem()** (7 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- *... and 96 more nodes in this community*
+- *... and 102 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (97 shared connections)
-- [Community 16](Community_16.md) (21 shared connections)
-- [Community 424](Community_424.md) (19 shared connections)
+- [Community 2](Community_2.md) (94 shared connections)
+- [Community 16](Community_16.md) (19 shared connections)
+- [Community 424](Community_424.md) (18 shared connections)
+- [Community 74](Community_74.md) (13 shared connections)
 - [Community 370](Community_370.md) (12 shared connections)
-- [Community 74](Community_74.md) (12 shared connections)
-- [Community 125](Community_125.md) (10 shared connections)
+- [Community 125](Community_125.md) (11 shared connections)
 - [Community 63](Community_63.md) (8 shared connections)
 - [Community 4](Community_4.md) (7 shared connections)
 - [Community 391](Community_391.md) (6 shared connections)
-- [Community 583](Community_583.md) (4 shared connections)
-- [Community 284](Community_284.md) (2 shared connections)
-- [Community 98](Community_98.md) (2 shared connections)
+- [Community 247](Community_247.md) (4 shared connections)
+- [Community 97](Community_97.md) (4 shared connections)
+- [Community 157](Community_157.md) (2 shared connections)
 
 ## Source Files
 
+- `docs/FALCON_BRINGUP.md`
 - `extern/moira/Moira/FPU/FPU.h`
 - `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraALU_cpp.h`
 - `extern/moira/Moira/MoiraDataflow_cpp.h`
 - `extern/moira/Moira/MoiraExceptions_cpp.h`
 - `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- `extern/moira/Moira/MoiraExecMMU_cpp.h`
 - `extern/moira/Moira/MoiraExec_cpp.h`
 - `extern/moira/Moira/MoiraTypes.h`
 - `src/libretro/Osk.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 249 (55%)
-- INFERRED: 206 (45%)
+- EXTRACTED: 252 (55%)
+- INFERRED: 210 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

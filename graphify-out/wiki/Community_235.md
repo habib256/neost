@@ -1,6 +1,6 @@
 # Community 235
 
-> 24 nodes
+> 23 nodes
 
 ## Key Concepts
 
@@ -23,7 +23,6 @@
 - **writeIfAbsent()** (4 connections) — `src/util/ArchiveDisks.cpp`
 - **isArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
 - **isFloppyArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
-- **uintmax_t** (2 connections)
 - **size_t** (1 connections)
 - **Reader** (1 connections)
 - **index** (1 connections) — `src/util/ArchiveDisks.cpp`
@@ -31,14 +30,16 @@
 
 ## Relationships
 
-- [Community 79](Community_79.md) (10 shared connections)
+- [Community 79](Community_79.md) (7 shared connections)
 - [Community 376](Community_376.md) (7 shared connections)
 - [Community 573](Community_573.md) (5 shared connections)
+- [Community 461](Community_461.md) (3 shared connections)
 - [Community 86](Community_86.md) (3 shared connections)
 - [Community 166](Community_166.md) (2 shared connections)
-- [Community 91](Community_91.md) (2 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 662](Community_662.md) (1 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
 - [Community 475](Community_475.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,7 +47,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 76 (85%)
+- EXTRACTED: 75 (85%)
 - INFERRED: 13 (15%)
 - AMBIGUOUS: 0 (0%)
 

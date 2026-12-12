@@ -283,7 +283,7 @@
       <div id="joyKeysHint" class="keyhint" hidden>
       Arrows = directions &middot; <kbd>right Alt</kbd> (right Option on a Mac) = fire
       </div>
-      <div class="keyhint">Drop a floppy on the screen to insert it (<kbd>Shift</kbd> = and reset), a <code>.state</code> to restore it, a TOS image to boot it.</div>
+      <div class="keyhint">Drop a floppy on the screen to insert it (<kbd>Shift</kbd> to boot), a program ZIP to start it from GEMDOS, a <code>.state</code> to restore it, or a TOS image to boot it.</div>
     </fieldset>
   </div>
 
@@ -341,9 +341,9 @@
       </div>
       <div class="row">
         <label class="file" for="fileInsert">Load file into A:…</label>
-        <input type="file" id="fileInsert" accept=".st,.msa,.dim,.stx,.ipf">
+        <input type="file" id="fileInsert" accept=".st,.msa,.dim,.stx,.ipf,.ctr">
         <label class="file" for="fileInsertB">Load file into B:…</label>
-        <input type="file" id="fileInsertB" accept=".st,.msa,.dim,.stx,.ipf">
+        <input type="file" id="fileInsertB" accept=".st,.msa,.dim,.stx,.ipf,.ctr">
         <button id="btnMount" class="primary" title="Restart with the floppy currently in drive A:">Boot from A:</button>
         <button id="btnDownloadA" disabled title="Save the floppy in drive A: to your computer, with everything the ST wrote to it. Writes only live in this page: they are lost when it is closed or reloaded.">⤓ Download A:</button>
       </div>
@@ -369,7 +369,7 @@
         <input type="file" id="fileHdC" webkitdirectory multiple>
         <label class="file" for="fileHdD" title="Copy a folder of this device into the page and use it as drive D: (your work). Cold boot.">Folder as D:…</label>
         <input type="file" id="fileHdD" webkitdirectory multiple>
-        <label class="file" for="fileHdZip" title="Load a .zip into the hard disk: an archive made of C/, D/… folders fills those drives (a Download C:/D: archive, for example); any other archive becomes C:. Cold boot.">Load .zip…</label>
+        <label class="file" for="fileHdZip" title="Load a ZIP into GEMDOS and cold boot. A program archive starts its PRG or TOS automatically. C/, D/… folders fill those drives.">Load .zip…</label>
         <input type="file" id="fileHdZip">
         <button id="btnHdEmptyD" title="Use a new empty drive D: for your work. Cold boot.">Empty D:</button>
         <button id="btnHdZip" disabled title="Save C: and D: to your computer as a .zip, with everything the ST wrote to them. They only live in this page: they are lost when it is closed or reloaded.">⤓ Download C:/D: (.zip)</button>
@@ -388,7 +388,7 @@
       <div class="row">
         <button id="btnSaveState" title="Download the whole machine (CPU, RAM, chips) and the floppies in A: and B: as a .state file.">⤓ Save state</button>
         <button id="btnScreenshot" title="Download what the screen shows as a PNG">⤓ Screenshot</button>
-        <label class="file touch-only" for="fileOpen" title="Pick a .state to restore, or a TOS image to boot">Open state / TOS…</label>
+        <label class="file touch-only" for="fileOpen" title="Open a program ZIP, a state or a TOS image">Open ZIP / state / TOS…</label>
         <input type="file" id="fileOpen">
         <span class="badge wrap" title="A .state restores only on the same machine, RAM size and ROM image. A TOS image (.img/.rom/.tos/.bin) stays in this page: nothing is uploaded, and it is gone when the page reloads.">drop a .state on the screen to restore it · drop a TOS image to boot it</span>
       </div>
@@ -1608,7 +1608,7 @@
     // Vérifié dans le cœur (Fdc::writeBack) : le write-through est actif sur le web
     // (hostWriteBack_ vaut true par défaut, rien ne le coupe ici) et réécrit le
     // fichier MEMFS MONTÉ — en place pour .st/.dim, ré-encodé en entier pour .msa.
-    // .stx/.ipf ne sont JAMAIS réécrites (raw = false) : leurs écritures vont dans
+    // .stx/.ipf/.ctr ne sont JAMAIS réécrites (raw = false) : leurs écritures vont dans
     // un compagnon <nom>.wd1772 (Fdc::stxPersist, format partagé avec Hatari). On
     // exporte alors CE fichier — ou on dit qu'il n'y a rien, plutôt que de proposer
     // une image identique à celle qu'on a déposée.
@@ -1617,17 +1617,17 @@
       if (!ready || !p) { Module.setStatus('Drive A: is empty.'); return; }
       var name = uploadNames[p] || p.split('/').pop();
       var src = p, outName = name, note = '';
-      if (/\.(stx|ipf)$/i.test(p)) {
-        var comp = p.replace(/\.(stx|ipf)$/i, '') + '.wd1772';
+      if (/\.(stx|ipf|ctr)$/i.test(p)) {
+        var comp = p.replace(/\.(stx|ipf|ctr)$/i, '') + '.wd1772';
         var exists = false;
         try { Module.FS.stat(comp); exists = true; } catch (e) {}
         if (!exists) {
-          Module.setStatus(name + ': nothing to download — .stx/.ipf images are never rewritten, ' +
+          Module.setStatus(name + ': nothing to download — this disk image is never rewritten, ' +
                            'and the ST has written nothing to this one yet.');
           return;
         }
         src = comp;
-        outName = name.replace(/\.(stx|ipf)$/i, '') + '.wd1772';
+        outName = name.replace(/\.(stx|ipf|ctr)$/i, '') + '.wd1772';
         note = ' (the writes made to ' + name + ' — keep it next to the image)';
       }
       try {
@@ -1647,12 +1647,13 @@
       focusScreen();
     });
 
+    var floppyExtension = /\.(st|msa|dim|stx|ipf|ctr)$/i;
     // Charge une image disquette locale (File) → FS virtuel → A:. `withReset` :
     // montage + boot à froid ; sinon insertion à chaud (machine qui continue).
     function mountLocalFile(file, withReset, driveB) {
       if (!file || !ready) return;
-      var m = /\.(st|msa|dim|stx|ipf)$/i.exec(file.name);
-      if (!m) { Module.setStatus('Unrecognized format: ' + file.name + ' (.st/.msa/.dim/.stx/.ipf)'); return; }
+      var m = floppyExtension.exec(file.name);
+      if (!m) { Module.setStatus('Unrecognized floppy image: ' + file.name); return; }
       // Garde de taille : la plus grosse image ST légitime (.stx ED) reste < 4 Mo —
       // au-delà, c'est un mauvais fichier, et MEMFS échouerait de toute façon.
       if (file.size > 8 * 1024 * 1024) {
@@ -1679,7 +1680,7 @@
         try {
           try { Module.FS.mkdir('/uploads'); } catch (e) { /* déjà là */ }
           var names = Module.FS.readdir('/uploads');
-          var suffixes = ext === '.stx' || ext === '.ipf' ? ['.stx', '.ipf', '.wd1772'] : [ext];
+        var suffixes = /\.(stx|ipf|ctr)$/.test(ext) ? ['.stx', '.ipf', '.ctr', '.wd1772'] : [ext];
           var stem = base;
           for (var n = 2; suffixes.some(function (s) { return names.indexOf(stem + s) >= 0; }); ++n)
             stem = base + ' (' + n + ')';
@@ -1831,7 +1832,7 @@
         // La reprise peut aussi avoir recréé la disquette en B.
         if (Module.FS.analyzePath('/uploads').exists)
           Module.FS.readdir('/uploads').forEach(function (name) {
-            if (/\.(st|msa|dim|stx|ipf)$/i.test(name)) listUploadedDisk('/uploads/' + name);
+            if (floppyExtension.test(name)) listUploadedDisk('/uploads/' + name);
           });
         setStatusOk('State restored: ' + stateName);
       }
@@ -2028,65 +2029,99 @@
     // Une archive dans le disque dur : faite de dossiers lettre (C/, D/… — celle de
     // « Download C:/D: », ou un cours avec ses outils en C/) elle remplit ces lecteurs,
     // les autres restent ; sinon elle devient C:. Même règle que le montage GEMDOS d'un
-    // dossier. Rend une promesse des lettres remplies ; ne monte pas.
-    function hdImportZip(bytes) {
-      return zipRead(bytes).then(function (entries) {
-        // Déchets des archiveurs de macOS écartés ; chaque composant nettoyé (hdSegment :
-        // « .. » et séparateurs neutralisés — une archive ne sort pas de son lecteur).
-        entries = entries.filter(function (e) {
-          return !/(^|\/)(__MACOSX|\.DS_Store)(\/|$)/.test(e[0]);
-        }).map(function (e) {
-          return [e[0].replace(/\\/g, '/').split('/').filter(function (x) { return x !== ''; }), e[1]];
-        }).filter(function (e) { return e[0].length > 0; });
-        // Archive d'un dossier entier (« Course/C/… », « Course/D/… ») : le dossier racine
-        // unique est retiré, comme celui qu'on choisit avec « Folder as C:… ».
-        var top = entries.length ? entries[0][0][0] : null;
-        if (top && !/^[C-Zc-z]$/.test(top) && entries.every(function (e) {
-          return e[0][0] === top && (e[0].length > 1 || e[1] === null);
-        }))
-          entries = entries.map(function (e) { return [e[0].slice(1), e[1]]; })
-                           .filter(function (e) { return e[0].length > 0; });
-        var total = entries.reduce(function (n, e) { return n + (e[1] ? e[1].length : 0); }, 0);
-        if (total > 256 * 1024 * 1024) throw new Error('archive too large (' + Math.round(total / 1048576) + ' MB, 256 MB at most)');
-        var lettered = entries.length > 0 && entries.every(function (e) {
-          return /^[C-Zc-z]$/.test(e[0][0]) && (e[0].length > 1 || e[1] === null);
-        });
-        var touched = {};
-        entries.forEach(function (e) {
-          var parts = e[0].slice();
-          var letter = lettered ? parts.shift().toUpperCase() : 'C';
-          if (!touched[letter]) {
-            touched[letter] = true;
-            fsRemoveTree(hdPath(letter));
-            fsMkdirs(hdPath(letter));
-          }
-          if (!parts.length) return;
-          var dest = hdPath(letter) + '/' + parts.map(hdSegment).join('/');
-          if (e[1] === null) { fsMkdirs(dest); return; }
-          fsMkdirs(dest.slice(0, dest.lastIndexOf('/')));
-          Module.FS.writeFile(dest, e[1]);
-        });
-        if (!Object.keys(touched).length) throw new Error('empty archive');
-        return Object.keys(touched).sort();
+    // dossier. Sélectionne le programme avant de monter, une fois les alias 8.3 connus.
+    function hdImportZip(entries, archiveStem) {
+      // Archive d'un dossier entier (« Course/C/… », « Course/D/… ») : le dossier racine
+      // unique est retiré, comme celui qu'on choisit avec « Folder as C:… ».
+      var top = entries.length ? entries[0][0][0] : null;
+      if (top && !/^[C-Zc-z]$/.test(top) && entries.every(function (e) {
+        return e[0][0] === top && (e[0].length > 1 || e[1] === null);
+      }))
+        entries = entries.map(function (e) { return [e[0].slice(1), e[1]]; })
+                         .filter(function (e) { return e[0].length > 0; });
+      var total = entries.reduce(function (n, e) { return n + (e[1] ? e[1].length : 0); }, 0);
+      if (total > 256 * 1024 * 1024) throw new Error('archive too large (' + Math.round(total / 1048576) + ' MB, 256 MB at most)');
+      var lettered = entries.length > 0 && entries.every(function (e) {
+        return /^[C-Zc-z]$/.test(e[0][0]) && (e[0].length > 1 || e[1] === null);
       });
+      var touched = {}, programs = [];
+      entries.forEach(function (e) {
+        var parts = e[0].slice();
+        var letter = lettered ? parts.shift().toUpperCase() : 'C';
+        if (!touched[letter]) {
+          touched[letter] = true;
+          fsRemoveTree(hdPath(letter));
+          fsMkdirs(hdPath(letter));
+        }
+        if (!parts.length) return;
+        var relative = parts.map(hdSegment).join('/');
+        var dest = hdPath(letter) + '/' + relative;
+        if (e[1] === null) { fsMkdirs(dest); return; }
+        fsMkdirs(dest.slice(0, dest.lastIndexOf('/')));
+        Module.FS.writeFile(dest, e[1]);
+        var name = parts[parts.length - 1];
+        if (archiveStem !== null && /\.(prg|tos)$/i.test(name)
+            && e[1].length >= 28 && e[1][0] === 0x60 && e[1][1] === 0x1a) {
+          programs.push({letter: letter, relative: relative, depth: parts.length,
+                         matches: name.slice(0, -4).toUpperCase() === archiveStem});
+        }
+      });
+      if (!Object.keys(touched).length) throw new Error('empty archive');
+      programs.sort(function (a, b) {
+        return Number(b.matches) - Number(a.matches) || a.depth - b.depth
+          || zipNameOrder(a.letter + '/' + a.relative, b.letter + '/' + b.relative);
+      });
+      for (var program of programs) {
+        var alias = Module.ccall('neost_gemdos_atari_path', 'string', ['string', 'string'],
+                                 [hdPath(program.letter), program.relative]);
+        if (!alias || /[@:\r\n]/.test(alias)) continue;
+        document.getElementById('hdAuto').value = program.letter + ':' + alias;
+        break;
+      }
+      return Object.keys(touched).sort();
     }
-    function hdLoadZip(bytes, label) {
+    function zipNameOrder(a, b) {
+      var upperA = a.toUpperCase(), upperB = b.toUpperCase();
+      return upperA < upperB ? -1 : upperA > upperB ? 1 : a < b ? -1 : a > b ? 1 : 0;
+    }
+    // Le dépôt choisit une disquette en priorité. Le bouton GEMDOS peut aussi
+    // restaurer une sauvegarde qui contient des images comme simples fichiers.
+    function hdLoadZip(bytes, label, options = {}) {
       Module.setStatus('Loading ' + label + '…');
-      return hdImportZip(bytes).then(function (letters) {
+      return zipRead(bytes).then(function (entries) {
+        entries = entries.map(function (e) {
+          return [e[0].replace(/\\/g, '/').split('/').filter(Boolean), e[1]];
+        }).filter(function (e) {
+          return e[0].length && !e[0].some(function (p) { return /^(?:__MACOSX|\.DS_Store)$/i.test(p); });
+        });
+        var floppies = entries.filter(function (e) {
+          return e[1] !== null && floppyExtension.test(e[0][e[0].length - 1]);
+        });
+        if (options.allowFloppy && floppies.length) {
+          floppies.sort(function (a, b) { return zipNameOrder(a[0].join('/'), b[0].join('/')); });
+          var disk = floppies[0];
+          mountLocalFile(new File([disk[1]], disk[0][disk[0].length - 1]), options.reset);
+          return null;
+        }
+        var stem = options.autoStart && !floppies.length ? label.replace(/\.zip$/i, '').toUpperCase() : null;
+        var letters = hdImportZip(entries, stem);
         return hdMount(label + ' → ' + letters.join(': ') + ':') ? letters : null;
-      }, function (err) {
+      }).catch(function (err) {
         hdRefresh();
         Module.setStatus('Cannot load ' + label + ' (' + err.message + ')');
         return null;
       });
+    }
+    function loadLocalZip(file, options) {
+      if (file.size > 256 * 1024 * 1024) { Module.setStatus('Archive too large: ' + file.name); return; }
+      readLocalFile(file, function (bytes) { hdLoadZip(bytes, file.name, options); });
     }
     document.getElementById('fileHdZip').addEventListener('change', function () {
       var f = this.files[0];
       this.value = '';
       if (!f || !ready) return;
       if (!/\.zip$/i.test(f.name)) { Module.setStatus('Not a .zip archive: ' + f.name); return; }
-      if (f.size > 256 * 1024 * 1024) { Module.setStatus('Archive too large: ' + f.name); return; }
-      readLocalFile(f, function (bytes) { hdLoadZip(bytes, f.name); });
+      loadLocalZip(f, {autoStart: true});
     });
 
     // Lien de cours, sans une ligne de code : ?hd=<archive .zip> (servie par le même site,
@@ -2105,7 +2140,7 @@
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.arrayBuffer();
       }).then(function (b) {
-        return hdLoadZip(new Uint8Array(b), url.split('/').pop().split('?')[0] || url);
+        return hdLoadZip(new Uint8Array(b), url.split('/').pop().split('?')[0] || url, {autoStart: boot === null});
       }).catch(function (err) {
         Module.setStatus('Cannot load the hard disk ' + url + ' (' + err.message + ')');
       });
@@ -2199,14 +2234,15 @@
       focusScreen();
     });
 
-    // Un dépôt sur l'écran : disquette, ROM ou état, selon l'extension.
+    // Un dépôt sur l'écran : archive, disquette, ROM ou état, selon l'extension.
     function dropLocalFile(file, withReset) {
       if (!file || !ready) return;
-      if (/\.(st|msa|dim|stx|ipf)$/i.test(file.name)) mountLocalFile(file, withReset);
+      if (/\.zip$/i.test(file.name)) loadLocalZip(file, {autoStart: true, allowFloppy: true, reset: withReset});
+      else if (floppyExtension.test(file.name)) mountLocalFile(file, withReset);
       else if (/\.(img|rom|tos|bin)$/i.test(file.name)) loadLocalRom(file);
       else if (/\.state$/i.test(file.name)) loadLocalState(file);
       else Module.setStatus('Unrecognized file: ' + file.name +
-                            ' (floppy .st/.msa/.dim/.stx/.ipf, TOS .img/.rom/.tos/.bin, or .state)');
+                            ' (ZIP, floppy image, TOS ROM, or .state)');
     }
 
     // Le sélecteur de fichier « Open a file… » a été retiré du bureau : le glisser-

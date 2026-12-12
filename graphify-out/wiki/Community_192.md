@@ -1,6 +1,6 @@
 # Community 192
 
-> 17 nodes
+> 16 nodes
 
 ## Key Concepts
 
@@ -19,13 +19,12 @@
 - **.test_opposite_drift_on_retry()** (3 connections) — `tools/check_perfbench.py`
 - **.test_refresh_changes_between_repetitions()** (3 connections) — `tools/check_perfbench.py`
 - **.setUp()** (2 connections) — `tools/check_perfbench.py`
-- **.test_external_binary_build_type()** (2 connections) — `tools/check_perfbench.py`
 - **.test_repeated_drift_and_stable_control()** (2 connections) — `tools/check_perfbench.py`
 
 ## Relationships
 
 - [Community 38](Community_38.md) (2 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
 
 ## Source Files
 
@@ -33,7 +32,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 41 (100%)
+- EXTRACTED: 40 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

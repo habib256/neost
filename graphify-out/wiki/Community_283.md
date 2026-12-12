@@ -1,51 +1,40 @@
 # Community 283
 
-> 25 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Rig** (28 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **live** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **psg** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **sched** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **FatImage** (16 connections) — `tests/selftest_logic.cpp`
+- **.fat()** (4 connections) — `tests/selftest_logic.cpp`
+- **.folder()** (4 connections) — `tests/selftest_logic.cpp`
+- **.entry()** (3 connections) — `tests/selftest_logic.cpp`
+- **.file()** (3 connections) — `tests/selftest_logic.cpp`
+- **.catalog()** (3 connections) — `tests/selftest_logic.cpp`
+- **.pick()** (3 connections) — `tests/selftest_logic.cpp`
+- **vector** (3 connections)
+- **.FatImage()** (2 connections) — `tests/selftest_logic.cpp`
+- **.autoFolder()** (2 connections) — `tests/selftest_logic.cpp`
+- **.bootable()** (1 connections) — `tests/selftest_logic.cpp`
+- **img** (1 connections) — `tests/selftest_logic.cpp`
+- **kData** (1 connections) — `tests/selftest_logic.cpp`
+- **kRoot** (1 connections) — `tests/selftest_logic.cpp`
+- **next** (1 connections) — `tests/selftest_logic.cpp`
+- **slot** (1 connections) — `tests/selftest_logic.cpp`
 
 ## Relationships
 
-- [Community 195](Community_195.md) (5 shared connections)
-- [Community 20](Community_20.md) (5 shared connections)
-- [Community 34](Community_34.md) (3 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 194](Community_194.md) (3 shared connections)
+- [Community 246](Community_246.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_raw_track_wrap_logic.cpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 27 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

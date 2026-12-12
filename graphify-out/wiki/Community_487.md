@@ -24,27 +24,27 @@
 - **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
-- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
 - **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
 - **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
 - **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
 - **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
 - *... and 36 more nodes in this community*
 
 ## Relationships
 
-- [Community 17](Community_17.md) (43 shared connections)
-- [Community 723](Community_723.md) (32 shared connections)
+- [Community 17](Community_17.md) (48 shared connections)
+- [Community 723](Community_723.md) (29 shared connections)
 - [Community 9](Community_9.md) (9 shared connections)
-- [Community 229](Community_229.md) (8 shared connections)
-- [Community 446](Community_446.md) (6 shared connections)
-- [Community 573](Community_573.md) (5 shared connections)
-- [Community 91](Community_91.md) (4 shared connections)
-- [Community 65](Community_65.md) (3 shared connections)
+- [Community 446](Community_446.md) (7 shared connections)
+- [Community 229](Community_229.md) (5 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 662](Community_662.md) (4 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 86](Community_86.md) (4 shared connections)
 - [Community 27](Community_27.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
+- [Community 70](Community_70.md) (2 shared connections)
+- [Community 91](Community_91.md) (2 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 186 (78%)
-- INFERRED: 54 (22%)
+- EXTRACTED: 188 (79%)
+- INFERRED: 50 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

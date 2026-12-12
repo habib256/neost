@@ -1,45 +1,47 @@
 # Community 325
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
-- **main()** (15 connections) — `tools/run_falcon_sound.py`
-- **lod()** (5 connections) — `tools/run_falcon_dsp.py`
-- **write_audio_in()** (5 connections) — `tools/run_falcon_sound.py`
-- **wave** (5 connections)
-- **judge_adc()** (4 connections) — `tools/run_falcon_sound.py`
-- **judge_ramp()** (3 connections) — `tools/run_falcon_sound.py`
-- **sine_hz()** (3 connections) — `tools/run_falcon_sound.py`
-- **Fichier .LOD (ASCII de Motorola) : P:0 = jmp $40, le programme en P:$40 ;…** (1 connections) — `tools/run_falcon_dsp.py`
-- **Sinus de AIN_HZ à mi-échelle, WAV mono 16 bits à AIN_RATE Hz.** (1 connections) — `tools/run_falcon_sound.py`
-- **Fréquence par passages à zéro (montants) et crête d'une voie.** (1 connections) — `tools/run_falcon_sound.py`
-- **Carré du PSG sur les deux voies du tampon enregistré : rend (erreur, résumé).** (1 connections) — `tools/run_falcon_sound.py`
-- **Rampe en dent de scie sur une voie, l'opposé sur l'autre ; `period` en…** (1 connections) — `tools/run_falcon_sound.py`
-- **Falcon030 : un programme AUTO joue une rampe 16 bits stéréo par le DMA son du…** (1 connections) — `tools/run_falcon_sound.py`
+- **drawStScreen()** (13 connections) — `src/gui/StScreenView.cpp`
+- **ContentRegion** (11 connections) — `src/core/Framing.hpp`
+- **drawStKiosk()** (11 connections) — `src/gui/StScreenView.cpp`
+- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
+- **fitScreen()** (6 connections) — `src/gui/StScreenView.cpp`
+- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
+- **GlScreen** (4 connections)
+- **App** (3 connections)
+- **h** (1 connections) — `src/core/Framing.hpp`
+- **w** (1 connections) — `src/core/Framing.hpp`
+- **x** (1 connections) — `src/core/Framing.hpp`
+- **y** (1 connections) — `src/core/Framing.hpp`
+- **GLuint** (1 connections)
 
 ## Relationships
 
-- [Community 151](Community_151.md) (10 shared connections)
-- [Community 154](Community_154.md) (6 shared connections)
-- [Community 142](Community_142.md) (6 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
+- [Community 573](Community_573.md) (6 shared connections)
+- [Community 245](Community_245.md) (5 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
+- [Community 43](Community_43.md) (3 shared connections)
+- [Community 296](Community_296.md) (2 shared connections)
+- [Community 583](Community_583.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 543](Community_543.md) (1 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_dsp.py`
-- `tools/run_falcon_sound.py`
+- `src/core/Framing.hpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (65%)
+- INFERRED: 16 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

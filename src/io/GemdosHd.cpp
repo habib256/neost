@@ -2265,6 +2265,23 @@ void GemdosHd::forceAccepted() {
     setSR(sr);
 }
 
+std::string GemdosHd::atariPathForHost(const std::string& root, const std::string& relative) {
+    std::string path, walk = root;
+    cleanFileName(walk);
+    for (size_t pos = 0; pos < relative.size();) {
+        size_t next = relative.find(PATHSEP, pos);
+        if (next == std::string::npos) next = relative.size();
+        const std::string comp = relative.substr(pos, next - pos);
+        pos = next + 1;
+        if (comp.empty()) continue;
+        std::string atari = host2atari(comp);
+        for (const auto& n : atariNames(walk)) if (n.first == comp) { atari = n.second; break; }
+        walk += PATHSEP; walk += comp;
+        path += '\\'; path += atari;
+    }
+    return path;
+}
+
 bool GemdosHd::gemGetDir(uint32_t p) {
     uint32_t address = readLong(p);
     int drive = readWord(p + 4);
@@ -2277,25 +2294,13 @@ bool GemdosHd::gemGetDir(uint32_t p) {
     // Chaque composant rendu sous son nom 8.3 (celui que Fsfirst liste et que Dsetpath
     // accepte), pas sous le nom hôte : « \LongDirectoryName » sortait tel quel, en
     // débordant le tampon de 64 octets que le TOS garantit. [C] banc A/B.
-    std::string path, walk = d.hdEmuDir;
-    cleanFileName(walk);
-    for (size_t pos = 0; pos < rel.size();) {
-        size_t next = rel.find(PATHSEP, pos);
-        if (next == std::string::npos) next = rel.size();
-        const std::string comp = rel.substr(pos, next - pos);
-        pos = next + 1;
-        if (comp.empty()) continue;
-        std::string atari = host2atari(comp);
-        for (const auto& n : atariNames(walk)) if (n.first == comp) { atari = n.second; break; }
-        walk += PATHSEP; walk += comp;
-        path += PATHSEP; path += atari;
-    }
+    const std::string path = atariPathForHost(d.hdEmuDir, rel);
     int len = (int)path.size() + 1;
     if (!checkArea(address, len, false)) { setD0(cpu_, GEMDOS_ERANGE); return true; }
     flushCache();
     for (int i = 0; i < len; i++) {
         char c = (i < (int)path.size()) ? path[i] : '\0';
-        writeByte(address + i, (c == PATHSEP) ? '\\' : (uint8_t)c);
+        writeByte(address + i, (uint8_t)c);
     }
     setD0(cpu_, GEMDOS_EOK);
     return true;

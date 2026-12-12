@@ -1,28 +1,30 @@
 # Community 562
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **DateTime** (7 connections) — `src/io/UltraSatan.hpp`
-- **day** (1 connections) — `src/io/UltraSatan.hpp`
-- **hour** (1 connections) — `src/io/UltraSatan.hpp`
-- **min** (1 connections) — `src/io/UltraSatan.hpp`
-- **month** (1 connections) — `src/io/UltraSatan.hpp`
-- **sec** (1 connections) — `src/io/UltraSatan.hpp`
-- **year** (1 connections) — `src/io/UltraSatan.hpp`
+- **build()** (10 connections) — `tools/make_selftest_cart.py`
+- **raw()** (3 connections) — `tools/make_selftest_cart.py`
+- **stritem()** (3 connections) — `tools/make_selftest_cart.py`
+- **lbl()** (2 connections) — `tools/make_selftest_cart.py`
+- **raw32()** (2 connections) — `tools/make_selftest_cart.py`
+- **br()** (1 connections) — `tools/make_selftest_cart.py`
+- **imm_addr()** (1 connections) — `tools/make_selftest_cart.py`
+- **vec()** (1 connections) — `tools/make_selftest_cart.py`
 
 ## Relationships
 
-- [Community 29](Community_29.md) (1 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/UltraSatan.hpp`
+- `tools/make_selftest_cart.py`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

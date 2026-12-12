@@ -8,7 +8,7 @@
 - **FPU** (92 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **FPU.cpp** (65 connections) — `extern/moira/Moira/FPU/FPU.cpp`
 - **.resolveNan()** (46 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **.fromBits()** (22 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **.mantissa()** (22 connections) — `extern/moira/Moira/FPU/MFloat80.h`
 - **.biasedExponent()** (18 connections) — `extern/moira/Moira/FPU/MFloat80.h`
 - **.fmod()** (14 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **.frem()** (14 connections) — `extern/moira/Moira/FPU/FPU.h`
@@ -25,22 +25,22 @@
 - **.frameTag()** (8 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **.fscal()** (8 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **.fsgldiv()** (8 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **.fromInt()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
 - **remainder()** (8 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **.fromLongDouble()** (7 connections) — `extern/moira/Moira/FPU/MFloat80.h`
 - **.signExp()** (7 connections) — `extern/moira/Moira/FPU/MFloat80.h`
 - **divide()** (7 connections) — `extern/moira/Moira/FPU/FPU.cpp`
 - *... and 87 more nodes in this community*
 
 ## Relationships
 
-- [Community 202](Community_202.md) (81 shared connections)
-- [Community 36](Community_36.md) (57 shared connections)
-- [Community 145](Community_145.md) (55 shared connections)
-- [Community 98](Community_98.md) (22 shared connections)
-- [Community 2](Community_2.md) (21 shared connections)
-- [Community 583](Community_583.md) (10 shared connections)
-- [Community 8](Community_8.md) (9 shared connections)
+- [Community 145](Community_145.md) (87 shared connections)
+- [Community 202](Community_202.md) (67 shared connections)
+- [Community 36](Community_36.md) (51 shared connections)
+- [Community 2](Community_2.md) (20 shared connections)
+- [Community 98](Community_98.md) (14 shared connections)
+- [Community 8](Community_8.md) (12 shared connections)
 - [Community 112](Community_112.md) (8 shared connections)
+- [Community 97](Community_97.md) (6 shared connections)
 - [Community 16](Community_16.md) (2 shared connections)
 - [Community 0](Community_0.md) (2 shared connections)
 - [Community 226](Community_226.md) (1 shared connections)
@@ -51,13 +51,14 @@
 - `extern/moira/Moira/FPU/FPU.cpp`
 - `extern/moira/Moira/FPU/FPU.h`
 - `extern/moira/Moira/FPU/FpuEnv.h`
+- `extern/moira/Moira/FPU/FpuFormats.h`
 - `extern/moira/Moira/FPU/MFloat80.h`
 - `extern/moira/Moira/MoiraExecFPU_cpp.h`
 
 ## Audit Trail
 
-- EXTRACTED: 420 (73%)
-- INFERRED: 159 (27%)
+- EXTRACTED: 413 (71%)
+- INFERRED: 168 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

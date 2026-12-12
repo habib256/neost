@@ -1,50 +1,50 @@
 # Community 85
 
-> 110 nodes
+> 216 nodes
 
 ## Key Concepts
 
 - **Scc** (117 connections) — `src/io/Scc.hpp`
 - **Scc.cpp** (68 connections) — `src/io/Scc.cpp`
+- **.read8()** (43 connections) — `src/io/Scc.hpp`
+- **.write8()** (39 connections) — `src/io/Scc.hpp`
 - **.writeControl()** (33 connections) — `src/io/Scc.hpp`
 - **.onSerialEvent()** (27 connections) — `src/io/Scc.hpp`
 - **.updateSerial()** (22 connections) — `src/io/Scc.hpp`
+- **testSccSerial()** (19 connections) — `tests/scc_serial_logic.cpp`
 - **.updateRR0()** (18 connections) — `src/io/Scc.hpp`
 - **.queueSdlcFrame()** (17 connections) — `src/io/Scc.hpp`
 - **.receiveByte()** (17 connections) — `src/io/Scc.hpp`
+- **testSccAutoEcho()** (17 connections) — `tests/scc_auto_echo_logic.cpp`
 - **.onBrgEvent()** (16 connections) — `src/io/Scc.hpp`
 - **.setLoopback()** (15 connections) — `src/io/Scc.hpp`
+- **testSccRxParity()** (15 connections) — `tests/scc_rx_parity_logic.cpp`
 - **.processTX()** (14 connections) — `src/io/Scc.hpp`
+- **testSccExtStatus()** (14 connections) — `tests/scc_ext_status_logic.cpp`
+- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
+- **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
 - **.sdlcMode()** (12 connections) — `src/io/Scc.hpp`
 - **.updateBrg()** (12 connections) — `src/io/Scc.hpp`
 - **.updateIRQ()** (12 connections) — `src/io/Scc.hpp`
 - **.writeDataReg()** (12 connections) — `src/io/Scc.hpp`
-- **.deliverByte()** (11 connections) — `src/io/Scc.hpp`
-- **.serialPeriod()** (11 connections) — `src/io/Scc.hpp`
-- **.receiveAllowed()** (10 connections) — `src/io/Scc.hpp`
-- **.updateRR3()** (10 connections) — `src/io/Scc.hpp`
-- **Scc::advanceSdlcRx()** (10 connections) — `src/io/Scc.cpp`
-- **.finishSdlcFrame()** (9 connections) — `src/io/Scc.hpp`
-- **.readControl()** (9 connections) — `src/io/Scc.hpp`
-- **.refreshRx()** (9 connections) — `src/io/Scc.hpp`
-- **.resetChannel()** (9 connections) — `src/io/Scc.hpp`
-- **.setDcdInput()** (8 connections) — `src/io/Scc.hpp`
-- *... and 85 more nodes in this community*
+- **.setScheduler()** (12 connections) — `src/io/Scc.hpp`
+- **testSccRxErrorIrq()** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- *... and 191 more nodes in this community*
 
 ## Relationships
 
-- [Community 270](Community_270.md) (41 shared connections)
-- [Community 7](Community_7.md) (17 shared connections)
+- [Community 475](Community_475.md) (28 shared connections)
+- [Community 214](Community_214.md) (23 shared connections)
+- [Community 20](Community_20.md) (14 shared connections)
+- [Community 467](Community_467.md) (12 shared connections)
+- [Community 6](Community_6.md) (10 shared connections)
+- [Community 194](Community_194.md) (9 shared connections)
+- [Community 292](Community_292.md) (8 shared connections)
 - [Community 481](Community_481.md) (6 shared connections)
-- [Community 475](Community_475.md) (4 shared connections)
-- [Community 42](Community_42.md) (4 shared connections)
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 114](Community_114.md) (3 shared connections)
-- [Community 215](Community_215.md) (2 shared connections)
-- [Community 65](Community_65.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 321](Community_321.md) (6 shared connections)
+- [Community 42](Community_42.md) (5 shared connections)
+- [Community 7](Community_7.md) (5 shared connections)
 
 ## Source Files
 
@@ -53,13 +53,26 @@
 - `docs/MAME_DIVERGENCES.md`
 - `src/io/Scc.cpp`
 - `src/io/Scc.hpp`
+- `tests/scc_ack_priority_logic.cpp`
+- `tests/scc_auto_echo_logic.cpp`
+- `tests/scc_echo_brg_config_logic.cpp`
+- `tests/scc_echo_brg_control_logic.cpp`
+- `tests/scc_echo_tx_clock_logic.cpp`
+- `tests/scc_ext_status_logic.cpp`
+- `tests/scc_extended_read_logic.cpp`
+- `tests/scc_rx_error_irq_logic.cpp`
+- `tests/scc_rx_error_mode_logic.cpp`
+- `tests/scc_rx_parity_logic.cpp`
+- `tests/scc_rx_stop_logic.cpp`
 - `tests/scc_serial_logic.cpp`
-- `tests/tt_sdlc_logic.cpp`
+- `tests/scc_status_modes_logic.cpp`
+- `tests/scc_sync_logic.cpp`
+- `tests/selftest_scc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 233 (50%)
-- INFERRED: 234 (50%)
+- EXTRACTED: 400 (52%)
+- INFERRED: 364 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

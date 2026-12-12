@@ -1,10 +1,10 @@
 # Community 154
 
-> 38 nodes
+> 71 nodes
 
 ## Key Concepts
 
-- **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
+- **.code()** (75 connections) — `tools/run_falcon_dsp.py`
 - **D56** (28 connections) — `tools/run_falcon_dsp.py`
 - **main()** (20 connections) — `tools/run_falcon_dsp.py`
 - **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
@@ -22,37 +22,39 @@
 - **.alu()** (10 connections) — `tools/run_falcon_dsp.py`
 - **dsp_p5()** (10 connections) — `tools/run_falcon_dsp.py`
 - **.to_htx()** (9 connections) — `tools/run_falcon_dsp.py`
+- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
+- **make_poll_test.py** (9 connections) — `tools/make_poll_test.py`
+- **make_respulse_test.py** (9 connections) — `tools/make_respulse_test.py`
 - **.from_hrx()** (8 connections) — `tools/run_falcon_dsp.py`
 - **.movei()** (8 connections) — `tools/run_falcon_dsp.py`
-- **.do()** (6 connections) — `tools/run_falcon_dsp.py`
-- **check_load()** (5 connections) — `tools/run_falcon_dsp.py`
-- **check_streams()** (4 connections) — `tools/run_falcon_dsp.py`
-- **.here()** (4 connections) — `tools/run_falcon_dsp.py`
-- **.movep_to()** (4 connections) — `tools/run_falcon_dsp.py`
-- *... and 13 more nodes in this community*
+- **make_vblank_test.py** (8 connections) — `tools/make_vblank_test.py`
+- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [Community 151](Community_151.md) (15 shared connections)
-- [Community 95](Community_95.md) (11 shared connections)
-- [Community 325](Community_325.md) (6 shared connections)
-- [Community 142](Community_142.md) (5 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 640](Community_640.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 61](Community_61.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 3](Community_3.md) (57 shared connections)
+- [Community 151](Community_151.md) (23 shared connections)
+- [Community 412](Community_412.md) (5 shared connections)
+- [Community 108](Community_108.md) (4 shared connections)
+- [Community 564](Community_564.md) (2 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 - [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
 
+- `tools/make_blankline_test.py`
+- `tools/make_overscan_lr.py`
+- `tools/make_poll_test.py`
+- `tools/make_respulse_test.py`
+- `tools/make_vblank_test.py`
 - `tools/run_falcon_dsp.py`
 - `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 97 (53%)
-- INFERRED: 86 (47%)
+- EXTRACTED: 134 (47%)
+- INFERRED: 150 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

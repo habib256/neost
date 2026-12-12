@@ -1,14 +1,12 @@
 # Community 37
 
-> 90 nodes
+> 67 nodes
 
 ## Key Concepts
 
 - **MeasurementCases** (42 connections) — `tools/check_compare_titles.py`
-- **compare_sound.py** (27 connections) — `tools/compare_sound.py`
 - **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
 - **midi_compare.py** (18 connections) — `tools/midi_compare.py`
-- **compare()** (13 connections) — `tools/compare_sound.py`
 - **read_smf()** (10 connections) — `tools/midi_compare.py`
 - **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
 - **parse()** (10 connections) — `tools/midi_simplify.py`
@@ -19,43 +17,41 @@
 - **read_log()** (7 connections) — `tools/midi_compare.py`
 - **wr_vlq()** (7 connections) — `tools/midi_compare.py`
 - **main()** (7 connections) — `tools/midi_simplify.py`
+- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
 - **.assert_sound_option_rejected()** (6 connections) — `tools/check_compare_titles.py`
 - **.test_simplifier_keeps_default_tempo_before_first_change()** (6 connections) — `tools/check_compare_titles.py`
-- **envelope()** (6 connections) — `tools/compare_sound.py`
 - **smf_track_events()** (6 connections) — `tools/midi_compare.py`
-- **Path** (6 connections)
 - **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
 - **.test_simplifier_keeps_trailing_rest()** (5 connections) — `tools/check_compare_titles.py`
-- **best_shift()** (5 connections) — `tools/compare_sound.py`
-- **main()** (5 connections) — `tools/compare_sound.py`
-- **main_program()** (5 connections) — `tools/compare_sound.py`
-- *... and 65 more nodes in this community*
+- **main()** (5 connections) — `tools/midi_compare.py`
+- **rd_vlq()** (5 connections) — `tools/midi_compare.py`
+- **smf_tracks()** (5 connections) — `tools/midi_compare.py`
+- **to_smf()** (5 connections) — `tools/midi_compare.py`
+- **clamp_tempo()** (5 connections) — `tools/midi_simplify.py`
+- **short_name()** (5 connections) — `tools/midi_simplify.py`
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 41](Community_41.md) (23 shared connections)
-- [Community 142](Community_142.md) (7 shared connections)
-- [Community 3](Community_3.md) (6 shared connections)
-- [Community 38](Community_38.md) (4 shared connections)
-- [Community 61](Community_61.md) (3 shared connections)
-- [Community 81](Community_81.md) (3 shared connections)
+- [Community 41](Community_41.md) (13 shared connections)
+- [Community 412](Community_412.md) (8 shared connections)
+- [Community 3](Community_3.md) (7 shared connections)
+- [Community 142](Community_142.md) (4 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
+- [Community 161](Community_161.md) (2 shared connections)
 - [Community 565](Community_565.md) (2 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 325](Community_325.md) (1 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
 
 ## Source Files
 
 - `tools/check_compare_titles.py`
-- `tools/compare_sound.py`
 - `tools/midi_compare.py`
 - `tools/midi_simplify.py`
-- `tools/title_cmd.py`
 
 ## Audit Trail
 
-- EXTRACTED: 228 (97%)
-- INFERRED: 7 (3%)
+- EXTRACTED: 172 (97%)
+- INFERRED: 6 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

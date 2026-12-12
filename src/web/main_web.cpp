@@ -955,6 +955,14 @@ EMSCRIPTEN_KEEPALIVE int neost_set_gemdos(const char* dir, int writeProtect) {
     });
 }
 
+// Le shell a déjà copié les fichiers dans MEMFS. Résout le nom réel visible
+// depuis le bureau, même si plusieurs noms hôtes partagent le même début.
+EMSCRIPTEN_KEEPALIVE const char* neost_gemdos_atari_path(const char* root, const char* relative) {
+    static std::string path;
+    path = g_machine && root && relative ? g_machine->gemdos.atariPathForHost(root, relative) : "";
+    return path.c_str();
+}
+
 // Prépare le chemin Atari pour le prochain démarrage à froid. Vide/NULL efface
 // la demande. À ce stade, la cartouche et l'INF de la session restent intacts.
 EMSCRIPTEN_KEEPALIVE int neost_set_autostart(const char* program) {

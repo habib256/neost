@@ -1,63 +1,53 @@
 # Community 95
 
-> 50 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **.code()** (75 connections) — `tools/run_falcon_dsp.py`
-- **make_freqswitch_test.py** (9 connections) — `tools/make_freqswitch_test.py`
-- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
-- **make_poll_test.py** (9 connections) — `tools/make_poll_test.py`
-- **make_spec512_test.py** (9 connections) — `tools/make_spec512_test.py`
-- **make_vblank_test.py** (8 connections) — `tools/make_vblank_test.py`
-- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
-- **boot_disk()** (5 connections) — `tools/make_rtl_screen.py`
-- **w()** (5 connections) — `tools/make_vblank_test.py`
-- **delay()** (4 connections) — `tools/make_blankline_test.py`
-- **relative()** (4 connections) — `tools/make_blankline_test.py`
-- **w()** (4 connections) — `tools/make_poll_entry_test.py`
-- **w()** (4 connections) — `tools/make_poll_test.py`
-- **delay()** (4 connections) — `tools/make_vblank_test.py`
-- **relative()** (4 connections) — `tools/make_vblank_test.py`
-- **label()** (3 connections) — `tools/make_blankline_test.py`
-- **w()** (3 connections) — `tools/make_blankline_test.py`
-- **dbra()** (3 connections) — `tools/make_freqswitch_test.py`
-- **w()** (3 connections) — `tools/make_freqswitch_test.py`
-- **dbra()** (3 connections) — `tools/make_poll_entry_test.py`
-- **lea_pc()** (3 connections) — `tools/make_poll_entry_test.py`
-- **dbra()** (3 connections) — `tools/make_poll_test.py`
-- **lea_pc()** (3 connections) — `tools/make_poll_test.py`
-- **delay()** (3 connections) — `tools/make_rtl_screen.py`
-- **w()** (3 connections) — `tools/make_rtl_screen.py`
-- *... and 25 more nodes in this community*
+- **trace_diff.py** (18 connections) — `tools/trace_diff.py`
+- **parse()** (12 connections) — `tools/trace_diff.py`
+- **TraceRegisters** (11 connections) — `tools/test_timing_oracle.py`
+- **Insn** (10 connections) — `tools/trace_diff.py`
+- **parse_hatari()** (10 connections) — `tools/trace_diff.py`
+- **main()** (9 connections) — `tools/trace_diff.py`
+- **report_periods()** (9 connections) — `tools/trace_diff.py`
+- **detect_format()** (5 connections) — `tools/trace_diff.py`
+- **color()** (4 connections) — `tools/trace_diff.py`
+- **cycle_periods()** (4 connections) — `tools/trace_diff.py`
+- **show_window()** (4 connections) — `tools/trace_diff.py`
+- **.test_absent_pc_fails_periods()** (3 connections) — `tools/test_timing_oracle.py`
+- **.test_cycle_trace_can_start_after_disassembly()** (3 connections) — `tools/test_timing_oracle.py`
+- **.test_hatari_old_disassembly()** (3 connections) — `tools/test_timing_oracle.py`
+- **.test_missing_timestamp_breaks_consecutive_passages()** (3 connections) — `tools/test_timing_oracle.py`
+- **.test_neost_operand_does_not_consume_register_dump()** (3 connections) — `tools/test_timing_oracle.py`
+- **hatari_instruction()** (3 connections) — `tools/trace_diff.py`
+- **histo()** (3 connections) — `tools/trace_diff.py`
+- **trim_to_pc()** (3 connections) — `tools/trace_diff.py`
+- **.test_detect_format_after_long_preamble()** (2 connections) — `tools/test_timing_oracle.py`
+- **.test_dump_preview_is_not_an_executed_instruction()** (2 connections) — `tools/test_timing_oracle.py`
+- **.test_hatari_mmu_keeps_logical_pc_registers_and_clock()** (2 connections) — `tools/test_timing_oracle.py`
+- **.test_intervening_exception_cannot_reuse_stale_registers()** (2 connections) — `tools/test_timing_oracle.py`
+- **.test_period_verdict_starts_at_alignment_pc()** (2 connections) — `tools/test_timing_oracle.py`
+- **.test_registers_only_and_unclocked_disassembly()** (2 connections) — `tools/test_timing_oracle.py`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (47 shared connections)
-- [Community 154](Community_154.md) (11 shared connections)
-- [Community 142](Community_142.md) (6 shared connections)
-- [Community 108](Community_108.md) (4 shared connections)
-- [Community 505](Community_505.md) (4 shared connections)
-- [Community 509](Community_509.md) (4 shared connections)
-- [Community 564](Community_564.md) (2 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
-- [Community 640](Community_640.md) (1 shared connections)
+- [Community 412](Community_412.md) (6 shared connections)
+- [Community 48](Community_48.md) (6 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/make_blankline_test.py`
-- `tools/make_freqswitch_test.py`
-- `tools/make_poll_entry_test.py`
-- `tools/make_poll_test.py`
-- `tools/make_rtl_screen.py`
-- `tools/make_spec512_test.py`
-- `tools/make_vblank_test.py`
-- `tools/run_falcon_dsp.py`
+- `tools/test_timing_oracle.py`
+- `tools/trace_diff.py`
 
 ## Audit Trail
 
-- EXTRACTED: 87 (54%)
-- INFERRED: 74 (46%)
+- EXTRACTED: 80 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---
