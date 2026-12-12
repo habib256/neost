@@ -1,12 +1,10 @@
 # Community 45
 
-> 72 nodes
+> 66 nodes
 
 ## Key Concepts
 
 - **Isp1160** (83 connections) — `src/io/Isp1160.hpp`
-- **.attach()** (9 connections) — `src/io/Isp1160.hpp`
-- **.cartRead()** (7 connections) — `src/io/Isp1160.hpp`
 - **Isp1160::dataPortRead()** (6 connections) — `src/io/Isp1160.cpp`
 - **.dataPortWrite()** (5 connections) — `src/io/Isp1160.hpp`
 - **.finishFifo()** (4 connections) — `src/io/Isp1160.hpp`
@@ -17,11 +15,9 @@
 - **.portPower()** (3 connections) — `src/io/Isp1160.hpp`
 - **.readReg()** (3 connections) — `src/io/Isp1160.hpp`
 - **.softReset()** (3 connections) — `src/io/Isp1160.hpp`
-- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
 - **.is32()** (3 connections) — `src/io/Isp1160.hpp`
 - **Isp1160::reset()** (3 connections) — `src/io/Isp1160.cpp`
 - **Isp1160::sync()** (3 connections) — `src/io/Isp1160.cpp`
-- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
 - **.poll()** (2 connections) — `src/io/Isp1160.hpp`
 - **.updateIrq()** (2 connections) — `src/io/Isp1160.hpp`
 - **.irqAsserted()** (2 connections) — `src/io/Isp1160.hpp`
@@ -29,22 +25,25 @@
 - **Isp1160::updateIrq()** (2 connections) — `src/io/Isp1160.cpp`
 - **function** (2 connections)
 - **.reset()** (1 connections) — `src/io/Isp1160.hpp`
-- *... and 47 more nodes in this community*
+- **vector** (1 connections)
+- **atl_** (1 connections) — `src/io/Isp1160.hpp`
+- **atlbuflen_** (1 connections) — `src/io/Isp1160.hpp`
+- **atlPending_** (1 connections) — `src/io/Isp1160.hpp`
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [Community 662](Community_662.md) (14 shared connections)
-- [Community 562](Community_562.md) (6 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 354](Community_354.md) (3 shared connections)
+- [Community 475](Community_475.md) (12 shared connections)
+- [Community 585](Community_585.md) (5 shared connections)
+- [Community 53](Community_53.md) (4 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
 - [Community 481](Community_481.md) (2 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
 - [Community 22](Community_22.md) (1 shared connections)
 - [Community 91](Community_91.md) (1 shared connections)
 - [Community 378](Community_378.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 103 (82%)
-- INFERRED: 22 (18%)
+- EXTRACTED: 99 (88%)
+- INFERRED: 13 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

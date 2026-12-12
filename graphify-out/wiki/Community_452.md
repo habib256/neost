@@ -1,36 +1,32 @@
 # Community 452
 
-> 12 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **testSccEchoBrgConfig()** (8 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **vector** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
+- **ScreenFit** (10 connections) — `src/gui/StScreenView.cpp`
+- **fullH** (1 connections) — `src/gui/StScreenView.cpp`
+- **fullW** (1 connections) — `src/gui/StScreenView.cpp`
+- **h** (1 connections) — `src/gui/StScreenView.cpp`
+- **u0** (1 connections) — `src/gui/StScreenView.cpp`
+- **u1** (1 connections) — `src/gui/StScreenView.cpp`
+- **v0** (1 connections) — `src/gui/StScreenView.cpp`
+- **v1** (1 connections) — `src/gui/StScreenView.cpp`
+- **w** (1 connections) — `src/gui/StScreenView.cpp`
 
 ## Relationships
 
-- [Community 85](Community_85.md) (5 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_brg_config_logic.cpp`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (87%)
-- INFERRED: 3 (13%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 13
 
-> 188 nodes
+> 181 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,6 @@
 - **Audio** (17 connections) — `docs/IMPLEMENTED.md`
 - **Refermés** (14 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.setXsint()** (13 connections) — `src/core/DmaSound.hpp`
-- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
 - **.read8()** (10 connections) — `src/core/DmaSound.hpp`
 - **.mixSegment()** (9 connections) — `src/core/DmaSound.hpp`
 - **.mix()** (8 connections) — `src/core/DmaSound.hpp`
@@ -29,22 +28,23 @@
 - **6. Son DMA STE / Microwire / LMC1992 (dmaSnd.c)** (6 connections) — `docs/HATARI_MAPPING.md`
 - **.armFrameEnd()** (5 connections) — `src/core/DmaSound.hpp`
 - **.capPullLR()** (5 connections) — `src/core/DmaSound.hpp`
-- *... and 163 more nodes in this community*
+- **.fifoRefill()** (5 connections) — `src/core/DmaSound.hpp`
+- *... and 156 more nodes in this community*
 
 ## Relationships
 
 - [Community 7](Community_7.md) (21 shared connections)
-- [Community 20](Community_20.md) (15 shared connections)
-- [Community 14](Community_14.md) (10 shared connections)
+- [Community 20](Community_20.md) (14 shared connections)
 - [Community 6](Community_6.md) (9 shared connections)
 - [Community 475](Community_475.md) (8 shared connections)
+- [Community 65](Community_65.md) (8 shared connections)
 - [Community 481](Community_481.md) (7 shared connections)
 - [Community 28](Community_28.md) (7 shared connections)
 - [Community 91](Community_91.md) (6 shared connections)
+- [Community 118](Community_118.md) (6 shared connections)
 - [Community 467](Community_467.md) (6 shared connections)
-- [Community 94](Community_94.md) (5 shared connections)
 - [Community 10](Community_10.md) (5 shared connections)
-- [Community 25](Community_25.md) (3 shared connections)
+- [Community 155](Community_155.md) (4 shared connections)
 
 ## Source Files
 
@@ -65,8 +65,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 289 (68%)
-- INFERRED: 135 (32%)
+- EXTRACTED: 280 (67%)
+- INFERRED: 135 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

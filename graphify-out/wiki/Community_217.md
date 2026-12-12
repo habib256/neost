@@ -1,17 +1,11 @@
 # Community 217
 
-> 38 nodes
+> 32 nodes
 
 ## Key Concepts
 
 - **Unit** (38 connections) — `src/io/FalconIde.hpp`
-- **Import pour la 0.7.0** (8 connections) — `extern/moira/NEOST_VENDOR.md`
 - **array** (2 connections)
-- **Mise à jour amont du 2026-11-30 : `c6fbb4ea` → `67e7a468`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Mise à jour amont du 2026-12-03 : `57a7035f` → `5011f37f`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Mise à jour amont du 2026-12-06 : `5011f37f` → `b0c0c0f7`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Mise à jour amont du 2026-12-08 : `b0c0c0f7` → `6fe85982`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Mise à jour amont du 2026-12-11 — `990e3d57`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
 - **vector** (1 connections)
 - **action** (1 connections) — `src/io/FalconIde.hpp`
 - **block** (1 connections) — `src/io/FalconIde.hpp`
@@ -29,28 +23,30 @@
 - **head** (1 connections) — `src/io/FalconIde.hpp`
 - **irq** (1 connections) — `src/io/FalconIde.hpp`
 - **keepSettings** (1 connections) — `src/io/FalconIde.hpp`
-- *... and 13 more nodes in this community*
+- **lba** (1 connections) — `src/io/FalconIde.hpp`
+- **len** (1 connections) — `src/io/FalconIde.hpp`
+- **limit** (1 connections) — `src/io/FalconIde.hpp`
+- **multiple** (1 connections) — `src/io/FalconIde.hpp`
+- **packet** (1 connections) — `src/io/FalconIde.hpp`
+- **pendingError** (1 connections) — `src/io/FalconIde.hpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
+- [Community 571](Community_571.md) (3 shared connections)
 - [Community 64](Community_64.md) (2 shared connections)
-- [Community 213](Community_213.md) (2 shared connections)
 - [Community 634](Community_634.md) (1 shared connections)
 - [Community 502](Community_502.md) (1 shared connections)
 - [Community 435](Community_435.md) (1 shared connections)
-- [Community 424](Community_424.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/NEOST_VENDOR.md`
 - `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (88%)
-- INFERRED: 6 (12%)
+- EXTRACTED: 35 (90%)
+- INFERRED: 4 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

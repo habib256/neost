@@ -1,38 +1,36 @@
 # Community 415
 
-> 15 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
-- **condition_variable** (1 connections)
-- **mutex** (1 connections)
-- **size_t** (1 connections)
-- **pthread_t** (1 connections)
-- **cv** (1 connections) — `src/core/EmuFiber.cpp`
-- **fiber** (1 connections) — `src/core/EmuFiber.cpp`
-- **fiberTurn** (1 connections) — `src/core/EmuFiber.cpp`
-- **host** (1 connections) — `src/core/EmuFiber.cpp`
-- **m** (1 connections) — `src/core/EmuFiber.cpp`
-- **map** (1 connections) — `src/core/EmuFiber.cpp`
-- **mapBytes** (1 connections) — `src/core/EmuFiber.cpp`
-- **quit** (1 connections) — `src/core/EmuFiber.cpp`
-- **thread** (1 connections) — `src/core/EmuFiber.cpp`
-- **ucontext_t** (1 connections)
+- **.Ne2000()** (5 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::powerCycle()** (5 connections) — `src/io/Ne2000.cpp`
+- **.loadProm()** (4 connections) — `src/io/Ne2000.hpp`
+- **.powerUpConfig()** (3 connections) — `src/io/Ne2000.hpp`
+- **.setMac()** (3 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::reset()** (3 connections) — `src/io/Ne2000.cpp`
+- **.loadProm()** (2 connections) — `src/io/Ne2000.hpp`
+- **.powerUpConfig()** (2 connections) — `src/io/Ne2000.hpp`
+- **.reset()** (2 connections) — `src/io/Ne2000.hpp`
+- **.nicReset()** (2 connections) — `src/net/NetBackend.hpp`
 
 ## Relationships
 
-- [Community 59](Community_59.md) (2 shared connections)
+- [Community 89](Community_89.md) (9 shared connections)
+- [Community 197](Community_197.md) (3 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `src/io/Ne2000.cpp`
+- `src/io/Ne2000.hpp`
+- `src/net/NetBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (91%)
+- INFERRED: 2 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

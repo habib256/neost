@@ -1,6 +1,6 @@
 # Community 6
 
-> 259 nodes
+> 267 nodes
 
 ## Key Concepts
 
@@ -29,25 +29,26 @@
 - **.gpipEdges()** (8 connections) — `src/io/Mfp.hpp`
 - **.gpipUpdateInterrupt()** (8 connections) — `src/io/Mfp.hpp`
 - **.raise()** (8 connections) — `src/io/Mfp.hpp`
-- *... and 234 more nodes in this community*
+- *... and 242 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (59 shared connections)
-- [Community 467](Community_467.md) (51 shared connections)
+- [Community 20](Community_20.md) (62 shared connections)
+- [Community 467](Community_467.md) (53 shared connections)
 - [Community 7](Community_7.md) (43 shared connections)
-- [Community 10](Community_10.md) (37 shared connections)
-- [Community 481](Community_481.md) (11 shared connections)
+- [Community 10](Community_10.md) (34 shared connections)
+- [Community 196](Community_196.md) (16 shared connections)
+- [Community 214](Community_214.md) (10 shared connections)
 - [Community 13](Community_13.md) (9 shared connections)
-- [Community 214](Community_214.md) (9 shared connections)
-- [Community 196](Community_196.md) (9 shared connections)
-- [Community 71](Community_71.md) (8 shared connections)
+- [Community 481](Community_481.md) (7 shared connections)
+- [Community 71](Community_71.md) (7 shared connections)
 - [Community 475](Community_475.md) (6 shared connections)
 - [Community 25](Community_25.md) (6 shared connections)
-- [Community 499](Community_499.md) (6 shared connections)
+- [Community 499](Community_499.md) (4 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/CASE_STUDIES.md`
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/HATARI_MAPPING.md`
@@ -55,6 +56,8 @@
 - `src/core/Bus.cpp`
 - `src/core/Cpu68k.hpp`
 - `src/core/DmaSound.cpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
 - `src/io/Mfp.cpp`
 - `src/io/Mfp.hpp`
 - `src/io/PortDevices.hpp`
@@ -64,8 +67,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 442 (57%)
-- INFERRED: 328 (43%)
+- EXTRACTED: 453 (57%)
+- INFERRED: 341 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,38 +1,32 @@
 # Community 509
 
-> 10 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
-- **.atcLines()** (5 connections) — `src/core/Cpu68k.hpp`
-- **5.c Ce que NeoST a dû patcher pour le 68030 et ce qui serait à refaire** (4 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **busError** (1 connections) — `src/core/Cpu68k.hpp`
-- **ci** (1 connections) — `src/core/Cpu68k.hpp`
-- **fc** (1 connections) — `src/core/Cpu68k.hpp`
-- **logical** (1 connections) — `src/core/Cpu68k.hpp`
-- **modified** (1 connections) — `src/core/Cpu68k.hpp`
-- **physical** (1 connections) — `src/core/Cpu68k.hpp`
-- **wp** (1 connections) — `src/core/Cpu68k.hpp`
+- **make_respulse_test.py** (9 connections) — `tools/make_respulse_test.py`
+- **w()** (4 connections) — `tools/make_respulse_test.py`
+- **dbra()** (3 connections) — `tools/make_respulse_test.py`
+- **lea_pc()** (3 connections) — `tools/make_respulse_test.py`
+- **bra_s()** (2 connections) — `tools/make_respulse_test.py`
+- **l()** (2 connections) — `tools/make_respulse_test.py`
+- **label()** (2 connections) — `tools/make_respulse_test.py`
+- **wsum()** (2 connections) — `tools/make_respulse_test.py`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 321](Community_321.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
-- [Community 226](Community_226.md) (1 shared connections)
-- [Community 180](Community_180.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
+- [Community 95](Community_95.md) (4 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- `src/core/Cpu68k.hpp`
+- `tools/make_respulse_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (75%)
-- INFERRED: 4 (25%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

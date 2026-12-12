@@ -1,13 +1,12 @@
 # Community 20
 
-> 178 nodes
+> 145 nodes
 
 ## Key Concepts
 
 - **.runTo()** (110 connections) — `src/core/Scheduler.hpp`
 - **.read8()** (71 connections) — `src/io/Mfp.hpp`
 - **.nextDue()** (59 connections) — `src/core/Scheduler.hpp`
-- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
 - **.rawCyclesUntil()** (51 connections) — `src/core/Scheduler.hpp`
 - **.serialize()** (41 connections) — `src/core/Scheduler.hpp`
 - **.now()** (37 connections) — `src/core/Scheduler.hpp`
@@ -29,22 +28,23 @@
 - **testMfpUnderrun()** (16 connections) — `tests/mfp_underrun_logic.cpp`
 - **Rig** (15 connections) — `tests/ikbd_cpu_serial_logic.cpp`
 - **testMfpClock()** (15 connections) — `tests/mfp_clock_logic.cpp`
-- *... and 153 more nodes in this community*
+- **testMfpTimerLiveRead()** (15 connections) — `tests/selftest_logic.cpp`
+- *... and 120 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (90 shared connections)
-- [Community 467](Community_467.md) (81 shared connections)
-- [Community 6](Community_6.md) (59 shared connections)
-- [Community 475](Community_475.md) (49 shared connections)
-- [Community 7](Community_7.md) (32 shared connections)
-- [Community 10](Community_10.md) (28 shared connections)
+- [Community 214](Community_214.md) (93 shared connections)
+- [Community 467](Community_467.md) (76 shared connections)
+- [Community 6](Community_6.md) (62 shared connections)
+- [Community 475](Community_475.md) (51 shared connections)
+- [Community 7](Community_7.md) (26 shared connections)
 - [Community 292](Community_292.md) (20 shared connections)
 - [Community 334](Community_334.md) (20 shared connections)
-- [Community 13](Community_13.md) (15 shared connections)
-- [Community 71](Community_71.md) (13 shared connections)
-- [Community 195](Community_195.md) (13 shared connections)
-- [Community 85](Community_85.md) (13 shared connections)
+- [Community 191](Community_191.md) (16 shared connections)
+- [Community 13](Community_13.md) (14 shared connections)
+- [Community 195](Community_195.md) (12 shared connections)
+- [Community 270](Community_270.md) (12 shared connections)
+- [Community 10](Community_10.md) (11 shared connections)
 
 ## Source Files
 
@@ -55,6 +55,7 @@
 - `src/core/Scheduler.hpp`
 - `src/io/Fdc.hpp`
 - `src/io/Mfp.hpp`
+- `src/net/HayesModem.cpp`
 - `tests/blitter_reset_retention_logic.cpp`
 - `tests/blitter_rmw_logic.cpp`
 - `tests/dmasound_mono_logic.cpp`
@@ -67,12 +68,11 @@
 - `tests/ikbd_keycode_logic.cpp`
 - `tests/ikbd_response_logic.cpp`
 - `tests/ikbd_sci_framing_logic.cpp`
-- `tests/ikbd_sci_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 331 (34%)
-- INFERRED: 641 (66%)
+- EXTRACTED: 272 (30%)
+- INFERRED: 629 (70%)
 - AMBIGUOUS: 0 (0%)
 
 ---

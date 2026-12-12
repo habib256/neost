@@ -1,64 +1,50 @@
 # Community 151
 
-> 33 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **main()** (99 connections) — `src/headless/main_headless.cpp`
-- **Tracer** (25 connections) — `src/core/Tracer.hpp`
-- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
-- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
-- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
-- **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
-- **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
-- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
-- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
-- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
-- **.mfpPhaseForSeed()** (3 connections) — `src/core/Machine.hpp`
-- **.close()** (3 connections) — `src/core/Tracer.hpp`
-- **.~Tracer()** (3 connections) — `src/core/Tracer.hpp`
-- **argFrame()** (3 connections) — `src/headless/main_headless.cpp`
-- **.close()** (2 connections) — `src/core/Tracer.hpp`
-- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
-- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
-- **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
-- **usage()** (2 connections) — `src/headless/main_headless.cpp`
-- **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
-- **string** (1 connections)
-- *... and 8 more nodes in this community*
+- **program_load()** (23 connections) — `tools/run_falcon_dsp.py`
+- **program_streams()** (18 connections) — `tools/run_falcon_dsp.py`
+- **M68** (17 connections) — `tools/run_falcon_dsp.py`
+- **program_misc()** (17 connections) — `tools/run_falcon_dsp.py`
+- **program_adc()** (14 connections) — `tools/run_falcon_sound.py`
+- **program_ssi()** (13 connections) — `tools/run_falcon_sound.py`
+- **.emit()** (11 connections) — `tools/run_falcon_dsp.py`
+- **program_burst()** (9 connections) — `tools/run_falcon_dsp.py`
+- **m68_epilogue()** (8 connections) — `tools/run_falcon_dsp.py`
+- **m68_prologue()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.rel()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.label()** (7 connections) — `tools/run_falcon_dsp.py`
+- **.push_l()** (7 connections) — `tools/run_falcon_dsp.py`
+- **.xbios()** (7 connections) — `tools/run_falcon_dsp.py`
+- **m68_exec_lod()** (6 connections) — `tools/run_falcon_dsp.py`
+- **.l()** (6 connections) — `tools/run_falcon_dsp.py`
+- **m68_name()** (6 connections) — `tools/run_falcon_dsp.py`
+- **m68_wait_until()** (6 connections) — `tools/run_falcon_dsp.py`
+- **.words()** (2 connections) — `tools/run_falcon_dsp.py`
+- **exec_lod()** (2 connections) — `tools/run_falcon_dsp.py`
+- **wait_until()** (2 connections) — `tools/run_falcon_dsp.py`
+- **.__init__()** (1 connections) — `tools/run_falcon_dsp.py`
+- **cond3()** (1 connections) — `tools/run_falcon_dsp.py`
+- **cond4()** (1 connections) — `tools/run_falcon_dsp.py`
+- **cond5()** (1 connections) — `tools/run_falcon_dsp.py`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (15 shared connections)
-- [Community 70](Community_70.md) (6 shared connections)
-- [Community 114](Community_114.md) (6 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 220](Community_220.md) (5 shared connections)
-- [Community 196](Community_196.md) (5 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 303](Community_303.md) (4 shared connections)
-- [Community 185](Community_185.md) (4 shared connections)
-- [Community 47](Community_47.md) (4 shared connections)
-- [Community 179](Community_179.md) (4 shared connections)
-- [Community 354](Community_354.md) (3 shared connections)
+- [Community 154](Community_154.md) (15 shared connections)
+- [Community 325](Community_325.md) (10 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiInHost.hpp`
-- `src/core/Machine.hpp`
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
-- `src/gui/App.cpp`
-- `src/headless/main_headless.cpp`
+- `tools/run_falcon_dsp.py`
+- `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 85 (53%)
-- INFERRED: 74 (47%)
+- EXTRACTED: 84 (69%)
+- INFERRED: 37 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

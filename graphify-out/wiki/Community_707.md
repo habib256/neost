@@ -1,27 +1,28 @@
 # Community 707
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **HardDiskSlots** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **acsi** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ide** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **scsi** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **stkeyboard_layout_logic.cpp** (7 connections) — `tests/stkeyboard_layout_logic.cpp`
+- **testStKeyboardLayout()** (3 connections) — `tests/stkeyboard_layout_logic.cpp`
+- **check()** (2 connections) — `tests/stkeyboard_layout_logic.cpp`
 
 ## Relationships
 
-- [Community 79](Community_79.md) (2 shared connections)
-- [Community 609](Community_609.md) (1 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `tests/stkeyboard_layout_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (89%)
+- INFERRED: 1 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

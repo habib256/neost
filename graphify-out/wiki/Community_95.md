@@ -1,46 +1,63 @@
 # Community 95
 
-> 8 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
-- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **.falconAudio()** (7 connections) — `src/core/Machine.hpp`
-- **produceAudioFrame()** (5 connections) — `src/android/main_android.cpp`
-- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **2026-11-27 — Restes de la chasse : TAI au RESET, états forgés, web, fuzz des archives** (4 connections) — `CHANGELOG.md`
-- **.claimsDmaSnd()** (2 connections) — `src/core/Bus.hpp`
-- **filterAudio()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **.code()** (75 connections) — `tools/run_falcon_dsp.py`
+- **make_freqswitch_test.py** (9 connections) — `tools/make_freqswitch_test.py`
+- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
+- **make_poll_test.py** (9 connections) — `tools/make_poll_test.py`
+- **make_spec512_test.py** (9 connections) — `tools/make_spec512_test.py`
+- **make_vblank_test.py** (8 connections) — `tools/make_vblank_test.py`
+- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
+- **boot_disk()** (5 connections) — `tools/make_rtl_screen.py`
+- **w()** (5 connections) — `tools/make_vblank_test.py`
+- **delay()** (4 connections) — `tools/make_blankline_test.py`
+- **relative()** (4 connections) — `tools/make_blankline_test.py`
+- **w()** (4 connections) — `tools/make_poll_entry_test.py`
+- **w()** (4 connections) — `tools/make_poll_test.py`
+- **delay()** (4 connections) — `tools/make_vblank_test.py`
+- **relative()** (4 connections) — `tools/make_vblank_test.py`
+- **label()** (3 connections) — `tools/make_blankline_test.py`
+- **w()** (3 connections) — `tools/make_blankline_test.py`
+- **dbra()** (3 connections) — `tools/make_freqswitch_test.py`
+- **w()** (3 connections) — `tools/make_freqswitch_test.py`
+- **dbra()** (3 connections) — `tools/make_poll_entry_test.py`
+- **lea_pc()** (3 connections) — `tools/make_poll_entry_test.py`
+- **dbra()** (3 connections) — `tools/make_poll_test.py`
+- **lea_pc()** (3 connections) — `tools/make_poll_test.py`
+- **delay()** (3 connections) — `tools/make_rtl_screen.py`
+- **w()** (3 connections) — `tools/make_rtl_screen.py`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 121](Community_121.md) (3 shared connections)
-- [Community 609](Community_609.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 68](Community_68.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 262](Community_262.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
+- [Community 3](Community_3.md) (47 shared connections)
+- [Community 154](Community_154.md) (11 shared connections)
+- [Community 142](Community_142.md) (6 shared connections)
+- [Community 108](Community_108.md) (4 shared connections)
+- [Community 505](Community_505.md) (4 shared connections)
+- [Community 509](Community_509.md) (4 shared connections)
+- [Community 564](Community_564.md) (2 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
+- [Community 640](Community_640.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/main_android.cpp`
-- `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `tools/make_blankline_test.py`
+- `tools/make_freqswitch_test.py`
+- `tools/make_poll_entry_test.py`
+- `tools/make_poll_test.py`
+- `tools/make_rtl_screen.py`
+- `tools/make_spec512_test.py`
+- `tools/make_vblank_test.py`
+- `tools/run_falcon_dsp.py`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (39%)
-- INFERRED: 23 (61%)
+- EXTRACTED: 87 (54%)
+- INFERRED: 74 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

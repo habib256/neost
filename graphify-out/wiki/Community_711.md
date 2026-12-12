@@ -4,30 +4,23 @@
 
 ## Key Concepts
 
-- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (11 connections) — `docs/IMPLEMENTED.md`
-- **.readAnalog()** (2 connections) — `src/io/StePads.hpp`
+- **.yield()** (2 connections) — `src/core/EmuFiber.hpp`
+- **Blit HOG long sur le web et Android (2026-11-12)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 106](Community_106.md) (2 shared connections)
-- [Community 481](Community_481.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 262](Community_262.md) (1 shared connections)
-- [Community 377](Community_377.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
-- `src/io/StePads.hpp`
+- `CHANGELOG.md`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (17%)
-- INFERRED: 10 (83%)
+- EXTRACTED: 2 (67%)
+- INFERRED: 1 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

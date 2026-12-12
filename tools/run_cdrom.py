@@ -23,6 +23,7 @@ mêlée au PSG (--cd-audio audioin, piste en phase : une broche mono), et rien q
 pas branché ou que l'ADC n'écoute pas l'entrée choisie. Puis reprise d'état en pleine lecture.
 """
 import argparse
+import math
 import struct
 import subprocess
 import sys
@@ -404,7 +405,6 @@ SUB2, SUB3 = BASE + 0x9C0, BASE + 0x9E0
 def audio_track(in_phase: bool = False) -> bytes:
     """Sinus de 441 Hz ; voie droite opposée (défaut) ou en phase (in_phase : une entrée
     mono, comme « Audio In » du Falcon, mêle les deux voies et annulerait des voies opposées)."""
-    import math
     pcm = bytearray()
     for n in range(AUDIO_BLOCKS * 588):
         v = int(round(SINE_AMP * math.sin(2 * math.pi * n / 100)))
@@ -502,7 +502,6 @@ def read_wav(path: Path):
 def judge_sound(wav: Path, expect_on: bool, min_rms: float, in_phase: bool = False) -> tuple:
     """Rend (erreurs, mesures). Le sinus doit occuper ≈ PLAY_BLOCKS/75 s, à 441 Hz, voies opposées
     (in_phase : voies égales, cas d'une entrée mono)."""
-    import math
     rate, left, right = read_wav(wav)
     win = rate // 100                                                   # fenêtres de 10 ms
     rms = []
@@ -696,6 +695,10 @@ def main() -> int:
                         'FILE "mono.bin" BINARY\n  TRACK 02 AUDIO\n    INDEX 01 00:00:00\n')
         acmds = audio_commands(blocks)
         line_rms = SINE_AMP / 32768 / 2 ** 0.5 * 0.9
+        # Le signal qui traverse le codec passe aussi par le casque LM386.
+        # Rapport à la limite du banc avant cet étage, à la fréquence du test.
+        rc = 2 * math.pi * SINE_HZ * 33e-9
+        headphone_rms = 0.05 * math.hypot(1, rc * 10000) / math.hypot(1, rc * 25000)
         audio_cases = [
             ("TT SCSI target 3, line out", ["--machine", "tt", "--mem", "2m", "--scsi-cd", f"3={cue}"],
              scsi_cart(acmds, 3, False, audio_body(acmds)), False, True, line_rms),
@@ -706,7 +709,7 @@ def main() -> int:
              atapi_cart(acmds, 0xA0, audio_body(acmds)), True, True, line_rms),
             ("Falcon SCSI target 5, microphone jack through the codec ADC",
              ["--machine", "falcon", "--mem", "4m", "--scsi-cd", f"5={cue}", "--cd-audio", "mic"],
-             scsi_cart(acmds, 5, True, audio_body(acmds), falcon_mic_preamble), False, True, 0.05),
+             scsi_cart(acmds, 5, True, audio_body(acmds), falcon_mic_preamble), False, True, headphone_rms),
             ("Falcon ATAPI, microphone jack while the ADC listens to the PSG (TOS default)",
              ["--machine", "falcon", "--mem", "4m", "--ide-cd", f"0={cue}", "--cd-audio", "mic"],
              atapi_cart(acmds, 0xA0, audio_body(acmds), falcon_unmute_preamble), True, False, 0),
@@ -715,7 +718,7 @@ def main() -> int:
             # écoute le PSG, les deux voies du lecteur mêlées (piste en phase : voies égales).
             ("Falcon SCSI target 5, Audio In mixed with the PSG (ADC on the PSG)",
              ["--machine", "falcon", "--mem", "4m", "--scsi-cd", f"5={mono}", "--cd-audio", "audioin"],
-             scsi_cart(acmds, 5, True, audio_body(acmds), falcon_unmute_preamble), False, True, 0.05, True),
+             scsi_cart(acmds, 5, True, audio_body(acmds), falcon_unmute_preamble), False, True, headphone_rms, True),
             ("Falcon SCSI target 5, Audio In while the ADC listens to the microphone",
              ["--machine", "falcon", "--mem", "4m", "--scsi-cd", f"5={mono}", "--cd-audio", "audioin"],
              scsi_cart(acmds, 5, True, audio_body(acmds), falcon_mic_preamble), False, False, 0, True),

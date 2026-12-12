@@ -1,36 +1,31 @@
 # Community 496
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **ErrorModeRig** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **testSccRxErrorMode()** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **scc_rx_error_mode_logic.cpp** (6 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.lockError()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.pop()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.resetError()** (3 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.ErrorModeRig()** (2 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **main()** (2 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **Scc** (1 connections)
-- **channel** (1 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **scc** (1 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **Kind** (10 connections) — `tests/ipf_image_logic.cpp`
+- **BAD_DATA_CRC** (1 connections) — `tests/ipf_image_logic.cpp`
+- **BAD_ID_CRC** (1 connections) — `tests/ipf_image_logic.cpp`
+- **DELETED** (1 connections) — `tests/ipf_image_logic.cpp`
+- **NO_DAM** (1 connections) — `tests/ipf_image_logic.cpp`
+- **NORMAL** (1 connections) — `tests/ipf_image_logic.cpp`
+- **WEAK** (1 connections) — `tests/ipf_image_logic.cpp`
+- **WEAK_BYTE** (1 connections) — `tests/ipf_image_logic.cpp`
 
 ## Relationships
 
-- [Community 85](Community_85.md) (8 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
+- [Community 78](Community_78.md) (2 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_rx_error_mode_logic.cpp`
+- `tests/ipf_image_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (85%)
-- INFERRED: 5 (15%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

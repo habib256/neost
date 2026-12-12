@@ -1,6 +1,6 @@
 # Community 62
 
-> 57 nodes
+> 56 nodes
 
 ## Key Concepts
 
@@ -18,7 +18,6 @@
 - **Machine** (7 connections)
 - **Finger** (6 connections) — `src/android/main_android.cpp`
 - **saveDongles()** (6 connections) — `src/android/main_android.cpp`
-- **.pressPortButton()** (5 connections) — `src/core/Machine.hpp`
 - **.setTtSpeaker()** (5 connections) — `src/core/Machine.hpp`
 - **copyAsset()** (5 connections) — `src/android/main_android.cpp`
 - **injectClick()** (5 connections) — `src/android/main_android.cpp`
@@ -29,22 +28,23 @@
 - **saveRomChoice()** (4 connections) — `src/android/main_android.cpp`
 - **2026-11-18 — Web : commandes tactiles et plein écran sur iPhone** (4 connections) — `CHANGELOG.md`
 - **.slotOf()** (3 connections) — `src/android/main_android.cpp`
-- *... and 32 more nodes in this community*
+- **.ciin()** (3 connections) — `src/core/Cpu68k.cpp`
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (27 shared connections)
+- [Community 158](Community_158.md) (26 shared connections)
+- [Community 196](Community_196.md) (8 shared connections)
+- [Community 54](Community_54.md) (8 shared connections)
 - [Community 481](Community_481.md) (7 shared connections)
-- [Community 196](Community_196.md) (7 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 54](Community_54.md) (5 shared connections)
+- [Community 47](Community_47.md) (5 shared connections)
 - [Community 303](Community_303.md) (5 shared connections)
-- [Community 183](Community_183.md) (4 shared connections)
-- [Community 47](Community_47.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
 - [Community 296](Community_296.md) (3 shared connections)
 - [Community 130](Community_130.md) (3 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
 - [Community 79](Community_79.md) (2 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 125 (66%)
-- INFERRED: 65 (34%)
+- EXTRACTED: 124 (67%)
+- INFERRED: 62 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

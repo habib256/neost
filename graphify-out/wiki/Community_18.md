@@ -1,6 +1,6 @@
 # Community 18
 
-> 68 nodes
+> 53 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
 - **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
 - **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
-- **.readTrackStx()** (14 connections) — `src/io/Fdc.hpp`
 - **.writeSectorST()** (14 connections) — `src/io/Fdc.hpp`
 - **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
 - **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
@@ -23,42 +22,38 @@
 - **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
 - **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
 - **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
-- **Écarts voulus — ne pas réaligner** (11 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.stealBusCycles()** (10 connections) — `src/core/Bus.hpp`
-- **.billDmaCycles()** (10 connections) — `src/io/Fdc.hpp`
 - **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
 - **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
 - **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
-- *... and 43 more nodes in this community*
+- **.readSectorST()** (9 connections) — `src/io/Fdc.hpp`
+- **.bufferSize()** (9 connections) — `src/io/Fdc.hpp`
+- **.parseWrittenTrack()** (8 connections) — `src/io/Fdc.hpp`
+- **.readSectorStx()** (8 connections) — `src/io/Fdc.hpp`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (71 shared connections)
-- [Community 499](Community_499.md) (61 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 71](Community_71.md) (5 shared connections)
+- [Community 12](Community_12.md) (66 shared connections)
+- [Community 499](Community_499.md) (59 shared connections)
 - [Community 195](Community_195.md) (4 shared connections)
 - [Community 57](Community_57.md) (3 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 321](Community_321.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 - [Community 462](Community_462.md) (1 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
-- [Community 561](Community_561.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 408](Community_408.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 613](Community_613.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/FX68K_BENCH.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `src/core/Bus.hpp`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 246 (69%)
-- INFERRED: 109 (31%)
+- EXTRACTED: 220 (74%)
+- INFERRED: 76 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

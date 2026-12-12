@@ -1,6 +1,6 @@
 # Community 9
 
-> 149 nodes
+> 135 nodes
 
 ## Key Concepts
 
@@ -11,10 +11,8 @@
 - **.read16()** (28 connections) — `src/core/Bus.hpp`
 - **Rig** (27 connections) — `tests/gemdos_process_logic.cpp`
 - **testMmuMapping()** (26 connections) — `tests/mmu_logic.cpp`
-- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
 - **Rig** (19 connections) — `tests/gemdos_snapshot_logic.cpp`
 - **.setReg()** (19 connections) — `src/core/Cpu68k.hpp`
-- **testFalconNvram()** (19 connections) — `tests/falcon_nvram_logic.cpp`
 - **.setSr()** (18 connections) — `src/core/Cpu68k.hpp`
 - **testFalconScsi()** (18 connections) — `tests/falcon_scsi_logic.cpp`
 - **.setDirectory()** (17 connections) — `src/io/GemdosHd.hpp`
@@ -27,39 +25,41 @@
 - **testMmioFidelity()** (13 connections) — `tests/mmio_fidelity_logic.cpp`
 - **.MegaSteRig()** (12 connections) — `tests/blitter_rmw_logic.cpp`
 - **testMfpMmioDecode()** (12 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
 - **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- *... and 124 more nodes in this community*
+- **testBusMmioMirror()** (11 connections) — `tests/bus_mmio_mirror_logic.cpp`
+- **machineHasBlitter()** (10 connections) — `src/core/MachineType.hpp`
+- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
+- *... and 110 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (40 shared connections)
-- [Community 481](Community_481.md) (35 shared connections)
-- [Community 214](Community_214.md) (29 shared connections)
-- [Community 292](Community_292.md) (13 shared connections)
-- [Community 71](Community_71.md) (12 shared connections)
-- [Community 27](Community_27.md) (11 shared connections)
-- [Community 475](Community_475.md) (10 shared connections)
+- [Community 214](Community_214.md) (47 shared connections)
+- [Community 65](Community_65.md) (26 shared connections)
+- [Community 27](Community_27.md) (15 shared connections)
+- [Community 14](Community_14.md) (13 shared connections)
+- [Community 481](Community_481.md) (12 shared connections)
+- [Community 475](Community_475.md) (11 shared connections)
 - [Community 430](Community_430.md) (10 shared connections)
 - [Community 380](Community_380.md) (10 shared connections)
-- [Community 163](Community_163.md) (10 shared connections)
-- [Community 86](Community_86.md) (9 shared connections)
-- [Community 723](Community_723.md) (8 shared connections)
+- [Community 292](Community_292.md) (10 shared connections)
+- [Community 71](Community_71.md) (9 shared connections)
+- [Community 487](Community_487.md) (9 shared connections)
+- [Community 86](Community_86.md) (7 shared connections)
 
 ## Source Files
 
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/StateArchive.hpp`
+- `src/core/MachineType.hpp`
 - `src/headless/main_headless.cpp`
 - `src/io/GemdosHd.hpp`
 - `tests/acia_odd_byte_logic.cpp`
 - `tests/blitter_reset_retention_logic.cpp`
 - `tests/blitter_rmw_logic.cpp`
 - `tests/bus_mmio_mirror_logic.cpp`
+- `tests/crossbar_logic.cpp`
 - `tests/dmasound_mmio_state_logic.cpp`
 - `tests/falcon_blitter_cpu030_logic.cpp`
-- `tests/falcon_nvram_logic.cpp`
 - `tests/falcon_scsi_logic.cpp`
 - `tests/fdc_timing_logic.cpp`
 - `tests/gemdos_content_logic.cpp`
@@ -71,8 +71,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 253 (38%)
-- INFERRED: 412 (62%)
+- EXTRACTED: 231 (38%)
+- INFERRED: 384 (62%)
 - AMBIGUOUS: 0 (0%)
 
 ---

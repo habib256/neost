@@ -1,11 +1,14 @@
 # Community 180
 
-> 28 nodes
+> 38 nodes
 
 ## Key Concepts
 
 - **Regs030** (28 connections) — `src/core/Cpu68k.hpp`
 - **Regs030** (26 connections) — `src/core/Cpu68k.hpp`
+- **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
+- **.atcLines()** (5 connections) — `src/core/Cpu68k.hpp`
+- **5.c Ce que NeoST a dû patcher pour le 68030 et ce qui serait à refaire** (4 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **Cpu68k::regs030()** (2 connections) — `src/core/Cpu68k.cpp`
 - **caar** (2 connections) — `src/core/Cpu68k.hpp`
 - **cacr** (2 connections) — `src/core/Cpu68k.hpp`
@@ -26,26 +29,25 @@
 - **mmusr** (2 connections) — `src/core/Cpu68k.hpp`
 - **msp** (2 connections) — `src/core/Cpu68k.hpp`
 - **sfc** (2 connections) — `src/core/Cpu68k.hpp`
-- **srp** (2 connections) — `src/core/Cpu68k.hpp`
-- **tc** (2 connections) — `src/core/Cpu68k.hpp`
-- **tt0** (2 connections) — `src/core/Cpu68k.hpp`
-- *... and 3 more nodes in this community*
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 509](Community_509.md) (1 shared connections)
-- [Community 321](Community_321.md) (1 shared connections)
+- [Community 27](Community_27.md) (6 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
+- [Community 65](Community_65.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - `src/core/Cpu68k.cpp`
 - `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 66 (94%)
+- INFERRED: 4 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 220
 
-> 77 nodes
+> 76 nodes
 
 ## Key Concepts
 
@@ -20,7 +20,6 @@
 - **App::midiLearnUids()** (4 connections) — `src/gui/App.cpp`
 - **MidiInHost::openEndpoints()** (4 connections) — `src/audio/MidiInHost.cpp`
 - **MidiInHost::openNames()** (4 connections) — `src/audio/MidiInHost.cpp`
-- **MidiInHost::readerLoop()** (4 connections) — `src/audio/MidiInHost.cpp`
 - **size_t** (4 connections)
 - **Device** (4 connections)
 - **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (4 connections) — `CHANGELOG.md`
@@ -29,22 +28,23 @@
 - **MidiInHost::available()** (3 connections) — `src/audio/MidiInHost.cpp`
 - **MidiInHost::close()** (3 connections) — `src/audio/MidiInHost.cpp`
 - **string** (3 connections)
-- *... and 52 more nodes in this community*
+- **size_t** (3 connections)
+- *... and 51 more nodes in this community*
 
 ## Relationships
 
 - [Community 52](Community_52.md) (8 shared connections)
-- [Community 573](Community_573.md) (6 shared connections)
+- [Community 573](Community_573.md) (8 shared connections)
+- [Community 118](Community_118.md) (6 shared connections)
+- [Community 139](Community_139.md) (6 shared connections)
 - [Community 214](Community_214.md) (6 shared connections)
-- [Community 151](Community_151.md) (5 shared connections)
-- [Community 139](Community_139.md) (4 shared connections)
-- [Community 86](Community_86.md) (4 shared connections)
+- [Community 47](Community_47.md) (3 shared connections)
 - [Community 93](Community_93.md) (3 shared connections)
-- [Community 118](Community_118.md) (2 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
 - [Community 54](Community_54.md) (2 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,7 +56,7 @@
 ## Audit Trail
 
 - EXTRACTED: 145 (85%)
-- INFERRED: 26 (15%)
+- INFERRED: 25 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---
