@@ -1,12 +1,16 @@
 # Community 129
 
-> 53 nodes
+> 69 nodes
 
 ## Key Concepts
 
 - **CdImage** (42 connections) — `src/io/CdImage.hpp`
+- **CdImage.cpp** (31 connections) — `src/io/CdImage.cpp`
 - **Track** (21 connections) — `src/io/CdImage.hpp`
 - **.insert()** (16 connections) — `src/io/CdRom.hpp`
+- **.openCue()** (10 connections) — `src/io/CdImage.hpp`
+- **string** (9 connections)
+- **.open()** (8 connections) — `src/io/CdImage.hpp`
 - **File** (6 connections) — `src/io/CdImage.hpp`
 - **Session** (6 connections) — `src/io/CdImage.hpp`
 - **string** (6 connections)
@@ -14,33 +18,30 @@
 - **.path()** (5 connections) — `src/io/CdImage.hpp`
 - **.sessions()** (5 connections) — `src/io/CdImage.hpp`
 - **.path()** (5 connections) — `src/io/CdRom.hpp`
+- **.close()** (4 connections) — `src/io/CdImage.hpp`
+- **.fail()** (4 connections) — `src/io/CdImage.hpp`
+- **.openIso()** (4 connections) — `src/io/CdImage.hpp`
 - **.swap()** (4 connections) — `src/io/CdImage.hpp`
+- **parseMsf()** (4 connections) — `src/io/CdImage.cpp`
+- **parseNum()** (4 connections) — `src/io/CdImage.cpp`
+- **words()** (4 connections) — `src/io/CdImage.cpp`
 - **vector** (4 connections)
 - **.catalog()** (3 connections) — `src/io/CdImage.hpp`
 - **.error()** (3 connections) — `src/io/CdImage.hpp`
 - **.rawStored()** (3 connections) — `src/io/CdImage.hpp`
-- **.disc()** (3 connections) — `src/io/CdRom.hpp`
-- **CdImage::close()** (2 connections) — `src/io/CdImage.cpp`
-- **CdImage::hasAudio()** (2 connections) — `src/io/CdImage.cpp`
-- **kRaw** (2 connections) — `src/io/CdImage.hpp`
-- **.hasAudio()** (1 connections) — `src/io/CdImage.hpp`
-- **.CdImage()** (1 connections) — `src/io/CdImage.hpp`
-- **.operator=()** (1 connections) — `src/io/CdImage.hpp`
-- **function** (1 connections)
-- **string** (1 connections)
-- **string** (1 connections)
-- *... and 28 more nodes in this community*
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [Community 53](Community_53.md) (28 shared connections)
-- [Community 289](Community_289.md) (8 shared connections)
+- [Community 53](Community_53.md) (37 shared connections)
 - [Community 548](Community_548.md) (4 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
 - [Community 333](Community_333.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
 - [Community 609](Community_609.md) (1 shared connections)
+- [Community 662](Community_662.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 90 (81%)
-- INFERRED: 21 (19%)
+- EXTRACTED: 137 (85%)
+- INFERRED: 25 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

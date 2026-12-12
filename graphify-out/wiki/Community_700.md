@@ -1,27 +1,36 @@
 # Community 700
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
-- **file** (1 connections) — `src/android/AndroidRoms.hpp`
-- **label** (1 connections) — `src/android/AndroidRoms.hpp`
-- **machine** (1 connections) — `src/android/AndroidRoms.hpp`
+- **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
+- **Chasse aux P3 ; format d'état v67 (2026-11-12)** (7 connections) — `CHANGELOG.md`
+- **.fps()** (3 connections) — `src/core/Pacing.hpp`
+- **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
+- **cpuHzInt()** (3 connections) — `src/core/Pacing.hpp`
+- **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
 
 ## Relationships
 
-- [Community 594](Community_594.md) (1 shared connections)
-- [Community 234](Community_234.md) (1 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 91](Community_91.md) (3 shared connections)
+- [Community 377](Community_377.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
+- [Community 255](Community_255.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidRoms.hpp`
+- `CHANGELOG.md`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (55%)
+- INFERRED: 9 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,32 +1,33 @@
 # Community 590
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **SystemVariable** (8 connections) — `src/core/HeatMapView.hpp`
-- **systemVariables()** (5 connections) — `src/core/HeatMapView.cpp`
-- **systemVariableAt()** (4 connections) — `src/core/HeatMapView.cpp`
-- **addr** (1 connections) — `src/core/HeatMapView.hpp`
-- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **name** (1 connections) — `src/core/HeatMapView.hpp`
-- **what** (1 connections) — `src/core/HeatMapView.hpp`
+- **FirstResetRig** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.FirstResetRig()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **Scc** (1 connections)
+- **channel** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **scc** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (3 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
+- [Community 214](Community_214.md) (4 shared connections)
+- [Community 270](Community_270.md) (3 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `tests/scc_first_error_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (86%)
-- INFERRED: 2 (14%)
+- EXTRACTED: 16 (84%)
+- INFERRED: 3 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

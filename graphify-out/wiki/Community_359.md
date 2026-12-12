@@ -1,47 +1,38 @@
 # Community 359
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **whenUnparked()** (17 connections) — `src/web/main_web.cpp`
-- **neost_mount_hd()** (8 connections) — `src/web/main_web.cpp`
-- **neost_load_state()** (5 connections) — `src/web/main_web.cpp`
-- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
-- **Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30)** (5 connections) — `CHANGELOG.md`
-- **announceDriveA()** (4 connections) — `src/web/main_web.cpp`
-- **neost_hard_reset()** (4 connections) — `src/web/main_web.cpp`
-- **neost_mount_disk()** (4 connections) — `src/web/main_web.cpp`
-- **neost_plug_port()** (4 connections) — `src/web/main_web.cpp`
-- **neost_reset()** (4 connections) — `src/web/main_web.cpp`
-- **neost_set_cart_key()** (4 connections) — `src/web/main_web.cpp`
-- **neost_set_joy_deadzone()** (3 connections) — `src/web/main_web.cpp`
-- **function** (2 connections)
+- **ResetRig** (11 connections) — `tests/scc_channel_reset_logic.cpp`
+- **testSccChannelReset()** (7 connections) — `tests/scc_channel_reset_logic.cpp`
+- **scc_channel_reset_logic.cpp** (6 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.control()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.configure()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.resetChannel()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.ResetRig()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.pending()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.pop()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
+- **main()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_channel_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (23 shared connections)
-- [Community 62](Community_62.md) (3 shared connections)
-- [Community 64](Community_64.md) (2 shared connections)
-- [Community 445](Community_445.md) (2 shared connections)
-- [Community 372](Community_372.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 252](Community_252.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 270](Community_270.md) (3 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/web/main_web.cpp`
+- `tests/scc_channel_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (81%)
-- INFERRED: 10 (19%)
+- EXTRACTED: 28 (88%)
+- INFERRED: 4 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

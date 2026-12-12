@@ -4,56 +4,41 @@
 
 ## Key Concepts
 
-- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **MFloat80.cpp** (11 connections) — `extern/moira/Moira/FPU/MFloat80.cpp`
-- **.fromInt()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
-- **Int** (4 connections) — `extern/moira/Moira/StrWriter.h`
-- **.toInt32()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.fromInteger()** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **.str()** (3 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **.Ims()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **.Int()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **string** (1 connections)
-- **divisor** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **quotient** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **rem** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **small** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **unit** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **sz** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **Sector** (22 connections) — `src/io/StxImage.hpp`
+- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
+- **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
+- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
+- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **pData** (1 connections) — `src/io/StxImage.hpp`
+- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
+- **pTiming** (1 connections) — `src/io/StxImage.hpp`
+- **readTime** (1 connections) — `src/io/StxImage.hpp`
+- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
+- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
+- **sttDataLength** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 63](Community_63.md) (10 shared connections)
-- [Community 98](Community_98.md) (8 shared connections)
-- [Community 202](Community_202.md) (7 shared connections)
-- [Community 74](Community_74.md) (6 shared connections)
-- [Community 145](Community_145.md) (5 shared connections)
-- [Community 109](Community_109.md) (3 shared connections)
-- [Community 2](Community_2.md) (2 shared connections)
-- [Community 112](Community_112.md) (2 shared connections)
-- [Community 97](Community_97.md) (2 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
+- [Community 275](Community_275.md) (1 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.cpp`
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `extern/moira/Moira/FPU/FpuFormats.h`
-- `extern/moira/Moira/FPU/MFloat80.cpp`
-- `extern/moira/Moira/FPU/MFloat80.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/Moira/StrWriter.h`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 71 (95%)
-- INFERRED: 4 (5%)
+- EXTRACTED: 22 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

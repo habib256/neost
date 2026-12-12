@@ -1,50 +1,43 @@
 # Community 299
 
-> 21 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **run_os_judges.py** (29 connections) — `tools/run_os_judges.py`
-- **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
-- **case_mint()** (9 connections) — `tools/run_os_judges.py`
-- **case_hddriver()** (7 connections) — `tools/run_os_judges.py`
-- **headless()** (6 connections) — `tools/run_os_judges.py`
-- **mint_tree()** (6 connections) — `tools/run_os_judges.py`
-- **judge_mint()** (5 connections) — `tools/run_os_judges.py`
-- **launcher()** (5 connections) — `tools/run_os_judges.py`
-- **main()** (5 connections) — `tools/run_os_judges.py`
-- **media()** (5 connections) — `tools/run_os_judges.py`
-- **mp_probe()** (5 connections) — `tools/run_os_judges.py`
-- **make_image()** (4 connections) — `tools/run_os_judges.py`
-- **prg()** (4 connections) — `tools/run_os_judges.py`
-- **rom()** (4 connections) — `tools/run_os_judges.py`
-- **words()** (4 connections) — `tools/run_os_judges.py`
-- **mget()** (3 connections) — `tools/run_os_judges.py`
-- **sha256()** (3 connections) — `tools/run_os_judges.py`
-- **typed()** (2 connections) — `tools/run_os_judges.py`
-- **CompletedProcess** (1 connections)
-- **Mxalloc(16 Kio, ST) ; [Mfree] ; lecture du bloc ; Cconws ; Pterm0.** (1 connections) — `tools/run_os_judges.py`
-- **PRG d'AUTO : Mshrink à 2 Kio, puis Pexec(0, path, args) et Pterm0.** (1 connections) — `tools/run_os_judges.py`
+- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.EchoClockRig()** (6 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **vector** (1 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
 
 ## Relationships
 
-- [Community 142](Community_142.md) (10 shared connections)
-- [Community 48](Community_48.md) (5 shared connections)
-- [Community 18](Community_18.md) (4 shared connections)
-- [Community 565](Community_565.md) (3 shared connections)
-- [Community 41](Community_41.md) (3 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
-- [Community 412](Community_412.md) (2 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 270](Community_270.md) (4 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_os_judges.py`
+- `tests/scc_echo_tx_clock_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 76 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (75%)
+- INFERRED: 8 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

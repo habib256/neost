@@ -1,25 +1,28 @@
 # Community 714
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
-- **.equal()** (1 connections) — `tests/rtc_write_only_logic.cpp`
-- **count** (1 connections) — `tests/rtc_write_only_logic.cpp`
-- **failures** (1 connections) — `tests/rtc_write_only_logic.cpp`
+- **MapKey** (8 connections) — `src/core/HeatMapView.hpp`
+- **Clear** (1 connections) — `src/core/HeatMapView.hpp`
+- **GoTo** (1 connections) — `src/core/HeatMapView.hpp`
+- **None** (1 connections) — `src/core/HeatMapView.hpp`
+- **ZoomIn** (1 connections) — `src/core/HeatMapView.hpp`
+- **ZoomOut** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 113](Community_113.md) (1 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/rtc_write_only_logic.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

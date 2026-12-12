@@ -1,61 +1,60 @@
 # Community 26
 
-> 61 nodes
+> 59 nodes
 
 ## Key Concepts
 
-- **Ikbd.cpp** (91 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
-- **.firmwareEventTime()** (15 connections) — `src/io/Ikbd.hpp`
-- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
-- **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
-- **.trace()** (10 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::bootRom()** (10 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
-- **.pushRxDelayed()** (9 connections) — `src/io/Ikbd.hpp`
-- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
-- **.mouseEvent()** (8 connections) — `src/io/Ikbd.hpp`
-- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
-- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onRxDeliver()** (8 connections) — `src/io/Ikbd.cpp`
-- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
-- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
-- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
-- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
-- **.raiseIfReady()** (6 connections) — `src/io/Ikbd.hpp`
-- **.readJoystickState()** (6 connections) — `src/io/Ikbd.hpp`
-- **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
-- **.sendAbsMousePos()** (6 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
-- *... and 36 more nodes in this community*
+- **Fdc::updateReadTrack()** (17 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateWriteTrack()** (17 connections) — `src/io/Fdc.cpp`
+- **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
+- **.readTrackStx()** (14 connections) — `src/io/Fdc.hpp`
+- **.writeSectorST()** (14 connections) — `src/io/Fdc.hpp`
+- **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
+- **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
+- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
+- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
+- **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
+- **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
+- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
+- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
+- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
+- **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
+- **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
+- **.readSectorST()** (9 connections) — `src/io/Fdc.hpp`
+- **.bufferSize()** (9 connections) — `src/io/Fdc.hpp`
+- **.parseWrittenTrack()** (8 connections) — `src/io/Fdc.hpp`
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [Community 7](Community_7.md) (56 shared connections)
-- [Community 6](Community_6.md) (25 shared connections)
-- [Community 410](Community_410.md) (13 shared connections)
-- [Community 405](Community_405.md) (8 shared connections)
-- [Community 398](Community_398.md) (8 shared connections)
-- [Community 423](Community_423.md) (5 shared connections)
-- [Community 475](Community_475.md) (5 shared connections)
-- [Community 467](Community_467.md) (4 shared connections)
-- [Community 662](Community_662.md) (4 shared connections)
-- [Community 496](Community_496.md) (3 shared connections)
-- [Community 364](Community_364.md) (3 shared connections)
-- [Community 438](Community_438.md) (3 shared connections)
+- [Community 12](Community_12.md) (70 shared connections)
+- [Community 499](Community_499.md) (53 shared connections)
+- [Community 195](Community_195.md) (4 shared connections)
+- [Community 57](Community_57.md) (3 shared connections)
+- [Community 275](Community_275.md) (2 shared connections)
+- [Community 402](Community_402.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 462](Community_462.md) (1 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 217 (74%)
-- INFERRED: 77 (26%)
+- EXTRACTED: 226 (74%)
+- INFERRED: 80 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

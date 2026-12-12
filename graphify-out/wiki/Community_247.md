@@ -1,41 +1,53 @@
 # Community 247
 
-> 14 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlush40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **StateArchive** (37 connections) — `src/core/StateArchive.hpp`
+- **.raw()** (15 connections) — `src/core/StateArchive.hpp`
+- **.podVec()** (10 connections) — `src/core/StateArchive.hpp`
+- **.serializeTtVideo()** (9 connections) — `src/core/Shifter.hpp`
+- **vector** (7 connections)
+- **.backupSaver()** (5 connections) — `src/core/StateArchive.hpp`
+- **.backupLoader()** (4 connections) — `src/core/StateArchive.hpp`
+- **.blankSaver()** (4 connections) — `src/core/StateArchive.hpp`
+- **.trialLoader()** (4 connections) — `src/core/StateArchive.hpp`
+- **.blankLoader()** (3 connections) — `src/core/StateArchive.hpp`
+- **.operator()()** (2 connections) — `src/core/StateArchive.hpp`
+- **StateArchive** (2 connections)
+- **capacity_** (1 connections) — `src/core/StateArchive.hpp`
+- **checked_** (1 connections) — `src/core/StateArchive.hpp`
+- **fixed_** (1 connections) — `src/core/StateArchive.hpp`
+- **in_** (1 connections) — `src/core/StateArchive.hpp`
+- **inEnd_** (1 connections) — `src/core/StateArchive.hpp`
+- **out_** (1 connections) — `src/core/StateArchive.hpp`
+- **written_** (1 connections) — `src/core/StateArchive.hpp`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (16 shared connections)
-- [Community 112](Community_112.md) (4 shared connections)
-- [Community 284](Community_284.md) (3 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 370](Community_370.md) (1 shared connections)
+- [Community 10](Community_10.md) (14 shared connections)
+- [Community 292](Community_292.md) (11 shared connections)
+- [Community 214](Community_214.md) (7 shared connections)
+- [Community 163](Community_163.md) (5 shared connections)
+- [Community 86](Community_86.md) (4 shared connections)
+- [Community 533](Community_533.md) (2 shared connections)
+- [Community 46](Community_46.md) (2 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
+- [Community 360](Community_360.md) (2 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 727](Community_727.md) (1 shared connections)
+- [Community 662](Community_662.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- `src/core/Shifter.hpp`
+- `src/core/StateArchive.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (67%)
-- INFERRED: 15 (33%)
+- EXTRACTED: 64 (76%)
+- INFERRED: 20 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

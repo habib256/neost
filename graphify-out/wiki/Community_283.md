@@ -1,53 +1,44 @@
 # Community 283
 
-> 17 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Labels** (10 connections) — `src/io/Ncr5380.hpp`
-- **.serializeIdentity()** (10 connections) — `src/io/Ncr5380.hpp`
-- **.mountedPath()** (10 connections) — `src/io/Acsi.hpp`
-- **.serializeIdentity()** (9 connections) — `src/io/FalconIde.hpp`
-- **.imageFingerprint()** (7 connections) — `src/io/Acsi.hpp`
-- **.serializeIdentity()** (6 connections) — `src/io/TtScsi.hpp`
-- **.writeOverlay()** (3 connections) — `src/io/Acsi.hpp`
-- **.imageFingerprint()** (2 connections) — `src/io/FalconIde.hpp`
-- **.imageFingerprint()** (2 connections) — `src/io/Ncr5380.hpp`
-- **string** (2 connections)
-- **StateArchive** (2 connections)
-- **bounds** (1 connections) — `src/io/Ncr5380.hpp`
-- **changed** (1 connections) — `src/io/Ncr5380.hpp`
-- **media** (1 connections) — `src/io/Ncr5380.hpp`
-- **protocol** (1 connections) — `src/io/Ncr5380.hpp`
-- **size** (1 connections) — `src/io/Ncr5380.hpp`
-- **writeMode** (1 connections) — `src/io/Ncr5380.hpp`
+- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.data()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.dma()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **live** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 
 ## Relationships
 
-- [Community 292](Community_292.md) (7 shared connections)
-- [Community 103](Community_103.md) (6 shared connections)
-- [Community 548](Community_548.md) (5 shared connections)
-- [Community 64](Community_64.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 62](Community_62.md) (2 shared connections)
-- [Community 723](Community_723.md) (1 shared connections)
-- [Community 53](Community_53.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
+- [Community 195](Community_195.md) (4 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 171](Community_171.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Acsi.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Ncr5380.hpp`
-- `src/io/TtScsi.hpp`
+- `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (55%)
-- INFERRED: 23 (45%)
+- EXTRACTED: 29 (85%)
+- INFERRED: 5 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

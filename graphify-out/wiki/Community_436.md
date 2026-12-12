@@ -1,13 +1,14 @@
 # Community 436
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Sector** (13 connections) — `src/io/WrittenTrack.hpp`
+- **Sector** (14 connections) — `src/io/WrittenTrack.hpp`
 - **vector** (1 connections)
 - **data** (1 connections) — `src/io/WrittenTrack.hpp`
 - **dataCrcOk** (1 connections) — `src/io/WrittenTrack.hpp`
+- **dataPos** (1 connections) — `src/io/WrittenTrack.hpp`
 - **deleted** (1 connections) — `src/io/WrittenTrack.hpp`
 - **hasData** (1 connections) — `src/io/WrittenTrack.hpp`
 - **hd** (1 connections) — `src/io/WrittenTrack.hpp`
@@ -20,7 +21,7 @@
 
 ## Relationships
 
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
@@ -28,7 +29,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

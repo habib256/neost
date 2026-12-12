@@ -1,10 +1,9 @@
 # Community 334
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **gemdos_content_logic.cpp** (24 connections) — `tests/gemdos_content_logic.cpp`
 - **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
 - **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
 - **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
@@ -21,18 +20,17 @@
 
 ## Relationships
 
-- [Community 430](Community_430.md) (21 shared connections)
-- [Community 475](Community_475.md) (6 shared connections)
+- [Community 430](Community_430.md) (20 shared connections)
+- [Community 475](Community_475.md) (10 shared connections)
 - [Community 333](Community_333.md) (4 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
 - [Community 214](Community_214.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 662](Community_662.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 255](Community_255.md) (1 shared connections)
 - [Community 150](Community_150.md) (1 shared connections)
+- [Community 247](Community_247.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
 - [Community 321](Community_321.md) (1 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
@@ -40,8 +38,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 78 (89%)
-- INFERRED: 10 (11%)
+- EXTRACTED: 64 (86%)
+- INFERRED: 10 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

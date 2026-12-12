@@ -1,10 +1,9 @@
 # Community 205
 
-> 19 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **check_shell_tools.py** (16 connections) — `tools/check_shell_tools.py`
 - **ppm_flicker.py** (8 connections) — `tools/ppm_flicker.py`
 - **flicker()** (7 connections) — `tools/ppm_flicker.py`
 - **PpmCases** (6 connections) — `tools/check_shell_tools.py`
@@ -17,22 +16,14 @@
 - **read_ppm()** (3 connections) — `tools/ppm_flicker.py`
 - **main()** (2 connections) — `tools/ppm_flicker.py`
 - **.setUp()** (1 connections) — `tools/check_shell_tools.py`
-- **Régressions des scripts shell de mesure et de restauration, dans un faux dépôt…** (1 connections) — `tools/check_shell_tools.py`
 - **(largeur, hauteur, octets RVB) d'un PPM binaire 8 bits, ou ValueError.** (1 connections) — `tools/ppm_flicker.py`
 - **Compte les pixels qui changent entre captures PPM consécutives (flicker). Usage…** (1 connections) — `tools/ppm_flicker.py`
 - **Nombre de pixels différents, ou None si les deux images n'ont pas la même…** (1 connections) — `tools/ppm_flicker.py`
 - **(paires comparées, [(trame avant, trame après, pixels)]) sur les trames…** (1 connections) — `tools/ppm_flicker.py`
-- **tarfile** (1 connections)
 
 ## Relationships
 
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 131](Community_131.md) (2 shared connections)
-- [Community 351](Community_351.md) (2 shared connections)
-- [Community 412](Community_412.md) (1 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
+- [Community 81](Community_81.md) (5 shared connections)
 
 ## Source Files
 
@@ -41,7 +32,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 42 (100%)
+- EXTRACTED: 29 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

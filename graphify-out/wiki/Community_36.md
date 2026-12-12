@@ -1,60 +1,56 @@
 # Community 36
 
-> 63 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **FpuEnv** (135 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **Scope** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **Precision** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.flags()** (6 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.collectFlags()** (5 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **.toInt64Truncated()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.setPrecision()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.toInt64()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **FpuEnv::asin()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::atan()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::atanh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **.clearFlags()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **FpuEnv::cos()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::cosh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::etox()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::etoxm1()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::log10()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::log2()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::logn()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::lognp1()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **.precision()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.serialize()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **FpuEnv::sin()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::sincos()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::sinh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- *... and 38 more nodes in this community*
+- **run_etalons.py** (35 connections) — `tools/run_etalons.py`
+- **main()** (15 connections) — `tools/run_etalons.py`
+- **run_one()** (14 connections) — `tools/run_etalons.py`
+- **run_timed()** (10 connections) — `tools/run_etalons.py`
+- **oracle_scan_pick()** (8 connections) — `tools/run_etalons.py`
+- **.check_cases()** (7 connections) — `tools/check_suite_result.py`
+- **Path** (7 connections)
+- **run_headless_capture()** (6 connections) — `tools/run_etalons.py`
+- **CoverageTests** (5 connections) — `tools/check_suite_result.py`
+- **compare_shots()** (5 connections) — `tools/run_etalons.py`
+- **headless_cmd()** (5 connections) — `tools/run_etalons.py`
+- **missing_disk()** (5 connections) — `tools/run_etalons.py`
+- **oracle_blocker()** (5 connections) — `tools/run_etalons.py`
+- **run_hatari_oracle()** (5 connections) — `tools/run_etalons.py`
+- **verify_refs()** (5 connections) — `tools/run_etalons.py`
+- **oracle_env()** (4 connections) — `tools/run_etalons.py`
+- **_ref_content()** (4 connections) — `tools/run_etalons.py`
+- **resolve_ref()** (4 connections) — `tools/run_etalons.py`
+- **uses_media()** (4 connections) — `tools/run_etalons.py`
+- **ensure_disk()** (3 connections) — `tools/run_etalons.py`
+- **ladder_errors()** (3 connections) — `tools/run_etalons.py`
+- **load_manifest()** (3 connections) — `tools/run_etalons.py`
+- **_png_dims()** (3 connections) — `tools/run_etalons.py`
+- **rom_is_free()** (3 connections) — `tools/run_etalons.py`
+- **_run_one_buffered()** (3 connections) — `tools/run_etalons.py`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 202](Community_202.md) (67 shared connections)
-- [Community 63](Community_63.md) (57 shared connections)
-- [Community 145](Community_145.md) (24 shared connections)
-- [Community 98](Community_98.md) (11 shared connections)
-- [Community 284](Community_284.md) (3 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 97](Community_97.md) (2 shared connections)
-- [Community 74](Community_74.md) (2 shared connections)
-- [Community 201](Community_201.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 81](Community_81.md) (12 shared connections)
+- [Community 142](Community_142.md) (5 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 253](Community_253.md) (1 shared connections)
+- [Community 161](Community_161.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
-- `extern/moira/Moira/FPU/FpuEnv.cpp`
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- `CHANGELOG.md`
+- `tools/check_suite_result.py`
+- `tools/run_etalons.py`
 
 ## Audit Trail
 
-- EXTRACTED: 203 (86%)
-- INFERRED: 34 (14%)
+- EXTRACTED: 105 (96%)
+- INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

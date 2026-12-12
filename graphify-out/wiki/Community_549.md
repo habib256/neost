@@ -1,29 +1,35 @@
 # Community 549
 
-> 7 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Comparaison des cœurs libretro** (7 connections) — `docs/LIBRETRO.md`
-- **Bureau sur Mega STE, TT et Falcon** (1 connections) — `docs/LIBRETRO.md`
-- **Configuration matérielle par liste** (1 connections) — `docs/LIBRETRO.md`
-- **Mesure sur Atari ST** (1 connections) — `docs/LIBRETRO.md`
-- **Récupération après arrêt du CPU** (1 connections) — `docs/LIBRETRO.md`
-- **Réglages de la souris relative** (1 connections) — `docs/LIBRETRO.md`
-- **État de réveil vidéo ST** (1 connections) — `docs/LIBRETRO.md`
+- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
+- **string** (7 connections)
+- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
+- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
+- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
+- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
+- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
+- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
+- **bytes** (1 connections) — `src/io/StxImage.hpp`
+- **present** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 609](Community_609.md) (1 shared connections)
+- [Community 67](Community_67.md) (7 shared connections)
+- [Community 88](Community_88.md) (7 shared connections)
+- [Community 298](Community_298.md) (2 shared connections)
+- [Community 275](Community_275.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/LIBRETRO.md`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 25 (76%)
+- INFERRED: 8 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

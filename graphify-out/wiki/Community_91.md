@@ -1,72 +1,61 @@
 # Community 91
 
-> 39 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **.restartLostSession_()** (36 connections) — `src/core/Machine.hpp`
-- **.loadStateBody_()** (22 connections) — `src/core/Machine.hpp`
-- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
-- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
-- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
-- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
-- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
-- **.falconNvram()** (14 connections) — `src/core/Bus.hpp`
-- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
-- **consumeUsbNatRequests()** (12 connections) — `src/gui/AppLoop.cpp`
-- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
-- **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
-- **.enabled()** (11 connections) — `src/io/Ne2000.hpp`
-- **.etherApply()** (10 connections) — `src/gui/App.hpp`
-- **.natApply()** (10 connections) — `src/gui/App.hpp`
-- **.sessionConfig()** (10 connections) — `src/core/Machine.hpp`
-- **.enableEtherNec()** (9 connections) — `src/core/Machine.hpp`
-- **loadRtcFromConfig()** (9 connections) — `src/gui/App.cpp`
-- **snapshotRtc()** (9 connections) — `src/gui/App.cpp`
-- **App::hardwareOptionsApply()** (8 connections) — `src/gui/App.cpp`
-- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
-- **.netUsbeeEnabled()** (8 connections) — `src/core/Machine.hpp`
-- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
-- **.open()** (7 connections) — `src/net/NatBackend.hpp`
-- **.disableNetUsbee()** (7 connections) — `src/core/Machine.hpp`
-- *... and 14 more nodes in this community*
+- **testPacing()** (21 connections) — `tests/selftest_logic.cpp`
+- **AudioPacer** (15 connections) — `src/core/Pacing.hpp`
+- **FramePacer** (13 connections) — `src/core/Pacing.hpp`
+- **.resync()** (7 connections) — `src/core/Pacing.hpp`
+- **.runDue()** (7 connections) — `src/core/Pacing.hpp`
+- **.due()** (6 connections) — `src/core/Pacing.hpp`
+- **frameMillis()** (6 connections) — `src/core/Pacing.hpp`
+- **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
+- **.nominalSamplesForFrame()** (4 connections) — `src/core/Pacing.hpp`
+- **.setSpeed()** (4 connections) — `src/core/Pacing.hpp`
+- **A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)** (4 connections) — `CHANGELOG.md`
+- **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
+- **.advance()** (3 connections) — `src/core/Pacing.hpp`
+- **.maxCatchUp()** (3 connections) — `src/core/Pacing.hpp`
+- **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
+- **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
+- **.nextDueMs()** (2 connections) — `src/core/Pacing.hpp`
+- **guestAudioRate()** (2 connections) — `src/core/Pacing.hpp`
+- **validMachineSpeed()** (2 connections) — `src/core/Pacing.hpp`
+- **Restes de la chasse : fiches, horloge GEMDOS, STX, Android ; format d'état v65 (2026-11-12)** (2 connections) — `CHANGELOG.md`
+- **.carry()** (1 connections) — `src/core/Pacing.hpp`
+- **kMaxAdjust** (1 connections) — `src/core/Pacing.hpp`
+- **kServoDivisor** (1 connections) — `src/core/Pacing.hpp`
+- **volSmooth_** (1 connections) — `src/core/Pacing.hpp`
+- **armed_** (1 connections) — `src/core/Pacing.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (21 shared connections)
-- [Community 594](Community_594.md) (20 shared connections)
-- [Community 10](Community_10.md) (19 shared connections)
-- [Community 292](Community_292.md) (16 shared connections)
-- [Community 196](Community_196.md) (12 shared connections)
-- [Community 40](Community_40.md) (10 shared connections)
-- [Community 9](Community_9.md) (10 shared connections)
-- [Community 89](Community_89.md) (10 shared connections)
-- [Community 6](Community_6.md) (9 shared connections)
-- [Community 573](Community_573.md) (8 shared connections)
-- [Community 47](Community_47.md) (8 shared connections)
-- [Community 1](Community_1.md) (7 shared connections)
+- [Community 475](Community_475.md) (5 shared connections)
+- [Community 560](Community_560.md) (3 shared connections)
+- [Community 700](Community_700.md) (3 shared connections)
+- [Community 233](Community_233.md) (3 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 402](Community_402.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
 
 ## Source Files
 
-- `linux/README.md`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/CartridgeKey.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Isp1160.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/Ne2000.hpp`
-- `src/net/NatBackend.hpp`
+- `CHANGELOG.md`
+- `src/core/Pacing.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 95 (32%)
-- INFERRED: 198 (68%)
+- EXTRACTED: 48 (64%)
+- INFERRED: 27 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---
