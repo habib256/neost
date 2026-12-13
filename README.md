@@ -293,6 +293,28 @@ too: its images are unpacked once into `archives/` next to `neost.cfg`, the firs
 a second in B. Disks named as a set, *(Disk 1 of 2)* or *_a* and *_b*, follow each other
 with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd> or the status bar. IPF uses NeoST's own decoder, no libcapsimage.
 
+**Code wheels.** Open **Cheats → Code wheel** to try the example or load a local
+UTF-8 TSV file. Enter an outer label, an inner label, and an answer on each row.
+Each combination can appear once. The rings follow the order in which the labels
+first appear. Each selector supports up to 64 positions.
+
+```tsv
+outer	inner	answer
+North	Copper	14
+North	Tin	26
+East	Copper	51
+East	Tin	63
+```
+
+If a wheel gives several answers for the same alignment, use the four columns
+`outer`, `inner`, `window`, and `answer` to add a **Window** selector.
+
+For `dial.tsv`, place optional `dial.outer.png`, `dial.inner.png`, and
+`dial.background.png` images beside the file. The background stays fixed. Use
+square PNGs with transparent corners, up to 1024 × 1024 pixels. Put
+each ring's first position at twelve o'clock and space its other positions evenly
+clockwise. Use the arrows or selectors to align the rings and copy the answer.
+
 **Hard disks.** Drop a *folder* on the window and it becomes **C:** through GEMDOS
 redirection. A ZIP with a `.prg` or `.tos` and no floppy image is unpacked and
 mounted the same way, with its companion files. Open the program from the Atari desktop.

@@ -1,46 +1,49 @@
 # Community 228
 
-> 20 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
-- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
-- **.data()** (3 connections) — `tests/fdc_acsi_logic.cpp`
-- **.ack()** (3 connections) — `tests/fdc_acsi_logic.cpp`
-- **.advance()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.start()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.irq()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **live** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **Ne2000.cpp** (34 connections) — `src/io/Ne2000.cpp`
+- **.readReg()** (7 connections) — `src/io/Ne2000.hpp`
+- **.writeReg()** (7 connections) — `src/io/Ne2000.hpp`
+- **.page3Write()** (4 connections) — `src/io/Ne2000.hpp`
+- **.cartRead()** (3 connections) — `src/io/Ne2000.hpp`
+- **.loadConfig()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page0Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page0Write()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page1Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page1Write()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page2Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page3Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::powerUpConfig()** (3 connections) — `src/io/Ne2000.cpp`
+- **.remoteDmaReadByte()** (2 connections) — `src/io/Ne2000.hpp`
+- **.transmit()** (2 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::advanceRemoteDma()** (2 connections) — `src/io/Ne2000.cpp`
+- **Ne2000::loadConfig()** (2 connections) — `src/io/Ne2000.cpp`
+- **Ne2000::loadProm()** (2 connections) — `src/io/Ne2000.cpp`
 
 ## Relationships
 
-- [Community 377](Community_377.md) (3 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 451](Community_451.md) (2 shared connections)
-- [Community 195](Community_195.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 89](Community_89.md) (17 shared connections)
+- [Community 445](Community_445.md) (9 shared connections)
+- [Community 319](Community_319.md) (4 shared connections)
+- [Community 504](Community_504.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 733](Community_733.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_acsi_logic.cpp`
+- `src/io/Ne2000.cpp`
+- `src/io/Ne2000.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 52 (81%)
+- INFERRED: 12 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

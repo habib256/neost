@@ -1,15 +1,13 @@
 # Community 185
 
-> 27 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **SymbolTable** (23 connections) — `src/core/Symbols.hpp`
-- **Symbols.cpp** (18 connections) — `src/core/Symbols.cpp`
 - **.load()** (8 connections) — `src/core/Symbols.hpp`
 - **.lookup()** (8 connections) — `src/core/Symbols.hpp`
 - **.loadTosProgram()** (7 connections) — `src/core/Symbols.hpp`
-- **sstream** (7 connections)
 - **string** (6 connections)
 - **Sym** (5 connections) — `src/core/Symbols.hpp`
 - **.loadSymText()** (5 connections) — `src/core/Symbols.hpp`
@@ -29,22 +27,19 @@
 - **addressMask_** (1 connections) — `src/core/Symbols.hpp`
 - **byName_** (1 connections) — `src/core/Symbols.hpp`
 - **addr** (1 connections) — `src/core/Symbols.hpp`
-- *... and 2 more nodes in this community*
+- **name** (1 connections) — `src/core/Symbols.hpp`
+- **syms_** (1 connections) — `src/core/Symbols.hpp`
 
 ## Relationships
 
-- [Community 121](Community_121.md) (7 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
+- [Community 319](Community_319.md) (10 shared connections)
+- [Community 121](Community_121.md) (6 shared connections)
 - [Community 24](Community_24.md) (3 shared connections)
 - [Community 221](Community_221.md) (2 shared connections)
-- [Community 151](Community_151.md) (2 shared connections)
-- [Community 427](Community_427.md) (2 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 124](Community_124.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 300](Community_300.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 64 (82%)
-- INFERRED: 14 (18%)
+- EXTRACTED: 49 (78%)
+- INFERRED: 14 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

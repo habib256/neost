@@ -1,26 +1,25 @@
 # Community 677
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
-- **_flopwr_twice_prg()** (3 connections) — `tools/run_libretro.py`
-- **until()** (1 connections) — `tools/run_libretro.py`
-- **Flopwr de `first` (piste 79, face 1, secteur 9) du lecteur `dev`, « ONE! » à…** (1 connections) — `tools/run_libretro.py`
-- **Écritures jetées puis gardées en cours de partie, en A puis en B : la copie…** (1 connections) — `tools/run_libretro.py`
+- **WatchKind** (4 connections) — `src/core/Cpu68k.hpp`
+- **WatchRead** (1 connections) — `src/core/Cpu68k.hpp`
+- **WatchReadWrite** (1 connections) — `src/core/Cpu68k.hpp`
+- **WatchWrite** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (5 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

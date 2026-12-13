@@ -1,39 +1,43 @@
 # Community 373
 
-> 15 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **FatImage** (16 connections) — `tests/selftest_logic.cpp`
-- **.fat()** (4 connections) — `tests/selftest_logic.cpp`
-- **.folder()** (4 connections) — `tests/selftest_logic.cpp`
-- **.entry()** (3 connections) — `tests/selftest_logic.cpp`
-- **.file()** (3 connections) — `tests/selftest_logic.cpp`
-- **.catalog()** (3 connections) — `tests/selftest_logic.cpp`
-- **.pick()** (3 connections) — `tests/selftest_logic.cpp`
-- **.FatImage()** (2 connections) — `tests/selftest_logic.cpp`
-- **.autoFolder()** (2 connections) — `tests/selftest_logic.cpp`
-- **.bootable()** (1 connections) — `tests/selftest_logic.cpp`
-- **img** (1 connections) — `tests/selftest_logic.cpp`
-- **kData** (1 connections) — `tests/selftest_logic.cpp`
-- **kRoot** (1 connections) — `tests/selftest_logic.cpp`
-- **next** (1 connections) — `tests/selftest_logic.cpp`
-- **slot** (1 connections) — `tests/selftest_logic.cpp`
+- **CdImage.cpp** (31 connections) — `src/io/CdImage.cpp`
+- **.openCue()** (10 connections) — `src/io/CdImage.hpp`
+- **string** (9 connections)
+- **.open()** (8 connections) — `src/io/CdImage.hpp`
+- **.close()** (4 connections) — `src/io/CdImage.hpp`
+- **.fail()** (4 connections) — `src/io/CdImage.hpp`
+- **.openIso()** (4 connections) — `src/io/CdImage.hpp`
+- **parseMsf()** (4 connections) — `src/io/CdImage.cpp`
+- **parseNum()** (4 connections) — `src/io/CdImage.cpp`
+- **words()** (4 connections) — `src/io/CdImage.cpp`
+- **lower()** (3 connections) — `src/io/CdImage.cpp`
+- **upper()** (3 connections) — `src/io/CdImage.cpp`
+- **CdImage::~CdImage()** (2 connections) — `src/io/CdImage.cpp`
+- **le16()** (2 connections) — `src/io/CdImage.cpp`
+- **le32()** (2 connections) — `src/io/CdImage.cpp`
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 282](Community_282.md) (1 shared connections)
-- [Community 246](Community_246.md) (1 shared connections)
+- [Community 53](Community_53.md) (9 shared connections)
+- [Community 129](Community_129.md) (8 shared connections)
+- [Community 319](Community_319.md) (6 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_logic.cpp`
+- `src/io/CdImage.cpp`
+- `src/io/CdImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 54 (90%)
+- INFERRED: 6 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

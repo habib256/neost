@@ -1,29 +1,29 @@
 # Community 650
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **case_video_formats()** (6 connections) — `tools/run_libretro.py`
-- **_env()** (4 connections) — `tools/run_libretro.py`
-- **_env()** (2 connections) — `tools/run_libretro.py`
-- **frames()** (1 connections) — `tools/run_libretro.py`
-- **_video()** (1 connections) — `tools/run_libretro.py`
-- **Frontends 16 bits : pixels, pas de ligne et clavier virtuel, y compris sans…** (1 connections) — `tools/run_libretro.py`
+- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
+- **.chaosRead()** (2 connections) — `src/io/Ikbd.hpp`
+- **.checkPressedKey()** (2 connections) — `src/io/Ikbd.hpp`
+- **.transbeauce2Read()** (2 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 7](Community_7.md) (5 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (83%)
+- INFERRED: 2 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

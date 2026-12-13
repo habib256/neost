@@ -1,25 +1,26 @@
 # Community 744
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **case_auto_insert_b()** (5 connections) — `tools/run_libretro.py`
-- **drive()** (2 connections) — `tools/run_libretro.py`
-- **swap_in_a()** (2 connections) — `tools/run_libretro.py`
-- **La disquette sœur va dans B lors de l'insertion en A et se restaure avec l'état.** (1 connections) — `tools/run_libretro.py`
+- **Ikbd::loadMcuRom()** (4 connections) — `src/io/IkbdMcu.cpp`
+- **.setMcuRom()** (2 connections) — `src/io/Ikbd.hpp`
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/io/Ikbd.hpp`
+- `src/io/IkbdMcu.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

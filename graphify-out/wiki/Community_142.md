@@ -1,65 +1,60 @@
 # Community 142
 
-> 41 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **main()** (98 connections) — `src/headless/main_headless.cpp`
-- **Tracer** (25 connections) — `src/core/Tracer.hpp`
-- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
-- **serialLoopbackSelfTest()** (7 connections) — `src/headless/main_headless.cpp`
-- **argKeys()** (6 connections) — `src/headless/main_headless.cpp`
-- **stScancode()** (6 connections) — `src/headless/main_headless.cpp`
-- **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
-- **Machine** (5 connections)
-- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
-- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
-- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
-- **.mfpPhaseForSeed()** (3 connections) — `src/core/Machine.hpp`
-- **.close()** (3 connections) — `src/core/Tracer.hpp`
-- **.close()** (3 connections) — `src/core/Tracer.hpp`
-- **.~Tracer()** (3 connections) — `src/core/Tracer.hpp`
-- **argFrame()** (3 connections) — `src/headless/main_headless.cpp`
-- **argKey()** (3 connections) — `src/headless/main_headless.cpp`
-- **Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
-- **.irqAsserted()** (2 connections) — `src/io/Ne2000.hpp`
-- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
-- **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
-- *... and 16 more nodes in this community*
+- **HayesModem.cpp** (37 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
+- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
+- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
+- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
+- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
+- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
+- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
+- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
+- **.out()** (7 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
+- **string** (7 connections)
+- **dial_** (6 connections) — `src/net/HayesModem.hpp`
+- **.dropIncoming()** (6 connections) — `src/net/HayesModem.hpp`
+- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
+- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
+- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
+- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
+- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
+- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
+- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (14 shared connections)
-- [Community 182](Community_182.md) (7 shared connections)
-- [Community 56](Community_56.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 47](Community_47.md) (6 shared connections)
-- [Community 319](Community_319.md) (5 shared connections)
-- [Community 9](Community_9.md) (5 shared connections)
-- [Community 70](Community_70.md) (5 shared connections)
-- [Community 40](Community_40.md) (4 shared connections)
-- [Community 179](Community_179.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 89](Community_89.md) (3 shared connections)
+- [Community 56](Community_56.md) (26 shared connections)
+- [Community 466](Community_466.md) (12 shared connections)
+- [Community 573](Community_573.md) (7 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 608](Community_608.md) (2 shared connections)
+- [Community 227](Community_227.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Machine.hpp`
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
-- `src/headless/Observe.hpp`
-- `src/headless/main_headless.cpp`
-- `src/io/Ne2000.hpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 97 (55%)
-- INFERRED: 80 (45%)
+- EXTRACTED: 97 (72%)
+- INFERRED: 38 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

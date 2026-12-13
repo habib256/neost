@@ -1,6 +1,6 @@
 # Community 225
 
-> 22 nodes
+> 21 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **Blitter::accessCycles()** (3 connections) — `src/core/Blitter.cpp`
 - **Port hôte vu du 68030** (3 connections) — `docs/FALCON_BRINGUP.md`
 - **2026-12-04 — Falcon030 : le port hôte du DSP au rythme du 68030** (2 connections) — `CHANGELOG.md`
-- **Audio CD** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Démarrer jusqu’au bureau** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Lecteur de CD-ROM** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Ce que montre le banc (2026-12-05)** (1 connections) — `docs/FALCON_BRINGUP.md`
@@ -31,15 +30,15 @@
 
 - [Community 163](Community_163.md) (3 shared connections)
 - [Community 125](Community_125.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 451](Community_451.md) (2 shared connections)
 - [Community 128](Community_128.md) (2 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
 - [Community 71](Community_71.md) (1 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
-- [Community 543](Community_543.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
-- [Community 370](Community_370.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
@@ -52,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 31 (65%)
-- INFERRED: 17 (35%)
+- EXTRACTED: 31 (66%)
+- INFERRED: 16 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

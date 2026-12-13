@@ -4,31 +4,23 @@
 
 ## Key Concepts
 
-- **falconCpuName()** (6 connections) — `src/core/MachineType.hpp`
-- **presetQuery()** (6 connections) — `src/web/main_web.cpp`
-- **neost_preset_query()** (4 connections) — `src/web/main_web.cpp`
-- **string** (1 connections)
+- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
+- **Mfp** (1 connections)
+- **Rtc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 68](Community_68.md) (4 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/MachineType.hpp`
-- `src/web/main_web.cpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (64%)
-- INFERRED: 5 (36%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

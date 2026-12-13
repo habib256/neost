@@ -1,38 +1,35 @@
 # Community 452
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **follow()** (8 connections) — `tests/hog_rig.hpp`
-- **unpark()** (7 connections) — `tests/hog_rig.hpp`
-- **park()** (6 connections) — `tests/hog_rig.hpp`
-- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
-- **bare()** (5 connections) — `tests/hog_rig.hpp`
-- **boot()** (5 connections) — `tests/hog_rig.hpp`
-- **Machine** (5 connections)
-- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
-- **resign()** (3 connections) — `tests/hog_rig.hpp`
-- **vector** (3 connections)
-- **unique_ptr** (2 connections)
+- **VideoGeometry** (10 connections) — `src/core/Shifter.hpp`
+- **Frame** (6 connections) — `src/core/Shifter.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
+- **displayLines** (1 connections) — `src/core/Shifter.hpp`
+- **dispStartLine** (1 connections) — `src/core/Shifter.hpp`
+- **lineEndCycle** (1 connections) — `src/core/Shifter.hpp`
+- **linesPerFrame** (1 connections) — `src/core/Shifter.hpp`
+- **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
+- **geo** (1 connections) — `src/core/Shifter.hpp`
+- **mode** (1 connections) — `src/core/Shifter.hpp`
+- **startRes** (1 connections) — `src/core/Shifter.hpp`
+- **sync** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (8 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/hog_rig.hpp`
-- `tests/state_refusal_logic.cpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (58%)
-- INFERRED: 15 (42%)
+- EXTRACTED: 14 (93%)
+- INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

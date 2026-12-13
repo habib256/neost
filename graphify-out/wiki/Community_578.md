@@ -4,30 +4,27 @@
 
 ## Key Concepts
 
-- **Rig** (9 connections) — `tests/mfp_pulse_logic.cpp`
-- **.advance()** (3 connections) — `tests/mfp_pulse_logic.cpp`
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **expiredA** (1 connections) — `tests/mfp_pulse_logic.cpp`
-- **expiredB** (1 connections) — `tests/mfp_pulse_logic.cpp`
-- **mfp** (1 connections) — `tests/mfp_pulse_logic.cpp`
-- **sched** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **Phase** (8 connections) — `src/io/Ncr5380.hpp`
+- **Command** (1 connections) — `src/io/Ncr5380.hpp`
+- **DataIn** (1 connections) — `src/io/Ncr5380.hpp`
+- **DataOut** (1 connections) — `src/io/Ncr5380.hpp`
+- **Free** (1 connections) — `src/io/Ncr5380.hpp`
+- **MessageIn** (1 connections) — `src/io/Ncr5380.hpp`
+- **MessageOut** (1 connections) — `src/io/Ncr5380.hpp`
+- **Status** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 370](Community_370.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_pulse_logic.cpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (82%)
-- INFERRED: 2 (18%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,35 +1,30 @@
 # Community 728
 
-> 9 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **fdc_track_id_location_logic.cpp** (14 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **testFdcTrackIdLocation()** (6 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **trackImage()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.equal()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **vector** (1 connections)
-- **count** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.requestParkedAbort()** (3 connections) — `src/core/Machine.hpp`
+- **Blit HOG long sur le web et Android (2026-11-12)** (3 connections) — `CHANGELOG.md`
+- **.yield()** (2 connections) — `src/core/EmuFiber.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (8 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 154](Community_154.md) (1 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_track_id_location_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/EmuFiber.hpp`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 3 (50%)
+- INFERRED: 3 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

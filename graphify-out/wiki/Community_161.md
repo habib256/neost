@@ -1,55 +1,55 @@
 # Community 161
 
-> 25 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **cpu_swap_gate.py** (29 connections) — `tools/cpu_swap_gate.py`
-- **main()** (11 connections) — `tools/cpu_swap_gate.py`
-- **Scenario** (7 connections) — `tools/cpu_swap_gate.py`
-- **scenarios()** (7 connections) — `tools/cpu_swap_gate.py`
-- **megaste_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
-- **replay_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
-- **collection_scenarios()** (5 connections) — `tools/cpu_swap_gate.py`
-- **run()** (5 connections) — `tools/cpu_swap_gate.py`
-- **assemble_at_speed()** (4 connections) — `tools/cpu_swap_gate.py`
-- **etalon_scenarios()** (4 connections) — `tools/cpu_swap_gate.py`
-- **build()** (4 connections) — `tools/cpu_swap_gate.py`
-- **__init__()** (3 connections) — `tools/cpu_swap_gate.py`
-- **compare()** (3 connections) — `tools/cpu_swap_gate.py`
-- **build()** (3 connections) — `tools/cpu_swap_gate.py`
-- **self_blit()** (3 connections) — `tools/cpu_swap_gate.py`
-- **suite_of()** (2 connections) — `tools/cpu_swap_gate.py`
-- **build()** (1 connections) — `tools/cpu_swap_gate.py`
-- **diag()** (1 connections) — `tools/cpu_swap_gate.py`
-- **build()** (1 connections) — `tools/cpu_swap_gate.py`
-- **Assemble une sonde pour le Mega STE : `move.b #$40,$FF8E0D` (SCU : MFP…** (1 connections) — `tools/cpu_swap_gate.py`
-- **Le blitter écrit sa RAM de demi-teinte ($FF8A00), le CPU la relit, puis le…** (1 connections) — `tools/cpu_swap_gate.py`
-- **(id, statut, empreintes). Statut : 'ok', ou 'skip: …', ou 'error: …'.** (1 connections) — `tools/cpu_swap_gate.py`
-- **None si accord ; sinon la description de la première divergence.** (1 connections) — `tools/cpu_swap_gate.py`
-- **dataclasses** (1 connections)
-- **typing** (1 connections)
+- **CompDisks.cpp** (27 connections) — `src/io/CompDisks.cpp`
+- **string** (22 connections)
+- **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
+- **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
+- **.find()** (9 connections) — `src/io/CompDisks.hpp`
+- **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
+- **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
+- **.load()** (7 connections) — `src/io/CompDisks.hpp`
+- **.loadSupplement()** (7 connections) — `src/io/CompDisks.hpp`
+- **.loadFromText()** (6 connections) — `src/io/CompDisks.hpp`
+- **.loadLegendIndex()** (6 connections) — `src/io/CompDisks.hpp`
+- **.loadLocalIndex()** (6 connections) — `src/io/CompDisks.hpp`
+- **.loadFingerprints()** (5 connections) — `src/io/CompDisks.hpp`
+- **.loadLgdIndex()** (5 connections) — `src/io/CompDisks.hpp`
+- **lowerAscii()** (5 connections) — `src/io/CompDisks.cpp`
+- **normalizedStem()** (5 connections) — `src/io/CompDisks.cpp`
+- **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
+- **stemOf()** (5 connections) — `src/io/CompDisks.cpp`
+- **diskLetters()** (4 connections) — `src/io/CompDisks.cpp`
+- **normalizedSuperGauStem()** (4 connections) — `src/io/CompDisks.cpp`
+- **readText()** (4 connections) — `src/io/CompDisks.cpp`
+- **LocalIndex** (1 connections)
 
 ## Relationships
 
-- [Community 478](Community_478.md) (8 shared connections)
-- [Community 576](Community_576.md) (3 shared connections)
-- [Community 36](Community_36.md) (3 shared connections)
-- [Community 435](Community_435.md) (2 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
+- [Community 300](Community_300.md) (15 shared connections)
+- [Community 392](Community_392.md) (11 shared connections)
+- [Community 699](Community_699.md) (5 shared connections)
+- [Community 24](Community_24.md) (5 shared connections)
+- [Community 319](Community_319.md) (4 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/cpu_swap_gate.py`
+- `src/io/CompDisks.cpp`
+- `src/io/CompDisks.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 58 (87%)
-- INFERRED: 9 (13%)
+- EXTRACTED: 90 (81%)
+- INFERRED: 21 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

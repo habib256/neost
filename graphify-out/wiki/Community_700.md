@@ -4,10 +4,10 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **.equal()** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **count** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_acsi_logic.cpp`
+- **.expect()** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **count** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_acsi_logic.cpp`
 
 ## Relationships
 
@@ -15,7 +15,7 @@
 
 ## Source Files
 
-- `tests/acsi_capacity_limit_logic.cpp`
+- `tests/fdc_acsi_logic.cpp`
 
 ## Audit Trail
 

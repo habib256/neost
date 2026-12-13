@@ -1,39 +1,40 @@
 # Community 406
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **appimage_ls.py** (9 connections) — `tools/appimage_ls.py`
-- **names_of()** (7 connections) — `tools/appimage_ls.py`
-- **metadata()** (6 connections) — `tools/appimage_ls.py`
-- **squashfs()** (6 connections) — `tools/check_net_helpers.py`
-- **AppImageCases** (5 connections) — `tools/check_net_helpers.py`
-- **.names()** (5 connections) — `tools/check_net_helpers.py`
-- **superblock()** (4 connections) — `tools/appimage_ls.py`
-- **.test_inflated_block_is_bounded()** (4 connections) — `tools/check_net_helpers.py`
-- **.test_names_are_listed()** (3 connections) — `tools/check_net_helpers.py`
-- **.test_tables_outside_the_file()** (3 connections) — `tools/check_net_helpers.py`
-- **main()** (2 connections) — `tools/appimage_ls.py`
-- **Offset du superbloc squashfs 4.0/gzip, ou None.** (1 connections) — `tools/appimage_ls.py`
-- **Concatène les blocs de métadonnées squashfs de [start, end). Format d'un bloc :…** (1 connections) — `tools/appimage_ls.py`
-- **ELF factice + superbloc squashfs 4.0/gzip + blocs de métadonnées.** (1 connections) — `tools/check_net_helpers.py`
+- **ScreenGeometry** (12 connections) — `src/core/HeatMapView.hpp`
+- **ScreenSpot** (10 connections) — `src/core/HeatMapView.hpp`
+- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
+- **base** (1 connections) — `src/core/HeatMapView.hpp`
+- **fetchBytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **lines** (1 connections) — `src/core/HeatMapView.hpp`
+- **planes** (1 connections) — `src/core/HeatMapView.hpp`
+- **shiftPx** (1 connections) — `src/core/HeatMapView.hpp`
+- **strideBytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **block** (1 connections) — `src/core/HeatMapView.hpp`
+- **line** (1 connections) — `src/core/HeatMapView.hpp`
+- **plane** (1 connections) — `src/core/HeatMapView.hpp`
+- **shown** (1 connections) — `src/core/HeatMapView.hpp`
+- **skipped** (1 connections) — `src/core/HeatMapView.hpp`
+- **x0** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 478](Community_478.md) (6 shared connections)
-- [Community 3](Community_3.md) (5 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
+- [Community 65](Community_65.md) (4 shared connections)
+- [Community 141](Community_141.md) (3 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/appimage_ls.py`
-- `tools/check_net_helpers.py`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 22 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

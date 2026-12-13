@@ -1,63 +1,53 @@
 # Community 594
 
-> 73 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **main_android.cpp** (55 connections) — `src/android/main_android.cpp`
-- **main()** (54 connections) — `src/android/main_android.cpp`
 - **Touch** (18 connections) — `src/android/main_android.cpp`
-- **switchRom()** (16 connections) — `src/android/main_android.cpp`
-- **string** (12 connections)
-- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
-- **.cdRomId()** (10 connections) — `src/io/Ncr5380.hpp`
 - **handleTouch()** (9 connections) — `src/android/main_android.cpp`
-- **prepareData()** (9 connections) — `src/android/main_android.cpp`
-- **applyOutput()** (8 connections) — `src/android/main_android.cpp`
-- **loadDongles()** (8 connections) — `src/android/main_android.cpp`
-- **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
-- **.setFalconOutput()** (7 connections) — `src/core/Machine.hpp`
-- **currentDongles()** (7 connections) — `src/android/main_android.cpp`
-- **Machine** (7 connections)
 - **Finger** (6 connections) — `src/android/main_android.cpp`
-- **saveDongles()** (6 connections) — `src/android/main_android.cpp`
-- **.setTtSpeaker()** (5 connections) — `src/core/Machine.hpp`
-- **copyAsset()** (5 connections) — `src/android/main_android.cpp`
-- **injectClick()** (5 connections) — `src/android/main_android.cpp`
-- **readAsset()** (5 connections) — `src/android/main_android.cpp`
-- **readSmallFile()** (5 connections) — `src/android/main_android.cpp`
-- **App::soundOutputApply()** (4 connections) — `src/gui/App.cpp`
-- **compile()** (4 connections) — `src/android/main_android.cpp`
-- **saveHw()** (4 connections) — `src/android/main_android.cpp`
-- *... and 48 more nodes in this community*
+- **2026-11-18 — Web : commandes tactiles et plein écran sur iPhone** (4 connections) — `CHANGELOG.md`
+- **.slotOf()** (3 connections) — `src/android/main_android.cpp`
+- **SDL_FingerID** (3 connections)
+- **.freeSlot()** (2 connections) — `src/android/main_android.cpp`
+- **.promote()** (2 connections) — `src/android/main_android.cpp`
+- **Chasse round 3 : trois axes rendent ZÉRO, et la lentille de régression démolit deux de mes correctifs (2026-09-01)** (2 connections) — `CHANGELOG.md`
+- **SDL_Event** (1 connections)
+- **active** (1 connections) — `src/android/main_android.cpp`
+- **count** (1 connections) — `src/android/main_android.cpp`
+- **f** (1 connections) — `src/android/main_android.cpp`
+- **id** (1 connections) — `src/android/main_android.cpp`
+- **used** (1 connections) — `src/android/main_android.cpp`
+- **x** (1 connections) — `src/android/main_android.cpp`
+- **y** (1 connections) — `src/android/main_android.cpp`
+- **kMax** (1 connections) — `src/android/main_android.cpp`
+- **mover** (1 connections) — `src/android/main_android.cpp`
+- **moverOk** (1 connections) — `src/android/main_android.cpp`
+- **peak** (1 connections) — `src/android/main_android.cpp`
+- **remX** (1 connections) — `src/android/main_android.cpp`
+- **remY** (1 connections) — `src/android/main_android.cpp`
+- **startMs** (1 connections) — `src/android/main_android.cpp`
+- **travel** (1 connections) — `src/android/main_android.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (12 shared connections)
-- [Community 573](Community_573.md) (10 shared connections)
-- [Community 699](Community_699.md) (9 shared connections)
-- [Community 182](Community_182.md) (8 shared connections)
-- [Community 48](Community_48.md) (7 shared connections)
-- [Community 405](Community_405.md) (7 shared connections)
-- [Community 47](Community_47.md) (5 shared connections)
-- [Community 79](Community_79.md) (4 shared connections)
-- [Community 301](Community_301.md) (4 shared connections)
-- [Community 54](Community_54.md) (4 shared connections)
-- [Community 245](Community_245.md) (3 shared connections)
-- [Community 128](Community_128.md) (2 shared connections)
+- [Community 189](Community_189.md) (2 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `src/android/main_android.cpp`
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 163 (69%)
-- INFERRED: 72 (31%)
+- EXTRACTED: 33 (89%)
+- INFERRED: 4 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

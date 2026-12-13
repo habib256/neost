@@ -4,28 +4,30 @@
 
 ## Key Concepts
 
-- **case_audio_output_filter()** (8 connections) — `tools/run_libretro.py`
-- **case_audio_sample_callback()** (5 connections) — `tools/run_libretro.py`
-- **batch()** (2 connections) — `tools/run_libretro.py`
-- **batch()** (1 connections) — `tools/run_libretro.py`
-- **capture()** (1 connections) — `tools/run_libretro.py`
-- **swing()** (1 connections) — `tools/run_libretro.py`
-- **sample()** (1 connections) — `tools/run_libretro.py`
-- **Le rappel échantillon rend les mêmes paires PCM que le rappel par blocs.** (1 connections) — `tools/run_libretro.py`
-- **Les filtres agissent sur le PCM et conservent leur phase à la reprise.** (1 connections) — `tools/run_libretro.py`
+- **.execute()** (19 connections) — `src/io/Hd6301.hpp`
+- **.flag()** (7 connections) — `src/io/Hd6301.hpp`
+- **.nz8()** (6 connections) — `src/io/Hd6301.hpp`
+- **.add8()** (5 connections) — `src/io/Hd6301.hpp`
+- **.sub8()** (5 connections) — `src/io/Hd6301.hpp`
+- **.unary()** (5 connections) — `src/io/Hd6301.hpp`
+- **.pull()** (4 connections) — `src/io/Hd6301.hpp`
+- **.nz16()** (3 connections) — `src/io/Hd6301.hpp`
+- **.pull16()** (3 connections) — `src/io/Hd6301.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (5 shared connections)
+- [Community 111](Community_111.md) (9 shared connections)
+- [Community 402](Community_402.md) (8 shared connections)
+- [Community 477](Community_477.md) (6 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/io/Hd6301.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (77%)
-- INFERRED: 3 (23%)
+- EXTRACTED: 17 (42%)
+- INFERRED: 23 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

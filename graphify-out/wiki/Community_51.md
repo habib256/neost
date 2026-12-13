@@ -1,61 +1,63 @@
 # Community 51
 
-> 57 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **Fdc::updateReadTrack()** (17 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateWriteTrack()** (17 connections) — `src/io/Fdc.cpp`
-- **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
-- **.readTrackStx()** (14 connections) — `src/io/Fdc.hpp`
-- **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
-- **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
-- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
-- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
-- **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
-- **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
-- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
-- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
-- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
-- **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
-- **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
-- **.readSectorST()** (9 connections) — `src/io/Fdc.hpp`
-- **.bufferSize()** (9 connections) — `src/io/Fdc.hpp`
-- **.readSectorStx()** (8 connections) — `src/io/Fdc.hpp`
-- **.stOverrideFound()** (8 connections) — `src/io/Fdc.hpp`
-- *... and 32 more nodes in this community*
+- **PortDevices** (61 connections) — `src/io/PortDevices.hpp`
+- **PortDevices.cpp** (25 connections) — `src/io/PortDevices.cpp`
+- **.fits()** (13 connections) — `src/io/PortDevices.hpp`
+- **.id()** (9 connections) — `src/io/PortDevices.hpp`
+- **.label()** (9 connections) — `src/io/PortDevices.hpp`
+- **.defaultPort()** (8 connections) — `src/io/PortDevices.hpp`
+- **Device** (8 connections)
+- **.plug()** (7 connections) — `src/io/PortDevices.hpp`
+- **.portId()** (7 connections) — `src/io/PortDevices.hpp`
+- **Port** (6 connections)
+- **Entry** (5 connections) — `src/io/PortDevices.cpp`
+- **di()** (5 connections) — `src/io/PortDevices.cpp`
+- **neost_port_device_label()** (5 connections) — `src/web/main_web.cpp`
+- **.joyOverlay()** (4 connections) — `src/io/PortDevices.hpp`
+- **.onJoystick()** (4 connections) — `src/io/PortDevices.hpp`
+- **PortDevices::unplugAll()** (3 connections) — `src/io/PortDevices.cpp`
+- **Dongles, 2e passe : oracle de rejeu, un périphérique par port, port cartouche abstrait (2026-08-23)** (3 connections) — `CHANGELOG.md`
+- **Ports, cartouches et clés** (3 connections) — `docs/IMPLEMENTED.md`
+- **.reset()** (2 connections) — `src/io/PortDevices.hpp`
+- **PortDevices::any()** (2 connections) — `src/io/PortDevices.cpp`
+- **PortDevices::reset()** (2 connections) — `src/io/PortDevices.cpp`
+- **.any()** (1 connections) — `src/io/PortDevices.hpp`
+- **.any()** (1 connections) — `src/io/PortDevices.hpp`
+- **.reset()** (1 connections) — `src/io/PortDevices.hpp`
+- **.unplugAll()** (1 connections) — `src/io/PortDevices.hpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (64 shared connections)
-- [Community 499](Community_499.md) (51 shared connections)
-- [Community 195](Community_195.md) (7 shared connections)
-- [Community 472](Community_472.md) (3 shared connections)
-- [Community 57](Community_57.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 733](Community_733.md) (1 shared connections)
-- [Community 399](Community_399.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 664](Community_664.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 628](Community_628.md) (1 shared connections)
+- [Community 49](Community_49.md) (13 shared connections)
+- [Community 76](Community_76.md) (12 shared connections)
+- [Community 182](Community_182.md) (11 shared connections)
+- [Community 24](Community_24.md) (7 shared connections)
+- [Community 118](Community_118.md) (6 shared connections)
+- [Community 68](Community_68.md) (6 shared connections)
+- [Community 47](Community_47.md) (5 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 92](Community_92.md) (3 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
+- `src/io/PortDevices.cpp`
+- `src/io/PortDevices.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 218 (75%)
-- INFERRED: 72 (25%)
+- EXTRACTED: 127 (89%)
+- INFERRED: 15 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,34 +4,39 @@
 
 ## Key Concepts
 
-- **undocumented()** (9 connections) — `tools/check_release.py`
-- **check_release.py** (7 connections) — `tools/check_release.py`
-- **HoleCases** (6 connections) — `tools/check_release_cases.py`
-- **main()** (4 connections) — `tools/check_release.py`
-- **check_release_cases.py** (4 connections) — `tools/check_release_cases.py`
-- **.test_longer_number_is_not_a_mention()** (2 connections) — `tools/check_release_cases.py`
-- **.test_mention_outside_the_section_does_not_count()** (2 connections) — `tools/check_release_cases.py`
-- **.test_named_hole_is_documented()** (2 connections) — `tools/check_release_cases.py`
-- **.test_other_hole_is_not_excused_by_the_section()** (2 connections) — `tools/check_release_cases.py`
-- **.test_without_section_every_hole_is_missing()** (2 connections) — `tools/check_release_cases.py`
-- **parts()** (2 connections) — `tools/check_release.py`
-- **Régressions de check_release.py : un numéro de version sauté doit être NOMMÉ…** (1 connections) — `tools/check_release_cases.py`
-- **Trous de numérotation que la section « Numéros de version sautés » ne nomme…** (1 connections) — `tools/check_release.py`
+- **.parse()** (12 connections) — `src/io/StxImage.hpp`
+- **.hasSttSignature()** (8 connections) — `src/io/StxImage.hpp`
+- **rd16le()** (6 connections) — `src/io/StxImage.cpp`
+- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
+- **StxImage::parseStt()** (5 connections) — `src/io/StxImage.cpp`
+- **crc16()** (5 connections) — `src/io/StxImage.cpp`
+- **data** (5 connections) — `src/io/StxImage.cpp`
+- **StxImage::sides()** (4 connections) — `src/io/StxImage.cpp`
+- **StxImage::tracksPerSide()** (4 connections) — `src/io/StxImage.cpp`
+- **rd32le()** (4 connections) — `src/io/StxImage.cpp`
+- **sttMatches()** (4 connections) — `src/io/StxImage.cpp`
+- **.parseStt()** (2 connections) — `src/io/StxImage.hpp`
+- **size_t** (1 connections)
 
 ## Relationships
 
-- [Community 565](Community_565.md) (3 shared connections)
-- [Community 478](Community_478.md) (3 shared connections)
+- [Community 319](Community_319.md) (10 shared connections)
+- [Community 353](Community_353.md) (7 shared connections)
+- [Community 174](Community_174.md) (4 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 499](Community_499.md) (2 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
+- [Community 282](Community_282.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_release.py`
-- `tools/check_release_cases.py`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 38 (81%)
+- INFERRED: 9 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

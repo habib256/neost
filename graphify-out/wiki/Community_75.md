@@ -1,12 +1,11 @@
 # Community 75
 
-> 36 nodes
+> 34 nodes
 
 ## Key Concepts
 
 - **HostPath.cpp** (18 connections) — `src/util/HostPath.cpp`
 - **Style** (15 connections) — `src/util/HostPath.hpp`
-- **ConfigPath.cpp** (10 connections) — `src/util/ConfigPath.cpp`
 - **string** (10 connections)
 - **Probe** (9 connections) — `src/util/ConfigPath.hpp`
 - **lexicalAbsolute()** (9 connections) — `src/util/HostPath.cpp`
@@ -17,7 +16,6 @@
 - **isAbsolute()** (6 connections) — `src/util/HostPath.cpp`
 - **rootPrefixLen()** (6 connections) — `src/util/HostPath.cpp`
 - **stripTrailingSep()** (6 connections) — `src/util/HostPath.cpp`
-- **system_error** (6 connections)
 - **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
 - **Precomp** (4 connections) — `src/util/HostPath.cpp`
 - **profilesDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
@@ -29,22 +27,20 @@
 - **neost::hostpath::precomposeUtf8()** (2 connections) — `src/util/HostPath.cpp`
 - **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
 - **direct** (2 connections)
-- *... and 11 more nodes in this community*
+- **function** (1 connections)
+- **string** (1 connections)
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (6 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 487](Community_487.md) (1 shared connections)
+- [Community 573](Community_573.md) (10 shared connections)
+- [Community 487](Community_487.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 - [Community 24](Community_24.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
 - [Community 196](Community_196.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 151](Community_151.md) (1 shared connections)
-- [Community 206](Community_206.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 92 (95%)
-- INFERRED: 5 (5%)
+- EXTRACTED: 82 (94%)
+- INFERRED: 5 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

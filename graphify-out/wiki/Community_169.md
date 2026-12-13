@@ -32,11 +32,9 @@
 
 ## Relationships
 
+- [Community 290](Community_290.md) (5 shared connections)
 - [Community 451](Community_451.md) (5 shared connections)
-- [Community 377](Community_377.md) (3 shared connections)
-- [Community 195](Community_195.md) (2 shared connections)
-- [Community 751](Community_751.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 - [Community 87](Community_87.md) (1 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
 

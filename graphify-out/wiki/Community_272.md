@@ -1,12 +1,13 @@
 # Community 272
 
-> 22 nodes
+> 23 nodes
 
 ## Key Concepts
 
 - **Chantier CLOSURE (Sync) — état de l'enquête** (13 connections) — `docs/CLOSURE_CHANTIER.md`
 - **Cycle 5 (2026-08-12) — LE FIX : datation par parité d'`into` ; la démo VIT** (5 connections) — `docs/CLOSURE_CHANTIER.md`
 - **Cycle Timer B (2026-08-11 soir) — portage posé, activation à débugger** (5 connections) — `docs/CLOSURE_CHANTIER.md`
+- **.onTimerB()** (4 connections) — `src/core/Machine.hpp`
 - **Cycle 6 (2026-08-12) — le hachis cerné : motifs de transitoires hors répertoire** (4 connections) — `docs/CLOSURE_CHANTIER.md`
 - **.lineLenEnv()** (2 connections) — `src/core/Shifter.hpp`
 - **.timerBFrameCycleForLine()** (2 connections) — `src/core/Shifter.hpp`
@@ -29,21 +30,23 @@
 
 ## Relationships
 
+- [Community 6](Community_6.md) (3 shared connections)
 - [Community 5](Community_5.md) (2 shared connections)
 - [Community 86](Community_86.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/CLOSURE_CHANTIER.md`
+- `src/core/Machine.hpp`
 - `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (79%)
-- INFERRED: 6 (21%)
+- EXTRACTED: 25 (78%)
+- INFERRED: 7 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

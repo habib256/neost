@@ -1,11 +1,10 @@
 # Community 87
 
-> 75 nodes
+> 107 nodes
 
 ## Key Concepts
 
 - **.setCallback()** (101 connections) — `src/core/Scheduler.hpp`
-- **.write8()** (74 connections) — `src/io/Mfp.hpp`
 - **.setLiveClock()** (67 connections) — `src/core/Scheduler.hpp`
 - **.reset()** (41 connections) — `src/io/Fdc.hpp`
 - **.reset()** (37 connections) — `src/core/YM2149.hpp`
@@ -16,6 +15,7 @@
 - **.setScheduler()** (18 connections) — `src/io/Ikbd.hpp`
 - **testFdcTiming()** (18 connections) — `tests/fdc_timing_logic.cpp`
 - **.setSoundSink()** (17 connections) — `src/io/Fdc.hpp`
+- **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
 - **Bus::peripheralReset()** (14 connections) — `src/core/Bus.cpp`
 - **.FdcRig()** (12 connections) — `tests/fuzz_diskimage.cpp`
 - **.Rig()** (12 connections) — `tests/fdc_live_media_logic.cpp`
@@ -29,22 +29,22 @@
 - **.Rig()** (12 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 - **.Rig()** (12 connections) — `tests/stx_read_address_crc_logic.cpp`
 - **.Rig()** (12 connections) — `tests/stx_sector_dam_logic.cpp`
-- *... and 50 more nodes in this community*
+- *... and 82 more nodes in this community*
 
 ## Relationships
 
-- [Community 451](Community_451.md) (68 shared connections)
-- [Community 6](Community_6.md) (63 shared connections)
-- [Community 12](Community_12.md) (35 shared connections)
-- [Community 7](Community_7.md) (30 shared connections)
-- [Community 24](Community_24.md) (12 shared connections)
-- [Community 13](Community_13.md) (10 shared connections)
+- [Community 451](Community_451.md) (57 shared connections)
+- [Community 6](Community_6.md) (51 shared connections)
+- [Community 12](Community_12.md) (34 shared connections)
+- [Community 7](Community_7.md) (23 shared connections)
+- [Community 24](Community_24.md) (17 shared connections)
+- [Community 405](Community_405.md) (12 shared connections)
+- [Community 85](Community_85.md) (12 shared connections)
+- [Community 290](Community_290.md) (10 shared connections)
 - [Community 28](Community_28.md) (10 shared connections)
-- [Community 85](Community_85.md) (10 shared connections)
+- [Community 25](Community_25.md) (9 shared connections)
 - [Community 437](Community_437.md) (9 shared connections)
-- [Community 377](Community_377.md) (6 shared connections)
-- [Community 95](Community_95.md) (6 shared connections)
-- [Community 543](Community_543.md) (5 shared connections)
+- [Community 32](Community_32.md) (7 shared connections)
 
 ## Source Files
 
@@ -54,9 +54,9 @@
 - `src/core/YM2149.hpp`
 - `src/io/Fdc.hpp`
 - `src/io/Ikbd.hpp`
-- `src/io/Mfp.hpp`
 - `tests/acsi_transfer_logic.cpp`
 - `tests/acsi_write_destination_logic.cpp`
+- `tests/blitter_share_gap_logic.cpp`
 - `tests/cdrom_logic.cpp`
 - `tests/dmasound_microwire_byte_logic.cpp`
 - `tests/dmasound_microwire_timing_logic.cpp`
@@ -71,8 +71,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 105 (16%)
-- INFERRED: 563 (84%)
+- EXTRACTED: 145 (22%)
+- INFERRED: 511 (78%)
 - AMBIGUOUS: 0 (0%)
 
 ---
