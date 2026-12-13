@@ -75,7 +75,7 @@ check_dlls() {
         || { echo "ERREUR : aucune ligne « DLL Name: » pour $exe — table d'import illisible" >&2; exit 1; }
     while read -r dll; do
         case "${dll,,}" in
-            kernel32.dll|user32.dll|gdi32.dll|shell32.dll|advapi32.dll|ole32.dll|\
+            kernel32.dll|user32.dll|gdi32.dll|shell32.dll|comdlg32.dll|advapi32.dll|ole32.dll|\
             oleaut32.dll|winmm.dll|imm32.dll|version.dll|setupapi.dll|cfgmgr32.dll|\
             msvcrt.dll|ucrtbase.dll|opengl32.dll|dwmapi.dll|shlwapi.dll|ws2_32.dll|iphlpapi.dll|bcrypt.dll|\
             avrt.dll|mmdevapi.dll|api-ms-win-*|ext-ms-*) ;;
