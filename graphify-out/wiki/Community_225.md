@@ -1,18 +1,15 @@
 # Community 225
 
-> 23 nodes
+> 20 nodes
 
 ## Key Concepts
 
 - **Falcon030** (18 connections) — `docs/FALCON_BRINGUP.md`
-- **.startLine()** (10 connections) — `src/core/Videl.hpp`
-- **.verticalFlags()** (7 connections) — `src/core/Videl.hpp`
-- **.vblAtLine()** (5 connections) — `src/core/Videl.hpp`
+- **testFalconHostBusCycles()** (13 connections) — `tests/dsp56001_logic.cpp`
 - **Cycles de bus du 68030** (5 connections) — `docs/FALCON_BRINGUP.md`
-- **VIDEL** (5 connections) — `docs/FALCON_BRINGUP.md`
 - **Falcon à 68040 générique** (4 connections) — `docs/FALCON_BRINGUP.md`
-- **Sonolumineszenz et Electric Night : la VBL du VIDEL au VBB (2026-12-09)** (3 connections) — `docs/CASE_STUDIES.md`
-- **.linePixels()** (2 connections) — `src/core/Videl.hpp`
+- **Port hôte vu du 68030** (3 connections) — `docs/FALCON_BRINGUP.md`
+- **2026-12-04 — Falcon030 : le port hôte du DSP au rythme du 68030** (2 connections) — `CHANGELOG.md`
 - **Audio CD** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Démarrer jusqu’au bureau** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Lecteur de CD-ROM** (2 connections) — `docs/FALCON_BRINGUP.md`
@@ -30,29 +27,29 @@
 
 ## Relationships
 
-- [Community 162](Community_162.md) (5 shared connections)
-- [Community 233](Community_233.md) (5 shared connections)
-- [Community 170](Community_170.md) (4 shared connections)
-- [Community 163](Community_163.md) (2 shared connections)
-- [Community 193](Community_193.md) (1 shared connections)
-- [Community 485](Community_485.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
+- [Community 163](Community_163.md) (3 shared connections)
+- [Community 187](Community_187.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 128](Community_128.md) (2 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 - [Community 142](Community_142.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 - [Community 112](Community_112.md) (1 shared connections)
 - [Community 125](Community_125.md) (1 shared connections)
-- [Community 411](Community_411.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/CASE_STUDIES.md`
+- `CHANGELOG.md`
 - `docs/FALCON_BRINGUP.md`
-- `src/core/Videl.hpp`
+- `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (58%)
-- INFERRED: 22 (42%)
+- EXTRACTED: 28 (65%)
+- INFERRED: 15 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

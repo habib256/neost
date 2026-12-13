@@ -1,54 +1,61 @@
 # Community 120
 
-> 32 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **BareMoira** (28 connections) — `tools/moira_bare_bench.cpp`
-- **.read16()** (9 connections) — `tools/moira_bare_bench.cpp`
-- **.write16()** (8 connections) — `tools/moira_bare_bench.cpp`
-- **.emit()** (8 connections) — `tools/moira_bare_bench.cpp`
-- **IrqMode** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **.read8()** (7 connections) — `tools/moira_bare_bench.cpp`
-- **.write8()** (7 connections) — `tools/moira_bare_bench.cpp`
-- **.berrWindow()** (6 connections) — `tools/moira_bare_bench.cpp`
-- **.busError()** (6 connections) — `tools/moira_bare_bench.cpp`
-- **.fc()** (5 connections) — `tools/moira_bare_bench.cpp`
-- **IrqEv** (4 connections) — `tools/moira_bare_bench.cpp`
-- **.readIrqVector()** (4 connections) — `tools/moira_bare_bench.cpp`
-- **.read16OnReset()** (4 connections) — `tools/moira_bare_bench.cpp`
-- **.read32()** (3 connections) — `tools/moira_bare_bench.cpp`
-- **.write32()** (3 connections) — `tools/moira_bare_bench.cpp`
-- **.BareMoira()** (1 connections) — `tools/moira_bare_bench.cpp`
-- **vector** (1 connections)
-- **AUTO** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **SPURIOUS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **UNINITIALIZED** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **USER** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **done** (1 connections) — `tools/moira_bare_bench.cpp`
-- **level** (1 connections) — `tools/moira_bare_bench.cpp`
-- **t** (1 connections) — `tools/moira_bare_bench.cpp`
-- **irqIdx** (1 connections) — `tools/moira_bare_bench.cpp`
-- *... and 7 more nodes in this community*
+- **testPacing()** (21 connections) — `tests/selftest_logic.cpp`
+- **AudioPacer** (15 connections) — `src/core/Pacing.hpp`
+- **FramePacer** (13 connections) — `src/core/Pacing.hpp`
+- **Chasse aux P3 ; format d'état v67 (2026-11-12)** (8 connections) — `CHANGELOG.md`
+- **.resync()** (7 connections) — `src/core/Pacing.hpp`
+- **.runDue()** (7 connections) — `src/core/Pacing.hpp`
+- **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
+- **.due()** (6 connections) — `src/core/Pacing.hpp`
+- **frameMillis()** (6 connections) — `src/core/Pacing.hpp`
+- **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
+- **.nominalSamplesForFrame()** (4 connections) — `src/core/Pacing.hpp`
+- **.setSpeed()** (4 connections) — `src/core/Pacing.hpp`
+- **cpuHzInt()** (4 connections) — `src/core/Pacing.hpp`
+- **A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)** (4 connections) — `CHANGELOG.md`
+- **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
+- **.advance()** (3 connections) — `src/core/Pacing.hpp`
+- **.maxCatchUp()** (3 connections) — `src/core/Pacing.hpp`
+- **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
+- **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
+- **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
+- **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
+- **.nextDueMs()** (2 connections) — `src/core/Pacing.hpp`
+- **guestAudioRate()** (2 connections) — `src/core/Pacing.hpp`
+- **validMachineSpeed()** (2 connections) — `src/core/Pacing.hpp`
+- **Restes de la chasse : fiches, horloge GEMDOS, STX, Android ; format d'état v65 (2026-11-12)** (2 connections) — `CHANGELOG.md`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (14 shared connections)
-- [Community 284](Community_284.md) (5 shared connections)
-- [Community 74](Community_74.md) (2 shared connections)
-- [Community 707](Community_707.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
-- [Community 424](Community_424.md) (1 shared connections)
+- [Community 475](Community_475.md) (9 shared connections)
+- [Community 723](Community_723.md) (5 shared connections)
+- [Community 62](Community_62.md) (3 shared connections)
+- [Community 142](Community_142.md) (3 shared connections)
+- [Community 353](Community_353.md) (3 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 113](Community_113.md) (2 shared connections)
+- [Community 154](Community_154.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 510](Community_510.md) (1 shared connections)
+- [Community 677](Community_677.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraTypes.h`
-- `tools/moira_bare_bench.cpp`
+- `CHANGELOG.md`
+- `src/core/Pacing.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 56 (61%)
+- INFERRED: 36 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

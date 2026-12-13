@@ -48,7 +48,7 @@ CASES = {
                                 + click("Configuration>100 %"), [], []),
     "escape-closes-palette": (["key ctrl+alt+k", "wait 4", "type zzz", "wait 3", "key escape", "wait 4"]
                               + palette("open about") + ["item about>*Copy for a bug report", "wait 2"], [], []),
-    "open-and-start": (["key ctrl+alt+o", "wait 10"], ["[open]", "opened.msa"], ["No file chooser"]),
+    "open-and-start": (["key ctrl+alt+o", "wait 10"], ["[open]", "opened_a.msa"], ["No file chooser"]),
     "states-and-screenshot": (palette("state in slot 2") + palette("from slot 2") + palette("from slot 7")
                               + ["key ctrl+alt+s", "wait 4"] + palette("open saved states")
                               + click("states>*Save in 2") + ["inwin Replace", "wait 2"]
@@ -56,7 +56,7 @@ CASES = {
                               + ["item messages>Clear", "wait 2"],
                               ["save OK", "load OK", "This slot is empty", "[shot]"], []),
     "welcome-demo": (palette("open welcome") + click("welcome>*The Cuddly Demos") + ["wait 20"],
-                     ["model 1040st: st, 1m, etos192fr.img"], []),
+                     ["model 1040st: st, 1m, etos192uk.img"], []),
     # Un état fait sur le modèle de départ, rechargé depuis une Mega STE : refusé, puis accepté machine refaite.
     "state-from-another-machine": (palette("state in slot 4") + palette("mega ste") + ["wait 30"] + palette("from slot 4")
                                    + click("Another machine>Switch and load") + ["wait 20"],
@@ -73,6 +73,12 @@ CASES = {
                         [], []),
     "choose-a-pad": (palette("open joysticks") + click("Joystick>Choose a pad for port 1") + click("Joystick>Cancel")
                      + ["item Joystick>Choose a pad for port 1", "wait 2"], [], []),
+    # Deux disquettes « _a » et « _b » : la suivante, puis le retour à la première.
+    "next-disk": (["key ctrl+alt+o", "wait 10", "key ctrl+alt+d", "wait 8", "key ctrl+alt+d", "wait 8"],
+                  ["[disks] 1 of 2: opened_a.msa", "[disks] 2 of 2: opened_b.msa"], []),
+    "click-gives-the-mouse": (["inwin Atari ST Screen", "wait 3", "click left", "wait 8", "key ctrl+alt+g", "wait 5"]
+                              + palette("open messages") + ["item messages>Clear", "wait 2"],
+                              ["[mouse] captured", "[mouse] released"], []),
     "library-detail": (["key ctrl+alt+o", "wait 60"] + palette("close configuration")
                        + ["item Disk Library>##DiskLibrarySearch", "wait 2", "click left", "wait 2", "type cuddly_demos", "wait 4",
                           "item ##Name", "wait 2", "click left", "wait 4", "item Insert in B", "wait 2"], ["[open]"], []),
@@ -90,8 +96,9 @@ def run(gui, name, commands, expected, forbidden):
     for command in commands + ["state journey-end"]:                       # une commande due attend la fin de la précédente
         args += ["--heat-at", "60", command]
     with tempfile.TemporaryDirectory(prefix="neost-gui-windows-") as tmp:
-        disk = Path(tmp) / "opened.msa"            # une copie : l'émulateur écrit dans l'image montée
+        disk = Path(tmp) / "opened_a.msa"            # une copie : l'émulateur écrit dans l'image montée
         shutil.copy(ROOT / "disks" / "etalons" / "cuddly_demos.msa", disk)
+        shutil.copy(disk, disk.with_name("opened_b.msa"))
         done = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=180,
                               env=dict(os.environ, XDG_CONFIG_HOME=tmp, TMPDIR=tmp, NEOST_OPEN_FILE=str(disk)))
         shots = list(Path(tmp).glob("neost-harness/screenshots/*.png"))

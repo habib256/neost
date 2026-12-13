@@ -31,6 +31,15 @@ std::size_t commonPrefixLenCI(const std::string& a, const std::string& b);
 // `a` et `b` sont supposés déjà en MINUSCULES.
 bool areSiblingImages(const std::string& a, const std::string& b);
 
+// Deux images sœurs qui ne diffèrent que par un INDICE de disquette : « (Disk 1 of 3) »/« (Disk 2 of 3) »,
+// « _a »/« _b », « -D1 »/« -D2 ». Pas l'original et son crack (« [cr Elite] » : Vroom), ni deux compilations
+// numérotées (« fuzcd077 »/« fuzcd078 »). Noms en minuscules, sans extension.
+bool sameGameOtherDisk(const std::string& a, const std::string& b);
+
+// Les disquettes du jeu auquel appartient `path`, lui compris, dans le même dossier et triées ; `index` = sa place.
+// Une archive se groupe avec des archives (« Jeu (Disk 1 of 2).zip »).
+std::vector<std::string> gameDisks(const std::string& path, std::size_t& index);
+
 // Images montables (.st/.msa/.dim/.stx/.ipf) trouvées récursivement dans `dirs`
 // (dédupliquées), triées par proximité au chemin `mounted` (vide = alphabétique).
 // `archiveCache` non vide : les archives (.zip, .7z, .st.gz) sont listées aussi, par

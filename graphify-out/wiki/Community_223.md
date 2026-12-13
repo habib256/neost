@@ -1,6 +1,6 @@
 # Community 223
 
-> 38 nodes
+> 41 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,8 @@
 - **string** (15 connections)
 - **noteStateSaved()** (12 connections) — `src/gui/StateSlots.cpp`
 - **stateSlotPath()** (11 connections) — `src/gui/StateSlots.cpp`
+- **autoMediaPicture()** (10 connections) — `src/gui/StateSlots.cpp`
+- **writeScreenPng()** (10 connections) — `src/gui/StateSlots.cpp`
 - **Card** (9 connections) — `src/gui/StateSlots.cpp`
 - **mediaPicturePath()** (8 connections) — `src/gui/StateSlots.cpp`
 - **sidecar()** (8 connections) — `src/gui/StateSlots.cpp`
@@ -27,24 +29,22 @@
 - **stateNeedsOtherSetup()** (5 connections) — `src/gui/StateSlots.cpp`
 - **timeText()** (5 connections) — `src/gui/StateSlots.cpp`
 - **safeName()** (4 connections) — `src/gui/StateSlots.cpp`
-- **GLuint** (3 connections)
-- **path** (2 connections)
-- *... and 13 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (20 shared connections)
-- [Community 54](Community_54.md) (13 shared connections)
-- [Community 245](Community_245.md) (7 shared connections)
+- [Community 573](Community_573.md) (23 shared connections)
+- [Community 54](Community_54.md) (16 shared connections)
+- [Community 594](Community_594.md) (6 shared connections)
+- [Community 245](Community_245.md) (6 shared connections)
 - [Community 4](Community_4.md) (5 shared connections)
-- [Community 594](Community_594.md) (3 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
 - [Community 699](Community_699.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 - [Community 5](Community_5.md) (1 shared connections)
 - [Community 46](Community_46.md) (1 shared connections)
+- [Community 90](Community_90.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 98 (75%)
-- INFERRED: 33 (25%)
+- EXTRACTED: 103 (71%)
+- INFERRED: 43 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1301,33 +1301,7 @@ bool isProgramExt(const std::string& e) {
     return e == ".prg" || e == ".tos" || e == ".ttp" || e == ".app" || e == ".gtp";
 }
 
-// Un jeton d'indice de disquette : « 1 », « b », « d2 », « disk3 », « side a ».
-bool diskIndexToken(std::string t) {
-    for (const char* p : {"disk", "disc", "side", "face", "d", "s"})
-        if (t.size() > std::strlen(p) && t.rfind(p, 0) == 0) { t = t.substr(std::strlen(p)); break; }
-    if (t.size() == 1 && t[0] >= 'a' && t[0] <= 'h') return true;
-    if (t.empty() || t.size() > 2) return false;
-    for (char c : t) if (!std::isdigit(static_cast<unsigned char>(c))) return false;
-    return std::atoi(t.c_str()) <= 9;
-}
-
-// Deux images sœurs (MediaScan::areSiblingImages) qui ne diffèrent que par un INDICE de
-// disquette : « (Disk 1 of 3) »/« (Disk 2 of 3) », « _a »/« _b », « -D1 »/« -D2 ». Pas
-// l'original et son crack (« [cr Elite] » : Vroom), ni deux compilations numérotées
-// (« fuzcd077 »/« fuzcd078 »). Noms en minuscules, sans extension.
-bool sameGameOtherDisk(const std::string& a, const std::string& b) {
-    if (a == b || !neost::areSiblingImages(a, b)) return false;
-    std::size_t i = 0;
-    while (i < a.size() && i < b.size() && a[i] == b[i]) ++i;
-    auto token = [i](const std::string& s) {
-        auto alnum = [](char c) { return std::isalnum(static_cast<unsigned char>(c)) != 0; };
-        std::size_t lo = i, hi = i;
-        while (lo > 0 && alnum(s[lo - 1])) --lo;
-        while (hi < s.size() && alnum(s[hi])) ++hi;
-        return s.substr(lo, hi - lo);
-    };
-    return diskIndexToken(token(a)) && diskIndexToken(token(b));
-}
+using neost::sameGameOtherDisk;   // io/MediaScan
 
 // Une seule lettre ou un seul chiffre avance d'un cran. Les marques d'édition
 // qui précèdent ou suivent l'indice doivent coïncider exactement.

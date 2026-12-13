@@ -1,47 +1,47 @@
 # Community 435
 
-> 21 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **SoftFloatDecimal.hpp** (20 connections) — `src/io/SoftFloatDecimal.hpp`
-- **toDecimalRaw()** (18 connections) — `src/io/SoftFloatDecimal.hpp`
-- **fromDecimalRaw()** (13 connections) — `src/io/SoftFloatDecimal.hpp`
-- **Status** (11 connections)
-- **div128by128()** (9 connections) — `src/io/SoftFloatDecimal.hpp`
-- **getDecimalExponent()** (9 connections) — `src/io/SoftFloatDecimal.hpp`
-- **mul128by128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
-- **tentoint128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
-- **mul128by128round()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
-- **toPacked()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
-- **clz64()** (6 connections) — `src/io/SoftFloatX80.hpp`
-- **fromDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
-- **fromPacked()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
-- **toDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
-- **float128toint64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
-- **round128to64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
-- **shift128RightJamming()** (4 connections) — `src/io/SoftFloatX80.hpp`
-- **mul128To256()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
-- **setRoundingMode()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
-- **mul128By64To192()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
-- **tentointdec()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
+- **whenUnparked()** (17 connections) — `src/web/main_web.cpp`
+- **neost_mount_hd()** (8 connections) — `src/web/main_web.cpp`
+- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
+- **Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30)** (5 connections) — `CHANGELOG.md`
+- **neost_hard_reset()** (4 connections) — `src/web/main_web.cpp`
+- **neost_plug_port()** (4 connections) — `src/web/main_web.cpp`
+- **neost_reset()** (4 connections) — `src/web/main_web.cpp`
+- **neost_set_cart_key()** (4 connections) — `src/web/main_web.cpp`
+- **neost_set_dongles()** (4 connections) — `src/web/main_web.cpp`
+- **neost_eject_hd()** (3 connections) — `src/web/main_web.cpp`
+- **neost_press_port_button()** (3 connections) — `src/web/main_web.cpp`
+- **neost_set_joy_deadzone()** (3 connections) — `src/web/main_web.cpp`
+- **neost_set_mono()** (3 connections) — `src/web/main_web.cpp`
+- **function** (2 connections)
 
 ## Relationships
 
-- [Community 15](Community_15.md) (38 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 143](Community_143.md) (1 shared connections)
-- [Community 641](Community_641.md) (1 shared connections)
+- [Community 68](Community_68.md) (22 shared connections)
+- [Community 594](Community_594.md) (5 shared connections)
+- [Community 182](Community_182.md) (2 shared connections)
+- [Community 628](Community_628.md) (2 shared connections)
+- [Community 643](Community_643.md) (2 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 485](Community_485.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/SoftFloatDecimal.hpp`
-- `src/io/SoftFloatX80.hpp`
+- `CHANGELOG.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (67%)
-- INFERRED: 31 (33%)
+- EXTRACTED: 44 (81%)
+- INFERRED: 10 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

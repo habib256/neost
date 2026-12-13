@@ -1,31 +1,39 @@
 # Community 546
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Meta** (10 connections) — `src/io/GemdosContent.hpp`
-- **.operator==()** (1 connections) — `src/io/GemdosContent.hpp`
-- **ctime** (1 connections) — `src/io/GemdosContent.hpp`
-- **dev** (1 connections) — `src/io/GemdosContent.hpp`
-- **ino** (1 connections) — `src/io/GemdosContent.hpp`
-- **mtime** (1 connections) — `src/io/GemdosContent.hpp`
-- **ok** (1 connections) — `src/io/GemdosContent.hpp`
-- **size** (1 connections) — `src/io/GemdosContent.hpp`
+- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
+- **.hostRxPending()** (5 connections) — `src/io/Mfp.hpp`
+- **Mfp** (3 connections)
+- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
+- **.rxRoom()** (2 connections) — `src/net/HayesModem.cpp`
+- **.baud()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
+- **size_t** (2 connections)
+- **lines_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 333](Community_333.md) (2 shared connections)
-- [Community 262](Community_262.md) (1 shared connections)
+- [Community 187](Community_187.md) (3 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 182](Community_182.md) (2 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `src/io/Mfp.hpp`
+- `src/net/HayesModem.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 15 (68%)
+- INFERRED: 7 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

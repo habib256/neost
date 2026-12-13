@@ -143,7 +143,7 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 std::string cpu = "moira"; std::string machine = "st";
                 int ttRamMiB = 0;
                 bool ttFloppyDd = false; // tt_floppy=dd : lecteur 720 Ko des premiers TT (défaut hd, AJAX)
-                std::string mem = "512k"; bool fpu = false;   // MC68881 Mega STE, coprocesseur du Falcon
+                std::string mem = "1m"; bool fpu = false;  // 1040 ST : beaucoup de jeux demandent 1 Mo   // MC68881 Mega STE, coprocesseur du Falcon
                 // Modèle du coprocesseur du TT et du Falcon : "68882" (défaut) ou "68881".
                 std::string fpuModel = "68882";
                 // Falcon : "68030" de série, "dfb1" à 50 MHz, "68040" ou "68lc040" (générique,
@@ -199,6 +199,7 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 bool autoZoom = true;          // zoom adaptatif de l'écran ST — cf. g_autoZoom
                 float mouseSpeed = 1.0f;       // sensibilité de la souris émulée — cf. App::mouseSpeed
                 bool desktopMouse = false;    // souris absolue GEM, sans capture
+                bool clickCapture = true;     // un clic sur l'écran donne la souris à l'Atari
                 bool crt = false;              // effets CRT actifs (façade moniteur)
                 neost::CrtParams crtParams;    // réglages CRT (cf. gui/CrtParams.h)
                 std::vector<std::string> romDirs;   // kiosk : dossiers ROM/disques additionnels (en plus de disks/)

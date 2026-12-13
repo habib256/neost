@@ -4,42 +4,46 @@
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
-- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
-- **.data()** (3 connections) — `tests/fdc_acsi_logic.cpp`
-- **.ack()** (3 connections) — `tests/fdc_acsi_logic.cpp`
-- **.advance()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.start()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.irq()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **live** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **CellRef** (18 connections) — `src/core/HeatMapView.hpp`
+- **Segment** (12 connections) — `src/core/HeatMapView.hpp`
+- **Column** (10 connections) — `src/core/HeatMapView.hpp`
+- **.valid()** (8 connections) — `src/core/HeatMapView.hpp`
+- **stepCell()** (8 connections) — `src/core/HeatMapView.cpp`
+- **relocateCell()** (6 connections) — `src/core/HeatMapView.cpp`
+- **spanCells()** (6 connections) — `src/core/HeatMapView.cpp`
+- **.contains()** (3 connections) — `src/core/HeatMapView.hpp`
+- **cell** (1 connections) — `src/core/HeatMapView.hpp`
+- **column** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **rows** (1 connections) — `src/core/HeatMapView.hpp`
+- **seg** (1 connections) — `src/core/HeatMapView.hpp`
+- **segs** (1 connections) — `src/core/HeatMapView.hpp`
+- **x** (1 connections) — `src/core/HeatMapView.hpp`
+- **cells** (1 connections) — `src/core/HeatMapView.hpp`
+- **firstCell** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **row0** (1 connections) — `src/core/HeatMapView.hpp`
+- **rows** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 195](Community_195.md) (5 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
+- [Community 82](Community_82.md) (12 shared connections)
+- [Community 141](Community_141.md) (9 shared connections)
+- [Community 65](Community_65.md) (7 shared connections)
+- [Community 121](Community_121.md) (6 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
+- [Community 618](Community_618.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_acsi_logic.cpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 46 (77%)
+- INFERRED: 14 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

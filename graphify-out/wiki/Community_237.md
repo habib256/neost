@@ -1,6 +1,6 @@
 # Community 237
 
-> 35 nodes
+> 34 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
 - **1. Feuille de route du TT030 — mesures sur le fer** (6 connections) — `TODO.md`
 - **5. 🪜 Harnais et preuve — monter chaque verdict sur l'échelle** (6 connections) — `TODO.md`
-- **10. Suites du Falcon et travaux communs** (5 connections) — `TODO.md`
 - **Ordre de reprise au 13 décembre 2026** (4 connections) — `TODO.md`
 - **4. 🕹️ Logithèque — ce qui doit tourner comme sur la machine** (3 connections) — `TODO.md`
 - **6. 🔌 Extensions — matériel réel, OFF par défaut** (3 connections) — `TODO.md`
@@ -29,21 +28,19 @@
 - **5.5 Tenue des grades — dette de preuve et méthode** (1 connections) — `TODO.md`
 - **Autres travaux du projet** (1 connections) — `TODO.md`
 - **Axes retenus par l'auteur *(2026-12-12)*** (1 connections) — `TODO.md`
-- *... and 10 more nodes in this community*
+- **Bugs ouverts** (1 connections) — `TODO.md`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
 - [Community 14](Community_14.md) (1 shared connections)
 - [Community 252](Community_252.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 191](Community_191.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 411](Community_411.md) (1 shared connections)
 - [Community 548](Community_548.md) (1 shared connections)
-- [Community 353](Community_353.md) (1 shared connections)
+- [Community 543](Community_543.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 154](Community_154.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
+- [Community 354](Community_354.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
+- [Community 510](Community_510.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 38 (84%)
-- INFERRED: 7 (16%)
+- EXTRACTED: 38 (93%)
+- INFERRED: 3 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

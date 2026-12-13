@@ -1,6 +1,6 @@
 # Community 112
 
-> 121 nodes
+> 122 nodes
 
 ## Key Concepts
 
@@ -14,37 +14,37 @@
 - **.readA()** (16 connections) — `extern/moira/Moira/Moira.h`
 - **.readD()** (15 connections) — `extern/moira/Moira/Moira.h`
 - **.moveCache030()** (15 connections) — `extern/moira/Moira/Moira.h`
-- **.isValidExtFPU()** (13 connections) — `extern/moira/Moira/Moira.h`
 - **.writeA()** (12 connections) — `extern/moira/Moira/Moira.h`
-- **.getPC0()** (12 connections) — `extern/moira/Moira/Moira.h`
 - **.is68030()** (12 connections) — `extern/moira/Moira/Moira.h`
 - **.hasExternalFPU()** (10 connections) — `extern/moira/Moira/Moira.h`
+- **CIR** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **Moira::execMove4()** (9 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
 - **IllegalInstruction** (8 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **Moira::execFDbcc()** (8 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- **Moira::execFMove()** (8 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
 - **Moira::execJsr()** (8 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
 - **Moira::execMove2()** (8 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
 - **Moira::execMove3()** (8 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
 - **isMemMode()** (8 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **.changeOfFlow()** (7 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::execDbcc()** (7 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- *... and 96 more nodes in this community*
+- **Moira::execFMovem()** (7 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
+- **Moira::execFRestore()** (7 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
+- *... and 97 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (91 shared connections)
-- [Community 16](Community_16.md) (20 shared connections)
-- [Community 424](Community_424.md) (17 shared connections)
-- [Community 26](Community_26.md) (13 shared connections)
-- [Community 125](Community_125.md) (11 shared connections)
-- [Community 41](Community_41.md) (11 shared connections)
+- [Community 2](Community_2.md) (85 shared connections)
+- [Community 16](Community_16.md) (18 shared connections)
+- [Community 424](Community_424.md) (15 shared connections)
+- [Community 41](Community_41.md) (14 shared connections)
 - [Community 74](Community_74.md) (11 shared connections)
+- [Community 26](Community_26.md) (10 shared connections)
+- [Community 125](Community_125.md) (8 shared connections)
 - [Community 63](Community_63.md) (8 shared connections)
-- [Community 391](Community_391.md) (7 shared connections)
+- [Community 391](Community_391.md) (6 shared connections)
 - [Community 576](Community_576.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
+- [Community 215](Community_215.md) (3 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
 
 ## Source Files
 
@@ -56,14 +56,14 @@
 - `extern/moira/Moira/MoiraExecFPU_cpp.h`
 - `extern/moira/Moira/MoiraExecMMU_cpp.h`
 - `extern/moira/Moira/MoiraExec_cpp.h`
+- `extern/moira/Moira/MoiraInfo_cpp.h`
 - `extern/moira/Moira/MoiraTypes.h`
-- `src/core/Cpu68k.cpp`
 - `src/libretro/Osk.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 247 (54%)
-- INFERRED: 214 (46%)
+- EXTRACTED: 244 (56%)
+- INFERRED: 192 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

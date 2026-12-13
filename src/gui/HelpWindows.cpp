@@ -28,7 +28,8 @@ void drawShortcutsWindow(App& A) {
         {"Machine", "Ctrl+Alt+V", "start or stop recording a video"},
         {"Machine", "Ctrl+Alt+N", "next instruction, while paused"},
         {"Screen and mouse", "Alt+Enter", "full screen"},
-        {"Screen and mouse", "Middle click", "give the mouse to the Atari, or take it back"},
+        {"Screen and mouse", "Click", "on the Atari's screen: give it the mouse"},
+        {"Screen and mouse", "Middle click", "take the mouse back, or give it to the Atari"},
         {"Screen and mouse", "Ctrl+Alt+G", "the same, without a middle button"},
         {"Keyboard", "F11", "play with the arrows and the right Alt key as a joystick"},
         {"Keyboard", "F1 to F10", "go to the Atari"},
@@ -36,6 +37,7 @@ void drawShortcutsWindow(App& A) {
         {"Kiosk", "Ctrl+Alt+F9", "game menu"},
         {"Kiosk", "Ctrl+Alt+F10", "adaptive zoom"},
         {"Kiosk", "F12", "keyboard and mouse help"},
+        {"Files", "Ctrl+Alt+D", "next disk of the game in drive A"},
         {"Files", "Ctrl+Alt+O", "open a file and start it"},
         {"Files", "Drag and drop", "floppy: drive A; folder: drive C; hard disk: ACSI; TOS: ROM"},
     };

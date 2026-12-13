@@ -1,29 +1,38 @@
 # Community 635
 
-> 5 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **FloppyActivity** (10 connections) — `src/io/Fdc.hpp`
-- **Idle** (1 connections) — `src/io/Fdc.hpp`
-- **Motor** (1 connections) — `src/io/Fdc.hpp`
-- **Read** (1 connections) — `src/io/Fdc.hpp`
-- **Write** (1 connections) — `src/io/Fdc.hpp`
+- **produceAudioFrame()** (9 connections) — `src/web/main_web.cpp`
+- **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
+- **neost_web_parked_frame()** (5 connections) — `src/web/main_web.cpp`
+- **runDueFrames()** (5 connections) — `src/web/main_web.cpp`
+- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
+- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
+- **touchRight()** (5 connections) — `src/web/main_web.cpp`
+- **neost_touch_buttons()** (4 connections) — `src/web/main_web.cpp`
+- **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 48](Community_48.md) (2 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
+- [Community 68](Community_68.md) (13 shared connections)
+- [Community 485](Community_485.md) (3 shared connections)
+- [Community 461](Community_461.md) (2 shared connections)
+- [Community 154](Community_154.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
+- [Community 677](Community_677.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (78%)
-- INFERRED: 2 (22%)
+- EXTRACTED: 28 (80%)
+- INFERRED: 7 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

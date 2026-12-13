@@ -1,28 +1,26 @@
 # Community 708
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Oracle** (7 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **.bit()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **.raw()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **left** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **state** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **value** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **3. MFP 68901 (timers, IACK, GPIP, USART), ACIA 6850, IKBD HD6301, boucles MIDI** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Relationships
 
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 692](Community_692.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_sci_reset_logic.cpp`
+- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

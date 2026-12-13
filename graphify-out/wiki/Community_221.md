@@ -1,6 +1,6 @@
 # Community 221
 
-> 49 nodes
+> 51 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,9 @@
 - **Detail** (6 connections) — `src/core/HeatMap.hpp`
 - **Source** (6 connections) — `src/core/HeatMap.hpp`
 - **Kind** (5 connections) — `src/core/HeatMap.hpp`
+- **Scheduler** (4 connections) — `src/core/HeatMap.hpp`
 - **HeatMap::syncClock()** (4 connections) — `src/core/HeatMap.cpp`
+- **.setScheduler()** (3 connections) — `src/core/HeatMap.hpp`
 - **size_t** (3 connections)
 - **.clear()** (2 connections) — `src/core/HeatMap.hpp`
 - **.syncClock()** (2 connections) — `src/core/HeatMap.hpp`
@@ -27,24 +29,22 @@
 - **masterSrc** (1 connections) — `src/core/HeatMap.hpp`
 - **readPc** (1 connections) — `src/core/HeatMap.hpp`
 - **writePc** (1 connections) — `src/core/HeatMap.hpp`
-- **kCellMask** (1 connections) — `src/core/HeatMap.hpp`
-- **kCellShift** (1 connections) — `src/core/HeatMap.hpp`
-- *... and 24 more nodes in this community*
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
 - [Community 121](Community_121.md) (20 shared connections)
-- [Community 141](Community_141.md) (19 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
+- [Community 141](Community_141.md) (16 shared connections)
+- [Community 273](Community_273.md) (4 shared connections)
+- [Community 82](Community_82.md) (3 shared connections)
 - [Community 618](Community_618.md) (2 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
 - [Community 468](Community_468.md) (2 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
 - [Community 185](Community_185.md) (1 shared connections)
 - [Community 125](Community_125.md) (1 shared connections)
-- [Community 382](Community_382.md) (1 shared connections)
+- [Community 65](Community_65.md) (1 shared connections)
 - [Community 216](Community_216.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 273](Community_273.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 81 (75%)
-- INFERRED: 27 (25%)
+- EXTRACTED: 84 (75%)
+- INFERRED: 28 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

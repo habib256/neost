@@ -25,6 +25,7 @@
 #include <thread>
 #include <string>
 #include <cstdlib>
+#include <cstring>
 #include <cctype>
 #include <fstream>
 #include <filesystem>
@@ -33,6 +34,7 @@
 #include <map>
 #include <vector>
 #if defined(__APPLE__)
+#include <CoreFoundation/CoreFoundation.h>   // langue de l'utilisateur
 #include <mach-o/dyld.h>       // _NSGetExecutablePath (résolution du chemin exécutable)
 #elif defined(_WIN32)
 #ifndef NOMINMAX
@@ -330,6 +332,33 @@ static int parseCommandLine(App& A, int argc, char** argv, std::vector<std::stri
     return -1;
 }
 
+// Langue de l'ordinateur : le français seul change quelque chose (menus et clavier d'EmuTOS).
+static bool hostSpeaksFrench() {
+#if defined(__APPLE__)
+    bool french = false;
+    if (CFArrayRef all = CFLocaleCopyPreferredLanguages()) {           // une application du Finder n'a pas de LANG
+        char tag[32] = "";
+        if (CFArrayGetCount(all) > 0)
+            CFStringGetCString(static_cast<CFStringRef>(CFArrayGetValueAtIndex(all, 0)), tag, sizeof tag, kCFStringEncodingUTF8);
+        french = std::strncmp(tag, "fr", 2) == 0;
+        CFRelease(all);
+    }
+    return french;
+#elif defined(_WIN32)
+    return PRIMARYLANGID(GetUserDefaultUILanguage()) == LANG_FRENCH;
+#else
+    for (const char* name : {"LC_ALL", "LC_MESSAGES", "LANG"})
+        if (const char* v = std::getenv(name); v && *v) return std::strncmp(v, "fr", 2) == 0;
+    return false;
+#endif
+}
+
+static std::string defaultEmuTos(bool big, bool french, const std::string& exeDir) {
+    const std::string base = big ? "roms/etos512" : "roms/etos192";
+    const std::string wanted = base + (french ? "fr.img" : "uk.img");
+    return fileExists(resolveData(wanted, exeDir)) ? wanted : base + "us.img";
+}
+
 int appInit(App& A, int argc, char** argv) {
     // Répertoire de l'exécutable (pour retrouver roms/ et disk/ depuis build/).
     // Lancé via le PATH, argv[0] est NU (« neost ») : l'ancien repli « . » faisait
@@ -420,17 +449,17 @@ int appInit(App& A, int argc, char** argv) {
     A.desktopMouse = cfg.desktopMouse;
     A.crtOn    = cfg.crt;      A.crtParams = cfg.crtParams;   // effets CRT (figés en kiosk)
     A.kioskRomDirs = cfg.romDirs;   // dossiers ROM additionnels du menu kiosk (persistés)
-    // Sans rom= : EmuTOS US, celui de 512 Ko pour un TT ou un Falcon demandé (machine= seule) —
+    // Sans rom= : EmuTOS britannique, qui donne le 50 Hz des logiciels européens avec un clavier QWERTY (français sur un
+    // ordinateur en français) ; celui de 512 Ko pour un TT ou un Falcon demandé (machine= seule) —
     // le 192 Ko ne fait tourner ni l'un ni l'autre.
     const std::string defRom = !cfg.rom.empty() ? cfg.rom
-        : machineHas68030(parseMachine(cfg.machine)) ? std::string("roms/etos512us.img")
-                                                     : std::string("roms/etos192us.img");
+        : defaultEmuTos(machineHas68030(parseMachine(cfg.machine)), !A.harnessRun && hostSpeaksFrench(), exeDir);
     // Ligne de commande : arguments POSITIONNELS (ROM, disque) + DRAPEAUX. Le
     // parseur vit à part — c'est la seule surface du frontend qu'un test peut
     // exercer sans écran (--help / --version sortent AVANT la moindre fenêtre).
     std::vector<std::string> pos;
     if (const int rc = parseCommandLine(A, argc, argv, pos); rc >= 0) return rc;
-    // Sans argument positionnel, ./neost recharge le dernier ROM (ou EmuTOS US).
+    // Sans argument positionnel, ./neost recharge le dernier ROM (ou EmuTOS).
     // Le premier positionnel est REGARDÉ avant d'être pris pour une ROM (util/RomProbe) :
     // jusqu'au 2026-11-12, `neost jeu.st` chargeait la disquette dans la fenêtre ROM
     // (Bus::loadTos accepte 1 octet à 1 Mo) ET la persistait en rom= — le lancement

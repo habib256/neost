@@ -39,6 +39,8 @@ profiles/
 *.state.txt
 *.state.cfg
 /states/
+# Archives extraites par la bibliothèque (util/ArchiveDisks)
+/archives/
 /screenshots/
 /recordings/
 /pictures/

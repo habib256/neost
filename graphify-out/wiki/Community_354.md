@@ -1,69 +1,72 @@
 # Community 354
 
-> 36 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **.writeAcsi()** (18 connections) — `src/io/Fdc.hpp`
-- **Fdc::acsiDmaTransfer()** (17 connections) — `src/io/Fdc.cpp`
-- **4. FDC / DMA disque / ACSI (fdc.c, floppy.c, floppies/*, hdc.c)** (13 connections) — `docs/HATARI_MAPPING.md`
+- **.addBusWaitCycles()** (15 connections) — `src/core/Cpu68k.hpp`
+- **Refermés** (14 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.stealBusCycles()** (10 connections) — `src/core/Bus.hpp`
 - **.billDmaCycles()** (10 connections) — `src/io/Fdc.hpp`
-- **dmaAddressMask()** (10 connections) — `src/io/Fdc.cpp`
-- **.dmaFixtureTransfer()** (8 connections) — `src/io/Fdc.hpp`
-- **Fdc::fifoPull()** (7 connections) — `src/io/Fdc.cpp`
+- **Les cycles volés par le blitter avancent enfin l'horloge des timers (2026-08-25)** (10 connections) — `CHANGELOG.md`
+- **.inRun()** (9 connections) — `src/core/Cpu68k.hpp`
+- **serialLoopbackSelfTest()** (7 connections) — `src/headless/main_headless.cpp`
 - **Le palier P1 de l'audit est soldé : A16-A24, neuf corrections en une passe (2026-08-27)** (7 connections) — `CHANGELOG.md`
-- **.writeDmaAddressByte()** (6 connections) — `src/io/Fdc.hpp`
-- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.clearHdcIrq()** (4 connections) — `src/io/Fdc.hpp`
-- **.isWrite()** (4 connections) — `src/io/Acsi.hpp`
-- **size_t** (4 connections)
+- **.addPsgWaitCycles()** (5 connections) — `src/core/Cpu68k.hpp`
+- **Fdc::registerWait()** (5 connections) — `src/io/Fdc.cpp`
+- **testFdcForceInterrupt()** (5 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **9. 🔁 Validation du port et questions du 68000** (5 connections) — `TODO.md`
+- **.onSlice()** (4 connections) — `src/core/Blitter.hpp`
+- **.start()** (4 connections) — `src/core/Blitter.hpp`
+- **.rdPsg()** (4 connections) — `src/core/Bus.hpp`
+- **Cpu68k::addAciaWaitCycles()** (4 connections) — `src/core/Cpu68k.cpp`
+- **.read8()** (4 connections) — `src/core/YM2149.hpp`
 - **Bus prêté à un DMA, BR/BG (2026-11-11)** (4 connections) — `docs/FX68K_BENCH.md`
-- **.acsiDmaTransfer()** (3 connections) — `src/io/Fdc.hpp`
-- **.noteFifoFlush()** (3 connections) — `src/io/Fdc.hpp`
-- **.updateReadAddress()** (3 connections) — `src/io/Fdc.hpp`
-- **.writeTrackBuffer()** (3 connections) — `src/io/Fdc.hpp`
-- **.onVbl()** (3 connections) — `src/core/Machine.hpp`
-- **.dmaError()** (3 connections) — `src/io/Acsi.hpp`
-- **.markDmaRangeError()** (3 connections) — `src/io/Acsi.hpp`
-- **dmaMaskAddressHigh()** (3 connections) — `src/io/Fdc.cpp`
-- **Patchs TOS : ce qu'ils contournent (audit du 2026-11-04)** (3 connections) — `docs/HATARI_AUTOMATION.md`
-- **SCSI du TT** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- *... and 11 more nodes in this community*
+- **Questions du 68000** (4 connections) — `TODO.md`
+- **.coreChecksum()** (3 connections) — `src/core/Cpu68k.hpp`
+- **Cpu68k::addMfpWaitCycles()** (3 connections) — `src/core/Cpu68k.cpp`
+- **Le blitter a enfin un étalon — et il trouve une divergence (A1+A2+A3) (2026-08-26)** (3 connections) — `CHANGELOG.md`
+- **.finishTransfer()** (2 connections) — `src/core/Blitter.hpp`
+- **.lineLenEnv()** (2 connections) — `src/core/Shifter.hpp`
+- **main()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (21 shared connections)
-- [Community 103](Community_103.md) (14 shared connections)
-- [Community 499](Community_499.md) (10 shared connections)
-- [Community 14](Community_14.md) (8 shared connections)
-- [Community 195](Community_195.md) (7 shared connections)
-- [Community 79](Community_79.md) (6 shared connections)
-- [Community 71](Community_71.md) (4 shared connections)
-- [Community 252](Community_252.md) (3 shared connections)
-- [Community 548](Community_548.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 298](Community_298.md) (2 shared connections)
+- [Community 71](Community_71.md) (13 shared connections)
+- [Community 27](Community_27.md) (13 shared connections)
+- [Community 183](Community_183.md) (4 shared connections)
+- [Community 12](Community_12.md) (4 shared connections)
+- [Community 187](Community_187.md) (4 shared connections)
+- [Community 130](Community_130.md) (4 shared connections)
+- [Community 125](Community_125.md) (3 shared connections)
+- [Community 499](Community_499.md) (3 shared connections)
+- [Community 28](Community_28.md) (3 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `TODO.md`
 - `docs/FX68K_BENCH.md`
-- `docs/HATARI_AUTOMATION.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
+- `src/core/Blitter.hpp`
 - `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/Shifter.hpp`
-- `src/io/Acsi.hpp`
+- `src/core/YM2149.hpp`
+- `src/headless/main_headless.cpp`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
+- `tests/fdc_force_interrupt_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 61 (44%)
-- INFERRED: 77 (56%)
+- EXTRACTED: 46 (39%)
+- INFERRED: 71 (61%)
 - AMBIGUOUS: 0 (0%)
 
 ---

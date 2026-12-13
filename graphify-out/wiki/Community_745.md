@@ -4,26 +4,28 @@
 
 ## Key Concepts
 
-- **free_program()** (7 connections) — `tools/run_libretro.py`
-- **bars_program()** (3 connections) — `tools/run_libretro.py`
-- **Dossier BARS_L/ et archive BARS_L.ZIP : programme, données et texte, comme un…** (1 connections) — `tools/run_libretro.py`
-- **Programme GEMDOS libre de `size` octets : seize couleurs en barres verticales,…** (1 connections) — `tools/run_libretro.py`
+- **VideoRecorder::run()** (9 connections) — `src/gui/VideoRecorder.cpp`
+- **.audio()** (7 connections) — `src/util/AviWriter.hpp`
+- **.isOpen()** (3 connections) — `src/util/AviWriter.hpp`
+- **.bytes()** (2 connections) — `src/util/AviWriter.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
-- [Community 80](Community_80.md) (1 shared connections)
+- [Community 325](Community_325.md) (5 shared connections)
+- [Community 642](Community_642.md) (4 shared connections)
+- [Community 281](Community_281.md) (2 shared connections)
+- [Community 590](Community_590.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/gui/VideoRecorder.cpp`
+- `src/util/AviWriter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (47%)
+- INFERRED: 9 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

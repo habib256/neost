@@ -40,8 +40,8 @@
 - .reset() `EXTRACTED`
 - .loadImage() `EXTRACTED`
 - .setScheduler() `EXTRACTED`
-- .setHostWriteBack() `EXTRACTED`
 - .mountedPath() `EXTRACTED`
+- .setHostWriteBack() `EXTRACTED`
 - .restoreMediaPair() `EXTRACTED`
 - .writeAcsi() `EXTRACTED`
 - Fdc::updateReadTrack() `EXTRACTED`

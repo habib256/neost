@@ -1,69 +1,70 @@
 # Community 47
 
-> 101 nodes
+> 97 nodes
 
 ## Key Concepts
 
 - **main()** (98 connections) — `src/headless/main_headless.cpp`
-- **main()** (54 connections) — `src/android/main_android.cpp`
-- **Rewind** (42 connections) — `src/core/Rewind.hpp`
+- **Rewind** (46 connections) — `src/core/Rewind.hpp`
+- **Tracer** (25 connections) — `src/core/Tracer.hpp`
+- **testMediaState()** (21 connections) — `tests/libretro_frontier_logic.cpp`
 - **.onFrame()** (20 connections) — `src/core/Rewind.hpp`
-- **2026-12-04 — TT030 et Falcon030 : restes des lots** (18 connections) — `CHANGELOG.md`
 - **.blocker()** (17 connections) — `src/core/Rewind.hpp`
 - **Rewind.cpp** (15 connections) — `src/core/Rewind.cpp`
 - **.restore()** (14 connections) — `src/core/Rewind.hpp`
 - **.stepBack()** (12 connections) — `src/core/Rewind.hpp`
 - **drawRewindWindow()** (12 connections) — `src/gui/RewindWindow.cpp`
-- **string** (12 connections)
 - **Snap** (9 connections) — `src/core/Rewind.hpp`
 - **.stepTo()** (9 connections) — `src/core/Rewind.hpp`
-- **prepareData()** (9 connections) — `src/android/main_android.cpp`
-- **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
-- **applyOutput()** (8 connections) — `src/android/main_android.cpp`
-- **loadDongles()** (8 connections) — `src/android/main_android.cpp`
-- **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
-- **.setFalconOutput()** (7 connections) — `src/core/Machine.hpp`
-- **Machine** (7 connections)
-- **.coreName()** (6 connections) — `src/core/Cpu68k.hpp`
-- **saveDongles()** (6 connections) — `src/android/main_android.cpp`
-- **argKeys()** (6 connections) — `src/headless/main_headless.cpp`
-- **stScancode()** (6 connections) — `src/headless/main_headless.cpp`
+- **.device()** (6 connections) — `src/io/Isp1160.hpp`
+- **.setBudget()** (6 connections) — `src/core/Rewind.hpp`
 - **Machine** (6 connections)
-- *... and 76 more nodes in this community*
+- **.dropIrreversible()** (5 connections) — `src/core/Rewind.hpp`
+- **.open()** (5 connections) — `src/core/Tracer.hpp`
+- **.enabled()** (5 connections) — `src/core/Rewind.hpp`
+- **.secondsAgo()** (5 connections) — `src/core/Rewind.hpp`
+- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
+- **writeFile()** (5 connections) — `tests/libretro_frontier_logic.cpp`
+- **.stxWrites()** (4 connections) — `src/io/Fdc.hpp`
+- **Rewind::bytes()** (4 connections) — `src/core/Rewind.cpp`
+- **.picture()** (4 connections) — `src/core/Rewind.hpp`
+- **pictureTexture()** (4 connections) — `src/gui/RewindWindow.cpp`
+- *... and 72 more nodes in this community*
 
 ## Relationships
 
-- [Community 244](Community_244.md) (23 shared connections)
-- [Community 594](Community_594.md) (18 shared connections)
-- [Community 573](Community_573.md) (17 shared connections)
-- [Community 54](Community_54.md) (17 shared connections)
-- [Community 10](Community_10.md) (15 shared connections)
-- [Community 182](Community_182.md) (13 shared connections)
-- [Community 159](Community_159.md) (10 shared connections)
-- [Community 245](Community_245.md) (8 shared connections)
-- [Community 56](Community_56.md) (8 shared connections)
-- [Community 131](Community_131.md) (7 shared connections)
-- [Community 27](Community_27.md) (6 shared connections)
-- [Community 48](Community_48.md) (6 shared connections)
+- [Community 54](Community_54.md) (23 shared connections)
+- [Community 573](Community_573.md) (14 shared connections)
+- [Community 594](Community_594.md) (12 shared connections)
+- [Community 677](Community_677.md) (11 shared connections)
+- [Community 557](Community_557.md) (9 shared connections)
+- [Community 10](Community_10.md) (9 shared connections)
+- [Community 182](Community_182.md) (7 shared connections)
+- [Community 154](Community_154.md) (5 shared connections)
+- [Community 707](Community_707.md) (5 shared connections)
+- [Community 499](Community_499.md) (5 shared connections)
+- [Community 179](Community_179.md) (5 shared connections)
+- [Community 49](Community_49.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/android/main_android.cpp`
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
 - `src/core/Machine.hpp`
 - `src/core/Rewind.cpp`
 - `src/core/Rewind.hpp`
-- `src/gui/App.cpp`
+- `src/core/Tracer.cpp`
+- `src/core/Tracer.hpp`
 - `src/gui/RewindWindow.cpp`
+- `src/headless/Observe.hpp`
 - `src/headless/main_headless.cpp`
 - `src/io/Fdc.hpp`
+- `src/io/Isp1160.hpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 246 (57%)
-- INFERRED: 183 (43%)
+- EXTRACTED: 195 (58%)
+- INFERRED: 139 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

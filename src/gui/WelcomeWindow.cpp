@@ -13,7 +13,7 @@
 namespace fs = std::filesystem;
 
 namespace {
-// Démos livrées. Modèle et ROM : ceux des étalons de tools/etalons.json ; EmuTOS FR donne le 50 Hz qu'elles attendent.
+// Démos livrées. Modèle et ROM : ceux des étalons de tools/etalons.json ; EmuTOS FR ou UK donne le 50 Hz qu'elles attendent.
 struct Demo { const char* file; const char* title; const char* by; const char* what; };
 constexpr Demo kDemos[] = {
     {"etalons/cuddly_demos.msa", "The Cuddly Demos", "The Carebears", "A collection, behind a robot menu"},
@@ -44,7 +44,9 @@ void drawWelcomeWindow(App& A, ConfigUi& ui) {
         if (ImGui::Button((std::string(ICON_FA_PLAY " ") + d.title).c_str(), ImVec2(em * 14, 0))) {
             ui.reqStartFloppy = file.string();
             ui.reqStartPreset = "1040st";
-            ui.reqStartRom = (fs::path(ui.romsDir) / "etos192fr.img").string();
+            // 50 Hz : la version française si c'est celle qu'on a déjà, la britannique sinon.
+            const bool french = ui.cfg && ui.cfg->rom.find("192fr") != std::string::npos;
+            ui.reqStartRom = (fs::path(ui.romsDir) / (french ? "etos192fr.img" : "etos192uk.img")).string();
             A.showWelcome = false;
         }
         ImGui::SameLine();
@@ -74,8 +76,9 @@ void drawWelcomeWindow(App& A, ConfigUi& ui) {
     theme::dimWrapped("Picking one restarts the machine. A 1040 ST runs most games.");
 
     theme::heading("Good to know");
-    ImGui::BulletText("Middle click gives the mouse to the Atari; again, and you have it back.");
+    ImGui::BulletText("Click the screen to give the mouse to the Atari; middle click takes it back.");
     ImGui::BulletText("F11 turns the arrows and the right Alt key into a joystick.");
+    ImGui::BulletText("Ctrl+Alt+D inserts the next disk of the game.");
     ImGui::BulletText("Ctrl+Alt+K finds any command, setting or window.");
     ImGui::BulletText("NeoST starts on EmuTOS, a free system. A few programs want Atari's own TOS:");
     ImGui::SameLine();

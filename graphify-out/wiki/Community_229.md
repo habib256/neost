@@ -1,37 +1,56 @@
 # Community 229
 
-> 7 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **GemdosHd::unmount()** (7 connections) — `src/io/GemdosHd.cpp`
-- **GemdosHd::GemdosHd()** (5 connections) — `src/io/GemdosHd.cpp`
-- **.clear()** (4 connections) — `src/io/GemdosContent.hpp`
-- **.clearInfOverride()** (3 connections) — `src/io/GemdosHd.hpp`
-- **setD0()** (3 connections) — `src/io/GemdosHd.cpp`
-- **Cpu68k** (2 connections)
-- **Bus** (1 connections)
+- **run()** (26 connections) — `src/headless/Server.cpp`
+- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
+- **Slot** (8 connections) — `src/headless/Server.cpp`
+- **applyJoy()** (6 connections) — `src/headless/Server.cpp`
+- **arity()** (5 connections) — `src/headless/Server.cpp`
+- **string** (5 connections)
+- **words()** (4 connections) — `src/headless/Server.cpp`
+- **parseLong()** (3 connections) — `src/headless/Server.cpp`
+- **reply()** (3 connections) — `src/headless/Server.cpp`
+- **splitFirst()** (3 connections) — `src/headless/Server.cpp`
+- **vector** (3 connections)
+- **.hostJoystick()** (2 connections) — `src/io/Ikbd.hpp`
+- **Machine** (2 connections)
+- **data** (2 connections) — `src/headless/Server.cpp`
+- **size_t** (1 connections)
+- **Options** (1 connections)
+- **frame** (1 connections) — `src/headless/Server.cpp`
+- **joy0** (1 connections) — `src/headless/Server.cpp`
+- **joy1** (1 connections) — `src/headless/Server.cpp`
+- **joyKnown** (1 connections) — `src/headless/Server.cpp`
+- **used** (1 connections) — `src/headless/Server.cpp`
+- **iostream** (1 connections)
 
 ## Relationships
 
-- [Community 370](Community_370.md) (3 shared connections)
-- [Community 17](Community_17.md) (2 shared connections)
-- [Community 487](Community_487.md) (2 shared connections)
-- [Community 333](Community_333.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 245](Community_245.md) (3 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 352](Community_352.md) (2 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 90](Community_90.md) (1 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `src/headless/Server.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (67%)
-- INFERRED: 6 (33%)
+- EXTRACTED: 44 (70%)
+- INFERRED: 19 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

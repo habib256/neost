@@ -1,13 +1,11 @@
 # Community 174
 
-> 31 nodes
+> 24 nodes
 
 ## Key Concepts
 
 - **DriveSound** (30 connections) — `src/audio/DriveSound.hpp`
-- **FdcSound** (14 connections) — `src/io/Fdc.hpp`
 - **.init()** (6 connections) — `src/audio/DriveSound.hpp`
-- **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
 - **.shutdown()** (3 connections) — `src/audio/DriveSound.hpp`
 - **.shutdown()** (3 connections) — `src/audio/DriveSound.hpp`
 - **.~DriveSound()** (3 connections) — `src/audio/DriveSound.hpp`
@@ -29,33 +27,29 @@
 - **motor_** (1 connections) — `src/audio/DriveSound.hpp`
 - **read_** (1 connections) — `src/audio/DriveSound.hpp`
 - **speed_** (1 connections) — `src/audio/DriveSound.hpp`
-- *... and 6 more nodes in this community*
+- **write_** (1 connections) — `src/audio/DriveSound.hpp`
 
 ## Relationships
 
-- [Community 159](Community_159.md) (4 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 245](Community_245.md) (3 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 594](Community_594.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 96](Community_96.md) (1 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 408](Community_408.md) (1 shared connections)
+- [Community 54](Community_54.md) (5 shared connections)
+- [Community 664](Community_664.md) (2 shared connections)
+- [Community 159](Community_159.md) (2 shared connections)
+- [Community 707](Community_707.md) (2 shared connections)
+- [Community 389](Community_389.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
 - `src/audio/DriveSound.cpp`
 - `src/audio/DriveSound.hpp`
-- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (81%)
-- INFERRED: 11 (19%)
+- EXTRACTED: 34 (81%)
+- INFERRED: 8 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

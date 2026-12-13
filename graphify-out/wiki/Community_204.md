@@ -1,6 +1,6 @@
 # Community 204
 
-> 164 nodes
+> 169 nodes
 
 ## Key Concepts
 
@@ -18,6 +18,7 @@
 - **run_falcon040.py** (17 connections) — `tools/run_falcon040.py`
 - **run_tt_serial.py** (17 connections) — `tools/run_tt_serial.py`
 - **probe_cart()** (16 connections) — `tools/run_falcon_scsi.py`
+- **run_megaste_bus_oracle.py** (16 connections) — `tools/run_megaste_bus_oracle.py`
 - **scsi_cart()** (15 connections) — `tools/run_cdrom.py`
 - **probe_cart()** (15 connections) — `tools/run_falcon_ide.py`
 - **run_tt_lan.py** (15 connections) — `tools/run_tt_lan.py`
@@ -28,19 +29,18 @@
 - **modem_program()** (14 connections) — `tools/run_tt_serial.py`
 - **build_extended()** (14 connections) — `tools/timing_extended.py`
 - **hardware_disk()** (13 connections) — `tools/run_ossc_overscan.py`
-- **program()** (13 connections) — `tools/run_tt_lan.py`
-- *... and 139 more nodes in this community*
+- *... and 144 more nodes in this community*
 
 ## Relationships
 
-- [Community 327](Community_327.md) (23 shared connections)
-- [Community 478](Community_478.md) (21 shared connections)
+- [Community 478](Community_478.md) (33 shared connections)
+- [Community 327](Community_327.md) (21 shared connections)
 - [Community 442](Community_442.md) (20 shared connections)
+- [Community 36](Community_36.md) (19 shared connections)
 - [Community 3](Community_3.md) (17 shared connections)
-- [Community 36](Community_36.md) (15 shared connections)
-- [Community 91](Community_91.md) (14 shared connections)
-- [Community 18](Community_18.md) (12 shared connections)
+- [Community 91](Community_91.md) (15 shared connections)
 - [Community 23](Community_23.md) (7 shared connections)
+- [Community 625](Community_625.md) (7 shared connections)
 - [Community 58](Community_58.md) (4 shared connections)
 - [Community 51](Community_51.md) (3 shared connections)
 - [Community 171](Community_171.md) (2 shared connections)
@@ -67,8 +67,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 418 (76%)
-- INFERRED: 134 (24%)
+- EXTRACTED: 439 (77%)
+- INFERRED: 134 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

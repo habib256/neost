@@ -1,52 +1,64 @@
 # Community 179
 
-> 20 nodes
+> 63 nodes
 
 ## Key Concepts
 
-- **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
-- **ChipWindows.cpp** (17 connections) — `src/gui/ChipWindows.cpp`
-- **DebugWindows.hpp** (12 connections) — `src/gui/DebugWindows.hpp`
+- **Dsp56001** (74 connections) — `src/io/Dsp56001.hpp`
+- **dspTab()** (19 connections) — `src/gui/ChipWindows.cpp`
+- **dspView()** (16 connections) — `src/core/DebugReport.cpp`
 - **drawChipsWindow()** (9 connections) — `src/gui/ChipWindows.cpp`
+- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **Run** (6 connections) — `src/io/Dsp56001.hpp`
+- **Space** (6 connections) — `src/io/Dsp56001.hpp`
 - **nvramTab()** (6 connections) — `src/gui/ChipWindows.cpp`
 - **reportText()** (6 connections) — `src/gui/ChipWindows.cpp`
+- **.attachSsi()** (5 connections) — `src/io/Dsp56001.hpp`
+- **.disassemble()** (5 connections) — `src/io/Dsp56001.hpp`
+- **.pc()** (5 connections) — `src/io/Dsp56001.hpp`
+- **.ssiRxWordStart()** (5 connections) — `src/io/Dsp56001.hpp`
+- **.ssiMatrixDrives()** (4 connections) — `src/io/Dsp56001.hpp`
 - **hexField()** (4 connections) — `src/gui/ChipWindows.cpp`
 - **Machine** (4 connections)
+- **.breakHitPc()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.cycles()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.hasBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.runState()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.setBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.setHreqListener()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.ssiNetworkSlots()** (3 connections) — `src/io/Dsp56001.hpp`
 - **viewLabel()** (3 connections) — `src/gui/ChipWindows.cpp`
-- **glowBlendOff()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **glowBlendOn()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **ImDrawList** (3 connections)
-- **string** (2 connections)
-- **ImDrawCmd** (2 connections)
-- **App** (2 connections)
-- **App** (1 connections) — `src/gui/DebugWindows.hpp`
-- **Bus** (1 connections) — `src/gui/DebugWindows.hpp`
-- **Cpu68k** (1 connections) — `src/gui/DebugWindows.hpp`
-- **GLFWwindow** (1 connections) — `src/gui/DebugWindows.hpp`
-- **Machine** (1 connections) — `src/gui/DebugWindows.hpp`
+- **DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (15 shared connections)
-- [Community 121](Community_121.md) (13 shared connections)
-- [Community 163](Community_163.md) (6 shared connections)
-- [Community 475](Community_475.md) (4 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 427](Community_427.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 707](Community_707.md) (1 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
+- [Community 163](Community_163.md) (32 shared connections)
+- [Community 133](Community_133.md) (9 shared connections)
+- [Community 128](Community_128.md) (7 shared connections)
+- [Community 77](Community_77.md) (7 shared connections)
+- [Community 573](Community_573.md) (6 shared connections)
+- [Community 709](Community_709.md) (5 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 47](Community_47.md) (5 shared connections)
+- [Community 42](Community_42.md) (4 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
+- [Community 707](Community_707.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 
 ## Source Files
 
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Crossbar.hpp`
+- `src/core/DebugReport.cpp`
 - `src/gui/ChipWindows.cpp`
-- `src/gui/DebugWindows.hpp`
-- `src/gui/HeatMapCanvas.cpp`
+- `src/io/Dsp56001.cpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 72 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 124 (70%)
+- INFERRED: 53 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

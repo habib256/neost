@@ -1,51 +1,53 @@
 # Community 287
 
-> 25 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Rig** (26 connections) — `tests/fdc_selection_logic.cpp`
-- **.reg()** (6 connections) — `tests/fdc_selection_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_selection_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_selection_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_selection_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/fdc_selection_logic.cpp`
-- **.select()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.pending()** (2 connections) — `tests/fdc_selection_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_selection_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_selection_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **live** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **pulses** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **SocketHandle** (18 connections) — `src/net/Socket.hpp`
+- **tcpConnect()** (8 connections) — `src/net/Socket.cpp`
+- **tcpListen()** (8 connections) — `src/net/Socket.cpp`
+- **Listener** (7 connections) — `tests/hayes_modem_logic.cpp`
+- **socketValid()** (7 connections) — `src/net/Socket.hpp`
+- **sockAcceptPending()** (5 connections) — `src/net/Socket.cpp`
+- **sockClose()** (5 connections) — `src/net/Socket.cpp`
+- **.accept()** (4 connections) — `tests/hayes_modem_logic.cpp`
+- **setBlocking()** (4 connections) — `src/net/Socket.cpp`
+- **FujiNet retiré : NeoST n'émule plus que du matériel qui a existé (2026-08-22)** (4 connections) — `CHANGELOG.md`
+- **netInitOnce()** (3 connections) — `src/net/Socket.cpp`
+- **sockHasData()** (3 connections) — `src/net/Socket.cpp`
+- **sockRecv()** (3 connections) — `src/net/Socket.cpp`
+- **sockSend()** (3 connections) — `src/net/Socket.cpp`
+- **sockShutdown()** (3 connections) — `src/net/Socket.cpp`
+- **.open()** (2 connections) — `tests/hayes_modem_logic.cpp`
+- **string** (2 connections)
+- **.~Listener()** (1 connections) — `tests/hayes_modem_logic.cpp`
+- **fd** (1 connections) — `tests/hayes_modem_logic.cpp`
+- **port** (1 connections) — `tests/hayes_modem_logic.cpp`
 
 ## Relationships
 
-- [Community 214](Community_214.md) (5 shared connections)
-- [Community 195](Community_195.md) (5 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
+- [Community 196](Community_196.md) (12 shared connections)
+- [Community 153](Community_153.md) (2 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 643](Community_643.md) (1 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
+- [Community 683](Community_683.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
+- [Community 579](Community_579.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_selection_logic.cpp`
+- `CHANGELOG.md`
+- `src/net/Socket.cpp`
+- `src/net/Socket.hpp`
+- `tests/hayes_modem_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 46 (81%)
+- INFERRED: 11 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -185,6 +185,7 @@ static void applyHostRequests(App& A) {
         machine.mouseEvent(0, 0, false, false);
         hostSetCursorMode(window, A.mouseCaptured);
         if (A.mouseCaptured) hostCursorPos(window, &lastMx, &lastMy);
+        if (neost::log::verbose()) std::fprintf(stderr, "[mouse] %s\n", A.mouseCaptured ? "captured" : "released");
     }
 
     // Bascule GUI ⇄ kiosk demandée (Ctrl+Alt+F / menus) : appliquée ICI, en tête de tour,
@@ -300,6 +301,9 @@ static void pollHotkeys(App& A) {
         const bool f11 = hostKeyDown(window, GLFW_KEY_F11);
         if (f11 && !f11Prev) {
             A.kbdJoy = !A.kbdJoy;   // bascule de session (jamais persistée)
+            A.stateMsg = A.kbdJoy ? "Joystick: the arrows, and right Alt to fire. F11 gives the keys back."
+                                  : "The arrows are keys again.";
+            A.stateMsgFrames = 200;
             std::fprintf(stderr, "[joystick] keyboard emulation %s (port %d)\n",
                          A.kbdJoy ? "ON" : "OFF", A.kbdJoyPort);
         }
@@ -812,7 +816,8 @@ static void drawMenuBar(App& A, Frame& F) {
             if (ImGui::MenuItem(ICON_FA_FOLDER_OPEN " Open and start...", "Ctrl+Alt+O")) A.openFileReq = 1;
             theme::tooltip("A floppy starts at once; a cartridge, a hard disk or a TOS is plugged in");
             if (ImGui::MenuItem(ICON_FA_PLUS " Insert without restarting...")) A.openFileReq = 2;
-            theme::tooltip("The next disk of a game: it goes in drive A while the program runs");
+            theme::tooltip("It goes in drive A while the program runs");
+            if (ImGui::MenuItem(ICON_FA_STEP_FORWARD " Next disk of this game", "Ctrl+Alt+D", false, A.gameSet.size() > 1)) A.nextDiskReq = true;
             settings(ICON_FA_HDD " Hard disks and folders...", kCfgHd);
             theme::heading("State of the machine");
             if (ImGui::MenuItem(ICON_FA_SAVE " Save state", "Ctrl+Alt+F5"))
@@ -1013,6 +1018,72 @@ static void drawMenuBar(App& A, Frame& F) {
 }
 
 // Dessin, chrome du bureau : barre de boutons.
+// Les disquettes du jeu en A : relues quand le lecteur change. Le contenu extrait d'une archive forme un lot à lui seul ;
+// s'il est seul, ce sont les archives voisines qui comptent.
+static void refreshGameSet(App& A) {
+    static std::string seen = "?";
+    const std::string mounted = A.machine->fdc.mountedPath(0);
+    if (mounted == seen) return;
+    seen = mounted;
+    A.gameSet.clear();
+    A.gameSetIndex = 0;
+    A.arrowPresses = 0;
+    A.machine->ikbd.clearJoystickAsked();
+    if (mounted.empty()) { A.diskSource.clear(); return; }
+    std::error_code ec;
+    const fs::path root = fs::weakly_canonical(archiveCacheRoot(A.exeDir), ec), self = fs::weakly_canonical(mounted, ec);
+    const fs::path inside = self.lexically_relative(root);
+    if (!inside.empty() && *inside.begin() != "..") {
+        // racine/v2/nom/taille/empreinte/image (util/ArchiveDisks)
+        fs::path dir = root;
+        int depth = 0;
+        for (const fs::path& part : inside) { if (++depth > 4) break; dir /= part; }
+        A.gameSet = neost::archive::unpackedFloppies(dir.string());
+        for (std::size_t i = 0; i < A.gameSet.size(); ++i) if (Fdc::sameHostFile(A.gameSet[i], mounted)) A.gameSetIndex = i;
+        if (A.gameSet.size() < 2 && neost::archive::isArchiveName(A.diskSource))
+            A.gameSet = neost::gameDisks(A.diskSource, A.gameSetIndex);
+    } else {
+        A.gameSet = neost::gameDisks(mounted, A.gameSetIndex);
+    }
+    if (A.gameSet.size() > 1)
+        std::fprintf(stderr, "[disks] %zu of %zu: %s\n", A.gameSetIndex + 1, A.gameSet.size(), fs::path(mounted).filename().string().c_str());
+}
+
+// Ctrl+Alt+D, menu File, barre d'état : la suivante du jeu en A, sans redémarrer ; la première après la dernière.
+static void handleNextDisk(App& A, Frame& F) {
+    refreshGameSet(A);
+    if (!std::exchange(A.nextDiskReq, false) || A.kiosk) return;
+    if (A.gameSet.size() < 2) {
+        A.stateMsg = A.machine->fdc.mountedPath(0).empty() ? "No floppy in drive A." : "This game has no other disk next to this one.";
+        A.stateMsgFrames = 200;
+        return;
+    }
+    const std::size_t next = (A.gameSetIndex + 1) % A.gameSet.size();
+    const std::string path = A.gameSet[next];
+    if (Fdc::sameHostFile(path, A.machine->fdc.mountedPath(1))) A.machine->fdc.eject(1);   // une image, un lecteur
+    F.reqMount = path;
+    F.reqEject = false;
+    F.cfgUi->reqLibraryFloppyOnly = true;
+    A.stateMsg = "Drive A: disk " + std::to_string(next + 1) + " of " + std::to_string(A.gameSet.size()) + ", "
+               + fs::path(path).filename().string();
+    A.stateMsgFrames = 200;
+}
+
+// Sans manette, un jeu de joystick semble mort. Une fois par disquette, quand le programme réclame le joystick ou que le
+// joueur insiste sur les flèches : dire que F11 existe.
+static void offerKeyboardJoystick(App& A) {
+    static std::string offered = "?";
+    if (A.kbdJoy || A.kiosk || A.dbgPaused) return;
+    const std::string disk = A.machine->fdc.mountedPath(0);
+    if (disk.empty() || disk == offered) return;
+    if (!A.machine->ikbd.joystickAsked() && A.arrowPresses < 4) return;
+    for (int jid = GLFW_JOYSTICK_1; jid <= GLFW_JOYSTICK_LAST; ++jid) if (glfwJoystickPresent(jid)) return;
+    offered = disk;
+    A.stateMsg = "No gamepad? Press F11 to play with the arrows, and right Alt to fire.";
+    A.stateMsgFrames = 500;
+    std::fprintf(stderr, "[joystick] offered the arrows (%s)\n", A.machine->ikbd.joystickAsked() ? "asked by the program" : "arrow keys");
+}
+
 static void drawToolbar(App& A, Frame& F) {
     Machine& machine = *A.machine;
     Audio& audio = *A.audio;
@@ -1283,6 +1354,15 @@ static void drawStatusBar(App& A, Frame& F) {
         else seg(hzbuf, kCfgRom, "Scan rate", hz == 60);
         const Act driveA = machine.fdc.floppyActivity(0), driveB = machine.fdc.floppyActivity(1);
         seg("A: " + shortName(machine.fdc.mountedPath(0)), -1, "Floppy drive A", false, &driveA);
+        if (A.gameSet.size() > 1) {
+            ImGui::SameLine();
+            char disk[32];
+            std::snprintf(disk, sizeof disk, "%zu/%zu " ICON_FA_STEP_FORWARD "##nextdisk", A.gameSetIndex + 1, A.gameSet.size());
+            ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(ImGui::GetStyle().FramePadding.x, 0));
+            if (ImGui::SmallButton(disk)) A.nextDiskReq = true;
+            ImGui::PopStyleVar();
+            theme::tooltip("Insert the next disk of this game (Ctrl+Alt+D)");
+        }
         seg("B: " + shortName(machine.fdc.mountedPath(1)), -1, "Floppy drive B", false, &driveB);
         // La barre ne relit pas les tables de partitions à chaque image.
         // La page Disques durs vérifie les chevauchements lorsqu’elle est ouverte.
@@ -2109,6 +2189,7 @@ static std::vector<UiCommand> paletteCommands(App& A, Frame& F) {
     add("Display", "Kiosk mode", "Ctrl+Alt+F", [&A] { A.kioskSwitchReq = 1; });
     add("Display", A.mouseCaptured ? "Release the mouse" : "Capture the mouse", "Ctrl+Alt+G", [&A] { A.mouseCaptureToggleReq = true; });
     add("Display", F.color ? "Monochrome monitor" : "Colour monitor", "", [&F] { F.reqMonitor = F.color ? 0 : 1; });
+    add("Media", "Next disk of this game", "Ctrl+Alt+D", [&A] { A.nextDiskReq = true; }, A.gameSet.size() > 1);
     add("Media", "Eject drive A", "", [&F] { F.reqEject = true; }, !A.machine->fdc.mountedPath(0).empty());
     add("Media", "Eject drive B", "", [&F] { F.reqEjectB = true; }, !A.machine->fdc.mountedPath(1).empty());
     std::size_t n = 0;
@@ -3021,6 +3102,7 @@ static void consumeMediaRequests(App& A, Frame& F) {
             // plus sur son jeu d'origine (invariant « config figée », cf. DEV.md).
             if (!A.kiosk && !A.kioskLaunched) {
                 cfg.disk = reqMount;
+                A.diskSource = floppyA;
                 remember(floppyA);
                 if (bootFloppy) reqHardReset = F.userHardReset = true;
                 if (profile) {
@@ -3651,6 +3733,9 @@ void appLoop(App& A) {
 
         renderImGui(A, F);
 
+        handleNextDisk(A, F);
+        offerKeyboardJoystick(A);
+        A.hadFocus = hostWindowFocused(window);
         handleOpenFile(A, F);
         handleDrops(A, F);
         consumeStartRequest(A, F);

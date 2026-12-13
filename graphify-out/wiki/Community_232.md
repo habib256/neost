@@ -1,10 +1,10 @@
 # Community 232
 
-> 49 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **CLAUDE.md** (41 connections) — `CLAUDE.md`
+- **CLAUDE.md** (43 connections) — `CLAUDE.md`
 - **TODO.md** (38 connections) — `TODO.md`
 - **CHANGELOG.md** (33 connections) — `CHANGELOG.md`
 - **README.md** (22 connections) — `README.md`
@@ -22,29 +22,29 @@
 - **MIGRATION_MOIRA_070.md** (9 connections) — `docs/MIGRATION_MOIRA_070.md`
 - **NETUSBEE.md** (9 connections) — `docs/NETUSBEE.md`
 - **PERFORMANCE.md** (9 connections) — `docs/PERFORMANCE.md`
+- **STEEM_DIVERGENCES.md** (9 connections) — `docs/STEEM_DIVERGENCES.md`
 - **MFP_IACK_MEASUREMENT.md** (8 connections) — `docs/MFP_IACK_MEASUREMENT.md`
 - **DEV.md** (7 connections) — `DEV.md`
 - **CPU_SWAP_GATE.md** (7 connections) — `docs/CPU_SWAP_GATE.md`
 - **HATARI_MAPPING.md** (7 connections) — `docs/HATARI_MAPPING.md`
 - **KIOSK.md** (7 connections) — `docs/KIOSK.md`
 - **LIBRETRO.md** (7 connections) — `docs/LIBRETRO.md`
-- **CLOSURE_CHANTIER.md** (6 connections) — `docs/CLOSURE_CHANTIER.md`
-- *... and 24 more nodes in this community*
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 283](Community_283.md) (4 shared connections)
 - [Community 369](Community_369.md) (4 shared connections)
-- [Community 614](Community_614.md) (2 shared connections)
-- [Community 481](Community_481.md) (2 shared connections)
+- [Community 183](Community_183.md) (2 shared connections)
 - [Community 157](Community_157.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 181](Community_181.md) (1 shared connections)
-- [Community 647](Community_647.md) (1 shared connections)
+- [Community 502](Community_502.md) (1 shared connections)
 - [Community 726](Community_726.md) (1 shared connections)
 - [Community 567](Community_567.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 697](Community_697.md) (1 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 272](Community_272.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
@@ -71,7 +71,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 255 (100%)
+- EXTRACTED: 261 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

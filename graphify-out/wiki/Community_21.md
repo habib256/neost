@@ -1,10 +1,10 @@
 # Community 21
 
-> 117 nodes
+> 118 nodes
 
 ## Key Concepts
 
-- **Config** (139 connections) — `src/gui/AppConfig.hpp`
+- **Config** (140 connections) — `src/gui/AppConfig.hpp`
 - **array** (1 connections)
 - **size_t** (1 connections)
 - **time_t** (1 connections)
@@ -15,6 +15,7 @@
 - **cart** (1 connections) — `src/gui/AppConfig.hpp`
 - **cartbutton** (1 connections) — `src/gui/AppConfig.hpp`
 - **cdAudio** (1 connections) — `src/gui/AppConfig.hpp`
+- **clickCapture** (1 connections) — `src/gui/AppConfig.hpp`
 - **cpu** (1 connections) — `src/gui/AppConfig.hpp`
 - **crt** (1 connections) — `src/gui/AppConfig.hpp`
 - **crtParams** (1 connections) — `src/gui/AppConfig.hpp`
@@ -28,8 +29,7 @@
 - **falconCpu** (1 connections) — `src/gui/AppConfig.hpp`
 - **falconCpuMhz** (1 connections) — `src/gui/AppConfig.hpp`
 - **falconMonitor** (1 connections) — `src/gui/AppConfig.hpp`
-- **falconNvram** (1 connections) — `src/gui/AppConfig.hpp`
-- *... and 92 more nodes in this community*
+- *... and 93 more nodes in this community*
 
 ## Relationships
 
@@ -49,7 +49,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 137 (99%)
+- EXTRACTED: 138 (99%)
 - INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
