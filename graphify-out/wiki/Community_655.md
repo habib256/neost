@@ -1,29 +1,32 @@
 # Community 655
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **boot_failure_floppy()** (6 connections) — `tools/run_libretro.py`
-- **case_tos_fallback_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_netplay_join_after_tos_fallback()** (4 connections) — `tools/run_libretro.py`
-- **play()** (1 connections) — `tools/run_libretro.py`
-- **Disquette qui devait démarrer seule (\\AUTO) et laisse la machine au bureau.** (1 connections) — `tools/run_libretro.py`
-- **Repli de TOS sous anticipation, entre deux ROM de même version (EmuTOS FR et…** (1 connections) — `tools/run_libretro.py`
-- **Invité qui rejoint après le repli de TOS de l'hôte : même version, autre ROM —…** (1 connections) — `tools/run_libretro.py`
+- **MidiAcia.hpp** (15 connections) — `src/io/MidiAcia.hpp`
+- **ACIA_IRQ** (1 connections) — `src/io/MidiAcia.cpp`
+- **ACIA_OVRN** (1 connections) — `src/io/MidiAcia.cpp`
+- **ACIA_RDRF** (1 connections) — `src/io/MidiAcia.cpp`
+- **ACIA_TDRE** (1 connections) — `src/io/MidiAcia.cpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (5 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 25](Community_25.md) (3 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/io/MidiAcia.cpp`
+- `src/io/MidiAcia.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

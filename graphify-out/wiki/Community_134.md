@@ -1,6 +1,6 @@
 # Community 134
 
-> 121 nodes
+> 119 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **Guards** (41 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **isize** (25 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **WatchRanges** (18 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.disassembleRange()** (9 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.watchpointMatches()** (9 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.guardNr()** (9 connections) — `extern/moira/Moira/MoiraDebugger.h`
@@ -29,21 +28,22 @@
 - **.logEntryAbs()** (6 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.loggedInstructions()** (6 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.softstopMatches()** (6 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- *... and 96 more nodes in this community*
+- **.isDisabledAt()** (6 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- *... and 94 more nodes in this community*
 
 ## Relationships
 
 - [Community 2](Community_2.md) (36 shared connections)
-- [Community 16](Community_16.md) (10 shared connections)
+- [Community 475](Community_475.md) (11 shared connections)
+- [Community 16](Community_16.md) (9 shared connections)
 - [Community 284](Community_284.md) (8 shared connections)
 - [Community 26](Community_26.md) (3 shared connections)
 - [Community 41](Community_41.md) (3 shared connections)
-- [Community 424](Community_424.md) (3 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
 - [Community 74](Community_74.md) (2 shared connections)
-- [Community 151](Community_151.md) (2 shared connections)
+- [Community 424](Community_424.md) (2 shared connections)
+- [Community 707](Community_707.md) (2 shared connections)
 - [Community 153](Community_153.md) (2 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
 - [Community 391](Community_391.md) (1 shared connections)
 
 ## Source Files
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 296 (87%)
-- INFERRED: 45 (13%)
+- EXTRACTED: 288 (86%)
+- INFERRED: 45 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

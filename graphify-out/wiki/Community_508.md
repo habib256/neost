@@ -1,48 +1,33 @@
 # Community 508
 
-> 14 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
-- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
-- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
-- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **emscripten** (2 connections)
-- **mman** (1 connections)
-- **pthread** (1 connections)
-- **ucontext** (1 connections)
+- **.execute()** (19 connections) — `src/io/Hd6301.hpp`
+- **.flag()** (7 connections) — `src/io/Hd6301.hpp`
+- **.nz8()** (6 connections) — `src/io/Hd6301.hpp`
+- **.add8()** (5 connections) — `src/io/Hd6301.hpp`
+- **.sub8()** (5 connections) — `src/io/Hd6301.hpp`
+- **.unary()** (5 connections) — `src/io/Hd6301.hpp`
+- **.pull()** (4 connections) — `src/io/Hd6301.hpp`
+- **.nz16()** (3 connections) — `src/io/Hd6301.hpp`
+- **.pull16()** (3 connections) — `src/io/Hd6301.hpp`
 
 ## Relationships
 
-- [Community 59](Community_59.md) (7 shared connections)
-- [Community 64](Community_64.md) (2 shared connections)
-- [Community 696](Community_696.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 707](Community_707.md) (2 shared connections)
-- [Community 694](Community_694.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
-- [Community 126](Community_126.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
+- [Community 111](Community_111.md) (9 shared connections)
+- [Community 402](Community_402.md) (8 shared connections)
+- [Community 477](Community_477.md) (6 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `src/io/Hd6301.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 17 (42%)
+- INFERRED: 23 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

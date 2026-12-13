@@ -1,53 +1,54 @@
 # Community 111
 
-> 36 nodes
+> 45 nodes
 
 ## Key Concepts
 
-- **joy_core()** (14 connections) — `tools/run_libretro.py`
-- **press()** (13 connections) — `tools/run_libretro.py`
-- **case_input_autofire()** (7 connections) — `tools/run_libretro.py`
-- **case_input_devices()** (7 connections) — `tools/run_libretro.py`
-- **case_input_keys()** (7 connections) — `tools/run_libretro.py`
-- **case_input_direction_routes()** (6 connections) — `tools/run_libretro.py`
-- **case_input_ports()** (6 connections) — `tools/run_libretro.py`
-- **case_input_profile()** (6 connections) — `tools/run_libretro.py`
-- **case_performance_counters()** (6 connections) — `tools/run_libretro.py`
-- **joy_log()** (6 connections) — `tools/run_libretro.py`
-- **keyboard_modifiers()** (6 connections) — `tools/run_libretro.py`
-- **osk_flags()** (6 connections) — `tools/run_libretro.py`
-- **case_input_generic_analog()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_shared_key()** (5 connections) — `tools/run_libretro.py`
-- **descriptor()** (5 connections) — `tools/run_libretro.py`
-- **case_keyboard_shared_sources()** (4 connections) — `tools/run_libretro.py`
-- **fire()** (4 connections) — `tools/run_libretro.py`
-- **case_keyboard_alias()** (3 connections) — `tools/run_libretro.py`
-- **case_playlist_hotkey_single_image()** (3 connections) — `tools/run_libretro.py`
-- **show_performance()** (2 connections) — `tools/run_libretro.py`
-- **shift()** (1 connections) — `tools/run_libretro.py`
-- **text_mask()** (1 connections) — `tools/run_libretro.py`
-- **Le BIOS doit voir Ctrl tant qu'au moins une des deux touches physiques reste…** (1 connections) — `tools/run_libretro.py`
-- **Le clavier et un bouton de manette tiennent la même touche Atari.** (1 connections) — `tools/run_libretro.py`
-- **Le Shift du clavier virtuel est indépendant de la touche physique.** (1 connections) — `tools/run_libretro.py`
-- *... and 11 more nodes in this community*
+- **Hd6301** (78 connections) — `src/io/Hd6301.hpp`
+- **.reset()** (1 connections) — `src/io/Hd6301.hpp`
+- **.step()** (1 connections) — `src/io/Hd6301.hpp`
+- **.asleepOnLine()** (1 connections) — `src/io/Hd6301.hpp`
+- **.cycle()** (1 connections) — `src/io/Hd6301.hpp`
+- **.lineLow()** (1 connections) — `src/io/Hd6301.hpp`
+- **.pc()** (1 connections) — `src/io/Hd6301.hpp`
+- **.ram()** (1 connections) — `src/io/Hd6301.hpp`
+- **.rom()** (1 connections) — `src/io/Hd6301.hpp`
+- **.serialize()** (1 connections) — `src/io/Hd6301.hpp`
+- **.setRam()** (1 connections) — `src/io/Hd6301.hpp`
+- **.setRom()** (1 connections) — `src/io/Hd6301.hpp`
+- **.traps()** (1 connections) — `src/io/Hd6301.hpp`
+- **array** (1 connections)
+- **size_t** (1 connections)
+- **a_** (1 connections) — `src/io/Hd6301.hpp`
+- **b_** (1 connections) — `src/io/Hd6301.hpp`
+- **C** (1 connections) — `src/io/Hd6301.hpp`
+- **cc_** (1 connections) — `src/io/Hd6301.hpp`
+- **ddr_** (1 connections) — `src/io/Hd6301.hpp`
+- **frcBase_** (1 connections) — `src/io/Hd6301.hpp`
+- **frcLow_** (1 connections) — `src/io/Hd6301.hpp`
+- **H** (1 connections) — `src/io/Hd6301.hpp`
+- **halted_** (1 connections) — `src/io/Hd6301.hpp`
+- **I** (1 connections) — `src/io/Hd6301.hpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (22 shared connections)
-- [Community 136](Community_136.md) (6 shared connections)
-- [Community 58](Community_58.md) (5 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
+- [Community 402](Community_402.md) (13 shared connections)
+- [Community 508](Community_508.md) (9 shared connections)
+- [Community 477](Community_477.md) (7 shared connections)
+- [Community 582](Community_582.md) (2 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 205](Community_205.md) (1 shared connections)
+- [Community 266](Community_266.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/io/Hd6301.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 85 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 78 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

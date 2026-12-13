@@ -1,78 +1,78 @@
 # Community 594
 
-> 127 nodes
+> 115 nodes
 
 ## Key Concepts
 
-- **MachineType** (81 connections) — `src/core/MachineType.hpp`
+- **appInit()** (86 connections) — `src/gui/AppInit.cpp`
+- **App.cpp** (72 connections) — `src/gui/App.cpp`
 - **consumeMediaRequests()** (54 connections) — `src/gui/AppLoop.cpp`
-- **.reconfigure()** (52 connections) — `src/core/Machine.hpp`
-- **drawConfigWindow()** (45 connections) — `src/gui/ConfigWindow.cpp`
-- **App::applyConfig()** (43 connections) — `src/gui/App.cpp`
-- **Machine::Machine()** (25 connections) — `src/core/Machine.cpp`
+- **App::applyConfig()** (42 connections) — `src/gui/App.cpp`
+- **.restartLostSession_()** (36 connections) — `src/core/Machine.hpp`
+- **consumeProfileRequests()** (29 connections) — `src/gui/AppLoop.cpp`
 - **string** (18 connections)
 - **machineName()** (17 connections) — `src/core/MachineType.hpp`
-- **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
-- **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
-- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
-- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
+- **resolveData()** (16 connections) — `src/gui/App.cpp`
+- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
+- **.falconNvram()** (14 connections) — `src/core/Bus.hpp`
+- **machineHasDmaScsi()** (14 connections) — `src/core/MachineType.hpp`
+- **string** (14 connections)
 - **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
 - **.resolvePath()** (12 connections) — `src/gui/App.hpp`
+- **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
 - **consumeStorageRequests()** (12 connections) — `src/gui/AppLoop.cpp`
 - **CpuCore** (11 connections) — `src/core/Cpu68k.hpp`
+- **consumeMixMidiRequests()** (11 connections) — `src/gui/AppLoop.cpp`
 - **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
 - **.unmount()** (10 connections) — `src/io/FalconIde.hpp`
+- **.sessionConfig()** (10 connections) — `src/core/Machine.hpp`
 - **.mountedPath()** (10 connections) — `src/io/Acsi.hpp`
-- **machineHasBlitter()** (10 connections) — `src/core/MachineType.hpp`
-- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
-- **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
 - **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
-- **machineSummary()** (10 connections) — `src/gui/MachineSummary.hpp`
-- **size_t** (10 connections)
-- *... and 102 more nodes in this community*
+- **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
+- *... and 90 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (52 shared connections)
-- [Community 54](Community_54.md) (52 shared connections)
-- [Community 10](Community_10.md) (46 shared connections)
-- [Community 14](Community_14.md) (30 shared connections)
-- [Community 244](Community_244.md) (28 shared connections)
+- [Community 54](Community_54.md) (66 shared connections)
+- [Community 10](Community_10.md) (63 shared connections)
+- [Community 573](Community_573.md) (36 shared connections)
+- [Community 40](Community_40.md) (25 shared connections)
+- [Community 1](Community_1.md) (18 shared connections)
 - [Community 4](Community_4.md) (18 shared connections)
-- [Community 27](Community_27.md) (17 shared connections)
-- [Community 48](Community_48.md) (17 shared connections)
-- [Community 47](Community_47.md) (16 shared connections)
-- [Community 252](Community_252.md) (14 shared connections)
-- [Community 64](Community_64.md) (13 shared connections)
-- [Community 248](Community_248.md) (11 shared connections)
+- [Community 131](Community_131.md) (17 shared connections)
+- [Community 64](Community_64.md) (15 shared connections)
+- [Community 27](Community_27.md) (13 shared connections)
+- [Community 182](Community_182.md) (13 shared connections)
+- [Community 94](Community_94.md) (13 shared connections)
+- [Community 48](Community_48.md) (11 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `DEV.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/HYPOTHESES_ST.md`
-- `docs/IMPLEMENTED.md`
-- `extern/moira/Moira/Moira.h`
-- `src/audio/MidiOutHost.cpp`
+- `src/audio/Audio.hpp`
+- `src/audio/DriveSound.hpp`
+- `src/audio/MidiOutHost.hpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
+- `src/core/Rewind.hpp`
 - `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
 - `src/gui/App.hpp`
+- `src/gui/AppConfig.hpp`
+- `src/gui/AppInit.cpp`
 - `src/gui/AppLoop.cpp`
-- `src/gui/ConfigWindow.cpp`
-- `src/gui/MachineSummary.hpp`
-- `src/gui/MediaPages.cpp`
+- `src/gui/HeatMapHarness.cpp`
+- `src/gui/PrinterWindow.cpp`
+- `src/headless/main_headless.cpp`
+- `src/io/Acsi.hpp`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 353 (47%)
-- INFERRED: 406 (53%)
+- EXTRACTED: 327 (42%)
+- INFERRED: 447 (58%)
 - AMBIGUOUS: 0 (0%)
 
 ---

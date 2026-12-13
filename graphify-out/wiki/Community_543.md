@@ -1,13 +1,11 @@
 # Community 543
 
-> 14 nodes
+> 12 nodes
 
 ## Key Concepts
 
 - **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
 - **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.BrgControlRig()** (6 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_brg_control_logic.cpp`
 - **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
 - **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
 - **main()** (2 connections) — `tests/scc_echo_brg_control_logic.cpp`
@@ -21,12 +19,10 @@
 
 ## Relationships
 
+- [Community 85](Community_85.md) (5 shared connections)
 - [Community 475](Community_475.md) (3 shared connections)
-- [Community 223](Community_223.md) (3 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 194](Community_194.md) (2 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
 
 ## Source Files
 
@@ -34,8 +30,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 21 (72%)
-- INFERRED: 8 (28%)
+- EXTRACTED: 20 (87%)
+- INFERRED: 3 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

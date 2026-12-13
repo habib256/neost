@@ -6,9 +6,9 @@
 
 - **main()** (19 connections) — `tests/hayes_modem_logic.cpp`
 - **.setConnectorForTest()** (4 connections) — `src/net/HayesModem.hpp`
-- **.listenPort()** (4 connections) — `src/net/HayesModem.hpp`
 - **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
 - **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
+- **dialCmd()** (3 connections) — `tests/hayes_modem_logic.cpp`
 - **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
 - **.connected()** (2 connections) — `src/net/HayesModem.hpp`
 - **.dataMode()** (2 connections) — `src/net/HayesModem.hpp`
@@ -18,18 +18,17 @@
 
 ## Relationships
 
-- [Community 56](Community_56.md) (6 shared connections)
+- [Community 56](Community_56.md) (5 shared connections)
 - [Community 405](Community_405.md) (4 shared connections)
-- [Community 70](Community_70.md) (4 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
 - [Community 572](Community_572.md) (2 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
 - [Community 227](Community_227.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
-- [Community 194](Community_194.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
 
 ## Source Files
 
@@ -40,8 +39,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 18 (51%)
-- INFERRED: 17 (49%)
+- EXTRACTED: 19 (56%)
+- INFERRED: 15 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

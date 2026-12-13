@@ -1,45 +1,51 @@
 # Community 306
 
-> 14 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **ConfigPath.cpp** (10 connections) — `src/util/ConfigPath.cpp`
-- **Probe** (9 connections) — `src/util/ConfigPath.hpp`
-- **resolve()** (6 connections) — `src/util/ConfigPath.cpp`
-- **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
-- **system_error** (5 connections)
-- **profilesDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
-- **string** (4 connections)
-- **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
-- **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
-- **function** (1 connections)
-- **string** (1 connections)
-- **dirWritable** (1 connections) — `src/util/ConfigPath.hpp`
-- **env** (1 connections) — `src/util/ConfigPath.hpp`
-- **exists** (1 connections) — `src/util/ConfigPath.hpp`
+- **7. IKBD / ACIA / MIDI (acia.c, ikbd.c, midi.c)** (10 connections) — `docs/HATARI_MAPPING.md`
+- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
+- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
+- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
+- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
+- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
+- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
+- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
+- **crc32Reset()** (5 connections) — `src/io/Ikbd.cpp`
+- **.chaosWrite()** (4 connections) — `src/io/Ikbd.hpp`
+- **.exitExeMode()** (4 connections) — `src/io/Ikbd.hpp`
+- **.audioSculptureWrite()** (3 connections) — `src/io/Ikbd.hpp`
+- **.dragonnelsWrite()** (3 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::armCommonBootForTest()** (3 connections) — `src/io/Ikbd.cpp`
+- **.chaosRead()** (2 connections) — `src/io/Ikbd.hpp`
+- **.checkPressedKey()** (2 connections) — `src/io/Ikbd.hpp`
+- **.transbeauce2Read()** (2 connections) — `src/io/Ikbd.hpp`
+- **size_t** (2 connections)
 
 ## Relationships
 
-- [Community 75](Community_75.md) (3 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 707](Community_707.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 289](Community_289.md) (1 shared connections)
-- [Community 609](Community_609.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 58](Community_58.md) (16 shared connections)
+- [Community 7](Community_7.md) (15 shared connections)
+- [Community 474](Community_474.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 437](Community_437.md) (1 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/ConfigPath.cpp`
-- `src/util/ConfigPath.hpp`
+- `docs/HATARI_MAPPING.md`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 42 (67%)
+- INFERRED: 21 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -26,8 +26,8 @@
 - **isFloppyArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
 - **isZipArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
 - **unpackGemdosZip()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **uintmax_t** (2 connections)
 - **size_t** (1 connections)
-- **uintmax_t** (1 connections)
 - **Reader** (1 connections)
 - *... and 5 more nodes in this community*
 
@@ -36,12 +36,13 @@
 - [Community 376](Community_376.md) (7 shared connections)
 - [Community 171](Community_171.md) (6 shared connections)
 - [Community 573](Community_573.md) (5 shared connections)
-- [Community 304](Community_304.md) (3 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
+- [Community 304](Community_304.md) (4 shared connections)
+- [Community 557](Community_557.md) (3 shared connections)
 - [Community 166](Community_166.md) (2 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
+- [Community 707](Community_707.md) (1 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
 - [Community 475](Community_475.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,7 +50,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 86 (87%)
+- EXTRACTED: 87 (87%)
 - INFERRED: 13 (13%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,63 +1,53 @@
 # Community 289
 
-> 25 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **TosInfo** (17 connections) — `src/core/TosChoice.hpp`
-- **tosRunsMachine()** (9 connections) — `src/core/TosChoice.cpp`
-- **TosChoice.cpp** (9 connections) — `src/core/TosChoice.cpp`
-- **pickTosForPreset()** (8 connections) — `src/core/MachinePresets.cpp`
-- **readTosInfo()** (8 connections) — `src/core/TosChoice.cpp`
-- **nativeEmuTos()** (7 connections) — `src/core/MachinePresets.cpp`
-- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
-- **atariRank()** (5 connections) — `src/core/MachinePresets.cpp`
-- **pickMachineForTos()** (5 connections) — `src/core/TosChoice.cpp`
-- **effectiveNtsc()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **Terminal sobre ; la page ROM choisit le modèle (2026-11-13)** (4 connections) — `CHANGELOG.md`
-- **refillThreshold()** (3 connections) — `src/core/Pacing.hpp`
-- **versionRank()** (3 connections) — `src/core/TosChoice.cpp`
-- **2026-12-09 — Modèles en un clic, résolution de démarrage du Falcon** (3 connections) — `CHANGELOG.md`
-- **fadeStereo()** (2 connections) — `src/core/Pacing.hpp`
-- **vector** (1 connections)
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
-- **size_t** (1 connections)
-- **country** (1 connections) — `src/core/TosChoice.hpp`
-- **emuTos** (1 connections) — `src/core/TosChoice.hpp`
-- **ntsc** (1 connections) — `src/core/TosChoice.hpp`
-- **size** (1 connections) — `src/core/TosChoice.hpp`
-- **ver** (1 connections) — `src/core/TosChoice.hpp`
+- **.catchUpCpuTx()** (12 connections) — `src/io/Ikbd.hpp`
+- **.resetHw()** (11 connections) — `src/io/Ikbd.hpp`
+- **.bootRom()** (8 connections) — `src/io/Ikbd.hpp`
+- **.clockSciRx()** (7 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onTxEmpty()** (5 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::removeMcu()** (5 connections) — `src/io/IkbdMcu.cpp`
+- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.advanceTx()** (4 connections) — `src/io/Ikbd.hpp`
+- **.nextTxClock()** (4 connections) — `src/io/Ikbd.hpp`
+- **.scheduleCpuTx()** (4 connections) — `src/io/Ikbd.hpp`
+- **.aciaFrameBit()** (3 connections) — `src/io/Ikbd.hpp`
+- **.aciaFrameBits()** (3 connections) — `src/io/Ikbd.hpp`
+- **.mcuClock()** (3 connections) — `src/io/Ikbd.hpp`
+- **.sciFramingError()** (3 connections) — `src/io/Ikbd.hpp`
+- **.clockBcd()** (3 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::exitExeMode()** (3 connections) — `src/io/Ikbd.cpp`
+- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.mcuLineLow()** (2 connections) — `src/io/Ikbd.hpp`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 594](Community_594.md) (8 shared connections)
-- [Community 24](Community_24.md) (6 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
+- [Community 7](Community_7.md) (16 shared connections)
+- [Community 58](Community_58.md) (14 shared connections)
+- [Community 6](Community_6.md) (8 shared connections)
+- [Community 25](Community_25.md) (4 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 252](Community_252.md) (3 shared connections)
+- [Community 191](Community_191.md) (2 shared connections)
+- [Community 437](Community_437.md) (1 shared connections)
+- [Community 481](Community_481.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/MachinePresets.cpp`
-- `src/core/Pacing.hpp`
-- `src/core/TosChoice.cpp`
-- `src/core/TosChoice.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
+- `src/io/IkbdMcu.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 53 (78%)
-- INFERRED: 15 (22%)
+- EXTRACTED: 38 (53%)
+- INFERRED: 34 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

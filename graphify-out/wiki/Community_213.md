@@ -1,57 +1,56 @@
 # Community 213
 
-> 33 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
-- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
-- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
-- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
-- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
-- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
-- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
-- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
-- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
-- **testHeatMap()** (5 connections) — `tests/heatmap_logic.cpp`
-- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
-- **check()** (4 connections) — `tests/heatmap_logic.cpp`
-- **program()** (3 connections) — `tests/heatmap_logic.cpp`
-- **vector** (3 connections)
-- **R** (3 connections) — `tests/heatmap_logic.cpp`
-- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
-- **size_t** (2 connections)
-- **unique_ptr** (2 connections)
-- **HeatMap** (2 connections)
-- **Kind** (2 connections)
-- **Machine** (2 connections)
-- **.Asm()** (1 connections) — `tests/heatmap_logic.cpp`
-- **.here()** (1 connections) — `tests/heatmap_logic.cpp`
-- *... and 8 more nodes in this community*
+- **CompDisks.cpp** (27 connections) — `src/io/CompDisks.cpp`
+- **string** (22 connections)
+- **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
+- **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
+- **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
+- **.find()** (8 connections) — `src/io/CompDisks.hpp`
+- **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
+- **.load()** (7 connections) — `src/io/CompDisks.hpp`
+- **.loadSupplement()** (7 connections) — `src/io/CompDisks.hpp`
+- **.loadFromText()** (6 connections) — `src/io/CompDisks.hpp`
+- **.loadLegendIndex()** (6 connections) — `src/io/CompDisks.hpp`
+- **.loadLocalIndex()** (6 connections) — `src/io/CompDisks.hpp`
+- **.loadFingerprints()** (5 connections) — `src/io/CompDisks.hpp`
+- **.loadLgdIndex()** (5 connections) — `src/io/CompDisks.hpp`
+- **lowerAscii()** (5 connections) — `src/io/CompDisks.cpp`
+- **normalizedStem()** (5 connections) — `src/io/CompDisks.cpp`
+- **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
+- **stemOf()** (5 connections) — `src/io/CompDisks.cpp`
+- **.peek()** (4 connections) — `src/io/CompDisks.cpp`
+- **diskLetters()** (4 connections) — `src/io/CompDisks.cpp`
+- **normalizedSuperGauStem()** (4 connections) — `src/io/CompDisks.cpp`
+- **readText()** (4 connections) — `src/io/CompDisks.cpp`
+- **LocalIndex** (1 connections)
 
 ## Relationships
 
-- [Community 9](Community_9.md) (7 shared connections)
-- [Community 121](Community_121.md) (6 shared connections)
-- [Community 141](Community_141.md) (3 shared connections)
-- [Community 557](Community_557.md) (3 shared connections)
-- [Community 221](Community_221.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 300](Community_300.md) (15 shared connections)
+- [Community 412](Community_412.md) (11 shared connections)
+- [Community 594](Community_594.md) (5 shared connections)
+- [Community 117](Community_117.md) (5 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 707](Community_707.md) (1 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/heatmap_logic.cpp`
+- `src/io/CompDisks.cpp`
+- `src/io/CompDisks.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 67 (81%)
-- INFERRED: 16 (19%)
+- EXTRACTED: 92 (82%)
+- INFERRED: 20 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

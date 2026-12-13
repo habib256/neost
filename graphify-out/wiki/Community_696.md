@@ -4,26 +4,31 @@
 
 ## Key Concepts
 
-- **.resume()** (5 connections) — `src/core/EmuFiber.hpp`
-- **.switchToFiber()** (3 connections) — `src/core/EmuFiber.hpp`
-- **EmuFiber::abort()** (2 connections) — `src/core/EmuFiber.cpp`
-- **function** (1 connections)
+- **.imageFingerprint()** (7 connections) — `src/io/Acsi.hpp`
+- **.acsiImageFingerprint()** (3 connections) — `src/io/Fdc.hpp`
+- **.imageFingerprint()** (2 connections) — `src/io/FalconIde.hpp`
+- **.imageFingerprint()** (2 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 508](Community_508.md) (2 shared connections)
-- [Community 59](Community_59.md) (2 shared connections)
+- [Community 103](Community_103.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (62%)
-- INFERRED: 3 (38%)
+- EXTRACTED: 5 (45%)
+- INFERRED: 6 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

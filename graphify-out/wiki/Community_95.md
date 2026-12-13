@@ -1,26 +1,24 @@
 # Community 95
 
-> 91 nodes
+> 90 nodes
 
 ## Key Concepts
 
 - **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
 - **Source** (52 connections) — `src/core/Scheduler.hpp`
-- **.cancel()** (48 connections) — `src/core/Scheduler.hpp`
-- **.runMfpTimersTo()** (10 connections) — `src/core/Scheduler.hpp`
-- **.scanNextDue()** (9 connections) — `src/core/Scheduler.hpp`
-- **.syncTo()** (9 connections) — `src/core/Scheduler.hpp`
-- **Machine::armDspSlice()** (8 connections) — `src/core/Machine.cpp`
+- **Machine::stepInstruction()** (12 connections) — `src/core/Machine.cpp`
+- **Machine::runFrameBody_()** (11 connections) — `src/core/Machine.cpp`
 - **StateSources** (5 connections) — `src/core/Scheduler.hpp`
+- **.beginFrame_()** (5 connections) — `src/core/Machine.hpp`
+- **.endRun()** (5 connections) — `src/core/Scheduler.hpp`
 - **.setDispatchHooks()** (5 connections) — `src/core/Scheduler.hpp`
 - **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
 - **function** (5 connections)
-- **FalconIde::reschedule()** (4 connections) — `src/io/FalconIde.cpp`
-- **.ctz64()** (4 connections) — `src/core/Scheduler.hpp`
+- **.finalizeFrame_()** (4 connections) — `src/core/Machine.hpp`
 - **.runBlitterTo()** (4 connections) — `src/core/Scheduler.hpp`
+- **.beginRun()** (3 connections) — `src/core/Scheduler.hpp`
 - **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
-- **Super Hang-On : le vrai coupable était `MFP_UpdateTimers` — que j'avais porté puis retiré le matin même (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **3.1 Ordonnanceur — du balayage linéaire au minimum tenu à jour** (3 connections) — `docs/PERFORMANCE.md`
+- **Reset à chaud : la trame reste sur la grille du bus (2026-11-13)** (3 connections) — `CHANGELOG.md`
 - **.armedInvariant()** (2 connections) — `src/core/Scheduler.hpp`
 - **.isMfpTimer()** (2 connections) — `src/core/Scheduler.hpp`
 - **.peekNextDue()** (2 connections) — `src/core/Scheduler.hpp`
@@ -29,35 +27,36 @@
 - **endSlice_** (2 connections) — `src/core/Scheduler.hpp`
 - **liveClock_** (2 connections) — `src/core/Scheduler.hpp`
 - **rollCb_** (2 connections) — `src/core/Scheduler.hpp`
-- *... and 66 more nodes in this community*
+- **SRC_COUNT** (2 connections) — `src/core/Scheduler.hpp`
+- **A42 soldé : l'élection de l'IRQ MFP voit enfin tout le lot de dispatch (2026-09-03)** (2 connections) — `CHANGELOG.md`
+- *... and 65 more nodes in this community*
 
 ## Relationships
 
-- [Community 87](Community_87.md) (26 shared connections)
-- [Community 6](Community_6.md) (21 shared connections)
-- [Community 7](Community_7.md) (11 shared connections)
-- [Community 214](Community_214.md) (8 shared connections)
-- [Community 13](Community_13.md) (6 shared connections)
-- [Community 71](Community_71.md) (4 shared connections)
-- [Community 64](Community_64.md) (4 shared connections)
-- [Community 25](Community_25.md) (4 shared connections)
-- [Community 85](Community_85.md) (4 shared connections)
-- [Community 163](Community_163.md) (3 shared connections)
+- [Community 87](Community_87.md) (20 shared connections)
+- [Community 6](Community_6.md) (10 shared connections)
+- [Community 10](Community_10.md) (9 shared connections)
+- [Community 214](Community_214.md) (6 shared connections)
+- [Community 58](Community_58.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
 - [Community 117](Community_117.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 179](Community_179.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/PERFORMANCE.md`
 - `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
 - `src/core/Scheduler.hpp`
-- `src/io/FalconIde.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 138 (65%)
-- INFERRED: 74 (35%)
+- EXTRACTED: 137 (84%)
+- INFERRED: 26 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

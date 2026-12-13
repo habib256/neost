@@ -1,6 +1,6 @@
 # Community 237
 
-> 33 nodes
+> 32 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
 - **1. Feuille de route du TT030 — mesures sur le fer** (6 connections) — `TODO.md`
 - **5. 🪜 Harnais et preuve — monter chaque verdict sur l'échelle** (6 connections) — `TODO.md`
-- **10. Suites du Falcon et travaux communs** (5 connections) — `TODO.md`
 - **4. 🕹️ Logithèque — ce qui doit tourner comme sur la machine** (3 connections) — `TODO.md`
 - **6. 🔌 Extensions — matériel réel, OFF par défaut** (3 connections) — `TODO.md`
 - **.claimsFpu()** (2 connections) — `src/core/Bus.hpp`
@@ -29,19 +28,18 @@
 - **5.5 Tenue des grades — dette de preuve et méthode** (1 connections) — `TODO.md`
 - **Autres travaux du projet** (1 connections) — `TODO.md`
 - **Axes retenus par l'auteur *(2026-12-12)*** (1 connections) — `TODO.md`
-- *... and 8 more nodes in this community*
+- **Bugs ouverts** (1 connections) — `TODO.md`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
-- [Community 226](Community_226.md) (1 shared connections)
-- [Community 411](Community_411.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
 - [Community 548](Community_548.md) (1 shared connections)
 - [Community 353](Community_353.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
 - [Community 510](Community_510.md) (1 shared connections)
 
 ## Source Files
@@ -52,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 36 (84%)
-- INFERRED: 7 (16%)
+- EXTRACTED: 36 (92%)
+- INFERRED: 3 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

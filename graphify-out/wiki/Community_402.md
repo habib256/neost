@@ -1,44 +1,43 @@
 # Community 402
 
-> 13 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Scu** (17 connections) — `src/io/Scu.hpp`
-- **.wrScu()** (4 connections) — `src/core/Bus.hpp`
-- **.rdScu()** (3 connections) — `src/core/Bus.hpp`
-- **.read8()** (3 connections) — `src/io/Scu.hpp`
-- **.write8()** (2 connections) — `src/io/Scu.hpp`
-- **gpr1** (1 connections) — `src/io/Scu.hpp`
-- **gpr2** (1 connections) — `src/io/Scu.hpp`
-- **sysInterrupter** (1 connections) — `src/io/Scu.hpp`
-- **sysIntMask** (1 connections) — `src/io/Scu.hpp`
-- **sysIntState** (1 connections) — `src/io/Scu.hpp`
-- **vmeInterrupter** (1 connections) — `src/io/Scu.hpp`
-- **vmeIntMask** (1 connections) — `src/io/Scu.hpp`
-- **vmeIntState** (1 connections) — `src/io/Scu.hpp`
+- **Hd6301.cpp** (21 connections) — `src/io/Hd6301.cpp`
+- **.advance()** (5 connections) — `src/io/Hd6301.hpp`
+- **.write()** (5 connections) — `src/io/Hd6301.hpp`
+- **.push()** (5 connections) — `src/io/Hd6301.hpp`
+- **.ioRead()** (4 connections) — `src/io/Hd6301.hpp`
+- **.push16()** (4 connections) — `src/io/Hd6301.hpp`
+- **.condition()** (3 connections) — `src/io/Hd6301.hpp`
+- **.ioWrite()** (3 connections) — `src/io/Hd6301.hpp`
+- **.run()** (3 connections) — `src/io/Hd6301.hpp`
+- **.frc()** (3 connections) — `src/io/Hd6301.hpp`
+- **Hd6301::stackAll()** (3 connections) — `src/io/Hd6301.cpp`
+- **.write16()** (3 connections) — `src/io/Hd6301.hpp`
+- **.powerOn()** (2 connections) — `src/io/Hd6301.hpp`
+- **.receive()** (2 connections) — `src/io/Hd6301.hpp`
+- **.startTx()** (2 connections) — `src/io/Hd6301.hpp`
+- **Hd6301::startTx()** (1 connections) — `src/io/Hd6301.cpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 252](Community_252.md) (1 shared connections)
-- [Community 481](Community_481.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 624](Community_624.md) (1 shared connections)
-- [Community 354](Community_354.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
+- [Community 111](Community_111.md) (13 shared connections)
+- [Community 508](Community_508.md) (8 shared connections)
+- [Community 477](Community_477.md) (6 shared connections)
+- [Community 707](Community_707.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/Scu.hpp`
+- `src/io/Hd6301.cpp`
+- `src/io/Hd6301.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (76%)
-- INFERRED: 6 (24%)
+- EXTRACTED: 37 (76%)
+- INFERRED: 12 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

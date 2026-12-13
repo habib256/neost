@@ -1,43 +1,45 @@
 # Community 266
 
-> 18 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **run_fx68k_bench.py** (22 connections) — `tools/run_fx68k_bench.py`
-- **main()** (14 connections) — `tools/run_fx68k_bench.py`
-- **ipl_sweep()** (7 connections) — `tools/run_fx68k_bench.py`
-- **compare()** (5 connections) — `tools/run_fx68k_bench.py`
-- **run_one()** (5 connections) — `tools/run_fx68k_bench.py`
-- **build_fx68k()** (4 connections) — `tools/run_fx68k_bench.py`
-- **parse()** (4 connections) — `tools/run_fx68k_bench.py`
-- **first_frame_write()** (3 connections) — `tools/run_fx68k_bench.py`
-- **cut()** (2 connections) — `tools/run_fx68k_bench.py`
-- **fmt()** (2 connections) — `tools/run_fx68k_bench.py`
-- **need_rebuild()** (2 connections) — `tools/run_fx68k_bench.py`
-- **signature()** (2 connections) — `tools/run_fx68k_bench.py`
-- **skip()** (2 connections) — `tools/run_fx68k_bench.py`
-- **variants()** (2 connections) — `tools/run_fx68k_bench.py`
-- **Path** (2 connections)
-- **Même suite d'accès, puis mêmes INTERVALLES entre accès consécutifs. Comparer…** (1 connections) — `tools/run_fx68k_bench.py`
-- **(PC empilé, date de la 1re écriture de trame), la date étant relative au 1er…** (1 connections) — `tools/run_fx68k_bench.py`
-- **Pour chaque instant T de montée de la broche : quelle frontière prend l'IRQ,…** (1 connections) — `tools/run_fx68k_bench.py`
+- **Bench** (21 connections) — `tests/hd6301_logic.cpp`
+- **.exec()** (4 connections) — `tests/hd6301_logic.cpp`
+- **Byte** (3 connections) — `tests/hd6301_logic.cpp`
+- **.code()** (3 connections) — `tests/hd6301_logic.cpp`
+- **.vector()** (2 connections) — `tests/hd6301_logic.cpp`
+- **initializer_list** (2 connections)
+- **.port1()** (1 connections) — `tests/hd6301_logic.cpp`
+- **.port2()** (1 connections) — `tests/hd6301_logic.cpp`
+- **.port4()** (1 connections) — `tests/hd6301_logic.cpp`
+- **.txStart()** (1 connections) — `tests/hd6301_logic.cpp`
+- **.ram()** (1 connections) — `tests/hd6301_logic.cpp`
+- **vector** (1 connections)
+- **at** (1 connections) — `tests/hd6301_logic.cpp`
+- **v** (1 connections) — `tests/hd6301_logic.cpp`
+- **columns** (1 connections) — `tests/hd6301_logic.cpp`
+- **cpu** (1 connections) — `tests/hd6301_logic.cpp`
+- **gated** (1 connections) — `tests/hd6301_logic.cpp`
+- **p1** (1 connections) — `tests/hd6301_logic.cpp`
+- **p2** (1 connections) — `tests/hd6301_logic.cpp`
+- **p4** (1 connections) — `tests/hd6301_logic.cpp`
+- **rom** (1 connections) — `tests/hd6301_logic.cpp`
+- **sent** (1 connections) — `tests/hd6301_logic.cpp`
 
 ## Relationships
 
-- [Community 36](Community_36.md) (5 shared connections)
-- [Community 107](Community_107.md) (4 shared connections)
-- [Community 478](Community_478.md) (3 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
+- [Community 111](Community_111.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 582](Community_582.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_fx68k_bench.py`
+- `tests/hd6301_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (100%)
+- EXTRACTED: 27 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

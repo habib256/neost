@@ -1,9 +1,10 @@
 # Community 117
 
-> 77 nodes
+> 119 nodes
 
 ## Key Concepts
 
+- **main()** (250 connections) — `tests/selftest_logic.cpp`
 - **selftest_logic.cpp** (125 connections) — `tests/selftest_logic.cpp`
 - **testTosImageLoad()** (64 connections) — `tests/selftest_logic.cpp`
 - **checkBool()** (52 connections) — `tests/selftest_logic.cpp`
@@ -11,62 +12,67 @@
 - **checkStr()** (26 connections) — `tests/selftest_logic.cpp`
 - **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
 - **Disquette (FDC WD1772 + DMA)** (22 connections) — `docs/IMPLEMENTED.md`
-- **.saveState()** (21 connections) — `src/core/Machine.hpp`
 - **checkInt()** (21 connections) — `tests/selftest_logic.cpp`
 - **testFalcon040Profile()** (21 connections) — `tests/selftest_logic.cpp`
-- **.scheduleFrameEvents()** (19 connections) — `src/core/Machine.hpp`
-- **testCartridgeKey()** (18 connections) — `tests/selftest_logic.cpp`
+- **testFalconNvram()** (19 connections) — `tests/falcon_nvram_logic.cpp`
+- **.setDateTime()** (18 connections) — `src/io/Rtc.hpp`
 - **testMidiZones()** (17 connections) — `tests/selftest_logic.cpp`
 - **.read32()** (15 connections) — `src/core/Bus.hpp`
 - **testDataCycle030()** (15 connections) — `tests/selftest_logic.cpp`
 - **testDataCycleNested030()** (15 connections) — `tests/selftest_logic.cpp`
 - **testMfpTimerLiveRead()** (15 connections) — `tests/selftest_logic.cpp`
-- **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
+- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
+- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
 - **.setSecondCycles()** (12 connections) — `src/io/Rtc.hpp`
 - **testCoreChecksumWitness()** (12 connections) — `tests/selftest_logic.cpp`
 - **testMidiInJitter()** (12 connections) — `tests/selftest_logic.cpp`
-- **testMidiHomonymes()** (11 connections) — `tests/selftest_logic.cpp`
-- **testDebuggerSymbols()** (10 connections) — `tests/selftest_logic.cpp`
-- **testYmFixedVolume()** (9 connections) — `tests/selftest_logic.cpp`
-- **.setBreakpoint()** (8 connections) — `src/core/Cpu68k.hpp`
-- *... and 52 more nodes in this community*
+- **.write8()** (11 connections) — `src/io/Rtc.hpp`
+- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- *... and 94 more nodes in this community*
 
 ## Relationships
 
-- [Community 87](Community_87.md) (79 shared connections)
-- [Community 10](Community_10.md) (29 shared connections)
-- [Community 573](Community_573.md) (25 shared connections)
-- [Community 9](Community_9.md) (24 shared connections)
-- [Community 27](Community_27.md) (21 shared connections)
-- [Community 6](Community_6.md) (15 shared connections)
-- [Community 151](Community_151.md) (14 shared connections)
-- [Community 127](Community_127.md) (14 shared connections)
-- [Community 252](Community_252.md) (13 shared connections)
-- [Community 14](Community_14.md) (12 shared connections)
-- [Community 49](Community_49.md) (12 shared connections)
-- [Community 594](Community_594.md) (11 shared connections)
+- [Community 87](Community_87.md) (104 shared connections)
+- [Community 475](Community_475.md) (40 shared connections)
+- [Community 9](Community_9.md) (32 shared connections)
+- [Community 573](Community_573.md) (26 shared connections)
+- [Community 10](Community_10.md) (23 shared connections)
+- [Community 177](Community_177.md) (22 shared connections)
+- [Community 27](Community_27.md) (18 shared connections)
+- [Community 557](Community_557.md) (17 shared connections)
+- [Community 214](Community_214.md) (16 shared connections)
+- [Community 151](Community_151.md) (16 shared connections)
+- [Community 85](Community_85.md) (14 shared connections)
+- [Community 509](Community_509.md) (13 shared connections)
 
 ## Source Files
 
-- `docs/CYCLE_ACCURACY.md`
+- `CHANGELOG.md`
 - `docs/IMPLEMENTED.md`
-- `src/audio/MidiInHost.hpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/FalconTrace.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/gui/StKeysSymbolic.cpp`
+- `src/core/StateArchive.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/MidiAcia.hpp`
 - `src/io/Rtc.hpp`
+- `src/io/StePads.hpp`
 - `tests/blitter_rmw_logic.cpp`
+- `tests/falcon_nvram_logic.cpp`
+- `tests/ikbd_clock_rate_logic.cpp`
+- `tests/ikbd_cpu_serial_logic.cpp`
+- `tests/libretro_frontier_logic.cpp`
+- `tests/machine_mfp_tx_logic.cpp`
+- `tests/machine_midi_logic.cpp`
+- `tests/mfp_mode_change_logic.cpp`
+- `tests/mfp_pulse_logic.cpp`
 - `tests/psg_odd_write_logic.cpp`
-- `tests/selftest_logic.cpp`
-- `tools/libretro_frontend.py`
+- `tests/rtc_bank_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 345 (52%)
-- INFERRED: 315 (48%)
+- EXTRACTED: 421 (45%)
+- INFERRED: 518 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,22 +1,10 @@
 # Community 677
 
-> 24 nodes
+> 12 nodes
 
 ## Key Concepts
 
 - **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_unserialize()** (16 connections) — `src/libretro/neost_libretro.cpp`
-- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **size_t** (10 connections)
-- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **restoreAudioFilter()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
@@ -31,18 +19,9 @@
 
 ## Relationships
 
-- [Community 48](Community_48.md) (13 shared connections)
-- [Community 609](Community_609.md) (11 shared connections)
-- [Community 165](Community_165.md) (5 shared connections)
-- [Community 244](Community_244.md) (4 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 239](Community_239.md) (2 shared connections)
-- [Community 5](Community_5.md) (2 shared connections)
-- [Community 183](Community_183.md) (2 shared connections)
-- [Community 510](Community_510.md) (2 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
+- [Community 48](Community_48.md) (4 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,8 +29,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 62 (82%)
-- INFERRED: 14 (18%)
+- EXTRACTED: 17 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 499
 
-> 70 nodes
+> 72 nodes
 
 ## Key Concepts
 
@@ -17,7 +17,9 @@
 - **.installSttWrite()** (10 connections) — `src/io/Fdc.hpp`
 - **.recreateMediaFile()** (10 connections) — `src/io/Fdc.hpp`
 - **.sameHostFile()** (10 connections) — `src/io/Fdc.hpp`
+- **dmaAddressMask()** (10 connections) — `src/io/Fdc.cpp`
 - **Fdc::mediaSelfTest()** (9 connections) — `src/io/Fdc.cpp`
+- **Débogage headless (l'outil n°1)** (9 connections) — `DEV.md`
 - **.copyMedia()** (8 connections) — `src/io/Fdc.hpp`
 - **.refreshImageGeometry()** (8 connections) — `src/io/Fdc.hpp`
 - **.saveStt()** (8 connections) — `src/io/Fdc.hpp`
@@ -27,28 +29,27 @@
 - **MediaCopy** (8 connections)
 - **.persistDisk()** (7 connections) — `src/io/Fdc.hpp`
 - **.recreateMediaIfAllowed()** (7 connections) — `src/io/Fdc.hpp`
-- **.restoreMedia()** (7 connections) — `src/io/Fdc.hpp`
-- **.transitionSetState()** (7 connections) — `src/io/Fdc.hpp`
-- *... and 45 more nodes in this community*
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (74 shared connections)
-- [Community 79](Community_79.md) (47 shared connections)
+- [Community 12](Community_12.md) (75 shared connections)
+- [Community 79](Community_79.md) (53 shared connections)
 - [Community 57](Community_57.md) (12 shared connections)
 - [Community 292](Community_292.md) (12 shared connections)
-- [Community 509](Community_509.md) (10 shared connections)
-- [Community 47](Community_47.md) (7 shared connections)
 - [Community 165](Community_165.md) (7 shared connections)
-- [Community 127](Community_127.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 195](Community_195.md) (6 shared connections)
-- [Community 707](Community_707.md) (5 shared connections)
-- [Community 475](Community_475.md) (4 shared connections)
+- [Community 195](Community_195.md) (7 shared connections)
+- [Community 707](Community_707.md) (7 shared connections)
+- [Community 573](Community_573.md) (7 shared connections)
+- [Community 594](Community_594.md) (6 shared connections)
+- [Community 354](Community_354.md) (5 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
+- [Community 171](Community_171.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `DEV.md`
 - `src/core/Bus.hpp`
 - `src/core/Machine.hpp`
 - `src/core/Rewind.cpp`
@@ -58,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 331 (77%)
-- INFERRED: 100 (23%)
+- EXTRACTED: 339 (77%)
+- INFERRED: 104 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

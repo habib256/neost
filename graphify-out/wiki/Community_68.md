@@ -1,14 +1,14 @@
 # Community 68
 
-> 57 nodes
+> 51 nodes
 
 ## Key Concepts
 
 - **main_web.cpp** (109 connections) — `src/web/main_web.cpp`
 - **EMSCRIPTEN_KEEPALIVE** (56 connections)
 - **whenUnparked()** (17 connections) — `src/web/main_web.cpp`
-- **neost_mount_hd()** (8 connections) — `src/web/main_web.cpp`
 - **presetAt()** (6 connections) — `src/web/main_web.cpp`
+- **presetQuery()** (6 connections) — `src/web/main_web.cpp`
 - **neost_load_state()** (5 connections) — `src/web/main_web.cpp`
 - **neost_load_tos()** (5 connections) — `src/web/main_web.cpp`
 - **neost_preset_current()** (5 connections) — `src/web/main_web.cpp`
@@ -19,32 +19,32 @@
 - **neost_plug_port()** (4 connections) — `src/web/main_web.cpp`
 - **neost_preset_query()** (4 connections) — `src/web/main_web.cpp`
 - **neost_reset()** (4 connections) — `src/web/main_web.cpp`
-- **neost_rewind()** (4 connections) — `src/web/main_web.cpp`
 - **neost_set_cart_key()** (4 connections) — `src/web/main_web.cpp`
 - **neost_set_dongles()** (4 connections) — `src/web/main_web.cpp`
-- **stepRewind()** (4 connections) — `src/web/main_web.cpp`
-- **Retour arrière sur le web et Android (2026-11-11)** (4 connections) — `CHANGELOG.md`
 - **neost_boot_rom()** (3 connections) — `src/web/main_web.cpp`
 - **neost_cart_key_label()** (3 connections) — `src/web/main_web.cpp`
 - **neost_eject_hd()** (3 connections) — `src/web/main_web.cpp`
 - **neost_get_dongles()** (3 connections) — `src/web/main_web.cpp`
 - **neost_get_port_device()** (3 connections) — `src/web/main_web.cpp`
-- *... and 32 more nodes in this community*
+- **neost_preset_id()** (3 connections) — `src/web/main_web.cpp`
+- **neost_preset_label()** (3 connections) — `src/web/main_web.cpp`
+- **neost_preset_note()** (3 connections) — `src/web/main_web.cpp`
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 273](Community_273.md) (26 shared connections)
+- [Community 273](Community_273.md) (20 shared connections)
+- [Community 372](Community_372.md) (12 shared connections)
 - [Community 394](Community_394.md) (11 shared connections)
-- [Community 573](Community_573.md) (8 shared connections)
-- [Community 244](Community_244.md) (7 shared connections)
-- [Community 372](Community_372.md) (7 shared connections)
+- [Community 573](Community_573.md) (11 shared connections)
+- [Community 627](Community_627.md) (9 shared connections)
 - [Community 182](Community_182.md) (6 shared connections)
-- [Community 127](Community_127.md) (4 shared connections)
+- [Community 594](Community_594.md) (4 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
 - [Community 10](Community_10.md) (3 shared connections)
+- [Community 131](Community_131.md) (3 shared connections)
 - [Community 475](Community_475.md) (3 shared connections)
 - [Community 49](Community_49.md) (2 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 205 (92%)
-- INFERRED: 18 (8%)
+- EXTRACTED: 201 (94%)
+- INFERRED: 12 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

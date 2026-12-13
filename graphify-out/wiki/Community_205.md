@@ -1,61 +1,49 @@
 # Community 205
 
-> 33 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
-- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
-- **.write8()** (11 connections) — `src/io/Rtc.hpp`
-- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
-- **.setClock()** (10 connections) — `src/io/Rtc.hpp`
-- **.read8()** (7 connections) — `src/io/Rtc.hpp`
-- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
-- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
-- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
-- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
-- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
-- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
-- **.rdRtc()** (3 connections) — `src/core/Bus.hpp`
-- **.wrRtc()** (3 connections) — `src/core/Bus.hpp`
-- **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
-- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_bank_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_timer_logic.cpp`
-- **address()** (2 connections) — `tests/rtc_write_only_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_write_only_logic.cpp`
-- **function** (2 connections)
-- *... and 8 more nodes in this community*
+- **Ikbd::Mcu** (21 connections) — `src/io/IkbdMcu.cpp`
+- **Axis** (5 connections) — `src/io/IkbdMcu.cpp`
+- **.joysticks()** (4 connections) — `src/io/IkbdMcu.cpp`
+- **Sent** (3 connections) — `src/io/IkbdMcu.cpp`
+- **.txStart()** (3 connections) — `src/io/IkbdMcu.cpp`
+- **.Mcu()** (2 connections) — `src/io/IkbdMcu.cpp`
+- **.port2()** (2 connections) — `src/io/IkbdMcu.cpp`
+- **.port4()** (2 connections) — `src/io/IkbdMcu.cpp`
+- **.toBus()** (2 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd** (2 connections)
+- **.port1()** (1 connections) — `src/io/IkbdMcu.cpp`
+- **.toMcu()** (1 connections) — `src/io/IkbdMcu.cpp`
+- **array** (1 connections)
+- **due** (1 connections) — `src/io/IkbdMcu.cpp`
+- **left** (1 connections) — `src/io/IkbdMcu.cpp`
+- **period** (1 connections) — `src/io/IkbdMcu.cpp`
+- **phase** (1 connections) — `src/io/IkbdMcu.cpp`
+- **clockPending** (1 connections) — `src/io/IkbdMcu.cpp`
+- **cpu** (1 connections) — `src/io/IkbdMcu.cpp`
+- **lastStep** (1 connections) — `src/io/IkbdMcu.cpp`
+- **matrix** (1 connections) — `src/io/IkbdMcu.cpp`
+- **due** (1 connections) — `src/io/IkbdMcu.cpp`
+- **value** (1 connections) — `src/io/IkbdMcu.cpp`
+- **sentCount** (1 connections) — `src/io/IkbdMcu.cpp`
 
 ## Relationships
 
-- [Community 177](Community_177.md) (19 shared connections)
-- [Community 87](Community_87.md) (12 shared connections)
-- [Community 117](Community_117.md) (7 shared connections)
-- [Community 475](Community_475.md) (6 shared connections)
-- [Community 127](Community_127.md) (5 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 325](Community_325.md) (3 shared connections)
+- [Community 191](Community_191.md) (2 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 111](Community_111.md) (1 shared connections)
+- [Community 582](Community_582.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/Rtc.hpp`
-- `tests/rtc_bank_logic.cpp`
-- `tests/rtc_elapsed_differential_logic.cpp`
-- `tests/rtc_long_phase_logic.cpp`
-- `tests/rtc_timer_logic.cpp`
-- `tests/rtc_write_only_logic.cpp`
+- `src/io/IkbdMcu.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (56%)
-- INFERRED: 47 (44%)
+- EXTRACTED: 31 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

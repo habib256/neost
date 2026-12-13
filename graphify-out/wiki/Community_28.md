@@ -1,72 +1,62 @@
 # Community 28
 
-> 136 nodes
+> 86 nodes
 
 ## Key Concepts
 
 - **YM2149** (107 connections) — `src/core/YM2149.hpp`
 - **.write8()** (40 connections) — `src/core/YM2149.hpp`
-- **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
 - **.synthesizeFrame()** (12 connections) — `src/core/YM2149.hpp`
-- **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
 - **.doSamples250()** (8 connections) — `src/core/YM2149.hpp`
-- **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
-- **ym_c10_noise_logic.cpp** (8 connections) — `tests/ym_c10_noise_logic.cpp`
-- **function** (8 connections)
-- **MFP 68901, RTC RP5C15, YM2149 — survol** (8 connections) — `docs/MAME_DIVERGENCES.md`
 - **.ym250Hz()** (7 connections) — `src/core/YM2149.hpp`
 - **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
 - **.nextResampleWeightedN()** (6 connections) — `src/core/YM2149.hpp`
 - **.renderHost()** (6 connections) — `src/core/YM2149.hpp`
 - **.tapRaw()** (6 connections) — `src/core/YM2149.hpp`
-- **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
 - **.ensureMargin()** (5 connections) — `src/core/YM2149.hpp`
 - **.synthBlock()** (5 connections) — `src/core/YM2149.hpp`
 - **.synthesize()** (5 connections) — `src/core/YM2149.hpp`
 - **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
-- **.PsgBusRig()** (5 connections) — `tests/psg_odd_write_logic.cpp`
-- **.PsgResetRig()** (5 connections) — `tests/psg_reset_logic.cpp`
-- **.setRs232LineSink()** (5 connections) — `src/core/Machine.hpp`
-- **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **.portALines()** (5 connections) — `src/core/YM2149.hpp`
-- *... and 111 more nodes in this community*
+- **YM2149::tick250()** (4 connections) — `src/core/YM2149.cpp`
+- **.applyPwm250()** (3 connections) — `src/core/YM2149.hpp`
+- **.dacTable()** (3 connections) — `src/core/YM2149.hpp`
+- **.tick250()** (3 connections) — `src/core/YM2149.hpp`
+- **.dacRaw()** (3 connections) — `src/core/YM2149.hpp`
+- **YM2149::tapApplyRegs()** (3 connections) — `src/core/YM2149.cpp`
+- **portALineSink_** (3 connections) — `src/core/YM2149.hpp`
+- **Socle matériel (2026-12-04)** (3 connections) — `docs/FALCON_BRINGUP.md`
+- **.envWaves()** (2 connections) — `src/core/YM2149.hpp`
+- **.setFalconClk2()** (2 connections) — `src/core/YM2149.hpp`
+- **.setPortReadHook()** (2 connections) — `src/core/YM2149.hpp`
+- **fixedToSample()** (2 connections) — `src/core/YM2149.cpp`
+- *... and 61 more nodes in this community*
 
 ## Relationships
 
-- [Community 707](Community_707.md) (19 shared connections)
-- [Community 214](Community_214.md) (12 shared connections)
-- [Community 117](Community_117.md) (7 shared connections)
-- [Community 87](Community_87.md) (6 shared connections)
-- [Community 13](Community_13.md) (6 shared connections)
-- [Community 6](Community_6.md) (6 shared connections)
-- [Community 475](Community_475.md) (5 shared connections)
-- [Community 594](Community_594.md) (4 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 635](Community_635.md) (4 shared connections)
-- [Community 174](Community_174.md) (3 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
+- [Community 707](Community_707.md) (20 shared connections)
+- [Community 117](Community_117.md) (11 shared connections)
+- [Community 214](Community_214.md) (10 shared connections)
+- [Community 13](Community_13.md) (7 shared connections)
+- [Community 94](Community_94.md) (4 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 252](Community_252.md) (3 shared connections)
+- [Community 195](Community_195.md) (3 shared connections)
+- [Community 182](Community_182.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 590](Community_590.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Machine.hpp`
-- `src/core/PsgAdcTap.hpp`
+- `docs/FALCON_BRINGUP.md`
 - `src/core/YM2149.cpp`
 - `src/core/YM2149.hpp`
-- `src/headless/TtLan.cpp`
-- `src/io/Mfp.hpp`
-- `tests/fdc_mount_guard_logic.cpp`
-- `tests/psg_odd_write_logic.cpp`
-- `tests/psg_reset_logic.cpp`
-- `tests/ym_c10_noise_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 206 (66%)
-- INFERRED: 104 (34%)
+- EXTRACTED: 140 (67%)
+- INFERRED: 69 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---
