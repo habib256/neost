@@ -1,28 +1,32 @@
 # Community 660
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **GlueProbe** (7 connections) — `src/core/Shifter.hpp`
-- **bytes** (1 connections) — `src/core/Shifter.hpp`
-- **end** (1 connections) — `src/core/Shifter.hpp`
-- **lineStart** (1 connections) — `src/core/Shifter.hpp`
-- **mask** (1 connections) — `src/core/Shifter.hpp`
-- **start** (1 connections) — `src/core/Shifter.hpp`
+- **LevelEntry** (12 connections) — `src/core/EmulationLevels.hpp`
+- **group** (1 connections) — `src/core/EmulationLevels.hpp`
+- **id** (1 connections) — `src/core/EmulationLevels.hpp`
+- **level** (1 connections) — `src/core/EmulationLevels.hpp`
+- **modelled** (1 connections) — `src/core/EmulationLevels.hpp`
+- **name** (1 connections) — `src/core/EmulationLevels.hpp`
+- **note** (1 connections) — `src/core/EmulationLevels.hpp`
+- **presence** (1 connections) — `src/core/EmulationLevels.hpp`
 
 ## Relationships
 
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
+- [Community 624](Community_624.md) (2 shared connections)
+- [Community 673](Community_673.md) (1 shared connections)
+- [Community 306](Community_306.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `src/core/EmulationLevels.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

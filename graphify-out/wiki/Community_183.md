@@ -1,59 +1,61 @@
 # Community 183
 
-> 26 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **PerfWindow** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **PerfCounters** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_load_game()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
-- **retro_unload_game()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **reset** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **Principe** (4 connections) — `docs/LIBRETRO.md`
-- **audioRateOption()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **.add()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_cheat_reset()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_load_game_special()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **setInputDescriptors()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **count** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **.mean()** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **.peak()** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **data** (1 connections) — `src/libretro/libretro.h`
-- **meta** (1 connections) — `src/libretro/libretro.h`
-- **path** (1 connections) — `src/libretro/libretro.h`
-- **size** (1 connections) — `src/libretro/libretro.h`
-- **displayed** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **hidden** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **restore** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **save** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **next** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **samples** (1 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 1 more nodes in this community*
+- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
+- **.runMfpTimersTo()** (10 connections) — `src/core/Scheduler.hpp`
+- **.scanNextDue()** (9 connections) — `src/core/Scheduler.hpp`
+- **StateSources** (5 connections) — `src/core/Scheduler.hpp`
+- **.setDispatchHooks()** (5 connections) — `src/core/Scheduler.hpp`
+- **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
+- **function** (5 connections)
+- **.ctz64()** (4 connections) — `src/core/Scheduler.hpp`
+- **.runBlitterTo()** (4 connections) — `src/core/Scheduler.hpp`
+- **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
+- **Super Hang-On : le vrai coupable était `MFP_UpdateTimers` — que j'avais porté puis retiré le matin même (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **3.1 Ordonnanceur — du balayage linéaire au minimum tenu à jour** (3 connections) — `docs/PERFORMANCE.md`
+- **.armedInvariant()** (2 connections) — `src/core/Scheduler.hpp`
+- **.isMfpTimer()** (2 connections) — `src/core/Scheduler.hpp`
+- **.peekNextDue()** (2 connections) — `src/core/Scheduler.hpp`
+- **.setEndSlice()** (2 connections) — `src/core/Scheduler.hpp`
+- **Callback** (2 connections)
+- **liveClock_** (2 connections) — `src/core/Scheduler.hpp`
+- **rollCb_** (2 connections) — `src/core/Scheduler.hpp`
+- **SRC_COUNT** (2 connections) — `src/core/Scheduler.hpp`
+- **.Scheduler()** (1 connections) — `src/core/Scheduler.hpp`
+- **array** (1 connections)
+- **armed_** (1 connections) — `src/core/Scheduler.hpp`
+- **cb_** (1 connections) — `src/core/Scheduler.hpp`
+- **dispatchBegin_** (1 connections) — `src/core/Scheduler.hpp`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 609](Community_609.md) (8 shared connections)
-- [Community 48](Community_48.md) (5 shared connections)
-- [Community 113](Community_113.md) (3 shared connections)
-- [Community 461](Community_461.md) (1 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 389](Community_389.md) (1 shared connections)
-- [Community 510](Community_510.md) (1 shared connections)
+- [Community 214](Community_214.md) (14 shared connections)
+- [Community 87](Community_87.md) (11 shared connections)
+- [Community 6](Community_6.md) (6 shared connections)
+- [Community 7](Community_7.md) (5 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 163](Community_163.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/LIBRETRO.md`
-- `src/libretro/libretro.h`
-- `src/libretro/neost_libretro.cpp`
+- `CHANGELOG.md`
+- `docs/PERFORMANCE.md`
+- `src/core/Scheduler.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (90%)
-- INFERRED: 5 (10%)
+- EXTRACTED: 81 (81%)
+- INFERRED: 19 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

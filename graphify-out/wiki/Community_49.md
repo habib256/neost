@@ -5,8 +5,8 @@
 ## Key Concepts
 
 - **CartridgeKey** (57 connections) — `src/io/CartridgeKey.hpp`
-- **testCartridgeKey()** (18 connections) — `tests/selftest_logic.cpp`
 - **CartridgeKey.cpp** (12 connections) — `src/io/CartridgeKey.cpp`
+- **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
 - **.cartRead()** (7 connections) — `src/io/CartridgeKey.hpp`
 - **.setModel()** (7 connections) — `src/io/CartridgeKey.hpp`
 - **.replay()** (6 connections) — `src/io/CartridgeKey.hpp`
@@ -33,30 +33,29 @@
 
 ## Relationships
 
-- [Community 182](Community_182.md) (6 shared connections)
-- [Community 40](Community_40.md) (5 shared connections)
-- [Community 594](Community_594.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 117](Community_117.md) (4 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
-- [Community 244](Community_244.md) (2 shared connections)
+- [Community 87](Community_87.md) (10 shared connections)
+- [Community 182](Community_182.md) (5 shared connections)
+- [Community 594](Community_594.md) (5 shared connections)
+- [Community 389](Community_389.md) (4 shared connections)
+- [Community 451](Community_451.md) (4 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
 - [Community 68](Community_68.md) (2 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 632](Community_632.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `src/io/CartridgeKey.cpp`
 - `src/io/CartridgeKey.hpp`
-- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (68%)
-- INFERRED: 36 (32%)
+- EXTRACTED: 69 (62%)
+- INFERRED: 42 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

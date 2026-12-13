@@ -1,6 +1,6 @@
 # Bus
 
-> God node · 333 connections · `src/core/Bus.hpp`
+> God node · 335 connections · `src/core/Bus.hpp`
 
 **Community:** [Community 14](Community_14.md)
 
@@ -54,11 +54,11 @@
 - .dmaWrite8() `EXTRACTED`
 - .mmioWrite8() `EXTRACTED`
 - .ttRtc() `EXTRACTED`
+- .falconFastRam() `EXTRACTED`
 - .read32() `EXTRACTED`
 - .dmaRead8() `EXTRACTED`
 - .falconNvram() `EXTRACTED`
 - Bus::peripheralReset() `EXTRACTED`
-- .serialize() `EXTRACTED`
 - *…and 184 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
@@ -76,13 +76,13 @@
 - TtScsi `EXTRACTED`
 - testMmuMapping() `INFERRED`
 - .stateMatchesSession_() `INFERRED`
-- FalconTrace `EXTRACTED`
 - drawStatusBar() `INFERRED`
+- FalconTrace `EXTRACTED`
 - testFalconScsi() `INFERRED`
 - Scu `EXTRACTED`
 - FalconCpu `EXTRACTED`
 - namedRanges() `INFERRED`
-- *…and 29 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 31 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

@@ -1,31 +1,43 @@
 # Community 464
 
-> 7 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Rig** (9 connections) — `tests/mfp_pulse_logic.cpp`
+- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.data()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.dma()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
 - **Mfp** (1 connections)
 - **Scheduler** (1 connections)
-- **expiredA** (1 connections) — `tests/mfp_pulse_logic.cpp`
-- **expiredB** (1 connections) — `tests/mfp_pulse_logic.cpp`
-- **mfp** (1 connections) — `tests/mfp_pulse_logic.cpp`
-- **sched** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **live** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
+- [Community 214](Community_214.md) (4 shared connections)
+- [Community 195](Community_195.md) (4 shared connections)
+- [Community 171](Community_171.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_pulse_logic.cpp`
+- `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 29 (85%)
+- INFERRED: 5 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

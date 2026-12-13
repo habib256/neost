@@ -52,7 +52,8 @@ std::string floppyProfileRom(const FloppyCompatibility& profile, const std::stri
 bool drawFloppyCompatibility(const FloppyCompatibility& profile, const std::string& romsDir,
                              bool allowRestart);
 
-void drawDiskLibraryPage(ConfigUi& ui, const std::string& archiveCache, std::string_view status);
+struct App;
+void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, std::string_view status);
 
 void drawCartPage(const std::string& cartsDir, const std::string& mounted,
                   std::string& reqMount, bool& reqEject);

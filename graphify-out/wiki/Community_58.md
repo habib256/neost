@@ -1,61 +1,59 @@
 # Community 58
 
-> 71 nodes
+> 68 nodes
 
 ## Key Concepts
 
-- **Ikbd.cpp** (90 connections) — `src/io/Ikbd.cpp`
-- **.schedule()** (58 connections) — `src/core/Scheduler.hpp`
-- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
-- **.firmwareEventTime()** (17 connections) — `src/io/Ikbd.hpp`
-- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
-- **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::bootRom()** (10 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
-- **.mouseEvent()** (9 connections) — `src/io/Ikbd.hpp`
-- **.pushRxDelayed()** (9 connections) — `src/io/Ikbd.hpp`
-- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
-- **.trace()** (9 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onRxDeliver()** (9 connections) — `src/io/Ikbd.cpp`
-- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
-- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
-- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
-- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
-- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onAutoSend()** (7 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::stopJoystickSampling()** (7 connections) — `src/io/Ikbd.cpp`
-- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
-- **.readJoystickState()** (6 connections) — `src/io/Ikbd.hpp`
-- **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
-- *... and 46 more nodes in this community*
+- **write_prg()** (77 connections) — `tools/run_libretro.py`
+- **write_floppy()** (41 connections) — `tools/run_libretro.py`
+- **case_drive_overlay()** (11 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_a_disconnect()** (8 connections) — `tools/run_libretro.py`
+- **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_write_options()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
+- **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
+- **case_autorun()** (5 connections) — `tools/run_libretro.py`
+- **case_autorun_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_netplay_keyboard()** (5 connections) — `tools/run_libretro.py`
+- **case_personal_save_floppy()** (5 connections) — `tools/run_libretro.py`
+- **case_playlist_hatarib()** (5 connections) — `tools/run_libretro.py`
+- **case_restart_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_tos_fallback()** (5 connections) — `tools/run_libretro.py`
+- **_floppy_probe_result()** (5 connections) — `tools/run_libretro.py`
+- **case_blitter_megast_fallback()** (4 connections) — `tools/run_libretro.py`
+- **case_blitter_ste()** (4 connections) — `tools/run_libretro.py`
+- **case_fast_floppy_idle()** (4 connections) — `tools/run_libretro.py`
+- **case_midi_in()** (4 connections) — `tools/run_libretro.py`
+- **case_needs_ste()** (4 connections) — `tools/run_libretro.py`
+- **case_netplay_join_after_restart()** (4 connections) — `tools/run_libretro.py`
+- **case_probe_restored()** (4 connections) — `tools/run_libretro.py`
+- *... and 43 more nodes in this community*
 
 ## Relationships
 
-- [Community 7](Community_7.md) (66 shared connections)
-- [Community 6](Community_6.md) (27 shared connections)
-- [Community 306](Community_306.md) (16 shared connections)
-- [Community 289](Community_289.md) (14 shared connections)
-- [Community 87](Community_87.md) (7 shared connections)
-- [Community 142](Community_142.md) (6 shared connections)
-- [Community 25](Community_25.md) (5 shared connections)
-- [Community 12](Community_12.md) (5 shared connections)
-- [Community 85](Community_85.md) (5 shared connections)
-- [Community 474](Community_474.md) (4 shared connections)
-- [Community 214](Community_214.md) (4 shared connections)
-- [Community 191](Community_191.md) (4 shared connections)
+- [Community 646](Community_646.md) (62 shared connections)
+- [Community 478](Community_478.md) (14 shared connections)
+- [Community 136](Community_136.md) (13 shared connections)
+- [Community 91](Community_91.md) (8 shared connections)
+- [Community 61](Community_61.md) (6 shared connections)
+- [Community 204](Community_204.md) (4 shared connections)
+- [Community 545](Community_545.md) (4 shared connections)
+- [Community 165](Community_165.md) (4 shared connections)
+- [Community 442](Community_442.md) (3 shared connections)
+- [Community 80](Community_80.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 167](Community_167.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Scheduler.hpp`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 235 (64%)
-- INFERRED: 131 (36%)
+- EXTRACTED: 222 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -5,6 +5,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "gui/ConfigWindow.hpp"
+#include "gui/SettingsIndex.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -27,6 +28,8 @@
 #include "gui/CrtUi.hpp"
 #include "gui/JoyMap.hpp"
 #include "gui/MediaPages.hpp"
+#include "gui/Panels.hpp"
+#include "gui/Theme.hpp"
 #include "gui/UiCommon.hpp"
 #include "io/JoystickInput.hpp"
 #include "io/MediaScan.hpp"
@@ -46,13 +49,13 @@ void drawDiskLibraryWindow(App& A, ConfigUi& ui) {
         return;
     }
     const std::string_view status = A.stateMsgFrames > 0 ? std::string_view(A.stateMsg) : std::string_view();
-    drawDiskLibraryPage(ui, archiveCacheRoot(A.exeDir), status);
+    drawDiskLibraryPage(A, ui, archiveCacheRoot(A.exeDir), status);
     ImGui::End();
 }
 
 // Les profils gardent des chemins relatifs au paquet, le sélecteur peut
 // aussi recevoir une ROM externe homonyme ou un lien vers la même image.
-static bool sameRom(const std::string& a, const std::string& b, const std::string& exeDir) {
+bool sameRom(const std::string& a, const std::string& b, const std::string& exeDir) {
     if (a == b) return true;
     std::error_code ec;
     return fs::equivalent(resolveData(a, exeDir), resolveData(b, exeDir), ec);
@@ -304,6 +307,18 @@ void falconBootRezUi(ConfigUi& ui, const std::string& monitor) {
 }
 }  // namespace
 
+void seedPendingHardware(ConfigUi& ui) {
+    if (ui.pendInit || !ui.cfg) return;
+    const Config& cfg = *ui.cfg;
+    ui.pendMachine = cfg.machine; ui.pendMem = cfg.mem;
+    ui.pendRom = cfg.rom;         ui.pendFpu = cfg.fpu;
+    ui.pendFpuModel = cfg.fpuModel;
+    ui.pendTtRamMiB = cfg.ttRamMiB;
+    ui.pendTtFloppyDd = cfg.ttFloppyDd;
+    ui.pendQuartz = cfg.quartz;
+    ui.pendInit = true;
+}
+
 void drawConfigWindow(App& A, ConfigUi& ui) {
     ImGui::SetNextWindowSize(ImVec2(560, 520), ImGuiCond_FirstUseEver);
     // Une entrée « Page... » des menus doit MONTRER la page : ancrée en onglet derrière
@@ -315,37 +330,51 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
     const Config& cfg = *ui.cfg;
     // Semis des champs « en attente » : à la première ouverture, et après chaque
     // application (l'appelant remet pendInit à false).
-    if (!ui.pendInit) {
-        ui.pendMachine = cfg.machine; ui.pendMem = cfg.mem;
-        ui.pendRom = cfg.rom;         ui.pendFpu = cfg.fpu;
-        ui.pendFpuModel = cfg.fpuModel;
-        ui.pendTtRamMiB = cfg.ttRamMiB;
-        ui.pendTtFloppyDd = cfg.ttFloppyDd;
-        ui.pendQuartz = cfg.quartz;
-        ui.pendInit = true;
-    }
+    seedPendingHardware(ui);
 
     // Les préréglages d'ici (520 ST, 1040 STE, Mega STE) ont cédé la place au menu des
     // modèles de la barre d'outils (core/MachinePresets.hpp), le 2026-12-09.
 
     // ── Colonne de navigation + page ──────────────────────────────────────
-    static const char* kPageNames[kCfgCount] = {
-        ICON_FA_MICROCHIP " Machine",  ICON_FA_MEMORY " Memory",
-        ICON_FA_SAVE " ROM / TOS",     ICON_FA_HDD " Hard disks",
-        ICON_FA_COMPACT_DISC " Cartridge",
-        ICON_FA_WIFI " Network",
-        ICON_FA_KEY " Dongles",
-        ICON_FA_DESKTOP " Screen",     ICON_FA_VOLUME_UP " Sound",
-        ICON_FA_MUSIC " MIDI",
-        ICON_FA_GAMEPAD " Input",      ICON_FA_BOLT " Emulation",
-        ICON_FA_STAR " Profiles",      ICON_FA_DESKTOP " Kiosk",
+    struct Page { ConfigPage id; const char* icon; const char* name; const char* group; };
+    static constexpr Page kPages[] = {
+        {kCfgMachine, ICON_FA_DESKTOP, "Machine", "Computer"},      {kCfgMem, ICON_FA_MEMORY, "Memory", "Computer"},
+        {kCfgRom, ICON_FA_MICROCHIP, "ROM and TOS", "Computer"},    {kCfgEmul, ICON_FA_BOLT, "Emulation", "Computer"},
+        {kCfgHd, ICON_FA_HDD, "Hard disks", "Storage"},             {kCfgCart, ICON_FA_COMPACT_DISC, "Cartridge", "Storage"},
+        {kCfgScreen, ICON_FA_PALETTE, "Screen", "Screen and sound"}, {kCfgSound, ICON_FA_VOLUME_UP, "Sound", "Screen and sound"},
+        {kCfgMidi, ICON_FA_MUSIC, "MIDI", "Screen and sound"},
+        {kCfgInput, ICON_FA_GAMEPAD, "Mouse, joysticks", "Ports"},  {kCfgNet, ICON_FA_WIFI, "Network", "Ports"},
+        {kCfgDongle, ICON_FA_KEY, "Dongles", "Ports"},
+        {kCfgInterface, ICON_FA_BRUSH, "Interface", "NeoST"},       {kCfgProfiles, ICON_FA_STAR, "Profiles", "NeoST"},
+        {kCfgKiosk, ICON_FA_EXPAND, "Kiosk", "NeoST"},
     };
+    static_assert(sizeof kPages / sizeof *kPages == kCfgCount);
     // Hauteur réservée au pied de page : le message « à jour » tient sur deux lignes
     // dans une fenêtre étroite — sans la deuxième, il déborde sous le bord.
     const float footH = ImGui::GetFrameHeightWithSpacing() + 2.0f * ImGui::GetTextLineHeightWithSpacing();
-    ImGui::BeginChild("##cfgNav", ImVec2(165, -footH), true);
-    for (int i = 0; i < kCfgCount; ++i)
-        if (ImGui::Selectable(kPageNames[i], A.cfgPage == i)) A.cfgPage = i;
+    static char query[64] = "";
+    ImGui::SetNextItemWidth(-FLT_MIN);
+    ImGui::InputTextWithHint("##cfgsearch", ICON_FA_SEARCH " Find a setting", query, sizeof query, ImGuiInputTextFlags_EscapeClearsAll);
+    // Ancrée sur le côté, la fenêtre est étroite : la navigation se réduit aux icônes et laisse la place à la page.
+    const bool narrow = ImGui::GetContentRegionAvail().x < ImGui::GetFontSize() * 42.0f;
+    ImGui::BeginChild("##cfgNav", ImVec2(ImGui::GetFontSize() * (narrow ? 2.2f : 10.5f), -footH), ImGuiChildFlags_None,
+                      narrow ? ImGuiWindowFlags_NoScrollbar : ImGuiWindowFlags_None);   // la molette fait défiler les icônes
+    const char* group = "";
+    const Page* shown = &kPages[0];
+    for (const Page& page : kPages) {
+        if (std::strcmp(group, page.group)) {
+            if (!narrow) theme::heading(page.group); else if (*group) ImGui::Separator();
+            group = page.group;
+        }
+        ImGui::PushID(int(page.id));
+        if (ImGui::Selectable("##page", A.cfgPage == page.id)) { A.cfgPage = page.id; A.cfgFind.clear(); query[0] = 0; }
+        ImGui::SameLine(ImGui::GetStyle().ItemSpacing.x);
+        ImGui::TextColored(A.cfgPage == page.id ? theme::palette().accent : theme::palette().dim, "%s", page.icon);
+        if (narrow) theme::tooltip(page.name);
+        else { ImGui::SameLine(ImGui::GetFontSize() * 2.2f); ImGui::TextUnformatted(page.name); }
+        ImGui::PopID();
+        if (A.cfgPage == page.id) shown = &page;
+    }
     ImGui::EndChild();
     ImGui::SameLine();
     // Barre de défilement HORIZONTALE : les noms de dumps sont longs par nature
@@ -353,8 +382,34 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
     // fenêtre est étroite quand elle est ancrée sur le côté — sans elle, la moitié
     // du nom est simplement invisible, sans aucun moyen d'aller la voir.
     ImGui::BeginChild("##cfgPage", ImVec2(0, -footH), true, ImGuiWindowFlags_HorizontalScrollbar);
+    ImGui::PushFont(nullptr, ImGui::GetStyle().FontSizeBase * 1.3f);
+    ImGui::TextUnformatted(query[0] ? "Settings found" : shown->name);
+    ImGui::PopFont();
+    ImGui::Separator();
+    // Les textes se plient à la largeur VISIBLE ; la barre horizontale ne reste que pour les libellés qu'on ne plie pas.
+    ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x);
 
-    switch (A.cfgPage) {
+    if (!A.cfgFind.empty()) {
+        static int foundOn = -1;
+        static std::string found;
+        if (found != A.cfgFind) { found = A.cfgFind; foundOn = A.cfgPage; }
+        if (foundOn != A.cfgPage) { A.cfgFind.clear(); found.clear(); }       // on a changé de page
+        else theme::chip((ICON_FA_SEARCH "  " + A.cfgFind).c_str(), theme::palette().accent);
+    }
+    if (query[0]) {
+        int hits = 0;
+        for (const SettingEntry& s : kSettings) {
+            if (!settingMatches(s, query)) continue;
+            const char* where = "";
+            for (const Page& page : kPages) if (page.id == s.page) where = page.name;
+            ImGui::PushID(hits++);
+            if (ImGui::Selectable(s.label)) { A.cfgPage = s.page; A.cfgFind = s.label; query[0] = 0; }
+            ImGui::PopID();
+            ImGui::SameLine();
+            ImGui::TextDisabled("%s", where);
+        }
+        if (!hits) ImGui::TextDisabled("No setting matches.");
+    } else switch (A.cfgPage) {
     case kCfgMachine: {
         // Le modèle qui TOURNE, pas celui qui est demandé : c'est la ROM qui a le dernier
         // mot (adjustMachineForTos), et le dire ici évite de rechoisir STE en boucle.
@@ -362,7 +417,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
             const MachineType real = ui.machine->machineType();
             std::string why, advice;
             if (machineForcedByTos(cfg.machine, real, why, advice)) {
-                ImGui::TextColored(ImVec4(1.f, .6f, .2f, 1.f), ICON_FA_WARNING " Running as %s (%s)",
+                ImGui::TextColored(theme::palette().warn, ICON_FA_WARNING " Running as %s (%s)",
                                    machineLabel(real), why.c_str());
                 ImGui::TextDisabled("%s", advice.c_str());
             } else {
@@ -382,7 +437,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
                 pickRomForMachine(ui, ui.pendMachine, A.exeDir);
             }
         if (!ui.romAutoNote.empty())
-            ImGui::TextColored(ImVec4(.5f, .85f, 1.f, 1.f), ICON_FA_INFO_CIRCLE " %s", ui.romAutoNote.c_str());
+            ImGui::TextColored(theme::palette().info, ICON_FA_INFO_CIRCLE " %s", ui.romAutoNote.c_str());
         ImGui::Separator();
         // Socket MC68881 du Mega STE (cf. Fpu.hpp), coprocesseur facultatif du Falcon
         // (--fpu du headless) ; le TT a toujours le sien. Ailleurs il n'y a rien à
@@ -501,7 +556,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
     }
     case kCfgRom: {
         if (!ui.romAutoNote.empty())
-            ImGui::TextColored(ImVec4(.5f, .85f, 1.f, 1.f), ICON_FA_INFO_CIRCLE " %s", ui.romAutoNote.c_str());
+            ImGui::TextColored(theme::palette().info, ICON_FA_INFO_CIRCLE " %s", ui.romAutoNote.c_str());
         ImGui::TextDisabled("TOS images in %s/", ui.romsDir.c_str());
         std::error_code ec;
         if (fs::is_directory(ui.romsDir, ec)) {
@@ -536,9 +591,9 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
                 const auto model = parseMachine(ui.pendMachine);
                 if (!neost::readTosInfo(p.string(), info)) ImGui::TextDisabled("Unreadable TOS header");
                 else if (const char* tgt = tosUnsupportedMachine(info.ver, info.emuTos, info.size, model))
-                    ImGui::TextColored(ImVec4(1.f, .35f, .3f, 1.f), "Requires %s hardware", tgt);
+                    ImGui::TextColored(theme::palette().danger, "Requires %s hardware", tgt);
                 else if (!machineHas68030(model)) {
-                    if (info.ntsc) ImGui::TextColored(ImVec4(1.f, .6f, .2f, 1.f), "60 Hz NTSC");
+                    if (info.ntsc) ImGui::TextColored(theme::palette().warn, "60 Hz NTSC");
                     else ImGui::TextDisabled("50 Hz PAL");
                 }
             }
@@ -1335,6 +1390,34 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         ImGui::TextDisabled("Audio latency only applies at the next launch.");
         break;
     }
+    case kCfgInterface: {
+        theme::heading("Accent");
+        std::size_t n = 0;
+        for (const theme::Accent* a = theme::accents(n); n--; ++a)
+            if (ImGui::RadioButton(a->label, cfg.uiAccent == a->id)) ui.reqUiAccent = a->id;
+        theme::heading("Size of texts and buttons");
+        static float scale = 0.0f;
+        static bool  dragging = false;
+        if (!dragging) scale = cfg.uiScale * 100.0f;
+        ImGui::SetNextItemWidth(ImGui::GetFontSize() * 16.0f);
+        // Appliquée au relâchement : sinon le curseur fuit sous la souris à mesure que tout grandit.
+        ImGui::SliderFloat("##uiscale", &scale, theme::kScaleMin * 100.0f, theme::kScaleMax * 100.0f, "%.0f %%");
+        dragging = ImGui::IsItemActive();
+        if (ImGui::IsItemDeactivatedAfterEdit()) ui.reqUiScale = scale / 100.0f;
+        ImGui::SameLine();
+        if (ImGui::SmallButton("100 %")) ui.reqUiScale = 1.0f;
+        theme::heading("Layout");
+        std::size_t k = 0;
+        for (const Layout* l = layouts(k); k--; ++l) {
+            if (ImGui::Button((std::string(l->icon) + " " + l->label).c_str())) ui.reqLayout = l->id;
+            theme::tooltip(l->tip);
+            ImGui::SameLine();
+        }
+        ImGui::NewLine();
+        theme::dimWrapped("A layout chooses the windows and puts them in place. Move them afterwards as you like: NeoST "
+                          "remembers.");
+        break;
+    }
     case kCfgKiosk: {
         ImGui::TextWrapped("Kiosk mode goes full screen with no chrome, freezes the "
                            "configuration (nothing more is written to neost.cfg) and "
@@ -1345,6 +1428,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
     }
     default: break;
     }
+    ImGui::PopTextWrapPos();
     ImGui::EndChild();
 
     // ── Pied de page : réglages matériels en attente ──────────────────────
@@ -1360,7 +1444,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
     if (pending > 0) {
         // Texte PUIS boutons sur leur propre ligne : ancrée sur le côté, la fenêtre
         // est étroite et « Appliquer et redémarrer » sortait du cadre.
-        ImGui::TextColored(ImVec4(1.f, .6f, .2f, 1.f), ICON_FA_REDO " %d pending hardware setting%s",
+        ImGui::TextColored(theme::palette().warn, ICON_FA_REDO " %d pending hardware setting%s",
                            pending, pending > 1 ? "s" : "");
         if (ImGui::Button("Cancel")) ui.pendInit = false;       // resème depuis cfg
         ImGui::SameLine();
@@ -1371,12 +1455,11 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         std::string why, advice;
         const MachineType real = ui.machine->machineType();
         if (machineForcedByTos(cfg.machine, real, why, advice)) {
-            ImGui::TextColored(ImVec4(1.f, .6f, .2f, 1.f), "Running as %s: %s.",
+            ImGui::TextColored(theme::palette().warn, "Running as %s: %s.",
                                machineLabel(real), why.c_str());
             ImGui::TextDisabled("%s", advice.c_str());
         } else {
-            ImGui::TextDisabled("Machine up to date. Model, RAM, FPU and ROM are applied");
-            ImGui::TextDisabled("together, by a single restart.");
+            theme::dimWrapped("Machine up to date. Model, RAM, FPU and ROM are applied together, by a single restart.");
         }
     }
     ImGui::End();

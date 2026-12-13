@@ -1,60 +1,64 @@
 # Community 405
 
-> 28 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **HayesModem.cpp** (37 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
-- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
-- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
-- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
-- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
-- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
-- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
-- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
-- **.out()** (7 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
-- **string** (7 connections)
-- **dial_** (6 connections) — `src/net/HayesModem.hpp`
-- **.dropIncoming()** (6 connections) — `src/net/HayesModem.hpp`
-- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
-- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
-- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
-- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
-- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
-- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
-- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
-- *... and 3 more nodes in this community*
+- **Moira.cpp** (51 connections) — `extern/moira/Moira/Moira.cpp`
+- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
+- **Moira.h** (17 connections) — `extern/moira/Moira/Moira.h`
+- **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
+- **MoiraSerialization.h** (13 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
+- **MoiraConfig.h** (7 connections) — `extern/moira/Moira/MoiraConfig.h`
+- **cassert** (7 connections)
+- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
+- **MoiraMacros.h** (5 connections) — `extern/moira/Moira/MoiraMacros.h`
+- **stdexcept** (5 connections)
+- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
+- **type_traits** (4 connections)
+- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **vector** (3 connections)
+- **MoiraCore68000.cpp** (1 connections) — `extern/moira/Moira/MoiraCore68000.cpp`
+- **MoiraCore68010.cpp** (1 connections) — `extern/moira/Moira/MoiraCore68010.cpp`
+- **MoiraCore68020.cpp** (1 connections) — `extern/moira/Moira/MoiraCore68020.cpp`
+- **extern_moira_moira_fpu_fpu** (1 connections)
 
 ## Relationships
 
-- [Community 56](Community_56.md) (23 shared connections)
-- [Community 572](Community_572.md) (8 shared connections)
-- [Community 573](Community_573.md) (6 shared connections)
-- [Community 70](Community_70.md) (4 shared connections)
-- [Community 576](Community_576.md) (4 shared connections)
-- [Community 40](Community_40.md) (4 shared connections)
-- [Community 85](Community_85.md) (3 shared connections)
-- [Community 196](Community_196.md) (2 shared connections)
-- [Community 707](Community_707.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 551](Community_551.md) (2 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
+- [Community 16](Community_16.md) (16 shared connections)
+- [Community 134](Community_134.md) (15 shared connections)
+- [Community 573](Community_573.md) (10 shared connections)
+- [Community 475](Community_475.md) (10 shared connections)
+- [Community 284](Community_284.md) (9 shared connections)
+- [Community 424](Community_424.md) (9 shared connections)
+- [Community 391](Community_391.md) (6 shared connections)
+- [Community 26](Community_26.md) (6 shared connections)
+- [Community 503](Community_503.md) (5 shared connections)
+- [Community 707](Community_707.md) (4 shared connections)
+- [Community 98](Community_98.md) (4 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `extern/moira/Moira/Moira.cpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraConfig.h`
+- `extern/moira/Moira/MoiraCore68000.cpp`
+- `extern/moira/Moira/MoiraCore68010.cpp`
+- `extern/moira/Moira/MoiraCore68020.cpp`
+- `extern/moira/Moira/MoiraCore_cpp.h`
+- `extern/moira/Moira/MoiraDebugger.h`
+- `extern/moira/Moira/MoiraMacros.h`
+- `extern/moira/Moira/MoiraSerialization.h`
+- `tests/stx_writetrack_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 96 (72%)
-- INFERRED: 38 (28%)
+- EXTRACTED: 152 (99%)
+- INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -249,6 +249,21 @@ int testMediaState() {
         check(rewind.stepBack(*machine) && machine->bus.ram[0x1000] == 0,
               "rewind with interval one goes to the previous snapshot");
         check(!rewind.stepBack(*machine), "rewind at the oldest snapshot reports no progress");
+        // Frise : saut direct à un instantané, âge et image de chacun.
+        rewind.clear();
+        rewind.setPictures(true);
+        for (int i = 0; i < 5; ++i) {
+            machine->bus.ram[0x1000] = uint8_t(10 + i);
+            rewind.onFrame(*machine);
+        }
+        const double second = rewind.secondsAgo(1);
+        check(rewind.count() == 5 && rewind.secondsAgo(4) == 0.0 && second > 0.03 && rewind.secondsAgo(0) > second
+                  && rewind.picture(1).size() == std::size_t(Rewind::kPictureW) * Rewind::kPictureH,
+              "each snapshot knows its age and its picture");
+        check(!rewind.stepTo(*machine, 5) && rewind.count() == 5, "a snapshot that does not exist changes nothing");
+        check(rewind.stepTo(*machine, 1) && machine->bus.ram[0x1000] == 11 && rewind.count() == 2 && rewind.secondsAgo(1) == 0.0,
+              "stepTo restores the snapshot asked for and forgets the later ones");
+        rewind.setPictures(false);
 
         rewind.clear();
         rewind.setInterval(2);

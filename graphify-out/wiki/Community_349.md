@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **Byte** (36 connections) — `extern/lzma/7zTypes.h`
+- **Byte** (35 connections) — `extern/lzma/7zTypes.h`
 - **ISzAllocPtr** (33 connections) — `extern/lzma/7zTypes.h`
 - **7zDec.c** (21 connections) — `extern/lzma/7zDec.c`
 - **SizeT** (19 connections) — `extern/lzma/7zTypes.h`
@@ -42,7 +42,6 @@
 - [Community 573](Community_573.md) (3 shared connections)
 - [Community 413](Community_413.md) (2 shared connections)
 - [Community 496](Community_496.md) (2 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
 
 ## Source Files
 
@@ -59,7 +58,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 263 (95%)
+- EXTRACTED: 262 (95%)
 - INFERRED: 14 (5%)
 - AMBIGUOUS: 0 (0%)
 

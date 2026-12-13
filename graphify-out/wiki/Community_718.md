@@ -4,24 +4,26 @@
 
 ## Key Concepts
 
-- **Kind** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **FINITE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **INF** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **NaN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
+- **.sel()** (4 connections) — `src/io/StePads.hpp`
+- **.readDirections()** (3 connections) — `src/io/StePads.hpp`
+- **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
+- **.stickData()** (2 connections) — `src/io/StePads.hpp`
 
 ## Relationships
 
-- [Community 145](Community_145.md) (1 shared connections)
+- [Community 106](Community_106.md) (5 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FpuEnv.cpp`
+- `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (82%)
+- INFERRED: 2 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

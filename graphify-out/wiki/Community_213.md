@@ -33,12 +33,11 @@
 - [Community 300](Community_300.md) (15 shared connections)
 - [Community 412](Community_412.md) (11 shared connections)
 - [Community 594](Community_594.md) (5 shared connections)
-- [Community 117](Community_117.md) (5 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 87](Community_87.md) (4 shared connections)
+- [Community 503](Community_503.md) (2 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
-- [Community 707](Community_707.md) (1 shared connections)
-- [Community 609](Community_609.md) (1 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
 - [Community 182](Community_182.md) (1 shared connections)
 
 ## Source Files

@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Fenêtres d'information, palette de commandes et dispositions du GUI, pilotées à la souris et au clavier.
+
+Le harnais --heat-at clique chaque élément à sa place, par son libellé ; un élément introuvable fait échouer le
+script. Vérifie donc qu'une action trouvée a son effet : la ROM choisie est chargée, un niveau basculé propose
+le retour, un accent change sans casser la trame.
+
+  python3 tools/run_gui_windows.py [build/neost]
+
+(c) 2026 VERHILLE Arnaud — projet NeoST. Outil de test (domaine public).
+"""
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ROM = "roms/etos256fr.img"
+
+
+def palette(text):
+    """Ouvre la palette, tape, valide : Ctrl+Alt+K vient du rappel clavier du GUI."""
+    return ["key ctrl+alt+k", "wait 4", f"type {text}", "wait 3", "key enter", "wait 6"]
+
+
+def click(item):
+    return [f"item {item}", "wait 2", "click left", "wait 6"]
+
+
+CASES = {
+    # nom : (ROM de départ, commandes, textes attendus sur stderr, textes interdits)
+    "palette-rom-use": (palette("open roms") + ["item ROMs>##romfilter", "wait 2", "click left", "wait 3",
+                                                "type 256 KB USA", "wait 4"] + click("ROMs>Use") + ["wait 10"],
+                        ["etos256us.img", "live reconfigure"], []),
+    "levels-fast-floppy": (palette("open emulation levels") + ["item levels>##levelfilter", "wait 2", "click left",
+                                                               "wait 3", "type WD1772", "wait 4"]
+                           + click("levels>Switch to H1") + ["item levels>Switch to L1", "wait 2"], [], []),
+    "palette-keyboard-window": (palette("open atari keyboard") + ["inwin Keyboard", "wait 2"], [], []),
+    "layouts": (palette("debug layout") + ["inwin Debugger", "wait 2"] + palette("music layout")
+                + ["inwin Keyboard", "wait 2"] + palette("play layout") + ["inwin Disk", "wait 2"], [], []),
+    "accent-and-thanks": (palette("accent amber") + palette("open thank") + ["item thanks>##roll", "wait 2",
+                                                                            "click left", "wait 4"], [], []),
+    "configuration-interface": (palette("interface accent") + click("Configuration>Red (Fuji)")
+                                + click("Configuration>100 %"), [], []),
+    "escape-closes-palette": (["key ctrl+alt+k", "wait 4", "type zzz", "wait 3", "key escape", "wait 4"]
+                              + palette("open about") + ["item about>*Copy for a bug report", "wait 2"], [], []),
+    "open-and-start": (["key ctrl+alt+o", "wait 10"], ["[open]", "opened.msa"], ["No file chooser"]),
+    "states-and-screenshot": (palette("state in slot 2") + palette("from slot 2") + palette("from slot 7")
+                              + ["key ctrl+alt+s", "wait 4"] + palette("open saved states")
+                              + click("states>*Save in 2") + ["inwin Replace", "wait 2"]
+                              + click("Replace a state>Save over it") + palette("open messages")
+                              + ["item messages>Clear", "wait 2"],
+                              ["save OK", "load OK", "This slot is empty", "[shot]"], []),
+    "welcome-demo": (palette("open welcome") + click("welcome>*The Cuddly Demos") + ["wait 20"],
+                     ["model 1040st: st, 1m, etos192fr.img"], []),
+    # Un état fait sur le modèle de départ, rechargé depuis une Mega STE : refusé, puis accepté machine refaite.
+    "state-from-another-machine": (palette("state in slot 4") + palette("mega ste") + ["wait 30"] + palette("from slot 4")
+                                   + click("Another machine>Switch and load") + ["wait 20"],
+                                   ["model megaste", "slot 4 needs another setup", "load OK"], []),
+    "record-video": (["key ctrl+alt+v", "wait 120", "key ctrl+alt+v", "wait 6"], ["[rec] saved"], []),
+    "find-a-setting": (palette("open configuration") + ["item Configuration>##cfgsearch", "wait 2", "click left", "wait 2",
+                                                        "type scanlines", "wait 4"] + click("CRT look")
+                       + ["item Configuration>*Auto zoom", "wait 2"], [], []),
+    "rewind-timeline": (palette("open rewind") + click("rewind>Keep the last moments in memory") + ["wait 260",
+                        "item rewind>##timeline", "wait 3", "click left", "wait 6"], ["[rewind] Back"], []),
+    # À l'arrêt l'émulation n'avance plus, seules les trames de l'interface comptent : le script finit par la reprise.
+    "debugger-margin": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 5", "key ctrl+alt+n", "wait 5",
+                        "item ##margin", "wait 2", "click left", "wait 3", "click left", "wait 3", "key ctrl+alt+p", "wait 5"],
+                        [], []),
+    "choose-a-pad": (palette("open joysticks") + click("Joystick>Choose a pad for port 1") + click("Joystick>Cancel")
+                     + ["item Joystick>Choose a pad for port 1", "wait 2"], [], []),
+    "library-detail": (["key ctrl+alt+o", "wait 60"] + palette("close configuration")
+                       + ["item Disk Library>##DiskLibrarySearch", "wait 2", "click left", "wait 2", "type cuddly_demos", "wait 4",
+                          "item ##Name", "wait 2", "click left", "wait 4", "item Insert in B", "wait 2"], ["[open]"], []),
+}
+# Trames émulées, en temps réel : les parcours longs d'abord nommés, 420 pour les autres.
+FRAMES = {"rewind-timeline": 700, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
+          "record-video": 520}
+WORKERS = 4
+# Échecs que le parcours provoque exprès.
+EXPECTED_FAILED = ("This slot is empty",)
+
+
+def run(gui, name, commands, expected, forbidden):
+    args = [gui, ROM, "--no-config", "--verbose", "--run-frames", str(FRAMES.get(name, 420))]
+    for command in commands + ["state journey-end"]:                       # une commande due attend la fin de la précédente
+        args += ["--heat-at", "60", command]
+    with tempfile.TemporaryDirectory(prefix="neost-gui-windows-") as tmp:
+        disk = Path(tmp) / "opened.msa"            # une copie : l'émulateur écrit dans l'image montée
+        shutil.copy(ROOT / "disks" / "etalons" / "cuddly_demos.msa", disk)
+        done = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=180,
+                              env=dict(os.environ, XDG_CONFIG_HOME=tmp, TMPDIR=tmp, NEOST_OPEN_FILE=str(disk)))
+        shots = list(Path(tmp).glob("neost-harness/screenshots/*.png"))
+        videos = list(Path(tmp).glob("neost-harness/recordings/*.avi"))
+        video = videos[0].read_bytes() if len(videos) == 1 else b""
+        states = sorted(p.name for p in Path(tmp).glob("neost-harness/states/*"))
+    log = done.stderr + done.stdout
+    errors = [l for l in log.splitlines() if "FAILED" in l and not any(e in l for e in EXPECTED_FAILED)]
+    if done.returncode:
+        errors.append(f"code {done.returncode}")
+    if "journey-end" not in log.replace("script: state journey-end", ""):
+        errors.append("le run s'est terminé avant la fin du script : allonger FRAMES")
+    errors += [f"absent : {t}" for t in expected if t not in log]
+    if name == "states-and-screenshot":
+        if len(shots) != 1:
+            errors.append(f"captures d'écran : {len(shots)} au lieu de 1")
+        if states != ["slot2.state", "slot2.state.cfg", "slot2.state.png", "slot2.state.txt"]:
+            errors.append(f"fichiers d'états : {states}")
+        if log.count("save OK") != 2:
+            errors.append("remplacer l'emplacement 2 n'a rien écrit")
+    if name == "record-video":
+        # RIFF complet, et des images non vides : plus d'une trame sur deux porte un JPEG entier.
+        if video[:4] != b"RIFF" or int.from_bytes(video[4:8], "little") != len(video) - 8:
+            errors.append(f"AVI absent ou tronqué ({len(video)} octets)")
+        elif video.count(b"\xff\xd8\xff") < int.from_bytes(video[48:52], "little") // 2 or video.count(b"\xff\xd8\xff") < 30:
+            errors.append("AVI presque sans image")
+    errors += [f"présent : {t}" for t in forbidden if t in log]
+    print(("ÉCHEC " if errors else "OK    ") + name + "".join(f"\n      {e}" for e in errors[:6]))
+    return not errors
+
+
+def labels_exist():
+    """La recherche de Configuration cite des libellés : chacun doit encore s'afficher quelque part."""
+    index = (ROOT / "src/gui/SettingsIndex.hpp").read_text()
+    labels = re.findall(r'\{kCfg\w+, "([^"]+)"', index)
+    code = "".join((ROOT / "src/gui" / f).read_text() for f in ("ConfigWindow.cpp", "MediaPages.cpp", "CrtUi.cpp"))
+    lost = [l for l in labels if l not in code]
+    print(("ÉCHEC " if lost or len(labels) < 30 else "OK    ") + f"settings-index ({len(labels)} libellés)"
+          + "".join(f"\n      absent : {l}" for l in lost))
+    return not lost and len(labels) >= 30
+
+
+def main():
+    gui = sys.argv[1] if len(sys.argv) > 1 else str(ROOT / "build" / "neost")
+    ok = [labels_exist()]
+    with ThreadPoolExecutor(WORKERS) as pool:
+        ok += pool.map(lambda item: run(gui, item[0], *item[1]), CASES.items())
+    print(f"{sum(ok)}/{len(ok)} parcours d'interface")
+    return 0 if all(ok) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

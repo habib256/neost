@@ -11,6 +11,7 @@
 #include "imgui.h"
 
 #include "gui/App.hpp"
+#include "gui/Theme.hpp"
 #include "gui/UiCommon.hpp"
 
 // Presets CRT nommés (kiosk / --crt-preset / neost.cfg). Renseigne `p` et `on`.
@@ -53,7 +54,7 @@ void drawCrtControls(App& A, bool& changed) {
     }
     // Diagnostic : shader indisponible (ex. contexte GL 2.1 sur macOS legacy).
     if (A.crtOn && A.crtInit && !A.crt.available()) {
-        ImGui::TextColored(ImVec4(1, 0.5f, 0.3f, 1), "Shader unavailable:");
+        ImGui::TextColored(theme::palette().danger, "Shader unavailable:");
         ImGui::TextWrapped("%s", A.crt.lastError().c_str());
         ImGui::TextDisabled("→ ST screen shown raw (passthrough).");
     }

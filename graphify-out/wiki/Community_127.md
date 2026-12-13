@@ -1,71 +1,78 @@
 # Community 127
 
-> 45 nodes
+> 129 nodes
 
 ## Key Concepts
 
 - **Bus.hpp** (97 connections) — `src/core/Bus.hpp`
-- **Bus.hpp** (50 connections) — `src/core/Bus.hpp`
-- **TtScsi.cpp** (12 connections) — `src/io/TtScsi.cpp`
-- **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **HeatMap.hpp** (11 connections) — `src/core/HeatMap.hpp`
-- **FalconNvram.hpp** (10 connections) — `src/io/FalconNvram.hpp`
-- **CartridgeKey.hpp** (9 connections) — `src/io/CartridgeKey.hpp`
-- **TtScsi.hpp** (8 connections) — `src/io/TtScsi.hpp`
-- **Fpu.hpp** (8 connections) — `src/io/Fpu.hpp`
-- **TtScsi.hpp** (7 connections) — `src/io/TtScsi.hpp`
-- **CartridgeKey.hpp** (7 connections) — `src/io/CartridgeKey.hpp`
-- **CartDevice.hpp** (7 connections) — `src/core/CartDevice.hpp`
-- **StePads.hpp** (6 connections) — `src/io/StePads.hpp`
-- **MmuGlue.hpp** (6 connections) — `src/core/MmuGlue.hpp`
-- **bus_mmio_mirror_logic.cpp** (5 connections) — `tests/bus_mmio_mirror_logic.cpp`
-- **Scheduler** (4 connections) — `src/core/HeatMap.hpp`
-- **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **testGemdosDirectoryEntries()** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Scu.hpp** (4 connections) — `src/io/Scu.hpp`
-- **Blitter** (3 connections) — `src/core/Bus.hpp`
-- **Cpu68k** (3 connections) — `src/core/Bus.hpp`
-- **Crossbar** (3 connections) — `src/core/Bus.hpp`
-- **DmaSound** (3 connections) — `src/core/Bus.hpp`
-- **Dsp56001** (3 connections) — `src/core/Bus.hpp`
-- **Fdc** (3 connections) — `src/core/Bus.hpp`
-- *... and 20 more nodes in this community*
+- **Machine.hpp** (86 connections) — `src/core/Machine.hpp`
+- **StateArchive.hpp** (66 connections) — `src/core/StateArchive.hpp`
+- **functional** (56 connections)
+- **Bus.hpp** (52 connections) — `src/core/Bus.hpp`
+- **array** (50 connections)
+- **Machine.hpp** (49 connections) — `src/core/Machine.hpp`
+- **Mfp.hpp** (27 connections) — `src/io/Mfp.hpp`
+- **YM2149.hpp** (26 connections) — `src/core/YM2149.hpp`
+- **Ikbd.hpp** (21 connections) — `src/io/Ikbd.hpp`
+- **Acsi.hpp** (20 connections) — `src/io/Acsi.hpp`
+- **cdrom_logic.cpp** (18 connections) — `tests/cdrom_logic.cpp`
+- **Audio.cpp** (17 connections) — `src/audio/Audio.cpp`
+- **DmaSound.hpp** (17 connections) — `src/core/DmaSound.hpp`
+- **falcon_ide_logic.cpp** (17 connections) — `tests/falcon_ide_logic.cpp`
+- **DmaSound.hpp** (16 connections) — `src/core/DmaSound.hpp`
+- **MidiAcia.hpp** (16 connections) — `src/io/MidiAcia.hpp`
+- **AudioMix.hpp** (16 connections) — `src/core/AudioMix.hpp`
+- **Rtc.hpp** (15 connections) — `src/io/Rtc.hpp`
+- **FalconIde.hpp** (15 connections) — `src/io/FalconIde.hpp`
+- **Shifter.hpp** (14 connections) — `src/core/Shifter.hpp`
+- **FalconIde.hpp** (14 connections) — `src/io/FalconIde.hpp`
+- **string_view** (14 connections)
+- **falcon_scsi_logic.cpp** (13 connections) — `tests/falcon_scsi_logic.cpp`
+- **Rtc.hpp** (13 connections) — `src/io/Rtc.hpp`
+- *... and 104 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (46 shared connections)
-- [Community 475](Community_475.md) (41 shared connections)
-- [Community 14](Community_14.md) (20 shared connections)
-- [Community 707](Community_707.md) (17 shared connections)
-- [Community 557](Community_557.md) (13 shared connections)
-- [Community 9](Community_9.md) (7 shared connections)
-- [Community 131](Community_131.md) (6 shared connections)
-- [Community 509](Community_509.md) (4 shared connections)
-- [Community 117](Community_117.md) (3 shared connections)
-- [Community 49](Community_49.md) (3 shared connections)
-- [Community 221](Community_221.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
+- [Community 573](Community_573.md) (177 shared connections)
+- [Community 475](Community_475.md) (132 shared connections)
+- [Community 503](Community_503.md) (79 shared connections)
+- [Community 14](Community_14.md) (40 shared connections)
+- [Community 707](Community_707.md) (34 shared connections)
+- [Community 87](Community_87.md) (9 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 177](Community_177.md) (7 shared connections)
+- [Community 113](Community_113.md) (6 shared connections)
+- [Community 13](Community_13.md) (6 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 9](Community_9.md) (6 shared connections)
 
 ## Source Files
 
+- `src/audio/Audio.cpp`
+- `src/core/AudioMix.cpp`
+- `src/core/AudioMix.hpp`
+- `src/core/Blitter.hpp`
 - `src/core/Bus.hpp`
 - `src/core/CartDevice.hpp`
-- `src/core/HeatMap.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/DmaSound.hpp`
+- `src/core/EmuFiber.hpp`
+- `src/core/FalconTrace.hpp`
+- `src/core/Machine.hpp`
 - `src/core/MmuGlue.hpp`
-- `src/io/CartridgeKey.hpp`
-- `src/io/FalconNvram.hpp`
-- `src/io/Fpu.hpp`
-- `src/io/Scu.hpp`
-- `src/io/StePads.hpp`
-- `src/io/TtScsi.cpp`
-- `src/io/TtScsi.hpp`
-- `tests/bus_mmio_mirror_logic.cpp`
-- `tests/gemdos_directory_entries_logic.cpp`
+- `src/core/PsgAdcTap.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/StateArchive.hpp`
+- `src/core/Videl.hpp`
+- `src/core/YM2149.cpp`
+- `src/core/YM2149.hpp`
+- `src/headless/Server.hpp`
+- `src/io/Acsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 263 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 988 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

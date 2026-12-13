@@ -1,40 +1,40 @@
 # Community 579
 
-> 7 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
-- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
-- **Bus, bus error & cartouches de diagnostic** (3 connections) — `docs/IMPLEMENTED.md`
-- **Ports, cartouches et clés** (3 connections) — `docs/IMPLEMENTED.md`
-- **FPU MC68881** (2 connections) — `docs/IMPLEMENTED.md`
-- **Rechargement du compteur pendant VSYNC (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
-- **Réveil STOP avec HBL préarmée (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
+- **.hash()** (12 connections) — `src/io/GemdosContent.hpp`
+- **Reader** (9 connections) — `src/io/GemdosContent.cpp`
+- **.readAll()** (9 connections) — `src/io/GemdosContent.hpp`
+- **blockHash()** (5 connections) — `src/io/GemdosContent.cpp`
+- **.at()** (4 connections) — `src/io/GemdosContent.cpp`
+- **FILE** (4 connections)
+- **.Reader()** (3 connections) — `src/io/GemdosContent.cpp`
+- **.ok()** (3 connections) — `src/io/GemdosContent.cpp`
+- **mix()** (3 connections) — `src/io/GemdosContent.cpp`
+- **size_t** (3 connections)
+- **.~Reader()** (1 connections) — `src/io/GemdosContent.cpp`
+- **.operator=()** (1 connections) — `src/io/GemdosContent.cpp`
+- **vector** (1 connections)
+- **fd_** (1 connections) — `src/io/GemdosContent.cpp`
+- **own_** (1 connections) — `src/io/GemdosContent.cpp`
 
 ## Relationships
 
-- [Community 509](Community_509.md) (2 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 381](Community_381.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 252](Community_252.md) (1 shared connections)
-- [Community 471](Community_471.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
+- [Community 333](Community_333.md) (8 shared connections)
+- [Community 503](Community_503.md) (5 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
+- `src/io/GemdosContent.cpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (77%)
-- INFERRED: 6 (23%)
+- EXTRACTED: 33 (89%)
+- INFERRED: 4 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

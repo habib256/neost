@@ -93,6 +93,12 @@ using namespace neost::appconfig;
 #include "audio/Mt32Synth.hpp"
 #include "audio/GmSynth.hpp"
 #include "imgui_impl_opengl2.h"
+#include "gui/InfoWindows.hpp"
+#include "gui/Panels.hpp"
+#include "gui/StateSlots.hpp"
+#include "gui/SettingsIndex.hpp"
+#include "gui/FileDialog.hpp"
+#include "gui/Theme.hpp"
 #include "gui/UiCommon.hpp"    // pictogrammes Font Awesome + IconButton
 #include "gui/MediaPages.hpp"  // pages Disquettes / Cartouche / Disque dur / Réseau
 
@@ -136,6 +142,7 @@ struct Frame {
     std::string reqFalconMonitor;                 // Falcon : vga, rgb, tv ou mono
     int reqFalconBootMode = -1;                   // Falcon : mot Vsetmode de démarrage (NVRAM)
     int reqMachinePreset = -1;                    // modèle choisi dans la barre d'outils
+    std::string presetRom;                        // ROM imposée au modèle choisi (démos de l'accueil), vide = choix habituel
     int presetBootMode = -1;                      // Falcon : mot vidéo du modèle, posé après le rebuild
     // Chrome du bureau : posés par une barre, lus par la suivante.
     bool  color = false;
@@ -513,6 +520,12 @@ static void runDueFrames(App& A) {
             }
             machine.runFrame();                          // une trame (timing + décodage)
             audio.produceFrame(machine.frameCycles(), machine.sched.now(), A.machineSpeed);
+            if (!audio.ok() && A.recorder.recording()) {   // sans périphérique, pas de prise (Audio::setTap) : image et silence
+                int sx = 1, sy = 1;
+                neost::displayScale(machine.shifter, sx, sy);
+                A.recorder.frame(machine.shifter.pixels(), machine.shifter.width(), machine.shifter.height(), sx, sy, nullptr,
+                                 int(neost::pacing::frameNanos(machine.frameCycles(), A.machineSpeed) * 48000 / 1000000000));
+            }
             A.rewind.onFrame(machine);
             ++A.emuFrame;
             if (A.rewindAt > 0 && A.emuFrame == A.rewindAt) A.rewindReq = true;
@@ -595,17 +608,23 @@ static void runDueFrames(App& A) {
 // RAISON d'un échec. Les trois sites affichaient « No state / failed » : depuis que
 // l'en-tête porte la clé, les ports et le FDC rapide (v60), un état se refuse pour bien
 // des raisons, et l'utilisateur ne pouvait pas savoir laquelle corriger.
-static bool loadQuickState(App& A, const char* okText) {
+static bool loadQuickState(App& A, const char* okText, int slot = 0) {
     Machine& machine = *A.machine;
-    const std::string path = stateFilePath(A.exeDir);
+    const std::string path = stateSlotPath(A, slot);
     // loadStateFile ne touche pas au motif quand le fichier manque ou ne se lit pas :
     // sans cette remise à zéro, l'échec suivant afficherait le motif du précédent.
     machine.lastStateError_.clear();
     bool ok = false;
     if (!fileExists(path)) {
-        A.stateMsg = "No saved state yet (Ctrl+Alt+F5 saves one)";
+        A.stateMsg = slot ? "This slot is empty" : "No saved state yet (Ctrl+Alt+F5 saves one)";
     } else {
         ok = machine.loadStateFile(path);
+        const bool retried = std::exchange(A.stateAfterSwitch, false);
+        if (!ok && !retried && !A.kiosk && !A.fullscreen && stateNeedsOtherSetup(A, slot)) {
+            std::fprintf(stderr, "[state] slot %d needs another setup : %s\n", slot, machine.lastStateError().c_str());
+            A.stateSwitchSlot = slot;
+            return false;
+        }
         if (ok)                                    { A.stateMsg = okText; A.cancelKioskInject(); }
         else if (!machine.lastStateError().empty()) A.stateMsg = "State refused: " + machine.lastStateError();
         else                                       A.stateMsg = "State file unreadable";
@@ -620,11 +639,12 @@ static bool loadQuickState(App& A, const char* okText) {
 // échec — pendant de loadQuickState. Le menu et la page Configuration affichaient
 // « Save failed » nu (sans même remettre lastStateError à zéro), alors que le raccourci disait
 // déjà pourquoi l'état était refusé (blit en vol, invariant…) : un seul chemin.
-static bool saveQuickState(App& A, const char* okText) {
+static bool saveQuickState(App& A, const char* okText, int slot = 0) {
     Machine& machine = *A.machine;
-    const std::string path = stateFilePath(A.exeDir);
+    const std::string path = stateSlotPath(A, slot);
     machine.lastStateError_.clear();
     const bool ok = machine.saveStateFile(path);
+    if (ok) noteStateSaved(A, slot);
     A.stateMsg = ok ? std::string(okText)
                : machine.lastStateError().empty() ? "Save failed (" + path + ")"
                : "Save refused: " + machine.lastStateError();
@@ -632,6 +652,30 @@ static bool saveQuickState(App& A, const char* okText) {
     std::fprintf(stderr, "[state] save %s -> %s%s%s\n", ok ? "OK" : "FAILED", path.c_str(),
                  ok ? "" : " : ", ok ? "" : A.stateMsg.c_str());
     return ok;
+}
+
+static void toggleRecording(App& A) {
+    if (A.recorder.recording()) {
+        const double seconds = A.recorder.seconds();
+        const bool ok = A.recorder.stop();
+        char text[64];
+        std::snprintf(text, sizeof text, " (%d:%02d)", int(seconds) / 60, int(seconds) % 60);
+        A.stateMsg = ok ? "Video: " + A.recorder.file() + text : "Recording failed: is the disk full? " + A.recorder.file();
+        A.stateMsgFrames = ok ? 240 : 300;
+        std::fprintf(stderr, "[rec] %s %s, %.2f s, %ld repeated\n", ok ? "saved" : "FAILED", A.recorder.file().c_str(), seconds,
+                     A.recorder.repeated());
+        return;
+    }
+    Machine& m = *A.machine;
+    int sx = 1, sy = 1;
+    neost::displayScale(m.shifter, sx, sy);
+    const double fps = 1e9 / double(std::max<int64_t>(1, neost::pacing::frameNanos(m.frameCycles(), A.machineSpeed)));
+    const std::string base = userFileBase(A, "recordings");
+    const bool ok = A.recorder.start(base, m.shifter.width() * sx, m.shifter.height() * sy, fps,
+                                     A.audio->ok() ? A.audio->rate() : 48000u);
+    A.stateMsg = ok ? "Recording. Ctrl+Alt+V stops." : "Cannot record to " + base + ".avi";
+    A.stateMsgFrames = ok ? 120 : 300;
+    if (!ok) std::fprintf(stderr, "[rec] FAILED to open %s.avi\n", base.c_str());
 }
 
 // Save-state rapide, à la frontière de trame.
@@ -650,6 +694,33 @@ static void handleQuickState(App& A) {
         if (A.loadStateReq) {
             A.loadStateReq = false;
             loadQuickState(A, "\xef\x80\x9e State restored (Ctrl+Alt+F7)");
+        }
+        if (A.saveSlotReq >= 0) {
+            const int slot = std::exchange(A.saveSlotReq, -1);
+            saveQuickState(A, (slot ? "State saved in slot " + std::to_string(slot) : std::string("State saved")).c_str(), slot);
+        }
+        if (A.loadSlotReq >= 0) {
+            const int slot = std::exchange(A.loadSlotReq, -1);
+            loadQuickState(A, (slot ? "Back to slot " + std::to_string(slot) : std::string("State restored")).c_str(), slot);
+        }
+        if (std::exchange(A.recordReq, false)) toggleRecording(A);
+        if (A.recorder.recording() && A.recorder.failed()) toggleRecording(A);      // disque plein : on s'arrête et on le dit
+        autoMediaPicture(A);
+        if (std::exchange(A.screenshotReq, false)) {
+            const std::string path = takeScreenshot(A);
+            A.stateMsg = path.empty() ? "Screenshot failed" : "Screenshot: " + path;
+            A.stateMsgFrames = 240;
+            std::fprintf(stderr, "[shot] %s\n", path.empty() ? "FAILED" : path.c_str());
+        }
+        if (A.rewindTo >= 0) {
+            const std::size_t index = std::size_t(std::exchange(A.rewindTo, -1));
+            const int seconds = int(A.rewind.secondsAgo(index) + 0.5);
+            std::string why = "Not while debugging";
+            const bool ok = !A.dbgPaused && A.rewind.stepTo(machine, index, &why);
+            if (ok) A.cancelKioskInject();
+            A.stateMsg = ok ? "Back " + std::to_string(seconds) + " seconds" : why;
+            A.stateMsgFrames = ok ? 120 : 300;
+            std::fprintf(stderr, "[rewind] %s (%zu in ring)\n", ok ? A.stateMsg.c_str() : ("FAILED: " + why).c_str(), A.rewind.count());
         }
         if (A.rewindReq) {
             A.rewindReq = false;
@@ -728,15 +799,33 @@ static void drawMenuBar(App& A, Frame& F) {
         auto settings = [&](const char* label, int page) {
             if (ImGui::MenuItem(label)) { A.showCfg = true; A.cfgPage = page; A.cfgFocusReq = true; }
         };
+        auto panel = [&](const char* id, const char* keys = nullptr) {
+            const Panel* w = findPanel(id);
+            const bool open = A.*(w->open);
+            if (ImGui::MenuItem((std::string(w->icon) + " " + w->label).c_str(), keys, open)) {
+                if (open) A.*(w->open) = false; else showPanel(A, id);
+            }
+            theme::tooltip(w->tip);
+        };
         if (ImGui::BeginMenu("File")) {
-            ImGui::MenuItem(ICON_FA_COMPACT_DISC " Disk Library...", nullptr, &A.showFloppy);
-            settings("Hard disks & folders...", kCfgHd);
-            ImGui::Separator();
+            panel("library");
+            if (ImGui::MenuItem(ICON_FA_FOLDER_OPEN " Open and start...", "Ctrl+Alt+O")) A.openFileReq = 1;
+            theme::tooltip("A floppy starts at once; a cartridge, a hard disk or a TOS is plugged in");
+            if (ImGui::MenuItem(ICON_FA_PLUS " Insert without restarting...")) A.openFileReq = 2;
+            theme::tooltip("The next disk of a game: it goes in drive A while the program runs");
+            settings(ICON_FA_HDD " Hard disks and folders...", kCfgHd);
+            theme::heading("State of the machine");
             if (ImGui::MenuItem(ICON_FA_SAVE " Save state", "Ctrl+Alt+F5"))
                 saveQuickState(A, "State saved");
             if (ImGui::MenuItem(ICON_FA_FOLDER_OPEN " Load state", "Ctrl+Alt+F7"))
                 loadQuickState(A, "State restored");
-            ImGui::Separator();
+            panel("states");
+            theme::heading("Picture");
+            if (ImGui::MenuItem(ICON_FA_CAMERA " Screenshot", "Ctrl+Alt+S")) A.screenshotReq = true;
+            if (ImGui::MenuItem(A.recorder.recording() ? ICON_FA_STOP " Stop recording" : ICON_FA_VIDEO " Record a video",
+                                "Ctrl+Alt+V")) A.recordReq = true;
+            theme::tooltip("Screen and sound, in an AVI file any video editor can read");
+            theme::heading("Settings");
             settings(ICON_FA_STAR " Settings profiles...", kCfgProfiles);
             ImGui::Separator();
             if (ImGui::MenuItem(ICON_FA_SIGN_OUT_ALT " Quit")) glfwSetWindowShouldClose(window, 1);
@@ -745,29 +834,46 @@ static void drawMenuBar(App& A, Frame& F) {
         if (ImGui::BeginMenu("Machine")) {
             if (ImGui::MenuItem(A.dbgPaused ? ICON_FA_PLAY " Resume" : ICON_FA_PAUSE " Pause", "Ctrl+Alt+P"))
                 toggleDesktopPause(A);
-            if (ImGui::MenuItem(ICON_FA_REDO " Rewind", "Ctrl+Alt+R", false, A.rewind.count() > 0))
+            panel("rewind");
+            if (ImGui::MenuItem("Back one second", "Ctrl+Alt+R", false, A.rewind.count() > 0))
                 A.rewindReq = true;
-            ImGui::Separator();
-            if (ImGui::MenuItem(ICON_FA_REDO " Warm reset (keep RAM)")) reqReset = true;
-            if (ImGui::MenuItem(ICON_FA_POWER_OFF " Hard reset (cold boot, clear RAM)"))
+            if (A.rewind.count() == 0) theme::tooltip("Turn it on in Configuration, Emulation.");
+            theme::heading("Restart");
+            if (ImGui::MenuItem(ICON_FA_REDO " Reset button (keeps memory)")) reqReset = true;
+            if (ImGui::MenuItem(ICON_FA_POWER_OFF " Off and on again (clears memory)"))
                 reqHardReset = F.userHardReset = true;
+            theme::heading("Hardware");
+            if (ImGui::BeginMenu(ICON_FA_DESKTOP " Atari model")) {
+                std::size_t n = 0;
+                const neost::MachinePreset* all = neost::machinePresets(n);
+                const MachineType mt = machine.machineType();
+                const neost::MachinePreset* cur = neost::matchMachinePreset(
+                    mt, machine.bus.ram.size(), mt == MachineType::Tt || machine.bus.falconFastRam() ? int(machine.bus.ttRam.size() >> 20) : 0,
+                    machine.cpu.falconCpu(), machine.cpu.falconCpuMhz(), machine.bus.fpu.present);
+                for (std::size_t i = 0; i < n; ++i) {
+                    if (ImGui::MenuItem(all[i].label, nullptr, &all[i] == cur)) F.reqMachinePreset = int(i);
+                    theme::tooltip(all[i].note);
+                }
+                ImGui::Separator();
+                ImGui::TextDisabled("Picking one restarts the machine.");
+                ImGui::EndMenu();
+            }
+            settings(ICON_FA_MEMORY " Memory...", kCfgMem);
+            panel("roms");
+            panel("levels");
+            settings(ICON_FA_BOLT " Emulation and rewind...", kCfgEmul);
             ImGui::Separator();
-            settings("Model...", kCfgMachine);
-            settings("Memory...", kCfgMem);
-            settings("TOS / ROM...", kCfgRom);
-            settings("Emulation & rewind...", kCfgEmul);
-            ImGui::Separator();
-            ImGui::MenuItem(ICON_FA_COG " Configuration...", nullptr, &A.showCfg);
+            panel("config");
             ImGui::EndMenu();
         }
         if (ImGui::BeginMenu("Devices")) {
-            ImGui::MenuItem(ICON_FA_KEYBOARD " Keyboard", nullptr, &A.showKbd);
-            ImGui::MenuItem(ICON_FA_GAMEPAD " Joysticks", nullptr, &A.showJoy);
-            ImGui::MenuItem(ICON_FA_PRINT " Printer", nullptr, &A.showPrinter);
-            settings("Input settings...", kCfgInput);
-            ImGui::Separator();
-            settings("Sound...", kCfgSound);
-            if (ImGui::BeginMenu("MIDI")) {
+            panel("keyboard");
+            panel("joysticks");
+            panel("printer");
+            settings("Mouse and joystick settings...", kCfgInput);
+            theme::heading("Sound and music");
+            settings(ICON_FA_VOLUME_UP " Sound...", kCfgSound);
+            if (ImGui::BeginMenu(ICON_FA_MUSIC " MIDI")) {
                 // Fiche de bouclage MIDI OUT→IN : débranchée par défaut (un vrai ST n'a
                 // rien de branché ; branchée, Cubase/MROS avec MIDI Thru part en larsen).
                 if (ImGui::MenuItem("MIDI loopback cable (OUT" "\xe2\x86\x92" "IN)", nullptr, &cfg.midiLoopback)) {
@@ -800,10 +906,10 @@ static void drawMenuBar(App& A, Frame& F) {
                 settings("MIDI settings...", kCfgMidi);
                 ImGui::EndMenu();
             }
-            ImGui::Separator();
+            theme::heading("Ports and expansion");
             settings("Cartridge...", kCfgCart);
-            settings("Network & extensions...", kCfgNet);
-            settings("Dongles & port adapters...", kCfgDongle);
+            settings(ICON_FA_WIFI " Network and expansion...", kCfgNet);
+            settings(ICON_FA_KEY " Dongles and port adapters...", kCfgDongle);
             ImGui::EndMenu();
         }
         if (ImGui::BeginMenu("Display")) {
@@ -821,19 +927,34 @@ static void drawMenuBar(App& A, Frame& F) {
                                 nullptr, &A.autoZoom)) {
                 cfg.autoZoom = A.autoZoom; saveConfig(A, exeDir, cfg, &machine);
             }
-            ImGui::MenuItem(ICON_FA_DESKTOP " CRT effects (window)", nullptr, &A.showCrt);
+            panel("crt");
             settings("Display settings...", kCfgScreen);
-            ImGui::EndMenu();
-        }
-        if (ImGui::BeginMenu("View")) {
+            theme::heading("Full screen");
             if (ImGui::MenuItem(ICON_FA_EXPAND " Full screen", "Alt+Enter", A.fullscreen))
                 A.fullscreenToggleReq = true;
             if (ImGui::MenuItem(ICON_FA_DESKTOP " Kiosk mode", "Ctrl+Alt+F")) A.kioskSwitchReq = 1;
             settings("Kiosk settings...", kCfgKiosk);
-            ImGui::Separator();
             if (ImGui::MenuItem("Capture mouse", "Ctrl+Alt+G", A.mouseCaptured))
                 A.mouseCaptureToggleReq = true;
+            ImGui::EndMenu();
+        }
+        if (ImGui::BeginMenu("Tools")) {
+            panel("debugger");
+            if (ImGui::MenuItem(ICON_FA_STEP_FORWARD " Step instruction", "Ctrl+Alt+N", false, A.dbgPaused))
+                A.dbgStepInstr = true;
+            if (ImGui::MenuItem("Step frame", nullptr, false, A.dbgPaused)) A.dbgStepFrame = true;
+            ImGui::Separator();
+            for (const char* id : {"cpu", "memory", "bitmap", "chips", "heatmap"}) panel(id);
+            ImGui::EndMenu();
+        }
+        if (ImGui::BeginMenu("Window")) {
 #ifdef IMGUI_HAS_DOCK
+            theme::heading("Layout");
+            std::size_t k = 0;
+            for (const Layout* l = layouts(k); k--; ++l) {
+                if (ImGui::MenuItem((std::string(l->icon) + " " + l->label).c_str())) applyLayout(A, l->id);
+                theme::tooltip(l->tip);
+            }
             ImGui::Separator();
             // Mode ancré : les fenêtres deviennent des onglets d'une disposition
             // persistante (imgui.ini). Décoché → ImGui DÉTRUIT ses nœuds (elles
@@ -848,48 +969,42 @@ static void drawMenuBar(App& A, Frame& F) {
             if (ImGui::MenuItem(ICON_FA_REDO " Default layout", nullptr, false, A.dockOn))
                 A.dockReset = true;
 #endif
-            ImGui::EndMenu();
-        }
-        if (ImGui::BeginMenu("Tools")) {
-            ImGui::MenuItem(ICON_FA_BUG " Debugger", nullptr, &A.showDbg);
-            if (ImGui::MenuItem(ICON_FA_STEP_FORWARD " Step instruction", "Ctrl+Alt+N", false, A.dbgPaused))
-                A.dbgStepInstr = true;
-            if (ImGui::MenuItem("Step frame", nullptr, false, A.dbgPaused)) A.dbgStepFrame = true;
-            ImGui::Separator();
-            ImGui::MenuItem(ICON_FA_MICROCHIP " CPU registers", nullptr, &A.showCpu);
-            ImGui::MenuItem(ICON_FA_MEMORY " Memory", nullptr, &A.showHex);
-            ImGui::MenuItem(ICON_FA_PALETTE " Bitmap", nullptr, &A.showBitmap);
-            ImGui::MenuItem(ICON_FA_SERVER " Chips", nullptr, &A.showChips);
-            ImGui::MenuItem(ICON_FA_FIRE " Heatmap", nullptr, &A.showHeat);
+            theme::heading("Look");
+            if (ImGui::BeginMenu(ICON_FA_BRUSH " Accent")) {
+                std::size_t n = 0;
+                for (const theme::Accent* a = theme::accents(n); n--; ++a)
+                    if (ImGui::MenuItem(a->label, nullptr, cfg.uiAccent == a->id)) { cfg.uiAccent = a->id; A.themeDirty = true; }
+                ImGui::EndMenu();
+            }
+            if (ImGui::BeginMenu("Size of the interface")) {
+                for (const int percent : {75, 90, 100, 110, 125, 150, 175, 200}) {
+                    const float scale = float(percent) / 100.0f;
+                    if (ImGui::MenuItem((std::to_string(percent) + " %").c_str(), nullptr, std::abs(cfg.uiScale - scale) < 0.01f)) {
+                        cfg.uiScale = scale; A.themeDirty = true;
+                    }
+                }
+                ImGui::EndMenu();
+            }
+            std::size_t n = 0;
+            const Panel* w = panels(n);
+            const char* group = "";
+            for (std::size_t i = 0; i < n; ++i) {
+                if (std::strcmp(group, w[i].group)) { group = w[i].group; theme::heading(group); }
+                panel(w[i].id);
+            }
             ImGui::EndMenu();
         }
         if (ImGui::BeginMenu("Help")) {
-            ImGui::TextDisabled("F1-F10 are sent to the Atari");
-            ImGui::TextDisabled("Emulator shortcuts");
+            if (ImGui::MenuItem(ICON_FA_SEARCH " Find a command...", "Ctrl+Alt+K")) A.showPalette = true;
+            panel("shortcuts");
             ImGui::Separator();
-            struct Key { const char* k; const char* w; };
-            static const Key keys[] = {
-                { "Ctrl+Alt+F5",  "save the machine state" },
-                { "Ctrl+Alt+F7",  "reload the state" },
-                { "Ctrl+Alt+R", "rewind" },
-                { "Ctrl+Alt+P", "pause / resume" },
-                { "Ctrl+Alt+N", "next instruction (paused)" },
-                { "Alt+Enter", "resume Atari from kiosk menu; otherwise toggle full screen" },
-                { "Ctrl+Alt+F", "toggle kiosk mode" },
-                { "Ctrl+Alt+F9", "kiosk: open or close the game menu" },
-                { "Ctrl+Alt+F10", "kiosk: toggle adaptive zoom" },
-                { "F11", "keyboard joystick emulation" },
-                // F12 n'a JAMAIS eu de handler bureau (historique vérifié) : il
-                // n'existe qu'en kiosque — documenter la réalité, pas l'intention.
-                { "F12", "kiosk: keyboard & mouse overlay" },
-                { "MMB", "capture/release the mouse (middle button)" },
-                { "Ctrl+Alt+G", "capture/release the mouse (keyboard fallback)" },
-            };
-            for (const auto& k : keys) ImGui::BulletText("%-6s %s", k.k, k.w);
+            if (ImGui::MenuItem(ICON_FA_LINK " Website")) ImGui::GetPlatformIO().Platform_OpenInShellFn(
+                ImGui::GetCurrentContext(), "https://github.com/habib256/neost");
+            if (ImGui::MenuItem(ICON_FA_LINK " Report a problem")) ImGui::GetPlatformIO().Platform_OpenInShellFn(
+                ImGui::GetCurrentContext(), "https://github.com/habib256/neost/issues/new");
             ImGui::Separator();
-            ImGui::TextDisabled("NeoST " NEOST_VERSION " — Atari ST emulator");
-            ImGui::TextDisabled("Drag and drop: folder → C:, image → drive A,");
-            ImGui::TextDisabled("hard disk image → ACSI, TOS → ROM.");
+            panel("thanks");
+            panel("about");
             ImGui::EndMenu();
         }
         ImGui::EndMainMenuBar();
@@ -912,16 +1027,12 @@ static void drawToolbar(App& A, Frame& F) {
     F.toolH = h + pad * 2;
     const ImGuiViewport* viewport = ImGui::GetMainViewport();
     const float width = viewport->Size.x;
-    const ImVec4 activeText(0.61f, 0.79f, 1.0f, 1.0f);
-    const ImVec4 powerText(1.0f, 0.39f, 0.41f, 1.0f);
-    const ImVec4 pauseText(1.0f, 0.71f, 0.30f, 1.0f);
+    const ImVec4 activeText = theme::palette().accent;
+    const ImVec4 powerText = theme::palette().danger;
+    const ImVec4 pauseText = theme::palette().warn;
     ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(pad, pad));
     ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(gap, style.ItemSpacing.y));
     ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, 4.0f);
-    ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.05f, 0.05f, 0.065f, 1.0f));
-    ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.12f, 0.12f, 0.15f, 1.0f));
-    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.20f, 0.21f, 0.26f, 1.0f));
-    ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.25f, 0.28f, 0.35f, 1.0f));
     ImGui::BeginViewportSideBar("##toolbar", ImGui::GetMainViewport(), ImGuiDir_Up, F.toolH,
                  ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize |
                  ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoScrollbar |
@@ -1000,7 +1111,7 @@ static void drawToolbar(App& A, Frame& F) {
         panel(ICON_FA_GAMEPAD, "Joysticks", A.showJoy);
     }
     const float leftEnd = ImGui::GetItemRectMax().x - ImGui::GetWindowPos().x;
-    const float rightStart = width - pad - buttonWidth;
+    const float rightStart = width - pad - 2 * buttonWidth - gap;
     const float centerStart = std::clamp((width - transportWidth) * 0.5f,
                                          leftEnd + gap,
                                          std::max(leftEnd + gap, rightStart - transportWidth - gap));
@@ -1010,9 +1121,9 @@ static void drawToolbar(App& A, Frame& F) {
     ImGui::SameLine();
     if (button(ICON_FA_REDO, "Warm reset: keeps RAM")) F.reqReset = true;
     ImGui::SameLine();
-    ImGui::BeginDisabled(A.rewind.count() == 0);
-    if (button(ICON_FA_HISTORY, "Rewind (Ctrl+Alt+R)")) A.rewindReq = true;
-    ImGui::EndDisabled();
+    if (button(ICON_FA_HISTORY, "Rewind: choose a moment (Ctrl+Alt+R: one second back)", A.showRewind ? &activeText : nullptr)) {
+        if (A.showRewind) A.showRewind = false; else showPanel(A, "rewind");
+    }
     ImGui::SameLine();
     if (button(A.dbgPaused ? ICON_FA_PLAY : ICON_FA_PAUSE,
                A.dbgPaused ? "Resume (Ctrl+Alt+P)" : "Pause (Ctrl+Alt+P)",
@@ -1080,9 +1191,10 @@ static void drawToolbar(App& A, Frame& F) {
 
     const float currentEnd = ImGui::GetItemRectMax().x - ImGui::GetWindowPos().x;
     ImGui::SameLine(std::max(rightStart, currentEnd + gap));
+    if (button(ICON_FA_SEARCH, "Find a command (Ctrl+Alt+K)", A.showPalette ? &activeText : nullptr)) A.showPalette = true;
+    ImGui::SameLine();
     panel(ICON_FA_COG, "Configuration", A.showCfg);
     ImGui::End();
-    ImGui::PopStyleColor(4);
     ImGui::PopStyleVar(3);
 }
 
@@ -1106,10 +1218,14 @@ static void drawStatusBar(App& A, Frame& F) {
         bool first = true;
         // page == -1 ouvre la bibliothèque. Les autres valeurs ouvrent
         // la page correspondante de Configuration.
-        auto seg = [&](const std::string& text, int page, const char* tip, bool warn = false) {
+        // `led` : activité du lecteur de disquette, voyant vert en lecture, rouge en écriture, orange moteur seul.
+        using Act = Fdc::FloppyActivity;
+        auto seg = [&](const std::string& text, int page, const char* tip, bool warn = false, const Act* led = nullptr) {
             if (!first) { ImGui::SameLine(); ImGui::TextDisabled("|"); ImGui::SameLine(); }
             first = false;
-            if (warn) ImGui::TextColored(ImVec4(1.f, .6f, .2f, 1.f), "%s", text.c_str());
+            if (led) theme::led(*led != Act::Idle, *led == Act::Write ? theme::palette().danger
+                                                 : *led == Act::Read ? theme::palette().ok : theme::palette().warn);
+            if (warn) ImGui::TextColored(theme::palette().warn, "%s", text.c_str());
             else      ImGui::TextUnformatted(text.c_str());
             if (ImGui::IsItemHovered()) {
                 ImGui::SetTooltip("%s\n(click: open %s)", tip,
@@ -1165,8 +1281,9 @@ static void drawStatusBar(App& A, Frame& F) {
         // TT et Falcon : la cadence suit le mode vidéo et le moniteur, pas la ROM.
         if (machineHas68030(machine.machineType())) seg(hzbuf, kCfgScreen, "Frame rate and monitor");
         else seg(hzbuf, kCfgRom, "Scan rate", hz == 60);
-        seg("A: " + shortName(machine.fdc.mountedPath(0)), -1, "Floppy drive A");
-        seg("B: " + shortName(machine.fdc.mountedPath(1)), -1, "Floppy drive B");
+        const Act driveA = machine.fdc.floppyActivity(0), driveB = machine.fdc.floppyActivity(1);
+        seg("A: " + shortName(machine.fdc.mountedPath(0)), -1, "Floppy drive A", false, &driveA);
+        seg("B: " + shortName(machine.fdc.mountedPath(1)), -1, "Floppy drive B", false, &driveB);
         // La barre ne relit pas les tables de partitions à chaque image.
         // La page Disques durs vérifie les chevauchements lorsqu’elle est ouverte.
         const auto& scsiPath = machine.bus.ttScsi.mountedPath();
@@ -1190,6 +1307,18 @@ static void drawStatusBar(App& A, Frame& F) {
         char fps[32];
         std::snprintf(fps, sizeof fps, "%.1f fps", double(ImGui::GetIO().Framerate));
         seg(fps, kCfgEmul, "Host loop frame rate");
+        if (A.recorder.recording()) {
+            char rec[48];
+            const int s = int(A.recorder.seconds());
+            std::snprintf(rec, sizeof rec, "REC %d:%02d, %.0f MB", s / 60, s % 60, double(A.recorder.bytes()) / 1e6);
+            seg(rec, kCfgScreen, "Recording the screen and the sound. Ctrl+Alt+V stops.", true);
+        }
+        if (A.dbgPaused || A.machineSpeed != 100) {
+            char state[32];
+            if (A.dbgPaused) std::snprintf(state, sizeof state, "PAUSED");
+            else std::snprintf(state, sizeof state, "speed %d%%", A.machineSpeed);
+            seg(state, kCfgEmul, A.dbgPaused ? "Ctrl+Alt+P resumes" : "Not real time", true);
+        }
     }
     ImGui::End();
 }
@@ -1388,6 +1517,13 @@ static void consumeMachineRequests(App& A, Frame& F) {
         machine.fdc.setFastFdc(cfg.fastfdc);
         saveConfig(A, exeDir, cfg, &machine);
         cfgUi.reqFastFdc = -1;
+    }
+    if (!cfgUi.reqUiAccent.empty()) { cfg.uiAccent = std::exchange(cfgUi.reqUiAccent, {}); A.themeDirty = true; }
+    if (cfgUi.reqUiScale > 0.0f) { cfg.uiScale = std::exchange(cfgUi.reqUiScale, 0.0f); A.themeDirty = true; }
+    if (!cfgUi.reqLayout.empty()) {
+        std::size_t k = 0;
+        for (const Layout* l = layouts(k); k--; ++l) if (cfgUi.reqLayout == l->id) applyLayout(A, l->id);
+        cfgUi.reqLayout.clear();
     }
     if (cfgUi.reqRealKeyboard >= 0) {
         cfg.realKeyboard = (cfgUi.reqRealKeyboard != 0);
@@ -1768,12 +1904,16 @@ static void consumeProfileRequests(App& A, Frame& F) {
         A.stateMsgFrames = 150; A.profilesDirty = true;
         cfgUi.reqSaveProfile.clear();
     }
+    const int stateSetup = std::exchange(cfgUi.reqStateSetup, -1);
+    if (stateSetup >= 0) cfgUi.reqLoadProfile = "saved state";
     if (!cfgUi.reqLoadProfile.empty()) {
         // On part de la config COURANTE : un profil n'écrit qu'un sous-ensemble
         // de clés, et tout ce qu'il tait (horloge, disposition, dossiers ROM de
         // la borne) doit rester en place.
         Config p = cfg;
-        if (loadProfileInto(cfgUi.profDir, cfgUi.reqLoadProfile, p)) {
+        if (stateSetup >= 0 ? loadStateSetup(stateSetupPath(A, stateSetup), p)
+                            : loadProfileInto(cfgUi.profDir, cfgUi.reqLoadProfile, p)) {
+            if (stateSetup >= 0) { A.loadSlotReq = stateSetup; A.stateAfterSwitch = true; }   // au tour suivant, machine refaite
             // Tout ce que le profil désigne sur le disque est vérifié AVANT d'être
             // appliqué. L'invariant des montages vaut ici aussi : on ne persiste QU'un
             // support présent, sinon le fantôme est retenté à chaque démarrage. Ce qui
@@ -1946,6 +2086,62 @@ static void drawSideWindows(App& A, Frame& F) {
     }
 }
 
+// Tout ce que l'interface sait faire, en une liste cherchable. Les actions s'exécutent dans la trame même.
+static std::vector<UiCommand> paletteCommands(App& A, Frame& F) {
+    std::vector<UiCommand> c;
+    auto add = [&](const char* group, std::string label, const char* keys, std::function<void()> run, bool enabled = true,
+                   bool checked = false) { c.push_back({group, std::move(label), keys, std::move(run), enabled, checked}); };
+    add("Machine", A.dbgPaused ? "Resume" : "Pause", "Ctrl+Alt+P", [&A] { toggleDesktopPause(A); });
+    add("Machine", "Reset button (keeps memory)", "", [&F] { F.reqReset = true; });
+    add("Machine", "Off and on again (clears memory)", "", [&F] { F.reqHardReset = F.userHardReset = true; });
+    add("Machine", "Back one second", "Ctrl+Alt+R", [&A] { A.rewindReq = true; }, A.rewind.count() > 0);
+    add("Machine", "Save state", "Ctrl+Alt+F5", [&A] { saveQuickState(A, "State saved"); });
+    add("Machine", "Load state", "Ctrl+Alt+F7", [&A] { loadQuickState(A, "State restored"); });
+    for (int i = 1; i < kStateSlots; ++i) {
+        add("State", "Save state in slot " + std::to_string(i), "", [&A, i] { A.saveSlotReq = i; });
+        add("State", "Load state from slot " + std::to_string(i), "", [&A, i] { A.loadSlotReq = i; });
+    }
+    add("Media", "Open and start a file...", "Ctrl+Alt+O", [&A] { A.openFileReq = 1; });
+    add("Media", "Insert a file without restarting...", "", [&A] { A.openFileReq = 2; });
+    add("Display", A.recorder.recording() ? "Stop recording" : "Record a video", "Ctrl+Alt+V", [&A] { A.recordReq = true; });
+    add("Display", "Screenshot", "Ctrl+Alt+S", [&A] { A.screenshotReq = true; });
+    add("Display", "Full screen", "Alt+Enter", [&A] { A.fullscreenToggleReq = true; });
+    add("Display", "Kiosk mode", "Ctrl+Alt+F", [&A] { A.kioskSwitchReq = 1; });
+    add("Display", A.mouseCaptured ? "Release the mouse" : "Capture the mouse", "Ctrl+Alt+G", [&A] { A.mouseCaptureToggleReq = true; });
+    add("Display", F.color ? "Monochrome monitor" : "Colour monitor", "", [&F] { F.reqMonitor = F.color ? 0 : 1; });
+    add("Media", "Eject drive A", "", [&F] { F.reqEject = true; }, !A.machine->fdc.mountedPath(0).empty());
+    add("Media", "Eject drive B", "", [&F] { F.reqEjectB = true; }, !A.machine->fdc.mountedPath(1).empty());
+    std::size_t n = 0;
+    const Panel* w = panels(n);
+    for (std::size_t i = 0; i < n; ++i) {
+        const Panel* p = &w[i];
+        const bool open = A.*(p->open);
+        add("Window", std::string(open ? "Close " : "Open ") + p->label, "", [&A, p, open] {
+            if (open) A.*(p->open) = false; else showPanel(A, p->id); }, true, open);
+    }
+    static constexpr struct { int page; const char* label; } kPages[] = {
+        {kCfgMachine, "Machine model"}, {kCfgMem, "Memory"}, {kCfgRom, "ROM and TOS"}, {kCfgHd, "Hard disks and folders"},
+        {kCfgCart, "Cartridge"}, {kCfgNet, "Network and expansion"}, {kCfgDongle, "Dongles and port adapters"},
+        {kCfgScreen, "Screen"}, {kCfgSound, "Sound"}, {kCfgMidi, "MIDI"}, {kCfgInput, "Mouse and joysticks"},
+        {kCfgEmul, "Emulation, rewind, fast floppy"}, {kCfgInterface, "Interface: accent, size, layout"}, {kCfgProfiles, "Settings profiles"}, {kCfgKiosk, "Kiosk"}};
+    for (const auto& p : kPages)
+        add("Settings", p.label, "", [&A, page = p.page] { A.showCfg = true; A.cfgPage = page; A.cfgFocusReq = true; });
+    for (const SettingEntry& s : kSettings)
+        add("Settings", s.label, "", [&A, &s] { A.showCfg = true; A.cfgPage = s.page; A.cfgFind = s.label; A.cfgFocusReq = true; });
+    const neost::MachinePreset* all = neost::machinePresets(n);
+    for (std::size_t i = 0; i < n; ++i)
+        add("Model", std::string(all[i].label) + " (restarts)", "", [&F, i] { F.reqMachinePreset = int(i); });
+    for (const int percent : neost::pacing::kMachineSpeeds)
+        add("Speed", std::to_string(percent) + " %", "", [&A, percent] {
+            A.machineSpeed = percent; A.emuNext = std::chrono::steady_clock::now(); }, true, A.machineSpeed == percent);
+    for (const Layout* l = layouts(n); n--; ++l)
+        add("Layout", std::string(l->label) + " layout", "", [&A, l] { applyLayout(A, l->id); });
+    for (const theme::Accent* a = theme::accents(n); n--; ++a)
+        add("Look", std::string("Accent: ") + a->label, "", [&A, a] { A.cfg.uiAccent = a->id; A.themeDirty = true; },
+            true, A.cfg.uiAccent == a->id);
+    return c;
+}
+
 // Dessin : tout le chrome ImGui du bureau (absent en kiosk et en plein écran).
 static void drawDesktopChrome(App& A, Frame& F) {
     Machine& machine = *A.machine;
@@ -1967,6 +2163,7 @@ static void drawDesktopChrome(App& A, Frame& F) {
     drawStScreen(A, screen, A.mouseCaptured, menuH + toolH, F.screenRegion);
 
     syncConfigUi(A, F);
+    seedPendingHardware(cfgUi);
 
     if (A.showFloppy) drawDiskLibraryWindow(A, cfgUi);
     if (A.showCfg) {
@@ -1979,11 +2176,23 @@ static void drawDesktopChrome(App& A, Frame& F) {
     }
     // Both the Disk Library and Configuration can queue storage operations.
     consumeStorageRequests(A, F);
-    if (A.showCfg) {
-        consumeConfigRequests(A, F);
-        consumeProfileRequests(A, F);
-    }
+    // ROMs et niveaux posent les mêmes requêtes que Configuration, qu'elle soit ouverte ou non.
+    if (A.showRoms)   drawRomsWindow(A, cfgUi);
+    if (A.showLevels) drawLevelsWindow(A, cfgUi);
+    drawWelcomeWindow(A, cfgUi);
+    drawRewindWindow(A, cfgUi);
+    consumeConfigRequests(A, F);
+    consumeProfileRequests(A, F);
     drawSideWindows(A, F);
+    if (A.showShortcuts) drawShortcutsWindow(A);
+    if (A.showAbout)     drawAboutWindow(A);
+    drawThanksWindow(A);
+    drawStatesWindow(A);
+    drawStateSwitch(A, cfgUi);
+    drawMessagesWindow(A);
+    drawCommandPalette(A, A.showPalette ? paletteCommands(A, F) : std::vector<UiCommand>());
+    applyPanelFocus(A);
+    if (A.themeDirty) saveConfig(A, A.exeDir, A.cfg, &machine);
 }
 
 // --- Pages du menu borne (A9 : sorties de runKioskMenu, sans changement) --------
@@ -2433,7 +2642,7 @@ static void drawOverlays(App& A, Frame& F) {
         if (!interactive) flags |= ImGuiWindowFlags_NoInputs;
         ImGui::Begin("##haltmsg", nullptr, flags);
         ImGui::PushTextWrapPos(ImGui::GetFontSize() * 33.0f);
-        ImGui::TextColored(ImVec4(1.0f, 0.35f, 0.30f, 1.0f),
+        ImGui::TextColored(theme::palette().danger,
                            ICON_FA_WARNING " The Atari program stopped responding.");
         // Diagnostic CIBLÉ quand l'adresse fautive est un périphérique absent du
         // profil courant : dire QUOI manquait et QUOI choisir, au lieu du conseil
@@ -2444,7 +2653,7 @@ static void drawOverlays(App& A, Frame& F) {
             if (drawFloppyCompatibility(*profile, A.romsDir, interactive && !A.kioskLaunched))
                 F.cfgUi->reqFloppyProfile = mounted;
         } else if (f.valid && mmioNeedsBetterMachine(f.addr, machine.machineType(), miss)) {
-            ImGui::TextColored(ImVec4(1.0f, 0.85f, 0.40f, 1.0f),
+            ImGui::TextColored(theme::palette().warn,
                                "This program tried to use %s, which is unavailable on %s.",
                                miss.chip, machineLabel(machine.machineType()));
             // Le modèle DEMANDÉ porte-t-il déjà la puce ? Alors c'est la ROM qui a
@@ -2497,7 +2706,7 @@ static void drawOverlays(App& A, Frame& F) {
                      ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoInputs |
                      ImGuiWindowFlags_NoNav | ImGuiWindowFlags_NoSavedSettings |
                      ImGuiWindowFlags_AlwaysAutoResize);
-        ImGui::TextColored(ImVec4(1.0f, 0.6f, 0.2f, 1.0f),
+        ImGui::TextColored(theme::palette().warn,
                            ICON_FA_PAUSE " Paused - PC=$%06X", machine.cpu.pc());
         if (A.fullscreen)
             ImGui::TextDisabled("Ctrl+Alt+P resumes; Alt+Enter leaves full screen.");
@@ -2508,19 +2717,10 @@ static void drawOverlays(App& A, Frame& F) {
         ImGui::End();
     }
 
-    // Overlay transitoire du save-state rapide — coin bas-gauche, ~2,4 s.
-    if (A.stateMsgFrames > 0) {
-        --A.stateMsgFrames;
-        const ImGuiIO& io = ImGui::GetIO();
-        ImGui::SetNextWindowPos(ImVec2(12, io.DisplaySize.y - 12), ImGuiCond_Always, ImVec2(0, 1));
-        ImGui::SetNextWindowBgAlpha(0.75f);
-        ImGui::Begin("##statemsg", nullptr,
-                     ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoInputs |
-                     ImGuiWindowFlags_NoNav | ImGuiWindowFlags_NoSavedSettings |
-                     ImGuiWindowFlags_AlwaysAutoResize);
-        ImGui::TextColored(ImVec4(0.5f, 1.0f, 0.6f, 1.0f), "%s", A.stateMsg.c_str());
-        ImGui::End();
-    }
+    // Messages passagers, en bas à gauche, au-dessus de la barre d'état.
+    collectMessages(A);
+    const bool bar = !A.kiosk && !A.fullscreen;
+    drawMessageToasts(A, ImGui::GetIO().DisplaySize.y - (bar ? ImGui::GetFrameHeight() + F.toolPadY * 2.0f : 0.0f) - 12.0f);
 }
 
 // Dessin : rendu ImGui (et image kiosk/plein écran dessous).
@@ -2537,6 +2737,57 @@ static void renderImGui(App& A, Frame& F) {
 // (Fdc::loadImage) : la GUI la consulte d'abord pour afficher son message.
 static bool sameHostFile(const std::string& a, const std::string& b) {
     return Fdc::sameHostFile(a, b);
+}
+
+// Sélecteur de fichiers du système. Le fichier choisi suit le chemin d'un dépôt ; « démarrer » ajoute le redémarrage
+// de la bibliothèque, et passe par son avis de compatibilité s'il y en a un.
+static void handleOpenFile(App& A, Frame& F) {
+    const int mode = std::exchange(A.openFileReq, 0);
+    if (!mode || A.kiosk) return;
+    if (A.mouseCaptured) { A.mouseCaptureToggleReq = true; A.openFileReq = mode; return; }   // il faut la souris
+    std::error_code ec;
+    const std::string mounted = A.machine->fdc.mountedPath(0);
+    const std::string start = fs::absolute(mounted.empty() ? fs::path(A.disksDir) : fs::path(mounted).parent_path(), ec).string();
+    std::string path;
+    const auto answer = neost::filedialog::open(mode == 1 ? "Open and start" : "Insert without restarting",
+                                                "st,msa,stx,stt,dim,ipf,ctr,zip,7z,gz,stc,img,rom,bin,hd,acsi,vhd,raw,scsi", start, path);
+    A.emuNext = std::chrono::steady_clock::now();        // la boîte a duré : ne rien rattraper
+    if (answer == neost::filedialog::Result::Unavailable) {
+        A.stateMsg = "No file chooser on this system (install zenity or kdialog). Drop the file on the window instead.";
+        A.stateMsgFrames = 300;
+    }
+    if (answer != neost::filedialog::Result::Selected) return;
+    std::fprintf(stderr, "[open] %s\n", path.c_str());
+    if (mode == 1 && !fs::is_directory(path, ec)
+        && (neost::romprobe::isFloppyImageName(path) || neost::archive::isArchiveName(path))) {
+        F.cfgUi->reqStartFloppy = path;
+    } else {
+        A.dropped.push_back(path);
+    }
+}
+
+// Accueil et « ouvrir et démarrer » → requêtes de la bibliothèque et du choix de modèle.
+static void consumeStartRequest(App& A, Frame& F) {
+    ConfigUi& ui = *F.cfgUi;
+    if (!ui.reqStartPreset.empty()) {
+        std::size_t n = 0;
+        const neost::MachinePreset* all = neost::machinePresets(n);
+        for (std::size_t i = 0; i < n; ++i) if (ui.reqStartPreset == all[i].id) F.reqMachinePreset = int(i);
+        F.presetRom = ui.reqStartRom;
+    }
+    if (!ui.reqStartFloppy.empty()) {
+        const FloppyCompatibility* known = ui.reqStartPreset.empty() ? findFloppyCompatibility(ui.reqStartFloppy) : nullptr;
+        F.reqMount = ui.reqStartFloppy;
+        F.reqEject = false;
+        ui.reqBootLibraryFloppy = true;
+        if (known && floppyProfileAffected(*known, *A.machine)) {
+            A.stateMsg = "This disk has a tested setup: see its advice in the Disk library.";
+            A.stateMsgFrames = 300;
+        }
+    }
+    ui.reqStartPreset.clear();
+    ui.reqStartRom.clear();
+    ui.reqStartFloppy.clear();
 }
 
 // Glisser-déposer → requêtes de montage.
@@ -3174,8 +3425,9 @@ static void applyRequests(App& A, Frame& F) {
         const neost::MachinePreset* all = neost::machinePresets(n);
         if (std::size_t(F.reqMachinePreset) < n) {
             const neost::MachinePreset& p = all[F.reqMachinePreset];
-            const std::string rom = pickRomForPreset(F.cfgUi ? F.cfgUi->romsDir : std::string("roms"),
-                                                     resolveData(cfg.rom, exeDir), p);
+            std::string rom = F.presetRom;
+            if (rom.empty() || !romLoadable(rom, p.machine))
+                rom = pickRomForPreset(F.cfgUi ? F.cfgUi->romsDir : std::string("roms"), resolveData(cfg.rom, exeDir), p);
             if (rom.empty()) {
                 A.stateMsg = std::string("No TOS for the ") + p.label + " in roms/"
                            + (p.emuTosOnly ? " (needs EmuTOS 512 KB)" : "");
@@ -3371,6 +3623,7 @@ void appLoop(App& A) {
         beginDraw(A, F);
         prepareConfigUi(A, F);
         pollMidiDevices(A, F);                 // tous les modes (bureau, plein écran, borne)
+        if (std::exchange(A.themeDirty, false)) theme::apply(A.cfg.uiAccent, A.cfg.uiScale);   // jamais en pleine trame
         ImGui_ImplOpenGL2_NewFrame();
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
@@ -3398,7 +3651,9 @@ void appLoop(App& A) {
 
         renderImGui(A, F);
 
+        handleOpenFile(A, F);
         handleDrops(A, F);
+        consumeStartRequest(A, F);
         consumeMediaRequests(A, F);
         applyRequests(A, F);
         diagWideBands(A);
@@ -3410,6 +3665,7 @@ void appLoop(App& A) {
 }
 
 void appShutdown(App& A) {
+    if (A.recorder.recording()) toggleRecording(A);
     Machine& machine = *A.machine;
     Config& cfg = A.cfg;
     const std::string& exeDir = A.exeDir;

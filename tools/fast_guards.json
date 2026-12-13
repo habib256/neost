@@ -142,6 +142,10 @@
       "since": "2026-08-17",
       "last_real_catch": {"date": "2026-09-23", "what": "même cas : capture uniforme repérée", "source": "commentaire de run_all.py"}
     },
+    "GUI — fenêtres, palette de commandes et dispositions, à la souris et au clavier": {
+      "since": "2026-12-13",
+      "last_real_catch": {"date": "2026-12-13", "what": "la case qui allume le retour arrière depuis sa frise ne prenait pas effet : la fenêtre posait sa demande après la phase qui les consomme", "source": "src/gui/AppLoop.cpp, drawDesktopChrome"}
+    },
     "GUI — échec d’écriture des captures demandées": {
       "since": "2026-11-29",
       "last_real_catch": {"date": "2026-11-29", "what": "--shot et --shot-window sortaient en succès quand la capture demandée échouait", "source": "check_gui_captures.py"}

@@ -234,6 +234,8 @@ int testFdcSelection(); // sélection PSG et index vivant avant accès WD1772
 int testMmioFidelity(); // lectures octet blitter et registre de densité disque
 int testShifterPixels();   // pas rapide du modèle du Shifter
 int testHd6301();          // processeur du clavier
+int testMediaUi();         // titres de la bibliothèque, AVI
+int testLevels();          // niveaux d'émulation et ROM connues
 int testIkbdResponses(); // délais firmware des réponses IKBD
 int testIkbdKeycode();   // $19 selon la ROM 6301 (anti-rebond, dixièmes de 101 ms)
 int testStKeyboardLayout(); // fenêtre Keyboard : dix touches de fonction, scancodes, légendes
@@ -7172,6 +7174,8 @@ int main() {
     if (const int failures = testMmioFidelity()) g_fail += failures; else ++g_ok;
     if (const int failures = testShifterPixels()) g_fail += failures; else ++g_ok;
     if (const int failures = testHd6301()) g_fail += failures; else ++g_ok;
+    if (const int failures = testMediaUi()) g_fail += failures; else ++g_ok;
+    if (const int failures = testLevels()) g_fail += failures; else ++g_ok;
     if (const int failures = testIkbdResponses()) g_fail += failures; else ++g_ok;
     if (const int failures = testIkbdKeycode()) g_fail += failures; else ++g_ok;
     if (const int failures = testStKeyboardLayout()) g_fail += failures; else ++g_ok;

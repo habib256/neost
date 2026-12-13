@@ -23,6 +23,9 @@
 
 namespace neost::archive {
 
+// PNG → RVBA 8 bits. Sert les vignettes que NeoST a écrites ; refuse au-delà de `maxSide` pixels de côté.
+bool decodePng(const uint8_t* data, std::size_t n, int maxSide, std::vector<uint8_t>& rgba, int& w, int& h);
+
 struct ZipMember {
     std::string name;            // chemin dans l'archive, séparateur '/'
     uint16_t    method = 0;      // 0 stocké, 8 deflate (les seuls lus)

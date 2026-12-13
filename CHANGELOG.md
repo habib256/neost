@@ -101,6 +101,35 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-13 — Interface refaite, ROM et niveaux d’émulation au grand jour
+
+- **Thème** : cinq accents, taille des textes de 75 à 200 %, couleurs qui ont un sens partout (prêt, à savoir, danger).
+- **Palette de commandes** (Ctrl+Alt+K) : taper ce que l’on veut faire, réglages, fenêtres et modèles compris.
+- **Fenêtre ROMs** : ce que chaque image fait tourner, les images abîmées, les ROM facultatives. 49 TOS reconnus à leur
+  somme ([D] MAME).
+- **Fenêtre Emulation levels** : ce qui tourne comme une vraie puce et ce que NeoST imite, avec la bascule du clavier et du
+  lecteur de disquette ([échelle](docs/LLE_HLE.md)).
+- **Thank you**, à propos et raccourcis ; menus et Configuration rangés par groupes, avec une page Interface ; dispositions
+  Play, Music et Debug ; voyants des lecteurs. Registres et mémoire ne s’ouvrent plus d’office.
+- **Tests** : `tools/run_gui_windows.py`, dix-sept parcours à la souris et au clavier.
+- **Accueil** au premier lancement : une démo, un fichier ou un modèle en un clic ; aussi dans le menu Help.
+- **Ouvrir un fichier** (Ctrl+Alt+O) par le sélecteur du système, pour démarrer dessus ou pour l’insérer en cours de partie.
+- **Dix emplacements d’états**, avec image, date et disquette ; l’état rapide (Ctrl+Alt+F5 et F7) est le premier.
+- **État d’une autre machine** : un emplacement retient son modèle, sa mémoire, sa ROM et ses disques. NeoST propose d’y
+  revenir au lieu de refuser.
+- **Enregistrement vidéo** (Ctrl+Alt+V) : écran et son dans un AVI (MJPEG, PCM), par tranches de 2 Go ; le son sert
+  d’horloge. Le bruit du lecteur n’y est pas.
+- **Bibliothèque** : titres lisibles, tri par colonne, volet de détail avec une image prise après une minute de jeu.
+- **Frise du retour arrière** : un moment par seconde, avec son image ; un clic y ramène.
+- **Manettes** : les deux ports dessinés, et « appuyer sur un bouton » pour choisir la manette de chacun.
+- **Débogueur** : code et registres côte à côte, en chasse fixe ; points d’arrêt dans la marge, registres changés en
+  couleur, « Run to this line » au clic droit.
+- **Recherche dans Configuration**, reprise par la palette de commandes.
+- **Capture d’écran** (Ctrl+Alt+S), en PNG, à côté de `neost.cfg`.
+- **Messages** : empilés en bas à gauche, les refus en orange, et gardés dans un journal.
+- **Archives privées** : `tools/make_private_archives.py` réunit les ROM et les médias des tests.
+- **Corpus Falcon rejoué** : 41 titres sur 41.
+
 ## 2026-12-12 — Steem SSE comme second témoin, corrections STE, YM et disquette
 
 - **STE, bordure gauche ouverte avec scroll fin.** Une ligne à retrait gauche long précharge un mot, pas quatre. Le

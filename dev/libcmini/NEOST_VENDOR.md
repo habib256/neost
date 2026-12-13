@@ -31,7 +31,7 @@ C'est la **fondation C commune** aux libs de jeu type **AGT** (`dev/agt`) et **S
 ## Chaîne de compilation
 
 **GCC `m68k-atari-mint`** (cross-compilateur), pas vbcc. Installé via les binaires
-de Thomas Otto (`https://tho-otto.de/crossmint.php`) — cf. le README du toolchain
+de Thorsten Otto (`https://tho-otto.de/crossmint.php`) — cf. le README du toolchain
 NeoST (binutils 2.45 + gcc 13.4.0 + mintlib + fdlibm, préfixe local). Build type :
 
 ```sh

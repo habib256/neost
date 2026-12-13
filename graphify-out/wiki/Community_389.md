@@ -1,45 +1,59 @@
 # Community 389
 
-> 17 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **fallbackFirmware()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **firmwarePath()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_init()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **systemNeostDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **size** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **tosAvailableFor()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **buildOptions()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **registerDiskControl()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_environment_t** (1 connections)
-- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Model** (17 connections) — `src/io/CartridgeKey.hpp`
+- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
+- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
+- **currentDongles()** (7 connections) — `src/android/main_android.cpp`
+- **dongleFromId()** (5 connections) — `src/gui/App.cpp`
+- **ki()** (5 connections) — `src/io/DongleTable.cpp`
+- **cartKeyLabel()** (4 connections) — `src/io/DongleTable.cpp`
+- **Device** (2 connections)
+- **size_t** (1 connections)
+- **string** (1 connections)
+- **Auto** (1 connections) — `src/io/CartridgeKey.hpp`
+- **Cubase2** (1 connections) — `src/io/CartridgeKey.hpp`
+- **Cubase3** (1 connections) — `src/io/CartridgeKey.hpp`
+- **None** (1 connections) — `src/io/CartridgeKey.hpp`
+- **Notator** (1 connections) — `src/io/CartridgeKey.hpp`
+- **cart** (1 connections) — `src/io/DongleTable.hpp`
+- **dev** (1 connections) — `src/io/DongleTable.hpp`
+- **key** (1 connections) — `src/io/DongleTable.hpp`
+- **pattern** (1 connections) — `src/io/DongleTable.hpp`
+- **port** (1 connections) — `src/io/DongleTable.hpp`
+- **dev** (1 connections) — `src/io/DongleTable.hpp`
+- **key** (1 connections) — `src/io/DongleTable.hpp`
+- **Port** (1 connections)
 
 ## Relationships
 
-- [Community 48](Community_48.md) (21 shared connections)
-- [Community 609](Community_609.md) (12 shared connections)
-- [Community 461](Community_461.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 509](Community_509.md) (2 shared connections)
-- [Community 165](Community_165.md) (2 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
+- [Community 182](Community_182.md) (11 shared connections)
+- [Community 49](Community_49.md) (4 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 594](Community_594.md) (2 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 244](Community_244.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/android/main_android.cpp`
+- `src/gui/App.cpp`
+- `src/io/CartridgeKey.hpp`
+- `src/io/DongleTable.cpp`
+- `src/io/DongleTable.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 67 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 48 (92%)
+- INFERRED: 4 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

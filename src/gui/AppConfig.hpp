@@ -175,7 +175,7 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 int audioLatencyMs = 85; // coussin audio visé (cf. Audio::setLatencyMs, --audio-latency)
                 bool driveSound = true;  // bruits mécaniques du lecteur (roms/drivesound/, cf. DriveSound)
                 bool rewind = false;     // retour arrière : anneau d'états en mémoire (cf. core/Rewind.hpp)
-                bool showHex = true, showCpu = true;
+                bool showHex = false, showCpu = false;
                 bool showBitmap = false;       // explorateur de bitmaps (débogueur)
                 bool showChips = false;        // fenêtre Chips (vues des puces, débogueur)
                 bool showHeat = false;         // carte de chaleur des accès mémoire (débogueur)
@@ -191,7 +191,10 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 // disposition ancrée une fois : sinon un imgui.ini écrit par une version
                 // précédente garde des nœuds pour des fenêtres disparues et la nouvelle
                 // fenêtre Configuration flotte au-dessus de l'écran ST.
+                bool uiWelcomeAlways = false;  // fenêtre d'accueil à chaque démarrage
                 int uiVersion = 0;
+                std::string uiAccent = "blue"; // accent de l'interface (gui/Theme)
+                float uiScale = 1.0f;          // taille des textes et des commandes
                 bool dock = true;              // mode ancré (dockspace ImGui) — cf. renderDockSpace
                 bool autoZoom = true;          // zoom adaptatif de l'écran ST — cf. g_autoZoom
                 float mouseSpeed = 1.0f;       // sensibilité de la souris émulée — cf. App::mouseSpeed
@@ -272,6 +275,10 @@ std::string profileFileName(const std::string& in);
 std::vector<std::string> listProfiles(const std::string& dir);
 bool saveProfile(const std::string& dir, const std::string& name,
                  const Config& c, std::string& err);
+// Matériel et médias d'un état sauvegardé : les seules clés d'un profil qui décident si cet état peut revenir. Les
+// préférences (volume, écran, entrées) n'en sont pas.
+std::string stateSetupText(const Config& c);
+bool loadStateSetup(const std::string& path, Config& c);
 bool loadProfileInto(const std::string& dir, const std::string& name, Config& c);
 bool deleteProfile(const std::string& dir, const std::string& name);
 

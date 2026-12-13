@@ -93,6 +93,16 @@ src/
     KioskMenu.{hpp,cpp}     Menu plein écran de la borne + scrutations (jeux, dossiers).
     DebugWindows.{hpp,cpp}  Hexa, CPU, joystick, débogueur, explorateur de bitmaps
                             (décodage dans core/BitmapView, lecture par Bus::peekMapped8).
+    Theme.{hpp,cpp}         Couleurs, accents, échelle et briques communes (pastille, voyant, infobulle).
+    Panels.{hpp,cpp}        Liste unique des fenêtres : menu Window, palette de commandes, dispositions.
+    InfoWindows.hpp         Fenêtres ROMs, Emulation levels, Thank you, About, raccourcis ; palette.
+                            (RomsWindow.cpp, LevelsWindow.cpp, HelpWindows.cpp, Credits.hpp) ; accueil et
+                            journal des messages (WelcomeWindow.cpp, MessagesWindow.cpp) ; frise du retour
+                            arrière (RewindWindow.cpp, sur core/Rewind).
+    StateSlots.{hpp,cpp}    Emplacements d'états avec vignette ; captures d'écran en PNG.
+    VideoRecorder.{hpp,cpp} Enregistrement AVI : fil de compression, son pour horloge (util/AviWriter).
+    SettingsIndex.hpp       Réglages et mots associés : recherche de Configuration et palette.
+    FileDialog.{hpp,cpp}    Sélecteur de fichiers du système (_mac.mm, Windows, zenity ou kdialog).
     StScreenView.{hpp,cpp}  `GlScreen` (texture ARGB du Shifter) + passe CRT + les deux
                             cadrages (viewport borne / fenêtre bureau), même zoom adaptatif.
     InputCallbacks.{hpp,cpp} Callbacks GLFW clavier/souris (signature imposée → `app()`).

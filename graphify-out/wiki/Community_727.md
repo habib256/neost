@@ -1,24 +1,25 @@
 # Community 727
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_rumble_interface** (3 connections) — `src/libretro/libretro.h`
-- **retro_set_rumble_state_t** (1 connections)
-- **set_rumble_state** (1 connections) — `src/libretro/libretro.h`
+- **LLE ou HLE : à quel niveau NeoST émule chaque partie** (4 connections) — `docs/LLE_HLE.md`
+- **Ce qui se bascule** (1 connections) — `docs/LLE_HLE.md`
+- **Classer une partie** (1 connections) — `docs/LLE_HLE.md`
+- **L'échelle** (1 connections) — `docs/LLE_HLE.md`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `docs/LLE_HLE.md`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

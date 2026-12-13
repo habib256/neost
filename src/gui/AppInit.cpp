@@ -90,6 +90,8 @@ using namespace neost::appconfig;
 #include "audio/Mt32Synth.hpp"
 #include "audio/GmSynth.hpp"
 #include "imgui_impl_opengl2.h"
+#include "gui/Panels.hpp"
+#include "gui/Theme.hpp"
 #include "gui/UiCommon.hpp"    // pictogrammes Font Awesome + IconButton
 #include "gui/MediaPages.hpp"  // pages Disquettes / Cartouche / Disque dur / Réseau
 
@@ -407,8 +409,10 @@ int appInit(App& A, int argc, char** argv) {
     // nœuds pour des fenêtres qui n'existent plus (Disk/Cart Library) et ne connaît
     // pas la fenêtre Configuration — qui flotterait alors au-dessus de l'écran ST.
     // On resème la disposition UNE fois, puis on note la version dans neost.cfg.
-    static constexpr int kUiVersion = 4;
+    static constexpr int kUiVersion = 5;
     const bool uiLayoutOutdated = (cfg.uiVersion < kUiVersion);
+    // Accueil : au tout premier lancement (aucune version notée), puis si l'utilisateur le demande.
+    A.showWelcome = !A.harnessRun && (cfg.uiVersion <= 0 || cfg.uiWelcomeAlways);
     cfg.uiVersion = kUiVersion;
     A.dockOn   = cfg.dock;     // mode ancré mémorisé (cf. renderDockSpace)
     A.autoZoom = cfg.autoZoom; // zoom adaptatif de l'écran ST (bureau ET kiosk)
@@ -585,6 +589,7 @@ int appInit(App& A, int argc, char** argv) {
         machine.setTtRamSize(std::size_t(cfg.ttRamMiB) << 20);
     machine.bus.setTtHdFloppy(!cfg.ttFloppyDd);
     A.hardwareOptionsApply();   // coprocesseur et moniteur du Falcon, avant le résumé ci-dessous
+    A.rewind.setPictures(true);
     A.rewind.setEnabled(cfg.rewind || A.rewindAt > 0);
     if (neost::log::verbose())
         std::fprintf(stderr, "[main] CPU core: %s | machine: %s | RAM: %s\n",
@@ -781,6 +786,13 @@ int appInit(App& A, int argc, char** argv) {
     // doublait le YM (clipping) et l'état microwire d'une session STE colorait le ST.
     // Prédicat DYNAMIQUE : suit les reconfigure à chaud (applyConfig).
     audio.setDmaGate([&machine] { return machineHasDmaSound(machine.machineType()); });
+    audio.setTap([&A](const float* stereo, int frames) {
+        if (!A.recorder.recording()) return;
+        const Shifter& sh = A.machine->shifter;
+        int sx = 1, sy = 1;
+        neost::displayScale(sh, sx, sy);
+        A.recorder.frame(sh.pixels(), sh.width(), sh.height(), sx, sy, stereo, frames);
+    });
     audio.setFalconSource([&machine] { return machine.falconAudio(); });
     // Modèle « push » (Phase C) : on ARME l'horodatage des écritures PSG et des transitions
     // PLAY/STOP du son DMA (cycle CPU dans la trame) ; produceFrame (après runFrame) les
@@ -894,7 +906,17 @@ int appInit(App& A, int argc, char** argv) {
                          faPath.c_str());
         }
     }
-    ImGui::StyleColorsDark();
+    A.monoFont = ImGui::GetIO().Fonts->AddFontDefaultVector();   // incorporée à ImGui : aucun fichier de plus
+    theme::apply(cfg.uiAccent, cfg.uiScale);
+    // Captures de l'interface (--shot-window) : ouvre ces fenêtres, « roms,levels ».
+    if (const char* open = std::getenv("NEOST_UI_OPEN")) {
+        const std::string all(open);
+        if (all.find("palette") != std::string::npos) A.showPalette = true;
+        std::size_t n = 0;
+        for (const Panel* p = panels(n); n--; ++p) if (all.find(p->id) != std::string::npos) showPanel(A, p->id);
+        std::size_t k = 0;
+        for (const Layout* l = layouts(k); k--; ++l) if (all.find(std::string("layout-") + l->id) != std::string::npos) applyLayout(A, l->id);
+    }
     ImGui_ImplGlfw_InitForOpenGL(window, true);
     // Harnais --heat-at : entrées physiques coupées dès maintenant (rappels d'ImGui posés).
     if (!A.heatAt.empty()) heatHarnessInstall(A);

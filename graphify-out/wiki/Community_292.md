@@ -1,6 +1,6 @@
 # Community 292
 
-> 127 nodes
+> 117 nodes
 
 ## Key Concepts
 
@@ -10,69 +10,69 @@
 - **.loading()** (36 connections) — `src/core/StateArchive.hpp`
 - **.ok()** (33 connections) — `src/core/StateArchive.hpp`
 - **.vec()** (21 connections) — `src/core/StateArchive.hpp`
-- **.appendMediaState_()** (20 connections) — `src/core/Machine.hpp`
+- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
+- **testFalconNvram()** (19 connections) — `tests/falcon_nvram_logic.cpp`
+- **testFalconScsi()** (18 connections) — `tests/falcon_scsi_logic.cpp`
 - **.serialize()** (15 connections) — `src/core/Shifter.hpp`
 - **.raw()** (15 connections) — `src/core/StateArchive.hpp`
 - **.serialize()** (14 connections) — `src/core/Bus.hpp`
+- **.checkState()** (14 connections) — `src/io/Ncr5380.hpp`
 - **.arr()** (14 connections) — `src/core/StateArchive.hpp`
-- **.readMediaCopy()** (13 connections) — `src/io/Fdc.hpp`
-- **.appendState_()** (13 connections) — `src/core/Machine.hpp`
 - **.serialize()** (13 connections) — `src/core/DmaSound.hpp`
 - **.serialize()** (13 connections) — `src/io/Ikbd.hpp`
+- **Cartographie Hatari ↔ NeoST — audit de correspondance** (13 connections) — `docs/HATARI_MAPPING.md`
 - **.serializeVidelFrame()** (12 connections) — `src/core/Shifter.hpp`
 - **.serialize()** (12 connections) — `src/io/MidiAcia.hpp`
 - **.serialize()** (11 connections) — `src/core/Cpu68k.hpp`
 - **.serialize()** (11 connections) — `src/core/Crossbar.hpp`
-- **.serializeState()** (11 connections) — `src/core/Cpu68k.cpp`
+- **testYmDacContinuity()** (11 connections) — `tests/selftest_logic.cpp`
+- **testYmEventDomain()** (11 connections) — `tests/selftest_logic.cpp`
+- **8. Blitter (blitter.c)** (11 connections) — `docs/HATARI_MAPPING.md`
 - **.serialize()** (10 connections) — `src/io/CdRom.hpp`
-- **.serialize()** (10 connections) — `src/io/FalconIde.hpp`
-- **.serializeIdentity()** (10 connections) — `src/io/Ncr5380.hpp`
-- **.serialize()** (10 connections) — `src/io/UltraSatan.hpp`
-- **.serialize()** (10 connections) — `src/io/Fdc.hpp`
-- *... and 102 more nodes in this community*
+- *... and 92 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (36 shared connections)
-- [Community 87](Community_87.md) (29 shared connections)
-- [Community 117](Community_117.md) (12 shared connections)
-- [Community 163](Community_163.md) (12 shared connections)
-- [Community 499](Community_499.md) (12 shared connections)
-- [Community 548](Community_548.md) (12 shared connections)
-- [Community 9](Community_9.md) (10 shared connections)
-- [Community 103](Community_103.md) (9 shared connections)
-- [Community 125](Community_125.md) (9 shared connections)
-- [Community 53](Community_53.md) (8 shared connections)
-- [Community 594](Community_594.md) (8 shared connections)
-- [Community 170](Community_170.md) (7 shared connections)
+- [Community 87](Community_87.md) (41 shared connections)
+- [Community 10](Community_10.md) (27 shared connections)
+- [Community 9](Community_9.md) (16 shared connections)
+- [Community 163](Community_163.md) (15 shared connections)
+- [Community 499](Community_499.md) (15 shared connections)
+- [Community 594](Community_594.md) (12 shared connections)
+- [Community 125](Community_125.md) (11 shared connections)
+- [Community 548](Community_548.md) (11 shared connections)
+- [Community 14](Community_14.md) (9 shared connections)
+- [Community 7](Community_7.md) (9 shared connections)
+- [Community 214](Community_214.md) (9 shared connections)
+- [Community 103](Community_103.md) (8 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/HATARI_MAPPING.md`
 - `src/core/Blitter.hpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.cpp`
 - `src/core/Cpu68k.hpp`
 - `src/core/Crossbar.hpp`
 - `src/core/DmaSound.hpp`
-- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/PsgAdcTap.hpp`
 - `src/core/Shifter.hpp`
 - `src/core/StateArchive.hpp`
+- `src/core/Videl.hpp`
 - `src/core/YM2149.hpp`
+- `src/headless/main_headless.cpp`
 - `src/io/Acsi.hpp`
 - `src/io/CartridgeKey.hpp`
 - `src/io/CdRom.hpp`
-- `src/io/FalconIde.hpp`
 - `src/io/FalconNvram.hpp`
 - `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 270 (44%)
-- INFERRED: 343 (56%)
+- EXTRACTED: 251 (40%)
+- INFERRED: 382 (60%)
 - AMBIGUOUS: 0 (0%)
 
 ---

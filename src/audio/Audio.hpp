@@ -79,6 +79,8 @@ public:
     // (branche DMA active dès que dma_ existe).
     void setDmaGate(std::function<bool()> f) { dmaGate_ = std::move(f); }
     // Falcon030 : fenêtre audio du Crossbar de la trame (Machine::falconAudio), nul ailleurs.
+    // Prise d'enregistrement (gui/VideoRecorder) : le mix de chaque trame, AVANT le volume maître de l'utilisateur.
+    void setTap(std::function<void(const float* stereo, int frames)> f) { tap_ = std::move(f); }
     void setFalconSource(std::function<const neost::FalconAudio*()> f) { falconSource_ = std::move(f); }
 
 private:
@@ -106,6 +108,7 @@ private:
     // neost::pacing::AudioPacer (core/Pacing.hpp), partagé avec le web et l'Android.
     neost::pacing::AudioPacer pacer_;
     std::function<bool()> dmaGate_;      // cf. setDmaGate (nul = branche DMA dès que dma_ existe)
+    std::function<void(const float*, int)> tap_; // cf. setTap
     std::function<const neost::FalconAudio*()> falconSource_;   // cf. setFalconSource
     int                devLostFrames_ = 0; // trames depuis la détection « périphérique arrêté »
     uint32_t           latencyMs_ = 85;      // coussin visé en ms (cf. setLatencyMs) — lu par start()

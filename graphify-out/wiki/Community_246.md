@@ -1,6 +1,6 @@
 # Community 246
 
-> 42 nodes
+> 43 nodes
 
 ## Key Concepts
 
@@ -15,30 +15,30 @@
 - **.folder()** (4 connections) — `tests/selftest_logic.cpp`
 - **isProgram()** (4 connections) — `src/io/FloppyCatalog.cpp`
 - **isUtility()** (4 connections) — `src/io/FloppyCatalog.cpp`
+- **checkMasks()** (4 connections) — `tests/selftest_logic.cpp`
+- **string** (4 connections)
 - **string** (4 connections)
 - **.entry()** (3 connections) — `tests/selftest_logic.cpp`
 - **.file()** (3 connections) — `tests/selftest_logic.cpp`
 - **.catalog()** (3 connections) — `tests/selftest_logic.cpp`
 - **.pick()** (3 connections) — `tests/selftest_logic.cpp`
 - **parseEntry()** (3 connections) — `src/io/FloppyCatalog.cpp`
-- **rootHasProgram()** (3 connections) — `src/libretro/neost_libretro.cpp`
 - **vector** (3 connections)
 - **.FatImage()** (2 connections) — `tests/selftest_logic.cpp`
 - **.autoFolder()** (2 connections) — `tests/selftest_logic.cpp`
 - **le16()** (2 connections) — `src/io/FloppyCatalog.cpp`
 - **string** (2 connections)
 - **SectorReader** (2 connections) — `src/io/FloppyCatalog.hpp`
-- **2026-11-25 — Libretro : campagne de compatibilité, autorun et machine automatique revus** (2 connections) — `CHANGELOG.md`
-- *... and 17 more nodes in this community*
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 609](Community_609.md) (5 shared connections)
-- [Community 117](Community_117.md) (4 shared connections)
+- [Community 573](Community_573.md) (7 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 352](Community_352.md) (2 shared connections)
 - [Community 48](Community_48.md) (1 shared connections)
-- [Community 707](Community_707.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
@@ -46,12 +46,11 @@
 - `CHANGELOG.md`
 - `src/io/FloppyCatalog.cpp`
 - `src/io/FloppyCatalog.hpp`
-- `src/libretro/neost_libretro.cpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 74 (97%)
+- EXTRACTED: 77 (97%)
 - INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 

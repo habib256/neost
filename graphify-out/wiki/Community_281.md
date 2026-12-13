@@ -1,50 +1,56 @@
 # Community 281
 
-> 21 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **TtLan** (18 connections) — `src/headless/TtLan.hpp`
-- **TtLan.cpp** (14 connections) — `src/headless/TtLan.cpp`
-- **TtLan.hpp** (7 connections) — `src/headless/TtLan.hpp`
-- **TtLan.hpp** (7 connections) — `src/headless/TtLan.hpp`
-- **.open()** (6 connections) — `src/headless/TtLan.hpp`
-- **Scc** (5 connections) — `src/headless/TtLan.hpp`
-- **YM2149** (5 connections) — `src/headless/TtLan.hpp`
-- **.send()** (5 connections) — `src/headless/TtLan.hpp`
-- **TtLan::poll()** (4 connections) — `src/headless/TtLan.cpp`
-- **.lanSelected()** (3 connections) — `src/headless/TtLan.hpp`
-- **.TtLan()** (3 connections) — `src/headless/TtLan.hpp`
-- **.TtLan()** (3 connections) — `src/headless/TtLan.hpp`
-- **endpoint()** (3 connections) — `src/headless/TtLan.cpp`
-- **.lanSelected()** (1 connections) — `src/headless/TtLan.hpp`
-- **.poll()** (1 connections) — `src/headless/TtLan.hpp`
-- **.poll()** (1 connections) — `src/headless/TtLan.hpp`
-- **.operator=()** (1 connections) — `src/headless/TtLan.hpp`
-- **TtLan::~TtLan()** (1 connections) — `src/headless/TtLan.cpp`
-- **vector** (1 connections)
-- **sockaddr_in** (1 connections)
-- **socket_** (1 connections) — `src/headless/TtLan.hpp`
+- **VideoRecorder** (36 connections) — `src/gui/VideoRecorder.hpp`
+- **.start()** (7 connections) — `src/gui/VideoRecorder.hpp`
+- **.failed()** (4 connections) — `src/gui/VideoRecorder.hpp`
+- **.stop()** (3 connections) — `src/gui/VideoRecorder.hpp`
+- **.file()** (3 connections) — `src/gui/VideoRecorder.hpp`
+- **VideoRecorder::stop()** (3 connections) — `src/gui/VideoRecorder.cpp`
+- **.bytes()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **.repeated()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **.~VideoRecorder()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **string** (2 connections)
+- **.run()** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **string** (1 connections)
+- **atomic** (1 connections)
+- **condition_variable** (1 connections)
+- **deque** (1 connections)
+- **mutex** (1 connections)
+- **thread** (1 connections)
+- **base_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **den_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **framesDue_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **h_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **mutex_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **num_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **queue_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **quit_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (9 shared connections)
-- [Community 475](Community_475.md) (4 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 70](Community_70.md) (2 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 245](Community_245.md) (5 shared connections)
+- [Community 325](Community_325.md) (4 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 645](Community_645.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
-- `src/headless/TtLan.cpp`
-- `src/headless/TtLan.hpp`
+- `src/gui/VideoRecorder.cpp`
+- `src/gui/VideoRecorder.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 50 (89%)
-- INFERRED: 6 (11%)
+- EXTRACTED: 42 (82%)
+- INFERRED: 9 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

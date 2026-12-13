@@ -7,6 +7,7 @@
 #include "gui/DockLayout.hpp"
 
 #include <cstdio>
+#include <cstring>
 
 #include <GLFW/glfw3.h>
 
@@ -64,8 +65,6 @@ void registerWindowSettings(App&) {
 }
 
 // ─── Ancrage (docking) ──────────────────────────────────────────────────────
-// Porté de POM2 (MainWindow::renderDockSpace / applyDockLayout).
-//
 // Sème la disposition par DÉFAUT : l'écran ST au centre, les bibliothèques à
 // droite, les inspecteurs en onglets sous elles, le débogueur en bas. Reconstruit
 // tout à partir de zéro (RemoveNode désancre d'abord : une fenêtre non citée ici
@@ -82,9 +81,14 @@ void applyDockLayout(App& A) {
     // `centre` est RELIÉ au reste après chaque découpe : on rogne les côtés
     // successivement et l'écran ST garde le milieu.
     ImGuiID centre = A.dockId;
-    ImGuiID right  = ImGui::DockBuilderSplitNode(centre, ImGuiDir_Right, 0.30f, nullptr, &centre);
-    ImGuiID rlow   = ImGui::DockBuilderSplitNode(right,  ImGuiDir_Down,  0.50f, nullptr, &right);
-    ImGuiID bottom = ImGui::DockBuilderSplitNode(centre, ImGuiDir_Down,  0.32f, nullptr, &centre);
+    // Trois dispositions (gui/Panels) : jouer laisse la place à l'écran ; la musique garde le clavier sous l'écran ;
+    // déboguer partage la colonne de droite et le bas.
+    const bool debug = !std::strcmp(A.dockLayout, "debug"), studio = !std::strcmp(A.dockLayout, "studio");
+    ImGuiID right  = ImGui::DockBuilderSplitNode(centre, ImGuiDir_Right, studio ? 0.40f : 0.30f, nullptr, &centre);
+    // Un nœud sans fenêtre visible ne prend pas de place : mémoire et registres gardent le leur dans toutes les
+    // dispositions, au lieu de s'empiler en onglets sur la bibliothèque.
+    ImGuiID rlow   = ImGui::DockBuilderSplitNode(right, ImGuiDir_Down, 0.50f, nullptr, &right);
+    ImGuiID bottom = ImGui::DockBuilderSplitNode(centre, ImGuiDir_Down, debug ? 0.38f : 0.32f, nullptr, &centre);
 
     // L'écran ST est TOUJOURS le centre.
     ImGui::DockBuilderDockWindow("Atari ST Screen", centre);
@@ -93,7 +97,8 @@ void applyDockLayout(App& A) {
     // onglet du bon groupe plus tard, au lieu de flotter par-dessus l'écran.
     ImGui::DockBuilderDockWindow(ICON_FA_COG " Configuration", right);
     ImGui::DockBuilderDockWindow(kDiskLibraryWindowTitle, right);
-    ImGui::DockBuilderDockWindow("CPU 68000",     rlow);
+    ImGui::DockBuilderDockWindow("CPU 68000",     debug ? right : rlow);
+    if (studio) ImGui::DockBuilderDockWindow("Keyboard", bottom);
     ImGui::DockBuilderDockWindow("Memory (hex)", rlow);
     ImGui::DockBuilderDockWindow("Joystick",      rlow);
     ImGui::DockBuilderDockWindow("CRT Effects",    rlow);

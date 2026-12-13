@@ -2,7 +2,27 @@
 
 (c) 2026 VERHILLE Arnaud. **Ce qui reste à faire — uniquement l'OUVERT.**
 
-## Ordre de reprise au 11 décembre 2026
+## Ordre de reprise au 13 décembre 2026
+
+### À finir ou à tester après la 0.7.6
+
+Ce qui a été livré sans essai complet, et ce qui attend. Rien ici n'est établi tant que la colonne « Ce qui manque » n'est
+pas faite.
+
+| Sujet | Prio | État au 2026-12-13 | Ce qui manque |
+| --- | --- | --- | --- |
+| **Vrai processeur du clavier** (`--ikbd-rom`) | P1 | Trois démos jugées à la main ; 73 étalons sur 80 identiques, les sept autres décalés de quelques trames par la vraie latence | Un banc automatique, à partir de *Froggies*, *Transbeauce 2* et *Dragonnels* (dans `neost_test_media.zip`) : menu atteint, souris et joystick pris en compte. Puis une partie à la main, pour la sensation de la souris |
+| **Vrai clavier ailleurs que sur le bureau** | P2 | GUI et headless seulement | Décider pour le web, libretro et Android |
+| **États de la version précédente** | P1 | Relus à la main avec le paquet 0.7.5 ; un champ mal gardé les refusait tous la veille de la sortie | Un test du palier `full` : trois états 0.7.5 compressés (ST, STE, Falcon), relus et comparés |
+| **Parties enregistrées** (`run_game_replay.py`) | P1 | 29 sur 29, mais aucun palier ne les lance : 14 empreintes étaient périmées depuis le passage à 285 lignes | Les joindre au palier `full` quand les médias sont là |
+| **Nouvelle interface** | P1 | Dix-sept parcours pilotés (`run_gui_windows.py`), sur macOS seulement | Un passage à la main sous Windows et Linux, en 100 %, 150 % et 200 % ; voir « Interface : vers la 1.0 » (§ 7) |
+| **Megademo Paradox « 20 ans du STE »** | P2 | Intro et menu justes ; s'arrête à la demande de disquette | La suite avec `--disk-at` ; sa vidéo de vrai STE manque au serveur de DHS |
+| **Snork** (basse et moyenne résolution mêlées) | P2 | Juste jusqu'au menu | Les écrans du menu : aucun n'a été ouvert |
+| **Overdrive / Dragon** | P3 | Le disque de Phalanx essayé ne montre aucun plein écran truqué | Trouver l'écran dont parle Steem (`glue.cpp:1740-1757`) |
+| **Delirious IV : Vodka et Fulltrax** | P2 | Plantent, comme sous Hatari | § 3.1, « Vodka et Fulltrax » |
+| **`roms/tos106us.img`** | P3 | 192 Ko au lieu de 256 : image tronquée, signalée par la fenêtre ROMs | Un autre relevé |
+
+### TT030
 
 **Mesure TT030 à poursuivre.** Relever sur un TT les scores et CRC des
 [sondes de pile et de données](docs/PERFORMANCE.md#influence-de-la-pile-et-des-données)
@@ -786,6 +806,20 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   budget temps réel mesuré), **Windows** (jamais lancé hors CI), **APK** (QEMU seul) et
   **Linux**. Ne dit rien de la fidélité. Le budget temps réel est à remesurer sur
   le cœur de la 0.7.0 (§ 9). → [`docs/HW_VALIDATION.md`](docs/HW_VALIDATION.md)
+- **Interface : vers la 1.0** · P1 ◐ *(demandé par l'auteur le 2026-12-13)* — faits : thème à accents et taille réglable
+  (`gui/Theme`), liste unique des fenêtres (`gui/Panels`), palette de commandes (Ctrl+Alt+K), dispositions Play, Music et
+  Debug, fenêtres ROMs, Emulation levels, Thank you, About et raccourcis, menus et Configuration rangés par groupes,
+  voyants des lecteurs ; accueil au premier lancement, sélecteur de fichiers du système, dix emplacements d'états avec
+  vignette et leur machine, captures d'écran, enregistrement vidéo, journal des messages, bibliothèque à titres lisibles et
+  images, recherche de réglages, frise du retour arrière, choix d'une manette par appui, débogueur à chasse fixe. Restent,
+  dans l'ordre d'utilité pour qui découvre NeoST :
+  1. **Sélecteur de fichiers** : jamais ouvert sous Windows ni sous Linux (zenity, kdialog).
+  2. **Choix d'une manette par appui** : essayé sans manette branchée seulement.
+  3. **Bibliothèque** : jaquettes locales, regroupement des disquettes d'un même titre.
+  4. **Configuration** : paragraphes remplacés par des infobulles, valeurs par défaut visibles, réglage trouvé surligné.
+  5. **Débogueur** : pas « par-dessus » un appel et jusqu'au retour, pile d'appels.
+  6. **Enregistrement** : environ 260 Mo par minute au pire ; un codec plus dense, et le bruit du lecteur.
+  7. **Lisibilité** : thème clair, parcours complet au clavier, contrastes vérifiés.
 - **Passe d'usage interactif du GUI** · P2 ⏸ session humaine — le GUI n'est couvert que par une
   capture au boot et trois assertions d'arguments. Même famille qu'A12.
 - **Carte de chaleur : gestes hors de portée du harnais** · P3 ⏸ session humaine — le harnais

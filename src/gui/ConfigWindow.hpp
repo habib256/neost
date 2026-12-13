@@ -92,6 +92,8 @@ struct ConfigUi {
     std::string reqToggleLibraryFavorite;
     bool reqBootLibraryFloppy = false;
     bool reqLibraryFloppyOnly = false;
+    // Accueil et « ouvrir et démarrer » : image à insérer en A puis redémarrage, modèle (MachinePreset::id) et ROM.
+    std::string reqStartFloppy, reqStartPreset, reqStartRom;
     std::string reqFloppyProfile;  // image à insérer en A avant le redémarrage conseillé
     bool reqEjectA = false, reqEjectB = false, reqEjectCart = false;
     bool reqEjectGemdos = false, reqEjectAcsi = false, reqEjectScsi = false;
@@ -173,19 +175,26 @@ struct ConfigUi {
     int   reqFastFdc = -1;        // 0/1 → nouvelle valeur du FDC rapide
     int   reqRealKeyboard = -1;   // 0/1 → vrai processeur du clavier
     int   reqStePads = -1;        // 0/1 → ports DB15 du STE branchés sur les joysticks
+    std::string reqUiAccent, reqLayout;   // page Interface ("" = rien)
+    float reqUiScale = 0.0f;              // > 0 : nouvelle taille de l'interface
     bool  cfgDirty = false;       // un réglage à effet immédiat a changé → saveConfig
     bool  reqSaveState = false, reqLoadState = false;
     bool  rewind = false;             // retour arrière actif (rewind=)
     // Profils nommés (page « Profiles ») : le nom demandé, consommé par la boucle.
     std::string reqSaveProfile, reqLoadProfile, reqDeleteProfile;
+    int reqStateSetup = -1;        // emplacement d'état dont il faut d'abord retrouver la machine
 };
 
 // Page ouverte (App::cfgPage) : on revient là où on était en rouvrant la fenêtre.
 enum ConfigPage {
     kCfgMachine = 0, kCfgMem, kCfgRom, kCfgHd, kCfgCart, kCfgNet, kCfgDongle,
-    kCfgScreen, kCfgSound, kCfgMidi, kCfgInput, kCfgEmul, kCfgProfiles, kCfgKiosk, kCfgCount
+    kCfgScreen, kCfgSound, kCfgMidi, kCfgInput, kCfgEmul, kCfgProfiles, kCfgKiosk, kCfgInterface, kCfgCount
 };
 
+// Sème les réglages matériels « en attente » depuis neost.cfg s'ils ne le sont pas.
+void seedPendingHardware(ConfigUi& ui);
+// Deux chemins de ROM désignent-ils la même image ?
+bool sameRom(const std::string& a, const std::string& b, const std::string& exeDir);
 // Modèle en clair (« ST », « Mega ST », « STE », « Mega STE »).
 const char* machineLabel(MachineType t);
 // Le modèle RÉEL (Machine::machineType(), après adjustMachineForTos) diffère-t-il du

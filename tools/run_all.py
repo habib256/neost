@@ -286,6 +286,8 @@ GUI_STEPS = [
      [sys.executable, str(TOOLS / "check_ppm_nonuniform.py"), str(_GUI_SHOT)]),
     ("check-gui-captures", "GUI — échec d’écriture des captures demandées",
      [sys.executable, str(TOOLS / "check_gui_captures.py"), str(GUI)]),
+    ("gui-windows", "GUI — fenêtres, palette de commandes et dispositions, à la souris et au clavier",
+     [sys.executable, str(TOOLS / "run_gui_windows.py"), str(GUI)]),
 ]
 # Sorties qu'une étape DOIT recréer : effacées avant l'étape, exigées après. Sans cela,
 # un GUI qui sortait 0 sans rien capturer laissait l'étape suivante valider la capture

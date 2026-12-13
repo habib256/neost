@@ -10,7 +10,7 @@
 The 520/1040 ST, Mega ST, 520/1040 STE, Mega STE, TT030 and Falcon030, plus a Falcon with
 a generic 68040. EmuTOS boots out of the box, on your desktop or in your browser.
 
-![NeoST running a Spectrum 512 picture, with the configuration panel and live 68000 registers](docs/img/neost-gui.png)
+![NeoST showing the 153-colour picture of Closure, a demo by Sync, with the disk library open](docs/img/neost-gui.png)
 
 *A real Atari ST screen: 512 colours from a machine that officially shows 16, by rewriting
 the palette mid-scanline.*
@@ -129,7 +129,7 @@ that fits the ROM. A model chosen in the toolbar uses its original TOS if it is 
 `roms/`, otherwise the EmuTOS of the right size.
 
 The keyboard has its own processor and ROM. NeoST imitates it by default; with a dump of
-that 4 KB ROM in `roms/ikbd.rom`, *Configuration → Emulation → Real keyboard processor*
+that 4 KB ROM in `roms/ikbd.rom`, *Machine → Emulation levels*
 runs the real program, and those a few demos send to the keyboard.
 
 The EmuTOS build depends on the machine: 192K for the ST and Mega ST, 256K for the STE
@@ -230,11 +230,22 @@ its own configuration; a demo's archive is downloaded only when you launch it.
 
 Everything — model, memory, ROM, floppies, hard disks, sound, MIDI, CRT look — lives in
 one **Configuration** window, and the status bar always tells you which machine you are
-running. Menus: **File** (media, states), **Machine**, **Devices**, **Display**, **View**,
-**Tools** (debugger, inspectors), **Help**.
+running. Menus: **File** (media, states), **Machine**, **Devices**, **Display**,
+**Tools** (debugger, inspectors), **Window** (layouts, colours, size), **Help**.
+
+**Looking for something?** <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd> opens the command
+palette: type *mega ste*, *midi* or *full screen* and press <kbd>Enter</kbd>.
+
+**ROMs** (Machine menu) lists your ROM images, says which machine each one runs, and spots
+damaged dumps. **Emulation levels** says what runs as a real chip and what NeoST imitates,
+and switches the keyboard and the floppy drive from one to the other.
+
+**Saved states** (File menu) keeps ten frozen machines, with a picture and a date for each.
+One saved on another model brings that model back. Screenshots and videos go to
+`screenshots/` and `recordings/`, next to `neost.cfg`.
 
 **Mouse.** Middle click, or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>, captures and
-releases the mouse. For desktop work, **Configuration → Input → Desktop mouse (GEM, no
+releases the mouse. For desktop work, **Configuration → Mouse, joysticks → Desktop mouse (GEM, no
 capture)** lets you point and click straight inside the ST image.
 
 **Keyboard.** It goes straight to the IKBD; **F1–F10 belong to the Atari** when its
@@ -242,11 +253,15 @@ screen has the focus.
 
 | Key | Action |
 |-----|--------|
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd> | Find a command, a setting, a window or a model |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd> | Open a file and start it |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> | Screenshot |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd> | Record a video (AVI, screen and sound); again to stop |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>, middle mouse button | Capture / release the mouse |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd> | Pause / resume |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd> | Step one instruction while paused |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F5</kbd> / <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F7</kbd> | Save / load state |
-| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> | Rewind one second, when enabled in Configuration (floppy files included). Web: *Rewind* and *Back*; Android: *REWIND* |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> | Rewind one second, when enabled (floppy files included); *Machine → Rewind* shows every moment kept. Web: *Rewind* and *Back*; Android: *REWIND* |
 | <kbd>Alt</kbd>+<kbd>Enter</kbd> | Full screen and mouse capture; in the kiosk menu, back to the Atari |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> | Toggle kiosk (cabinet) mode |
 | <kbd>F11</kbd> | Keyboard joystick (arrows + right Alt/Option = fire) |
@@ -477,6 +492,7 @@ part of the release test suite; they are not shipped in the packages.
 | [GLFW](https://www.glfw.org/) 3.x (built in, statically on macOS/Windows) | window, input, GL context | zlib/libpng |
 | [libmt32emu](https://github.com/munt/munt) 2.8.3 (Munt, vendored, **statically linked**) | Roland MT-32 / CM-32L on MIDI OUT | **LGPL 2.1+** — see note below |
 | [stb_image](https://github.com/nothings/stb) v2.30 | inflates `.zip`/`.gz` | MIT **or** public domain (Unlicense) |
+| [stb_image_write](https://github.com/nothings/stb) v1.19 | encodes the frames of recorded videos | MIT **or** public domain (Unlicense) |
 | [LZMA SDK](https://www.7-zip.org/sdk.html) 7z decoder, from 7-Zip 24.09 (`extern/lzma`, vendored) | opens `.7z` archives | public domain — Igor Pavlov |
 | [TinySoundFont](https://github.com/schellingb/TinySoundFont) v0.9 (`extern/tsf`, vendored) | built-in General MIDI synth outside macOS | MIT |
 | TimGM6mb (`roms/gm/TimGM6mb.sf2`, by Tim Brechbill) | General MIDI SoundFont for the built-in synth | GPLv2 (data, aggregated) |

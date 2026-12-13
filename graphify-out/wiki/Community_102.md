@@ -20,8 +20,8 @@
 
 ## Relationships
 
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 117](Community_117.md) (3 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
 - [Community 82](Community_82.md) (1 shared connections)
 - [Community 475](Community_475.md) (1 shared connections)
 - [Community 707](Community_707.md) (1 shared connections)

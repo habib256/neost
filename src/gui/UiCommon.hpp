@@ -58,5 +58,34 @@ inline constexpr char kDiskLibraryWindowTitle[] = ICON_FA_COMPACT_DISC " Disk Li
 // Clé U+F084 (page Dongles) : même plage de police.
 #define ICON_FA_KEY           "\xef\x82\x84"
 
+#define ICON_FA_VIDEO         "\xef\x80\xbd"   // U+F03D
+#define ICON_FA_STOP          "\xef\x81\x8d"   // U+F04D
+#define ICON_FA_CAMERA        "\xef\x80\xb0"   // U+F030
+#define ICON_FA_HOME          "\xef\x80\x95"   // U+F015
+#define ICON_FA_COMMENT       "\xef\x81\xb5"   // U+F075
+#define ICON_FA_HEART         "\xef\x80\x84"   // U+F004
+#define ICON_FA_SEARCH        "\xef\x80\x82"   // U+F002
+#define ICON_FA_CHECK_CIRCLE  "\xef\x81\x98"   // U+F058
+#define ICON_FA_QUESTION      "\xef\x81\x99"   // U+F059
+#define ICON_FA_EXCHANGE      "\xef\x8d\xa2"   // U+F362
+#define ICON_FA_LAYER_GROUP   "\xef\x97\xbd"   // U+F5FD
+#define ICON_FA_TERMINAL      "\xef\x84\xa0"   // U+F120
+#define ICON_FA_COLUMNS       "\xef\x83\x9b"   // U+F0DB
+#define ICON_FA_LINK          "\xef\x83\x81"   // U+F0C1
+#define ICON_FA_BRUSH         "\xef\x87\xbc"   // U+F1FC
+
+// Titres des fenêtres d'information : l'identifiant ImGui suit « ### » et ne change pas avec le texte.
+inline constexpr char kRomsWindowTitle[]      = ICON_FA_MICROCHIP " ROMs###roms";
+inline constexpr char kLevelsWindowTitle[]    = ICON_FA_LAYER_GROUP " Emulation levels (LLE / HLE)###levels";
+inline constexpr char kShortcutsWindowTitle[] = ICON_FA_QUESTION " Keyboard shortcuts###shortcuts";
+inline constexpr char kAboutWindowTitle[]     = ICON_FA_INFO_CIRCLE " About NeoST###about";
+inline constexpr char kStatesWindowTitle[]    = ICON_FA_HISTORY " Saved states###states";
+inline constexpr char kRewindWindowTitle[]    = ICON_FA_HISTORY " Rewind###rewind";
+inline constexpr char kMessagesWindowTitle[]  = ICON_FA_INFO_CIRCLE " Messages###messages";
+inline constexpr char kWelcomeWindowTitle[]   = "Welcome###welcome";
+inline constexpr char kThanksWindowTitle[]    = ICON_FA_HEART " Thank you###thanks";
+
+// Première ouverture d'une fenêtre flottante : au milieu. Avant ImGui::Begin.
+void centerOnce();
 // Bouton à ICÔNE SEULE, infobulle au survol. Renvoie true au clic.
 bool IconButton(const char* icon, const char* tooltip);

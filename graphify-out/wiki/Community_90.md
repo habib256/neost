@@ -1,9 +1,11 @@
 # Community 90
 
-> 27 nodes
+> 30 nodes
 
 ## Key Concepts
 
+- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
+- **InputCallbacks.cpp** (21 connections) — `src/gui/InputCallbacks.cpp`
 - **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
 - **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
 - **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
@@ -27,24 +29,22 @@
 - **holdKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
 - **releaseHeldKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
 - **isArrow()** (2 connections) — `src/gui/KeyboardWindow.cpp`
-- **ImDrawList** (1 connections)
-- **Machine** (1 connections)
-- *... and 2 more nodes in this community*
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (17 shared connections)
-- [Community 54](Community_54.md) (12 shared connections)
-- [Community 40](Community_40.md) (5 shared connections)
-- [Community 594](Community_594.md) (4 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
+- [Community 54](Community_54.md) (15 shared connections)
+- [Community 573](Community_573.md) (8 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 633](Community_633.md) (5 shared connections)
+- [Community 216](Community_216.md) (4 shared connections)
 - [Community 1](Community_1.md) (3 shared connections)
+- [Community 594](Community_594.md) (3 shared connections)
+- [Community 47](Community_47.md) (3 shared connections)
 - [Community 82](Community_82.md) (3 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 234](Community_234.md) (2 shared connections)
-- [Community 216](Community_216.md) (2 shared connections)
-- [Community 236](Community_236.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
 
 ## Source Files
 
@@ -58,8 +58,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 51 (51%)
-- INFERRED: 49 (49%)
+- EXTRACTED: 64 (50%)
+- INFERRED: 64 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---
