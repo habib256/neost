@@ -157,6 +157,7 @@ void Audio::produceFrame(int64_t frameCycles, int64_t frameEndCycle, int speed) 
         gm_->setGain(0.9f * gainGm_);
         gm_->render(st, n, frameEndCycle >= 0 ? frameEndCycle - frameCycles : 0, frameCycles);
     }
+    if (tap_) tap_(st, n);
     // Volume maître utilisateur (menu), appliqué en RAMPE linéaire sur le bloc depuis la
     // valeur effective du bloc précédent : un saut instantané (mute 1→0 en plein signal,
     // drag du slider) posait une marche d'amplitude par bloc de ~20 ms (clic / zipper).

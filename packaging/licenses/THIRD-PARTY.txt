@@ -24,6 +24,7 @@ Bundled components
 | GLFW 3.x (in the binary)          | window, input, GL context| zlib/libpng             |
 | libmt32emu 2.8.3 (Munt, in the binary, **static**) | Roland MT-32 / CM-32L on MIDI OUT | **LGPL 2.1 or later** |
 | stb_image v2.30 (in the binary)   | decodes the keyboard photo, inflates .zip/.gz | MIT **or** public domain (Unlicense) |
+| stb_image_write v1.19 (desktop binary) | encodes the frames of recorded videos | MIT **or** public domain (Unlicense) |
 | LZMA SDK 24.09 7z decoder (`extern/lzma`, in the binary) | opens .7z archives | public domain — Igor Pavlov |
 | TinySoundFont v0.9 (`extern/tsf`, in the binary) | built-in General MIDI synth outside macOS | MIT |
 | TimGM6mb (`roms/gm/TimGM6mb.sf2`, data file, by Tim Brechbill) | General MIDI SoundFont for the built-in synth | GPLv2 — `GPL-2.0.txt` |
@@ -277,6 +278,10 @@ The Roland ROMs are NOT included: the user provides them (`roms/mt32/`).
 stb_image (`extern/stb/stb_image.h`) is stb_image v2.30 by Sean Barrett and contributors,
 dual-licensed MIT or public domain (Unlicense): https://github.com/nothings/stb — the GUI
 uses it to decode the keyboard photo, and the emulator core to inflate .zip and .gz files.
+
+stb_image_write (`extern/stb/stb_image_write.h`) is v1.19 by the same authors, under the same
+terms, unmodified (file last changed upstream in commit
+6b5799bae8a1fe3792691ef4b72ae26434c3e799).
 
 The 7z decoder (`extern/lzma`) is the C decoder of the LZMA SDK as shipped in 7-Zip 24.09
 by Igor Pavlov, placed in the public domain (https://www.7-zip.org/sdk.html); upstream

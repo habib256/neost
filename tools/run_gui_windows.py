@@ -10,6 +10,7 @@ le retour, un accent change sans casser la trame.
 (c) 2026 VERHILLE Arnaud — projet NeoST. Outil de test (domaine public).
 """
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -55,6 +56,17 @@ CASES = {
                               ["save OK", "load OK", "This slot is empty", "[shot]"], []),
     "welcome-demo": (palette("open welcome") + click("welcome>*The Cuddly Demos") + ["wait 20"],
                      ["model 1040st: st, 1m, etos192fr.img"], []),
+    # Un état fait sur le modèle de départ, rechargé depuis une Mega STE : refusé, puis accepté machine refaite.
+    "state-from-another-machine": (palette("state in slot 4") + palette("mega ste") + ["wait 30"] + palette("from slot 4")
+                                   + click("Another machine>Switch and load") + ["wait 20"],
+                                   ["model megaste", "slot 4 needs another setup", "load OK"], []),
+    "record-video": (["key ctrl+alt+v", "wait 120", "key ctrl+alt+v", "wait 6"], ["[rec] saved"], []),
+    "find-a-setting": (palette("open configuration") + ["item Configuration>##cfgsearch", "wait 2", "click left", "wait 2",
+                                                        "type scanlines", "wait 4"] + click("CRT look")
+                       + ["item Configuration>*Auto zoom", "wait 2"], [], []),
+    "library-detail": (["key ctrl+alt+o", "wait 60"] + palette("close configuration")
+                       + ["item Disk Library>##DiskLibrarySearch", "wait 2", "click left", "wait 2", "type cuddly_demos", "wait 4",
+                          "item ##Name", "wait 2", "click left", "wait 4", "item Insert in B", "wait 2"], ["[open]"], []),
 }
 # Échecs que le parcours provoque exprès.
 EXPECTED_FAILED = ("This slot is empty",)
@@ -70,6 +82,8 @@ def run(gui, name, commands, expected, forbidden):
         done = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=180,
                               env=dict(os.environ, XDG_CONFIG_HOME=tmp, TMPDIR=tmp, NEOST_OPEN_FILE=str(disk)))
         shots = list(Path(tmp).glob("neost-harness/screenshots/*.png"))
+        videos = list(Path(tmp).glob("neost-harness/recordings/*.avi"))
+        video = videos[0].read_bytes() if len(videos) == 1 else b""
         states = sorted(p.name for p in Path(tmp).glob("neost-harness/states/*"))
     log = done.stderr + done.stdout
     errors = [l for l in log.splitlines() if "FAILED" in l and not any(e in l for e in EXPECTED_FAILED)]
@@ -79,18 +93,35 @@ def run(gui, name, commands, expected, forbidden):
     if name == "states-and-screenshot":
         if len(shots) != 1:
             errors.append(f"captures d'écran : {len(shots)} au lieu de 1")
-        if states != ["slot2.state", "slot2.state.png", "slot2.state.txt"]:
+        if states != ["slot2.state", "slot2.state.cfg", "slot2.state.png", "slot2.state.txt"]:
             errors.append(f"fichiers d'états : {states}")
         if log.count("save OK") != 2:
             errors.append("remplacer l'emplacement 2 n'a rien écrit")
+    if name == "record-video":
+        # RIFF complet, et des images non vides : plus d'une trame sur deux porte un JPEG entier.
+        if video[:4] != b"RIFF" or int.from_bytes(video[4:8], "little") != len(video) - 8:
+            errors.append(f"AVI absent ou tronqué ({len(video)} octets)")
+        elif video.count(b"\xff\xd8\xff") < int.from_bytes(video[48:52], "little") // 2 or video.count(b"\xff\xd8\xff") < 30:
+            errors.append("AVI presque sans image")
     errors += [f"présent : {t}" for t in forbidden if t in log]
     print(("ÉCHEC " if errors else "OK    ") + name + "".join(f"\n      {e}" for e in errors[:6]))
     return not errors
 
 
+def labels_exist():
+    """La recherche de Configuration cite des libellés : chacun doit encore s'afficher quelque part."""
+    index = (ROOT / "src/gui/SettingsIndex.hpp").read_text()
+    labels = re.findall(r'\{kCfg\w+, "([^"]+)"', index)
+    code = "".join((ROOT / "src/gui" / f).read_text() for f in ("ConfigWindow.cpp", "MediaPages.cpp", "CrtUi.cpp"))
+    lost = [l for l in labels if l not in code]
+    print(("ÉCHEC " if lost or len(labels) < 30 else "OK    ") + f"settings-index ({len(labels)} libellés)"
+          + "".join(f"\n      absent : {l}" for l in lost))
+    return not lost and len(labels) >= 30
+
+
 def main():
     gui = sys.argv[1] if len(sys.argv) > 1 else str(ROOT / "build" / "neost")
-    ok = [run(gui, name, *case) for name, case in CASES.items()]
+    ok = [labels_exist()] + [run(gui, name, *case) for name, case in CASES.items()]
     print(f"{sum(ok)}/{len(ok)} parcours d'interface")
     return 0 if all(ok) else 1
 

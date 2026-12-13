@@ -9,6 +9,7 @@
 #include "util/MouseScale.hpp"   // bornes partagées avec le curseur
 #include "gui/AppConfig.hpp"
 
+#include <iterator>
 #include <cctype>
 #include <cmath>
 #include <cstdio>
@@ -810,6 +811,41 @@ std::vector<std::string> listProfiles(const std::string& dir) {
                                             });
     });
     return names;
+}
+
+static bool isStateSetupKey(const std::string& line) {
+    static const char* const kKeys[] = {"rom", "disk", "diskb", "cart", "gemdos", "gemdos_ro", "acsi", "scsi", "scsi1", "scsi2",
+        "scsi3", "scsi4", "scsi5", "scsi6", "ide", "ide2", "ide_order", "ide2_order", "ide_cd", "ide2_cd", "ide_cd_off",
+        "ide2_cd_off", "scsi_cd", "cd_audio", "dongle", "joy0", "joy1", "rs232", "printer", "cartbutton", "ethernec", "netusbee",
+        "usb1", "usb2", "ultrasatan", "sd2", "mono", "cpu", "machine", "mem", "tt_ram", "tt_floppy", "fpu", "fpu_model",
+        "falcon_cpu", "falcon_cpu_mhz", "falcon_monitor", "quartz", "fastfdc", "real_keyboard", "ste_pads"};
+    const std::string key = line.substr(0, line.find('='));
+    return std::find(std::begin(kKeys), std::end(kKeys), key) != std::end(kKeys);
+}
+
+std::string stateSetupText(const Config& c) {
+    std::ostringstream all;
+    writeConfigKeys(all, c, /*full=*/false);
+    std::istringstream in(all.str());
+    std::string out, line;
+    while (std::getline(in, line)) if (isStateSetupKey(line)) out += line + "\n";
+    return out;
+}
+
+bool loadStateSetup(const std::string& path, Config& c) {
+    std::ifstream f(path);
+    if (!f) return false;
+    Config next = c;
+    bool any = false;
+    std::string line;
+    while (std::getline(f, line)) {
+        trimConfigLine(line);
+        if (!isStateSetupKey(line)) continue;
+        parseConfigLine(next, line);
+        any = true;
+    }
+    if (any) c = next;
+    return any;
 }
 
 bool saveProfile(const std::string& dir, const std::string& name,

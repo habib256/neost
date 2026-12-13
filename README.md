@@ -241,7 +241,8 @@ damaged dumps. **Emulation levels** says what runs as a real chip and what NeoST
 and switches the keyboard and the floppy drive from one to the other.
 
 **Saved states** (File menu) keeps ten frozen machines, with a picture and a date for each.
-Screenshots go to `screenshots/`, next to `neost.cfg`.
+One saved on another model brings that model back. Screenshots and videos go to
+`screenshots/` and `recordings/`, next to `neost.cfg`.
 
 **Mouse.** Middle click, or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>, captures and
 releases the mouse. For desktop work, **Configuration → Mouse, joysticks → Desktop mouse (GEM, no
@@ -255,6 +256,7 @@ screen has the focus.
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd> | Find a command, a setting, a window or a model |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd> | Open a file and start it |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> | Screenshot |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd> | Record a video (AVI, screen and sound); again to stop |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>, middle mouse button | Capture / release the mouse |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd> | Pause / resume |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd> | Step one instruction while paused |
@@ -490,6 +492,7 @@ part of the release test suite; they are not shipped in the packages.
 | [GLFW](https://www.glfw.org/) 3.x (built in, statically on macOS/Windows) | window, input, GL context | zlib/libpng |
 | [libmt32emu](https://github.com/munt/munt) 2.8.3 (Munt, vendored, **statically linked**) | Roland MT-32 / CM-32L on MIDI OUT | **LGPL 2.1+** — see note below |
 | [stb_image](https://github.com/nothings/stb) v2.30 | inflates `.zip`/`.gz` | MIT **or** public domain (Unlicense) |
+| [stb_image_write](https://github.com/nothings/stb) v1.19 | encodes the frames of recorded videos | MIT **or** public domain (Unlicense) |
 | [LZMA SDK](https://www.7-zip.org/sdk.html) 7z decoder, from 7-Zip 24.09 (`extern/lzma`, vendored) | opens `.7z` archives | public domain — Igor Pavlov |
 | [TinySoundFont](https://github.com/schellingb/TinySoundFont) v0.9 (`extern/tsf`, vendored) | built-in General MIDI synth outside macOS | MIT |
 | TimGM6mb (`roms/gm/TimGM6mb.sf2`, by Tim Brechbill) | General MIDI SoundFont for the built-in synth | GPLv2 (data, aggregated) |

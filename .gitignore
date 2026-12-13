@@ -37,8 +37,11 @@ profiles/
 # Emplacements d'états et captures d'écran de l'utilisateur, à côté de neost.cfg
 *.state.png
 *.state.txt
+*.state.cfg
 /states/
 /screenshots/
+/recordings/
+/pictures/
 *.ppm
 !tests/reference/*.ppm
 tests/out/

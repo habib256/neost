@@ -182,6 +182,7 @@ struct ConfigUi {
     bool  rewind = false;             // retour arrière actif (rewind=)
     // Profils nommés (page « Profiles ») : le nom demandé, consommé par la boucle.
     std::string reqSaveProfile, reqLoadProfile, reqDeleteProfile;
+    int reqStateSetup = -1;        // emplacement d'état dont il faut d'abord retrouver la machine
 };
 
 // Page ouverte (App::cfgPage) : on revient là où on était en rouvrant la fenêtre.

@@ -96,6 +96,7 @@ using namespace neost::appconfig;
 #include "gui/InfoWindows.hpp"
 #include "gui/Panels.hpp"
 #include "gui/StateSlots.hpp"
+#include "gui/SettingsIndex.hpp"
 #include "gui/FileDialog.hpp"
 #include "gui/Theme.hpp"
 #include "gui/UiCommon.hpp"    // pictogrammes Font Awesome + IconButton
@@ -519,6 +520,12 @@ static void runDueFrames(App& A) {
             }
             machine.runFrame();                          // une trame (timing + décodage)
             audio.produceFrame(machine.frameCycles(), machine.sched.now(), A.machineSpeed);
+            if (!audio.ok() && A.recorder.recording()) {   // sans périphérique, pas de prise (Audio::setTap) : image et silence
+                int sx = 1, sy = 1;
+                neost::displayScale(machine.shifter, sx, sy);
+                A.recorder.frame(machine.shifter.pixels(), machine.shifter.width(), machine.shifter.height(), sx, sy, nullptr,
+                                 int(neost::pacing::frameNanos(machine.frameCycles(), A.machineSpeed) * 48000 / 1000000000));
+            }
             A.rewind.onFrame(machine);
             ++A.emuFrame;
             if (A.rewindAt > 0 && A.emuFrame == A.rewindAt) A.rewindReq = true;
@@ -612,6 +619,12 @@ static bool loadQuickState(App& A, const char* okText, int slot = 0) {
         A.stateMsg = slot ? "This slot is empty" : "No saved state yet (Ctrl+Alt+F5 saves one)";
     } else {
         ok = machine.loadStateFile(path);
+        const bool retried = std::exchange(A.stateAfterSwitch, false);
+        if (!ok && !retried && !A.kiosk && !A.fullscreen && stateNeedsOtherSetup(A, slot)) {
+            std::fprintf(stderr, "[state] slot %d needs another setup : %s\n", slot, machine.lastStateError().c_str());
+            A.stateSwitchSlot = slot;
+            return false;
+        }
         if (ok)                                    { A.stateMsg = okText; A.cancelKioskInject(); }
         else if (!machine.lastStateError().empty()) A.stateMsg = "State refused: " + machine.lastStateError();
         else                                       A.stateMsg = "State file unreadable";
@@ -641,6 +654,30 @@ static bool saveQuickState(App& A, const char* okText, int slot = 0) {
     return ok;
 }
 
+static void toggleRecording(App& A) {
+    if (A.recorder.recording()) {
+        const double seconds = A.recorder.seconds();
+        const bool ok = A.recorder.stop();
+        char text[64];
+        std::snprintf(text, sizeof text, " (%d:%02d)", int(seconds) / 60, int(seconds) % 60);
+        A.stateMsg = ok ? "Video: " + A.recorder.file() + text : "Recording failed: is the disk full? " + A.recorder.file();
+        A.stateMsgFrames = ok ? 240 : 300;
+        std::fprintf(stderr, "[rec] %s %s, %.2f s, %ld repeated\n", ok ? "saved" : "FAILED", A.recorder.file().c_str(), seconds,
+                     A.recorder.repeated());
+        return;
+    }
+    Machine& m = *A.machine;
+    int sx = 1, sy = 1;
+    neost::displayScale(m.shifter, sx, sy);
+    const double fps = 1e9 / double(std::max<int64_t>(1, neost::pacing::frameNanos(m.frameCycles(), A.machineSpeed)));
+    const std::string base = userFileBase(A, "recordings");
+    const bool ok = A.recorder.start(base, m.shifter.width() * sx, m.shifter.height() * sy, fps,
+                                     A.audio->ok() ? A.audio->rate() : 48000u);
+    A.stateMsg = ok ? "Recording. Ctrl+Alt+V stops." : "Cannot record to " + base + ".avi";
+    A.stateMsgFrames = ok ? 120 : 300;
+    if (!ok) std::fprintf(stderr, "[rec] FAILED to open %s.avi\n", base.c_str());
+}
+
 // Save-state rapide, à la frontière de trame.
 static void handleQuickState(App& A) {
     Machine& machine = *A.machine;
@@ -666,6 +703,9 @@ static void handleQuickState(App& A) {
             const int slot = std::exchange(A.loadSlotReq, -1);
             loadQuickState(A, (slot ? "Back to slot " + std::to_string(slot) : std::string("State restored")).c_str(), slot);
         }
+        if (std::exchange(A.recordReq, false)) toggleRecording(A);
+        if (A.recorder.recording() && A.recorder.failed()) toggleRecording(A);      // disque plein : on s'arrête et on le dit
+        autoMediaPicture(A);
         if (std::exchange(A.screenshotReq, false)) {
             const std::string path = takeScreenshot(A);
             A.stateMsg = path.empty() ? "Screenshot failed" : "Screenshot: " + path;
@@ -772,6 +812,9 @@ static void drawMenuBar(App& A, Frame& F) {
             panel("states");
             theme::heading("Picture");
             if (ImGui::MenuItem(ICON_FA_CAMERA " Screenshot", "Ctrl+Alt+S")) A.screenshotReq = true;
+            if (ImGui::MenuItem(A.recorder.recording() ? ICON_FA_STOP " Stop recording" : ICON_FA_VIDEO " Record a video",
+                                "Ctrl+Alt+V")) A.recordReq = true;
+            theme::tooltip("Screen and sound, in an AVI file any video editor can read");
             theme::heading("Settings");
             settings(ICON_FA_STAR " Settings profiles...", kCfgProfiles);
             ImGui::Separator();
@@ -1253,6 +1296,12 @@ static void drawStatusBar(App& A, Frame& F) {
         char fps[32];
         std::snprintf(fps, sizeof fps, "%.1f fps", double(ImGui::GetIO().Framerate));
         seg(fps, kCfgEmul, "Host loop frame rate");
+        if (A.recorder.recording()) {
+            char rec[48];
+            const int s = int(A.recorder.seconds());
+            std::snprintf(rec, sizeof rec, "REC %d:%02d, %.0f MB", s / 60, s % 60, double(A.recorder.bytes()) / 1e6);
+            seg(rec, kCfgScreen, "Recording the screen and the sound. Ctrl+Alt+V stops.", true);
+        }
         if (A.dbgPaused || A.machineSpeed != 100) {
             char state[32];
             if (A.dbgPaused) std::snprintf(state, sizeof state, "PAUSED");
@@ -1844,12 +1893,16 @@ static void consumeProfileRequests(App& A, Frame& F) {
         A.stateMsgFrames = 150; A.profilesDirty = true;
         cfgUi.reqSaveProfile.clear();
     }
+    const int stateSetup = std::exchange(cfgUi.reqStateSetup, -1);
+    if (stateSetup >= 0) cfgUi.reqLoadProfile = "saved state";
     if (!cfgUi.reqLoadProfile.empty()) {
         // On part de la config COURANTE : un profil n'écrit qu'un sous-ensemble
         // de clés, et tout ce qu'il tait (horloge, disposition, dossiers ROM de
         // la borne) doit rester en place.
         Config p = cfg;
-        if (loadProfileInto(cfgUi.profDir, cfgUi.reqLoadProfile, p)) {
+        if (stateSetup >= 0 ? loadStateSetup(stateSetupPath(A, stateSetup), p)
+                            : loadProfileInto(cfgUi.profDir, cfgUi.reqLoadProfile, p)) {
+            if (stateSetup >= 0) { A.loadSlotReq = stateSetup; A.stateAfterSwitch = true; }   // au tour suivant, machine refaite
             // Tout ce que le profil désigne sur le disque est vérifié AVANT d'être
             // appliqué. L'invariant des montages vaut ici aussi : on ne persiste QU'un
             // support présent, sinon le fantôme est retenté à chaque démarrage. Ce qui
@@ -2039,6 +2092,7 @@ static std::vector<UiCommand> paletteCommands(App& A, Frame& F) {
     }
     add("Media", "Open and start a file...", "Ctrl+Alt+O", [&A] { A.openFileReq = 1; });
     add("Media", "Insert a file without restarting...", "", [&A] { A.openFileReq = 2; });
+    add("Display", A.recorder.recording() ? "Stop recording" : "Record a video", "Ctrl+Alt+V", [&A] { A.recordReq = true; });
     add("Display", "Screenshot", "Ctrl+Alt+S", [&A] { A.screenshotReq = true; });
     add("Display", "Full screen", "Alt+Enter", [&A] { A.fullscreenToggleReq = true; });
     add("Display", "Kiosk mode", "Ctrl+Alt+F", [&A] { A.kioskSwitchReq = 1; });
@@ -2061,6 +2115,8 @@ static std::vector<UiCommand> paletteCommands(App& A, Frame& F) {
         {kCfgEmul, "Emulation, rewind, fast floppy"}, {kCfgInterface, "Interface: accent, size, layout"}, {kCfgProfiles, "Settings profiles"}, {kCfgKiosk, "Kiosk"}};
     for (const auto& p : kPages)
         add("Settings", p.label, "", [&A, page = p.page] { A.showCfg = true; A.cfgPage = page; A.cfgFocusReq = true; });
+    for (const SettingEntry& s : kSettings)
+        add("Settings", s.label, "", [&A, &s] { A.showCfg = true; A.cfgPage = s.page; A.cfgFind = s.label; A.cfgFocusReq = true; });
     const neost::MachinePreset* all = neost::machinePresets(n);
     for (std::size_t i = 0; i < n; ++i)
         add("Model", std::string(all[i].label) + " (restarts)", "", [&F, i] { F.reqMachinePreset = int(i); });
@@ -2120,6 +2176,7 @@ static void drawDesktopChrome(App& A, Frame& F) {
     if (A.showAbout)     drawAboutWindow(A);
     drawThanksWindow(A);
     drawStatesWindow(A);
+    drawStateSwitch(A, cfgUi);
     drawMessagesWindow(A);
     drawCommandPalette(A, A.showPalette ? paletteCommands(A, F) : std::vector<UiCommand>());
     applyPanelFocus(A);
@@ -3596,6 +3653,7 @@ void appLoop(App& A) {
 }
 
 void appShutdown(App& A) {
+    if (A.recorder.recording()) toggleRecording(A);
     Machine& machine = *A.machine;
     Config& cfg = A.cfg;
     const std::string& exeDir = A.exeDir;

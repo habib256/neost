@@ -144,6 +144,10 @@ void onKey(GLFWwindow*, int key, int scancode, int action, int mods) {
                 A.showPalette = !A.showPalette;
                 return;
             case GLFW_KEY_S: A.screenshotReq = true; return;
+            case GLFW_KEY_V:
+                if (A.kiosk) break;
+                A.recordReq = true;
+                return;
             case GLFW_KEY_O:
                 if (A.kiosk || A.fullscreen) break;
                 A.openFileReq = 1;

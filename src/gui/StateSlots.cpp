@@ -23,6 +23,7 @@
 #include "gui/Theme.hpp"
 #include "gui/UiCommon.hpp"
 #include "util/Archive.hpp"
+#include "util/Crc32.hpp"
 #include "util/Png.hpp"
 
 namespace fs = std::filesystem;
@@ -46,12 +47,30 @@ fs::path userDir(const App& A, const char* name) {
     return dir;
 }
 
-// Ce qu'on joue, en un nom de fichier sûr partout.
-std::string subject(const App& A) {
-    const std::string disk = A.machine->fdc.mountedPath(0);
-    std::string name = disk.empty() ? std::string("atari") : fs::path(disk).stem().string();
+std::string safeName(std::string name) {                  // un nom de fichier sûr partout
     for (char& c : name) if (!std::isalnum(static_cast<unsigned char>(c)) && c != '-' && c != '_') c = '_';
     return name.substr(0, 60);
+}
+std::string subject(const App& A) {                       // ce qu'on joue
+    const std::string disk = A.machine->fdc.mountedPath(0);
+    return disk.empty() ? std::string("atari") : safeName(fs::path(disk).stem().string());
+}
+
+GLuint pngTexture(const std::string& path, int& w, int& h) {
+    w = h = 0;
+    std::ifstream png(path, std::ios::binary);
+    if (!png) return 0;
+    const std::vector<uint8_t> bytes((std::istreambuf_iterator<char>(png)), std::istreambuf_iterator<char>());
+    std::vector<uint8_t> rgba;
+    if (!neost::archive::decodePng(bytes.data(), bytes.size(), 1024, rgba, w, h)) return 0;
+    GLuint tex = 0;
+    glGenTextures(1, &tex);
+    glBindTexture(GL_TEXTURE_2D, tex);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, rgba.data());
+    return tex;
 }
 
 struct Card { bool used = false; std::string when, what; GLuint tex = 0; int w = 0, h = 0; };
@@ -74,16 +93,7 @@ void loadCard(const App& A, int slot) {
     }
     std::ifstream note(sidecar(path, ".txt"));
     std::getline(note, c.what);
-    std::ifstream png(sidecar(path, ".png"), std::ios::binary);
-    const std::vector<uint8_t> bytes((std::istreambuf_iterator<char>(png)), std::istreambuf_iterator<char>());
-    std::vector<uint8_t> rgba;
-    if (!neost::archive::decodePng(bytes.data(), bytes.size(), 1024, rgba, c.w, c.h)) return;
-    glGenTextures(1, &c.tex);
-    glBindTexture(GL_TEXTURE_2D, c.tex);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-    glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, c.w, c.h, 0, GL_RGBA, GL_UNSIGNED_BYTE, rgba.data());
+    c.tex = pngTexture(sidecar(path, ".png").string(), c.w, c.h);
 }
 }  // namespace
 
@@ -121,13 +131,66 @@ bool writeScreenPng(App& A, const std::string& path, int maxWidth) {
     return neost::png::write(path.c_str(), out.data(), w, h);
 }
 
+std::string userFileBase(const App& A, const char* dir) {
+    return (userDir(A, dir) / (subject(A) + "-" + timeText(std::time(nullptr), "%Y%m%d-%H%M%S"))).string();
+}
+
 std::string takeScreenshot(App& A) {
-    const fs::path dir = userDir(A, "screenshots");
+    const std::string base = userFileBase(A, "screenshots");
     std::error_code ec;
-    const std::string base = subject(A) + "-" + timeText(std::time(nullptr), "%Y%m%d-%H%M%S");
-    fs::path path = dir / (base + ".png");
-    for (int i = 2; fs::exists(path, ec) && i < 100; ++i) path = dir / (base + "-" + std::to_string(i) + ".png");
-    return writeScreenPng(A, path.string()) ? path.string() : std::string();
+    std::string path = base + ".png";
+    for (int i = 2; fs::exists(path, ec) && i < 100; ++i) path = base + "-" + std::to_string(i) + ".png";
+    return writeScreenPng(A, path) ? path : std::string();
+}
+
+// --- vignettes de la bibliothèque ----------------------------------------------
+std::string mediaPicturePath(const App& A, const std::string& media) {
+    std::error_code ec;
+    const fs::path full = fs::absolute(media, ec).lexically_normal();
+    const std::string key = full.generic_string();
+    char hex[16];
+    std::snprintf(hex, sizeof hex, "-%08x", unsigned(neost::crc32(reinterpret_cast<const uint8_t*>(key.data()), key.size())));
+    return (userDir(A, "pictures") / (safeName(full.stem().string()) + hex + ".png")).string();
+}
+
+namespace { struct Picture { std::string media; GLuint tex = 0; int w = 0, h = 0; } g_picture; }
+
+void forgetMediaPicture() { g_picture.media.clear(); }
+
+bool mediaPicture(const App& A, const std::string& media, ImTextureID& tex, int& w, int& h) {
+    if (g_picture.media != media) {
+        if (g_picture.tex) glDeleteTextures(1, &g_picture.tex);
+        g_picture = Picture{};
+        g_picture.media = media;
+        g_picture.tex = pngTexture(mediaPicturePath(A, media), g_picture.w, g_picture.h);
+    }
+    tex = ImTextureID(g_picture.tex);
+    w = g_picture.w; h = g_picture.h;
+    return g_picture.tex != 0;
+}
+
+void autoMediaPicture(App& A) {
+    // Une minute après l'insertion, l'écran montre presque toujours le programme. Une image unie attend encore. Jamais
+    // une seconde fois : l'utilisateur peut la remplacer depuis la bibliothèque.
+    static std::string disk;
+    static long since = 0;
+    static bool done = false;
+    const std::string now = A.machine->fdc.mountedPath(0);
+    if (now != disk) { disk = now; since = A.emuFrame; done = now.empty(); }
+    if (done || A.harnessRun || A.kiosk || A.kioskLaunched || A.emuFrame - since < 3000) return;
+    since = A.emuFrame - 2500;
+    std::error_code ec;
+    const std::string path = mediaPicturePath(A, disk);
+    if (fs::exists(path, ec)) { done = true; return; }
+    const Shifter& sh = A.machine->shifter;
+    const uint32_t* px = sh.pixels();
+    const std::size_t n = std::size_t(sh.width()) * std::size_t(sh.height());
+    if (!px || n == 0) return;
+    std::size_t other = 0;
+    for (std::size_t i = 0; i < n; i += 7) other += px[i] != px[n / 2];
+    if (other * 7 < n / 20) return;                       // moins d'un vingtième de l'écran dessiné
+    done = writeScreenPng(A, path, 400);
+    if (done) forgetMediaPicture();
 }
 
 void noteStateSaved(App& A, int slot) {
@@ -143,7 +206,53 @@ void noteStateSaved(App& A, int slot) {
     std::ofstream note(sidecar(path, ".txt"), std::ios::trunc);
     note << (preset ? preset->label : machineLabel(mt)) << ", "
          << (disk.empty() ? std::string("no floppy") : fs::path(disk).filename().string()) << "\n";
+    note.close();
+    std::ofstream setup(stateSetupPath(A, slot), std::ios::trunc);
+    Config running = A.cfg;                               // ce qui tourne, pas ce que la page Machine prépare
+    running.disk = disk;
+    running.diskb = m.fdc.mountedPath(1);
+    running.mono = !m.mfp.colorMonitor();
+    setup << neost::appconfig::stateSetupText(running);
     g_stale = true;
+}
+
+std::string stateSetupPath(const App& A, int slot) { return sidecar(stateSlotPath(A, slot), ".cfg").string(); }
+
+std::string stateSlotSummary(const App& A, int slot) {
+    std::ifstream note(sidecar(stateSlotPath(A, slot), ".txt"));
+    std::string line;
+    std::getline(note, line);
+    return line;
+}
+
+bool stateNeedsOtherSetup(const App& A, int slot) {
+    Config saved = A.cfg, now = A.cfg;
+    now.mono = !A.machine->mfp.colorMonitor();
+    if (!neost::appconfig::loadStateSetup(stateSetupPath(A, slot), saved)) return false;
+    saved.disk = now.disk;                                // l'état porte ses disquettes : elles ne le font jamais refuser
+    saved.diskb = now.diskb;
+    return neost::appconfig::stateSetupText(saved) != neost::appconfig::stateSetupText(now);
+}
+
+void drawStateSwitch(App& A, ConfigUi& ui) {
+    if (A.stateSwitchSlot >= 0 && !ImGui::IsPopupOpen("Another machine")) ImGui::OpenPopup("Another machine");
+    ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+    if (!ImGui::BeginPopupModal("Another machine", nullptr, ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoTitleBar)) return;
+    const std::string what = stateSlotSummary(A, A.stateSwitchSlot);
+    ImGui::Text("This state comes from another setup%s%s.", what.empty() ? "" : ": ", what.c_str());
+    theme::dimWrapped("NeoST can switch to that model, memory, ROM and disks, then load it. What is running now will be lost.");
+    ImGui::Spacing();
+    if (ImGui::Button("Switch and load")) {
+        ui.reqStateSetup = A.stateSwitchSlot;
+        A.stateSwitchSlot = -1;
+        ImGui::CloseCurrentPopup();
+    }
+    ImGui::SameLine();
+    if (ImGui::Button("Cancel") || ImGui::IsKeyPressed(ImGuiKey_Escape)) {
+        A.stateSwitchSlot = -1;
+        ImGui::CloseCurrentPopup();
+    }
+    ImGui::EndPopup();
 }
 
 void drawStatesWindow(App& A) {
@@ -156,8 +265,8 @@ void drawStatesWindow(App& A) {
     ImGui::SetNextWindowSize(ImVec2(em * 52, em * 38), ImGuiCond_FirstUseEver);
     centerOnce();
     if (!ImGui::Begin(kStatesWindowTitle, &A.showStates)) { ImGui::End(); return; }
-    theme::dimWrapped("A state is the whole machine, frozen: go back to it whenever you like. Loading one needs the same model, "
-                      "memory and ROM as when it was saved.");
+    theme::dimWrapped("A state is the whole machine, frozen: go back to it whenever you like, even from another "
+                      "Atari model.");
     ImGui::Spacing();
     static int confirm = -1;
     static bool erase = false;
@@ -219,7 +328,7 @@ void drawStatesWindow(App& A) {
             if (erase) {
                 const std::string path = stateSlotPath(A, confirm);
                 std::error_code ec;
-                for (const fs::path& f : {fs::path(path), sidecar(path, ".png"), sidecar(path, ".txt")}) fs::remove(f, ec);
+                for (const fs::path& f : {fs::path(path), sidecar(path, ".png"), sidecar(path, ".txt"), sidecar(path, ".cfg")}) fs::remove(f, ec);
                 g_stale = true;
             } else A.saveSlotReq = confirm;
             ImGui::CloseCurrentPopup();

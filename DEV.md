@@ -99,6 +99,8 @@ src/
                             (RomsWindow.cpp, LevelsWindow.cpp, HelpWindows.cpp, Credits.hpp) ; accueil et
                             journal des messages (WelcomeWindow.cpp, MessagesWindow.cpp).
     StateSlots.{hpp,cpp}    Emplacements d'états avec vignette ; captures d'écran en PNG.
+    VideoRecorder.{hpp,cpp} Enregistrement AVI : fil de compression, son pour horloge (util/AviWriter).
+    SettingsIndex.hpp       Réglages et mots associés : recherche de Configuration et palette.
     FileDialog.{hpp,cpp}    Sélecteur de fichiers du système (_mac.mm, Windows, zenity ou kdialog).
     StScreenView.{hpp,cpp}  `GlScreen` (texture ARGB du Shifter) + passe CRT + les deux
                             cadrages (viewport borne / fenêtre bureau), même zoom adaptatif.

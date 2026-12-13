@@ -111,10 +111,16 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
   lecteur de disquette ([échelle](docs/LLE_HLE.md)).
 - **Thank you**, à propos et raccourcis ; menus et Configuration rangés par groupes, avec une page Interface ; dispositions
   Play, Music et Debug ; voyants des lecteurs. Registres et mémoire ne s’ouvrent plus d’office.
-- **Tests** : `tools/run_gui_windows.py`, dix parcours à la souris et au clavier.
+- **Tests** : `tools/run_gui_windows.py`, quatorze parcours à la souris et au clavier.
 - **Accueil** au premier lancement : une démo, un fichier ou un modèle en un clic ; aussi dans le menu Help.
 - **Ouvrir un fichier** (Ctrl+Alt+O) par le sélecteur du système, pour démarrer dessus ou pour l’insérer en cours de partie.
 - **Dix emplacements d’états**, avec image, date et disquette ; l’état rapide (Ctrl+Alt+F5 et F7) est le premier.
+- **État d’une autre machine** : un emplacement retient son modèle, sa mémoire, sa ROM et ses disques. NeoST propose d’y
+  revenir au lieu de refuser.
+- **Enregistrement vidéo** (Ctrl+Alt+V) : écran et son dans un AVI (MJPEG, PCM), par tranches de 2 Go ; le son sert
+  d’horloge. Le bruit du lecteur n’y est pas.
+- **Bibliothèque** : titres lisibles, tri par colonne, volet de détail avec une image prise après une minute de jeu.
+- **Recherche dans Configuration**, reprise par la palette de commandes.
 - **Capture d’écran** (Ctrl+Alt+S), en PNG, à côté de `neost.cfg`.
 - **Messages** : empilés en bas à gauche, les refus en orange, et gardés dans un journal.
 - **Archives privées** : `tools/make_private_archives.py` réunit les ROM et les médias des tests.

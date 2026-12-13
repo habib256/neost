@@ -58,6 +58,8 @@ inline constexpr char kDiskLibraryWindowTitle[] = ICON_FA_COMPACT_DISC " Disk Li
 // Clé U+F084 (page Dongles) : même plage de police.
 #define ICON_FA_KEY           "\xef\x82\x84"
 
+#define ICON_FA_VIDEO         "\xef\x80\xbd"   // U+F03D
+#define ICON_FA_STOP          "\xef\x81\x8d"   // U+F04D
 #define ICON_FA_CAMERA        "\xef\x80\xb0"   // U+F030
 #define ICON_FA_HOME          "\xef\x80\x95"   // U+F015
 #define ICON_FA_COMMENT       "\xef\x81\xb5"   // U+F075

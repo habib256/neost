@@ -5,6 +5,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "gui/ConfigWindow.hpp"
+#include "gui/SettingsIndex.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -48,7 +49,7 @@ void drawDiskLibraryWindow(App& A, ConfigUi& ui) {
         return;
     }
     const std::string_view status = A.stateMsgFrames > 0 ? std::string_view(A.stateMsg) : std::string_view();
-    drawDiskLibraryPage(ui, archiveCacheRoot(A.exeDir), status);
+    drawDiskLibraryPage(A, ui, archiveCacheRoot(A.exeDir), status);
     ImGui::End();
 }
 
@@ -351,6 +352,9 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
     // Hauteur réservée au pied de page : le message « à jour » tient sur deux lignes
     // dans une fenêtre étroite — sans la deuxième, il déborde sous le bord.
     const float footH = ImGui::GetFrameHeightWithSpacing() + 2.0f * ImGui::GetTextLineHeightWithSpacing();
+    static char query[64] = "";
+    ImGui::SetNextItemWidth(-FLT_MIN);
+    ImGui::InputTextWithHint("##cfgsearch", ICON_FA_SEARCH " Find a setting", query, sizeof query, ImGuiInputTextFlags_EscapeClearsAll);
     // Ancrée sur le côté, la fenêtre est étroite : la navigation se réduit aux icônes et laisse la place à la page.
     const bool narrow = ImGui::GetContentRegionAvail().x < ImGui::GetFontSize() * 42.0f;
     ImGui::BeginChild("##cfgNav", ImVec2(ImGui::GetFontSize() * (narrow ? 2.2f : 10.5f), -footH), ImGuiChildFlags_None);
@@ -362,7 +366,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
             group = page.group;
         }
         ImGui::PushID(int(page.id));
-        if (ImGui::Selectable("##page", A.cfgPage == page.id)) A.cfgPage = page.id;
+        if (ImGui::Selectable("##page", A.cfgPage == page.id)) { A.cfgPage = page.id; A.cfgFind.clear(); query[0] = 0; }
         ImGui::SameLine(ImGui::GetStyle().ItemSpacing.x);
         ImGui::TextColored(A.cfgPage == page.id ? theme::palette().accent : theme::palette().dim, "%s", page.icon);
         if (narrow) theme::tooltip(page.name);
@@ -378,13 +382,33 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
     // du nom est simplement invisible, sans aucun moyen d'aller la voir.
     ImGui::BeginChild("##cfgPage", ImVec2(0, -footH), true, ImGuiWindowFlags_HorizontalScrollbar);
     ImGui::PushFont(nullptr, ImGui::GetStyle().FontSizeBase * 1.3f);
-    ImGui::TextUnformatted(shown->name);
+    ImGui::TextUnformatted(query[0] ? "Settings found" : shown->name);
     ImGui::PopFont();
     ImGui::Separator();
     // Les textes se plient à la largeur VISIBLE ; la barre horizontale ne reste que pour les libellés qu'on ne plie pas.
     ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x);
 
-    switch (A.cfgPage) {
+    if (!A.cfgFind.empty()) {
+        static int foundOn = -1;
+        static std::string found;
+        if (found != A.cfgFind) { found = A.cfgFind; foundOn = A.cfgPage; }
+        if (foundOn != A.cfgPage) { A.cfgFind.clear(); found.clear(); }       // on a changé de page
+        else theme::chip((ICON_FA_SEARCH "  " + A.cfgFind).c_str(), theme::palette().accent);
+    }
+    if (query[0]) {
+        int hits = 0;
+        for (const SettingEntry& s : kSettings) {
+            if (!settingMatches(s, query)) continue;
+            const char* where = "";
+            for (const Page& page : kPages) if (page.id == s.page) where = page.name;
+            ImGui::PushID(hits++);
+            if (ImGui::Selectable(s.label)) { A.cfgPage = s.page; A.cfgFind = s.label; query[0] = 0; }
+            ImGui::PopID();
+            ImGui::SameLine();
+            ImGui::TextDisabled("%s", where);
+        }
+        if (!hits) ImGui::TextDisabled("No setting matches.");
+    } else switch (A.cfgPage) {
     case kCfgMachine: {
         // Le modèle qui TOURNE, pas celui qui est demandé : c'est la ROM qui a le dernier
         // mot (adjustMachineForTos), et le dire ici évite de rechoisir STE en boucle.

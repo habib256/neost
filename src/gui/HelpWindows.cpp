@@ -25,6 +25,7 @@ void drawShortcutsWindow(App& A) {
         {"Machine", "Ctrl+Alt+F5", "save the state of the machine"},
         {"Machine", "Ctrl+Alt+F7", "go back to the saved state"},
         {"Machine", "Ctrl+Alt+S", "take a picture of the screen"},
+        {"Machine", "Ctrl+Alt+V", "start or stop recording a video"},
         {"Machine", "Ctrl+Alt+N", "next instruction, while paused"},
         {"Screen and mouse", "Alt+Enter", "full screen"},
         {"Screen and mouse", "Middle click", "give the mouse to the Atari, or take it back"},

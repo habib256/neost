@@ -41,6 +41,7 @@
 #include "core/Rewind.hpp"        // anneau du retour arrière
 #include "gui/AppConfig.hpp"      // Config (neost.cfg)
 #include "gui/CrtEffectStack.h"   // CrtEffectStack, CrtParams
+#include "gui/VideoRecorder.hpp"
 #include "gui/HeatMapWindow.hpp"   // HeatWindow (carte de chaleur, possédée ci-dessous)
 #include "io/CartridgeKey.hpp"    // CartridgeKey::Model (auto-plug)
 #include "io/DongleTable.hpp"     // neost::DongleRule (auto-plug par image)
@@ -107,7 +108,11 @@ struct App {
     bool saveStateReq = false;
     bool loadStateReq = false;
     int  saveSlotReq = -1, loadSlotReq = -1;   // emplacement d'états (gui/StateSlots), 0 = état rapide
+    int  stateSwitchSlot = -1;                 // état d'une autre machine : la question est posée pour cet emplacement
+    bool stateAfterSwitch = false;             // la machine vient d'être changée pour lui : un refus est définitif
     bool screenshotReq = false;                // Ctrl+Alt+S
+    bool recordReq = false;                    // Ctrl+Alt+V : démarre ou arrête l'enregistrement
+    neost::VideoRecorder recorder;
     int  openFileReq = 0;                      // sélecteur du système : 1 = démarrer dessus, 2 = insérer (Ctrl+Alt+O = 1)
     bool rewindReq = false;                // Ctrl+Alt+R latché dans onKey
     long rewindAt = 0;                     // --rewind-at N : la requête, à la trame N (harnais)
@@ -350,6 +355,7 @@ struct App {
     std::string printerModel = "fx80";     // modèle de l'imprimante (printer_model=)
     bool showCfg = true;                   // fenêtre Configuration
     bool showFloppy = true;                // fenêtre indépendante des disquettes
+    std::string cfgFind;                   // réglage trouvé par la recherche, rappelé en tête de sa page
     int  cfgPage = 0;                      // page courante de la fenêtre Configuration
     bool cfgFocusReq = false;              // amener Configuration au premier plan (onglet ancré caché)
     bool profilesDirty = false;            // un profil vient d'être écrit/supprimé → relire le dossier

@@ -3,6 +3,9 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "gui/MediaPages.hpp"
+#include "gui/App.hpp"
+#include "gui/StateSlots.hpp"
+#include "util/MediaTitle.hpp"
 #include "gui/ConfigWindow.hpp"
 #include "core/Machine.hpp"
 #include "core/TosChoice.hpp"
@@ -249,7 +252,7 @@ std::vector<LibraryDrive> libraryDrives(ConfigUi& ui) {
 
 }  // namespace
 
-void drawDiskLibraryPage(ConfigUi& ui, const std::string& archiveCache, std::string_view status) {
+void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, std::string_view status) {
     using Media = LibraryMedia;
     const auto& disksDir = ui.disksDir;
     const auto* catalog = ui.compDisks;
@@ -292,7 +295,12 @@ void drawDiskLibraryPage(ConfigUi& ui, const std::string& archiveCache, std::str
         Media media;
         const FloppyCompatibility* compatibility;
         std::string mountedAlias;
+        neost::MediaTitle title;
+        std::string titleKey;
     };
+    static std::string selected;                  // chemin montré dans le volet du bas
+    static int sortColumn = 0;
+    static bool sortDown = false;
     struct Result {
         std::size_t index;
         std::string games;
@@ -354,7 +362,12 @@ void drawDiskLibraryPage(ConfigUi& ui, const std::string& archiveCache, std::str
             }
             cache.push_back({libraryPath(path), std::move(rel), std::move(key), info, media,
                              media == Media::Floppy ? findFloppyCompatibility(path) : nullptr,
-                             std::move(alias)});
+                             std::move(alias), {}, {}});
+            Entry& e = cache.back();
+            const std::size_t cut = e.rel.find_last_of('/', e.rel.size() > 1 ? e.rel.size() - 2 : 0);
+            e.title = neost::mediaTitle(cut == std::string::npos ? e.rel : e.rel.substr(cut + 1));
+            if (cut != std::string::npos) e.title.rest += (e.title.rest.empty() ? "" : "   ") + e.rel.substr(0, cut);
+            e.titleKey = floppySearchKey(e.title.title + " " + e.title.rest);
         };
         // Itération manuelle : le range-for lancerait filesystem_error sur un
         // sous-dossier/symlink illisible.
@@ -417,7 +430,10 @@ void drawDiskLibraryPage(ConfigUi& ui, const std::string& archiveCache, std::str
                 add(it->path().string(), rel.generic_string(), Media::Cartridge);
         }
         std::stable_sort(cache.begin(), cache.end(),
-                         [](const Entry& a, const Entry& b) { return a.key < b.key; });
+                         [](const Entry& a, const Entry& b) {
+                             if (sortColumn == 1 && a.media != b.media) return sortDown ? b.media < a.media : a.media < b.media;
+                             return sortColumn == 0 && sortDown ? b.titleKey < a.titleKey : a.titleKey < b.titleKey;
+                         });
     }
 
     std::string_view term(search);
@@ -503,10 +519,9 @@ void drawDiskLibraryPage(ConfigUi& ui, const std::string& archiveCache, std::str
             ui.reqBootLibraryFloppy = physical == Media::Floppy;
         };
 
-        // Le nom d'abord, le dossier ensuite et en gris : c'est lui qui se coupe quand la colonne est étroite.
-        const std::size_t slash = en.rel.find_last_of("/\\");
-        std::string label = slash == std::string::npos ? en.rel : en.rel.substr(slash + 1);
-        const std::string folder = slash == std::string::npos ? std::string() : en.rel.substr(0, slash);
+        // Le titre d'abord ; éditeur, version et dossier ensuite, en gris : eux se coupent quand la colonne est étroite.
+        std::string label = en.title.title;
+        const std::string& folder = en.title.rest;
         if (const auto* info = en.compilation) {
             if (searching) label = info->name + "  |  " + label;
             else           label += "  |  " + info->name;
@@ -518,13 +533,16 @@ void drawDiskLibraryPage(ConfigUi& ui, const std::string& archiveCache, std::str
         ImGui::TableNextColumn();
         // Keep the ID independent of the filename, which can contain ImGui label tokens.
         const ImVec2 rowStart = ImGui::GetCursorScreenPos();
-        if (ImGui::Selectable("##Name", mounted != nullptr, ImGuiSelectableFlags_AllowDoubleClick,
-                              ImVec2(0, ImGui::GetFrameHeight())) && ImGui::IsMouseDoubleClicked(0)) launch();
+        if (ImGui::Selectable("##Name", en.path == selected, ImGuiSelectableFlags_AllowDoubleClick,
+                              ImVec2(0, ImGui::GetFrameHeight()))) {
+            selected = en.path;
+            if (ImGui::IsMouseDoubleClicked(0)) launch();
+        }
         const auto rowEnd = ImGui::GetItemRectMax();
         const bool nameHovered = ImGui::IsItemHovered();
         ImGui::GetWindowDrawList()->PushClipRect(rowStart, rowEnd, true);
         ImGui::GetWindowDrawList()->AddText(ImVec2(rowStart.x, rowStart.y + style.FramePadding.y),
-                                           ImGui::GetColorU32(ImGuiCol_Text), label.c_str());
+                                           (mounted ? ImGui::GetColorU32(theme::palette().accent) : ImGui::GetColorU32(ImGuiCol_Text)), label.c_str());
         if (!folder.empty())
             ImGui::GetWindowDrawList()->AddText(
                 ImVec2(rowStart.x + ImGui::CalcTextSize(label.c_str()).x + ImGui::GetFontSize() * 0.8f, rowStart.y + style.FramePadding.y),
@@ -588,16 +606,25 @@ void drawDiskLibraryPage(ConfigUi& ui, const std::string& archiveCache, std::str
         ImGui::PopID();
     };
 
-    const float footer = status.empty() ? 0.0f : -ImGui::GetTextLineHeightWithSpacing();
-    if (ImGui::BeginTable("Library media", 4, ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable |
+    const Entry* detail = nullptr;
+    if (!selected.empty()) for (const Entry& e : cache) if (e.path == selected) { detail = &e; break; }
+    const float detailH = detail ? ImGui::GetFontSize() * 9.0f + ImGui::GetStyle().ItemSpacing.y * 2 : 0.0f;
+    const float footer = -(status.empty() ? 0.0f : ImGui::GetTextLineHeightWithSpacing()) - detailH;
+    if (ImGui::BeginTable("Library media", 4, ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable | ImGuiTableFlags_Sortable |
                          ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerV, ImVec2(0, footer))) {
         ImGui::TableSetupColumn("Title", ImGuiTableColumnFlags_WidthStretch);
         ImGui::TableSetupColumn("Medium", ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 4.6f);
-        ImGui::TableSetupColumn("##drive", ImGuiTableColumnFlags_WidthFixed, ImGui::CalcTextSize("Boot A:").x + ImGui::GetStyle().FramePadding.x * 2);
-        ImGui::TableSetupColumn("##favorite", ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 2.2f);
+        ImGui::TableSetupColumn("##drive", ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthFixed, ImGui::CalcTextSize("Boot A:").x + ImGui::GetStyle().FramePadding.x * 2);
+        ImGui::TableSetupColumn("##favorite", ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 2.2f);
         ImGui::TableSetupScrollFreeze(0, 1);
         ImGui::TableHeadersRow();
         if (searchChanged || filterChanged) ImGui::SetScrollY(0);
+        if (ImGuiTableSortSpecs* specs = ImGui::TableGetSortSpecs(); specs && specs->SpecsDirty && specs->SpecsCount > 0) {
+            const int column = specs->Specs[0].ColumnIndex;
+            const bool down = specs->Specs[0].SortDirection == ImGuiSortDirection_Descending;
+            if (column != sortColumn || down != sortDown) { sortColumn = column; sortDown = down; cacheTime = -1.0; }   // relu au tour suivant
+            specs->SpecsDirty = false;
+        }
         ImGuiListClipper clipper;
         clipper.Begin(static_cast<int>(results.size()));
         while (clipper.Step()) {
@@ -605,6 +632,56 @@ void drawDiskLibraryPage(ConfigUi& ui, const std::string& archiveCache, std::str
                 drawImage(results[i]);
         }
         ImGui::EndTable();
+    }
+    if (detail) {
+        const float em = ImGui::GetFontSize(), boxH = em * 9.0f, boxW = boxH * 1.45f;
+        const ImVec2 at = ImGui::GetCursorScreenPos();
+        ImDrawList* draw = ImGui::GetWindowDrawList();
+        draw->AddRectFilled(at, ImVec2(at.x + boxW, at.y + boxH), ImGui::GetColorU32(ImGuiCol_FrameBg), 4.0f);
+        ImTextureID tex{};
+        int w = 0, h = 0;
+        if (mediaPicture(A, detail->path, tex, w, h) && w > 0 && h > 0) {
+            const float k = std::min(boxW / float(w), boxH / float(h)), dw = float(w) * k, dh = float(h) * k;
+            const ImVec2 p(at.x + (boxW - dw) * 0.5f, at.y + (boxH - dh) * 0.5f);
+            draw->AddImage(ImTextureRef(tex), p, ImVec2(p.x + dw, p.y + dh));
+        } else {
+            const char* text = "no picture yet";
+            const ImVec2 size = ImGui::CalcTextSize(text);
+            draw->AddText(ImVec2(at.x + (boxW - size.x) * 0.5f, at.y + (boxH - size.y) * 0.5f), ImGui::GetColorU32(ImGuiCol_TextDisabled), text);
+        }
+        ImGui::Dummy(ImVec2(boxW, boxH));
+        if (!tex) theme::tooltip("NeoST takes one after a minute of play. You can also set it yourself.");
+        ImGui::SameLine();
+        if (ImGui::BeginChild("##detail", ImVec2(0, boxH))) {
+            ImGui::PushTextWrapPos(0.0f);
+            ImGui::TextUnformatted(detail->title.title.c_str());
+            theme::dimWrapped("%s", detail->rel.c_str());
+            if (const auto* info = detail->compilation) theme::dimWrapped("%s: %s", info->name.c_str(), info->games.c_str());
+            ImGui::PopTextWrapPos();
+            const bool floppy = detail->media == Media::Floppy || detail->media == Media::Archive;
+            const bool inA = !ui.machine->fdc.mountedPath(0).empty()
+                          && libraryPath(ui.machine->fdc.mountedPath(0)) == detail->path;
+            // Boutons à la suite, repliés quand le volet est étroit.
+            const float right = ImGui::GetCursorScreenPos().x + ImGui::GetContentRegionAvail().x;
+            bool first = true;
+            auto button = [&](const char* label) {
+                const float width = ImGui::CalcTextSize(label).x + ImGui::GetStyle().FramePadding.x * 2;
+                if (!first && ImGui::GetItemRectMax().x + ImGui::GetStyle().ItemSpacing.x + width < right) ImGui::SameLine();
+                first = false;
+                return ImGui::SmallButton(label);
+            };
+            if (floppy) {
+                if (button("Start")) ui.reqStartFloppy = detail->path;
+                theme::tooltip("Insert in drive A and restart");
+                if (button("Insert in A")) { ui.reqMountA = detail->path; ui.reqLibraryFloppyOnly = detail->media == Media::Archive; }
+                if (button("Insert in B")) { ui.reqMountB = detail->path; ui.reqLibraryFloppyOnly = detail->media == Media::Archive; }
+                ImGui::BeginDisabled(!inA);
+                if (button(ICON_FA_CAMERA " Set picture") && writeScreenPng(A, mediaPicturePath(A, detail->path), 400)) forgetMediaPicture();
+                ImGui::EndDisabled();
+                theme::tooltip(inA ? "Use what the Atari shows now as the picture" : "Available while this disk is in drive A");
+            }
+        }
+        ImGui::EndChild();
     }
     if (!status.empty()) {
         ImGui::TextUnformatted(status.data(), status.data() + status.size());

@@ -275,6 +275,10 @@ std::string profileFileName(const std::string& in);
 std::vector<std::string> listProfiles(const std::string& dir);
 bool saveProfile(const std::string& dir, const std::string& name,
                  const Config& c, std::string& err);
+// Matériel et médias d'un état sauvegardé : les seules clés d'un profil qui décident si cet état peut revenir. Les
+// préférences (volume, écran, entrées) n'en sont pas.
+std::string stateSetupText(const Config& c);
+bool loadStateSetup(const std::string& path, Config& c);
 bool loadProfileInto(const std::string& dir, const std::string& name, Config& c);
 bool deleteProfile(const std::string& dir, const std::string& name);
 
