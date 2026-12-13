@@ -1,6 +1,6 @@
 # Community 57
 
-> 49 nodes
+> 50 nodes
 
 ## Key Concepts
 
@@ -29,13 +29,13 @@
 - **msaSides** (1 connections) — `src/io/Fdc.hpp`
 - **msaSpt** (1 connections) — `src/io/Fdc.hpp`
 - **path** (1 connections) — `src/io/Fdc.hpp`
-- *... and 24 more nodes in this community*
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 499](Community_499.md) (8 shared connections)
-- [Community 354](Community_354.md) (7 shared connections)
+- [Community 499](Community_499.md) (12 shared connections)
 - [Community 12](Community_12.md) (4 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files

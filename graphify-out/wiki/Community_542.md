@@ -1,12 +1,13 @@
 # Community 542
 
-> 27 nodes
+> 28 nodes
 
 ## Key Concepts
 
 - **9. BadMooD 2.01 dans Hangar, NeoST face à Hatari (2026-12-10)** (15 connections) — `docs/PERFORMANCE.md`
 - **Performance du cœur NeoST — profil, optimisations, recette de build** (12 connections) — `docs/PERFORMANCE.md`
 - **3. Les optimisations, et ce qu'elles paient** (6 connections) — `docs/PERFORMANCE.md`
+- **6. Ce qui reste sur la table** (4 connections) — `docs/PERFORMANCE.md`
 - **3.5 `busDiag` — un diagnostic éteint qui coûtait à chaque accès bus** (2 connections) — `docs/PERFORMANCE.md`
 - **5. La recette de build : PGO + LTO** (2 connections) — `docs/PERFORMANCE.md`
 - **CoreMark du TT030 en ST-RAM** (2 connections) — `docs/PERFORMANCE.md`
@@ -28,14 +29,14 @@
 - **Influence de la pile et des données** (1 connections) — `docs/PERFORMANCE.md`
 - **⚠ Le piège du PGO, qui coûte le gain sans rien dire** (1 connections) — `docs/PERFORMANCE.md`
 - **Port DSP depuis registre selon la largeur du MOVE** (1 connections) — `docs/PERFORMANCE.md`
-- **Warum, intervalles entre deux écritures du 68030** (1 connections) — `docs/PERFORMANCE.md`
-- *... and 2 more nodes in this community*
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 125](Community_125.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
+- [Community 125](Community_125.md) (3 shared connections)
+- [Community 733](Community_733.md) (2 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 128](Community_128.md) (1 shared connections)
 - [Community 46](Community_46.md) (1 shared connections)
@@ -46,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 33 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 33 (89%)
+- INFERRED: 4 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

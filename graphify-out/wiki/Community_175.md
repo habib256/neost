@@ -1,6 +1,6 @@
 # Community 175
 
-> 39 nodes
+> 40 nodes
 
 ## Key Concepts
 
@@ -29,26 +29,28 @@
 - **_png_dims()** (3 connections) — `tools/run_etalons.py`
 - **rom_is_free()** (3 connections) — `tools/run_etalons.py`
 - **_run_one_buffered()** (3 connections) — `tools/run_etalons.py`
-- *... and 14 more nodes in this community*
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 478](Community_478.md) (9 shared connections)
+- [Community 435](Community_435.md) (7 shared connections)
 - [Community 36](Community_36.md) (6 shared connections)
-- [Community 435](Community_435.md) (5 shared connections)
-- [Community 91](Community_91.md) (2 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 478](Community_478.md) (5 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
+- [Community 576](Community_576.md) (2 shared connections)
 - [Community 253](Community_253.md) (1 shared connections)
 - [Community 161](Community_161.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `tools/check_suite_result.py`
 - `tools/run_etalons.py`
 
 ## Audit Trail
 
-- EXTRACTED: 104 (96%)
+- EXTRACTED: 105 (96%)
 - INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 

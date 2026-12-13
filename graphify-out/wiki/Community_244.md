@@ -1,60 +1,62 @@
 # Community 244
 
-> 24 nodes
+> 55 nodes
 
 ## Key Concepts
 
-- **run()** (26 connections) — `src/headless/Server.cpp`
-- **Slot** (8 connections) — `src/headless/Server.cpp`
-- **.setStePadInput()** (6 connections) — `src/core/Bus.hpp`
-- **.setJoysticks()** (6 connections) — `src/core/Machine.hpp`
-- **applyJoy()** (6 connections) — `src/headless/Server.cpp`
-- **arity()** (5 connections) — `src/headless/Server.cpp`
-- **string** (5 connections)
-- **.setStePads()** (4 connections) — `src/core/Machine.hpp`
-- **words()** (4 connections) — `src/headless/Server.cpp`
-- **parseLong()** (3 connections) — `src/headless/Server.cpp`
-- **reply()** (3 connections) — `src/headless/Server.cpp`
-- **splitFirst()** (3 connections) — `src/headless/Server.cpp`
-- **vector** (3 connections)
-- **.setStePadButtons()** (2 connections) — `src/core/Bus.hpp`
-- **.hostJoystick()** (2 connections) — `src/io/Ikbd.hpp`
-- **Machine** (2 connections)
-- **data** (2 connections) — `src/headless/Server.cpp`
-- **size_t** (1 connections)
-- **Options** (1 connections)
-- **frame** (1 connections) — `src/headless/Server.cpp`
-- **joy0** (1 connections) — `src/headless/Server.cpp`
-- **joy1** (1 connections) — `src/headless/Server.cpp`
-- **joyKnown** (1 connections) — `src/headless/Server.cpp`
-- **used** (1 connections) — `src/headless/Server.cpp`
+- **os** (103 connections)
+- **run_os_judges.py** (34 connections) — `tools/run_os_judges.py`
+- **case_mint_netusbee()** (14 connections) — `tools/run_os_judges.py`
+- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
+- **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
+- **random** (11 connections)
+- **case_mint()** (9 connections) — `tools/run_os_judges.py`
+- **Server** (8 connections) — `tools/drive_explore.py`
+- **main()** (8 connections) — `tools/drive_explore.py`
+- **headless()** (7 connections) — `tools/run_os_judges.py`
+- **case_hddriver()** (7 connections) — `tools/run_os_judges.py`
+- **mint_tree()** (7 connections) — `tools/run_os_judges.py`
+- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
+- **main()** (6 connections) — `tools/run_os_judges.py`
+- **media()** (6 connections) — `tools/run_os_judges.py`
+- **main()** (6 connections) — `tools/run_server_equiv.py`
+- **TcpPeer** (5 connections) — `tools/run_os_judges.py`
+- **EmulatorFailed** (5 connections) — `tools/run_server_equiv.py`
+- **build()** (5 connections) — `tools/make_blitter_programs.py`
+- **judge_mint()** (5 connections) — `tools/run_os_judges.py`
+- **launcher()** (5 connections) — `tools/run_os_judges.py`
+- **make_image()** (5 connections) — `tools/run_os_judges.py`
+- **mp_probe()** (5 connections) — `tools/run_os_judges.py`
+- **rom()** (5 connections) — `tools/run_os_judges.py`
+- **run_bin()** (5 connections) — `tools/run_server_equiv.py`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 352](Community_352.md) (9 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 54](Community_54.md) (3 shared connections)
-- [Community 245](Community_245.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 114](Community_114.md) (2 shared connections)
-- [Community 594](Community_594.md) (2 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 58](Community_58.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 281](Community_281.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 435](Community_435.md) (37 shared connections)
+- [Community 478](Community_478.md) (22 shared connections)
+- [Community 3](Community_3.md) (14 shared connections)
+- [Community 39](Community_39.md) (9 shared connections)
+- [Community 565](Community_565.md) (8 shared connections)
+- [Community 327](Community_327.md) (8 shared connections)
+- [Community 30](Community_30.md) (7 shared connections)
+- [Community 61](Community_61.md) (5 shared connections)
+- [Community 42](Community_42.md) (5 shared connections)
+- [Community 646](Community_646.md) (4 shared connections)
+- [Community 36](Community_36.md) (4 shared connections)
+- [Community 73](Community_73.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/headless/Server.cpp`
-- `src/io/Ikbd.hpp`
+- `tools/drive_explore.py`
+- `tools/make_blitter_programs.py`
+- `tools/run_os_judges.py`
+- `tools/run_server_equiv.py`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (57%)
-- INFERRED: 29 (43%)
+- EXTRACTED: 259 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

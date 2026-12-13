@@ -1,41 +1,41 @@
 # Community 383
 
-> 17 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **LibraryDrive** (13 connections) — `src/gui/MediaPages.cpp`
-- **LibraryMedia** (9 connections) — `src/gui/MediaPages.cpp`
-- **cd** (1 connections) — `src/gui/MediaPages.cpp`
-- **connect** (1 connections) — `src/gui/MediaPages.cpp`
-- **eject** (1 connections) — `src/gui/MediaPages.cpp`
-- **locked** (1 connections) — `src/gui/MediaPages.cpp`
-- **media** (1 connections) — `src/gui/MediaPages.cpp`
-- **mount** (1 connections) — `src/gui/MediaPages.cpp`
-- **mounted** (1 connections) — `src/gui/MediaPages.cpp`
-- **name** (1 connections) — `src/gui/MediaPages.cpp`
-- **All** (1 connections) — `src/gui/MediaPages.cpp`
-- **Archive** (1 connections) — `src/gui/MediaPages.cpp`
-- **Cartridge** (1 connections) — `src/gui/MediaPages.cpp`
-- **Cd** (1 connections) — `src/gui/MediaPages.cpp`
-- **Floppy** (1 connections) — `src/gui/MediaPages.cpp`
-- **Gemdos** (1 connections) — `src/gui/MediaPages.cpp`
-- **HardDisk** (1 connections) — `src/gui/MediaPages.cpp`
+- **tt_mmu030_logic.cpp** (12 connections) — `tests/tt_mmu030_logic.cpp`
+- **Prog** (8 connections) — `tests/tt_mmu030_logic.cpp`
+- **testTtMmu030()** (5 connections) — `tests/tt_mmu030_logic.cpp`
+- **image()** (4 connections) — `tests/tt_mmu030_logic.cpp`
+- **targetImage()** (4 connections) — `tests/tt_mmu030_logic.cpp`
+- **.put()** (3 connections) — `tests/tt_mmu030_logic.cpp`
+- **.store()** (3 connections) — `tests/tt_mmu030_logic.cpp`
+- **testTtMmu030Targets()** (3 connections) — `tests/tt_mmu030_logic.cpp`
+- **vector** (3 connections)
+- **.putLong()** (2 connections) — `tests/tt_mmu030_logic.cpp`
+- **initializer_list** (2 connections)
+- **Relevé d’amorçage** (2 connections) — `docs/TT_BRINGUP.md`
+- **.pc()** (1 connections) — `tests/tt_mmu030_logic.cpp`
+- **w** (1 connections) — `tests/tt_mmu030_logic.cpp`
 
 ## Relationships
 
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 11](Community_11.md) (1 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 65](Community_65.md) (2 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 286](Community_286.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/MediaPages.cpp`
+- `docs/TT_BRINGUP.md`
+- `tests/tt_mmu030_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 29 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

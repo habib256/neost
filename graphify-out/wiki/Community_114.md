@@ -1,68 +1,55 @@
 # Community 114
 
-> 36 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **drawMenuBar()** (25 connections) — `src/gui/AppLoop.cpp`
-- **paletteCommands()** (16 connections) — `src/gui/AppLoop.cpp`
-- **drawToolbar()** (15 connections) — `src/gui/AppLoop.cpp`
-- **handleQuickState()** (15 connections) — `src/gui/AppLoop.cpp`
-- **loadQuickState()** (13 connections) — `src/gui/AppLoop.cpp`
-- **consumeMachineRequests()** (12 connections) — `src/gui/AppLoop.cpp`
-- **Panels.cpp** (12 connections) — `src/gui/Panels.cpp`
-- **Panel** (11 connections) — `src/gui/Panels.hpp`
-- **saveQuickState()** (11 connections) — `src/gui/AppLoop.cpp`
-- **showPanel()** (10 connections) — `src/gui/Panels.cpp`
-- **.count()** (9 connections) — `src/core/Rewind.hpp`
-- **consumeSessionRequests()** (9 connections) — `src/gui/AppLoop.cpp`
-- **.lastStateError()** (8 connections) — `src/core/Machine.hpp`
-- **.setLoopback()** (8 connections) — `src/io/MidiAcia.hpp`
-- **toggleDesktopPause()** (8 connections) — `src/gui/AppLoop.cpp`
-- **layouts()** (8 connections) — `src/gui/Panels.cpp`
-- **applyLayout()** (7 connections) — `src/gui/Panels.cpp`
-- **.masterVolume()** (6 connections) — `src/audio/Audio.hpp`
-- **panels()** (6 connections) — `src/gui/Panels.cpp`
-- **.setMasterVolume()** (5 connections) — `src/audio/Audio.hpp`
-- **.cancelKioskInject()** (4 connections) — `src/gui/App.hpp`
-- **findPanel()** (4 connections) — `src/gui/Panels.cpp`
-- **applyPanelFocus()** (3 connections) — `src/gui/Panels.cpp`
-- **App** (3 connections)
-- **size_t** (2 connections)
-- *... and 11 more nodes in this community*
+- **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
+- **D56** (28 connections) — `tools/run_falcon_dsp.py`
+- **main()** (20 connections) — `tools/run_falcon_dsp.py`
+- **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
+- **.label()** (12 connections) — `tools/run_falcon_dsp.py`
+- **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
+- **.jmp()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.wait()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_burst()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_emit()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p1()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.alu()** (10 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p5()** (10 connections) — `tools/run_falcon_dsp.py`
+- **.to_htx()** (9 connections) — `tools/run_falcon_dsp.py`
+- **.from_hrx()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.movei()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.do()** (6 connections) — `tools/run_falcon_dsp.py`
+- **check_load()** (5 connections) — `tools/run_falcon_dsp.py`
+- **lod()** (5 connections) — `tools/run_falcon_dsp.py`
+- **check_streams()** (4 connections) — `tools/run_falcon_dsp.py`
+- **.here()** (4 connections) — `tools/run_falcon_dsp.py`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (18 shared connections)
-- [Community 699](Community_699.md) (17 shared connections)
-- [Community 573](Community_573.md) (15 shared connections)
-- [Community 47](Community_47.md) (9 shared connections)
-- [Community 281](Community_281.md) (7 shared connections)
-- [Community 588](Community_588.md) (7 shared connections)
-- [Community 223](Community_223.md) (6 shared connections)
-- [Community 79](Community_79.md) (5 shared connections)
-- [Community 1](Community_1.md) (3 shared connections)
-- [Community 62](Community_62.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 172](Community_172.md) (3 shared connections)
+- [Community 139](Community_139.md) (15 shared connections)
+- [Community 3](Community_3.md) (12 shared connections)
+- [Community 52](Community_52.md) (11 shared connections)
+- [Community 646](Community_646.md) (3 shared connections)
+- [Community 435](Community_435.md) (3 shared connections)
+- [Community 478](Community_478.md) (3 shared connections)
+- [Community 760](Community_760.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/CASE_STUDIES.md`
-- `src/audio/Audio.hpp`
-- `src/core/Machine.hpp`
-- `src/core/Rewind.hpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/Panels.cpp`
-- `src/gui/Panels.hpp`
-- `src/io/MidiAcia.hpp`
+- `tools/run_falcon_dsp.py`
+- `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 92 (51%)
-- INFERRED: 88 (49%)
+- EXTRACTED: 100 (54%)
+- INFERRED: 86 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -913,6 +913,7 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
         // @ f0736b24, mode automatique : stat() de sFileName). Une .stx mise en lecture
         // seule par l'utilisateur restait inscriptible — et son .wd1772 grossissait.
         dk.writeProtect = !hostFileWritable(path);
+        dk.writeProtectTab = false;
         updateFloppyDensity(drive & 1);
         // Fichier compagnon des écritures (cf. Hatari STX_FileNameToSave) : on
         // remplace l'extension .stx (ou .ipf) par .wd1772 et on recharge les
@@ -1042,6 +1043,7 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
     // en-tête .msa/.dim reconnu mais indécodable, ou .dim à en-tête lâche. Y écrire
     // détruirait le fichier (les STX ont leur propre branche, plus haut).
     dk.writeProtect = !dk.raw || !hostFileWritable(path);
+    dk.writeProtectTab = false;
 
     // Densité déduite de la géométrie (18 spt → HD 1,44 Mo, 36 spt → ED) — sur
     // Mega STE et TT AJAX, TOS doit accorder $FF860E à cette densité pour lire le disque.
@@ -1073,6 +1075,8 @@ void Fdc::eject(int drive) {
     dk.imgType = FloppyDisk::IMG_ST;
     dk.path.clear();
     dk.wd1772Path.clear();
+    dk.writeProtect = false;
+    dk.writeProtectTab = false;
     // FDC_EjectFloppy coupe immédiatement l'index du lecteur éjecté.
     // Sans cela, STR expose encore le créneau de la dernière impulsion.
     if ((drive & 1) == driveSel_) indexTime_ = 0;
@@ -1790,7 +1794,7 @@ uint8_t Fdc::writeSectorST(uint8_t track, uint8_t sector, uint8_t side, int size
     // [D] Hatari floppy.c:962 @ f0736b24 — Floppy_WriteSectors refuse aussi, mais sa
     //     convention d'échec (RNF) n'est pas un comportement de la puce : non portée.
     if (!selectedHeadPresent() || !drive_[driveSel_].present()) return STR_RNF;
-    if (wprt(drive_[driveSel_]))  return STR_WPRT;
+    if (diskWriteProtected(driveSel_)) return STR_WPRT;
     if (drive_[driveSel_].imgType == FloppyDisk::IMG_STX) return writeSectorStx(size);
     if (auto* ov = stOverrideHere()) {
         auto* s = stOverrideFound(ov);
@@ -1923,7 +1927,7 @@ uint8_t Fdc::writeTrackBuffer() {
     FloppyDisk& dk = drive_[driveSel_];
     // Même garde que writeSectorST : le lecteur a pu changer depuis le test WPRT du
     // démarrage de la commande. Rien n'est écrit sur un disque protégé.
-    if (wprt(dk)) return STR_WPRT;   // [B] WD177X-00 p. 1-4 : terminé avec WRITE PROTECT
+    if (diskWriteProtected(driveSel_)) return STR_WPRT;   // [B] WD177X-00 p. 1-4 : terminé avec WRITE PROTECT
     // Sans tête sur cette face, le flux DMA ne peut pas altérer le support.
     if (!selectedHeadPresent()) return 0;
     if (dk.imgType == FloppyDisk::IMG_STX) return writeTrackStx();
@@ -3121,7 +3125,7 @@ int Fdc::updateWriteSectors() {
         // sur WRITE PROTECT ([B] WD177X-00 p. 1-9). Ne tester la languette que d'un
         // disque PRÉSENT laissait la commande chercher un ID sous une tête sans média :
         // BUSY sans fin, INTRQ jamais levée.
-        if (driveSel_ >= 0 && (!drive_[driveSel_].present() || wprt(drive_[driveSel_]))) {
+        if (driveSel_ >= 0 && (!drive_[driveSel_].present() || diskWriteProtected(driveSel_))) {
             updateStr(0, STR_WPRT);
             fdcCycles = cmdComplete(true);
             break;
@@ -3350,7 +3354,7 @@ int Fdc::updateWriteTrack() {
         // plus un tour si l'index tombe dans ces 3 octets. Compteur DMA nul : [F], cf. WS.
         // Sans disquette : WPRT, comme WRITE SECTOR ci-dessus ([B] p. 1-14 ; règle du
         // lecteur vide [D] fdc.c:4875-4880 @ f0736b24).
-        if (driveSel_ >= 0 && (!drive_[driveSel_].present() || wprt(drive_[driveSel_]))) {
+        if (driveSel_ >= 0 && (!drive_[driveSel_].present() || diskWriteProtected(driveSel_))) {
             updateStr(0, STR_WPRT);
             fdcCycles = cmdComplete(true);
             break;
@@ -3686,8 +3690,8 @@ uint8_t Fdc::read8(uint32_t addr) {
                             // [B] WD177X-00 p. 1-8 : CRC garde le verdict du verify type I, cf. verifyTrack.
                             // [D] fdc.c:4872 @ f0736b24 l'efface à chaque lecture, sans source : la fiche prime.
                             // [D] fdc.c:4875-4880 @ f0736b24 : sans disque, le lecteur se lit protégé.
-                            if (!dk.present() || wprt(dk)) updateStr(0, STR_WPRT);
-                            else                                     updateStr(STR_WPRT, 0);
+                            if (!dk.present() || diskWriteProtected(driveSel_)) updateStr(0, STR_WPRT);
+                            else updateStr(STR_WPRT, 0);
                             // Créneau de transition média (éjection) → force WPRT, ce que TOS
                             // lit après un Restore pour détecter le changement de disquette
                             // ([D] fdc.c:217-225 @ f0736b24, d'après un TOS 1.02 non relu ici).

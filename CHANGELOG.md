@@ -10,7 +10,8 @@ l'ordre inverse. Version courante : **0.7.6**.
 
 - **Bibliothèque des médias** : disquettes, disques durs, dossiers et ZIP GEMDOS, cartouches
   et CD-ROM dans une seule fenêtre, avec recherche, favoris et récents. Les médias montés
-  figurent en tête, avec leur bouton d’éjection.
+  figurent en tête, avec leur bouton d’éjection et, pour les disquettes, un cadenas
+  qui bascule la protection en écriture vue par l’Atari.
 - **Un ZIP de programmes s’ouvre en C:**, sur le bureau comme sur la page web.
 - **Images Steem `.stt`** : lecture, écriture de secteurs et formatage de pistes.
 - **Vitesse de la machine** de 25 % à 400 %, périphériques compris, dans la barre d’outils,

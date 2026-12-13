@@ -1,35 +1,37 @@
 # Community 613
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Segment** (12 connections) — `src/core/HeatMapView.hpp`
-- **segmentOf()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **firstCell** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **row0** (1 connections) — `src/core/HeatMapView.hpp`
-- **rows** (1 connections) — `src/core/HeatMapView.hpp`
-- **Layout** (1 connections)
+- **FirstResetRig** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **testSccFirstErrorReset()** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **scc_first_error_reset_logic.cpp** (6 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.FirstResetRig()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **main()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **Scc** (1 connections)
+- **channel** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **scc** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (3 shared connections)
-- [Community 221](Community_221.md) (2 shared connections)
-- [Community 65](Community_65.md) (2 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
-- `src/gui/HeatMapCanvas.cpp`
+- `tests/scc_first_error_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (86%)
+- INFERRED: 4 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,46 +1,33 @@
 # Community 537
 
-> 16 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
-- **function** (8 connections)
-- **.PsgBusRig()** (5 connections) — `tests/psg_odd_write_logic.cpp`
-- **.PsgResetRig()** (5 connections) — `tests/psg_reset_logic.cpp`
-- **.setPortBSink()** (4 connections) — `src/core/YM2149.hpp`
-- **.setPrinterSink()** (4 connections) — `src/core/YM2149.hpp`
-- **.setRegWriteHook()** (3 connections) — `src/core/YM2149.hpp`
-- **.setPortReadHook()** (2 connections) — `src/core/YM2149.hpp`
-- **vector** (1 connections)
-- **Bus** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **portA** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **portB** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **printed** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **psg** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
+- **.claimsFpu()** (2 connections) — `src/core/Bus.hpp`
+- **3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache** (2 connections) — `TODO.md`
+- **3.1 GLUE, MMU, Shifter — vidéo et bus** (1 connections) — `TODO.md`
+- **3.2 MFP 68901** (1 connections) — `TODO.md`
+- **3.3 Blitter** (1 connections) — `TODO.md`
+- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (1 connections) — `TODO.md`
+- **3.8 TOS, GEMDOS, cartouche** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 187](Community_187.md) (5 shared connections)
-- [Community 28](Community_28.md) (5 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 299](Community_299.md) (1 shared connections)
-- [Community 543](Community_543.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/YM2149.hpp`
-- `tests/psg_odd_write_logic.cpp`
-- `tests/psg_reset_logic.cpp`
+- `TODO.md`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (72%)
-- INFERRED: 9 (28%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

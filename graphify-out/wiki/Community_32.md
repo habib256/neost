@@ -1,70 +1,78 @@
 # Community 32
 
-> 64 nodes
+> 73 nodes
 
 ## Key Concepts
 
-- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
-- **Refermés** (14 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.billCycles()** (13 connections) — `src/core/Blitter.hpp`
-- **Cartographie Hatari ↔ NeoST — audit de correspondance** (13 connections) — `docs/HATARI_MAPPING.md`
-- **8. Blitter (blitter.c)** (11 connections) — `docs/HATARI_MAPPING.md`
-- **.runMfpTimersTo()** (10 connections) — `src/core/Scheduler.hpp`
-- **testMfpGpipComposite()** (10 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **.rebaseQuantumAndSync()** (9 connections) — `src/core/Cpu68k.hpp`
-- **.inRun()** (9 connections) — `src/core/Cpu68k.hpp`
-- **.scanNextDue()** (9 connections) — `src/core/Scheduler.hpp`
-- **.syncTo()** (9 connections) — `src/core/Scheduler.hpp`
-- **Les cycles volés par le blitter avancent enfin l'horloge des timers (2026-08-25)** (8 connections) — `CHANGELOG.md`
-- **.setXsintLine()** (7 connections) — `src/io/Mfp.hpp`
-- **serialLoopbackSelfTest()** (7 connections) — `src/headless/main_headless.cpp`
-- **.addStolenCycles()** (6 connections) — `src/core/Scheduler.hpp`
-- **3. MFP 68901 (mfp.c)** (6 connections) — `docs/HATARI_MAPPING.md`
-- **9. CPU / cycles / ordonnanceur (cycInt.c, cycles.c, clocks_timings.c, hatari-glue.c, newcpu.c)** (6 connections) — `docs/HATARI_MAPPING.md`
-- **StateSources** (5 connections) — `src/core/Scheduler.hpp`
-- **.setMfp()** (5 connections) — `src/core/DmaSound.hpp`
-- **.updateTimers()** (5 connections) — `src/io/Mfp.hpp`
-- **.setDispatchHooks()** (5 connections) — `src/core/Scheduler.hpp`
-- **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
-- **function** (5 connections)
-- **P1 — Timing systémique (dérives d'horloge, phase CPU↔faisceau)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **.setHasDmaSound()** (4 connections) — `src/io/Mfp.hpp`
-- *... and 39 more nodes in this community*
+- **machineHas68030()** (47 connections) — `src/core/MachineType.hpp`
+- **runDueFrames()** (44 connections) — `src/gui/AppLoop.cpp`
+- **run()** (26 connections) — `src/headless/Server.cpp`
+- **drawStatusBar()** (23 connections) — `src/gui/AppLoop.cpp`
+- **.width()** (21 connections) — `src/core/Shifter.hpp`
+- **.height()** (19 connections) — `src/core/Shifter.hpp`
+- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
+- **.pixels()** (17 connections) — `src/core/Shifter.hpp`
+- **toggleRecording()** (16 connections) — `src/gui/AppLoop.cpp`
+- **present()** (15 connections) — `src/gui/LevelsWindow.cpp`
+- **Machine::finalizeFrame_()** (14 connections) — `src/core/Machine.cpp`
+- **frameRect()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **.serializeIdentity()** (10 connections) — `src/io/Ncr5380.hpp`
+- **.mountedPath()** (10 connections) — `src/io/Acsi.hpp`
+- **.recording()** (10 connections) — `src/gui/VideoRecorder.hpp`
+- **frameScale()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **.mountedPath()** (9 connections) — `src/io/Ncr5380.hpp`
+- **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **Slot** (8 connections) — `src/headless/Server.cpp`
+- **.setJoystick()** (8 connections) — `src/io/Ikbd.hpp`
+- **.mountedPath()** (8 connections) — `src/io/FalconIde.hpp`
+- **.active()** (8 connections) — `src/io/GemdosHd.hpp`
+- **beginDraw()** (8 connections) — `src/gui/AppLoop.cpp`
+- **geometryFor()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **presentVideo()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
-- [Community 87](Community_87.md) (26 shared connections)
-- [Community 71](Community_71.md) (15 shared connections)
-- [Community 102](Community_102.md) (10 shared connections)
-- [Community 6](Community_6.md) (10 shared connections)
-- [Community 187](Community_187.md) (8 shared connections)
+- [Community 699](Community_699.md) (28 shared connections)
+- [Community 10](Community_10.md) (22 shared connections)
+- [Community 54](Community_54.md) (18 shared connections)
+- [Community 58](Community_58.md) (14 shared connections)
+- [Community 223](Community_223.md) (13 shared connections)
+- [Community 245](Community_245.md) (13 shared connections)
+- [Community 47](Community_47.md) (9 shared connections)
+- [Community 20](Community_20.md) (8 shared connections)
 - [Community 27](Community_27.md) (7 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 12](Community_12.md) (4 shared connections)
-- [Community 699](Community_699.md) (4 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
-- [Community 24](Community_24.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
+- [Community 281](Community_281.md) (7 shared connections)
+- [Community 733](Community_733.md) (7 shared connections)
+- [Community 548](Community_548.md) (6 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/PERFORMANCE.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/core/Blitter.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/DmaSound.hpp`
-- `src/core/Scheduler.hpp`
-- `src/headless/main_headless.cpp`
-- `src/io/Mfp.hpp`
-- `tests/mfp_gpip_composite_logic.cpp`
+- `src/audio/Audio.hpp`
+- `src/audio/MidiInHost.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/Shifter.hpp`
+- `src/gui/App.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/DebugWindows.cpp`
+- `src/gui/LevelsWindow.cpp`
+- `src/gui/VideoRecorder.hpp`
+- `src/headless/Server.cpp`
+- `src/io/Acsi.hpp`
+- `src/io/Dsp56001.hpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/Ikbd.hpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 122 (55%)
-- INFERRED: 100 (45%)
+- EXTRACTED: 162 (38%)
+- INFERRED: 267 (62%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 195
 
-> 93 nodes
+> 89 nodes
 
 ## Key Concepts
 
@@ -13,14 +13,11 @@
 - **Fdc::acsiDmaTransfer()** (17 connections) — `src/io/Fdc.cpp`
 - **FDC WD1772 et DMA** (14 connections) — `docs/MAME_DIVERGENCES.md`
 - **4. FDC / DMA disque / ACSI (fdc.c, floppy.c, floppies/*, hdc.c)** (13 connections) — `docs/HATARI_MAPPING.md`
-- **dmaAddressMask()** (10 connections) — `src/io/Fdc.cpp`
-- **Fdc::onFalconScsiEvent()** (9 connections) — `src/io/Fdc.cpp`
 - **.falconScsiWrite()** (6 connections) — `src/io/Fdc.hpp`
-- **.mediaCopyBytes()** (6 connections) — `src/io/Fdc.hpp`
+- **.registerWait()** (6 connections) — `src/io/Fdc.hpp`
 - **.writeDmaAddressByte()** (6 connections) — `src/io/Fdc.hpp`
 - **.wrFdc()** (5 connections) — `src/core/Bus.hpp`
 - **.falconScsiRead()** (5 connections) — `src/io/Fdc.hpp`
-- **.registerWait()** (5 connections) — `src/io/Fdc.hpp`
 - **.syncFalconScsiIrq()** (5 connections) — `src/io/Fdc.hpp`
 - **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
 - **.reg()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
@@ -29,22 +26,25 @@
 - **.clearHdcIrq()** (4 connections) — `src/io/Fdc.hpp`
 - **.dmaResetFifo()** (4 connections) — `src/io/Fdc.hpp`
 - **.readReg()** (4 connections) — `src/io/Ncr5380.hpp`
-- *... and 68 more nodes in this community*
+- **.mode()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.prepare()** (4 connections) — `tests/acsi_transfer_logic.cpp`
+- *... and 64 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (32 shared connections)
-- [Community 354](Community_354.md) (19 shared connections)
-- [Community 103](Community_103.md) (13 shared connections)
-- [Community 14](Community_14.md) (12 shared connections)
-- [Community 548](Community_548.md) (10 shared connections)
-- [Community 187](Community_187.md) (9 shared connections)
-- [Community 87](Community_87.md) (7 shared connections)
+- [Community 12](Community_12.md) (29 shared connections)
+- [Community 103](Community_103.md) (14 shared connections)
+- [Community 499](Community_499.md) (13 shared connections)
+- [Community 87](Community_87.md) (9 shared connections)
+- [Community 548](Community_548.md) (9 shared connections)
+- [Community 24](Community_24.md) (7 shared connections)
+- [Community 51](Community_51.md) (7 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
 - [Community 165](Community_165.md) (5 shared connections)
-- [Community 408](Community_408.md) (5 shared connections)
+- [Community 228](Community_228.md) (5 shared connections)
 - [Community 241](Community_241.md) (5 shared connections)
 - [Community 197](Community_197.md) (5 shared connections)
-- [Community 158](Community_158.md) (5 shared connections)
 
 ## Source Files
 
@@ -63,8 +63,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 146 (40%)
-- INFERRED: 221 (60%)
+- EXTRACTED: 128 (37%)
+- INFERRED: 220 (63%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 183
 
-> 25 nodes
+> 26 nodes
 
 ## Key Concepts
 
@@ -23,39 +23,40 @@
 - **testFalconDspStreamResume()** (5 connections) — `tests/bus030_logic.cpp`
 - **testFalconDspWordWrite()** (5 connections) — `tests/bus030_logic.cpp`
 - **testTt()** (5 connections) — `tests/bus030_logic.cpp`
-- **.send()** (4 connections) — `tests/selftest_logic.cpp`
-- **Machine** (4 connections)
-- **initializer_list** (3 connections)
+- **Machine** (5 connections)
+- **10. Suites du Falcon et travaux communs** (5 connections) — `TODO.md`
+- **2026-12-10 — MOVE du 68030 au tableau du manuel, port du DSP recalé** (3 connections) — `CHANGELOG.md`
 - **MC68030, comparaisons et appels de sous-programmes (2026-12-11)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
 - **vector** (2 connections)
 - **2026-12-04 — Cycles de bus du 68030 sur le Falcon et le TT** (2 connections) — `CHANGELOG.md`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 86](Community_86.md) (8 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
+- [Community 247](Community_247.md) (8 shared connections)
 - [Community 405](Community_405.md) (2 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 - [Community 282](Community_282.md) (1 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 - [Community 225](Community_225.md) (1 shared connections)
 - [Community 41](Community_41.md) (1 shared connections)
-- [Community 112](Community_112.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
-- [Community 707](Community_707.md) (1 shared connections)
 - [Community 171](Community_171.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 699](Community_699.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `TODO.md`
 - `extern/moira/NEOST_VENDOR.md`
 - `tests/bus030_logic.cpp`
-- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 89 (85%)
-- INFERRED: 16 (15%)
+- EXTRACTED: 89 (82%)
+- INFERRED: 19 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

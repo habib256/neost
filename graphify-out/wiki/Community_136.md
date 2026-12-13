@@ -1,53 +1,62 @@
 # Community 136
 
-> 29 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.cr()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **.send()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **.ready()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.monitorDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.rxDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.warm()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.count()** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **initializer_list** (1 connections)
-- **pair** (1 connections)
-- **vector** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **got** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- *... and 4 more nodes in this community*
+- **.read8()** (43 connections) — `src/io/Scc.hpp`
+- **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **testSccRxErrorIrq()** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **ResetRig** (11 connections) — `tests/scc_channel_reset_logic.cpp`
+- **PriorityRig** (9 connections) — `tests/scc_ack_priority_logic.cpp`
+- **scc_rx_error_irq_logic.cpp** (6 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.control()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.pending()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.vector()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.write()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.acknowledge()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.configure()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.resetChannel()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.ResetRig()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.pending()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.overflow()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.ErrorIrqRig()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 187](Community_187.md) (5 shared connections)
-- [Community 87](Community_87.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
+- [Community 81](Community_81.md) (17 shared connections)
+- [Community 85](Community_85.md) (6 shared connections)
+- [Community 24](Community_24.md) (6 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 447](Community_447.md) (3 shared connections)
+- [Community 423](Community_423.md) (2 shared connections)
+- [Community 503](Community_503.md) (2 shared connections)
+- [Community 428](Community_428.md) (2 shared connections)
+- [Community 613](Community_613.md) (2 shared connections)
+- [Community 560](Community_560.md) (2 shared connections)
+- [Community 446](Community_446.md) (2 shared connections)
+- [Community 539](Community_539.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_monitor_logic.cpp`
-- `tests/ikbd_sci_framing_logic.cpp`
+- `src/io/Scc.hpp`
+- `tests/scc_ack_priority_logic.cpp`
+- `tests/scc_channel_reset_logic.cpp`
+- `tests/scc_rx_error_irq_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (80%)
-- INFERRED: 8 (20%)
+- EXTRACTED: 66 (57%)
+- INFERRED: 49 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

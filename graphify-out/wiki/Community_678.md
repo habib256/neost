@@ -1,28 +1,25 @@
 # Community 678
 
-> 5 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **ColorWrite** (6 connections) — `src/core/Shifter.hpp`
-- **colour** (1 connections) — `src/core/Shifter.hpp`
-- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
-- **index** (1 connections) — `src/core/Shifter.hpp`
-- **pc** (1 connections) — `src/core/Shifter.hpp`
+- **retro_get_proc_address_interface** (3 connections) — `src/libretro/libretro.h`
+- **retro_get_proc_address_t** (1 connections)
+- **get_proc_address** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

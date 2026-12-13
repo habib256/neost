@@ -1,54 +1,40 @@
 # Community 248
 
-> 22 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **SRes** (44 connections) — `extern/lzma/7zTypes.h`
-- **7zStream.c** (19 connections) — `extern/lzma/7zStream.c`
-- **ILookInStreamPtr** (9 connections)
-- **LookInStream_SeekTo()** (5 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Seek()** (5 connections) — `extern/lzma/7zStream.c`
-- **memSeek()** (5 connections) — `src/util/Archive.cpp`
-- **LookInStream_LookRead()** (4 connections) — `extern/lzma/7zStream.c`
-- **LookInStream_Read()** (4 connections) — `extern/lzma/7zStream.c`
-- **LookInStream_Read2()** (4 connections) — `extern/lzma/7zStream.c`
-- **SecToLook_Read()** (4 connections) — `extern/lzma/7zStream.c`
-- **SeqInStream_ReadByte()** (4 connections) — `extern/lzma/7zStream.c`
-- **ISeqInStreamPtr** (4 connections)
-- **LookToRead2_Look_Exact()** (3 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Look_Lookahead()** (3 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Read()** (3 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Skip()** (3 connections) — `extern/lzma/7zStream.c`
-- **SecToRead_Read()** (3 connections) — `extern/lzma/7zStream.c`
-- **SeqInStream_ReadMax()** (3 connections) — `extern/lzma/7zStream.c`
-- **memRead()** (3 connections) — `src/util/Archive.cpp`
-- **ESzSeek** (3 connections) — `extern/lzma/7zTypes.h`
-- **Int64** (3 connections) — `extern/lzma/7zTypes.h`
-- **ISeekInStreamPtr** (2 connections)
+- **Options** (19 connections) — `src/core/HeatMapView.hpp`
+- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
+- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
+- **fadeFrames** (1 connections) — `src/core/HeatMapView.hpp`
+- **fill** (1 connections) — `src/core/HeatMapView.hpp`
+- **glow** (1 connections) — `src/core/HeatMapView.hpp`
+- **inspector** (1 connections) — `src/core/HeatMapView.hpp`
+- **minimap** (1 connections) — `src/core/HeatMapView.hpp`
+- **regions** (1 connections) — `src/core/HeatMapView.hpp`
+- **rowCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **show** (1 connections) — `src/core/HeatMapView.hpp`
+- **showCartIo** (1 connections) — `src/core/HeatMapView.hpp`
+- **showRom** (1 connections) — `src/core/HeatMapView.hpp`
+- **showTtRam** (1 connections) — `src/core/HeatMapView.hpp`
+- **stRamBanks** (1 connections) — `src/core/HeatMapView.hpp`
+- **symbols** (1 connections) — `src/core/HeatMapView.hpp`
+- **trail** (1 connections) — `src/core/HeatMapView.hpp`
+- **video** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 349](Community_349.md) (14 shared connections)
-- [Community 285](Community_285.md) (8 shared connections)
-- [Community 186](Community_186.md) (7 shared connections)
-- [Community 164](Community_164.md) (6 shared connections)
-- [Community 376](Community_376.md) (3 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 356](Community_356.md) (1 shared connections)
-- [Community 305](Community_305.md) (1 shared connections)
+- [Community 65](Community_65.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zStream.c`
-- `extern/lzma/7zTypes.h`
-- `src/util/Archive.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 90 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 19 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,30 +1,37 @@
 # Community 672
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **FalconMonitor** (7 connections) — `src/core/Bus.hpp`
-- **Bus::falconMonitorType()** (4 connections) — `src/core/Bus.cpp`
-- **Mono** (1 connections) — `src/core/Bus.hpp`
-- **Rgb** (1 connections) — `src/core/Bus.hpp`
-- **Tv** (1 connections) — `src/core/Bus.hpp`
-- **Vga** (1 connections) — `src/core/Bus.hpp`
+- **AviWriter.cpp** (12 connections) — `src/util/AviWriter.cpp`
+- **.put()** (8 connections) — `src/util/AviWriter.hpp`
+- **.chunk()** (7 connections) — `src/util/AviWriter.hpp`
+- **.u32()** (6 connections) — `src/util/AviWriter.hpp`
+- **.video()** (6 connections) — `src/util/AviWriter.hpp`
+- **AviWriter::close()** (5 connections) — `src/util/AviWriter.cpp`
+- **AviWriter::header()** (5 connections) — `src/util/AviWriter.cpp`
+- **.u16()** (4 connections) — `src/util/AviWriter.hpp`
+- **size_t** (4 connections)
 
 ## Relationships
 
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 172](Community_172.md) (2 shared connections)
+- [Community 325](Community_325.md) (9 shared connections)
+- [Community 763](Community_763.md) (4 shared connections)
+- [Community 590](Community_590.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
+- `src/util/AviWriter.cpp`
+- `src/util/AviWriter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 29 (78%)
+- INFERRED: 8 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

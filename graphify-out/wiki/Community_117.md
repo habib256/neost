@@ -7,10 +7,10 @@
 - **testPacing()** (21 connections) — `tests/selftest_logic.cpp`
 - **AudioPacer** (15 connections) — `src/core/Pacing.hpp`
 - **FramePacer** (13 connections) — `src/core/Pacing.hpp`
+- **Chasse aux P3 ; format d'état v67 (2026-11-12)** (8 connections) — `CHANGELOG.md`
 - **.resync()** (7 connections) — `src/core/Pacing.hpp`
 - **.runDue()** (7 connections) — `src/core/Pacing.hpp`
 - **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
-- **Chasse aux P3 ; format d'état v67 (2026-11-12)** (7 connections) — `CHANGELOG.md`
 - **.due()** (6 connections) — `src/core/Pacing.hpp`
 - **frameMillis()** (6 connections) — `src/core/Pacing.hpp`
 - **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Community 405](Community_405.md) (9 shared connections)
-- [Community 94](Community_94.md) (5 shared connections)
-- [Community 24](Community_24.md) (5 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
+- [Community 127](Community_127.md) (9 shared connections)
+- [Community 583](Community_583.md) (4 shared connections)
+- [Community 483](Community_483.md) (3 shared connections)
 - [Community 113](Community_113.md) (3 shared connections)
+- [Community 614](Community_614.md) (3 shared connections)
 - [Community 364](Community_364.md) (3 shared connections)
 - [Community 130](Community_130.md) (3 shared connections)
 - [Community 594](Community_594.md) (2 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 - [Community 237](Community_237.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 435](Community_435.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,7 +55,7 @@
 ## Audit Trail
 
 - EXTRACTED: 57 (61%)
-- INFERRED: 36 (39%)
+- INFERRED: 37 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

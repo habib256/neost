@@ -1,78 +1,78 @@
 # Community 127
 
-> 165 nodes
+> 209 nodes
 
 ## Key Concepts
 
 - **cstdint** (197 connections)
-- **Bus.hpp** (97 connections) — `src/core/Bus.hpp`
+- **algorithm** (161 connections)
+- **Bus.cpp** (134 connections) — `src/core/Bus.cpp`
+- **Bus.hpp** (95 connections) — `src/core/Bus.hpp`
+- **Pacing.hpp** (78 connections) — `src/core/Pacing.hpp`
+- **cstdlib** (71 connections)
+- **Scheduler.hpp** (67 connections) — `src/core/Scheduler.hpp`
 - **StateArchive.hpp** (66 connections) — `src/core/StateArchive.hpp`
 - **functional** (57 connections)
-- **Bus.hpp** (52 connections) — `src/core/Bus.hpp`
-- **Machine.hpp** (52 connections) — `src/core/Machine.hpp`
-- **cstddef** (51 connections)
-- **array** (50 connections)
-- **libretro_frontier_logic.cpp** (30 connections) — `tests/libretro_frontier_logic.cpp`
-- **Mfp.hpp** (27 connections) — `src/io/Mfp.hpp`
-- **YM2149.hpp** (26 connections) — `src/core/YM2149.hpp`
+- **Shifter.cpp** (55 connections) — `src/core/Shifter.cpp`
+- **Bus.hpp** (54 connections) — `src/core/Bus.hpp`
+- **Machine.hpp** (53 connections) — `src/core/Machine.hpp`
+- **array** (51 connections)
+- **Fdc.hpp** (46 connections) — `src/io/Fdc.hpp`
+- **VideoGlue.cpp** (37 connections) — `src/core/VideoGlue.cpp`
+- **YM2149.hpp** (34 connections) — `src/core/YM2149.hpp`
+- **Blitter.cpp** (31 connections) — `src/core/Blitter.cpp`
+- **Cpu68k.hpp** (30 connections) — `src/core/Cpu68k.hpp`
+- **Mfp.hpp** (28 connections) — `src/io/Mfp.hpp`
+- **YM2149.hpp** (27 connections) — `src/core/YM2149.hpp`
 - **IkbdMcu.cpp** (25 connections) — `src/io/IkbdMcu.cpp`
+- **Shifter.hpp** (24 connections) — `src/core/Shifter.hpp`
+- **VideoCounter.cpp** (24 connections) — `src/core/VideoCounter.cpp`
+- **Unknowns.hpp** (24 connections) — `src/util/Unknowns.hpp`
 - **Ikbd.hpp** (21 connections) — `src/io/Ikbd.hpp`
-- **Acsi.hpp** (20 connections) — `src/io/Acsi.hpp`
-- **Osk.hpp** (18 connections) — `src/libretro/Osk.hpp`
-- **InputMap.hpp** (17 connections) — `src/libretro/InputMap.hpp`
-- **AudioMix.hpp** (17 connections) — `src/core/AudioMix.hpp`
-- **DmaSound.hpp** (16 connections) — `src/core/DmaSound.hpp`
-- **FalconIde.hpp** (16 connections) — `src/io/FalconIde.hpp`
-- **MidiAcia.hpp** (16 connections) — `src/io/MidiAcia.hpp`
-- **Shifter.hpp** (15 connections) — `src/core/Shifter.hpp`
-- **Rtc.hpp** (15 connections) — `src/io/Rtc.hpp`
-- **FalconIde.hpp** (14 connections) — `src/io/FalconIde.hpp`
-- **MoiraSerialization.h** (13 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **Rtc.hpp** (13 connections) — `src/io/Rtc.hpp`
-- *... and 140 more nodes in this community*
+- *... and 184 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (175 shared connections)
-- [Community 573](Community_573.md) (165 shared connections)
-- [Community 475](Community_475.md) (74 shared connections)
-- [Community 707](Community_707.md) (53 shared connections)
-- [Community 14](Community_14.md) (39 shared connections)
-- [Community 24](Community_24.md) (19 shared connections)
-- [Community 7](Community_7.md) (15 shared connections)
-- [Community 94](Community_94.md) (9 shared connections)
-- [Community 352](Community_352.md) (9 shared connections)
-- [Community 58](Community_58.md) (9 shared connections)
-- [Community 103](Community_103.md) (9 shared connections)
-- [Community 47](Community_47.md) (8 shared connections)
+- [Community 405](Community_405.md) (188 shared connections)
+- [Community 65](Community_65.md) (166 shared connections)
+- [Community 573](Community_573.md) (106 shared connections)
+- [Community 14](Community_14.md) (52 shared connections)
+- [Community 196](Community_196.md) (36 shared connections)
+- [Community 733](Community_733.md) (32 shared connections)
+- [Community 24](Community_24.md) (26 shared connections)
+- [Community 71](Community_71.md) (26 shared connections)
+- [Community 5](Community_5.md) (25 shared connections)
+- [Community 7](Community_7.md) (22 shared connections)
+- [Community 399](Community_399.md) (22 shared connections)
+- [Community 13](Community_13.md) (19 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraSerialization.h`
+- `CHANGELOG.md`
+- `src/audio/Audio.cpp`
 - `src/audio/Audio.hpp`
-- `src/audio/DriveSound.hpp`
-- `src/audio/DriveSoundMix.hpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/Mt32Synth.hpp`
 - `src/audio/SampleRing.hpp`
 - `src/core/AudioMix.cpp`
 - `src/core/AudioMix.hpp`
-- `src/core/BitmapView.hpp`
+- `src/core/Blitter.cpp`
 - `src/core/Blitter.hpp`
+- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
 - `src/core/CartDevice.hpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/Crossbar.hpp`
 - `src/core/DebugReport.hpp`
 - `src/core/DmaSound.hpp`
-- `src/core/EmuFiber.hpp`
 - `src/core/FalconTrace.hpp`
 - `src/core/Framing.cpp`
-- `src/core/HeatMap.hpp`
 - `src/core/Machine.hpp`
-- `src/core/MmuGlue.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1319 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 2029 (100%)
+- INFERRED: 8 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

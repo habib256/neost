@@ -4,30 +4,26 @@
 
 ## Key Concepts
 
-- **run()** (10 connections) — `tests/blitter_share_gap_logic.cpp`
-- **Slice** (5 connections) — `tests/blitter_share_gap_logic.cpp`
-- **testBlitterShareGap()** (3 connections) — `tests/blitter_share_gap_logic.cpp`
-- **vector** (1 connections)
-- **accesses** (1 connections) — `tests/blitter_share_gap_logic.cpp`
-- **last** (1 connections) — `tests/blitter_share_gap_logic.cpp`
-- **start** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **DateTime** (7 connections) — `src/io/UltraSatan.hpp`
+- **day** (1 connections) — `src/io/UltraSatan.hpp`
+- **hour** (1 connections) — `src/io/UltraSatan.hpp`
+- **min** (1 connections) — `src/io/UltraSatan.hpp`
+- **month** (1 connections) — `src/io/UltraSatan.hpp`
+- **sec** (1 connections) — `src/io/UltraSatan.hpp`
+- **year** (1 connections) — `src/io/UltraSatan.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 187](Community_187.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 29](Community_29.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_share_gap_logic.cpp`
+- `src/io/UltraSatan.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (67%)
-- INFERRED: 5 (33%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

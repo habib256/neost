@@ -10,7 +10,7 @@
 - **Ne2000::poll()** (5 connections) — `src/io/Ne2000.cpp`
 - **vector** (3 connections)
 - **.recv()** (2 connections) — `src/net/NetBackend.hpp`
-- **.send()** (2 connections) — `src/net/NetBackend.hpp`
+- **.nicReset()** (2 connections) — `src/net/NetBackend.hpp`
 - **.poll()** (2 connections) — `src/net/NetBackend.hpp`
 - **.recv()** (2 connections) — `src/net/NetBackend.hpp`
 - **.recv()** (2 connections) — `src/net/NetBackend.hpp`
@@ -25,8 +25,11 @@
 
 ## Relationships
 
-- [Community 89](Community_89.md) (5 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
+- [Community 65](Community_65.md) (3 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
+- [Community 392](Community_392.md) (1 shared connections)
+- [Community 89](Community_89.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
 
 ## Source Files
 

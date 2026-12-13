@@ -31,6 +31,8 @@ def click(item):
     return [f"item {item}", "wait 2", "click left", "wait 6"]
 
 
+OPEN_PADLOCK = "Disk Library>\uf3c1###WriteProtect"
+CLOSED_PADLOCK = "Disk Library>\uf023###WriteProtect"
 CASES = {
     # nom : (ROM de départ, commandes, textes attendus sur stderr, textes interdits)
     "palette-rom-use": (palette("open roms") + ["item ROMs>##romfilter", "wait 2", "click left", "wait 3",
@@ -82,10 +84,17 @@ CASES = {
     "library-detail": (["key ctrl+alt+o", "wait 60"] + palette("close configuration")
                        + ["item Disk Library>##DiskLibrarySearch", "wait 2", "click left", "wait 2", "type cuddly_demos", "wait 4",
                           "item ##Name", "wait 2", "click left", "wait 4", "item Insert in B", "wait 2"], ["[open]"], []),
+    "mounted-media-lock": (["key ctrl+alt+o", "wait 60"] + palette("close configuration")
+                           + click(OPEN_PADLOCK) + click("Disk Library>Boot A:")
+                           + click(CLOSED_PADLOCK) + ["item " + OPEN_PADLOCK, "wait 2"]
+                           + click("Disk Library>##DiskLibrarySearch") + ["type opened_b", "wait 4"]
+                           + click("Disk Library>##Name") + click("Insert in B")
+                           + click(CLOSED_PADLOCK) + ["item " + CLOSED_PADLOCK, "wait 2",
+                                                      "item " + OPEN_PADLOCK, "wait 2"], ["[open]"], []),
 }
 # Trames émulées, en temps réel : les parcours longs d'abord nommés, 420 pour les autres.
 FRAMES = {"rewind-timeline": 700, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
-          "record-video": 520}
+          "record-video": 520, "mounted-media-lock": 520}
 WORKERS = 4
 # Échecs que le parcours provoque exprès.
 EXPECTED_FAILED = ("This slot is empty",)
@@ -96,10 +105,20 @@ def run(gui, name, commands, expected, forbidden):
     for command in commands + ["state journey-end"]:                       # une commande due attend la fin de la précédente
         args += ["--heat-at", "60", command]
     with tempfile.TemporaryDirectory(prefix="neost-gui-windows-") as tmp:
-        disk = Path(tmp) / "opened_a.msa"            # une copie : l'émulateur écrit dans l'image montée
+        cwd = ROOT
+        disk_dir = Path(tmp)
+        if name == "mounted-media-lock":
+            # La bibliothèque doit indexer les copies inscriptibles du banc.
+            cwd = disk_dir
+            disk_dir /= "disks"
+            disk_dir.mkdir()
+            args[:2] = [str(Path(gui).resolve()), str(ROOT / ROM)]
+        disk = disk_dir / "opened_a.msa"             # une copie : l'émulateur écrit dans l'image montée
         shutil.copy(ROOT / "disks" / "etalons" / "cuddly_demos.msa", disk)
-        shutil.copy(disk, disk.with_name("opened_b.msa"))
-        done = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=180,
+        second = shutil.copy(disk, disk.with_name("opened_b.msa"))
+        if name == "mounted-media-lock":
+            Path(second).chmod(0o400)
+        done = subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=180,
                               env=dict(os.environ, XDG_CONFIG_HOME=tmp, TMPDIR=tmp, NEOST_OPEN_FILE=str(disk)))
         shots = list(Path(tmp).glob("neost-harness/screenshots/*.png"))
         videos = list(Path(tmp).glob("neost-harness/recordings/*.avi"))

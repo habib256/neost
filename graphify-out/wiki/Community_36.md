@@ -1,72 +1,69 @@
 # Community 36
 
-> 135 nodes
+> 95 nodes
 
 ## Key Concepts
 
 - **json** (108 connections)
-- **time** (25 connections)
-- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
 - **run_all.py** (22 connections) — `tools/run_all.py`
-- **run_perfbench.py** (22 connections) — `tools/run_perfbench.py`
-- **bench_badmood.py** (19 connections) — `tools/bench_badmood.py`
+- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
 - **run_spec512_truth.py** (18 connections) — `tools/run_spec512_truth.py`
 - **run_selftests.py** (16 connections) — `tools/run_selftests.py`
-- **bench_badmood_dfb1.py** (15 connections) — `tools/bench_badmood_dfb1.py`
-- **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
 - **main()** (14 connections) — `tools/run_spec512_truth.py`
-- **libretro_netplay.py** (14 connections) — `tools/libretro_netplay.py`
 - **make_ref_traces.py** (14 connections) — `tools/make_ref_traces.py`
-- **main()** (13 connections) — `tools/bench_badmood.py`
 - **check_doc_claims.py** (13 connections) — `tools/check_doc_claims.py`
 - **report_cases()** (11 connections) — `tools/suite_result.py`
-- **default_module()** (10 connections) — `tools/run_libretro.py`
-- **host_info()** (10 connections) — `tools/run_perfbench.py`
 - **suite_result.py** (10 connections) — `tools/suite_result.py`
-- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
 - **capture()** (9 connections) — `tools/make_ref_traces.py`
-- **measure()** (8 connections) — `tools/bench_badmood_dfb1.py`
-- **main()** (8 connections) — `tools/libretro_netplay.py`
-- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
 - **main()** (8 connections) — `tools/run_all.py`
-- *... and 110 more nodes in this community*
+- **main()** (8 connections) — `tools/run_glue_sweep.py`
+- **probe_vroom_intro_glue.py** (8 connections) — `tools/probe_vroom_intro_glue.py`
+- **main()** (7 connections) — `tools/probe_vroom_intro_glue.py`
+- **run_one()** (7 connections) — `tools/run_selftests.py`
+- **Fat** (6 connections) — `tools/run_spec512_truth.py`
+- **main()** (6 connections) — `tools/check_spec512_verdicts.py`
+- **main()** (6 connections) — `tools/make_ref_traces.py`
+- **run_tier()** (6 connections) — `tools/run_all.py`
+- **finish_results()** (6 connections) — `tools/run_spec512_truth.py`
+- **check_env_locks.py** (6 connections) — `tools/check_env_locks.py`
+- **ReplayTests** (5 connections) — `tools/check_suite_result.py`
+- **entry_args()** (5 connections) — `tools/make_ref_traces.py`
+- **run_step()** (5 connections) — `tools/run_all.py`
+- *... and 70 more nodes in this community*
 
 ## Relationships
 
-- [Community 478](Community_478.md) (90 shared connections)
-- [Community 435](Community_435.md) (62 shared connections)
-- [Community 565](Community_565.md) (17 shared connections)
-- [Community 157](Community_157.md) (12 shared connections)
-- [Community 39](Community_39.md) (11 shared connections)
-- [Community 646](Community_646.md) (11 shared connections)
-- [Community 91](Community_91.md) (10 shared connections)
-- [Community 3](Community_3.md) (7 shared connections)
-- [Community 327](Community_327.md) (7 shared connections)
+- [Community 435](Community_435.md) (52 shared connections)
+- [Community 478](Community_478.md) (46 shared connections)
+- [Community 327](Community_327.md) (12 shared connections)
+- [Community 39](Community_39.md) (12 shared connections)
+- [Community 565](Community_565.md) (8 shared connections)
+- [Community 102](Community_102.md) (8 shared connections)
 - [Community 175](Community_175.md) (6 shared connections)
-- [Community 161](Community_161.md) (5 shared connections)
-- [Community 207](Community_207.md) (4 shared connections)
+- [Community 3](Community_3.md) (5 shared connections)
+- [Community 244](Community_244.md) (4 shared connections)
+- [Community 576](Community_576.md) (4 shared connections)
+- [Community 107](Community_107.md) (4 shared connections)
+- [Community 61](Community_61.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/bench_badmood.py`
-- `tools/bench_badmood_dfb1.py`
+- `CHANGELOG.md`
 - `tools/check_doc_claims.py`
 - `tools/check_env_locks.py`
+- `tools/check_spec512_verdicts.py`
 - `tools/check_suite_result.py`
-- `tools/libretro_corpus.py`
-- `tools/libretro_netplay.py`
-- `tools/libretro_sync_campaign.py`
 - `tools/make_ref_traces.py`
+- `tools/probe_vroom_intro_glue.py`
 - `tools/run_all.py`
-- `tools/run_libretro.py`
-- `tools/run_perfbench.py`
+- `tools/run_glue_sweep.py`
 - `tools/run_selftests.py`
 - `tools/run_spec512_truth.py`
 - `tools/suite_result.py`
 
 ## Audit Trail
 
-- EXTRACTED: 518 (98%)
+- EXTRACTED: 341 (98%)
 - INFERRED: 8 (2%)
 - AMBIGUOUS: 0 (0%)
 

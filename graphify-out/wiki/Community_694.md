@@ -1,21 +1,20 @@
 # Community 694
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **MenuKey** (4 connections) — `src/android/AndroidMenu.hpp`
-- **click** (1 connections) — `src/android/AndroidMenu.hpp`
-- **label** (1 connections) — `src/android/AndroidMenu.hpp`
-- **scancode** (1 connections) — `src/android/AndroidMenu.hpp`
+- **Dsp56001::Core::dsp_update_rn_bitreverse()** (3 connections) — `src/io/Dsp56001Ops.cpp`
+- **reverse16()** (2 connections) — `src/io/Dsp56001Ops.cpp`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 33](Community_33.md) (2 shared connections)
+- [Community 31](Community_31.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.hpp`
+- `src/io/Dsp56001Ops.cpp`
 
 ## Audit Trail
 

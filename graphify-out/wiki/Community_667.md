@@ -1,30 +1,37 @@
 # Community 667
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
-- **.run_case()** (4 connections) — `tools/test_stcpu_driver.py`
-- **.setUp()** (2 connections) — `tools/test_stcpu_driver.py`
-- **.test_bad_arguments()** (2 connections) — `tools/test_stcpu_driver.py`
-- **.test_halted_cpu()** (2 connections) — `tools/test_stcpu_driver.py`
-- **.test_short_rom()** (2 connections) — `tools/test_stcpu_driver.py`
-- **skipUnless** (1 connections)
+- **RELEASES_PASSEES.md** (8 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **0.6.3.md** (2 connections) — `docs/release-notes/0.6.3.md`
+- **0.6.4.md** (2 connections) — `docs/release-notes/0.6.4.md`
+- **0.6.5.md** (2 connections) — `docs/release-notes/0.6.5.md`
+- **0.7.0.md** (2 connections) — `docs/release-notes/0.7.0.md`
+- **0.7.2.md** (2 connections) — `docs/release-notes/0.7.2.md`
+- **NeoST 0.6.3 — NetUSBee USB and built-in networking** (1 connections) — `docs/release-notes/0.6.3.md`
+- **NeoST 0.6.4** (1 connections) — `docs/release-notes/0.6.4.md`
+- **NeoST 0.6.5** (1 connections) — `docs/release-notes/0.6.5.md`
 
 ## Relationships
 
-- [Community 435](Community_435.md) (2 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
+- [Community 232](Community_232.md) (4 shared connections)
+- [Community 369](Community_369.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/test_stcpu_driver.py`
+- `docs/archive/RELEASES_PASSEES.md`
+- `docs/release-notes/0.6.3.md`
+- `docs/release-notes/0.6.4.md`
+- `docs/release-notes/0.6.5.md`
+- `docs/release-notes/0.7.0.md`
+- `docs/release-notes/0.7.2.md`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

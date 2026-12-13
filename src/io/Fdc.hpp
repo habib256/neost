@@ -125,6 +125,18 @@ public:
     void setForceWriteProtect(bool on) { forceWriteProtect_ = on; }
     bool forceWriteProtect() const { return forceWriteProtect_; }
     void setDriveWriteProtect(int drive, bool on) { driveWriteProtect_[drive & 1] = on; }
+    // Languette de la disquette montée, remise à zéro au prochain montage.
+    bool diskWriteProtectForced(int drive) const {
+        drive &= 1;
+        return drive_[drive].writeProtect || forceWriteProtect_ || driveWriteProtect_[drive];
+    }
+    bool diskWriteProtected(int drive) const {
+        return diskWriteProtectForced(drive) || drive_[drive & 1].writeProtectTab;
+    }
+    void setDiskWriteProtectTab(int drive, bool on) {
+        auto& disk = drive_[drive & 1];
+        if (disk.present()) disk.writeProtectTab = on;
+    }
     // Densité $FF860E posée par le dernier accès d'écriture (le registre est en écriture
     // seule sur Mega STE : cf. Fdc::read8) — pour les bancs.
     uint16_t densityMode() const { return densityMode_; }
@@ -443,7 +455,8 @@ private:
         int  spt = 9, sides = 2;                // géométrie (BPB)
         int  density = 1;                       // densité du média : 1=DD, 2=HD, 4=ED (cf. Hatari FloppyDensity)
         int  headTrack = 0;                     // position PHYSIQUE de la tête (≠ registre TR)
-        bool writeProtect = false;              // protégé en écriture
+        bool writeProtect = false;              // lecture seule imposée au montage
+        bool writeProtectTab = false;           // languette manipulable pendant le montage
         // Écritures recopiées dans le FICHIER hôte de CETTE disquette (en plus du réglage
         // global setHostWriteBack). Remis à vrai à chaque montage ; le headless le coupe
         // pour sa disquette par défaut (disks/diskA.st, suivie par git).
@@ -734,9 +747,6 @@ private:
     bool     driveWriteProtect_[2] = {false, false}; // configuration de la session
     bool     forceWriteProtect_ = false;        // cf. setForceWriteProtect (config, pas d'état)
     bool     selectedHeadPresent() const { return driveSel_ >= 0 && (!side_ || driveDoubleSided_[driveSel_]); }
-    bool     wprt(const FloppyDisk& dk) const {
-        return dk.writeProtect || forceWriteProtect_ || (driveSel_ >= 0 && driveWriteProtect_[driveSel_]);
-    }
     bool     fastFloppy_ = false;     // « FDC rapide » (cf. setFastFdc) : délais /N
     bool     hostWriteBack_ = true;   // écrire les secteurs dans le FICHIER (cf. setHostWriteBack)
     bool     delayIndexPaced_ = false;// le délai courant est cadencé sur la rotation (non accéléré)

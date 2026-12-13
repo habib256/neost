@@ -1,29 +1,30 @@
 # Community 641
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Server** (8 connections) — `tools/drive_explore.py`
-- **.cmd()** (4 connections) — `tools/drive_explore.py`
-- **.fields()** (3 connections) — `tools/drive_explore.py`
-- **.close()** (2 connections) — `tools/drive_explore.py`
-- **.tail()** (2 connections) — `tools/drive_explore.py`
-- **.__init__()** (1 connections) — `tools/drive_explore.py`
-- **Le serveur NeoST au bout d'un tuyau : une commande, une réponse.** (1 connections) — `tools/drive_explore.py`
-- **Réponse « frame=… screen=… ram=… nom=0x… » → dictionnaire.** (1 connections) — `tools/drive_explore.py`
+- **BitmapView.hpp** (9 connections) — `src/core/BitmapView.hpp`
+- **BitmapView.hpp** (7 connections) — `src/core/BitmapView.hpp`
+- **Bus** (2 connections) — `src/core/BitmapView.hpp`
+- **Shifter** (2 connections) — `src/core/BitmapView.hpp`
+- **Videl** (2 connections) — `src/core/BitmapView.hpp`
 
 ## Relationships
 
-- [Community 435](Community_435.md) (2 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 357](Community_357.md) (3 shared connections)
+- [Community 65](Community_65.md) (2 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 583](Community_583.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/drive_explore.py`
+- `src/core/BitmapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

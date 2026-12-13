@@ -1,12 +1,12 @@
 # Community 29
 
-> 54 nodes
+> 49 nodes
 
 ## Key Concepts
 
 - **UltraSatan** (38 connections) — `src/io/UltraSatan.hpp`
 - **UltraSatan.cpp** (21 connections) — `src/io/UltraSatan.cpp`
-- **DateTime** (7 connections) — `src/io/UltraSatan.hpp`
+- **.serialize()** (10 connections) — `src/io/UltraSatan.hpp`
 - **Acsi::executeUltraSatan()** (7 connections) — `src/io/Acsi.cpp`
 - **Pending** (6 connections) — `src/io/UltraSatan.hpp`
 - **.setDateTime()** (6 connections) — `src/io/UltraSatan.hpp`
@@ -29,19 +29,22 @@
 - **.setClock()** (2 connections) — `src/io/UltraSatan.hpp`
 - **civilFromDays()** (2 connections) — `src/io/UltraSatan.cpp`
 - **cmpn()** (2 connections) — `src/io/UltraSatan.cpp`
-- *... and 29 more nodes in this community*
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
 - [Community 103](Community_103.md) (6 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 707](Community_707.md) (3 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 172](Community_172.md) (2 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 574](Community_574.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 86 (87%)
-- INFERRED: 13 (13%)
+- EXTRACTED: 81 (82%)
+- INFERRED: 18 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

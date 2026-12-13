@@ -3080,10 +3080,12 @@ static void consumeMediaRequests(App& A, Frame& F) {
     // Disk Library : montage / éjection à chaud du lecteur A. La config n'est
     // persistée QUE si le montage a réussi — sinon une image corrompue serait
     // écrite dans neost.cfg et retentée à chaque boot.
+    // « Boot A: » redémarre avec la disquette en place, donc conserve sa languette.
     if (!reqMount.empty()) {
         if (inOtherDrive(reqMount, 1)) {
             resyncDisk(0);
-        } else if (machine.fdc.loadImage(reqMount)) {
+        } else if ((bootFloppy && !reqEject && sameHostFile(reqMount, machine.fdc.mountedPath(0)))
+                   || machine.fdc.loadImage(reqMount)) {
             // Clé du jeu (disks/dongles.txt) : changer de disquette ne déplace AUCUNE
             // clé déjà branchée — on ne remplit que les emplacements VIDES, et on ne
             // rebranche pas ce qui y est déjà (remise à zéro de la clé en plein

@@ -4,38 +4,45 @@
 
 ## Key Concepts
 
-- **tt_mmu030_logic.cpp** (12 connections) — `tests/tt_mmu030_logic.cpp`
-- **Prog** (8 connections) — `tests/tt_mmu030_logic.cpp`
-- **testTtMmu030()** (5 connections) — `tests/tt_mmu030_logic.cpp`
-- **image()** (4 connections) — `tests/tt_mmu030_logic.cpp`
-- **targetImage()** (4 connections) — `tests/tt_mmu030_logic.cpp`
-- **.put()** (3 connections) — `tests/tt_mmu030_logic.cpp`
-- **.store()** (3 connections) — `tests/tt_mmu030_logic.cpp`
-- **testTtMmu030Targets()** (3 connections) — `tests/tt_mmu030_logic.cpp`
-- **vector** (3 connections)
-- **.putLong()** (2 connections) — `tests/tt_mmu030_logic.cpp`
-- **initializer_list** (2 connections)
-- **Relevé d’amorçage** (2 connections) — `docs/TT_BRINGUP.md`
-- **.pc()** (1 connections) — `tests/tt_mmu030_logic.cpp`
-- **w** (1 connections) — `tests/tt_mmu030_logic.cpp`
+- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
+- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
+- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **emscripten** (2 connections)
+- **mman** (1 connections)
+- **pthread** (1 connections)
+- **ucontext** (1 connections)
 
 ## Relationships
 
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 707](Community_707.md) (1 shared connections)
-- [Community 286](Community_286.md) (1 shared connections)
+- [Community 59](Community_59.md) (7 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 655](Community_655.md) (2 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
+- [Community 304](Community_304.md) (2 shared connections)
+- [Community 647](Community_647.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 65](Community_65.md) (1 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
+- [Community 354](Community_354.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/TT_BRINGUP.md`
-- `tests/tt_mmu030_logic.cpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 38 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---
