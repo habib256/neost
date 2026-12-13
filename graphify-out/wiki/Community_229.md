@@ -1,37 +1,51 @@
 # Community 229
 
-> 12 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Item** (12 connections) — `src/gui/ImGuiProbe.hpp`
-- **items()** (3 connections) — `src/gui/ImGuiProbe.cpp`
-- **vector** (1 connections)
-- **string** (1 connections)
-- **ImGuiID** (1 connections)
-- **ImVec2** (1 connections)
-- **id** (1 connections) — `src/gui/ImGuiProbe.hpp`
-- **label** (1 connections) — `src/gui/ImGuiProbe.hpp`
-- **max** (1 connections) — `src/gui/ImGuiProbe.hpp`
-- **min** (1 connections) — `src/gui/ImGuiProbe.hpp`
-- **visible** (1 connections) — `src/gui/ImGuiProbe.hpp`
-- **window** (1 connections) — `src/gui/ImGuiProbe.hpp`
+- **Rig** (28 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.data()** (5 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **live** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **psg** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **sched** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 
 ## Relationships
 
-- [Community 583](Community_583.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 173](Community_173.md) (1 shared connections)
+- [Community 187](Community_187.md) (6 shared connections)
+- [Community 399](Community_399.md) (4 shared connections)
+- [Community 195](Community_195.md) (3 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/ImGuiProbe.cpp`
-- `src/gui/ImGuiProbe.hpp`
+- `tests/stx_raw_track_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 38 (78%)
+- INFERRED: 11 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

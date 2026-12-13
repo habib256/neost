@@ -1,68 +1,62 @@
 # Community 195
 
-> 122 nodes
+> 65 nodes
 
 ## Key Concepts
 
 - **.write8()** (90 connections) — `src/io/Fdc.hpp`
-- **.read8()** (64 connections) — `src/io/Fdc.hpp`
-- **Rig** (28 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **Rig** (26 connections) — `tests/fdc_live_media_logic.cpp`
 - **Rig** (23 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
-- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **Rig** (19 connections) — `tests/fdc_register_logic.cpp`
-- **.writeAcsi()** (18 connections) — `src/io/Fdc.hpp`
-- **FDC WD1772 et DMA** (14 connections) — `docs/MAME_DIVERGENCES.md`
-- **.status()** (9 connections) — `src/io/Acsi.hpp`
-- **.falconScsiWrite()** (6 connections) — `src/io/Fdc.hpp`
-- **.reg()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.wrFdc()** (5 connections) — `src/core/Bus.hpp`
-- **.falconScsiRead()** (5 connections) — `src/io/Fdc.hpp`
-- **.refreshDriveSide()** (5 connections) — `src/io/Fdc.hpp`
-- **.registerWait()** (5 connections) — `src/io/Fdc.hpp`
-- **.syncFalconScsiIrq()** (5 connections) — `src/io/Fdc.hpp`
-- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_live_media_logic.cpp`
 - **.reg()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.data()** (5 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **.read()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.data()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- *... and 97 more nodes in this community*
+- **.read()** (5 connections) — `tests/fdc_live_media_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.mode()** (3 connections) — `tests/fdc_register_logic.cpp`
+- **.data()** (3 connections) — `tests/fdc_register_logic.cpp`
+- **.address()** (3 connections) — `tests/fdc_register_logic.cpp`
+- **.select()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.command()** (3 connections) — `tests/fdc_register_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.busy()** (3 connections) — `tests/fdc_register_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- *... and 40 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (40 shared connections)
+- [Community 12](Community_12.md) (18 shared connections)
 - [Community 187](Community_187.md) (15 shared connections)
-- [Community 103](Community_103.md) (13 shared connections)
-- [Community 214](Community_214.md) (11 shared connections)
-- [Community 548](Community_548.md) (6 shared connections)
-- [Community 165](Community_165.md) (5 shared connections)
-- [Community 408](Community_408.md) (5 shared connections)
-- [Community 241](Community_241.md) (5 shared connections)
-- [Community 117](Community_117.md) (5 shared connections)
-- [Community 158](Community_158.md) (5 shared connections)
-- [Community 293](Community_293.md) (5 shared connections)
-- [Community 154](Community_154.md) (5 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 275](Community_275.md) (3 shared connections)
+- [Community 165](Community_165.md) (3 shared connections)
+- [Community 408](Community_408.md) (3 shared connections)
+- [Community 241](Community_241.md) (3 shared connections)
+- [Community 158](Community_158.md) (3 shared connections)
+- [Community 287](Community_287.md) (3 shared connections)
+- [Community 293](Community_293.md) (3 shared connections)
+- [Community 154](Community_154.md) (3 shared connections)
+- [Community 243](Community_243.md) (3 shared connections)
 
 ## Source Files
 
-- `docs/MAME_DIVERGENCES.md`
-- `src/core/Bus.hpp`
-- `src/io/Acsi.hpp`
 - `src/io/Fdc.hpp`
-- `src/io/Ncr5380.hpp`
-- `tests/acsi_transfer_logic.cpp`
-- `tests/fdc_mount_guard_logic.cpp`
+- `tests/fdc_live_media_logic.cpp`
 - `tests/fdc_register_logic.cpp`
 - `tests/fdc_sector_size_switch_logic.cpp`
-- `tests/stx_raw_track_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 176 (46%)
-- INFERRED: 208 (54%)
+- EXTRACTED: 90 (46%)
+- INFERRED: 104 (54%)
 - AMBIGUOUS: 0 (0%)
 
 ---

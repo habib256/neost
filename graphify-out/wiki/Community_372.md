@@ -1,30 +1,41 @@
 # Community 372
 
-> 8 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Phase** (8 connections) — `src/io/Ncr5380.hpp`
-- **Command** (1 connections) — `src/io/Ncr5380.hpp`
-- **DataIn** (1 connections) — `src/io/Ncr5380.hpp`
-- **DataOut** (1 connections) — `src/io/Ncr5380.hpp`
-- **Free** (1 connections) — `src/io/Ncr5380.hpp`
-- **MessageIn** (1 connections) — `src/io/Ncr5380.hpp`
-- **MessageOut** (1 connections) — `src/io/Ncr5380.hpp`
-- **Status** (1 connections) — `src/io/Ncr5380.hpp`
+- **presentFrame()** (8 connections) — `src/web/main_web.cpp`
+- **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
+- **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
+- **neost_web_parked_frame()** (5 connections) — `src/web/main_web.cpp`
+- **runDueFrames()** (5 connections) — `src/web/main_web.cpp`
+- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
+- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
+- **touchRight()** (5 connections) — `src/web/main_web.cpp`
+- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
+- **neost_touch_buttons()** (4 connections) — `src/web/main_web.cpp`
+- **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
+- **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
+- **displaySize()** (3 connections) — `src/web/main_web.cpp`
+- **drawScreen()** (2 connections) — `src/web/main_web.cpp`
+- **mainLoop()** (2 connections) — `src/web/main_web.cpp`
+- **uploadFrame()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 548](Community_548.md) (1 shared connections)
+- [Community 68](Community_68.md) (23 shared connections)
+- [Community 281](Community_281.md) (4 shared connections)
+- [Community 191](Community_191.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ncr5380.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 48 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

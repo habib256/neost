@@ -1,25 +1,30 @@
 # Community 552
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
-- **Mfp** (1 connections)
-- **Rtc** (1 connections)
-- **Scheduler** (1 connections)
+- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Bus** (1 connections)
+- **Cpu68k** (1 connections)
+- **GemdosHd** (1 connections)
+- **bus** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **cpu** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **gemdos** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **intercepted** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
 
 ## Relationships
 
-- [Community 124](Community_124.md) (2 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/TtRtc.hpp`
+- `tests/gemdos_directory_entries_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,27 +1,50 @@
 # Community 298
 
-> 4 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **RegEvent** (5 connections) — `src/core/YM2149.hpp`
-- **cycle** (1 connections) — `src/core/YM2149.hpp`
-- **reg** (1 connections) — `src/core/YM2149.hpp`
-- **val** (1 connections) — `src/core/YM2149.hpp`
+- **SaveSector** (17 connections) — `src/io/StxImage.hpp`
+- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
+- **vector** (7 connections)
+- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
+- **.sttBytes()** (2 connections) — `src/io/StxImage.hpp`
+- **bitPos** (1 connections) — `src/io/StxImage.hpp`
+- **data** (1 connections) — `src/io/StxImage.hpp`
+- **dataMark** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **side** (1 connections) — `src/io/StxImage.hpp`
+- **track** (1 connections) — `src/io/StxImage.hpp`
+- **used** (1 connections) — `src/io/StxImage.hpp`
+- **side** (1 connections) — `src/io/StxImage.hpp`
+- **track** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 174](Community_174.md) (3 shared connections)
+- [Community 354](Community_354.md) (2 shared connections)
+- [Community 152](Community_152.md) (2 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 353](Community_353.md) (1 shared connections)
+- [Community 273](Community_273.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 486](Community_486.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 470](Community_470.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/YM2149.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 29 (83%)
+- INFERRED: 6 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

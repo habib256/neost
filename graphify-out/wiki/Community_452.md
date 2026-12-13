@@ -1,36 +1,43 @@
 # Community 452
 
-> 6 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **tt_ciin_logic.cpp** (6 connections) — `tests/tt_ciin_logic.cpp`
-- **testTtCback()** (5 connections) — `tests/tt_ciin_logic.cpp`
-- **Machine** (4 connections)
-- **testCiin()** (3 connections) — `tests/tt_ciin_logic.cpp`
-- **testTtCiin()** (3 connections) — `tests/tt_ciin_logic.cpp`
-- **2026-12-04 — Cache du TT après un DMA SCSI, CD-ROM dans le GUI et libretro** (2 connections) — `CHANGELOG.md`
+- **NatBackend.cpp** (22 connections) — `src/net/NatBackend.cpp`
+- **impl_** (4 connections) — `src/net/NatBackend.hpp`
+- **NatBackend::close()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::isOpen()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::nicReset()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::poll()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::rxFrames()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::txFrames()** (2 connections) — `src/net/NatBackend.cpp`
+- **natallowlist** (2 connections)
+- **NatBackend::NatBackend()** (1 connections) — `src/net/NatBackend.cpp`
+- **trace** (1 connections) — `src/net/NatBackend.cpp`
+- **builtinnatbackend** (1 connections)
 
 ## Relationships
 
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 159](Community_159.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 40](Community_40.md) (7 shared connections)
+- [Community 461](Community_461.md) (4 shared connections)
+- [Community 613](Community_613.md) (3 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 707](Community_707.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `tests/tt_ciin_logic.cpp`
+- `src/net/NatBackend.cpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (71%)
-- INFERRED: 5 (29%)
+- EXTRACTED: 32 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

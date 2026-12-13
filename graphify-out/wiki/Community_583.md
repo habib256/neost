@@ -1,26 +1,30 @@
 # Community 583
 
-> 3 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **find()** (4 connections) — `src/gui/ImGuiProbe.cpp`
-- **visibleLabel()** (3 connections) — `src/gui/ImGuiProbe.cpp`
-- **string** (2 connections)
+- **NavRepeat** (6 connections) — `src/gui/NavRepeat.hpp`
+- **.tick()** (3 connections) — `src/gui/NavRepeat.hpp`
+- **kFirstDelayMs** (1 connections) — `src/gui/NavRepeat.hpp`
+- **kRepeatMs** (1 connections) — `src/gui/NavRepeat.hpp`
+- **next_** (1 connections) — `src/gui/NavRepeat.hpp`
+- **previous_** (1 connections) — `src/gui/NavRepeat.hpp`
 
 ## Relationships
 
-- [Community 173](Community_173.md) (2 shared connections)
-- [Community 229](Community_229.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/ImGuiProbe.cpp`
+- `src/gui/NavRepeat.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (75%)
+- INFERRED: 2 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,25 +1,31 @@
 # Community 533
 
-> 4 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **EM_JS()** (4 connections) — `src/core/EmuFiber.cpp`
-- **Module** (1 connections)
-- **neost_jspi_park** (1 connections)
-- **neost_jspi_release** (1 connections)
+- **Rig** (13 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **Bus** (1 connections)
+- **Cpu68k** (1 connections)
+- **GemdosHd** (1 connections)
+- **bus** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **cpu** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **gemdos** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **intercepted** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **partitions** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
 
 ## Relationships
 
-- [Community 201](Community_201.md) (1 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
+- `tests/gemdos_drive_mapping_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

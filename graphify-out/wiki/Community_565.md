@@ -1,22 +1,23 @@
 # Community 565
 
-> 126 nodes
+> 127 nodes
 
 ## Key Concepts
 
 - **re** (133 connections)
 - **render_shaders.py** (25 connections) — `tools/render_shaders.py`
+- **import_floppy_dats.py** (16 connections) — `tools/import_floppy_dats.py`
 - **slang_to_glsl.py** (15 connections) — `tools/slang_to_glsl.py`
 - **run_gui_windows.py** (14 connections) — `tools/run_gui_windows.py`
 - **check_doc_claims.py** (13 connections) — `tools/check_doc_claims.py`
 - **check_glsl.py** (13 connections) — `tools/check_glsl.py`
-- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
+- **stat** (12 connections)
 - **main()** (11 connections) — `tools/render_shaders.py`
 - **main()** (10 connections) — `tools/check_glsl.py`
+- **main()** (10 connections) — `tools/import_floppy_dats.py`
 - **check_slang.py** (10 connections) — `tools/check_slang.py`
 - **undocumented()** (9 connections) — `tools/check_release.py`
 - **check_fmovecr_oracle.py** (9 connections) — `tools/check_fmovecr_oracle.py`
-- **run_auto()** (8 connections) — `tools/run_hatari_suite.py`
 - **expand()** (8 connections) — `tools/slang_to_glsl.py`
 - **run_wsdetect.py** (8 connections) — `tools/run_wsdetect.py`
 - **main()** (7 connections) — `tools/check_slang.py`
@@ -28,26 +29,26 @@
 - **Pass** (6 connections) — `tools/slang_to_glsl.py`
 - **main()** (6 connections) — `tools/escp_model_table.py`
 - **read_preset()** (6 connections) — `tools/render_shaders.py`
-- **render_glsl()** (6 connections) — `tools/render_shaders.py`
-- *... and 101 more nodes in this community*
+- *... and 102 more nodes in this community*
 
 ## Relationships
 
-- [Community 19](Community_19.md) (65 shared connections)
-- [Community 478](Community_478.md) (34 shared connections)
-- [Community 3](Community_3.md) (18 shared connections)
-- [Community 157](Community_157.md) (12 shared connections)
-- [Community 36](Community_36.md) (9 shared connections)
-- [Community 327](Community_327.md) (7 shared connections)
-- [Community 91](Community_91.md) (6 shared connections)
-- [Community 23](Community_23.md) (6 shared connections)
-- [Community 207](Community_207.md) (6 shared connections)
+- [Community 478](Community_478.md) (51 shared connections)
+- [Community 3](Community_3.md) (21 shared connections)
+- [Community 157](Community_157.md) (20 shared connections)
+- [Community 19](Community_19.md) (17 shared connections)
+- [Community 36](Community_36.md) (14 shared connections)
+- [Community 18](Community_18.md) (14 shared connections)
+- [Community 435](Community_435.md) (8 shared connections)
+- [Community 327](Community_327.md) (8 shared connections)
+- [Community 97](Community_97.md) (7 shared connections)
 - [Community 30](Community_30.md) (5 shared connections)
-- [Community 39](Community_39.md) (3 shared connections)
-- [Community 255](Community_255.md) (3 shared connections)
+- [Community 39](Community_39.md) (5 shared connections)
+- [Community 23](Community_23.md) (4 shared connections)
 
 ## Source Files
 
+- `linux/src/mkinitrd.py`
 - `tools/check_doc_anchors.py`
 - `tools/check_doc_claims.py`
 - `tools/check_fmovecr_oracle.py`
@@ -59,15 +60,15 @@
 - `tools/check_slang.py`
 - `tools/classify_selftests.py`
 - `tools/escp_model_table.py`
+- `tools/import_floppy_dats.py`
 - `tools/render_shaders.py`
 - `tools/run_gui_windows.py`
-- `tools/run_hatari_suite.py`
 - `tools/run_wsdetect.py`
 - `tools/slang_to_glsl.py`
 
 ## Audit Trail
 
-- EXTRACTED: 402 (99%)
+- EXTRACTED: 413 (99%)
 - INFERRED: 3 (1%)
 - AMBIGUOUS: 0 (0%)
 

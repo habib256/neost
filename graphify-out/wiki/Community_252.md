@@ -1,59 +1,65 @@
 # Community 252
 
-> 23 nodes
+> 29 nodes
 
 ## Key Concepts
 
+- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
 - **Scu** (17 connections) — `src/io/Scu.hpp`
-- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
-- **1. Feuille de route du TT030 — mesures sur le fer** (6 connections) — `TODO.md`
-- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
+- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (10 connections) — `docs/IMPLEMENTED.md`
+- **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
+- **persistableConfig()** (6 connections) — `src/gui/AppConfig.cpp`
+- **Cœur & boot** (6 connections) — `docs/IMPLEMENTED.md`
+- **9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Refermés** (5 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.wrScu()** (4 connections) — `src/core/Bus.hpp`
+- **.reset()** (4 connections) — `src/io/Scu.hpp`
+- **Disque dur GEMDOS (`GemdosHd`)** (4 connections) — `DEV.md`
 - **.rdScu()** (3 connections) — `src/core/Bus.hpp`
+- **.processIack()** (3 connections) — `src/io/Scc.hpp`
 - **.read8()** (3 connections) — `src/io/Scu.hpp`
-- **.gatedLevel()** (2 connections) — `src/io/Scu.hpp`
+- **.syncState()** (3 connections) — `src/io/Scu.hpp`
+- **Bus, bus error & cartouches de diagnostic** (3 connections) — `docs/IMPLEMENTED.md`
+- **Ports, cartouches et clés** (3 connections) — `docs/IMPLEMENTED.md`
 - **.write8()** (2 connections) — `src/io/Scu.hpp`
-- **tag** (1 connections) — `src/core/Bus.hpp`
-- **valid** (1 connections) — `src/core/Bus.hpp`
-- **value** (1 connections) — `src/core/Bus.hpp`
+- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **FPU MC68881** (2 connections) — `docs/IMPLEMENTED.md`
 - **gpr1** (1 connections) — `src/io/Scu.hpp`
 - **gpr2** (1 connections) — `src/io/Scu.hpp`
 - **sysInterrupter** (1 connections) — `src/io/Scu.hpp`
 - **sysIntMask** (1 connections) — `src/io/Scu.hpp`
 - **sysIntState** (1 connections) — `src/io/Scu.hpp`
-- **vmeInterrupter** (1 connections) — `src/io/Scu.hpp`
-- **vmeIntMask** (1 connections) — `src/io/Scu.hpp`
-- **vmeIntState** (1 connections) — `src/io/Scu.hpp`
-- **Autres travaux du projet** (1 connections) — `TODO.md`
-- **Règles de tenue de ce fichier** (1 connections) — `TODO.md`
-- **Références du projet** (1 connections) — `TODO.md`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 705](Community_705.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 258](Community_258.md) (1 shared connections)
-- [Community 106](Community_106.md) (1 shared connections)
-- [Community 699](Community_699.md) (1 shared connections)
+- [Community 9](Community_9.md) (5 shared connections)
+- [Community 20](Community_20.md) (4 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 699](Community_699.md) (2 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `TODO.md`
+- `DEV.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
 - `src/core/Bus.hpp`
+- `src/gui/AppConfig.cpp`
+- `src/io/Scc.hpp`
 - `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (62%)
-- INFERRED: 17 (38%)
+- EXTRACTED: 48 (54%)
+- INFERRED: 41 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

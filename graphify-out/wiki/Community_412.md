@@ -1,40 +1,39 @@
 # Community 412
 
-> 18 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Options** (19 connections) — `src/core/HeatMapView.hpp`
-- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
-- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
-- **fadeFrames** (1 connections) — `src/core/HeatMapView.hpp`
-- **fill** (1 connections) — `src/core/HeatMapView.hpp`
-- **glow** (1 connections) — `src/core/HeatMapView.hpp`
-- **inspector** (1 connections) — `src/core/HeatMapView.hpp`
-- **minimap** (1 connections) — `src/core/HeatMapView.hpp`
-- **regions** (1 connections) — `src/core/HeatMapView.hpp`
-- **rowCells** (1 connections) — `src/core/HeatMapView.hpp`
-- **show** (1 connections) — `src/core/HeatMapView.hpp`
-- **showCartIo** (1 connections) — `src/core/HeatMapView.hpp`
-- **showRom** (1 connections) — `src/core/HeatMapView.hpp`
-- **showTtRam** (1 connections) — `src/core/HeatMapView.hpp`
-- **stRamBanks** (1 connections) — `src/core/HeatMapView.hpp`
-- **symbols** (1 connections) — `src/core/HeatMapView.hpp`
-- **trail** (1 connections) — `src/core/HeatMapView.hpp`
-- **video** (1 connections) — `src/core/HeatMapView.hpp`
+- **Ext** (14 connections) — `src/io/Fpu.hpp`
+- **.genOp()** (14 connections) — `src/io/Fpu.hpp`
+- **.dToExt()** (5 connections) — `src/io/Fpu.hpp`
+- **.romConstant()** (5 connections) — `src/io/Fpu.hpp`
+- **.setCC()** (5 connections) — `src/io/Fpu.hpp`
+- **.toE()** (5 connections) — `src/io/Fpu.hpp`
+- **.toF()** (4 connections) — `src/io/Fpu.hpp`
+- **11. FPU 68881 — opérations et conversions (actualisé le 2026-10-18)** (4 connections) — `docs/HATARI_MAPPING.md`
+- **.extToD()** (3 connections) — `src/io/Fpu.hpp`
+- **.Ext()** (1 connections) — `src/io/Fpu.hpp`
+- **man** (1 connections) — `src/io/Fpu.hpp`
+- **pad_** (1 connections) — `src/io/Fpu.hpp`
+- **se** (1 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 65](Community_65.md) (2 shared connections)
+- [Community 143](Community_143.md) (18 shared connections)
+- [Community 136](Community_136.md) (8 shared connections)
+- [Community 15](Community_15.md) (2 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `docs/HATARI_MAPPING.md`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (65%)
+- INFERRED: 16 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

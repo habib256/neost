@@ -1,32 +1,38 @@
 # Community 442
 
-> 8 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
-- **w()** (4 connections) — `tools/make_poll_entry_test.py`
-- **dbra()** (3 connections) — `tools/make_poll_entry_test.py`
-- **lea_pc()** (3 connections) — `tools/make_poll_entry_test.py`
-- **bra_s()** (2 connections) — `tools/make_poll_entry_test.py`
-- **l()** (2 connections) — `tools/make_poll_entry_test.py`
-- **label()** (2 connections) — `tools/make_poll_entry_test.py`
-- **wsum()** (2 connections) — `tools/make_poll_entry_test.py`
+- **InterruptRig** (10 connections) — `tests/scc_mie_ius_logic.cpp`
+- **testSccMieIus()** (8 connections) — `tests/scc_mie_ius_logic.cpp`
+- **scc_mie_ius_logic.cpp** (6 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.control()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.master()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.receive()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.InterruptRig()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
+- **main()** (2 connections) — `tests/scc_mie_ius_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_mie_ius_logic.cpp`
 
 ## Relationships
 
-- [Community 139](Community_139.md) (4 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
+- [Community 81](Community_81.md) (3 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_poll_entry_test.py`
+- `tests/scc_mie_ius_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 28 (85%)
+- INFERRED: 5 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

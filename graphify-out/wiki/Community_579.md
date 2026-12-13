@@ -1,27 +1,32 @@
 # Community 579
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **boot_disk()** (5 connections) — `tools/make_rtl_screen.py`
-- **delay()** (3 connections) — `tools/make_rtl_screen.py`
-- **w()** (3 connections) — `tools/make_rtl_screen.py`
-- **trick()** (2 connections) — `tools/make_rtl_screen.py`
+- **midi_irq_timing_logic.cpp** (7 connections) — `tests/midi_irq_timing_logic.cpp`
+- **Checks** (4 connections) — `tests/midi_irq_timing_logic.cpp`
+- **testMidiIrqTiming()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
+- **main()** (2 connections) — `tests/midi_irq_timing_logic.cpp`
+- **.equal()** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **count** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **failures** (1 connections) — `tests/midi_irq_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 139](Community_139.md) (1 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_rtl_screen.py`
+- `tests/midi_irq_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (88%)
-- INFERRED: 1 (12%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

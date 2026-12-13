@@ -1,64 +1,60 @@
 # Community 69
 
-> 39 nodes
+> 51 nodes
 
 ## Key Concepts
 
-- **DmaSound.cpp** (50 connections) — `src/core/DmaSound.cpp`
-- **mixEmulatedFrame()** (21 connections) — `src/core/AudioMix.cpp`
-- **.mixSegment()** (9 connections) — `src/core/DmaSound.hpp`
-- **.mix()** (8 connections) — `src/core/DmaSound.hpp`
-- **.mixStereo()** (8 connections) — `src/core/DmaSound.hpp`
-- **.applyHpfStereo()** (7 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::updateDac()** (6 connections) — `src/core/DmaSound.cpp`
-- **dacHz()** (6 connections) — `src/core/DmaSound.cpp`
-- **dacRatio()** (6 connections) — `src/core/DmaSound.cpp`
-- **.capPullLR()** (5 connections) — `src/core/DmaSound.hpp`
-- **.applyToneStereo()** (4 connections) — `src/core/DmaSound.hpp`
-- **.capPush()** (4 connections) — `src/core/DmaSound.hpp`
-- **.capRenderAvail()** (4 connections) — `src/core/DmaSound.hpp`
-- **.clearEvents()** (4 connections) — `src/core/DmaSound.hpp`
-- **.clearEvents()** (4 connections) — `src/core/YM2149.hpp`
-- **.applyTone()** (3 connections) — `src/core/DmaSound.hpp`
-- **.lmcYmFactor()** (3 connections) — `src/core/DmaSound.hpp`
-- **.lowPassPull()** (3 connections) — `src/core/DmaSound.hpp`
-- **.capAvail()** (3 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::onTaiRise()** (3 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::startNewFrame()** (3 connections) — `src/core/DmaSound.cpp`
-- **shelf1()** (3 connections) — `src/core/DmaSound.cpp`
-- **P4 — Audio (registre-exactitude et chaîne STE)** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **.applyHpfMono()** (2 connections) — `src/core/DmaSound.hpp`
-- **.fifoPull()** (2 connections) — `src/core/DmaSound.hpp`
-- *... and 14 more nodes in this community*
+- **run_cdrom.py** (32 connections) — `tools/run_cdrom.py`
+- **iso_image()** (15 connections) — `tools/run_cdrom.py`
+- **main()** (15 connections) — `tools/run_cdrom.py`
+- **scsi_cart()** (15 connections) — `tools/run_cdrom.py`
+- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
+- **atapi_cart()** (10 connections) — `tools/run_cdrom.py`
+- **Cart** (9 connections) — `tools/run_cdrom.py`
+- **audio_track()** (8 connections) — `tools/run_cdrom.py`
+- **.copy()** (8 connections) — `tools/run_cdrom.py`
+- **.lea()** (7 connections) — `tools/run_cdrom.py`
+- **audio_body()** (6 connections) — `tools/run_cdrom.py`
+- **iso_walk()** (6 connections) — `tools/run_cdrom.py`
+- **judge()** (6 connections) — `tools/run_cdrom.py`
+- **judge_audio()** (6 connections) — `tools/run_cdrom.py`
+- **judge_sound()** (6 connections) — `tools/run_cdrom.py`
+- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
+- **.mark()** (5 connections) — `tools/run_cdrom.py`
+- **default_body()** (5 connections) — `tools/run_cdrom.py`
+- **read_wav()** (5 connections) — `tools/run_cdrom.py`
+- **audio_commands()** (4 connections) — `tools/run_cdrom.py`
+- **both16()** (4 connections) — `tools/run_cdrom.py`
+- **both32()** (4 connections) — `tools/run_cdrom.py`
+- **.data()** (4 connections) — `tools/run_cdrom.py`
+- **dir_record()** (4 connections) — `tools/run_cdrom.py`
+- **commands()** (3 connections) — `tools/run_cdrom.py`
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 13](Community_13.md) (35 shared connections)
-- [Community 6](Community_6.md) (12 shared connections)
-- [Community 133](Community_133.md) (4 shared connections)
-- [Community 79](Community_79.md) (3 shared connections)
-- [Community 187](Community_187.md) (3 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 707](Community_707.md) (3 shared connections)
-- [Community 62](Community_62.md) (2 shared connections)
-- [Community 281](Community_281.md) (2 shared connections)
-- [Community 113](Community_113.md) (2 shared connections)
-- [Community 487](Community_487.md) (1 shared connections)
+- [Community 204](Community_204.md) (13 shared connections)
+- [Community 3](Community_3.md) (10 shared connections)
+- [Community 646](Community_646.md) (9 shared connections)
+- [Community 58](Community_58.md) (4 shared connections)
+- [Community 327](Community_327.md) (3 shared connections)
+- [Community 478](Community_478.md) (3 shared connections)
+- [Community 171](Community_171.md) (2 shared connections)
+- [Community 247](Community_247.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
+- [Community 207](Community_207.md) (1 shared connections)
+- [Community 157](Community_157.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/core/AudioMix.cpp`
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
-- `src/core/YM2149.hpp`
+- `tools/run_cdrom.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 100 (70%)
-- INFERRED: 42 (30%)
+- EXTRACTED: 129 (88%)
+- INFERRED: 17 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

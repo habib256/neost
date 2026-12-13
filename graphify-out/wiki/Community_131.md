@@ -1,53 +1,71 @@
 # Community 131
 
-> 15 nodes
+> 50 nodes
 
 ## Key Concepts
 
 - **machineIsSte()** (31 connections) — `src/core/MachineType.hpp`
-- **Hypothèses ST dans le code — ce que le TT et le Falcon remettent en cause** (10 connections) — `docs/HYPOTHESES_ST.md`
+- **Shifter::glueSelfTest()** (28 connections) — `src/core/VideoGlue.cpp`
+- **.write8()** (20 connections) — `src/core/Shifter.hpp`
+- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **.read8()** (16 connections) — `src/core/Shifter.hpp`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
+- **machineHasBlitter()** (11 connections) — `src/core/MachineType.hpp`
+- **.ioAccessWidth()** (10 connections) — `src/core/Bus.hpp`
+- **.mmioSlotFor()** (9 connections) — `src/core/Bus.hpp`
+- **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
+- **7. Le 68030 du TT et du Falcon (2026-12-04)** (9 connections) — `docs/PERFORMANCE.md`
+- **.setTtGpipLine()** (8 connections) — `src/io/Mfp.hpp`
+- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
+- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
+- **.write()** (7 connections) — `src/io/TtScsi.hpp`
+- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
+- **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
+- **.renderTtLine()** (6 connections) — `src/core/Shifter.hpp`
+- **.read()** (6 connections) — `src/io/TtScsi.hpp`
+- **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
+- **.wrShifter()** (5 connections) — `src/core/Bus.hpp`
 - **.resetGlue()** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::pixelModelFrame()** (4 connections) — `src/core/ShifterMixed.cpp`
-- **3. Types de machine** (4 connections) — `docs/HYPOTHESES_ST.md`
-- **5. Vidéo, par classe** (4 connections) — `docs/HYPOTHESES_ST.md`
-- **Shifter::pixelClockPhase()** (3 connections) — `src/core/ShifterMixed.cpp`
-- **VideoGlue::updateGlueRes()** (3 connections) — `src/core/VideoGlue.cpp`
-- **VideoGlue::vblankAtLine()** (3 connections) — `src/core/VideoGlue.cpp`
-- **.claimsStePads()** (2 connections) — `src/core/Bus.hpp`
-- **VideoGlue::updateGlueState()** (2 connections) — `src/core/VideoGlue.cpp`
-- **border336At** (2 connections) — `src/core/Shifter.hpp`
-- **Chiffrage** (2 connections) — `docs/HYPOTHESES_ST.md`
-- **4. Le 68000, hors du cœur** (1 connections) — `docs/HYPOTHESES_ST.md`
-- **6. Divers** (1 connections) — `docs/HYPOTHESES_ST.md`
+- **Bus::buildIoFault()** (5 connections) — `src/core/Bus.cpp`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
+- [Community 14](Community_14.md) (24 shared connections)
+- [Community 20](Community_20.md) (23 shared connections)
+- [Community 5](Community_5.md) (14 shared connections)
+- [Community 9](Community_9.md) (13 shared connections)
+- [Community 46](Community_46.md) (11 shared connections)
+- [Community 242](Community_242.md) (10 shared connections)
+- [Community 27](Community_27.md) (8 shared connections)
+- [Community 212](Community_212.md) (8 shared connections)
+- [Community 6](Community_6.md) (6 shared connections)
 - [Community 707](Community_707.md) (6 shared connections)
-- [Community 159](Community_159.md) (5 shared connections)
-- [Community 46](Community_46.md) (3 shared connections)
-- [Community 5](Community_5.md) (3 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 396](Community_396.md) (3 shared connections)
-- [Community 614](Community_614.md) (2 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 172](Community_172.md) (6 shared connections)
+- [Community 699](Community_699.md) (6 shared connections)
 
 ## Source Files
 
-- `docs/HYPOTHESES_ST.md`
+- `CHANGELOG.md`
+- `DEV.md`
+- `docs/PERFORMANCE.md`
+- `src/core/BitmapView.cpp`
+- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
 - `src/core/MachineType.hpp`
+- `src/core/MmuGlue.hpp`
 - `src/core/Shifter.hpp`
-- `src/core/ShifterMixed.cpp`
 - `src/core/VideoGlue.cpp`
+- `src/io/Mfp.hpp`
+- `src/io/TtRtc.cpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (37%)
-- INFERRED: 40 (63%)
+- EXTRACTED: 113 (42%)
+- INFERRED: 156 (58%)
 - AMBIGUOUS: 0 (0%)
 
 ---

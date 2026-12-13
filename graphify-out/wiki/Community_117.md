@@ -1,51 +1,53 @@
 # Community 117
 
-> 25 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **Rig** (26 connections) — `tests/fdc_live_media_logic.cpp`
-- **.reg()** (6 connections) — `tests/fdc_live_media_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_live_media_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_live_media_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_live_media_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/fdc_live_media_logic.cpp`
-- **.select()** (3 connections) — `tests/fdc_live_media_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_live_media_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_live_media_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_live_media_logic.cpp`
-- **.pending()** (2 connections) — `tests/fdc_live_media_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_live_media_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_live_media_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **live** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **pulses** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **ComposeParams** (22 connections) — `src/core/HeatMapView.hpp`
+- **LevelTable** (16 connections) — `src/core/HeatMapView.hpp`
+- **Layout** (11 connections) — `src/core/HeatMapView.hpp`
+- **Axis** (9 connections) — `src/core/HeatMapView.hpp`
+- **vector** (9 connections)
+- **.level()** (3 connections) — `src/core/HeatMapView.hpp`
+- **.rebuilds()** (2 connections) — `src/core/HeatMapView.hpp`
+- **.trail()** (2 connections) — `src/core/HeatMapView.hpp`
+- **bounds** (1 connections) — `src/core/HeatMapView.hpp`
+- **pooled** (1 connections) — `src/core/HeatMapView.hpp`
+- **s0** (1 connections) — `src/core/HeatMapView.hpp`
+- **s1** (1 connections) — `src/core/HeatMapView.hpp`
+- **changed** (1 connections) — `src/core/HeatMapView.hpp`
+- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
+- **heat** (1 connections) — `src/core/HeatMapView.hpp`
+- **layout** (1 connections) — `src/core/HeatMapView.hpp`
+- **levels** (1 connections) — `src/core/HeatMapView.hpp`
+- **map** (1 connections) — `src/core/HeatMapView.hpp`
+- **maxCount** (1 connections) — `src/core/HeatMapView.hpp`
+- **now** (1 connections) — `src/core/HeatMapView.hpp`
+- **show** (1 connections) — `src/core/HeatMapView.hpp`
+- **t** (1 connections) — `src/core/HeatMapView.hpp`
+- **viewH** (1 connections) — `src/core/HeatMapView.hpp`
+- **viewW** (1 connections) — `src/core/HeatMapView.hpp`
+- **HeatMap** (1 connections)
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 195](Community_195.md) (5 shared connections)
-- [Community 187](Community_187.md) (5 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 65](Community_65.md) (10 shared connections)
+- [Community 141](Community_141.md) (8 shared connections)
+- [Community 82](Community_82.md) (6 shared connections)
+- [Community 618](Community_618.md) (2 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
+- [Community 146](Community_146.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_live_media_logic.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 61 (94%)
+- INFERRED: 4 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

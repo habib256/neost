@@ -1,6 +1,6 @@
 # Community 10
 
-> 285 nodes
+> 282 nodes
 
 ## Key Concepts
 
@@ -16,35 +16,35 @@
 - **.saveStateWithMedia()** (16 connections) — `src/core/Machine.hpp`
 - **size_t** (16 connections)
 - **.adjustMachineForTos()** (14 connections) — `src/core/Machine.hpp`
-- **string** (14 connections)
 - **.appendState_()** (13 connections) — `src/core/Machine.hpp`
 - **.setClocks()** (13 connections) — `src/core/Machine.hpp`
-- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
-- **Quartz** (11 connections) — `src/core/Pacing.hpp`
-- **.resolveQuartz()** (11 connections) — `src/core/Machine.hpp`
+- **Machine::stepInstruction()** (12 connections) — `src/core/Machine.cpp`
+- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
+- **.switchTos()** (11 connections) — `src/core/Machine.hpp`
+- **Machine::runFrameBody_()** (11 connections) — `src/core/Machine.cpp`
 - **stateCrc32()** (11 connections) — `src/core/Machine.cpp`
 - **string** (11 connections)
+- **.abortParked_()** (10 connections) — `src/core/Machine.hpp`
+- **.desktopMouseMove()** (10 connections) — `src/core/Machine.hpp`
 - **.setPrinterFile()** (10 connections) — `src/core/Machine.hpp`
 - **.stateWithMediaConfig()** (10 connections) — `src/core/Machine.hpp`
-- **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
-- **.stateHeaderOk()** (9 connections) — `src/core/Machine.hpp`
-- **.saveSize()** (9 connections) — `src/core/StateArchive.hpp`
-- *... and 260 more nodes in this community*
+- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 257 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (63 shared connections)
-- [Community 699](Community_699.md) (27 shared connections)
-- [Community 172](Community_172.md) (25 shared connections)
-- [Community 292](Community_292.md) (22 shared connections)
-- [Community 25](Community_25.md) (20 shared connections)
-- [Community 87](Community_87.md) (19 shared connections)
-- [Community 47](Community_47.md) (19 shared connections)
-- [Community 49](Community_49.md) (17 shared connections)
-- [Community 48](Community_48.md) (16 shared connections)
-- [Community 159](Community_159.md) (14 shared connections)
-- [Community 187](Community_187.md) (13 shared connections)
-- [Community 27](Community_27.md) (13 shared connections)
+- [Community 699](Community_699.md) (58 shared connections)
+- [Community 6](Community_6.md) (48 shared connections)
+- [Community 292](Community_292.md) (35 shared connections)
+- [Community 172](Community_172.md) (27 shared connections)
+- [Community 48](Community_48.md) (27 shared connections)
+- [Community 182](Community_182.md) (21 shared connections)
+- [Community 9](Community_9.md) (21 shared connections)
+- [Community 27](Community_27.md) (18 shared connections)
+- [Community 87](Community_87.md) (17 shared connections)
+- [Community 281](Community_281.md) (16 shared connections)
+- [Community 364](Community_364.md) (14 shared connections)
+- [Community 59](Community_59.md) (12 shared connections)
 
 ## Source Files
 
@@ -59,20 +59,20 @@
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
-- `src/core/Pacing.hpp`
+- `src/core/Scheduler.hpp`
 - `src/core/Shifter.hpp`
 - `src/core/StateArchive.hpp`
-- `src/core/YM2149.hpp`
-- `src/gui/App.cpp`
-- `src/gui/PrinterWindow.cpp`
-- `src/headless/TtLan.cpp`
 - `src/io/Dsp56001.hpp`
 - `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Mfp.hpp`
+- `src/libretro/neost_libretro.cpp`
+- `tests/gemdos_snapshot_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 669 (71%)
-- INFERRED: 273 (29%)
+- EXTRACTED: 646 (66%)
+- INFERRED: 338 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

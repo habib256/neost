@@ -1,61 +1,61 @@
 # Community 90
 
-> 28 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
-- **.synthesizeFrame()** (12 connections) — `src/core/YM2149.hpp`
-- **.doSamples250()** (8 connections) — `src/core/YM2149.hpp`
-- **.ym250Hz()** (7 connections) — `src/core/YM2149.hpp`
-- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
-- **.nextResampleWeightedN()** (6 connections) — `src/core/YM2149.hpp`
-- **.renderHost()** (6 connections) — `src/core/YM2149.hpp`
-- **.tapRaw()** (6 connections) — `src/core/YM2149.hpp`
-- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
-- **.ensureMargin()** (5 connections) — `src/core/YM2149.hpp`
-- **.synthBlock()** (5 connections) — `src/core/YM2149.hpp`
-- **.synthesize()** (5 connections) — `src/core/YM2149.hpp`
-- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
-- **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
-- **YM2149::tick250()** (4 connections) — `src/core/YM2149.cpp`
-- **.applyPwm250()** (3 connections) — `src/core/YM2149.hpp`
-- **.dacTable()** (3 connections) — `src/core/YM2149.hpp`
-- **.tick250()** (3 connections) — `src/core/YM2149.hpp`
-- **YM2149::dacTable()** (3 connections) — `src/core/YM2149.cpp`
-- **YM2149::tapApplyRegs()** (3 connections) — `src/core/YM2149.cpp`
-- **.envWaves()** (2 connections) — `src/core/YM2149.hpp`
-- **fixedToSample()** (2 connections) — `src/core/YM2149.cpp`
-- **mergeVoice()** (2 connections) — `src/core/YM2149.cpp`
-- **rndCompute()** (2 connections) — `src/core/YM2149.cpp`
-- **sampleToFixed()** (2 connections) — `src/core/YM2149.cpp`
-- *... and 3 more nodes in this community*
+- **Core** (39 connections) — `tools/libretro_frontend.py`
+- **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
+- **case_installed_hard_disks()** (13 connections) — `tools/run_libretro.py`
+- **sandbox()** (13 connections) — `tools/run_libretro.py`
+- **.load()** (11 connections) — `tools/libretro_frontend.py`
+- **.run()** (11 connections) — `tools/libretro_frontend.py`
+- **run_one()** (10 connections) — `tools/libretro_corpus.py`
+- **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
+- **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
+- **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
+- **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
+- **.close()** (7 connections) — `tools/libretro_frontend.py`
+- **free_program()** (7 connections) — `tools/run_libretro.py`
+- **.load_state()** (6 connections) — `tools/libretro_frontend.py`
+- **.save_state()** (6 connections) — `tools/libretro_frontend.py`
+- **child()** (6 connections) — `tools/libretro_fuzz.py`
+- **Log** (5 connections) — `tools/libretro_fuzz.py`
+- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
+- **.key()** (3 connections) — `tools/libretro_frontend.py`
+- **.ram()** (3 connections) — `tools/libretro_frontend.py`
+- **.set_option()** (3 connections) — `tools/libretro_frontend.py`
+- **.tap()** (3 connections) — `tools/libretro_frontend.py`
+- **.touch()** (3 connections) — `tools/libretro_frontend.py`
+- **bars_program()** (3 connections) — `tools/run_libretro.py`
+- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 28](Community_28.md) (20 shared connections)
-- [Community 79](Community_79.md) (4 shared connections)
-- [Community 87](Community_87.md) (4 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
-- [Community 707](Community_707.md) (3 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 543](Community_543.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 646](Community_646.md) (13 shared connections)
+- [Community 58](Community_58.md) (8 shared connections)
+- [Community 36](Community_36.md) (6 shared connections)
+- [Community 39](Community_39.md) (6 shared connections)
+- [Community 80](Community_80.md) (6 shared connections)
+- [Community 120](Community_120.md) (5 shared connections)
+- [Community 207](Community_207.md) (2 shared connections)
+- [Community 247](Community_247.md) (2 shared connections)
+- [Community 478](Community_478.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 580](Community_580.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/YM2149.cpp`
-- `src/core/YM2149.hpp`
+- `tools/libretro_corpus.py`
+- `tools/libretro_frontend.py`
+- `tools/libretro_fuzz.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (65%)
-- INFERRED: 34 (35%)
+- EXTRACTED: 101 (70%)
+- INFERRED: 43 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

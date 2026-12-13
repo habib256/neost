@@ -1,55 +1,60 @@
 # Community 174
 
-> 19 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **SccModemPort** (14 connections) — `src/net/HayesModem.cpp`
-- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
-- **makeSccModemPort()** (8 connections) — `src/net/HayesModem.cpp`
-- **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
-- **makeMfpModemPort()** (6 connections) — `src/net/HayesModem.cpp`
-- **.setRi()** (4 connections) — `src/net/HayesModem.cpp`
-- **.SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
-- **.~SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
-- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
-- **.dtr()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::dropIncoming()** (3 connections) — `src/net/HayesModem.cpp`
-- **.dtrAsserted()** (3 connections) — `src/io/Scc.hpp`
-- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
-- **function** (3 connections)
-- **Scc** (3 connections)
-- **ring_** (3 connections) — `src/net/HayesModem.cpp`
-- **unique_ptr** (2 connections)
-- **ch_** (1 connections) — `src/net/HayesModem.cpp`
+- **StxImage.cpp** (57 connections) — `src/io/StxImage.cpp`
+- **.loadOverlayBytes()** (14 connections) — `src/io/StxImage.hpp`
+- **.parse()** (12 connections) — `src/io/StxImage.hpp`
+- **.findTrack()** (11 connections) — `src/io/StxImage.hpp`
+- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
+- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **.hasSttSignature()** (8 connections) — `src/io/StxImage.hpp`
+- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **Track** (8 connections)
+- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
+- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
+- **rd16le()** (6 connections) — `src/io/StxImage.cpp`
+- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
+- **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
+- **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
+- **StxImage::parseStt()** (5 connections) — `src/io/StxImage.cpp`
+- **crc16()** (5 connections) — `src/io/StxImage.cpp`
+- **data** (5 connections) — `src/io/StxImage.cpp`
+- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
+- **StxImage::sides()** (4 connections) — `src/io/StxImage.cpp`
+- **StxImage::tracksPerSide()** (4 connections) — `src/io/StxImage.cpp`
+- **rd32le()** (4 connections) — `src/io/StxImage.cpp`
+- **sttMatches()** (4 connections) — `src/io/StxImage.cpp`
+- **Sector** (4 connections)
+- **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 114](Community_114.md) (12 shared connections)
-- [Community 85](Community_85.md) (5 shared connections)
-- [Community 466](Community_466.md) (4 shared connections)
-- [Community 56](Community_56.md) (3 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 699](Community_699.md) (1 shared connections)
-- [Community 613](Community_613.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
+- [Community 353](Community_353.md) (23 shared connections)
+- [Community 67](Community_67.md) (16 shared connections)
+- [Community 470](Community_470.md) (8 shared connections)
+- [Community 12](Community_12.md) (5 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 298](Community_298.md) (3 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 707](Community_707.md) (3 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 471](Community_471.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.cpp`
-- `src/io/Scc.hpp`
-- `src/net/HayesModem.cpp`
-- `src/net/NatBackend.hpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (68%)
-- INFERRED: 20 (32%)
+- EXTRACTED: 114 (78%)
+- INFERRED: 33 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

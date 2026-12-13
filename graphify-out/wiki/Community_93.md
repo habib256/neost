@@ -1,13 +1,12 @@
 # Community 93
 
-> 52 nodes
+> 51 nodes
 
 ## Key Concepts
 
 - **Endpoint** (18 connections) — `src/audio/MidiEndpoint.hpp`
 - **OpenEndpoint** (15 connections) — `src/audio/MidiEndpoint.hpp`
 - **testHostFrontend()** (13 connections) — `tests/host_frontend_logic.cpp`
-- **testMidiHomonymes()** (11 connections) — `tests/selftest_logic.cpp`
 - **needsReconnect()** (9 connections) — `src/audio/MidiEndpoint.hpp`
 - **Appareils MIDI de l'hôte — le câble DIN du ST vers du vrai matériel** (9 connections) — `docs/EXTENSIONS.md`
 - **KeyGate** (8 connections) — `src/gui/StKeys.hpp`
@@ -29,22 +28,23 @@
 - **.filter()** (3 connections) — `src/gui/NavRepeat.hpp`
 - **.release()** (3 connections) — `src/gui/StKeys.hpp`
 - **cardLongname()** (3 connections) — `src/audio/MidiAlsa.hpp`
-- *... and 27 more nodes in this community*
+- **.hold()** (2 connections) — `src/gui/StKeys.hpp`
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (19 shared connections)
-- [Community 87](Community_87.md) (6 shared connections)
+- [Community 196](Community_196.md) (13 shared connections)
+- [Community 87](Community_87.md) (8 shared connections)
 - [Community 220](Community_220.md) (5 shared connections)
+- [Community 319](Community_319.md) (4 shared connections)
+- [Community 44](Community_44.md) (3 shared connections)
 - [Community 11](Community_11.md) (2 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
-- [Community 571](Community_571.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
 - [Community 264](Community_264.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 - [Community 62](Community_62.md) (1 shared connections)
-- [Community 134](Community_134.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,12 +55,11 @@
 - `src/gui/NavRepeat.hpp`
 - `src/gui/StKeys.hpp`
 - `tests/host_frontend_logic.cpp`
-- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 99 (79%)
-- INFERRED: 27 (21%)
+- EXTRACTED: 95 (79%)
+- INFERRED: 26 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

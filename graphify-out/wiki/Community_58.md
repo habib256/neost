@@ -1,61 +1,59 @@
 # Community 58
 
-> 41 nodes
+> 56 nodes
 
 ## Key Concepts
 
-- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
-- **.runMfpTimersTo()** (10 connections) — `src/core/Scheduler.hpp`
-- **.scanNextDue()** (9 connections) — `src/core/Scheduler.hpp`
-- **StateSources** (5 connections) — `src/core/Scheduler.hpp`
-- **.setDispatchHooks()** (5 connections) — `src/core/Scheduler.hpp`
-- **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
-- **function** (5 connections)
-- **.ctz64()** (4 connections) — `src/core/Scheduler.hpp`
-- **.runBlitterTo()** (4 connections) — `src/core/Scheduler.hpp`
-- **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
-- **Super Hang-On : le vrai coupable était `MFP_UpdateTimers` — que j'avais porté puis retiré le matin même (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **3.1 Ordonnanceur — du balayage linéaire au minimum tenu à jour** (3 connections) — `docs/PERFORMANCE.md`
-- **.armedInvariant()** (2 connections) — `src/core/Scheduler.hpp`
-- **.isMfpTimer()** (2 connections) — `src/core/Scheduler.hpp`
-- **.peekNextDue()** (2 connections) — `src/core/Scheduler.hpp`
-- **.setEndSlice()** (2 connections) — `src/core/Scheduler.hpp`
-- **Callback** (2 connections)
-- **endSlice_** (2 connections) — `src/core/Scheduler.hpp`
-- **liveClock_** (2 connections) — `src/core/Scheduler.hpp`
-- **rollCb_** (2 connections) — `src/core/Scheduler.hpp`
-- **SRC_COUNT** (2 connections) — `src/core/Scheduler.hpp`
-- **.Scheduler()** (1 connections) — `src/core/Scheduler.hpp`
-- **array** (1 connections)
-- **armed_** (1 connections) — `src/core/Scheduler.hpp`
-- **cb_** (1 connections) — `src/core/Scheduler.hpp`
-- *... and 16 more nodes in this community*
+- **write_prg()** (77 connections) — `tools/run_libretro.py`
+- **write_hard_disk()** (17 connections) — `tools/run_libretro.py`
+- **emutos512_core()** (11 connections) — `tools/run_libretro.py`
+- **hd_writer_prg()** (11 connections) — `tools/run_libretro.py`
+- **case_hard_disk_old_state()** (9 connections) — `tools/run_libretro.py`
+- **case_cdrom_iso()** (8 connections) — `tools/run_libretro.py`
+- **case_falcon_ide()** (8 connections) — `tools/run_libretro.py`
+- **case_hard_disk_runahead()** (7 connections) — `tools/run_libretro.py`
+- **case_hard_disk_state()** (7 connections) — `tools/run_libretro.py`
+- **case_falcon_ide_order()** (6 connections) — `tools/run_libretro.py`
+- **case_hard_disk_restart_runahead()** (6 connections) — `tools/run_libretro.py`
+- **case_hard_disk_standalone()** (6 connections) — `tools/run_libretro.py`
+- **case_hard_disks_write_back()** (6 connections) — `tools/run_libretro.py`
+- **case_scsi_targets()** (6 connections) — `tools/run_libretro.py`
+- **case_zip_hard_disk_state()** (6 connections) — `tools/run_libretro.py`
+- **bconout_midi()** (5 connections) — `tools/run_libretro.py`
+- **case_hard_disk()** (5 connections) — `tools/run_libretro.py`
+- **case_midi_hidden()** (5 connections) — `tools/run_libretro.py`
+- **case_midi_loopback()** (5 connections) — `tools/run_libretro.py`
+- **case_midi_out()** (5 connections) — `tools/run_libretro.py`
+- **case_netplay_keyboard()** (5 connections) — `tools/run_libretro.py`
+- **case_restart_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_av_query_after_frequency_change()** (4 connections) — `tools/run_libretro.py`
+- **drvmap()** (4 connections) — `tools/run_libretro.py`
+- **case_tt_ram_option()** (3 connections) — `tools/run_libretro.py`
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 187](Community_187.md) (18 shared connections)
-- [Community 6](Community_6.md) (15 shared connections)
-- [Community 214](Community_214.md) (5 shared connections)
-- [Community 71](Community_71.md) (3 shared connections)
-- [Community 95](Community_95.md) (2 shared connections)
-- [Community 163](Community_163.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 487](Community_487.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 724](Community_724.md) (1 shared connections)
+- [Community 646](Community_646.md) (53 shared connections)
+- [Community 207](Community_207.md) (11 shared connections)
+- [Community 478](Community_478.md) (9 shared connections)
+- [Community 90](Community_90.md) (8 shared connections)
+- [Community 91](Community_91.md) (6 shared connections)
+- [Community 247](Community_247.md) (5 shared connections)
+- [Community 69](Community_69.md) (4 shared connections)
+- [Community 80](Community_80.md) (2 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 204](Community_204.md) (2 shared connections)
+- [Community 157](Community_157.md) (2 shared connections)
+- [Community 139](Community_139.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/PERFORMANCE.md`
-- `src/core/Scheduler.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 82 (81%)
-- INFERRED: 19 (19%)
+- EXTRACTED: 189 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

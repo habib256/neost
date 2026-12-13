@@ -1,17 +1,10 @@
 # Community 537
 
-> 16 nodes
+> 9 nodes
 
 ## Key Concepts
 
 - **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
-- **function** (8 connections)
-- **.PsgBusRig()** (5 connections) — `tests/psg_odd_write_logic.cpp`
-- **.PsgResetRig()** (5 connections) — `tests/psg_reset_logic.cpp`
-- **.setPortBSink()** (4 connections) — `src/core/YM2149.hpp`
-- **.setPrinterSink()** (4 connections) — `src/core/YM2149.hpp`
-- **.setRegWriteHook()** (3 connections) — `src/core/YM2149.hpp`
-- **.setPortReadHook()** (2 connections) — `src/core/YM2149.hpp`
 - **vector** (1 connections)
 - **Bus** (1 connections)
 - **YM2149** (1 connections)
@@ -23,24 +16,17 @@
 
 ## Relationships
 
-- [Community 214](Community_214.md) (5 shared connections)
-- [Community 28](Community_28.md) (5 shared connections)
-- [Community 707](Community_707.md) (1 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/YM2149.hpp`
 - `tests/psg_odd_write_logic.cpp`
-- `tests/psg_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (72%)
-- INFERRED: 9 (28%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---
