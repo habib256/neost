@@ -96,7 +96,7 @@ Entre deux sources D, le RTL épinglé (fx68k, MiSTery) passe avant Hatari pour 
 
 ```sh
 cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j3
-./build/neost <rom> <disquette>                        # sans argument : neost.cfg, sinon EmuTOS US
+./build/neost <rom> <disquette>                        # sans argument : neost.cfg, sinon EmuTOS UK
 ./build/neost-selftest                                 # logique pure, secondes
 python3 tools/run_all.py --tier fast                   # environ 3 min : avant de pousser
 python3 tools/run_all.py --tier full                   # environ 45 min : avant de conclure sur le rendu
@@ -140,7 +140,7 @@ Après un changement de timing : parcours de jeu, et `--arch-hash-every` avant e
 
 - **EmuTOS par défaut** : 192 Ko pour ST et Mega ST, 256 Ko pour STE et Mega STE, 512 Ko pour TT et Falcon. Un TOS ≤ 1.04 sur
   STE ou Mega STE fait tourner un ST (`adjustMachineForTos`).
-- **50 ou 60 Hz vient de la ROM** (bit PAL) : `us` = 60 Hz, `fr` = 50 Hz. Une démo européenne se déchire à 60 Hz, sur un vrai
+- **50 ou 60 Hz vient de la ROM** (bit PAL) : `us` = 60 Hz, `uk` et `fr` = 50 Hz. Une démo européenne se déchire à 60 Hz, sur un vrai
   ST aussi. Lire la ligne `video: … @ NN Hz` du headless avant de chercher un défaut.
 - `tools/fetch_disk.py` : domaine public, freeware et démos seulement. `tools/make_floppy.py` régénère `disks/diskA.st`.
   `tools/make_private_archives.py` range ROM et médias de test hors du dépôt.

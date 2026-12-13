@@ -8,6 +8,8 @@
 #include "util/ArchiveDisks.hpp"
 #include "util/RomProbe.hpp"
 
+#include <cstring>
+#include <cstdlib>
 #include <algorithm>
 #include <cctype>
 #include <chrono>
@@ -43,6 +45,59 @@ bool areSiblingImages(const std::string& a, const std::string& b) {
     const std::size_t gapA = a.size() - p - s, gapB = b.size() - p - s;
     if (gapA > 12 || gapB > 12) return false;              // le morceau qui diffère doit être court
     return (p + s) * 2 >= std::min(a.size(), b.size());     // préfixe+suffixe couvrent l'essentiel
+}
+
+namespace {
+// Un jeton d'indice de disquette : « 1 », « b », « d2 », « disk3 », « side a ».
+bool diskIndexToken(std::string t) {
+    for (const char* p : {"disk", "disc", "side", "face", "d", "s"})
+        if (t.size() > std::strlen(p) && t.rfind(p, 0) == 0) { t = t.substr(std::strlen(p)); break; }
+    if (t.size() == 1 && t[0] >= 'a' && t[0] <= 'h') return true;
+    if (t.empty() || t.size() > 2) return false;
+    for (char c : t) if (!std::isdigit(static_cast<unsigned char>(c))) return false;
+    return std::atoi(t.c_str()) <= 9;
+}
+}  // namespace
+
+bool sameGameOtherDisk(const std::string& a, const std::string& b) {
+    if (a == b || !areSiblingImages(a, b)) return false;
+    std::size_t i = 0;
+    while (i < a.size() && i < b.size() && a[i] == b[i]) ++i;
+    auto token = [i](const std::string& s) {
+        auto alnum = [](char c) { return std::isalnum(static_cast<unsigned char>(c)) != 0; };
+        std::size_t lo = i, hi = i;
+        while (lo > 0 && alnum(s[lo - 1])) --lo;
+        while (hi < s.size() && alnum(s[hi])) ++hi;
+        return s.substr(lo, hi - lo);
+    };
+    return diskIndexToken(token(a)) && diskIndexToken(token(b));
+}
+
+std::vector<std::string> gameDisks(const std::string& path, std::size_t& index) {
+    index = 0;
+    std::vector<std::string> out{path};
+    const fs::path p = fs::path(path);
+    const std::string self = lowerOf(p.filename().string()), stem = fs::path(self).stem().string();
+    const bool archived = archive::isFloppyArchiveName(path);
+    std::error_code ec;
+    const fs::path folder = p.has_parent_path() ? p.parent_path() : fs::path(".");
+    int seen = 0;
+    for (fs::directory_iterator it(folder, fs::directory_options::skip_permission_denied, ec), end;
+         !ec && it != end && ++seen < 20000 && out.size() < 16; it.increment(ec)) {
+        std::error_code e2;
+        if (!it->is_regular_file(e2)) continue;
+        const std::string name = lowerOf(it->path().filename().string());
+        if (name == self) continue;
+        // Un lot garde sa nature : des images avec des images, des archives avec des archives.
+        const bool fits = archived ? archive::isFloppyArchiveName(name)
+                                   : romprobe::isFloppyImageExtension(fs::path(name).extension().string());
+        if (fits && sameGameOtherDisk(stem, fs::path(name).stem().string())) out.push_back(it->path().string());
+    }
+    std::sort(out.begin(), out.end(), [](const std::string& a, const std::string& b) {
+        return lowerOf(fs::path(a).filename().string()) < lowerOf(fs::path(b).filename().string());
+    });
+    index = std::size_t(std::find(out.begin(), out.end(), path) - out.begin());
+    return out;
 }
 
 std::vector<std::string> scanDiskImages(const std::vector<std::string>& dirs,

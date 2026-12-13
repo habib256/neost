@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "gui/SettingsIndex.hpp"
+#include "io/MediaScan.hpp"
 #include "util/AviWriter.hpp"
 #include "util/MediaTitle.hpp"
 
@@ -71,6 +72,33 @@ void testAvi() {
     check(tag(b, first, "01wb") && le32(b, first + 4) == 12 && b[first + 8 + 2] == 0xFE && b[first + 8 + 3] == 0xFF
               && b[first + 8 + 11] == 0x80, "little-endian samples");
 }
+void testGameDisks() {
+    namespace fs = std::filesystem;
+    std::error_code ec;
+    const fs::path dir = fs::temp_directory_path(ec) / "neost-selftest-disks";
+    fs::remove_all(dir, ec);
+    fs::create_directories(dir, ec);
+    auto put = [&](const char* name) { std::ofstream(dir / name) << "x"; return (dir / name).string(); };
+    const std::string two = put("Gods (1991)(Renegade)(Disk 2 of 2)[cr Elite].st"), one = put("Gods (1991)(Renegade)(Disk 1 of 2)[cr Elite].st");
+    const std::string zip = put("Epic (Disk 1 of 2).zip");
+    put("Epic (Disk 2 of 2).zip");
+    put("Gods (1991)(Renegade)(Disk 2 of 2)[cr Elite].txt");
+    const std::string menu = put("fuzcd077.msa"), alone = put("Vroom (1991).st"), b = put("Maupiti_b.st");
+    put("fuzcd078.msa");
+    put("Vroom (1991)[cr Elite].st");
+    const std::string a = put("maupiti_a.st"), c = put("Maupiti_c.st");
+    std::size_t at = 9;
+    auto set = neost::gameDisks(two, at);
+    check(set.size() == 2 && at == 1 && set[0] == one && set[1] == two, "two disks of a game, in order, from the second");
+    set = neost::gameDisks(b, at);
+    check(set.size() == 3 && at == 1 && set[0] == a && set[2] == c, "three disks lettered a to c, whatever the case");
+    check(neost::gameDisks(zip, at).size() == 2 && at == 0, "zipped disks group with zipped disks");
+    check(neost::gameDisks(menu, at).size() == 1 && neost::gameDisks(alone, at).size() == 1,
+          "two compilations, or a game and its crack, are not a set");
+    check(neost::gameDisks((dir / "gone.st").string(), at).size() == 1 && at == 0, "a missing file is alone");
+    fs::remove_all(dir, ec);
+}
+
 void testSettings() {
     auto first = [](const char* q) { for (const SettingEntry& s : kSettings) if (settingMatches(s, q)) return std::string(s.label); return std::string(); };
     check(first("colour theme") == "Accent" && first("cubase dongle") == "CARTRIDGE PORT KEY", "every typed word counts");
@@ -85,6 +113,7 @@ int testMediaUi() {
     g_checks = g_fail = 0;
     testTitles();
     testAvi();
+    testGameDisks();
     testSettings();
     std::printf("[media-ui] %d checks, %d FAIL\n", g_checks, g_fail);
     return g_fail;

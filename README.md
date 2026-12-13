@@ -244,9 +244,13 @@ and switches the keyboard and the floppy drive from one to the other.
 One saved on another model brings that model back. Screenshots and videos go to
 `screenshots/` and `recordings/`, next to `neost.cfg`.
 
-**Mouse.** Middle click, or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>, captures and
-releases the mouse. For desktop work, **Configuration → Mouse, joysticks → Desktop mouse (GEM, no
-capture)** lets you point and click straight inside the ST image.
+**Mouse.** Click the screen to give the mouse to the Atari; middle click, or
+<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>, takes it back. For desktop work,
+**Configuration → Mouse, joysticks → Desktop mouse (GEM, no capture)** lets you point and
+click straight inside the ST image.
+
+**No gamepad?** <kbd>F11</kbd> turns the arrows and right <kbd>Alt</kbd> into a joystick.
+NeoST says so when a game asks for one.
 
 **Keyboard.** It goes straight to the IKBD; **F1–F10 belong to the Atari** when its
 screen has the focus.
@@ -255,6 +259,7 @@ screen has the focus.
 |-----|--------|
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd> | Find a command, a setting, a window or a model |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd> | Open a file and start it |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd> | Next disk of the game in drive A |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> | Screenshot |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd> | Record a video (AVI, screen and sound); again to stop |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>, middle mouse button | Capture / release the mouse |
@@ -281,7 +286,8 @@ to a free target. Right-click a CD to choose the target.
 **Floppies.** Writes go back to the image — to a `.wd1772` side
 file for `.stx` and `.ipf`, which are never modified. A `.zip`, `.7z` or `.st.gz` works
 too: its images are unpacked once into `archives/` next to `neost.cfg`, the first in A,
-a second in B. IPF uses NeoST's own decoder, no libcapsimage.
+a second in B. Disks named as a set, *(Disk 1 of 2)* or *_a* and *_b*, follow each other
+with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd> or the status bar. IPF uses NeoST's own decoder, no libcapsimage.
 
 **Hard disks.** Drop a *folder* on the window and it becomes **C:** through GEMDOS
 redirection. A ZIP with a `.prg` or `.tos` and no floppy image is unpacked and

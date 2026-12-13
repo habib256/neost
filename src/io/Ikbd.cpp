@@ -458,6 +458,7 @@ void Ikbd::dispatchCommand() {
     // ROM la lèvent. Les rapports d'état, $13, un $0D hors mode absolu, un $16
     // refusé, $80 xx (xx ≠ $01) et les opcodes inconnus sortent par $F929 : la
     // pause reste.
+    if (opcode == 0x12 || (opcode >= 0x14 && opcode <= 0x17)) joystickAsked_ = true;
     bool resumes = cmdLength(opcode) != 0 && opcode != 0x13 && opcode < 0x80;
     switch (opcode) {
         case 0x80:

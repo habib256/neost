@@ -114,6 +114,12 @@ struct App {
     bool screenshotReq = false;                // Ctrl+Alt+S
     bool recordReq = false;                    // Ctrl+Alt+V : démarre ou arrête l'enregistrement
     neost::VideoRecorder recorder;
+    bool nextDiskReq = false;                  // Ctrl+Alt+D : la disquette suivante du jeu, dans A
+    std::string diskSource;                    // ce que l'utilisateur a monté en A (l'archive, pas son contenu extrait)
+    std::vector<std::string> gameSet;          // disquettes du jeu en A (io/MediaScan::gameDisks), et place de la courante
+    std::size_t gameSetIndex = 0;
+    int  arrowPresses = 0;                     // flèches parties au clavier du ST depuis la dernière disquette
+    bool hadFocus = false;                     // au tour précédent : un clic qui ramène la fenêtre devant ne capture pas
     int  openFileReq = 0;                      // sélecteur du système : 1 = démarrer dessus, 2 = insérer (Ctrl+Alt+O = 1)
     bool rewindReq = false;                // Ctrl+Alt+R latché dans onKey
     long rewindAt = 0;                     // --rewind-at N : la requête, à la trame N (harnais)

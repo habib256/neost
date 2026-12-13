@@ -106,6 +106,12 @@ public:
     // qui ÉCRASE cet état le temps du test. Hors fixture, la sonde laisse passer
     // l'état hôte intact.
     void    setJoystickProbe(std::function<void(uint8_t&, uint8_t&)> fn) { joyProbe_ = std::move(fn); }
+    // Le programme a-t-il coupé la souris ou réclamé le joystick ($12, $14 à $17) depuis la dernière remise à zéro ?
+    // Relevé du 2026-12-13 : les bureaux de TOS 1.02, TOS 1.04 et EmuTOS n'envoient aucune de ces commandes, *Buggy Boy*,
+    // *Gods*, *Super Sprint*, *Vroom* ou *Xenon 2* si. Indice pour l'interface, muet avec le vrai 6301 (--ikbd-rom).
+    bool joystickAsked() const { return joystickAsked_; }
+    void clearJoystickAsked() { joystickAsked_ = false; }
+
 
     // État joystick venant de l'hôte (manette USB ou émulation clavier du
     // frontend). Index 0 = port ST 0 (partagé souris), 1 = port ST 1 (port
@@ -690,6 +696,7 @@ private:
     // Bit 5 de $CA : joysticks activés ; seul $1A l'efface, sans changer le mode
     // (après $14 puis $1A, $94 répond toujours $14). Rapporté par $9A.
     bool joysticksEnabled_ = true;
+    bool joystickAsked_ = false;            // cf. joystickAsked(), hors état sauvegardé
     // Joystick en keycode ($19) : RX RY TX TY VX VY (dixièmes de seconde), touche
     // tenue par axe (0 = aucune), instant de l'appui (phase du prédiviseur $A2/$A3) et du
     // dernier rechargement de $A6 ou $A8 (émission, ou bascule en phase VX).

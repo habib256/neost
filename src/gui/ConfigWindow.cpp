@@ -1218,6 +1218,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         // souris moderne à 1600, 3200 ou 8000 dpi envoie jusqu'à 40 fois plus de pas
         // pour le même geste, et le pointeur GEM traverse l'écran au moindre mouvement.
         // Ce curseur divise le delta hôte AVANT l'IKBD (cf. App::mouseSpeed).
+        if (ImGui::Checkbox("A click on the screen captures the mouse", &A.cfg.clickCapture)) ui.cfgDirty = true;
         if (ImGui::Checkbox("Desktop mouse (GEM, no capture)", &A.desktopMouse)) {
             A.desktopPointer.reset();
             A.machine->mouseEvent(0, 0, false, false);

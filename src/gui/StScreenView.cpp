@@ -147,8 +147,9 @@ void drawStScreen(App& A, const GlScreen& s, bool captured, float topOffset,
 #ifdef IMGUI_HAS_DOCK
     s_docked = ImGui::IsWindowDocked();   // pour la trame SUIVANTE (cf. plus haut)
 #endif
-    ImGui::TextDisabled(captured ? "Mouse captured — middle-click or Ctrl+Alt+G to release"
+    ImGui::TextDisabled(captured ? "The Atari has the mouse — middle-click or Ctrl+Alt+G takes it back"
                        : A.desktopMouse ? "Desktop mouse — point and click inside the image"
+                       : A.cfg.clickCapture ? "Click the screen to give the mouse to the Atari"
                                         : "Middle-click or Ctrl+Alt+G to capture the mouse");
     const ImVec2 avail = ImGui::GetContentRegionAvail();
     const auto fit = fitScreen(s, content, std::max(1.f, avail.x), std::max(1.f, avail.y), !native);

@@ -46,6 +46,7 @@ inline constexpr SettingEntry kSettings[] = {
     {kCfgInput, "Port 1 (joystick port)", "gamepad controller pad"},
     {kCfgInput, "Keyboard joystick emulation active", "arrows f11 cursor"},
     {kCfgInput, "Analog stick dead zone", "drift sensitivity pad"},
+    {kCfgInput, "A click on the screen captures the mouse", "grab release lock pointer"},
     {kCfgInput, "Desktop mouse (GEM, no capture)", "pointer cursor seamless"},
     {kCfgInput, "Emulated mouse speed", "sensitivity slow fast dpi pointer"},
     {kCfgInput, "STE joypad ports follow the ST joysticks", "jagpad enhanced db15"},

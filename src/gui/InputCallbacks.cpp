@@ -86,6 +86,14 @@ void onMouseButton(GLFWwindow* w, int button, int action, int /*mods*/) {
         return;
     }
     if (!A.ikbd || !mouseReachesSt()) return;
+    // Un clic sur l'image donne la souris à l'Atari. Ce clic-là ne lui est pas transmis.
+    if (button == GLFW_MOUSE_BUTTON_LEFT && action == GLFW_PRESS && A.cfg.clickCapture && !A.mouseCaptured && !A.desktopMouse
+        && !A.kiosk && !A.fullscreen && !A.dbgPaused && A.hadFocus && A.desktopPointer.hovered) {
+        A.mouseCaptureToggleReq = true;
+        A.stateMsg = "The Atari has the mouse. Middle click or Ctrl+Alt+G takes it back.";
+        A.stateMsgFrames = 240;
+        return;
+    }
     if (A.desktopMouse && !A.mouseCaptured && !A.kiosk) {
         if (button == GLFW_MOUSE_BUTTON_LEFT || button == GLFW_MOUSE_BUTTON_RIGHT) {
             double mx, my; hostCursorPos(w, &mx, &my);
@@ -144,6 +152,7 @@ void onKey(GLFWwindow*, int key, int scancode, int action, int mods) {
                 A.showPalette = !A.showPalette;
                 return;
             case GLFW_KEY_S: A.screenshotReq = true; return;
+            case GLFW_KEY_D: A.nextDiskReq = true; return;
             case GLFW_KEY_V:
                 if (A.kiosk) break;
                 A.recordReq = true;
@@ -187,6 +196,7 @@ void onKey(GLFWwindow*, int key, int scancode, int action, int mods) {
     if (keyboard.physical(key, sc, true)) {
         sendKey(sc, true);
         ++A.stKeyMakes;
+        if (key >= GLFW_KEY_RIGHT && key <= GLFW_KEY_UP) ++A.arrowPresses;
         A.stLastScancode = sc;
     }
 }
