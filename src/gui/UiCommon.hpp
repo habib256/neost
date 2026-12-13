@@ -58,6 +58,9 @@ inline constexpr char kDiskLibraryWindowTitle[] = ICON_FA_COMPACT_DISC " Disk Li
 // Clé U+F084 (page Dongles) : même plage de police.
 #define ICON_FA_KEY           "\xef\x82\x84"
 
+#define ICON_FA_CAMERA        "\xef\x80\xb0"   // U+F030
+#define ICON_FA_HOME          "\xef\x80\x95"   // U+F015
+#define ICON_FA_COMMENT       "\xef\x81\xb5"   // U+F075
 #define ICON_FA_HEART         "\xef\x80\x84"   // U+F004
 #define ICON_FA_SEARCH        "\xef\x80\x82"   // U+F002
 #define ICON_FA_CHECK_CIRCLE  "\xef\x81\x98"   // U+F058
@@ -74,6 +77,9 @@ inline constexpr char kRomsWindowTitle[]      = ICON_FA_MICROCHIP " ROMs###roms"
 inline constexpr char kLevelsWindowTitle[]    = ICON_FA_LAYER_GROUP " Emulation levels (LLE / HLE)###levels";
 inline constexpr char kShortcutsWindowTitle[] = ICON_FA_QUESTION " Keyboard shortcuts###shortcuts";
 inline constexpr char kAboutWindowTitle[]     = ICON_FA_INFO_CIRCLE " About NeoST###about";
+inline constexpr char kStatesWindowTitle[]    = ICON_FA_HISTORY " Saved states###states";
+inline constexpr char kMessagesWindowTitle[]  = ICON_FA_INFO_CIRCLE " Messages###messages";
+inline constexpr char kWelcomeWindowTitle[]   = "Welcome###welcome";
 inline constexpr char kThanksWindowTitle[]    = ICON_FA_HEART " Thank you###thanks";
 
 // Première ouverture d'une fenêtre flottante : au milieu. Avant ImGui::Begin.

@@ -24,6 +24,7 @@ void drawShortcutsWindow(App& A) {
         {"Machine", "Ctrl+Alt+R", "go back in time (hold)"},
         {"Machine", "Ctrl+Alt+F5", "save the state of the machine"},
         {"Machine", "Ctrl+Alt+F7", "go back to the saved state"},
+        {"Machine", "Ctrl+Alt+S", "take a picture of the screen"},
         {"Machine", "Ctrl+Alt+N", "next instruction, while paused"},
         {"Screen and mouse", "Alt+Enter", "full screen"},
         {"Screen and mouse", "Middle click", "give the mouse to the Atari, or take it back"},
@@ -34,6 +35,7 @@ void drawShortcutsWindow(App& A) {
         {"Kiosk", "Ctrl+Alt+F9", "game menu"},
         {"Kiosk", "Ctrl+Alt+F10", "adaptive zoom"},
         {"Kiosk", "F12", "keyboard and mouse help"},
+        {"Files", "Ctrl+Alt+O", "open a file and start it"},
         {"Files", "Drag and drop", "floppy: drive A; folder: drive C; hard disk: ACSI; TOS: ROM"},
     };
     const char* group = "";

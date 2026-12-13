@@ -95,6 +95,8 @@ using namespace neost::appconfig;
 #include "imgui_impl_opengl2.h"
 #include "gui/InfoWindows.hpp"
 #include "gui/Panels.hpp"
+#include "gui/StateSlots.hpp"
+#include "gui/FileDialog.hpp"
 #include "gui/Theme.hpp"
 #include "gui/UiCommon.hpp"    // pictogrammes Font Awesome + IconButton
 #include "gui/MediaPages.hpp"  // pages Disquettes / Cartouche / Disque dur / Réseau
@@ -139,6 +141,7 @@ struct Frame {
     std::string reqFalconMonitor;                 // Falcon : vga, rgb, tv ou mono
     int reqFalconBootMode = -1;                   // Falcon : mot Vsetmode de démarrage (NVRAM)
     int reqMachinePreset = -1;                    // modèle choisi dans la barre d'outils
+    std::string presetRom;                        // ROM imposée au modèle choisi (démos de l'accueil), vide = choix habituel
     int presetBootMode = -1;                      // Falcon : mot vidéo du modèle, posé après le rebuild
     // Chrome du bureau : posés par une barre, lus par la suivante.
     bool  color = false;
@@ -598,15 +601,15 @@ static void runDueFrames(App& A) {
 // RAISON d'un échec. Les trois sites affichaient « No state / failed » : depuis que
 // l'en-tête porte la clé, les ports et le FDC rapide (v60), un état se refuse pour bien
 // des raisons, et l'utilisateur ne pouvait pas savoir laquelle corriger.
-static bool loadQuickState(App& A, const char* okText) {
+static bool loadQuickState(App& A, const char* okText, int slot = 0) {
     Machine& machine = *A.machine;
-    const std::string path = stateFilePath(A.exeDir);
+    const std::string path = stateSlotPath(A, slot);
     // loadStateFile ne touche pas au motif quand le fichier manque ou ne se lit pas :
     // sans cette remise à zéro, l'échec suivant afficherait le motif du précédent.
     machine.lastStateError_.clear();
     bool ok = false;
     if (!fileExists(path)) {
-        A.stateMsg = "No saved state yet (Ctrl+Alt+F5 saves one)";
+        A.stateMsg = slot ? "This slot is empty" : "No saved state yet (Ctrl+Alt+F5 saves one)";
     } else {
         ok = machine.loadStateFile(path);
         if (ok)                                    { A.stateMsg = okText; A.cancelKioskInject(); }
@@ -623,11 +626,12 @@ static bool loadQuickState(App& A, const char* okText) {
 // échec — pendant de loadQuickState. Le menu et la page Configuration affichaient
 // « Save failed » nu (sans même remettre lastStateError à zéro), alors que le raccourci disait
 // déjà pourquoi l'état était refusé (blit en vol, invariant…) : un seul chemin.
-static bool saveQuickState(App& A, const char* okText) {
+static bool saveQuickState(App& A, const char* okText, int slot = 0) {
     Machine& machine = *A.machine;
-    const std::string path = stateFilePath(A.exeDir);
+    const std::string path = stateSlotPath(A, slot);
     machine.lastStateError_.clear();
     const bool ok = machine.saveStateFile(path);
+    if (ok) noteStateSaved(A, slot);
     A.stateMsg = ok ? std::string(okText)
                : machine.lastStateError().empty() ? "Save failed (" + path + ")"
                : "Save refused: " + machine.lastStateError();
@@ -653,6 +657,20 @@ static void handleQuickState(App& A) {
         if (A.loadStateReq) {
             A.loadStateReq = false;
             loadQuickState(A, "\xef\x80\x9e State restored (Ctrl+Alt+F7)");
+        }
+        if (A.saveSlotReq >= 0) {
+            const int slot = std::exchange(A.saveSlotReq, -1);
+            saveQuickState(A, (slot ? "State saved in slot " + std::to_string(slot) : std::string("State saved")).c_str(), slot);
+        }
+        if (A.loadSlotReq >= 0) {
+            const int slot = std::exchange(A.loadSlotReq, -1);
+            loadQuickState(A, (slot ? "Back to slot " + std::to_string(slot) : std::string("State restored")).c_str(), slot);
+        }
+        if (std::exchange(A.screenshotReq, false)) {
+            const std::string path = takeScreenshot(A);
+            A.stateMsg = path.empty() ? "Screenshot failed" : "Screenshot: " + path;
+            A.stateMsgFrames = 240;
+            std::fprintf(stderr, "[shot] %s\n", path.empty() ? "FAILED" : path.c_str());
         }
         if (A.rewindReq) {
             A.rewindReq = false;
@@ -741,12 +759,19 @@ static void drawMenuBar(App& A, Frame& F) {
         };
         if (ImGui::BeginMenu("File")) {
             panel("library");
+            if (ImGui::MenuItem(ICON_FA_FOLDER_OPEN " Open and start...", "Ctrl+Alt+O")) A.openFileReq = 1;
+            theme::tooltip("A floppy starts at once; a cartridge, a hard disk or a TOS is plugged in");
+            if (ImGui::MenuItem(ICON_FA_PLUS " Insert without restarting...")) A.openFileReq = 2;
+            theme::tooltip("The next disk of a game: it goes in drive A while the program runs");
             settings(ICON_FA_HDD " Hard disks and folders...", kCfgHd);
             theme::heading("State of the machine");
             if (ImGui::MenuItem(ICON_FA_SAVE " Save state", "Ctrl+Alt+F5"))
                 saveQuickState(A, "State saved");
             if (ImGui::MenuItem(ICON_FA_FOLDER_OPEN " Load state", "Ctrl+Alt+F7"))
                 loadQuickState(A, "State restored");
+            panel("states");
+            theme::heading("Picture");
+            if (ImGui::MenuItem(ICON_FA_CAMERA " Screenshot", "Ctrl+Alt+S")) A.screenshotReq = true;
             theme::heading("Settings");
             settings(ICON_FA_STAR " Settings profiles...", kCfgProfiles);
             ImGui::Separator();
@@ -2008,6 +2033,13 @@ static std::vector<UiCommand> paletteCommands(App& A, Frame& F) {
     add("Machine", "Rewind", "Ctrl+Alt+R", [&A] { A.rewindReq = true; }, A.rewind.count() > 0);
     add("Machine", "Save state", "Ctrl+Alt+F5", [&A] { saveQuickState(A, "State saved"); });
     add("Machine", "Load state", "Ctrl+Alt+F7", [&A] { loadQuickState(A, "State restored"); });
+    for (int i = 1; i < kStateSlots; ++i) {
+        add("State", "Save state in slot " + std::to_string(i), "", [&A, i] { A.saveSlotReq = i; });
+        add("State", "Load state from slot " + std::to_string(i), "", [&A, i] { A.loadSlotReq = i; });
+    }
+    add("Media", "Open and start a file...", "Ctrl+Alt+O", [&A] { A.openFileReq = 1; });
+    add("Media", "Insert a file without restarting...", "", [&A] { A.openFileReq = 2; });
+    add("Display", "Screenshot", "Ctrl+Alt+S", [&A] { A.screenshotReq = true; });
     add("Display", "Full screen", "Alt+Enter", [&A] { A.fullscreenToggleReq = true; });
     add("Display", "Kiosk mode", "Ctrl+Alt+F", [&A] { A.kioskSwitchReq = 1; });
     add("Display", A.mouseCaptured ? "Release the mouse" : "Capture the mouse", "Ctrl+Alt+G", [&A] { A.mouseCaptureToggleReq = true; });
@@ -2080,12 +2112,15 @@ static void drawDesktopChrome(App& A, Frame& F) {
     // ROMs et niveaux posent les mêmes requêtes que Configuration, qu'elle soit ouverte ou non.
     if (A.showRoms)   drawRomsWindow(A, cfgUi);
     if (A.showLevels) drawLevelsWindow(A, cfgUi);
+    drawWelcomeWindow(A, cfgUi);
     consumeConfigRequests(A, F);
     consumeProfileRequests(A, F);
     drawSideWindows(A, F);
     if (A.showShortcuts) drawShortcutsWindow(A);
     if (A.showAbout)     drawAboutWindow(A);
     drawThanksWindow(A);
+    drawStatesWindow(A);
+    drawMessagesWindow(A);
     drawCommandPalette(A, A.showPalette ? paletteCommands(A, F) : std::vector<UiCommand>());
     applyPanelFocus(A);
     if (A.themeDirty) saveConfig(A, A.exeDir, A.cfg, &machine);
@@ -2613,19 +2648,10 @@ static void drawOverlays(App& A, Frame& F) {
         ImGui::End();
     }
 
-    // Overlay transitoire du save-state rapide — coin bas-gauche, ~2,4 s.
-    if (A.stateMsgFrames > 0) {
-        --A.stateMsgFrames;
-        const ImGuiIO& io = ImGui::GetIO();
-        ImGui::SetNextWindowPos(ImVec2(12, io.DisplaySize.y - 12), ImGuiCond_Always, ImVec2(0, 1));
-        ImGui::SetNextWindowBgAlpha(0.75f);
-        ImGui::Begin("##statemsg", nullptr,
-                     ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoInputs |
-                     ImGuiWindowFlags_NoNav | ImGuiWindowFlags_NoSavedSettings |
-                     ImGuiWindowFlags_AlwaysAutoResize);
-        ImGui::TextColored(theme::palette().ok, "%s", A.stateMsg.c_str());
-        ImGui::End();
-    }
+    // Messages passagers, en bas à gauche, au-dessus de la barre d'état.
+    collectMessages(A);
+    const bool bar = !A.kiosk && !A.fullscreen;
+    drawMessageToasts(A, ImGui::GetIO().DisplaySize.y - (bar ? ImGui::GetFrameHeight() + F.toolPadY * 2.0f : 0.0f) - 12.0f);
 }
 
 // Dessin : rendu ImGui (et image kiosk/plein écran dessous).
@@ -2642,6 +2668,57 @@ static void renderImGui(App& A, Frame& F) {
 // (Fdc::loadImage) : la GUI la consulte d'abord pour afficher son message.
 static bool sameHostFile(const std::string& a, const std::string& b) {
     return Fdc::sameHostFile(a, b);
+}
+
+// Sélecteur de fichiers du système. Le fichier choisi suit le chemin d'un dépôt ; « démarrer » ajoute le redémarrage
+// de la bibliothèque, et passe par son avis de compatibilité s'il y en a un.
+static void handleOpenFile(App& A, Frame& F) {
+    const int mode = std::exchange(A.openFileReq, 0);
+    if (!mode || A.kiosk) return;
+    if (A.mouseCaptured) { A.mouseCaptureToggleReq = true; A.openFileReq = mode; return; }   // il faut la souris
+    std::error_code ec;
+    const std::string mounted = A.machine->fdc.mountedPath(0);
+    const std::string start = fs::absolute(mounted.empty() ? fs::path(A.disksDir) : fs::path(mounted).parent_path(), ec).string();
+    std::string path;
+    const auto answer = neost::filedialog::open(mode == 1 ? "Open and start" : "Insert without restarting",
+                                                "st,msa,stx,stt,dim,ipf,ctr,zip,7z,gz,stc,img,rom,bin,hd,acsi,vhd,raw,scsi", start, path);
+    A.emuNext = std::chrono::steady_clock::now();        // la boîte a duré : ne rien rattraper
+    if (answer == neost::filedialog::Result::Unavailable) {
+        A.stateMsg = "No file chooser on this system (install zenity or kdialog). Drop the file on the window instead.";
+        A.stateMsgFrames = 300;
+    }
+    if (answer != neost::filedialog::Result::Selected) return;
+    std::fprintf(stderr, "[open] %s\n", path.c_str());
+    if (mode == 1 && !fs::is_directory(path, ec)
+        && (neost::romprobe::isFloppyImageName(path) || neost::archive::isArchiveName(path))) {
+        F.cfgUi->reqStartFloppy = path;
+    } else {
+        A.dropped.push_back(path);
+    }
+}
+
+// Accueil et « ouvrir et démarrer » → requêtes de la bibliothèque et du choix de modèle.
+static void consumeStartRequest(App& A, Frame& F) {
+    ConfigUi& ui = *F.cfgUi;
+    if (!ui.reqStartPreset.empty()) {
+        std::size_t n = 0;
+        const neost::MachinePreset* all = neost::machinePresets(n);
+        for (std::size_t i = 0; i < n; ++i) if (ui.reqStartPreset == all[i].id) F.reqMachinePreset = int(i);
+        F.presetRom = ui.reqStartRom;
+    }
+    if (!ui.reqStartFloppy.empty()) {
+        const FloppyCompatibility* known = ui.reqStartPreset.empty() ? findFloppyCompatibility(ui.reqStartFloppy) : nullptr;
+        F.reqMount = ui.reqStartFloppy;
+        F.reqEject = false;
+        ui.reqBootLibraryFloppy = true;
+        if (known && floppyProfileAffected(*known, *A.machine)) {
+            A.stateMsg = "This disk has a tested setup: see its advice in the Disk library.";
+            A.stateMsgFrames = 300;
+        }
+    }
+    ui.reqStartPreset.clear();
+    ui.reqStartRom.clear();
+    ui.reqStartFloppy.clear();
 }
 
 // Glisser-déposer → requêtes de montage.
@@ -3279,8 +3356,9 @@ static void applyRequests(App& A, Frame& F) {
         const neost::MachinePreset* all = neost::machinePresets(n);
         if (std::size_t(F.reqMachinePreset) < n) {
             const neost::MachinePreset& p = all[F.reqMachinePreset];
-            const std::string rom = pickRomForPreset(F.cfgUi ? F.cfgUi->romsDir : std::string("roms"),
-                                                     resolveData(cfg.rom, exeDir), p);
+            std::string rom = F.presetRom;
+            if (rom.empty() || !romLoadable(rom, p.machine))
+                rom = pickRomForPreset(F.cfgUi ? F.cfgUi->romsDir : std::string("roms"), resolveData(cfg.rom, exeDir), p);
             if (rom.empty()) {
                 A.stateMsg = std::string("No TOS for the ") + p.label + " in roms/"
                            + (p.emuTosOnly ? " (needs EmuTOS 512 KB)" : "");
@@ -3504,7 +3582,9 @@ void appLoop(App& A) {
 
         renderImGui(A, F);
 
+        handleOpenFile(A, F);
         handleDrops(A, F);
+        consumeStartRequest(A, F);
         consumeMediaRequests(A, F);
         applyRequests(A, F);
         diagWideBands(A);

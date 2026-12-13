@@ -96,7 +96,10 @@ src/
     Theme.{hpp,cpp}         Couleurs, accents, échelle et briques communes (pastille, voyant, infobulle).
     Panels.{hpp,cpp}        Liste unique des fenêtres : menu Window, palette de commandes, dispositions.
     InfoWindows.hpp         Fenêtres ROMs, Emulation levels, Thank you, About, raccourcis ; palette.
-                            (RomsWindow.cpp, LevelsWindow.cpp, HelpWindows.cpp, Credits.hpp)
+                            (RomsWindow.cpp, LevelsWindow.cpp, HelpWindows.cpp, Credits.hpp) ; accueil et
+                            journal des messages (WelcomeWindow.cpp, MessagesWindow.cpp).
+    StateSlots.{hpp,cpp}    Emplacements d'états avec vignette ; captures d'écran en PNG.
+    FileDialog.{hpp,cpp}    Sélecteur de fichiers du système (_mac.mm, Windows, zenity ou kdialog).
     StScreenView.{hpp,cpp}  `GlScreen` (texture ARGB du Shifter) + passe CRT + les deux
                             cadrages (viewport borne / fenêtre bureau), même zoom adaptatif.
     InputCallbacks.{hpp,cpp} Callbacks GLFW clavier/souris (signature imposée → `app()`).

@@ -15,7 +15,7 @@ pas faite.
 | **Vrai clavier ailleurs que sur le bureau** | P2 | GUI et headless seulement | Décider pour le web, libretro et Android |
 | **États de la version précédente** | P1 | Relus à la main avec le paquet 0.7.5 ; un champ mal gardé les refusait tous la veille de la sortie | Un test du palier `full` : trois états 0.7.5 compressés (ST, STE, Falcon), relus et comparés |
 | **Parties enregistrées** (`run_game_replay.py`) | P1 | 29 sur 29, mais aucun palier ne les lance : 14 empreintes étaient périmées depuis le passage à 285 lignes | Les joindre au palier `full` quand les médias sont là |
-| **Nouvelle interface** | P1 | Sept parcours pilotés (`run_gui_windows.py`), sur macOS seulement | Un passage à la main sous Windows et Linux, en 100 %, 150 % et 200 % ; voir « Interface : vers la 1.0 » (§ 7) |
+| **Nouvelle interface** | P1 | Dix parcours pilotés (`run_gui_windows.py`), sur macOS seulement | Un passage à la main sous Windows et Linux, en 100 %, 150 % et 200 % ; voir « Interface : vers la 1.0 » (§ 7) |
 | **Megademo Paradox « 20 ans du STE »** | P2 | Intro et menu justes ; s'arrête à la demande de disquette | La suite avec `--disk-at` ; sa vidéo de vrai STE manque au serveur de DHS |
 | **Snork** (basse et moyenne résolution mêlées) | P2 | Juste jusqu'au menu | Les écrans du menu : aucun n'a été ouvert |
 | **Overdrive / Dragon** | P3 | Le disque de Phalanx essayé ne montre aucun plein écran truqué | Trouver l'écran dont parle Steem (`glue.cpp:1740-1757`) |
@@ -809,19 +809,18 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
 - **Interface : vers la 1.0** · P1 ◐ *(demandé par l'auteur le 2026-12-13)* — faits : thème à accents et taille réglable
   (`gui/Theme`), liste unique des fenêtres (`gui/Panels`), palette de commandes (Ctrl+Alt+K), dispositions Play, Music et
   Debug, fenêtres ROMs, Emulation levels, Thank you, About et raccourcis, menus et Configuration rangés par groupes,
-  voyants des lecteurs. Restent, dans l'ordre d'utilité pour qui découvre NeoST :
-  1. **Premier lancement** : un accueil qui propose un modèle, une démo fournie et le dépôt d'une disquette.
-  2. **Ouvrir un fichier** par le sélecteur du système : aujourd'hui, bibliothèque ou glisser-déposer seulement.
-  3. **Bibliothèque** : titre lisible sans dossier ni extension, vignette de l'écran, volet de détail, tri, jaquettes
-     locales.
-  4. **États** : plusieurs emplacements, avec image et date ; aujourd'hui un seul fichier.
-  5. **Capture d'écran et enregistrement** du son et de l'image depuis les menus.
-  6. **Retour arrière** : une frise où l'on choisit l'instant.
-  7. **Messages** : une file discrète, avec un journal consultable, au lieu du texte posé sur l'écran.
-  8. **Configuration** : recherche dans les réglages, paragraphes remplacés par des infobulles, valeurs par défaut visibles.
-  9. **Manettes** : dessin de la manette, attribution par appui.
-  10. **Débogueur** : police à chasse fixe, désassemblage et registres dans la même vue, points d'arrêt dans la marge.
-  11. **Lisibilité** : thème clair, parcours complet au clavier, contrastes vérifiés.
+  voyants des lecteurs ; accueil au premier lancement, sélecteur de fichiers du système, dix emplacements d'états avec
+  vignette, captures d'écran, journal des messages. Restent, dans l'ordre d'utilité pour qui découvre NeoST :
+  1. **Sélecteur de fichiers** : jamais ouvert sous Windows ni sous Linux (zenity, kdialog).
+  2. **États d'une autre machine** : charger un emplacement enregistré sur un autre modèle est refusé ; proposer de
+     rétablir ce modèle, sa mémoire et sa ROM.
+  3. **Bibliothèque** : titre lisible sans extension, vignette de l'écran, volet de détail, tri, jaquettes locales.
+  4. **Enregistrement** du son et de l'image depuis les menus.
+  5. **Retour arrière** : une frise où l'on choisit l'instant.
+  6. **Configuration** : recherche dans les réglages, paragraphes remplacés par des infobulles, valeurs par défaut visibles.
+  7. **Manettes** : dessin de la manette, attribution par appui.
+  8. **Débogueur** : police à chasse fixe, désassemblage et registres dans la même vue, points d'arrêt dans la marge.
+  9. **Lisibilité** : thème clair, parcours complet au clavier, contrastes vérifiés.
 - **Passe d'usage interactif du GUI** · P2 ⏸ session humaine — le GUI n'est couvert que par une
   capture au boot et trois assertions d'arguments. Même famille qu'A12.
 - **Carte de chaleur : gestes hors de portée du harnais** · P3 ⏸ session humaine — le harnais

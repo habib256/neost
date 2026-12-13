@@ -994,6 +994,7 @@ add_executable(neost
     src/gui/ConfigWindow.cpp
     src/gui/CrtUi.cpp
     src/gui/Theme.cpp src/gui/Panels.cpp src/gui/RomsWindow.cpp src/gui/LevelsWindow.cpp src/gui/HelpWindows.cpp
+    src/gui/WelcomeWindow.cpp src/gui/MessagesWindow.cpp src/gui/StateSlots.cpp src/gui/FileDialog.cpp
     src/gui/DebugWindows.cpp
     src/gui/ChipWindows.cpp   # fenêtre Chips : vues des puces (DSP, VIDEL, PMMU, NVRAM…)
     src/gui/PrinterWindow.cpp # fenêtre Printer : FX-80 et aperçu de la feuille
@@ -1071,11 +1072,16 @@ set_source_files_properties(src/main.cpp src/audio/DriveSound.cpp
     src/gui/App.cpp src/gui/AppInit.cpp src/gui/AppLoop.cpp
     src/gui/ConfigWindow.cpp src/gui/CrtUi.cpp
     src/gui/Theme.cpp src/gui/Panels.cpp src/gui/RomsWindow.cpp src/gui/LevelsWindow.cpp src/gui/HelpWindows.cpp
+    src/gui/WelcomeWindow.cpp src/gui/MessagesWindow.cpp src/gui/StateSlots.cpp src/gui/FileDialog.cpp
     src/gui/DebugWindows.cpp src/gui/ChipWindows.cpp src/gui/PrinterWindow.cpp src/gui/HeatMapWindow.cpp src/gui/HeatMapCanvas.cpp
     src/gui/HeatMapHarness.cpp src/gui/ImGuiProbe.cpp
     src/gui/DockLayout.cpp src/gui/InputCallbacks.cpp
     src/gui/JoyMap.cpp src/gui/KioskMenu.cpp src/gui/StScreenView.cpp
     PROPERTIES COMPILE_OPTIONS "${NEOST_STRICT_OPTS}")
+
+if(WIN32)
+    target_link_libraries(neost PRIVATE comdlg32)   # gui/FileDialog
+endif()
 
 # miniaudio (header-only, implémentation dans Audio.cpp).
 target_include_directories(neost PRIVATE "${CMAKE_SOURCE_DIR}/extern/miniaudio")
@@ -1084,7 +1090,8 @@ if(APPLE)
     target_compile_definitions(neost PRIVATE GL_SILENCE_DEPRECATION=)  # vide, comme imgui (évite la redéfinition)
     target_link_libraries(neost PRIVATE
         "-framework CoreFoundation" "-framework CoreAudio"
-        "-framework AudioToolbox"   "-framework AudioUnit"   "-framework CoreMIDI")
+        "-framework AudioToolbox"   "-framework AudioUnit"   "-framework CoreMIDI" "-framework AppKit")
+    target_sources(neost PRIVATE src/gui/FileDialog_mac.mm)
 endif()
 
 # --- Dear ImGui (GUI uniquement, obligatoire pour la cible neost) ------------

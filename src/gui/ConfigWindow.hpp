@@ -92,6 +92,8 @@ struct ConfigUi {
     std::string reqToggleLibraryFavorite;
     bool reqBootLibraryFloppy = false;
     bool reqLibraryFloppyOnly = false;
+    // Accueil et « ouvrir et démarrer » : image à insérer en A puis redémarrage, modèle (MachinePreset::id) et ROM.
+    std::string reqStartFloppy, reqStartPreset, reqStartRom;
     std::string reqFloppyProfile;  // image à insérer en A avant le redémarrage conseillé
     bool reqEjectA = false, reqEjectB = false, reqEjectCart = false;
     bool reqEjectGemdos = false, reqEjectAcsi = false, reqEjectScsi = false;

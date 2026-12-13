@@ -381,6 +381,8 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
     ImGui::TextUnformatted(shown->name);
     ImGui::PopFont();
     ImGui::Separator();
+    // Les textes se plient à la largeur VISIBLE ; la barre horizontale ne reste que pour les libellés qu'on ne plie pas.
+    ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x);
 
     switch (A.cfgPage) {
     case kCfgMachine: {
@@ -1401,6 +1403,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
     }
     default: break;
     }
+    ImGui::PopTextWrapPos();
     ImGui::EndChild();
 
     // ── Pied de page : réglages matériels en attente ──────────────────────

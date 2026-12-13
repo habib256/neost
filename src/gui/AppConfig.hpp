@@ -191,6 +191,7 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 // disposition ancrée une fois : sinon un imgui.ini écrit par une version
                 // précédente garde des nœuds pour des fenêtres disparues et la nouvelle
                 // fenêtre Configuration flotte au-dessus de l'écran ST.
+                bool uiWelcomeAlways = false;  // fenêtre d'accueil à chaque démarrage
                 int uiVersion = 0;
                 std::string uiAccent = "blue"; // accent de l'interface (gui/Theme)
                 float uiScale = 1.0f;          // taille des textes et des commandes

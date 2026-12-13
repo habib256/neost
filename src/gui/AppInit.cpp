@@ -411,6 +411,8 @@ int appInit(App& A, int argc, char** argv) {
     // On resème la disposition UNE fois, puis on note la version dans neost.cfg.
     static constexpr int kUiVersion = 5;
     const bool uiLayoutOutdated = (cfg.uiVersion < kUiVersion);
+    // Accueil : au tout premier lancement (aucune version notée), puis si l'utilisateur le demande.
+    A.showWelcome = !A.harnessRun && (cfg.uiVersion <= 0 || cfg.uiWelcomeAlways);
     cfg.uiVersion = kUiVersion;
     A.dockOn   = cfg.dock;     // mode ancré mémorisé (cf. renderDockSpace)
     A.autoZoom = cfg.autoZoom; // zoom adaptatif de l'écran ST (bureau ET kiosk)

@@ -496,6 +496,7 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("showFloppy=", 0) == 0) c.showFloppy = (line.substr(11) == "1");
     else if (line.rfind("uiVersion=", 0) == 0) c.uiVersion = configInt(line.substr(10));
     else if (line.rfind("diskb=", 0)  == 0) c.diskb   = line.substr(6);
+    else if (line.rfind("ui_welcome=", 0) == 0) c.uiWelcomeAlways = configInt(line.substr(11)) != 0;
     else if (line.rfind("ui_accent=", 0) == 0) c.uiAccent = line.substr(10);
     else if (line.rfind("ui_scale=", 0) == 0) c.uiScale = std::clamp(configFloat(line.substr(9), 1.0f), 0.75f, 2.0f);
     else if (line.rfind("dock=", 0) == 0) c.dock = (line.substr(5) == "1");
@@ -664,6 +665,7 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
           << "\nshowCfg=" << (w.showCfg ? 1 : 0)
           << "\nshowFloppy=" << (w.showFloppy ? 1 : 0)
           << "\nuiVersion=" << w.uiVersion
+          << "\nui_welcome=" << (w.uiWelcomeAlways ? 1 : 0)
           << "\nui_accent=" << oneLine(w.uiAccent)
           << "\nui_scale=" << w.uiScale
           << "\ndock=" << (w.dock ? 1 : 0) << "\n";

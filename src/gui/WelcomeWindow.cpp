@@ -1,0 +1,88 @@
+// Accueil : de quoi lancer quelque chose en un clic. Voir InfoWindows.hpp.
+#include <filesystem>
+#include <string>
+
+#include "core/MachinePresets.hpp"
+#include "gui/App.hpp"
+#include "gui/ConfigWindow.hpp"
+#include "gui/InfoWindows.hpp"
+#include "gui/Panels.hpp"
+#include "gui/Theme.hpp"
+#include "gui/UiCommon.hpp"
+
+namespace fs = std::filesystem;
+
+namespace {
+// Démos livrées. Modèle et ROM : ceux des étalons de tools/etalons.json ; EmuTOS FR donne le 50 Hz qu'elles attendent.
+struct Demo { const char* file; const char* title; const char* by; const char* what; };
+constexpr Demo kDemos[] = {
+    {"etalons/cuddly_demos.msa", "The Cuddly Demos", "The Carebears", "A collection, behind a robot menu"},
+    {"etalons/closure.msa", "Closure", "Sync", "Up to 153 colours on screen at once"},
+    {"etalons/nocooper.msa", "No Cooper", "1984", "Graphics out to the screen's borders"},
+};
+}  // namespace
+
+void drawWelcomeWindow(App& A, ConfigUi& ui) {
+    if (!A.showWelcome) return;
+    const float em = ImGui::GetFontSize();
+    ImGui::SetNextWindowSize(ImVec2(em * 46, 0), ImGuiCond_Appearing);
+    centerOnce();
+    if (!ImGui::Begin(kWelcomeWindowTitle, &A.showWelcome, ImGuiWindowFlags_NoDocking | ImGuiWindowFlags_NoCollapse)) {
+        ImGui::End();
+        return;
+    }
+    ImGui::PushFont(nullptr, ImGui::GetStyle().FontSizeBase * 1.7f);
+    ImGui::TextUnformatted("Welcome to NeoST");
+    ImGui::PopFont();
+    theme::dimWrapped("An Atari ST on your desk, and its whole family. It is already running, behind this window.");
+
+    theme::heading("Watch a demo");
+    for (const Demo& d : kDemos) {
+        std::error_code ec;
+        const fs::path file = fs::path(ui.disksDir) / d.file;
+        if (!fs::is_regular_file(file, ec)) continue;
+        if (ImGui::Button((std::string(ICON_FA_PLAY " ") + d.title).c_str(), ImVec2(em * 14, 0))) {
+            ui.reqStartFloppy = file.string();
+            ui.reqStartPreset = "1040st";
+            ui.reqStartRom = (fs::path(ui.romsDir) / "etos192fr.img").string();
+            A.showWelcome = false;
+        }
+        ImGui::SameLine();
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted(d.by);
+        ImGui::SameLine(em * 21.5f);
+        ImGui::TextDisabled("%s", d.what);
+    }
+
+    theme::heading("Or start something of yours");
+    if (ImGui::Button(ICON_FA_FOLDER_OPEN " Open a file...", ImVec2(em * 14, 0))) { A.openFileReq = 1; A.showWelcome = false; }
+    ImGui::SameLine();
+    if (ImGui::Button(ICON_FA_COMPACT_DISC " Disk library", ImVec2(em * 14, 0))) { showPanel(A, "library"); A.showWelcome = false; }
+    theme::dimWrapped("Floppies (.st .msa .stx .dim), archives, hard disks, cartridges and TOS images. Dropping a file on the window "
+                      "works too.");
+
+    theme::heading("Which Atari?");
+    std::size_t n = 0;
+    const neost::MachinePreset* all = neost::machinePresets(n);
+    const float right = ImGui::GetCursorScreenPos().x + ImGui::GetContentRegionAvail().x;
+    for (std::size_t i = 0; i < n; ++i) {
+        const float width = ImGui::CalcTextSize(all[i].label).x + ImGui::GetStyle().FramePadding.x * 2;
+        if (i && ImGui::GetItemRectMax().x + ImGui::GetStyle().ItemSpacing.x + width < right) ImGui::SameLine();
+        if (ImGui::Button(all[i].label)) ui.reqStartPreset = all[i].id;
+        theme::tooltip(all[i].note);
+    }
+    theme::dimWrapped("Picking one restarts the machine. A 1040 ST runs most games.");
+
+    theme::heading("Good to know");
+    ImGui::BulletText("Middle click gives the mouse to the Atari; again, and you have it back.");
+    ImGui::BulletText("F11 turns the arrows and the right Alt key into a joystick.");
+    ImGui::BulletText("Ctrl+Alt+K finds any command, setting or window.");
+    ImGui::BulletText("NeoST starts on EmuTOS, a free system. A few programs want Atari's own TOS:");
+    ImGui::SameLine();
+    if (ImGui::SmallButton("ROMs...")) { showPanel(A, "roms"); A.showWelcome = false; }
+    ImGui::Separator();
+    if (ImGui::Checkbox("Show this at every start", &A.cfg.uiWelcomeAlways)) ui.cfgDirty = true;
+    ImGui::SameLine(ImGui::GetContentRegionAvail().x - em * 5);
+    if (ImGui::Button("Close", ImVec2(em * 6, 0))) A.showWelcome = false;
+    ImGui::End();
+}

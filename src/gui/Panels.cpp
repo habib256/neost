@@ -14,6 +14,8 @@ const Panel kPanels[] = {
      "Floppies, hard disks, cartridges and CD-ROMs: search, mount, eject", &App::showFloppy},
     {"config", ICON_FA_COG, "Configuration", "Everyday", ICON_FA_COG " Configuration",
      "Machine, memory, screen, sound, devices", &App::showCfg},
+    {"states", ICON_FA_HISTORY, "Saved states", "Everyday", kStatesWindowTitle,
+     "Ten places to freeze the machine, with a picture of each", &App::showStates},
     {"roms", ICON_FA_MICROCHIP, "ROMs", "Everyday", kRomsWindowTitle,
      "Which ROM images you have, which model each one runs, and what is missing", &App::showRoms},
     {"levels", ICON_FA_LAYER_GROUP, "Emulation levels", "Everyday", kLevelsWindowTitle,
@@ -38,6 +40,10 @@ const Panel kPanels[] = {
      "Registers of the video, sound, timer and disk chips", &App::showChips},
     {"heatmap", ICON_FA_FIRE, "Memory heatmap", "Developer", ICON_FA_FIRE " Memory Heatmap",
      "Every byte of memory, lit when it is read, written or executed", &App::showHeat},
+    {"welcome", ICON_FA_HOME, "Welcome", "Help", kWelcomeWindowTitle,
+     "Start a demo, open a file, pick a model", &App::showWelcome},
+    {"messages", ICON_FA_COMMENT, "Messages", "Help", kMessagesWindowTitle,
+     "What NeoST said since it started", &App::showMessages},
     {"shortcuts", ICON_FA_QUESTION, "Keyboard shortcuts", "Help", kShortcutsWindowTitle,
      "Every shortcut of the emulator", &App::showShortcuts},
     {"about", ICON_FA_INFO_CIRCLE, "About NeoST", "Help", kAboutWindowTitle,
@@ -76,6 +82,7 @@ void applyLayout(App& A, const char* id) {
     A.showKbd = studio;
     A.showBitmap = A.showChips = A.showHeat = A.showJoy = A.showPrinter = A.showCrt = false;
     A.showRoms = A.showLevels = A.showShortcuts = A.showAbout = A.showThanks = false;
+    A.showStates = A.showMessages = A.showWelcome = false;
     if (studio) { A.cfgPage = kCfgMidi; showPanel(A, "config"); A.panelFocusTries = 5; }
     A.dockLayout = id;
     A.dockReset = A.dockOn;

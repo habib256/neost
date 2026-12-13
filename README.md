@@ -240,6 +240,9 @@ palette: type *mega ste*, *midi* or *full screen* and press <kbd>Enter</kbd>.
 damaged dumps. **Emulation levels** says what runs as a real chip and what NeoST imitates,
 and switches the keyboard and the floppy drive from one to the other.
 
+**Saved states** (File menu) keeps ten frozen machines, with a picture and a date for each.
+Screenshots go to `screenshots/`, next to `neost.cfg`.
+
 **Mouse.** Middle click, or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>, captures and
 releases the mouse. For desktop work, **Configuration → Mouse, joysticks → Desktop mouse (GEM, no
 capture)** lets you point and click straight inside the ST image.
@@ -250,6 +253,8 @@ screen has the focus.
 | Key | Action |
 |-----|--------|
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd> | Find a command, a setting, a window or a model |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd> | Open a file and start it |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> | Screenshot |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>, middle mouse button | Capture / release the mouse |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd> | Pause / resume |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd> | Step one instruction while paused |

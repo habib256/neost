@@ -143,6 +143,11 @@ void onKey(GLFWwindow*, int key, int scancode, int action, int mods) {
                 if (A.mouseCaptured) A.mouseCaptureToggleReq = true;   // il faut la souris et le clavier
                 A.showPalette = !A.showPalette;
                 return;
+            case GLFW_KEY_S: A.screenshotReq = true; return;
+            case GLFW_KEY_O:
+                if (A.kiosk || A.fullscreen) break;
+                A.openFileReq = 1;
+                return;
             case GLFW_KEY_N:
                 if (A.dbgPaused) A.dbgStepInstr = true;
                 return;

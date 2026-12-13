@@ -43,6 +43,21 @@
 #endif
 
 namespace neost::archive {
+
+bool decodePng(const uint8_t* data, std::size_t n, int maxSide, std::vector<uint8_t>& rgba, int& w, int& h) {
+    rgba.clear();
+    w = h = 0;
+    int iw = 0, ih = 0, channels = 0;
+    if (!data || n == 0 || n > (64u << 20)) return false;
+    // Les dimensions d'abord : un en-tête mensonger ne réserve rien.
+    if (!stbi_info_from_memory(data, int(n), &iw, &ih, &channels) || iw <= 0 || ih <= 0 || iw > maxSide || ih > maxSide) return false;
+    stbi_uc* px = stbi_load_from_memory(data, int(n), &iw, &ih, &channels, 4);
+    if (!px) return false;
+    rgba.assign(px, px + std::size_t(iw) * std::size_t(ih) * 4);
+    stbi_image_free(px);
+    w = iw; h = ih;
+    return true;
+}
 namespace {
 
 uint16_t le16(const uint8_t* p) { return uint16_t(p[0] | (p[1] << 8)); }

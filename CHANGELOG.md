@@ -111,7 +111,12 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
   lecteur de disquette ([échelle](docs/LLE_HLE.md)).
 - **Thank you**, à propos et raccourcis ; menus et Configuration rangés par groupes, avec une page Interface ; dispositions
   Play, Music et Debug ; voyants des lecteurs. Registres et mémoire ne s’ouvrent plus d’office.
-- **Tests** : `tools/run_gui_windows.py`, sept parcours à la souris et au clavier.
+- **Tests** : `tools/run_gui_windows.py`, dix parcours à la souris et au clavier.
+- **Accueil** au premier lancement : une démo, un fichier ou un modèle en un clic ; aussi dans le menu Help.
+- **Ouvrir un fichier** (Ctrl+Alt+O) par le sélecteur du système, pour démarrer dessus ou pour l’insérer en cours de partie.
+- **Dix emplacements d’états**, avec image, date et disquette ; l’état rapide (Ctrl+Alt+F5 et F7) est le premier.
+- **Capture d’écran** (Ctrl+Alt+S), en PNG, à côté de `neost.cfg`.
+- **Messages** : empilés en bas à gauche, les refus en orange, et gardés dans un journal.
 - **Archives privées** : `tools/make_private_archives.py` réunit les ROM et les médias des tests.
 - **Corpus Falcon rejoué** : 41 titres sur 41.
 

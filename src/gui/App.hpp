@@ -27,6 +27,8 @@
 
 #include <chrono>
 #include <cstdint>
+#include <ctime>
+#include <deque>
 #include <map>
 #include <memory>
 #include <string>
@@ -74,6 +76,9 @@ enum { KIOSK_PAGE_LIST = 0, KIOSK_PAGE_KEYS = 1, KIOSK_PAGE_QUIT = 2,
 // surligné du menu focalisé.
 enum { KIOSK_ZONE_LIST = 0, KIOSK_ZONE_ACTIONS = 1 };
 
+// Un message de l'émulateur (gui/MessagesWindow) ; `frames` : trames d'affichage restantes.
+struct UiMessage { std::string text; std::time_t when = 0; int frames = 0, count = 1; bool warning = false; };
+
 struct App {
     // ─── Fenêtre hôte ────────────────────────────────────────────────────────
     GLFWwindow* window = nullptr;          // fenêtre GLFW (pour l'interroger/la poser)
@@ -101,11 +106,15 @@ struct App {
     // ─── Save-state rapide (Ctrl+Alt+F5 / Ctrl+Alt+F7) ───────────────────────────
     bool saveStateReq = false;
     bool loadStateReq = false;
+    int  saveSlotReq = -1, loadSlotReq = -1;   // emplacement d'états (gui/StateSlots), 0 = état rapide
+    bool screenshotReq = false;                // Ctrl+Alt+S
+    int  openFileReq = 0;                      // sélecteur du système : 1 = démarrer dessus, 2 = insérer (Ctrl+Alt+O = 1)
     bool rewindReq = false;                // Ctrl+Alt+R latché dans onKey
     long rewindAt = 0;                     // --rewind-at N : la requête, à la trame N (harnais)
     Rewind rewind;                         // anneau du retour arrière (cf. core/Rewind.hpp)
     std::string stateMsg;                  // message transitoire affiché en overlay
     int         stateMsgFrames = 0;
+    std::deque<UiMessage> messages;        // journal, alimenté par collectMessages
     // Avis qui ne doit pas masquer celui qui s'affiche : les deux, l'un sous l'autre.
     void addStateMsg(const std::string& msg, int frames);
 
@@ -288,6 +297,7 @@ struct App {
     bool showHex = false, showCpu = false; // fenêtres d'inspection
     // Fenêtres d'information (gui/InfoWindows) : jamais persistées, on les ouvre pour consulter.
     bool showRoms = false, showLevels = false, showShortcuts = false, showAbout = false, showThanks = false;
+    bool showStates = false, showMessages = false, showWelcome = false;
     bool showPalette = false;              // palette de commandes (Ctrl+Alt+K)
     const char* panelFocus = nullptr;      // fenêtre à amener devant (gui/Panels), et essais restants
     int         panelFocusTries = 0;

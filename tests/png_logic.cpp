@@ -3,6 +3,7 @@
 // structure est vérifiée à part (signature, IHDR, CRC-32 de chaque bloc, en-tête zlib,
 // Adler-32 du flux décompressé), le deflate seul aussi (aléatoire, répétitif, vide,
 // long). Références des formats : src/util/Png.hpp.
+#include "util/Archive.hpp"
 #include "util/Crc32.hpp"
 #include "util/Png.hpp"
 
@@ -157,6 +158,21 @@ void testEdges() {
     std::vector<uint8_t> png;
     check(!neost::png::encode(nullptr, 4, 4, png) && !neost::png::encode(sample(4, 4, 1).data(), 0, 4, png),
           "empty or null image refused");
+    // Décodeur des vignettes d'états : pixels exacts, refus du tronqué et du trop grand sans rien laisser derrière.
+    std::vector<uint8_t> thumb, rgba;
+    int tw = 0, th = 0;
+    const std::vector<uint32_t> px = sample(40, 25, 5);
+    neost::png::encode(px.data(), 40, 25, thumb);
+    bool same = neost::archive::decodePng(thumb.data(), thumb.size(), 64, rgba, tw, th) && tw == 40 && th == 25
+             && rgba.size() == px.size() * 4;
+    for (std::size_t i = 0; same && i < px.size(); ++i)
+        same = rgba[i * 4] == uint8_t(px[i] >> 16) && rgba[i * 4 + 1] == uint8_t(px[i] >> 8)
+            && rgba[i * 4 + 2] == uint8_t(px[i]) && rgba[i * 4 + 3] == 0xFF;
+    check(same, "thumbnail decoder: exact RGBA pixels");
+    check(!neost::archive::decodePng(thumb.data(), thumb.size(), 32, rgba, tw, th) && rgba.empty() && tw == 0,
+          "thumbnail decoder: larger than allowed is refused");
+    check(!neost::archive::decodePng(thumb.data(), 20, 64, rgba, tw, th) && !neost::archive::decodePng(nullptr, 0, 64, rgba, tw, th),
+          "thumbnail decoder: truncated or empty data is refused");
     check(neost::png::hasPngExtension("a/b/map.PNG") && neost::png::hasPngExtension("x.png")
           && !neost::png::hasPngExtension("x.ppm") && !neost::png::hasPngExtension("png"),
           "extension test");
