@@ -1,37 +1,31 @@
 # Community 503
 
-> 11 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **fdc_sector_size_switch_logic.cpp** (15 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **testFdcSectorSizeSwitch()** (6 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **saveImage()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **sourceImage()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.equal()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **vector** (2 connections)
-- **path** (1 connections)
-- **count** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Item** (9 connections) — `src/gui/VideoRecorder.hpp`
+- **vector** (1 connections)
+- **frames** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **h** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **pcm** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **px** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **sx** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **sy** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **w** (1 connections) — `src/gui/VideoRecorder.hpp`
 
 ## Relationships
 
-- [Community 127](Community_127.md) (5 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 663](Community_663.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
+- [Community 281](Community_281.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `src/gui/VideoRecorder.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

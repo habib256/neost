@@ -1,32 +1,43 @@
 # Community 486
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **HeatMapWindow.hpp** (7 connections) — `src/gui/HeatMapWindow.hpp`
-- **HeatMapWindow.hpp** (6 connections) — `src/gui/HeatMapWindow.hpp`
-- **HeatWindowDeleter** (4 connections) — `src/gui/HeatMapWindow.hpp`
-- **App** (2 connections) — `src/gui/HeatMapWindow.hpp`
-- **HeatWindow** (2 connections) — `src/gui/HeatMapWindow.hpp`
-- **Machine** (2 connections) — `src/gui/HeatMapWindow.hpp`
+- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
+- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
+- **cassert** (7 connections)
+- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
+- **.sectorsCountView()** (4 connections) — `src/io/StxImage.hpp`
+- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
+- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **vector** (3 connections)
 
 ## Relationships
 
-- [Community 121](Community_121.md) (2 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
 - [Community 573](Community_573.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 216](Community_216.md) (1 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 354](Community_354.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
+- [Community 134](Community_134.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapWindow.hpp`
+- `src/io/StxImage.hpp`
+- `tests/stx_writetrack_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (88%)
+- INFERRED: 4 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

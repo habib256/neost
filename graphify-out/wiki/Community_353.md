@@ -1,30 +1,43 @@
 # Community 353
 
-> 8 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Spec** (7 connections) — `src/gui/Theme.cpp`
-- **accents()** (3 connections) — `src/gui/Theme.cpp`
-- **size_t** (2 connections)
-- **Accent** (2 connections)
-- **base** (1 connections) — `src/gui/Theme.cpp`
-- **dark** (1 connections) — `src/gui/Theme.cpp`
-- **light** (1 connections) — `src/gui/Theme.cpp`
-- **name** (1 connections) — `src/gui/Theme.cpp`
+- **vector** (12 connections)
+- **.replaceSttTrack()** (10 connections) — `src/io/StxImage.hpp`
+- **.writeSttSector()** (10 connections) — `src/io/StxImage.hpp`
+- **SttField** (7 connections) — `src/io/StxImage.cpp`
+- **.writeSttTrack()** (7 connections) — `src/io/StxImage.hpp`
+- **.isStt()** (6 connections) — `src/io/StxImage.hpp`
+- **sttRecord()** (6 connections) — `src/io/StxImage.cpp`
+- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
+- **sttDataField()** (5 connections) — `src/io/StxImage.cpp`
+- **sttTrackFromTable()** (5 connections) — `src/io/StxImage.cpp`
+- **put16le()** (4 connections) — `src/io/StxImage.cpp`
+- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
+- **put32le()** (3 connections) — `src/io/StxImage.cpp`
+- **wr16be()** (3 connections) — `src/io/StxImage.cpp`
+- **data** (2 connections) — `src/io/StxImage.hpp`
+- **array** (1 connections)
+- **id** (1 connections) — `src/io/StxImage.cpp`
 
 ## Relationships
 
-- [Community 270](Community_270.md) (4 shared connections)
+- [Community 174](Community_174.md) (23 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 470](Community_470.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/Theme.cpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 52 (87%)
+- INFERRED: 8 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

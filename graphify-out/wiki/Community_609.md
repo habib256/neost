@@ -1,43 +1,27 @@
 # Community 609
 
-> 12 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
-- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
-- **L()** (3 connections) — `src/libretro/PlayerOptions.hpp`
-- **percent()** (3 connections) — `src/libretro/PlayerOptions.cpp`
-- **readPlayerOptions()** (3 connections) — `src/libretro/PlayerOptions.cpp`
-- **french()** (2 connections) — `src/libretro/PlayerOptions.cpp`
-- **applyStereoSeparation()** (1 connections) — `src/libretro/PlayerOptions.cpp`
-- **setFrench()** (1 connections) — `src/libretro/PlayerOptions.cpp`
-- **string** (1 connections)
-- **string** (1 connections)
-- **OptionGetter** (1 connections)
-- **OptionGetter** (1 connections) — `src/libretro/PlayerOptions.hpp`
+- **4. Disquette : WD1772 + DMA, captures de préservation, mesures de timing** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 368](Community_368.md) (2 shared connections)
-- [Community 329](Community_329.md) (2 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 707](Community_707.md) (1 shared connections)
-- [Community 638](Community_638.md) (1 shared connections)
+- [Community 692](Community_692.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/PlayerOptions.cpp`
-- `src/libretro/PlayerOptions.hpp`
+- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

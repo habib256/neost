@@ -1,63 +1,78 @@
 # Community 405
 
-> 33 nodes
+> 219 nodes
 
 ## Key Concepts
 
-- **iterator** (27 connections)
+- **algorithm** (161 connections)
+- **filesystem** (92 connections)
+- **Mfp.hpp** (90 connections) — `src/io/Mfp.hpp`
+- **Pacing.hpp** (78 connections) — `src/core/Pacing.hpp`
+- **Scheduler.hpp** (67 connections) — `src/core/Scheduler.hpp`
+- **Fdc.hpp** (44 connections) — `src/io/Fdc.hpp`
+- **YM2149.hpp** (35 connections) — `src/core/YM2149.hpp`
+- **Blitter.cpp** (31 connections) — `src/core/Blitter.cpp`
+- **Cpu68k.hpp** (31 connections) — `src/core/Cpu68k.hpp`
+- **ipf_image_logic.cpp** (28 connections) — `tests/ipf_image_logic.cpp`
 - **stx_absent_track_logic.cpp** (23 connections) — `tests/stx_absent_track_logic.cpp`
+- **stx_read_address_crc_logic.cpp** (21 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **Cpu68k.hpp** (18 connections) — `src/core/Cpu68k.hpp`
 - **stx_sector_dam_logic.cpp** (18 connections) — `tests/stx_sector_dam_logic.cpp`
+- **fdc_timing_logic.cpp** (17 connections) — `tests/fdc_timing_logic.cpp`
+- **fdc_written_marks_logic.cpp** (16 connections) — `tests/fdc_written_marks_logic.cpp`
+- **stx_deleted_track_logic.cpp** (16 connections) — `tests/stx_deleted_track_logic.cpp`
+- **stx_sector_rewrite_logic.cpp** (16 connections) — `tests/stx_sector_rewrite_logic.cpp`
 - **StxImage.hpp** (16 connections) — `src/io/StxImage.hpp`
-- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
-- **testStxSectorDam()** (9 connections) — `tests/stx_sector_dam_logic.cpp`
-- **testStxAbsentTrack()** (8 connections) — `tests/stx_absent_track_logic.cpp`
-- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
-- **Checks** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
-- **shared_probe.cpp** (5 connections) — `tests/shared_probe.cpp`
-- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **formatFlux()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **hatariCompatibleExtraBlocks()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **sectorIs()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
-- **pattern()** (3 connections) — `tests/stx_absent_track_logic.cpp`
-- **formattedTrack()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
-- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **vector** (3 connections)
-- **vector** (3 connections)
-- **.equal()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **main()** (2 connections) — `tests/stx_absent_track_logic.cpp`
-- *... and 8 more nodes in this community*
+- **acsi_write_destination_logic.cpp** (15 connections) — `tests/acsi_write_destination_logic.cpp`
+- **fdc_sector_size_switch_logic.cpp** (15 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **stx_data_crc_write_logic.cpp** (15 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **fdc_force_interrupt_logic.cpp** (14 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **fdc_acsi_logic.cpp** (14 connections) — `tests/fdc_acsi_logic.cpp`
+- **acsi_transfer_logic.cpp** (14 connections) — `tests/acsi_transfer_logic.cpp`
+- *... and 194 more nodes in this community*
 
 ## Relationships
 
-- [Community 127](Community_127.md) (16 shared connections)
-- [Community 573](Community_573.md) (13 shared connections)
-- [Community 475](Community_475.md) (11 shared connections)
-- [Community 663](Community_663.md) (8 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 187](Community_187.md) (4 shared connections)
-- [Community 104](Community_104.md) (3 shared connections)
-- [Community 418](Community_418.md) (3 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 122](Community_122.md) (2 shared connections)
-- [Community 354](Community_354.md) (1 shared connections)
-- [Community 707](Community_707.md) (1 shared connections)
+- [Community 475](Community_475.md) (160 shared connections)
+- [Community 127](Community_127.md) (107 shared connections)
+- [Community 573](Community_573.md) (58 shared connections)
+- [Community 87](Community_87.md) (41 shared connections)
+- [Community 187](Community_187.md) (28 shared connections)
+- [Community 71](Community_71.md) (24 shared connections)
+- [Community 196](Community_196.md) (20 shared connections)
+- [Community 707](Community_707.md) (19 shared connections)
+- [Community 78](Community_78.md) (12 shared connections)
+- [Community 6](Community_6.md) (9 shared connections)
+- [Community 94](Community_94.md) (9 shared connections)
+- [Community 27](Community_27.md) (8 shared connections)
 
 ## Source Files
 
+- `src/core/Blitter.cpp`
+- `src/core/Blitter.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Pacing.hpp`
+- `src/core/Scheduler.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Mfp.hpp`
 - `src/io/StxImage.hpp`
-- `tests/shared_probe.cpp`
-- `tests/stx_absent_track_logic.cpp`
-- `tests/stx_sector_dam_logic.cpp`
-- `tests/stx_writetrack_test.cpp`
+- `src/io/TtScsi.cpp`
+- `src/io/WrittenTrack.hpp`
+- `tests/acsi_large_bounds_logic.cpp`
+- `tests/acsi_transfer_logic.cpp`
+- `tests/acsi_write_destination_logic.cpp`
+- `tests/blitter_reset_retention_logic.cpp`
+- `tests/blitter_rmw_logic.cpp`
+- `tests/blitter_share_gap_logic.cpp`
+- `tests/dmasound_mono_logic.cpp`
+- `tests/fdc_acsi_logic.cpp`
+- `tests/fdc_force_interrupt_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 136 (97%)
-- INFERRED: 4 (3%)
+- EXTRACTED: 1135 (99%)
+- INFERRED: 14 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

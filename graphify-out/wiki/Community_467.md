@@ -1,33 +1,47 @@
 # Community 467
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **HostReg** (11 connections) — `src/io/Dsp56001.hpp`
-- **CVR** (1 connections) — `src/io/Dsp56001.hpp`
-- **ICR** (1 connections) — `src/io/Dsp56001.hpp`
-- **ISR** (1 connections) — `src/io/Dsp56001.hpp`
-- **IVR** (1 connections) — `src/io/Dsp56001.hpp`
-- **RXH** (1 connections) — `src/io/Dsp56001.hpp`
-- **RXL** (1 connections) — `src/io/Dsp56001.hpp`
-- **RXM** (1 connections) — `src/io/Dsp56001.hpp`
-- **TXH** (1 connections) — `src/io/Dsp56001.hpp`
-- **TXL** (1 connections) — `src/io/Dsp56001.hpp`
-- **TXM** (1 connections) — `src/io/Dsp56001.hpp`
+- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
+- **.fixBools()** (8 connections) — `src/core/StateArchive.hpp`
+- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
+- **.fixSerializedBools()** (4 connections) — `src/io/Fpu.hpp`
+- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
+- **tag** (1 connections) — `src/core/Bus.hpp`
+- **valid** (1 connections) — `src/core/Bus.hpp`
+- **value** (1 connections) — `src/core/Bus.hpp`
+- **StateArchive** (1 connections)
+- **StateArchive** (1 connections)
 
 ## Relationships
 
-- [Community 179](Community_179.md) (1 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 106](Community_106.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 170](Community_170.md) (1 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 258](Community_258.md) (1 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.hpp`
+- `CHANGELOG.md`
+- `src/core/Bus.hpp`
+- `src/core/StateArchive.hpp`
+- `src/io/Fpu.hpp`
+- `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (37%)
+- INFERRED: 17 (63%)
 - AMBIGUOUS: 0 (0%)
 
 ---

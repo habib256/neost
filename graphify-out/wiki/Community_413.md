@@ -1,58 +1,43 @@
 # Community 413
 
-> 26 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Crc32.cpp** (12 connections) — `src/util/Crc32.cpp`
-- **7zCrc.c** (12 connections) — `extern/lzma/7zCrc.c`
-- **crc32()** (7 connections) — `src/util/Crc32.cpp`
-- **Z7_FASTCALL()** (6 connections) — `extern/lzma/7zCrc.c`
-- **crc32Sliced()** (5 connections) — `src/util/Crc32.cpp`
-- **size_t** (5 connections)
-- **7zCrc.h** (5 connections) — `extern/lzma/7zCrc.h`
-- **CrcCalc()** (4 connections) — `extern/lzma/7zCrc.c`
-- **CrcUpdate()** (4 connections) — `extern/lzma/7zCrc.c`
-- **crc32Bytewise()** (4 connections) — `src/util/Crc32.cpp`
-- **tables()** (4 connections) — `src/util/Crc32.cpp`
-- **xPow8n()** (4 connections) — `src/util/Crc32.cpp`
-- **UInt32** (4 connections)
-- **Tables** (3 connections) — `src/util/Crc32.cpp`
-- **void()** (3 connections) — `extern/lzma/7zCrc.c`
-- **Z7_CRC_UPDATE_T1_FUNC_NAME()** (3 connections) — `extern/lzma/7zCrc.c`
-- **hwRun()** (3 connections) — `src/util/Crc32.cpp`
-- **multModP()** (3 connections) — `src/util/Crc32.cpp`
-- **z7_GetFunc_CrcUpdate()** (2 connections) — `extern/lzma/7zCrc.c`
-- **arm_acle** (2 connections)
-- **crc32Hardware()** (1 connections) — `src/util/Crc32.cpp`
-- **CrcGenerateTable** (1 connections)
-- **t** (1 connections) — `src/util/Crc32.cpp`
-- **Z7_CRC_UPDATE_FUNC** (1 connections)
-- **7zcrcemu** (1 connections)
-- *... and 1 more nodes in this community*
+- **GLFWwindow** (10 connections)
+- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
+- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
+- **onMouseButton()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **setMouseCaptured()** (6 connections) — `src/web/main_web.cpp`
+- **hostButtonDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
+- **hostWindowFocused()** (4 connections) — `src/gui/InputCallbacks.cpp`
+- **onKey()** (4 connections) — `src/web/main_web.cpp`
+- **onPointerLockChange()** (4 connections) — `src/web/main_web.cpp`
+- **mouseReachesSt()** (3 connections) — `src/gui/InputCallbacks.cpp`
+- **onMouseButton()** (3 connections) — `src/web/main_web.cpp`
+- **EM_BOOL** (1 connections)
+- **EmscriptenPointerlockChangeEvent** (1 connections)
 
 ## Relationships
 
-- [Community 263](Community_263.md) (3 shared connections)
-- [Community 349](Community_349.md) (2 shared connections)
-- [Community 101](Community_101.md) (2 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
-- [Community 707](Community_707.md) (1 shared connections)
+- [Community 54](Community_54.md) (7 shared connections)
+- [Community 216](Community_216.md) (7 shared connections)
+- [Community 68](Community_68.md) (6 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
 - [Community 573](Community_573.md) (1 shared connections)
-- [Community 285](Community_285.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zCrc.c`
-- `extern/lzma/7zCrc.h`
-- `src/util/Crc32.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/InputCallbacks.cpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (95%)
-- INFERRED: 3 (5%)
+- EXTRACTED: 32 (73%)
+- INFERRED: 12 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

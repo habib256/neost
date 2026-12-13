@@ -1,59 +1,34 @@
 # Community 509
 
-> 52 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **string** (48 connections)
-- **unpackArchive()** (21 connections) — `src/libretro/neost_libretro.cpp`
-- **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **extOf()** (16 connections) — `src/libretro/neost_libretro.cpp`
-- **floppyFile()** (14 connections) — `src/libretro/neost_libretro.cpp`
-- **readM3u()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **vector** (12 connections)
-- **privateCopy()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
-- **lower()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **neostSaveDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **resolveForeignDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_init()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **selectCartridge()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **siblingDisks()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **systemNeostDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **size** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **contentHasHardDisk()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **isFloppyExt()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **insideSaveDir()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **hashImageBytes()** (7 connections) — `src/util/ImageKey.hpp`
-- *... and 27 more nodes in this community*
+- **cpu_stop_irq_logic.cpp** (10 connections) — `tests/cpu_stop_irq_logic.cpp`
+- **Result** (5 connections) — `tests/cpu_stop_irq_logic.cpp`
+- **runProbe()** (4 connections) — `tests/cpu_stop_irq_logic.cpp`
+- **probeRom()** (3 connections) — `tests/cpu_stop_irq_logic.cpp`
+- **testCpuStopIrq()** (3 connections) — `tests/cpu_stop_irq_logic.cpp`
+- **array** (1 connections)
+- **vector** (1 connections)
+- **data** (1 connections) — `tests/cpu_stop_irq_logic.cpp`
+- **halted** (1 connections) — `tests/cpu_stop_irq_logic.cpp`
 
 ## Relationships
 
-- [Community 48](Community_48.md) (92 shared connections)
-- [Community 76](Community_76.md) (18 shared connections)
-- [Community 99](Community_99.md) (4 shared connections)
-- [Community 663](Community_663.md) (4 shared connections)
-- [Community 235](Community_235.md) (4 shared connections)
-- [Community 239](Community_239.md) (3 shared connections)
-- [Community 461](Community_461.md) (2 shared connections)
-- [Community 247](Community_247.md) (2 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/libretro/neost_libretro.cpp`
-- `src/util/ImageKey.hpp`
+- `tests/cpu_stop_irq_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 244 (95%)
-- INFERRED: 14 (5%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

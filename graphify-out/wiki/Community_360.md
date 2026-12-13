@@ -1,6 +1,6 @@
 # Community 360
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
@@ -11,6 +11,7 @@
 - **VidelPixelUnits** (4 connections) — `src/core/Shifter.cpp`
 - **.pictureHeight()** (4 connections) — `src/core/Videl.hpp`
 - **.hasPicture()** (3 connections) — `src/core/Videl.hpp`
+- **.blankVidelFrame()** (2 connections) — `src/core/Shifter.hpp`
 - **.framePixelCycles()** (2 connections) — `src/core/Videl.hpp`
 - **Videl** (1 connections)
 - **x** (1 connections) — `src/core/Shifter.cpp`
@@ -25,7 +26,7 @@
 - [Community 14](Community_14.md) (3 shared connections)
 - [Community 233](Community_233.md) (3 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
 
 ## Source Files
 
@@ -35,8 +36,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 19 (45%)
-- INFERRED: 23 (55%)
+- EXTRACTED: 20 (47%)
+- INFERRED: 23 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

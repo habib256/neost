@@ -1,60 +1,67 @@
 # Community 182
 
-> 120 nodes
+> 114 nodes
 
 ## Key Concepts
 
+- **main()** (98 connections) — `src/headless/main_headless.cpp`
 - **PortDevices** (61 connections) — `src/io/PortDevices.hpp`
 - **testPortDevices()** (25 connections) — `tests/selftest_logic.cpp`
 - **PortDevices.cpp** (25 connections) — `src/io/PortDevices.cpp`
-- **Model** (17 connections) — `src/io/CartridgeKey.hpp`
-- **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
+- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
+- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
+- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
+- **.keyEvent()** (16 connections) — `src/core/Machine.hpp`
 - **.at()** (16 connections) — `src/io/PortDevices.hpp`
 - **autoDongleSync()** (16 connections) — `src/gui/App.cpp`
 - **Device** (15 connections) — `src/io/PortDevices.hpp`
-- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
+- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
+- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
 - **.fits()** (13 connections) — `src/io/PortDevices.hpp`
+- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
 - **.portsApply()** (12 connections) — `src/core/Machine.hpp`
+- **consumeUsbNatRequests()** (12 connections) — `src/gui/AppLoop.cpp`
+- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
+- **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
 - **.plugPort()** (11 connections) — `src/core/Machine.hpp`
-- **consumeDongleRequests()** (11 connections) — `src/gui/AppLoop.cpp`
-- **Port** (9 connections) — `src/io/PortDevices.hpp`
+- **.etherApply()** (10 connections) — `src/gui/App.hpp`
+- **.natApply()** (10 connections) — `src/gui/App.hpp`
+- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
 - **.id()** (9 connections) — `src/io/PortDevices.hpp`
 - **.label()** (9 connections) — `src/io/PortDevices.hpp`
-- **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
-- **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
-- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
-- **.defaultPort()** (8 connections) — `src/io/PortDevices.hpp`
-- **.fromId()** (8 connections) — `src/io/PortDevices.hpp`
-- **.pressButton()** (8 connections) — `src/io/PortDevices.hpp`
-- **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
-- **Device** (8 connections)
-- **.onVbl()** (7 connections) — `src/io/PortDevices.hpp`
-- *... and 95 more nodes in this community*
+- *... and 89 more nodes in this community*
 
 ## Relationships
 
-- [Community 49](Community_49.md) (22 shared connections)
-- [Community 573](Community_573.md) (11 shared connections)
-- [Community 594](Community_594.md) (9 shared connections)
-- [Community 699](Community_699.md) (9 shared connections)
-- [Community 6](Community_6.md) (8 shared connections)
-- [Community 47](Community_47.md) (7 shared connections)
-- [Community 4](Community_4.md) (6 shared connections)
-- [Community 68](Community_68.md) (6 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 71](Community_71.md) (5 shared connections)
-- [Community 187](Community_187.md) (5 shared connections)
-- [Community 296](Community_296.md) (4 shared connections)
+- [Community 699](Community_699.md) (34 shared connections)
+- [Community 54](Community_54.md) (25 shared connections)
+- [Community 10](Community_10.md) (21 shared connections)
+- [Community 196](Community_196.md) (15 shared connections)
+- [Community 594](Community_594.md) (12 shared connections)
+- [Community 114](Community_114.md) (11 shared connections)
+- [Community 87](Community_87.md) (11 shared connections)
+- [Community 573](Community_573.md) (10 shared connections)
+- [Community 6](Community_6.md) (10 shared connections)
+- [Community 172](Community_172.md) (10 shared connections)
+- [Community 292](Community_292.md) (9 shared connections)
+- [Community 9](Community_9.md) (8 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/EXTENSIONS.md`
+- `src/audio/MidiInHost.hpp`
 - `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
+- `src/gui/App.hpp`
 - `src/gui/AppLoop.cpp`
+- `src/headless/main_headless.cpp`
 - `src/io/CartridgeKey.hpp`
-- `src/io/DongleTable.cpp`
-- `src/io/DongleTable.hpp`
+- `src/io/Isp1160.hpp`
 - `src/io/Mfp.hpp`
+- `src/io/Ne2000.hpp`
 - `src/io/PortDevices.cpp`
 - `src/io/PortDevices.hpp`
 - `src/web/main_web.cpp`
@@ -62,8 +69,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 280 (77%)
-- INFERRED: 82 (23%)
+- EXTRACTED: 293 (51%)
+- INFERRED: 287 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

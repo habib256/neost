@@ -1,40 +1,50 @@
 # Community 270
 
-> 15 nodes
+> 35 nodes
 
 ## Key Concepts
 
 - **Theme.cpp** (17 connections) — `src/gui/Theme.cpp`
+- **Palette** (13 connections) — `src/gui/Theme.hpp`
+- **Spec** (7 connections) — `src/gui/Theme.cpp`
 - **apply()** (7 connections) — `src/gui/Theme.cpp`
 - **alpha()** (5 connections) — `src/gui/Theme.cpp`
 - **make()** (5 connections) — `src/gui/Theme.cpp`
 - **ImVec4** (5 connections)
 - **accentIndex()** (4 connections) — `src/gui/Theme.cpp`
 - **hex()** (4 connections) — `src/gui/Theme.cpp`
+- **accents()** (3 connections) — `src/gui/Theme.cpp`
 - **chip()** (3 connections) — `src/gui/Theme.cpp`
 - **led()** (3 connections) — `src/gui/Theme.cpp`
 - **mix()** (3 connections) — `src/gui/Theme.cpp`
+- **size_t** (2 connections)
 - **string** (2 connections)
+- **Accent** (2 connections)
 - **dimWrapped()** (1 connections) — `src/gui/Theme.cpp`
 - **heading()** (1 connections) — `src/gui/Theme.cpp`
 - **tooltip()** (1 connections) — `src/gui/Theme.cpp`
 - **Palette** (1 connections)
+- **ImVec4** (1 connections)
+- **accent** (1 connections) — `src/gui/Theme.hpp`
+- **accentDim** (1 connections) — `src/gui/Theme.hpp`
+- **danger** (1 connections) — `src/gui/Theme.hpp`
+- **dim** (1 connections) — `src/gui/Theme.hpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 353](Community_353.md) (4 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 173](Community_173.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 707](Community_707.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/Theme.cpp`
+- `src/gui/Theme.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
+- EXTRACTED: 54 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
