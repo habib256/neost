@@ -4,24 +4,22 @@
 
 ## Key Concepts
 
-- **Output** (7 connections) — `src/core/Crossbar.hpp`
-- **Headphone** (1 connections) — `src/core/Crossbar.hpp`
-- **Monitor** (1 connections) — `src/core/Crossbar.hpp`
-- **Speaker** (1 connections) — `src/core/Crossbar.hpp`
+- **retro_system_content_info_override** (4 connections) — `src/libretro/libretro.h`
+- **extensions** (1 connections) — `src/libretro/libretro.h`
+- **need_fullpath** (1 connections) — `src/libretro/libretro.h`
+- **persistent_data** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

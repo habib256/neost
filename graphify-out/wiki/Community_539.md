@@ -1,35 +1,27 @@
 # Community 539
 
-> 11 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **ResetRig** (11 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.control()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.configure()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.resetChannel()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.ResetRig()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.pending()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.pop()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_channel_reset_logic.cpp`
+- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
+- **file** (1 connections) — `src/android/AndroidRoms.hpp`
+- **label** (1 connections) — `src/android/AndroidRoms.hpp`
+- **machine** (1 connections) — `src/android/AndroidRoms.hpp`
 
 ## Relationships
 
-- [Community 81](Community_81.md) (3 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 159](Community_159.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_channel_reset_logic.cpp`
+- `src/android/AndroidRoms.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (87%)
-- INFERRED: 3 (13%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

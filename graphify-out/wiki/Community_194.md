@@ -1,34 +1,43 @@
 # Community 194
 
-> 9 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **PriorityRig** (9 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.write()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.acknowledge()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.pop()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.PriorityRig()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_ack_priority_logic.cpp`
+- **GemdosContent** (26 connections) — `src/io/GemdosContent.hpp`
+- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
+- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
+- **string** (3 connections)
+- **.bytesRead()** (2 connections) — `src/io/GemdosContent.hpp`
+- **.replacedAll()** (1 connections) — `src/io/GemdosContent.hpp`
+- **.GuestEdit()** (1 connections) — `src/io/GemdosContent.hpp`
+- **.operator=()** (1 connections) — `src/io/GemdosContent.hpp`
+- **map** (1 connections)
+- **size_t** (1 connections)
+- **clock_** (1 connections) — `src/io/GemdosContent.hpp`
+- **files_** (1 connections) — `src/io/GemdosContent.hpp`
+- **path_** (1 connections) — `src/io/GemdosContent.hpp`
+- **kMaxContents** (1 connections) — `src/io/GemdosContent.hpp`
+- **kMaxFiles** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 81](Community_81.md) (3 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
+- [Community 333](Community_333.md) (10 shared connections)
+- [Community 262](Community_262.md) (2 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 370](Community_370.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 705](Community_705.md) (1 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_ack_priority_logic.cpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 31 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

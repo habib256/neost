@@ -1,54 +1,39 @@
 # Community 423
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Où en est le cœur** (16 connections) — `docs/LIBRETRO.md`
-- **.setWriteOverlay()** (9 connections) — `src/io/Acsi.hpp`
-- **.desktopMousePosition()** (6 connections) — `src/core/Machine.hpp`
-- **.setMediaPathResolver()** (6 connections) — `src/io/Fdc.hpp`
-- **.setForceWriteProtect()** (5 connections) — `src/io/Fdc.hpp`
-- **.copyBaseTo()** (4 connections) — `src/io/StxImage.hpp`
-- **.floppyCommandActive()** (4 connections) — `src/io/Fdc.hpp`
-- **2026-11-25 — Libretro : disques durs, toucher, un invité rejoint l'hôte** (4 connections) — `CHANGELOG.md`
-- **.voidWrites()** (3 connections) — `src/core/Bus.hpp`
-- **.setAcsiWriteOverlay()** (3 connections) — `src/io/Fdc.hpp`
-- **2026-11-25 — Libretro : archives, options en français, netplay au clavier** (3 connections) — `CHANGELOG.md`
-- **2026-11-26 — Libretro : le disque dur dans l'état** (3 connections) — `CHANGELOG.md`
-- **2026-12-03 — Cœur libretro : clavier virtuel, manettes, triches, options, shaders** (3 connections) — `CHANGELOG.md`
-- **.setWriteOverlay()** (2 connections) — `src/io/FalconIde.hpp`
+- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
+- **condition_variable** (1 connections)
+- **mutex** (1 connections)
+- **size_t** (1 connections)
+- **pthread_t** (1 connections)
+- **cv** (1 connections) — `src/core/EmuFiber.cpp`
+- **fiber** (1 connections) — `src/core/EmuFiber.cpp`
+- **fiberTurn** (1 connections) — `src/core/EmuFiber.cpp`
+- **host** (1 connections) — `src/core/EmuFiber.cpp`
+- **m** (1 connections) — `src/core/EmuFiber.cpp`
+- **map** (1 connections) — `src/core/EmuFiber.cpp`
+- **mapBytes** (1 connections) — `src/core/EmuFiber.cpp`
+- **quit** (1 connections) — `src/core/EmuFiber.cpp`
+- **thread** (1 connections) — `src/core/EmuFiber.cpp`
+- **ucontext_t** (1 connections)
 
 ## Relationships
 
-- [Community 48](Community_48.md) (6 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 12](Community_12.md) (5 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
-- [Community 723](Community_723.md) (3 shared connections)
-- [Community 103](Community_103.md) (3 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 461](Community_461.md) (2 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 360](Community_360.md) (2 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
+- [Community 201](Community_201.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/LIBRETRO.md`
-- `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/io/Acsi.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/StxImage.hpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (31%)
-- INFERRED: 40 (69%)
+- EXTRACTED: 16 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

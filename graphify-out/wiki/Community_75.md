@@ -1,11 +1,12 @@
 # Community 75
 
-> 35 nodes
+> 36 nodes
 
 ## Key Concepts
 
 - **HostPath.cpp** (18 connections) — `src/util/HostPath.cpp`
 - **Style** (15 connections) — `src/util/HostPath.hpp`
+- **ConfigPath.cpp** (10 connections) — `src/util/ConfigPath.cpp`
 - **string** (10 connections)
 - **Probe** (9 connections) — `src/util/ConfigPath.hpp`
 - **lexicalAbsolute()** (9 connections) — `src/util/HostPath.cpp`
@@ -16,6 +17,7 @@
 - **isAbsolute()** (6 connections) — `src/util/HostPath.cpp`
 - **rootPrefixLen()** (6 connections) — `src/util/HostPath.cpp`
 - **stripTrailingSep()** (6 connections) — `src/util/HostPath.cpp`
+- **system_error** (6 connections)
 - **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
 - **Precomp** (4 connections) — `src/util/HostPath.cpp`
 - **profilesDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
@@ -24,24 +26,25 @@
 - **string** (4 connections)
 - **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
 - **A36 — `neost.cfg` sait où il habite, y compris installé dans `/usr` (2026-08-28)** (3 connections) — `CHANGELOG.md`
-- **Sur macOS, un fichier accentué du lecteur GEMDOS était introuvable (2026-09-02)** (3 connections) — `CHANGELOG.md`
 - **neost::hostpath::precomposeUtf8()** (2 connections) — `src/util/HostPath.cpp`
 - **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
 - **direct** (2 connections)
-- **function** (1 connections)
-- *... and 10 more nodes in this community*
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (10 shared connections)
+- [Community 573](Community_573.md) (6 shared connections)
+- [Community 487](Community_487.md) (2 shared connections)
+- [Community 663](Community_663.md) (2 shared connections)
 - [Community 475](Community_475.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 252](Community_252.md) (1 shared connections)
-- [Community 723](Community_723.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 707](Community_707.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 - [Community 196](Community_196.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 - [Community 151](Community_151.md) (1 shared connections)
-- [Community 487](Community_487.md) (1 shared connections)
 - [Community 206](Community_206.md) (1 shared connections)
+- [Community 159](Community_159.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 83 (93%)
-- INFERRED: 6 (7%)
+- EXTRACTED: 92 (95%)
+- INFERRED: 5 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

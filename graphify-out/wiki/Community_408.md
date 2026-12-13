@@ -1,42 +1,45 @@
 # Community 408
 
-> 15 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.ready()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.monitorDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.rxDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.warm()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
+- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
+- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
+- **.data()** (3 connections) — `tests/fdc_acsi_logic.cpp`
+- **.ack()** (3 connections) — `tests/fdc_acsi_logic.cpp`
+- **.advance()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.start()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.irq()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
 - **Mfp** (1 connections)
 - **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **live** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_acsi_logic.cpp`
 
 ## Relationships
 
-- [Community 187](Community_187.md) (3 shared connections)
+- [Community 195](Community_195.md) (5 shared connections)
 - [Community 214](Community_214.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
+- [Community 187](Community_187.md) (2 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_monitor_logic.cpp`
+- `tests/fdc_acsi_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (74%)
-- INFERRED: 6 (26%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

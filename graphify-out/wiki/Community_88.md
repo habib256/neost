@@ -4,57 +4,47 @@
 
 ## Key Concepts
 
-- **StxImage.cpp** (57 connections) — `src/io/StxImage.cpp`
-- **.parse()** (12 connections) — `src/io/StxImage.hpp`
-- **vector** (12 connections)
-- **.replaceSttTrack()** (10 connections) — `src/io/StxImage.hpp`
-- **.writeSttSector()** (10 connections) — `src/io/StxImage.hpp`
-- **.hasSttSignature()** (8 connections) — `src/io/StxImage.hpp`
-- **SttField** (7 connections) — `src/io/StxImage.cpp`
-- **.writeSttTrack()** (7 connections) — `src/io/StxImage.hpp`
-- **.isStt()** (6 connections) — `src/io/StxImage.hpp`
-- **rd16le()** (6 connections) — `src/io/StxImage.cpp`
-- **sttRecord()** (6 connections) — `src/io/StxImage.cpp`
-- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
-- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
-- **StxImage::parseStt()** (5 connections) — `src/io/StxImage.cpp`
-- **crc16()** (5 connections) — `src/io/StxImage.cpp`
-- **sttDataField()** (5 connections) — `src/io/StxImage.cpp`
-- **sttTrackFromTable()** (5 connections) — `src/io/StxImage.cpp`
-- **data** (5 connections) — `src/io/StxImage.cpp`
-- **StxImage::sides()** (4 connections) — `src/io/StxImage.cpp`
-- **StxImage::tracksPerSide()** (4 connections) — `src/io/StxImage.cpp`
-- **put16le()** (4 connections) — `src/io/StxImage.cpp`
-- **rd32le()** (4 connections) — `src/io/StxImage.cpp`
-- **sttMatches()** (4 connections) — `src/io/StxImage.cpp`
-- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
-- **put32le()** (3 connections) — `src/io/StxImage.cpp`
+- **RuntimeOptions** (19 connections) — `src/libretro/neost_libretro.cpp`
+- **Framing** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **FloppyIndicators** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **VideoDouble** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **driveSound** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **driveVolume** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **fastFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Activity** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Off** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Status** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Active** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Adaptive** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Crop240** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Crop270** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Full** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **haltResetRepeat** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **haltResetSeconds** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **highPass** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **hostKeyboard** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **hostMouse** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **lowPass** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **midiOut** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mouseHostGain** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mousePadGain** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mouseStick** (1 connections) — `src/libretro/neost_libretro.cpp`
 - *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 298](Community_298.md) (22 shared connections)
-- [Community 67](Community_67.md) (9 shared connections)
-- [Community 549](Community_549.md) (7 shared connections)
-- [Community 707](Community_707.md) (4 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 275](Community_275.md) (1 shared connections)
-- [Community 282](Community_282.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 724](Community_724.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 116 (87%)
-- INFERRED: 17 (13%)
+- EXTRACTED: 30 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

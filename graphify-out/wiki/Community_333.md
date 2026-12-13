@@ -1,13 +1,11 @@
 # Community 333
 
-> 37 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **GemdosContent** (26 connections) — `src/io/GemdosContent.hpp`
 - **GemdosContent.cpp** (21 connections) — `src/io/GemdosContent.cpp`
 - **.hash()** (12 connections) — `src/io/GemdosContent.hpp`
-- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
 - **string** (10 connections)
 - **Reader** (9 connections) — `src/io/GemdosContent.cpp`
 - **.readAll()** (9 connections) — `src/io/GemdosContent.hpp`
@@ -27,23 +25,25 @@
 - **blocksFor()** (3 connections) — `src/io/GemdosContent.cpp`
 - **mix()** (3 connections) — `src/io/GemdosContent.cpp`
 - **size_t** (3 connections)
-- **.bytesRead()** (2 connections) — `src/io/GemdosContent.hpp`
 - **GemdosContent::replacedAll()** (2 connections) — `src/io/GemdosContent.cpp`
-- *... and 12 more nodes in this community*
+- **.~Reader()** (1 connections) — `src/io/GemdosContent.cpp`
+- **.operator=()** (1 connections) — `src/io/GemdosContent.cpp`
+- **vector** (1 connections)
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 262](Community_262.md) (7 shared connections)
-- [Community 430](Community_430.md) (4 shared connections)
-- [Community 96](Community_96.md) (2 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 487](Community_487.md) (1 shared connections)
+- [Community 194](Community_194.md) (10 shared connections)
+- [Community 228](Community_228.md) (4 shared connections)
 - [Community 370](Community_370.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 487](Community_487.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 - [Community 707](Community_707.md) (1 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
+- [Community 663](Community_663.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
 - [Community 196](Community_196.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 262](Community_262.md) (1 shared connections)
 - [Community 129](Community_129.md) (1 shared connections)
 
 ## Source Files
@@ -51,12 +51,11 @@
 - `src/io/CdImage.hpp`
 - `src/io/GemdosContent.cpp`
 - `src/io/GemdosContent.hpp`
-- `tests/gemdos_content_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 88 (88%)
-- INFERRED: 12 (12%)
+- EXTRACTED: 67 (86%)
+- INFERRED: 11 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

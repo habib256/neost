@@ -1,60 +1,48 @@
 # Community 154
 
-> 28 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **main()** (54 connections) — `src/android/main_android.cpp`
-- **string** (12 connections)
-- **handleTouch()** (9 connections) — `src/android/main_android.cpp`
-- **prepareData()** (9 connections) — `src/android/main_android.cpp`
-- **loadDongles()** (8 connections) — `src/android/main_android.cpp`
-- **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
-- **saveDongles()** (6 connections) — `src/android/main_android.cpp`
-- **copyAsset()** (5 connections) — `src/android/main_android.cpp`
-- **injectClick()** (5 connections) — `src/android/main_android.cpp`
-- **readAsset()** (5 connections) — `src/android/main_android.cpp`
-- **readSmallFile()** (5 connections) — `src/android/main_android.cpp`
-- **saveHw()** (4 connections) — `src/android/main_android.cpp`
-- **saveRomChoice()** (4 connections) — `src/android/main_android.cpp`
-- **2026-11-18 — Web : commandes tactiles et plein écran sur iPhone** (4 connections) — `CHANGELOG.md`
-- **cancelPendingInput()** (3 connections) — `src/android/main_android.cpp`
-- **fileSize()** (3 connections) — `src/android/main_android.cpp`
-- **importDir()** (3 connections) — `src/android/main_android.cpp`
-- **readPad()** (3 connections) — `src/android/main_android.cpp`
-- **resetSessionGlobals()** (3 connections) — `src/android/main_android.cpp`
-- **.freeSlot()** (2 connections) — `src/android/main_android.cpp`
-- **.promote()** (2 connections) — `src/android/main_android.cpp`
-- **fnv1a()** (2 connections) — `src/android/main_android.cpp`
-- **openAudio()** (2 connections) — `src/android/main_android.cpp`
-- **uploadFrame()** (2 connections) — `src/android/main_android.cpp`
-- **vector** (2 connections)
-- *... and 3 more nodes in this community*
+- **Rig** (23 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **live** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
 
 ## Relationships
 
-- [Community 244](Community_244.md) (23 shared connections)
-- [Community 594](Community_594.md) (11 shared connections)
-- [Community 182](Community_182.md) (7 shared connections)
-- [Community 54](Community_54.md) (6 shared connections)
-- [Community 47](Community_47.md) (5 shared connections)
-- [Community 69](Community_69.md) (3 shared connections)
-- [Community 49](Community_49.md) (3 shared connections)
-- [Community 245](Community_245.md) (3 shared connections)
-- [Community 90](Community_90.md) (2 shared connections)
-- [Community 120](Community_120.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 461](Community_461.md) (1 shared connections)
+- [Community 195](Community_195.md) (5 shared connections)
+- [Community 187](Community_187.md) (3 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/main_android.cpp`
+- `tests/fdc_track_id_location_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 84 (69%)
-- INFERRED: 38 (31%)
+- EXTRACTED: 30 (77%)
+- INFERRED: 9 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

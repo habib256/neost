@@ -1,6 +1,6 @@
 # Community 179
 
-> 63 nodes
+> 59 nodes
 
 ## Key Concepts
 
@@ -15,9 +15,7 @@
 - **reportText()** (6 connections) — `src/gui/ChipWindows.cpp`
 - **.attachSsi()** (5 connections) — `src/io/Dsp56001.hpp`
 - **.disassemble()** (5 connections) — `src/io/Dsp56001.hpp`
-- **.pc()** (5 connections) — `src/io/Dsp56001.hpp`
 - **.ssiRxWordStart()** (5 connections) — `src/io/Dsp56001.hpp`
-- **.ssiMatrixDrives()** (4 connections) — `src/io/Dsp56001.hpp`
 - **hexField()** (4 connections) — `src/gui/ChipWindows.cpp`
 - **Machine** (4 connections)
 - **.breakHitPc()** (3 connections) — `src/io/Dsp56001.hpp`
@@ -26,25 +24,27 @@
 - **.runState()** (3 connections) — `src/io/Dsp56001.hpp`
 - **.setBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
 - **.setHreqListener()** (3 connections) — `src/io/Dsp56001.hpp`
-- **.ssiNetworkSlots()** (3 connections) — `src/io/Dsp56001.hpp`
 - **viewLabel()** (3 connections) — `src/gui/ChipWindows.cpp`
 - **DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- *... and 38 more nodes in this community*
+- **.breakHit()** (2 connections) — `src/io/Dsp56001.hpp`
+- **.breakpoints()** (2 connections) — `src/io/Dsp56001.hpp`
+- **.breakpoints()** (2 connections) — `src/io/Dsp56001.hpp`
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [Community 163](Community_163.md) (32 shared connections)
+- [Community 163](Community_163.md) (31 shared connections)
 - [Community 133](Community_133.md) (9 shared connections)
-- [Community 128](Community_128.md) (7 shared connections)
-- [Community 77](Community_77.md) (7 shared connections)
-- [Community 573](Community_573.md) (6 shared connections)
-- [Community 709](Community_709.md) (5 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 47](Community_47.md) (5 shared connections)
+- [Community 573](Community_573.md) (7 shared connections)
+- [Community 709](Community_709.md) (6 shared connections)
+- [Community 128](Community_128.md) (6 shared connections)
+- [Community 77](Community_77.md) (6 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
 - [Community 42](Community_42.md) (4 shared connections)
-- [Community 54](Community_54.md) (3 shared connections)
-- [Community 707](Community_707.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 281](Community_281.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 
 ## Source Files
 
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 124 (70%)
-- INFERRED: 53 (30%)
+- EXTRACTED: 123 (73%)
+- INFERRED: 45 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

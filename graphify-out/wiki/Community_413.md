@@ -1,6 +1,6 @@
 # Community 413
 
-> 24 nodes
+> 26 nodes
 
 ## Key Concepts
 
@@ -18,16 +18,18 @@
 - **xPow8n()** (4 connections) — `src/util/Crc32.cpp`
 - **UInt32** (4 connections)
 - **Tables** (3 connections) — `src/util/Crc32.cpp`
+- **void()** (3 connections) — `extern/lzma/7zCrc.c`
 - **Z7_CRC_UPDATE_T1_FUNC_NAME()** (3 connections) — `extern/lzma/7zCrc.c`
 - **hwRun()** (3 connections) — `src/util/Crc32.cpp`
 - **multModP()** (3 connections) — `src/util/Crc32.cpp`
 - **z7_GetFunc_CrcUpdate()** (2 connections) — `extern/lzma/7zCrc.c`
 - **arm_acle** (2 connections)
 - **crc32Hardware()** (1 connections) — `src/util/Crc32.cpp`
+- **CrcGenerateTable** (1 connections)
 - **t** (1 connections) — `src/util/Crc32.cpp`
 - **Z7_CRC_UPDATE_FUNC** (1 connections)
 - **7zcrcemu** (1 connections)
-- **intrin** (1 connections)
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
@@ -36,7 +38,7 @@
 - [Community 101](Community_101.md) (2 shared connections)
 - [Community 362](Community_362.md) (1 shared connections)
 - [Community 707](Community_707.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 - [Community 285](Community_285.md) (1 shared connections)
 - [Community 164](Community_164.md) (1 shared connections)
 - [Community 376](Community_376.md) (1 shared connections)
@@ -49,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 53 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 54 (95%)
+- INFERRED: 3 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,36 +1,33 @@
 # Community 359
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/ikbd_autosend_logic.cpp`
-- **.due()** (3 connections) — `tests/ikbd_autosend_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
-- **.warm()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_autosend_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_autosend_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_autosend_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
+- **.claimsFpu()** (2 connections) — `src/core/Bus.hpp`
+- **3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache** (2 connections) — `TODO.md`
+- **3.1 GLUE, MMU, Shifter — vidéo et bus** (1 connections) — `TODO.md`
+- **3.2 MFP 68901** (1 connections) — `TODO.md`
+- **3.3 Blitter** (1 connections) — `TODO.md`
+- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (1 connections) — `TODO.md`
+- **3.8 TOS, GEMDOS, cartouche** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 187](Community_187.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 481](Community_481.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_autosend_logic.cpp`
+- `TODO.md`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (81%)
-- INFERRED: 3 (19%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

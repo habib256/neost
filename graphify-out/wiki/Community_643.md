@@ -1,37 +1,38 @@
 # Community 643
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **neost_load_state()** (5 connections) — `src/web/main_web.cpp`
-- **announceDriveA()** (4 connections) — `src/web/main_web.cpp`
-- **neost_mount_disk()** (4 connections) — `src/web/main_web.cpp`
-- **neost_rewind()** (4 connections) — `src/web/main_web.cpp`
-- **onKey()** (4 connections) — `src/web/main_web.cpp`
-- **stepRewind()** (4 connections) — `src/web/main_web.cpp`
-- **Retour arrière sur le web et Android (2026-11-11)** (4 connections) — `CHANGELOG.md`
-- **neost_set_rewind()** (3 connections) — `src/web/main_web.cpp`
+- **stx_sector_rewrite_logic.cpp** (16 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **testStxSectorRewrite()** (7 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **formattedTrack()** (3 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **main()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **failures** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (11 shared connections)
-- [Community 435](Community_435.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 372](Community_372.md) (1 shared connections)
-- [Community 90](Community_90.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 287](Community_287.md) (1 shared connections)
+- [Community 127](Community_127.md) (5 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 187](Community_187.md) (2 shared connections)
+- [Community 72](Community_72.md) (2 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 663](Community_663.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/web/main_web.cpp`
+- `tests/stx_sector_rewrite_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (88%)
-- INFERRED: 3 (12%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

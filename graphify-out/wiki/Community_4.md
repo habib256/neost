@@ -1,63 +1,69 @@
 # Community 4
 
-> 55 nodes
+> 90 nodes
 
 ## Key Concepts
 
+- **drawConfigWindow()** (49 connections) — `src/gui/ConfigWindow.cpp`
 - **FloppyCompatibility** (30 connections) — `src/gui/MediaPages.hpp`
 - **drawDiskLibraryPage()** (22 connections) — `src/gui/MediaPages.cpp`
-- **drawOverlays()** (15 connections) — `src/gui/AppLoop.cpp`
+- **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
+- **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
+- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
 - **drawHardDiskPage()** (11 connections) — `src/gui/MediaPages.cpp`
+- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
+- **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
+- **machineSummary()** (10 connections) — `src/gui/MachineSummary.hpp`
 - **floppyProfileAffected()** (10 connections) — `src/gui/MediaPages.cpp`
+- **size_t** (10 connections)
 - **string** (10 connections)
+- **machineHasScc()** (9 connections) — `src/core/MachineType.hpp`
+- **tosUnsupportedMachine()** (9 connections) — `src/core/MachineType.hpp`
+- **scanRoms()** (9 connections) — `src/gui/ConfigWindow.cpp`
+- **Types de machine & mémoire** (9 connections) — `docs/IMPLEMENTED.md`
+- **machineLabel()** (8 connections) — `src/gui/ConfigWindow.cpp`
+- **pickMachineForRom()** (8 connections) — `src/gui/ConfigWindow.cpp`
 - **findFloppyCompatibility()** (8 connections) — `src/gui/MediaPages.cpp`
+- **string** (8 connections)
 - **string_view** (8 connections)
-- **libraryDrives()** (7 connections) — `src/gui/MediaPages.cpp`
-- **consumeStartRequest()** (6 connections) — `src/gui/AppLoop.cpp`
-- **drawFloppyCompatibility()** (6 connections) — `src/gui/MediaPages.cpp`
-- **floppyProfileRom()** (6 connections) — `src/gui/MediaPages.cpp`
-- **drawCartPage()** (5 connections) — `src/gui/MediaPages.cpp`
-- **floppySearchKey()** (5 connections) — `src/gui/MediaPages.cpp`
-- **IconButton()** (5 connections) — `src/gui/UiCommon.cpp`
-- **cartridgeExtension()** (4 connections) — `src/gui/MediaPages.cpp`
-- **cdImageExtension()** (4 connections) — `src/gui/MediaPages.cpp`
-- **hardDiskDriveLetters()** (4 connections) — `src/gui/MediaPages.cpp`
-- **hardDiskImageExtension()** (4 connections) — `src/gui/MediaPages.cpp`
-- **libraryPath()** (4 connections) — `src/gui/MediaPages.cpp`
-- **matchingFloppyGames()** (4 connections) — `src/gui/MediaPages.cpp`
-- **collectMessages()** (4 connections) — `src/gui/MessagesWindow.cpp`
-- **ConfigUi** (4 connections)
-- **pathEntryRow()** (3 connections) — `src/gui/MediaPages.cpp`
-- **drawMessageToasts()** (3 connections) — `src/gui/MessagesWindow.cpp`
-- *... and 30 more nodes in this community*
+- **2. Plan mémoire figé** (8 connections) — `docs/HYPOTHESES_ST.md`
+- **tosHeaderIsEmuTos()** (7 connections) — `src/core/MachineType.hpp`
+- **falconBootRezUi()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- *... and 65 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (24 shared connections)
-- [Community 677](Community_677.md) (9 shared connections)
-- [Community 54](Community_54.md) (9 shared connections)
-- [Community 594](Community_594.md) (8 shared connections)
-- [Community 223](Community_223.md) (5 shared connections)
-- [Community 548](Community_548.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 427](Community_427.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
+- [Community 573](Community_573.md) (47 shared connections)
+- [Community 699](Community_699.md) (23 shared connections)
+- [Community 159](Community_159.md) (15 shared connections)
+- [Community 54](Community_54.md) (13 shared connections)
+- [Community 172](Community_172.md) (10 shared connections)
+- [Community 87](Community_87.md) (7 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 48](Community_48.md) (6 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 182](Community_182.md) (6 shared connections)
+- [Community 223](Community_223.md) (6 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
 
 ## Source Files
 
-- `src/gui/AppLoop.cpp`
+- `docs/HATARI_MAPPING.md`
+- `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
+- `src/audio/MidiOutHost.cpp`
+- `src/core/Bus.hpp`
+- `src/core/MachineType.hpp`
+- `src/gui/ConfigWindow.cpp`
+- `src/gui/MachineSummary.hpp`
 - `src/gui/MediaPages.cpp`
 - `src/gui/MediaPages.hpp`
-- `src/gui/MessagesWindow.cpp`
 - `src/gui/UiCommon.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 109 (75%)
-- INFERRED: 37 (25%)
+- EXTRACTED: 205 (57%)
+- INFERRED: 155 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

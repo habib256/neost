@@ -1,78 +1,73 @@
 # Community 36
 
-> 172 nodes
+> 112 nodes
 
 ## Key Concepts
 
 - **argparse** (190 connections)
-- **json** (108 connections)
-- **hashlib** (72 connections)
-- **zipfile** (36 connections)
-- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
+- **compare_titles.py** (35 connections) — `tools/compare_titles.py`
+- **title_cmd.py** (20 connections) — `tools/title_cmd.py`
 - **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
-- **rank_unknowns.py** (17 connections) — `tools/rank_unknowns.py`
-- **audit_vbl_witness.py** (16 connections) — `tools/audit_vbl_witness.py`
-- **run_coremark.py** (16 connections) — `tools/run_coremark.py`
 - **run_stblitter_bench.py** (16 connections) — `tools/run_stblitter_bench.py`
-- **sensitivity_unknown.py** (16 connections) — `tools/sensitivity_unknown.py`
-- **bench_badmood_dfb1.py** (15 connections) — `tools/bench_badmood_dfb1.py`
-- **inspect_badmood.py** (15 connections) — `tools/inspect_badmood.py`
-- **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
-- **make_private_archives.py** (15 connections) — `tools/make_private_archives.py`
-- **run_cyclebench.py** (15 connections) — `tools/run_cyclebench.py`
-- **libretro_netplay.py** (14 connections) — `tools/libretro_netplay.py`
-- **make_ref_traces.py** (14 connections) — `tools/make_ref_traces.py`
-- **run_falcon_boot.py** (14 connections) — `tools/run_falcon_boot.py`
-- **run_nembench.py** (14 connections) — `tools/run_nembench.py`
-- **run_vbl_entry_probe.py** (14 connections) — `tools/run_vbl_entry_probe.py`
-- **collections** (14 connections)
-- **check_cyclebench.py** (12 connections) — `tools/check_cyclebench.py`
-- **main()** (11 connections) — `tools/audit_vbl_witness.py`
+- **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
+- **build_parser()** (11 connections) — `tools/title_cmd.py`
+- **one()** (11 connections) — `tools/compare_titles.py`
 - **main()** (11 connections) — `tools/run_stblitter_bench.py`
-- *... and 147 more nodes in this community*
+- **random** (11 connections)
+- **hatari_shots()** (10 connections) — `tools/compare_titles.py`
+- **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
+- **build()** (10 connections) — `tools/make_selftest_cart.py`
+- **main()** (9 connections) — `tools/compare_titles.py`
+- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
+- **test_fpu_decimal_oracle.py** (9 connections) — `tools/test_fpu_decimal_oracle.py`
+- **finish_args()** (8 connections) — `tools/title_cmd.py`
+- **best_match()** (8 connections) — `tools/compare_titles.py`
+- **neost_frames()** (8 connections) — `tools/compare_titles.py`
+- **read_neost_frames()** (8 connections) — `tools/compare_titles.py`
+- **main()** (8 connections) — `tools/drive_explore.py`
+- **main()** (8 connections) — `tools/run_glue_sweep.py`
+- **neost_cmd()** (8 connections) — `tools/title_cmd.py`
+- **main()** (8 connections) — `tools/trace_tos206_boot.py`
+- **Path** (8 connections)
+- *... and 87 more nodes in this community*
 
 ## Relationships
 
-- [Community 478](Community_478.md) (116 shared connections)
-- [Community 18](Community_18.md) (48 shared connections)
-- [Community 565](Community_565.md) (42 shared connections)
-- [Community 3](Community_3.md) (33 shared connections)
-- [Community 39](Community_39.md) (30 shared connections)
-- [Community 625](Community_625.md) (26 shared connections)
-- [Community 19](Community_19.md) (26 shared connections)
-- [Community 91](Community_91.md) (22 shared connections)
-- [Community 175](Community_175.md) (21 shared connections)
-- [Community 204](Community_204.md) (19 shared connections)
-- [Community 327](Community_327.md) (17 shared connections)
-- [Community 288](Community_288.md) (14 shared connections)
+- [Community 19](Community_19.md) (77 shared connections)
+- [Community 3](Community_3.md) (36 shared connections)
+- [Community 478](Community_478.md) (31 shared connections)
+- [Community 91](Community_91.md) (20 shared connections)
+- [Community 157](Community_157.md) (18 shared connections)
+- [Community 204](Community_204.md) (14 shared connections)
+- [Community 18](Community_18.md) (13 shared connections)
+- [Community 39](Community_39.md) (9 shared connections)
+- [Community 565](Community_565.md) (9 shared connections)
+- [Community 327](Community_327.md) (9 shared connections)
+- [Community 61](Community_61.md) (8 shared connections)
+- [Community 175](Community_175.md) (8 shared connections)
 
 ## Source Files
 
-- `tools/audit_tos_patches.py`
-- `tools/audit_vbl_witness.py`
-- `tools/bench_badmood.py`
-- `tools/bench_badmood_dfb1.py`
-- `tools/check_cyclebench.py`
-- `tools/check_env_locks.py`
+- `docs/CASE_STUDIES.md`
+- `tools/check_compare_titles.py`
 - `tools/check_warum_dsp_trace.py`
-- `tools/inspect_badmood.py`
-- `tools/libretro_corpus.py`
-- `tools/libretro_netplay.py`
-- `tools/libretro_sync_campaign.py`
-- `tools/make_badmood_shareware.py`
-- `tools/make_private_archives.py`
-- `tools/make_ref_traces.py`
+- `tools/compare_titles.py`
+- `tools/drive_explore.py`
+- `tools/drive_memdiff.py`
+- `tools/make_blitter_programs.py`
+- `tools/make_selftest_cart.py`
+- `tools/probe_video_load.py`
 - `tools/probe_vroom_intro_glue.py`
-- `tools/rank_unknowns.py`
-- `tools/run_coremark.py`
-- `tools/run_cyclebench.py`
-- `tools/run_dspbench.py`
-- `tools/run_falcon_boot.py`
+- `tools/run_glue_sweep.py`
+- `tools/run_stblitter_bench.py`
+- `tools/test_fpu_decimal_oracle.py`
+- `tools/title_cmd.py`
+- `tools/trace_tos206_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 885 (100%)
-- INFERRED: 3 (0%)
+- EXTRACTED: 487 (98%)
+- INFERRED: 10 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

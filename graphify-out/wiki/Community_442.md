@@ -1,57 +1,32 @@
 # Community 442
 
-> 35 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **iso_image()** (15 connections) — `tools/run_cdrom.py`
-- **main()** (15 connections) — `tools/run_cdrom.py`
-- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
-- **emutos512_core()** (11 connections) — `tools/run_libretro.py`
-- **audio_track()** (8 connections) — `tools/run_cdrom.py`
-- **case_cdrom_iso()** (8 connections) — `tools/run_libretro.py`
-- **case_falcon_ide()** (8 connections) — `tools/run_libretro.py`
-- **audio_body()** (6 connections) — `tools/run_cdrom.py`
-- **judge_audio()** (6 connections) — `tools/run_cdrom.py`
-- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
-- **case_falcon_ide_order()** (6 connections) — `tools/run_libretro.py`
-- **case_scsi_targets()** (6 connections) — `tools/run_libretro.py`
-- **audio_commands()** (4 connections) — `tools/run_cdrom.py`
-- **drvmap()** (4 connections) — `tools/run_libretro.py`
-- **falcon_mic_preamble()** (3 connections) — `tools/run_cdrom.py`
-- **falcon_unmute_preamble()** (3 connections) — `tools/run_cdrom.py`
-- **case_tt_ram_option()** (3 connections) — `tools/run_libretro.py`
-- **swap_pairs()** (2 connections) — `tools/run_libretro.py`
-- **body()** (1 connections) — `tools/run_cdrom.py`
-- **put()** (1 connections) — `tools/run_cdrom.py`
-- **want()** (1 connections) — `tools/run_cdrom.py`
-- **psg_adc()** (1 connections) — `tools/run_libretro.py`
-- **copy_of()** (1 connections) — `tools/run_libretro.py`
-- **Sinus de 441 Hz ; voie droite opposée (défaut) ou en phase (in_phase : une…** (1 connections) — `tools/run_cdrom.py`
-- **Codec du Falcon : ADC sur la prise micro des deux voies ($FF8938 = 0), cadence…** (1 connections) — `tools/run_cdrom.py`
-- *... and 10 more nodes in this community*
+- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
+- **w()** (4 connections) — `tools/make_poll_entry_test.py`
+- **dbra()** (3 connections) — `tools/make_poll_entry_test.py`
+- **lea_pc()** (3 connections) — `tools/make_poll_entry_test.py`
+- **bra_s()** (2 connections) — `tools/make_poll_entry_test.py`
+- **l()** (2 connections) — `tools/make_poll_entry_test.py`
+- **label()** (2 connections) — `tools/make_poll_entry_test.py`
+- **wsum()** (2 connections) — `tools/make_poll_entry_test.py`
 
 ## Relationships
 
-- [Community 204](Community_204.md) (20 shared connections)
-- [Community 646](Community_646.md) (17 shared connections)
-- [Community 58](Community_58.md) (7 shared connections)
-- [Community 136](Community_136.md) (6 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
-- [Community 165](Community_165.md) (3 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 139](Community_139.md) (4 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_cdrom.py`
-- `tools/run_libretro.py`
+- `tools/make_poll_entry_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 96 (95%)
-- INFERRED: 5 (5%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

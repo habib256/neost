@@ -1,65 +1,61 @@
 # Community 90
 
-> 31 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
-- **InputCallbacks.cpp** (21 connections) — `src/gui/InputCallbacks.cpp`
-- **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
-- **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
-- **GLFWwindow** (10 connections)
-- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
-- **App::toggleFullscreen()** (8 connections) — `src/gui/App.cpp`
-- **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
-- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
-- **onKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **onMouseButton()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **hostButtonDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
-- **hostKeyDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
-- **drawArrow()** (5 connections) — `src/gui/KeyboardWindow.cpp`
-- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
-- **hostSetCursorMode()** (4 connections) — `src/gui/InputCallbacks.cpp`
-- **hostWindowFocused()** (4 connections) — `src/gui/InputCallbacks.cpp`
-- **mouseReachesSt()** (3 connections) — `src/gui/InputCallbacks.cpp`
-- **Machine** (3 connections)
-- **holdKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
-- **releaseHeldKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
-- **sendKey()** (2 connections) — `src/gui/InputCallbacks.cpp`
-- *... and 6 more nodes in this community*
+- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
+- **.synthesizeFrame()** (12 connections) — `src/core/YM2149.hpp`
+- **.doSamples250()** (8 connections) — `src/core/YM2149.hpp`
+- **.ym250Hz()** (7 connections) — `src/core/YM2149.hpp`
+- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
+- **.nextResampleWeightedN()** (6 connections) — `src/core/YM2149.hpp`
+- **.renderHost()** (6 connections) — `src/core/YM2149.hpp`
+- **.tapRaw()** (6 connections) — `src/core/YM2149.hpp`
+- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
+- **.ensureMargin()** (5 connections) — `src/core/YM2149.hpp`
+- **.synthBlock()** (5 connections) — `src/core/YM2149.hpp`
+- **.synthesize()** (5 connections) — `src/core/YM2149.hpp`
+- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
+- **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
+- **YM2149::tick250()** (4 connections) — `src/core/YM2149.cpp`
+- **.applyPwm250()** (3 connections) — `src/core/YM2149.hpp`
+- **.dacTable()** (3 connections) — `src/core/YM2149.hpp`
+- **.tick250()** (3 connections) — `src/core/YM2149.hpp`
+- **YM2149::dacTable()** (3 connections) — `src/core/YM2149.cpp`
+- **YM2149::tapApplyRegs()** (3 connections) — `src/core/YM2149.cpp`
+- **.envWaves()** (2 connections) — `src/core/YM2149.hpp`
+- **fixedToSample()** (2 connections) — `src/core/YM2149.cpp`
+- **mergeVoice()** (2 connections) — `src/core/YM2149.cpp`
+- **rndCompute()** (2 connections) — `src/core/YM2149.cpp`
+- **sampleToFixed()** (2 connections) — `src/core/YM2149.cpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (18 shared connections)
-- [Community 573](Community_573.md) (13 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 1](Community_1.md) (3 shared connections)
-- [Community 677](Community_677.md) (3 shared connections)
-- [Community 82](Community_82.md) (3 shared connections)
-- [Community 216](Community_216.md) (3 shared connections)
-- [Community 154](Community_154.md) (2 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
-- [Community 234](Community_234.md) (2 shared connections)
-- [Community 372](Community_372.md) (2 shared connections)
-- [Community 723](Community_723.md) (1 shared connections)
+- [Community 28](Community_28.md) (20 shared connections)
+- [Community 79](Community_79.md) (4 shared connections)
+- [Community 87](Community_87.md) (4 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 707](Community_707.md) (3 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 543](Community_543.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/InputCallbacks.cpp`
-- `src/gui/KeyboardWindow.cpp`
-- `src/util/DesktopPointer.hpp`
+- `CHANGELOG.md`
+- `src/core/YM2149.cpp`
+- `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 67 (50%)
-- INFERRED: 66 (50%)
+- EXTRACTED: 62 (65%)
+- INFERRED: 34 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

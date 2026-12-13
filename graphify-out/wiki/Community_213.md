@@ -1,48 +1,35 @@
 # Community 213
 
-> 23 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
-- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **Blitter** (2 connections)
-- **Bus** (2 connections)
-- **Cpu68k** (2 connections)
-- **Scheduler** (2 connections)
-- **Mfp** (1 connections)
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeBeforeService** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **UnitView** (14 connections) — `src/io/FalconIde.hpp`
+- **command** (1 connections) — `src/io/FalconIde.hpp`
+- **count** (1 connections) — `src/io/FalconIde.hpp`
+- **cylHi** (1 connections) — `src/io/FalconIde.hpp`
+- **cylLo** (1 connections) — `src/io/FalconIde.hpp`
+- **error** (1 connections) — `src/io/FalconIde.hpp`
+- **feature** (1 connections) — `src/io/FalconIde.hpp`
+- **head** (1 connections) — `src/io/FalconIde.hpp`
+- **irq** (1 connections) — `src/io/FalconIde.hpp`
+- **lba** (1 connections) — `src/io/FalconIde.hpp`
+- **phase** (1 connections) — `src/io/FalconIde.hpp`
+- **remaining** (1 connections) — `src/io/FalconIde.hpp`
+- **sector** (1 connections) — `src/io/FalconIde.hpp`
+- **status** (1 connections) — `src/io/FalconIde.hpp`
 
 ## Relationships
 
-- [Community 71](Community_71.md) (4 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 723](Community_723.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_rmw_logic.cpp`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

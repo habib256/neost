@@ -1,58 +1,34 @@
 # Community 289
 
-> 21 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **.write8()** (20 connections) — `src/core/Shifter.hpp`
-- **Refermés** (12 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.writeShifterRes()** (8 connections) — `src/core/Shifter.hpp`
-- **2. Vidéo (GLUE, MMU, Shifter) — `Shifter.cpp`, `VideoGlue.cpp`, `VideoCounter.cpp` ↔ `video.c`, `spec512.c`** (8 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.updateGlueRes()** (7 connections) — `src/core/Shifter.hpp`
-- **Écarts ouverts** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.recordSyncWrite()** (6 connections) — `src/core/Shifter.hpp`
-- **.finishFrame()** (5 connections) — `src/core/Shifter.hpp`
-- **.renderGlueFrame()** (5 connections) — `src/core/Shifter.hpp`
-- **2. Vidéo / Shifter / Glue (video.c, spec512.c, conv_st.c)** (5 connections) — `docs/HATARI_MAPPING.md`
-- **.renderLineStart()** (4 connections) — `src/core/Shifter.hpp`
-- **.writeVideoCounterByte()** (4 connections) — `src/core/Shifter.hpp`
-- **Écarts voulus — ne pas réaligner** (4 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.lineStoppedOver()** (3 connections) — `src/core/Shifter.hpp`
-- **Cycle 8 (2026-12-05) — STE, Mega STE et WS2 : la ligne stabilisée en haute résolution seule** (3 connections) — `docs/CLOSURE_CHANTIER.md`
-- **.runFrame()** (2 connections) — `src/core/Machine.hpp`
-- **.restartVideoCounter()** (2 connections) — `src/core/Shifter.hpp`
-- **.read()** (2 connections) — `src/core/Shifter.hpp`
-- **.baseWritten()** (2 connections) — `src/core/Shifter.hpp`
-- **hblShorten_** (2 connections) — `src/core/Shifter.hpp`
-- **Faux positifs** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Précision cycle — modèle, acquis, restant (oracle : Hatari)** (7 connections) — `docs/CYCLE_ACCURACY.md`
+- **2. Le modèle d'Hatari (l'architecture cible)** (6 connections) — `docs/CYCLE_ACCURACY.md`
+- **1. Pourquoi — le timing au cycle change le comportement** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **2.1 Une horloge globale, des compteurs par instruction (`cycles.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **2.2 Ordonnanceur d'événements datés (`cycInt.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **2.3 Unité interne CPU↔MFP (anti-arrondi)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **2.4 Vidéo au cycle (`video.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **2.5 MFP (`mfp.c`) et FDC (`fdc.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **5. Décisions rouvertes (2026-11-03)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **6. Méthode de validation** (1 connections) — `docs/CYCLE_ACCURACY.md`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (10 shared connections)
-- [Community 242](Community_242.md) (6 shared connections)
-- [Community 46](Community_46.md) (5 shared connections)
-- [Community 396](Community_396.md) (5 shared connections)
-- [Community 212](Community_212.md) (4 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 585](Community_585.md) (3 shared connections)
-- [Community 614](Community_614.md) (3 shared connections)
-- [Community 183](Community_183.md) (3 shared connections)
-- [Community 272](Community_272.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 677](Community_677.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 614](Community_614.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/CLOSURE_CHANTIER.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `src/core/Machine.hpp`
-- `src/core/Shifter.hpp`
+- `docs/CYCLE_ACCURACY.md`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (35%)
-- INFERRED: 55 (65%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

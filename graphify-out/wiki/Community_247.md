@@ -1,19 +1,10 @@
 # Community 247
 
-> 21 nodes
+> 12 nodes
 
 ## Key Concepts
 
 - **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_unserialize()** (16 connections) — `src/libretro/neost_libretro.cpp`
-- **changeCd()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **size_t** (10 connections)
-- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **restoreAudioFilter()** (3 connections) — `src/libretro/neost_libretro.cpp`
 - **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
@@ -28,18 +19,10 @@
 
 ## Relationships
 
-- [Community 48](Community_48.md) (13 shared connections)
-- [Community 24](Community_24.md) (10 shared connections)
-- [Community 594](Community_594.md) (8 shared connections)
-- [Community 76](Community_76.md) (6 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 677](Community_677.md) (2 shared connections)
-- [Community 239](Community_239.md) (2 shared connections)
-- [Community 461](Community_461.md) (2 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 585](Community_585.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
+- [Community 509](Community_509.md) (2 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
+- [Community 159](Community_159.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,8 +30,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 60 (76%)
-- INFERRED: 19 (24%)
+- EXTRACTED: 17 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

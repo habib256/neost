@@ -1,61 +1,69 @@
 # Community 79
 
-> 59 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **Fdc::updateReadTrack()** (17 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateWriteTrack()** (17 connections) — `src/io/Fdc.cpp`
-- **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
-- **.readTrackStx()** (14 connections) — `src/io/Fdc.hpp`
-- **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
-- **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
-- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
-- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
-- **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
-- **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
-- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
-- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
-- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
-- **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
-- **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
-- **.readSectorST()** (9 connections) — `src/io/Fdc.hpp`
-- **.bufferSize()** (9 connections) — `src/io/Fdc.hpp`
-- **.parseWrittenTrack()** (8 connections) — `src/io/Fdc.hpp`
-- **.readSectorStx()** (8 connections) — `src/io/Fdc.hpp`
-- *... and 34 more nodes in this community*
+- **Audio** (17 connections) — `docs/IMPLEMENTED.md`
+- **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.read8()** (10 connections) — `src/core/DmaSound.hpp`
+- **.applyAudioPath()** (8 connections) — `src/core/Machine.hpp`
+- **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
+- **ym_c10_noise_logic.cpp** (8 connections) — `tests/ym_c10_noise_logic.cpp`
+- **5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Audit Hatari, 10ᵉ passe : le banc Super Hang-On, la chaîne son STE et sa chasse, en détail (2026-08-06/07)** (6 connections) — `CHANGELOG.md`
+- **.setHpfBypass()** (5 connections) — `src/core/YM2149.hpp`
+- **.lmcYmFactor()** (4 connections) — `src/core/DmaSound.hpp`
+- **.resbReset()** (4 connections) — `src/core/DmaSound.hpp`
+- **.setStfLowPass()** (4 connections) — `src/core/YM2149.hpp`
+- **testTtDmaSoundClock()** (4 connections) — `tests/tt_dmasound_clock_logic.cpp`
+- **setReg()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
+- **testYmC10Noise()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
+- **.rdDmaSnd()** (3 connections) — `src/core/Bus.hpp`
+- **.catchUpMicrowire()** (3 connections) — `src/core/DmaSound.hpp`
+- **.fifoRefill()** (3 connections) — `src/core/DmaSound.hpp`
+- **.liveCounter()** (3 connections) — `src/core/DmaSound.hpp`
+- **.liveCounter()** (3 connections) — `src/core/DmaSound.hpp`
+- **.onHbl()** (3 connections) — `src/core/DmaSound.hpp`
+- **.startNewFrame()** (3 connections) — `src/core/DmaSound.hpp`
+- **.setOutputScale()** (3 connections) — `src/core/YM2149.hpp`
+- **swing()** (3 connections) — `tests/ym_c10_noise_logic.cpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (73 shared connections)
-- [Community 499](Community_499.md) (51 shared connections)
-- [Community 195](Community_195.md) (4 shared connections)
-- [Community 57](Community_57.md) (3 shared connections)
-- [Community 275](Community_275.md) (2 shared connections)
-- [Community 723](Community_723.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 354](Community_354.md) (1 shared connections)
-- [Community 611](Community_611.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 664](Community_664.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 13](Community_13.md) (13 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 25](Community_25.md) (5 shared connections)
+- [Community 28](Community_28.md) (5 shared connections)
+- [Community 90](Community_90.md) (4 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 481](Community_481.md) (3 shared connections)
+- [Community 69](Community_69.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 187](Community_187.md) (2 shared connections)
+- [Community 594](Community_594.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `CHANGELOG.md`
+- `docs/CYCLE_ACCURACY.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.hpp`
+- `src/core/Machine.hpp`
+- `src/core/YM2149.hpp`
+- `tests/selftest_logic.cpp`
+- `tests/tt_dmasound_clock_logic.cpp`
+- `tests/ym_c10_noise_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 225 (75%)
-- INFERRED: 76 (25%)
+- EXTRACTED: 46 (40%)
+- INFERRED: 68 (60%)
 - AMBIGUOUS: 0 (0%)
 
 ---

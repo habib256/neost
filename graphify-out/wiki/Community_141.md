@@ -1,6 +1,6 @@
 # Community 141
 
-> 74 nodes
+> 72 nodes
 
 ## Key Concepts
 
@@ -28,23 +28,23 @@
 - **testPartialCompose()** (15 connections) — `tests/heatmapview_logic.cpp`
 - **testRoundTrips()** (15 connections) — `tests/heatmapview_logic.cpp`
 - **describeBus()** (14 connections) — `src/core/HeatMapView.cpp`
-- **testMachineIoBlocks()** (14 connections) — `tests/heatmapview_logic.cpp`
-- *... and 49 more nodes in this community*
+- **testLabelsAndMinimap()** (14 connections) — `tests/heatmapview_logic.cpp`
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
-- [Community 82](Community_82.md) (102 shared connections)
-- [Community 121](Community_121.md) (22 shared connections)
-- [Community 65](Community_65.md) (18 shared connections)
-- [Community 221](Community_221.md) (16 shared connections)
+- [Community 82](Community_82.md) (104 shared connections)
+- [Community 221](Community_221.md) (43 shared connections)
+- [Community 65](Community_65.md) (29 shared connections)
 - [Community 618](Community_618.md) (16 shared connections)
-- [Community 118](Community_118.md) (12 shared connections)
-- [Community 14](Community_14.md) (11 shared connections)
 - [Community 468](Community_468.md) (10 shared connections)
-- [Community 303](Community_303.md) (9 shared connections)
-- [Community 273](Community_273.md) (7 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 557](Community_557.md) (3 shared connections)
+- [Community 321](Community_321.md) (9 shared connections)
+- [Community 20](Community_20.md) (7 shared connections)
+- [Community 121](Community_121.md) (5 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 580](Community_580.md) (3 shared connections)
+- [Community 364](Community_364.md) (3 shared connections)
+- [Community 663](Community_663.md) (3 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 249 (48%)
-- INFERRED: 271 (52%)
+- EXTRACTED: 251 (47%)
+- INFERRED: 279 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---
