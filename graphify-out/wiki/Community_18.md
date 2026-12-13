@@ -1,10 +1,10 @@
 # Community 18
 
-> 101 nodes
+> 100 nodes
 
 ## Key Concepts
 
-- **argparse** (188 connections)
+- **argparse** (190 connections)
 - **compare_titles.py** (35 connections) — `tools/compare_titles.py`
 - **compare_sound.py** (27 connections) — `tools/compare_sound.py`
 - **title_cmd.py** (20 connections) — `tools/title_cmd.py`
@@ -17,7 +17,7 @@
 - **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
 - **build()** (10 connections) — `tools/make_selftest_cart.py`
 - **main()** (9 connections) — `tools/compare_titles.py`
-- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
+- **test_fpu_decimal_oracle.py** (9 connections) — `tools/test_fpu_decimal_oracle.py`
 - **finish_args()** (8 connections) — `tools/title_cmd.py`
 - **best_match()** (8 connections) — `tools/compare_titles.py`
 - **neost_frames()** (8 connections) — `tools/compare_titles.py`
@@ -25,42 +25,44 @@
 - **neost_cmd()** (8 connections) — `tools/title_cmd.py`
 - **main()** (8 connections) — `tools/trace_tos206_boot.py`
 - **Path** (8 connections)
-- **main()** (7 connections) — `tools/drive_memdiff.py`
+- **run_midi_sequencer.py** (8 connections) — `tools/run_midi_sequencer.py`
 - **parse_mem()** (7 connections) — `tools/title_cmd.py`
-- **Server** (6 connections) — `tools/drive_memdiff.py`
 - **swap_copy()** (6 connections) — `tools/title_cmd.py`
-- *... and 76 more nodes in this community*
+- **envelope()** (6 connections) — `tools/compare_sound.py`
+- *... and 75 more nodes in this community*
 
 ## Relationships
 
-- [Community 478](Community_478.md) (67 shared connections)
-- [Community 32](Community_32.md) (28 shared connections)
-- [Community 36](Community_36.md) (28 shared connections)
-- [Community 3](Community_3.md) (19 shared connections)
-- [Community 327](Community_327.md) (18 shared connections)
-- [Community 565](Community_565.md) (15 shared connections)
-- [Community 61](Community_61.md) (13 shared connections)
-- [Community 39](Community_39.md) (12 shared connections)
+- [Community 478](Community_478.md) (49 shared connections)
+- [Community 36](Community_36.md) (44 shared connections)
+- [Community 32](Community_32.md) (36 shared connections)
+- [Community 327](Community_327.md) (22 shared connections)
+- [Community 3](Community_3.md) (20 shared connections)
+- [Community 91](Community_91.md) (20 shared connections)
+- [Community 39](Community_39.md) (14 shared connections)
 - [Community 204](Community_204.md) (12 shared connections)
-- [Community 157](Community_157.md) (8 shared connections)
-- [Community 91](Community_91.md) (8 shared connections)
-- [Community 175](Community_175.md) (7 shared connections)
+- [Community 565](Community_565.md) (11 shared connections)
+- [Community 175](Community_175.md) (9 shared connections)
+- [Community 61](Community_61.md) (8 shared connections)
+- [Community 30](Community_30.md) (5 shared connections)
 
 ## Source Files
 
 - `docs/CASE_STUDIES.md`
 - `tools/check_compare_titles.py`
+- `tools/check_warum_dsp_trace.py`
 - `tools/compare_sound.py`
 - `tools/compare_titles.py`
-- `tools/drive_memdiff.py`
 - `tools/make_selftest_cart.py`
 - `tools/probe_video_load.py`
+- `tools/run_midi_sequencer.py`
+- `tools/test_fpu_decimal_oracle.py`
 - `tools/title_cmd.py`
 - `tools/trace_tos206_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 449 (97%)
+- EXTRACTED: 456 (97%)
 - INFERRED: 12 (3%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,37 +1,48 @@
 # Community 400
 
-> 11 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **GlScreen** (12 connections) — `src/gui/StScreenView.hpp`
-- **.blitTexFullscreen()** (5 connections) — `src/gui/StScreenView.hpp`
-- **.drawFullscreen()** (2 connections) — `src/gui/StScreenView.hpp`
-- **.init()** (2 connections) — `src/gui/StScreenView.hpp`
-- **.update()** (2 connections) — `src/gui/StScreenView.hpp`
-- **GLuint** (2 connections)
-- **h** (1 connections) — `src/gui/StScreenView.hpp`
-- **sx** (1 connections) — `src/gui/StScreenView.hpp`
-- **sy** (1 connections) — `src/gui/StScreenView.hpp`
-- **tex** (1 connections) — `src/gui/StScreenView.hpp`
-- **w** (1 connections) — `src/gui/StScreenView.hpp`
+- **Rig** (23 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **live** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 195](Community_195.md) (5 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StScreenView.hpp`
+- `tests/fdc_track_id_location_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (83%)
-- INFERRED: 3 (17%)
+- EXTRACTED: 30 (77%)
+- INFERRED: 9 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

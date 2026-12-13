@@ -1,25 +1,28 @@
 # Community 708
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **count** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **Oracle** (7 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.bit()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.raw()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **left** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **state** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **value** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
 
 ## Relationships
 
+- [Community 87](Community_87.md) (1 shared connections)
 - [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_force_interrupt_logic.cpp`
+- `tests/ikbd_sci_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

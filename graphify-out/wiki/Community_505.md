@@ -1,36 +1,44 @@
 # Community 505
 
-> 9 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Segment** (12 connections) — `src/core/HeatMapView.hpp`
-- **segmentOf()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
-- **.contains()** (3 connections) — `src/core/HeatMapView.hpp`
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **firstCell** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **row0** (1 connections) — `src/core/HeatMapView.hpp`
-- **rows** (1 connections) — `src/core/HeatMapView.hpp`
-- **Layout** (1 connections)
+- **Dsp56001::Core::write_memory()** (13 connections) — `src/io/Dsp56001.cpp`
+- **Dsp56001::Core::read_memory()** (9 connections) — `src/io/Dsp56001.cpp`
+- **Dsp56001::Core::sciIrq()** (4 connections) — `src/io/Dsp56001Sci.cpp`
+- **.dsp_set_interrupt_mask()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiClearSeqAccess()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_hostport_dspread()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_hostport_dspwrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_setPortCDataRegister()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_readRX()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_writeTSR()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_writeTX()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_setInterruptIPL()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciRead()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciWrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiReadSr()** (2 connections) — `src/io/Dsp56001Core.hpp`
 
 ## Relationships
 
-- [Community 65](Community_65.md) (3 shared connections)
-- [Community 82](Community_82.md) (3 shared connections)
-- [Community 221](Community_221.md) (2 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
+- [Community 31](Community_31.md) (17 shared connections)
+- [Community 77](Community_77.md) (5 shared connections)
+- [Community 119](Community_119.md) (1 shared connections)
+- [Community 386](Community_386.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
-- `src/gui/HeatMapCanvas.cpp`
+- `src/io/Dsp56001.cpp`
+- `src/io/Dsp56001Core.hpp`
+- `src/io/Dsp56001Sci.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 40 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

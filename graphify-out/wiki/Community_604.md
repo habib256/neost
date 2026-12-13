@@ -1,51 +1,41 @@
 # Community 604
 
-> 18 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **AndroidRoms.hpp** (24 connections) — `src/android/AndroidRoms.hpp`
-- **testAndroidRoms()** (20 connections) — `tests/selftest_logic.cpp`
-- **string** (10 connections)
-- **parseAndroidHw()** (7 connections) — `src/android/AndroidRoms.hpp`
-- **parseAndroidRomChoice()** (7 connections) — `src/android/AndroidRoms.hpp`
-- **androidRamBytes()** (5 connections) — `src/android/AndroidRoms.hpp`
-- **androidTrim()** (5 connections) — `src/android/AndroidRoms.hpp`
-- **androidCdExt()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidColorMonitor()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidHardDiskExt()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidRomIndex()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidTtRamBytes()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **formatAndroidHw()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **formatAndroidRomChoice()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidBlank()** (3 connections) — `src/android/AndroidRoms.hpp`
-- **androidIdIndex()** (3 connections) — `src/android/AndroidRoms.hpp`
-- **androidRomFirstOfFile()** (3 connections) — `src/android/AndroidRoms.hpp`
-- **size_t** (2 connections)
+- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **testSccEchoBrgConfig()** (8 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.BrgEchoRig()** (6 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **vector** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 373](Community_373.md) (7 shared connections)
-- [Community 117](Community_117.md) (7 shared connections)
-- [Community 573](Community_573.md) (6 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 698](Community_698.md) (2 shared connections)
-- [Community 594](Community_594.md) (2 shared connections)
-- [Community 286](Community_286.md) (2 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 509](Community_509.md) (1 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
-- [Community 695](Community_695.md) (1 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 81](Community_81.md) (3 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
+- [Community 290](Community_290.md) (2 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidRoms.hpp`
-- `tests/selftest_logic.cpp`
+- `tests/scc_echo_brg_config_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (76%)
-- INFERRED: 18 (24%)
+- EXTRACTED: 21 (72%)
+- INFERRED: 8 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,33 +1,42 @@
 # Community 508
 
-> 9 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **.execute()** (19 connections) — `src/io/Hd6301.hpp`
-- **.flag()** (7 connections) — `src/io/Hd6301.hpp`
-- **.nz8()** (6 connections) — `src/io/Hd6301.hpp`
-- **.add8()** (5 connections) — `src/io/Hd6301.hpp`
-- **.sub8()** (5 connections) — `src/io/Hd6301.hpp`
-- **.unary()** (5 connections) — `src/io/Hd6301.hpp`
-- **.pull()** (4 connections) — `src/io/Hd6301.hpp`
-- **.nz16()** (3 connections) — `src/io/Hd6301.hpp`
-- **.pull16()** (3 connections) — `src/io/Hd6301.hpp`
+- **state_diff()** (14 connections) — `tools/run_libretro.py`
+- **case_state_audio_phase()** (5 connections) — `tools/run_libretro.py`
+- **case_state_input_edges()** (5 connections) — `tools/run_libretro.py`
+- **case_state_touch_replay()** (5 connections) — `tools/run_libretro.py`
+- **case_state_line_a_lookup()** (4 connections) — `tools/run_libretro.py`
+- **case_state_save_dir_form()** (4 connections) — `tools/run_libretro.py`
+- **state_tail()** (3 connections) — `tools/run_libretro.py`
+- **next_blocks()** (1 connections) — `tools/run_libretro.py`
+- **press()** (1 connections) — `tools/run_libretro.py`
+- **replay()** (1 connections) — `tools/run_libretro.py`
+- **Dossier des sauvegardes sous une forme non normale (« …/saves/. » ici ; sous…** (1 connections) — `tools/run_libretro.py`
+- **Un toucher avant une reprise d'état ne change pas la trame rejouée : le…** (1 connections) — `tools/run_libretro.py`
+- **Le tableau Line-A du bureau se cherche dans la RAM à chaque appel : une copie…** (1 connections) — `tools/run_libretro.py`
+- **Tiroir et fraction d'échantillon portés en fin d'état.** (1 connections) — `tools/run_libretro.py`
+- **Ce qui diffère entre deux états : la machine (NSTM) ou la fin du tampon.** (1 connections) — `tools/run_libretro.py`
+- **La fraction d'échantillon au moment de la sauvegarde survit au retour arrière.** (1 connections) — `tools/run_libretro.py`
+- **Les entrées passent au ST par leurs fronts : un état porte ceux que…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 111](Community_111.md) (9 shared connections)
-- [Community 402](Community_402.md) (8 shared connections)
-- [Community 477](Community_477.md) (6 shared connections)
+- [Community 646](Community_646.md) (12 shared connections)
+- [Community 86](Community_86.md) (3 shared connections)
+- [Community 80](Community_80.md) (2 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Hd6301.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (42%)
-- INFERRED: 23 (57%)
+- EXTRACTED: 34 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

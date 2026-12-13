@@ -1,27 +1,30 @@
 # Community 650
 
-> 5 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **** (6 connections) — `src/io/Ikbd.cpp`
-- **ACIA_IRQ** (1 connections) — `src/io/Ikbd.cpp`
-- **ACIA_OVRN** (1 connections) — `src/io/Ikbd.cpp`
-- **ACIA_RDRF** (1 connections) — `src/io/Ikbd.cpp`
-- **ACIA_TDRE** (1 connections) — `src/io/Ikbd.cpp`
+- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
+- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
+- **string** (4 connections)
+- **probeWritableDirectory()** (3 connections) — `src/util/HostFile.cpp`
+- **ownerWritable()** (2 connections) — `src/util/HostFile.cpp`
+- **sameFile()** (2 connections) — `src/util/HostFile.cpp`
+- **size_t** (1 connections)
+- **error_code** (1 connections)
+- **path** (1 connections)
 
 ## Relationships
 
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
+- `src/util/HostFile.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

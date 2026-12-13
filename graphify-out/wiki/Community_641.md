@@ -1,31 +1,35 @@
 # Community 641
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **ScreenFit** (10 connections) — `src/gui/StScreenView.cpp`
-- **fullH** (1 connections) — `src/gui/StScreenView.cpp`
-- **fullW** (1 connections) — `src/gui/StScreenView.cpp`
-- **h** (1 connections) — `src/gui/StScreenView.cpp`
-- **u0** (1 connections) — `src/gui/StScreenView.cpp`
-- **u1** (1 connections) — `src/gui/StScreenView.cpp`
-- **v0** (1 connections) — `src/gui/StScreenView.cpp`
-- **v1** (1 connections) — `src/gui/StScreenView.cpp`
-- **w** (1 connections) — `src/gui/StScreenView.cpp`
+- **fpu_decimal_oracle.cpp** (14 connections) — `tests/fpu_decimal_oracle.cpp`
+- **check()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **main()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **packedOutput()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **raw()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **oracleStatus()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
+- **packedInput()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
+- **flags()** (4 connections) — `tests/fpu_decimal_oracle.cpp`
+- **random64()** (2 connections) — `tests/fpu_decimal_oracle.cpp`
+- **softfloat** (1 connections)
 
 ## Relationships
 
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 15](Community_15.md) (3 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 707](Community_707.md) (2 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 435](Community_435.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StScreenView.cpp`
+- `tests/fpu_decimal_oracle.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 32 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

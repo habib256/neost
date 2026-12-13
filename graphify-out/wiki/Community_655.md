@@ -1,32 +1,36 @@
 # Community 655
 
-> 5 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **MidiAcia.hpp** (15 connections) — `src/io/MidiAcia.hpp`
-- **ACIA_IRQ** (1 connections) — `src/io/MidiAcia.cpp`
-- **ACIA_OVRN** (1 connections) — `src/io/MidiAcia.cpp`
-- **ACIA_RDRF** (1 connections) — `src/io/MidiAcia.cpp`
-- **ACIA_TDRE** (1 connections) — `src/io/MidiAcia.cpp`
+- **Game** (10 connections) — `tools/libretro_frontend.py`
+- **case_archive_as_disk()** (4 connections) — `tools/run_libretro.py`
+- **setup()** (4 connections) — `tools/run_libretro.py`
+- **case_playlist_edit()** (4 connections) — `tools/run_libretro.py`
+- **case_playlist_empty_slot()** (4 connections) — `tools/run_libretro.py`
+- **case_playlist_unassigned_slot()** (3 connections) — `tools/run_libretro.py`
+- **Le retrait d'une disquette exige l'éjection préalable du tiroir.** (1 connections) — `tools/run_libretro.py`
+- **Archive dans une liste .m3u ou choisie dans Disc Control : sa disquette est…** (1 connections) — `tools/run_libretro.py`
+- **Retirer le dernier disque sélectionné laisse le lecteur sans sélection.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 25](Community_25.md) (3 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
+- [Community 646](Community_646.md) (9 shared connections)
+- [Community 80](Community_80.md) (2 shared connections)
+- [Community 58](Community_58.md) (2 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/MidiAcia.cpp`
-- `src/io/MidiAcia.hpp`
+- `tools/libretro_frontend.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 24 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

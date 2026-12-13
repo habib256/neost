@@ -1,36 +1,34 @@
 # Community 628
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **RELEASES_PASSEES.md** (8 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **0.6.3.md** (2 connections) — `docs/release-notes/0.6.3.md`
-- **0.6.4.md** (2 connections) — `docs/release-notes/0.6.4.md`
-- **0.6.5.md** (2 connections) — `docs/release-notes/0.6.5.md`
-- **0.7.0.md** (2 connections) — `docs/release-notes/0.7.0.md`
-- **0.7.2.md** (2 connections) — `docs/release-notes/0.7.2.md`
-- **NeoST 0.6.3 — NetUSBee USB and built-in networking** (1 connections) — `docs/release-notes/0.6.3.md`
-- **NeoST 0.6.4** (1 connections) — `docs/release-notes/0.6.4.md`
-- **NeoST 0.6.5** (1 connections) — `docs/release-notes/0.6.5.md`
+- **HeldKeys** (8 connections) — `src/gui/StKeys.hpp`
+- **DesktopKeyboard** (6 connections) — `src/gui/StKeys.hpp`
+- **.event()** (5 connections) — `src/gui/StKeys.hpp`
+- **.onScreen()** (2 connections) — `src/gui/StKeys.hpp`
+- **.physical()** (2 connections) — `src/gui/StKeys.hpp`
+- **.press()** (2 connections) — `src/gui/StKeys.hpp`
+- **.held()** (1 connections) — `src/gui/StKeys.hpp`
+- **.release()** (1 connections) — `src/gui/StKeys.hpp`
+- **array** (1 connections)
+- **KeyCount** (1 connections)
+- **held_** (1 connections) — `src/gui/StKeys.hpp`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (4 shared connections)
-- [Community 369](Community_369.md) (1 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 264](Community_264.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/RELEASES_PASSEES.md`
-- `docs/release-notes/0.6.3.md`
-- `docs/release-notes/0.6.4.md`
-- `docs/release-notes/0.6.5.md`
-- `docs/release-notes/0.7.0.md`
-- `docs/release-notes/0.7.2.md`
+- `src/gui/StKeys.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 17 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

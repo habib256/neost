@@ -1,26 +1,31 @@
 # Community 699
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **** (4 connections) — `src/io/IpfImage.hpp`
-- **CELL_0** (1 connections) — `src/io/IpfImage.hpp`
-- **CELL_1** (1 connections) — `src/io/IpfImage.hpp`
-- **CELL_WEAK** (1 connections) — `src/io/IpfImage.hpp`
+- **FalconMonitor** (7 connections) — `src/core/Bus.hpp`
+- **Bus::falconMonitorType()** (4 connections) — `src/core/Bus.cpp`
+- **Mono** (1 connections) — `src/core/Bus.hpp`
+- **Rgb** (1 connections) — `src/core/Bus.hpp`
+- **Tv** (1 connections) — `src/core/Bus.hpp`
+- **Vga** (1 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/IpfImage.hpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

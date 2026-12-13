@@ -1,47 +1,56 @@
 # Community 273
 
-> 16 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **produceAudioFrame()** (9 connections) — `src/web/main_web.cpp`
-- **presentFrame()** (8 connections) — `src/web/main_web.cpp`
-- **deliverScreenshot()** (7 connections) — `src/web/main_web.cpp`
-- **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
-- **neost_web_parked_frame()** (5 connections) — `src/web/main_web.cpp`
-- **runDueFrames()** (5 connections) — `src/web/main_web.cpp`
-- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
-- **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
-- **displaySize()** (3 connections) — `src/web/main_web.cpp`
-- **neost_screenshot()** (3 connections) — `src/web/main_web.cpp`
-- **neost_web_park_due()** (3 connections) — `src/web/main_web.cpp`
-- **pollHostInput()** (3 connections) — `src/web/main_web.cpp`
-- **syncCanvasSize()** (3 connections) — `src/web/main_web.cpp`
-- **drawScreen()** (2 connections) — `src/web/main_web.cpp`
-- **mainLoop()** (2 connections) — `src/web/main_web.cpp`
-- **uploadFrame()** (2 connections) — `src/web/main_web.cpp`
+- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
+- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
+- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
+- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
+- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
+- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
+- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
+- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
+- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
+- **testHeatMap()** (5 connections) — `tests/heatmap_logic.cpp`
+- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
+- **check()** (4 connections) — `tests/heatmap_logic.cpp`
+- **program()** (3 connections) — `tests/heatmap_logic.cpp`
+- **vector** (3 connections)
+- **R** (3 connections) — `tests/heatmap_logic.cpp`
+- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
+- **size_t** (2 connections)
+- **unique_ptr** (2 connections)
+- **HeatMap** (2 connections)
+- **Kind** (2 connections)
+- **Machine** (2 connections)
+- **.Asm()** (1 connections) — `tests/heatmap_logic.cpp`
+- **.here()** (1 connections) — `tests/heatmap_logic.cpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 68](Community_68.md) (20 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
-- [Community 627](Community_627.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 394](Community_394.md) (1 shared connections)
-- [Community 461](Community_461.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 9](Community_9.md) (8 shared connections)
+- [Community 121](Community_121.md) (6 shared connections)
+- [Community 141](Community_141.md) (4 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 - [Community 87](Community_87.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `tests/heatmap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (80%)
-- INFERRED: 10 (20%)
+- EXTRACTED: 67 (81%)
+- INFERRED: 16 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

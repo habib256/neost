@@ -1,33 +1,38 @@
 # Community 588
 
-> 10 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **testFdcSectorSizeSwitch()** (6 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **saveImage()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **sourceImage()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.equal()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **vector** (2 connections)
-- **path** (1 connections)
-- **count** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **UiCommand** (11 connections) — `src/gui/InfoWindows.hpp`
+- **drawCommandPalette()** (7 connections) — `src/gui/HelpWindows.cpp`
+- **lower()** (4 connections) — `src/gui/HelpWindows.cpp`
+- **rank()** (4 connections) — `src/gui/HelpWindows.cpp`
+- **string** (2 connections)
+- **vector** (1 connections)
+- **function** (1 connections)
+- **string** (1 connections)
+- **checked** (1 connections) — `src/gui/InfoWindows.hpp`
+- **enabled** (1 connections) — `src/gui/InfoWindows.hpp`
+- **group** (1 connections) — `src/gui/InfoWindows.hpp`
+- **keys** (1 connections) — `src/gui/InfoWindows.hpp`
+- **label** (1 connections) — `src/gui/InfoWindows.hpp`
+- **run** (1 connections) — `src/gui/InfoWindows.hpp`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (5 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `src/gui/HelpWindows.cpp`
+- `src/gui/InfoWindows.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 21 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

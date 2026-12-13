@@ -1,10 +1,10 @@
 # Community 236
 
-> 17 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **DockLayout.cpp** (16 connections) — `src/gui/DockLayout.cpp`
+- **DockLayout.cpp** (18 connections) — `src/gui/DockLayout.cpp`
 - **renderDockSpace()** (6 connections) — `src/gui/DockLayout.cpp`
 - **App** (6 connections)
 - **keepOffStScreen()** (4 connections) — `src/gui/DockLayout.cpp`
@@ -18,23 +18,21 @@
 - **WinSettings_ApplyAll()** (3 connections) — `src/gui/DockLayout.cpp`
 - **WinSettings_ReadLine()** (3 connections) — `src/gui/DockLayout.cpp`
 - **WinSettings_ReadOpen()** (3 connections) — `src/gui/DockLayout.cpp`
-- **App** (2 connections) — `src/gui/DockLayout.hpp`
-- **DockLayout.hpp** (2 connections) — `src/gui/DockLayout.hpp`
 - **ImGuiTextBuffer** (1 connections)
 
 ## Relationships
 
-- [Community 573](Community_573.md) (5 shared connections)
+- [Community 573](Community_573.md) (6 shared connections)
 - [Community 54](Community_54.md) (3 shared connections)
 - [Community 82](Community_82.md) (1 shared connections)
 - [Community 594](Community_594.md) (1 shared connections)
 - [Community 90](Community_90.md) (1 shared connections)
 - [Community 475](Community_475.md) (1 shared connections)
+- [Community 707](Community_707.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/DockLayout.cpp`
-- `src/gui/DockLayout.hpp`
 
 ## Audit Trail
 

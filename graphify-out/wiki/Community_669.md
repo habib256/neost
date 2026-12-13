@@ -1,28 +1,30 @@
 # Community 669
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **1. YM2149 : tables de volume mesurées, enregistrements, licences** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Cited Findings** (2 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Kind** (5 connections) — `src/gui/Credits.hpp`
+- **CreditLine** (3 connections) — `src/gui/Credits.hpp`
+- **Credits.hpp** (2 connections) — `src/gui/Credits.hpp`
+- **Name** (1 connections) — `src/gui/Credits.hpp`
+- **Note** (1 connections) — `src/gui/Credits.hpp`
+- **Space** (1 connections) — `src/gui/Credits.hpp`
+- **Title** (1 connections) — `src/gui/Credits.hpp`
+- **text** (1 connections) — `src/gui/Credits.hpp`
 
 ## Relationships
 
-- [Community 692](Community_692.md) (1 shared connections)
-- [Community 181](Community_181.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- `src/gui/Credits.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

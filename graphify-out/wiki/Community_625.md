@@ -1,39 +1,37 @@
 # Community 625
 
-> 10 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **fdc_written_marks_logic.cpp** (16 connections) — `tests/fdc_written_marks_logic.cpp`
-- **testFdcWrittenMarks()** (6 connections) — `tests/fdc_written_marks_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **crc16()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **field()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
-- **vector** (2 connections)
-- **.equal()** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **count** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
+- **main()** (7 connections) — `tools/drive_memdiff.py`
+- **Server** (6 connections) — `tools/drive_memdiff.py`
+- **runs()** (3 connections) — `tools/drive_memdiff.py`
+- **.cmd()** (3 connections) — `tools/drive_memdiff.py`
+- **.dump()** (3 connections) — `tools/drive_memdiff.py`
+- **parse_hex()** (2 connections) — `tools/drive_memdiff.py`
+- **read_word()** (2 connections) — `tools/drive_memdiff.py`
+- **.close()** (2 connections) — `tools/drive_memdiff.py`
+- **.__init__()** (1 connections) — `tools/drive_memdiff.py`
+- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/drive_memdiff.py`
+- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/drive_memdiff.py`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (5 shared connections)
-- [Community 707](Community_707.md) (2 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 243](Community_243.md) (1 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
+- [Community 478](Community_478.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_written_marks_logic.cpp`
+- `tools/drive_memdiff.py`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 23 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

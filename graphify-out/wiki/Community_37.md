@@ -1,60 +1,67 @@
 # Community 37
 
-> 56 nodes
+> 71 nodes
 
 ## Key Concepts
 
-- **run_falcon_demos.py** (35 connections) — `tools/run_falcon_demos.py`
-- **demo_corpus.py** (22 connections) — `tools/demo_corpus.py`
-- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
-- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
-- **extract()** (8 connections) — `tools/demo_corpus.py`
-- **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
-- **fetch()** (7 connections) — `tools/demo_corpus.py`
-- **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
-- **case_relative_open()** (7 connections) — `tools/run_falcon_demos.py`
-- **fetch_corpus()** (7 connections) — `tools/run_falcon_demos.py`
-- **run()** (7 connections) — `tools/run_falcon_demos.py`
-- **run_title()** (7 connections) — `tools/run_falcon_demos.py`
-- **download()** (5 connections) — `tools/demo_corpus.py`
-- **falcon_nvram_hex()** (5 connections) — `tools/run_falcon_demos.py`
-- **frame_hash()** (5 connections) — `tools/run_falcon_demos.py`
-- **main()** (5 connections) — `tools/run_falcon_demos.py`
-- **fat12_root_files()** (4 connections) — `tools/demo_corpus.py`
-- **msa_to_st()** (4 connections) — `tools/demo_corpus.py`
-- **resolve()** (4 connections) — `tools/demo_corpus.py`
-- **unreadable()** (4 connections) — `tools/demo_corpus.py`
-- **dominant_share()** (4 connections) — `tools/run_falcon_demos.py`
-- **fread_all_program()** (4 connections) — `tools/run_falcon_demos.py`
-- **urllib_request** (4 connections)
-- **digest()** (3 connections) — `tools/demo_corpus.py`
-- **case_desk_mode()** (3 connections) — `tools/run_falcon_demos.py`
-- *... and 31 more nodes in this community*
+- **TosInfo** (20 connections) — `src/core/TosChoice.hpp`
+- **RomsWindow.cpp** (18 connections) — `src/gui/RomsWindow.cpp`
+- **RomImage** (17 connections) — `src/core/FirmwareCatalog.hpp`
+- **FirmwareCatalog.cpp** (16 connections) — `src/core/FirmwareCatalog.cpp`
+- **drawRomsWindow()** (13 connections) — `src/gui/RomsWindow.cpp`
+- **tosRunsMachine()** (12 connections) — `src/core/TosChoice.cpp`
+- **readTosInfo()** (9 connections) — `src/core/TosChoice.cpp`
+- **testLevels()** (9 connections) — `tests/levels_logic.cpp`
+- **TosChoice.cpp** (9 connections) — `src/core/TosChoice.cpp`
+- **KnownTos** (8 connections) — `src/core/FirmwareCatalog.hpp`
+- **Scan** (8 connections) — `src/gui/RomsWindow.cpp`
+- **inspectRom()** (8 connections) — `src/core/FirmwareCatalog.cpp`
+- **scanRoms()** (8 connections) — `src/gui/ConfigWindow.cpp`
+- **chosen()** (7 connections) — `src/gui/RomsWindow.cpp`
+- **RomVerdict** (6 connections) — `src/core/FirmwareCatalog.hpp`
+- **romLabel()** (6 connections) — `src/core/FirmwareCatalog.cpp`
+- **romMachines()** (6 connections) — `src/core/FirmwareCatalog.cpp`
+- **scanRoms()** (6 connections) — `src/core/FirmwareCatalog.cpp`
+- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
+- **expectedTosSize()** (5 connections) — `src/core/FirmwareCatalog.cpp`
+- **pickMachineForTos()** (5 connections) — `src/core/TosChoice.cpp`
+- **string** (5 connections)
+- **rescan()** (4 connections) — `src/gui/RomsWindow.cpp`
+- **verdictChip()** (4 connections) — `src/gui/RomsWindow.cpp`
+- **write()** (4 connections) — `tests/levels_logic.cpp`
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [Community 478](Community_478.md) (16 shared connections)
-- [Community 646](Community_646.md) (9 shared connections)
-- [Community 327](Community_327.md) (7 shared connections)
-- [Community 565](Community_565.md) (7 shared connections)
-- [Community 32](Community_32.md) (5 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
-- [Community 157](Community_157.md) (3 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 171](Community_171.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
+- [Community 573](Community_573.md) (24 shared connections)
+- [Community 24](Community_24.md) (5 shared connections)
+- [Community 677](Community_677.md) (5 shared connections)
+- [Community 503](Community_503.md) (5 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 594](Community_594.md) (4 shared connections)
+- [Community 4](Community_4.md) (4 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 624](Community_624.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/demo_corpus.py`
-- `tools/run_falcon_demos.py`
+- `CHANGELOG.md`
+- `src/core/FirmwareCatalog.cpp`
+- `src/core/FirmwareCatalog.hpp`
+- `src/core/Pacing.hpp`
+- `src/core/TosChoice.cpp`
+- `src/core/TosChoice.hpp`
+- `src/gui/ConfigWindow.cpp`
+- `src/gui/RomsWindow.cpp`
+- `tests/levels_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 140 (97%)
-- INFERRED: 5 (3%)
+- EXTRACTED: 143 (84%)
+- INFERRED: 28 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

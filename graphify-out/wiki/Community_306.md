@@ -1,51 +1,47 @@
 # Community 306
 
-> 19 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **7. IKBD / ACIA / MIDI (acia.c, ikbd.c, midi.c)** (10 connections) — `docs/HATARI_MAPPING.md`
-- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
-- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
-- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
-- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
-- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
-- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
-- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
-- **crc32Reset()** (5 connections) — `src/io/Ikbd.cpp`
-- **.chaosWrite()** (4 connections) — `src/io/Ikbd.hpp`
-- **.exitExeMode()** (4 connections) — `src/io/Ikbd.hpp`
-- **.audioSculptureWrite()** (3 connections) — `src/io/Ikbd.hpp`
-- **.dragonnelsWrite()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::armCommonBootForTest()** (3 connections) — `src/io/Ikbd.cpp`
-- **.chaosRead()** (2 connections) — `src/io/Ikbd.hpp`
-- **.checkPressedKey()** (2 connections) — `src/io/Ikbd.hpp`
-- **.transbeauce2Read()** (2 connections) — `src/io/Ikbd.hpp`
-- **size_t** (2 connections)
+- **Presence** (25 connections) — `src/core/EmulationLevels.hpp`
+- **AccurateFloppy** (1 connections) — `src/core/EmulationLevels.hpp`
+- **AcsiDisk** (1 connections) — `src/core/EmulationLevels.hpp`
+- **Always** (1 connections) — `src/core/EmulationLevels.hpp`
+- **Blitter** (1 connections) — `src/core/EmulationLevels.hpp`
+- **Falcon** (1 connections) — `src/core/EmulationLevels.hpp`
+- **FalconIde** (1 connections) — `src/core/EmulationLevels.hpp`
+- **FastFloppy** (1 connections) — `src/core/EmulationLevels.hpp`
+- **Fpu** (1 connections) — `src/core/EmulationLevels.hpp`
+- **GemdosDrive** (1 connections) — `src/core/EmulationLevels.hpp`
+- **GmSynth** (1 connections) — `src/core/EmulationLevels.hpp`
+- **Has68030** (1 connections) — `src/core/EmulationLevels.hpp`
+- **KeyboardRom** (1 connections) — `src/core/EmulationLevels.hpp`
+- **MegaSte** (1 connections) — `src/core/EmulationLevels.hpp`
+- **Mt32** (1 connections) — `src/core/EmulationLevels.hpp`
+- **NetworkCard** (1 connections) — `src/core/EmulationLevels.hpp`
+- **NoKeyboardRom** (1 connections) — `src/core/EmulationLevels.hpp`
+- **Printer** (1 connections) — `src/core/EmulationLevels.hpp`
+- **ScsiDisk** (1 connections) — `src/core/EmulationLevels.hpp`
+- **SerialModem** (1 connections) — `src/core/EmulationLevels.hpp`
+- **Ste** (1 connections) — `src/core/EmulationLevels.hpp`
+- **StFamily** (1 connections) — `src/core/EmulationLevels.hpp`
+- **Tt** (1 connections) — `src/core/EmulationLevels.hpp`
+- **UsbHost** (1 connections) — `src/core/EmulationLevels.hpp`
 
 ## Relationships
 
-- [Community 58](Community_58.md) (16 shared connections)
-- [Community 7](Community_7.md) (15 shared connections)
-- [Community 474](Community_474.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
+- [Community 660](Community_660.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `src/core/EmulationLevels.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (67%)
-- INFERRED: 21 (33%)
+- EXTRACTED: 25 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

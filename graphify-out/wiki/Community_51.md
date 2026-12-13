@@ -1,6 +1,6 @@
 # Community 51
 
-> 66 nodes
+> 63 nodes
 
 ## Key Concepts
 
@@ -17,7 +17,6 @@
 - **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
 - **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
 - **.w()** (8 connections) — `tools/make_usatan_test.py`
-- **build()** (7 connections) — `tools/make_netusbee_test.py`
 - **build()** (7 connections) — `tools/make_usatan_hd.py`
 - **build_prg()** (7 connections) — `tools/make_usatan_test.py`
 - **.l32()** (6 connections) — `tools/make_usatan_test.py`
@@ -29,21 +28,21 @@
 - **build_code()** (4 connections) — `tools/make_net_test.py`
 - **.cmd()** (4 connections) — `tools/check_server_media.py`
 - **build_prg()** (4 connections) — `tools/make_gemdos_irq_test.py`
-- *... and 41 more nodes in this community*
+- **check_rw_pos()** (4 connections) — `tools/make_gemdos_irq_test.py`
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
-- [Community 478](Community_478.md) (22 shared connections)
-- [Community 3](Community_3.md) (17 shared connections)
-- [Community 157](Community_157.md) (5 shared connections)
+- [Community 3](Community_3.md) (18 shared connections)
+- [Community 36](Community_36.md) (17 shared connections)
+- [Community 91](Community_91.md) (5 shared connections)
 - [Community 23](Community_23.md) (4 shared connections)
 - [Community 30](Community_30.md) (3 shared connections)
+- [Community 478](Community_478.md) (3 shared connections)
 - [Community 204](Community_204.md) (3 shared connections)
 - [Community 32](Community_32.md) (2 shared connections)
 - [Community 327](Community_327.md) (2 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
 - [Community 18](Community_18.md) (2 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
@@ -52,15 +51,14 @@
 - `tools/make_gemdos_irq_test.py`
 - `tools/make_mfp_iack_probe.py`
 - `tools/make_net_test.py`
-- `tools/make_netusbee_test.py`
 - `tools/make_reloc_probe.py`
 - `tools/make_usatan_hd.py`
 - `tools/make_usatan_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 193 (95%)
-- INFERRED: 11 (5%)
+- EXTRACTED: 185 (94%)
+- INFERRED: 11 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

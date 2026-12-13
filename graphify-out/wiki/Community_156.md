@@ -1,16 +1,17 @@
 # Community 156
 
-> 16 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **ConfigPage** (16 connections) — `src/gui/ConfigWindow.hpp`
+- **ConfigPage** (17 connections) — `src/gui/ConfigWindow.hpp`
 - **kCfgCart** (1 connections) — `src/gui/ConfigWindow.hpp`
 - **kCfgCount** (1 connections) — `src/gui/ConfigWindow.hpp`
 - **kCfgDongle** (1 connections) — `src/gui/ConfigWindow.hpp`
 - **kCfgEmul** (1 connections) — `src/gui/ConfigWindow.hpp`
 - **kCfgHd** (1 connections) — `src/gui/ConfigWindow.hpp`
 - **kCfgInput** (1 connections) — `src/gui/ConfigWindow.hpp`
+- **kCfgInterface** (1 connections) — `src/gui/ConfigWindow.hpp`
 - **kCfgKiosk** (1 connections) — `src/gui/ConfigWindow.hpp`
 - **kCfgMachine** (1 connections) — `src/gui/ConfigWindow.hpp`
 - **kCfgMem** (1 connections) — `src/gui/ConfigWindow.hpp`
@@ -31,7 +32,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 17 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

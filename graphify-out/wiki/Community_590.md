@@ -1,35 +1,41 @@
 # Community 590
 
-> 7 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
-- **ym_c10_noise_logic.cpp** (8 connections) — `tests/ym_c10_noise_logic.cpp`
-- **setReg()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
-- **testYmC10Noise()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
-- **swing()** (3 connections) — `tests/ym_c10_noise_logic.cpp`
-- **vector** (2 connections)
-- **YM2149** (1 connections)
+- **SettingEntry** (5 connections) — `src/gui/SettingsIndex.hpp`
+- **MediaTitle** (5 connections) — `src/util/MediaTitle.hpp`
+- **testMediaUi()** (5 connections) — `tests/media_ui_logic.cpp`
+- **settingMatches()** (4 connections) — `src/gui/SettingsIndex.hpp`
+- **mediaTitle()** (4 connections) — `src/util/MediaTitle.hpp`
+- **check()** (4 connections) — `tests/media_ui_logic.cpp`
+- **testSettings()** (4 connections) — `tests/media_ui_logic.cpp`
+- **testTitles()** (4 connections) — `tests/media_ui_logic.cpp`
+- **string** (2 connections)
+- **label** (1 connections) — `src/gui/SettingsIndex.hpp`
+- **page** (1 connections) — `src/gui/SettingsIndex.hpp`
+- **words** (1 connections) — `src/gui/SettingsIndex.hpp`
+- **rest** (1 connections) — `src/util/MediaTitle.hpp`
+- **title** (1 connections) — `src/util/MediaTitle.hpp`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 707](Community_707.md) (1 shared connections)
+- [Community 573](Community_573.md) (8 shared connections)
+- [Community 706](Community_706.md) (2 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ym_c10_noise_logic.cpp`
+- `src/gui/SettingsIndex.hpp`
+- `src/util/MediaTitle.hpp`
+- `tests/media_ui_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (70%)
-- INFERRED: 6 (30%)
+- EXTRACTED: 23 (85%)
+- INFERRED: 4 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

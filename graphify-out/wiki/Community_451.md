@@ -1,40 +1,59 @@
 # Community 451
 
-> 12 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
-- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
-- **verilated** (4 connections)
-- **halfCycle()** (3 connections) — `tools/stblitter_bench.cpp`
-- **observe()** (3 connections) — `tools/stblitter_bench.cpp`
-- **main()** (3 connections) — `tools/stcpu_bench.cpp`
-- **main()** (2 connections) — `tools/stblitter_bench.cpp`
-- **ramWord()** (2 connections) — `tools/stblitter_bench.cpp`
-- **tick()** (2 connections) — `tools/stcpu_bench.cpp`
-- **unsignedArg()** (2 connections) — `tools/stcpu_bench.cpp`
-- **vstblitter_bench_top** (1 connections)
-- **vstcpu_bench_top** (1 connections)
+- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
+- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
+- **consumeUsbNatRequests()** (12 connections) — `src/gui/AppLoop.cpp`
+- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
+- **.etherApply()** (10 connections) — `src/gui/App.hpp`
+- **.natApply()** (10 connections) — `src/gui/App.hpp`
+- **.enableEtherNec()** (9 connections) — `src/core/Machine.hpp`
+- **.netUsbeeEnabled()** (9 connections) — `src/core/Machine.hpp`
+- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
+- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
+- **.open()** (7 connections) — `src/net/NatBackend.hpp`
+- **.disableNetUsbee()** (7 connections) — `src/core/Machine.hpp`
+- **serialLoopbackSelfTest()** (7 connections) — `src/headless/main_headless.cpp`
+- **.disableEtherNec()** (6 connections) — `src/core/Machine.hpp`
+- **.lastError()** (6 connections) — `src/net/NatBackend.hpp`
+- **.setEnabled()** (5 connections) — `src/io/Isp1160.hpp`
+- **Machine** (5 connections)
+- **.setEnabled()** (3 connections) — `src/io/Ne2000.hpp`
+- **Options** (1 connections)
 
 ## Relationships
 
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 475](Community_475.md) (4 shared connections)
-- [Community 707](Community_707.md) (3 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
-- [Community 190](Community_190.md) (1 shared connections)
-- [Community 132](Community_132.md) (1 shared connections)
+- [Community 594](Community_594.md) (9 shared connections)
+- [Community 54](Community_54.md) (8 shared connections)
+- [Community 89](Community_89.md) (8 shared connections)
+- [Community 573](Community_573.md) (7 shared connections)
+- [Community 1](Community_1.md) (5 shared connections)
+- [Community 292](Community_292.md) (5 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 49](Community_49.md) (4 shared connections)
+- [Community 643](Community_643.md) (4 shared connections)
+- [Community 40](Community_40.md) (4 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
+- [Community 182](Community_182.md) (4 shared connections)
 
 ## Source Files
 
-- `tools/stblitter_bench.cpp`
-- `tools/stcpu_bench.cpp`
+- `src/core/Machine.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/headless/main_headless.cpp`
+- `src/io/Isp1160.hpp`
+- `src/io/Ne2000.hpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 46 (38%)
+- INFERRED: 76 (62%)
 - AMBIGUOUS: 0 (0%)
 
 ---

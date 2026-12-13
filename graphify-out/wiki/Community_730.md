@@ -1,12 +1,13 @@
 # Community 730
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_core_options_intl** (3 connections) — `src/libretro/libretro.h`
-- **local** (1 connections) — `src/libretro/libretro.h`
-- **us** (1 connections) — `src/libretro/libretro.h`
+- **retro_savestate_lifetime** (4 connections) — `src/libretro/libretro.h`
+- **retro_savestate_release_t** (1 connections)
+- **release** (1 connections) — `src/libretro/libretro.h`
+- **version** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
@@ -18,7 +19,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

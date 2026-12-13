@@ -1,59 +1,63 @@
 # Community 191
 
-> 25 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **IkbdMcu.cpp** (25 connections) — `src/io/IkbdMcu.cpp`
-- **.runMcu()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::setMcuRom()** (6 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::resetMcu()** (5 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::loadMcuRom()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::mcuLineLow()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::mcuMouse()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::receiveMcu()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **.resetMcu()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::Ikbd()** (3 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::armMcuDelivery()** (3 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::isMcuRom()** (3 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::mcuDelivered()** (3 connections) — `src/io/IkbdMcu.cpp`
-- **.armMcuDelivery()** (2 connections) — `src/io/Ikbd.hpp`
-- **.initClockFromHostTime()** (2 connections) — `src/io/Ikbd.hpp`
-- **.isMcuRom()** (2 connections) — `src/io/Ikbd.hpp`
-- **.setMcuRom()** (2 connections) — `src/io/Ikbd.hpp`
-- **.readMatrix()** (2 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::mcuClock()** (2 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::mcuMouseReady()** (2 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::rearmMcuClock()** (2 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::runMcu()** (2 connections) — `src/io/IkbdMcu.cpp`
-- **size_t** (2 connections)
-- **string** (1 connections)
-- **Mfp** (1 connections)
+- **Crossbar.cpp** (60 connections) — `src/core/Crossbar.cpp`
+- **.write8()** (16 connections) — `src/core/Crossbar.hpp`
+- **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
+- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.notifyNext()** (7 connections) — `src/core/Crossbar.hpp`
+- **.playRefill()** (7 connections) — `src/core/Crossbar.hpp`
+- **.recordWord()** (7 connections) — `src/core/Crossbar.hpp`
+- **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
+- **.endOfFrame()** (6 connections) — `src/core/Crossbar.hpp`
+- **.read8()** (6 connections) — `src/core/Crossbar.hpp`
+- **.recordFlush()** (6 connections) — `src/core/Crossbar.hpp`
+- **.setUnitsPerSecond()** (6 connections) — `src/core/Crossbar.hpp`
+- **.toRecord()** (6 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::reset()** (6 connections) — `src/core/Crossbar.cpp`
+- **.peek8()** (5 connections) — `src/core/Crossbar.hpp`
+- **.stopRecord()** (5 connections) — `src/core/Crossbar.hpp`
+- **.attachSsi()** (5 connections) — `src/io/Dsp56001.hpp`
+- **.claimsCrossbar()** (4 connections) — `src/core/Bus.hpp`
+- **.rdCrossbar()** (4 connections) — `src/core/Bus.hpp`
+- **.decodes()** (4 connections) — `src/core/Crossbar.hpp`
+- **.regRead()** (4 connections) — `src/core/Crossbar.hpp`
+- **.setExternalClockHz()** (4 connections) — `src/core/Crossbar.hpp`
+- **.startRecord()** (4 connections) — `src/core/Crossbar.hpp`
+- **.stopPlay()** (4 connections) — `src/core/Crossbar.hpp`
+- **.liveDate()** (3 connections) — `src/core/Crossbar.hpp`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 7](Community_7.md) (19 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 58](Community_58.md) (4 shared connections)
-- [Community 289](Community_289.md) (2 shared connections)
-- [Community 205](Community_205.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 707](Community_707.md) (1 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
+- [Community 133](Community_133.md) (36 shared connections)
+- [Community 541](Community_541.md) (26 shared connections)
+- [Community 617](Community_617.md) (5 shared connections)
+- [Community 572](Community_572.md) (5 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 677](Community_677.md) (3 shared connections)
+- [Community 128](Community_128.md) (3 shared connections)
+- [Community 138](Community_138.md) (3 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 218](Community_218.md) (2 shared connections)
+- [Community 448](Community_448.md) (2 shared connections)
 
 ## Source Files
 
+- `src/core/Bus.hpp`
+- `src/core/Crossbar.cpp`
+- `src/core/Crossbar.hpp`
+- `src/io/Dsp56001.hpp`
 - `src/io/Ikbd.hpp`
-- `src/io/IkbdMcu.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (87%)
-- INFERRED: 9 (13%)
+- EXTRACTED: 107 (63%)
+- INFERRED: 62 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---
