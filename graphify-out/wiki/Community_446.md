@@ -1,42 +1,37 @@
 # Community 446
 
-> 15 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
-- **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.StopRig()** (6 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.transmit()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.status()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **main()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
-- **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **channel** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **output** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **scc** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **undocumented()** (9 connections) — `tools/check_release.py`
+- **check_release.py** (7 connections) — `tools/check_release.py`
+- **HoleCases** (6 connections) — `tools/check_release_cases.py`
+- **main()** (4 connections) — `tools/check_release.py`
+- **check_release_cases.py** (4 connections) — `tools/check_release_cases.py`
+- **.test_longer_number_is_not_a_mention()** (2 connections) — `tools/check_release_cases.py`
+- **.test_mention_outside_the_section_does_not_count()** (2 connections) — `tools/check_release_cases.py`
+- **.test_named_hole_is_documented()** (2 connections) — `tools/check_release_cases.py`
+- **.test_other_hole_is_not_excused_by_the_section()** (2 connections) — `tools/check_release_cases.py`
+- **.test_without_section_every_hole_is_missing()** (2 connections) — `tools/check_release_cases.py`
+- **parts()** (2 connections) — `tools/check_release.py`
+- **Régressions de check_release.py : un numéro de version sauté doit être NOMMÉ…** (1 connections) — `tools/check_release_cases.py`
+- **Trous de numérotation que la section « Numéros de version sautés » ne nomme…** (1 connections) — `tools/check_release.py`
 
 ## Relationships
 
-- [Community 81](Community_81.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 565](Community_565.md) (3 shared connections)
+- [Community 478](Community_478.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/scc_rx_stop_logic.cpp`
+- `tools/check_release.py`
+- `tools/check_release_cases.py`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (72%)
-- INFERRED: 9 (28%)
+- EXTRACTED: 25 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

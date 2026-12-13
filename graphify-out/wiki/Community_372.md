@@ -4,36 +4,40 @@
 
 ## Key Concepts
 
-- **ScreenGeometry** (12 connections) — `src/core/HeatMapView.hpp`
-- **ScreenSpot** (10 connections) — `src/core/HeatMapView.hpp`
-- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
-- **base** (1 connections) — `src/core/HeatMapView.hpp`
-- **fetchBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **lines** (1 connections) — `src/core/HeatMapView.hpp`
-- **planes** (1 connections) — `src/core/HeatMapView.hpp`
-- **shiftPx** (1 connections) — `src/core/HeatMapView.hpp`
-- **strideBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **block** (1 connections) — `src/core/HeatMapView.hpp`
-- **line** (1 connections) — `src/core/HeatMapView.hpp`
-- **plane** (1 connections) — `src/core/HeatMapView.hpp`
-- **shown** (1 connections) — `src/core/HeatMapView.hpp`
-- **skipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
+- **GemdosContent** (26 connections) — `src/io/GemdosContent.hpp`
+- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
+- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
+- **string** (3 connections)
+- **.bytesRead()** (2 connections) — `src/io/GemdosContent.hpp`
+- **.replacedAll()** (1 connections) — `src/io/GemdosContent.hpp`
+- **.GuestEdit()** (1 connections) — `src/io/GemdosContent.hpp`
+- **.operator=()** (1 connections) — `src/io/GemdosContent.hpp`
+- **map** (1 connections)
+- **size_t** (1 connections)
+- **clock_** (1 connections) — `src/io/GemdosContent.hpp`
+- **files_** (1 connections) — `src/io/GemdosContent.hpp`
+- **path_** (1 connections) — `src/io/GemdosContent.hpp`
+- **kMaxContents** (1 connections) — `src/io/GemdosContent.hpp`
+- **kMaxFiles** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (5 shared connections)
-- [Community 65](Community_65.md) (4 shared connections)
+- [Community 333](Community_333.md) (10 shared connections)
+- [Community 332](Community_332.md) (2 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 579](Community_579.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 705](Community_705.md) (1 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 31 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

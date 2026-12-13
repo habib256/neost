@@ -1,35 +1,40 @@
 # Community 397
 
-> 12 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **VideoGeometry** (10 connections) — `src/core/Shifter.hpp`
-- **Frame** (6 connections) — `src/core/Shifter.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
-- **displayLines** (1 connections) — `src/core/Shifter.hpp`
-- **dispStartLine** (1 connections) — `src/core/Shifter.hpp`
-- **lineEndCycle** (1 connections) — `src/core/Shifter.hpp`
-- **linesPerFrame** (1 connections) — `src/core/Shifter.hpp`
-- **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
-- **geo** (1 connections) — `src/core/Shifter.hpp`
-- **mode** (1 connections) — `src/core/Shifter.hpp`
-- **startRes** (1 connections) — `src/core/Shifter.hpp`
-- **sync** (1 connections) — `src/core/Shifter.hpp`
+- **Rig** (16 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.edge()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.deadline()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.selectStart()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.arm()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.count()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.cycle()** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **unique_ptr** (1 connections)
+- **Geometry** (1 connections)
+- **Machine** (1 connections)
+- **frameStart** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **geometry** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **live** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **machine** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
 
 ## Relationships
 
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 396](Community_396.md) (2 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
+- [Community 451](Community_451.md) (2 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `tests/machine_timer_b_aer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 16 (76%)
+- INFERRED: 5 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

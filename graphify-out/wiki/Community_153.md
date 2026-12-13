@@ -1,61 +1,51 @@
 # Community 153
 
-> 38 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **testBareBus()** (24 connections) — `tests/heatmap_logic.cpp`
-- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
-- **.setDetail()** (15 connections) — `src/core/HeatMap.hpp`
-- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
-- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
-- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
-- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
-- **.epoch()** (8 connections) — `src/core/HeatMap.hpp`
-- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
-- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
-- **.setHeatSink()** (7 connections) — `src/core/Bus.hpp`
-- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
-- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
-- **testHeatMap()** (5 connections) — `tests/heatmap_logic.cpp`
-- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
-- **check()** (4 connections) — `tests/heatmap_logic.cpp`
-- **program()** (3 connections) — `tests/heatmap_logic.cpp`
-- **vector** (3 connections)
-- **R** (3 connections) — `tests/heatmap_logic.cpp`
-- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
-- **size_t** (2 connections)
-- **unique_ptr** (2 connections)
-- **HeatMap** (2 connections)
-- *... and 13 more nodes in this community*
+- **osk_core()** (17 connections) — `tools/run_libretro.py`
+- **osk_typed()** (17 connections) — `tools/run_libretro.py`
+- **osk_parts()** (10 connections) — `tools/run_libretro.py`
+- **play()** (10 connections) — `tools/run_libretro.py`
+- **case_osk_runahead()** (8 connections) — `tools/run_libretro.py`
+- **osk_script()** (7 connections) — `tools/run_libretro.py`
+- **case_osk_help_release()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_one_shot()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_state()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_timing()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_type()** (6 connections) — `tools/run_libretro.py`
+- **case_state_callback_key()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_closed_image()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_help_pause()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_media_menu()** (5 connections) — `tools/run_libretro.py`
+- **case_keyboard_shared_make()** (4 connections) — `tools/run_libretro.py`
+- **case_osk_layout()** (4 connections) — `tools/run_libretro.py`
+- **show_and_type()** (4 connections) — `tools/run_libretro.py`
+- **case_osk_pointer()** (4 connections) — `tools/run_libretro.py`
+- **case_mouse_held_across_reset()** (3 connections) — `tools/run_libretro.py`
+- **after()** (2 connections) — `tools/run_libretro.py`
+- **block()** (2 connections) — `tools/run_libretro.py`
+- **hold()** (2 connections) — `tools/run_libretro.py`
+- **Un bouton et la touche hôte qui se recouvrent ne tapent qu'un seul caractère.** (1 connections) — `tools/run_libretro.py`
+- **Caractères rangés par le programme témoin (la plus longue des copies en RAM).** (1 connections) — `tools/run_libretro.py`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 221](Community_221.md) (14 shared connections)
-- [Community 141](Community_141.md) (11 shared connections)
-- [Community 9](Community_9.md) (9 shared connections)
-- [Community 468](Community_468.md) (3 shared connections)
-- [Community 65](Community_65.md) (3 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 182](Community_182.md) (2 shared connections)
-- [Community 733](Community_733.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
+- [Community 646](Community_646.md) (23 shared connections)
+- [Community 159](Community_159.md) (6 shared connections)
+- [Community 364](Community_364.md) (3 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/HeatMap.hpp`
-- `tests/heatmap_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 73 (58%)
-- INFERRED: 52 (42%)
+- EXTRACTED: 98 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

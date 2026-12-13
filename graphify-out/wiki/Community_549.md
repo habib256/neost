@@ -1,10 +1,12 @@
 # Community 549
 
-> 13 nodes
+> 15 nodes
 
 ## Key Concepts
 
 - **OpenDest** (11 connections) — `src/audio/MidiOutHost.hpp`
+- **.closeDest_()** (8 connections) — `src/audio/MidiOutHost.hpp`
+- **.panicTo_()** (6 connections) — `src/audio/MidiOutHost.hpp`
 - **Dest** (5 connections) — `src/audio/MidiOutHost.hpp`
 - **string** (3 connections)
 - **.destinationCount()** (2 connections) — `src/audio/MidiOutHost.hpp`
@@ -20,8 +22,9 @@
 
 ## Relationships
 
-- [Community 44](Community_44.md) (4 shared connections)
-- [Community 671](Community_671.md) (3 shared connections)
+- [Community 44](Community_44.md) (12 shared connections)
+- [Community 671](Community_671.md) (2 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
 
 ## Source Files
 
@@ -29,8 +32,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (80%)
+- INFERRED: 6 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

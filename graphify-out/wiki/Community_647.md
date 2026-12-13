@@ -1,25 +1,27 @@
 # Community 647
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **EM_JS()** (4 connections) — `src/core/EmuFiber.cpp`
-- **Module** (1 connections)
-- **neost_jspi_park** (1 connections)
-- **neost_jspi_release** (1 connections)
+- **assert_bars()** (4 connections) — `tools/run_libretro.py`
+- **case_program()** (4 connections) — `tools/run_libretro.py`
+- **case_zip_program()** (4 connections) — `tools/run_libretro.py`
+- **Le programme généré tourne : ses seize couleurs à l'écran, sans redémarrage.** (1 connections) — `tools/run_libretro.py`
+- **Un jeu GEMDOS zippé : l'arbre extrait une fois, le programme démarre sur C:.** (1 connections) — `tools/run_libretro.py`
+- **Un .TOS démarre seul depuis son dossier, monté en C:.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 406](Community_406.md) (1 shared connections)
+- [Community 646](Community_646.md) (5 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

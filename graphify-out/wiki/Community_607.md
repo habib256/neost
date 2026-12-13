@@ -1,27 +1,28 @@
 # Community 607
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **SysExJob** (7 connections) — `src/audio/MidiOutHost.cpp`
-- **HMIDIOUT** (1 connections)
-- **MIDIHDR** (1 connections)
-- **buf** (1 connections) — `src/audio/MidiOutHost.cpp`
-- **h** (1 connections) — `src/audio/MidiOutHost.cpp`
-- **hdr** (1 connections) — `src/audio/MidiOutHost.cpp`
+- **DeviceProfile** (6 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **profileFor()** (3 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **string** (1 connections)
+- **channels** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **detail** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **label** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **match** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
 
 ## Relationships
 
-- [Community 671](Community_671.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.cpp`
+- `src/audio/MidiDeviceProfiles.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

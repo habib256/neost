@@ -1,33 +1,30 @@
 # Community 575
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **Checks** (4 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **testMachineTimerBAer()** (3 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **main()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.equal()** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **count** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **failures** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **Z7_C_IFACE_DECL()** (8 connections) — `extern/lzma/7zTypes.h`
+- **ISeekInStream** (1 connections)
+- **IByteIn** (1 connections)
+- **IByteOut** (1 connections)
+- **ICompressProgress** (1 connections)
+- **ILookInStream** (1 connections)
+- **ISeqInStream** (1 connections)
+- **ISeqOutStream** (1 connections)
 
 ## Relationships
 
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 65](Community_65.md) (2 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 164](Community_164.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/machine_timer_b_aer_logic.cpp`
+- `extern/lzma/7zTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

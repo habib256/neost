@@ -1,29 +1,25 @@
 # Community 740
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **After** (9 connections) — `src/io/Fpu.hpp`
-- **CtrlIn** (1 connections) — `src/io/Fpu.hpp`
-- **GenOp** (1 connections) — `src/io/Fpu.hpp`
-- **MovemIn** (1 connections) — `src/io/Fpu.hpp`
-- **MoveOutDone** (1 connections) — `src/io/Fpu.hpp`
-- **None** (1 connections) — `src/io/Fpu.hpp`
-- **RestoreIn** (1 connections) — `src/io/Fpu.hpp`
+- **Checks** (4 connections) — `tests/selftest_scc.cpp`
+- **.equal()** (1 connections) — `tests/selftest_scc.cpp`
+- **failed** (1 connections) — `tests/selftest_scc.cpp`
+- **passed** (1 connections) — `tests/selftest_scc.cpp`
 
 ## Relationships
 
-- [Community 143](Community_143.md) (2 shared connections)
-- [Community 332](Community_332.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `tests/selftest_scc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

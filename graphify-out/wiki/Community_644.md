@@ -1,29 +1,29 @@
 # Community 644
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **best_shift()** (5 connections) — `tools/compare_sound.py`
-- **correlation()** (3 connections) — `tools/compare_sound.py`
-- **.test_audio_constant_fractional_envelope()** (2 connections) — `tools/check_compare_titles.py`
-- **.test_audio_tied_periodic_shifts()** (2 connections) — `tools/check_compare_titles.py`
-- **Meilleure corrélation de a et b, b décalé d'au plus window_s secondes.** (1 connections) — `tools/compare_sound.py`
+- **Checks** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.equal()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **count** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **failures** (1 connections) — `tests/stx_sector_dam_logic.cpp`
 
 ## Relationships
 
-- [Community 207](Community_207.md) (2 shared connections)
-- [Community 576](Community_576.md) (2 shared connections)
-- [Community 201](Community_201.md) (1 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/compare_sound.py`
+- `tests/stx_sector_dam_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

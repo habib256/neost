@@ -1,6 +1,6 @@
 # Community 149
 
-> 27 nodes
+> 25 nodes
 
 ## Key Concepts
 
@@ -18,26 +18,23 @@
 - **.newPage()** (4 connections) — `src/io/EscpPrinter.hpp`
 - **.beginGraphics()** (3 connections) — `src/io/EscpPrinter.hpp`
 - **.need()** (3 connections) — `src/io/EscpPrinter.hpp`
-- **.defaultTabs()** (2 connections) — `src/io/EscpPrinter.hpp`
 - **.finishArgs()** (2 connections) — `src/io/EscpPrinter.hpp`
 - **.horizontalTab()** (2 connections) — `src/io/EscpPrinter.hpp`
 - **.setTabs()** (2 connections) — `src/io/EscpPrinter.hpp`
 - **EscpPrinter::eject()** (2 connections) — `src/io/EscpPrinter.cpp`
-- **EscpPrinter::initialize()** (2 connections) — `src/io/EscpPrinter.cpp`
 - **EscpPrinter::setTabs()** (2 connections) — `src/io/EscpPrinter.cpp`
 - **EscpPrinter::EscpPrinter()** (1 connections) — `src/io/EscpPrinter.cpp`
 - **EscpPrinter::carriageReturn()** (1 connections) — `src/io/EscpPrinter.cpp`
 - **EscpPrinter::charAdvance()** (1 connections) — `src/io/EscpPrinter.cpp`
 - **EscpPrinter::defaultTabs()** (1 connections) — `src/io/EscpPrinter.cpp`
-- *... and 2 more nodes in this community*
+- **EscpPrinter::horizontalTab()** (1 connections) — `src/io/EscpPrinter.cpp`
+- **EscpPrinter::newPage()** (1 connections) — `src/io/EscpPrinter.cpp`
 
 ## Relationships
 
-- [Community 115](Community_115.md) (16 shared connections)
-- [Community 454](Community_454.md) (4 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 115](Community_115.md) (15 shared connections)
+- [Community 454](Community_454.md) (5 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
 - [Community 648](Community_648.md) (1 shared connections)
 
 ## Source Files
@@ -47,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 42 (62%)
-- INFERRED: 26 (38%)
+- EXTRACTED: 41 (62%)
+- INFERRED: 25 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

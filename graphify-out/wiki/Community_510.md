@@ -1,32 +1,34 @@
 # Community 510
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **UiMessage** (11 connections) — `src/gui/App.hpp`
-- **string** (2 connections)
-- **time_t** (1 connections)
-- **time_t** (1 connections)
-- **count** (1 connections) — `src/gui/App.hpp`
-- **frames** (1 connections) — `src/gui/App.hpp`
-- **text** (1 connections) — `src/gui/App.hpp`
-- **warning** (1 connections) — `src/gui/App.hpp`
-- **when** (1 connections) — `src/gui/App.hpp`
+- **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
+- **.write()** (2 connections) — `tests/psg_reset_logic.cpp`
+- **vector** (1 connections)
+- **Bus** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/psg_reset_logic.cpp`
+- **portACalls** (1 connections) — `tests/psg_reset_logic.cpp`
+- **portBCalls** (1 connections) — `tests/psg_reset_logic.cpp`
+- **printed** (1 connections) — `tests/psg_reset_logic.cpp`
+- **psg** (1 connections) — `tests/psg_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 1](Community_1.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
+- `tests/psg_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,48 +1,44 @@
 # Community 299
 
-> 17 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **fallbackFirmware()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **firmwarePath()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_init()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **systemNeostDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **size** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **tosAvailableFor()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **buildOptions()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **registerDiskControl()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_environment_t** (1 connections)
-- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **run_fx68k_bench.py** (22 connections) — `tools/run_fx68k_bench.py`
+- **main()** (14 connections) — `tools/run_fx68k_bench.py`
+- **ipl_sweep()** (7 connections) — `tools/run_fx68k_bench.py`
+- **compare()** (5 connections) — `tools/run_fx68k_bench.py`
+- **run_one()** (5 connections) — `tools/run_fx68k_bench.py`
+- **build_fx68k()** (4 connections) — `tools/run_fx68k_bench.py`
+- **parse()** (4 connections) — `tools/run_fx68k_bench.py`
+- **first_frame_write()** (3 connections) — `tools/run_fx68k_bench.py`
+- **cut()** (2 connections) — `tools/run_fx68k_bench.py`
+- **fmt()** (2 connections) — `tools/run_fx68k_bench.py`
+- **need_rebuild()** (2 connections) — `tools/run_fx68k_bench.py`
+- **signature()** (2 connections) — `tools/run_fx68k_bench.py`
+- **skip()** (2 connections) — `tools/run_fx68k_bench.py`
+- **variants()** (2 connections) — `tools/run_fx68k_bench.py`
+- **Path** (2 connections)
+- **Même suite d'accès, puis mêmes INTERVALLES entre accès consécutifs. Comparer…** (1 connections) — `tools/run_fx68k_bench.py`
+- **(PC empilé, date de la 1re écriture de trame), la date étant relative au 1er…** (1 connections) — `tools/run_fx68k_bench.py`
+- **Pour chaque instant T de montée de la broche : quelle frontière prend l'IRQ,…** (1 connections) — `tools/run_fx68k_bench.py`
 
 ## Relationships
 
-- [Community 48](Community_48.md) (16 shared connections)
-- [Community 58](Community_58.md) (13 shared connections)
-- [Community 275](Community_275.md) (5 shared connections)
-- [Community 412](Community_412.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 614](Community_614.md) (1 shared connections)
-- [Community 301](Community_301.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
+- [Community 478](Community_478.md) (5 shared connections)
+- [Community 107](Community_107.md) (4 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 36](Community_36.md) (3 shared connections)
+- [Community 576](Community_576.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `tools/run_fx68k_bench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 67 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 49 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

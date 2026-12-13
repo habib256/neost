@@ -1,6 +1,6 @@
 # Community 646
 
-> 411 nodes
+> 181 nodes
 
 ## Key Concepts
 
@@ -8,57 +8,52 @@
 - **core()** (118 connections) — `tools/run_libretro.py`
 - **write_prg()** (77 connections) — `tools/run_libretro.py`
 - **write_floppy()** (41 connections) — `tools/run_libretro.py`
-- **run_falcon_demos.py** (35 connections) — `tools/run_falcon_demos.py`
-- **run_tt_boot.py** (19 connections) — `tools/run_tt_boot.py`
-- **osk_core()** (17 connections) — `tools/run_libretro.py`
-- **osk_typed()** (17 connections) — `tools/run_libretro.py`
-- **write_hard_disk()** (17 connections) — `tools/run_libretro.py`
-- **press()** (13 connections) — `tools/run_libretro.py`
 - **case_drive_overlay()** (11 connections) — `tools/run_libretro.py`
-- **hd_writer_prg()** (11 connections) — `tools/run_libretro.py`
-- **Game** (10 connections) — `tools/libretro_frontend.py`
-- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
-- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
-- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
-- **osk_parts()** (10 connections) — `tools/run_libretro.py`
-- **play()** (10 connections) — `tools/run_libretro.py`
-- **case_hard_disk_old_state()** (9 connections) — `tools/run_libretro.py`
-- **main()** (9 connections) — `tools/run_tt_boot.py`
-- **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
-- **case_audio_output_filter()** (8 connections) — `tools/run_libretro.py`
-- **case_cdrom_iso()** (8 connections) — `tools/run_libretro.py`
-- **case_falcon_ide()** (8 connections) — `tools/run_libretro.py`
 - **case_floppy_drive_a_disconnect()** (8 connections) — `tools/run_libretro.py`
-- *... and 386 more nodes in this community*
+- **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_write_options()** (7 connections) — `tools/run_libretro.py`
+- **_be32()** (6 connections) — `tools/run_libretro.py`
+- **boot_failure_floppy()** (6 connections) — `tools/run_libretro.py`
+- **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
+- **case_playlist_hardware()** (6 connections) — `tools/run_libretro.py`
+- **_cheat()** (6 connections) — `tools/run_libretro.py`
+- **bconout_midi()** (5 connections) — `tools/run_libretro.py`
+- **case_autorun()** (5 connections) — `tools/run_libretro.py`
+- **case_autorun_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_cheats()** (5 connections) — `tools/run_libretro.py`
+- **case_cheats_unload()** (5 connections) — `tools/run_libretro.py`
+- **case_ctr_floppy()** (5 connections) — `tools/run_libretro.py`
+- **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
+- **case_midi_hidden()** (5 connections) — `tools/run_libretro.py`
+- **case_midi_loopback()** (5 connections) — `tools/run_libretro.py`
+- **case_midi_out()** (5 connections) — `tools/run_libretro.py`
+- *... and 156 more nodes in this community*
 
 ## Relationships
 
-- [Community 102](Community_102.md) (42 shared connections)
-- [Community 80](Community_80.md) (21 shared connections)
-- [Community 478](Community_478.md) (19 shared connections)
-- [Community 204](Community_204.md) (19 shared connections)
-- [Community 3](Community_3.md) (17 shared connections)
-- [Community 435](Community_435.md) (16 shared connections)
-- [Community 565](Community_565.md) (11 shared connections)
-- [Community 61](Community_61.md) (11 shared connections)
-- [Community 327](Community_327.md) (7 shared connections)
-- [Community 39](Community_39.md) (6 shared connections)
-- [Community 19](Community_19.md) (4 shared connections)
-- [Community 244](Community_244.md) (4 shared connections)
+- [Community 120](Community_120.md) (42 shared connections)
+- [Community 159](Community_159.md) (24 shared connections)
+- [Community 153](Community_153.md) (23 shared connections)
+- [Community 187](Community_187.md) (20 shared connections)
+- [Community 102](Community_102.md) (18 shared connections)
+- [Community 478](Community_478.md) (16 shared connections)
+- [Community 364](Community_364.md) (12 shared connections)
+- [Community 435](Community_435.md) (12 shared connections)
+- [Community 80](Community_80.md) (7 shared connections)
+- [Community 69](Community_69.md) (7 shared connections)
+- [Community 204](Community_204.md) (6 shared connections)
+- [Community 36](Community_36.md) (5 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `tools/demo_corpus.py`
-- `tools/libretro_frontend.py`
-- `tools/run_falcon_demos.py`
 - `tools/run_libretro.py`
-- `tools/run_tt_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 948 (99%)
-- INFERRED: 12 (1%)
+- EXTRACTED: 575 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,68 +1,64 @@
 # Community 93
 
-> 80 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **MidiEndpoint.hpp** (28 connections) — `src/audio/MidiEndpoint.hpp`
-- **StKeys.hpp** (23 connections) — `src/gui/StKeys.hpp`
 - **Endpoint** (18 connections) — `src/audio/MidiEndpoint.hpp`
 - **OpenEndpoint** (15 connections) — `src/audio/MidiEndpoint.hpp`
-- **testHostFrontend()** (13 connections) — `tests/host_frontend_logic.cpp`
-- **host_frontend_logic.cpp** (13 connections) — `tests/host_frontend_logic.cpp`
-- **MidiAlsa.hpp** (12 connections) — `src/audio/MidiAlsa.hpp`
-- **testMidiHomonymes()** (11 connections) — `tests/selftest_logic.cpp`
 - **needsReconnect()** (9 connections) — `src/audio/MidiEndpoint.hpp`
 - **Appareils MIDI de l'hôte — le câble DIN du ST vers du vrai matériel** (9 connections) — `docs/EXTENSIONS.md`
-- **KeyGate** (8 connections) — `src/gui/StKeys.hpp`
-- **HeldKeys** (8 connections) — `src/gui/StKeys.hpp`
 - **Wanted** (7 connections) — `src/audio/MidiEndpoint.hpp`
 - **Port** (7 connections) — `src/audio/MidiAlsa.hpp`
 - **keepOpen()** (7 connections) — `src/audio/MidiEndpoint.hpp`
 - **matchEndpoints()** (7 connections) — `src/audio/MidiEndpoint.hpp`
-- **StKeysSymbolic.cpp** (7 connections) — `src/gui/StKeysSymbolic.cpp`
-- **DesktopKeyboard** (6 connections) — `src/gui/StKeys.hpp`
 - **enumerate()** (6 connections) — `src/audio/MidiAlsa.hpp`
 - **alsaUid()** (6 connections) — `src/audio/MidiEndpoint.hpp`
 - **displayLabel()** (6 connections) — `src/audio/MidiEndpoint.hpp`
 - **learnUids()** (6 connections) — `src/audio/MidiEndpoint.hpp`
-- **StKeys.cpp** (6 connections) — `src/gui/StKeys.cpp`
-- **NavRepeat.hpp** (6 connections) — `src/gui/NavRepeat.hpp`
 - **string** (6 connections)
-- *... and 55 more nodes in this community*
+- **alsaBusAddress()** (5 connections) — `src/audio/MidiEndpoint.hpp`
+- **sameEndpoint()** (5 connections) — `src/audio/MidiEndpoint.hpp`
+- **vector** (5 connections)
+- **Bug hunt sur les travaux du 27-30 août : quatre bugs, quatre correctifs, quatre tests (2026-08-30)** (5 connections) — `CHANGELOG.md`
+- **MidiInHost::openEndpoints()** (4 connections) — `src/audio/MidiInHost.cpp`
+- **endpoints()** (4 connections) — `src/audio/MidiAlsa.hpp`
+- **cardLongname()** (3 connections) — `src/audio/MidiAlsa.hpp`
+- **.closeDestinations()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **vector** (2 connections)
+- **size_t** (2 connections)
+- **uintptr_t** (2 connections)
+- **string** (1 connections)
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 583](Community_583.md) (11 shared connections)
-- [Community 573](Community_573.md) (9 shared connections)
-- [Community 405](Community_405.md) (8 shared connections)
-- [Community 220](Community_220.md) (7 shared connections)
-- [Community 196](Community_196.md) (7 shared connections)
-- [Community 127](Community_127.md) (7 shared connections)
-- [Community 65](Community_65.md) (6 shared connections)
-- [Community 671](Community_671.md) (4 shared connections)
-- [Community 126](Community_126.md) (3 shared connections)
+- [Community 573](Community_573.md) (15 shared connections)
+- [Community 24](Community_24.md) (6 shared connections)
+- [Community 157](Community_157.md) (3 shared connections)
+- [Community 248](Community_248.md) (3 shared connections)
 - [Community 11](Community_11.md) (2 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
+- [Community 671](Community_671.md) (2 shared connections)
+- [Community 126](Community_126.md) (2 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/EXTENSIONS.md`
 - `src/audio/MidiAlsa.hpp`
 - `src/audio/MidiEndpoint.hpp`
 - `src/audio/MidiInHost.cpp`
-- `src/gui/NavRepeat.hpp`
-- `src/gui/StKeys.cpp`
-- `src/gui/StKeys.hpp`
-- `src/gui/StKeysSymbolic.cpp`
-- `tests/host_frontend_logic.cpp`
-- `tests/selftest_logic.cpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 189 (85%)
-- INFERRED: 33 (15%)
+- EXTRACTED: 84 (82%)
+- INFERRED: 19 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -22,9 +22,10 @@
 - [Community 564](Community_564.md) (4 shared connections)
 - [Community 573](Community_573.md) (4 shared connections)
 - [Community 541](Community_541.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 223](Community_223.md) (2 shared connections)
+- [Community 699](Community_699.md) (2 shared connections)
 - [Community 37](Community_37.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 588](Community_588.md) (1 shared connections)
 
 ## Source Files
 

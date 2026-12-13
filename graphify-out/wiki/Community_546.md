@@ -1,37 +1,37 @@
 # Community 546
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **JoyScript.hpp** (16 connections) — `src/util/JoyScript.hpp`
-- **parse()** (6 connections) — `src/util/JoyScript.hpp`
-- **parseHexU32()** (5 connections) — `src/util/JoyScript.hpp`
-- **bitFor()** (2 connections) — `src/util/JoyScript.hpp`
-- **hexDigit()** (2 connections) — `src/util/JoyScript.hpp`
-- **isBlank()** (2 connections) — `src/util/JoyScript.hpp`
-- **string** (2 connections)
-- **vector** (1 connections)
+- **stkeyboard_layout_logic.cpp** (7 connections) — `tests/stkeyboard_layout_logic.cpp`
+- **StKeyboardLayout.hpp** (6 connections) — `src/gui/StKeyboardLayout.hpp`
+- **testStKeyboardLayout()** (3 connections) — `tests/stkeyboard_layout_logic.cpp`
+- **StKeyboardLayout.cpp** (3 connections) — `src/gui/StKeyboardLayout.cpp`
+- **keyCount()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
+- **keys()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
+- **check()** (2 connections) — `tests/stkeyboard_layout_logic.cpp`
+- **size_t** (1 connections)
+- **Key** (1 connections)
 
 ## Relationships
 
-- [Community 65](Community_65.md) (3 shared connections)
-- [Community 583](Community_583.md) (2 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
 - [Community 405](Community_405.md) (2 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 374](Community_374.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/JoyScript.hpp`
+- `src/gui/StKeyboardLayout.cpp`
+- `src/gui/StKeyboardLayout.hpp`
+- `tests/stkeyboard_layout_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,31 +1,32 @@
 # Community 585
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **make_dmasnd_poll_test.py** (8 connections) — `tools/make_dmasnd_poll_test.py`
-- **dbra()** (3 connections) — `tools/make_dmasnd_poll_test.py`
-- **w()** (3 connections) — `tools/make_dmasnd_poll_test.py`
-- **bra_s()** (2 connections) — `tools/make_dmasnd_poll_test.py`
-- **l()** (2 connections) — `tools/make_dmasnd_poll_test.py`
-- **label()** (2 connections) — `tools/make_dmasnd_poll_test.py`
-- **wsum()** (2 connections) — `tools/make_dmasnd_poll_test.py`
+- **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **cd** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mountedPath** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **noFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **path** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **readOnly** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **unpacked** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 52](Community_52.md) (3 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
+- [Community 48](Community_48.md) (8 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_dmasnd_poll_test.py`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (80%)
-- INFERRED: 3 (20%)
+- EXTRACTED: 17 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

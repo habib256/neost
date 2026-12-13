@@ -1,13 +1,14 @@
 # Community 611
 
-> 21 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **Crc32.hpp** (19 connections) — `src/util/Crc32.hpp`
 - **png_logic.cpp** (18 connections) — `tests/png_logic.cpp`
+- **Archive.hpp** (16 connections) — `src/util/Archive.hpp`
 - **archive_total_logic.cpp** (13 connections) — `tests/archive_total_logic.cpp`
 - **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
+- **Png.hpp** (8 connections) — `src/util/Png.hpp`
 - **testStructure()** (6 connections) — `tests/png_logic.cpp`
 - **testEdges()** (5 connections) — `tests/png_logic.cpp`
 - **testPng()** (5 connections) — `tests/png_logic.cpp`
@@ -28,28 +29,29 @@
 
 ## Relationships
 
-- [Community 65](Community_65.md) (9 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
+- [Community 573](Community_573.md) (11 shared connections)
+- [Community 405](Community_405.md) (11 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 166](Community_166.md) (3 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
 - [Community 376](Community_376.md) (2 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 235](Community_235.md) (1 shared connections)
+- [Community 122](Community_122.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 300](Community_300.md) (1 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
 - [Community 362](Community_362.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Crc32.hpp`
+- `src/util/Archive.hpp`
+- `src/util/Png.hpp`
 - `tests/archive_total_logic.cpp`
 - `tests/png_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 72 (97%)
+- EXTRACTED: 76 (97%)
 - INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 

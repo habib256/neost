@@ -4,41 +4,35 @@
 
 ## Key Concepts
 
-- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
-- **read_smf()** (10 connections) — `tools/midi_compare.py`
-- **compare()** (8 connections) — `tools/midi_compare.py`
-- **read_log()** (7 connections) — `tools/midi_compare.py`
-- **smf_track_events()** (6 connections) — `tools/midi_compare.py`
-- **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
-- **main()** (5 connections) — `tools/midi_compare.py`
-- **rd_vlq()** (5 connections) — `tools/midi_compare.py`
-- **smf_tracks()** (5 connections) — `tools/midi_compare.py`
-- **to_smf()** (5 connections) — `tools/midi_compare.py`
-- **notes_of()** (4 connections) — `tools/midi_compare.py`
-- **linfit()** (2 connections) — `tools/midi_compare.py`
-- **Compare ce qu'un séquenceur ST a RÉELLEMENT émis (journal `neost-headless…** (1 connections) — `tools/midi_compare.py`
-- **[(t_on, canal, note, vel, durée)] dans l'ordre des note-on ; CC64 à part.** (1 connections) — `tools/midi_compare.py`
-- **[(secondes, octets du message)] — canal, SysEx complets, temps réel.** (1 connections) — `tools/midi_compare.py`
+- **FatImage** (16 connections) — `tests/selftest_logic.cpp`
+- **.fat()** (4 connections) — `tests/selftest_logic.cpp`
+- **.folder()** (4 connections) — `tests/selftest_logic.cpp`
+- **.entry()** (3 connections) — `tests/selftest_logic.cpp`
+- **.file()** (3 connections) — `tests/selftest_logic.cpp`
+- **.catalog()** (3 connections) — `tests/selftest_logic.cpp`
+- **.pick()** (3 connections) — `tests/selftest_logic.cpp`
+- **.FatImage()** (2 connections) — `tests/selftest_logic.cpp`
+- **.autoFolder()** (2 connections) — `tests/selftest_logic.cpp`
+- **.bootable()** (1 connections) — `tests/selftest_logic.cpp`
+- **img** (1 connections) — `tests/selftest_logic.cpp`
+- **kData** (1 connections) — `tests/selftest_logic.cpp`
+- **kRoot** (1 connections) — `tests/selftest_logic.cpp`
+- **next** (1 connections) — `tests/selftest_logic.cpp`
+- **slot** (1 connections) — `tests/selftest_logic.cpp`
 
 ## Relationships
 
-- [Community 18](Community_18.md) (8 shared connections)
-- [Community 562](Community_562.md) (6 shared connections)
-- [Community 576](Community_576.md) (3 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
-- [Community 207](Community_207.md) (2 shared connections)
-- [Community 435](Community_435.md) (2 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 282](Community_282.md) (1 shared connections)
+- [Community 246](Community_246.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/midi_compare.py`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

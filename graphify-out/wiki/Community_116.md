@@ -6,6 +6,7 @@
 
 - **FalconNvram** (46 connections) — `src/io/FalconNvram.hpp`
 - **FalconNvram.cpp** (27 connections) — `src/io/FalconNvram.cpp`
+- **testFalconNvram()** (19 connections) — `tests/falcon_nvram_logic.cpp`
 - **.write()** (11 connections) — `src/io/FalconNvram.hpp`
 - **.daylightSaving()** (10 connections) — `src/io/FalconNvram.hpp`
 - **.read()** (8 connections) — `src/io/FalconNvram.hpp`
@@ -14,7 +15,6 @@
 - **Rtc** (7 connections)
 - **.catchUp()** (6 connections) — `src/io/FalconNvram.hpp`
 - **.setInternal()** (6 connections) — `src/io/FalconNvram.hpp`
-- **charconv** (6 connections)
 - **DateTime** (5 connections)
 - **.rdFalconNvram()** (4 connections) — `src/core/Bus.hpp`
 - **.wrFalconNvram()** (4 connections) — `src/core/Bus.hpp`
@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Community 177](Community_177.md) (10 shared connections)
-- [Community 127](Community_127.md) (7 shared connections)
-- [Community 614](Community_614.md) (5 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 699](Community_699.md) (2 shared connections)
-- [Community 69](Community_69.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 177](Community_177.md) (13 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 24](Community_24.md) (5 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 543](Community_543.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
-- [Community 485](Community_485.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 185](Community_185.md) (1 shared connections)
-- [Community 300](Community_300.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,11 +52,12 @@
 - `src/io/FalconNvram.cpp`
 - `src/io/FalconNvram.hpp`
 - `src/io/Rtc.hpp`
+- `tests/falcon_nvram_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 108 (79%)
-- INFERRED: 28 (21%)
+- EXTRACTED: 106 (73%)
+- INFERRED: 39 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,38 +1,44 @@
 # Community 18
 
-> 17 nodes
+> 70 nodes
 
 ## Key Concepts
 
+- **MeasurementCases** (42 connections) — `tools/check_compare_titles.py`
 - **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
+- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
+- **read_smf()** (10 connections) — `tools/midi_compare.py`
 - **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
+- **parse()** (10 connections) — `tools/midi_simplify.py`
+- **.smf()** (9 connections) — `tools/check_compare_titles.py`
 - **build()** (9 connections) — `tools/midi_simplify.py`
+- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
+- **compare()** (8 connections) — `tools/midi_compare.py`
+- **read_log()** (7 connections) — `tools/midi_compare.py`
 - **wr_vlq()** (7 connections) — `tools/midi_compare.py`
 - **main()** (7 connections) — `tools/midi_simplify.py`
+- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
+- **.assert_sound_option_rejected()** (6 connections) — `tools/check_compare_titles.py`
 - **.test_simplifier_keeps_default_tempo_before_first_change()** (6 connections) — `tools/check_compare_titles.py`
+- **smf_track_events()** (6 connections) — `tools/midi_compare.py`
+- **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
 - **.test_simplifier_keeps_trailing_rest()** (5 connections) — `tools/check_compare_titles.py`
+- **main()** (5 connections) — `tools/midi_compare.py`
+- **rd_vlq()** (5 connections) — `tools/midi_compare.py`
+- **smf_tracks()** (5 connections) — `tools/midi_compare.py`
+- **to_smf()** (5 connections) — `tools/midi_compare.py`
 - **clamp_tempo()** (5 connections) — `tools/midi_simplify.py`
 - **short_name()** (5 connections) — `tools/midi_simplify.py`
-- **.test_simplifier_names_fit_gemdos()** (2 connections) — `tools/check_compare_titles.py`
-- **mtrk()** (2 connections) — `tools/midi_simplify.py`
-- **encode_tempo()** (2 connections) — `tools/midi_simplify.py`
-- **unicodedata** (2 connections)
-- **Ramène tout tempo > MAX_BPM dans la plage du séquenceur en doublant les durées.…** (1 connections) — `tools/midi_simplify.py`
-- **SMF format 0, division `ppqn`, statut courant, une seule piste.** (1 connections) — `tools/midi_simplify.py`
-- **SMF format 1, une piste PAR CANAL MIDI (+ une piste de tempo). Pourquoi cette…** (1 connections) — `tools/midi_simplify.py`
-- **Nom 8.3 majuscule, unique — le GEMDOS ne montre rien d'autre. Un « préfixe…** (1 connections) — `tools/midi_simplify.py`
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
-- [Community 373](Community_373.md) (8 shared connections)
-- [Community 562](Community_562.md) (6 shared connections)
-- [Community 207](Community_207.md) (3 shared connections)
-- [Community 579](Community_579.md) (3 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
+- [Community 576](Community_576.md) (17 shared connections)
+- [Community 478](Community_478.md) (9 shared connections)
+- [Community 3](Community_3.md) (7 shared connections)
+- [Community 61](Community_61.md) (3 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
 - [Community 435](Community_435.md) (2 shared connections)
-- [Community 244](Community_244.md) (2 shared connections)
-- [Community 576](Community_576.md) (1 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
 
 ## Source Files
 
@@ -42,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 53 (93%)
-- INFERRED: 4 (7%)
+- EXTRACTED: 175 (97%)
+- INFERRED: 6 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,60 +1,61 @@
 # Community 102
 
-> 74 nodes
+> 50 nodes
 
 ## Key Concepts
 
 - **Core** (39 connections) — `tools/libretro_frontend.py`
-- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
-- **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
-- **joy_core()** (14 connections) — `tools/run_libretro.py`
-- **libretro_netplay.py** (14 connections) — `tools/libretro_netplay.py`
 - **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
 - **case_installed_hard_disks()** (13 connections) — `tools/run_libretro.py`
 - **sandbox()** (13 connections) — `tools/run_libretro.py`
 - **.load()** (11 connections) — `tools/libretro_frontend.py`
 - **.run()** (11 connections) — `tools/libretro_frontend.py`
-- **emutos512_core()** (11 connections) — `tools/run_libretro.py`
 - **run_one()** (10 connections) — `tools/libretro_corpus.py`
 - **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
 - **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
-- **default_module()** (10 connections) — `tools/run_libretro.py`
-- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
 - **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
-- **main()** (8 connections) — `tools/libretro_netplay.py`
-- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
 - **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
-- **main()** (7 connections) — `tools/libretro_corpus.py`
 - **.close()** (7 connections) — `tools/libretro_frontend.py`
-- **worker()** (7 connections) — `tools/libretro_sync_campaign.py`
-- **multiprocessing** (7 connections)
+- **free_program()** (7 connections) — `tools/run_libretro.py`
 - **.load_state()** (6 connections) — `tools/libretro_frontend.py`
-- *... and 49 more nodes in this community*
+- **.save_state()** (6 connections) — `tools/libretro_frontend.py`
+- **child()** (6 connections) — `tools/libretro_fuzz.py`
+- **Log** (5 connections) — `tools/libretro_fuzz.py`
+- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
+- **.key()** (3 connections) — `tools/libretro_frontend.py`
+- **.ram()** (3 connections) — `tools/libretro_frontend.py`
+- **.set_option()** (3 connections) — `tools/libretro_frontend.py`
+- **.tap()** (3 connections) — `tools/libretro_frontend.py`
+- **.touch()** (3 connections) — `tools/libretro_frontend.py`
+- **bars_program()** (3 connections) — `tools/run_libretro.py`
+- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (42 shared connections)
-- [Community 435](Community_435.md) (18 shared connections)
-- [Community 478](Community_478.md) (14 shared connections)
-- [Community 39](Community_39.md) (10 shared connections)
-- [Community 80](Community_80.md) (8 shared connections)
-- [Community 36](Community_36.md) (8 shared connections)
-- [Community 327](Community_327.md) (4 shared connections)
-- [Community 204](Community_204.md) (2 shared connections)
+- [Community 646](Community_646.md) (18 shared connections)
+- [Community 39](Community_39.md) (7 shared connections)
+- [Community 36](Community_36.md) (6 shared connections)
+- [Community 80](Community_80.md) (6 shared connections)
+- [Community 159](Community_159.md) (5 shared connections)
+- [Community 120](Community_120.md) (4 shared connections)
+- [Community 478](Community_478.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 650](Community_650.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/libretro_corpus.py`
 - `tools/libretro_frontend.py`
 - `tools/libretro_fuzz.py`
-- `tools/libretro_netplay.py`
-- `tools/libretro_sync_campaign.py`
 - `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 213 (84%)
-- INFERRED: 41 (16%)
+- EXTRACTED: 101 (70%)
+- INFERRED: 43 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

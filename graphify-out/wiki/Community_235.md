@@ -1,6 +1,6 @@
 # Community 235
 
-> 30 nodes
+> 31 nodes
 
 ## Key Concepts
 
@@ -22,35 +22,35 @@
 - **unpackMedia()** (4 connections) — `src/util/ArchiveDisks.cpp`
 - **usableArchivePath()** (4 connections) — `src/util/ArchiveDisks.cpp`
 - **writeIfAbsent()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **looksLikeTosHeader()** (3 connections) — `src/gui/App.cpp`
 - **isArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
 - **isFloppyArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
 - **isZipArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
 - **unpackGemdosZip()** (3 connections) — `src/util/ArchiveDisks.cpp`
 - **uintmax_t** (2 connections)
 - **size_t** (1 connections)
-- **Reader** (1 connections)
-- *... and 5 more nodes in this community*
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
 - [Community 376](Community_376.md) (7 shared connections)
 - [Community 171](Community_171.md) (6 shared connections)
-- [Community 545](Community_545.md) (5 shared connections)
-- [Community 65](Community_65.md) (4 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 545](Community_545.md) (4 shared connections)
 - [Community 166](Community_166.md) (2 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 - [Community 399](Community_399.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 699](Community_699.md) (1 shared connections)
+- [Community 611](Community_611.md) (1 shared connections)
 
 ## Source Files
 
+- `src/gui/App.cpp`
 - `src/util/ArchiveDisks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 87 (87%)
+- EXTRACTED: 89 (87%)
 - INFERRED: 13 (13%)
 - AMBIGUOUS: 0 (0%)
 

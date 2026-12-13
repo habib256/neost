@@ -1,6 +1,6 @@
 # Community 709
 
-> 43 nodes
+> 44 nodes
 
 ## Key Concepts
 
@@ -14,6 +14,7 @@
 - **.skipBootstrap()** (7 connections) — `src/io/Dsp56001.hpp`
 - **.ssiReceive()** (6 connections) — `src/io/Dsp56001.hpp`
 - **.ssiRxFrameSync()** (6 connections) — `src/io/Dsp56001.hpp`
+- **.hostRead8()** (5 connections) — `src/io/Dsp56001.hpp`
 - **neostRead()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
 - **neostReadMem()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
 - **neostWrite()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
@@ -28,23 +29,22 @@
 - **hatariRead()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 - **hatariReadMem()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 - **hatariWrite()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **main()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- *... and 18 more nodes in this community*
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 163](Community_163.md) (19 shared connections)
+- [Community 163](Community_163.md) (21 shared connections)
 - [Community 319](Community_319.md) (13 shared connections)
-- [Community 77](Community_77.md) (8 shared connections)
+- [Community 77](Community_77.md) (9 shared connections)
 - [Community 179](Community_179.md) (6 shared connections)
 - [Community 31](Community_31.md) (3 shared connections)
 - [Community 133](Community_133.md) (2 shared connections)
 - [Community 359](Community_359.md) (2 shared connections)
+- [Community 138](Community_138.md) (1 shared connections)
 - [Community 128](Community_128.md) (1 shared connections)
 - [Community 422](Community_422.md) (1 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 76 (62%)
-- INFERRED: 46 (38%)
+- EXTRACTED: 78 (62%)
+- INFERRED: 48 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

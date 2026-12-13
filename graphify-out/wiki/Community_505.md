@@ -1,20 +1,23 @@
 # Community 505
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
 - **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
+- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
 - **.floppy()** (2 connections) — `tests/state_lost_logic.cpp`
 - **string** (2 connections)
 - **.Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
 - **.~Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
+- **vector** (1 connections)
 - **path** (1 connections)
 - **dir** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
@@ -22,7 +25,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

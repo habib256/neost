@@ -1,16 +1,16 @@
 # Community 70
 
-> 50 nodes
+> 44 nodes
 
 ## Key Concepts
 
 - **MidiRing** (43 connections) — `src/net/MidiRing.hpp`
 - **main()** (12 connections) — `tests/midi_ring_logic.cpp`
 - **hostileChecks()** (8 connections) — `tests/midi_ring_logic.cpp`
-- **Stats** (7 connections) — `src/net/MidiRing.hpp`
 - **.ingest()** (7 connections) — `src/net/MidiRing.hpp`
 - **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
 - **.encode()** (6 connections) — `src/net/MidiRing.hpp`
+- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
 - **.tryPop()** (6 connections) — `src/net/MidiRing.hpp`
 - **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
 - **.poll()** (5 connections) — `src/net/MidiRing.hpp`
@@ -29,19 +29,20 @@
 - **deque** (1 connections)
 - **string** (1 connections)
 - **vector** (1 connections)
-- *... and 25 more nodes in this community*
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
 - [Community 196](Community_196.md) (13 shared connections)
-- [Community 699](Community_699.md) (4 shared connections)
-- [Community 182](Community_182.md) (4 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 142](Community_142.md) (5 shared connections)
+- [Community 62](Community_62.md) (3 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
 - [Community 87](Community_87.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 71 (74%)
-- INFERRED: 25 (26%)
+- EXTRACTED: 66 (71%)
+- INFERRED: 27 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---
