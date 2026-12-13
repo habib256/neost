@@ -476,11 +476,26 @@ Usages : *Death of the Left Border* (n° 129, STE), même image que NeoST en STE
 *{Closure}* (n° 799, STE), mesurée au cinquième de pixel ([dossier](CLOSURE_CHANTIER.md)) ; *Pacemaker* (n° 145, STE) et *Bad
 Taste* (n° 199, Mega STE), mêmes scènes dans le même ordre jusqu'à la fin.
 
+**Omega Demo et l'état du Shifter du STF.** Quatre témoins disent qu'un même ST, allumé deux fois, peut rendre deux
+images d'un plein écran :
+
+- la vidéo du plein écran d'*Omega Demo* sur un vrai ST (n° 51, de 1 min 37 à 2 min 30) : un mot sur deux perdu ;
+- son défileur, écrit en 1988 par The Flying Egg : « If you have had some troubles to start this up […] put on the computer
+  and lets it get warm, then put it of for about ten to twenty seconds. Then it will maybe work » ;
+- la diapo 20 de Troed sur *{Closure}* : « ST WS1, WS3, WS4 / ST WS2 – but depending on Shifter state » ;
+- la page de DHS : « the fullscreen part isn't 100% working on my machines ».
+
+Le modèle du Shifter rend ces deux images avec deux constantes : écriture de résolution deux périodes de 32 MHz plus
+tard que sur STE, phase du diviseur du Shifter à 1 ou 3. Balayage de 13 retards et 4 phases, en WS1 et WS2 : un seul
+retard convient. [F] L'OSSC finit le dessin colonne 409 en WS1 et WS3, 408 en WS2 et WS4 ; le modèle, 407 dans l'état 1
+et 408 dans l'état 2. Le rendu suit le relevé.
+
 **VibeCoding, capture OSSC de l'auteur.** Dbug (Defence Force) a filmé sa démo sur son STE à travers un OSSC
 (<https://www.youtube.com/watch?v=ePhfz3L7GmA>, source : README de <https://github.com/Dhebug/Sommarhack-2025>). C'est la seule
 capture numérique connue d'une ligne à deux résolutions. À 1080p, 4,503 px de vidéo par pixel ST en largeur et 3,744
 en hauteur. Elle montre les parasites entre les deux moitiés, dus au temps de bascule du Shifter : NeoST les retrouve
-ligne par ligne, à quelques pixels près.
+ligne par ligne, à quelques pixels près. L'auteur les signale lui-même dans ce README : « there are these white glitches
+between the two sections ».
 
 ## Relevés recueillis dans les fils (2026-12-10)
 

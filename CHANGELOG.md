@@ -124,6 +124,10 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
   s’affiche comme sur la capture OSSC de son auteur, parasites compris, et les deux moitiés de Double Rez Trouble (DHS)
   sont lisibles. `tools/run_stcpu_lines.py` : 32 formes de lignes, trame entière identique au modèle matériel. États au
   format v95. Les écritures du Shifter se datent au créneau du bus, tous les quatre cycles. Coût : 1,8 ms par trame truquée sur un Mac M1.
+- **Le Shifter du ST a lui aussi une mémoire.** Les trames truquées du ST passent par le même modèle, avec l'état dans
+  lequel le Shifter se trouve au démarrage (`NEOST_SHIFTER_STATE=1|2`). En état de réveil 2, le plein écran d'Omega Demo
+  (1988) s'affiche tel que dessiné, ou comme sur la vidéo d'un vrai ST, une tuile sur deux ; Closure y est nette ou
+  brouillée, comme l'annonce son auteur. Chaque ligne est rendue à sa vraie date après des lignes à 60 Hz.
 - **Closure jugée sur un vrai STE.** La capture de la VideoDB de DHS départage NeoST et Hatari : écart de 0,2 pixel pour
   NeoST, 0,8 pour Hatari. La ligne stabilisée en haute résolution n’efface plus ses 11 dernières colonnes.
 - **Vidéos de vrais Atari.** `data/dhs_videodb_atari.tsv` recense 252 captures de la VideoDB de DHS faites sur ST, STE, Mega STE

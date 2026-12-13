@@ -39,6 +39,10 @@ no-fragments.atari.org MSA/M/MCS/DELIR4_A.MSA. Kryos (ICE) : pouet.net 31443, fi
 VibeCoding (Defence Force, Sommarhack 2025 ; code AIScene et Dbug, logo Evl, musique XiA et Mad Max) : pouet.net 104418,
 defence-force.org/download/atari/VibeCoding.prg 461138 octets, inchangé dans un conteneur FAT12 (AUTO/VIBE.PRG). E605 (Light, décembre 1992) : pouet.net 14448.
 
+Omega Demo (Omega, 1988 ; plein écran : The Flying Egg), ajoutée le 2026-12-13, image .msa inchangée :
+no-fragments.atari.org MSA/O/OMEGA/OMEGA.MSA d7a6303b37e4839785a19535fefa54b34b901b602566cf52864587525bf831e4.
+Reset après l'intro, flèches pour choisir un écran, Help pour le lancer. Plein écran : état de réveil 2 seulement.
+
 La référence de non-régression ne valide pas le rendu matériel.
 Ika : motifs busdisplay et texte corrects depuis le 2026-11-15 ; phase à confirmer sur un vrai ST.
 Consulter docs/TEST_SOFTWARE.md et tools/etalons.json pour les scènes couvertes.

@@ -1350,7 +1350,6 @@ int Shifter::decodeWindowIndicesFromBytes(const uint8_t* src, int srcLen, int nP
 void Shifter::renderGlueFrame() {
     const Geometry g    = geometry();
     const int W         = curW_;                           // largeur buffer (overscan)
-    const int cpl       = g.cyclesPerLine;
     const int baseStart = g.dispStartLine;                 // scanline du haut de l'actif (buffer row activeY_)
     // Moyenne résolution : le shifter sort 2 PIXELS PAR CYCLE (640 px sur la même
     // fenêtre DE de 320 cycles, 4 octets par groupe de 16 px au lieu de 8 — port du
@@ -1434,17 +1433,18 @@ void Shifter::renderGlueFrame() {
     // Résolution au début de la ligne, relue au fil des écritures datées (lignes croissantes).
     std::size_t resWrite = 0;
     int lineStartRes = frameStartRes_ == 3 ? 0 : frameStartRes_;
-    // Trame truquée du STE : les pixels viennent du modèle du Shifter (ShifterMixed.cpp).
+    // Trame truquée : les pixels viennent du modèle du Shifter (ShifterMixed.cpp).
     std::vector<uint8_t> modelIdx;
-    const bool pixelModel = machineIsSte(bus_.machine) && ppc == 1 && g.cyclesPerLine == 512 && pixelModelFrame();
+    const bool pixelModel = ppc == 1 && g.cyclesPerLine == 512 && pixelModelFrame();
     if (pixelModel) {
         pixelRes_ = pixelScroll_ = 0;
+        pixelModel_.setClockPhase(pixelClockPhase());         // invariant de début de ligne ; change avec la machine
         pixelIn_.mode = uint8_t(frameStartRes_ & 3);
         pixelIn_.ink  = (palette[0] & 1) != 0;
         pixelIn_.scroll = frameStartScroll_;
         pixelFeed_.count = pixelNext_.count = 0;
     } else {
-        pixelModel_ = neost::ShifterPixels::settled();
+        pixelModel_ = neost::ShifterPixels::settled(pixelClockPhase());
     }
     for (int row = 0; row < curH_; ++row) {
         const int sl = baseStart + (row - activeY_);       // scanline de cette ligne buffer
@@ -1812,6 +1812,7 @@ void Shifter::renderGlueFrame() {
         // internes. Garder la phase des données et la fenêtre DE indépendantes.
         int blackLeft = 0, blackRight = W;
         int measuredTail = W;                              // [A] fin du dessin relevée ; l'emporte sur le modèle d'un pixel
+        int modelTail = W;                                 // fin que donne le modèle ; au-delà, la recopie jusqu'au relevé
         if (blankTailFrom != W) blankTailFrom += pan;
         const bool measuredPal = frameMode_ == Mode::Low && g.cyclesPerLine == 512
                               && !lineMed && !lineScroll && !lineBorder && !stopShifted;
@@ -1834,6 +1835,10 @@ void Shifter::renderGlueFrame() {
                 blackLeft = std::clamp(g.lineStartCycle - backgroundLeft - visFirst, 0, W);
                 blackRight = std::clamp(g.lineEndCycle + backgroundRight[state] - visFirst, 0, W);
             }
+            // Sur ST, le modèle s'arrête à 41 dans l'état 2 du Shifter (40 dans l'état 1) : en WS1 et WS3, le relevé a un
+            // pixel de plus.
+            if (stabilized && bus_.machine == MachineType::St)
+                modelTail = g.lineEndCycle + (pixelClockPhase() == 3 ? 41 : 40) - visFirst;
             if (stabilized) measuredTail = blankTailFrom = g.lineEndCycle + graphicsRight[state] - visFirst;
         }
         bool fromModel = false;
@@ -1875,7 +1880,7 @@ void Shifter::renderGlueFrame() {
                     paletteArgb[ci] = stColorToArgb(colorWrites_[cur].colour);
                 ++cur;
             }
-            if (fromModel && x < measuredTail) {
+            if (fromModel && x < std::min(measuredTail, modelTail)) {
                 const uint32_t a = paletteArgb[modelIdx[x * 2]], b = paletteArgb[modelIdx[x * 2 + 1]];
                 dst[x] = 0xFF000000u | (((a & b) + (((a ^ b) & 0x00FEFEFE) >> 1)) & 0x00FFFFFF);
             } else if (lineHasDE && lineStopped && cyc >= ds && cyc < de) {

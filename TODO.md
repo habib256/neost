@@ -158,7 +158,9 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   NeoST et Hatari attendent la ligne suivante. `$FF8265` est fait (2026-11-12). Il faut changer de source au
   milieu de la capture d'une ligne. Aucun logiciel connu n'en dépend.
 - **Hardscroll LO/MED/LO : persistance d'une trame à l'autre** · P3 ⏸ source · [F] — le modèle garde la phase du
-  Shifter au-delà de la VBL, NeoST la remet à 0 comme Hatari. Tranché par : beescrn4.prg, ou une capture sur STF.
+  Shifter au-delà de la VBL. Depuis le 2026-12-13, NeoST la garde aussi sur les trames truquées du ST
+  (`src/core/ShifterMixed.cpp`), jugé par Omega Demo filmée sur un vrai ST. Reste à comparer beescrn4.prg, état de réveil
+  par état de réveil.
 - **NOSCROLL et décalage du Shifter STE** · P3 ⏸ source · [F] — depuis le 2026-11-12 le latch
   suit tout accès LDS à `$FF8264-5` ([B] ST-4081 f. 3 et 10). Restent : une LECTURE de `$FF8265`
   active-t-elle SCRLSEL (porte sans R/W) ? le GST Shifter efface-t-il son décalage au RESET ?
@@ -182,9 +184,13 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   ⚠ Le schéma 4118 est le shifter de la Panther ; aucun schéma du Shifter ST n'est disponible.
 - **Closure : ligne stabilisée en haute résolution, restes** · P3 ⏸ matériel · [F] · 2026-12-12 — le STE est tranché : sur
   la capture d'un vrai STE (VideoDB de DHS n° 799), le logo est net, à 0,2 px de NeoST, et remplit la ligne jusqu'à la
-  colonne 416 ([dossier](docs/CLOSURE_CHANTIER.md)). Restent la géométrie du STF en WS2, reprise du stab moyen, et le défaut
-  rapporté sur un vrai 1040 STe (Buckethead, pouet 2017-02-18 : lignes noires de ~32 px, écran non nommé). Tranché
-  par : une capture de Closure sur un STF en WS2.
+  colonne 416 ([dossier](docs/CLOSURE_CHANTIER.md)). En WS2, le STF a deux images selon l'état du Shifter au démarrage, comme le dit
+  l'auteur (2026-12-13, item suivant). Reste le défaut rapporté sur un vrai 1040 STe (Buckethead, pouet 2017-02-18 :
+  lignes noires de ~32 px, écran non nommé).
+- **STF : date exacte des écritures du Shifter** · P3 ⏸ matériel · [F] · 2026-12-13 — deux constantes déduites de vrais ST
+  (Closure, Omega Demo) : écriture de résolution 62 ns plus tard que sur STE, deux phases possibles du diviseur du
+  Shifter (`NEOST_SHIFTER_STATE`). Restent la fin de ligne, une colonne avant celle que l'OSSC relève en WS1 et WS3 (le rendu suit le relevé), et les
+  plans de la première ligne de `shforstv`. Tranché par : CS du Shifter et horloge 16 MHz d'un STF, à l'oscilloscope.
 - **STE, plein écran avec scroll fin : colonne absolue** · P3 ⏸ matériel · [F] — les mots, les colonnes entre elles et le
   bord gauche masqué (une à deux dizaines de colonnes) suivent le modèle du Shifter. Sur un vrai STE, la même logique
   donne le bon bord pour le retrait court (VibeCoding) ; pour la ligne de 230 octets elle n'est pas vérifiée. Tranché
@@ -223,8 +229,8 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   what.if.game (SYNC, 2022, étalon `whatifgame`) : identique à Hatari au pixel, scrolling fluide par pas de
   4 px. Banc au pixel (`run_stcpu_raster.py --kind res3`) : 15 dates sur 64 identiques avec une impulsion de
   16 cycles, 5 et 7 avec 8 et 12 cycles. Le modèle garde la phase d'une trame à l'autre et la cumule modulo
-  16 px ; NeoST la remet à 0 à la VBL, comme Hatari (qui note lui-même en TODO, `video.c:1915`, que le STF
-  devrait la garder). what.if.game ne départage pas : elle place des stabilisateurs (haute résolution aux
+  16 px ; NeoST la remet à 0 à la VBL dès que le Shifter est arrêté, ces trames restant hors de son modèle, comme
+  Hatari (qui note lui-même en TODO, `video.c:1915`, que le STF devrait la garder). what.if.game ne départage pas : elle place des stabilisateurs (haute résolution aux
   cycles 444-456) avant son arrêt, qui réalignent le Shifter d'après ijor. Restent : noir franc ou
   couleur 0, comportement sur STE. Le vrai modèle passe par la logique de recharge (item suivant).
 - **Logique de recharge du Shifter ST (relevé d'ijor)** · P2 ⭘ · [D-schéma] — registre des 4 LOAD,
@@ -516,7 +522,7 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
 - **Monter les snapshots** · P3 ⭘ · `snapshot` → `rtl`/`hatari` — `blankline_stop_ste` et `blankline_node_late_ste` sont montés en `rtl`
   (2026-11-12). `freq_switch` et `blankline_*_st` n'ont pas de modèle ST ; `closure` et `overscan_top`
   s'expliquent déjà face à Hatari (A41, définitif pour les 27 px de la ligne 0).
-- **A10 — étalons adossés à une ROM Atari** · P3 ◐ — **51 étalons pixel sur 78** tournent
+- **A10 — étalons adossés à une ROM Atari** · P3 ◐ — **53 étalons pixel sur 80** tournent
   sans TOS Atari. Les trois `spectrum512_diapo*` restent des SKIP recensés (migration EmuTOS
   réfutée, ne pas retenter) ; leur motif est rendu par `spec512_view`. `union_demo` → ci-dessus.
 - **Suite de tests d'Hatari : restes** · P2 ⏸ source — `run_hatari_suite.py` rejoue cycles, blitter,

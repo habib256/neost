@@ -130,22 +130,23 @@ public:
     void setClockPhase(uint8_t t) { t_ = uint8_t(t & 3); }
     // État laissé par des lignes ordinaires (basse résolution, 80 mots), horloge calée sur le début de ligne. Le
     // Shifter a plusieurs régimes stables : celui d'où part une image truquée décide de ses plans.
-    static const ShifterPixels& settled() {
-        static const ShifterPixels s = [] {
-            ShifterPixels m; m.setClockPhase(1);
-            In in;
-            for (int t = 0; t < 2 * 2048; ++t) {
-                const int line = t & 2047, since = line - 452;
-                in.de   = line >= 432 && line < 1712;
-                in.load = !(since >= 0 && since < 80 * 16 && (since & 15) < 4);
-                m.step(in);
-            }
-            return m;
-        }();
-        return s;
+    static const ShifterPixels& settled(uint8_t phase = 1) {
+        static const ShifterPixels usual = settle(1), other = settle(3);
+        return phase == 3 ? other : usual;
     }
 
 private:
+    static ShifterPixels settle(uint8_t phase) {
+        ShifterPixels m; m.setClockPhase(phase);
+        In in;
+        for (int t = 0; t < 2 * 2048; ++t) {
+            const int line = t & 2047, since = line - 452;
+            in.de   = line >= 432 && line < 1712;
+            in.load = !(since >= 0 && since < 80 * 16 && (since & 15) < 4);
+            m.step(in);
+        }
+        return m;
+    }
     bool clockEnable(uint8_t mode) const { return mode == 2 || (mode == 1 && !(t_ & 1)) || (mode == 0 && t_ == 1); }
     void stepShiftArray(uint8_t mode, bool ink, const uint16_t next[4]) {
         if (clockEnable(mode)) {
