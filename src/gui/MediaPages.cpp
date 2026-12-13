@@ -9,16 +9,21 @@
 #include "gui/ConfigWindow.hpp"
 #include "core/Machine.hpp"
 #include "core/TosChoice.hpp"
-#include "gui/App.hpp"
 
 #include <algorithm>
+#include <array>
+#include <chrono>
 #include <cctype>
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
 #include <fstream>
+#include <future>
+#include <memory>
+#include <optional>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 #include "imgui.h"
@@ -260,6 +265,114 @@ std::vector<LibraryDrive> libraryDrives(ConfigUi& ui) {
     return drives;
 }
 
+struct LibraryEntry {
+    std::string path, rel, key;
+    std::optional<neost::CompDiskInfo> compilation;
+    LibraryMedia media;
+    const FloppyCompatibility* compatibility;
+    std::string mountedAlias;
+    neost::MediaTitle title;
+    std::string titleKey;
+};
+
+using LibraryDirs = std::array<std::string, 5>;
+
+// Le scan et les empreintes des images tournent hors de la boucle qui produit le son.
+// Les chemins et le catalogue sont propres au travailleur. Les résultats portent
+// leurs libellés, pour que le prochain scan puisse démarrer pendant leur affichage.
+std::vector<LibraryEntry> scanLibrary(const LibraryDirs& dirs, const std::string& mountedGemdos,
+                                      const std::shared_ptr<neost::CompDiskCatalog>& catalog) {
+    using Media = LibraryMedia;
+    using Entry = LibraryEntry;
+    const auto& [disksDir, hdDir, cartsDir, gemdosDir, archiveCache] = dirs;
+    const fs::path base(disksDir);
+    const fs::path gemdos(libraryPath(mountedGemdos));
+    const auto gemdosCache = (fs::path(archiveCache) / "gemdos").string();
+    std::error_code ec;
+    std::vector<Entry> cache;
+    auto add = [&](const std::string& path, std::string rel, Media media,
+                   const neost::CompDiskInfo* info = nullptr) {
+        std::string key = floppySearchKey(rel);
+        std::string alias;
+        if ((media == Media::Gemdos || media == Media::Archive) && neost::archive::isZipArchiveName(path) &&
+            gemdos.filename() == "drive" &&
+            gemdos.parent_path().parent_path().parent_path().filename() == fs::path(path).filename()) {
+            const auto cached = neost::archive::cachedUnpackDir(path, gemdosCache);
+            if (!cached.empty()) alias = libraryPath((fs::path(cached) / "drive").string());
+        }
+        cache.push_back({libraryPath(path), std::move(rel), std::move(key),
+                         info ? std::optional(*info) : std::nullopt, media,
+                         media == Media::Floppy ? findFloppyCompatibility(path) : nullptr,
+                         std::move(alias), {}, {}});
+        Entry& e = cache.back();
+        const std::size_t cut = e.rel.find_last_of('/', e.rel.size() > 1 ? e.rel.size() - 2 : 0);
+        e.title = neost::mediaTitle(cut == std::string::npos ? e.rel : e.rel.substr(cut + 1));
+        if (cut != std::string::npos) e.title.rest += (e.title.rest.empty() ? "" : "   ") + e.rel.substr(0, cut);
+        e.titleKey = floppySearchKey(e.title.title + " " + e.title.rest);
+    };
+    // Itération manuelle : le range-for lancerait filesystem_error sur un
+    // sous-dossier/symlink illisible.
+    fs::recursive_directory_iterator dit(base, fs::directory_options::skip_permission_denied, ec), dend;
+    while (!ec && dit != dend) {
+        const fs::directory_entry& e = *dit;
+        std::error_code ec2;
+        if (e.is_regular_file(ec2) && !neost::archive::isMacMetadata(e.path().lexically_relative(base))) {
+            const auto ext = floppySearchKey(e.path().extension().string());
+            const auto path = e.path().string();
+            const auto rel = e.path().lexically_relative(base).generic_string();
+            if (neost::romprobe::isFloppyImageExtension(ext)) {
+                add(path, rel, Media::Floppy, catalog ? catalog->find(path) : nullptr);
+            } else if (cdImageExtension(ext)) {
+                add(path, rel, Media::Cd);
+            } else if (!archiveCache.empty() && neost::archive::isFloppyArchiveName(path)) {
+                const auto dir = neost::archive::cachedUnpackDir(path, archiveCache);
+                const auto disks = neost::archive::unpackedFloppies(dir);
+                const auto* archiveInfo = catalog ? catalog->find(ext == ".gz" ? e.path().stem().string() : path)
+                                                  : nullptr;
+                add(path, rel, Media::Archive, archiveInfo);
+                for (const auto& d : disks) {
+                    const auto* info = catalog ? catalog->find(d) : nullptr;
+                    if (!info && disks.size() == 1) info = archiveInfo;
+                    add(d, rel + " > " + fs::path(d).lexically_relative(dir).generic_string(), Media::Floppy, info);
+                }
+            }
+        }
+        dit.increment(ec);
+    }
+    ec.clear();
+    if (!gemdosDir.empty() && fs::is_directory(gemdosDir, ec))
+        add(gemdosDir, "gemdos/", Media::Gemdos);
+    ec.clear();
+    const fs::path hd(hdDir);
+    // Un sous-dossier de hd/ est un volume GEMDOS. Ses fichiers restent dans ce volume.
+    for (fs::directory_iterator it(hd, fs::directory_options::skip_permission_denied, ec), end;
+         !ec && it != end; it.increment(ec)) {
+        const auto& entry = *it;
+        std::error_code entryError;
+        const auto path = entry.path().string();
+        const auto name = entry.path().filename().string();
+        if (entry.is_directory(entryError)) {
+            if (!name.empty() && name.front() != '.') add(path, name + "/", Media::Gemdos);
+        } else if (entry.is_regular_file(entryError) && !neost::archive::isMacMetadata(entry.path().filename())) {
+            const auto ext = floppySearchKey(entry.path().extension().string());
+            if (ext == ".zip") add(path, name, Media::Gemdos);
+            else if (hardDiskImageExtension(ext)) add(path, name, Media::HardDisk);
+            else if (cdImageExtension(ext)) add(path, name, Media::Cd);
+        }
+    }
+    ec.clear();
+    const fs::path carts(cartsDir);
+    for (fs::recursive_directory_iterator it(carts, fs::directory_options::skip_permission_denied, ec), end;
+         !ec && it != end; it.increment(ec)) {
+        std::error_code entryError;
+        const auto rel = it->path().lexically_relative(carts);
+        if (it->is_regular_file(entryError) && !neost::archive::isMacMetadata(rel) &&
+            cartridgeExtension(floppySearchKey(it->path().extension().string())))
+            add(it->path().string(), rel.generic_string(), Media::Cartridge);
+    }
+    return cache;
+}
+
 }  // namespace
 
 void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, std::string_view status) {
@@ -301,27 +414,7 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
         if (!any) ImGui::TextDisabled("No media mounted");
     }
 
-    std::error_code ec;
-    const fs::path base(disksDir);
-    // Récolte RÉCURSIVE des images .st/.msa/.dim/.stx/.ipf, triées par ordre alphabétique de
-    // DOSSIER puis de FICHIER (insensible à la casse) sur le chemin relatif à disks/.
-    //
-    // ⚠ MISE EN CACHE OBLIGATOIRE. Ce scan tournait à CHAQUE trame, et sa clé de tri
-    // appelait fs::relative() — un weakly_canonical(), donc un readlink par composant —
-    // DEPUIS le comparateur de std::sort, soit O(n log n) fois. Mesuré : 21 ms par trame
-    // (le budget PAL entier) sur les 77 images du dépôt, et l'émulateur tombait de 50 à
-    // 0,9 trame/s sur une ludothèque de 3000 images, la fenêtre étant ouverte par défaut.
-    // Le chemin relatif est ici purement lexical : lexically_relative() ne touche pas le
-    // disque. On calcule la clé UNE fois par image (décorer-trier-dévorer).
-    struct Entry {
-        std::string path, rel, key;
-        const neost::CompDiskInfo* compilation;
-        Media media;
-        const FloppyCompatibility* compatibility;
-        std::string mountedAlias;
-        neost::MediaTitle title;
-        std::string titleKey;
-    };
+    using Entry = LibraryEntry;
     static std::string selected;                  // chemin montré dans le volet du bas
     static int sortColumn = 0;
     static bool sortDown = false;
@@ -331,10 +424,16 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
     };
     static std::vector<Entry> cache;
     static std::vector<Result> results;
-    static std::array<std::string, 5> cachedDirs;
-    static std::string cachedGemdos;
-    static const neost::CompDiskCatalog* cachedCatalog = nullptr;
-    static double cacheTime = -1.0;
+    static LibraryDirs scanDirs;
+    static std::string scanGemdos;
+    static const neost::CompDiskCatalog* sourceCatalog = nullptr;
+    static const neost::CompDiskCatalog* pendingCatalog = nullptr;
+    static std::shared_ptr<neost::CompDiskCatalog> scanCatalog;
+    static std::future<std::vector<Entry>> pending;
+    static double nextScan = 0.0;
+    static bool hasScanned = false;
+    static bool refreshRequested = true;
+    static bool resort = false;
     static char search[256] = {};
     static std::string profileDisk;
     static const FloppyCompatibility* selectedProfile = nullptr;
@@ -344,8 +443,12 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
     constexpr const char* collections[] = {"Collection", "Favorites", "Recent"};
     const std::array dirs = {disksDir, ui.hdDir, ui.cartsDir, ui.gemdosDir, archiveCache};
     const double now = ImGui::GetTime();
-    bool refresh = cachedDirs != dirs || cachedGemdos != ui.curGemdos ||
-                   cachedCatalog != catalog || cacheTime < 0.0 || now - cacheTime > 2.0;
+    if (sourceCatalog != catalog) {
+        sourceCatalog = catalog;
+        // find() tient un cache mutable des empreintes. La borne conserve son propre catalogue.
+        scanCatalog = catalog ? std::make_shared<neost::CompDiskCatalog>(*catalog) : nullptr;
+        refreshRequested = true;
+    }
 
     ImGui::SetNextItemWidth(ImGui::GetFontSize() * 8);
     bool filterChanged = ImGui::Combo("##MediaType", &mediaFilter, libraryMediaNames, IM_ARRAYSIZE(libraryMediaNames));
@@ -353,7 +456,7 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
     ImGui::SetNextItemWidth(ImGui::GetFontSize() * 8);
     filterChanged |= ImGui::Combo("##Collection", &collection, collections, IM_ARRAYSIZE(collections));
     ImGui::SameLine();
-    if (ImGui::Button("Refresh")) refresh = true;
+    if (ImGui::Button("Refresh")) refreshRequested = true;
 
     const auto& style = ImGui::GetStyle();
     const float clearWidth = ImGui::CalcTextSize("Clear").x + 2 * style.FramePadding.x;
@@ -367,92 +470,25 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
         searchChanged = true;
     }
     ImGui::EndDisabled();
-    if (refresh) {
-        cache.clear();
-        cachedDirs = dirs;
-        cachedGemdos = ui.curGemdos;
-        cachedCatalog = catalog;
-        cacheTime = now;
-        auto add = [&](const std::string& path, std::string rel, Media media,
-                       const neost::CompDiskInfo* info = nullptr) {
-            std::string key = floppySearchKey(rel);
-            std::string alias;
-            const fs::path gemdos(libraryPath(ui.curGemdos));
-            if ((media == Media::Gemdos || media == Media::Archive) && neost::archive::isZipArchiveName(path) &&
-                gemdos.filename() == "drive" &&
-                gemdos.parent_path().parent_path().parent_path().filename() == fs::path(path).filename()) {
-                const auto cached = neost::archive::cachedUnpackDir(path, (fs::path(archiveCache) / "gemdos").string());
-                if (!cached.empty()) alias = libraryPath((fs::path(cached) / "drive").string());
-            }
-            cache.push_back({libraryPath(path), std::move(rel), std::move(key), info, media,
-                             media == Media::Floppy ? findFloppyCompatibility(path) : nullptr,
-                             std::move(alias), {}, {}});
-            Entry& e = cache.back();
-            const std::size_t cut = e.rel.find_last_of('/', e.rel.size() > 1 ? e.rel.size() - 2 : 0);
-            e.title = neost::mediaTitle(cut == std::string::npos ? e.rel : e.rel.substr(cut + 1));
-            if (cut != std::string::npos) e.title.rest += (e.title.rest.empty() ? "" : "   ") + e.rel.substr(0, cut);
-            e.titleKey = floppySearchKey(e.title.title + " " + e.title.rest);
-        };
-        // Itération manuelle : le range-for lancerait filesystem_error sur un
-        // sous-dossier/symlink illisible.
-        fs::recursive_directory_iterator dit(base, fs::directory_options::skip_permission_denied, ec), dend;
-        while (!ec && dit != dend) {
-            const fs::directory_entry& e = *dit;
-            std::error_code ec2;
-            if (e.is_regular_file(ec2) && !neost::archive::isMacMetadata(e.path().lexically_relative(base))) {
-                const auto ext = floppySearchKey(e.path().extension().string());
-                const auto path = e.path().string();
-                const auto rel = e.path().lexically_relative(base).generic_string();
-                if (neost::romprobe::isFloppyImageExtension(ext)) {
-                    add(path, rel, Media::Floppy, catalog ? catalog->find(path) : nullptr);
-                } else if (cdImageExtension(ext)) {
-                    add(path, rel, Media::Cd);
-                } else if (!archiveCache.empty() && neost::archive::isFloppyArchiveName(path)) {
-                    const auto dir = neost::archive::cachedUnpackDir(path, archiveCache);
-                    const auto disks = neost::archive::unpackedFloppies(dir);
-                    const auto* archiveInfo = catalog ? catalog->find(ext == ".gz" ? e.path().stem().string() : path)
-                                                      : nullptr;
-                    add(path, rel, Media::Archive, archiveInfo);
-                    for (const auto& d : disks) {
-                        const auto* info = catalog ? catalog->find(d) : nullptr;
-                        if (!info && disks.size() == 1) info = archiveInfo;
-                        add(d, rel + " > " + fs::path(d).lexically_relative(dir).generic_string(), Media::Floppy, info);
-                    }
-                }
-            }
-            dit.increment(ec);
+    bool refreshed = false;
+    if (pending.valid() && pending.wait_for(std::chrono::seconds(0)) == std::future_status::ready) {
+        nextScan = now + 2.0;
+        auto scanned = pending.get();
+        if (scanDirs == dirs && scanGemdos == ui.curGemdos && pendingCatalog == catalog) {
+            cache = std::move(scanned);
+            refreshed = true;
+            hasScanned = true;
         }
-        ec.clear();
-        if (!ui.gemdosDir.empty() && fs::is_directory(ui.gemdosDir, ec))
-            add(ui.gemdosDir, "gemdos/", Media::Gemdos);
-        ec.clear();
-        const fs::path hd(ui.hdDir);
-        // Un sous-dossier de hd/ est un volume GEMDOS. Ses fichiers restent dans ce volume.
-        for (fs::directory_iterator it(hd, fs::directory_options::skip_permission_denied, ec), end;
-             !ec && it != end; it.increment(ec)) {
-            const auto& entry = *it;
-            std::error_code entryError;
-            const auto path = entry.path().string();
-            const auto name = entry.path().filename().string();
-            if (entry.is_directory(entryError)) {
-                if (!name.empty() && name.front() != '.') add(path, name + "/", Media::Gemdos);
-            } else if (entry.is_regular_file(entryError) && !neost::archive::isMacMetadata(entry.path().filename())) {
-                const auto ext = floppySearchKey(entry.path().extension().string());
-                if (ext == ".zip") add(path, name, Media::Gemdos);
-                else if (hardDiskImageExtension(ext)) add(path, name, Media::HardDisk);
-                else if (cdImageExtension(ext)) add(path, name, Media::Cd);
-            }
-        }
-        ec.clear();
-        const fs::path carts(ui.cartsDir);
-        for (fs::recursive_directory_iterator it(carts, fs::directory_options::skip_permission_denied, ec), end;
-             !ec && it != end; it.increment(ec)) {
-            std::error_code entryError;
-            const auto rel = it->path().lexically_relative(carts);
-            if (it->is_regular_file(entryError) && !neost::archive::isMacMetadata(rel) &&
-                cartridgeExtension(floppySearchKey(it->path().extension().string())))
-                add(it->path().string(), rel.generic_string(), Media::Cartridge);
-        }
+    }
+    if (!pending.valid() && (refreshRequested || scanDirs != dirs || scanGemdos != ui.curGemdos || now >= nextScan)) {
+        scanDirs = dirs;
+        scanGemdos = ui.curGemdos;
+        pendingCatalog = catalog;
+        pending = std::async(std::launch::async, scanLibrary, scanDirs, scanGemdos, scanCatalog);
+        refreshRequested = false;
+    }
+    const bool orderChanged = std::exchange(resort, false);
+    if (refreshed || orderChanged) {
         std::stable_sort(cache.begin(), cache.end(),
                          [](const Entry& a, const Entry& b) {
                              if (sortColumn == 1 && a.media != b.media) return sortDown ? b.media < a.media : a.media < b.media;
@@ -463,7 +499,7 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
     std::string_view term(search);
     const auto first = term.find_first_not_of(" \t");
     const bool searching = first != std::string_view::npos;
-    if (refresh || searchChanged || filterChanged || favorites != ui.cfg->libraryFavorites ||
+    if (refreshed || orderChanged || searchChanged || filterChanged || favorites != ui.cfg->libraryFavorites ||
         recent != ui.cfg->libraryRecent) {
         favorites = ui.cfg->libraryFavorites;
         recent = ui.cfg->libraryRecent;
@@ -480,7 +516,7 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
             std::string games;
             if (searching && entry.compilation) games = matchingFloppyGames(entry.compilation->games, query);
             if (searching && games.empty() && entry.key.find(query) == std::string::npos) {
-                const auto* info = entry.compilation;
+                const auto& info = entry.compilation;
                 if (!info || (floppySearchKey(info->name).find(query) == std::string::npos
                            && floppySearchKey(info->team).find(query) == std::string::npos)) continue;
             }
@@ -497,7 +533,9 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
             std::stable_partition(results.begin(), results.end(), [](const Result& r) { return !r.games.empty(); });
         }
     }
-    if (results.empty())
+    if (!hasScanned && pending.valid())
+        ImGui::TextDisabled("Scanning media…");
+    else if (results.empty())
         ImGui::TextDisabled("%s", search[0] ? "No matching media." : "No media in this view.");
 
     bool openProfile = false;
@@ -545,7 +583,7 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
         // Le titre d'abord ; éditeur, version et dossier ensuite, en gris : eux se coupent quand la colonne est étroite.
         std::string label = en.title.title;
         const std::string& folder = en.title.rest;
-        if (const auto* info = en.compilation) {
+        if (const auto& info = en.compilation) {
             if (searching) label = info->name + "  |  " + label;
             else           label += "  |  " + info->name;
             if (!result.games.empty()) label = result.games + "  |  " + label;
@@ -591,7 +629,7 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
         } else if (nameHovered && ImGui::BeginTooltip()) {
             ImGui::PushTextWrapPos(ImGui::GetFontSize() * 36.0f);
             ImGui::TextUnformatted(en.rel.c_str());
-            if (const auto* info = en.compilation) {
+            if (const auto& info = en.compilation) {
                 ImGui::TextUnformatted(info->name.c_str());
                 if (!info->games.empty()) ImGui::TextUnformatted(info->games.c_str());
             }
@@ -649,7 +687,7 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
         if (ImGuiTableSortSpecs* specs = ImGui::TableGetSortSpecs(); specs && specs->SpecsDirty && specs->SpecsCount > 0) {
             const int column = specs->Specs[0].ColumnIndex;
             const bool down = specs->Specs[0].SortDirection == ImGuiSortDirection_Descending;
-            if (column != sortColumn || down != sortDown) { sortColumn = column; sortDown = down; cacheTime = -1.0; }   // relu au tour suivant
+            if (column != sortColumn || down != sortDown) { sortColumn = column; sortDown = down; resort = true; }
             specs->SpecsDirty = false;
         }
         ImGuiListClipper clipper;
@@ -683,7 +721,7 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
             ImGui::PushTextWrapPos(0.0f);
             ImGui::TextUnformatted(detail->title.title.c_str());
             theme::dimWrapped("%s", detail->rel.c_str());
-            if (const auto* info = detail->compilation) theme::dimWrapped("%s: %s", info->name.c_str(), info->games.c_str());
+            if (const auto& info = detail->compilation) theme::dimWrapped("%s: %s", info->name.c_str(), info->games.c_str());
             ImGui::PopTextWrapPos();
             const bool floppy = detail->media == Media::Floppy || detail->media == Media::Archive;
             const bool inA = floppy && libraryMountMatches(drives.front(), detail->path);

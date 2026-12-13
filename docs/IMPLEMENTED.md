@@ -1742,6 +1742,11 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   un son haché s'auto-explique désormais dans la console. Après un underrun, la
   ré-amorce est courte (~20 ms, au moins un bloc backend) au lieu de réimposer le
   coussin complet de 85 ms qui pouvait masquer une percussion ou une note entière.
+- **Bibliothèque et audio (bureau)** : le scan des dossiers et la lecture des
+  empreintes d'images tournent en arrière-plan. Le bureau garde la liste précédente
+  pendant l'actualisation et relève le résultat sans attendre le scan. Un balayage
+  périodique long pouvait vider l'anneau audio même si la boucle rattrapait ensuite
+  son retard et affichait 50 trames/s en moyenne.
 - **YM2149** : 3 voies carrées + bruit, enveloppe (R11-13, formes via Continue/Attack/
   Alternate/Hold), vitesse d'enveloppe corrigée (diviseur de pas). Backend miniaudio (CoreAudio).
   **`YM2149::reset()`** remet tous les registres à 0 (volumes 0 = SILENCE) et est appelé par
