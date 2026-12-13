@@ -201,7 +201,17 @@ struct LibraryDrive {
     CdRequest* cd = nullptr;
     int connect = -2;
     bool locked = false;
+    int floppy = -1;
 };
+
+bool libraryMountMatches(const LibraryDrive& drive, const std::string& path, const std::string& alias = {}) {
+    if (drive.mounted.empty()) return false;
+    if (path == drive.mounted || alias == drive.mounted) return true;
+    // Un chemin de dossier peut passer par un alias (/var et /private/var sur macOS).
+    // Réserver la comparaison de fichiers aux noms identiques parmi les lignes visibles.
+    return drive.floppy >= 0 && fs::path(path).filename() == fs::path(drive.mounted).filename()
+        && Fdc::sameHostFile(path, drive.mounted);
+}
 
 std::vector<LibraryDrive> libraryDrives(ConfigUi& ui) {
     using Media = LibraryMedia;
@@ -209,8 +219,8 @@ std::vector<LibraryDrive> libraryDrives(ConfigUi& ui) {
     const auto type = m.machineType();
     auto& scsi = m.bus.ttScsi;
     std::vector<LibraryDrive> drives = {
-        {Media::Floppy, "A:", m.fdc.mountedPath(0), &ui.reqMountA, &ui.reqEjectA},
-        {Media::Floppy, "B:", m.fdc.mountedPath(1), &ui.reqMountB, &ui.reqEjectB},
+        {Media::Floppy, "A:", m.fdc.mountedPath(0), &ui.reqMountA, &ui.reqEjectA, nullptr, -2, false, 0},
+        {Media::Floppy, "B:", m.fdc.mountedPath(1), &ui.reqMountB, &ui.reqEjectB, nullptr, -2, false, 1},
         {Media::Gemdos, "GEMDOS", m.gemdos.active() ? ui.curGemdos : "", &ui.reqMountGemdos, &ui.reqEjectGemdos},
         {Media::Cartridge, "Cartridge", m.bus.mountedCartPath(), &ui.reqMountCart, &ui.reqEjectCart}
     };
@@ -270,6 +280,20 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
             if (drive.locked && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
                 ImGui::SetTooltip("Disc locked by the Atari");
             ImGui::SameLine();
+            if (drive.floppy >= 0) {
+                auto& fdc = ui.machine->fdc;
+                const bool protectedDisk = fdc.diskWriteProtected(drive.floppy);
+                const bool forced = fdc.diskWriteProtectForced(drive.floppy);
+                ImGui::BeginDisabled(forced);
+                if (ImGui::Button(protectedDisk ? ICON_FA_LOCK "###WriteProtect" : ICON_FA_LOCK_OPEN "###WriteProtect"))
+                    fdc.setDiskWriteProtectTab(drive.floppy, !protectedDisk);
+                ImGui::EndDisabled();
+                if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+                    ImGui::SetTooltip("%s", forced ? "Write protection is required for this disk."
+                                                    : (protectedDisk ? "Write-protected. Click to allow writes."
+                                                                     : "Writable. Click to write-protect."));
+                ImGui::SameLine();
+            }
             ImGui::Text("%s  %s", drive.name.c_str(), fs::path(drive.mounted).filename().string().c_str());
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", drive.mounted.c_str());
             ImGui::PopID();
@@ -490,9 +514,8 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
         const LibraryDrive* preferred = nullptr;
         const auto ext = floppySearchKey(fs::path(en.path).extension().string());
         for (const auto& drive : drives) {
-            const bool matches = !drive.mounted.empty() &&
-                (en.path == drive.mounted || en.mountedAlias == drive.mounted);
-            if (matches && (drive.media == physical || (en.media == Media::Archive && drive.media == Media::Gemdos)))
+            if ((drive.media == physical || (en.media == Media::Archive && drive.media == Media::Gemdos))
+                && libraryMountMatches(drive, en.path, en.mountedAlias))
                 mounted = &drive;
             if (drive.media != physical) continue;
             if (physical == Media::Cd && drive.locked) continue;
@@ -607,7 +630,11 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
     };
 
     const Entry* detail = nullptr;
-    if (!selected.empty()) for (const Entry& e : cache) if (e.path == selected) { detail = &e; break; }
+    if (!selected.empty()) {
+        const auto visible = std::find_if(results.begin(), results.end(),
+                                          [&](const Result& r) { return cache[r.index].path == selected; });
+        if (visible != results.end()) detail = &cache[visible->index];
+    }
     const float detailH = detail ? ImGui::GetFontSize() * 9.0f + ImGui::GetStyle().ItemSpacing.y * 2 : 0.0f;
     const float footer = -(status.empty() ? 0.0f : ImGui::GetTextLineHeightWithSpacing()) - detailH;
     if (ImGui::BeginTable("Library media", 4, ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable | ImGuiTableFlags_Sortable |
@@ -659,8 +686,7 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
             if (const auto* info = detail->compilation) theme::dimWrapped("%s: %s", info->name.c_str(), info->games.c_str());
             ImGui::PopTextWrapPos();
             const bool floppy = detail->media == Media::Floppy || detail->media == Media::Archive;
-            const bool inA = !ui.machine->fdc.mountedPath(0).empty()
-                          && libraryPath(ui.machine->fdc.mountedPath(0)) == detail->path;
+            const bool inA = floppy && libraryMountMatches(drives.front(), detail->path);
             // Boutons à la suite, repliés quand le volet est étroit.
             const float right = ImGui::GetCursorScreenPos().x + ImGui::GetContentRegionAvail().x;
             bool first = true;

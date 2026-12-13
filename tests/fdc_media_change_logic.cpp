@@ -164,6 +164,39 @@ int testFdcMediaChange() {
                 r.live-t0>=100000&&r.live-t0<=140000,true);
         c.equal("WRITE TRACK protégé : WPRT",r.reg(0)&0x44,0x40);
     }
+    {
+        Rig r;
+        c.equal("montage pour la languette A", r.fdc.loadImage(path.string(), 0), true);
+        c.equal("montage pour la languette B", r.fdc.loadImage(pathB.string(), 1), true);
+        r.fdc.setDiskWriteProtectTab(0, true);
+        c.equal("languette A visible dans WPRT", wprt(r, 0), true);
+        c.equal("languette A sans effet sur B", wprt(r, 1), false);
+
+        r.select(5);
+        r.reg(4, 2);
+        r.mode(0x190); r.data(1);
+        r.mode(0x180); r.data(0xA8);
+        c.equal("WRITE SECTOR avec languette termine", r.finish(), true);
+        c.equal("WRITE SECTOR avec languette refuse", r.reg(0) & 0x5D, 0x40);
+        r.mode(0x180); r.data(0xF8);
+        c.equal("WRITE TRACK avec languette termine", r.finish(), true);
+        c.equal("WRITE TRACK avec languette refuse", r.reg(0) & 0x44, 0x40);
+
+        r.fdc.reset(true);
+        c.equal("reset garde la languette en place", wprt(r, 0), true);
+        c.equal("montage absent refuse", r.fdc.loadImage((work / "missing.st").string(), 0), false);
+        c.equal("montage refusé garde la languette", wprt(r, 0), true);
+        r.fdc.setDiskWriteProtectTab(0, false);
+        c.equal("ouvrir la languette rétablit WPRT", wprt(r, 0), false);
+        r.fdc.setDiskWriteProtectTab(0, true);
+        c.equal("remplacement A par une image en lecture seule", r.fdc.loadImage(ro.string(), 0), true);
+        r.fdc.setDiskWriteProtectTab(0, false);
+        c.equal("lecture seule imposée malgré la languette", r.fdc.diskWriteProtectForced(0), true);
+        r.fdc.eject(0);
+        c.equal("la protection imposée quitte le lecteur vide", r.fdc.diskWriteProtectForced(0), false);
+        c.equal("réinsertion de A", r.fdc.loadImage(path.string(), 0), true);
+        c.equal("la nouvelle disquette démarre déverrouillée", r.fdc.diskWriteProtected(0), false);
+    }
     std::fprintf(stderr,"[fdc-media-change] %d checks, %d FAIL\n",c.count,c.failures);return c.failures;
 }
 #ifdef NEOST_FDC_MEDIA_CHANGE_TEST_MAIN

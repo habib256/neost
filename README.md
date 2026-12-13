@@ -283,6 +283,10 @@ folders or ZIPs in `hd/`, and `.iso` or `.cue` images in `hd/` and `disks/`.
 On a Falcon or TT, select **Insert** to use an existing CD-ROM drive or attach one
 to a free target. Right-click a CD to choose the target.
 
+In **Mounted media**, the padlock beside each floppy's eject button toggles the
+write protection seen by the Atari. A floppy mounted read-only stays locked.
+The setting lasts until you eject or replace the floppy, and survives **Boot A:**.
+
 **Floppies.** Writes go back to the image — to a `.wd1772` side
 file for `.stx` and `.ipf`, which are never modified. A `.zip`, `.7z` or `.st.gz` works
 too: its images are unpacked once into `archives/` next to `neost.cfg`, the first in A,

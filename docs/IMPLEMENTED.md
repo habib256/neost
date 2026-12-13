@@ -1307,6 +1307,11 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   (mémorisé) ; API `Fdc::setFastFdc()`.
 - **Write-protect auto-détecté** depuis les droits du fichier ; **changement de média**
   (Mediach via bascule WPRT à l'éjection/insertion à chaud).
+- **Languette dans le bureau** (« Disk Library → Mounted media ») : cadenas par
+  disquette montée, pilotant le statut WPRT, les écritures de secteurs et le formatage.
+  La protection imposée par le montage reste active. La languette survit au reset
+  avec le média en place. Elle est remise à zéro lors d'un nouveau montage et ne
+  figure ni dans les préférences ni dans les états sauvegardés.
 - Formats : `.st` (brut), `.msa` (décompression RLE), `.dim` (en-tête 32 o retiré, port
   `floppies/dim.c` : ID 'BB', non compressé), `.stx` (Pasti) et `.ipf` (SPS/CAPS).
   Détection par CONTENU (indépendante de l'extension). Écritures recopiées dans le `.st`,
