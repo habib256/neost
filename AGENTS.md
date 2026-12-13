@@ -1,26 +1,13 @@
-# NeoST
+# NeoST — consignes pour agents
 
-Lire `CLAUDE.md` pour les conventions, les références et la méthode du projet.
+NeoST émule l’Atari ST, le Mega ST, le STE, le Mega STE, le TT030 et le Falcon030. C++17, projet solo, GPLv3.
 
-## Objectif matériel
+**Lire [`CLAUDE.md`](CLAUDE.md) avant toute action.** Malgré son nom, il vaut pour tout agent, quel que soit le modèle :
+règles, table de routage (quel document, quel code, quel banc pour chaque sujet), commandes et pièges. Il est la seule
+source : ne rien recopier ici.
 
-NeoST doit reproduire le comportement d'un véritable Atari ST et des variantes
-prises en charge. Le matériel réel prime sur Hatari : une erreur confirmée
-d'Hatari ne doit pas être portée dans NeoST. Corriger NeoST selon les preuves
-matérielles disponibles et documenter la divergence. Une concordance entre
-émulateurs ne suffit pas à établir l'exactitude matérielle ; si les preuves
-manquent, conserver explicitement l'incertitude.
+Si vous ne pouvez pas le lire, au minimum :
 
-## Graphify
-
-Une carte locale du code est disponible dans `graphify-out/`.
-- Pour une question ciblée, commencer par `graphify query`, `graphify explain`
-  ou `graphify path`, puis vérifier les sources indiquées.
-- Pour une vue générale, consulter `graphify-out/GRAPH_REPORT.md`.
-- Si `graphify-out/wiki/index.md` existe, utiliser cet index pour naviguer.
-- Après modification du code, lancer `graphify update .`, puis
-  `graphify export wiki` pour garder les vues à jour (sans appel API).
-- Ne pas utiliser le graphe comme preuve de sa propre exactitude ou de
-  l'exactitude matérielle de l'émulation.
-
-Périmètre et commandes : `docs/GRAPHIFY.md`.
+- Le vrai matériel prime sur les émulateurs. Ne jamais modifier une démo ou un jeu pour qu’il passe.
+- Ne jamais publier ni versionner de ROM Atari, de ROM Roland ou de jeu commercial.
+- Écrire le code commenté et la documentation en français, l’interface et les journaux en anglais.
