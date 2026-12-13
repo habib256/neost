@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -76,13 +77,17 @@ CASES = {
                        + ["item Disk Library>##DiskLibrarySearch", "wait 2", "click left", "wait 2", "type cuddly_demos", "wait 4",
                           "item ##Name", "wait 2", "click left", "wait 4", "item Insert in B", "wait 2"], ["[open]"], []),
 }
+# Trames émulées, en temps réel : les parcours longs d'abord nommés, 420 pour les autres.
+FRAMES = {"rewind-timeline": 700, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
+          "record-video": 520}
+WORKERS = 4
 # Échecs que le parcours provoque exprès.
 EXPECTED_FAILED = ("This slot is empty",)
 
 
 def run(gui, name, commands, expected, forbidden):
-    args = [gui, ROM, "--no-config", "--verbose", "--run-frames", "900"]
-    for command in commands:                       # une commande due attend la fin de la précédente
+    args = [gui, ROM, "--no-config", "--verbose", "--run-frames", str(FRAMES.get(name, 420))]
+    for command in commands + ["state journey-end"]:                       # une commande due attend la fin de la précédente
         args += ["--heat-at", "60", command]
     with tempfile.TemporaryDirectory(prefix="neost-gui-windows-") as tmp:
         disk = Path(tmp) / "opened.msa"            # une copie : l'émulateur écrit dans l'image montée
@@ -97,6 +102,8 @@ def run(gui, name, commands, expected, forbidden):
     errors = [l for l in log.splitlines() if "FAILED" in l and not any(e in l for e in EXPECTED_FAILED)]
     if done.returncode:
         errors.append(f"code {done.returncode}")
+    if "journey-end" not in log.replace("script: state journey-end", ""):
+        errors.append("le run s'est terminé avant la fin du script : allonger FRAMES")
     errors += [f"absent : {t}" for t in expected if t not in log]
     if name == "states-and-screenshot":
         if len(shots) != 1:
@@ -129,7 +136,9 @@ def labels_exist():
 
 def main():
     gui = sys.argv[1] if len(sys.argv) > 1 else str(ROOT / "build" / "neost")
-    ok = [labels_exist()] + [run(gui, name, *case) for name, case in CASES.items()]
+    ok = [labels_exist()]
+    with ThreadPoolExecutor(WORKERS) as pool:
+        ok += pool.map(lambda item: run(gui, item[0], *item[1]), CASES.items())
     print(f"{sum(ok)}/{len(ok)} parcours d'interface")
     return 0 if all(ok) else 1
 
