@@ -6,7 +6,7 @@ l'ordre inverse. Version courante : **0.7.6**.
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
 
-## 0.7.6 — Falcon au débit du fer, bibliothèque des médias, disquettes Steem STT (2026-12-12)
+## 0.7.6 — Falcon au débit du fer, bibliothèque des médias, disquettes Steem STT (2026-12-13)
 
 - **Bibliothèque des médias** : disquettes, disques durs, dossiers et ZIP GEMDOS, cartouches
   et CD-ROM dans une seule fenêtre, avec recherche, favoris et récents. Les médias montés
