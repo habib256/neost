@@ -712,6 +712,16 @@ static void handleQuickState(App& A) {
             A.stateMsgFrames = 240;
             std::fprintf(stderr, "[shot] %s\n", path.empty() ? "FAILED" : path.c_str());
         }
+        if (A.rewindTo >= 0) {
+            const std::size_t index = std::size_t(std::exchange(A.rewindTo, -1));
+            const int seconds = int(A.rewind.secondsAgo(index) + 0.5);
+            std::string why = "Not while debugging";
+            const bool ok = !A.dbgPaused && A.rewind.stepTo(machine, index, &why);
+            if (ok) A.cancelKioskInject();
+            A.stateMsg = ok ? "Back " + std::to_string(seconds) + " seconds" : why;
+            A.stateMsgFrames = ok ? 120 : 300;
+            std::fprintf(stderr, "[rewind] %s (%zu in ring)\n", ok ? A.stateMsg.c_str() : ("FAILED: " + why).c_str(), A.rewind.count());
+        }
         if (A.rewindReq) {
             A.rewindReq = false;
             std::string why = "Not while debugging";     // le pas-à-pas s'arrête en milieu de trame
@@ -824,7 +834,8 @@ static void drawMenuBar(App& A, Frame& F) {
         if (ImGui::BeginMenu("Machine")) {
             if (ImGui::MenuItem(A.dbgPaused ? ICON_FA_PLAY " Resume" : ICON_FA_PAUSE " Pause", "Ctrl+Alt+P"))
                 toggleDesktopPause(A);
-            if (ImGui::MenuItem(ICON_FA_HISTORY " Rewind", "Ctrl+Alt+R", false, A.rewind.count() > 0))
+            panel("rewind");
+            if (ImGui::MenuItem("Back one second", "Ctrl+Alt+R", false, A.rewind.count() > 0))
                 A.rewindReq = true;
             if (A.rewind.count() == 0) theme::tooltip("Turn it on in Configuration, Emulation.");
             theme::heading("Restart");
@@ -1110,9 +1121,9 @@ static void drawToolbar(App& A, Frame& F) {
     ImGui::SameLine();
     if (button(ICON_FA_REDO, "Warm reset: keeps RAM")) F.reqReset = true;
     ImGui::SameLine();
-    ImGui::BeginDisabled(A.rewind.count() == 0);
-    if (button(ICON_FA_HISTORY, "Rewind (Ctrl+Alt+R)")) A.rewindReq = true;
-    ImGui::EndDisabled();
+    if (button(ICON_FA_HISTORY, "Rewind: choose a moment (Ctrl+Alt+R: one second back)", A.showRewind ? &activeText : nullptr)) {
+        if (A.showRewind) A.showRewind = false; else showPanel(A, "rewind");
+    }
     ImGui::SameLine();
     if (button(A.dbgPaused ? ICON_FA_PLAY : ICON_FA_PAUSE,
                A.dbgPaused ? "Resume (Ctrl+Alt+P)" : "Pause (Ctrl+Alt+P)",
@@ -2083,7 +2094,7 @@ static std::vector<UiCommand> paletteCommands(App& A, Frame& F) {
     add("Machine", A.dbgPaused ? "Resume" : "Pause", "Ctrl+Alt+P", [&A] { toggleDesktopPause(A); });
     add("Machine", "Reset button (keeps memory)", "", [&F] { F.reqReset = true; });
     add("Machine", "Off and on again (clears memory)", "", [&F] { F.reqHardReset = F.userHardReset = true; });
-    add("Machine", "Rewind", "Ctrl+Alt+R", [&A] { A.rewindReq = true; }, A.rewind.count() > 0);
+    add("Machine", "Back one second", "Ctrl+Alt+R", [&A] { A.rewindReq = true; }, A.rewind.count() > 0);
     add("Machine", "Save state", "Ctrl+Alt+F5", [&A] { saveQuickState(A, "State saved"); });
     add("Machine", "Load state", "Ctrl+Alt+F7", [&A] { loadQuickState(A, "State restored"); });
     for (int i = 1; i < kStateSlots; ++i) {
@@ -2169,6 +2180,7 @@ static void drawDesktopChrome(App& A, Frame& F) {
     if (A.showRoms)   drawRomsWindow(A, cfgUi);
     if (A.showLevels) drawLevelsWindow(A, cfgUi);
     drawWelcomeWindow(A, cfgUi);
+    drawRewindWindow(A, cfgUi);
     consumeConfigRequests(A, F);
     consumeProfileRequests(A, F);
     drawSideWindows(A, F);

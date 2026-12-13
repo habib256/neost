@@ -9,6 +9,7 @@
 #include <set>
 
 #include "core/Machine.hpp"
+#include "core/Pacing.hpp"
 
 void Rewind::setEnabled(bool on) {
     enabled_ = on;
@@ -17,6 +18,7 @@ void Rewind::setEnabled(bool on) {
 
 void Rewind::clear() {
     ring_.clear();
+    now_ = 0.0;
     since_ = 0;
     justRestored_ = false;
 }
@@ -43,7 +45,7 @@ std::size_t Rewind::bytes() const {
     std::size_t total = 0;
     std::set<const Fdc::MediaCopy*> seen;      // une copie partagée ne compte qu'une fois
     for (const Snap& s : ring_) {
-        total += s.state.size();
+        total += s.state.size() + s.picture.size() * sizeof(uint32_t);
         for (const auto& disk : s.disk)
             if (disk && seen.insert(disk.get()).second) total += Fdc::mediaCopyBytes(*disk);
     }
@@ -58,6 +60,7 @@ void Rewind::onFrame(Machine& m) {
     if (!enabled_) return;
     justRestored_ = false;
     if (blocker(m)) { clear(); return; }
+    now_ += double(neost::pacing::frameNanos(m.frameCycles())) * 1e-9;
     if (since_ < interval_) ++since_;
     if (since_ < interval_) return;
     if (m.fdc.stxCommandActive()) return;      // réessai à la trame suivante
@@ -66,6 +69,16 @@ void Rewind::onFrame(Machine& m) {
     Snap snap;
     if (!m.saveState(snap.state)) return;
     snap.stxWrites = m.fdc.stxWrites();
+    snap.at = now_;
+    const uint32_t* px = m.shifter.pixels();
+    const int w = m.shifter.width(), h = m.shifter.height();
+    if (pictures_ && px && w >= kPictureW && h >= kPictureH) {
+        snap.picture.resize(std::size_t(kPictureW) * kPictureH);
+        for (int y = 0; y < kPictureH; ++y)
+            for (int x = 0; x < kPictureW; ++x)
+                snap.picture[std::size_t(y) * kPictureW + std::size_t(x)] =
+                    px[std::size_t((2 * y + 1) * h / (2 * kPictureH)) * std::size_t(w) + std::size_t((2 * x + 1) * w / (2 * kPictureW))];
+    }
     for (int drive = 0; drive < 2; ++drive) {
         const auto* previous = ring_.empty() ? nullptr : &ring_.back().disk[drive];
         if (previous && *previous
@@ -80,7 +93,37 @@ void Rewind::onFrame(Machine& m) {
     trim();
 }
 
+// Une écriture STX n'est pas réversible : ce qui la précède n'est plus accessible.
+void Rewind::dropIrreversible(const Machine& m) {
+    const uint64_t stx = m.fdc.stxWrites();
+    ring_.erase(std::remove_if(ring_.begin(), ring_.end(),
+                               [&](const Snap& s) { return s.stxWrites != stx; }),
+                ring_.end());
+}
+
 bool Rewind::stepBack(Machine& m, std::string* why) {
+    if (enabled_ && !blocker(m) && !m.parkedInInstruction()) dropIrreversible(m);
+    // L'instantané tout juste pris (ou tout juste restauré) ne ramènerait nulle part :
+    // on recule au précédent. Sans cela, un second appui resterait sur place.
+    // Le retrait n'a lieu qu'UNE FOIS la cible acceptée (restore) : retiré d'emblée,
+    // chaque appui sur un état refusé rognait l'anneau d'un instantané.
+    if (enabled_ && (ring_.empty() || (justRestored_ && ring_.size() == 1)) && !blocker(m) && !m.parkedInInstruction()) {
+        if (why) *why = "Nothing to rewind";
+        return false;
+    }
+    const bool skipLast = ring_.size() > 1 && (since_ == 0 || since_ < interval_ / 2);
+    return restore(m, ring_.size() - (skipLast ? 2 : ring_.empty() ? 0 : 1), why);
+}
+
+bool Rewind::stepTo(Machine& m, std::size_t index, std::string* why) {
+    if (index < ring_.size() && ring_[index].stxWrites != m.fdc.stxWrites()) {
+        if (why) *why = "The floppy has been written since";
+        return false;
+    }
+    return restore(m, index, why);
+}
+
+bool Rewind::restore(Machine& m, std::size_t index, std::string* why) {
     auto fail = [&](const char* reason) {
         if (why) *why = reason;
         return false;
@@ -90,21 +133,8 @@ bool Rewind::stepBack(Machine& m, std::string* why) {
     // Instruction garée : charger un état par-dessus couperait le blit sans reset, et
     // la reprise viendrait ensuite. Refusé tant qu'elle dure (avant toute remontée de média).
     if (m.parkedInInstruction()) return fail("Not during a long blitter transfer");
-
-    // Une écriture STX n'est pas réversible : ce qui la précède n'est plus accessible.
-    const uint64_t stx = m.fdc.stxWrites();
-    ring_.erase(std::remove_if(ring_.begin(), ring_.end(),
-                               [&](const Snap& s) { return s.stxWrites != stx; }),
-                ring_.end());
-    if (ring_.empty()) return fail("Nothing to rewind");
-
-    // L'instantané tout juste pris (ou tout juste restauré) ne ramènerait nulle part :
-    // on recule au précédent. Sans cela, un second appui resterait sur place.
-    // Le retrait n'a lieu qu'UNE FOIS la cible acceptée (plus bas) : retiré d'emblée,
-    // chaque appui sur un état refusé rognait l'anneau d'un instantané.
-    if (justRestored_ && ring_.size() == 1) return fail("Nothing to rewind");
-    const bool skipLast = ring_.size() > 1 && (since_ == 0 || since_ < interval_ / 2);
-    const Snap& target = skipLast ? ring_[ring_.size() - 2] : ring_.back();
+    if (index >= ring_.size()) return fail("Nothing to rewind");
+    const Snap& target = ring_[index];
     // L'en-tête AVANT le média : restoreMedia réécrit l'image et son fichier hôte, et un
     // état refusé ensuite (clé, carte réseau ou cartouche changée depuis la capture)
     // laissait une disquette du passé sous un TOS au présent — FAT en cache périmée.
@@ -117,7 +147,8 @@ bool Rewind::stepBack(Machine& m, std::string* why) {
         }))
         return fail(m.lastStateError().empty() ? "Floppy image is unavailable or incompatible"
                     : m.lastLoadReset() ? "State refused; the machine was reset" : "State refused");
-    if (skipLast) ring_.pop_back();
+    now_ = target.at;
+    ring_.erase(ring_.begin() + std::ptrdiff_t(index) + 1, ring_.end());
     since_ = 0;
     justRestored_ = true;
     return true;

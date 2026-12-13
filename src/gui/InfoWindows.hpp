@@ -17,6 +17,7 @@ void drawAboutWindow(App& A);
 void drawThanksWindow(App& A);
 void drawWelcomeWindow(App& A, ConfigUi& ui);
 void drawMessagesWindow(App& A);
+void drawRewindWindow(App& A, ConfigUi& ui);      // frise : pose A.rewindTo
 void collectMessages(App& A);                    // une fois par trame : A.stateMsg → journal
 void drawMessageToasts(App& A, float bottom);    // empilés vers le haut depuis `bottom`
 

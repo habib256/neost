@@ -64,6 +64,14 @@ CASES = {
     "find-a-setting": (palette("open configuration") + ["item Configuration>##cfgsearch", "wait 2", "click left", "wait 2",
                                                         "type scanlines", "wait 4"] + click("CRT look")
                        + ["item Configuration>*Auto zoom", "wait 2"], [], []),
+    "rewind-timeline": (palette("open rewind") + click("rewind>Keep the last moments in memory") + ["wait 260",
+                        "item rewind>##timeline", "wait 3", "click left", "wait 6"], ["[rewind] Back"], []),
+    # À l'arrêt l'émulation n'avance plus, seules les trames de l'interface comptent : le script finit par la reprise.
+    "debugger-margin": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 5", "key ctrl+alt+n", "wait 5",
+                        "item ##margin", "wait 2", "click left", "wait 3", "click left", "wait 3", "key ctrl+alt+p", "wait 5"],
+                        [], []),
+    "choose-a-pad": (palette("open joysticks") + click("Joystick>Choose a pad for port 1") + click("Joystick>Cancel")
+                     + ["item Joystick>Choose a pad for port 1", "wait 2"], [], []),
     "library-detail": (["key ctrl+alt+o", "wait 60"] + palette("close configuration")
                        + ["item Disk Library>##DiskLibrarySearch", "wait 2", "click left", "wait 2", "type cuddly_demos", "wait 4",
                           "item ##Name", "wait 2", "click left", "wait 4", "item Insert in B", "wait 2"], ["[open]"], []),

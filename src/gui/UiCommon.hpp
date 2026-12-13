@@ -80,6 +80,7 @@ inline constexpr char kLevelsWindowTitle[]    = ICON_FA_LAYER_GROUP " Emulation 
 inline constexpr char kShortcutsWindowTitle[] = ICON_FA_QUESTION " Keyboard shortcuts###shortcuts";
 inline constexpr char kAboutWindowTitle[]     = ICON_FA_INFO_CIRCLE " About NeoST###about";
 inline constexpr char kStatesWindowTitle[]    = ICON_FA_HISTORY " Saved states###states";
+inline constexpr char kRewindWindowTitle[]    = ICON_FA_HISTORY " Rewind###rewind";
 inline constexpr char kMessagesWindowTitle[]  = ICON_FA_INFO_CIRCLE " Messages###messages";
 inline constexpr char kWelcomeWindowTitle[]   = "Welcome###welcome";
 inline constexpr char kThanksWindowTitle[]    = ICON_FA_HEART " Thank you###thanks";

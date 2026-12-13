@@ -78,6 +78,7 @@ enum { KIOSK_PAGE_LIST = 0, KIOSK_PAGE_KEYS = 1, KIOSK_PAGE_QUIT = 2,
 enum { KIOSK_ZONE_LIST = 0, KIOSK_ZONE_ACTIONS = 1 };
 
 // Un message de l'émulateur (gui/MessagesWindow) ; `frames` : trames d'affichage restantes.
+struct ImFont;
 struct UiMessage { std::string text; std::time_t when = 0; int frames = 0, count = 1; bool warning = false; };
 
 struct App {
@@ -302,6 +303,12 @@ struct App {
     bool showHex = false, showCpu = false; // fenêtres d'inspection
     // Fenêtres d'information (gui/InfoWindows) : jamais persistées, on les ouvre pour consulter.
     bool showRoms = false, showLevels = false, showShortcuts = false, showAbout = false, showThanks = false;
+    bool showRewind = false;
+    int  rewindTo = -1;                    // instantané choisi sur la frise (gui/RewindWindow)
+    int  joyListen = -1;                   // port qui attend un appui sur une manette (fenêtre Joysticks), -1 = aucun
+    bool dbgRunTo = false;                 // « Run to this line » : point d'arrêt provisoire à dbgRunToAddr
+    uint32_t dbgRunToAddr = 0;
+    ImFont* monoFont = nullptr;            // chasse fixe : désassemblage, registres, mémoire
     bool showStates = false, showMessages = false, showWelcome = false;
     bool showPalette = false;              // palette de commandes (Ctrl+Alt+K)
     const char* panelFocus = nullptr;      // fenêtre à amener devant (gui/Panels), et essais restants

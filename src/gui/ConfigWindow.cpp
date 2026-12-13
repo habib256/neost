@@ -357,7 +357,8 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
     ImGui::InputTextWithHint("##cfgsearch", ICON_FA_SEARCH " Find a setting", query, sizeof query, ImGuiInputTextFlags_EscapeClearsAll);
     // Ancrée sur le côté, la fenêtre est étroite : la navigation se réduit aux icônes et laisse la place à la page.
     const bool narrow = ImGui::GetContentRegionAvail().x < ImGui::GetFontSize() * 42.0f;
-    ImGui::BeginChild("##cfgNav", ImVec2(ImGui::GetFontSize() * (narrow ? 2.2f : 10.5f), -footH), ImGuiChildFlags_None);
+    ImGui::BeginChild("##cfgNav", ImVec2(ImGui::GetFontSize() * (narrow ? 2.2f : 10.5f), -footH), ImGuiChildFlags_None,
+                      narrow ? ImGuiWindowFlags_NoScrollbar : ImGuiWindowFlags_None);   // la molette fait défiler les icônes
     const char* group = "";
     const Page* shown = &kPages[0];
     for (const Page& page : kPages) {

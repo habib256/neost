@@ -261,7 +261,7 @@ screen has the focus.
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd> | Pause / resume |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd> | Step one instruction while paused |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F5</kbd> / <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F7</kbd> | Save / load state |
-| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> | Rewind one second, when enabled in Configuration (floppy files included). Web: *Rewind* and *Back*; Android: *REWIND* |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> | Rewind one second, when enabled (floppy files included); *Machine → Rewind* shows every moment kept. Web: *Rewind* and *Back*; Android: *REWIND* |
 | <kbd>Alt</kbd>+<kbd>Enter</kbd> | Full screen and mouse capture; in the kiosk menu, back to the Atari |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> | Toggle kiosk (cabinet) mode |
 | <kbd>F11</kbd> | Keyboard joystick (arrows + right Alt/Option = fire) |

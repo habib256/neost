@@ -100,6 +100,7 @@ void drawHexViewer(App& A, Bus& bus) {
         return true;
     };
     ImDrawList* dl = ImGui::GetWindowDrawList();
+    ImGui::PushFont(A.monoFont, 0.0f);
     for (uint32_t row = 0; row < kRows; ++row) {
         const uint32_t addr = base + row * kRowBytes;
         char line[160];
@@ -130,7 +131,47 @@ void drawHexViewer(App& A, Bus& bus) {
         }
         ImGui::TextUnformatted(line);
     }
+    ImGui::PopFont();
     ImGui::End();
+}
+
+// Registres en chasse fixe ; à l'arrêt, ceux que le dernier pas a changés sont en couleur.
+static void drawRegisters(App& A, Cpu68k& cpu) {
+    static uint32_t before[18] = {}, now[18] = {};
+    uint32_t v[18];
+    for (int i = 0; i < 16; ++i) v[i] = cpu.reg(i);
+    v[16] = cpu.pc();
+    v[17] = cpu.sr();
+    if (std::memcmp(v, now, sizeof v)) { std::memcpy(before, now, sizeof now); std::memcpy(now, v, sizeof v); }
+    auto show = [&](const char* name, int i, int digits) {
+        ImGui::TextDisabled("%s", name);
+        ImGui::SameLine();
+        if (A.dbgPaused && now[i] != before[i]) ImGui::TextColored(theme::palette().warn, "%0*X", digits, now[i]);
+        else ImGui::Text("%0*X", digits, now[i]);
+    };
+    ImGui::PushFont(A.monoFont, 0.0f);
+    show("PC", 16, 8);
+    ImGui::SameLine();
+    show("  SR", 17, 4);
+    // SR décodé : mode, masque d'interruption, drapeaux.
+    const uint32_t sr = v[17];
+    ImGui::Text("%s  IPL %u ", sr & 0x2000 ? "supervisor" : "user", (sr >> 8) & 7u);
+    static constexpr char kFlags[] = "XNZVC";
+    for (int i = 0; i < 5; ++i) {
+        ImGui::SameLine();
+        ImGui::TextColored(sr >> (4 - i) & 1 ? theme::palette().accent : theme::palette().dim, "%c", kFlags[i]);
+    }
+    for (int i = 0; i < 8; ++i) {
+        char name[4];
+        std::snprintf(name, sizeof name, "D%d", i);
+        show(name, i, 8);
+        ImGui::SameLine();
+        std::snprintf(name, sizeof name, "A%d", i);
+        ImGui::TextUnformatted(" ");
+        ImGui::SameLine();
+        show(name, i + 8, 8);
+    }
+    ImGui::PopFont();
 }
 
 const char* cpuWindowTitle(const Machine& m) {
@@ -160,20 +201,19 @@ void drawCpuState(App& A, Cpu68k& cpu, bool& reqReset) {
                             " (some demos halt on Mega ST/STE - faithfully).");
         ImGui::Separator();
     }
-    ImGui::Text("PC = %08X    SR = %04X", cpu.pc(), cpu.sr());
-    ImGui::Separator();
-    for (int i = 0; i < 8; ++i)
-        ImGui::Text("D%d=%08X   A%d=%08X", i, cpu.reg(i), i, cpu.reg(i + 8));
+    drawRegisters(A, cpu);
     // 68030 (TT, Falcon) : piles, registres de contrôle (MOVEC), PMMU et coprocesseur. Le
     // texte est celui de --inspect-at du headless (core/DebugReport), lu sans effet de bord.
     const Cpu68k::Regs030 r = cpu.regs030();
     if (r.cpu030) {
         ImGui::Separator();
+        ImGui::PushFont(A.monoFont, 0.0f);
         ImGui::Text("USP=%08X  ISP=%08X  MSP=%08X", r.usp, r.isp, r.msp);
         ImGui::Text("VBR=%08X  SFC=%u  DFC=%u", r.vbr, r.sfc, r.dfc);
         ImGui::Text("CACR=%08X  CAAR=%08X", r.cacr, r.caar);
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip("CACR: I-cache %s, D-cache %s", (r.cacr & 1) ? "on" : "off", (r.cacr & 0x100) ? "on" : "off");
+        ImGui::PopFont();
         if (ImGui::CollapsingHeader("PMMU")) {
             static uint32_t logical = 0;
             ImGui::SetNextItemWidth(ImGui::CalcTextSize("00000000").x + 24.0f);
@@ -215,8 +255,91 @@ void drawJoyDirLed(const char* label, bool on) {
     ImGui::SameLine();
 }
 
+// Un joystick d'Atari vu de dessus : le manche penche, le bouton s'allume.
+static void drawStick(uint8_t v, float size) {
+    const theme::Palette& p = theme::palette();
+    const ImVec2 at = ImGui::GetCursorScreenPos();
+    ImDrawList* d = ImGui::GetWindowDrawList();
+    const ImVec2 end(at.x + size, at.y + size), mid(at.x + size * 0.5f, at.y + size * 0.56f);
+    d->AddRectFilled(at, end, ImGui::GetColorU32(ImGuiCol_FrameBg), size * 0.12f);
+    d->AddRect(at, end, ImGui::GetColorU32(p.line), size * 0.12f);
+    const float lean = size * 0.17f;
+    const float dx = float(bool(v & stjoy::RIGHT)) - float(bool(v & stjoy::LEFT)), dy = float(bool(v & stjoy::DOWN)) - float(bool(v & stjoy::UP));
+    const float k = dx != 0.0f && dy != 0.0f ? 0.72f : 1.0f;
+    const ImVec2 tip(mid.x + dx * lean * k, mid.y + dy * lean * k);
+    d->AddCircleFilled(mid, size * 0.27f, ImGui::GetColorU32(ImGuiCol_WindowBg));
+    d->AddLine(mid, tip, ImGui::GetColorU32(p.dim), size * 0.11f);
+    d->AddCircleFilled(tip, size * 0.13f, ImGui::GetColorU32(v & 0x0F ? p.accent : p.text));
+    d->AddCircleFilled(ImVec2(at.x + size * 0.17f, at.y + size * 0.17f), size * 0.085f, ImGui::GetColorU32(v & stjoy::FIRE ? p.danger : p.ledOff));
+    ImGui::Dummy(ImVec2(size, size));
+}
+
+// Une manette vient-elle d'être pressée ? Son numéro, ou -1. Les boutons déjà tenus à l'ouverture ne comptent pas.
+static int padJustPressed(bool restart) {
+    static uint32_t held[GLFW_JOYSTICK_LAST + 1] = {};
+    int found = -1;
+    for (int jid = GLFW_JOYSTICK_1; jid <= GLFW_JOYSTICK_LAST; ++jid) {
+        int n = 0;
+        const unsigned char* b = glfwJoystickPresent(jid) ? glfwGetJoystickButtons(jid, &n) : nullptr;
+        uint32_t now = 0;
+        for (int i = 0; b && i < n && i < 32; ++i) if (b[i]) now |= 1u << i;
+        if (!restart && found < 0 && (now & ~held[jid])) found = jid;
+        held[jid] = now;
+    }
+    return found;
+}
+
 void drawJoystickWindow(App& A, GLFWwindow* win, uint8_t lastJoy0, uint8_t lastJoy1) {
-    ImGui::Begin("Joystick", &A.showJoy);
+    if (!ImGui::Begin("Joystick", &A.showJoy)) { A.joyListen = -1; ImGui::End(); return; }
+
+    // Les deux ports, tels que le ST les reçoit, et qui les tient.
+    int8_t roles[GLFW_JOYSTICK_LAST + 1], assigned[GLFW_JOYSTICK_LAST + 1];
+    joyResolveRoles(A, roles);
+    stjoy::resolveAssign(roles, assigned, A.port0Auto);
+    if (A.joyListen >= 0) {
+        const int jid = padJustPressed(false);
+        if (jid >= 0) {
+            const int8_t role = A.joyListen ? stjoy::ROLE_PORT1 : stjoy::ROLE_PORT0;
+            for (auto it = A.joyRoleByGuid.begin(); it != A.joyRoleByGuid.end();)      // une seule manette par port
+                it = it->second == role ? A.joyRoleByGuid.erase(it) : std::next(it);
+            A.joyRoleByGuid[joyGuid(jid)] = role;
+            A.joyCfgDirty = true;
+            A.joyListen = -1;
+        } else if (ImGui::IsKeyPressed(ImGuiKey_Escape)) A.joyListen = -1;
+    }
+    const float em = ImGui::GetFontSize(), size = em * 6.0f;
+    for (const int port : {1, 0}) {
+        ImGui::PushID(port);
+        drawStick(port ? lastJoy1 : lastJoy0, size);
+        ImGui::SameLine();
+        ImGui::BeginGroup();
+        ImGui::TextUnformatted(port ? "Port 1, where games expect the joystick" : "Port 0, shared with the mouse");
+        std::string who;
+        for (int jid = GLFW_JOYSTICK_1; jid <= GLFW_JOYSTICK_LAST; ++jid)
+            if (glfwJoystickPresent(jid) && assigned[jid] == port) {
+                const char* name = glfwGetGamepadName(jid);
+                if (!name) name = glfwGetJoystickName(jid);
+                who += (who.empty() ? "" : ", ") + std::string(name ? name : "unnamed pad");
+            }
+        if (A.kbdJoy && A.kbdJoyPort == port) who += (who.empty() ? "" : ", ") + std::string("keyboard: arrows and right Alt");
+        if (who.empty()) ImGui::TextDisabled("Nothing plugged in");
+        else             ImGui::TextUnformatted(who.c_str());
+        if (A.joyListen == port) {
+            ImGui::TextColored(theme::palette().accent, "Press any button on the pad...");
+            ImGui::SameLine();
+            if (ImGui::SmallButton("Cancel")) A.joyListen = -1;
+        } else if (ImGui::SmallButton(port ? "Choose a pad for port 1" : "Choose a pad for port 0")) {
+            A.joyListen = port;
+            padJustPressed(true);
+        }
+        ImGui::EndGroup();
+        ImGui::PopID();
+    }
+    if (!A.joyRoleByGuid.empty()) {
+        if (ImGui::SmallButton("Forget these choices")) { A.joyRoleByGuid.clear(); A.joyCfgDirty = true; }
+        theme::tooltip("Back to automatic: the first pad takes port 1");
+    }
+    ImGui::Separator();
 
     // --- Réglages (modifient les globals ; resauve via A.joyCfgDirty) -----------
     if (ImGui::Checkbox("Keyboard emulation (arrows + right Alt)", &A.kbdJoy)) A.joyCfgDirty = true;
@@ -234,6 +357,7 @@ void drawJoystickWindow(App& A, GLFWwindow* win, uint8_t lastJoy0, uint8_t lastJ
 
     ImGui::Separator();
 
+    if (!ImGui::CollapsingHeader("Details of each pad")) { ImGui::End(); return; }
     // --- Sortie réellement envoyée au ST (le plus important) --------------------
     auto decodeRow = [](const char* who, uint8_t v) {
         ImGui::Text("%s  $%02X :", who, v); ImGui::SameLine();
@@ -253,10 +377,7 @@ void drawJoystickWindow(App& A, GLFWwindow* win, uint8_t lastJoy0, uint8_t lastJ
     // --- État brut de chaque manette présente -----------------------------------
     // Port affiché = affectation EFFECTIVE (joymap + AUTO), comme la page kiosque —
     // l'ordre d'énumération mentait dès qu'un rôle était épinglé (PORT 0/OFF).
-    int8_t joyRoles[GLFW_JOYSTICK_LAST + 1];
-    joyResolveRoles(A, joyRoles);
-    int8_t joyAssign[GLFW_JOYSTICK_LAST + 1];
-    stjoy::resolveAssign(joyRoles, joyAssign, A.port0Auto);
+    const int8_t* joyAssign = assigned;
     int nPresent = 0;
     for (int jid = GLFW_JOYSTICK_1; jid <= GLFW_JOYSTICK_LAST; ++jid) {
         if (!glfwJoystickPresent(jid)) continue;
@@ -352,6 +473,9 @@ void drawDebugger(App& A, Machine& machine) {
         A.dbgViewAddr = A.gotoDisasmAddr & machine.bus.addressMask() & ~1u;   // instructions aux adresses paires
     }
 
+    // Arrêt provisoire de « Run to this line » : retiré dès que la machine s'arrête, là ou ailleurs.
+    if (A.dbgPaused && A.dbgRunTo) { cpu.clearBreakpoint(A.dbgRunToAddr); A.dbgRunTo = false; }
+
     // --- État + transport -----------------------------------------------------
     if (A.dbgPaused) {
         ImGui::TextColored(theme::palette().warn,
@@ -387,8 +511,100 @@ void drawDebugger(App& A, Machine& machine) {
     }
     ImGui::Separator();
 
+    // --- Désassemblage, registres à côté (ou au-dessus quand la fenêtre est étroite) ---
+    // Autour du PC, ou à partir d'une adresse choisie (saut depuis la carte de
+    // chaleur, ou saisie) : « Follow PC » y revient. La lecture passe par
+    // Cpu68k::disassemble (peek, sans effet de bord) quelle que soit l'adresse.
+    // Clic dans la marge : point d'arrêt. Clic droit sur une ligne : ce qu'on peut en faire.
+    const uint32_t pc = cpu.pc();
+    static char viewBuf[24] = "";
+    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 13);
+    if (ImGui::InputTextWithHint("##dasmgoto", "show code at (hex/symbol)", viewBuf, sizeof viewBuf,
+                                 ImGuiInputTextFlags_EnterReturnsTrue) && viewBuf[0]) {
+        uint32_t a = 0;
+        // Symbole chargé d'abord, puis hexadécimal strict (watchspec::parseAddressOrSymbol).
+        if (neost::watchspec::parseAddressOrSymbol(
+                viewBuf, [&](const std::string& n, uint32_t& o) { return A.symbols.lookup(n, o); }, a)) {
+            A.dbgFollowPc = false;
+            A.dbgViewAddr = a & machine.bus.addressMask() & ~1u;
+            viewBuf[0] = '\0';
+        }
+    }
+    if (ImGui::IsItemDeactivated()) ImGui::SetWindowFocus(nullptr);   // rend le clavier au ST
+    ImGui::SameLine();
+    if (A.dbgFollowPc) ImGui::TextDisabled("at the program counter");
+    else {
+        if (ImGui::Button("Follow PC")) A.dbgFollowPc = true;
+        theme::tooltip("Show the code at the program counter again.");
+    }
+    const float em = ImGui::GetFontSize(), charW = [&] {
+        ImGui::PushFont(A.monoFont, 0.0f);
+        const float w = ImGui::CalcTextSize("0").x;
+        ImGui::PopFont();
+        return w;
+    }();
+    // Fenêtre haute : les listes de points d'arrêt restent visibles dessous. Fenêtre basse (ancrée) : tout au code.
+    const float regsW = charW * 28 + em * 2, room = ImGui::GetContentRegionAvail().y;
+    const float viewH = std::max(em * 10, room - (room > em * 24 ? em * 10 : em));
+    const bool side = ImGui::GetContentRegionAvail().x > regsW + charW * 44;
+    if (!side) drawRegisters(A, cpu);
+    if (ImGui::BeginChild("##disasm", ImVec2(side ? -regsW : 0.0f, viewH), ImGuiChildFlags_Borders)) {
+        ImGui::PushFont(A.monoFont, 0.0f);
+        uint32_t addr = A.dbgFollowPc ? pc : A.dbgViewAddr;
+        const float rowH = ImGui::GetTextLineHeightWithSpacing(), margin = em * 1.3f;
+        const int rows = std::clamp(int(ImGui::GetContentRegionAvail().y / rowH), 8, 80);
+        ImDrawList* draw = ImGui::GetWindowDrawList();
+        for (int i = 0; i < rows; ++i) {
+            char dis[256];
+            int len = cpu.disassemble(dis, addr);
+            if (len <= 0) len = 2;
+            const bool isPc = addr == pc, isView = !A.dbgFollowPc && addr == A.dbgViewAddr, hasBp = cpu.hasBreakpoint(addr);
+            ImGui::PushID(int(i));
+            const ImVec2 at = ImGui::GetCursorScreenPos();
+            if (ImGui::InvisibleButton("##margin", ImVec2(margin, ImGui::GetTextLineHeight()))) {
+                if (hasBp) cpu.clearBreakpoint(addr); else cpu.setBreakpoint(addr);
+            }
+            const bool over = ImGui::IsItemHovered();
+            if (hasBp || over)
+                draw->AddCircleFilled(ImVec2(at.x + margin * 0.42f, at.y + ImGui::GetTextLineHeight() * 0.5f), em * 0.3f,
+                                      ImGui::GetColorU32(hasBp ? theme::palette().danger : theme::palette().ledOff));
+            ImGui::SameLine(0.0f, 0.0f);
+            char line[460];
+            const std::string sym = symLabel(addr);
+            std::snprintf(line, sizeof line, "%c %0*X%s  %s", isPc ? '>' : isView ? '*' : ' ', aw, addr, sym.c_str(), dis);
+            if (isPc) ImGui::PushStyleColor(ImGuiCol_Text, theme::palette().ok);
+            else if (isView) ImGui::PushStyleColor(ImGuiCol_Text, theme::palette().warn);
+            ImGui::Selectable(line, isPc);
+            if (isPc || isView) ImGui::PopStyleColor();
+            ImGui::PopFont();
+            if (ImGui::BeginPopupContextItem("line")) {
+                if (ImGui::MenuItem("Run to this line", nullptr, false, A.dbgPaused && !isPc)) {
+                    if (!hasBp) { cpu.setBreakpoint(addr); A.dbgRunTo = true; A.dbgRunToAddr = addr; }
+                    cpu.clearBreakpointHit();
+                    if (machine.bus.dsp) machine.dsp.resumeFromBreak();
+                    A.dbgPaused = false;
+                }
+                if (ImGui::MenuItem(hasBp ? "Remove the breakpoint" : "Stop here every time")) {
+                    if (hasBp) cpu.clearBreakpoint(addr); else cpu.setBreakpoint(addr);
+                }
+                if (ImGui::MenuItem("Show in memory")) requestMemoryView(A, addr);
+                ImGui::EndPopup();
+            }
+            ImGui::PushFont(A.monoFont, 0.0f);
+            ImGui::PopID();
+            addr += uint32_t(len);
+        }
+        ImGui::PopFont();
+    }
+    ImGui::EndChild();
+    if (side) {
+        ImGui::SameLine();
+        if (ImGui::BeginChild("##regs", ImVec2(0, viewH))) drawRegisters(A, cpu);
+        ImGui::EndChild();
+    }
+
     // --- Symboles : chargement (.sym nm-style ou exécutable TOS) + bp par nom --
-    ImGui::Text("Symbols (%zu)", A.symbols.count());
+    if (ImGui::CollapsingHeader(("Symbols (" + std::to_string(A.symbols.count()) + ")###symbols").c_str())) {
     static char symPath[512] = "";
     static char symBaseBuf[16] = "";
     ImGui::SetNextItemWidth(220.0f);
@@ -412,7 +628,7 @@ void drawDebugger(App& A, Machine& machine) {
         uint32_t a = 0;
         if (A.symbols.lookup(symBp, a)) { cpu.setBreakpoint(a); symBp[0] = '\0'; }
     }
-    ImGui::Separator();
+    }
 
     // --- Breakpoints : ajout + liste ------------------------------------------
     ImGui::Text("Breakpoints (%d)", cpu.breakpointCount());
@@ -505,62 +721,6 @@ void drawDebugger(App& A, Machine& machine) {
     ImGui::EndChild();
     ImGui::Separator();
 
-    // --- Désassemblage (clic sur une ligne = toggle breakpoint) ----------------
-    // Autour du PC, ou à partir d'une adresse choisie (saut depuis la carte de
-    // chaleur, ou saisie) : « Follow PC » y revient. La lecture passe par
-    // Cpu68k::disassemble (peek, sans effet de bord) quelle que soit l'adresse.
-    const uint32_t pc = cpu.pc();
-    if (A.dbgFollowPc) {
-        ImGui::TextDisabled("Disassembly at PC (click = toggle a breakpoint)");
-    } else {
-        ImGui::TextColored(theme::palette().warn, "Disassembly at $%0*X%s", aw, A.dbgViewAddr,
-                           symLabel(A.dbgViewAddr).c_str());
-        ImGui::SameLine();
-        if (ImGui::SmallButton("Follow PC")) A.dbgFollowPc = true;
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip("Show the code at the program counter again.");
-    }
-    static char viewBuf[24] = "";
-    ImGui::SetNextItemWidth(160.0f);
-    if (ImGui::InputTextWithHint("##dasmgoto", "show code at (hex/symbol)", viewBuf, sizeof viewBuf,
-                                 ImGuiInputTextFlags_EnterReturnsTrue) && viewBuf[0]) {
-        uint32_t a = 0;
-        // Symbole chargé d'abord, puis hexadécimal strict (watchspec::parseAddressOrSymbol).
-        if (neost::watchspec::parseAddressOrSymbol(
-                viewBuf, [&](const std::string& n, uint32_t& o) { return A.symbols.lookup(n, o); }, a)) {
-            A.dbgFollowPc = false;
-            A.dbgViewAddr = a & machine.bus.addressMask() & ~1u;
-            viewBuf[0] = '\0';
-        }
-    }
-    if (ImGui::IsItemDeactivated()) ImGui::SetWindowFocus(nullptr);   // rend le clavier au ST
-    if (ImGui::BeginChild("##disasm", ImVec2(0, 0), true)) {
-        const uint32_t start = A.dbgFollowPc ? pc : A.dbgViewAddr;
-        uint32_t addr = start;
-        for (int i = 0; i < 24; ++i) {
-            char dis[256];
-            int len = cpu.disassemble(dis, addr);
-            if (len <= 0) len = 2;
-            const bool isPc  = (addr == pc);
-            const bool isView = !A.dbgFollowPc && addr == A.dbgViewAddr;
-            const bool hasBp = cpu.hasBreakpoint(addr);
-            char line[300];
-            std::snprintf(line, sizeof line, "%s %s $%0*X%s  %s",
-                          hasBp ? ICON_FA_TIMES : "  ", isPc ? ">" : isView ? "*" : " ", aw, addr,
-                          symLabel(addr).c_str(), dis);
-            const bool colored = hasBp || isPc || isView;
-            if (hasBp) ImGui::PushStyleColor(ImGuiCol_Text, theme::palette().danger);
-            else if (isPc) ImGui::PushStyleColor(ImGuiCol_Text, theme::palette().ok);
-            else if (isView) ImGui::PushStyleColor(ImGuiCol_Text, theme::palette().warn);
-            ImGui::PushID(int(i));
-            if (ImGui::Selectable(line, isPc || isView)) {
-                if (hasBp) cpu.clearBreakpoint(addr); else cpu.setBreakpoint(addr);
-            }
-            ImGui::PopID();
-            if (colored) ImGui::PopStyleColor();
-            addr += (uint32_t)len;
-        }
-    }
-    ImGui::EndChild();
     ImGui::End();
 }
 

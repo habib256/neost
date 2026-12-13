@@ -16,6 +16,8 @@ const Panel kPanels[] = {
      "Machine, memory, screen, sound, devices", &App::showCfg},
     {"states", ICON_FA_HISTORY, "Saved states", "Everyday", kStatesWindowTitle,
      "Ten places to freeze the machine, with a picture of each", &App::showStates},
+    {"rewind", ICON_FA_HISTORY, "Rewind", "Everyday", kRewindWindowTitle,
+     "Go back to any of the last seconds, chosen by its picture", &App::showRewind},
     {"roms", ICON_FA_MICROCHIP, "ROMs", "Everyday", kRomsWindowTitle,
      "Which ROM images you have, which model each one runs, and what is missing", &App::showRoms},
     {"levels", ICON_FA_LAYER_GROUP, "Emulation levels", "Everyday", kLevelsWindowTitle,
@@ -82,7 +84,7 @@ void applyLayout(App& A, const char* id) {
     A.showKbd = studio;
     A.showBitmap = A.showChips = A.showHeat = A.showJoy = A.showPrinter = A.showCrt = false;
     A.showRoms = A.showLevels = A.showShortcuts = A.showAbout = A.showThanks = false;
-    A.showStates = A.showMessages = A.showWelcome = false;
+    A.showRewind = A.showStates = A.showMessages = A.showWelcome = false;
     if (studio) { A.cfgPage = kCfgMidi; showPanel(A, "config"); A.panelFocusTries = 5; }
     A.dockLayout = id;
     A.dockReset = A.dockOn;

@@ -45,7 +45,15 @@ public:
     void onFrame(Machine& m);
     // Revient d'un cran. Faux, avec la raison en anglais (interface), si c'est impossible.
     bool stepBack(Machine& m, std::string* why = nullptr);
+    // Revient à l'instantané `index` (0 = le plus ancien) ; les plus récents sont oubliés.
+    bool stepTo(Machine& m, std::size_t index, std::string* why = nullptr);
     void clear();
+
+    // Frise de l'interface : une petite image par instantané, si demandé.
+    static constexpr int kPictureW = 160, kPictureH = 100;   // 64 Ko, sur 1 à 5 Mo d'état
+    void   setPictures(bool on) { pictures_ = on; }
+    double secondsAgo(std::size_t index) const { return index < ring_.size() ? now_ - ring_[index].at : 0.0; }
+    const std::vector<uint32_t>& picture(std::size_t index) const { return ring_[index].picture; }   // 0xAARRGGBB, ou vide
 
     std::size_t count() const { return ring_.size(); }
     uint64_t taken() const { return taken_; }    // instantanés pris depuis le lancement
@@ -58,11 +66,17 @@ private:
         std::vector<uint8_t> state;
         std::shared_ptr<const Fdc::MediaCopy> disk[2];
         uint64_t stxWrites = 0;
+        double   at = 0.0;                     // temps émulé, en secondes
+        std::vector<uint32_t> picture;
     };
     void trim();
+    void dropIrreversible(const Machine& m);
+    bool restore(Machine& m, std::size_t index, std::string* why);
 
     std::deque<Snap> ring_;
     bool        enabled_ = false;
+    bool        pictures_ = false;
+    double      now_ = 0.0;                    // temps émulé écoulé depuis clear()
     bool        justRestored_ = false;         // aucun progrès depuis la dernière reprise
     int         interval_ = kDefaultInterval;
     int         since_ = 0;                    // trames depuis le dernier instantané ou retour

@@ -97,7 +97,8 @@ src/
     Panels.{hpp,cpp}        Liste unique des fenêtres : menu Window, palette de commandes, dispositions.
     InfoWindows.hpp         Fenêtres ROMs, Emulation levels, Thank you, About, raccourcis ; palette.
                             (RomsWindow.cpp, LevelsWindow.cpp, HelpWindows.cpp, Credits.hpp) ; accueil et
-                            journal des messages (WelcomeWindow.cpp, MessagesWindow.cpp).
+                            journal des messages (WelcomeWindow.cpp, MessagesWindow.cpp) ; frise du retour
+                            arrière (RewindWindow.cpp, sur core/Rewind).
     StateSlots.{hpp,cpp}    Emplacements d'états avec vignette ; captures d'écran en PNG.
     VideoRecorder.{hpp,cpp} Enregistrement AVI : fil de compression, son pour horloge (util/AviWriter).
     SettingsIndex.hpp       Réglages et mots associés : recherche de Configuration et palette.

@@ -589,6 +589,7 @@ int appInit(App& A, int argc, char** argv) {
         machine.setTtRamSize(std::size_t(cfg.ttRamMiB) << 20);
     machine.bus.setTtHdFloppy(!cfg.ttFloppyDd);
     A.hardwareOptionsApply();   // coprocesseur et moniteur du Falcon, avant le résumé ci-dessous
+    A.rewind.setPictures(true);
     A.rewind.setEnabled(cfg.rewind || A.rewindAt > 0);
     if (neost::log::verbose())
         std::fprintf(stderr, "[main] CPU core: %s | machine: %s | RAM: %s\n",
@@ -905,6 +906,7 @@ int appInit(App& A, int argc, char** argv) {
                          faPath.c_str());
         }
     }
+    A.monoFont = ImGui::GetIO().Fonts->AddFontDefaultVector();   // incorporée à ImGui : aucun fichier de plus
     theme::apply(cfg.uiAccent, cfg.uiScale);
     // Captures de l'interface (--shot-window) : ouvre ces fenêtres, « roms,levels ».
     if (const char* open = std::getenv("NEOST_UI_OPEN")) {

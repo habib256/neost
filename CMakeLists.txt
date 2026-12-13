@@ -995,7 +995,7 @@ add_executable(neost
     src/gui/ConfigWindow.cpp
     src/gui/CrtUi.cpp
     src/gui/Theme.cpp src/gui/Panels.cpp src/gui/RomsWindow.cpp src/gui/LevelsWindow.cpp src/gui/HelpWindows.cpp
-    src/gui/WelcomeWindow.cpp src/gui/MessagesWindow.cpp src/gui/StateSlots.cpp src/gui/FileDialog.cpp src/gui/VideoRecorder.cpp
+    src/gui/WelcomeWindow.cpp src/gui/MessagesWindow.cpp src/gui/StateSlots.cpp src/gui/FileDialog.cpp src/gui/VideoRecorder.cpp src/gui/RewindWindow.cpp
     src/gui/DebugWindows.cpp
     src/gui/ChipWindows.cpp   # fenêtre Chips : vues des puces (DSP, VIDEL, PMMU, NVRAM…)
     src/gui/PrinterWindow.cpp # fenêtre Printer : FX-80 et aperçu de la feuille
@@ -1073,7 +1073,7 @@ set_source_files_properties(src/main.cpp src/audio/DriveSound.cpp
     src/gui/App.cpp src/gui/AppInit.cpp src/gui/AppLoop.cpp
     src/gui/ConfigWindow.cpp src/gui/CrtUi.cpp
     src/gui/Theme.cpp src/gui/Panels.cpp src/gui/RomsWindow.cpp src/gui/LevelsWindow.cpp src/gui/HelpWindows.cpp
-    src/gui/WelcomeWindow.cpp src/gui/MessagesWindow.cpp src/gui/StateSlots.cpp src/gui/FileDialog.cpp src/gui/VideoRecorder.cpp
+    src/gui/WelcomeWindow.cpp src/gui/MessagesWindow.cpp src/gui/StateSlots.cpp src/gui/FileDialog.cpp src/gui/VideoRecorder.cpp src/gui/RewindWindow.cpp
     src/gui/DebugWindows.cpp src/gui/ChipWindows.cpp src/gui/PrinterWindow.cpp src/gui/HeatMapWindow.cpp src/gui/HeatMapCanvas.cpp
     src/gui/HeatMapHarness.cpp src/gui/ImGuiProbe.cpp
     src/gui/DockLayout.cpp src/gui/InputCallbacks.cpp
