@@ -89,7 +89,7 @@ def hardware_disk(vertical=False):
     return build_floppy(header + code, 'OSSCVERT' if vertical else 'OSSC224')
 
 
-def vertical_cartridge(open_borders):
+def vertical_cartridge(open_borders, marker=None):
     # Le test 3 de DHS publie les hauteurs et décrit des rasters HBL. Cette
     # cartouche indépendante ouvre les deux bords et marque la bande du haut.
     a = Assembler()
@@ -98,23 +98,33 @@ def vertical_cartridge(open_borders):
     a.byte(0x8201, 2); a.byte(0x8203, 0)
     a.vector(0x68, 'irq'); a.vector(0x70, 'irq')
     a.w(0x207c); a.long(0x20000)
-    vertical_pattern(a, open_borders)
+    vertical_pattern(a, open_borders, marker)
     return a.finish()[0]
 
 
-def vertical_pattern(a, open_borders):
-    a.word(0x825e, 0x700)
+def vertical_pattern(a, open_borders, marker=None):
+    a.word(0x825e, 0x700 if marker is None else 0)
     a.w(0x72ff, 0x303c, 16000)
     a.label('fill'); a.w(0x20c1); a.branch(0x51c8, 'fill')
     a.label('frame'); a.w(0x4e72, 0x2300)  # STOP jusqu’à la VBL
-    a.word(0x8240, 0x070)
+    a.word(0x8240, 0x070 if marker is None else 0)
     def hbl(count):
         a.w(*([0x4e72, 0x2100] * count))
-    hbl(29); a.word(0x8240, 0x007)
+    hbl(29); a.word(0x8240, 0x007 if marker is None else 0)
     a.byte(0x820a, 0 if open_borders else 2)
     hbl(10); a.byte(0x820a, 2)
-    hbl(220); a.byte(0x820a, 0 if open_borders else 2)
+    # Le changement de palette dure une HBL et touche deux lignes successives.
+    def stripe():
+        a.word(0x825e, 0x700)
+        hbl(1); a.word(0x825e, 0)
+    if marker is not None and marker < 200:
+        hbl(marker - 13); stripe(); hbl(232 - marker)
+    else:
+        hbl(220)
+    a.byte(0x820a, 0 if open_borders else 2)
     hbl(8); a.byte(0x820a, 2)
+    if marker is not None and marker >= 242:
+        hbl(marker - 241); stripe()
     a.branch(0x6000, 'frame')
     a.label('irq'); a.w(0x4e73)
 
@@ -143,6 +153,21 @@ def check_vertical(machine, ws, open_borders=True):
     ok &= 'act=38+200' in last_frame and view in last_frame
     print(f'{name}: {first} background rows above, {column.count(red)} graphics, '
           f'{285 - end} background rows below: {"OK" if ok else "FAIL"}')
+    return ok
+
+
+def check_framing(marker, top, height):
+    name = f'ste-framing-{marker}'
+    cart, log, ppm = (OUT / f'{name}.{ext}' for ext in ('bin', 'log', 'ppm'))
+    cart.write_bytes(vertical_cartridge(True, marker))
+    timing.run([timing.NEOST, timing.ROM, '--machine', 'ste', '--mem', '1m',
+                '--cart', cart, '--frames', '12', '--screenshot', ppm], log,
+               dict(os.environ, NEOST_FRAMING_DIAG='1'))
+    with Image.open(ppm) as picture:
+        bounds = picture.getbbox()
+    last = [line for line in log.read_text().splitlines() if line.startswith('[frm]')][-1]
+    ok = bounds == (48, marker, 368, marker + 2) and f' -> top={top} h={height} w=320 ' in last
+    print(f'{name}: {bounds} {last}: {"OK" if ok else "FAIL"}')
     return ok
 
 
@@ -268,6 +293,10 @@ def main():
         ok &= check_vertical(machine, ws)
         if machine == 'ste' or ws == 1:
             ok &= check_vertical(machine, ws, open_borders=False)
+    # Zone active, score débordant, dernière ligne de chaque marge et première au-delà.
+    for case in [(38, 38, 200), (34, 30, 208), (30, 30, 208), (29, 9, 229),
+                 (244, 38, 208), (245, 38, 247)]:
+        ok &= check_framing(*case)
     return 0 if ok else 1
 
 

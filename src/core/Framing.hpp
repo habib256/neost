@@ -16,7 +16,8 @@
 //     latérales SEULEMENT si elles débordent sur une part significative des lignes.
 //     Hystérésis (latch ~0,6 s) + rétention de l'UNION des étendues vues pendant le
 //     latch : le cadre ne rétrécit jamais en cours de scène. Une bordure haute ou
-//     basse entièrement NOIRE ne compte pas (Enchanted Land l'ouvre sans y dessiner).
+//     basse noire ne compte pas. Si seuls les 8 rangs voisins de la zone active
+//     sont utilisés, on ne garde que cette marge de 8 lignes.
 //
 //  ⚠ CE QUE LA RÈGLE PRÉCÉDENTE RATAIT (corrigé le 2026-09-02). Elle ne connaissait
 //  que deux cas — « zone active » ou « buffer entier » — et décidait des DEUX sur un
@@ -54,6 +55,7 @@ struct FramingLatch {
     int  openStreak = 0;      // trames CONSÉCUTIVES à bordure ouverte (cf. kAttack)
     int  latchTop = 0, latchBot = 0;   // étendue verticale retenue, relative au haut de ST-LOW
     bool latchWide = false;   // largeur RETENUE : buffer entier ?
+    bool updateOverscan(bool open);   // maintien du cadre entre deux ouvertures
     void reset() { *this = FramingLatch{}; }
 };
 

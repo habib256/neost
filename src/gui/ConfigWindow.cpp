@@ -111,10 +111,9 @@ bool machineForcedByTos(const std::string& requested, MachineType real,
 // dans roms/ le meilleur candidat (core/TosChoice.hpp : même famille, même pays, TOS
 // d'origine de la machine). Aucun candidat : on laisse la ROM, et l'avertissement
 // « Running as … » de la page le dira après Apply.
-// Images TOS lisibles de `romsDir`, triées par nom (insensible à la casse).
-static void scanRoms(const std::string& romsDir, std::vector<fs::path>& ok, std::vector<neost::TosInfo>& infos) {
+// Même liste pour le choix automatique et la page de configuration.
+static std::vector<fs::path> tosPaths(const std::string& romsDir) {
     std::error_code ec;
-    if (!fs::is_directory(romsDir, ec)) return;
     std::vector<fs::path> paths;
     fs::directory_iterator it(romsDir, fs::directory_options::skip_permission_denied, ec), end;
     while (!ec && it != end) {
@@ -122,7 +121,11 @@ static void scanRoms(const std::string& romsDir, std::vector<fs::path>& ok, std:
         if (it->is_regular_file(ec2)) {
             std::string ext = it->path().extension().string();
             for (auto& ch : ext) ch = (char)std::tolower((unsigned char)ch);
-            if (ext == ".img" || ext == ".rom") paths.push_back(it->path());
+            if (ext == ".img" || ext == ".rom") {
+                std::string name = it->path().filename().string();
+                for (auto& ch : name) ch = (char)std::tolower((unsigned char)ch);
+                if (name != "ikbd.rom") paths.push_back(it->path());
+            }
         }
         it.increment(ec);
     }
@@ -132,7 +135,11 @@ static void scanRoms(const std::string& romsDir, std::vector<fs::path>& ok, std:
         for (auto& ch : y) ch = (char)std::tolower((unsigned char)ch);
         return x < y;
     });
-    for (const auto& p : paths) {
+    return paths;
+}
+
+static void scanRoms(const std::string& romsDir, std::vector<fs::path>& ok, std::vector<neost::TosInfo>& infos) {
+    for (const auto& p : tosPaths(romsDir)) {
         neost::TosInfo t;
         if (neost::readTosInfo(p.string(), t)) { infos.push_back(t); ok.push_back(p); }
     }
@@ -557,44 +564,44 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
     case kCfgRom: {
         if (!ui.romAutoNote.empty())
             ImGui::TextColored(theme::palette().info, ICON_FA_INFO_CIRCLE " %s", ui.romAutoNote.c_str());
-        ImGui::TextDisabled("TOS images in %s/", ui.romsDir.c_str());
+        ImGui::TextDisabled("TOS images in %s/", fs::path(ui.romsDir).lexically_normal().string().c_str());
         std::error_code ec;
         if (fs::is_directory(ui.romsDir, ec)) {
-            std::vector<fs::path> roms;
-            fs::directory_iterator it(ui.romsDir, fs::directory_options::skip_permission_denied, ec), end;
-            while (!ec && it != end) {
-                std::error_code ec2;
-                if (it->is_regular_file(ec2)) {
-                    std::string ext = it->path().extension().string();
-                    for (auto& ch : ext) ch = (char)std::tolower((unsigned char)ch);
-                    if (ext == ".img" || ext == ".rom") roms.push_back(it->path());
-                }
-                it.increment(ec);
-            }
-            auto key = [](const fs::path& p) {
-                std::string n = p.filename().string();
-                for (auto& ch : n) ch = (char)std::tolower((unsigned char)ch);
-                return n;
-            };
-            std::sort(roms.begin(), roms.end(),
-                      [&](const fs::path& a, const fs::path& b) { return key(a) < key(b); });
-            for (const auto& p : roms) {
+            for (const auto& p : tosPaths(ui.romsDir)) {
                 const std::string name = p.filename().string();
                 const bool selected = sameRom(ui.pendRom, p.string(), A.exeDir);
-                if (ImGui::RadioButton(name.c_str(), selected) && !selected) {
+                // RadioButton ne replie pas son libellé. Séparer le nom cliquable
+                // pour que les noms longs restent lisibles dans le panneau ancré.
+                ImGui::PushID(name.c_str());
+                const bool clicked = ImGui::RadioButton("##tos", selected);
+                ImGui::SameLine();
+                ImGui::AlignTextToFramePadding();
+                const float available = ImGui::GetContentRegionAvail().x;
+                ImGui::TextUnformatted(name.c_str());
+                if ((clicked || ImGui::IsItemClicked()) && !selected) {
                     ui.pendRom = p.string();
                     pickMachineForRom(ui);
                 }
-                ImGui::SameLine();
-                // Montrer le modèle demandé par la ROM avant le changement de profil.
+                ImGui::PopID();
+
                 neost::TosInfo info;
                 const auto model = parseMachine(ui.pendMachine);
-                if (!neost::readTosInfo(p.string(), info)) ImGui::TextDisabled("Unreadable TOS header");
-                else if (const char* tgt = tosUnsupportedMachine(info.ver, info.emuTos, info.size, model))
-                    ImGui::TextColored(theme::palette().danger, "Requires %s hardware", tgt);
-                else if (!machineHas68030(model)) {
-                    if (info.ntsc) ImGui::TextColored(theme::palette().warn, "60 Hz NTSC");
-                    else ImGui::TextDisabled("50 Hz PAL");
+                std::string note;
+                ImVec4 color = ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
+                if (!neost::readTosInfo(p.string(), info)) note = "Unreadable TOS header";
+                else if (const char* tgt = tosUnsupportedMachine(info.ver, info.emuTos, info.size, model)) {
+                    note = std::string("Requires ") + tgt + " hardware";
+                    color = theme::palette().danger;
+                } else if (!machineHas68030(model)) {
+                    note = info.ntsc ? "60 Hz NTSC" : "50 Hz PAL";
+                    if (info.ntsc) color = theme::palette().warn;
+                }
+                if (!note.empty()) {
+                    // SameLine au-delà de la limite de repli mettait un caractère par ligne.
+                    if (ImGui::CalcTextSize(name.c_str()).x + ImGui::GetStyle().ItemSpacing.x
+                        + ImGui::CalcTextSize(note.c_str()).x <= available)
+                        ImGui::SameLine();
+                    ImGui::TextColored(color, "%s", note.c_str());
                 }
             }
         } else {

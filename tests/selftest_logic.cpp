@@ -51,6 +51,7 @@
 #include "core/DmaSound.hpp"
 #include "io/Fdc.hpp"
 #include "core/Pacing.hpp"
+#include "core/Framing.hpp"
 #include "gui/NavRepeat.hpp"
 #include "gui/KioskMenu.hpp"
 #include "io/StJoyBits.hpp"
@@ -4688,6 +4689,20 @@ static void testNavRepeat() {
     checkHex("borne : inclinaison à la limite", stjoy::analogDirections(0.4f, -0.4f, 0.4f), 0);
 }
 
+static void testFramingLatch() {
+    neost::FramingLatch latch;
+    checkBool("ouverture isolée", latch.updateOverscan(true), false);
+    checkBool("retour au cadre actif", latch.updateOverscan(false), false);
+    for (int i = 1; i <= 3; ++i)
+        checkBool("ouverture confirmée à la troisième trame", latch.updateOverscan(true), i == 3);
+    int drops = 0;
+    for (int i = 0; i < 180; ++i)
+        if (!latch.updateOverscan(i % 2 != 0)) ++drops;
+    checkInt("démo alternée sans perte du cadre", drops, 0);
+    for (int i = 1; i <= 30; ++i)
+        checkBool("fermeture continue", latch.updateOverscan(false), i < 30);
+}
+
 static void testPacing() {
     std::printf("Cadence & servo audio (neost::pacing)\n");
     using namespace neost::pacing;
@@ -7206,6 +7221,7 @@ int main() {
     if (const int failures = testShifterStateGeometry()) g_fail += failures; else ++g_ok;
     if (const int failures = testHostFrontend()) g_fail += failures; else ++g_ok;
     if (const int failures = testIkbdAutoSend()) g_fail += failures; else ++g_ok;
+    testFramingLatch();
     testPacing();
     testNavRepeat();
     testMmioTable();

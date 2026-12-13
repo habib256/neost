@@ -25,6 +25,21 @@ namespace {
 constexpr int kSideNum = 1, kSideDen = 4;
 }  // namespace
 
+// Une ouverture isolée (Super Hang-On au démarrage) ne doit pas changer
+// le cadre. Une fois l'overscan établi, une démo peut en revanche alterner
+// les trames ouvertes et fermées : attendre 30 fermées de suite pour sortir.
+bool FramingLatch::updateOverscan(bool open) {
+    constexpr int kAttack = 3, kRelease = 30;
+    if (open) {
+        if (openStreak < kAttack) ++openStreak;
+        if (openStreak >= kAttack || overscanLatch > 0) overscanLatch = kRelease;
+    } else {
+        openStreak = 0;
+        if (overscanLatch > 0) --overscanLatch;
+    }
+    return overscanLatch > 0;
+}
+
 ContentRegion stContentRegion(const Shifter& sh, FramingLatch& latch) {
     const int W = sh.width(), H = sh.height();
     if (sh.hasNativeFrame()) {
@@ -39,8 +54,6 @@ ContentRegion stContentRegion(const Shifter& sh, FramingLatch& latch) {
             return {0, 0, W, H};
         return active;
     }
-    int&  overscanLatch = latch.overscanLatch;
-    int&  openStreak    = latch.openStreak;
     int&  latchTop      = latch.latchTop;
     int&  latchBot      = latch.latchBot;
     bool& latchWide     = latch.latchWide;
@@ -48,25 +61,7 @@ ContentRegion stContentRegion(const Shifter& sh, FramingLatch& latch) {
     // snapBordersOpen/snapLive* : snapshot capturé à finishFrame(), stable au rendu
     // (les champs live glueStartHBL_/glueEndHBL_ sont remis à zéro par beginFrame_()
     // du cycle suivant AVANT que le rendu ne s'exécute).
-    // ⚠ IL FAUT QUE LA BORDURE RESTE OUVERTE POUR QUE LE CADRE CHANGE.
-    // L'hystérésis d'origine ne protégeait QUE le retour : elle empêchait de rebasculer
-    // trop vite, mais UNE SEULE trame à bordure ouverte suffisait à élargir le cadre —
-    // et le verrou le maintenait alors élargi 30 trames, soit 0,6 s. Mesuré sur Super
-    // Hang-On (rapport utilisateur du 2026-09-02, « des bandes pleine largeur qui
-    // apparaissent de temps en temps, souvent noires ») : un transitoire d'UNE trame
-    // (f=2, `live=58+197` contre une zone active `29+200`) faisait passer le cadre de
-    // `top=29 h=200 w=320` à `top=29 h=226 w=416` pendant 29 trames — l'image saute,
-    // se redimensionne, et les BORDURES NOIRES entrent dans le cadre. C'est la bande.
-    // Une vraie démo overscan, elle, ouvre ses bordures à CHAQUE trame : exiger kAttack
-    // trames consécutives ne lui coûte que 60 ms, imperceptibles, et immunise le cadre
-    // contre les transitoires isolés.
-    constexpr int kAttack = 3;
-    if (sh.snapBordersOpen()) { if (openStreak < kAttack) ++openStreak; }
-    else openStreak = 0;
-    if (openStreak >= kAttack) overscanLatch = 30;   // ~0,6 s de maintien au relâchement
-    else if (overscanLatch > 0) --overscanLatch;
-
-    if (overscanLatch == 0) {                       // régime normal : zone active
+    if (!latch.updateOverscan(sh.snapBordersOpen())) {   // régime normal : zone active
         latchTop = latchBot = 0; latchWide = false;
         // (openStreak n'est PAS remis ici : il suit l'état de la Glue, pas le verrou.)
         const int activeW = std::max(1, sh.activeWidth());
@@ -92,20 +87,12 @@ ContentRegion stContentRegion(const Shifter& sh, FramingLatch& latch) {
     const int shown = std::max(1, liveBot - liveTop);
     const bool wide = sh.snapSideTrickLines() * kSideDen >= shown * kSideNum;
 
-    // --- BORDURE OUVERTE MAIS NOIRE (corrigé le 2026-11-13, Enchanted Land) ------
-    // Ouvrir la bordure ne veut pas dire y dessiner. Enchanted Land retire la bordure
-    // haute pour son scrolling (`live=0+229`), mais ses ~30 premières lignes restent
-    // NOIRES : le cadre montrait une bande noire au-dessus du ciel, stable, sur tous
-    // les écrans du jeu (capture de l'auteur, écran « GRAPHIXX BY »). Une bordure
-    // haute (ou basse) dont TOUTES les lignes sont noires est donc ignorée — la zone
-    // active reste le plancher du cadre. Le noir seul compte : une bordure peinte d'un
-    // dégradé (raster) est du contenu.
-    // ⚠ TOUT OU RIEN, et PAS en plein overscan. Rogner ligne à ligne faisait grandir
-    // le cadre d'une poignée de lignes à chaque trame quand une scène de Closure fait
-    // entrer son image dans la bordure (trames 4178, 5703) : le zoom « respirait ».
-    // Une bordure compte donc entière dès qu'une seule de ses lignes porte du contenu,
-    // et le plein overscan (bordures latérales ouvertes, `wide`) garde l'étendue live
-    // telle quelle : son image occupe l'écran entier par construction.
+    // Hors plein overscan, garder la zone active et deux paliers par bordure :
+    // une marge de 8 lignes, puis la bordure entière. Dans Enchanted Land, le
+    // score dépasse de 4 lignes : montrer les 29 décentrait toute l'image.
+    // Les paliers évitent de suivre au pixel une animation qui entre dans le
+    // cadre. Toute couleur, même un seul point de raster, doit rester visible.
+    constexpr int kMargin = 8;
     const int aTop = sh.activeTop(), aBot = aTop + sh.activeHeight();
     const uint32_t* px = sh.pixels();
     auto blackRows = [&](int y0, int y1) {
@@ -118,8 +105,12 @@ ContentRegion stContentRegion(const Shifter& sh, FramingLatch& latch) {
     const int topBackground = sh.palTopBackgroundRows();
     if (px && topBackground > 0 && liveTop == topBackground && !blackRows(0, topBackground)) liveTop = 0;
     if (px && !wide && !latchWide) {
-        if (liveTop < aTop && blackRows(liveTop, std::min(aTop, liveBot))) liveTop = aTop;
-        if (liveBot > aBot && blackRows(std::max(aBot, liveTop), liveBot)) liveBot = aBot;
+        const int innerTop = std::max(liveTop, aTop - kMargin);
+        const int innerBot = std::min(liveBot, aBot + kMargin);
+        if (liveTop < aTop && blackRows(liveTop, innerTop))
+            liveTop = blackRows(innerTop, std::min(aTop, liveBot)) ? aTop : innerTop;
+        if (liveBot > aBot && blackRows(innerBot, liveBot))
+            liveBot = blackRows(std::max(aBot, liveTop), innerBot) ? aBot : innerBot;
     }
 
     // --- HYSTÉRÉSIS : le cadre ne RÉTRÉCIT jamais tant que le latch tient ---------
