@@ -1,31 +1,37 @@
 # Community 503
 
-> 9 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Item** (9 connections) — `src/gui/VideoRecorder.hpp`
-- **vector** (1 connections)
-- **frames** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **h** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **pcm** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **px** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **sx** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **sy** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **w** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **Crc32.cpp** (12 connections) — `src/util/Crc32.cpp`
+- **crc32()** (7 connections) — `src/util/Crc32.cpp`
+- **crc32Sliced()** (5 connections) — `src/util/Crc32.cpp`
+- **size_t** (5 connections)
+- **crc32Bytewise()** (4 connections) — `src/util/Crc32.cpp`
+- **tables()** (4 connections) — `src/util/Crc32.cpp`
+- **xPow8n()** (4 connections) — `src/util/Crc32.cpp`
+- **Tables** (3 connections) — `src/util/Crc32.cpp`
+- **hwRun()** (3 connections) — `src/util/Crc32.cpp`
+- **multModP()** (3 connections) — `src/util/Crc32.cpp`
+- **crc32Hardware()** (1 connections) — `src/util/Crc32.cpp`
+- **t** (1 connections) — `src/util/Crc32.cpp`
 
 ## Relationships
 
-- [Community 281](Community_281.md) (1 shared connections)
+- [Community 362](Community_362.md) (1 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
+- [Community 707](Community_707.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/VideoRecorder.hpp`
+- `src/util/Crc32.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 27 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

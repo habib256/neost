@@ -1,39 +1,35 @@
 # Community 627
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
-- **main()** (6 connections) — `tools/run_server_equiv.py`
-- **EmulatorFailed** (5 connections) — `tools/run_server_equiv.py`
-- **run_bin()** (5 connections) — `tools/run_server_equiv.py`
-- **run_cli()** (5 connections) — `tools/run_server_equiv.py`
-- **run_server()** (4 connections) — `tools/run_server_equiv.py`
-- **check()** (2 connections) — `tools/run_server_equiv.py`
-- **md5()** (2 connections) — `tools/run_server_equiv.py`
-- **Exception** (1 connections)
-- **Session serveur : rend la liste des réponses.** (1 connections) — `tools/run_server_equiv.py`
-- **Le binaire est sorti ≠ 0 : le message du binaire DOIT remonter, sinon le…** (1 connections) — `tools/run_server_equiv.py`
-- **Boucle --frames : la référence.** (1 connections) — `tools/run_server_equiv.py`
+- **KioskMenu.hpp** (10 connections) — `src/gui/KioskMenu.hpp`
+- **KioskMenu.hpp** (8 connections) — `src/gui/KioskMenu.hpp`
+- **KioskKey** (5 connections) — `src/gui/KioskMenu.hpp`
+- **kioskMoveKey()** (4 connections) — `src/gui/KioskMenu.hpp`
+- **App** (2 connections) — `src/gui/KioskMenu.hpp`
+- **kind** (1 connections) — `src/gui/KioskMenu.hpp`
+- **label** (1 connections) — `src/gui/KioskMenu.hpp`
+- **scancode** (1 connections) — `src/gui/KioskMenu.hpp`
 
 ## Relationships
 
-- [Community 478](Community_478.md) (2 shared connections)
-- [Community 157](Community_157.md) (1 shared connections)
-- [Community 435](Community_435.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 707](Community_707.md) (2 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_server_equiv.py`
+- `src/gui/KioskMenu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (91%)
+- INFERRED: 2 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,34 +1,41 @@
 # Community 428
 
-> 10 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
-- **.write()** (2 connections) — `tests/psg_reset_logic.cpp`
-- **vector** (1 connections)
-- **Bus** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/psg_reset_logic.cpp`
-- **portACalls** (1 connections) — `tests/psg_reset_logic.cpp`
-- **portBCalls** (1 connections) — `tests/psg_reset_logic.cpp`
-- **printed** (1 connections) — `tests/psg_reset_logic.cpp`
-- **psg** (1 connections) — `tests/psg_reset_logic.cpp`
+- **retro_init()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **systemNeostDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **size** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **buildOptions()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **registerDiskControl()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_environment_t** (1 connections)
+- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
+- [Community 48](Community_48.md) (14 shared connections)
+- [Community 58](Community_58.md) (10 shared connections)
+- [Community 764](Community_764.md) (3 shared connections)
+- [Community 275](Community_275.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 99](Community_99.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/psg_reset_logic.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 51 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

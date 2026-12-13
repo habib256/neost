@@ -1,26 +1,30 @@
 # Community 609
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **4. Disquette : WD1772 + DMA, captures de préservation, mesures de timing** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **FloatFlags** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **ALL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **DIV_BY_ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **INEXACT** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **OVFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **SIG_NAN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **UNFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 
 ## Relationships
 
-- [Community 692](Community_692.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- `extern/moira/Moira/FPU/FpuEnv.h`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

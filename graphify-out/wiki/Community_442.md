@@ -1,38 +1,38 @@
 # Community 442
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **InterruptRig** (10 connections) — `tests/scc_mie_ius_logic.cpp`
-- **testSccMieIus()** (8 connections) — `tests/scc_mie_ius_logic.cpp`
-- **scc_mie_ius_logic.cpp** (6 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.control()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.master()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.receive()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.InterruptRig()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
-- **main()** (2 connections) — `tests/scc_mie_ius_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_mie_ius_logic.cpp`
+- **Quartz** (11 connections) — `src/core/Pacing.hpp`
+- **QuartzInfo** (7 connections) — `src/core/Pacing.hpp`
+- **quartzInfo()** (4 connections) — `src/core/Pacing.hpp`
+- **parseQuartz()** (3 connections) — `src/core/Pacing.hpp`
+- **setQuartzGlobal()** (3 connections) — `src/core/Pacing.hpp`
+- **quartz()** (2 connections) — `src/core/Pacing.hpp`
+- **Pal** (1 connections) — `src/core/Pacing.hpp`
+- **Q32042** (1 connections) — `src/core/Pacing.hpp`
+- **Q32216** (1 connections) — `src/core/Pacing.hpp`
+- **busHz** (1 connections) — `src/core/Pacing.hpp`
+- **cpuHz** (1 connections) — `src/core/Pacing.hpp`
+- **label** (1 connections) — `src/core/Pacing.hpp`
+- **mclkHz** (1 connections) — `src/core/Pacing.hpp`
+- **name** (1 connections) — `src/core/Pacing.hpp`
 
 ## Relationships
 
-- [Community 81](Community_81.md) (3 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 699](Community_699.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_mie_ius_logic.cpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (85%)
-- INFERRED: 5 (15%)
+- EXTRACTED: 24 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,15 +1,16 @@
 # Community 223
 
-> 39 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **.colorMonitor()** (16 connections) — `src/io/Mfp.hpp`
+- **StateSlots.cpp** (46 connections) — `src/gui/StateSlots.cpp`
 - **App** (16 connections)
 - **string** (15 connections)
 - **noteStateSaved()** (12 connections) — `src/gui/StateSlots.cpp`
-- **saveQuickState()** (11 connections) — `src/gui/AppLoop.cpp`
 - **stateSlotPath()** (11 connections) — `src/gui/StateSlots.cpp`
+- **autoMediaPicture()** (10 connections) — `src/gui/StateSlots.cpp`
+- **writeScreenPng()** (10 connections) — `src/gui/StateSlots.cpp`
 - **Card** (9 connections) — `src/gui/StateSlots.cpp`
 - **mediaPicturePath()** (8 connections) — `src/gui/StateSlots.cpp`
 - **sidecar()** (8 connections) — `src/gui/StateSlots.cpp`
@@ -28,34 +29,31 @@
 - **stateNeedsOtherSetup()** (5 connections) — `src/gui/StateSlots.cpp`
 - **timeText()** (5 connections) — `src/gui/StateSlots.cpp`
 - **safeName()** (4 connections) — `src/gui/StateSlots.cpp`
-- **GLuint** (3 connections)
-- *... and 14 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (21 shared connections)
-- [Community 54](Community_54.md) (15 shared connections)
-- [Community 281](Community_281.md) (7 shared connections)
-- [Community 47](Community_47.md) (5 shared connections)
+- [Community 573](Community_573.md) (11 shared connections)
+- [Community 114](Community_114.md) (6 shared connections)
+- [Community 245](Community_245.md) (6 shared connections)
+- [Community 475](Community_475.md) (5 shared connections)
+- [Community 4](Community_4.md) (4 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
+- [Community 588](Community_588.md) (3 shared connections)
 - [Community 172](Community_172.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 699](Community_699.md) (2 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
+- [Community 699](Community_699.md) (3 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/AppLoop.cpp`
 - `src/gui/StateSlots.cpp`
-- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 105 (75%)
-- INFERRED: 35 (25%)
+- EXTRACTED: 125 (81%)
+- INFERRED: 30 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

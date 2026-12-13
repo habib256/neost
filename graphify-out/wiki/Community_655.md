@@ -1,27 +1,30 @@
 # Community 655
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **case_mouse_source_tuning()** (5 connections) — `tools/run_libretro.py`
-- **move()** (3 connections) — `tools/run_libretro.py`
-- **cursor()** (2 connections) — `tools/run_libretro.py`
-- **Mesure le mouvement reçu par GEM sur les deux manettes et la souris hôte.** (1 connections) — `tools/run_libretro.py`
+- **Port** (9 connections) — `src/io/PortDevices.hpp`
+- **CartButton** (1 connections) — `src/io/PortDevices.hpp`
+- **Count** (1 connections) — `src/io/PortDevices.hpp`
+- **Joy0** (1 connections) — `src/io/PortDevices.hpp`
+- **Joy1** (1 connections) — `src/io/PortDevices.hpp`
+- **Printer** (1 connections) — `src/io/PortDevices.hpp`
+- **Rs232** (1 connections) — `src/io/PortDevices.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
-- [Community 73](Community_73.md) (1 shared connections)
+- [Community 182](Community_182.md) (2 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/io/PortDevices.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 8 (89%)
+- INFERRED: 1 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

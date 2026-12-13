@@ -1,44 +1,42 @@
 # Community 505
 
-> 17 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Dsp56001::Core::write_memory()** (13 connections) — `src/io/Dsp56001.cpp`
-- **Dsp56001::Core::read_memory()** (9 connections) — `src/io/Dsp56001.cpp`
-- **Dsp56001::Core::sciIrq()** (4 connections) — `src/io/Dsp56001Sci.cpp`
-- **.dsp_set_interrupt_mask()** (3 connections) — `src/io/Dsp56001Core.hpp`
-- **.ssiClearSeqAccess()** (3 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_hostport_dspread()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_hostport_dspwrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_setPortCDataRegister()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_ssi_readRX()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_ssi_writeTSR()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_ssi_writeTX()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_setInterruptIPL()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.sciPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.sciRead()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.sciWrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.ssiPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.ssiReadSr()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **stx_absent_track_logic.cpp** (23 connections) — `tests/stx_absent_track_logic.cpp`
+- **testStxAbsentTrack()** (8 connections) — `tests/stx_absent_track_logic.cpp`
+- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **formatFlux()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **hatariCompatibleExtraBlocks()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **sectorIs()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **pattern()** (3 connections) — `tests/stx_absent_track_logic.cpp`
+- **vector** (3 connections)
+- **main()** (2 connections) — `tests/stx_absent_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **count** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_absent_track_logic.cpp`
 
 ## Relationships
 
-- [Community 31](Community_31.md) (17 shared connections)
-- [Community 77](Community_77.md) (5 shared connections)
-- [Community 119](Community_119.md) (1 shared connections)
-- [Community 386](Community_386.md) (1 shared connections)
+- [Community 405](Community_405.md) (7 shared connections)
+- [Community 104](Community_104.md) (3 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 707](Community_707.md) (2 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.cpp`
-- `src/io/Dsp56001Core.hpp`
-- `src/io/Dsp56001Sci.cpp`
+- `tests/stx_absent_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 39 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

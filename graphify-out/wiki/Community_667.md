@@ -1,26 +1,30 @@
 # Community 667
 
-> 2 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **App::neBackend()** (4 connections) — `src/gui/App.cpp`
-- **NetBackend** (1 connections)
+- **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
+- **.run_case()** (4 connections) — `tools/test_stcpu_driver.py`
+- **.setUp()** (2 connections) — `tools/test_stcpu_driver.py`
+- **.test_bad_arguments()** (2 connections) — `tools/test_stcpu_driver.py`
+- **.test_halted_cpu()** (2 connections) — `tools/test_stcpu_driver.py`
+- **.test_short_rom()** (2 connections) — `tools/test_stcpu_driver.py`
+- **skipUnless** (1 connections)
 
 ## Relationships
 
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
+- [Community 435](Community_435.md) (2 shared connections)
+- [Community 478](Community_478.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.cpp`
+- `tools/test_stcpu_driver.py`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (75%)
-- INFERRED: 1 (25%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

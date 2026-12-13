@@ -1,23 +1,26 @@
 # Community 726
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **AGENTS.md** (2 connections) — `AGENTS.md`
-- **NeoST — consignes pour agents** (1 connections) — `AGENTS.md`
+- **Checks** (5 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **failures** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `AGENTS.md`
+- `tests/ikbd_sci_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

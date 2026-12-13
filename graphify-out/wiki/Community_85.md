@@ -1,6 +1,6 @@
 # Community 85
 
-> 104 nodes
+> 118 nodes
 
 ## Key Concepts
 
@@ -19,6 +19,7 @@
 - **.updateBrg()** (12 connections) — `src/io/Scc.hpp`
 - **.updateIRQ()** (12 connections) — `src/io/Scc.hpp`
 - **.writeDataReg()** (12 connections) — `src/io/Scc.hpp`
+- **.setScheduler()** (12 connections) — `src/io/Scc.hpp`
 - **.deliverByte()** (11 connections) — `src/io/Scc.hpp`
 - **.serialPeriod()** (11 connections) — `src/io/Scc.hpp`
 - **.receiveAllowed()** (10 connections) — `src/io/Scc.hpp`
@@ -28,23 +29,22 @@
 - **.readControl()** (9 connections) — `src/io/Scc.hpp`
 - **.refreshRx()** (9 connections) — `src/io/Scc.hpp`
 - **.resetChannel()** (9 connections) — `src/io/Scc.hpp`
-- **.setDcdInput()** (8 connections) — `src/io/Scc.hpp`
-- *... and 79 more nodes in this community*
+- *... and 93 more nodes in this community*
 
 ## Relationships
 
-- [Community 81](Community_81.md) (21 shared connections)
-- [Community 6](Community_6.md) (19 shared connections)
-- [Community 142](Community_142.md) (10 shared connections)
+- [Community 81](Community_81.md) (25 shared connections)
+- [Community 87](Community_87.md) (23 shared connections)
+- [Community 102](Community_102.md) (14 shared connections)
 - [Community 187](Community_187.md) (7 shared connections)
-- [Community 56](Community_56.md) (6 shared connections)
-- [Community 288](Community_288.md) (5 shared connections)
-- [Community 475](Community_475.md) (4 shared connections)
+- [Community 49](Community_49.md) (5 shared connections)
+- [Community 7](Community_7.md) (5 shared connections)
 - [Community 42](Community_42.md) (4 shared connections)
-- [Community 252](Community_252.md) (3 shared connections)
+- [Community 707](Community_707.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 464](Community_464.md) (3 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
 
 ## Source Files
 
@@ -53,11 +53,18 @@
 - `docs/MAME_DIVERGENCES.md`
 - `src/io/Scc.cpp`
 - `src/io/Scc.hpp`
+- `tests/scc_echo_brg_config_logic.cpp`
+- `tests/scc_echo_brg_control_logic.cpp`
+- `tests/scc_echo_tx_clock_logic.cpp`
+- `tests/scc_rx_stop_logic.cpp`
+- `tests/scc_serial_logic.cpp`
+- `tests/selftest_scc.cpp`
+- `tests/tt_sdlc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 226 (50%)
-- INFERRED: 225 (50%)
+- EXTRACTED: 243 (49%)
+- INFERRED: 253 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,37 +1,43 @@
 # Community 423
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **ResetRig** (11 connections) — `tests/scc_channel_reset_logic.cpp`
-- **testSccChannelReset()** (7 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.control()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.configure()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.resetChannel()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.ResetRig()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.pending()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.pop()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
-- **main()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_channel_reset_logic.cpp`
+- **FpuFrameType** (9 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **FPU.h** (8 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **FPUModel** (7 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **FpuFormats.h** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **.setModel()** (3 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **.getModel()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **BUSY** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **IDLE** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **NULL_FRAME** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **UNIMP** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **M68040** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **M68881** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **M68882** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 81](Community_81.md) (3 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
+- [Community 63](Community_63.md) (8 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 424](Community_424.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_channel_reset_logic.cpp`
+- `extern/moira/Moira/FPU/FPU.h`
+- `extern/moira/Moira/FPU/FpuFormats.h`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (86%)
-- INFERRED: 4 (14%)
+- EXTRACTED: 28 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

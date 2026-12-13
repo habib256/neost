@@ -1,6 +1,6 @@
 # Community 44
 
-> 141 nodes
+> 137 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **.setDestinations()** (16 connections) — `src/audio/MidiOutHost.hpp`
 - **OpenDest** (11 connections) — `src/audio/MidiOutHost.hpp`
 - **.closeDest_()** (8 connections) — `src/audio/MidiOutHost.hpp`
-- **SysExJob** (7 connections) — `src/audio/MidiOutHost.cpp`
 - **.emit()** (7 connections) — `src/audio/MidiOutHost.hpp`
 - **.sendTo()** (7 connections) — `src/audio/MidiOutHost.hpp`
 - **MidiOutHost::destinations()** (7 connections) — `src/audio/MidiOutHost.cpp`
@@ -28,27 +27,29 @@
 - **displayName()** (5 connections) — `src/audio/MidiOutHost.cpp`
 - **uniqueId()** (5 connections) — `src/audio/MidiOutHost.cpp`
 - **vector** (5 connections)
+- **MidiInHost::readerLoop()** (4 connections) — `src/audio/MidiInHost.cpp`
 - **MidiOutHost::openDestinations()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- *... and 116 more nodes in this community*
+- *... and 112 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (10 shared connections)
 - [Community 62](Community_62.md) (9 shared connections)
 - [Community 105](Community_105.md) (9 shared connections)
-- [Community 196](Community_196.md) (5 shared connections)
-- [Community 220](Community_220.md) (5 shared connections)
+- [Community 220](Community_220.md) (7 shared connections)
+- [Community 699](Community_699.md) (6 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
 - [Community 93](Community_93.md) (3 shared connections)
 - [Community 281](Community_281.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 699](Community_699.md) (1 shared connections)
+- [Community 114](Community_114.md) (2 shared connections)
+- [Community 707](Community_707.md) (2 shared connections)
+- [Community 671](Community_671.md) (2 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 707](Community_707.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
 - `extern/lzma/7zTypes.h`
+- `src/audio/MidiInHost.cpp`
 - `src/audio/MidiOutHost.cpp`
 - `src/audio/MidiOutHost.hpp`
 

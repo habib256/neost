@@ -1,6 +1,6 @@
 # Community 46
 
-> 51 nodes
+> 45 nodes
 
 ## Key Concepts
 
@@ -19,36 +19,35 @@
 - **Shifter::glueBenchReplay()** (7 connections) — `src/core/VideoGlue.cpp`
 - **.rasterWidth()** (7 connections) — `src/core/Shifter.hpp`
 - **Shifter::renderFrame()** (7 connections) — `src/core/Shifter.cpp`
-- **Écarts ouverts** (7 connections) — `docs/HATARI_DIVERGENCES.md`
 - **2. Le profil de départ (boot TOS 1.62, 300 trames)** (7 connections) — `docs/PERFORMANCE.md`
 - **.prefetchBytes()** (6 connections) — `src/core/Shifter.hpp`
-- **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
 - **.commitAnchor()** (5 connections) — `src/core/Shifter.hpp`
 - **.endVideoLine()** (5 connections) — `src/core/Shifter.hpp`
 - **Shifter::Shifter()** (5 connections) — `src/core/Shifter.cpp`
 - **Shifter::commitScanline()** (5 connections) — `src/core/VideoCounter.cpp`
 - **.beginFrame()** (4 connections) — `src/core/Shifter.hpp`
 - **.decodeWindowIndices()** (4 connections) — `src/core/Shifter.hpp`
-- *... and 26 more nodes in this community*
+- **.steBorderBytes()** (4 connections) — `src/core/Shifter.hpp`
+- **Mode** (4 connections)
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (35 shared connections)
+- [Community 5](Community_5.md) (31 shared connections)
 - [Community 707](Community_707.md) (19 shared connections)
-- [Community 131](Community_131.md) (11 shared connections)
-- [Community 242](Community_242.md) (11 shared connections)
-- [Community 212](Community_212.md) (6 shared connections)
-- [Community 245](Community_245.md) (3 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 155](Community_155.md) (3 shared connections)
+- [Community 9](Community_9.md) (10 shared connections)
+- [Community 242](Community_242.md) (8 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 272](Community_272.md) (5 shared connections)
+- [Community 212](Community_212.md) (5 shared connections)
+- [Community 245](Community_245.md) (4 shared connections)
+- [Community 614](Community_614.md) (3 shared connections)
 - [Community 292](Community_292.md) (3 shared connections)
-- [Community 396](Community_396.md) (3 shared connections)
-- [Community 272](Community_272.md) (3 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
+- [Community 357](Community_357.md) (2 shared connections)
+- [Community 155](Community_155.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
 - `docs/PERFORMANCE.md`
 - `src/core/Shifter.cpp`
 - `src/core/Shifter.hpp`
@@ -57,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 142 (74%)
-- INFERRED: 49 (26%)
+- EXTRACTED: 134 (77%)
+- INFERRED: 39 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

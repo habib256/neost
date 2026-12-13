@@ -1,32 +1,42 @@
 # Community 557
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
-- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
-- **.floppy()** (2 connections) — `tests/state_lost_logic.cpp`
-- **string** (2 connections)
-- **.Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
-- **.~Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
-- **vector** (1 connections)
-- **path** (1 connections)
-- **dir** (1 connections) — `tests/state_lost_logic.cpp`
+- **configureMegaCpu()** (6 connections) — `src/web/main_web.cpp`
+- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
+- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
+- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
+- **coldBoot()** (4 connections) — `src/web/main_web.cpp`
+- **.normalizeAutoStartProgram()** (3 connections) — `src/io/GemdosHd.hpp`
+- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
+- **warmBoot()** (2 connections) — `src/web/main_web.cpp`
+- **function** (2 connections)
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 560](Community_560.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 68](Community_68.md) (11 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
+- [Community 372](Community_372.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/state_lost_logic.cpp`
+- `CHANGELOG.md`
+- `src/io/GemdosHd.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 22 (76%)
+- INFERRED: 7 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

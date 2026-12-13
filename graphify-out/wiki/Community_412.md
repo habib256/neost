@@ -1,39 +1,42 @@
 # Community 412
 
-> 13 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Ext** (14 connections) — `src/io/Fpu.hpp`
-- **.genOp()** (14 connections) — `src/io/Fpu.hpp`
-- **.dToExt()** (5 connections) — `src/io/Fpu.hpp`
-- **.romConstant()** (5 connections) — `src/io/Fpu.hpp`
-- **.setCC()** (5 connections) — `src/io/Fpu.hpp`
-- **.toE()** (5 connections) — `src/io/Fpu.hpp`
-- **.toF()** (4 connections) — `src/io/Fpu.hpp`
-- **11. FPU 68881 — opérations et conversions (actualisé le 2026-10-18)** (4 connections) — `docs/HATARI_MAPPING.md`
-- **.extToD()** (3 connections) — `src/io/Fpu.hpp`
-- **.Ext()** (1 connections) — `src/io/Fpu.hpp`
-- **man** (1 connections) — `src/io/Fpu.hpp`
-- **pad_** (1 connections) — `src/io/Fpu.hpp`
-- **se** (1 connections) — `src/io/Fpu.hpp`
+- **stx_read_address_crc_logic.cpp** (21 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **testStxReadAddressCrc()** (7 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **writeImage()** (6 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **idBytes()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **put16()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **put32()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **readAddress()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **checksum()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **vector** (3 connections)
+- **.equal()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **main()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **path** (1 connections)
+- **count** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **failures** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
 
 ## Relationships
 
-- [Community 143](Community_143.md) (18 shared connections)
-- [Community 136](Community_136.md) (8 shared connections)
-- [Community 15](Community_15.md) (2 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 707](Community_707.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `src/io/Fpu.hpp`
+- `tests/stx_read_address_crc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (65%)
-- INFERRED: 16 (35%)
+- EXTRACTED: 40 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

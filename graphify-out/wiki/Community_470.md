@@ -17,9 +17,10 @@
 
 ## Relationships
 
-- [Community 174](Community_174.md) (8 shared connections)
 - [Community 67](Community_67.md) (7 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
+- [Community 707](Community_707.md) (6 shared connections)
+- [Community 174](Community_174.md) (2 shared connections)
+- [Community 486](Community_486.md) (1 shared connections)
 - [Community 353](Community_353.md) (1 shared connections)
 
 ## Source Files

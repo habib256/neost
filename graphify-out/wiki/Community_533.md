@@ -1,31 +1,35 @@
 # Community 533
 
-> 9 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Rig** (13 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **Bus** (1 connections)
-- **Cpu68k** (1 connections)
-- **GemdosHd** (1 connections)
-- **bus** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **cpu** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **gemdos** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **intercepted** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **partitions** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
+- **main()** (7 connections) — `tools/drive_memdiff.py`
+- **Server** (6 connections) — `tools/drive_memdiff.py`
+- **runs()** (3 connections) — `tools/drive_memdiff.py`
+- **.cmd()** (3 connections) — `tools/drive_memdiff.py`
+- **.dump()** (3 connections) — `tools/drive_memdiff.py`
+- **parse_hex()** (2 connections) — `tools/drive_memdiff.py`
+- **read_word()** (2 connections) — `tools/drive_memdiff.py`
+- **.close()** (2 connections) — `tools/drive_memdiff.py`
+- **.__init__()** (1 connections) — `tools/drive_memdiff.py`
+- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/drive_memdiff.py`
+- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/drive_memdiff.py`
 
 ## Relationships
 
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
+- [Community 478](Community_478.md) (3 shared connections)
+- [Community 435](Community_435.md) (2 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_drive_mapping_logic.cpp`
+- `tools/drive_memdiff.py`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 23 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

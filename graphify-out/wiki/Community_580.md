@@ -1,30 +1,43 @@
 # Community 580
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **case_halt_recovery()** (5 connections) — `tools/run_libretro.py`
-- **diagnostic_cartridge()** (5 connections) — `tools/run_libretro.py`
-- **case_megaste_coprocessor()** (4 connections) — `tools/run_libretro.py`
-- **restarts()** (1 connections) — `tools/run_libretro.py`
-- **ROM de diagnostic Atari, code superviseur à $FA0004.** (1 connections) — `tools/run_libretro.py`
-- **Un double bus fault arrête le MPU. STOP reste une instruction d'attente normale.** (1 connections) — `tools/run_libretro.py`
-- **Le CIR du 68881 répond à l'invité uniquement avec le socket peuplé.** (1 connections) — `tools/run_libretro.py`
+- **.fdcSetIrq()** (11 connections) — `src/io/Fdc.hpp`
+- **Refermés** (11 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.setIntrqLine()** (10 connections) — `src/io/Fdc.hpp`
+- **Fdc::clearHdcIrq()** (3 connections) — `src/io/Fdc.cpp`
+- **Fdc::fdcClearIrq()** (3 connections) — `src/io/Fdc.cpp`
+- **Fdc::onAcsiIrq()** (3 connections) — `src/io/Fdc.cpp`
+- **.indexCheckUpdate()** (2 connections) — `src/io/Fdc.hpp`
+- **.updateWriteSectors()** (2 connections) — `src/io/Fdc.hpp`
+- **.updateWriteTrack()** (2 connections) — `src/io/Fdc.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (5 shared connections)
-- [Community 90](Community_90.md) (1 shared connections)
+- [Community 12](Community_12.md) (12 shared connections)
+- [Community 354](Community_354.md) (6 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
+- [Community 607](Community_607.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
+- [Community 486](Community_486.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (45%)
+- INFERRED: 21 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

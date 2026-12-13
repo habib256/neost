@@ -1,6 +1,6 @@
 # Community 353
 
-> 17 nodes
+> 16 nodes
 
 ## Key Concepts
 
@@ -18,16 +18,17 @@
 - **wr32be()** (4 connections) — `src/io/StxImage.cpp`
 - **put32le()** (3 connections) — `src/io/StxImage.cpp`
 - **wr16be()** (3 connections) — `src/io/StxImage.cpp`
-- **data** (2 connections) — `src/io/StxImage.hpp`
 - **array** (1 connections)
 - **id** (1 connections) — `src/io/StxImage.cpp`
 
 ## Relationships
 
-- [Community 174](Community_174.md) (23 shared connections)
+- [Community 707](Community_707.md) (15 shared connections)
+- [Community 633](Community_633.md) (4 shared connections)
 - [Community 67](Community_67.md) (4 shared connections)
+- [Community 174](Community_174.md) (4 shared connections)
+- [Community 486](Community_486.md) (1 shared connections)
 - [Community 470](Community_470.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
 
 ## Source Files
 
@@ -36,8 +37,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 52 (87%)
-- INFERRED: 8 (13%)
+- EXTRACTED: 51 (86%)
+- INFERRED: 8 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

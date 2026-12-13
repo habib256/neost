@@ -1,6 +1,6 @@
 # Community 232
 
-> 50 nodes
+> 52 nodes
 
 ## Key Concepts
 
@@ -29,25 +29,26 @@
 - **HATARI_MAPPING.md** (7 connections) — `docs/HATARI_MAPPING.md`
 - **KIOSK.md** (7 connections) — `docs/KIOSK.md`
 - **LIBRETRO.md** (7 connections) — `docs/LIBRETRO.md`
-- *... and 25 more nodes in this community*
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
 - [Community 369](Community_369.md) (4 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
+- [Community 272](Community_272.md) (2 shared connections)
 - [Community 86](Community_86.md) (2 shared connections)
-- [Community 435](Community_435.md) (1 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
+- [Community 481](Community_481.md) (2 shared connections)
+- [Community 157](Community_157.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 181](Community_181.md) (1 shared connections)
 - [Community 502](Community_502.md) (1 shared connections)
-- [Community 726](Community_726.md) (1 shared connections)
 - [Community 567](Community_567.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
 - [Community 176](Community_176.md) (1 shared connections)
-- [Community 272](Community_272.md) (1 shared connections)
 
 ## Source Files
 
+- `AGENTS.md`
 - `CHANGELOG.md`
 - `CLAUDE.md`
 - `DEV.md`
@@ -67,11 +68,10 @@
 - `docs/HATARI_MAPPING.md`
 - `docs/HATARI_MEGASTE_AUDIT.md`
 - `docs/HW_VALIDATION.md`
-- `docs/HYPOTHESES_ST.md`
 
 ## Audit Trail
 
-- EXTRACTED: 261 (100%)
+- EXTRACTED: 262 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

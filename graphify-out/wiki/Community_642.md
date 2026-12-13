@@ -1,25 +1,30 @@
 # Community 642
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **PointerAction** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **left** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **y** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Level** (12 connections) — `src/core/EmulationLevels.hpp`
+- **levelIsLow()** (2 connections) — `src/core/EmulationLevels.hpp`
+- **H1** (1 connections) — `src/core/EmulationLevels.hpp`
+- **H2** (1 connections) — `src/core/EmulationLevels.hpp`
+- **L0** (1 connections) — `src/core/EmulationLevels.hpp`
+- **L1** (1 connections) — `src/core/EmulationLevels.hpp`
+- **L2** (1 connections) — `src/core/EmulationLevels.hpp`
 
 ## Relationships
 
-- [Community 239](Community_239.md) (1 shared connections)
+- [Community 624](Community_624.md) (4 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 611](Community_611.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/core/EmulationLevels.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

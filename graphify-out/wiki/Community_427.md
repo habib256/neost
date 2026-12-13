@@ -1,60 +1,55 @@
 # Community 427
 
-> 25 nodes
+> 24 nodes
 
 ## Key Concepts
 
+- **BitmapExplorerState** (14 connections) — `src/gui/DebugWindows.cpp`
 - **drawJoystickWindow()** (11 connections) — `src/gui/DebugWindows.cpp`
-- **.addressMask()** (10 connections) — `src/core/Bus.hpp`
-- **drawBitmapExplorer()** (10 connections) — `src/gui/DebugWindows.cpp`
-- **Hypothèses ST dans le code — ce que le TT et le Falcon remettent en cause** (10 connections) — `docs/HYPOTHESES_ST.md`
 - **drawCpuState()** (9 connections) — `src/gui/DebugWindows.cpp`
-- **drawHexViewer()** (8 connections) — `src/gui/DebugWindows.cpp`
 - **drawRegisters()** (8 connections) — `src/gui/DebugWindows.cpp`
 - **palette** (8 connections) — `src/gui/DebugWindows.cpp`
 - **App** (8 connections)
-- **cpuWindowTitle()** (5 connections) — `src/gui/DebugWindows.cpp`
-- **7. Le 68040 générique du Falcon (2026-12-05)** (5 connections) — `docs/HYPOTHESES_ST.md`
 - **requestMemoryView()** (4 connections) — `src/gui/DebugWindows.cpp`
-- **3. Types de machine** (4 connections) — `docs/HYPOTHESES_ST.md`
-- **5. Vidéo, par classe** (4 connections) — `docs/HYPOTHESES_ST.md`
 - **drawJoyDirLed()** (3 connections) — `src/gui/DebugWindows.cpp`
 - **drawJoystickAxisBar()** (3 connections) — `src/gui/DebugWindows.cpp`
 - **drawStick()** (3 connections) — `src/gui/DebugWindows.cpp`
-- **Machine** (3 connections)
 - **padJustPressed()** (2 connections) — `src/gui/DebugWindows.cpp`
 - **Cpu68k** (2 connections)
-- **Chiffrage** (2 connections) — `docs/HYPOTHESES_ST.md`
-- **Bus** (1 connections)
+- **vector** (1 connections)
+- **addr** (1 connections) — `src/gui/DebugWindows.cpp`
+- **argb** (1 connections) — `src/gui/DebugWindows.cpp`
+- **bytes** (1 connections) — `src/gui/DebugWindows.cpp`
+- **follow** (1 connections) — `src/gui/DebugWindows.cpp`
+- **height** (1 connections) — `src/gui/DebugWindows.cpp`
+- **planes** (1 connections) — `src/gui/DebugWindows.cpp`
+- **stride** (1 connections) — `src/gui/DebugWindows.cpp`
+- **tex** (1 connections) — `src/gui/DebugWindows.cpp`
+- **valid** (1 connections) — `src/gui/DebugWindows.cpp`
+- **zoom** (1 connections) — `src/gui/DebugWindows.cpp`
 - **GLFWwindow** (1 connections)
-- **4. Le 68000, hors du cœur** (1 connections) — `docs/HYPOTHESES_ST.md`
-- **6. Divers** (1 connections) — `docs/HYPOTHESES_ST.md`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (11 shared connections)
-- [Community 27](Community_27.md) (8 shared connections)
-- [Community 9](Community_9.md) (7 shared connections)
-- [Community 54](Community_54.md) (6 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 172](Community_172.md) (2 shared connections)
-- [Community 131](Community_131.md) (2 shared connections)
+- [Community 573](Community_573.md) (9 shared connections)
+- [Community 27](Community_27.md) (6 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
 - [Community 121](Community_121.md) (2 shared connections)
-- [Community 396](Community_396.md) (2 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 185](Community_185.md) (1 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HYPOTHESES_ST.md`
-- `src/core/Bus.hpp`
 - `src/gui/DebugWindows.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 53 (57%)
-- INFERRED: 40 (43%)
+- EXTRACTED: 48 (84%)
+- INFERRED: 9 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

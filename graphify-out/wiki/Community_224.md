@@ -1,16 +1,18 @@
 # Community 224
 
-> 17 nodes
+> 18 nodes
 
 ## Key Concepts
 
 - **check_fat12()** (17 connections) — `tools/check_disk_assets.py`
-- **Fat12Cases** (13 connections) — `tools/check_fat12_structure.py`
+- **Fat12Cases** (14 connections) — `tools/check_fat12_structure.py`
 - **.fat()** (3 connections) — `tools/check_fat12_structure.py`
 - **.test_multicluster_directory()** (3 connections) — `tools/check_fat12_structure.py`
 - **.test_orphan()** (3 connections) — `tools/check_fat12_structure.py`
 - **fat_entry()** (2 connections) — `tools/check_disk_assets.py`
 - **read_chain()** (2 connections) — `tools/check_disk_assets.py`
+- **.fat_value()** (2 connections) — `tools/check_fat12_structure.py`
+- **.setUp()** (2 connections) — `tools/check_fat12_structure.py`
 - **.test_directory_size()** (2 connections) — `tools/check_fat12_structure.py`
 - **.test_duplicate_name()** (2 connections) — `tools/check_fat12_structure.py`
 - **.test_empty_file()** (2 connections) — `tools/check_fat12_structure.py`
@@ -19,7 +21,6 @@
 - **.test_volume_label()** (2 connections) — `tools/check_fat12_structure.py`
 - **.test_wrong_parent()** (2 connections) — `tools/check_fat12_structure.py`
 - **.test_wrong_self()** (2 connections) — `tools/check_fat12_structure.py`
-- **.setUp()** (1 connections) — `tools/check_fat12_structure.py`
 - **Contrôles structurels d'une disquette FAT12 720 Ko (offsets DOS = Atari).** (1 connections) — `tools/check_disk_assets.py`
 
 ## Relationships
@@ -34,7 +35,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 33 (100%)
+- EXTRACTED: 35 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

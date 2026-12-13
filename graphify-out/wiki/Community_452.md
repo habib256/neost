@@ -4,39 +4,33 @@
 
 ## Key Concepts
 
-- **NatBackend.cpp** (22 connections) — `src/net/NatBackend.cpp`
-- **impl_** (4 connections) — `src/net/NatBackend.hpp`
-- **NatBackend::close()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::isOpen()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::nicReset()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::poll()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::rxFrames()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::txFrames()** (2 connections) — `src/net/NatBackend.cpp`
-- **natallowlist** (2 connections)
-- **NatBackend::NatBackend()** (1 connections) — `src/net/NatBackend.cpp`
-- **trace** (1 connections) — `src/net/NatBackend.cpp`
-- **builtinnatbackend** (1 connections)
+- **IoBlock** (6 connections) — `src/core/Bus.hpp`
+- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
+- **MmioRange** (5 connections) — `src/core/Bus.hpp`
+- **Bus::machineIoBlocks()** (4 connections) — `src/core/Bus.cpp`
+- **vector** (3 connections)
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- **longName** (1 connections) — `src/core/Bus.hpp`
+- **name** (1 connections) — `src/core/Bus.hpp`
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- **name** (1 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 40](Community_40.md) (7 shared connections)
-- [Community 461](Community_461.md) (4 shared connections)
-- [Community 613](Community_613.md) (3 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 707](Community_707.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
+- [Community 14](Community_14.md) (7 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 699](Community_699.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.cpp`
-- `src/net/NatBackend.hpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (100%)
+- EXTRACTED: 20 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

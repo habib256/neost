@@ -1,33 +1,33 @@
 # Community 551
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Scan** (8 connections) — `src/gui/RomsWindow.cpp`
-- **rescan()** (4 connections) — `src/gui/RomsWindow.cpp`
-- **string** (2 connections)
-- **vector** (1 connections)
-- **dir** (1 connections) — `src/gui/RomsWindow.cpp`
-- **done** (1 connections) — `src/gui/RomsWindow.cpp`
-- **keyboard** (1 connections) — `src/gui/RomsWindow.cpp`
-- **roms** (1 connections) — `src/gui/RomsWindow.cpp`
+- **HostReg** (11 connections) — `src/io/Dsp56001.hpp`
+- **CVR** (1 connections) — `src/io/Dsp56001.hpp`
+- **ICR** (1 connections) — `src/io/Dsp56001.hpp`
+- **ISR** (1 connections) — `src/io/Dsp56001.hpp`
+- **IVR** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXH** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXL** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXM** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXH** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXL** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXM** (1 connections) — `src/io/Dsp56001.hpp`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
-- [Community 699](Community_699.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/RomsWindow.cpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

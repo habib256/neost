@@ -1,58 +1,54 @@
 # Community 248
 
-> 21 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **TosInfo** (20 connections) — `src/core/TosChoice.hpp`
-- **drawRomsWindow()** (13 connections) — `src/gui/RomsWindow.cpp`
-- **tosRunsMachine()** (12 connections) — `src/core/TosChoice.cpp`
-- **chosen()** (7 connections) — `src/gui/RomsWindow.cpp`
-- **romMachines()** (6 connections) — `src/core/FirmwareCatalog.cpp`
-- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
-- **pickMachineForTos()** (5 connections) — `src/core/TosChoice.cpp`
-- **Terminal sobre ; la page ROM choisit le modèle (2026-11-13)** (4 connections) — `CHANGELOG.md`
-- **refillThreshold()** (3 connections) — `src/core/Pacing.hpp`
-- **versionRank()** (3 connections) — `src/core/TosChoice.cpp`
-- **fadeStereo()** (2 connections) — `src/core/Pacing.hpp`
-- **firmwareRow()** (2 connections) — `src/gui/RomsWindow.cpp`
-- **vector** (1 connections)
-- **size_t** (1 connections)
-- **country** (1 connections) — `src/core/TosChoice.hpp`
-- **emuTos** (1 connections) — `src/core/TosChoice.hpp`
-- **ntsc** (1 connections) — `src/core/TosChoice.hpp`
-- **size** (1 connections) — `src/core/TosChoice.hpp`
-- **ver** (1 connections) — `src/core/TosChoice.hpp`
-- **App** (1 connections)
-- **ConfigUi** (1 connections)
+- **SRes** (44 connections) — `extern/lzma/7zTypes.h`
+- **7zStream.c** (19 connections) — `extern/lzma/7zStream.c`
+- **ILookInStreamPtr** (9 connections)
+- **LookInStream_SeekTo()** (5 connections) — `extern/lzma/7zStream.c`
+- **LookToRead2_Seek()** (5 connections) — `extern/lzma/7zStream.c`
+- **memSeek()** (5 connections) — `src/util/Archive.cpp`
+- **LookInStream_LookRead()** (4 connections) — `extern/lzma/7zStream.c`
+- **LookInStream_Read()** (4 connections) — `extern/lzma/7zStream.c`
+- **LookInStream_Read2()** (4 connections) — `extern/lzma/7zStream.c`
+- **SecToLook_Read()** (4 connections) — `extern/lzma/7zStream.c`
+- **SeqInStream_ReadByte()** (4 connections) — `extern/lzma/7zStream.c`
+- **ISeqInStreamPtr** (4 connections)
+- **LookToRead2_Look_Exact()** (3 connections) — `extern/lzma/7zStream.c`
+- **LookToRead2_Look_Lookahead()** (3 connections) — `extern/lzma/7zStream.c`
+- **LookToRead2_Read()** (3 connections) — `extern/lzma/7zStream.c`
+- **LookToRead2_Skip()** (3 connections) — `extern/lzma/7zStream.c`
+- **SecToRead_Read()** (3 connections) — `extern/lzma/7zStream.c`
+- **SeqInStream_ReadMax()** (3 connections) — `extern/lzma/7zStream.c`
+- **memRead()** (3 connections) — `src/util/Archive.cpp`
+- **ESzSeek** (3 connections) — `extern/lzma/7zTypes.h`
+- **Int64** (3 connections) — `extern/lzma/7zTypes.h`
+- **ISeekInStreamPtr** (2 connections)
 
 ## Relationships
 
-- [Community 699](Community_699.md) (9 shared connections)
-- [Community 573](Community_573.md) (9 shared connections)
-- [Community 37](Community_37.md) (6 shared connections)
-- [Community 159](Community_159.md) (5 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 551](Community_551.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 349](Community_349.md) (14 shared connections)
+- [Community 285](Community_285.md) (8 shared connections)
+- [Community 186](Community_186.md) (7 shared connections)
+- [Community 164](Community_164.md) (6 shared connections)
+- [Community 376](Community_376.md) (3 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 356](Community_356.md) (1 shared connections)
+- [Community 305](Community_305.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/FirmwareCatalog.cpp`
-- `src/core/Pacing.hpp`
-- `src/core/TosChoice.cpp`
-- `src/core/TosChoice.hpp`
-- `src/gui/RomsWindow.cpp`
+- `extern/lzma/7zStream.c`
+- `extern/lzma/7zTypes.h`
+- `src/util/Archive.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (73%)
-- INFERRED: 18 (27%)
+- EXTRACTED: 90 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

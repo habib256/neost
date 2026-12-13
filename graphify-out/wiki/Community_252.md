@@ -4,62 +4,61 @@
 
 ## Key Concepts
 
-- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
 - **Scu** (17 connections) — `src/io/Scu.hpp`
-- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (10 connections) — `docs/IMPLEMENTED.md`
+- **DEV.md — Guide développeur NeoST** (14 connections) — `DEV.md`
+- **Architecture** (8 connections) — `DEV.md`
+- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
 - **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
-- **persistableConfig()** (6 connections) — `src/gui/AppConfig.cpp`
-- **Cœur & boot** (6 connections) — `docs/IMPLEMENTED.md`
-- **9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Refermés** (5 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.wrScu()** (4 connections) — `src/core/Bus.hpp`
-- **.reset()** (4 connections) — `src/io/Scu.hpp`
+- **.trap()** (4 connections) — `src/io/GemdosHd.hpp`
 - **Disque dur GEMDOS (`GemdosHd`)** (4 connections) — `DEV.md`
 - **.rdScu()** (3 connections) — `src/core/Bus.hpp`
-- **.processIack()** (3 connections) — `src/io/Scc.hpp`
+- **.runFrame()** (3 connections) — `src/core/Machine.hpp`
 - **.read8()** (3 connections) — `src/io/Scu.hpp`
-- **.syncState()** (3 connections) — `src/io/Scu.hpp`
-- **Bus, bus error & cartouches de diagnostic** (3 connections) — `docs/IMPLEMENTED.md`
-- **Ports, cartouches et clés** (3 connections) — `docs/IMPLEMENTED.md`
+- **Le Bus** (3 connections) — `DEV.md`
+- **.read8()** (2 connections) — `src/core/MmuGlue.hpp`
+- **.write8()** (2 connections) — `src/core/MmuGlue.hpp`
 - **.write8()** (2 connections) — `src/io/Scu.hpp`
-- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **FPU MC68881** (2 connections) — `docs/IMPLEMENTED.md`
+- **memConfig_** (1 connections) — `src/core/MmuGlue.hpp`
 - **gpr1** (1 connections) — `src/io/Scu.hpp`
 - **gpr2** (1 connections) — `src/io/Scu.hpp`
 - **sysInterrupter** (1 connections) — `src/io/Scu.hpp`
 - **sysIntMask** (1 connections) — `src/io/Scu.hpp`
 - **sysIntState** (1 connections) — `src/io/Scu.hpp`
+- **vmeInterrupter** (1 connections) — `src/io/Scu.hpp`
+- **vmeIntMask** (1 connections) — `src/io/Scu.hpp`
+- **vmeIntState** (1 connections) — `src/io/Scu.hpp`
+- **Ajouter / modifier un composant** (1 connections) — `DEV.md`
 - *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 9](Community_9.md) (5 shared connections)
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 85](Community_85.md) (3 shared connections)
-- [Community 7](Community_7.md) (3 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 699](Community_699.md) (2 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
+- [Community 14](Community_14.md) (11 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 103](Community_103.md) (2 shared connections)
+- [Community 143](Community_143.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
 - [Community 237](Community_237.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 705](Community_705.md) (1 shared connections)
 
 ## Source Files
 
 - `DEV.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
 - `src/core/Bus.hpp`
-- `src/gui/AppConfig.cpp`
-- `src/io/Scc.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MmuGlue.hpp`
+- `src/io/GemdosHd.hpp`
 - `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (54%)
-- INFERRED: 41 (46%)
+- EXTRACTED: 42 (61%)
+- INFERRED: 27 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,11 +1,13 @@
 # Community 222
 
-> 16 nodes
+> 18 nodes
 
 ## Key Concepts
 
 - **Steem SSE 4.2.1 (SVN r1514) contre NeoST et Hatari : MFP, interruptions, 68000, blitter** (16 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **.iack()** (3 connections) — `src/io/Mfp.hpp`
 - **mfp_cpu_blitter.md** (2 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **3. Vecteur MFP choisi trop tôt dans l'IACK** (2 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
 - **10. Interruption parasite (vecteur `$60`)** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
 - **11. Quartz du MFP différent sur STE** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
 - **12. Départ et arrêt des timers, délai vers l'IRQ** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
@@ -23,17 +25,19 @@
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 18 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

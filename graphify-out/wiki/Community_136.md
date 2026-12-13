@@ -1,55 +1,53 @@
 # Community 136
 
-> 24 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **Fpu** (56 connections) — `src/io/Fpu.hpp`
-- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
-- **.trace()** (2 connections) — `src/io/Fpu.hpp`
-- **.stateValid()** (2 connections) — `src/io/Fpu.hpp`
-- **BASE** (1 connections) — `src/io/Fpu.hpp`
-- **buf_** (1 connections) — `src/io/Fpu.hpp`
-- **bufIn_** (1 connections) — `src/io/Fpu.hpp`
-- **bufLen_** (1 connections) — `src/io/Fpu.hpp`
-- **bufPos_** (1 connections) — `src/io/Fpu.hpp`
-- **cmd_** (1 connections) — `src/io/Fpu.hpp`
-- **END** (1 connections) — `src/io/Fpu.hpp`
-- **excVector_** (1 connections) — `src/io/Fpu.hpp`
-- **fp_** (1 connections) — `src/io/Fpu.hpp`
-- **fpcr_** (1 connections) — `src/io/Fpu.hpp`
-- **fpiar_** (1 connections) — `src/io/Fpu.hpp`
-- **fpsr_** (1 connections) — `src/io/Fpu.hpp`
-- **latch_** (1 connections) — `src/io/Fpu.hpp`
-- **pad0_** (1 connections) — `src/io/Fpu.hpp`
-- **pad1_** (1 connections) — `src/io/Fpu.hpp`
-- **pad2_** (1 connections) — `src/io/Fpu.hpp`
-- **pad3_** (1 connections) — `src/io/Fpu.hpp`
-- **present** (1 connections) — `src/io/Fpu.hpp`
-- **response_** (1 connections) — `src/io/Fpu.hpp`
-- **traceCount_** (1 connections) — `src/io/Fpu.hpp`
+- **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.cr()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.send()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.ready()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.monitorDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.rxDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.warm()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.count()** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **initializer_list** (1 connections)
+- **pair** (1 connections)
+- **vector** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **got** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 143](Community_143.md) (19 shared connections)
-- [Community 412](Community_412.md) (8 shared connections)
-- [Community 467](Community_467.md) (2 shared connections)
-- [Community 445](Community_445.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 252](Community_252.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 187](Community_187.md) (5 shared connections)
+- [Community 87](Community_87.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 437](Community_437.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `tests/ikbd_monitor_logic.cpp`
+- `tests/ikbd_sci_framing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (92%)
-- INFERRED: 5 (8%)
+- EXTRACTED: 33 (80%)
+- INFERRED: 8 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

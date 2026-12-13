@@ -1,17 +1,11 @@
 # Community 1
 
-> 280 nodes
+> 263 nodes
 
 ## Key Concepts
 
 - **App** (334 connections) — `src/gui/App.hpp`
-- **UiMessage** (11 connections) — `src/gui/App.hpp`
-- **archiveDisks()** (7 connections) — `src/gui/App.cpp`
-- **mountableFloppy()** (6 connections) — `src/gui/App.cpp`
-- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
-- **App::loadDongleTable()** (4 connections) — `src/gui/App.cpp`
-- **vector** (2 connections)
-- **string** (2 connections)
+- **.soundOutputApply()** (2 connections) — `src/gui/App.hpp`
 - **.applyConfig()** (1 connections) — `src/gui/App.hpp`
 - **.applyConfig()** (1 connections) — `src/gui/App.hpp`
 - **.applyPeripherals()** (1 connections) — `src/gui/App.hpp`
@@ -29,32 +23,37 @@
 - **.midiInApply()** (1 connections) — `src/gui/App.hpp`
 - **.midiInApply()** (1 connections) — `src/gui/App.hpp`
 - **.midiLearnUids()** (1 connections) — `src/gui/App.hpp`
-- *... and 255 more nodes in this community*
+- **.midiLearnUids()** (1 connections) — `src/gui/App.hpp`
+- **.midiOutApply()** (1 connections) — `src/gui/App.hpp`
+- **.midiOutApply()** (1 connections) — `src/gui/App.hpp`
+- **.midiRingApply()** (1 connections) — `src/gui/App.hpp`
+- **.midiRingApply()** (1 connections) — `src/gui/App.hpp`
+- **.neBackend()** (1 connections) — `src/gui/App.hpp`
+- *... and 238 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (23 shared connections)
-- [Community 54](Community_54.md) (14 shared connections)
-- [Community 699](Community_699.md) (8 shared connections)
-- [Community 182](Community_182.md) (6 shared connections)
-- [Community 172](Community_172.md) (6 shared connections)
-- [Community 62](Community_62.md) (3 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
+- [Community 573](Community_573.md) (18 shared connections)
+- [Community 699](Community_699.md) (9 shared connections)
+- [Community 54](Community_54.md) (6 shared connections)
+- [Community 594](Community_594.md) (4 shared connections)
+- [Community 172](Community_172.md) (4 shared connections)
+- [Community 332](Community_332.md) (4 shared connections)
+- [Community 182](Community_182.md) (3 shared connections)
+- [Community 114](Community_114.md) (3 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 21](Community_21.md) (2 shared connections)
 - [Community 43](Community_43.md) (2 shared connections)
-- [Community 114](Community_114.md) (2 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
-- [Community 281](Community_281.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/App.cpp`
 - `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 346 (96%)
-- INFERRED: 15 (4%)
+- EXTRACTED: 323 (96%)
+- INFERRED: 12 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

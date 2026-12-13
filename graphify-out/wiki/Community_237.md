@@ -1,6 +1,6 @@
 # Community 237
 
-> 34 nodes
+> 36 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
 - **1. Feuille de route du TT030 — mesures sur le fer** (6 connections) — `TODO.md`
 - **5. 🪜 Harnais et preuve — monter chaque verdict sur l'échelle** (6 connections) — `TODO.md`
+- **7. 📦 Livraison et interface** (6 connections) — `TODO.md`
 - **Ordre de reprise au 13 décembre 2026** (4 connections) — `TODO.md`
 - **4. 🕹️ Logithèque — ce qui doit tourner comme sur la machine** (3 connections) — `TODO.md`
 - **6. 🔌 Extensions — matériel réel, OFF par défaut** (3 connections) — `TODO.md`
@@ -28,19 +29,21 @@
 - **5.5 Tenue des grades — dette de preuve et méthode** (1 connections) — `TODO.md`
 - **Autres travaux du projet** (1 connections) — `TODO.md`
 - **Axes retenus par l'auteur *(2026-12-12)*** (1 connections) — `TODO.md`
-- **Bugs ouverts** (1 connections) — `TODO.md`
-- *... and 9 more nodes in this community*
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
 - [Community 14](Community_14.md) (1 shared connections)
 - [Community 252](Community_252.md) (1 shared connections)
 - [Community 548](Community_548.md) (1 shared connections)
-- [Community 543](Community_543.md) (1 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
+- [Community 159](Community_159.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 699](Community_699.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 86](Community_86.md) (1 shared connections)
 - [Community 133](Community_133.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 38 (93%)
-- INFERRED: 3 (7%)
+- EXTRACTED: 40 (87%)
+- INFERRED: 6 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

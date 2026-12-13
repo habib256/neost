@@ -1,51 +1,51 @@
 # Community 197
 
-> 18 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Ne2000.cpp** (34 connections) — `src/io/Ne2000.cpp`
-- **.readReg()** (7 connections) — `src/io/Ne2000.hpp`
-- **.writeReg()** (7 connections) — `src/io/Ne2000.hpp`
-- **.page3Write()** (4 connections) — `src/io/Ne2000.hpp`
-- **.cartRead()** (3 connections) — `src/io/Ne2000.hpp`
-- **.loadConfig()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page0Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page0Write()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page1Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page1Write()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page2Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page3Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::powerUpConfig()** (3 connections) — `src/io/Ne2000.cpp`
-- **.remoteDmaReadByte()** (2 connections) — `src/io/Ne2000.hpp`
-- **.transmit()** (2 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::advanceRemoteDma()** (2 connections) — `src/io/Ne2000.cpp`
-- **Ne2000::loadConfig()** (2 connections) — `src/io/Ne2000.cpp`
-- **Ne2000::loadProm()** (2 connections) — `src/io/Ne2000.cpp`
+- **Rig** (26 connections) — `tests/fdc_live_media_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_live_media_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_live_media_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.select()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.pending()** (2 connections) — `tests/fdc_live_media_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_live_media_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_live_media_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **live** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **pulses** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_live_media_logic.cpp`
 
 ## Relationships
 
-- [Community 89](Community_89.md) (17 shared connections)
-- [Community 332](Community_332.md) (9 shared connections)
-- [Community 415](Community_415.md) (3 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 707](Community_707.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 195](Community_195.md) (5 shared connections)
+- [Community 87](Community_87.md) (5 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ne2000.cpp`
-- `src/io/Ne2000.hpp`
+- `tests/fdc_live_media_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (81%)
-- INFERRED: 12 (19%)
+- EXTRACTED: 35 (76%)
+- INFERRED: 11 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -34,10 +34,9 @@
 ## Relationships
 
 - [Community 125](Community_125.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
 - [Community 128](Community_128.md) (1 shared connections)
 - [Community 46](Community_46.md) (1 shared connections)
 

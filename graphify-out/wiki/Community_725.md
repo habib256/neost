@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Result** (4 connections) — `src/io/UsbDevice.hpp`
-- **Ack** (1 connections) — `src/io/UsbDevice.hpp`
-- **Nak** (1 connections) — `src/io/UsbDevice.hpp`
-- **Stall** (1 connections) — `src/io/UsbDevice.hpp`
+- **Checks** (4 connections) — `tests/ikbd_response_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **failures** (1 connections) — `tests/ikbd_response_logic.cpp`
 
 ## Relationships
 
-- [Community 22](Community_22.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/UsbDevice.hpp`
+- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 

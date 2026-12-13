@@ -1,6 +1,6 @@
 # Community 2
 
-> 184 nodes
+> 199 nodes
 
 ## Key Concepts
 
@@ -11,8 +11,10 @@
 - **MoiraDasm_cpp.h** (140 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
 - **Mode** (129 connections)
 - **MoiraDasmFPU_cpp.h** (15 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
+- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
 - **Mode** (14 connections)
 - **.isValidExtFPU()** (13 connections) — `extern/moira/Moira/Moira.h`
+- **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::dasmFDbcc()** (9 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
 - **Moira::dasmFMove()** (9 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
 - **Moira::dasmFMovem()** (9 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
@@ -27,24 +29,22 @@
 - **Moira::dasmCpDbcc()** (8 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
 - **Moira::dasmDivl()** (8 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
 - **Moira::dasmFBcc()** (8 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
-- **Moira::dasmFMovecr()** (8 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
-- **Moira::dasmFScc()** (8 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
-- *... and 159 more nodes in this community*
+- *... and 174 more nodes in this community*
 
 ## Relationships
 
-- [Community 0](Community_0.md) (150 shared connections)
-- [Community 112](Community_112.md) (97 shared connections)
-- [Community 284](Community_284.md) (54 shared connections)
-- [Community 41](Community_41.md) (52 shared connections)
-- [Community 125](Community_125.md) (49 shared connections)
-- [Community 74](Community_74.md) (37 shared connections)
+- [Community 0](Community_0.md) (151 shared connections)
+- [Community 112](Community_112.md) (99 shared connections)
+- [Community 284](Community_284.md) (52 shared connections)
+- [Community 41](Community_41.md) (49 shared connections)
+- [Community 125](Community_125.md) (45 shared connections)
+- [Community 26](Community_26.md) (42 shared connections)
+- [Community 16](Community_16.md) (39 shared connections)
 - [Community 109](Community_109.md) (36 shared connections)
 - [Community 134](Community_134.md) (36 shared connections)
-- [Community 16](Community_16.md) (35 shared connections)
-- [Community 26](Community_26.md) (35 shared connections)
+- [Community 74](Community_74.md) (30 shared connections)
 - [Community 391](Community_391.md) (28 shared connections)
-- [Community 424](Community_424.md) (20 shared connections)
+- [Community 63](Community_63.md) (19 shared connections)
 
 ## Source Files
 
@@ -54,14 +54,15 @@
 - `extern/moira/Moira/MoiraDasmMMU_cpp.h`
 - `extern/moira/Moira/MoiraDasm_cpp.h`
 - `extern/moira/Moira/MoiraExceptions_cpp.h`
+- `extern/moira/Moira/MoiraExecMMU_cpp.h`
 - `extern/moira/Moira/MoiraTypes.h`
 - `extern/moira/Moira/StrWriter.h`
 - `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1606 (97%)
-- INFERRED: 49 (3%)
+- EXTRACTED: 1628 (97%)
+- INFERRED: 59 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

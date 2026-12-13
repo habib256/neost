@@ -1,41 +1,41 @@
 # Community 383
 
-> 14 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **testSccEchoBrgConfig()** (8 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.BrgEchoRig()** (6 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **vector** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
+- **LibraryDrive** (13 connections) — `src/gui/MediaPages.cpp`
+- **LibraryMedia** (9 connections) — `src/gui/MediaPages.cpp`
+- **cd** (1 connections) — `src/gui/MediaPages.cpp`
+- **connect** (1 connections) — `src/gui/MediaPages.cpp`
+- **eject** (1 connections) — `src/gui/MediaPages.cpp`
+- **locked** (1 connections) — `src/gui/MediaPages.cpp`
+- **media** (1 connections) — `src/gui/MediaPages.cpp`
+- **mount** (1 connections) — `src/gui/MediaPages.cpp`
+- **mounted** (1 connections) — `src/gui/MediaPages.cpp`
+- **name** (1 connections) — `src/gui/MediaPages.cpp`
+- **All** (1 connections) — `src/gui/MediaPages.cpp`
+- **Archive** (1 connections) — `src/gui/MediaPages.cpp`
+- **Cartridge** (1 connections) — `src/gui/MediaPages.cpp`
+- **Cd** (1 connections) — `src/gui/MediaPages.cpp`
+- **Floppy** (1 connections) — `src/gui/MediaPages.cpp`
+- **Gemdos** (1 connections) — `src/gui/MediaPages.cpp`
+- **HardDisk** (1 connections) — `src/gui/MediaPages.cpp`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 81](Community_81.md) (3 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 11](Community_11.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_brg_config_logic.cpp`
+- `src/gui/MediaPages.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (72%)
-- INFERRED: 8 (28%)
+- EXTRACTED: 21 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

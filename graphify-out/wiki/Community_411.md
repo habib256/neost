@@ -1,41 +1,40 @@
 # Community 411
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.BrgControlRig()** (6 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **Rig** (16 connections) — `tests/ikbd_keycode_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_keycode_logic.cpp`
+- **.count()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **.first()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **initializer_list** (1 connections)
+- **pair** (1 connections)
 - **vector** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **Scc** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
 - **Scheduler** (1 connections)
+- **got** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **ikbd** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_keycode_logic.cpp`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 81](Community_81.md) (3 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 - [Community 187](Community_187.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_brg_control_logic.cpp`
+- `tests/ikbd_keycode_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (72%)
-- INFERRED: 8 (28%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

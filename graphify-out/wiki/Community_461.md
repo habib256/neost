@@ -1,41 +1,40 @@
 # Community 461
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **main()** (8 connections) — `tests/nat_backend_test.cpp`
-- **.open()** (7 connections) — `src/net/NatBackend.hpp`
-- **NatBackend::available()** (6 connections) — `src/net/NatBackend.cpp`
-- **nat_backend_test.cpp** (6 connections) — `tests/nat_backend_test.cpp`
-- **.recv()** (4 connections) — `src/net/NatBackend.hpp`
-- **.send()** (3 connections) — `src/net/NatBackend.hpp`
-- **check()** (2 connections) — `tests/nat_backend_test.cpp`
+- **StKeysSymbolic.cpp** (7 connections) — `src/gui/StKeysSymbolic.cpp`
+- **StKeys.cpp** (6 connections) — `src/gui/StKeys.cpp`
+- **scancodeFor()** (5 connections) — `src/gui/StKeys.cpp`
+- **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
+- **hostKeyName()** (3 connections) — `src/gui/StKeys.cpp`
+- **setCountryFromTos()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
+- **utf8First()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
+- **positionalScancode()** (2 connections) — `src/gui/StKeys.cpp`
+- **setKeyNameHook()** (2 connections) — `src/gui/StKeys.cpp`
+- **symbolicDefault()** (2 connections) — `src/gui/StKeysSymbolic.cpp`
+- **KeyNameHook** (2 connections) — `src/gui/StKeys.hpp`
 - **vector** (1 connections)
-- **Options** (1 connections)
-- **natpacket** (1 connections)
-- **socketcompat** (1 connections)
 
 ## Relationships
 
-- [Community 40](Community_40.md) (5 shared connections)
-- [Community 182](Community_182.md) (5 shared connections)
-- [Community 452](Community_452.md) (4 shared connections)
-- [Community 699](Community_699.md) (1 shared connections)
-- [Community 741](Community_741.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 707](Community_707.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.cpp`
-- `src/net/NatBackend.hpp`
-- `tests/nat_backend_test.cpp`
+- `src/gui/StKeys.cpp`
+- `src/gui/StKeys.hpp`
+- `src/gui/StKeysSymbolic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (72%)
-- INFERRED: 8 (28%)
+- EXTRACTED: 19 (76%)
+- INFERRED: 6 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

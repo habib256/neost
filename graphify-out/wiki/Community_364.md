@@ -1,54 +1,46 @@
 # Community 364
 
-> 16 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **.reconfigure()** (54 connections) — `src/core/Machine.hpp`
-- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
-- **.setFalconCpu()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.abortParked_()** (5 connections) — `src/core/Machine.hpp`
-- **machineHasCrossbar()** (5 connections) — `src/core/MachineType.hpp`
-- **machineHasDsp()** (5 connections) — `src/core/MachineType.hpp`
-- **.claimsCrossbar()** (4 connections) — `src/core/Bus.hpp`
-- **.decodes()** (4 connections) — `src/core/Crossbar.hpp`
-- **.setFalcon040()** (4 connections) — `src/core/Bus.hpp`
-- **.setFalconCpu()** (4 connections) — `src/core/Bus.hpp`
-- **Cpu68k::falconCpu()** (3 connections) — `src/core/Cpu68k.cpp`
-- **.claimsDsp()** (2 connections) — `src/core/Bus.hpp`
-- **Dfb1** (1 connections) — `src/core/MachineType.hpp`
-- **Mc68030** (1 connections) — `src/core/MachineType.hpp`
-- **Mc68040** (1 connections) — `src/core/MachineType.hpp`
-- **Mc68LC040** (1 connections) — `src/core/MachineType.hpp`
+- **SampleRing** (17 connections) — `src/audio/SampleRing.hpp`
+- **.render()** (7 connections) — `src/audio/Audio.hpp`
+- **StereoClock** (6 connections) — `src/audio/SampleRing.hpp`
+- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
+- **.pullAdaptiveStereo()** (4 connections) — `src/audio/SampleRing.hpp`
+- **.pull()** (3 connections) — `src/audio/SampleRing.hpp`
+- **.push()** (3 connections) — `src/audio/SampleRing.hpp`
+- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
+- **atomic** (1 connections)
+- **vector** (1 connections)
+- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
+- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
+- **r_** (1 connections) — `src/audio/SampleRing.hpp`
+- **gain** (1 connections) — `src/audio/SampleRing.hpp`
+- **phase** (1 connections) — `src/audio/SampleRing.hpp`
+- **speed** (1 connections) — `src/audio/SampleRing.hpp`
+- **w_** (1 connections) — `src/audio/SampleRing.hpp`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (14 shared connections)
-- [Community 699](Community_699.md) (10 shared connections)
-- [Community 14](Community_14.md) (7 shared connections)
-- [Community 27](Community_27.md) (7 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 133](Community_133.md) (4 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 159](Community_159.md) (2 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
+- [Community 94](Community_94.md) (6 shared connections)
+- [Community 117](Community_117.md) (3 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 707](Community_707.md) (1 shared connections)
+- [Community 247](Community_247.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Crossbar.hpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (48%)
-- INFERRED: 51 (52%)
+- EXTRACTED: 25 (71%)
+- INFERRED: 10 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 233
 
-> 46 nodes
+> 48 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **.renderRow()** (12 connections) — `src/core/Videl.hpp`
 - **.renderPixels()** (11 connections) — `src/core/Videl.hpp`
 - **.currentMode()** (10 connections) — `src/core/Videl.hpp`
+- **.read8()** (10 connections) — `src/core/Videl.hpp`
 - **.borderColor()** (9 connections) — `src/core/Videl.hpp`
 - **.lineFetch()** (8 connections) — `src/core/Videl.hpp`
 - **.lineSpan()** (8 connections) — `src/core/Videl.hpp`
@@ -22,29 +23,26 @@
 - **.lineDisplayed()** (6 connections) — `src/core/Videl.hpp`
 - **.locate()** (6 connections) — `src/core/Videl.hpp`
 - **.pictureHorizontalSpan()** (6 connections) — `src/core/Videl.hpp`
+- **.reg16()** (6 connections) — `src/core/Videl.hpp`
 - **.renderAll()** (6 connections) — `src/core/Videl.hpp`
 - **beam_** (6 connections) — `src/core/Videl.hpp`
 - **.beamInDe()** (5 connections) — `src/core/Videl.hpp`
 - **.lineAddress()** (5 connections) — `src/core/Videl.hpp`
 - **.lineBordersAsFrame()** (5 connections) — `src/core/Videl.hpp`
-- **.paintBorderSpan()** (5 connections) — `src/core/Videl.hpp`
-- **Videl::logBorder()** (5 connections) — `src/core/Videl.cpp`
-- *... and 21 more nodes in this community*
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 162](Community_162.md) (38 shared connections)
-- [Community 170](Community_170.md) (18 shared connections)
-- [Community 303](Community_303.md) (7 shared connections)
+- [Community 162](Community_162.md) (44 shared connections)
+- [Community 170](Community_170.md) (16 shared connections)
+- [Community 303](Community_303.md) (11 shared connections)
 - [Community 193](Community_193.md) (6 shared connections)
-- [Community 225](Community_225.md) (4 shared connections)
+- [Community 707](Community_707.md) (4 shared connections)
 - [Community 360](Community_360.md) (3 shared connections)
-- [Community 707](Community_707.md) (2 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
 - [Community 357](Community_357.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
 - [Community 573](Community_573.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 145 (76%)
-- INFERRED: 45 (24%)
+- EXTRACTED: 147 (73%)
+- INFERRED: 54 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

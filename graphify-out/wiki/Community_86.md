@@ -1,6 +1,6 @@
 # Community 86
 
-> 70 nodes
+> 74 nodes
 
 ## Key Concepts
 
@@ -21,6 +21,7 @@
 - **La porte** (4 connections) — `docs/CPU_SWAP_GATE.md`
 - **Questions du 68000** (4 connections) — `TODO.md`
 - **.coreChecksum()** (3 connections) — `src/core/Cpu68k.hpp`
+- **.checkForIrq()** (3 connections) — `extern/moira/Moira/Moira.h`
 - **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
 - **vector** (3 connections)
 - **Porte d'échange du cœur 68000 (Moira de NeoST → Moira officiel)** (3 connections) — `docs/CPU_SWAP_GATE.md`
@@ -28,16 +29,15 @@
 - **MC68030 : numéro du transfert d'opérande pour l'hôte (2026-12-05)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
 - **MC68030 : trame de bus error autoportante et bit RM (2026-11-30)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
 - **Mise à jour amont du 2026-12-09 : `6fe85982` → `8668f3d8`** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **.coreChecksum()** (2 connections) — `src/core/Cpu68k.hpp`
-- *... and 45 more nodes in this community*
+- *... and 49 more nodes in this community*
 
 ## Relationships
 
 - [Community 16](Community_16.md) (8 shared connections)
-- [Community 176](Community_176.md) (8 shared connections)
+- [Community 183](Community_183.md) (8 shared connections)
 - [Community 284](Community_284.md) (6 shared connections)
 - [Community 391](Community_391.md) (5 shared connections)
-- [Community 134](Community_134.md) (4 shared connections)
+- [Community 41](Community_41.md) (5 shared connections)
 - [Community 127](Community_127.md) (3 shared connections)
 - [Community 98](Community_98.md) (3 shared connections)
 - [Community 217](Community_217.md) (3 shared connections)
@@ -58,8 +58,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 102 (74%)
-- INFERRED: 36 (26%)
+- EXTRACTED: 104 (72%)
+- INFERRED: 40 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

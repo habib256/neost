@@ -4,45 +4,58 @@
 
 ## Key Concepts
 
-- **case_drive_overlay()** (11 connections) — `tools/run_libretro.py`
-- **case_floppy_drive_a_disconnect()** (8 connections) — `tools/run_libretro.py`
-- **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
-- **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
-- **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
-- **case_video_formats()** (6 connections) — `tools/run_libretro.py`
-- **case_personal_save_floppy()** (5 connections) — `tools/run_libretro.py`
-- **_floppy_probe_result()** (5 connections) — `tools/run_libretro.py`
-- **_env()** (4 connections) — `tools/run_libretro.py`
-- **badge()** (2 connections) — `tools/run_libretro.py`
-- **_env()** (2 connections) — `tools/run_libretro.py`
-- **pixels()** (2 connections) — `tools/run_libretro.py`
-- **color()** (1 connections) — `tools/run_libretro.py`
-- **frames()** (1 connections) — `tools/run_libretro.py`
-- **_video()** (1 connections) — `tools/run_libretro.py`
-- **Super, puis XBIOS 8 (lecture) ou 9 (écriture), piste 79, secteur 9. D0 est…** (1 connections) — `tools/run_libretro.py`
-- **Un SF354 ignore la seconde face, indépendamment de la géométrie du média.** (1 connections) — `tools/run_libretro.py`
-- **Une M3U débranche A. Disc Control pilote B et la reprise conserve le tiroir.** (1 connections) — `tools/run_libretro.py`
-- **La languette déclarée suit le média après échange et reprise de l'état.** (1 connections) — `tools/run_libretro.py`
-- **Une disquette de sauvegarde formatée et persistante, isolée par contenu.** (1 connections) — `tools/run_libretro.py`
-- **Les témoins vidéo suivent un accès réel et le tiroir, sans interface LED.** (1 connections) — `tools/run_libretro.py`
-- **Frontends 16 bits : pixels, pas de ligne et clavier virtuel, y compris sans…** (1 connections) — `tools/run_libretro.py`
+- **Audio** (17 connections) — `docs/IMPLEMENTED.md`
+- **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
+- **5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.onHbl()** (6 connections) — `src/core/Machine.hpp`
+- **6. Son DMA STE / Microwire / LMC1992 (dmaSnd.c)** (6 connections) — `docs/HATARI_MAPPING.md`
+- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
+- **.lmcYmFactor()** (4 connections) — `src/core/DmaSound.hpp`
+- **.resbReset()** (4 connections) — `src/core/DmaSound.hpp`
+- **.reset()** (4 connections) — `src/io/Mfp.hpp`
+- **.setStfLowPass()** (4 connections) — `src/core/YM2149.hpp`
+- **.fifoRefill()** (3 connections) — `src/core/DmaSound.hpp`
+- **.liveCounter()** (3 connections) — `src/core/DmaSound.hpp`
+- **.onHbl()** (3 connections) — `src/core/DmaSound.hpp`
+- **.startNewFrame()** (3 connections) — `src/core/DmaSound.hpp`
+- **.setOutputScale()** (3 connections) — `src/core/YM2149.hpp`
+- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.armFrameEnd()** (2 connections) — `src/core/DmaSound.hpp`
+- **.fifoSetStereo()** (2 connections) — `src/core/DmaSound.hpp`
+- **.onHbl()** (2 connections) — `src/core/DmaSound.hpp`
+- **.updateDac()** (2 connections) — `src/core/DmaSound.hpp`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (13 shared connections)
-- [Community 58](Community_58.md) (5 shared connections)
-- [Community 207](Community_207.md) (4 shared connections)
-- [Community 90](Community_90.md) (2 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
+- [Community 13](Community_13.md) (10 shared connections)
+- [Community 28](Community_28.md) (6 shared connections)
+- [Community 699](Community_699.md) (4 shared connections)
+- [Community 118](Community_118.md) (4 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 447](Community_447.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 707](Community_707.md) (2 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
+- [Community 131](Community_131.md) (2 shared connections)
+- [Community 303](Community_303.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/DmaSound.hpp`
+- `src/core/Machine.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 51 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (30%)
+- INFERRED: 55 (70%)
 - AMBIGUOUS: 0 (0%)
 
 ---
