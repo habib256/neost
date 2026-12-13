@@ -1,55 +1,69 @@
 # Community 281
 
-> 30 nodes
+> 80 nodes
 
 ## Key Concepts
 
+- **runDueFrames()** (44 connections) — `src/gui/AppLoop.cpp`
 - **VideoRecorder** (36 connections) — `src/gui/VideoRecorder.hpp`
+- **DriveSound** (30 connections) — `src/audio/DriveSound.hpp`
+- **toggleRecording()** (16 connections) — `src/gui/AppLoop.cpp`
+- **FdcSound** (14 connections) — `src/io/Fdc.hpp`
+- **Item** (9 connections) — `src/gui/VideoRecorder.hpp`
 - **.start()** (7 connections) — `src/gui/VideoRecorder.hpp`
+- **.init()** (6 connections) — `src/audio/DriveSound.hpp`
+- **.setStePadInput()** (6 connections) — `src/core/Bus.hpp`
+- **.setJoysticks()** (6 connections) — `src/core/Machine.hpp`
+- **.resumeFromBreak()** (5 connections) — `src/io/Dsp56001.hpp`
+- **.frame()** (5 connections) — `src/gui/VideoRecorder.hpp`
+- **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
+- **.ok()** (4 connections) — `src/audio/Audio.hpp`
+- **.dropped()** (4 connections) — `src/audio/MidiInHost.hpp`
+- **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
 - **.failed()** (4 connections) — `src/gui/VideoRecorder.hpp`
+- **.shutdown()** (3 connections) — `src/audio/DriveSound.hpp`
 - **.stop()** (3 connections) — `src/gui/VideoRecorder.hpp`
+- **.rate()** (3 connections) — `src/audio/Audio.hpp`
+- **.~DriveSound()** (3 connections) — `src/audio/DriveSound.hpp`
 - **.file()** (3 connections) — `src/gui/VideoRecorder.hpp`
+- **.seconds()** (3 connections) — `src/gui/VideoRecorder.hpp`
 - **VideoRecorder::stop()** (3 connections) — `src/gui/VideoRecorder.cpp`
-- **.bytes()** (2 connections) — `src/gui/VideoRecorder.hpp`
-- **.repeated()** (2 connections) — `src/gui/VideoRecorder.hpp`
-- **.~VideoRecorder()** (2 connections) — `src/gui/VideoRecorder.hpp`
-- **string** (2 connections)
-- **.run()** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **string** (1 connections)
-- **atomic** (1 connections)
-- **condition_variable** (1 connections)
-- **deque** (1 connections)
-- **mutex** (1 connections)
-- **thread** (1 connections)
-- **base_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **den_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **framesDue_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **h_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **mutex_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **num_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **queue_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **quit_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- *... and 5 more nodes in this community*
+- **.shutdown()** (2 connections) — `src/audio/DriveSound.hpp`
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (8 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 745](Community_745.md) (2 shared connections)
-- [Community 325](Community_325.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 645](Community_645.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
+- [Community 699](Community_699.md) (15 shared connections)
+- [Community 573](Community_573.md) (8 shared connections)
+- [Community 223](Community_223.md) (7 shared connections)
+- [Community 47](Community_47.md) (6 shared connections)
+- [Community 54](Community_54.md) (6 shared connections)
+- [Community 94](Community_94.md) (5 shared connections)
+- [Community 325](Community_325.md) (4 shared connections)
+- [Community 594](Community_594.md) (4 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 244](Community_244.md) (3 shared connections)
+- [Community 220](Community_220.md) (3 shared connections)
+- [Community 62](Community_62.md) (3 shared connections)
 
 ## Source Files
 
+- `src/audio/Audio.hpp`
+- `src/audio/DriveSound.cpp`
+- `src/audio/DriveSound.hpp`
+- `src/audio/MidiInHost.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/gui/AppLoop.cpp`
 - `src/gui/VideoRecorder.cpp`
 - `src/gui/VideoRecorder.hpp`
+- `src/io/Dsp56001.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (82%)
-- INFERRED: 9 (18%)
+- EXTRACTED: 112 (57%)
+- INFERRED: 83 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

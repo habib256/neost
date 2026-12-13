@@ -1,34 +1,26 @@
 # Community 504
 
-> 12 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
-- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
-- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconOutput** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttFastRam** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttHd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttMem** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttOutput** (1 connections) — `src/android/AndroidRoms.hpp`
+- **retro_execution_phase** (5 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_REPLAY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_RETAINED** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_SPECULATIVE** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_UNKNOWN** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 373](Community_373.md) (7 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidRoms.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

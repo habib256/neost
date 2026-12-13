@@ -1,6 +1,6 @@
 # Community 352
 
-> 37 nodes
+> 38 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **ProbeSet** (11 connections) — `src/headless/Observe.hpp`
 - **ProbeSpec** (9 connections) — `src/headless/Observe.hpp`
 - **probeFields()** (8 connections) — `src/headless/Observe.hpp`
+- **Server.hpp** (7 connections) — `src/headless/Server.hpp`
 - **parse()** (6 connections) — `src/util/JoyScript.hpp`
 - **Machine** (6 connections)
 - **probeValue()** (5 connections) — `src/headless/Observe.hpp`
@@ -28,20 +29,18 @@
 - **function** (1 connections)
 - **string** (1 connections)
 - **vector** (1 connections)
-- **hashRam** (1 connections) — `src/headless/Observe.hpp`
-- *... and 12 more nodes in this community*
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (8 shared connections)
+- [Community 573](Community_573.md) (11 shared connections)
+- [Community 223](Community_223.md) (6 shared connections)
 - [Community 475](Community_475.md) (4 shared connections)
-- [Community 245](Community_245.md) (3 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
-- [Community 229](Community_229.md) (2 shared connections)
-- [Community 723](Community_723.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 663](Community_663.md) (2 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 779](Community_779.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
@@ -52,7 +51,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 83 (97%)
+- EXTRACTED: 88 (97%)
 - INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 

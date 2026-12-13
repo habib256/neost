@@ -1,55 +1,55 @@
 # Community 174
 
-> 24 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **DriveSound** (30 connections) — `src/audio/DriveSound.hpp`
-- **.init()** (6 connections) — `src/audio/DriveSound.hpp`
-- **.shutdown()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.shutdown()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.~DriveSound()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.setGain()** (2 connections) — `src/audio/DriveSound.hpp`
-- **.setMotor()** (2 connections) — `src/audio/DriveSound.hpp`
-- **.setSpeed()** (2 connections) — `src/audio/DriveSound.hpp`
-- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
-- **.DriveSound()** (1 connections) — `src/audio/DriveSound.hpp`
-- **.operator=()** (1 connections) — `src/audio/DriveSound.hpp`
-- **string** (1 connections)
-- **array** (1 connections)
-- **atomic** (1 connections)
-- **device_** (1 connections) — `src/audio/DriveSound.hpp`
-- **enabled_** (1 connections) — `src/audio/DriveSound.hpp`
-- **events_** (1 connections) — `src/audio/DriveSound.hpp`
-- **gain_** (1 connections) — `src/audio/DriveSound.hpp`
-- **kEventCapacity** (1 connections) — `src/audio/DriveSound.hpp`
-- **mixer_** (1 connections) — `src/audio/DriveSound.hpp`
-- **motor_** (1 connections) — `src/audio/DriveSound.hpp`
-- **read_** (1 connections) — `src/audio/DriveSound.hpp`
-- **speed_** (1 connections) — `src/audio/DriveSound.hpp`
-- **write_** (1 connections) — `src/audio/DriveSound.hpp`
+- **SccModemPort** (14 connections) — `src/net/HayesModem.cpp`
+- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
+- **makeSccModemPort()** (8 connections) — `src/net/HayesModem.cpp`
+- **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
+- **makeMfpModemPort()** (6 connections) — `src/net/HayesModem.cpp`
+- **.setRi()** (4 connections) — `src/net/HayesModem.cpp`
+- **.SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
+- **.~SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
+- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
+- **.dtr()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::dropIncoming()** (3 connections) — `src/net/HayesModem.cpp`
+- **.dtrAsserted()** (3 connections) — `src/io/Scc.hpp`
+- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
+- **function** (3 connections)
+- **Scc** (3 connections)
+- **ring_** (3 connections) — `src/net/HayesModem.cpp`
+- **unique_ptr** (2 connections)
+- **ch_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 54](Community_54.md) (5 shared connections)
-- [Community 664](Community_664.md) (2 shared connections)
-- [Community 159](Community_159.md) (2 shared connections)
-- [Community 707](Community_707.md) (2 shared connections)
-- [Community 389](Community_389.md) (1 shared connections)
+- [Community 114](Community_114.md) (12 shared connections)
+- [Community 85](Community_85.md) (5 shared connections)
+- [Community 466](Community_466.md) (4 shared connections)
+- [Community 56](Community_56.md) (3 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 699](Community_699.md) (1 shared connections)
+- [Community 613](Community_613.md) (1 shared connections)
 - [Community 573](Community_573.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
 - [Community 594](Community_594.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.cpp`
-- `src/audio/DriveSound.hpp`
+- `src/gui/App.cpp`
+- `src/io/Scc.hpp`
+- `src/net/HayesModem.cpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (81%)
-- INFERRED: 8 (19%)
+- EXTRACTED: 43 (68%)
+- INFERRED: 20 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

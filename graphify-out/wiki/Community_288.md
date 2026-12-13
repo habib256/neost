@@ -1,58 +1,34 @@
 # Community 288
 
-> 40 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **import_atari_legend.py** (19 connections) — `tools/import_atari_legend.py`
-- **LegendCases** (14 connections) — `tools/check_atari_legend.py`
-- **import_demozoo.py** (14 connections) — `tools/import_demozoo.py`
-- **.export()** (13 connections) — `tools/check_atari_legend.py`
-- **check_atari_legend.py** (13 connections) — `tools/check_atari_legend.py`
-- **check_demozoo.py** (12 connections) — `tools/check_demozoo.py`
-- **main()** (9 connections) — `tools/import_atari_legend.py`
-- **csv** (9 connections)
-- **gzip** (8 connections)
-- **make_catalogue()** (7 connections) — `tools/import_atari_legend.py`
-- **main()** (7 connections) — `tools/import_demozoo.py`
-- **read_export()** (6 connections) — `tools/import_atari_legend.py`
-- **recognise()** (5 connections) — `tools/import_atari_legend.py`
-- **read_export()** (5 connections) — `tools/import_demozoo.py`
-- **.test_zip_contains_second_mountable_disk()** (4 connections) — `tools/check_atari_legend.py`
-- **game_label()** (4 connections) — `tools/import_atari_legend.py`
-- **label()** (4 connections) — `tools/import_atari_legend.py`
-- **decode()** (4 connections) — `tools/import_demozoo.py`
-- **.test_archive_and_raw_image_agree()** (3 connections) — `tools/check_atari_legend.py`
-- **.test_failed_publication_cleans_temp()** (3 connections) — `tools/check_atari_legend.py`
-- **.test_literal_null_title()** (3 connections) — `tools/check_atari_legend.py`
-- **.test_sql_whitespace_escapes()** (3 connections) — `tools/check_atari_legend.py`
-- **.test_unterminated_final_insert()** (3 connections) — `tools/check_atari_legend.py`
-- **.test_uppercase_dump_format()** (3 connections) — `tools/check_atari_legend.py`
-- **read_values()** (3 connections) — `tools/import_atari_legend.py`
-- *... and 15 more nodes in this community*
+- **Action** (12 connections) — `src/io/FalconIde.hpp`
+- **BlockIn** (1 connections) — `src/io/FalconIde.hpp`
+- **BlockOut** (1 connections) — `src/io/FalconIde.hpp`
+- **BlockWritten** (1 connections) — `src/io/FalconIde.hpp`
+- **Complete** (1 connections) — `src/io/FalconIde.hpp`
+- **None** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketChunk** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketDone** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketExec** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketReady** (1 connections) — `src/io/FalconIde.hpp`
+- **ResetDone** (1 connections) — `src/io/FalconIde.hpp`
 
 ## Relationships
 
-- [Community 36](Community_36.md) (14 shared connections)
-- [Community 478](Community_478.md) (10 shared connections)
-- [Community 565](Community_565.md) (6 shared connections)
-- [Community 19](Community_19.md) (6 shared connections)
-- [Community 401](Community_401.md) (3 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 625](Community_625.md) (2 shared connections)
-- [Community 157](Community_157.md) (2 shared connections)
+- [Community 217](Community_217.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_atari_legend.py`
-- `tools/check_demozoo.py`
-- `tools/import_atari_legend.py`
-- `tools/import_demozoo.py`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 122 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

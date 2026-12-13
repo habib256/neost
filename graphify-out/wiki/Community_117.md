@@ -1,47 +1,51 @@
 # Community 117
 
-> 10 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
-- **.fixBools()** (8 connections) — `src/core/StateArchive.hpp`
-- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
-- **.fixSerializedBools()** (4 connections) — `src/io/Fpu.hpp`
-- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
-- **tag** (1 connections) — `src/core/Bus.hpp`
-- **valid** (1 connections) — `src/core/Bus.hpp`
-- **value** (1 connections) — `src/core/Bus.hpp`
-- **StateArchive** (1 connections)
-- **StateArchive** (1 connections)
+- **Rig** (26 connections) — `tests/fdc_live_media_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_live_media_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_live_media_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.select()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.pending()** (2 connections) — `tests/fdc_live_media_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_live_media_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_live_media_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **live** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **pulses** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_live_media_logic.cpp`
 
 ## Relationships
 
-- [Community 143](Community_143.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 106](Community_106.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 170](Community_170.md) (1 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
-- [Community 723](Community_723.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 258](Community_258.md) (1 shared connections)
-- [Community 252](Community_252.md) (1 shared connections)
+- [Community 195](Community_195.md) (5 shared connections)
+- [Community 187](Community_187.md) (5 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Bus.hpp`
-- `src/core/StateArchive.hpp`
-- `src/io/Fpu.hpp`
-- `src/io/StePads.hpp`
+- `tests/fdc_live_media_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (37%)
-- INFERRED: 17 (63%)
+- EXTRACTED: 35 (76%)
+- INFERRED: 11 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,49 +1,52 @@
 # Community 303
 
-> 20 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **CellRef** (18 connections) — `src/core/HeatMapView.hpp`
-- **Segment** (12 connections) — `src/core/HeatMapView.hpp`
-- **Column** (10 connections) — `src/core/HeatMapView.hpp`
-- **.valid()** (8 connections) — `src/core/HeatMapView.hpp`
-- **stepCell()** (8 connections) — `src/core/HeatMapView.cpp`
-- **relocateCell()** (6 connections) — `src/core/HeatMapView.cpp`
-- **spanCells()** (6 connections) — `src/core/HeatMapView.cpp`
-- **.contains()** (3 connections) — `src/core/HeatMapView.hpp`
-- **cell** (1 connections) — `src/core/HeatMapView.hpp`
-- **column** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **rows** (1 connections) — `src/core/HeatMapView.hpp`
-- **seg** (1 connections) — `src/core/HeatMapView.hpp`
-- **segs** (1 connections) — `src/core/HeatMapView.hpp`
-- **x** (1 connections) — `src/core/HeatMapView.hpp`
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **firstCell** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **row0** (1 connections) — `src/core/HeatMapView.hpp`
-- **rows** (1 connections) — `src/core/HeatMapView.hpp`
+- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
+- **7. Bus, mémoire, bus error — `Bus.cpp` ↔ `ioMem*.c`, `cpu/memory.c`, `stMemory.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.rdMfp()** (7 connections) — `src/core/Bus.hpp`
+- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.wrMfp()** (6 connections) — `src/core/Bus.hpp`
+- **Faux positifs** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **docs/HATARI_DIVERGENCES.md** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.addMfpWaitCycles()** (2 connections) — `src/core/Cpu68k.hpp`
+- **Commentaires code (signalés au passage)** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **DEV.md** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **CHANGELOG.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **docs/CYCLE_ACCURACY.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **TODO.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (12 shared connections)
-- [Community 141](Community_141.md) (9 shared connections)
-- [Community 65](Community_65.md) (7 shared connections)
-- [Community 121](Community_121.md) (6 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
-- [Community 618](Community_618.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 28](Community_28.md) (3 shared connections)
+- [Community 614](Community_614.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (77%)
-- INFERRED: 14 (23%)
+- EXTRACTED: 20 (44%)
+- INFERRED: 25 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

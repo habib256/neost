@@ -1,72 +1,59 @@
 # Community 354
 
-> 29 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **.addBusWaitCycles()** (15 connections) — `src/core/Cpu68k.hpp`
-- **Refermés** (14 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Refermés** (11 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.stealBusCycles()** (10 connections) — `src/core/Bus.hpp`
 - **.billDmaCycles()** (10 connections) — `src/io/Fdc.hpp`
-- **Les cycles volés par le blitter avancent enfin l'horloge des timers (2026-08-25)** (10 connections) — `CHANGELOG.md`
-- **.inRun()** (9 connections) — `src/core/Cpu68k.hpp`
-- **serialLoopbackSelfTest()** (7 connections) — `src/headless/main_headless.cpp`
-- **Le palier P1 de l'audit est soldé : A16-A24, neuf corrections en une passe (2026-08-27)** (7 connections) — `CHANGELOG.md`
-- **.addPsgWaitCycles()** (5 connections) — `src/core/Cpu68k.hpp`
-- **Fdc::registerWait()** (5 connections) — `src/io/Fdc.cpp`
-- **testFdcForceInterrupt()** (5 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **9. 🔁 Validation du port et questions du 68000** (5 connections) — `TODO.md`
-- **.onSlice()** (4 connections) — `src/core/Blitter.hpp`
-- **.start()** (4 connections) — `src/core/Blitter.hpp`
-- **.rdPsg()** (4 connections) — `src/core/Bus.hpp`
-- **Cpu68k::addAciaWaitCycles()** (4 connections) — `src/core/Cpu68k.cpp`
-- **.read8()** (4 connections) — `src/core/YM2149.hpp`
+- **3. FDC WD1772, DMA, STX, IPF — `Fdc.cpp`, `StxImage.cpp`, `WrittenTrack.cpp`, `IpfImage.cpp` ↔ `fdc.c`, `floppies/stx.c`, `msa.c`, `dim.c`, `ipf.c`** (8 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Le palier P1 de l'audit est soldé : A16-A24, neuf corrections en une passe (2026-08-27)** (6 connections) — `CHANGELOG.md`
+- **.sectorsCountView()** (4 connections) — `src/io/StxImage.hpp`
 - **Bus prêté à un DMA, BR/BG (2026-11-11)** (4 connections) — `docs/FX68K_BENCH.md`
-- **Questions du 68000** (4 connections) — `TODO.md`
-- **.coreChecksum()** (3 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::addMfpWaitCycles()** (3 connections) — `src/core/Cpu68k.cpp`
-- **Le blitter a enfin un étalon — et il trouve une divergence (A1+A2+A3) (2026-08-26)** (3 connections) — `CHANGELOG.md`
-- **.finishTransfer()** (2 connections) — `src/core/Blitter.hpp`
-- **.lineLenEnv()** (2 connections) — `src/core/Shifter.hpp`
-- **main()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- *... and 4 more nodes in this community*
+- **.refreshDriveSide()** (3 connections) — `src/io/Fdc.hpp`
+- **.densityFactor()** (2 connections) — `src/io/Fdc.hpp`
+- **.fifoPull()** (2 connections) — `src/io/Fdc.hpp`
+- **.foundIdHasNoData()** (2 connections) — `src/io/Fdc.hpp`
+- **.indexCheckUpdate()** (2 connections) — `src/io/Fdc.hpp`
+- **.onFdcEvent()** (2 connections) — `src/io/Fdc.hpp`
+- **.registerWait()** (2 connections) — `src/io/Fdc.hpp`
+- **.updateWriteSectors()** (2 connections) — `src/io/Fdc.hpp`
+- **.updateWriteTrack()** (2 connections) — `src/io/Fdc.hpp`
+- **.writeTrackStx()** (2 connections) — `src/io/Fdc.hpp`
+- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Scheduler** (1 connections)
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 71](Community_71.md) (13 shared connections)
-- [Community 27](Community_27.md) (13 shared connections)
-- [Community 183](Community_183.md) (4 shared connections)
-- [Community 12](Community_12.md) (4 shared connections)
-- [Community 187](Community_187.md) (4 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
-- [Community 125](Community_125.md) (3 shared connections)
-- [Community 499](Community_499.md) (3 shared connections)
-- [Community 28](Community_28.md) (3 shared connections)
+- [Community 12](Community_12.md) (21 shared connections)
+- [Community 71](Community_71.md) (4 shared connections)
+- [Community 499](Community_499.md) (4 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
 - [Community 127](Community_127.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `TODO.md`
 - `docs/FX68K_BENCH.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `src/core/Blitter.hpp`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/YM2149.hpp`
-- `src/headless/main_headless.cpp`
-- `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
-- `tests/fdc_force_interrupt_logic.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (39%)
-- INFERRED: 71 (61%)
+- EXTRACTED: 25 (35%)
+- INFERRED: 46 (65%)
 - AMBIGUOUS: 0 (0%)
 
 ---

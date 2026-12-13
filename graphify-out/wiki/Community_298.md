@@ -1,46 +1,27 @@
 # Community 298
 
-> 17 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.loadOverlayBytes()** (14 connections) — `src/io/StxImage.hpp`
-- **.findTrack()** (11 connections) — `src/io/StxImage.hpp`
-- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
-- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **Track** (8 connections)
-- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
-- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
-- **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
-- **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
-- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
-- **Sector** (4 connections)
-- **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
-- **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
-- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
-- **rd32be()** (2 connections) — `src/io/StxImage.cpp`
-- **unique_ptr** (1 connections)
+- **RegEvent** (5 connections) — `src/core/YM2149.hpp`
+- **cycle** (1 connections) — `src/core/YM2149.hpp`
+- **reg** (1 connections) — `src/core/YM2149.hpp`
+- **val** (1 connections) — `src/core/YM2149.hpp`
 
 ## Relationships
 
-- [Community 88](Community_88.md) (22 shared connections)
-- [Community 67](Community_67.md) (10 shared connections)
-- [Community 12](Community_12.md) (4 shared connections)
-- [Community 275](Community_275.md) (3 shared connections)
-- [Community 549](Community_549.md) (2 shared connections)
-- [Community 723](Community_723.md) (2 shared connections)
-- [Community 471](Community_471.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (65%)
-- INFERRED: 25 (35%)
+- EXTRACTED: 4 (80%)
+- INFERRED: 1 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

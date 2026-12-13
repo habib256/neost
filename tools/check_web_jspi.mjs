@@ -701,6 +701,19 @@ async function main() {
           !Number.isInteger(detail) || detail < 0 || detail > frames) throw new Error('invalid trace range');
       check(await lockupTrace(cdp, base, wasmDir, frames, detail), 'Lockup: identical guest traces under host jitter');
     }
+    if (want('icons')) {
+      await loadPage(cdp, base, '', {});
+      check(await cdp.ev(`(async () => {
+        const logo = document.querySelector('header img.neost-logo');
+        const link = document.querySelector('link[rel="icon"]');
+        if (!logo || !link) return false;
+        const favicon = new Image();
+        favicon.src = link.href;
+        await Promise.all([logo.decode(), favicon.decode()]);
+        return logo.naturalWidth === 96 && logo.offsetWidth > 0 &&
+               logo.offsetWidth === logo.offsetHeight && favicon.naturalWidth === 32;
+      })()`), 'NeoST header logo and favicon load at their intended sizes');
+    }
     if (want('speedstt')) {
       await loadPage(cdp, base, '?machine=falcon&mem=4m', { falconTrace: 10000 });
       const speed = (percent) => cdp.ev(`(() => {

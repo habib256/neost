@@ -1,47 +1,30 @@
 # Community 353
 
-> 19 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **SampleRing** (17 connections) — `src/audio/SampleRing.hpp`
-- **.render()** (7 connections) — `src/audio/Audio.hpp`
-- **StereoClock** (6 connections) — `src/audio/SampleRing.hpp`
-- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.pullAdaptiveStereo()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.pull()** (3 connections) — `src/audio/SampleRing.hpp`
-- **.push()** (3 connections) — `src/audio/SampleRing.hpp`
-- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
-- **atomic** (1 connections)
-- **vector** (1 connections)
-- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
-- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
-- **r_** (1 connections) — `src/audio/SampleRing.hpp`
-- **gain** (1 connections) — `src/audio/SampleRing.hpp`
-- **phase** (1 connections) — `src/audio/SampleRing.hpp`
-- **speed** (1 connections) — `src/audio/SampleRing.hpp`
-- **w_** (1 connections) — `src/audio/SampleRing.hpp`
+- **Spec** (7 connections) — `src/gui/Theme.cpp`
+- **accents()** (3 connections) — `src/gui/Theme.cpp`
+- **size_t** (2 connections)
+- **Accent** (2 connections)
+- **base** (1 connections) — `src/gui/Theme.cpp`
+- **dark** (1 connections) — `src/gui/Theme.cpp`
+- **light** (1 connections) — `src/gui/Theme.cpp`
+- **name** (1 connections) — `src/gui/Theme.cpp`
 
 ## Relationships
 
-- [Community 94](Community_94.md) (4 shared connections)
-- [Community 120](Community_120.md) (3 shared connections)
-- [Community 62](Community_62.md) (2 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
-- [Community 707](Community_707.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 270](Community_270.md) (4 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.hpp`
-- `src/audio/SampleRing.hpp`
+- `src/gui/Theme.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (71%)
-- INFERRED: 10 (29%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,47 +1,30 @@
 # Community 435
 
-> 14 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **whenUnparked()** (17 connections) — `src/web/main_web.cpp`
-- **neost_mount_hd()** (8 connections) — `src/web/main_web.cpp`
-- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
-- **Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30)** (5 connections) — `CHANGELOG.md`
-- **neost_hard_reset()** (4 connections) — `src/web/main_web.cpp`
-- **neost_plug_port()** (4 connections) — `src/web/main_web.cpp`
-- **neost_reset()** (4 connections) — `src/web/main_web.cpp`
-- **neost_set_cart_key()** (4 connections) — `src/web/main_web.cpp`
-- **neost_set_dongles()** (4 connections) — `src/web/main_web.cpp`
-- **neost_eject_hd()** (3 connections) — `src/web/main_web.cpp`
-- **neost_press_port_button()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_joy_deadzone()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_mono()** (3 connections) — `src/web/main_web.cpp`
-- **function** (2 connections)
+- **Server** (8 connections) — `tools/drive_explore.py`
+- **.cmd()** (4 connections) — `tools/drive_explore.py`
+- **.fields()** (3 connections) — `tools/drive_explore.py`
+- **.close()** (2 connections) — `tools/drive_explore.py`
+- **.tail()** (2 connections) — `tools/drive_explore.py`
+- **.__init__()** (1 connections) — `tools/drive_explore.py`
+- **Le serveur NeoST au bout d'un tuyau : une commande, une réponse.** (1 connections) — `tools/drive_explore.py`
+- **Réponse « frame=… screen=… ram=… nom=0x… » → dictionnaire.** (1 connections) — `tools/drive_explore.py`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (22 shared connections)
-- [Community 594](Community_594.md) (5 shared connections)
-- [Community 182](Community_182.md) (2 shared connections)
-- [Community 628](Community_628.md) (2 shared connections)
-- [Community 643](Community_643.md) (2 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 485](Community_485.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 252](Community_252.md) (1 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/web/main_web.cpp`
+- `tools/drive_explore.py`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (81%)
-- INFERRED: 10 (19%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

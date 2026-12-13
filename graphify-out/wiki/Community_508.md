@@ -1,41 +1,27 @@
 # Community 508
 
-> 17 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **state_diff()** (14 connections) — `tools/run_libretro.py`
-- **case_state_audio_phase()** (5 connections) — `tools/run_libretro.py`
-- **case_state_input_edges()** (5 connections) — `tools/run_libretro.py`
-- **case_state_touch_replay()** (5 connections) — `tools/run_libretro.py`
-- **case_state_line_a_lookup()** (4 connections) — `tools/run_libretro.py`
-- **case_state_save_dir_form()** (4 connections) — `tools/run_libretro.py`
-- **state_tail()** (3 connections) — `tools/run_libretro.py`
-- **next_blocks()** (1 connections) — `tools/run_libretro.py`
-- **press()** (1 connections) — `tools/run_libretro.py`
-- **replay()** (1 connections) — `tools/run_libretro.py`
-- **Dossier des sauvegardes sous une forme non normale (« …/saves/. » ici ; sous…** (1 connections) — `tools/run_libretro.py`
-- **Un toucher avant une reprise d'état ne change pas la trame rejouée : le…** (1 connections) — `tools/run_libretro.py`
-- **Le tableau Line-A du bureau se cherche dans la RAM à chaque appel : une copie…** (1 connections) — `tools/run_libretro.py`
-- **Tiroir et fraction d'échantillon portés en fin d'état.** (1 connections) — `tools/run_libretro.py`
-- **Ce qui diffère entre deux états : la machine (NSTM) ou la fin du tampon.** (1 connections) — `tools/run_libretro.py`
-- **La fraction d'échantillon au moment de la sauvegarde survit au retour arrière.** (1 connections) — `tools/run_libretro.py`
-- **Les entrées passent au ST par leurs fronts : un état porte ceux que…** (1 connections) — `tools/run_libretro.py`
+- **Link** (6 connections) — `tests/dsp56001_logic.cpp`
+- **.dspSsiPlayRequest()** (1 connections) — `tests/dsp56001_logic.cpp`
+- **.dspSsiRecordFrame()** (1 connections) — `tests/dsp56001_logic.cpp`
+- **frames** (1 connections) — `tests/dsp56001_logic.cpp`
+- **play** (1 connections) — `tests/dsp56001_logic.cpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (12 shared connections)
-- [Community 86](Community_86.md) (3 shared connections)
-- [Community 80](Community_80.md) (2 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

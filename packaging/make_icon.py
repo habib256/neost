@@ -5,7 +5,7 @@
 # Sorties :
 #   packaging/neost.png                              512×512 (.app via sips, AppImage)
 #   packaging/android/app/src/main/res/mipmap-*/ic_launcher.png   48…192 px
-#   web/shell.html                                   favicon PNG intégré, 32×32
+#   web/shell.html                                   favicon 32×32 et logo 96×96 intégrés
 #
 # Régénérer : python3 packaging/make_icon.py  (nécessite Pillow et rsvg-convert).
 from base64 import b64encode
@@ -131,18 +131,16 @@ def render_tile(bars):
     return out.resize((SIZE, SIZE), Image.Resampling.LANCZOS)
 
 
-def update_favicon(icon):
+def update_web_icons(icon):
     shell = HERE.parent / "web/shell.html"
-    favicon = BytesIO()
-    icon.resize((32, 32), Image.Resampling.LANCZOS).save(favicon, format="PNG", optimize=True)
-    url = "data:image/png;base64," + b64encode(favicon.getvalue()).decode("ascii")
-    html, count = re.subn(
-        r'(?m)^  <link rel="icon"[^\n]*>$',
-        f'  <link rel="icon" type="image/png" sizes="32x32" href="{url}">',
-        shell.read_text(encoding="utf-8"),
-    )
-    if count != 1:
-        raise ValueError(f"{shell} : une balise de favicon attendue, {count} trouvée(s)")
+    html = shell.read_text(encoding="utf-8")
+    for tag, attr, size in (('link rel="icon"', "href", 32), ('img class="neost-logo"', "src", 96)):
+        png = BytesIO()
+        icon.resize((size, size), Image.Resampling.LANCZOS).save(png, format="PNG", optimize=True)
+        url = "data:image/png;base64," + b64encode(png.getvalue()).decode("ascii")
+        html, count = re.subn(rf'(<{tag}[^>]* {attr}=")[^"]*"', rf'\g<1>{url}"', html)
+        if count != 1:
+            raise ValueError(f"{shell} : une balise {tag} attendue, {count} trouvée(s)")
     shell.write_text(html, encoding="utf-8")
     print("écrit :", shell)
 
@@ -164,7 +162,7 @@ def main():
         if p.parent.is_dir():
             big.resize((px, px), Image.Resampling.LANCZOS).save(p, optimize=True)
             print("écrit :", p)
-    update_favicon(big)
+    update_web_icons(big)
 
 
 if __name__ == "__main__":

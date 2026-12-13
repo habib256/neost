@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - **fdc_mount_guard_logic.cpp** (32 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **Path** (23 connections)
+- **path** (25 connections)
 - **Checks** (13 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stxOverlayStateCases()** (12 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **testFdcMountGuards()** (11 connections) — `tests/fdc_mount_guard_logic.cpp`
@@ -33,18 +33,18 @@
 
 ## Relationships
 
+- [Community 127](Community_127.md) (7 shared connections)
 - [Community 235](Community_235.md) (6 shared connections)
-- [Community 475](Community_475.md) (5 shared connections)
-- [Community 87](Community_87.md) (4 shared connections)
-- [Community 499](Community_499.md) (3 shared connections)
-- [Community 557](Community_557.md) (3 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 723](Community_723.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
+- [Community 499](Community_499.md) (5 shared connections)
+- [Community 187](Community_187.md) (4 shared connections)
+- [Community 663](Community_663.md) (3 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
 - [Community 204](Community_204.md) (2 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
+- [Community 157](Community_157.md) (2 shared connections)
+- [Community 207](Community_207.md) (2 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 114 (97%)
+- EXTRACTED: 116 (97%)
 - INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 

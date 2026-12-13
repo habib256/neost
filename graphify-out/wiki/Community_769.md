@@ -1,25 +1,24 @@
 # Community 769
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/selftest_scc.cpp`
-- **.equal()** (1 connections) — `tests/selftest_scc.cpp`
-- **failed** (1 connections) — `tests/selftest_scc.cpp`
-- **passed** (1 connections) — `tests/selftest_scc.cpp`
+- **Accent** (3 connections) — `src/gui/Theme.hpp`
+- **id** (1 connections) — `src/gui/Theme.hpp`
+- **label** (1 connections) — `src/gui/Theme.hpp`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_scc.cpp`
+- `src/gui/Theme.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,29 +1,29 @@
 # Community 372
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **setMouseCaptured()** (6 connections) — `src/web/main_web.cpp`
-- **onPointerLockChange()** (4 connections) — `src/web/main_web.cpp`
-- **neost_set_mouse_capture()** (3 connections) — `src/web/main_web.cpp`
-- **onMouseButton()** (3 connections) — `src/web/main_web.cpp`
-- **EM_BOOL** (1 connections)
-- **EmscriptenPointerlockChangeEvent** (1 connections)
+- **Phase** (8 connections) — `src/io/Ncr5380.hpp`
+- **Command** (1 connections) — `src/io/Ncr5380.hpp`
+- **DataIn** (1 connections) — `src/io/Ncr5380.hpp`
+- **DataOut** (1 connections) — `src/io/Ncr5380.hpp`
+- **Free** (1 connections) — `src/io/Ncr5380.hpp`
+- **MessageIn** (1 connections) — `src/io/Ncr5380.hpp`
+- **MessageOut** (1 connections) — `src/io/Ncr5380.hpp`
+- **Status** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (5 shared connections)
-- [Community 90](Community_90.md) (2 shared connections)
-- [Community 643](Community_643.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

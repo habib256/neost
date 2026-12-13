@@ -1,51 +1,63 @@
 # Community 319
 
-> 24 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **LibraryDrive** (13 connections) — `src/gui/MediaPages.cpp`
-- **CdRequest** (10 connections) — `src/gui/ConfigWindow.hpp`
-- **LibraryMedia** (9 connections) — `src/gui/MediaPages.cpp`
-- **.pending()** (2 connections) — `src/gui/ConfigWindow.hpp`
-- **string** (2 connections)
-- **drive** (1 connections) — `src/gui/ConfigWindow.hpp`
-- **eject** (1 connections) — `src/gui/ConfigWindow.hpp`
-- **force** (1 connections) — `src/gui/ConfigWindow.hpp`
-- **insert** (1 connections) — `src/gui/ConfigWindow.hpp`
-- **cd** (1 connections) — `src/gui/MediaPages.cpp`
-- **connect** (1 connections) — `src/gui/MediaPages.cpp`
-- **eject** (1 connections) — `src/gui/MediaPages.cpp`
-- **locked** (1 connections) — `src/gui/MediaPages.cpp`
-- **media** (1 connections) — `src/gui/MediaPages.cpp`
-- **mount** (1 connections) — `src/gui/MediaPages.cpp`
-- **mounted** (1 connections) — `src/gui/MediaPages.cpp`
-- **name** (1 connections) — `src/gui/MediaPages.cpp`
-- **All** (1 connections) — `src/gui/MediaPages.cpp`
-- **Archive** (1 connections) — `src/gui/MediaPages.cpp`
-- **Cartridge** (1 connections) — `src/gui/MediaPages.cpp`
-- **Cd** (1 connections) — `src/gui/MediaPages.cpp`
-- **Floppy** (1 connections) — `src/gui/MediaPages.cpp`
-- **Gemdos** (1 connections) — `src/gui/MediaPages.cpp`
-- **HardDisk** (1 connections) — `src/gui/MediaPages.cpp`
+- **GemdosHd.hpp** (17 connections) — `src/io/GemdosHd.hpp`
+- **MediaScan.cpp** (17 connections) — `src/io/MediaScan.cpp`
+- **map** (17 connections)
+- **GemdosHd.hpp** (15 connections) — `src/io/GemdosHd.hpp`
+- **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **GemdosContent.hpp** (12 connections) — `src/io/GemdosContent.hpp`
+- **areSiblingImages()** (10 connections) — `src/io/MediaScan.cpp`
+- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
+- **sameGameOtherDisk()** (7 connections) — `src/io/MediaScan.cpp`
+- **string** (7 connections)
+- **gameDisks()** (6 connections) — `src/io/MediaScan.cpp`
+- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
+- **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **lowerOf()** (4 connections) — `src/io/MediaScan.cpp`
+- **testGemdosDirectoryEntries()** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Bus** (3 connections) — `src/io/GemdosHd.hpp`
+- **Cpu68k** (3 connections) — `src/io/GemdosHd.hpp`
+- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
+- **diskIndexToken()** (3 connections) — `src/io/MediaScan.cpp`
+- **unordered_set** (3 connections)
+- **StateArchive** (2 connections) — `src/io/GemdosHd.hpp`
+- **main()** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **size_t** (2 connections)
+- **vector** (2 connections)
+- **count** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 11](Community_11.md) (2 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
+- [Community 573](Community_573.md) (21 shared connections)
+- [Community 127](Community_127.md) (8 shared connections)
+- [Community 663](Community_663.md) (8 shared connections)
+- [Community 475](Community_475.md) (7 shared connections)
+- [Community 17](Community_17.md) (4 shared connections)
+- [Community 707](Community_707.md) (4 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/ConfigWindow.hpp`
-- `src/gui/MediaPages.cpp`
+- `src/android/AndroidMenu.cpp`
+- `src/io/GemdosContent.hpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/MediaScan.cpp`
+- `tests/gemdos_directory_entries_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 112 (92%)
+- INFERRED: 10 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

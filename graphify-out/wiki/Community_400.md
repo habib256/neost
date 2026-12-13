@@ -1,48 +1,65 @@
 # Community 400
 
-> 22 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **live** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **FpuFormats** (15 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **MFloat80.cpp** (11 connections) — `extern/moira/Moira/FPU/MFloat80.cpp`
+- **.fromInt()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **.exponent()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
+- **.fromExtended()** (6 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **.toLongDouble()** (5 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **Int** (4 connections) — `extern/moira/Moira/StrWriter.h`
+- **.toInt32()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.fromInteger()** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **.str()** (3 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **.Ims()** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **.Int()** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **string** (1 connections)
+- **divisor** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **quotient** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **rem** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **small** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **unit** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **sizeOfDouble** (1 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **sizeOfExtended** (1 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **sizeOfPacked** (1 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **sizeOfSingle** (1 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 195](Community_195.md) (5 shared connections)
-- [Community 187](Community_187.md) (3 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 145](Community_145.md) (14 shared connections)
+- [Community 63](Community_63.md) (14 shared connections)
+- [Community 98](Community_98.md) (11 shared connections)
+- [Community 202](Community_202.md) (9 shared connections)
+- [Community 74](Community_74.md) (6 shared connections)
+- [Community 2](Community_2.md) (4 shared connections)
+- [Community 109](Community_109.md) (3 shared connections)
+- [Community 112](Community_112.md) (3 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
+- [Community 215](Community_215.md) (2 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_track_id_location_logic.cpp`
+- `extern/moira/Moira/FPU/FPU.cpp`
+- `extern/moira/Moira/FPU/FpuEnv.h`
+- `extern/moira/Moira/FPU/FpuFormats.h`
+- `extern/moira/Moira/FPU/MFloat80.cpp`
+- `extern/moira/Moira/FPU/MFloat80.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/Moira/StrWriter.h`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (77%)
-- INFERRED: 9 (23%)
+- EXTRACTED: 95 (91%)
+- INFERRED: 9 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

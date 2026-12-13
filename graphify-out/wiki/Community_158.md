@@ -1,6 +1,6 @@
 # Community 158
 
-> 25 nodes
+> 23 nodes
 
 ## Key Concepts
 
@@ -9,11 +9,9 @@
 - **.read()** (5 connections) — `tests/fdc_media_change_logic.cpp`
 - **.mode()** (4 connections) — `tests/fdc_media_change_logic.cpp`
 - **.data()** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.advance()** (4 connections) — `tests/fdc_media_change_logic.cpp`
 - **.armIndex()** (4 connections) — `tests/fdc_media_change_logic.cpp`
 - **.select()** (3 connections) — `tests/fdc_media_change_logic.cpp`
 - **.irq()** (3 connections) — `tests/fdc_media_change_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_media_change_logic.cpp`
 - **.pending()** (2 connections) — `tests/fdc_media_change_logic.cpp`
 - **.finish()** (2 connections) — `tests/fdc_media_change_logic.cpp`
 - **.address()** (2 connections) — `tests/fdc_media_change_logic.cpp`
@@ -32,12 +30,11 @@
 
 ## Relationships
 
-- [Community 195](Community_195.md) (5 shared connections)
 - [Community 187](Community_187.md) (5 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 195](Community_195.md) (5 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,8 +42,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 35 (74%)
-- INFERRED: 12 (26%)
+- EXTRACTED: 34 (79%)
+- INFERRED: 9 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

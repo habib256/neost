@@ -101,6 +101,21 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-13 — Icône web
+
+- L’en-tête et le favicon de la page web sont désormais générés ensemble à partir de
+  l’icône NeoST au masque Fuji. L’en-tête utilisait encore les cinq barres seules.
+
+## 2026-12-13 — Zoom adaptatif et liste des TOS
+
+- En overscan vertical, si le dessin dépasse de huit lignes au plus, le cadre garde une
+  marge de huit lignes de ce côté. Au-delà, il conserve toute la bordure. Sur Enchanted Land,
+  le score reste visible et le cadre passe de 320 × 229 à 320 × 208. Le plein overscan
+  conserve son étendue. Après trois trames ouvertes, il faut trente trames fermées
+  consécutives pour resserrer le cadre, même si une démo alterne les deux formats.
+- Dans la configuration, les noms de TOS longs se replient et la fréquence passe dessous
+  si elle manque de place. La ROM du clavier est exclue du choix manuel et automatique du TOS.
+
 ## 2026-12-13 — Interface refaite, ROM et niveaux d’émulation au grand jour
 
 - **Thème** : cinq accents, taille des textes de 75 à 200 %, couleurs qui ont un sens partout (prêt, à savoir, danger).
