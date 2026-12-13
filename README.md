@@ -128,6 +128,10 @@ with NeoST**. Bring your own TOS dump if you own one — TOS 1.02 to 2.06 on the
 that fits the ROM. A model chosen in the toolbar uses its original TOS if it is in
 `roms/`, otherwise the EmuTOS of the right size.
 
+The keyboard has its own processor and ROM. NeoST imitates it by default; with a dump of
+that 4 KB ROM in `roms/ikbd.rom`, *Configuration → Emulation → Real keyboard processor*
+runs the real program, and those a few demos send to the keyboard.
+
 The EmuTOS build depends on the machine: 192K for the ST and Mega ST, 256K for the STE
 and Mega STE, 512K for the TT030 and the Falcon. All are bundled.
 
@@ -413,7 +417,7 @@ cmake --build build-libretro -j --target neost_libretro
 - The ST, Mega ST, STE and Mega STE run on Dirk W. Hoffmann's Moira 6.0b1 68000
   interpreter; the TT030 and Falcon030 on its 68030.
   [Migration and verification results](docs/MIGRATION_MOIRA_070.md)
-- 0.7.6 writes **v93 save states** and loads those of 0.7.5 (v91). To resume an older
+- 0.7.6 writes **v96 save states** and loads those of 0.7.5 (v91). To resume an older
   state, open it with the build that created it.
 - macOS and Linux are the development platforms; the Windows package is verified in CI
   only, the Android package under QEMU only.

@@ -1389,6 +1389,12 @@ static void consumeMachineRequests(App& A, Frame& F) {
         saveConfig(A, exeDir, cfg, &machine);
         cfgUi.reqFastFdc = -1;
     }
+    if (cfgUi.reqRealKeyboard >= 0) {
+        cfg.realKeyboard = (cfgUi.reqRealKeyboard != 0);
+        A.keyboardApply();
+        saveConfig(A, exeDir, cfg, &machine);
+        cfgUi.reqRealKeyboard = -1;
+    }
     if (cfgUi.reqStePads >= 0) {
         cfg.stePads = (cfgUi.reqStePads != 0);
         machine.bus.stePadsWired = cfg.stePads;

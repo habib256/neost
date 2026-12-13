@@ -384,18 +384,13 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   quartz de 4 MHz, soit 1026,7 cycles du CPU PAL : 27 cycles de plus par octet. Tranche : le
   quartz sur le schéma de la carte ST, ou le document Atari du protocole IKBD ; puis A/B de la
   porte et des parcours.
-- **Cœur HD6301 du clavier** · P2 ⭘ *(piste 6 de l'auteur, 2026-12-12)* — exécuter le vrai programme du clavier au lieu de
-  l'imiter. Supprime les deux dernières rustines par titre de NeoST ([inventaire](docs/RUSTINES.md)) : les programmes envoyés au
-  6301 (Froggies, Transbeauce 2, Dragonnels, Chaos A.D., Audio Sculpture), reconnus par empreinte, et le paquet de `$14`.
-  - **Puce** : HD6301V1, 4 Ko de ROM, 128 octets de RAM, SCI, timer, ports 1 à 4 ; jeu d'instructions et cycles dans la
-    fiche Hitachi ([B], déjà citée dans `src/io/Ikbd.cpp`).
-  - **ROM** : elle appartient à Atari et reste locale, comme les TOS. Sans elle, garder le modèle actuel, qui reste
-    le réglage par défaut ; l'option se propose quand l'image est là (empreinte vérifiée).
-  - **Étapes** : cœur et autotests par instruction ; ROM seule contre le modèle actuel sur tous les octets des bancs
-    `ikbd-*` ; puis les cinq titres sans leur empreinte ; enfin Utopos et Double Bubble.
-  - **Clôture** : les cinq titres et les deux jeux passent, empreintes retirées quand la ROM est présente.
-- **Firmware IKBD, restes face à la ROM** · P3 ⭘ — `$19` suit la ROM depuis le 2026-11-12. Restent : code 6301
-  custom (`Execute`) sans cœur HD6301 ; délais de `$18` comptés sur la ROM, pas mesurés sur un IKBD ; [F] latence
+- **Vrai processeur du clavier, suites** · P3 ⭘ · 2026-12-13 — NeoST exécute la ROM du HD6301 quand l'image est là
+  (`--ikbd-rom`, « Real keyboard processor », `src/io/IkbdMcu.cpp`). *Froggies Over the Fence*, *Transbeauce 2* et
+  *Dragonnels* y tournent sans leur empreinte. Restent : *Chaos A.D.* et *Audio Sculpture*, dont aucune copie libre n'est
+  connue ; Utopos et Double Bubble (paquet de `$14`) ; la durée d'entrée en interruption et l'effet immédiat de CLI ([F]).
+  Retirer les empreintes du modèle par défaut demanderait une ROM libre du clavier : sans elle, il les garde.
+- **Firmware IKBD, restes face à la ROM** · P3 ⭘ — `$19` suit la ROM depuis le 2026-11-12. Restent, pour le modèle
+  par défaut : code 6301 custom (`Execute`), exécuté avec la ROM seulement ; délais de `$18` comptés sur la ROM, pas mesurés sur un IKBD ; [F] latence
   du tour de boucle de `$19` et valeur de `$9F` à l'entrée. Pour `$14`, remplacer l'émission immédiate et la scrutation espacée par l'anti-rebond sur les tics OCF de la ROM ([C] HD6301V1, `$F681–$F6C0`, `$FE67–$FE6C`, `$FA47–$FA58`) ; vérifier la latence et rejouer Utopos et Double Bubble.
 - **IKBD : débordement SCI au reset** · P3 ⭘ — ajouter au banc un envoi `$80 $01 $11 $13` pendant la fenêtre d'initialisation et vérifier `$F1` puis la reprise des rapports sans pause. La ROM HD6301V1 [C] traite ORFE avant RDRF à `$FEE2–$FEF6` ; rejouer aussi Just Bugging (ACF) quand le média est disponible.
 - **ACIA MIDI** · P3 ⭘ — source RX hôte au câble 8N1 : le 7 bits + parité (strip D7, PE) est tranché par la fiche
@@ -505,7 +500,7 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
   DLL libretro officiel sur un runner Windows de la CI.
 - **Faire disparaître les rustines** · P2 ⭘ — [`docs/RUSTINES.md`](docs/RUSTINES.md) recense celles d'Hatari et de Steem par
   titre. Deux familles héritées dans `src/io/Ikbd.cpp` : le paquet joystick immédiat après `$14`, et cinq programmes 6301
-  reconnus par empreinte. La seconde disparaît avec un cœur HD6301 exécutant la ROM du clavier.
+  reconnus par empreinte. La seconde disparaît quand NeoST exécute la ROM du clavier (`--ikbd-rom`).
 - **Oracles de grade D/E, priorité basse** · P3 ⭘ · [— → D/E] — `div68kCycleAccurate.c` d'ijor (GPL-2.0+,
   cycles exacts de DIVU 76-136 et DIVS 120-156, méthode non dite : [E]) comme oracle dans
   `neost-selftest` ; cible Atari de cputest de WinUAE (`cputest/atari.S`, `makefile.st`, GPL-2.0,

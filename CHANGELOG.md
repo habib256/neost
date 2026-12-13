@@ -31,7 +31,7 @@ l'ordre inverse. Version courante : **0.7.6**.
   moins sur les démos Falcon, sur Apple M1.
 - **Cœur** : Moira suit le master amont `990e3d57`.
 
-Le format d’état passe à **v93**. Les états de la 0.7.5 (v91) se reprennent.
+Le format d’état passe à **v96**. Les états de la 0.7.5 (v91) se reprennent.
 [Détail par puce](docs/IMPLEMENTED.md) · [Notes de version en anglais](docs/release-notes/0.7.6.md)
 
 ## 0.7.5 — TT030 et Falcon030 de plein droit, modèles en un clic, Linux/m68k (2026-12-09)
@@ -128,6 +128,11 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
   lequel le Shifter se trouve au démarrage (`NEOST_SHIFTER_STATE=1|2`). En état de réveil 2, le plein écran d'Omega Demo
   (1988) s'affiche tel que dessiné, ou comme sur la vidéo d'un vrai ST, une tuile sur deux ; Closure y est nette ou
   brouillée, comme l'annonce son auteur. Chaque ligne est rendue à sa vraie date après des lignes à 60 Hz.
+- **Le vrai processeur du clavier, en option.** Avec l'image de 4 Ko de la ROM du clavier (`--ikbd-rom FICHIER`, ou
+  « Real keyboard processor » et `roms/ikbd.rom`), NeoST exécute le HD6301 au lieu de l'imiter : `$F1` 65,2 ms après le
+  reset comme au banc MiSTery, et les programmes que des démos y envoient tournent pour de bon (*Froggies Over the Fence*,
+  *Transbeauce 2*, *Dragonnels*). La ROM appartient à Atari et n'est pas fournie ; sans elle, rien ne change. États au
+  format v96.
 - **Closure jugée sur un vrai STE.** La capture de la VideoDB de DHS départage NeoST et Hatari : écart de 0,2 pixel pour
   NeoST, 0,8 pour Hatari. La ligne stabilisée en haute résolution n’efface plus ses 11 dernières colonnes.
 - **Vidéos de vrais Atari.** `data/dhs_videodb_atari.tsv` recense 252 captures de la VideoDB de DHS faites sur ST, STE, Mega STE

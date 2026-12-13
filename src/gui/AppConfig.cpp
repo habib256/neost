@@ -467,6 +467,7 @@ void parseConfigLine(Config& c, std::string line) {
         if (!(c.joydeadzone >= 0.0f && c.joydeadzone <= 0.95f)) c.joydeadzone = 0.30f;
     }
     else if (line.rfind("fastfdc=", 0) == 0) c.fastfdc = (line.substr(8) == "1");
+    else if (line.rfind("real_keyboard=", 0) == 0) c.realKeyboard = (line.substr(14) == "1");
     else if (line.rfind("ste_pads=", 0) == 0) c.stePads = (line.substr(9) == "1");
     else if (line.rfind("volume=", 0) == 0)
         c.volume = std::clamp(configFloat(line.substr(7), 1.0f), 0.0f, 1.0f);
@@ -620,6 +621,7 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
       << "\njoymap=" << oneLine(w.joymap)
       << "\nport0=" << oneLine(w.port0)
       << "\njoydeadzone=" << w.joydeadzone << "\nfastfdc=" << (w.fastfdc ? 1 : 0)
+      << "\nreal_keyboard=" << (w.realKeyboard ? 1 : 0)
       << "\nste_pads=" << (w.stePads ? 1 : 0)
       << "\nvolume=" << w.volume
       << "\naudio_latency_ms=" << w.audioLatencyMs

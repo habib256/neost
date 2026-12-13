@@ -24,6 +24,8 @@
 #include <cstdint>
 #include <deque>
 #include <functional>
+#include <memory>
+#include <string>
 #include <type_traits>
 
 #include "core/Scheduler.hpp"
@@ -35,6 +37,15 @@ class Mfp;
 class Ikbd {
 public:
     explicit Ikbd(Mfp& mfp);
+    ~Ikbd();
+
+    // Vrai processeur du clavier (IkbdMcu.cpp) : exécute la ROM du HD6301 au lieu du modèle ci-dessous. À poser après
+    // setScheduler et avant le démarrage ; refuse une image inconnue.
+    bool        setMcuRom(const uint8_t* data, std::size_t size);
+    bool        loadMcuRom(const std::string& path);
+    static bool isMcuRom(const uint8_t* data, std::size_t size);
+    void        removeMcu();                 // retour au modèle de commandes, clavier redémarré
+    bool        hasMcu() const { return mcu_ != nullptr; }
 
     // Ordonnanceur : l'IKBD y date sa réponse de reset (l'IRQ ACIA doit arriver
     // APRÈS coup, pas pendant l'instruction qui envoie la commande).
@@ -57,7 +68,7 @@ public:
     // son échéance de livraison annulée — PUIS boote la ROM. bootRom() seul (≙
     // IKBD_Boot_ROM) ne vide que le tampon de sortie du firmware : un octet déjà
     // engagé dans le registre à décalage arrivait quand même APRÈS le reset.
-    void    resetHw();
+    void    resetHw(bool cold = false);
 
     // Échéance CPU→IKBD : transfert TDR→TSR ou réception du bit de stop.
     void    onTxEmpty();
@@ -115,11 +126,12 @@ public:
         clock_[0] = bcd(yy); clock_[1] = bcd(mm); clock_[2] = bcd(dd);
         clock_[3] = bcd(hh); clock_[4] = bcd(mi); clock_[5] = bcd(ss);
         clockMicro_ = 0;
+        if (mcu_) rearmMcuClock();
     }
 
     // Relit l'horloge IKBD (YY MM DD hh mm ss, BCD) sans rien changer : date que le GEMDOS
     // hôte donne à un fichier créé par l'invité (GemdosHd::setClockProvider).
-    void    clockBcd(uint8_t out[6]) const { for (int i = 0; i < 6; ++i) out[i] = clock_[i]; }
+    void    clockBcd(uint8_t out[6]) const { if (mcu_) { mcuClock(out); return; } for (int i = 0; i < 6; ++i) out[i] = clock_[i]; }
 
     // Événement clavier venant de l'hôte (scancode ST déjà traduit).
     void keyEvent(uint8_t scancode, bool pressed);
@@ -144,6 +156,7 @@ public:
     // bouton SANS mouvement. En mode absolu, accumule la position (échelle $0C).
     void mouseEvent(int dx, int dy, bool left, bool right);
     bool desktopMouseReady() const {
+        if (mcu_) return mcuMouseReady();
         return mouseMode_ == REL && !exeMode_ && !pauseOutput_ && !duringResetCriticalTime_
             && aciaClockInitialized_ && rx_.empty() && !rxPending_ && !rdrf_
             && !rxOverrun_ && xThreshold_ == 1 && yThreshold_ == 1 && yAxis_ == 1 && !mouseAction_;
@@ -157,7 +170,7 @@ public:
     // runtime de l'ACIA/IKBD. Ne touche PAS les liaisons (mfp_, sched_, joyProbe_)
     // ni la file rx_ (std::deque non sérialisable — voir note). Défini inline pour
     // l'accès aux membres privés.
-    void serialize(StateArchive& ar) {
+    void serialize(StateArchive& ar, bool withMcu = true) {
         // File de sortie IKBD→CPU (std::deque : pas d'aide StateArchive → longueur + octets).
         {
             uint32_t n = static_cast<uint32_t>(rx_.size());
@@ -367,6 +380,7 @@ public:
                  "Ikbd::response delay out of range");
         ar.check(!rxWaitingDelay_ || (rxPending_ && responseDelayBits_ > 0),
                  "Ikbd::response delay phase invalid");
+        serializeMcu(ar, withMcu);            // v96
     }
 
 private:
@@ -463,6 +477,23 @@ private:
     // IKBD_UpdateClockOnVBL) avec la propagation/retenue de la ROM HD6301.
     void initClockFromHostTime();
     void updateClock(int64_t vblMicro);
+
+    // --- Vrai processeur du clavier (IkbdMcu.cpp) ---
+    struct Mcu;
+    static constexpr uint32_t kMcuRomCrc = 0x296915du;
+    std::unique_ptr<Mcu> mcu_;
+    void resetMcu(bool cold);
+    void runMcu(int64_t busCycle);
+    void onMcuSlice();
+    void receiveMcu(uint8_t v, bool stopBit);
+    void mcuLineLow();
+    void armMcuDelivery();
+    void mcuDelivered();
+    void mcuMouse(int dx, int dy, bool left, bool right);
+    bool mcuMouseReady() const;
+    void mcuClock(uint8_t out[6]) const;
+    void rearmMcuClock();
+    void serializeMcu(StateArchive& ar, bool stored);
 
     Mfp& mfp_;
     Scheduler* sched_ = nullptr;             // pour différer la réponse de reset

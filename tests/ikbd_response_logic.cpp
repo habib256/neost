@@ -388,7 +388,8 @@ int testIkbdResponses() {
         r.froggies(); r.command({4});
         c.equal("Froggies four byte reply waits six bits", r.due(), 6144);
         r.advance(6144); r.advance(16384);
-        c.equal("Froggies RAM83 header", r.data(), 0xFC);
+        // [C] programme de la démo exécuté sur le cœur HD6301 : $83 part avec le bit 7 = bouton gauche, ici relâché.
+        c.equal("Froggies RAM83 header", r.data(), 0x7C);
         for (int i = 1; i < 4; ++i) {
             r.advance(16384 + i * 10240);
             c.equal("Froggies remaining payload", r.data(), 0);

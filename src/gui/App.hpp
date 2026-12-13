@@ -495,6 +495,7 @@ struct App {
     bool midiLearnUids();
     // Réseau, clé cartouche et périphériques des ports depuis `cfg`, dans UN SEUL
     // ordre — celui du démarrage — partagé par AppInit et le chargement d'un profil.
+    bool keyboardApply();         // vrai processeur du clavier selon cfg.realKeyboard ; faux si la ROM manque
     void applyPeripherals();
     void applyConfig();
     void switchKioskMode(bool on);

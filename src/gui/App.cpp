@@ -567,6 +567,18 @@ void App::netUsbeeApply(bool on) {
 // absente). Or depuis le format de save-state v60 la clé et les ports font partie de
 // l'en-tête : `cfg` et la machine en désaccord refusaient des états sans raison
 // visible. À appeler APRÈS applyConfig (cartouche et disques durs en place).
+// La ROM du clavier appartient à Atari : elle se pose à la main dans roms/, comme un TOS.
+bool App::keyboardApply() {
+    if (!cfg.realKeyboard) { machine->ikbd.removeMcu(); return true; }
+    if (machine->ikbd.hasMcu()) return true;
+    for (const char* name : {"ikbd.rom", "IKBD.ROM"})
+        if (machine->ikbd.loadMcuRom((fs::path(romsDir) / name).string())) return true;
+    cfg.realKeyboard = false;
+    stateMsg = "Keyboard ROM not found: put the 4 KB HD6301V1 image in " + romsDir + "/ikbd.rom";
+    stateMsgFrames = 300;
+    return false;
+}
+
 void App::applyPeripherals() {
     App& A = *this;
     Machine& machine = *A.machine;
@@ -1027,6 +1039,7 @@ void App::applyConfig() {
     machine.fdc.setFastFdc(cfg.fastfdc);   // ré-applique le FDC rapide après reconfig
     machine.bus.stePadsWired = cfg.stePads;
     A.hardwareOptionsApply();
+    A.keyboardApply();
     machine.reset();
     if (neost::log::verbose())
         std::fprintf(stderr, "[main] live reconfigure: core %s | machine %s | RAM %s\n",

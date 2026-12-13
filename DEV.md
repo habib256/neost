@@ -55,6 +55,8 @@ src/
   io/
     Mfp.{hpp,cpp}           MC68901 : IRQ vectorisées, timers A-D, GPIP, USART.
     Ikbd.{hpp,cpp}          ACIA 6850 clavier + commandes/souris/joystick IKBD.
+    IkbdMcu.cpp             Vrai processeur du clavier : ROM du HD6301 sur la matrice, la souris et l'ACIA.
+    Hd6301.{hpp,cpp}        Cœur HD6301 : instructions, minuterie, SCI, ports.
     MidiAcia.{hpp,cpp}      2e ACIA 6850 (MIDI).
     Fdc.{hpp,cpp}           WD1772 + DMA disquette + routage ACSI.
     StxImage.{hpp,cpp}      Images Pasti .stx (jeux protégés).
