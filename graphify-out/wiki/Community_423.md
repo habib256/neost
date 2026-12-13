@@ -4,40 +4,38 @@
 
 ## Key Concepts
 
-- **FpuFrameType** (9 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **FPU.h** (8 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **FPUModel** (7 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **FpuFormats.h** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **.setModel()** (3 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **.getModel()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **BUSY** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **IDLE** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **NULL_FRAME** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **UNIMP** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **M68040** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **M68881** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **M68882** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **testSccEchoBrgConfig()** (8 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.BrgEchoRig()** (6 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **vector** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 63](Community_63.md) (8 shared connections)
-- [Community 98](Community_98.md) (2 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 424](Community_424.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 112](Community_112.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 81](Community_81.md) (3 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
-- `extern/moira/Moira/FPU/FpuFormats.h`
+- `tests/scc_echo_brg_config_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (72%)
+- INFERRED: 8 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

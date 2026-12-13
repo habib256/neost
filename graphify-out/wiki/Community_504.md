@@ -1,26 +1,31 @@
 # Community 504
 
-> 5 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **retro_execution_phase** (5 connections) — `src/libretro/libretro.h`
-- **RETRO_EXECUTION_PHASE_REPLAY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_EXECUTION_PHASE_RETAINED** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_EXECUTION_PHASE_SPECULATIVE** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_EXECUTION_PHASE_UNKNOWN** (1 connections) — `src/libretro/libretro.h`
+- **RegionSpan** (11 connections) — `src/core/HeatMapView.hpp`
+- **.operator[]()** (2 connections) — `src/core/HeatMapView.hpp`
+- **base** (1 connections) — `src/core/HeatMapView.hpp`
+- **base2** (1 connections) — `src/core/HeatMapView.hpp`
+- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **data** (1 connections) — `src/core/HeatMapView.hpp`
+- **dataBytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **half** (1 connections) — `src/core/HeatMapView.hpp`
+- **window** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 65](Community_65.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,29 +1,24 @@
 # Community 683
 
-> 7 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **HayesModem::DialJob** (9 connections) — `src/net/HayesModem.cpp`
-- **mutex** (1 connections)
-- **cancelled** (1 connections) — `src/net/HayesModem.cpp`
-- **done** (1 connections) — `src/net/HayesModem.cpp`
-- **err** (1 connections) — `src/net/HayesModem.cpp`
-- **fd** (1 connections) — `src/net/HayesModem.cpp`
-- **m** (1 connections) — `src/net/HayesModem.cpp`
+- **retro_rumble_interface** (3 connections) — `src/libretro/libretro.h`
+- **retro_set_rumble_state_t** (1 connections)
+- **set_rumble_state** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,65 +1,67 @@
 # Community 86
 
-> 74 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **Moira — copie vendorisée (fork NeoST)** (42 connections) — `extern/moira/NEOST_VENDOR.md`
-- **DataCycle** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **ByteReader** (9 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **ByteWriter** (8 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **Import pour la 0.7.0** (8 connections) — `extern/moira/NEOST_VENDOR.md`
-- **WriteBacks** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`** (6 connections) — `extern/moira/NEOST_VENDOR.md`
-- **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.halt()** (5 connections) — `extern/moira/Moira/Moira.h`
-- **9. 🔁 Validation du port et questions du 68000** (5 connections) — `TODO.md`
-- **.ByteReader()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.data()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.size()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **size_t** (4 connections)
-- **La porte** (4 connections) — `docs/CPU_SWAP_GATE.md`
-- **Questions du 68000** (4 connections) — `TODO.md`
-- **.coreChecksum()** (3 connections) — `src/core/Cpu68k.hpp`
-- **.checkForIrq()** (3 connections) — `extern/moira/Moira/Moira.h`
-- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **vector** (3 connections)
-- **Porte d'échange du cœur 68000 (Moira de NeoST → Moira officiel)** (3 connections) — `docs/CPU_SWAP_GATE.md`
-- **MC68030 : BRA et remise du cache de données sur le calcul d'adresse (2026-12-04)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **MC68030 : numéro du transfert d'opérande pour l'hôte (2026-12-05)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **MC68030 : trame de bus error autoportante et bit RM (2026-11-30)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Mise à jour amont du 2026-12-09 : `6fe85982` → `8668f3d8`** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- *... and 49 more nodes in this community*
+- **Vidéo (Shifter)** (16 connections) — `docs/IMPLEMENTED.md`
+- **Refermés** (12 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.writeShifterRes()** (8 connections) — `src/core/Shifter.hpp`
+- **2. Vidéo (GLUE, MMU, Shifter) — `Shifter.cpp`, `VideoGlue.cpp`, `VideoCounter.cpp` ↔ `video.c`, `spec512.c`** (8 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.updateGlueRes()** (7 connections) — `src/core/Shifter.hpp`
+- **Écarts ouverts** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.recordSyncWrite()** (6 connections) — `src/core/Shifter.hpp`
+- **Prochains travaux de précision** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.commitScanline()** (5 connections) — `src/core/Shifter.hpp`
+- **.finishFrame()** (5 connections) — `src/core/Shifter.hpp`
+- **.renderGlueFrame()** (5 connections) — `src/core/Shifter.hpp`
+- **Closure (Sync) boote : datation des écritures freq/res par parité d'accès (2026-08-12)** (5 connections) — `CHANGELOG.md`
+- **P3 — Comportement / protocole (IRQ, registres, resets)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **2. Vidéo / Shifter / Glue (video.c, spec512.c, conv_st.c)** (5 connections) — `docs/HATARI_MAPPING.md`
+- **.onHbl()** (4 connections) — `src/core/Machine.hpp`
+- **.renderLineStart()** (4 connections) — `src/core/Shifter.hpp`
+- **.timerBPosForLine()** (4 connections) — `src/core/Shifter.hpp`
+- **.writeVideoCounterByte()** (4 connections) — `src/core/Shifter.hpp`
+- **Écarts voulus — ne pas réaligner** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.lineStoppedOver()** (3 connections) — `src/core/Shifter.hpp`
+- **Audit de cartographie Hatari ↔ NeoST — tables du 2026-07-08 (archive)** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Cycle 8 (2026-12-05) — STE, Mega STE et WS2 : la ligne stabilisée en haute résolution seule** (3 connections) — `docs/CLOSURE_CHANTIER.md`
+- **.onTimerB()** (2 connections) — `src/core/Machine.hpp`
+- **.runFrame()** (2 connections) — `src/core/Machine.hpp`
+- **.glueSelfTest()** (2 connections) — `src/core/Shifter.hpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 16](Community_16.md) (8 shared connections)
-- [Community 183](Community_183.md) (8 shared connections)
-- [Community 284](Community_284.md) (6 shared connections)
-- [Community 391](Community_391.md) (5 shared connections)
-- [Community 41](Community_41.md) (5 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
-- [Community 98](Community_98.md) (3 shared connections)
-- [Community 217](Community_217.md) (3 shared connections)
-- [Community 2](Community_2.md) (2 shared connections)
-- [Community 424](Community_424.md) (2 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 5](Community_5.md) (13 shared connections)
+- [Community 46](Community_46.md) (8 shared connections)
+- [Community 242](Community_242.md) (6 shared connections)
+- [Community 396](Community_396.md) (6 shared connections)
+- [Community 212](Community_212.md) (5 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 614](Community_614.md) (4 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 272](Community_272.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `docs/CPU_SWAP_GATE.md`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraSerialization.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/NEOST_VENDOR.md`
-- `src/core/Cpu68k.hpp`
+- `CHANGELOG.md`
+- `docs/CLOSURE_CHANTIER.md`
+- `docs/CYCLE_ACCURACY.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/IMPLEMENTED.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 104 (72%)
-- INFERRED: 40 (28%)
+- EXTRACTED: 44 (41%)
+- INFERRED: 64 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

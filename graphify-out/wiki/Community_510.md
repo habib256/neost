@@ -1,27 +1,31 @@
 # Community 510
 
-> 5 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Lines** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.count()** (2 connections) — `tests/gemdos_content_logic.cpp`
-- **.Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
-- **.~Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
-- **all** (1 connections) — `tests/gemdos_content_logic.cpp`
+- **UiMessage** (11 connections) — `src/gui/App.hpp`
+- **string** (2 connections)
+- **time_t** (1 connections)
+- **time_t** (1 connections)
+- **count** (1 connections) — `src/gui/App.hpp`
+- **frames** (1 connections) — `src/gui/App.hpp`
+- **text** (1 connections) — `src/gui/App.hpp`
+- **warning** (1 connections) — `src/gui/App.hpp`
+- **when** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 430](Community_430.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 1](Community_1.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_content_logic.cpp`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

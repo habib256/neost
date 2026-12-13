@@ -1,25 +1,27 @@
 # Community 632
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **.equal()** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **count** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **failures** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **retro_exec_mem_alloc** (6 connections) — `src/libretro/libretro.h`
+- **mode** (1 connections) — `src/libretro/libretro.h`
+- **rw** (1 connections) — `src/libretro/libretro.h`
+- **rx** (1 connections) — `src/libretro/libretro.h`
+- **size** (1 connections) — `src/libretro/libretro.h`
+- **version** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_mmio_decode_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

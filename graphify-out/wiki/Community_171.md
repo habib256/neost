@@ -1,6 +1,6 @@
 # Community 171
 
-> 23 nodes
+> 27 nodes
 
 ## Key Concepts
 
@@ -19,29 +19,32 @@
 - **readFile()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stImage()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stxReadOnlyCase()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **TempDir** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stxImage()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **bareMachine()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **vector** (4 connections)
 - **noDiskCases()** (3 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.~TempDir()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **path** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.TempDir()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **.equal()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **unique_ptr** (1 connections)
-- **count** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 235](Community_235.md) (5 shared connections)
-- [Community 87](Community_87.md) (4 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
-- [Community 499](Community_499.md) (2 shared connections)
+- [Community 127](Community_127.md) (7 shared connections)
+- [Community 235](Community_235.md) (6 shared connections)
+- [Community 24](Community_24.md) (5 shared connections)
+- [Community 65](Community_65.md) (4 shared connections)
+- [Community 499](Community_499.md) (3 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 720](Community_720.md) (2 shared connections)
-- [Community 699](Community_699.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
 - [Community 204](Community_204.md) (2 shared connections)
-- [Community 157](Community_157.md) (2 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 112 (97%)
+- EXTRACTED: 116 (97%)
 - INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 

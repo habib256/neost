@@ -1,25 +1,32 @@
 # Community 562
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **retro_message_target** (4 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TARGET_ALL** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TARGET_LOG** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TARGET_OSD** (1 connections) — `src/libretro/libretro.h`
+- **parse()** (10 connections) — `tools/midi_simplify.py`
+- **.smf()** (9 connections) — `tools/check_compare_titles.py`
+- **.test_midi_pedal_during_the_final_held_note()** (3 connections) — `tools/check_compare_titles.py`
+- **.test_simplifier_rejects_independent_sequences()** (3 connections) — `tools/check_compare_titles.py`
+- **.test_simplifier_skips_unknown_chunks()** (3 connections) — `tools/check_compare_titles.py`
+- **.test_smf_rejects_missing_or_truncated_tracks()** (3 connections) — `tools/check_compare_titles.py`
+- **.test_smf_type_two_is_not_one_timeline()** (3 connections) — `tools/check_compare_titles.py`
+- **Réunit les pistes et garde la durée totale, silences de fin compris.** (1 connections) — `tools/midi_simplify.py`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 207](Community_207.md) (7 shared connections)
+- [Community 18](Community_18.md) (6 shared connections)
+- [Community 373](Community_373.md) (6 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tools/check_compare_titles.py`
+- `tools/midi_simplify.py`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 27 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,57 +1,69 @@
 # Community 69
 
-> 57 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **Mt32Synth** (46 connections) — `src/audio/Mt32Synth.hpp`
-- **Mt32Synth.cpp** (21 connections) — `src/audio/Mt32Synth.cpp`
-- **NeostReport** (8 connections) — `src/audio/Mt32Synth.cpp`
-- **.open()** (7 connections) — `src/audio/Mt32Synth.hpp`
-- **Event** (5 connections) — `src/audio/Mt32Synth.hpp`
-- **loadRom()** (5 connections) — `src/audio/Mt32Synth.cpp`
-- **Mt32Synth::available()** (4 connections) — `src/audio/Mt32Synth.cpp`
-- **.lastError()** (4 connections) — `src/audio/Mt32Synth.hpp`
-- **freeRom()** (4 connections) — `src/audio/Mt32Synth.cpp`
-- **.parse()** (3 connections) — `src/audio/Mt32Synth.hpp`
-- **.render()** (3 connections) — `src/audio/Mt32Synth.hpp`
-- **Mt32Synth::close()** (3 connections) — `src/audio/Mt32Synth.cpp`
-- **.model()** (3 connections) — `src/audio/Mt32Synth.hpp`
-- **report()** (3 connections) — `src/audio/Mt32Synth.cpp`
-- **string** (3 connections)
-- **.printDebug()** (2 connections) — `src/audio/Mt32Synth.cpp`
-- **Mt32Synth::clearEvents()** (2 connections) — `src/audio/Mt32Synth.cpp`
-- **Mt32Synth::panic()** (2 connections) — `src/audio/Mt32Synth.cpp`
-- **dataBytesFor()** (2 connections) — `src/audio/Mt32Synth.cpp`
-- **string** (2 connections)
-- **vector** (2 connections)
-- **ROMImage** (2 connections)
-- **.available()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **.available()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **.clearEvents()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- *... and 32 more nodes in this community*
+- **.check()** (48 connections) — `src/core/StateArchive.hpp`
+- **.serializeVidelFrame()** (12 connections) — `src/core/Shifter.hpp`
+- **.serialize()** (11 connections) — `src/core/Cpu68k.hpp`
+- **.serialize()** (11 connections) — `src/core/Crossbar.hpp`
+- **.serializeState()** (11 connections) — `src/core/Cpu68k.cpp`
+- **.serializeTtVideo()** (9 connections) — `src/core/Shifter.hpp`
+- **.objVec()** (9 connections) — `src/core/StateArchive.hpp`
+- **.serialize()** (8 connections) — `src/io/FalconNvram.hpp`
+- **.serializeFpu()** (7 connections) — `src/core/Cpu68k.cpp`
+- **.serialize030()** (6 connections) — `src/core/Cpu68k.cpp`
+- **.serialize040()** (6 connections) — `src/core/Cpu68k.cpp`
+- **.serializePixelModel()** (6 connections) — `src/core/Shifter.hpp`
+- **StateArchive** (6 connections)
+- **Ikbd::serializeMcu()** (5 connections) — `src/io/IkbdMcu.cpp`
+- **.serializeRegisters()** (5 connections) — `src/core/Cpu68k.cpp`
+- **.serialize()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **Shifter::beginTtFrame()** (5 connections) — `src/core/Shifter.cpp`
+- **.serializeCounterWrites()** (4 connections) — `src/core/Shifter.hpp`
+- **.serializeGenerator()** (4 connections) — `src/core/YM2149.hpp`
+- **.configureTtFrame()** (3 connections) — `src/core/Shifter.hpp`
+- **StateArchive** (3 connections)
+- **.pendingDac()** (2 connections) — `src/core/Crossbar.hpp`
+- **.videlFrameShown()** (2 connections) — `src/core/Shifter.hpp`
+- **.irqDeliverable()** (2 connections) — `src/core/Cpu68k.cpp`
+- **.is040()** (2 connections) — `src/core/Cpu68k.cpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 62](Community_62.md) (8 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 699](Community_699.md) (3 shared connections)
-- [Community 707](Community_707.md) (3 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 292](Community_292.md) (15 shared connections)
+- [Community 125](Community_125.md) (9 shared connections)
+- [Community 452](Community_452.md) (8 shared connections)
+- [Community 163](Community_163.md) (8 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 5](Community_5.md) (7 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
+- [Community 133](Community_133.md) (4 shared connections)
+- [Community 46](Community_46.md) (4 shared connections)
+- [Community 127](Community_127.md) (4 shared connections)
+- [Community 360](Community_360.md) (3 shared connections)
+- [Community 583](Community_583.md) (3 shared connections)
 
 ## Source Files
 
-- `src/audio/Mt32Synth.cpp`
-- `src/audio/Mt32Synth.hpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/PsgAdcTap.hpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/ShifterPixels.hpp`
+- `src/core/StateArchive.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/FalconNvram.hpp`
+- `src/io/IkbdMcu.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 87 (89%)
-- INFERRED: 11 (11%)
+- EXTRACTED: 63 (40%)
+- INFERRED: 94 (60%)
 - AMBIGUOUS: 0 (0%)
 
 ---

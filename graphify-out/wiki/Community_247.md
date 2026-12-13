@@ -1,61 +1,57 @@
 # Community 247
 
-> 22 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **Audio** (17 connections) — `docs/IMPLEMENTED.md`
-- **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
-- **5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.onHbl()** (6 connections) — `src/core/Machine.hpp`
-- **6. Son DMA STE / Microwire / LMC1992 (dmaSnd.c)** (6 connections) — `docs/HATARI_MAPPING.md`
-- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
-- **.lmcYmFactor()** (4 connections) — `src/core/DmaSound.hpp`
-- **.resbReset()** (4 connections) — `src/core/DmaSound.hpp`
-- **.reset()** (4 connections) — `src/io/Mfp.hpp`
-- **.setStfLowPass()** (4 connections) — `src/core/YM2149.hpp`
-- **.fifoRefill()** (3 connections) — `src/core/DmaSound.hpp`
-- **.liveCounter()** (3 connections) — `src/core/DmaSound.hpp`
-- **.onHbl()** (3 connections) — `src/core/DmaSound.hpp`
-- **.startNewFrame()** (3 connections) — `src/core/DmaSound.hpp`
-- **.setOutputScale()** (3 connections) — `src/core/YM2149.hpp`
-- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.armFrameEnd()** (2 connections) — `src/core/DmaSound.hpp`
-- **.fifoSetStereo()** (2 connections) — `src/core/DmaSound.hpp`
-- **.onHbl()** (2 connections) — `src/core/DmaSound.hpp`
-- **.updateDac()** (2 connections) — `src/core/DmaSound.hpp`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Moira — copie vendorisée (fork NeoST)** (42 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030 : BRA et remise du cache de données sur le calcul d'adresse (2026-12-04)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030 : numéro du transfert d'opérande pour l'hôte (2026-12-05)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Donnée relative au PC distinguée du flux d'instructions (2026-11-29)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030 : cycles physiques du parcours PMMU (2026-11-28)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030, immédiats vers registre de données (2026-12-11)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030, recouvrement interne de MOVE.W (2026-12-10)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030, registres de traduction transparente avec TC.E à zéro** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030 : remise du cache de données selon la forme fiea (2026-12-05, lot fin)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030, transferts MOVEP (2026-12-11)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030 : écriture partielle et write allocation (2026-11-28)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Patch local : instruction illégale délégable (`illegalOpcodeHook`) (2026-10-01)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **ANDI/ORI/EORI #,SR/#,CCR et MOVE to CCR : double rechargement (2026-10-20)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Bornes bus et trace d'instruction (2026-10-19)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Contenu conservé** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- **DIVS : valeurs absolues sans comportement indéfini (2026-10-20)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- **DIVU/DIVS : cycles internes avant le préfetch (2026-10-20)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- **En-têtes standard explicites (2026-11-09)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030 : défaut de prefetch, adresse de l'étage B et cible d'un changement de flot (2026-12-04)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030 : défaut à la cible de JSR, BSR, RTD et du gestionnaire d'exception ; étage B (2026-12-05)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030 : images des étages lues sans effet de bord (2026-12-05, lot fin)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- **~~MC68040 : écriture fautive terminée, pas relancée~~ et ~~MMU : accès à cheval sur deux pages~~ (2026-12-09)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Ordre des accès, d'après le banc fx68k (2026-11-03)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Patch local : diagnostic d'exception (`NEOST_EXC_DIAG`)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Patch local : hooks d'IACK (`iackSyncBefore` / `iackSyncAfter`)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 13](Community_13.md) (10 shared connections)
-- [Community 28](Community_28.md) (6 shared connections)
-- [Community 699](Community_699.md) (4 shared connections)
-- [Community 118](Community_118.md) (4 shared connections)
-- [Community 102](Community_102.md) (3 shared connections)
-- [Community 447](Community_447.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 707](Community_707.md) (2 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
-- [Community 131](Community_131.md) (2 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
+- [Community 183](Community_183.md) (8 shared connections)
+- [Community 391](Community_391.md) (6 shared connections)
+- [Community 41](Community_41.md) (4 shared connections)
+- [Community 134](Community_134.md) (2 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 217](Community_217.md) (1 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 583](Community_583.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/IMPLEMENTED.md`
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/Mfp.hpp`
+- `extern/moira/NEOST_VENDOR.md`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (30%)
-- INFERRED: 55 (70%)
+- EXTRACTED: 42 (76%)
+- INFERRED: 13 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

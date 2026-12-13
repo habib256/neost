@@ -1,24 +1,26 @@
 # Community 660
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **ScrollWrite** (3 connections) — `src/core/Shifter.hpp`
-- **count** (1 connections) — `src/core/Shifter.hpp`
-- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
+- **ExportType** (7 connections) — `src/core/HeatMapView.hpp`
+- **Png** (1 connections) — `src/core/HeatMapView.hpp`
+- **Ppm** (1 connections) — `src/core/HeatMapView.hpp`
+- **Unknown** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (1 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 65](Community_65.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

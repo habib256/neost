@@ -1,60 +1,53 @@
 # Community 332
 
-> 20 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
-- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
-- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
-- **consumeUsbNatRequests()** (12 connections) — `src/gui/AppLoop.cpp`
-- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
-- **.etherApply()** (10 connections) — `src/gui/App.hpp`
-- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
-- **.enableEtherNec()** (9 connections) — `src/core/Machine.hpp`
-- **.netUsbeeEnabled()** (9 connections) — `src/core/Machine.hpp`
-- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
-- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
-- **.disableNetUsbee()** (7 connections) — `src/core/Machine.hpp`
-- **.device()** (6 connections) — `src/io/Isp1160.hpp`
-- **.disableEtherNec()** (6 connections) — `src/core/Machine.hpp`
-- **.setEnabled()** (5 connections) — `src/io/Isp1160.hpp`
-- **Machine** (5 connections)
-- **.setPortBDacGain()** (4 connections) — `src/core/YM2149.hpp`
-- **.setEnabled()** (3 connections) — `src/io/Ne2000.hpp`
-- **.irqAsserted()** (2 connections) — `src/io/Isp1160.hpp`
-- **.irqAsserted()** (2 connections) — `src/io/Ne2000.hpp`
+- **Fpu** (56 connections) — `src/io/Fpu.hpp`
+- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
+- **.trace()** (2 connections) — `src/io/Fpu.hpp`
+- **BASE** (1 connections) — `src/io/Fpu.hpp`
+- **buf_** (1 connections) — `src/io/Fpu.hpp`
+- **bufIn_** (1 connections) — `src/io/Fpu.hpp`
+- **bufLen_** (1 connections) — `src/io/Fpu.hpp`
+- **bufPos_** (1 connections) — `src/io/Fpu.hpp`
+- **cmd_** (1 connections) — `src/io/Fpu.hpp`
+- **END** (1 connections) — `src/io/Fpu.hpp`
+- **excVector_** (1 connections) — `src/io/Fpu.hpp`
+- **fp_** (1 connections) — `src/io/Fpu.hpp`
+- **fpcr_** (1 connections) — `src/io/Fpu.hpp`
+- **fpiar_** (1 connections) — `src/io/Fpu.hpp`
+- **fpsr_** (1 connections) — `src/io/Fpu.hpp`
+- **latch_** (1 connections) — `src/io/Fpu.hpp`
+- **pad0_** (1 connections) — `src/io/Fpu.hpp`
+- **pad1_** (1 connections) — `src/io/Fpu.hpp`
+- **pad2_** (1 connections) — `src/io/Fpu.hpp`
+- **pad3_** (1 connections) — `src/io/Fpu.hpp`
+- **present** (1 connections) — `src/io/Fpu.hpp`
+- **response_** (1 connections) — `src/io/Fpu.hpp`
+- **traceCount_** (1 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 45](Community_45.md) (10 shared connections)
-- [Community 699](Community_699.md) (9 shared connections)
-- [Community 573](Community_573.md) (7 shared connections)
-- [Community 49](Community_49.md) (7 shared connections)
-- [Community 54](Community_54.md) (7 shared connections)
-- [Community 40](Community_40.md) (7 shared connections)
-- [Community 89](Community_89.md) (7 shared connections)
-- [Community 182](Community_182.md) (5 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 9](Community_9.md) (5 shared connections)
-- [Community 1](Community_1.md) (4 shared connections)
-- [Community 172](Community_172.md) (4 shared connections)
+- [Community 143](Community_143.md) (26 shared connections)
+- [Community 467](Community_467.md) (2 shared connections)
+- [Community 252](Community_252.md) (2 shared connections)
+- [Community 740](Community_740.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 722](Community_722.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/Isp1160.hpp`
-- `src/io/Ne2000.hpp`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (35%)
-- INFERRED: 86 (65%)
+- EXTRACTED: 54 (93%)
+- INFERRED: 4 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

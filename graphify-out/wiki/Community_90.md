@@ -1,53 +1,53 @@
 # Community 90
 
-> 55 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **** (60 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80** (39 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float_status** (37 connections) — `src/io/SoftFloatFpsp.hpp`
-- **packFloatx80()** (27 connections) — `src/io/SoftFloatFpsp.hpp`
-- **propagateFloatx80NaNOneArg()** (25 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Exp()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Frac()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Sign()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float_raise()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_etox()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_logn()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float64_to_floatx80()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_lognp1()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_sinh()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **resetPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **setPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float32_to_floatx80()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_add()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_etoxm1()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_mul()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_tan()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_acos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_asin()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_atan()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_cos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- *... and 30 more nodes in this community*
+- **Device** (16 connections) — `src/audio/MidiInHost.hpp`
+- **KeyZone** (14 connections) — `src/audio/MidiZones.hpp`
+- **Want** (9 connections) — `src/audio/MidiInHost.hpp`
+- **formatZones()** (5 connections) — `src/audio/MidiZones.hpp`
+- **parseZones()** (5 connections) — `src/audio/MidiZones.hpp`
+- **routeVoice()** (3 connections) — `src/audio/MidiZones.hpp`
+- **string** (3 connections)
+- **vector** (3 connections)
+- **vector** (3 connections)
+- **string** (2 connections)
+- **.operator==()** (1 connections) — `src/audio/MidiZones.hpp`
+- **closing** (1 connections) — `src/audio/MidiInHost.hpp`
+- **configIndex** (1 connections) — `src/audio/MidiInHost.hpp`
+- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
+- **hdrs** (1 connections) — `src/audio/MidiInHost.hpp`
+- **name** (1 connections) — `src/audio/MidiInHost.hpp`
+- **owner** (1 connections) — `src/audio/MidiInHost.hpp`
+- **parser** (1 connections) — `src/audio/MidiInHost.hpp`
+- **src** (1 connections) — `src/audio/MidiInHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
+- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
+- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
+- **name** (1 connections) — `src/audio/MidiInHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
+- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 15](Community_15.md) (15 shared connections)
-- [Community 734](Community_734.md) (3 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 143](Community_143.md) (1 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
-- [Community 560](Community_560.md) (1 shared connections)
+- [Community 220](Community_220.md) (8 shared connections)
+- [Community 65](Community_65.md) (4 shared connections)
+- [Community 583](Community_583.md) (2 shared connections)
+- [Community 394](Community_394.md) (1 shared connections)
+- [Community 370](Community_370.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/SoftFloatFpsp.hpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiZones.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 469 (97%)
-- INFERRED: 15 (3%)
+- EXTRACTED: 47 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

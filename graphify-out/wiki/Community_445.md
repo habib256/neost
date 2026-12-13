@@ -1,36 +1,39 @@
 # Community 445
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Device** (15 connections) — `src/io/PortDevices.hpp`
-- **Bat2** (1 connections) — `src/io/PortDevices.hpp`
-- **Count** (1 connections) — `src/io/PortDevices.hpp`
-- **Cricket** (1 connections) — `src/io/PortDevices.hpp`
-- **JeanneDArc** (1 connections) — `src/io/PortDevices.hpp`
-- **LeaderBoard** (1 connections) — `src/io/PortDevices.hpp`
-- **Multiface** (1 connections) — `src/io/PortDevices.hpp`
-- **MusicMaster** (1 connections) — `src/io/PortDevices.hpp`
-- **None** (1 connections) — `src/io/PortDevices.hpp`
-- **ProSound** (1 connections) — `src/io/PortDevices.hpp`
-- **Rugby** (1 connections) — `src/io/PortDevices.hpp`
-- **Soccer** (1 connections) — `src/io/PortDevices.hpp`
-- **TenthFrame** (1 connections) — `src/io/PortDevices.hpp`
-- **Urc** (1 connections) — `src/io/PortDevices.hpp`
+- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
+- **androidRamBytes()** (5 connections) — `src/android/AndroidRoms.hpp`
+- **androidTtRamBytes()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **size_t** (2 connections)
+- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
+- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconOutput** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttFastRam** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttHd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttMem** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttOutput** (1 connections) — `src/android/AndroidRoms.hpp`
 
 ## Relationships
 
-- [Community 182](Community_182.md) (2 shared connections)
+- [Community 189](Community_189.md) (9 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/PortDevices.hpp`
+- `src/android/AndroidRoms.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (92%)
+- INFERRED: 2 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

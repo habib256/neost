@@ -1,25 +1,30 @@
 # Community 578
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **.equal()** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **count** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **failures** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **Rig** (9 connections) — `tests/mfp_pulse_logic.cpp`
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **expiredA** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **expiredB** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **mfp** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **sched** (1 connections) — `tests/mfp_pulse_logic.cpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_irq_timing_logic.cpp`
+- `tests/mfp_pulse_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

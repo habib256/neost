@@ -1,48 +1,38 @@
 # Community 486
 
-> 14 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
-- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
-- **vector** (7 connections)
-- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
-- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
-- **.sectorsCountView()** (4 connections) — `src/io/StxImage.hpp`
-- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
-- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **vector** (3 connections)
-- **.sttBytes()** (2 connections) — `src/io/StxImage.hpp`
-- **data** (2 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
+- **Les extensions, une par une** (10 connections) — `docs/EXTENSIONS.md`
+- **Clé Steinberg — dongle Cubase sur le port cartouche (`--dongle`, GUI Dongles)** (3 connections) — `docs/EXTENSIONS.md`
+- **EtherNEC — NE2000 sur le port cartouche (`--ethernec`, GUI Network)** (2 connections) — `docs/EXTENSIONS.md`
+- **Modem Hayes sur RS-232 (`--modem`, GUI Network)** (2 connections) — `docs/EXTENSIONS.md`
+- **Recette de capture matérielle (à faire quand une clé et un logiciel sont réunis)** (2 connections) — `docs/EXTENSIONS.md`
+- **UltraSatan — interface SD/MMC sur le bus ACSI (`--ultrasatan`, GUI Hard disks)** (2 connections) — `docs/EXTENSIONS.md`
+- **NetUSBee — NE2000 + hôte USB ISP1160 sur le port cartouche (`--netusbee`, GUI Network)** (1 connections) — `docs/EXTENSIONS.md`
+- **Oracle : trace de référence et rejeu (`--key-log`, `--key-replay`)** (1 connections) — `docs/EXTENSIONS.md`
+- **Tests UltraSatan + NetUSBee** (1 connections) — `docs/EXTENSIONS.md`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 152](Community_152.md) (3 shared connections)
-- [Community 354](Community_354.md) (2 shared connections)
-- [Community 580](Community_580.md) (1 shared connections)
-- [Community 273](Community_273.md) (1 shared connections)
-- [Community 764](Community_764.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
+- [Community 733](Community_733.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
 - [Community 24](Community_24.md) (1 shared connections)
-- [Community 470](Community_470.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 353](Community_353.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
-- `tests/stx_writetrack_test.cpp`
+- `docs/EXTENSIONS.md`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (79%)
-- INFERRED: 8 (21%)
+- EXTRACTED: 12 (75%)
+- INFERRED: 4 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

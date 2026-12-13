@@ -4,72 +4,61 @@
 
 ## Key Concepts
 
-- **.hardReset()** (59 connections) — `src/core/Machine.hpp`
 - **CartridgeKey** (57 connections) — `src/io/CartridgeKey.hpp`
-- **.reset()** (53 connections) — `src/core/Machine.hpp`
-- **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (19 connections) — `CHANGELOG.md`
 - **testCartridgeKey()** (18 connections) — `tests/selftest_logic.cpp`
-- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
-- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
-- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
+- **Model** (17 connections) — `src/io/CartridgeKey.hpp`
+- **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
+- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
 - **CartridgeKey.cpp** (12 connections) — `src/io/CartridgeKey.cpp`
-- **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
-- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
-- **.resetFalconIo()** (10 connections) — `src/core/Bus.hpp`
-- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (10 connections) — `docs/IMPLEMENTED.md`
-- **Passes d'audit et chasses aux bugs** (10 connections) — `docs/IMPLEMENTED.md`
+- **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
+- **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
+- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
+- **.serialize()** (8 connections) — `src/io/CartridgeKey.hpp`
+- **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
 - **.cartRead()** (7 connections) — `src/io/CartridgeKey.hpp`
-- **.applyHpfStereo()** (7 connections) — `src/core/DmaSound.hpp`
 - **.setModel()** (7 connections) — `src/io/CartridgeKey.hpp`
+- **string** (7 connections)
+- **sstream** (7 connections)
 - **.replay()** (6 connections) — `src/io/CartridgeKey.hpp`
 - **.rom4Listen()** (6 connections) — `src/io/CartridgeKey.hpp`
 - **.udsCycle()** (6 connections) — `src/io/CartridgeKey.hpp`
-- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
-- **.megaSteReset()** (6 connections) — `src/core/Bus.hpp`
-- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
-- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
-- **5. PSG / YM2149 (psg.c, sound.c)** (6 connections) — `docs/HATARI_MAPPING.md`
+- **.clockN()** (5 connections) — `src/io/CartridgeKey.hpp`
+- **cartKeyFromId()** (5 connections) — `src/io/DongleTable.cpp`
+- **ki()** (5 connections) — `src/io/DongleTable.cpp`
+- **lower()** (5 connections) — `src/io/DongleTable.cpp`
+- **matchDongleRules()** (5 connections) — `src/io/DongleTable.cpp`
+- **.state()** (4 connections) — `src/io/CartridgeKey.hpp`
+- **cartKeyId()** (4 connections) — `src/io/DongleTable.cpp`
 - *... and 53 more nodes in this community*
 
 ## Relationships
 
-- [Community 699](Community_699.md) (22 shared connections)
-- [Community 10](Community_10.md) (21 shared connections)
-- [Community 14](Community_14.md) (16 shared connections)
-- [Community 24](Community_24.md) (15 shared connections)
-- [Community 182](Community_182.md) (14 shared connections)
-- [Community 292](Community_292.md) (11 shared connections)
-- [Community 87](Community_87.md) (8 shared connections)
-- [Community 594](Community_594.md) (7 shared connections)
-- [Community 332](Community_332.md) (7 shared connections)
-- [Community 172](Community_172.md) (6 shared connections)
-- [Community 187](Community_187.md) (6 shared connections)
-- [Community 127](Community_127.md) (5 shared connections)
+- [Community 182](Community_182.md) (12 shared connections)
+- [Community 573](Community_573.md) (7 shared connections)
+- [Community 40](Community_40.md) (7 shared connections)
+- [Community 699](Community_699.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 583](Community_583.md) (4 shared connections)
+- [Community 594](Community_594.md) (3 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 68](Community_68.md) (2 shared connections)
+- [Community 151](Community_151.md) (2 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/IMPLEMENTED.md`
-- `src/audio/Audio.hpp`
-- `src/core/Bus.hpp`
-- `src/core/CartDevice.hpp`
-- `src/core/Crossbar.hpp`
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.hpp`
 - `src/io/CartridgeKey.cpp`
 - `src/io/CartridgeKey.hpp`
-- `src/io/GemdosHd.cpp`
-- `src/io/Isp1160.hpp`
-- `src/io/Scc.hpp`
-- `src/io/Scu.hpp`
+- `src/io/DongleTable.cpp`
+- `src/io/DongleTable.hpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 154 (41%)
-- INFERRED: 224 (59%)
+- EXTRACTED: 162 (79%)
+- INFERRED: 42 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,30 +1,26 @@
 # Community 642
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Level** (12 connections) — `src/core/EmulationLevels.hpp`
-- **levelIsLow()** (2 connections) — `src/core/EmulationLevels.hpp`
-- **H1** (1 connections) — `src/core/EmulationLevels.hpp`
-- **H2** (1 connections) — `src/core/EmulationLevels.hpp`
-- **L0** (1 connections) — `src/core/EmulationLevels.hpp`
-- **L1** (1 connections) — `src/core/EmulationLevels.hpp`
-- **L2** (1 connections) — `src/core/EmulationLevels.hpp`
+- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
+- **mapHovered** (1 connections) — `src/gui/App.hpp`
+- **popupOpen** (1 connections) — `src/gui/App.hpp`
+- **windowFocused** (1 connections) — `src/gui/App.hpp`
+- **windowHovered** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 624](Community_624.md) (4 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 611](Community_611.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmulationLevels.hpp`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

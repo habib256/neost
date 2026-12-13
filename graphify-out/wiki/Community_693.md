@@ -1,21 +1,21 @@
 # Community 693
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Result** (4 connections) — `src/gui/FileDialog.hpp`
-- **Cancelled** (1 connections) — `src/gui/FileDialog.hpp`
-- **Selected** (1 connections) — `src/gui/FileDialog.hpp`
-- **Unavailable** (1 connections) — `src/gui/FileDialog.hpp`
+- **FrameScale** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **y** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/FileDialog.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 

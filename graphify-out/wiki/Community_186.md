@@ -1,54 +1,52 @@
 # Community 186
 
-> 21 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **7zDec.c** (21 connections) — `extern/lzma/7zDec.c`
-- **SzFolder_Decode2()** (14 connections) — `extern/lzma/7zDec.c`
-- **SzAr_DecodeFolder()** (11 connections) — `extern/lzma/7zDec.c`
-- **SzDecodeLzma()** (11 connections) — `extern/lzma/7zDec.c`
-- **UInt64** (9 connections) — `extern/lzma/7zTypes.h`
-- **SzDecodeCopy()** (6 connections) — `extern/lzma/7zDec.c`
-- **ILookInStreamPtr** (6 connections)
-- **IS_MAIN_METHOD()** (5 connections) — `extern/lzma/7zDec.c`
-- **IS_SUPPORTED_CODER()** (5 connections) — `extern/lzma/7zDec.c`
-- **Lzma2Dec.h** (5 connections) — `extern/lzma/Lzma2Dec.h`
-- **CheckSupportedFolder()** (4 connections) — `extern/lzma/7zDec.c`
-- **LzmaDec.h** (4 connections) — `extern/lzma/LzmaDec.h`
-- **ReadByte()** (3 connections) — `extern/lzma/7zDec.c`
-- **typedef()** (2 connections) — `extern/lzma/Lzma2Dec.h`
-- **CSzFolder** (2 connections)
-- **UInt32** (2 connections)
-- **ELzma2ParseStatus** (2 connections) — `extern/lzma/Lzma2Dec.h`
-- **CSzCoderInfo** (1 connections)
-- **CSzAr** (1 connections)
-- **EXTERN_C_BEGIN** (1 connections)
-- **IByteInPtr** (1 connections)
+- **PerfWindow** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **applyPolledKeys()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **array** (7 connections)
+- **OutputFilter** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **polledKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **readKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **releaseKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **RETRO_CALLCONV onKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **resyncKeyboard()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **scancodeFor()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **setKeyboardKey()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **.add()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_set_controller_port_device()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **count** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **.mean()** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **.peak()** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **next** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **samples** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **total** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **dc** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **highHz** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **low** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **lowHz** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 349](Community_349.md) (20 shared connections)
-- [Community 248](Community_248.md) (7 shared connections)
-- [Community 101](Community_101.md) (5 shared connections)
-- [Community 305](Community_305.md) (4 shared connections)
-- [Community 164](Community_164.md) (3 shared connections)
-- [Community 263](Community_263.md) (2 shared connections)
-- [Community 285](Community_285.md) (2 shared connections)
-- [Community 415](Community_415.md) (2 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 58](Community_58.md) (12 shared connections)
+- [Community 275](Community_275.md) (3 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
+- [Community 412](Community_412.md) (2 shared connections)
+- [Community 99](Community_99.md) (1 shared connections)
+- [Community 299](Community_299.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zDec.c`
-- `extern/lzma/7zTypes.h`
-- `extern/lzma/Lzma2Dec.h`
-- `extern/lzma/LzmaDec.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 74 (91%)
-- INFERRED: 7 (9%)
+- EXTRACTED: 47 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

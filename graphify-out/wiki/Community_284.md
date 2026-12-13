@@ -1,6 +1,6 @@
 # Community 284
 
-> 181 nodes
+> 180 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **.atcFind()** (7 connections) — `extern/moira/Moira/MMU/MMU030.h`
 - **.translateSlow()** (7 connections) — `extern/moira/Moira/MMU/MMU040.h`
 - **.peek()** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
-- *... and 156 more nodes in this community*
+- *... and 155 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (52 shared connections)
-- [Community 16](Community_16.md) (20 shared connections)
-- [Community 125](Community_125.md) (11 shared connections)
-- [Community 134](Community_134.md) (8 shared connections)
-- [Community 26](Community_26.md) (7 shared connections)
-- [Community 41](Community_41.md) (7 shared connections)
-- [Community 86](Community_86.md) (6 shared connections)
+- [Community 2](Community_2.md) (49 shared connections)
+- [Community 16](Community_16.md) (21 shared connections)
+- [Community 125](Community_125.md) (9 shared connections)
+- [Community 26](Community_26.md) (8 shared connections)
+- [Community 215](Community_215.md) (7 shared connections)
+- [Community 134](Community_134.md) (7 shared connections)
+- [Community 41](Community_41.md) (6 shared connections)
 - [Community 120](Community_120.md) (5 shared connections)
+- [Community 74](Community_74.md) (4 shared connections)
+- [Community 415](Community_415.md) (3 shared connections)
 - [Community 391](Community_391.md) (3 shared connections)
 - [Community 424](Community_424.md) (3 shared connections)
-- [Community 38](Community_38.md) (3 shared connections)
-- [Community 74](Community_74.md) (3 shared connections)
 
 ## Source Files
 
@@ -56,7 +56,6 @@
 - `extern/moira/Moira/Moira.cpp`
 - `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraInterface.h`
-- `extern/moira/Moira/MoiraMacros.h`
 - `extern/moira/Moira/MoiraTypes.h`
 - `extern/moira/Moira/StrWriter.h`
 - `src/core/Cpu68k.cpp`
@@ -64,7 +63,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 409 (87%)
+- EXTRACTED: 406 (87%)
 - INFERRED: 62 (13%)
 - AMBIGUOUS: 0 (0%)
 

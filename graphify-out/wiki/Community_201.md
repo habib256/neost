@@ -1,56 +1,46 @@
 # Community 201
 
-> 26 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Tracer** (25 connections) — `src/core/Tracer.hpp`
-- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
-- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
-- **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **.setTracer()** (4 connections) — `src/core/Cpu68k.hpp`
-- **.close()** (3 connections) — `src/core/Tracer.hpp`
-- **.setCpu()** (3 connections) — `src/core/Tracer.hpp`
-- **.~Tracer()** (3 connections) — `src/core/Tracer.hpp`
-- **.close()** (2 connections) — `src/core/Tracer.hpp`
-- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
-- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
-- **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
-- **Tracer** (2 connections)
-- **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
-- **string** (1 connections)
-- **FILE** (1 connections)
-- **count_** (1 connections) — `src/core/Tracer.hpp`
-- **cpu_** (1 connections) — `src/core/Tracer.hpp`
-- **f_** (1 connections) — `src/core/Tracer.hpp`
-- **logIrq_** (1 connections) — `src/core/Tracer.hpp`
-- **logRegs_** (1 connections) — `src/core/Tracer.hpp`
-- **logRegs030_** (1 connections) — `src/core/Tracer.hpp`
-- *... and 1 more nodes in this community*
+- **compare()** (13 connections) — `tools/compare_sound.py`
+- **envelope()** (6 connections) — `tools/compare_sound.py`
+- **Path** (6 connections)
+- **check_sound_capture()** (5 connections) — `tools/check_compare_titles.py`
+- **main()** (5 connections) — `tools/compare_sound.py`
+- **main_program()** (5 connections) — `tools/compare_sound.py`
+- **.test_audio_constant_active_envelope_has_no_correlation()** (4 connections) — `tools/check_compare_titles.py`
+- **floppy_bytes()** (4 connections) — `tools/compare_sound.py`
+- **.test_audio_halt_with_exit_zero_is_a_capture_error()** (3 connections) — `tools/check_compare_titles.py`
+- **.test_audio_mono_gain_and_stereo_dc()** (3 connections) — `tools/check_compare_titles.py`
+- **.test_audio_opposite_stereo_channels()** (3 connections) — `tools/check_compare_titles.py`
+- **run_neost()** (3 connections) — `tools/compare_sound.py`
+- **hatari()** (2 connections) — `tools/check_compare_titles.py`
+- **.test_audio_missing_launch_disk()** (2 connections) — `tools/check_compare_titles.py`
+- **.test_audio_same_name_different_disks()** (2 connections) — `tools/check_compare_titles.py`
+- **skipUnless** (2 connections)
+- **start_hatari()** (1 connections) — `tools/check_compare_titles.py`
+- **hatari()** (1 connections) — `tools/check_compare_titles.py`
+- **Image brute d'un .st ou d'un .msa (RLE par piste, marqueur $E5), None sinon.** (1 connections) — `tools/compare_sound.py`
+- **A:\\NOM du plus gros programme de la racine, ou None.** (1 connections) — `tools/compare_sound.py`
+- **RMS à 8 kHz, après retrait de la composante continue de chaque canal.** (1 connections) — `tools/compare_sound.py`
 
 ## Relationships
 
-- [Community 699](Community_699.md) (6 shared connections)
-- [Community 573](Community_573.md) (5 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 707](Community_707.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
+- [Community 576](Community_576.md) (11 shared connections)
+- [Community 207](Community_207.md) (7 shared connections)
+- [Community 644](Community_644.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
+- `tools/check_compare_titles.py`
+- `tools/compare_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (78%)
-- INFERRED: 11 (22%)
+- EXTRACTED: 42 (91%)
+- INFERRED: 4 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

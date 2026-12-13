@@ -1,61 +1,65 @@
 # Community 42
 
-> 36 nodes
+> 68 nodes
 
 ## Key Concepts
 
-- **DebugReport.cpp** (33 connections) — `src/core/DebugReport.cpp`
-- **report()** (19 connections) — `src/core/DebugReport.cpp`
-- **Out** (18 connections) — `src/core/DebugReport.cpp`
-- **Machine** (17 connections)
-- **videlView()** (11 connections) — `src/core/DebugReport.cpp`
-- **ideView()** (10 connections) — `src/core/DebugReport.cpp`
-- **mmuView()** (10 connections) — `src/core/DebugReport.cpp`
-- **rtcView()** (10 connections) — `src/core/DebugReport.cpp`
-- **sccView()** (10 connections) — `src/core/DebugReport.cpp`
-- **views()** (9 connections) — `src/core/DebugReport.cpp`
-- **cpuView()** (8 connections) — `src/core/DebugReport.cpp`
-- **nvramLoad()** (8 connections) — `src/core/DebugReport.cpp`
-- **nvramStore()** (8 connections) — `src/core/DebugReport.cpp`
-- **string** (8 connections)
-- **NvramImage** (8 connections) — `src/core/DebugReport.hpp`
-- **mfpView()** (6 connections) — `src/core/DebugReport.cpp`
-- **available()** (5 connections) — `src/core/DebugReport.cpp`
-- **fpuView()** (5 connections) — `src/core/DebugReport.cpp`
-- **scuView()** (5 connections) — `src/core/DebugReport.cpp`
-- **translationLine()** (5 connections) — `src/core/DebugReport.cpp`
-- **parseHex()** (4 connections) — `src/core/DebugReport.cpp`
-- **toHex()** (4 connections) — `src/core/DebugReport.cpp`
-- **falconModeText()** (3 connections) — `src/core/DebugReport.cpp`
-- **nvramChecksumOk()** (3 connections) — `src/core/DebugReport.cpp`
-- **nvramFixChecksum()** (3 connections) — `src/core/DebugReport.cpp`
-- *... and 11 more nodes in this community*
+- **Asm** (41 connections) — `tools/make_usatan_test.py`
+- **make_usatan_test.py** (18 connections) — `tools/make_usatan_test.py`
+- **build_floppy()** (17 connections) — `tools/make_usatan_test.py`
+- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
+- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
+- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
+- **make_netusbee_test.py** (11 connections) — `tools/make_netusbee_test.py`
+- **main()** (10 connections) — `tools/check_server_media.py`
+- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
+- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
+- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
+- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
+- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
+- **.w()** (8 connections) — `tools/make_usatan_test.py`
+- **build()** (7 connections) — `tools/make_netusbee_test.py`
+- **build()** (7 connections) — `tools/make_usatan_hd.py`
+- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
+- **.l32()** (6 connections) — `tools/make_usatan_test.py`
+- **Session** (5 connections) — `tools/check_server_media.py`
+- **cartridge()** (5 connections) — `tools/make_mfp_iack_probe.py`
+- **prg()** (5 connections) — `tools/make_mfp_iack_probe.py`
+- **build_prg()** (5 connections) — `tools/make_net_test.py`
+- **write_fs()** (5 connections) — `tools/make_usatan_test.py`
+- **build_code()** (4 connections) — `tools/make_net_test.py`
+- **.cmd()** (4 connections) — `tools/check_server_media.py`
+- *... and 43 more nodes in this community*
 
 ## Relationships
 
-- [Community 172](Community_172.md) (12 shared connections)
-- [Community 699](Community_699.md) (8 shared connections)
-- [Community 27](Community_27.md) (5 shared connections)
-- [Community 133](Community_133.md) (4 shared connections)
-- [Community 179](Community_179.md) (4 shared connections)
-- [Community 85](Community_85.md) (4 shared connections)
-- [Community 64](Community_64.md) (4 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 170](Community_170.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 478](Community_478.md) (19 shared connections)
+- [Community 3](Community_3.md) (18 shared connections)
+- [Community 435](Community_435.md) (5 shared connections)
+- [Community 244](Community_244.md) (5 shared connections)
+- [Community 23](Community_23.md) (4 shared connections)
+- [Community 30](Community_30.md) (3 shared connections)
+- [Community 204](Community_204.md) (3 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DebugReport.cpp`
-- `src/core/DebugReport.hpp`
-- `src/io/Scc.hpp`
+- `tools/check_server_media.py`
+- `tools/make_gemdos_irq_test.py`
+- `tools/make_mfp_iack_probe.py`
+- `tools/make_net_test.py`
+- `tools/make_netusbee_test.py`
+- `tools/make_reloc_probe.py`
+- `tools/make_usatan_hd.py`
+- `tools/make_usatan_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 115 (73%)
-- INFERRED: 42 (27%)
+- EXTRACTED: 199 (95%)
+- INFERRED: 11 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

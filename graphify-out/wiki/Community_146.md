@@ -1,13 +1,18 @@
 # Community 146
 
-> 34 nodes
+> 39 nodes
 
 ## Key Concepts
 
 - **HeatColumnCache** (22 connections) — `src/gui/HeatMapWindowState.hpp`
 - **HeatViewKey** (18 connections) — `src/gui/HeatMapWindowState.hpp`
+- **composeSet()** (10 connections) — `src/gui/HeatMapCanvas.cpp`
+- **uploadTexture()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
 - **vector** (2 connections)
+- **HeatMap** (2 connections)
 - **.operator==()** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **vector** (1 connections)
+- **GLuint** (1 connections)
 - **gh** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **glowH** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **glowPx** (1 connections) — `src/gui/HeatMapWindowState.hpp`
@@ -24,29 +29,28 @@
 - **valid** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **cumulative** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **epoch** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **frozen** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **h** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **horizon** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **layoutSig** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **maxRef** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- *... and 9 more nodes in this community*
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 475](Community_475.md) (2 shared connections)
+- [Community 65](Community_65.md) (4 shared connections)
+- [Community 121](Community_121.md) (3 shared connections)
 - [Community 60](Community_60.md) (2 shared connections)
 - [Community 321](Community_321.md) (1 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 618](Community_618.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
 
 ## Source Files
 
+- `src/gui/HeatMapCanvas.cpp`
 - `src/gui/HeatMapWindowState.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 51 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

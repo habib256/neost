@@ -1,35 +1,34 @@
 # Community 627
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **KioskMenu.hpp** (10 connections) — `src/gui/KioskMenu.hpp`
-- **KioskMenu.hpp** (8 connections) — `src/gui/KioskMenu.hpp`
-- **KioskKey** (5 connections) — `src/gui/KioskMenu.hpp`
-- **kioskMoveKey()** (4 connections) — `src/gui/KioskMenu.hpp`
-- **App** (2 connections) — `src/gui/KioskMenu.hpp`
-- **kind** (1 connections) — `src/gui/KioskMenu.hpp`
-- **label** (1 connections) — `src/gui/KioskMenu.hpp`
-- **scancode** (1 connections) — `src/gui/KioskMenu.hpp`
+- **.Ne2000()** (5 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::powerCycle()** (5 connections) — `src/io/Ne2000.cpp`
+- **.loadProm()** (4 connections) — `src/io/Ne2000.hpp`
+- **.powerUpConfig()** (3 connections) — `src/io/Ne2000.hpp`
+- **.setMac()** (3 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::reset()** (3 connections) — `src/io/Ne2000.cpp`
+- **.loadProm()** (2 connections) — `src/io/Ne2000.hpp`
+- **.powerUpConfig()** (2 connections) — `src/io/Ne2000.hpp`
+- **.reset()** (2 connections) — `src/io/Ne2000.hpp`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (5 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 707](Community_707.md) (2 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 89](Community_89.md) (9 shared connections)
+- [Community 392](Community_392.md) (3 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/KioskMenu.hpp`
+- `src/io/Ne2000.cpp`
+- `src/io/Ne2000.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 19 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,26 +1,28 @@
 # Community 684
 
-> 5 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
-- **mapHovered** (1 connections) — `src/gui/App.hpp`
-- **popupOpen** (1 connections) — `src/gui/App.hpp`
-- **windowFocused** (1 connections) — `src/gui/App.hpp`
-- **windowHovered** (1 connections) — `src/gui/App.hpp`
+- **Ne2000.hpp** (6 connections) — `src/io/Ne2000.hpp`
+- **NetBackend** (5 connections) — `src/io/Ne2000.hpp`
+- **.backend()** (2 connections) — `src/io/Ne2000.hpp`
 
 ## Relationships
 
-- [Community 1](Community_1.md) (1 shared connections)
+- [Community 89](Community_89.md) (3 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 392](Community_392.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
+- `src/io/Ne2000.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

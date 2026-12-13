@@ -1,42 +1,45 @@
 # Community 412
 
-> 15 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **stx_read_address_crc_logic.cpp** (21 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **testStxReadAddressCrc()** (7 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **writeImage()** (6 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **idBytes()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **put16()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **put32()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **readAddress()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **checksum()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **vector** (3 connections)
-- **.equal()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **main()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **path** (1 connections)
-- **count** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **failures** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **optionValue()** (23 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_load_game()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
+- **readRuntimeOptions()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **falconOutputOption()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **updateHostKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **unsignedOption()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **audioRateOption()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_load_game_special()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **setInputDescriptors()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **data** (1 connections) — `src/libretro/libretro.h`
+- **meta** (1 connections) — `src/libretro/libretro.h`
+- **path** (1 connections) — `src/libretro/libretro.h`
+- **size** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (6 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 100](Community_100.md) (2 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 707](Community_707.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
+- [Community 58](Community_58.md) (16 shared connections)
+- [Community 48](Community_48.md) (10 shared connections)
+- [Community 275](Community_275.md) (5 shared connections)
+- [Community 113](Community_113.md) (3 shared connections)
+- [Community 299](Community_299.md) (2 shared connections)
+- [Community 186](Community_186.md) (2 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 690](Community_690.md) (1 shared connections)
+- [Community 301](Community_301.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_read_address_crc_logic.cpp`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 55 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

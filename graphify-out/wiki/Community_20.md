@@ -1,54 +1,75 @@
 # Community 20
 
-> 18 nodes
+> 103 nodes
 
 ## Key Concepts
 
-- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
-- **7. Bus, mémoire, bus error — `Bus.cpp` ↔ `ioMem*.c`, `cpu/memory.c`, `stMemory.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.rdMfp()** (7 connections) — `src/core/Bus.hpp`
-- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **.wrMfp()** (6 connections) — `src/core/Bus.hpp`
-- **.addPsgWaitCycles()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.rdPsg()** (4 connections) — `src/core/Bus.hpp`
-- **Faux positifs** (4 connections) — `docs/HATARI_DIVERGENCES.md`
-- **docs/HATARI_DIVERGENCES.md** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.addMfpWaitCycles()** (2 connections) — `src/core/Cpu68k.hpp`
-- **Commentaires code (signalés au passage)** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **DEV.md** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **CHANGELOG.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **docs/CYCLE_ACCURACY.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **TODO.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **MachineType** (82 connections) — `src/core/MachineType.hpp`
+- **.hardReset()** (59 connections) — `src/core/Machine.hpp`
+- **.reconfigure()** (54 connections) — `src/core/Machine.hpp`
+- **MachineType.hpp** (54 connections) — `src/core/MachineType.hpp`
+- **.reset()** (53 connections) — `src/core/Machine.hpp`
+- **Machine::Machine()** (25 connections) — `src/core/Machine.cpp`
+- **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (23 connections) — `CHANGELOG.md`
+- **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
+- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
+- **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
+- **machineHasDmaScsi()** (14 connections) — `src/core/MachineType.hpp`
+- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
+- **parseTtRamMiB()** (14 connections) — `src/core/MachineType.hpp`
+- **.setClocks()** (13 connections) — `src/core/Machine.hpp`
+- **CpuCore** (11 connections) — `src/core/Cpu68k.hpp`
+- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
+- **machineHasBlitter()** (11 connections) — `src/core/MachineType.hpp`
+- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
+- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (11 connections) — `docs/IMPLEMENTED.md`
+- **.resetFalconIo()** (10 connections) — `src/core/Bus.hpp`
+- **.abortParked_()** (10 connections) — `src/core/Machine.hpp`
+- **.setPrinterFile()** (10 connections) — `src/core/Machine.hpp`
+- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
+- **size_t** (10 connections)
+- **Hypothèses ST dans le code — ce que le TT et le Falcon remettent en cause** (10 connections) — `docs/HYPOTHESES_ST.md`
+- *... and 78 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (11 shared connections)
-- [Community 27](Community_27.md) (6 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 49](Community_49.md) (3 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 272](Community_272.md) (2 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 481](Community_481.md) (1 shared connections)
+- [Community 10](Community_10.md) (61 shared connections)
+- [Community 699](Community_699.md) (52 shared connections)
+- [Community 6](Community_6.md) (22 shared connections)
+- [Community 14](Community_14.md) (20 shared connections)
+- [Community 27](Community_27.md) (18 shared connections)
+- [Community 733](Community_733.md) (13 shared connections)
+- [Community 614](Community_614.md) (13 shared connections)
+- [Community 583](Community_583.md) (12 shared connections)
+- [Community 127](Community_127.md) (11 shared connections)
+- [Community 118](Community_118.md) (11 shared connections)
+- [Community 4](Community_4.md) (11 shared connections)
+- [Community 48](Community_48.md) (11 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
+- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/Scc.hpp`
+- `src/io/Scu.hpp`
+- `tests/fdc_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (46%)
-- INFERRED: 28 (54%)
+- EXTRACTED: 290 (44%)
+- INFERRED: 372 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

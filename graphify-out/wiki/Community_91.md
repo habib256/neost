@@ -1,63 +1,62 @@
 # Community 91
 
-> 59 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **os** (103 connections)
-- **make_hd_image.py** (26 connections) — `tools/make_hd_image.py`
-- **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
-- **run_falcon_ide.py** (23 connections) — `tools/run_falcon_ide.py`
-- **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
-- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
-- **root_sector()** (12 connections) — `tools/make_hd_image.py`
-- **main()** (10 connections) — `tools/run_falcon_ide.py`
-- **scenarios()** (10 connections) — `tools/run_falcon_state.py`
-- **generate()** (9 connections) — `tools/make_hd_image.py`
-- **fat16_volume()** (9 connections) — `tools/run_falcon_ide.py`
-- **main()** (9 connections) — `tools/run_falcon_scsi.py`
-- **part_type()** (8 connections) — `tools/make_hd_image.py`
-- **write_image()** (8 connections) — `tools/make_hd_image.py`
-- **ide_disk()** (8 connections) — `tools/run_falcon_ide.py`
-- **run()** (7 connections) — `tools/make_hd_image.py`
-- **scsi_disk()** (7 connections) — `tools/run_falcon_scsi.py`
-- **find_donor()** (6 connections) — `tools/make_hd_image.py`
-- **probe_donor()** (6 connections) — `tools/make_hd_image.py`
-- **run_batched()** (6 connections) — `tools/make_hd_image.py`
-- **main()** (6 connections) — `tools/run_tt_scsi.py`
-- **native_boot()** (6 connections) — `tools/run_tt_scsi.py`
-- **read_fat16_file()** (5 connections) — `tools/make_hd_image.py`
-- **probed()** (5 connections) — `tools/run_falcon_ide.py`
-- **judge()** (5 connections) — `tools/run_falcon_state.py`
-- *... and 34 more nodes in this community*
+- **Tt** (15 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **testTtScsiOverlay()** (9 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.reg()** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **Bytes** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.Tt()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.read()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.command()** (6 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.setOverlayStandalone()** (5 connections) — `src/io/Acsi.hpp`
+- **.write()** (5 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.finish()** (5 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.out()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.save()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.load()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.in()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.setWriteOverlay()** (4 connections) — `src/io/Ncr5380.hpp`
+- **readAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **writeAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.setOverlayStandalone()** (3 connections) — `src/io/Ncr5380.hpp`
+- **sector()** (3 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **path** (3 connections)
+- **.setAcsiOverlayStandalone()** (2 connections) — `src/io/Fdc.hpp`
+- **check()** (2 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **initializer_list** (1 connections)
+- **unique_ptr** (1 connections)
+- **Machine** (1 connections)
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 478](Community_478.md) (58 shared connections)
-- [Community 435](Community_435.md) (30 shared connections)
-- [Community 3](Community_3.md) (16 shared connections)
-- [Community 204](Community_204.md) (15 shared connections)
-- [Community 646](Community_646.md) (12 shared connections)
-- [Community 36](Community_36.md) (10 shared connections)
-- [Community 30](Community_30.md) (7 shared connections)
-- [Community 61](Community_61.md) (5 shared connections)
-- [Community 51](Community_51.md) (5 shared connections)
-- [Community 157](Community_157.md) (5 shared connections)
-- [Community 565](Community_565.md) (4 shared connections)
-- [Community 207](Community_207.md) (4 shared connections)
+- [Community 65](Community_65.md) (7 shared connections)
+- [Community 103](Community_103.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 699](Community_699.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_hd_image.py`
-- `tools/run_falcon_ide.py`
-- `tools/run_falcon_scsi.py`
-- `tools/run_falcon_state.py`
-- `tools/run_tt_scsi.py`
+- `src/io/Acsi.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ncr5380.hpp`
+- `tests/tt_scsi_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 305 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 57 (79%)
+- INFERRED: 15 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

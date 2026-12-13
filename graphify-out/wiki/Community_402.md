@@ -33,8 +33,7 @@
 
 - [Community 111](Community_111.md) (19 shared connections)
 - [Community 477](Community_477.md) (10 shared connections)
-- [Community 707](Community_707.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
 
 ## Source Files
 

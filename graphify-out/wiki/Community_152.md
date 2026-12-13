@@ -33,9 +33,10 @@
 
 ## Relationships
 
-- [Community 486](Community_486.md) (3 shared connections)
+- [Community 298](Community_298.md) (2 shared connections)
 - [Community 273](Community_273.md) (1 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 

@@ -72,8 +72,8 @@
 - SymbolTable `EXTRACTED`
 - CrtParams `EXTRACTED`
 - applyRequests() `INFERRED`
-- Model `EXTRACTED`
 - FramingLatch `EXTRACTED`
+- Model `EXTRACTED`
 - autoDongleSync() `EXTRACTED`
 - consumeMachineRequests() `INFERRED`
 - consumeStorageRequests() `INFERRED`

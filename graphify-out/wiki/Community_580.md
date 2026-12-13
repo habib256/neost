@@ -1,43 +1,40 @@
 # Community 580
 
-> 9 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **.fdcSetIrq()** (11 connections) — `src/io/Fdc.hpp`
-- **Refermés** (11 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.setIntrqLine()** (10 connections) — `src/io/Fdc.hpp`
-- **Fdc::clearHdcIrq()** (3 connections) — `src/io/Fdc.cpp`
-- **Fdc::fdcClearIrq()** (3 connections) — `src/io/Fdc.cpp`
-- **Fdc::onAcsiIrq()** (3 connections) — `src/io/Fdc.cpp`
-- **.indexCheckUpdate()** (2 connections) — `src/io/Fdc.hpp`
-- **.updateWriteSectors()** (2 connections) — `src/io/Fdc.hpp`
-- **.updateWriteTrack()** (2 connections) — `src/io/Fdc.hpp`
+- **CellRange** (14 connections) — `src/core/HeatMapView.hpp`
+- **RangeSummary** (8 connections) — `src/core/HeatMapView.hpp`
+- **summarizeRange()** (8 connections) — `src/core/HeatMapView.cpp`
+- **.cells()** (3 connections) — `src/core/HeatMapView.hpp`
+- **hi** (1 connections) — `src/core/HeatMapView.hpp`
+- **lo** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **valid** (1 connections) — `src/core/HeatMapView.hpp`
+- **anyTouched** (1 connections) — `src/core/HeatMapView.hpp`
+- **cells** (1 connections) — `src/core/HeatMapView.hpp`
+- **counts** (1 connections) — `src/core/HeatMapView.hpp`
+- **touched** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 12](Community_12.md) (12 shared connections)
-- [Community 354](Community_354.md) (6 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
-- [Community 607](Community_607.md) (1 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
-- [Community 633](Community_633.md) (1 shared connections)
-- [Community 486](Community_486.md) (1 shared connections)
+- [Community 141](Community_141.md) (6 shared connections)
+- [Community 65](Community_65.md) (4 shared connections)
+- [Community 60](Community_60.md) (2 shared connections)
+- [Community 221](Community_221.md) (2 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (45%)
-- INFERRED: 21 (55%)
+- EXTRACTED: 24 (83%)
+- INFERRED: 5 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---
