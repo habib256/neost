@@ -1,53 +1,51 @@
 # Community 373
 
-> 23 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Tracer** (25 connections) — `src/core/Tracer.hpp`
-- **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **.close()** (3 connections) — `src/core/Tracer.hpp`
-- **.close()** (3 connections) — `src/core/Tracer.hpp`
-- **.~Tracer()** (3 connections) — `src/core/Tracer.hpp`
-- **Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
-- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
-- **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
-- **writePpm()** (2 connections) — `src/headless/Observe.hpp`
-- **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
-- **string** (1 connections)
-- **FILE** (1 connections)
-- **count_** (1 connections) — `src/core/Tracer.hpp`
-- **cpu_** (1 connections) — `src/core/Tracer.hpp`
-- **f_** (1 connections) — `src/core/Tracer.hpp`
-- **logIrq_** (1 connections) — `src/core/Tracer.hpp`
-- **logRegs_** (1 connections) — `src/core/Tracer.hpp`
-- **logRegs030_** (1 connections) — `src/core/Tracer.hpp`
-- **ownsFile_** (1 connections) — `src/core/Tracer.hpp`
+- **AndroidRoms.hpp** (24 connections) — `src/android/AndroidRoms.hpp`
+- **testAndroidRoms()** (20 connections) — `tests/selftest_logic.cpp`
+- **string** (10 connections)
+- **parseAndroidHw()** (7 connections) — `src/android/AndroidRoms.hpp`
+- **parseAndroidRomChoice()** (7 connections) — `src/android/AndroidRoms.hpp`
+- **androidRamBytes()** (5 connections) — `src/android/AndroidRoms.hpp`
+- **androidTrim()** (5 connections) — `src/android/AndroidRoms.hpp`
+- **androidCdExt()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **androidColorMonitor()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **androidHardDiskExt()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **androidRomIndex()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **androidTtRamBytes()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **formatAndroidHw()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **formatAndroidRomChoice()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **androidBlank()** (3 connections) — `src/android/AndroidRoms.hpp`
+- **androidIdIndex()** (3 connections) — `src/android/AndroidRoms.hpp`
+- **androidRomFirstOfFile()** (3 connections) — `src/android/AndroidRoms.hpp`
+- **size_t** (2 connections)
 
 ## Relationships
 
-- [Community 47](Community_47.md) (6 shared connections)
-- [Community 707](Community_707.md) (5 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 504](Community_504.md) (7 shared connections)
+- [Community 723](Community_723.md) (7 shared connections)
+- [Community 677](Community_677.md) (5 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 594](Community_594.md) (2 shared connections)
+- [Community 226](Community_226.md) (2 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 244](Community_244.md) (1 shared connections)
+- [Community 741](Community_741.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
-- `src/headless/Observe.hpp`
+- `src/android/AndroidRoms.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (78%)
-- INFERRED: 9 (22%)
+- EXTRACTED: 57 (76%)
+- INFERRED: 18 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

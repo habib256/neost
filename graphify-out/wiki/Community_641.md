@@ -1,35 +1,31 @@
 # Community 641
 
-> 10 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **fpu_decimal_oracle.cpp** (14 connections) — `tests/fpu_decimal_oracle.cpp`
-- **check()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **main()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **packedOutput()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **raw()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **oracleStatus()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
-- **packedInput()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
-- **flags()** (4 connections) — `tests/fpu_decimal_oracle.cpp`
-- **random64()** (2 connections) — `tests/fpu_decimal_oracle.cpp`
-- **softfloat** (1 connections)
+- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
+- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
+- **.floppy()** (2 connections) — `tests/state_lost_logic.cpp`
+- **string** (2 connections)
+- **.Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
+- **.~Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
+- **vector** (1 connections)
+- **path** (1 connections)
+- **dir** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 15](Community_15.md) (3 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 707](Community_707.md) (2 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 435](Community_435.md) (1 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fpu_decimal_oracle.cpp`
+- `tests/state_lost_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,40 +1,46 @@
 # Community 579
 
-> 15 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **.hash()** (12 connections) — `src/io/GemdosContent.hpp`
-- **Reader** (9 connections) — `src/io/GemdosContent.cpp`
-- **.readAll()** (9 connections) — `src/io/GemdosContent.hpp`
-- **blockHash()** (5 connections) — `src/io/GemdosContent.cpp`
-- **.at()** (4 connections) — `src/io/GemdosContent.cpp`
-- **FILE** (4 connections)
-- **.Reader()** (3 connections) — `src/io/GemdosContent.cpp`
-- **.ok()** (3 connections) — `src/io/GemdosContent.cpp`
-- **mix()** (3 connections) — `src/io/GemdosContent.cpp`
-- **size_t** (3 connections)
-- **.~Reader()** (1 connections) — `src/io/GemdosContent.cpp`
-- **.operator=()** (1 connections) — `src/io/GemdosContent.cpp`
-- **vector** (1 connections)
-- **fd_** (1 connections) — `src/io/GemdosContent.cpp`
-- **own_** (1 connections) — `src/io/GemdosContent.cpp`
+- **main()** (19 connections) — `tests/hayes_modem_logic.cpp`
+- **.setConnectorForTest()** (4 connections) — `src/net/HayesModem.hpp`
+- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
+- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
+- **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
+- **.connected()** (2 connections) — `src/net/HayesModem.hpp`
+- **.dataMode()** (2 connections) — `src/net/HayesModem.hpp`
+- **.ringing()** (2 connections) — `src/net/HayesModem.hpp`
+- **expect()** (2 connections) — `tests/hayes_modem_logic.cpp`
+- **Connector** (1 connections)
 
 ## Relationships
 
-- [Community 333](Community_333.md) (8 shared connections)
-- [Community 503](Community_503.md) (5 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
+- [Community 56](Community_56.md) (5 shared connections)
+- [Community 153](Community_153.md) (4 shared connections)
+- [Community 196](Community_196.md) (3 shared connections)
+- [Community 472](Community_472.md) (2 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 227](Community_227.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 287](Community_287.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.cpp`
-- `src/io/GemdosContent.hpp`
+- `src/io/Scc.hpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
+- `tests/hayes_modem_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (89%)
-- INFERRED: 4 (11%)
+- EXTRACTED: 17 (53%)
+- INFERRED: 15 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

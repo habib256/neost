@@ -1,43 +1,39 @@
 # Community 551
 
-> 16 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Scope** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **Precision** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.setPrecision()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.precision()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.serialize()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.serialize()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **.Scope()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.operator=()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **restoreFlags** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **savedFlags** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **savedLimits** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **savedMode** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **savedPrecision** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **DOUBLE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **EXTENDED** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **SINGLE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **stx_deleted_track_logic.cpp** (16 connections) — `tests/stx_deleted_track_logic.cpp`
+- **testStxDeletedTrack()** (7 connections) — `tests/stx_deleted_track_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **formattedTrack()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **main()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_deleted_track_logic.cpp`
 
 ## Relationships
 
-- [Community 145](Community_145.md) (6 shared connections)
-- [Community 63](Community_63.md) (6 shared connections)
-- [Community 98](Community_98.md) (3 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
+- [Community 475](Community_475.md) (6 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 169](Community_169.md) (2 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
-- `extern/moira/Moira/FPU/FpuEnv.h`
+- `tests/stx_deleted_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (81%)
-- INFERRED: 6 (19%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

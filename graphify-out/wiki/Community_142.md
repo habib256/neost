@@ -1,66 +1,78 @@
 # Community 142
 
-> 29 nodes
+> 60 nodes
 
 ## Key Concepts
 
-- **Machine::onHbl()** (24 connections) — `src/core/Machine.cpp`
+- **.liveNow()** (101 connections) — `src/core/Scheduler.hpp`
+- **.schedule()** (58 connections) — `src/core/Scheduler.hpp`
+- **.cancel()** (50 connections) — `src/core/Scheduler.hpp`
+- **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
 - **.scheduleFrameEvents()** (19 connections) — `src/core/Machine.hpp`
-- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
+- **.retargetTimerB()** (18 connections) — `src/core/Machine.hpp`
+- **Modèle d'horloge (`Machine::runFrame`)** (18 connections) — `DEV.md`
+- **.setXsint()** (13 connections) — `src/core/DmaSound.hpp`
+- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
+- **Ikbd::bootRom()** (10 connections) — `src/io/Ikbd.cpp`
 - **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
+- **.setBlitterLine()** (10 connections) — `src/io/Mfp.hpp`
+- **.reset()** (9 connections) — `src/core/DmaSound.hpp`
 - **.armTbiEdge()** (9 connections) — `src/core/Machine.hpp`
-- **.lineStartAt_()** (9 connections) — `src/core/Machine.hpp`
 - **.onTbiPulseMode()** (9 connections) — `src/core/Machine.hpp`
+- **Blitter::start()** (9 connections) — `src/core/Blitter.cpp`
 - **Machine::onTbiEdge()** (9 connections) — `src/core/Machine.cpp`
-- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
+- **.setJoystick()** (8 connections) — `src/io/Ikbd.hpp`
+- **Machine::armDspSlice()** (8 connections) — `src/core/Machine.cpp`
 - **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
-- **.videlGrid()** (8 connections) — `src/core/Shifter.hpp`
+- **.advanceMicrowire()** (7 connections) — `src/core/DmaSound.hpp`
 - **.tbiLevelAt()** (7 connections) — `src/core/Machine.hpp`
 - **.timerBEdgeCycle()** (7 connections) — `src/core/Machine.hpp`
-- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
-- **kHblOff()** (7 connections) — `src/core/Machine.cpp`
-- **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
-- **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
-- **.timerBPos()** (5 connections) — `src/core/Machine.hpp`
-- **.tbiTracked()** (5 connections) — `src/io/Mfp.hpp`
-- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
-- **Shifter::geometry()** (5 connections) — `src/core/Shifter.cpp`
-- **.timerBLinePos()** (5 connections) — `src/core/Shifter.hpp`
-- **.videlVblAt()** (4 connections) — `src/core/Shifter.hpp`
-- **.videlLiveLines()** (3 connections) — `src/core/Shifter.hpp`
-- **.videlStartLine()** (3 connections) — `src/core/Shifter.hpp`
-- *... and 4 more nodes in this community*
+- **.scheduleSerialRx()** (7 connections) — `src/io/Mfp.hpp`
+- **.scheduleSerialTxHalfBits()** (7 connections) — `src/io/Mfp.hpp`
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (25 shared connections)
-- [Community 5](Community_5.md) (16 shared connections)
-- [Community 6](Community_6.md) (13 shared connections)
-- [Community 7](Community_7.md) (9 shared connections)
-- [Community 242](Community_242.md) (7 shared connections)
-- [Community 27](Community_27.md) (6 shared connections)
-- [Community 170](Community_170.md) (5 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
-- [Community 46](Community_46.md) (3 shared connections)
-- [Community 707](Community_707.md) (3 shared connections)
-- [Community 585](Community_585.md) (2 shared connections)
-- [Community 614](Community_614.md) (2 shared connections)
+- [Community 6](Community_6.md) (64 shared connections)
+- [Community 10](Community_10.md) (44 shared connections)
+- [Community 7](Community_7.md) (39 shared connections)
+- [Community 13](Community_13.md) (25 shared connections)
+- [Community 187](Community_187.md) (24 shared connections)
+- [Community 71](Community_71.md) (16 shared connections)
+- [Community 614](Community_614.md) (14 shared connections)
+- [Community 25](Community_25.md) (13 shared connections)
+- [Community 183](Community_183.md) (12 shared connections)
+- [Community 12](Community_12.md) (10 shared connections)
+- [Community 214](Community_214.md) (10 shared connections)
+- [Community 85](Community_85.md) (10 shared connections)
 
 ## Source Files
 
+- `DEV.md`
 - `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Blitter.cpp`
+- `src/core/Blitter.hpp`
+- `src/core/DmaSound.cpp`
+- `src/core/DmaSound.hpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/Shifter.cpp`
+- `src/core/Scheduler.hpp`
 - `src/core/Shifter.hpp`
-- `src/core/VideoCounter.cpp`
-- `src/core/VideoGlue.cpp`
+- `src/io/FalconIde.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
+- `src/io/IkbdMcu.cpp`
+- `src/io/Mfp.cpp`
 - `src/io/Mfp.hpp`
+- `src/io/MidiAcia.cpp`
+- `tests/machine_fdc_media_vbl_logic.cpp`
+- `tests/machine_timer_b_aer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 77 (49%)
-- INFERRED: 80 (51%)
+- EXTRACTED: 158 (31%)
+- INFERRED: 353 (69%)
 - AMBIGUOUS: 0 (0%)
 
 ---

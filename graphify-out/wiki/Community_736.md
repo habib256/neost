@@ -1,26 +1,27 @@
 # Community 736
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
-- **Mfp** (1 connections)
-- **Rtc** (1 connections)
-- **Scheduler** (1 connections)
+- **Link** (6 connections) — `tests/dsp56001_logic.cpp`
+- **.dspSsiPlayRequest()** (1 connections) — `tests/dsp56001_logic.cpp`
+- **.dspSsiRecordFrame()** (1 connections) — `tests/dsp56001_logic.cpp`
+- **frames** (1 connections) — `tests/dsp56001_logic.cpp`
+- **play** (1 connections) — `tests/dsp56001_logic.cpp`
 
 ## Relationships
 
-- [Community 304](Community_304.md) (1 shared connections)
-- [Community 124](Community_124.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 707](Community_707.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/TtRtc.hpp`
+- `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

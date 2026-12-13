@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **.equal()** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **count** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **WatchKind** (4 connections) — `src/core/Cpu68k.hpp`
+- **WatchRead** (1 connections) — `src/core/Cpu68k.hpp`
+- **WatchReadWrite** (1 connections) — `src/core/Cpu68k.hpp`
+- **WatchWrite** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_large_bounds_logic.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 

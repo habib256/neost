@@ -1,78 +1,78 @@
 # Community 594
 
-> 110 nodes
+> 137 nodes
 
 ## Key Concepts
 
-- **appInit()** (97 connections) — `src/gui/AppInit.cpp`
+- **appInit()** (100 connections) — `src/gui/AppInit.cpp`
 - **consumeMediaRequests()** (54 connections) — `src/gui/AppLoop.cpp`
-- **App::applyConfig()** (42 connections) — `src/gui/App.cpp`
+- **.machineType()** (53 connections) — `src/core/Machine.hpp`
+- **App::applyConfig()** (43 connections) — `src/gui/App.cpp`
+- **TtScsi** (41 connections) — `src/io/TtScsi.hpp`
 - **.restartLostSession_()** (36 connections) — `src/core/Machine.hpp`
+- **drawStatusBar()** (24 connections) — `src/gui/AppLoop.cpp`
 - **applyRequests()** (20 connections) — `src/gui/AppLoop.cpp`
 - **string** (18 connections)
 - **machineName()** (17 connections) — `src/core/MachineType.hpp`
-- **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
+- **resolveData()** (17 connections) — `src/gui/App.cpp`
 - **switchRom()** (16 connections) — `src/android/main_android.cpp`
-- **resolveData()** (16 connections) — `src/gui/App.cpp`
 - **.falconFastRam()** (15 connections) — `src/core/Bus.hpp`
 - **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
-- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
-- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
+- **present()** (15 connections) — `src/gui/LevelsWindow.cpp`
 - **.falconNvram()** (14 connections) — `src/core/Bus.hpp`
+- **Bus::peripheralReset()** (14 connections) — `src/core/Bus.cpp`
+- **machineHasDmaScsi()** (14 connections) — `src/core/MachineType.hpp`
+- **string** (14 connections)
 - **.setTtRamSize()** (13 connections) — `src/core/Machine.hpp`
+- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
+- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
 - **.resolvePath()** (12 connections) — `src/gui/App.hpp`
-- **.loadTos()** (12 connections) — `src/core/Bus.hpp`
-- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
 - **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
-- **.enabled()** (12 connections) — `src/io/Ne2000.hpp`
-- **consumeStorageRequests()** (12 connections) — `src/gui/AppLoop.cpp`
-- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
-- **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
-- **.abortParked_()** (10 connections) — `src/core/Machine.hpp`
-- *... and 85 more nodes in this community*
+- **.mount()** (12 connections) — `src/io/TtScsi.hpp`
+- *... and 112 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (63 shared connections)
-- [Community 573](Community_573.md) (44 shared connections)
-- [Community 10](Community_10.md) (39 shared connections)
-- [Community 48](Community_48.md) (35 shared connections)
-- [Community 14](Community_14.md) (27 shared connections)
-- [Community 677](Community_677.md) (27 shared connections)
-- [Community 4](Community_4.md) (25 shared connections)
-- [Community 131](Community_131.md) (22 shared connections)
-- [Community 47](Community_47.md) (18 shared connections)
-- [Community 9](Community_9.md) (13 shared connections)
-- [Community 252](Community_252.md) (13 shared connections)
-- [Community 182](Community_182.md) (13 shared connections)
+- [Community 54](Community_54.md) (70 shared connections)
+- [Community 677](Community_677.md) (70 shared connections)
+- [Community 10](Community_10.md) (64 shared connections)
+- [Community 573](Community_573.md) (29 shared connections)
+- [Community 48](Community_48.md) (20 shared connections)
+- [Community 14](Community_14.md) (18 shared connections)
+- [Community 42](Community_42.md) (18 shared connections)
+- [Community 64](Community_64.md) (17 shared connections)
+- [Community 49](Community_49.md) (15 shared connections)
+- [Community 182](Community_182.md) (14 shared connections)
+- [Community 548](Community_548.md) (13 shared connections)
+- [Community 103](Community_103.md) (13 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/HYPOTHESES_ST.md`
-- `docs/IMPLEMENTED.md`
 - `src/android/main_android.cpp`
-- `src/audio/Audio.hpp`
+- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
+- `src/core/DebugReport.cpp`
+- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
+- `src/core/Shifter.hpp`
 - `src/gui/App.cpp`
 - `src/gui/App.hpp`
 - `src/gui/AppConfig.hpp`
 - `src/gui/AppInit.cpp`
 - `src/gui/AppLoop.cpp`
 - `src/gui/HeatMapHarness.cpp`
-- `src/gui/MachineSummary.hpp`
-- `src/gui/VideoRecorder.hpp`
+- `src/gui/LevelsWindow.cpp`
 - `src/headless/main_headless.cpp`
-- `src/io/Fdc.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 283 (37%)
-- INFERRED: 491 (63%)
+- EXTRACTED: 338 (37%)
+- INFERRED: 583 (63%)
 - AMBIGUOUS: 0 (0%)
 
 ---

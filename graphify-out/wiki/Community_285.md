@@ -1,6 +1,6 @@
 # Community 285
 
-> 32 nodes
+> 31 nodes
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - **SzBitUi64s_Free()** (4 connections) — `extern/lzma/7zArcIn.c`
 - **CSzBitUi32s** (4 connections)
 - **CountDefinedBits()** (3 connections) — `extern/lzma/7zArcIn.c`
-- *... and 7 more nodes in this community*
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
@@ -48,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 103 (97%)
+- EXTRACTED: 102 (97%)
 - INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 

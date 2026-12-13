@@ -1,63 +1,51 @@
 # Community 191
 
-> 40 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Crossbar.cpp** (60 connections) — `src/core/Crossbar.cpp`
-- **.write8()** (16 connections) — `src/core/Crossbar.hpp`
-- **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
-- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.notifyNext()** (7 connections) — `src/core/Crossbar.hpp`
-- **.playRefill()** (7 connections) — `src/core/Crossbar.hpp`
-- **.recordWord()** (7 connections) — `src/core/Crossbar.hpp`
-- **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
-- **.endOfFrame()** (6 connections) — `src/core/Crossbar.hpp`
-- **.read8()** (6 connections) — `src/core/Crossbar.hpp`
-- **.recordFlush()** (6 connections) — `src/core/Crossbar.hpp`
-- **.setUnitsPerSecond()** (6 connections) — `src/core/Crossbar.hpp`
-- **.toRecord()** (6 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::reset()** (6 connections) — `src/core/Crossbar.cpp`
-- **.peek8()** (5 connections) — `src/core/Crossbar.hpp`
-- **.stopRecord()** (5 connections) — `src/core/Crossbar.hpp`
-- **.attachSsi()** (5 connections) — `src/io/Dsp56001.hpp`
-- **.claimsCrossbar()** (4 connections) — `src/core/Bus.hpp`
-- **.rdCrossbar()** (4 connections) — `src/core/Bus.hpp`
-- **.decodes()** (4 connections) — `src/core/Crossbar.hpp`
-- **.regRead()** (4 connections) — `src/core/Crossbar.hpp`
-- **.setExternalClockHz()** (4 connections) — `src/core/Crossbar.hpp`
-- **.startRecord()** (4 connections) — `src/core/Crossbar.hpp`
-- **.stopPlay()** (4 connections) — `src/core/Crossbar.hpp`
-- **.liveDate()** (3 connections) — `src/core/Crossbar.hpp`
-- *... and 15 more nodes in this community*
+- **Rig** (28 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.data()** (5 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **live** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **psg** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **sched** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (36 shared connections)
-- [Community 541](Community_541.md) (26 shared connections)
-- [Community 617](Community_617.md) (5 shared connections)
-- [Community 572](Community_572.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 677](Community_677.md) (3 shared connections)
-- [Community 128](Community_128.md) (3 shared connections)
-- [Community 138](Community_138.md) (3 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 218](Community_218.md) (2 shared connections)
-- [Community 448](Community_448.md) (2 shared connections)
+- [Community 195](Community_195.md) (5 shared connections)
+- [Community 187](Community_187.md) (5 shared connections)
+- [Community 399](Community_399.md) (4 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
-- `src/io/Dsp56001.hpp`
-- `src/io/Ikbd.hpp`
+- `tests/stx_raw_track_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 107 (63%)
-- INFERRED: 62 (37%)
+- EXTRACTED: 38 (78%)
+- INFERRED: 11 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,59 +1,42 @@
 # Community 451
 
-> 19 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
-- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
-- **consumeUsbNatRequests()** (12 connections) — `src/gui/AppLoop.cpp`
-- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
-- **.etherApply()** (10 connections) — `src/gui/App.hpp`
-- **.natApply()** (10 connections) — `src/gui/App.hpp`
-- **.enableEtherNec()** (9 connections) — `src/core/Machine.hpp`
-- **.netUsbeeEnabled()** (9 connections) — `src/core/Machine.hpp`
-- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
-- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
-- **.open()** (7 connections) — `src/net/NatBackend.hpp`
-- **.disableNetUsbee()** (7 connections) — `src/core/Machine.hpp`
-- **serialLoopbackSelfTest()** (7 connections) — `src/headless/main_headless.cpp`
-- **.disableEtherNec()** (6 connections) — `src/core/Machine.hpp`
-- **.lastError()** (6 connections) — `src/net/NatBackend.hpp`
-- **.setEnabled()** (5 connections) — `src/io/Isp1160.hpp`
-- **Machine** (5 connections)
-- **.setEnabled()** (3 connections) — `src/io/Ne2000.hpp`
-- **Options** (1 connections)
+- **retro_init()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **systemNeostDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **size** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **buildOptions()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **registerDiskControl()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_environment_t** (1 connections)
+- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 594](Community_594.md) (9 shared connections)
-- [Community 54](Community_54.md) (8 shared connections)
-- [Community 89](Community_89.md) (8 shared connections)
-- [Community 573](Community_573.md) (7 shared connections)
-- [Community 1](Community_1.md) (5 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 49](Community_49.md) (4 shared connections)
-- [Community 643](Community_643.md) (4 shared connections)
-- [Community 40](Community_40.md) (4 shared connections)
-- [Community 47](Community_47.md) (4 shared connections)
-- [Community 182](Community_182.md) (4 shared connections)
+- [Community 48](Community_48.md) (15 shared connections)
+- [Community 24](Community_24.md) (9 shared connections)
+- [Community 461](Community_461.md) (2 shared connections)
+- [Community 247](Community_247.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 99](Community_99.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/Isp1160.hpp`
-- `src/io/Ne2000.hpp`
-- `src/net/NatBackend.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (38%)
-- INFERRED: 76 (62%)
+- EXTRACTED: 51 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

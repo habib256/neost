@@ -1,71 +1,62 @@
 # Community 131
 
-> 65 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **TtScsi** (41 connections) — `src/io/TtScsi.hpp`
-- **string** (14 connections)
-- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
-- **.mount()** (12 connections) — `src/io/TtScsi.hpp`
-- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
-- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
-- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
-- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
-- **.cdRomId()** (10 connections) — `src/io/Ncr5380.hpp`
-- **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
-- **.cdRom()** (9 connections) — `src/io/FalconIde.hpp`
-- **.changeScsiCdRom()** (9 connections) — `src/core/Machine.hpp`
-- **.connectScsiCdRom()** (8 connections) — `src/core/Machine.hpp`
-- **printerApply()** (8 connections) — `src/gui/PrinterWindow.cpp`
-- **neost_insert_cd()** (8 connections) — `src/web/main_web.cpp`
-- **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
-- **.write()** (7 connections) — `src/io/TtScsi.hpp`
-- **.isCdRom()** (7 connections) — `src/io/FalconIde.hpp`
-- **.cdAudioRouteNamed()** (7 connections) — `src/core/Machine.hpp`
-- **Machine::wireCdRoms()** (7 connections) — `src/core/Machine.cpp`
-- **.unmount()** (7 connections) — `src/io/TtScsi.hpp`
-- **.falconAudioIn()** (6 connections) — `src/core/Machine.hpp`
-- **.read()** (6 connections) — `src/io/TtScsi.hpp`
-- **Machine::cdAudioPlaying()** (6 connections) — `src/core/Machine.cpp`
-- *... and 40 more nodes in this community*
+- **Fpu.cpp** (36 connections) — `src/io/Fpu.cpp`
+- **.command()** (17 connections) — `src/io/Fpu.hpp`
+- **.genOp()** (14 connections) — `src/io/Fpu.hpp`
+- **.encodeFmt()** (10 connections) — `src/io/Fpu.hpp`
+- **.decodeFmt()** (9 connections) — `src/io/Fpu.hpp`
+- **.setIdle()** (9 connections) — `src/io/Fpu.hpp`
+- **.completeInput()** (8 connections) — `src/io/Fpu.hpp`
+- **.sfFold()** (8 connections) — `src/io/Fpu.hpp`
+- **.write8()** (8 connections) — `src/io/Fpu.hpp`
+- **.checkException()** (7 connections) — `src/io/Fpu.hpp`
+- **.read8()** (7 connections) — `src/io/Fpu.hpp`
+- **.sfStatus()** (7 connections) — `src/io/Fpu.hpp`
+- **.armOut()** (6 connections) — `src/io/Fpu.hpp`
+- **.startMoveOut()** (6 connections) — `src/io/Fpu.hpp`
+- **.armIn()** (5 connections) — `src/io/Fpu.hpp`
+- **.dToExt()** (5 connections) — `src/io/Fpu.hpp`
+- **.restoreHeader()** (5 connections) — `src/io/Fpu.hpp`
+- **.romConstant()** (5 connections) — `src/io/Fpu.hpp`
+- **.setCC()** (5 connections) — `src/io/Fpu.hpp`
+- **.condition()** (4 connections) — `src/io/Fpu.hpp`
+- **.fmtLen()** (4 connections) — `src/io/Fpu.hpp`
+- **get32()** (4 connections) — `src/io/Fpu.cpp`
+- **put32()** (4 connections) — `src/io/Fpu.cpp`
+- **11. FPU 68881 — opérations et conversions (actualisé le 2026-10-18)** (4 connections) — `docs/HATARI_MAPPING.md`
+- **.rdFpu()** (3 connections) — `src/core/Bus.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (29 shared connections)
-- [Community 594](Community_594.md) (22 shared connections)
-- [Community 48](Community_48.md) (16 shared connections)
-- [Community 548](Community_548.md) (8 shared connections)
-- [Community 47](Community_47.md) (7 shared connections)
-- [Community 64](Community_64.md) (7 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 42](Community_42.md) (5 shared connections)
-- [Community 68](Community_68.md) (5 shared connections)
-- [Community 503](Community_503.md) (4 shared connections)
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 4](Community_4.md) (4 shared connections)
+- [Community 143](Community_143.md) (32 shared connections)
+- [Community 127](Community_127.md) (4 shared connections)
+- [Community 722](Community_722.md) (4 shared connections)
+- [Community 15](Community_15.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 676](Community_676.md) (2 shared connections)
+- [Community 707](Community_707.md) (2 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/main_android.cpp`
-- `src/core/DebugReport.cpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/gui/PrinterWindow.cpp`
-- `src/io/CdRom.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Ncr5380.hpp`
-- `src/io/TtScsi.cpp`
-- `src/io/TtScsi.hpp`
-- `src/web/main_web.cpp`
+- `docs/HATARI_MAPPING.md`
+- `src/core/Bus.hpp`
+- `src/io/Fpu.cpp`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 132 (53%)
-- INFERRED: 118 (47%)
+- EXTRACTED: 83 (63%)
+- INFERRED: 49 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

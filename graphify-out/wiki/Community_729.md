@@ -4,26 +4,27 @@
 
 ## Key Concepts
 
-- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
-- **encode()** (2 connections) — `src/io/Mc146818.hpp`
-- **encodeHour()** (2 connections) — `src/io/Mc146818.hpp`
-- **alarmMatches()** (1 connections) — `src/io/Mc146818.hpp`
-- **periodicTicks()** (1 connections) — `src/io/Mc146818.hpp`
+- **Import pour la 0.7.0** (8 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Mise à jour amont du 2026-11-30 : `c6fbb4ea` → `67e7a468`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Mise à jour amont du 2026-12-06 : `5011f37f` → `b0c0c0f7`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Mise à jour amont du 2026-12-08 : `b0c0c0f7` → `6fe85982`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Mise à jour amont du 2026-12-11 — `990e3d57`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 394](Community_394.md) (1 shared connections)
-- [Community 304](Community_304.md) (1 shared connections)
+- [Community 391](Community_391.md) (3 shared connections)
+- [Community 217](Community_217.md) (3 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Mc146818.hpp`
+- `extern/moira/NEOST_VENDOR.md`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (67%)
+- INFERRED: 4 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

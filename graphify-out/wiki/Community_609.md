@@ -19,13 +19,12 @@
 
 ## Relationships
 
+- [Community 573](Community_573.md) (2 shared connections)
 - [Community 475](Community_475.md) (2 shared connections)
 - [Community 368](Community_368.md) (2 shared connections)
 - [Community 329](Community_329.md) (2 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 - [Community 83](Community_83.md) (1 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
 - [Community 707](Community_707.md) (1 shared connections)
 - [Community 638](Community_638.md) (1 shared connections)
 

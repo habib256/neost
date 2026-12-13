@@ -1,58 +1,42 @@
 # Community 408
 
-> 21 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Audio** (17 connections) — `docs/IMPLEMENTED.md`
-- **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (12 connections) — `CHANGELOG.md`
-- **.reset()** (9 connections) — `src/core/DmaSound.hpp`
-- **5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.resbReset()** (6 connections) — `src/core/DmaSound.hpp`
-- **.fifoRefill()** (5 connections) — `src/core/DmaSound.hpp`
-- **.liveCounter()** (5 connections) — `src/core/DmaSound.hpp`
-- **.lmcYmFactor()** (4 connections) — `src/core/DmaSound.hpp`
-- **.onHbl()** (4 connections) — `src/core/DmaSound.hpp`
-- **.startNewFrame()** (4 connections) — `src/core/DmaSound.hpp`
-- **.setStfLowPass()** (4 connections) — `src/core/YM2149.hpp`
-- **.setOutputScale()** (3 connections) — `src/core/YM2149.hpp`
-- **2026-12-05 — DSP56001 : erreurs du SSI d'après le manuel, rustine d'Hatari retirée** (3 connections) — `CHANGELOG.md`
-- **Le fetch du son DMA se mesure enfin — et c'est l'oracle qui ne se reproduit pas (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.armFrameEnd()** (2 connections) — `src/core/DmaSound.hpp`
-- **.fifoSetStereo()** (2 connections) — `src/core/DmaSound.hpp`
-- **.updateDac()** (2 connections) — `src/core/DmaSound.hpp`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.ready()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.monitorDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.rxDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.warm()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **initializer_list** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_monitor_logic.cpp`
 
 ## Relationships
 
-- [Community 13](Community_13.md) (10 shared connections)
-- [Community 28](Community_28.md) (6 shared connections)
-- [Community 677](Community_677.md) (5 shared connections)
-- [Community 282](Community_282.md) (5 shared connections)
-- [Community 509](Community_509.md) (3 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
-- [Community 353](Community_353.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
+- [Community 187](Community_187.md) (3 shared connections)
 - [Community 214](Community_214.md) (2 shared connections)
-- [Community 252](Community_252.md) (2 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 437](Community_437.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `src/core/DmaSound.hpp`
-- `src/core/YM2149.hpp`
+- `tests/ikbd_monitor_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (24%)
-- INFERRED: 68 (76%)
+- EXTRACTED: 17 (74%)
+- INFERRED: 6 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

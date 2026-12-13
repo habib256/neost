@@ -1,16 +1,13 @@
 # Community 325
 
-> 24 nodes
+> 21 nodes
 
 ## Key Concepts
 
 - **AviWriter** (35 connections) — `src/util/AviWriter.hpp`
-- **VideoRecorder::run()** (9 connections) — `src/gui/VideoRecorder.cpp`
 - **.open()** (8 connections) — `src/util/AviWriter.hpp`
 - **.close()** (3 connections) — `src/util/AviWriter.hpp`
 - **.header()** (3 connections) — `src/util/AviWriter.hpp`
-- **.isOpen()** (3 connections) — `src/util/AviWriter.hpp`
-- **.bytes()** (2 connections) — `src/util/AviWriter.hpp`
 - **.~AviWriter()** (2 connections) — `src/util/AviWriter.hpp`
 - **.AviWriter()** (1 connections) — `src/util/AviWriter.hpp`
 - **.operator=()** (1 connections) — `src/util/AviWriter.hpp`
@@ -31,21 +28,21 @@
 
 ## Relationships
 
-- [Community 642](Community_642.md) (13 shared connections)
-- [Community 281](Community_281.md) (4 shared connections)
-- [Community 706](Community_706.md) (3 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
+- [Community 642](Community_642.md) (9 shared connections)
+- [Community 745](Community_745.md) (5 shared connections)
+- [Community 590](Community_590.md) (3 shared connections)
+- [Community 281](Community_281.md) (2 shared connections)
 - [Community 720](Community_720.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/VideoRecorder.cpp`
 - `src/util/AviWriter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (75%)
-- INFERRED: 13 (25%)
+- EXTRACTED: 36 (82%)
+- INFERRED: 8 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

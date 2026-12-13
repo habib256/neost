@@ -1,12 +1,17 @@
 # Community 176
 
-> 27 nodes
+> 32 nodes
 
 ## Key Concepts
 
 - **Cas tranchés — diagnostics de terrain** (32 connections) — `docs/CASE_STUDIES.md`
+- **tt_ciin_logic.cpp** (6 connections) — `tests/tt_ciin_logic.cpp`
 - **Démos Falcon et TT (2026-12-04)** (6 connections) — `docs/CASE_STUDIES.md`
 - **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
+- **testTtCback()** (5 connections) — `tests/tt_ciin_logic.cpp`
+- **testCiin()** (3 connections) — `tests/tt_ciin_logic.cpp`
+- **testTtCiin()** (3 connections) — `tests/tt_ciin_logic.cpp`
+- **2026-12-04 — Cache du TT après un DMA SCSI, CD-ROM dans le GUI et libretro** (2 connections) — `CHANGELOG.md`
 - **Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A (2026-12-05)** (2 connections) — `docs/CASE_STUDIES.md`
 - **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Autre échec : une interruption audio relance le timer arrêté** (1 connections) — `docs/CASE_STUDIES.md`
@@ -24,36 +29,33 @@
 - **Lethal Xcess STE : la bordure haute calibrée sur la gigue du MFP (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
 - **Lockup : traits au transfert DSP → 68030 (2026-12-12)** (1 connections) — `docs/CASE_STUDIES.md`
 - **Magic Pockets STX sur STE : retour à gauche sensible à l’alignement (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Obnoxious : la démo programme son Timer D sans l'arrêter (2026-12-05, lot fin)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Premiers parcours souris : Bubble Ghost et Lemmings (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
-- **shforstv : flash après Espace en STF (2026-11-15)** (1 connections) — `docs/CASE_STUDIES.md`
-- **shforstv : ligne suivante invalidée** (1 connections) — `docs/CASE_STUDIES.md`
-- **shforstv STE : réveil STOP après une HBL préarmée (2026-11-15)** (1 connections) — `docs/CASE_STUDIES.md`
-- *... and 2 more nodes in this community*
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 9](Community_9.md) (2 shared connections)
+- [Community 723](Community_723.md) (3 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 677](Community_677.md) (1 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
+- [Community 411](Community_411.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 282](Community_282.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
 - [Community 125](Community_125.md) (1 shared connections)
-- [Community 585](Community_585.md) (1 shared connections)
+- [Community 471](Community_471.md) (1 shared connections)
 - [Community 396](Community_396.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 731](Community_731.md) (1 shared connections)
-- [Community 225](Community_225.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/CASE_STUDIES.md`
+- `tests/tt_ciin_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (70%)
-- INFERRED: 13 (30%)
+- EXTRACTED: 40 (70%)
+- INFERRED: 17 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 332
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
@@ -16,6 +16,7 @@
 - **Ne2000::countMissed()** (3 connections) — `src/io/Ne2000.cpp`
 - **.poweredDown()** (3 connections) — `src/io/Ne2000.hpp`
 - **.countMissed()** (2 connections) — `src/io/Ne2000.hpp`
+- **.send()** (2 connections) — `src/net/NetBackend.hpp`
 
 ## Relationships
 
@@ -27,10 +28,11 @@
 
 - `src/io/Ne2000.cpp`
 - `src/io/Ne2000.hpp`
+- `src/net/NetBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (74%)
+- EXTRACTED: 29 (74%)
 - INFERRED: 10 (26%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,61 +1,67 @@
 # Community 49
 
-> 39 nodes
+> 55 nodes
 
 ## Key Concepts
 
 - **CartridgeKey** (57 connections) — `src/io/CartridgeKey.hpp`
+- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
+- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
+- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
+- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
+- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
+- **.enabled()** (12 connections) — `src/io/Ne2000.hpp`
 - **CartridgeKey.cpp** (12 connections) — `src/io/CartridgeKey.cpp`
 - **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
+- **.etherApply()** (10 connections) — `src/gui/App.hpp`
+- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
+- **.enableEtherNec()** (9 connections) — `src/core/Machine.hpp`
+- **.netUsbeeEnabled()** (9 connections) — `src/core/Machine.hpp`
+- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
+- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
 - **.cartRead()** (7 connections) — `src/io/CartridgeKey.hpp`
 - **.setModel()** (7 connections) — `src/io/CartridgeKey.hpp`
+- **.disableNetUsbee()** (7 connections) — `src/core/Machine.hpp`
 - **.replay()** (6 connections) — `src/io/CartridgeKey.hpp`
 - **.rom4Listen()** (6 connections) — `src/io/CartridgeKey.hpp`
 - **.udsCycle()** (6 connections) — `src/io/CartridgeKey.hpp`
+- **.disableEtherNec()** (6 connections) — `src/core/Machine.hpp`
 - **.clockN()** (5 connections) — `src/io/CartridgeKey.hpp`
+- **.setEnabled()** (5 connections) — `src/io/Isp1160.hpp`
 - **.state()** (4 connections) — `src/io/CartridgeKey.hpp`
-- **.clock2()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.clock3()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.rom3Read()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.setLog()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.ster()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.wantsUds()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **Dongles, 2e passe : oracle de rejeu, un périphérique par port, port cartouche abstrait (2026-08-23)** (3 connections) — `CHANGELOG.md`
-- **.outputByte()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **.reset()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **.reset()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **.armed()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **CartridgeKey::outputByte()** (2 connections) — `src/io/CartridgeKey.cpp`
-- **CartridgeKey::reset()** (2 connections) — `src/io/CartridgeKey.cpp`
-- **.rom4Read()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **FILE** (2 connections)
-- *... and 14 more nodes in this community*
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 87](Community_87.md) (10 shared connections)
-- [Community 182](Community_182.md) (5 shared connections)
-- [Community 594](Community_594.md) (5 shared connections)
-- [Community 389](Community_389.md) (4 shared connections)
-- [Community 451](Community_451.md) (4 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 68](Community_68.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 182](Community_182.md) (18 shared connections)
+- [Community 594](Community_594.md) (15 shared connections)
+- [Community 10](Community_10.md) (10 shared connections)
+- [Community 723](Community_723.md) (10 shared connections)
+- [Community 54](Community_54.md) (9 shared connections)
+- [Community 292](Community_292.md) (7 shared connections)
+- [Community 89](Community_89.md) (7 shared connections)
+- [Community 45](Community_45.md) (6 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 40](Community_40.md) (5 shared connections)
+- [Community 127](Community_127.md) (4 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `src/core/Machine.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/headless/main_headless.cpp`
 - `src/io/CartridgeKey.cpp`
 - `src/io/CartridgeKey.hpp`
+- `src/io/Isp1160.hpp`
+- `src/io/Ne2000.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 69 (62%)
-- INFERRED: 42 (38%)
+- EXTRACTED: 103 (43%)
+- INFERRED: 136 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

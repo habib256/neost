@@ -1,53 +1,61 @@
 # Community 76
 
-> 55 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **** (60 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80** (39 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float_status** (37 connections) — `src/io/SoftFloatFpsp.hpp`
-- **packFloatx80()** (27 connections) — `src/io/SoftFloatFpsp.hpp`
-- **propagateFloatx80NaNOneArg()** (25 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Exp()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Frac()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Sign()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float_raise()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_etox()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_logn()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float64_to_floatx80()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_lognp1()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_sinh()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **resetPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **setPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float32_to_floatx80()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_add()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_etoxm1()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_mul()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_tan()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_acos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_asin()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_atan()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_cos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- *... and 30 more nodes in this community*
+- **applyLiveOptions()** (21 connections) — `src/libretro/neost_libretro.cpp`
+- **mountDisk()** (19 connections) — `src/libretro/neost_libretro.cpp`
+- **emptyTrayIndex()** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **applyInput()** (15 connections) — `src/libretro/neost_libretro.cpp`
+- **setupDriveB()** (15 connections) — `src/libretro/neost_libretro.cpp`
+- **insertCompanionDisk()** (14 connections) — `src/libretro/neost_libretro.cpp`
+- **diskControlDrive()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **RETRO_CALLCONV diskReplace()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **trayIndex()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **diskLabel()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **.inserted()** (10 connections) — `src/io/Fdc.hpp`
+- **mediaMenuAction()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **restoreTray()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **RETRO_CALLCONV diskSetEject()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **trayOpen()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **.driveEnabled()** (9 connections) — `src/io/Fdc.hpp`
+- **diskControlAvailable()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **skipDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **diskFits()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **mediaMenu()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **floppyBadges()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **RETRO_CALLCONV diskSetIndex()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **.setDiskHostWriteBack()** (6 connections) — `src/io/Fdc.hpp`
+- **protectDrive()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **stepMediaMenu()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 15](Community_15.md) (15 shared connections)
-- [Community 751](Community_751.md) (3 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 143](Community_143.md) (1 shared connections)
-- [Community 435](Community_435.md) (1 shared connections)
-- [Community 641](Community_641.md) (1 shared connections)
+- [Community 24](Community_24.md) (39 shared connections)
+- [Community 48](Community_48.md) (29 shared connections)
+- [Community 12](Community_12.md) (9 shared connections)
+- [Community 499](Community_499.md) (7 shared connections)
+- [Community 509](Community_509.md) (6 shared connections)
+- [Community 247](Community_247.md) (6 shared connections)
+- [Community 461](Community_461.md) (5 shared connections)
+- [Community 54](Community_54.md) (5 shared connections)
+- [Community 423](Community_423.md) (2 shared connections)
+- [Community 99](Community_99.md) (2 shared connections)
+- [Community 229](Community_229.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/SoftFloatFpsp.hpp`
+- `CHANGELOG.md`
+- `src/io/Fdc.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 469 (97%)
-- INFERRED: 15 (3%)
+- EXTRACTED: 179 (81%)
+- INFERRED: 41 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

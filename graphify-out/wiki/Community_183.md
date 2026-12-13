@@ -1,61 +1,66 @@
 # Community 183
 
-> 40 nodes
+> 69 nodes
 
 ## Key Concepts
 
 - **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
+- **Cartographie Hatari ↔ NeoST — audit de correspondance** (13 connections) — `docs/HATARI_MAPPING.md`
+- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
 - **.runMfpTimersTo()** (10 connections) — `src/core/Scheduler.hpp`
 - **.scanNextDue()** (9 connections) — `src/core/Scheduler.hpp`
+- **.syncTo()** (9 connections) — `src/core/Scheduler.hpp`
+- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (8 connections) — `docs/HATARI_MAPPING.md`
+- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.addStolenCycles()** (6 connections) — `src/core/Scheduler.hpp`
+- **Prochains travaux de précision** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **3. MFP 68901 (mfp.c)** (6 connections) — `docs/HATARI_MAPPING.md`
+- **5. PSG / YM2149 (psg.c, sound.c)** (6 connections) — `docs/HATARI_MAPPING.md`
+- **9. CPU / cycles / ordonnanceur (cycInt.c, cycles.c, clocks_timings.c, hatari-glue.c, newcpu.c)** (6 connections) — `docs/HATARI_MAPPING.md`
 - **StateSources** (5 connections) — `src/core/Scheduler.hpp`
+- **.updateTimers()** (5 connections) — `src/io/Mfp.hpp`
 - **.setDispatchHooks()** (5 connections) — `src/core/Scheduler.hpp`
 - **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
 - **function** (5 connections)
+- **P1 — Timing systémique (dérives d'horloge, phase CPU↔faisceau)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **P3 — Comportement / protocole (IRQ, registres, resets)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.peripheralReset()** (4 connections) — `src/core/Bus.hpp`
 - **.ctz64()** (4 connections) — `src/core/Scheduler.hpp`
 - **.runBlitterTo()** (4 connections) — `src/core/Scheduler.hpp`
-- **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
-- **Super Hang-On : le vrai coupable était `MFP_UpdateTimers` — que j'avais porté puis retiré le matin même (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **3.1 Ordonnanceur — du balayage linéaire au minimum tenu à jour** (3 connections) — `docs/PERFORMANCE.md`
-- **.armedInvariant()** (2 connections) — `src/core/Scheduler.hpp`
-- **.isMfpTimer()** (2 connections) — `src/core/Scheduler.hpp`
-- **.peekNextDue()** (2 connections) — `src/core/Scheduler.hpp`
-- **.setEndSlice()** (2 connections) — `src/core/Scheduler.hpp`
-- **Callback** (2 connections)
-- **liveClock_** (2 connections) — `src/core/Scheduler.hpp`
-- **rollCb_** (2 connections) — `src/core/Scheduler.hpp`
-- **SRC_COUNT** (2 connections) — `src/core/Scheduler.hpp`
-- **.Scheduler()** (1 connections) — `src/core/Scheduler.hpp`
-- **array** (1 connections)
-- **armed_** (1 connections) — `src/core/Scheduler.hpp`
-- **cb_** (1 connections) — `src/core/Scheduler.hpp`
-- **dispatchBegin_** (1 connections) — `src/core/Scheduler.hpp`
-- *... and 15 more nodes in this community*
+- **USART MFP — réception (actualisé le 2026-10-18)** (4 connections) — `docs/HATARI_MAPPING.md`
+- **.serialize()** (3 connections) — `src/io/GemdosHd.hpp`
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (14 shared connections)
-- [Community 87](Community_87.md) (11 shared connections)
-- [Community 6](Community_6.md) (6 shared connections)
-- [Community 7](Community_7.md) (5 shared connections)
-- [Community 95](Community_95.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 163](Community_163.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 187](Community_187.md) (22 shared connections)
+- [Community 142](Community_142.md) (12 shared connections)
+- [Community 6](Community_6.md) (10 shared connections)
+- [Community 214](Community_214.md) (9 shared connections)
+- [Community 354](Community_354.md) (4 shared connections)
+- [Community 252](Community_252.md) (4 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 289](Community_289.md) (3 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/HATARI_MAPPING.md`
 - `docs/PERFORMANCE.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Bus.hpp`
 - `src/core/Scheduler.hpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 81 (81%)
-- INFERRED: 19 (19%)
+- EXTRACTED: 122 (65%)
+- INFERRED: 67 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

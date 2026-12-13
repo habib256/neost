@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - **AGENTS.md** (2 connections) — `AGENTS.md`
-- **NeoST** (1 connections) — `AGENTS.md`
+- **NeoST — consignes pour agents** (1 connections) — `AGENTS.md`
 
 ## Relationships
 

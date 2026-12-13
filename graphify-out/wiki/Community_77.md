@@ -1,6 +1,6 @@
 # Community 77
 
-> 116 nodes
+> 110 nodes
 
 ## Key Concepts
 
@@ -16,7 +16,6 @@
 - **Dsp56001::Core::dsp_core_write_host()** (7 connections) — `src/io/Dsp56001.cpp`
 - **Dsp56001::Core::dsp_postexecute_interrupts()** (7 connections) — `src/io/Dsp56001.cpp`
 - **Dsp56001::Core::dsp_write_reg()** (7 connections) — `src/io/Dsp56001.cpp`
-- **Run** (6 connections) — `src/io/Dsp56001.hpp`
 - **.logWarn()** (6 connections) — `src/io/Dsp56001Core.hpp`
 - **Dsp56001::Core::stepOne()** (6 connections) — `src/io/Dsp56001.cpp`
 - **Dsp56001::Core::dsp_core_host2dsp()** (5 connections) — `src/io/Dsp56001.cpp`
@@ -29,22 +28,23 @@
 - **.omrChanged()** (4 connections) — `src/io/Dsp56001Core.hpp`
 - **.ssiIntSchedule()** (4 connections) — `src/io/Dsp56001Core.hpp`
 - **.ssiResetFlags()** (4 connections) — `src/io/Dsp56001Core.hpp`
-- *... and 91 more nodes in this community*
+- **Dsp56001::Core::dsp_core_dsp2host()** (4 connections) — `src/io/Dsp56001.cpp`
+- *... and 85 more nodes in this community*
 
 ## Relationships
 
 - [Community 31](Community_31.md) (84 shared connections)
-- [Community 163](Community_163.md) (25 shared connections)
+- [Community 163](Community_163.md) (9 shared connections)
+- [Community 709](Community_709.md) (8 shared connections)
 - [Community 707](Community_707.md) (8 shared connections)
 - [Community 33](Community_33.md) (8 shared connections)
+- [Community 179](Community_179.md) (7 shared connections)
 - [Community 119](Community_119.md) (6 shared connections)
 - [Community 505](Community_505.md) (5 shared connections)
 - [Community 386](Community_386.md) (4 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
+- [Community 128](Community_128.md) (2 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 - [Community 475](Community_475.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 421](Community_421.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 304 (98%)
+- EXTRACTED: 298 (98%)
 - INFERRED: 7 (2%)
 - AMBIGUOUS: 0 (0%)
 
