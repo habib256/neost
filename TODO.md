@@ -2,7 +2,27 @@
 
 (c) 2026 VERHILLE Arnaud. **Ce qui reste à faire — uniquement l'OUVERT.**
 
-## Ordre de reprise au 11 décembre 2026
+## Ordre de reprise au 13 décembre 2026
+
+### À finir ou à tester après la 0.7.6
+
+Ce qui a été livré sans essai complet, et ce qui attend. Rien ici n'est établi tant que la colonne « Ce qui manque » n'est
+pas faite.
+
+| Sujet | Prio | État au 2026-12-13 | Ce qui manque |
+| --- | --- | --- | --- |
+| **Vrai processeur du clavier** (`--ikbd-rom`) | P1 | Trois démos jugées à la main ; 73 étalons sur 80 identiques, les sept autres décalés de quelques trames par la vraie latence | Un banc automatique, à partir de *Froggies*, *Transbeauce 2* et *Dragonnels* (dans `neost_test_media.zip`) : menu atteint, souris et joystick pris en compte. Puis une partie à la main, pour la sensation de la souris |
+| **Vrai clavier ailleurs que sur le bureau** | P2 | GUI et headless seulement | Décider pour le web, libretro et Android |
+| **États de la version précédente** | P1 | Relus à la main avec le paquet 0.7.5 ; un champ mal gardé les refusait tous la veille de la sortie | Un test du palier `full` : trois états 0.7.5 compressés (ST, STE, Falcon), relus et comparés |
+| **Parties enregistrées** (`run_game_replay.py`) | P1 | 29 sur 29, mais aucun palier ne les lance : 14 empreintes étaient périmées depuis le passage à 285 lignes | Les joindre au palier `full` quand les médias sont là |
+| **Nouvelle interface** | P1 | Sept parcours pilotés (`run_gui_windows.py`), sur macOS seulement | Un passage à la main sous Windows et Linux, en 100 %, 150 % et 200 % ; voir « Interface : vers la 1.0 » (§ 7) |
+| **Megademo Paradox « 20 ans du STE »** | P2 | Intro et menu justes ; s'arrête à la demande de disquette | La suite avec `--disk-at` ; sa vidéo de vrai STE manque au serveur de DHS |
+| **Snork** (basse et moyenne résolution mêlées) | P2 | Juste jusqu'au menu | Les écrans du menu : aucun n'a été ouvert |
+| **Overdrive / Dragon** | P3 | Le disque de Phalanx essayé ne montre aucun plein écran truqué | Trouver l'écran dont parle Steem (`glue.cpp:1740-1757`) |
+| **Delirious IV : Vodka et Fulltrax** | P2 | Plantent, comme sous Hatari | § 3.1, « Vodka et Fulltrax » |
+| **`roms/tos106us.img`** | P3 | 192 Ko au lieu de 256 : image tronquée, signalée par la fenêtre ROMs | Un autre relevé |
+
+### TT030
 
 **Mesure TT030 à poursuivre.** Relever sur un TT les scores et CRC des
 [sondes de pile et de données](docs/PERFORMANCE.md#influence-de-la-pile-et-des-données)
@@ -786,6 +806,22 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   budget temps réel mesuré), **Windows** (jamais lancé hors CI), **APK** (QEMU seul) et
   **Linux**. Ne dit rien de la fidélité. Le budget temps réel est à remesurer sur
   le cœur de la 0.7.0 (§ 9). → [`docs/HW_VALIDATION.md`](docs/HW_VALIDATION.md)
+- **Interface : vers la 1.0** · P1 ◐ *(demandé par l'auteur le 2026-12-13)* — faits : thème à accents et taille réglable
+  (`gui/Theme`), liste unique des fenêtres (`gui/Panels`), palette de commandes (Ctrl+Alt+K), dispositions Play, Music et
+  Debug, fenêtres ROMs, Emulation levels, Thank you, About et raccourcis, menus et Configuration rangés par groupes,
+  voyants des lecteurs. Restent, dans l'ordre d'utilité pour qui découvre NeoST :
+  1. **Premier lancement** : un accueil qui propose un modèle, une démo fournie et le dépôt d'une disquette.
+  2. **Ouvrir un fichier** par le sélecteur du système : aujourd'hui, bibliothèque ou glisser-déposer seulement.
+  3. **Bibliothèque** : titre lisible sans dossier ni extension, vignette de l'écran, volet de détail, tri, jaquettes
+     locales.
+  4. **États** : plusieurs emplacements, avec image et date ; aujourd'hui un seul fichier.
+  5. **Capture d'écran et enregistrement** du son et de l'image depuis les menus.
+  6. **Retour arrière** : une frise où l'on choisit l'instant.
+  7. **Messages** : une file discrète, avec un journal consultable, au lieu du texte posé sur l'écran.
+  8. **Configuration** : recherche dans les réglages, paragraphes remplacés par des infobulles, valeurs par défaut visibles.
+  9. **Manettes** : dessin de la manette, attribution par appui.
+  10. **Débogueur** : police à chasse fixe, désassemblage et registres dans la même vue, points d'arrêt dans la marge.
+  11. **Lisibilité** : thème clair, parcours complet au clavier, contrastes vérifiés.
 - **Passe d'usage interactif du GUI** · P2 ⏸ session humaine — le GUI n'est couvert que par une
   capture au boot et trois assertions d'arguments. Même famille qu'A12.
 - **Carte de chaleur : gestes hors de portée du harnais** · P3 ⏸ session humaine — le harnais
