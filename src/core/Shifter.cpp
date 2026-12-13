@@ -1448,6 +1448,7 @@ void Shifter::renderGlueFrame() {
     }
     for (int row = 0; row < curH_; ++row) {
         const int sl = baseStart + (row - activeY_);       // scanline de cette ligne buffer
+        const int64_t lineFrom = renderLineStart(sl);
         // Fenêtre verticale = [nStartHBL, nEndHBL + BlankLines) comme Hatari
         // ([D] video.c:4010 @ f0736b24, :1572) : les lignes blanches no-sync insérées (glueBlank-
         // Lines_) repoussent la fin d'affichage d'autant. 0 sans trick no-sync.
@@ -1513,7 +1514,7 @@ void Shifter::renderGlueFrame() {
         // [D] Hatari video.c, Video_StoreResolution @ f0736b24 : sans masque, la ligne garde la
         // résolution lue à son début ; un masque autre que moyenne force la basse.
         while (resWrite < glue_.syncWrites.size()
-               && glue_.syncWrites[resWrite].frameCycle <= static_cast<int64_t>(sl) * cpl) {
+               && glue_.syncWrites[resWrite].frameCycle <= lineFrom) {
             if (glue_.syncWrites[resWrite].isRes) lineStartRes = glue_.syncWrites[resWrite].val & 3;
             ++resWrite;
         }
@@ -1741,11 +1742,11 @@ void Shifter::renderGlueFrame() {
         // relecture RAM en fin de trame (lignes non committées : bordure haute
         // ouverte, bas de trame au-delà des lignes actives).
         while (scrollNext < scrollWrites_.size()
-               && scrollWrites_[scrollNext].frameCycle < static_cast<int64_t>(sl) * cpl)
+               && scrollWrites_[scrollNext].frameCycle < lineFrom)
             ++scrollNext;
         const std::size_t swBegin = scrollNext;
         while (scrollNext < scrollWrites_.size()
-               && scrollWrites_[scrollNext].frameCycle < static_cast<int64_t>(sl + 1) * cpl)
+               && scrollWrites_[scrollNext].frameCycle < renderLineStart(sl + 1))
             ++scrollNext;
         const std::size_t swEnd = scrollNext;
         const bool scrollSplit = swBegin < swEnd && !lineMed && !lineBorder;
@@ -1864,7 +1865,7 @@ void Shifter::renderGlueFrame() {
         uint32_t* dst = frame_.data() + static_cast<std::size_t>(row) * W;
         for (int x = 0; x < W; ++x) {
             const int cyc = visFirst + x / ppc;            // cycle du pixel balayé à cette colonne
-            const int64_t limit = static_cast<int64_t>(sl) * cpl + cyc - glueAlignCyc;
+            const int64_t limit = lineFrom + cyc - glueAlignCyc;
             while (cur < n && colorWrites_[cur].frameCycle <= limit) {
                 // `index` est borné à la relecture d'un save-state (cf. serialize) ;
                 // on le re-teste ici car c'est ICI que l'écriture a lieu, sur un
@@ -1896,7 +1897,7 @@ void Shifter::renderGlueFrame() {
                     dst[x] = paletteArgb[0];
                     continue;
                 }
-                const int64_t pixT = static_cast<int64_t>(sl) * cpl + cyc - kSpec512AlignCyc;
+                const int64_t pixT = lineFrom + cyc - kSpec512AlignCyc;
                 const bool segB = phaseSplit && pixT >= phaseFc;
                 while (swCur < swEnd && scrollWrites_[swCur].frameCycle <= pixT)
                     swCount = scrollWrites_[swCur++].count;

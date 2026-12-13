@@ -870,6 +870,7 @@ private:
     // Trames truquées du STE (ShifterMixed.cpp). Le modèle garde son état d'une trame à l'autre tant qu'elles se
     // suivent ; une trame ordinaire le remet au repos.
     bool pixelModelFrame() const;
+    int64_t renderLineStart(int sl) const;   // cycle de trame du début de la ligne, grille réelle
     void stepPixelModel(int sl, int ds, const uint8_t* words, int count, int visFirst, int width,
                         std::vector<uint8_t>& out);
     struct PixelFeed { int64_t on = 0, off = 0; int count = 0; std::array<uint8_t, 256> bytes{}; };

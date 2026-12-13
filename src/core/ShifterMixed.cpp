@@ -16,6 +16,7 @@
 // =============================================================================
 #include "core/Shifter.hpp"
 #include "core/Bus.hpp"
+#include "core/ShifterInternal.hpp"
 #include <algorithm>
 #include <cstdlib>
 
@@ -26,6 +27,19 @@ static constexpr int kScrollLag = 2;    // [D-RTL] du cycle relevé par le CPU �
 // 84. La Glue de NeoST garde la date de la demande ; deux cycles suffisent à changer la phase du Shifter, et elle
 // reste. [B] ST-4081 feuille 19 (CMAP au créneau) ; [D-RTL] tools/run_stcpu_raster.py, cas med2.
 static constexpr int64_t busSlot(int64_t cycle) { return (cycle + 3) & ~int64_t(3); }
+
+// Début d'une ligne en cycles de trame. Une ligne à 60 Hz dure 508 cycles et non 512 : après trente-deux d'entre
+// elles (bordure haute ouverte en 60 Hz), tout ce qui suit vient 128 cycles plus tôt que sur une grille fixe.
+// Exhibiteur : le plein écran d'Omega Demo ; couleurs de fond changées au bon endroit, dans le blanc, comme sur la
+// capture d'un vrai ST (VideoDB de DHS n° 51). La grille est celle que tient la Glue pendant la trame.
+int64_t Shifter::renderLineStart(int sl) const {
+    const int cpl = geometry().cyclesPerLine;
+    if (!lineLenAttrEnv() || glue_.syncWrites.empty() || glue_.liveLine < 0 || sl <= 0) return int64_t(sl) * cpl;
+    const int known = std::min(sl, glue_.liveLine);
+    const int64_t start = glue_.lineStart[static_cast<std::size_t>(known)];
+    if (known > 0 && start <= 0) return int64_t(sl) * cpl;
+    return start + int64_t(sl - known) * cpl;
+}
 
 // Le modèle rend les trames du STE à écritures de résolution ou de fréquence. Il reçoit ses mots de la Glue de
 // NeoST : une haute résolution tenue plus de 24 cycles change la longueur des lignes d'une façon où elle s'écarte
@@ -53,7 +67,7 @@ bool Shifter::pixelModelFrame() const {
 // demi-pixels (égaux en basse résolution). `words` vient de la capture de la ligne.
 void Shifter::stepPixelModel(int sl, int ds, const uint8_t* words, int count, int visFirst, int width,
                              std::vector<uint8_t>& out) {
-    const int64_t line = int64_t(sl) * 2048;
+    const int64_t line = 4 * renderLineStart(sl), next = 4 * renderLineStart(sl + 1);
     if (count > 0) {
         pixelNext_ = { line + 208 + 4 * ds, line + 208 + 4 * ds + 16 * count, count, {} };
         std::copy_n(words, std::size_t(count) * 2, pixelNext_.bytes.begin());
@@ -61,7 +75,7 @@ void Shifter::stepPixelModel(int sl, int ds, const uint8_t* words, int count, in
         pixelNext_.count = 0;
     }
     out.assign(std::size_t(width) * 2, 0);
-    for (int64_t t = line; t < line + 2048; ++t) {
+    for (int64_t t = line; t < next; ++t) {
         while (pixelRes_ < glue_.syncWrites.size() && 193 + 4 * busSlot(glue_.syncWrites[pixelRes_].frameCycle) <= t) {
             if (glue_.syncWrites[pixelRes_].isRes) pixelIn_.mode = glue_.syncWrites[pixelRes_].val & 3;
             ++pixelRes_;
