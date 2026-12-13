@@ -101,6 +101,20 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-13 — Interface refaite, ROM et niveaux d’émulation au grand jour
+
+- **Thème** : cinq accents, taille des textes de 75 à 200 %, couleurs qui ont un sens partout (prêt, à savoir, danger).
+- **Palette de commandes** (Ctrl+Alt+K) : taper ce que l’on veut faire, réglages, fenêtres et modèles compris.
+- **Fenêtre ROMs** : ce que chaque image fait tourner, les images abîmées, les ROM facultatives. 49 TOS reconnus à leur
+  somme ([D] MAME).
+- **Fenêtre Emulation levels** : ce qui tourne comme une vraie puce et ce que NeoST imite, avec la bascule du clavier et du
+  lecteur de disquette ([échelle](docs/LLE_HLE.md)).
+- **Thank you**, à propos et raccourcis ; menus et Configuration rangés par groupes, avec une page Interface ; dispositions
+  Play, Music et Debug ; voyants des lecteurs. Registres et mémoire ne s’ouvrent plus d’office.
+- **Tests** : `tools/run_gui_windows.py`, sept parcours à la souris et au clavier.
+- **Archives privées** : `tools/make_private_archives.py` réunit les ROM et les médias des tests.
+- **Corpus Falcon rejoué** : 41 titres sur 41.
+
 ## 2026-12-12 — Steem SSE comme second témoin, corrections STE, YM et disquette
 
 - **STE, bordure gauche ouverte avec scroll fin.** Une ligne à retrait gauche long précharge un mot, pas quatre. Le

@@ -285,7 +285,14 @@ struct App {
     bool joyCfgDirty = false;              // un réglage joystick a changé → resauver neost.cfg
 
     // ─── Fenêtres masquables ─────────────────────────────────────────────────
-    bool showHex = true, showCpu = true;   // fenêtres d'inspection
+    bool showHex = false, showCpu = false; // fenêtres d'inspection
+    // Fenêtres d'information (gui/InfoWindows) : jamais persistées, on les ouvre pour consulter.
+    bool showRoms = false, showLevels = false, showShortcuts = false, showAbout = false, showThanks = false;
+    bool showPalette = false;              // palette de commandes (Ctrl+Alt+K)
+    const char* panelFocus = nullptr;      // fenêtre à amener devant (gui/Panels), et essais restants
+    int         panelFocusTries = 0;
+    const char* dockLayout = "play";       // disposition semée par applyDockLayout
+    bool themeDirty = false;               // accent ou taille changés : reposés entre deux trames
     bool showBitmap = false;               // explorateur de bitmaps (RAM en plans ST)
     bool showChips = false;                // fenêtre Chips : vues des puces (cf. ChipWindows.cpp)
     // Carte de chaleur des accès mémoire (gui/HeatMapWindow) : fenêtre et options

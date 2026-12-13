@@ -1,0 +1,37 @@
+# LLE ou HLE : à quel niveau NeoST émule chaque partie
+
+(c) 2026 VERHILLE Arnaud. La fenêtre **Emulation levels** montre ce classement, partie par partie, pour la machine en
+cours. Ses textes vivent dans `src/core/EmulationLevels.cpp` : modifier ce fichier et celui-ci ensemble.
+
+## L'échelle
+
+La question n'est pas « est-ce bien fait ? » mais « **à qui parle le logiciel de l'Atari ?** »
+
+| Niveau | Nom affiché | Le logiciel parle à… | Exemple |
+| --- | --- | --- | --- |
+| **L0** | Chip logic | la logique interne de la puce, instruction par instruction ou top par top ; le vrai programme tourne dessus | 68000, DSP56001, Shifter des trames truquées, HD6301 avec sa ROM |
+| **L1** | Chip registers and timing | ses registres, son protocole et ses durées ; l'intérieur n'est pas reproduit | MFP, GLUE, YM2149, WD1772, BLiTTER |
+| **L2** | Real controller, host device | un vrai contrôleur, avec les vrais pilotes ; l'appareil au bout du câble est un fichier ou un service de l'hôte | disques ACSI, SCSI et IDE, NE2000, FX-80 |
+| **H1** | Imitated program | NeoST, qui joue un programme : celui d'une puce, ou un morceau du système | clavier sans sa ROM, dossier monté en C: |
+| **H2** | Host service | l'ordinateur hôte, sans équivalent matériel | synthé General MIDI, effets de moniteur, retour arrière |
+
+L0 à L2 forment le bas niveau (LLE), H1 et H2 le haut niveau (HLE). **Un H1 n'est pas une faute** : sans la ROM du clavier,
+que NeoST ne peut pas fournir, l'imitation est la seule réponse possible. Le descendre d'un cran est un progrès quand un
+logiciel voit la différence.
+
+## Ce qui se bascule
+
+| Choix | Bas niveau | Haut niveau | Ce que l'on gagne en bas | Ce que l'on perd |
+| --- | --- | --- | --- | --- |
+| Clavier | L0, `roms/ikbd.rom` | H1, par défaut | les programmes envoyés au 6301 tournent ; vraies latences | il faut la ROM ; environ 0,1 ms par trame |
+| Lecteur de disquette | L1, par défaut | H1, « Fast FDC » | protections et chargeurs qui chronomètrent le disque | l'attente d'un vrai lecteur |
+
+## Classer une partie
+
+1. Partir de ce que le logiciel peut observer, pas de la quantité de code.
+2. L0 exige l'état interne de la puce **et** un programme ou une séquence qui tourne dessus. Un registre exact au cycle
+   reste L1.
+3. La note de chaque ligne dit une limite connue ou ce qui a vérifié la partie. Pas de mérite sans source : les preuves
+   sont dans [HARDWARE_SOURCES.md](HARDWARE_SOURCES.md) et [REFERENCE_LADDER.md](REFERENCE_LADDER.md), les manques dans
+   [TODO.md](../TODO.md).
+4. Les entrées d'un même groupe se suivent, et les deux moitiés d'une bascule existent : `tests/levels_logic.cpp`.

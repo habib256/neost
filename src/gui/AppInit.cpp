@@ -90,6 +90,8 @@ using namespace neost::appconfig;
 #include "audio/Mt32Synth.hpp"
 #include "audio/GmSynth.hpp"
 #include "imgui_impl_opengl2.h"
+#include "gui/Panels.hpp"
+#include "gui/Theme.hpp"
 #include "gui/UiCommon.hpp"    // pictogrammes Font Awesome + IconButton
 #include "gui/MediaPages.hpp"  // pages Disquettes / Cartouche / Disque dur / Réseau
 
@@ -407,7 +409,7 @@ int appInit(App& A, int argc, char** argv) {
     // nœuds pour des fenêtres qui n'existent plus (Disk/Cart Library) et ne connaît
     // pas la fenêtre Configuration — qui flotterait alors au-dessus de l'écran ST.
     // On resème la disposition UNE fois, puis on note la version dans neost.cfg.
-    static constexpr int kUiVersion = 4;
+    static constexpr int kUiVersion = 5;
     const bool uiLayoutOutdated = (cfg.uiVersion < kUiVersion);
     cfg.uiVersion = kUiVersion;
     A.dockOn   = cfg.dock;     // mode ancré mémorisé (cf. renderDockSpace)
@@ -894,7 +896,16 @@ int appInit(App& A, int argc, char** argv) {
                          faPath.c_str());
         }
     }
-    ImGui::StyleColorsDark();
+    theme::apply(cfg.uiAccent, cfg.uiScale);
+    // Captures de l'interface (--shot-window) : ouvre ces fenêtres, « roms,levels ».
+    if (const char* open = std::getenv("NEOST_UI_OPEN")) {
+        const std::string all(open);
+        if (all.find("palette") != std::string::npos) A.showPalette = true;
+        std::size_t n = 0;
+        for (const Panel* p = panels(n); n--; ++p) if (all.find(p->id) != std::string::npos) showPanel(A, p->id);
+        std::size_t k = 0;
+        for (const Layout* l = layouts(k); k--; ++l) if (all.find(std::string("layout-") + l->id) != std::string::npos) applyLayout(A, l->id);
+    }
     ImGui_ImplGlfw_InitForOpenGL(window, true);
     // Harnais --heat-at : entrées physiques coupées dès maintenant (rappels d'ImGui posés).
     if (!A.heatAt.empty()) heatHarnessInstall(A);

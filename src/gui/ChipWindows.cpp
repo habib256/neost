@@ -23,6 +23,7 @@
 #include "core/DebugReport.hpp"
 #include "core/Machine.hpp"
 #include "gui/App.hpp"
+#include "gui/Theme.hpp"
 #include "gui/UiCommon.hpp"
 
 namespace {
@@ -119,8 +120,8 @@ void dspTab(App& A, Machine& m) {
             char line[160];
             std::snprintf(line, sizeof line, "%s %s P:%04X  %06X  %s", bp ? ICON_FA_TIMES : "  ", pc ? ">" : " ", p,
                           d.peek(Dsp56001::P, p), s.c_str());
-            if (bp) ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 0.5f, 0.4f, 1.0f));
-            else if (pc) ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.4f, 1.0f, 0.5f, 1.0f));
+            if (bp) ImGui::PushStyleColor(ImGuiCol_Text, theme::palette().danger);
+            else if (pc) ImGui::PushStyleColor(ImGuiCol_Text, theme::palette().ok);
             ImGui::PushID(i);
             if (ImGui::Selectable(line, pc)) d.setBreakpoint(p, !bp);
             ImGui::PopID();

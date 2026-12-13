@@ -163,7 +163,7 @@ add_library(neost_core STATIC
     src/io/PortDevices.cpp
     src/io/DongleTable.cpp
     src/core/Framing.cpp
-    src/core/TosChoice.cpp    # TOS assorti à la machine choisie (page Machine)
+    src/core/TosChoice.cpp src/core/FirmwareCatalog.cpp src/core/EmulationLevels.cpp    # TOS assorti à la machine choisie (page Machine)
     src/core/MachinePresets.cpp  # modèles vendus (barre d'outils, page web)
     src/core/BitmapView.cpp   # explorateur de bitmaps : RAM en plans ST → ARGB
     src/core/DebugReport.cpp  # vues texte du débogueur (68030, PMMU, FPU, puces TT/Falcon)
@@ -581,7 +581,7 @@ add_executable(neost-selftest tests/selftest_logic.cpp tests/libretro_frontier_l
     tests/ikbd_clock_rate_logic.cpp
     tests/mfp_mode_change_logic.cpp
     tests/dmasound_state_bounds_logic.cpp
-    tests/mmu_logic.cpp tests/heatmap_logic.cpp tests/heatmapview_logic.cpp tests/watchrange_logic.cpp tests/png_logic.cpp tests/fdc_selection_logic.cpp tests/mmio_fidelity_logic.cpp tests/shifter_pixels_logic.cpp tests/hd6301_logic.cpp
+    tests/mmu_logic.cpp tests/heatmap_logic.cpp tests/heatmapview_logic.cpp tests/watchrange_logic.cpp tests/png_logic.cpp tests/fdc_selection_logic.cpp tests/mmio_fidelity_logic.cpp tests/shifter_pixels_logic.cpp tests/hd6301_logic.cpp tests/levels_logic.cpp
     tests/ikbd_response_logic.cpp tests/fdc_timing_logic.cpp tests/ikbd_monitor_logic.cpp
     tests/ikbd_keycode_logic.cpp tests/ikbd_sci_framing_logic.cpp tests/mfp_break_rx_logic.cpp
     tests/ikbd_monitor_machine_logic.cpp tests/ikbd_autosend_logic.cpp tests/dmasound_mono_logic.cpp tests/shifter_state_geometry_logic.cpp
@@ -993,6 +993,7 @@ add_executable(neost
     src/gui/AppLoop.cpp
     src/gui/ConfigWindow.cpp
     src/gui/CrtUi.cpp
+    src/gui/Theme.cpp src/gui/Panels.cpp src/gui/RomsWindow.cpp src/gui/LevelsWindow.cpp src/gui/HelpWindows.cpp
     src/gui/DebugWindows.cpp
     src/gui/ChipWindows.cpp   # fenêtre Chips : vues des puces (DSP, VIDEL, PMMU, NVRAM…)
     src/gui/PrinterWindow.cpp # fenêtre Printer : FX-80 et aperçu de la feuille
@@ -1069,6 +1070,7 @@ target_link_libraries(neost PRIVATE neost_build_info)
 set_source_files_properties(src/main.cpp src/audio/DriveSound.cpp
     src/gui/App.cpp src/gui/AppInit.cpp src/gui/AppLoop.cpp
     src/gui/ConfigWindow.cpp src/gui/CrtUi.cpp
+    src/gui/Theme.cpp src/gui/Panels.cpp src/gui/RomsWindow.cpp src/gui/LevelsWindow.cpp src/gui/HelpWindows.cpp
     src/gui/DebugWindows.cpp src/gui/ChipWindows.cpp src/gui/PrinterWindow.cpp src/gui/HeatMapWindow.cpp src/gui/HeatMapCanvas.cpp
     src/gui/HeatMapHarness.cpp src/gui/ImGuiProbe.cpp
     src/gui/DockLayout.cpp src/gui/InputCallbacks.cpp

@@ -24,6 +24,7 @@
 #include "gui/App.hpp"
 #include "gui/JoyMap.hpp"
 #include "gui/StScreenView.hpp"
+#include "gui/Theme.hpp"
 #include "gui/UiCommon.hpp"
 #include "io/JoystickInput.hpp"
 
@@ -149,10 +150,10 @@ void drawCpuState(App& A, Cpu68k& cpu, bool& reqReset) {
     // cf. docs/CASE_STUDIES.md). Les registres qui suivent sont ceux du GEL, figés.
     if (cpu.halted()) {
         const Cpu68k::Fault f = cpu.lastFault();
-        ImGui::TextColored(ImVec4(1.0f, 0.35f, 0.30f, 1.0f),
+        ImGui::TextColored(theme::palette().danger,
                            ICON_FA_WARNING " CPU HALTED - double bus/address error");
         if (f.valid)
-            ImGui::TextColored(ImVec4(1.0f, 0.55f, 0.35f, 1.0f),
+            ImGui::TextColored(theme::palette().warn,
                                "last fault: %s at $%08X, PC=$%06X (vector %d)",
                                f.write ? "writing" : "reading", f.addr, f.pc, f.vector);
         ImGui::TextDisabled("Frozen until reset. Check the machine profile first"
@@ -201,7 +202,7 @@ void drawJoystickAxisBar(const char* label, float v, float dz) {
     // v ∈ [-1,1] → barre [0,1] ; coloration si |v| dépasse la zone morte.
     const float frac = (v + 1.0f) * 0.5f;
     const bool active = (v < -dz) || (v > dz);
-    if (active) ImGui::PushStyleColor(ImGuiCol_PlotHistogram, ImVec4(0.20f, 0.80f, 0.30f, 1.0f));
+    if (active) ImGui::PushStyleColor(ImGuiCol_PlotHistogram, theme::palette().ok);
     char buf[32]; std::snprintf(buf, sizeof buf, "%+.2f", v);
     ImGui::ProgressBar(frac, ImVec2(140.0f, 0.0f), buf);
     if (active) ImGui::PopStyleColor();
@@ -209,7 +210,7 @@ void drawJoystickAxisBar(const char* label, float v, float dz) {
 }
 
 void drawJoyDirLed(const char* label, bool on) {
-    const ImVec4 col = on ? ImVec4(0.20f, 0.85f, 0.30f, 1.0f) : ImVec4(0.30f, 0.30f, 0.30f, 1.0f);
+    const ImVec4 col = on ? theme::palette().ok : theme::palette().ledOff;
     ImGui::TextColored(col, "%s", label);
     ImGui::SameLine();
 }
@@ -268,7 +269,7 @@ void drawJoystickWindow(App& A, GLFWwindow* win, uint8_t lastJoy0, uint8_t lastJ
 
         GLFWgamepadstate gs;
         if (glfwGetGamepadState(jid, &gs)) {
-            ImGui::TextColored(ImVec4(0.4f,0.8f,1.0f,1.0f), "  recognized as a gamepad (SDL mapping)");
+            ImGui::TextColored(theme::palette().info, "  recognized as a gamepad (SDL mapping)");
             ImGui::Indent(8.0f);
             drawJoystickAxisBar("LX", gs.axes[GLFW_GAMEPAD_AXIS_LEFT_X],  A.joyDeadzone);
             drawJoystickAxisBar("LY", gs.axes[GLFW_GAMEPAD_AXIS_LEFT_Y],  A.joyDeadzone);
@@ -276,7 +277,7 @@ void drawJoystickWindow(App& A, GLFWwindow* win, uint8_t lastJoy0, uint8_t lastJ
             drawJoystickAxisBar("RY", gs.axes[GLFW_GAMEPAD_AXIS_RIGHT_Y], A.joyDeadzone);
             ImGui::Unindent(8.0f);
         } else {
-            ImGui::TextColored(ImVec4(1.0f,0.7f,0.3f,1.0f), "  NOT recognized as a gamepad → raw read");
+            ImGui::TextColored(theme::palette().warn, "  NOT recognized as a gamepad → raw read");
         }
 
         // Axes bruts (toujours affichés : révèlent un axe non centré au repos).
@@ -302,7 +303,7 @@ void drawJoystickWindow(App& A, GLFWwindow* win, uint8_t lastJoy0, uint8_t lastJ
         const uint8_t fin = stjoy::readStick(jid, A.joyDeadzone);
         ImGui::Text("  analog $%02X | raw digital $%02X", an, dg);
         if ((dg & ~fin) & ~an)
-            ImGui::TextColored(ImVec4(1.0f,0.7f,0.3f,1.0f),
+            ImGui::TextColored(theme::palette().warn,
                                "  stuck-input filter: jammed digital bits ignored ($%02X)",
                                uint8_t((dg & ~fin) & ~an));
         ImGui::Text("  → ST byte sent: $%02X", fin);
@@ -353,23 +354,23 @@ void drawDebugger(App& A, Machine& machine) {
 
     // --- État + transport -----------------------------------------------------
     if (A.dbgPaused) {
-        ImGui::TextColored(ImVec4(1.0f, 0.6f, 0.2f, 1.0f),
+        ImGui::TextColored(theme::palette().warn,
                            ICON_FA_PAUSE " PAUSED  \xe2\x80\x94  PC=$%0*X%s",
                            aw, cpu.pc(), symLabel(cpu.pc()).c_str());
         if (cpu.breakpointHit() && cpu.breakpointHitIsWatch()) {
             uint32_t lo = 0, hi = 0;
             uint8_t kind = 0, access = 0;
             if (cpu.watchRangeHit(lo, hi, kind, &access))
-                ImGui::TextColored(ImVec4(0.55f, 0.85f, 1.0f, 1.0f), "  watchpoint: %s $%0*X%s in $%0*X-$%0*X",
+                ImGui::TextColored(theme::palette().info, "  watchpoint: %s $%0*X%s in $%0*X-$%0*X",
                                    access == Cpu68k::WatchWrite ? "write" : "read", aw, cpu.breakpointHitAddr(),
                                    symLabel(cpu.breakpointHitAddr()).c_str(), aw, lo, aw, hi);
             else
-                ImGui::TextColored(ImVec4(0.55f, 0.85f, 1.0f, 1.0f), "  watchpoint: access $%0*X%s",
+                ImGui::TextColored(theme::palette().info, "  watchpoint: access $%0*X%s",
                                    aw, cpu.breakpointHitAddr(), symLabel(cpu.breakpointHitAddr()).c_str());
         }
         // Falcon : arrêt sur un point d'arrêt du DSP56001 (fenêtre Chips, onglet dsp).
         if (machine.bus.dsp && machine.dsp.breakHit())
-            ImGui::TextColored(ImVec4(0.55f, 0.85f, 1.0f, 1.0f), "  DSP breakpoint at P:%04X (see Chips > dsp)",
+            ImGui::TextColored(theme::palette().info, "  DSP breakpoint at P:%04X (see Chips > dsp)",
                                machine.dsp.breakHitPc());
         if (ImGui::Button(ICON_FA_PLAY " Continue")) {
             cpu.clearBreakpointHit();   // arme le skip-once de l'adresse courante
@@ -381,7 +382,7 @@ void drawDebugger(App& A, Machine& machine) {
         ImGui::SameLine();
         if (ImGui::Button(ICON_FA_STEP_FORWARD " Step (1 frame)")) A.dbgStepFrame = true;
     } else {
-        ImGui::TextColored(ImVec4(0.4f, 1.0f, 0.5f, 1.0f), ICON_FA_PLAY " Running");
+        ImGui::TextColored(theme::palette().ok, ICON_FA_PLAY " Running");
         if (ImGui::Button(ICON_FA_PAUSE " Pause")) A.dbgPaused = true;
     }
     ImGui::Separator();
@@ -429,7 +430,7 @@ void drawDebugger(App& A, Machine& machine) {
     ImGui::SameLine();
     if (ImGui::Button("Clear all")) cpu.clearAllBreakpoints();
     if (addrTooLong == 1)
-        ImGui::TextColored(ImVec4(1.0f, 0.5f, 0.4f, 1.0f), "Expected a hex address (8 digits at most).");
+        ImGui::TextColored(theme::palette().danger, "Expected a hex address (8 digits at most).");
 
     if (ImGui::BeginChild("##bplist", ImVec2(0, 120), true)) {
         for (int i = 0; i < cpu.breakpointCount(); ++i) {
@@ -475,9 +476,9 @@ void drawDebugger(App& A, Machine& machine) {
     ImGui::SameLine();
     if (ImGui::Button("Clear all##wp")) cpu.clearAllWatchpoints();
     if (addrTooLong == 2)
-        ImGui::TextColored(ImVec4(1.0f, 0.5f, 0.4f, 1.0f), "Expected addr, lo-hi or lo-hi:r|w|rw (8 hex digits at most).");
+        ImGui::TextColored(theme::palette().danger, "Expected addr, lo-hi or lo-hi:r|w|rw (8 hex digits at most).");
     if (addrTooLong == 3)
-        ImGui::TextColored(ImVec4(1.0f, 0.5f, 0.4f, 1.0f), "This range wraps around the machine's address space: split it.");
+        ImGui::TextColored(theme::palette().danger, "This range wraps around the machine's address space: split it.");
     if (ImGui::BeginChild("##wplist", ImVec2(0, 80), true)) {
         for (int i = 0; i < cpu.watchpointCount(); ++i) {
             uint32_t a = 0;
@@ -512,7 +513,7 @@ void drawDebugger(App& A, Machine& machine) {
     if (A.dbgFollowPc) {
         ImGui::TextDisabled("Disassembly at PC (click = toggle a breakpoint)");
     } else {
-        ImGui::TextColored(ImVec4(1.0f, 0.85f, 0.35f, 1.0f), "Disassembly at $%0*X%s", aw, A.dbgViewAddr,
+        ImGui::TextColored(theme::palette().warn, "Disassembly at $%0*X%s", aw, A.dbgViewAddr,
                            symLabel(A.dbgViewAddr).c_str());
         ImGui::SameLine();
         if (ImGui::SmallButton("Follow PC")) A.dbgFollowPc = true;
@@ -547,9 +548,9 @@ void drawDebugger(App& A, Machine& machine) {
                           hasBp ? ICON_FA_TIMES : "  ", isPc ? ">" : isView ? "*" : " ", aw, addr,
                           symLabel(addr).c_str(), dis);
             const bool colored = hasBp || isPc || isView;
-            if (hasBp) ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 0.5f, 0.4f, 1.0f));
-            else if (isPc) ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.4f, 1.0f, 0.5f, 1.0f));
-            else if (isView) ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 0.85f, 0.35f, 1.0f));
+            if (hasBp) ImGui::PushStyleColor(ImGuiCol_Text, theme::palette().danger);
+            else if (isPc) ImGui::PushStyleColor(ImGuiCol_Text, theme::palette().ok);
+            else if (isView) ImGui::PushStyleColor(ImGuiCol_Text, theme::palette().warn);
             ImGui::PushID(int(i));
             if (ImGui::Selectable(line, isPc || isView)) {
                 if (hasBp) cpu.clearBreakpoint(addr); else cpu.setBreakpoint(addr);

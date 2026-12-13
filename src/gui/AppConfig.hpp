@@ -175,7 +175,7 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 int audioLatencyMs = 85; // coussin audio visé (cf. Audio::setLatencyMs, --audio-latency)
                 bool driveSound = true;  // bruits mécaniques du lecteur (roms/drivesound/, cf. DriveSound)
                 bool rewind = false;     // retour arrière : anneau d'états en mémoire (cf. core/Rewind.hpp)
-                bool showHex = true, showCpu = true;
+                bool showHex = false, showCpu = false;
                 bool showBitmap = false;       // explorateur de bitmaps (débogueur)
                 bool showChips = false;        // fenêtre Chips (vues des puces, débogueur)
                 bool showHeat = false;         // carte de chaleur des accès mémoire (débogueur)
@@ -192,6 +192,8 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 // précédente garde des nœuds pour des fenêtres disparues et la nouvelle
                 // fenêtre Configuration flotte au-dessus de l'écran ST.
                 int uiVersion = 0;
+                std::string uiAccent = "blue"; // accent de l'interface (gui/Theme)
+                float uiScale = 1.0f;          // taille des textes et des commandes
                 bool dock = true;              // mode ancré (dockspace ImGui) — cf. renderDockSpace
                 bool autoZoom = true;          // zoom adaptatif de l'écran ST — cf. g_autoZoom
                 float mouseSpeed = 1.0f;       // sensibilité de la souris émulée — cf. App::mouseSpeed

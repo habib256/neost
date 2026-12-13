@@ -20,6 +20,7 @@
 
 #include "imgui.h"
 
+#include "gui/Theme.hpp"
 #include "gui/UiCommon.hpp"
 #include "io/MediaScan.hpp"
 #include "util/ArchiveDisks.hpp"
@@ -502,7 +503,10 @@ void drawDiskLibraryPage(ConfigUi& ui, const std::string& archiveCache, std::str
             ui.reqBootLibraryFloppy = physical == Media::Floppy;
         };
 
-        std::string label = en.rel;
+        // Le nom d'abord, le dossier ensuite et en gris : c'est lui qui se coupe quand la colonne est étroite.
+        const std::size_t slash = en.rel.find_last_of("/\\");
+        std::string label = slash == std::string::npos ? en.rel : en.rel.substr(slash + 1);
+        const std::string folder = slash == std::string::npos ? std::string() : en.rel.substr(0, slash);
         if (const auto* info = en.compilation) {
             if (searching) label = info->name + "  |  " + label;
             else           label += "  |  " + info->name;
@@ -521,6 +525,10 @@ void drawDiskLibraryPage(ConfigUi& ui, const std::string& archiveCache, std::str
         ImGui::GetWindowDrawList()->PushClipRect(rowStart, rowEnd, true);
         ImGui::GetWindowDrawList()->AddText(ImVec2(rowStart.x, rowStart.y + style.FramePadding.y),
                                            ImGui::GetColorU32(ImGuiCol_Text), label.c_str());
+        if (!folder.empty())
+            ImGui::GetWindowDrawList()->AddText(
+                ImVec2(rowStart.x + ImGui::CalcTextSize(label.c_str()).x + ImGui::GetFontSize() * 0.8f, rowStart.y + style.FramePadding.y),
+                ImGui::GetColorU32(ImGuiCol_TextDisabled), folder.c_str());
         ImGui::GetWindowDrawList()->PopClipRect();
         if (ImGui::BeginPopupContextItem("Media actions")) {
             for (const auto& drive : drives) {
@@ -584,9 +592,9 @@ void drawDiskLibraryPage(ConfigUi& ui, const std::string& archiveCache, std::str
     if (ImGui::BeginTable("Library media", 4, ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable |
                          ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerV, ImVec2(0, footer))) {
         ImGui::TableSetupColumn("Title", ImGuiTableColumnFlags_WidthStretch);
-        ImGui::TableSetupColumn("Medium", ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 5);
-        ImGui::TableSetupColumn("Drive", ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 5);
-        ImGui::TableSetupColumn("Favorite", ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 3.8f);
+        ImGui::TableSetupColumn("Medium", ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 4.6f);
+        ImGui::TableSetupColumn("##drive", ImGuiTableColumnFlags_WidthFixed, ImGui::CalcTextSize("Boot A:").x + ImGui::GetStyle().FramePadding.x * 2);
+        ImGui::TableSetupColumn("##favorite", ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 2.2f);
         ImGui::TableSetupScrollFreeze(0, 1);
         ImGui::TableHeadersRow();
         if (searchChanged || filterChanged) ImGui::SetScrollY(0);
@@ -729,9 +737,9 @@ static bool pathEntryRow(const char* id, const char* hint, char* buf, std::size_
         const bool ok = wantDir
             ? fs::is_directory(buf, ec) || (neost::archive::isZipArchiveName(buf) && fs::is_regular_file(buf, ec))
             : fs::is_regular_file(buf, ec);
-        if (ok) ImGui::TextColored(ImVec4(0.45f, 0.95f, 0.55f, 1.f),
+        if (ok) ImGui::TextColored(theme::palette().ok,
                                    "Mount or Enter");
-        else    ImGui::TextColored(ImVec4(1.f, 0.5f, 0.4f, 1.f),
+        else    ImGui::TextColored(theme::palette().danger,
                                    wantDir ? "no such folder or ZIP" : "no such file");
         if (!ok) return false;                      // on ne propose pas un montage voué à l'échec
     } else {
@@ -1073,7 +1081,7 @@ void drawHardDiskPage(ConfigUi& ui) {
     const uint32_t sharedDrives = gemdosActive ? gemdosDrives & acsiDrives : 0;
     if (sharedDrives) {
         const std::string letters = hardDiskDriveLetters(sharedDrives);
-        ImGui::TextColored(ImVec4(1.f, .6f, .2f, 1.f),
+        ImGui::TextColored(theme::palette().warn,
                            "GEMDOS and disk partitions both use %s", letters.c_str());
     }
     ImGui::Separator();

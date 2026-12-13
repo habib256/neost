@@ -5,7 +5,7 @@ vendorisée dans `dev/reservoir-gods/TOOLS.RG`). Les **autres** libs Atari du pr
 — **AGT** (`dev/agt`), **libcmini** (`dev/libcmini`), **SGDL** (OrionSoft, payant)
 — utilisent au contraire un **GCC cross `m68k-atari-mint`** (a.out classique).
 
-Ce cross-compilateur est fourni en binaires prêts à l'emploi par **Thomas Otto** :
+Ce cross-compilateur est fourni en binaires prêts à l'emploi par **Thorsten Otto** :
 👉 <https://tho-otto.de/crossmint.php>
 
 ## ⚠ Non vendorisé dans le dépôt
@@ -33,7 +33,7 @@ export PATH="$PREFIX/usr/bin:$PATH"                   # à ajouter au shell prof
 m68k-atari-mint-gcc --version                         # -> 13.4.0
 ```
 
-Les binaires de Thomas Otto sont **relocalisables** : GCC trouve son sysroot/libs
+Les binaires de Thorsten Otto sont **relocalisables** : GCC trouve son sysroot/libs
 relativement à son propre chemin, donc le préfixe local marche sans `--sysroot`.
 
 > **macOS** : prendre les paquets `*-macos*` de la page (ou Homebrew), même prefixe
