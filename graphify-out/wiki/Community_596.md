@@ -4,27 +4,28 @@
 
 ## Key Concepts
 
-- **case_video_formats()** (6 connections) — `tools/run_libretro.py`
-- **_env()** (4 connections) — `tools/run_libretro.py`
-- **_env()** (2 connections) — `tools/run_libretro.py`
-- **frames()** (1 connections) — `tools/run_libretro.py`
-- **_video()** (1 connections) — `tools/run_libretro.py`
-- **Frontends 16 bits : pixels, pas de ligne et clavier virtuel, y compris sans…** (1 connections) — `tools/run_libretro.py`
+- **ExportType** (7 connections) — `src/core/HeatMapView.hpp`
+- **ageText()** (3 connections) — `src/core/HeatMapView.cpp`
+- **string** (3 connections)
+- **Png** (1 connections) — `src/core/HeatMapView.hpp`
+- **Ppm** (1 connections) — `src/core/HeatMapView.hpp`
+- **Unknown** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
+- [Community 65](Community_65.md) (2 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (91%)
+- INFERRED: 1 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -419,6 +419,16 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp:329` ≙ `ShifterFrame.F
   (`VideoCounter::read`). Hatari part du cycle 0 et retire 2 octets (`video.c:1566-1569 @ 36a8acf0`) : 2 octets de
   moins une fois le DE fermé. Avec scroll fin ou mode 336 px, le retrait long précharge 2 octets (`Shifter::prefetchBytes`) ;
   Hatari le fait sur la ligne de 230 octets avec scroll fin seulement. Banc `tools/run_stcpu_counter.py`.
+- **Vrai processeur du clavier** · extension · 2026-12-13 — Hatari reconnaît cinq programmes 6301 à leur empreinte
+  (`ikbd.c:362-430 @ 36a8acf0`) ; avec la ROM du clavier, NeoST les exécute (`src/io/Hd6301.cpp`, [B] fiche Hitachi 1989).
+  [C] Le programme de *Froggies*, désassemblé, envoie `$7C` bouton relâché là où Hatari écrit `$FC` (`ikbd.c:3024`) : le
+  modèle par défaut est corrigé.
+- **Trames truquées du ST : état du Shifter** · écart voulu · 2026-12-13 — même modèle que sur STE (item suivant), avec
+  deux phases possibles du diviseur du Shifter à la mise sous tension (`NEOST_SHIFTER_STATE=1|2`, défaut 2). Hatari ne
+  connaît que l'état de réveil. [A] rapporté : vidéo d'un
+  vrai ST et deux autres témoins ([détail](HARDWARE_SOURCES.md)). Étalons `omega_ws2` et `omega_ws2_filmed`.
+- **Grille des lignes au rendu** · écart corrigé · 2026-12-13 — palette, scroll et modèle du Shifter lisent la vraie date
+  de chaque ligne (`Shifter::renderLineStart`) : une ligne à 60 Hz dure 508 cycles. Même exhibiteur.
 - **Pixels des trames truquées du STE** · écart voulu · 2026-12-12 — `src/core/ShifterMixed.cpp` suit le Shifter période par
   période (transcription de `gstshifter.v` et `shifter_video.v` @ 4a6db7cc, logique relevée sur la puce décapsulée), là
   où Hatari recopie des octets avec un décalage par type de ligne (`video.c:3850-4423 @ 36a8acf0`). Basse et moyenne

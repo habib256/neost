@@ -1,24 +1,27 @@
 # Community 607
 
-> 3 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **retro_vr_frame_state** (3 connections) — `src/libretro/libretro.h`
-- **eyes** (1 connections) — `src/libretro/libretro.h`
-- **flags** (1 connections) — `src/libretro/libretro.h`
+- **QuartzInfo** (7 connections) — `src/core/Pacing.hpp`
+- **busHz** (1 connections) — `src/core/Pacing.hpp`
+- **cpuHz** (1 connections) — `src/core/Pacing.hpp`
+- **label** (1 connections) — `src/core/Pacing.hpp`
+- **mclkHz** (1 connections) — `src/core/Pacing.hpp`
+- **name** (1 connections) — `src/core/Pacing.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

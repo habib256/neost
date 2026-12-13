@@ -1,41 +1,37 @@
 # Community 442
 
-> 19 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **DebugView** (19 connections) — `src/io/Ncr5380.hpp`
-- **array** (2 connections)
-- **arbitration** (1 connections) — `src/io/Ncr5380.hpp`
-- **busyError** (1 connections) — `src/io/Ncr5380.hpp`
-- **cdb** (1 connections) — `src/io/Ncr5380.hpp`
-- **endOfDma** (1 connections) — `src/io/Ncr5380.hpp`
-- **icr** (1 connections) — `src/io/Ncr5380.hpp`
-- **initiatorMask** (1 connections) — `src/io/Ncr5380.hpp`
-- **input** (1 connections) — `src/io/Ncr5380.hpp`
-- **irq** (1 connections) — `src/io/Ncr5380.hpp`
-- **mode** (1 connections) — `src/io/Ncr5380.hpp`
-- **offset** (1 connections) — `src/io/Ncr5380.hpp`
-- **opcode** (1 connections) — `src/io/Ncr5380.hpp`
-- **output** (1 connections) — `src/io/Ncr5380.hpp`
-- **phase** (1 connections) — `src/io/Ncr5380.hpp`
-- **selectEnable** (1 connections) — `src/io/Ncr5380.hpp`
-- **selecting** (1 connections) — `src/io/Ncr5380.hpp`
-- **target** (1 connections) — `src/io/Ncr5380.hpp`
-- **tcr** (1 connections) — `src/io/Ncr5380.hpp`
+- **Crc32.cpp** (12 connections) — `src/util/Crc32.cpp`
+- **crc32()** (7 connections) — `src/util/Crc32.cpp`
+- **crc32Sliced()** (5 connections) — `src/util/Crc32.cpp`
+- **size_t** (5 connections)
+- **crc32Bytewise()** (4 connections) — `src/util/Crc32.cpp`
+- **tables()** (4 connections) — `src/util/Crc32.cpp`
+- **xPow8n()** (4 connections) — `src/util/Crc32.cpp`
+- **Tables** (3 connections) — `src/util/Crc32.cpp`
+- **hwRun()** (3 connections) — `src/util/Crc32.cpp`
+- **multModP()** (3 connections) — `src/util/Crc32.cpp`
+- **crc32Hardware()** (1 connections) — `src/util/Crc32.cpp`
+- **t** (1 connections) — `src/util/Crc32.cpp`
 
 ## Relationships
 
-- [Community 548](Community_548.md) (2 shared connections)
+- [Community 362](Community_362.md) (1 shared connections)
+- [Community 413](Community_413.md) (1 shared connections)
+- [Community 707](Community_707.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ncr5380.hpp`
+- `src/util/Crc32.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 27 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

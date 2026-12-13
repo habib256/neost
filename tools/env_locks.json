@@ -43,7 +43,8 @@
   "NEOST_RENDER_ALL": "force le rendu de toutes les lignes.",
   "NEOST_QUIET_PARSERS": "coupe l'avertissement RLE des décodeurs d'images (A30). N'affecte PAS l'émulation, mais vit côté cœur : classé ici pour être vu.",
   "NEOST_VIDEL_CADENCE": "=0 : le Falcon garde la trame ST tirée de $FF8260/$FF820A au lieu de la cadence des registres du VIDEL, image rendue d'un bloc en fin de trame (Shifter::beginVidelFrame). A/B du lot A ; change HBL, Timer B et VBL du Falcon.",
-  "NEOST_SHIFTER_MODEL": "2026-12-12 : =0 rend les trames truquées du STE par l'ancienne recopie à décalages au lieu du modèle du Shifter (src/core/ShifterMixed.cpp). A/B ; étalons vibecoding_ste, doublerez_ste, tekila_ste rouges à 0, et tools/run_stcpu_lines.py. Les pixels seuls changent, jamais les dates.",
+  "NEOST_SHIFTER_MODEL": "2026-12-12 : =0 rend les trames truquées du ST et du STE par l'ancienne recopie à décalages au lieu du modèle du Shifter (src/core/ShifterMixed.cpp). A/B ; étalons vibecoding_ste, doublerez_ste, tekila_ste rouges à 0, et tools/run_stcpu_lines.py. Les pixels seuls changent, jamais les dates.",
+  "NEOST_SHIFTER_STATE": "2026-12-13 : état du Shifter du STF à la mise sous tension, 1 ou 2 (défaut 2) : phase de son diviseur par quatre (src/core/ShifterMixed.cpp). Sans effet sur STE ni sur les trames ordinaires. A/B ; étalons omega_ws2 et omega_ws2_filmed. Les pixels seuls changent, jamais les dates.",
   "NEOST_HISTAB": "r10 (2026-12-05) : ligne à retrait gauche où la haute résolution tenue 16 cycles est rendue à la basse (Closure sur STE et en WS2) = ligne stabilisée (LEFT_OFF_MED | HI_STAB). Masque : 1 = STF, 2 = STE/Mega STE, défaut 3. =0 rétablit l'ancien retrait gauche simple (A/B ; étalons closure_ste et closure_ws2 rouges)."
  },
  "trace": {

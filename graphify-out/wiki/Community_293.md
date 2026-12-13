@@ -1,40 +1,48 @@
 # Community 293
 
-> 14 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Rig** (17 connections) — `tests/ikbd_response_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.ready()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.due()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.froggies()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **CrtParams** (22 connections) — `src/gui/CrtParams.h`
+- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
+- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
+- **barrel** (1 connections) — `src/gui/CrtParams.h`
+- **brightness** (1 connections) — `src/gui/CrtParams.h`
+- **centerLighting** (1 connections) — `src/gui/CrtParams.h`
+- **contrast** (1 connections) — `src/gui/CrtParams.h`
+- **hue** (1 connections) — `src/gui/CrtParams.h`
+- **luminanceGain** (1 connections) — `src/gui/CrtParams.h`
+- **persistence** (1 connections) — `src/gui/CrtParams.h`
+- **phosphorGamma** (1 connections) — `src/gui/CrtParams.h`
+- **saturation** (1 connections) — `src/gui/CrtParams.h`
+- **scanlines** (1 connections) — `src/gui/CrtParams.h`
+- **Aperture** (1 connections) — `src/gui/CrtParams.h`
+- **Dot** (1 connections) — `src/gui/CrtParams.h`
+- **Off** (1 connections) — `src/gui/CrtParams.h`
+- **Triad** (1 connections) — `src/gui/CrtParams.h`
+- **shadowMaskStrength** (1 connections) — `src/gui/CrtParams.h`
+- **sharpness** (1 connections) — `src/gui/CrtParams.h`
 
 ## Relationships
 
-- [Community 87](Community_87.md) (5 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
+- [Community 43](Community_43.md) (5 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_response_logic.cpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/CrtParams.h`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (78%)
-- INFERRED: 5 (22%)
+- EXTRACTED: 26 (90%)
+- INFERRED: 3 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

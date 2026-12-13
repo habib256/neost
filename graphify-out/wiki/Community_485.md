@@ -1,41 +1,32 @@
 # Community 485
 
-> 15 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **testSccRxErrorIrq()** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **scc_rx_error_irq_logic.cpp** (6 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.pending()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.vector()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.overflow()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.ErrorIrqRig()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **main()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **Scc** (1 connections)
-- **channel** (1 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **scc** (1 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
+- **kindColor()** (4 connections) — `src/core/HeatMapView.cpp`
+- **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
+- **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
+- **Rgb** (1 connections)
+- **bg** (1 connections) — `src/core/HeatMapView.cpp`
+- **bgOnly** (1 connections) — `src/core/HeatMapView.cpp`
+- **flash** (1 connections) — `src/core/HeatMapView.cpp`
+- **kind** (1 connections) — `src/core/HeatMapView.cpp`
 
 ## Relationships
 
-- [Community 194](Community_194.md) (4 shared connections)
-- [Community 81](Community_81.md) (3 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
+- [Community 82](Community_82.md) (3 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_rx_error_irq_logic.cpp`
+- `src/core/HeatMapView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (77%)
-- INFERRED: 9 (23%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

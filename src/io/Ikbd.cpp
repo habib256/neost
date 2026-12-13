@@ -97,9 +97,6 @@ const uint32_t kKnownLoadCrc[] = {
 };
 } // namespace
 
-Ikbd::Ikbd(Mfp& mfp) : mfp_(mfp) {
-    initClockFromHostTime();
-}
 
 void Ikbd::trace(const char* format, ...) const {
     if (!kbdTraceEnabled()) return;
@@ -383,6 +380,7 @@ void Ikbd::write8(uint32_t addr, uint8_t v) {
 
 void Ikbd::receiveSerialByte(uint8_t v) {
     trace("sci-receive data=$%02X", v);
+    if (mcu_) { receiveMcu(v, true); return; }
     // Code 6301 custom : en mode Execute, l'octet va au handler du programme ;
     // pendant un LoadMemory ($20), il alimente le code téléversé. Sinon : parseur.
     if (exeMode_ && customWrite_ != CW_NONE) { customWriteDispatch(v); return; }
@@ -845,7 +843,7 @@ void Ikbd::statusReply(uint8_t first, const uint8_t* data, int n) {
         if (rxFree(1)) pushRx(0x00);
 }
 
-void Ikbd::resetHw() {
+void Ikbd::resetHw(bool cold) {
     // Les fronts déjà échus précèdent le reset du récepteur SCI.
     if (sched_) catchUpCpuTx(sched_->liveNow());
     trace("hardware-reset");
@@ -863,6 +861,7 @@ void Ikbd::resetHw() {
     // SCI_TX_Size/Delay = 0, SCI_RX_State = IDLE, RSR = 0, SCI_RX_Size = 0.
     // Côté NeoST le shift register de sortie du 6301 est matérialisé par
     // l'échéance IKBD_RX (octet en cours d'acheminement vers l'ACIA).
+    if (mcu_) { resetMcu(cold); raiseIfReady(); return; }
     rxPending_ = false;
     rxShiftData_ = 0;
     responseDelayBits_ = 0;
@@ -1094,6 +1093,7 @@ int64_t Ikbd::addOcfDelay(int64_t start, int64_t cycles) const {
 
 void Ikbd::onVbl(int64_t vblMicro) {
     // 1) Avance l'horloge interne IKBD ($1B/$1C) du temps d'une trame.
+    if (mcu_) { ++vblCount_; return; }
     updateClock(vblMicro);
     ++vblCount_;
     if (!sched_) sendAutoInput();
@@ -1108,6 +1108,7 @@ void Ikbd::startAutoSend() {
 }
 
 void Ikbd::onAutoSend() {
+    if (mcu_) { onMcuSlice(); return; }
     if (joystickMonitorPeriod_ > 0 || monitorContinuous_) return;
     // Réarmement sur l'échéance dispatchée, pas sur l'horloge CPU live : une
     // instruction dépassant la frontière ne décale pas les scrutations suivantes.
@@ -1320,6 +1321,7 @@ void Ikbd::scheduleKeycodePoll(int64_t after) {
 }
 
 void Ikbd::setJoystick(uint8_t joy0, uint8_t joy1) {
+    if (mcu_) { runMcu(sched_->liveNow()); hostJoy_[0] = joy0; hostJoy_[1] = joy1; return; }
     const bool changed = hostJoy_[0] != joy0 || hostJoy_[1] != joy1;
     hostJoy_[0] = joy0; hostJoy_[1] = joy1;
     // $19 : la ROM relit le port à chaque tour de boucle ; un changement de l'hôte est
@@ -1345,6 +1347,7 @@ void Ikbd::updateInternalAbsPos(int dx, int dy) {
 void Ikbd::keyEvent(uint8_t scancode, bool pressed) {
     trace("host-key scan=$%02X pressed=%d mode=%s", scancode, pressed,
           joyMode_ == JOY_MONITOR ? "joystick-monitor" : exeMode_ ? "custom" : "normal");
+    if (mcu_) { runMcu(sched_->liveNow()); hostKeys_[scancode & 0x7F] = pressed ? 1 : 0; return; }
     // $17 et $18 : la boucle principale de la ROM ne scrute plus le clavier
     // ($F171 → $F8A2 pour $18).
     // Suivi d'état (lu par les handlers 6301 custom) puis make/break.
@@ -1363,6 +1366,7 @@ void Ikbd::keyEvent(uint8_t scancode, bool pressed) {
 }
 
 void Ikbd::mouseEvent(int dx, int dy, bool left, bool right) {
+    if (mcu_) { mcuMouse(dx, dy, left, right); return; }
     // En ExeMode, le 6301 ne génère pas de paquet souris standard : on accumule le
     // Δ et l'état du bouton, lus par les handlers custom (Froggies/Dragonnels…).
     if (exeMode_) {
@@ -1674,6 +1678,7 @@ void Ikbd::onRxDeliver() {
         rx_.pop_front();
         if (pauseOutput_ && pauseKeep_ > 0) --pauseKeep_;
     }
+    if (mcu_ && !aciaClockInitialized_) { mcuDelivered(); return; }    // ACIA jamais programmée
     trace("acia-receive data=$%02X result=%s", b,
           (control_ & 0x03) == 0x03 ? "reset-drop" : rdrf_ ? "overrun-drop" : "rdr");
     if ((control_ & 0x03) == 0x03) {
@@ -1705,6 +1710,7 @@ void Ikbd::onRxDeliver() {
         rdr_ = b;
         rdrf_ = true;
     }
+    if (mcu_) { mcuDelivered(); raiseIfReady(due); return; }
     armRx(responseDelayBits_ > 0 ? due : -1); // attente globale au prochain SCI idle
     raiseIfReady(due);
     if (sched_) onLineIdle();                 // ligne libérée : flux « dès que possible »
@@ -1786,6 +1792,7 @@ bool Ikbd::aciaFrameBit(int index) const {
 // 7 bits + parité y arrive avec la parité en bit 7, un 8 bits + parité y perd sa parité
 // comme bit de stop.
 void Ikbd::clockSciRx(bool bit) {
+    if (mcu_ && !bit) mcuLineLow();
     if (sciWake_) {
         // [B] HD6301 Handbook TRCSR bit 0 p. 152 : sous WU, rien n'est assemblé ; dix « 1 »
         // consécutifs effacent WU.
@@ -1815,6 +1822,7 @@ void Ikbd::clockSciRx(bool bit) {
 
 // [C] ROM 6301 $FF40-$FF6D, appelé par l'interruption SCI sur ORFE ($FEE6).
 void Ikbd::sciFramingError() {
+    if (mcu_) { receiveMcu(sciRxByte_, false); return; }
     // Pendant l'initialisation (sei $F010 … cli $F139), l'interruption n'est pas servie.
     // [F] ORFE resterait posé jusqu'au cli ; le caractère est simplement perdu ici.
     // Tranché par : une erreur de trame provoquée pendant le reset d'un IKBD.
@@ -2030,7 +2038,9 @@ int Ikbd::checkPressedKey() const {
 void Ikbd::froggiesWrite(uint8_t v) {
     if (v & 0x80) { exitExeMode(); return; }      // octet <0 → le 6301 quitte ExeMode
     uint8_t res80 = 0, res81 = 0, res82 = 0;
-    const uint8_t res83 = 0xFC;                    // valeur fixe (inutilisée par la démo)
+    // [C] Programme de la démo désassemblé, $DE-$E4 : chaque octet part avec le bit 7 remplacé par le bouton gauche ;
+    // $83 garde $FC du chargeur. Hatari (ikbd.c:3024 @ 36a8acf0) envoie $FC tel quel.
+    const uint8_t res83 = lmb_ || scanState_[0x70] ? 0xFC : 0x7C;
     if (mLatchDY_ < 0) res80 = 0x7A;               // Δ LATCHÉ au VBL (stable toute la trame)
     if (mLatchDY_ > 0) res80 = 0x06;
     if (mLatchDX_ < 0) res81 = 0x7A;

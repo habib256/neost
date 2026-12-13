@@ -1,6 +1,6 @@
 # Community 9
 
-> 135 nodes
+> 132 nodes
 
 ## Key Concepts
 
@@ -10,8 +10,7 @@
 - **.read8()** (38 connections) — `src/core/Bus.hpp`
 - **.read16()** (29 connections) — `src/core/Bus.hpp`
 - **Rig** (27 connections) — `tests/gemdos_process_logic.cpp`
-- **testMmuMapping()** (26 connections) — `tests/mmu_logic.cpp`
-- **testBareBus()** (24 connections) — `tests/heatmap_logic.cpp`
+- **testStateLost()** (25 connections) — `tests/state_lost_logic.cpp`
 - **Rig** (19 connections) — `tests/gemdos_snapshot_logic.cpp`
 - **.setReg()** (19 connections) — `src/core/Cpu68k.hpp`
 - **.setSr()** (18 connections) — `src/core/Cpu68k.hpp`
@@ -29,22 +28,23 @@
 - **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
 - **cpuFastLimit()** (11 connections) — `src/core/Bus.hpp`
 - **testBusMmioMirror()** (11 connections) — `tests/bus_mmio_mirror_logic.cpp`
-- *... and 110 more nodes in this community*
+- **testFalconBlitterCpu030()** (10 connections) — `tests/falcon_blitter_cpu030_logic.cpp`
+- *... and 107 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (43 shared connections)
-- [Community 117](Community_117.md) (24 shared connections)
-- [Community 87](Community_87.md) (23 shared connections)
-- [Community 27](Community_27.md) (16 shared connections)
+- [Community 117](Community_117.md) (32 shared connections)
+- [Community 509](Community_509.md) (27 shared connections)
+- [Community 27](Community_27.md) (15 shared connections)
+- [Community 557](Community_557.md) (13 shared connections)
+- [Community 14](Community_14.md) (13 shared connections)
+- [Community 10](Community_10.md) (12 shared connections)
+- [Community 87](Community_87.md) (12 shared connections)
 - [Community 71](Community_71.md) (11 shared connections)
-- [Community 430](Community_430.md) (11 shared connections)
+- [Community 430](Community_430.md) (10 shared connections)
 - [Community 380](Community_380.md) (10 shared connections)
-- [Community 557](Community_557.md) (9 shared connections)
-- [Community 206](Community_206.md) (9 shared connections)
-- [Community 127](Community_127.md) (9 shared connections)
-- [Community 213](Community_213.md) (7 shared connections)
-- [Community 163](Community_163.md) (7 shared connections)
+- [Community 292](Community_292.md) (10 shared connections)
+- [Community 127](Community_127.md) (7 shared connections)
 
 ## Source Files
 
@@ -67,12 +67,12 @@
 - `tests/gemdos_names_logic.cpp`
 - `tests/gemdos_process_logic.cpp`
 - `tests/gemdos_snapshot_logic.cpp`
-- `tests/heatmap_logic.cpp`
+- `tests/machine_fdc_media_vbl_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 231 (37%)
-- INFERRED: 393 (63%)
+- EXTRACTED: 226 (38%)
+- INFERRED: 369 (62%)
 - AMBIGUOUS: 0 (0%)
 
 ---

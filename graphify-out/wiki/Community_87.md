@@ -1,10 +1,9 @@
 # Community 87
 
-> 227 nodes
+> 214 nodes
 
 ## Key Concepts
 
-- **main()** (249 connections) — `tests/selftest_logic.cpp`
 - **.saver()** (130 connections) — `src/core/StateArchive.hpp`
 - **.loader()** (129 connections) — `src/core/StateArchive.hpp`
 - **.runTo()** (110 connections) — `src/core/Scheduler.hpp`
@@ -29,36 +28,37 @@
 - **testMfpUnderrunClear()** (16 connections) — `tests/mfp_underrun_clear_logic.cpp`
 - **testMfpUnderrun()** (16 connections) — `tests/mfp_underrun_logic.cpp`
 - **testMfpClock()** (15 connections) — `tests/mfp_clock_logic.cpp`
-- *... and 202 more nodes in this community*
+- **testBlitterRmw()** (14 connections) — `tests/blitter_rmw_logic.cpp`
+- *... and 189 more nodes in this community*
 
 ## Relationships
 
-- [Community 475](Community_475.md) (139 shared connections)
-- [Community 117](Community_117.md) (79 shared connections)
-- [Community 214](Community_214.md) (75 shared connections)
-- [Community 6](Community_6.md) (72 shared connections)
-- [Community 292](Community_292.md) (35 shared connections)
-- [Community 95](Community_95.md) (26 shared connections)
-- [Community 437](Community_437.md) (23 shared connections)
-- [Community 9](Community_9.md) (23 shared connections)
-- [Community 557](Community_557.md) (21 shared connections)
-- [Community 13](Community_13.md) (18 shared connections)
-- [Community 163](Community_163.md) (15 shared connections)
-- [Community 223](Community_223.md) (14 shared connections)
+- [Community 475](Community_475.md) (126 shared connections)
+- [Community 117](Community_117.md) (104 shared connections)
+- [Community 6](Community_6.md) (96 shared connections)
+- [Community 214](Community_214.md) (51 shared connections)
+- [Community 85](Community_85.md) (34 shared connections)
+- [Community 292](Community_292.md) (29 shared connections)
+- [Community 437](Community_437.md) (27 shared connections)
+- [Community 95](Community_95.md) (20 shared connections)
+- [Community 13](Community_13.md) (13 shared connections)
+- [Community 9](Community_9.md) (12 shared connections)
+- [Community 163](Community_163.md) (12 shared connections)
+- [Community 195](Community_195.md) (11 shared connections)
 
 ## Source Files
 
-- `docs/TT_BRINGUP.md`
+- `docs/PERFORMANCE.md`
 - `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
 - `src/core/Scheduler.hpp`
 - `src/core/StateArchive.hpp`
-- `src/core/YM2149.hpp`
 - `src/io/Fdc.hpp`
 - `src/io/Mfp.hpp`
+- `src/net/HayesModem.cpp`
 - `tests/acsi_write_destination_logic.cpp`
 - `tests/blitter_reset_instruction_logic.cpp`
 - `tests/blitter_rmw_logic.cpp`
+- `tests/cdrom_logic.cpp`
 - `tests/dmasound_microwire_byte_logic.cpp`
 - `tests/dmasound_microwire_timing_logic.cpp`
 - `tests/dmasound_mono_logic.cpp`
@@ -66,13 +66,13 @@
 - `tests/falcon_ide_logic.cpp`
 - `tests/fdc_acsi_logic.cpp`
 - `tests/fdc_media_change_logic.cpp`
+- `tests/fdc_mount_guard_logic.cpp`
 - `tests/fdc_register_logic.cpp`
-- `tests/fdc_written_marks_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 672 (46%)
-- INFERRED: 783 (54%)
+- EXTRACTED: 596 (48%)
+- INFERRED: 654 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

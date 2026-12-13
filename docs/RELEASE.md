@@ -46,6 +46,9 @@ le reste est ci-dessous.
    dans `disks/etalons/cyprian/` depuis le 2026-12-10 ; les deux passes, EmuTOS 256 FR et
    TOS 1.62 UK, à 0 pixel de leur référence. Quatre sont jugés sur les photos
    d'un STE réel ([`TEST_SOFTWARE.md`](TEST_SOFTWARE.md) § *Tests BLiTTER de Cyprian*).
+   **Les états de la version précédente se chargent encore**, si les notes le promettent : en
+   produire avec le paquet publié (`neost-headless --save-state`, un par famille de machines)
+   et les relire. Le 2026-12-13, un champ ajouté sans tester la version les refusait tous.
 6. **La CI de `main` est verte — les DEUX workflows.** `Tests` ne suffit pas :
    `Artefacts (release)` construit et smoke-lance les huit paquets à chaque push de
    `main`, et personne ne le regardait (rouge plusieurs runs d'affilée le 2026-11-12,

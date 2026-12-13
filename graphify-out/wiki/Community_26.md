@@ -1,6 +1,6 @@
 # Community 26
 
-> 98 nodes
+> 99 nodes
 
 ## Key Concepts
 
@@ -27,27 +27,28 @@
 - **AddressError** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **Moira::jumpToVector()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **write** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **9. CPU / cycles / ordonnanceur (cycInt.c, cycles.c, clocks_timings.c, hatari-glue.c, newcpu.c)** (6 connections) — `docs/HATARI_MAPPING.md`
 - **Moira::execTrapv()** (5 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::rethrow()** (5 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- *... and 73 more nodes in this community*
+- *... and 74 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (37 shared connections)
+- [Community 2](Community_2.md) (35 shared connections)
 - [Community 16](Community_16.md) (22 shared connections)
-- [Community 112](Community_112.md) (12 shared connections)
+- [Community 112](Community_112.md) (13 shared connections)
+- [Community 125](Community_125.md) (11 shared connections)
 - [Community 424](Community_424.md) (10 shared connections)
-- [Community 125](Community_125.md) (10 shared connections)
-- [Community 41](Community_41.md) (9 shared connections)
-- [Community 284](Community_284.md) (7 shared connections)
+- [Community 284](Community_284.md) (8 shared connections)
+- [Community 41](Community_41.md) (8 shared connections)
 - [Community 134](Community_134.md) (3 shared connections)
-- [Community 0](Community_0.md) (3 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
 - [Community 391](Community_391.md) (2 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 0](Community_0.md) (2 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/HATARI_MAPPING.md`
 - `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraDataflow_cpp.h`
 - `extern/moira/Moira/MoiraExceptions_cpp.h`
@@ -58,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 196 (71%)
-- INFERRED: 80 (29%)
+- EXTRACTED: 196 (70%)
+- INFERRED: 84 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

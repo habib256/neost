@@ -1,55 +1,46 @@
 # Community 321
 
-> 24 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **Fpu** (56 connections) — `src/io/Fpu.hpp`
-- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
-- **.trace()** (2 connections) — `src/io/Fpu.hpp`
-- **.stateValid()** (2 connections) — `src/io/Fpu.hpp`
-- **BASE** (1 connections) — `src/io/Fpu.hpp`
-- **buf_** (1 connections) — `src/io/Fpu.hpp`
-- **bufIn_** (1 connections) — `src/io/Fpu.hpp`
-- **bufLen_** (1 connections) — `src/io/Fpu.hpp`
-- **bufPos_** (1 connections) — `src/io/Fpu.hpp`
-- **cmd_** (1 connections) — `src/io/Fpu.hpp`
-- **END** (1 connections) — `src/io/Fpu.hpp`
-- **excVector_** (1 connections) — `src/io/Fpu.hpp`
-- **fp_** (1 connections) — `src/io/Fpu.hpp`
-- **fpcr_** (1 connections) — `src/io/Fpu.hpp`
-- **fpiar_** (1 connections) — `src/io/Fpu.hpp`
-- **fpsr_** (1 connections) — `src/io/Fpu.hpp`
-- **latch_** (1 connections) — `src/io/Fpu.hpp`
-- **pad0_** (1 connections) — `src/io/Fpu.hpp`
-- **pad1_** (1 connections) — `src/io/Fpu.hpp`
-- **pad2_** (1 connections) — `src/io/Fpu.hpp`
-- **pad3_** (1 connections) — `src/io/Fpu.hpp`
-- **present** (1 connections) — `src/io/Fpu.hpp`
-- **response_** (1 connections) — `src/io/Fpu.hpp`
-- **traceCount_** (1 connections) — `src/io/Fpu.hpp`
+- **ColumnImage** (21 connections) — `src/core/HeatMapView.hpp`
+- **HeatCell** (10 connections) — `src/core/HeatMapView.hpp`
+- **glowBounds()** (3 connections) — `src/core/HeatMapView.cpp`
+- **cells** (1 connections) — `src/core/HeatMapView.hpp`
+- **column** (1 connections) — `src/core/HeatMapView.hpp`
+- **dirty0** (1 connections) — `src/core/HeatMapView.hpp`
+- **dirty1** (1 connections) — `src/core/HeatMapView.hpp`
+- **h** (1 connections) — `src/core/HeatMapView.hpp`
+- **pooledX** (1 connections) — `src/core/HeatMapView.hpp`
+- **pooledY** (1 connections) — `src/core/HeatMapView.hpp`
+- **px** (1 connections) — `src/core/HeatMapView.hpp`
+- **w** (1 connections) — `src/core/HeatMapView.hpp`
+- **x0** (1 connections) — `src/core/HeatMapView.hpp`
+- **x1** (1 connections) — `src/core/HeatMapView.hpp`
+- **y0** (1 connections) — `src/core/HeatMapView.hpp`
+- **y1** (1 connections) — `src/core/HeatMapView.hpp`
+- **bg** (1 connections) — `src/core/HeatMapView.hpp`
+- **flags** (1 connections) — `src/core/HeatMapView.hpp`
+- **k** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 143](Community_143.md) (19 shared connections)
-- [Community 546](Community_546.md) (8 shared connections)
-- [Community 624](Community_624.md) (2 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 354](Community_354.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 82](Community_82.md) (4 shared connections)
+- [Community 141](Community_141.md) (4 shared connections)
+- [Community 65](Community_65.md) (4 shared connections)
+- [Community 618](Community_618.md) (1 shared connections)
+- [Community 146](Community_146.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (92%)
-- INFERRED: 5 (8%)
+- EXTRACTED: 31 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

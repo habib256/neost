@@ -1,16 +1,14 @@
 # Community 106
 
-> 51 nodes
+> 49 nodes
 
 ## Key Concepts
 
 - **StePads** (56 connections) — `src/io/StePads.hpp`
-- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (11 connections) — `docs/IMPLEMENTED.md`
 - **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
 - **.sel()** (4 connections) — `src/io/StePads.hpp`
 - **.readDirections()** (3 connections) — `src/io/StePads.hpp`
 - **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
-- **.readAnalog()** (2 connections) — `src/io/StePads.hpp`
 - **.stickData()** (2 connections) — `src/io/StePads.hpp`
 - **.noteLowByteRead()** (1 connections) — `src/io/StePads.hpp`
 - **.readLightpen()** (1 connections) — `src/io/StePads.hpp`
@@ -29,31 +27,30 @@
 - **FIRE** (1 connections) — `src/io/StePads.hpp`
 - **hasAnalog_** (1 connections) — `src/io/StePads.hpp`
 - **JAG_0** (1 connections) — `src/io/StePads.hpp`
-- *... and 26 more nodes in this community*
+- **JAG_1** (1 connections) — `src/io/StePads.hpp`
+- **JAG_2** (1 connections) — `src/io/StePads.hpp`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 624](Community_624.md) (2 shared connections)
-- [Community 183](Community_183.md) (2 shared connections)
+- [Community 113](Community_113.md) (2 shared connections)
 - [Community 127](Community_127.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 509](Community_509.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
 - `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (79%)
-- INFERRED: 15 (21%)
+- EXTRACTED: 56 (90%)
+- INFERRED: 6 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

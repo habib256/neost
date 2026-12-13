@@ -157,6 +157,8 @@ def headless_cmd(entry: dict) -> list[str]:
     # l'écran).
     for n, other in entry.get("disk_at", []):
         cmd += ["--disk-at", str(n), str(ROOT / other)]
+    if entry.get("reset_at"):                # bouton Reset pressé à cette trame
+        cmd += ["--reset-at", str(entry["reset_at"])]
     if entry.get("keys"):
         cmd += ["--keys", entry["keys"]]
     if entry.get("key_hold"):

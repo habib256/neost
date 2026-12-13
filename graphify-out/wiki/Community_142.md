@@ -1,58 +1,66 @@
 # Community 142
 
-> 20 nodes
+> 29 nodes
 
 ## Key Concepts
 
 - **Machine::onHbl()** (24 connections) — `src/core/Machine.cpp`
+- **.scheduleFrameEvents()** (19 connections) — `src/core/Machine.hpp`
+- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
+- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
+- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
+- **.armTbiEdge()** (9 connections) — `src/core/Machine.hpp`
 - **.lineStartAt_()** (9 connections) — `src/core/Machine.hpp`
+- **Machine::beginFrame_()** (8 connections) — `src/core/Machine.cpp`
 - **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
+- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
 - **.videlGrid()** (8 connections) — `src/core/Shifter.hpp`
-- **4. Ce qui RESTE — l'angle « précision cycle »** (8 connections) — `docs/CYCLE_ACCURACY.md`
+- **.timerBEdgeCycle()** (7 connections) — `src/core/Machine.hpp`
 - **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
+- **kHblOff()** (7 connections) — `src/core/Machine.cpp`
+- **.timerBStartOfLine()** (6 connections) — `src/io/Mfp.hpp`
+- **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
 - **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
-- **.commitScanline()** (5 connections) — `src/core/Shifter.hpp`
-- **.syncFrameEnd_()** (5 connections) — `src/core/Machine.hpp`
-- **Shifter::commitLinesBeforeBeam()** (4 connections) — `src/core/VideoCounter.cpp`
+- **.timerBPos()** (5 connections) — `src/core/Machine.hpp`
+- **.timerBPosLine()** (5 connections) — `src/core/Machine.hpp`
+- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
+- **.liveLineLength()** (5 connections) — `src/core/Shifter.hpp`
+- **.timerBLinePos()** (5 connections) — `src/core/Shifter.hpp`
 - **.videlVblAt()** (4 connections) — `src/core/Shifter.hpp`
+- **.rtcSecondCycles_()** (3 connections) — `src/core/Machine.hpp`
 - **.videlLiveLines()** (3 connections) — `src/core/Shifter.hpp`
-- **.videlStartLine()** (3 connections) — `src/core/Shifter.hpp`
-- **.retimeVidelLine_()** (2 connections) — `src/core/Machine.hpp`
-- **P1 — Registres vidéo STE : 2 restes** (2 connections) — `docs/CYCLE_ACCURACY.md`
-- **P2 — Restes vidéo « plan »** (2 connections) — `docs/CYCLE_ACCURACY.md`
-- **P3 — Précision « démos extrêmes »** (2 connections) — `docs/CYCLE_ACCURACY.md`
-- **✅ Beam-sync : CLOS (2026-07-09, complété 2026-08-06) — ex-P1 de tête** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **P2 — Blitter non-hog (`blitter.c:251,395`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **P3 — Horloges & divers** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (11 shared connections)
-- [Community 10](Community_10.md) (8 shared connections)
-- [Community 6](Community_6.md) (7 shared connections)
+- [Community 10](Community_10.md) (25 shared connections)
+- [Community 6](Community_6.md) (19 shared connections)
+- [Community 5](Community_5.md) (19 shared connections)
+- [Community 58](Community_58.md) (6 shared connections)
+- [Community 27](Community_27.md) (6 shared connections)
+- [Community 87](Community_87.md) (5 shared connections)
 - [Community 242](Community_242.md) (5 shared connections)
-- [Community 117](Community_117.md) (4 shared connections)
-- [Community 170](Community_170.md) (4 shared connections)
+- [Community 170](Community_170.md) (5 shared connections)
 - [Community 46](Community_46.md) (3 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 594](Community_594.md) (2 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
+- [Community 509](Community_509.md) (2 shared connections)
+- [Community 614](Community_614.md) (2 shared connections)
 - [Community 707](Community_707.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/CYCLE_ACCURACY.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/FalconTrace.hpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/Shifter.hpp`
 - `src/core/VideoCounter.cpp`
 - `src/core/VideoGlue.cpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (51%)
-- INFERRED: 40 (49%)
+- EXTRACTED: 77 (48%)
+- INFERRED: 82 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

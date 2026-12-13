@@ -518,7 +518,6 @@ void Shifter::writeVideoCounterByte(uint32_t addr, uint8_t v) {
     if (addr == 0xFF8205) v &= 0x3F;
     commitLinesBeforeBeam();
     int line = 0, cyc = 0;
-    const Geometry g  = geometry();
     const bool havePos = beamPos(line, cyc);
     const int  la      = havePos ? line - glue_.liveStartHBL : -1;
     const bool active  = havePos && beamLineActive(line);

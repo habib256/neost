@@ -1,71 +1,64 @@
 # Community 118
 
-> 59 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **Scu** (17 connections) — `src/io/Scu.hpp`
 - **DEV.md — Guide développeur NeoST** (14 connections) — `DEV.md`
-- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
-- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
-- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
-- **.mmioSlotFor()** (9 connections) — `src/core/Bus.hpp`
-- **.setTtGpipLine()** (8 connections) — `src/io/Mfp.hpp`
+- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
 - **Architecture** (8 connections) — `DEV.md`
-- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
 - **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
-- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
-- **.rdStePads()** (7 connections) — `src/core/Bus.hpp`
-- **.triggerBusError()** (7 connections) — `src/core/Cpu68k.hpp`
-- **.write()** (7 connections) — `src/io/TtScsi.hpp`
-- **IoBlock** (6 connections) — `src/core/Bus.hpp`
-- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
-- **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
-- **.read()** (6 connections) — `src/io/TtScsi.hpp`
-- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
-- **MmioRange** (5 connections) — `src/core/Bus.hpp`
-- **.wrStePads()** (5 connections) — `src/core/Bus.hpp`
-- **Bus::mmioTableSize()** (5 connections) — `src/core/Bus.cpp`
-- **A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28)** (5 connections) — `CHANGELOG.md`
-- **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
-- **Bus::Bus()** (4 connections) — `src/core/Bus.cpp`
-- *... and 34 more nodes in this community*
+- **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
+- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
+- **.wrScu()** (4 connections) — `src/core/Bus.hpp`
+- **.trap()** (4 connections) — `src/io/GemdosHd.hpp`
+- **Disque dur GEMDOS (`GemdosHd`)** (4 connections) — `DEV.md`
+- **.read8()** (2 connections) — `src/core/MmuGlue.hpp`
+- **.write8()** (2 connections) — `src/core/MmuGlue.hpp`
+- **.write8()** (2 connections) — `src/io/Scu.hpp`
+- **tag** (1 connections) — `src/core/Bus.hpp`
+- **valid** (1 connections) — `src/core/Bus.hpp`
+- **value** (1 connections) — `src/core/Bus.hpp`
+- **memConfig_** (1 connections) — `src/core/MmuGlue.hpp`
+- **gpr1** (1 connections) — `src/io/Scu.hpp`
+- **gpr2** (1 connections) — `src/io/Scu.hpp`
+- **sysInterrupter** (1 connections) — `src/io/Scu.hpp`
+- **sysIntMask** (1 connections) — `src/io/Scu.hpp`
+- **sysIntState** (1 connections) — `src/io/Scu.hpp`
+- **vmeInterrupter** (1 connections) — `src/io/Scu.hpp`
+- **vmeIntMask** (1 connections) — `src/io/Scu.hpp`
+- **vmeIntState** (1 connections) — `src/io/Scu.hpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (44 shared connections)
-- [Community 27](Community_27.md) (7 shared connections)
-- [Community 124](Community_124.md) (5 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 594](Community_594.md) (5 shared connections)
-- [Community 127](Community_127.md) (4 shared connections)
-- [Community 195](Community_195.md) (4 shared connections)
-- [Community 244](Community_244.md) (4 shared connections)
-- [Community 117](Community_117.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
-- [Community 301](Community_301.md) (2 shared connections)
+- [Community 14](Community_14.md) (8 shared connections)
+- [Community 143](Community_143.md) (3 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 252](Community_252.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 509](Community_509.md) (2 shared connections)
+- [Community 103](Community_103.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `DEV.md`
-- `docs/FALCON_BRINGUP.md`
-- `docs/HARDWARE_SOURCES.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
 - `src/core/MmuGlue.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/TtRtc.cpp`
-- `src/io/TtScsi.hpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 109 (58%)
-- INFERRED: 79 (42%)
+- EXTRACTED: 44 (59%)
+- INFERRED: 31 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

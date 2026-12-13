@@ -231,7 +231,7 @@ public:
         shifter.reset();           // cf. reset() : couverture Hatari reset.c
         fdc.reset(/*cold=*/true);
         blitter.reset(/*cold=*/true); // miroir MMIO brut effacé à la mise sous tension
-        ikbd.resetHw();
+        ikbd.resetHw(/*cold=*/true);
         bus.megaSteReset(); cpu.setMegaSteSpeed(false); bus.fpu.reset(); bus.scu.reset(/*cold=*/true, machineType_ == MachineType::Tt);
         ide.powerOn();     // unités IDE : valeurs d'usine, RESET- tenue par le PSG au repos
         bus.ttScsi.powerOnTargets();   // lecteur de CD-ROM SCSI : unit attention de mise sous tension

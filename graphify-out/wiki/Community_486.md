@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - **HeatMapWindow.hpp** (7 connections) — `src/gui/HeatMapWindow.hpp`
-- **HeatMapWindow.hpp** (6 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatMapWindow.hpp** (5 connections) — `src/gui/HeatMapWindow.hpp`
 - **HeatWindowDeleter** (4 connections) — `src/gui/HeatMapWindow.hpp`
 - **App** (2 connections) — `src/gui/HeatMapWindow.hpp`
 - **HeatWindow** (2 connections) — `src/gui/HeatMapWindow.hpp`
@@ -17,7 +17,6 @@
 - [Community 573](Community_573.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
 - [Community 216](Community_216.md) (1 shared connections)
-- [Community 90](Community_90.md) (1 shared connections)
 
 ## Source Files
 
@@ -25,7 +24,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

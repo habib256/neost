@@ -34,7 +34,7 @@ src/
     VideoGlue.cpp           Sa MACHINE À ÉTATS : DE/HBL, retraits de bordure, Timer B.
     VideoCounter.cpp        Compteur vidéo ($FF8205/07/09), avance du faisceau, restart.
     ShifterPixels.hpp       Le Shifter au pas de 32 MHz : mots reçus → indices de couleur.
-    ShifterMixed.cpp        Trames truquées du STE rendues par ShifterPixels.
+    ShifterMixed.cpp        Trames truquées du ST et du STE rendues par ShifterPixels.
     ShifterInternal.hpp     Outillage commun aux trois unités ci-dessus (non public).
     MmuGlue.hpp             Le MMU + la « colle système » ($FF8001). ⚠ CE N'EST PAS le
                             GLUE vidéo — il s'appelait Glue.hpp et induisait en erreur.
@@ -55,6 +55,8 @@ src/
   io/
     Mfp.{hpp,cpp}           MC68901 : IRQ vectorisées, timers A-D, GPIP, USART.
     Ikbd.{hpp,cpp}          ACIA 6850 clavier + commandes/souris/joystick IKBD.
+    IkbdMcu.cpp             Vrai processeur du clavier : ROM du HD6301 sur la matrice, la souris et l'ACIA.
+    Hd6301.{hpp,cpp}        Cœur HD6301 : instructions, minuterie, SCI, ports.
     MidiAcia.{hpp,cpp}      2e ACIA 6850 (MIDI).
     Fdc.{hpp,cpp}           WD1772 + DMA disquette + routage ACSI.
     StxImage.{hpp,cpp}      Images Pasti .stx (jeux protégés).

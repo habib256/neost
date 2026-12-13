@@ -740,6 +740,7 @@ int appInit(App& A, int argc, char** argv) {
     machine.bus.stePadsWired = cfg.stePads;   // ports DB15 du STE (repos par défaut)
     // Socket MC68881 du Mega STE (cf. Fpu.hpp), coprocesseur du TT et du Falcon.
     A.hardwareOptionsApply();   // coprocesseur et moniteur du Falcon
+    A.keyboardApply();
     machine.reset();
     loadRtcFromConfig(machine, cfg);                 // horloge Mega : reprise neost.cfg + pont hôte
     // rom= ne retient QUE ce qui a été chargé (A.hwValid, posé par le loadTos réussi

@@ -1,67 +1,73 @@
 # Community 509
 
-> 39 nodes
+> 91 nodes
 
 ## Key Concepts
 
-- **.writeAcsi()** (18 connections) — `src/io/Fdc.hpp`
-- **Fdc::acsiDmaTransfer()** (17 connections) — `src/io/Fdc.cpp`
+- **machineHas68030()** (46 connections) — `src/core/MachineType.hpp`
+- **machineIsSte()** (30 connections) — `src/core/MachineType.hpp`
+- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
+- **.normalizeAddress()** (26 connections) — `src/core/Bus.hpp`
+- **testMmuMapping()** (26 connections) — `tests/mmu_logic.cpp`
+- **.read8Slow()** (22 connections) — `src/core/Bus.hpp`
+- **.busFault()** (20 connections) — `src/core/Bus.hpp`
+- **.wide32()** (20 connections) — `src/core/Bus.hpp`
+- **.peek8()** (17 connections) — `src/core/Bus.hpp`
 - **.dmaWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
-- **4. FDC / DMA disque / ACSI (fdc.c, floppy.c, floppies/*, hdc.c)** (13 connections) — `docs/HATARI_MAPPING.md`
-- **.megaSteCacheFlushIfEnabled()** (10 connections) — `src/core/Bus.hpp`
-- **dmaAddressMask()** (10 connections) — `src/io/Fdc.cpp`
-- **Fdc::onFalconScsiEvent()** (9 connections) — `src/io/Fdc.cpp`
-- **.heatNoteRamCycle()** (8 connections) — `src/core/Bus.hpp`
-- **.dmaFixtureTransfer()** (8 connections) — `src/io/Fdc.hpp`
-- **Fdc::fifoPull()** (7 connections) — `src/io/Fdc.cpp`
-- **.writeDmaAddressByte()** (6 connections) — `src/io/Fdc.hpp`
-- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **GemdosHd::flushCache()** (5 connections) — `src/io/GemdosHd.cpp`
-- **.clearHdcIrq()** (4 connections) — `src/io/Fdc.hpp`
-- **.isWrite()** (4 connections) — `src/io/Acsi.hpp`
-- **size_t** (4 connections)
-- **.acsiDmaTransfer()** (3 connections) — `src/io/Fdc.hpp`
-- **.noteFifoFlush()** (3 connections) — `src/io/Fdc.hpp`
-- **.updateReadAddress()** (3 connections) — `src/io/Fdc.hpp`
-- **.writeTrackBuffer()** (3 connections) — `src/io/Fdc.hpp`
-- **.dmaError()** (3 connections) — `src/io/Acsi.hpp`
-- **.markDmaRangeError()** (3 connections) — `src/io/Acsi.hpp`
-- **dmaMaskAddressHigh()** (3 connections) — `src/io/Fdc.cpp`
-- **watchHook** (3 connections) — `src/core/Bus.hpp`
-- *... and 14 more nodes in this community*
+- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
+- **.peekMapped8()** (14 connections) — `src/core/Bus.hpp`
+- **.write8Slow()** (14 connections) — `src/core/Bus.hpp`
+- **.busFaultN()** (14 connections) — `src/core/Bus.hpp`
+- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
+- **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
+- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
+- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
+- **.busFaultNSlow()** (10 connections) — `src/core/Bus.hpp`
+- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
+- **.addressMask()** (10 connections) — `src/core/Bus.hpp`
+- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
+- *... and 66 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (22 shared connections)
-- [Community 12](Community_12.md) (20 shared connections)
-- [Community 103](Community_103.md) (13 shared connections)
-- [Community 499](Community_499.md) (10 shared connections)
-- [Community 195](Community_195.md) (9 shared connections)
-- [Community 79](Community_79.md) (7 shared connections)
-- [Community 548](Community_548.md) (6 shared connections)
-- [Community 9](Community_9.md) (5 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 117](Community_117.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 298](Community_298.md) (2 shared connections)
+- [Community 14](Community_14.md) (99 shared connections)
+- [Community 9](Community_9.md) (27 shared connections)
+- [Community 10](Community_10.md) (23 shared connections)
+- [Community 117](Community_117.md) (13 shared connections)
+- [Community 27](Community_27.md) (12 shared connections)
+- [Community 4](Community_4.md) (10 shared connections)
+- [Community 54](Community_54.md) (9 shared connections)
+- [Community 594](Community_594.md) (8 shared connections)
+- [Community 573](Community_573.md) (8 shared connections)
+- [Community 46](Community_46.md) (7 shared connections)
+- [Community 12](Community_12.md) (6 shared connections)
+- [Community 468](Community_468.md) (6 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/HATARI_AUTOMATION.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
+- `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
+- `docs/MAME_DIVERGENCES.md`
+- `docs/PERFORMANCE.md`
+- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/io/Acsi.hpp`
+- `src/core/DmaSound.cpp`
+- `src/core/MachineType.hpp`
+- `src/core/VideoGlue.cpp`
+- `src/gui/DebugWindows.cpp`
+- `src/gui/MachineSummary.hpp`
 - `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/GemdosHd.cpp`
+- `tests/mmu_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 73 (44%)
-- INFERRED: 92 (56%)
+- EXTRACTED: 198 (34%)
+- INFERRED: 389 (66%)
 - AMBIGUOUS: 0 (0%)
 
 ---

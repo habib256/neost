@@ -1,45 +1,50 @@
 # Community 281
 
-> 19 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.finish()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.data()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.dma()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **live** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **TtLan** (18 connections) — `src/headless/TtLan.hpp`
+- **TtLan.cpp** (14 connections) — `src/headless/TtLan.cpp`
+- **TtLan.hpp** (7 connections) — `src/headless/TtLan.hpp`
+- **TtLan.hpp** (7 connections) — `src/headless/TtLan.hpp`
+- **.open()** (6 connections) — `src/headless/TtLan.hpp`
+- **Scc** (5 connections) — `src/headless/TtLan.hpp`
+- **YM2149** (5 connections) — `src/headless/TtLan.hpp`
+- **.send()** (5 connections) — `src/headless/TtLan.hpp`
+- **TtLan::poll()** (4 connections) — `src/headless/TtLan.cpp`
+- **.lanSelected()** (3 connections) — `src/headless/TtLan.hpp`
+- **.TtLan()** (3 connections) — `src/headless/TtLan.hpp`
+- **.TtLan()** (3 connections) — `src/headless/TtLan.hpp`
+- **endpoint()** (3 connections) — `src/headless/TtLan.cpp`
+- **.lanSelected()** (1 connections) — `src/headless/TtLan.hpp`
+- **.poll()** (1 connections) — `src/headless/TtLan.hpp`
+- **.poll()** (1 connections) — `src/headless/TtLan.hpp`
+- **.operator=()** (1 connections) — `src/headless/TtLan.hpp`
+- **TtLan::~TtLan()** (1 connections) — `src/headless/TtLan.cpp`
+- **vector** (1 connections)
+- **sockaddr_in** (1 connections)
+- **socket_** (1 connections) — `src/headless/TtLan.hpp`
 
 ## Relationships
 
-- [Community 195](Community_195.md) (4 shared connections)
-- [Community 87](Community_87.md) (4 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 573](Community_573.md) (9 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 70](Community_70.md) (2 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_mount_guard_logic.cpp`
+- `src/headless/TtLan.cpp`
+- `src/headless/TtLan.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (79%)
-- INFERRED: 8 (21%)
+- EXTRACTED: 50 (89%)
+- INFERRED: 6 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

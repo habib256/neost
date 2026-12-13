@@ -107,6 +107,9 @@ wasm/
 # Les tests concernés se ré-arment quand ces fichiers sont présents.
 /roms/tos*
 /roms/TOS*
+# ROM du processeur du clavier (Atari) : locale, comme les TOS.
+/roms/ikbd.rom
+/roms/IKBD.ROM
 /disks/st/
 /disks/stx/
 # Disquettes des CD LGD (Automation, Pompey Pirates, Medway Boys, FoF) : médias privés.

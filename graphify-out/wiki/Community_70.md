@@ -1,70 +1,71 @@
 # Community 70
 
-> 113 nodes
+> 91 nodes
 
 ## Key Concepts
 
+- **main()** (98 connections) — `src/headless/main_headless.cpp`
 - **MidiRing** (43 connections) — `src/net/MidiRing.hpp`
-- **Socket.cpp** (29 connections) — `src/net/Socket.cpp`
-- **hayes_modem_logic.cpp** (26 connections) — `tests/hayes_modem_logic.cpp`
-- **MidiRing.cpp** (25 connections) — `src/net/MidiRing.cpp`
-- **TtLan** (18 connections) — `src/headless/TtLan.hpp`
-- **SocketHandle** (18 connections) — `src/net/Socket.hpp`
-- **midi_ring_logic.cpp** (17 connections) — `tests/midi_ring_logic.cpp`
-- **MidiAcia.hpp** (15 connections) — `src/io/MidiAcia.hpp`
-- **TtLan.cpp** (14 connections) — `src/headless/TtLan.cpp`
+- **Tracer** (25 connections) — `src/core/Tracer.hpp`
 - **main()** (12 connections) — `tests/midi_ring_logic.cpp`
-- **tcpConnect()** (8 connections) — `src/net/Socket.cpp`
-- **tcpListen()** (8 connections) — `src/net/Socket.cpp`
 - **hostileChecks()** (8 connections) — `tests/midi_ring_logic.cpp`
 - **Stats** (7 connections) — `src/net/MidiRing.hpp`
-- **Listener** (7 connections) — `tests/hayes_modem_logic.cpp`
+- **.tryPop()** (7 connections) — `src/audio/MidiInHost.hpp`
 - **.ingest()** (7 connections) — `src/net/MidiRing.hpp`
 - **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
-- **socketValid()** (7 connections) — `src/net/Socket.hpp`
-- **TtLan.hpp** (7 connections) — `src/headless/TtLan.hpp`
-- **TtLan.hpp** (7 connections) — `src/headless/TtLan.hpp`
+- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
+- **.setMidiSinkTimed()** (7 connections) — `src/io/MidiAcia.hpp`
+- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
 - **.encode()** (6 connections) — `src/net/MidiRing.hpp`
 - **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
 - **.tryPop()** (6 connections) — `src/net/MidiRing.hpp`
-- **.open()** (6 connections) — `src/headless/TtLan.hpp`
+- **falconCpuName()** (6 connections) — `src/core/MachineType.hpp`
 - **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
-- *... and 88 more nodes in this community*
+- **.poll()** (5 connections) — `src/net/MidiRing.hpp`
+- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
+- **.open()** (5 connections) — `src/core/Tracer.hpp`
+- **App::midiRingApply()** (5 connections) — `src/gui/App.cpp`
+- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
+- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
+- **.open()** (4 connections) — `src/net/MidiRing.hpp`
+- **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
+- *... and 66 more nodes in this community*
 
 ## Relationships
 
-- [Community 127](Community_127.md) (23 shared connections)
-- [Community 573](Community_573.md) (13 shared connections)
-- [Community 475](Community_475.md) (11 shared connections)
-- [Community 557](Community_557.md) (10 shared connections)
-- [Community 47](Community_47.md) (8 shared connections)
-- [Community 25](Community_25.md) (6 shared connections)
-- [Community 204](Community_204.md) (5 shared connections)
-- [Community 576](Community_576.md) (4 shared connections)
-- [Community 707](Community_707.md) (4 shared connections)
-- [Community 62](Community_62.md) (2 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
+- [Community 573](Community_573.md) (29 shared connections)
+- [Community 594](Community_594.md) (9 shared connections)
+- [Community 54](Community_54.md) (8 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
+- [Community 220](Community_220.md) (7 shared connections)
+- [Community 182](Community_182.md) (7 shared connections)
+- [Community 40](Community_40.md) (7 shared connections)
+- [Community 47](Community_47.md) (6 shared connections)
+- [Community 25](Community_25.md) (5 shared connections)
+- [Community 4](Community_4.md) (4 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 185](Community_185.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `src/audio/MidiInHost.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/Tracer.cpp`
+- `src/core/Tracer.hpp`
 - `src/gui/App.cpp`
-- `src/headless/TtLan.cpp`
-- `src/headless/TtLan.hpp`
-- `src/io/MidiAcia.cpp`
+- `src/headless/Observe.hpp`
+- `src/headless/main_headless.cpp`
 - `src/io/MidiAcia.hpp`
 - `src/net/MidiRing.cpp`
 - `src/net/MidiRing.hpp`
-- `src/net/Socket.cpp`
-- `src/net/Socket.hpp`
-- `tests/hayes_modem_logic.cpp`
 - `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 262 (85%)
-- INFERRED: 46 (15%)
+- EXTRACTED: 167 (61%)
+- INFERRED: 109 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

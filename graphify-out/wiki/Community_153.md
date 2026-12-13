@@ -1,6 +1,6 @@
 # Community 153
 
-> 31 nodes
+> 32 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **Donnée relative au PC distinguée du flux d'instructions (2026-11-29)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
 - **MC68030 : cycles physiques du parcours PMMU (2026-11-28)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
 - **MC68030, immédiats vers registre de données (2026-12-11)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030 : interruption en attente au RTE d'un cycle complété (2026-12-03)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
 - **MC68030 : MOVE et MOVEA au tableau du 68030 (2026-12-10)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
 - **MC68030, recouvrement interne de MOVE.W (2026-12-10)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
 - **MC68030, registres de traduction transparente avec TC.E à zéro** (2 connections) — `extern/moira/NEOST_VENDOR.md`
@@ -28,8 +29,7 @@
 - **MC68030 : images des étages lues sans effet de bord (2026-12-05, lot fin)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
 - **~~MC68040 : écriture fautive terminée, pas relancée~~ et ~~MMU : accès à cheval sur deux pages~~ (2026-12-09)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
 - **Ordre des accès, d'après le banc fx68k (2026-11-03)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Patch local : diagnostic d'exception (`NEOST_EXC_DIAG`)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
-- *... and 6 more nodes in this community*
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
@@ -50,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 42 (75%)
-- INFERRED: 14 (25%)
+- EXTRACTED: 42 (74%)
+- INFERRED: 15 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

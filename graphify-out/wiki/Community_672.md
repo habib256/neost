@@ -1,26 +1,25 @@
 # Community 672
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Source** (6 connections) — `src/core/Crossbar.hpp`
-- **Adc** (1 connections) — `src/core/Crossbar.hpp`
-- **DmaPlay** (1 connections) — `src/core/Crossbar.hpp`
-- **DspXmit** (1 connections) — `src/core/Crossbar.hpp`
-- **ExtIn** (1 connections) — `src/core/Crossbar.hpp`
+- **Affichage TT-medium et TT-low** (4 connections) — `docs/TT_BRINGUP.md`
+- **Balayage TT, moniteur et palette** (1 connections) — `docs/TT_BRINGUP.md`
+- **Bureau GEM en TT-low** (1 connections) — `docs/TT_BRINGUP.md`
+- **Bureau GEM en TT-medium** (1 connections) — `docs/TT_BRINGUP.md`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
+- [Community 286](Community_286.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `docs/TT_BRINGUP.md`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

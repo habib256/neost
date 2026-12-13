@@ -1200,6 +1200,11 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         break;
     }
     case kCfgEmul: {
+        bool kbd = cfg.realKeyboard;
+        if (ImGui::Checkbox("Real keyboard processor (HD6301)", &kbd)) ui.reqRealKeyboard = kbd ? 1 : 0;
+        ImGui::TextDisabled("Runs the keyboard's own 4 KB ROM, and the programs some demos send to it.");
+        ImGui::TextDisabled("Needs %s/ikbd.rom (Atari's ROM, not supplied). The keyboard restarts.", ui.romsDir.c_str());
+        ImGui::Separator();
         ImGui::TextDisabled("Floppy access speed");
         bool fast = cfg.fastfdc;
         if (ImGui::Checkbox("Fast FDC (delays ÷10)", &fast)) ui.reqFastFdc = fast ? 1 : 0;

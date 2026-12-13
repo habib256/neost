@@ -1,25 +1,30 @@
 # Community 582
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **retro_system_content_info_override** (4 connections) — `src/libretro/libretro.h`
-- **extensions** (1 connections) — `src/libretro/libretro.h`
-- **need_fullpath** (1 connections) — `src/libretro/libretro.h`
-- **persistent_data** (1 connections) — `src/libretro/libretro.h`
+- **Board** (9 connections) — `src/io/Hd6301.hpp`
+- **.Hd6301()** (2 connections) — `src/io/Hd6301.hpp`
+- **.port1()** (1 connections) — `src/io/Hd6301.hpp`
+- **.port2()** (1 connections) — `src/io/Hd6301.hpp`
+- **.port4()** (1 connections) — `src/io/Hd6301.hpp`
+- **.txStart()** (1 connections) — `src/io/Hd6301.hpp`
+- **.~Board()** (1 connections) — `src/io/Hd6301.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 111](Community_111.md) (2 shared connections)
+- [Community 205](Community_205.md) (1 shared connections)
+- [Community 266](Community_266.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/io/Hd6301.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

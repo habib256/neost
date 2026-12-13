@@ -1513,7 +1513,7 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 95; // état du Shifter du STE gardé d'une trame à l'autre
+static constexpr uint16_t kStateVersion = 96; // vrai processeur du clavier
 static bool supportedStateVersion(uint16_t version) {
     return version >= 91 && version <= kStateVersion;
 }
@@ -1846,7 +1846,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     psg.serialize(ar);      mapAt("dmasnd",  ar.saveSize());
     dmasnd.serialize(ar);   mapAt("blitter", ar.saveSize());
     blitter.serialize(ar);  mapAt("ikbd",    ar.saveSize());
-    ikbd.serialize(ar);     mapAt("midi",    ar.saveSize());
+    ikbd.serialize(ar, version >= 96); mapAt("midi",    ar.saveSize());
     midi.serialize(ar);     mapAt("rtc",     ar.saveSize());
     rtc.serialize(ar);      mapAt("fdc",     ar.saveSize());
     fdc.serialize(ar, machineType_ == MachineType::Tt);

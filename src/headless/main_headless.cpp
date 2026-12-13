@@ -161,6 +161,7 @@ void usage() {
         "  --scancode-at N H raw ST scancodes (hex, comma-separated) at frame N\n"
         "                    (repeatable; reaches the numeric keypad: 0-9 =\n"
         "                     70,6d,6e,6f,6a,6b,6c,67,68,69, Enter 72, dot 71)\n"
+        "  --ikbd-rom FILE   run the real keyboard processor (HD6301) from its 4 KB ROM image\n"
         "  --joy-at N VAL    set the port 1 joystick to VAL at frame N (same bits as --joy)\n"
         "                    (repeatable)\n"
         "  --joy-script N S  joystick script from frame N, one token per frame:\n"
@@ -1710,6 +1711,7 @@ int main(int argc, char** argv) {
     std::string scsiImg;                         // --scsi IMG : image SCSI TT
     std::array<std::string, 7> scsiMore;         // --scsi N:IMG, cibles 1 à 6 (scsiN= du cfg)
     std::array<std::string, 7> configuredScsiMore;
+    std::string ikbdRom;                         // --ikbd-rom : ROM du vrai processeur du clavier
     std::string acsiImg;                         // --acsi IMG : image disque dur ACSI (cible 0)
     std::array<std::string, 2> ideImg;           // --ide / --ide2 IMG : unités IDE du Falcon
     std::array<FalconIde::ByteOrder, 2> ideOrder{};   // --ide-order ID=auto|ata|cpu
@@ -2016,6 +2018,7 @@ int main(int argc, char** argv) {
             }
         }
         else if (!std::strcmp(a, "--acsi") || !std::strcmp(a, "--hd")) acsiImg = next(a);
+        else if (!std::strcmp(a, "--ikbd-rom")) ikbdRom = next(a);
         else if (!std::strcmp(a, "--ide"))  ideImg[0] = next(a);
         else if (!std::strcmp(a, "--ide2")) ideImg[1] = next(a);
         else if (!std::strcmp(a, "--ide-order")) {
@@ -2537,6 +2540,7 @@ int main(int argc, char** argv) {
             // App::applyConfig. Oubliée jusqu'au 2026-11-12 — un rejeu de séquenceur
             // configuré en boucle MIDI tournait câble débranché.
             midiLoopbackCfg = fc.midiLoopback;
+            if (fc.realKeyboard && ikbdRom.empty()) ikbdRom = resolve("roms/ikbd.rom");   // App::keyboardApply
             // UltraSatan comme App::usatanApply : cibles 0-1, slot 1 = l'image acsi=
             // (déjà montée sur la cible 0 ci-dessus, laissée en place par
             // l'activation), slot 2 = sd2=, lu seulement quand l'interface est cochée.
@@ -2892,7 +2896,7 @@ int main(int argc, char** argv) {
         return (fs::path(configFile).parent_path() / "archives").string();
     };
     std::vector<std::pair<const char*, std::string>> media = {
-        {"TOS ROM", romPath}, {"--cart", cartPath},
+        {"TOS ROM", romPath}, {"--cart", cartPath}, {"--ikbd-rom", ikbdRom},
         {"--acsi", acsiImg}, {"--sd1", sd1Img}, {"--sd2", sd2Img},
         {"--ide", ideImg[0]}, {"--ide2", ideImg[1]},
         {"--ide-cd", ideCd[0]}, {"--ide-cd", ideCd[1]}, {"--scsi-cd", scsiCdIso},
@@ -3814,6 +3818,11 @@ int main(int argc, char** argv) {
     if (heatDetach.on) {
         heatMap.setDetail(heatmapTop > 0 || heatmapOpt.cumulative);   // comptes : top N, mode cumulé
         machine.attachHeatMap(&heatMap);
+    }
+
+    if (!ikbdRom.empty() && !machine.ikbd.loadMcuRom(ikbdRom)) {
+        std::fprintf(stderr, "--ikbd-rom: %s is not the 4 KB HD6301V1 keyboard ROM of the Atari ST\n", ikbdRom.c_str());
+        return 2;
     }
 
     // Mode déterministe absolu : les horloges de date (RTC Mega ST(E), IKBD, UltraSatan)

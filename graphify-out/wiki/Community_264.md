@@ -35,10 +35,10 @@
 - [Community 239](Community_239.md) (1 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
 - [Community 220](Community_220.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
 - [Community 62](Community_62.md) (1 shared connections)
 - [Community 134](Community_134.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
 
 ## Source Files
 
