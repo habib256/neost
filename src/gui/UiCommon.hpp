@@ -84,6 +84,7 @@ inline constexpr char kAboutWindowTitle[]     = ICON_FA_INFO_CIRCLE " About NeoS
 inline constexpr char kStatesWindowTitle[]    = ICON_FA_HISTORY " Saved states###states";
 inline constexpr char kRewindWindowTitle[]    = ICON_FA_HISTORY " Rewind###rewind";
 inline constexpr char kMessagesWindowTitle[]  = ICON_FA_INFO_CIRCLE " Messages###messages";
+inline constexpr char kCodeWheelWindowTitle[] = ICON_FA_KEY " Code wheel###codewheel";
 inline constexpr char kWelcomeWindowTitle[]   = "Welcome###welcome";
 inline constexpr char kThanksWindowTitle[]    = ICON_FA_HEART " Thank you###thanks";
 

@@ -61,6 +61,7 @@
 #include "io/DongleTable.hpp"
 #include "core/Framing.hpp"
 #include "gui/App.hpp"      // état du frontend (ex-globaux g_*)
+#include "gui/CodeWheel.hpp"
 #include "gui/ConfigWindow.hpp"   // fenêtre Configuration + fenêtre Disquettes
 #include "gui/CrtUi.hpp"          // presets et réglages des effets CRT
 #include "gui/DebugWindows.hpp"   // hexa, CPU, joystick, débogueur
@@ -950,6 +951,10 @@ static void drawMenuBar(App& A, Frame& F) {
             if (ImGui::MenuItem("Step frame", nullptr, false, A.dbgPaused)) A.dbgStepFrame = true;
             ImGui::Separator();
             for (const char* id : {"cpu", "memory", "bitmap", "chips", "heatmap"}) panel(id);
+            ImGui::EndMenu();
+        }
+        if (ImGui::BeginMenu("Cheats")) {
+            panel("codewheel");
             ImGui::EndMenu();
         }
         if (ImGui::BeginMenu("Window")) {
@@ -2267,6 +2272,7 @@ static void drawDesktopChrome(App& A, Frame& F) {
     drawSideWindows(A, F);
     if (A.showShortcuts) drawShortcutsWindow(A);
     if (A.showAbout)     drawAboutWindow(A);
+    drawCodeWheelWindow(A);
     drawThanksWindow(A);
     drawStatesWindow(A);
     drawStateSwitch(A, cfgUi);
@@ -3739,6 +3745,7 @@ void appLoop(App& A) {
         offerKeyboardJoystick(A);
         A.hadFocus = hostWindowFocused(window);
         handleOpenFile(A, F);
+        handleCodeWheelFile(A);
         handleDrops(A, F);
         consumeStartRequest(A, F);
         consumeMediaRequests(A, F);
@@ -3776,6 +3783,7 @@ void appShutdown(App& A) {
     saveConfig(A, exeDir, cfg, &machine);
     // Carte de chaleur : détachée et ses textures libérées tant que GL est vivant.
     heatMapWindowShutdown(A);
+    shutdownCodeWheel();
 
     // Écrit imgui.ini avant l'arrêt → garantit la sauvegarde de la taille de fenêtre
     // (et des positions de sous-fenêtres) même si rien d'autre n'a marqué les réglages.

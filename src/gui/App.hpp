@@ -309,6 +309,7 @@ struct App {
     bool showHex = false, showCpu = false; // fenêtres d'inspection
     // Fenêtres d'information (gui/InfoWindows) : jamais persistées, on les ouvre pour consulter.
     bool showRoms = false, showLevels = false, showShortcuts = false, showAbout = false, showThanks = false;
+    bool showCodeWheel = false;
     bool showRewind = false;
     int  rewindTo = -1;                    // instantané choisi sur la frise (gui/RewindWindow)
     int  joyListen = -1;                   // port qui attend un appui sur une manette (fenêtre Joysticks), -1 = aucun
