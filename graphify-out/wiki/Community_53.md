@@ -1,6 +1,6 @@
 # Community 53
 
-> 151 nodes
+> 148 nodes
 
 ## Key Concepts
 
@@ -29,25 +29,26 @@
 - **.cmdModeSense()** (7 connections) — `src/io/CdRom.hpp`
 - **.cmdPlayTrackIndex()** (7 connections) — `src/io/CdRom.hpp`
 - **.dataIn()** (7 connections) — `src/io/CdRom.hpp`
-- *... and 126 more nodes in this community*
+- *... and 123 more nodes in this community*
 
 ## Relationships
 
-- [Community 129](Community_129.md) (38 shared connections)
-- [Community 548](Community_548.md) (18 shared connections)
-- [Community 64](Community_64.md) (9 shared connections)
+- [Community 129](Community_129.md) (28 shared connections)
+- [Community 548](Community_548.md) (17 shared connections)
+- [Community 64](Community_64.md) (10 shared connections)
+- [Community 373](Community_373.md) (9 shared connections)
 - [Community 292](Community_292.md) (7 shared connections)
-- [Community 405](Community_405.md) (6 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
+- [Community 319](Community_319.md) (6 shared connections)
+- [Community 699](Community_699.md) (3 shared connections)
 - [Community 127](Community_127.md) (3 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
+- [Community 4](Community_4.md) (3 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
 - [Community 201](Community_201.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 177](Community_177.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 
 ## Source Files
 
+- `src/io/CdImage.cpp`
 - `src/io/CdImage.hpp`
 - `src/io/CdRom.cpp`
 - `src/io/CdRom.hpp`
@@ -56,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 280 (68%)
-- INFERRED: 132 (32%)
+- EXTRACTED: 278 (68%)
+- INFERRED: 128 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

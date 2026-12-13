@@ -1,32 +1,36 @@
 # Community 504
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **RegionSpan** (11 connections) — `src/core/HeatMapView.hpp`
-- **.operator[]()** (2 connections) — `src/core/HeatMapView.hpp`
-- **base** (1 connections) — `src/core/HeatMapView.hpp`
-- **base2** (1 connections) — `src/core/HeatMapView.hpp`
-- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **data** (1 connections) — `src/core/HeatMapView.hpp`
-- **dataBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **half** (1 connections) — `src/core/HeatMapView.hpp`
-- **window** (1 connections) — `src/core/HeatMapView.hpp`
+- **.Ne2000()** (5 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::powerCycle()** (5 connections) — `src/io/Ne2000.cpp`
+- **.loadProm()** (4 connections) — `src/io/Ne2000.hpp`
+- **.powerUpConfig()** (3 connections) — `src/io/Ne2000.hpp`
+- **.setMac()** (3 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::reset()** (3 connections) — `src/io/Ne2000.cpp`
+- **.loadProm()** (2 connections) — `src/io/Ne2000.hpp`
+- **.powerUpConfig()** (2 connections) — `src/io/Ne2000.hpp`
+- **.reset()** (2 connections) — `src/io/Ne2000.hpp`
+- **.nicReset()** (2 connections) — `src/net/NetBackend.hpp`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (2 shared connections)
-- [Community 65](Community_65.md) (2 shared connections)
+- [Community 89](Community_89.md) (9 shared connections)
+- [Community 228](Community_228.md) (3 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/io/Ne2000.cpp`
+- `src/io/Ne2000.hpp`
+- `src/net/NetBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (91%)
+- INFERRED: 2 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

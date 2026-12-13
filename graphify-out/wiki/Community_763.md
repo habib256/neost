@@ -14,8 +14,8 @@
 - [Community 325](Community_325.md) (5 shared connections)
 - [Community 672](Community_672.md) (4 shared connections)
 - [Community 281](Community_281.md) (2 shared connections)
-- [Community 590](Community_590.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 621](Community_621.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 

@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **.equal()** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **count** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
+- **.equal()** (1 connections) — `tests/rtc_write_only_logic.cpp`
+- **count** (1 connections) — `tests/rtc_write_only_logic.cpp`
+- **failures** (1 connections) — `tests/rtc_write_only_logic.cpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_large_bounds_logic.cpp`
+- `tests/rtc_write_only_logic.cpp`
 
 ## Audit Trail
 

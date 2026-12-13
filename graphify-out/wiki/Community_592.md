@@ -1,32 +1,30 @@
 # Community 592
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
-- **w()** (4 connections) — `tools/make_overscan_lr.py`
-- **dbra()** (3 connections) — `tools/make_overscan_lr.py`
-- **lea_pc()** (3 connections) — `tools/make_overscan_lr.py`
-- **bra_s()** (2 connections) — `tools/make_overscan_lr.py`
-- **l()** (2 connections) — `tools/make_overscan_lr.py`
-- **label()** (2 connections) — `tools/make_overscan_lr.py`
-- **wsum()** (2 connections) — `tools/make_overscan_lr.py`
+- **Fault** (7 connections) — `src/core/Cpu68k.hpp`
+- **Cpu68k::lastFault()** (3 connections) — `src/core/Cpu68k.cpp`
+- **addr** (1 connections) — `src/core/Cpu68k.hpp`
+- **pc** (1 connections) — `src/core/Cpu68k.hpp`
+- **valid** (1 connections) — `src/core/Cpu68k.hpp`
+- **vector** (1 connections) — `src/core/Cpu68k.hpp`
+- **write** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 52](Community_52.md) (4 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/make_overscan_lr.py`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

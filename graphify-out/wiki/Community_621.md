@@ -1,31 +1,32 @@
 # Community 621
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **mfp_rx_overrun_logic.cpp** (6 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **testMfpRxOverrun()** (5 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **Checks** (4 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **main()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **.equal()** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **count** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **failures** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **testAvi()** (10 connections) — `tests/media_ui_logic.cpp`
+- **le32()** (4 connections) — `tests/media_ui_logic.cpp`
+- **tag()** (4 connections) — `tests/media_ui_logic.cpp`
+- **.frames()** (2 connections) — `src/util/AviWriter.hpp`
+- **size_t** (2 connections)
+- **vector** (2 connections)
 
 ## Relationships
 
-- [Community 24](Community_24.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 590](Community_590.md) (5 shared connections)
+- [Community 325](Community_325.md) (3 shared connections)
+- [Community 672](Community_672.md) (1 shared connections)
+- [Community 763](Community_763.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_rx_overrun_logic.cpp`
+- `src/util/AviWriter.hpp`
+- `tests/media_ui_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 12 (71%)
+- INFERRED: 5 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

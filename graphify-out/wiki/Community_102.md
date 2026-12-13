@@ -1,61 +1,54 @@
 # Community 102
 
-> 50 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **Core** (39 connections) — `tools/libretro_frontend.py`
-- **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
-- **case_installed_hard_disks()** (13 connections) — `tools/run_libretro.py`
-- **sandbox()** (13 connections) — `tools/run_libretro.py`
-- **.load()** (11 connections) — `tools/libretro_frontend.py`
-- **.run()** (11 connections) — `tools/libretro_frontend.py`
-- **run_one()** (10 connections) — `tools/libretro_corpus.py`
-- **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
-- **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
-- **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
-- **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
-- **.close()** (7 connections) — `tools/libretro_frontend.py`
-- **free_program()** (7 connections) — `tools/run_libretro.py`
-- **.load_state()** (6 connections) — `tools/libretro_frontend.py`
-- **.save_state()** (6 connections) — `tools/libretro_frontend.py`
-- **child()** (6 connections) — `tools/libretro_fuzz.py`
-- **Log** (5 connections) — `tools/libretro_fuzz.py`
-- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
-- **.key()** (3 connections) — `tools/libretro_frontend.py`
-- **.ram()** (3 connections) — `tools/libretro_frontend.py`
-- **.set_option()** (3 connections) — `tools/libretro_frontend.py`
-- **.tap()** (3 connections) — `tools/libretro_frontend.py`
-- **.touch()** (3 connections) — `tools/libretro_frontend.py`
-- **bars_program()** (3 connections) — `tools/run_libretro.py`
-- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
-- *... and 25 more nodes in this community*
+- **BareMoira** (28 connections) — `tools/moira_bare_bench.cpp`
+- **.read16()** (9 connections) — `tools/moira_bare_bench.cpp`
+- **.write16()** (8 connections) — `tools/moira_bare_bench.cpp`
+- **.emit()** (8 connections) — `tools/moira_bare_bench.cpp`
+- **IrqMode** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **.read8()** (7 connections) — `tools/moira_bare_bench.cpp`
+- **.write8()** (7 connections) — `tools/moira_bare_bench.cpp`
+- **.berrWindow()** (6 connections) — `tools/moira_bare_bench.cpp`
+- **.busError()** (6 connections) — `tools/moira_bare_bench.cpp`
+- **.fc()** (5 connections) — `tools/moira_bare_bench.cpp`
+- **IrqEv** (4 connections) — `tools/moira_bare_bench.cpp`
+- **.readIrqVector()** (4 connections) — `tools/moira_bare_bench.cpp`
+- **.read16OnReset()** (4 connections) — `tools/moira_bare_bench.cpp`
+- **.read32()** (3 connections) — `tools/moira_bare_bench.cpp`
+- **.write32()** (3 connections) — `tools/moira_bare_bench.cpp`
+- **.BareMoira()** (1 connections) — `tools/moira_bare_bench.cpp`
+- **vector** (1 connections)
+- **AUTO** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **SPURIOUS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **UNINITIALIZED** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **USER** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **done** (1 connections) — `tools/moira_bare_bench.cpp`
+- **level** (1 connections) — `tools/moira_bare_bench.cpp`
+- **t** (1 connections) — `tools/moira_bare_bench.cpp`
+- **irqIdx** (1 connections) — `tools/moira_bare_bench.cpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (18 shared connections)
-- [Community 39](Community_39.md) (7 shared connections)
-- [Community 36](Community_36.md) (6 shared connections)
-- [Community 80](Community_80.md) (6 shared connections)
-- [Community 159](Community_159.md) (5 shared connections)
-- [Community 120](Community_120.md) (4 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
+- [Community 2](Community_2.md) (14 shared connections)
+- [Community 284](Community_284.md) (5 shared connections)
+- [Community 74](Community_74.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
+- [Community 424](Community_424.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_corpus.py`
-- `tools/libretro_frontend.py`
-- `tools/libretro_fuzz.py`
-- `tools/run_libretro.py`
+- `extern/moira/Moira/MoiraTypes.h`
+- `tools/moira_bare_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 101 (70%)
-- INFERRED: 43 (30%)
+- EXTRACTED: 75 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

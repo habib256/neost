@@ -1,6 +1,6 @@
 # Community 62
 
-> 134 nodes
+> 118 nodes
 
 ## Key Concepts
 
@@ -11,40 +11,40 @@
 - **Mt32Synth.cpp** (21 connections) — `src/audio/Mt32Synth.cpp`
 - **syncConfigUi()** (19 connections) — `src/gui/AppLoop.cpp`
 - **GmSynth.cpp** (17 connections) — `src/audio/GmSynth.cpp`
-- **Parser** (16 connections) — `src/audio/MidiMessageParser.hpp`
-- **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
+- **testGmSynth()** (11 connections) — `tests/selftest_logic.cpp`
 - **NeostReport** (8 connections) — `src/audio/Mt32Synth.cpp`
 - **.open()** (7 connections) — `src/audio/Mt32Synth.hpp`
-- **.setMidiSinkTimed()** (7 connections) — `src/io/MidiAcia.hpp`
 - **.open()** (6 connections) — `src/audio/GmSynth.hpp`
+- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
 - **.isOpen()** (6 connections) — `src/audio/GmSynth.hpp`
 - **Event** (5 connections) — `src/audio/Mt32Synth.hpp`
-- **.addStateMsg()** (5 connections) — `src/gui/App.hpp`
 - **.byteAt()** (5 connections) — `src/audio/GmSynth.hpp`
 - **.render()** (5 connections) — `src/audio/GmSynth.hpp`
-- **App::midiRingApply()** (5 connections) — `src/gui/App.cpp`
 - **GmSynth::available()** (5 connections) — `src/audio/GmSynth.cpp`
 - **.lastError()** (5 connections) — `src/audio/GmSynth.hpp`
-- **MidiOutHost::synthAvailable()** (5 connections) — `src/audio/MidiOutHost.cpp`
 - **.isOpen()** (5 connections) — `src/audio/Mt32Synth.hpp`
 - **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
 - **loadRom()** (5 connections) — `src/audio/Mt32Synth.cpp`
-- *... and 109 more nodes in this community*
+- **Event** (4 connections) — `src/audio/GmSynth.hpp`
+- **.apply()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.soundFont()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.listenPort()** (4 connections) — `src/net/HayesModem.hpp`
+- *... and 93 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (23 shared connections)
-- [Community 573](Community_573.md) (11 shared connections)
-- [Community 24](Community_24.md) (9 shared connections)
-- [Community 405](Community_405.md) (9 shared connections)
-- [Community 44](Community_44.md) (9 shared connections)
-- [Community 94](Community_94.md) (5 shared connections)
-- [Community 117](Community_117.md) (5 shared connections)
-- [Community 220](Community_220.md) (3 shared connections)
-- [Community 1](Community_1.md) (3 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 70](Community_70.md) (3 shared connections)
-- [Community 25](Community_25.md) (3 shared connections)
+- [Community 54](Community_54.md) (12 shared connections)
+- [Community 699](Community_699.md) (7 shared connections)
+- [Community 573](Community_573.md) (6 shared connections)
+- [Community 319](Community_319.md) (6 shared connections)
+- [Community 94](Community_94.md) (6 shared connections)
+- [Community 44](Community_44.md) (6 shared connections)
+- [Community 167](Community_167.md) (5 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
+- [Community 70](Community_70.md) (4 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
+- [Community 157](Community_157.md) (3 shared connections)
 
 ## Source Files
 
@@ -54,19 +54,19 @@
 - `src/audio/GmSynth.hpp`
 - `src/audio/MidiInHost.hpp`
 - `src/audio/MidiMessageParser.hpp`
-- `src/audio/MidiOutHost.cpp`
 - `src/audio/MidiOutHost.hpp`
 - `src/audio/Mt32Synth.cpp`
 - `src/audio/Mt32Synth.hpp`
 - `src/gui/App.cpp`
-- `src/gui/App.hpp`
 - `src/gui/AppLoop.cpp`
-- `src/io/MidiAcia.hpp`
+- `src/net/HayesModem.hpp`
+- `src/net/MidiRing.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 204 (69%)
-- INFERRED: 90 (31%)
+- EXTRACTED: 179 (68%)
+- INFERRED: 84 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

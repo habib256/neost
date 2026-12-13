@@ -1,50 +1,50 @@
 # Community 220
 
-> 59 nodes
+> 73 nodes
 
 ## Key Concepts
 
 - **MidiInHost** (68 connections) — `src/audio/MidiInHost.hpp`
-- **Device** (16 connections) — `src/audio/MidiInHost.hpp`
-- **Want** (9 connections) — `src/audio/MidiInHost.hpp`
-- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
+- **MidiInHost.cpp** (34 connections) — `src/audio/MidiInHost.cpp`
+- **.setDevices()** (15 connections) — `src/audio/MidiInHost.hpp`
+- **.pushForTest()** (10 connections) — `src/audio/MidiInHost.hpp`
+- **.feed()** (8 connections) — `src/audio/MidiInHost.hpp`
+- **MidiInHost::sources()** (8 connections) — `src/audio/MidiInHost.cpp`
+- **vector** (7 connections)
+- **.deviceForTest()** (6 connections) — `src/audio/MidiInHost.hpp`
+- **InBuffer** (5 connections) — `src/audio/MidiInHost.cpp`
+- **.emitMessage()** (5 connections) — `src/audio/MidiInHost.hpp`
+- **displayName()** (5 connections) — `src/audio/MidiInHost.cpp`
+- **uniqueId()** (5 connections) — `src/audio/MidiInHost.cpp`
+- **.closeDevice()** (4 connections) — `src/audio/MidiInHost.hpp`
 - **App::midiLearnUids()** (4 connections) — `src/gui/App.cpp`
-- **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
+- **MidiInHost::openNames()** (4 connections) — `src/audio/MidiInHost.cpp`
+- **MidiInHost::readerLoop()** (4 connections) — `src/audio/MidiInHost.cpp`
+- **size_t** (4 connections)
+- **Device** (4 connections)
+- **.enqueue()** (3 connections) — `src/audio/MidiInHost.hpp`
+- **MidiInHost::available()** (3 connections) — `src/audio/MidiInHost.cpp`
 - **MidiInHost::close()** (3 connections) — `src/audio/MidiInHost.cpp`
-- **size_t** (3 connections)
 - **string** (3 connections)
-- **vector** (3 connections)
-- **.closeBackend()** (2 connections) — `src/audio/MidiInHost.hpp`
-- **.deviceCount()** (2 connections) — `src/audio/MidiInHost.hpp`
-- **.available()** (1 connections) — `src/audio/MidiInHost.hpp`
-- **.close()** (1 connections) — `src/audio/MidiInHost.hpp`
-- **.openEndpoints()** (1 connections) — `src/audio/MidiInHost.hpp`
-- **.openNames()** (1 connections) — `src/audio/MidiInHost.hpp`
-- **.MidiInHost()** (1 connections) — `src/audio/MidiInHost.hpp`
-- **.operator=()** (1 connections) — `src/audio/MidiInHost.hpp`
-- **atomic** (1 connections)
-- **condition_variable** (1 connections)
-- **deque** (1 connections)
-- **mutex** (1 connections)
-- **thread** (1 connections)
-- **unique_ptr** (1 connections)
-- **client_** (1 connections) — `src/audio/MidiInHost.hpp`
-- *... and 34 more nodes in this community*
+- **size_t** (3 connections)
+- **asoundlib** (3 connections)
+- **MIDIPacketList** (2 connections) — `src/audio/MidiInHost.hpp`
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
-- [Community 157](Community_157.md) (19 shared connections)
-- [Community 54](Community_54.md) (4 shared connections)
-- [Community 62](Community_62.md) (3 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 90](Community_90.md) (2 shared connections)
-- [Community 1](Community_1.md) (2 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
+- [Community 90](Community_90.md) (8 shared connections)
+- [Community 573](Community_573.md) (6 shared connections)
+- [Community 44](Community_44.md) (5 shared connections)
+- [Community 93](Community_93.md) (4 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
+- [Community 319](Community_319.md) (4 shared connections)
+- [Community 167](Community_167.md) (3 shared connections)
+- [Community 157](Community_157.md) (3 shared connections)
+- [Community 47](Community_47.md) (3 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 126](Community_126.md) (2 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 93 (88%)
-- INFERRED: 13 (12%)
+- EXTRACTED: 142 (86%)
+- INFERRED: 23 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

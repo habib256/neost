@@ -1,30 +1,25 @@
 # Community 741
 
-> 7 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **writeStx()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **testStxDataCrcWrite()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **crc16()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **main()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **initializer_list** (1 connections)
-- **path** (1 connections)
-- **vector** (1 connections)
+- **Accent** (3 connections) — `src/gui/Theme.hpp`
+- **id** (1 connections) — `src/gui/Theme.hpp`
+- **label** (1 connections) — `src/gui/Theme.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_data_crc_write_logic.cpp`
+- `src/gui/Theme.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (91%)
-- INFERRED: 1 (9%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

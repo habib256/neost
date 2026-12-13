@@ -1,40 +1,34 @@
 # Community 475
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **stx_absent_track_logic.cpp** (23 connections) — `tests/stx_absent_track_logic.cpp`
-- **testStxAbsentTrack()** (8 connections) — `tests/stx_absent_track_logic.cpp`
-- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **formatFlux()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **hatariCompatibleExtraBlocks()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **sectorIs()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **pattern()** (3 connections) — `tests/stx_absent_track_logic.cpp`
-- **vector** (3 connections)
-- **main()** (2 connections) — `tests/stx_absent_track_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **count** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **failures** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **Action** (12 connections) — `src/io/FalconIde.hpp`
+- **BlockIn** (1 connections) — `src/io/FalconIde.hpp`
+- **BlockOut** (1 connections) — `src/io/FalconIde.hpp`
+- **BlockWritten** (1 connections) — `src/io/FalconIde.hpp`
+- **Complete** (1 connections) — `src/io/FalconIde.hpp`
+- **None** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketChunk** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketDone** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketExec** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketReady** (1 connections) — `src/io/FalconIde.hpp`
+- **ResetDone** (1 connections) — `src/io/FalconIde.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (11 shared connections)
-- [Community 104](Community_104.md) (3 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 399](Community_399.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
+- [Community 217](Community_217.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_absent_track_logic.cpp`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

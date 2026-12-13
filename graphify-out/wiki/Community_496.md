@@ -4,39 +4,31 @@
 
 ## Key Concepts
 
-- **applyInput()** (15 connections) — `src/libretro/neost_libretro.cpp`
-- **applyPointer()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **.desktopMousePosition()** (6 connections) — `src/core/Machine.hpp`
-- **manualReset()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **insertNextDisk()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **insertPrevDisk()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **readPad()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **resetAtari()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_reset()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **bit()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **Précision cycle — modèle, acquis, restant (oracle : Hatari)** (7 connections) — `docs/CYCLE_ACCURACY.md`
+- **2. Le modèle d'Hatari (l'architecture cible)** (6 connections) — `docs/CYCLE_ACCURACY.md`
+- **1. Pourquoi — le timing au cycle change le comportement** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **2.1 Une horloge globale, des compteurs par instruction (`cycles.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **2.2 Ordonnanceur d'événements datés (`cycInt.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **2.3 Unité interne CPU↔MFP (anti-arrondi)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **2.4 Vidéo au cycle (`video.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **2.5 MFP (`mfp.c`) et FDC (`fdc.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **5. Décisions rouvertes (2026-11-03)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **6. Méthode de validation** (1 connections) — `docs/CYCLE_ACCURACY.md`
 
 ## Relationships
 
-- [Community 48](Community_48.md) (13 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 301](Community_301.md) (3 shared connections)
-- [Community 58](Community_58.md) (3 shared connections)
-- [Community 245](Community_245.md) (3 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 191](Community_191.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 289](Community_289.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `docs/CYCLE_ACCURACY.md`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (67%)
-- INFERRED: 14 (33%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 69
 
-> 66 nodes
+> 72 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **fetch_etalons.py** (13 connections) — `tools/fetch_etalons.py`
 - **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
 - **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
+- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
 - **extract()** (8 connections) — `tools/demo_corpus.py`
 - **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
 - **fetch()** (7 connections) — `tools/demo_corpus.py`
@@ -28,35 +29,36 @@
 - **fat12_root_files()** (4 connections) — `tools/demo_corpus.py`
 - **msa_to_st()** (4 connections) — `tools/demo_corpus.py`
 - **resolve()** (4 connections) — `tools/demo_corpus.py`
-- **unreadable()** (4 connections) — `tools/demo_corpus.py`
-- *... and 41 more nodes in this community*
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
-- [Community 478](Community_478.md) (22 shared connections)
+- [Community 478](Community_478.md) (27 shared connections)
+- [Community 646](Community_646.md) (10 shared connections)
 - [Community 3](Community_3.md) (8 shared connections)
+- [Community 327](Community_327.md) (7 shared connections)
 - [Community 565](Community_565.md) (7 shared connections)
-- [Community 646](Community_646.md) (7 shared connections)
-- [Community 327](Community_327.md) (5 shared connections)
-- [Community 435](Community_435.md) (4 shared connections)
-- [Community 36](Community_36.md) (3 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 120](Community_120.md) (2 shared connections)
+- [Community 435](Community_435.md) (6 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
 - [Community 171](Community_171.md) (2 shared connections)
-- [Community 576](Community_576.md) (2 shared connections)
-- [Community 97](Community_97.md) (2 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `tools/check_fetch_disk.py`
 - `tools/demo_corpus.py`
 - `tools/fetch_etalons.py`
 - `tools/run_falcon_demos.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 168 (97%)
-- INFERRED: 5 (3%)
+- EXTRACTED: 177 (96%)
+- INFERRED: 8 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,66 +1,64 @@
 # Community 435
 
-> 80 nodes
+> 85 nodes
 
 ## Key Concepts
 
 - **os** (103 connections)
+- **cpu_swap_gate.py** (29 connections) — `tools/cpu_swap_gate.py`
 - **make_hd_image.py** (26 connections) — `tools/make_hd_image.py`
-- **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
-- **run_falcon_ide.py** (23 connections) — `tools/run_falcon_ide.py`
-- **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
-- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
-- **root_sector()** (12 connections) — `tools/make_hd_image.py`
-- **main()** (11 connections) — `tools/drive_oracle.py`
+- **time** (25 connections)
+- **run_perfbench.py** (22 connections) — `tools/run_perfbench.py`
+- **bench_badmood.py** (19 connections) — `tools/bench_badmood.py`
+- **main()** (13 connections) — `tools/bench_badmood.py`
+- **main()** (11 connections) — `tools/cpu_swap_gate.py`
 - **random** (11 connections)
-- **main()** (10 connections) — `tools/run_falcon_ide.py`
-- **scenarios()** (10 connections) — `tools/run_falcon_state.py`
-- **drive_oracle.py** (10 connections) — `tools/drive_oracle.py`
+- **host_info()** (10 connections) — `tools/run_perfbench.py`
 - **generate()** (9 connections) — `tools/make_hd_image.py`
-- **fat16_volume()** (9 connections) — `tools/run_falcon_ide.py`
-- **main()** (9 connections) — `tools/run_falcon_scsi.py`
 - **Server** (8 connections) — `tools/drive_explore.py`
 - **main()** (8 connections) — `tools/drive_explore.py`
-- **part_type()** (8 connections) — `tools/make_hd_image.py`
 - **write_image()** (8 connections) — `tools/make_hd_image.py`
-- **ide_disk()** (8 connections) — `tools/run_falcon_ide.py`
+- **Scenario** (7 connections) — `tools/cpu_swap_gate.py`
+- **scenarios()** (7 connections) — `tools/cpu_swap_gate.py`
 - **run()** (7 connections) — `tools/make_hd_image.py`
-- **scsi_disk()** (7 connections) — `tools/run_falcon_scsi.py`
+- **run()** (7 connections) — `tools/run_perfbench.py`
 - **drive_explore.py** (7 connections) — `tools/drive_explore.py`
-- **run()** (6 connections) — `tools/drive_oracle.py`
+- **platform** (7 connections)
+- **prepare_hatari()** (6 connections) — `tools/bench_badmood.py`
+- **megaste_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
+- **replay_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
 - **find_donor()** (6 connections) — `tools/make_hd_image.py`
-- *... and 55 more nodes in this community*
+- **probe_donor()** (6 connections) — `tools/make_hd_image.py`
+- *... and 60 more nodes in this community*
 
 ## Relationships
 
-- [Community 478](Community_478.md) (61 shared connections)
-- [Community 3](Community_3.md) (28 shared connections)
-- [Community 576](Community_576.md) (17 shared connections)
+- [Community 478](Community_478.md) (74 shared connections)
+- [Community 3](Community_3.md) (20 shared connections)
+- [Community 36](Community_36.md) (16 shared connections)
 - [Community 204](Community_204.md) (14 shared connections)
-- [Community 646](Community_646.md) (12 shared connections)
-- [Community 76](Community_76.md) (8 shared connections)
+- [Community 39](Community_39.md) (9 shared connections)
+- [Community 565](Community_565.md) (8 shared connections)
+- [Community 18](Community_18.md) (8 shared connections)
 - [Community 61](Community_61.md) (7 shared connections)
 - [Community 30](Community_30.md) (7 shared connections)
-- [Community 36](Community_36.md) (6 shared connections)
+- [Community 327](Community_327.md) (6 shared connections)
+- [Community 69](Community_69.md) (6 shared connections)
 - [Community 42](Community_42.md) (6 shared connections)
-- [Community 565](Community_565.md) (4 shared connections)
-- [Community 69](Community_69.md) (4 shared connections)
 
 ## Source Files
 
+- `tools/bench_badmood.py`
+- `tools/cpu_swap_gate.py`
 - `tools/drive_explore.py`
-- `tools/drive_oracle.py`
 - `tools/make_blitter_programs.py`
 - `tools/make_hd_image.py`
-- `tools/run_falcon_ide.py`
-- `tools/run_falcon_scsi.py`
-- `tools/run_falcon_state.py`
-- `tools/run_tt_scsi.py`
+- `tools/run_perfbench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 362 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 359 (97%)
+- INFERRED: 11 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

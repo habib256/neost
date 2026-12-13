@@ -1,6 +1,6 @@
 # App
 
-> God node · 334 connections · `src/gui/App.hpp`
+> God node · 335 connections · `src/gui/App.hpp`
 
 **Community:** [Community 1](Community_1.md)
 
@@ -13,33 +13,33 @@
 - HeatKeyOwner `EXTRACTED`
 
 ### defines
-- kioskSwitchReq `EXTRACTED`
-- resumeAtariReq `EXTRACTED`
-- kioskMenuToggleReq `EXTRACTED`
-- kioskZoomToggleReq `EXTRACTED`
-- saveStateReq `EXTRACTED`
-- loadStateReq `EXTRACTED`
-- loadSlotReq `EXTRACTED`
-- saveSlotReq `EXTRACTED`
-- stateSwitchSlot `EXTRACTED`
-- stateAfterSwitch `EXTRACTED`
-- screenshotReq `EXTRACTED`
-- recordReq `EXTRACTED`
-- recorder `EXTRACTED`
-- nextDiskReq `EXTRACTED`
-- diskSource `EXTRACTED`
-- gameSet `EXTRACTED`
-- gameSetIndex `EXTRACTED`
-- arrowPresses `EXTRACTED`
-- hadFocus `EXTRACTED`
-- openFileReq `EXTRACTED`
-- *…and 200 more `defines` connection(s) not listed (lowest-degree first to go)*
+- showRewind `EXTRACTED`
+- rewindTo `EXTRACTED`
+- joyListen `EXTRACTED`
+- dbgRunTo `EXTRACTED`
+- dbgRunToAddr `EXTRACTED`
+- monoFont `EXTRACTED`
+- showMessages `EXTRACTED`
+- showStates `EXTRACTED`
+- showWelcome `EXTRACTED`
+- showPalette `EXTRACTED`
+- panelFocus `EXTRACTED`
+- panelFocusTries `EXTRACTED`
+- dockLayout `EXTRACTED`
+- themeDirty `EXTRACTED`
+- showBitmap `EXTRACTED`
+- showChips `EXTRACTED`
+- showHeat `EXTRACTED`
+- heatOpts `EXTRACTED`
+- gotoMemReq `EXTRACTED`
+- gotoMemAddr `EXTRACTED`
+- *…and 201 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
 - App::applyConfig() `EXTRACTED`
 - App::midiOutApply() `EXTRACTED`
-- App::applyPeripherals() `EXTRACTED`
 - .switchKioskMode() `EXTRACTED`
+- App::applyPeripherals() `EXTRACTED`
 - .netUsbeeApply() `EXTRACTED`
 - App::cdRomApply() `EXTRACTED`
 - .resolvePath() `EXTRACTED`
@@ -72,8 +72,8 @@
 - SymbolTable `EXTRACTED`
 - CrtParams `EXTRACTED`
 - applyRequests() `INFERRED`
-- FramingLatch `EXTRACTED`
 - Model `EXTRACTED`
+- FramingLatch `EXTRACTED`
 - autoDongleSync() `EXTRACTED`
 - consumeMachineRequests() `INFERRED`
 - consumeStorageRequests() `INFERRED`

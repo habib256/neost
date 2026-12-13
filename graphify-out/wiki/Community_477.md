@@ -1,25 +1,25 @@
 # Community 477
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
+- **.enter()** (7 connections) — `src/io/Hd6301.hpp`
 - **.read()** (6 connections) — `src/io/Hd6301.hpp`
-- **.advance()** (5 connections) — `src/io/Hd6301.hpp`
-- **.ioRead()** (4 connections) — `src/io/Hd6301.hpp`
+- **.read16()** (6 connections) — `src/io/Hd6301.hpp`
 - **.fetch()** (4 connections) — `src/io/Hd6301.hpp`
-- **.pull()** (4 connections) — `src/io/Hd6301.hpp`
 - **Hd6301::step()** (4 connections) — `src/io/Hd6301.cpp`
-- **.run()** (3 connections) — `src/io/Hd6301.hpp`
-- **.frc()** (3 connections) — `src/io/Hd6301.hpp`
-- **.pull16()** (3 connections) — `src/io/Hd6301.hpp`
+- **.stackAll()** (3 connections) — `src/io/Hd6301.hpp`
+- **.fetch16()** (3 connections) — `src/io/Hd6301.hpp`
 - **.serveInterrupt()** (2 connections) — `src/io/Hd6301.hpp`
-- **.startTx()** (2 connections) — `src/io/Hd6301.hpp`
+- **Hd6301::reset()** (2 connections) — `src/io/Hd6301.cpp`
+- **Hd6301::serveInterrupt()** (2 connections) — `src/io/Hd6301.cpp`
 
 ## Relationships
 
-- [Community 402](Community_402.md) (10 shared connections)
-- [Community 111](Community_111.md) (10 shared connections)
+- [Community 111](Community_111.md) (7 shared connections)
+- [Community 402](Community_402.md) (6 shared connections)
+- [Community 574](Community_574.md) (6 shared connections)
 
 ## Source Files
 
@@ -28,8 +28,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 19 (63%)
-- INFERRED: 11 (37%)
+- EXTRACTED: 16 (55%)
+- INFERRED: 13 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

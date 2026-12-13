@@ -21,10 +21,9 @@
 ## Relationships
 
 - [Community 430](Community_430.md) (20 shared connections)
-- [Community 405](Community_405.md) (10 shared connections)
-- [Community 24](Community_24.md) (4 shared connections)
+- [Community 319](Community_319.md) (10 shared connections)
+- [Community 24](Community_24.md) (5 shared connections)
 - [Community 333](Community_333.md) (4 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
 - [Community 150](Community_150.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
 - [Community 372](Community_372.md) (1 shared connections)

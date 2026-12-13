@@ -13,6 +13,7 @@
 - **.runTo()** (13 connections) — `src/core/Crossbar.hpp`
 - **crossbarView()** (13 connections) — `src/core/DebugReport.cpp`
 - **.processSlot()** (12 connections) — `src/core/Crossbar.hpp`
+- **.event()** (12 connections) — `src/core/FalconTrace.hpp`
 - **.render()** (11 connections) — `src/core/Crossbar.hpp`
 - **.sourceNeedsClock()** (11 connections) — `src/core/Crossbar.hpp`
 - **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
@@ -28,23 +29,22 @@
 - **.recordWord()** (7 connections) — `src/core/Crossbar.hpp`
 - **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
 - **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
-- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
 - *... and 157 more nodes in this community*
 
 ## Relationships
 
-- [Community 179](Community_179.md) (9 shared connections)
 - [Community 128](Community_128.md) (9 shared connections)
-- [Community 138](Community_138.md) (8 shared connections)
+- [Community 159](Community_159.md) (7 shared connections)
 - [Community 292](Community_292.md) (7 shared connections)
-- [Community 6](Community_6.md) (6 shared connections)
+- [Community 14](Community_14.md) (7 shared connections)
 - [Community 127](Community_127.md) (5 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 13](Community_13.md) (4 shared connections)
+- [Community 179](Community_179.md) (5 shared connections)
+- [Community 167](Community_167.md) (4 shared connections)
+- [Community 138](Community_138.md) (4 shared connections)
 - [Community 218](Community_218.md) (4 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
 - [Community 172](Community_172.md) (4 shared connections)
 - [Community 630](Community_630.md) (3 shared connections)
+- [Community 634](Community_634.md) (3 shared connections)
 
 ## Source Files
 
@@ -54,14 +54,14 @@
 - `src/core/Crossbar.cpp`
 - `src/core/Crossbar.hpp`
 - `src/core/DebugReport.cpp`
+- `src/core/FalconTrace.hpp`
 - `src/io/Dsp56001.hpp`
 - `src/io/Ikbd.hpp`
-- `tests/crossbar_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 302 (63%)
-- INFERRED: 175 (37%)
+- EXTRACTED: 303 (63%)
+- INFERRED: 180 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

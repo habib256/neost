@@ -1,6 +1,6 @@
 # Community 39
 
-> 75 nodes
+> 80 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,18 @@
 - **host_label()** (5 connections) — `tools/libretro_bench.py`
 - **markdown()** (5 connections) — `tools/libretro_bench.py`
 - **module_sizes()** (5 connections) — `tools/libretro_bench.py`
-- *... and 50 more nodes in this community*
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
-- [Community 478](Community_478.md) (14 shared connections)
-- [Community 102](Community_102.md) (7 shared connections)
-- [Community 76](Community_76.md) (6 shared connections)
+- [Community 478](Community_478.md) (19 shared connections)
+- [Community 646](Community_646.md) (11 shared connections)
+- [Community 435](Community_435.md) (9 shared connections)
 - [Community 3](Community_3.md) (5 shared connections)
 - [Community 36](Community_36.md) (5 shared connections)
-- [Community 435](Community_435.md) (3 shared connections)
-- [Community 576](Community_576.md) (3 shared connections)
 - [Community 565](Community_565.md) (2 shared connections)
-- [Community 646](Community_646.md) (2 shared connections)
 - [Community 327](Community_327.md) (2 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
+- [Community 289](Community_289.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 190 (95%)
-- INFERRED: 9 (5%)
+- EXTRACTED: 192 (94%)
+- INFERRED: 12 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

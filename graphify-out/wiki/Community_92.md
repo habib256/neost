@@ -1,17 +1,17 @@
 # Community 92
 
-> 44 nodes
+> 52 nodes
 
 ## Key Concepts
 
 - **AndroidMenu** (44 connections) — `src/android/AndroidMenu.hpp`
 - **.draw()** (12 connections) — `src/android/AndroidMenu.hpp`
-- **lowerOf()** (4 connections) — `src/android/AndroidMenu.cpp`
+- **Port** (9 connections) — `src/io/PortDevices.hpp`
+- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
 - **main()** (3 connections) — `tests/android_menu_preview.cpp`
 - **.refreshDrives()** (2 connections) — `src/android/AndroidMenu.hpp`
 - **dragScroll()** (2 connections) — `src/android/AndroidMenu.cpp`
 - **.refresh()** (1 connections) — `src/android/AndroidMenu.hpp`
-- **string** (1 connections)
 - **string** (1 connections)
 - **vector** (1 connections)
 - **cartKey** (1 connections) — `src/android/AndroidMenu.hpp`
@@ -29,27 +29,28 @@
 - **importDir** (1 connections) — `src/android/AndroidMenu.hpp`
 - **keysPage** (1 connections) — `src/android/AndroidMenu.hpp`
 - **mounted** (1 connections) — `src/android/AndroidMenu.hpp`
-- *... and 19 more nodes in this community*
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (5 shared connections)
-- [Community 182](Community_182.md) (4 shared connections)
+- [Community 189](Community_189.md) (6 shared connections)
+- [Community 51](Community_51.md) (3 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
 - [Community 191](Community_191.md) (2 shared connections)
-- [Community 189](Community_189.md) (2 shared connections)
-- [Community 445](Community_445.md) (1 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
 
 ## Source Files
 
 - `src/android/AndroidMenu.cpp`
 - `src/android/AndroidMenu.hpp`
+- `src/io/PortDevices.hpp`
 - `tests/android_menu_preview.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (90%)
-- INFERRED: 6 (10%)
+- EXTRACTED: 62 (91%)
+- INFERRED: 6 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---
