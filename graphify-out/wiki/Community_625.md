@@ -1,28 +1,33 @@
 # Community 625
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **JoystickMode** (6 connections) — `src/io/Ikbd.hpp`
-- **JOY_AUTO** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_FIRE** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_KEYCODE** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_MONITOR** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_OFF** (1 connections) — `src/io/Ikbd.hpp`
+- **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
+- **ym_c10_noise_logic.cpp** (8 connections) — `tests/ym_c10_noise_logic.cpp`
+- **setReg()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
+- **testYmC10Noise()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
+- **swing()** (3 connections) — `tests/ym_c10_noise_logic.cpp`
+- **vector** (2 connections)
+- **YM2149** (1 connections)
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `tests/ym_c10_noise_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (70%)
+- INFERRED: 6 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -18,11 +18,10 @@
 
 ## Relationships
 
-- [Community 127](Community_127.md) (5 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
+- [Community 405](Community_405.md) (8 shared connections)
 - [Community 24](Community_24.md) (1 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
 
 ## Source Files
 

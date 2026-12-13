@@ -1,31 +1,31 @@
 # Community 621
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **HeatDockState** (9 connections) — `src/gui/HeatMapWindowState.hpp`
-- **.operator==()** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **docked** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **h** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **node** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **w** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **x** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **y** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **mfp_rx_overrun_logic.cpp** (6 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **testMfpRxOverrun()** (5 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **Checks** (4 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **main()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **.equal()** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **count** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **failures** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
 
 ## Relationships
 
-- [Community 60](Community_60.md) (1 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapWindowState.hpp`
+- `tests/mfp_rx_overrun_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

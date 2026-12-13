@@ -1,29 +1,42 @@
 # Community 485
 
-> 5 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
-- **encode()** (2 connections) — `src/io/Mc146818.hpp`
-- **encodeHour()** (2 connections) — `src/io/Mc146818.hpp`
-- **alarmMatches()** (1 connections) — `src/io/Mc146818.hpp`
-- **periodicTicks()** (1 connections) — `src/io/Mc146818.hpp`
+- **configureMegaCpu()** (6 connections) — `src/web/main_web.cpp`
+- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
+- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
+- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
+- **coldBoot()** (4 connections) — `src/web/main_web.cpp`
+- **.normalizeAutoStartProgram()** (3 connections) — `src/io/GemdosHd.hpp`
+- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
+- **warmBoot()** (2 connections) — `src/web/main_web.cpp`
+- **function** (2 connections)
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 124](Community_124.md) (1 shared connections)
+- [Community 68](Community_68.md) (11 shared connections)
+- [Community 381](Community_381.md) (2 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 301](Community_301.md) (1 shared connections)
+- [Community 613](Community_613.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Mc146818.hpp`
+- `CHANGELOG.md`
+- `src/io/GemdosHd.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 22 (76%)
+- INFERRED: 7 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

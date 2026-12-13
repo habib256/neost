@@ -1,47 +1,56 @@
 # Community 243
 
-> 21 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.dma()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.command()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.finish()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **indexes** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **live** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **7zDec.c** (21 connections) — `extern/lzma/7zDec.c`
+- **SzFolder_Decode2()** (14 connections) — `extern/lzma/7zDec.c`
+- **SzAr_DecodeFolder()** (11 connections) — `extern/lzma/7zDec.c`
+- **Bcj2.h** (9 connections) — `extern/lzma/Bcj2.h`
+- **UInt64** (9 connections) — `extern/lzma/7zTypes.h`
+- **SzDecodeCopy()** (6 connections) — `extern/lzma/7zDec.c`
+- **ILookInStreamPtr** (6 connections)
+- **IS_MAIN_METHOD()** (5 connections) — `extern/lzma/7zDec.c`
+- **IS_SUPPORTED_CODER()** (5 connections) — `extern/lzma/7zDec.c`
+- **CheckSupportedFolder()** (4 connections) — `extern/lzma/7zDec.c`
+- **Bcj2.c** (4 connections) — `extern/lzma/Bcj2.c`
+- **ReadByte()** (3 connections) — `extern/lzma/7zDec.c`
+- **Bcj2Dec_Init()** (3 connections) — `extern/lzma/Bcj2.c`
+- **CSzFolder** (2 connections)
+- **UInt32** (2 connections)
+- **CBcj2Dec** (2 connections) — `extern/lzma/Bcj2.h`
+- **CSzCoderInfo** (1 connections)
+- **CSzAr** (1 connections)
+- **CBcj2Enc** (1 connections) — `extern/lzma/Bcj2.h`
+- **CBcj2Enc_ip_signed** (1 connections) — `extern/lzma/Bcj2.h`
+- **CBcj2Enc_ip_unsigned** (1 connections) — `extern/lzma/Bcj2.h`
+- **CBcj2Prob** (1 connections) — `extern/lzma/Bcj2.h`
+- **EBcj2Enc_FinishMode** (1 connections) — `extern/lzma/Bcj2.h`
+- **IByteInPtr** (1 connections)
 
 ## Relationships
 
-- [Community 195](Community_195.md) (4 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 571](Community_571.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 349](Community_349.md) (17 shared connections)
+- [Community 164](Community_164.md) (9 shared connections)
+- [Community 101](Community_101.md) (5 shared connections)
+- [Community 305](Community_305.md) (4 shared connections)
+- [Community 263](Community_263.md) (2 shared connections)
+- [Community 285](Community_285.md) (2 shared connections)
+- [Community 131](Community_131.md) (2 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_written_marks_logic.cpp`
+- `extern/lzma/7zDec.c`
+- `extern/lzma/7zTypes.h`
+- `extern/lzma/Bcj2.c`
+- `extern/lzma/Bcj2.h`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (84%)
-- INFERRED: 6 (16%)
+- EXTRACTED: 74 (95%)
+- INFERRED: 4 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

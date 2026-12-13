@@ -1,26 +1,25 @@
 # Community 719
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Steem SSE, second témoin** (5 connections) — `docs/STEEM_DIVERGENCES.md`
-- **Comparer les images** (1 connections) — `docs/STEEM_DIVERGENCES.md`
-- **Corrigé dans NeoST** (1 connections) — `docs/STEEM_DIVERGENCES.md`
-- **À instruire** (1 connections) — `docs/STEEM_DIVERGENCES.md`
-- **Écarté** (1 connections) — `docs/STEEM_DIVERGENCES.md`
+- **Checks** (4 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **failures** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/STEEM_DIVERGENCES.md`
+- `tests/ikbd_irq_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,42 +1,51 @@
 # Community 288
 
-> 17 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
-- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
-- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
-- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
-- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
-- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
-- **3. Réglages de la borne — `/etc/neost-kiosk.conf`** (2 connections) — `packaging/raspberry/README.md`
-- **Verrouillage pour une expo publique** (2 connections) — `packaging/raspberry/README.md`
-- **1. Ce que la borne enlève, et ce que ça rapporte** (1 connections) — `packaging/raspberry/README.md`
-- **2.a — Voie automatique : tout préparer sur la carte SD (recommandé)** (1 connections) — `packaging/raspberry/README.md`
-- **2.b — Voie manuelle** (1 connections) — `packaging/raspberry/README.md`
-- **5. Rattrapage — si la borne ne démarre plus** (1 connections) — `packaging/raspberry/README.md`
-- **Bluetooth (`install_kiosk.sh --bluetooth-audio`)** (1 connections) — `packaging/raspberry/README.md`
-- **Fichiers de ce dossier** (1 connections) — `packaging/raspberry/README.md`
-- **HDMI (défaut, `install_kiosk.sh` sans option)** (1 connections) — `packaging/raspberry/README.md`
-- **Le binaire compte autant que le système** (1 connections) — `packaging/raspberry/README.md`
-- **Survivre aux coupures de courant** (1 connections) — `packaging/raspberry/README.md`
+- **UsbDevice.cpp** (23 connections) — `src/io/UsbDevice.cpp`
+- **.bulk()** (7 connections) — `src/io/UsbDevice.hpp`
+- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
+- **.report()** (5 connections) — `src/io/UsbDevice.hpp`
+- **.transfer()** (5 connections) — `src/io/UsbDevice.hpp`
+- **Result** (5 connections)
+- **.attach()** (4 connections) — `src/io/UsbDevice.hpp`
+- **.descriptor()** (4 connections) — `src/io/UsbDevice.hpp`
+- **.scsi()** (4 connections) — `src/io/UsbDevice.hpp`
+- **UsbDevice::setup()** (4 connections) — `src/io/UsbDevice.cpp`
+- **.control()** (3 connections) — `src/io/UsbDevice.hpp`
+- **le16()** (3 connections) — `src/io/UsbDevice.cpp`
+- **le32()** (3 connections) — `src/io/UsbDevice.cpp`
+- **.keyEvent()** (2 connections) — `src/io/UsbDevice.hpp`
+- **.mouseEvent()** (2 connections) — `src/io/UsbDevice.hpp`
+- **UsbDevice::reset()** (2 connections) — `src/io/UsbDevice.cpp`
+- **UsbDevice::tick()** (2 connections) — `src/io/UsbDevice.cpp`
+- **be32()** (2 connections) — `src/io/UsbDevice.cpp`
+- **put32()** (2 connections) — `src/io/UsbDevice.cpp`
+- **string** (2 connections)
+- **vector** (2 connections)
+- **Kind** (2 connections)
+- **UsbDevice::~UsbDevice()** (1 connections) — `src/io/UsbDevice.cpp`
 
 ## Relationships
 
-- [Community 699](Community_699.md) (3 shared connections)
-- [Community 483](Community_483.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
+- [Community 22](Community_22.md) (12 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `packaging/raspberry/README.md`
+- `src/io/UsbDevice.cpp`
+- `src/io/UsbDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (77%)
-- INFERRED: 5 (23%)
+- EXTRACTED: 54 (92%)
+- INFERRED: 5 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

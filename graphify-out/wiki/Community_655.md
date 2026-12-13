@@ -1,29 +1,30 @@
 # Community 655
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **.resume()** (5 connections) — `src/core/EmuFiber.hpp`
-- **.switchToFiber()** (3 connections) — `src/core/EmuFiber.hpp`
-- **EmuFiber::abort()** (2 connections) — `src/core/EmuFiber.cpp`
-- **function** (1 connections)
+- **FloppyActivity** (10 connections) — `src/io/Fdc.hpp`
+- **Idle** (1 connections) — `src/io/Fdc.hpp`
+- **Motor** (1 connections) — `src/io/Fdc.hpp`
+- **Read** (1 connections) — `src/io/Fdc.hpp`
+- **Write** (1 connections) — `src/io/Fdc.hpp`
 
 ## Relationships
 
-- [Community 406](Community_406.md) (2 shared connections)
-- [Community 59](Community_59.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
+- [Community 301](Community_301.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (62%)
-- INFERRED: 3 (38%)
+- EXTRACTED: 7 (78%)
+- INFERRED: 2 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

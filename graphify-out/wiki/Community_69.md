@@ -1,69 +1,62 @@
 # Community 69
 
-> 32 nodes
+> 66 nodes
 
 ## Key Concepts
 
-- **.check()** (48 connections) — `src/core/StateArchive.hpp`
-- **.serializeVidelFrame()** (12 connections) — `src/core/Shifter.hpp`
-- **.serialize()** (11 connections) — `src/core/Cpu68k.hpp`
-- **.serialize()** (11 connections) — `src/core/Crossbar.hpp`
-- **.serializeState()** (11 connections) — `src/core/Cpu68k.cpp`
-- **.serializeTtVideo()** (9 connections) — `src/core/Shifter.hpp`
-- **.objVec()** (9 connections) — `src/core/StateArchive.hpp`
-- **.serialize()** (8 connections) — `src/io/FalconNvram.hpp`
-- **.serializeFpu()** (7 connections) — `src/core/Cpu68k.cpp`
-- **.serialize030()** (6 connections) — `src/core/Cpu68k.cpp`
-- **.serialize040()** (6 connections) — `src/core/Cpu68k.cpp`
-- **.serializePixelModel()** (6 connections) — `src/core/Shifter.hpp`
-- **StateArchive** (6 connections)
-- **Ikbd::serializeMcu()** (5 connections) — `src/io/IkbdMcu.cpp`
-- **.serializeRegisters()** (5 connections) — `src/core/Cpu68k.cpp`
-- **.serialize()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **Shifter::beginTtFrame()** (5 connections) — `src/core/Shifter.cpp`
-- **.serializeCounterWrites()** (4 connections) — `src/core/Shifter.hpp`
-- **.serializeGenerator()** (4 connections) — `src/core/YM2149.hpp`
-- **.configureTtFrame()** (3 connections) — `src/core/Shifter.hpp`
-- **StateArchive** (3 connections)
-- **.pendingDac()** (2 connections) — `src/core/Crossbar.hpp`
-- **.videlFrameShown()** (2 connections) — `src/core/Shifter.hpp`
-- **.irqDeliverable()** (2 connections) — `src/core/Cpu68k.cpp`
-- **.is040()** (2 connections) — `src/core/Cpu68k.cpp`
-- *... and 7 more nodes in this community*
+- **run_falcon_demos.py** (35 connections) — `tools/run_falcon_demos.py`
+- **demo_corpus.py** (22 connections) — `tools/demo_corpus.py`
+- **fetch_etalons.py** (13 connections) — `tools/fetch_etalons.py`
+- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
+- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
+- **extract()** (8 connections) — `tools/demo_corpus.py`
+- **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
+- **fetch()** (7 connections) — `tools/demo_corpus.py`
+- **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
+- **case_relative_open()** (7 connections) — `tools/run_falcon_demos.py`
+- **fetch_corpus()** (7 connections) — `tools/run_falcon_demos.py`
+- **run()** (7 connections) — `tools/run_falcon_demos.py`
+- **run_title()** (7 connections) — `tools/run_falcon_demos.py`
+- **adopt_download()** (6 connections) — `tools/fetch_etalons.py`
+- **download()** (5 connections) — `tools/demo_corpus.py`
+- **download_zip_member()** (5 connections) — `tools/fetch_etalons.py`
+- **fetch_entry()** (5 connections) — `tools/fetch_etalons.py`
+- **images_in()** (5 connections) — `tools/fetch_etalons.py`
+- **falcon_nvram_hex()** (5 connections) — `tools/run_falcon_demos.py`
+- **frame_hash()** (5 connections) — `tools/run_falcon_demos.py`
+- **main()** (5 connections) — `tools/run_falcon_demos.py`
+- **fat12_root_files()** (4 connections) — `tools/demo_corpus.py`
+- **msa_to_st()** (4 connections) — `tools/demo_corpus.py`
+- **resolve()** (4 connections) — `tools/demo_corpus.py`
+- **unreadable()** (4 connections) — `tools/demo_corpus.py`
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [Community 292](Community_292.md) (15 shared connections)
-- [Community 125](Community_125.md) (9 shared connections)
-- [Community 452](Community_452.md) (8 shared connections)
-- [Community 163](Community_163.md) (8 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 5](Community_5.md) (7 shared connections)
-- [Community 24](Community_24.md) (4 shared connections)
-- [Community 133](Community_133.md) (4 shared connections)
-- [Community 46](Community_46.md) (4 shared connections)
-- [Community 127](Community_127.md) (4 shared connections)
-- [Community 360](Community_360.md) (3 shared connections)
-- [Community 583](Community_583.md) (3 shared connections)
+- [Community 478](Community_478.md) (22 shared connections)
+- [Community 3](Community_3.md) (8 shared connections)
+- [Community 565](Community_565.md) (7 shared connections)
+- [Community 646](Community_646.md) (7 shared connections)
+- [Community 327](Community_327.md) (5 shared connections)
+- [Community 435](Community_435.md) (4 shared connections)
+- [Community 36](Community_36.md) (3 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 120](Community_120.md) (2 shared connections)
+- [Community 171](Community_171.md) (2 shared connections)
+- [Community 576](Community_576.md) (2 shared connections)
+- [Community 97](Community_97.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Crossbar.hpp`
-- `src/core/PsgAdcTap.hpp`
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/ShifterPixels.hpp`
-- `src/core/StateArchive.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/FalconNvram.hpp`
-- `src/io/IkbdMcu.cpp`
+- `tools/check_fetch_disk.py`
+- `tools/demo_corpus.py`
+- `tools/fetch_etalons.py`
+- `tools/run_falcon_demos.py`
 
 ## Audit Trail
 
-- EXTRACTED: 63 (40%)
-- INFERRED: 94 (60%)
+- EXTRACTED: 168 (97%)
+- INFERRED: 5 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

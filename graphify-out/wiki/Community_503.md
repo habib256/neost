@@ -1,41 +1,32 @@
 # Community 503
 
-> 14 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.BrgControlRig()** (6 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **vector** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
+- **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
+- **.frame()** (4 connections) — `src/net/NatBackend.cpp`
+- **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
+- **.qname()** (3 connections) — `src/net/NatBackend.cpp`
+- **string** (3 connections)
+- **.rd16()** (2 connections) — `src/net/NatBackend.cpp`
+- **map** (1 connections)
+- **time_point** (1 connections)
+- **asked** (1 connections) — `src/net/NatBackend.cpp`
+- **on** (1 connections) — `src/net/NatBackend.cpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 81](Community_81.md) (3 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 40](Community_40.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_brg_control_logic.cpp`
+- `src/net/NatBackend.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (72%)
-- INFERRED: 8 (28%)
+- EXTRACTED: 16 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

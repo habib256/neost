@@ -1,6 +1,6 @@
 # Community 37
 
-> 48 nodes
+> 49 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **Scan** (8 connections) — `src/gui/RomsWindow.cpp`
 - **inspectRom()** (8 connections) — `src/core/FirmwareCatalog.cpp`
 - **testLevels()** (8 connections) — `tests/levels_logic.cpp`
+- **chosen()** (7 connections) — `src/gui/RomsWindow.cpp`
 - **RomVerdict** (6 connections) — `src/core/FirmwareCatalog.hpp`
 - **romLabel()** (6 connections) — `src/core/FirmwareCatalog.cpp`
 - **romMachines()** (6 connections) — `src/core/FirmwareCatalog.cpp`
@@ -28,21 +29,18 @@
 - **string** (2 connections)
 - **string** (2 connections)
 - **size_t** (1 connections)
-- **vector** (1 connections)
-- *... and 23 more nodes in this community*
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (10 shared connections)
+- [Community 573](Community_573.md) (17 shared connections)
 - [Community 118](Community_118.md) (8 shared connections)
-- [Community 573](Community_573.md) (7 shared connections)
-- [Community 65](Community_65.md) (4 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
-- [Community 223](Community_223.md) (2 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
+- [Community 405](Community_405.md) (8 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
+- [Community 588](Community_588.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 - [Community 624](Community_624.md) (1 shared connections)
 - [Community 399](Community_399.md) (1 shared connections)
-- [Community 611](Community_611.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 95 (86%)
-- INFERRED: 15 (14%)
+- EXTRACTED: 97 (85%)
+- INFERRED: 17 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

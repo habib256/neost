@@ -1,30 +1,29 @@
 # Community 643
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
-- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
-- **Rtc** (1 connections)
-- **clock** (1 connections) — `tests/rtc_long_phase_logic.cpp`
-- **rtc** (1 connections) — `tests/rtc_long_phase_logic.cpp`
+- **Rig** (7 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **.Rig()** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **Blitter** (1 connections)
+- **Bus** (1 connections)
+- **blitter** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **bus** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
 
 ## Relationships
 
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
-- [Community 614](Community_614.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/rtc_long_phase_logic.cpp`
+- `tests/blitter_reset_retention_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (62%)
-- INFERRED: 3 (38%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

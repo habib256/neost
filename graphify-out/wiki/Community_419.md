@@ -1,39 +1,41 @@
 # Community 419
 
-> 11 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **DateTime** (2 connections)
-- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **Rtc** (1 connections)
+- **presentFrame()** (8 connections) — `src/web/main_web.cpp`
+- **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
+- **neost_web_parked_frame()** (5 connections) — `src/web/main_web.cpp`
+- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
+- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
+- **touchRight()** (5 connections) — `src/web/main_web.cpp`
+- **neost_touch_buttons()** (4 connections) — `src/web/main_web.cpp`
+- **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
+- **Plein écran WASM : zoom adaptatif (2026-08-11)** (4 connections) — `CHANGELOG.md`
+- **displaySize()** (3 connections) — `src/web/main_web.cpp`
+- **syncCanvasSize()** (3 connections) — `src/web/main_web.cpp`
+- **drawScreen()** (2 connections) — `src/web/main_web.cpp`
+- **uploadFrame()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 177](Community_177.md) (4 shared connections)
-- [Community 290](Community_290.md) (3 shared connections)
-- [Community 614](Community_614.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
+- [Community 68](Community_68.md) (16 shared connections)
+- [Community 245](Community_245.md) (4 shared connections)
+- [Community 613](Community_613.md) (2 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 301](Community_301.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/rtc_long_elapsed_logic.cpp`
+- `CHANGELOG.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (65%)
-- INFERRED: 9 (35%)
+- EXTRACTED: 36 (90%)
+- INFERRED: 4 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

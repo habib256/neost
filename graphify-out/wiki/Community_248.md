@@ -1,40 +1,54 @@
 # Community 248
 
-> 18 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **Options** (19 connections) — `src/core/HeatMapView.hpp`
-- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
-- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
-- **fadeFrames** (1 connections) — `src/core/HeatMapView.hpp`
-- **fill** (1 connections) — `src/core/HeatMapView.hpp`
-- **glow** (1 connections) — `src/core/HeatMapView.hpp`
-- **inspector** (1 connections) — `src/core/HeatMapView.hpp`
-- **minimap** (1 connections) — `src/core/HeatMapView.hpp`
-- **regions** (1 connections) — `src/core/HeatMapView.hpp`
-- **rowCells** (1 connections) — `src/core/HeatMapView.hpp`
-- **show** (1 connections) — `src/core/HeatMapView.hpp`
-- **showCartIo** (1 connections) — `src/core/HeatMapView.hpp`
-- **showRom** (1 connections) — `src/core/HeatMapView.hpp`
-- **showTtRam** (1 connections) — `src/core/HeatMapView.hpp`
-- **stRamBanks** (1 connections) — `src/core/HeatMapView.hpp`
-- **symbols** (1 connections) — `src/core/HeatMapView.hpp`
-- **trail** (1 connections) — `src/core/HeatMapView.hpp`
-- **video** (1 connections) — `src/core/HeatMapView.hpp`
+- **testHostFrontend()** (13 connections) — `tests/host_frontend_logic.cpp`
+- **KeyGate** (8 connections) — `src/gui/StKeys.hpp`
+- **HeldKeys** (8 connections) — `src/gui/StKeys.hpp`
+- **DesktopKeyboard** (6 connections) — `src/gui/StKeys.hpp`
+- **.event()** (5 connections) — `src/gui/StKeys.hpp`
+- **MenuInputGate** (3 connections) — `src/gui/NavRepeat.hpp`
+- **.filter()** (3 connections) — `src/gui/NavRepeat.hpp`
+- **.release()** (3 connections) — `src/gui/StKeys.hpp`
+- **.onScreen()** (2 connections) — `src/gui/StKeys.hpp`
+- **.physical()** (2 connections) — `src/gui/StKeys.hpp`
+- **.press()** (2 connections) — `src/gui/StKeys.hpp`
+- **.hold()** (2 connections) — `src/gui/StKeys.hpp`
+- **.keep()** (2 connections) — `src/gui/StKeys.hpp`
+- **.held()** (1 connections) — `src/gui/StKeys.hpp`
+- **.release()** (1 connections) — `src/gui/StKeys.hpp`
+- **array** (1 connections)
+- **pair** (1 connections)
+- **vector** (1 connections)
+- **KeyCount** (1 connections)
+- **blocked_** (1 connections) — `src/gui/NavRepeat.hpp`
+- **held_** (1 connections) — `src/gui/StKeys.hpp`
+- **holding_** (1 connections) — `src/gui/StKeys.hpp`
+- **kept_** (1 connections) — `src/gui/StKeys.hpp`
 
 ## Relationships
 
-- [Community 65](Community_65.md) (2 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 93](Community_93.md) (3 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 157](Community_157.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
+- [Community 134](Community_134.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/gui/NavRepeat.hpp`
+- `src/gui/StKeys.hpp`
+- `tests/host_frontend_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 29 (69%)
+- INFERRED: 13 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

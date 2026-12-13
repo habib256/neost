@@ -4,36 +4,37 @@
 
 ## Key Concepts
 
-- **StatusRegister** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira::disassembleSR()** (2 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
-- **c** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **ipl** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **m** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **n** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **s** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **t0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **t1** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **v** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **x** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **z** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **StKeysSymbolic.cpp** (7 connections) — `src/gui/StKeysSymbolic.cpp`
+- **StKeys.cpp** (6 connections) — `src/gui/StKeys.cpp`
+- **scancodeFor()** (5 connections) — `src/gui/StKeys.cpp`
+- **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
+- **hostKeyName()** (3 connections) — `src/gui/StKeys.cpp`
+- **setCountryFromTos()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
+- **utf8First()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
+- **positionalScancode()** (2 connections) — `src/gui/StKeys.cpp`
+- **setKeyNameHook()** (2 connections) — `src/gui/StKeys.cpp`
+- **symbolicDefault()** (2 connections) — `src/gui/StKeysSymbolic.cpp`
+- **KeyNameHook** (2 connections) — `src/gui/StKeys.hpp`
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 424](Community_424.md) (1 shared connections)
-- [Community 2](Community_2.md) (1 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraDasm_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `src/gui/StKeys.cpp`
+- `src/gui/StKeys.hpp`
+- `src/gui/StKeysSymbolic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 19 (76%)
+- INFERRED: 6 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

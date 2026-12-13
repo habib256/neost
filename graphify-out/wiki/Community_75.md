@@ -1,6 +1,6 @@
 # Community 75
 
-> 35 nodes
+> 36 nodes
 
 ## Key Concepts
 
@@ -17,6 +17,7 @@
 - **isAbsolute()** (6 connections) — `src/util/HostPath.cpp`
 - **rootPrefixLen()** (6 connections) — `src/util/HostPath.cpp`
 - **stripTrailingSep()** (6 connections) — `src/util/HostPath.cpp`
+- **system_error** (6 connections)
 - **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
 - **Precomp** (4 connections) — `src/util/HostPath.cpp`
 - **profilesDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
@@ -28,23 +29,22 @@
 - **neost::hostpath::precomposeUtf8()** (2 connections) — `src/util/HostPath.cpp`
 - **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
 - **direct** (2 connections)
-- **function** (1 connections)
-- *... and 10 more nodes in this community*
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 65](Community_65.md) (6 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 573](Community_573.md) (6 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
 - [Community 487](Community_487.md) (1 shared connections)
-- [Community 583](Community_583.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 304](Community_304.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 151](Community_151.md) (1 shared connections)
 - [Community 206](Community_206.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,7 +56,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 87 (95%)
+- EXTRACTED: 92 (95%)
 - INFERRED: 5 (5%)
 - AMBIGUOUS: 0 (0%)
 

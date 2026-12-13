@@ -4,45 +4,36 @@
 
 ## Key Concepts
 
-- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
-- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
-- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
-- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **emscripten** (2 connections)
-- **mman** (1 connections)
-- **pthread** (1 connections)
-- **ucontext** (1 connections)
+- **appimage_ls.py** (9 connections) — `tools/appimage_ls.py`
+- **names_of()** (7 connections) — `tools/appimage_ls.py`
+- **metadata()** (6 connections) — `tools/appimage_ls.py`
+- **squashfs()** (6 connections) — `tools/check_net_helpers.py`
+- **AppImageCases** (5 connections) — `tools/check_net_helpers.py`
+- **.names()** (5 connections) — `tools/check_net_helpers.py`
+- **superblock()** (4 connections) — `tools/appimage_ls.py`
+- **.test_inflated_block_is_bounded()** (4 connections) — `tools/check_net_helpers.py`
+- **.test_names_are_listed()** (3 connections) — `tools/check_net_helpers.py`
+- **.test_tables_outside_the_file()** (3 connections) — `tools/check_net_helpers.py`
+- **main()** (2 connections) — `tools/appimage_ls.py`
+- **Offset du superbloc squashfs 4.0/gzip, ou None.** (1 connections) — `tools/appimage_ls.py`
+- **Concatène les blocs de métadonnées squashfs de [start, end). Format d'un bloc :…** (1 connections) — `tools/appimage_ls.py`
+- **ELF factice + superbloc squashfs 4.0/gzip + blocs de métadonnées.** (1 connections) — `tools/check_net_helpers.py`
 
 ## Relationships
 
-- [Community 59](Community_59.md) (7 shared connections)
-- [Community 64](Community_64.md) (2 shared connections)
-- [Community 655](Community_655.md) (2 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
-- [Community 196](Community_196.md) (2 shared connections)
-- [Community 304](Community_304.md) (2 shared connections)
-- [Community 647](Community_647.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
-- [Community 354](Community_354.md) (1 shared connections)
+- [Community 478](Community_478.md) (6 shared connections)
+- [Community 3](Community_3.md) (5 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `tools/appimage_ls.py`
+- `tools/check_net_helpers.py`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 35 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

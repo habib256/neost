@@ -1,47 +1,56 @@
 # Community 543
 
-> 17 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
-- **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
-- **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.hardReset()** (59 connections) — `src/core/Machine.hpp`
+- **.reset()** (53 connections) — `src/core/Machine.hpp`
+- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (11 connections) — `docs/IMPLEMENTED.md`
+- **.resetFalconIo()** (10 connections) — `src/core/Bus.hpp`
+- **.setMegaSteSpeed()** (9 connections) — `src/core/Cpu68k.hpp`
+- **.abortParked_()** (5 connections) — `src/core/Machine.hpp`
 - **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
-- **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
-- **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
-- **YM2149** (1 connections)
-- **acc_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **accN_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **dc_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **kHpfPerStep** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **kMaxStepsPerSample** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **last_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **primed_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **step_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **ym_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Refermés** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.processIack()** (4 connections) — `src/io/Scc.hpp`
+- **.reset()** (4 connections) — `src/io/Scu.hpp`
+- **.setSpeakerGate()** (3 connections) — `src/core/Crossbar.hpp`
+- **.syncState()** (3 connections) — `src/io/Scu.hpp`
+- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 28](Community_28.md) (3 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 10](Community_10.md) (22 shared connections)
+- [Community 24](Community_24.md) (9 shared connections)
+- [Community 14](Community_14.md) (7 shared connections)
+- [Community 27](Community_27.md) (6 shared connections)
+- [Community 9](Community_9.md) (5 shared connections)
+- [Community 85](Community_85.md) (5 shared connections)
+- [Community 87](Community_87.md) (5 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
+- [Community 163](Community_163.md) (4 shared connections)
+- [Community 451](Community_451.md) (3 shared connections)
+- [Community 133](Community_133.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/Machine.hpp`
 - `src/core/PsgAdcTap.hpp`
+- `src/io/Scc.hpp`
+- `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (69%)
-- INFERRED: 11 (31%)
+- EXTRACTED: 31 (20%)
+- INFERRED: 124 (80%)
 - AMBIGUOUS: 0 (0%)
 
 ---

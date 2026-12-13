@@ -6,10 +6,10 @@
 
 - **SymbolTable** (23 connections) — `src/core/Symbols.hpp`
 - **Symbols.cpp** (18 connections) — `src/core/Symbols.cpp`
-- **.nameFor()** (9 connections) — `src/core/Symbols.hpp`
 - **.load()** (8 connections) — `src/core/Symbols.hpp`
 - **.lookup()** (8 connections) — `src/core/Symbols.hpp`
 - **.loadTosProgram()** (7 connections) — `src/core/Symbols.hpp`
+- **sstream** (7 connections)
 - **string** (6 connections)
 - **Sym** (5 connections) — `src/core/Symbols.hpp`
 - **.loadSymText()** (5 connections) — `src/core/Symbols.hpp`
@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Community 121](Community_121.md) (5 shared connections)
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 182](Community_182.md) (3 shared connections)
-- [Community 583](Community_583.md) (3 shared connections)
+- [Community 121](Community_121.md) (7 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
 - [Community 221](Community_221.md) (2 shared connections)
-- [Community 65](Community_65.md) (2 shared connections)
+- [Community 151](Community_151.md) (2 shared connections)
+- [Community 427](Community_427.md) (2 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 124](Community_124.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 300](Community_300.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 58 (75%)
-- INFERRED: 19 (25%)
+- EXTRACTED: 64 (82%)
+- INFERRED: 14 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

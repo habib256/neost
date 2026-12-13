@@ -1,33 +1,34 @@
 # Community 562
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **parse()** (10 connections) — `tools/midi_simplify.py`
-- **.smf()** (9 connections) — `tools/check_compare_titles.py`
-- **.test_midi_pedal_during_the_final_held_note()** (3 connections) — `tools/check_compare_titles.py`
-- **.test_simplifier_rejects_independent_sequences()** (3 connections) — `tools/check_compare_titles.py`
-- **.test_simplifier_skips_unknown_chunks()** (3 connections) — `tools/check_compare_titles.py`
-- **.test_smf_rejects_missing_or_truncated_tracks()** (3 connections) — `tools/check_compare_titles.py`
-- **.test_smf_type_two_is_not_one_timeline()** (3 connections) — `tools/check_compare_titles.py`
-- **Réunit les pistes et garde la durée totale, silences de fin compris.** (1 connections) — `tools/midi_simplify.py`
+- **Rig** (10 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **.run()** (3 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **scheduler** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 207](Community_207.md) (7 shared connections)
-- [Community 18](Community_18.md) (6 shared connections)
-- [Community 373](Community_373.md) (6 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/midi_simplify.py`
+- `tests/ikbd_irq_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (83%)
+- INFERRED: 2 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

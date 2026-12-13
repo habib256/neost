@@ -1,19 +1,16 @@
 # Community 325
 
-> 24 nodes
+> 21 nodes
 
 ## Key Concepts
 
 - **AviWriter** (35 connections) — `src/util/AviWriter.hpp`
 - **.open()** (8 connections) — `src/util/AviWriter.hpp`
-- **.start()** (7 connections) — `src/gui/VideoRecorder.hpp`
 - **.close()** (3 connections) — `src/util/AviWriter.hpp`
 - **.header()** (3 connections) — `src/util/AviWriter.hpp`
-- **.frames()** (2 connections) — `src/util/AviWriter.hpp`
 - **.~AviWriter()** (2 connections) — `src/util/AviWriter.hpp`
 - **.AviWriter()** (1 connections) — `src/util/AviWriter.hpp`
 - **.operator=()** (1 connections) — `src/util/AviWriter.hpp`
-- **string** (1 connections)
 - **string** (1 connections)
 - **FILE** (1 connections)
 - **vector** (1 connections)
@@ -37,18 +34,15 @@
 - [Community 281](Community_281.md) (2 shared connections)
 - [Community 759](Community_759.md) (1 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/VideoRecorder.hpp`
 - `src/util/AviWriter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (78%)
-- INFERRED: 11 (22%)
+- EXTRACTED: 36 (82%)
+- INFERRED: 8 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

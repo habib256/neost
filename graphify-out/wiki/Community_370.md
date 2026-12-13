@@ -4,45 +4,50 @@
 
 ## Key Concepts
 
-- **Parser** (16 connections) — `src/audio/MidiMessageParser.hpp`
-- **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
-- **.byteAt()** (5 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
-- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
-- **size_t** (1 connections)
-- **vector** (1 connections)
-- **data_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **got_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **inSysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **kMaxSysex** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **needed_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **status_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **sysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **sysexTooLong_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **.now()** (37 connections) — `src/core/Scheduler.hpp`
+- **testBlitterRmw()** (14 connections) — `tests/blitter_rmw_logic.cpp`
+- **Machine::stepInstruction()** (12 connections) — `src/core/Machine.cpp`
+- **Machine::runFrameBody_()** (11 connections) — `src/core/Machine.cpp`
+- **.load()** (6 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.load()** (6 connections) — `tests/ikbd_response_logic.cpp`
+- **.save()** (5 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.save()** (5 connections) — `tests/ikbd_response_logic.cpp`
+- **.endRun()** (5 connections) — `src/core/Scheduler.hpp`
+- **.beginFrame_()** (4 connections) — `src/core/Machine.hpp`
+- **.finalizeFrame_()** (4 connections) — `src/core/Machine.hpp`
+- **.beginRun()** (3 connections) — `src/core/Scheduler.hpp`
+- **main()** (2 connections) — `tests/blitter_rmw_logic.cpp`
+- **vector** (2 connections)
+- **vector** (2 connections)
 
 ## Relationships
 
-- [Community 157](Community_157.md) (3 shared connections)
-- [Community 196](Community_196.md) (2 shared connections)
-- [Community 408](Community_408.md) (2 shared connections)
-- [Community 583](Community_583.md) (2 shared connections)
-- [Community 90](Community_90.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 699](Community_699.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
-- [Community 671](Community_671.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
+- [Community 451](Community_451.md) (15 shared connections)
+- [Community 24](Community_24.md) (11 shared connections)
+- [Community 10](Community_10.md) (9 shared connections)
+- [Community 437](Community_437.md) (6 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 95](Community_95.md) (3 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 282](Community_282.md) (3 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 301](Community_301.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
 
 ## Source Files
 
-- `src/audio/GmSynth.cpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/MidiMessageParser.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Scheduler.hpp`
+- `tests/blitter_rmw_logic.cpp`
+- `tests/ikbd_cpu_serial_logic.cpp`
+- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (73%)
-- INFERRED: 8 (27%)
+- EXTRACTED: 34 (34%)
+- INFERRED: 66 (66%)
 - AMBIGUOUS: 0 (0%)
 
 ---

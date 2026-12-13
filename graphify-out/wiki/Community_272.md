@@ -33,7 +33,7 @@
 - [Community 86](Community_86.md) (2 shared connections)
 - [Community 6](Community_6.md) (2 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 583](Community_583.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 

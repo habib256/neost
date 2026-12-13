@@ -1,78 +1,78 @@
 # Community 405
 
-> 152 nodes
+> 250 nodes
 
 ## Key Concepts
 
 - **cstdio** (299 connections)
 - **vector** (281 connections)
+- **algorithm** (161 connections)
+- **cstring** (112 connections)
+- **filesystem** (92 connections)
 - **Mfp.hpp** (89 connections) — `src/io/Mfp.hpp`
+- **Machine.hpp** (84 connections) — `src/core/Machine.hpp`
+- **Pacing.hpp** (78 connections) — `src/core/Pacing.hpp`
+- **memory** (70 connections)
+- **Scheduler.hpp** (67 connections) — `src/core/Scheduler.hpp`
+- **StateArchive.hpp** (66 connections) — `src/core/StateArchive.hpp`
+- **fstream** (57 connections)
+- **functional** (57 connections)
+- **Machine.hpp** (53 connections) — `src/core/Machine.hpp`
 - **Scc.hpp** (47 connections) — `src/io/Scc.hpp`
+- **Fdc.hpp** (46 connections) — `src/io/Fdc.hpp`
+- **cmath** (46 connections)
+- **YM2149.hpp** (34 connections) — `src/core/YM2149.hpp`
 - **Ikbd.hpp** (33 connections) — `src/io/Ikbd.hpp`
-- **utility** (30 connections)
-- **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **MidiAcia.hpp** (17 connections) — `src/io/MidiAcia.hpp`
-- **initializer_list** (17 connections)
-- **FirmwareCatalog.hpp** (12 connections) — `src/core/FirmwareCatalog.hpp`
-- **levels_logic.cpp** (12 connections) — `tests/levels_logic.cpp`
-- **acsi_capacity_limit_logic.cpp** (12 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **acsi_large_bounds_logic.cpp** (12 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **ikbd_monitor_logic.cpp** (12 connections) — `tests/ikbd_monitor_logic.cpp`
-- **ikbd_keycode_logic.cpp** (12 connections) — `tests/ikbd_keycode_logic.cpp`
-- **ikbd_sci_reset_logic.cpp** (10 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **crossbar_diff.cpp** (10 connections) — `tools/crossbar_diff/crossbar_diff.cpp`
-- **cpu_glue_logic.cpp** (10 connections) — `tests/cpu_glue_logic.cpp`
-- **blitter_share_gap_logic.cpp** (10 connections) — `tests/blitter_share_gap_logic.cpp`
-- **ikbd_sci_framing_logic.cpp** (10 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **ikbd_response_logic.cpp** (10 connections) — `tests/ikbd_response_logic.cpp`
-- **ikbd_output_capacity_logic.cpp** (9 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **moira_bare_bench.cpp** (9 connections) — `tools/moira_bare_bench.cpp`
-- **selftest_scc.cpp** (9 connections) — `tests/selftest_scc.cpp`
-- **AviWriter.hpp** (9 connections) — `src/util/AviWriter.hpp`
-- *... and 127 more nodes in this community*
+- **chrono** (32 connections)
+- **Blitter.cpp** (31 connections) — `src/core/Blitter.cpp`
+- **utility** (31 connections)
+- **libretro_frontier_logic.cpp** (30 connections) — `tests/libretro_frontier_logic.cpp`
+- **ipf_image_logic.cpp** (28 connections) — `tests/ipf_image_logic.cpp`
+- **Mfp.hpp** (28 connections) — `src/io/Mfp.hpp`
+- *... and 225 more nodes in this community*
 
 ## Relationships
 
-- [Community 127](Community_127.md) (188 shared connections)
-- [Community 24](Community_24.md) (122 shared connections)
-- [Community 65](Community_65.md) (101 shared connections)
-- [Community 573](Community_573.md) (55 shared connections)
-- [Community 196](Community_196.md) (21 shared connections)
-- [Community 81](Community_81.md) (19 shared connections)
-- [Community 134](Community_134.md) (11 shared connections)
-- [Community 37](Community_37.md) (10 shared connections)
-- [Community 304](Community_304.md) (10 shared connections)
-- [Community 9](Community_9.md) (9 shared connections)
-- [Community 399](Community_399.md) (9 shared connections)
-- [Community 319](Community_319.md) (9 shared connections)
+- [Community 573](Community_573.md) (340 shared connections)
+- [Community 24](Community_24.md) (139 shared connections)
+- [Community 127](Community_127.md) (116 shared connections)
+- [Community 319](Community_319.md) (81 shared connections)
+- [Community 451](Community_451.md) (46 shared connections)
+- [Community 196](Community_196.md) (35 shared connections)
+- [Community 399](Community_399.md) (34 shared connections)
+- [Community 81](Community_81.md) (28 shared connections)
+- [Community 71](Community_71.md) (27 shared connections)
+- [Community 356](Community_356.md) (26 shared connections)
+- [Community 96](Community_96.md) (21 shared connections)
+- [Community 9](Community_9.md) (20 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `extern/moira/Moira/MoiraDebugger.h`
-- `src/core/FirmwareCatalog.hpp`
-- `src/io/Ikbd.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/MidiAcia.hpp`
-- `src/io/Scc.hpp`
-- `src/util/AviWriter.hpp`
-- `tests/acia_odd_byte_logic.cpp`
-- `tests/acsi_capacity_limit_logic.cpp`
-- `tests/acsi_large_bounds_logic.cpp`
-- `tests/blitter_reset_instruction_logic.cpp`
-- `tests/blitter_reset_retention_logic.cpp`
-- `tests/blitter_share_gap_logic.cpp`
-- `tests/cpu_glue_logic.cpp`
-- `tests/dmasound_mmio_state_logic.cpp`
-- `tests/escp_printer_logic.cpp`
-- `tests/falcon_blitter_cpu030_logic.cpp`
-- `tests/falcon_nvram_logic.cpp`
-- `tests/hd6301_logic.cpp`
-- `tests/ikbd_acia_format_logic.cpp`
+- `src/audio/Mt32Synth.hpp`
+- `src/core/Blitter.cpp`
+- `src/core/Blitter.hpp`
+- `src/core/DmaSound.hpp`
+- `src/core/EmuFiber.hpp`
+- `src/core/Framing.cpp`
+- `src/core/HeatMap.hpp`
+- `src/core/HeatSession.hpp`
+- `src/core/Machine.hpp`
+- `src/core/Pacing.hpp`
+- `src/core/PsgAdcTap.hpp`
+- `src/core/Rewind.hpp`
+- `src/core/Scheduler.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/StateArchive.hpp`
+- `src/core/YM2149.hpp`
+- `src/gui/HeatMapCanvas.cpp`
+- `src/gui/HeatMapWindowState.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1182 (100%)
-- INFERRED: 5 (0%)
+- EXTRACTED: 2727 (99%)
+- INFERRED: 16 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

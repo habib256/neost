@@ -1,6 +1,6 @@
 # Community 155
 
-> 42 nodes
+> 43 nodes
 
 ## Key Concepts
 
@@ -19,6 +19,7 @@
 - **.stepScrollWindow()** (3 connections) — `src/core/ShifterPixels.hpp`
 - **.stepShiftArray()** (3 connections) — `src/core/ShifterPixels.hpp`
 - **.output()** (2 connections) — `src/core/ShifterPixels.hpp`
+- **.serialize()** (2 connections) — `src/core/ShifterPixels.hpp`
 - **.settled()** (2 connections) — `src/core/ShifterPixels.hpp`
 - **busSlot()** (2 connections) — `src/core/ShifterMixed.cpp`
 - **.sameState()** (1 connections) — `src/core/ShifterPixels.hpp`
@@ -28,18 +29,17 @@
 - **din** (1 connections) — `src/core/ShifterPixels.hpp`
 - **ink** (1 connections) — `src/core/ShifterPixels.hpp`
 - **load** (1 connections) — `src/core/ShifterPixels.hpp`
-- **mode** (1 connections) — `src/core/ShifterPixels.hpp`
-- *... and 17 more nodes in this community*
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
 - [Community 5](Community_5.md) (4 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
 - [Community 46](Community_46.md) (2 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 - [Community 86](Community_86.md) (1 shared connections)
 - [Community 614](Community_614.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 65 (89%)
-- INFERRED: 8 (11%)
+- EXTRACTED: 65 (88%)
+- INFERRED: 9 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

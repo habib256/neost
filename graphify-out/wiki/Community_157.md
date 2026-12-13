@@ -1,55 +1,62 @@
 # Community 157
 
-> 25 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **GmSynth** (42 connections) — `src/audio/GmSynth.hpp`
-- **Event** (4 connections) — `src/audio/GmSynth.hpp`
-- **.soundFont()** (4 connections) — `src/audio/GmSynth.hpp`
+- **MidiInHost.cpp** (34 connections) — `src/audio/MidiInHost.cpp`
+- **.setDevices()** (15 connections) — `src/audio/MidiInHost.hpp`
+- **.pushForTest()** (10 connections) — `src/audio/MidiInHost.hpp`
+- **.feed()** (8 connections) — `src/audio/MidiInHost.hpp`
+- **MidiInHost::sources()** (8 connections) — `src/audio/MidiInHost.cpp`
+- **vector** (7 connections)
+- **.deviceForTest()** (6 connections) — `src/audio/MidiInHost.hpp`
+- **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (6 connections) — `CHANGELOG.md`
+- **InBuffer** (5 connections) — `src/audio/MidiInHost.cpp`
+- **.emitMessage()** (5 connections) — `src/audio/MidiInHost.hpp`
+- **displayName()** (5 connections) — `src/audio/MidiInHost.cpp`
+- **uniqueId()** (5 connections) — `src/audio/MidiInHost.cpp`
+- **.closeDevice()** (4 connections) — `src/audio/MidiInHost.hpp`
+- **MidiInHost::openNames()** (4 connections) — `src/audio/MidiInHost.cpp`
+- **MidiInHost::readerLoop()** (4 connections) — `src/audio/MidiInHost.cpp`
+- **size_t** (4 connections)
+- **Device** (4 connections)
+- **.enqueue()** (3 connections) — `src/audio/MidiInHost.hpp`
+- **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
+- **MidiInHost::available()** (3 connections) — `src/audio/MidiInHost.cpp`
 - **string** (3 connections)
-- **.available()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.available()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.clearEvents()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.clearEvents()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.close()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.close()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.panic()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.panic()** (1 connections) — `src/audio/GmSynth.hpp`
-- **vector** (1 connections)
-- **curCycle_** (1 connections) — `src/audio/GmSynth.hpp`
-- **error_** (1 connections) — `src/audio/GmSynth.hpp`
-- **cycle** (1 connections) — `src/audio/GmSynth.hpp`
-- **len** (1 connections) — `src/audio/GmSynth.hpp`
-- **msg** (1 connections) — `src/audio/GmSynth.hpp`
-- **gain_** (1 connections) — `src/audio/GmSynth.hpp`
-- **parser_** (1 connections) — `src/audio/GmSynth.hpp`
-- **pending_** (1 connections) — `src/audio/GmSynth.hpp`
-- **rate_** (1 connections) — `src/audio/GmSynth.hpp`
-- **scratch_** (1 connections) — `src/audio/GmSynth.hpp`
-- **sfName_** (1 connections) — `src/audio/GmSynth.hpp`
-- **synth_** (1 connections) — `src/audio/GmSynth.hpp`
+- **asoundlib** (3 connections)
+- **MIDIPacketList** (2 connections) — `src/audio/MidiInHost.hpp`
+- **.readerLoop()** (2 connections) — `src/audio/MidiInHost.hpp`
+- **.sortDevices()** (2 connections) — `src/audio/MidiInHost.hpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 699](Community_699.md) (8 shared connections)
-- [Community 408](Community_408.md) (5 shared connections)
-- [Community 370](Community_370.md) (3 shared connections)
-- [Community 483](Community_483.md) (2 shared connections)
-- [Community 583](Community_583.md) (2 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
+- [Community 220](Community_220.md) (19 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 44](Community_44.md) (5 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 93](Community_93.md) (3 shared connections)
+- [Community 90](Community_90.md) (2 shared connections)
+- [Community 126](Community_126.md) (2 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 - [Community 4](Community_4.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/GmSynth.hpp`
+- `CHANGELOG.md`
+- `src/audio/MidiInHost.cpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (82%)
-- INFERRED: 9 (18%)
+- EXTRACTED: 93 (82%)
+- INFERRED: 21 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

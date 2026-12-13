@@ -1,10 +1,9 @@
 # Community 545
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **ImageKey.hpp** (13 connections) — `src/util/ImageKey.hpp`
 - **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
 - **hashImageBytes()** (7 connections) — `src/util/ImageKey.hpp`
 - **imageKey()** (5 connections) — `src/util/ImageKey.hpp`
@@ -16,12 +15,9 @@
 ## Relationships
 
 - [Community 48](Community_48.md) (6 shared connections)
-- [Community 235](Community_235.md) (5 shared connections)
-- [Community 65](Community_65.md) (3 shared connections)
-- [Community 58](Community_58.md) (2 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 235](Community_235.md) (4 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
 
 ## Source Files
 
@@ -29,8 +25,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 22 (67%)
-- INFERRED: 11 (33%)
+- EXTRACTED: 13 (54%)
+- INFERRED: 11 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

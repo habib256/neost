@@ -1,11 +1,10 @@
 # Community 433
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
 - **EscpModel** (15 connections) — `src/io/EscpModels.hpp`
-- **EscpModels.hpp** (3 connections) — `src/io/EscpModels.hpp`
 - **.model()** (2 connections) — `src/io/EscpPrinter.hpp`
 - **.hasEsc()** (1 connections) — `src/io/EscpModels.hpp`
 - **color** (1 connections) — `src/io/EscpModels.hpp`
@@ -22,8 +21,8 @@
 ## Relationships
 
 - [Community 115](Community_115.md) (2 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
 - [Community 454](Community_454.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
@@ -32,7 +31,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
