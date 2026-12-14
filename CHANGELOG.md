@@ -10,7 +10,7 @@ l'ordre inverse. Version courante : **0.7.7**.
 
 - **NeoST Workstation** installe FreeMiNT, XaAES et TeraDesk sur un disque personnel.
   Le sélecteur redémarre la machine dans la fenêtre courante avec Ocean en 1440 × 900
-  ou Graphite en 1920 × 1080, en 32 bits. Sur le Web, Ocean démarre directement
+  ou Graphite en 1920 × 1080, en 32 bits. Sur le Web, Ocean démarre en 800 × 600
   depuis le disque temporaire livré avec NeoST. Le Web tourne à la cadence de la machine choisie.
 - **Échanges avec l’hôte** via NatFeats. Le presse-papiers texte, les dossiers HostFS
   et l’Ethernet virtuel s’activent à la demande. HostFS démarre en lecture seule.
@@ -126,7 +126,7 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 ## 2026-12-14 — Station de travail
 
 - Profil NeoST Workstation sur Falcon 040, installation automatisée de FreeMiNT, XaAES, TeraDesk et fVDI.
-  Le sélecteur de machines propose Ocean en 1440 × 900 et Graphite en 1920 × 1080 avec fonds et icônes couleur en 32 bits. Le Web propose Ocean sur disque temporaire.
+  Le sélecteur de machines propose Ocean en 1440 × 900 et Graphite en 1920 × 1080 avec fonds et icônes couleur en 32 bits. Le Web propose Ocean en 800 × 600 sur disque temporaire.
   Le lanceur protège le disque personnel contre les doubles lancements.
 
 - [NatFeats](docs/WORKSTATION.md) en option, fVDI en couleur, presse-papiers texte du bureau, partage

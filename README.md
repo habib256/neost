@@ -169,7 +169,7 @@ check it if a European demo looks torn.
   [What it is and is not](docs/FALCON_BRINGUP.md#falcon-à-68040-générique)
 - **[NeoST Workstation](docs/WORKSTATION.md)** boots a personal FreeMiNT disk with
   XaAES, TeraDesk and 32-bit fVDI. The model selector offers Ocean at 1440 × 900
-  and Graphite at 1920 × 1080. The Web version offers Ocean on a temporary disk. From a desktop build with
+  and Graphite at 1920 × 1080. The Web version runs Ocean at 800 × 600 on a temporary disk. From a desktop build with
   Python 3.10+ and mtools, run `python3 tools/workstation.py install` once, then
   `python3 tools/workstation.py run`. Network, clipboard and folder sharing are opt-in.
 - **Real operating systems are the judges** on the TT and the Falcon: FreeMiNT 1.19 with

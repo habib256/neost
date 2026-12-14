@@ -9,7 +9,7 @@ Welcome to NeoST Workstation
 
 NeoST emulates the Atari ST, Mega ST, STE, Mega STE, TT030 and Falcon030.
 Ocean boots an Atari Falcon with a 68040, 14 MiB of ST-RAM and 64 MiB of
-fast RAM. You are using the TeraDesk desktop in 1440 x 900, 32-bit colour.
+fast RAM. You are using the TeraDesk desktop in 800 x 600, 32-bit colour.
 
 Try the desktop
 ---------------

@@ -17,6 +17,7 @@ import workstation_wallpaper
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILES = {"ocean": ("Ocean", 1440, 900), "graphite": ("Graphite", 1920, 1080)}
+WEB_WIDTH, WEB_HEIGHT = 800, 600
 ROM = "etos512us.img"
 DRIVER_HASH = "01a7dad00912b675c58fc2778f18a5d86d6e35b4949154b8224516d311930b6d"
 VERSION = "1-19-816"
@@ -78,10 +79,9 @@ def web_component(member):
             or (member.startswith(desk) and member[len(desk):].upper() not in {"DESKTOS.PRG", "DESK_CF.PRG"}))
 
 
-def configure(tree, mint, fvdi, theme, *, web=False):
+def configure(tree, mint, fvdi, theme, width, height, *, web=False):
     # Les deux archives sont épinglées et contrôlées AVANT extraction par acquire.
     system = tree / "mint" / VERSION
-    _, width, height = PROFILES[theme]
     with zipfile.ZipFile(mint) as package:
         for member in package.namelist():
             if not member.startswith(("mint/", "auto/")):
@@ -129,7 +129,14 @@ def configure(tree, mint, fvdi, theme, *, web=False):
         driver = full_height(package.read("fvdi/gemsys/aranym.sys"))
         (tree / "gemsys/aranym.sys").write_bytes(driver)
         config = package.read("fvdi/fvdiara.sys")
-        (tree / "fvdi.sys").write_bytes(config.replace(b"1024x768x32", f"{width}x{height}x32".encode("ascii")))
+        mode = f"{width}x{height}x32".encode("ascii")
+        # Garder les étiquettes de saut uniques, même si un autre choix annonce le même mode.
+        driver_mode = b"01r aranym.sys mode 1024x768x32@"
+        if config.count(driver_mode) != 1:
+            raise ValueError("Unexpected fVDI default mode")
+        config = config.replace(driver_mode, b"01r aranym.sys mode " + mode + b"@")
+        config = config.replace(b'echo "1 - 1024x768x32"', b'echo "1 - ' + mode + b'"')
+        (tree / "fvdi.sys").write_bytes(config)
     workstation_style.apply(tree, system, width, height, theme)
     xa = system / "xaaes/xaaes.cnf"
     if web:
@@ -145,6 +152,8 @@ def install(args, *, web=False):
     from workstation_media import acquire
     destination = args.profile
     _, width, height = PROFILES[args.theme]
+    if web:
+        width, height = WEB_WIDTH, WEB_HEIGHT
     if destination.exists() or destination.is_symlink():
         raise ValueError(f"{destination} already exists. Choose a new --profile directory.")
     for tool in ("mcopy", "mmd", "mdir", "mformat"):
@@ -158,7 +167,7 @@ def install(args, *, web=False):
     with tempfile.TemporaryDirectory(dir=destination.parent, prefix=".neost-") as tmp:
         tree, profile = Path(tmp) / "tree", Path(tmp) / "profile"
         profile.mkdir()
-        configure(tree, mint, fvdi, args.theme, web=web)
+        configure(tree, mint, fvdi, args.theme, width, height, web=web)
         # make_hd_image trie AUTO. FVDI.PRG passe avant MINT-816.PRG.
         subprocess.run([sys.executable, ROOT / "tools/make_hd_image.py", tree,
                         profile / "workstation.img", "--size-mb", "31", "--no-driver",
