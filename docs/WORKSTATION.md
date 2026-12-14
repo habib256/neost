@@ -4,7 +4,7 @@
 
 Le profil associe le Falcon 68040 générique de NeoST à 32 MHz, 14 Mio de ST-RAM, 64 Mio de RAM rapide, EmuTOS 1.4 US, FreeMiNT 1.19, XaAES, TeraDesk, TOSWIN2 et fVDI en 32 bits. L’organisation reprend l’idée du [bureau FreeMiNT du FireBee](https://firebee.org/fb-bin/page?label=freemint_setup&lng=EN). Le processeur invité est un 68040. Ce noyau `mintara.prg` démarre sans protection mémoire PMMU.
 
-Dans le sélecteur de machines, chaque bureau s’ouvre dans une fenêtre indépendante. Si le profil manque, NeoST propose de copier la commande d’installation.
+Dans le sélecteur de machines, le profil choisi redémarre la machine dans la fenêtre courante. Si le profil manque, NeoST propose de copier la commande d’installation.
 
 | Machine | Dossier | Disponibilité |
 | --- | --- | --- |

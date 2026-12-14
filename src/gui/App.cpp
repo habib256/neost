@@ -16,27 +16,12 @@
 #include "gui/MachineSummary.hpp"
 
 #include <algorithm>
-#include <cerrno>
 #include <cstring>
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
 #include <iterator>
 #include <vector>
-
-#ifdef _WIN32
-#ifndef NOMINMAX
-#define NOMINMAX
-#endif
-#ifndef WIN32_LEAN_AND_MEAN
-#define WIN32_LEAN_AND_MEAN
-#endif
-#include <windows.h>
-#else
-#include <spawn.h>
-#include <sys/wait.h>
-extern char** environ;
-#endif
 
 #include <GLFW/glfw3.h>
 
@@ -65,15 +50,6 @@ extern char** environ;
 
 namespace fs = std::filesystem;
 using namespace neost::appconfig;
-
-struct WorkstationChild {
-#ifdef _WIN32
-    HANDLE process = nullptr;
-    ~WorkstationChild() { if (process) CloseHandle(process); }
-#else
-    pid_t pid = -1;
-#endif
-};
 
 // Les périphériques hôtes sont des types INCOMPLETS dans App.hpp (unique_ptr) :
 // leurs destructeurs doivent être instanciés ICI, où ils sont complets.
@@ -317,6 +293,7 @@ void snapshotRtc(Machine& m, Config& c) {
 // réglage que la borne a le droit de persister : le dossier ROM additionnel choisi via
 // le menu in-game (le reste de la config kiosk reste identique à ce qui a été chargé).
 void saveConfig(App& A, const std::string& exeDir, Config& c, Machine* machine, bool force) {
+    if (A.workstationLock) return;                        // session Workstation indépendante
     if (A.harnessRun) return;                             // harnais : zéro écriture, quel que soit l'appelant
     if ((A.kiosk || A.kioskLaunched) && !force) return;   // kiosk : configuration figée — la borne repart toujours identique
     if (machine) snapshotRtc(*machine, c);
@@ -956,8 +933,7 @@ const char* workstationManifestPreset(const std::string& theme, const std::strin
 }
 
 void App::openWorkstationPreset(const neost::MachinePreset& preset) {
-    const std::size_t index = std::strcmp(preset.id, "ws-ocean") == 0 ? 0 : 1;
-    if (workstationPreset == preset.id || workstationChildren[index]) {
+    if (workstationPreset == preset.id) {
         stateMsg = std::string(preset.label) + " is already open";
         stateMsgFrames = 240;
         std::fprintf(stderr, "[workstation] %s is already open\n", preset.id);
@@ -981,56 +957,81 @@ void App::openWorkstationPreset(const neost::MachinePreset& preset) {
         return;
     }
 
-    auto child = std::make_unique<WorkstationChild>();
-#ifdef _WIN32
-    const auto executable = fs::absolute(fs::path(exeDir) / "neost.exe", ec);
-    std::wstring command = L"\"" + executable.wstring() + L"\" --workstation \"" + path.wstring() + L"\"";
-    STARTUPINFOW startup{};
-    startup.cb = sizeof(startup);
-    PROCESS_INFORMATION process{};
-    const bool started = !ec && CreateProcessW(executable.c_str(), command.data(), nullptr, nullptr, FALSE,
-                                              0, nullptr, nullptr, &startup, &process);
-    if (started) {
-        CloseHandle(process.hThread);
-        child->process = process.hProcess;
+    Config next = cfg;
+    next.disk.clear();
+    next.diskb.clear();
+    next.cart.clear();
+    next.gemdos.clear();
+    next.acsi.clear();
+    next.scsi.clear();
+    next.scsiIds = {};
+    next.scsiCdId = -1;
+    next.ide2.clear();
+    next.ideCd = {};
+    next.ultrasatan = next.ethernec = next.netusbee = next.modem = next.slirp = false;
+    next.dongle.clear();
+    next.workstationNatFeats = next.workstationNova = false;
+    next.workstationVdi = true;
+
+    Workstation options;
+    std::shared_ptr<void> lock;
+    std::string id;
+    if (!prepareWorkstation(path.u8string(), options, next, lock, id) || id != preset.id ||
+        !machine->ide.mount(0, next.ide)) {
+        stateMsg = std::string("Could not open ") + preset.label + ". Check the terminal log.";
+        stateMsgFrames = 300;
+        return;
     }
-#else
-    auto executable = fs::absolute(fs::path(exeDir) / "neost", ec).native();
-    auto directory = path.native();
-    char option[] = "--workstation";
-    char* args[] = {executable.data(), option, directory.data(), nullptr};
-    const bool started = !ec && posix_spawn(&child->pid, executable.c_str(), nullptr, nullptr, args, environ) == 0;
-#endif
-    if (started) {
-        workstationChildren[index] = std::move(child);
-        stateMsg = std::string("Opening ") + preset.label + " in a new window";
-        std::fprintf(stderr, "[workstation] opening %s in a new process\n", preset.id);
-    } else {
-        stateMsg = std::string("Could not start ") + preset.label;
-        std::fprintf(stderr, "[workstation] could not start %s\n", preset.id);
+    if (!workstationLock) {
+        beforeWorkstation = std::make_unique<Config>(cfg);
+        beforeWorkstation->disk = machine->fdc.mountedPath();
+        beforeWorkstation->diskb = machine->fdc.mountedPath(1);
+        beforeWorkstationOptions = std::make_unique<Workstation>(*workstation);
     }
-    stateMsgFrames = 300;
+    workstationLock = std::move(lock);
+    workstationDisk = next.ide;
+    workstationPreset = id;
+    workstationHelpPreset.clear();
+
+    machine->fdc.eject(0);
+    machine->fdc.eject(1);
+    cfg = std::move(next);
+    configureWorkstation(options);
+    applyConfig();
+    applyPeripherals();
+    cfgUiResync = true;
+    glfwSetWindowTitle(window, preset.label);
+    stateMsg = preset.label;
+    stateMsgFrames = 240;
+    std::fprintf(stderr, "[workstation] %s started in the current window\n", preset.id);
 }
 
-void App::pollWorkstationPresets() {
-    for (auto& child : workstationChildren) {
-        if (!child) continue;
-#ifdef _WIN32
-        if (WaitForSingleObject(child->process, 0) != WAIT_OBJECT_0) continue;
-        DWORD code = 0;
-        const bool failed = !GetExitCodeProcess(child->process, &code) || code != 0;
-#else
-        int status = 0;
-        const pid_t ret = waitpid(child->pid, &status, WNOHANG);
-        if (ret == 0 || (ret < 0 && errno == EINTR)) continue;
-        const bool failed = ret < 0 || !WIFEXITED(status) || WEXITSTATUS(status) != 0;
-#endif
-        child.reset();
-        if (failed) {
-            stateMsg = "Workstation could not open or exited with an error. Check the terminal log.";
-            stateMsgFrames = 300;
-        }
+bool App::leaveWorkstationPreset() {
+    if (!workstationLock) return true;
+    if (machine->ide.mountedPath(0) == workstationDisk && !machine->ide.unmount(0)) {
+        stateMsg = "Could not close the Workstation disk. Model unchanged.";
+        stateMsgFrames = 300;
+        return false;
     }
+    if (cfg.ide == workstationDisk) cfg.ide.clear();
+    if (beforeWorkstation) {
+        cfg = std::move(*beforeWorkstation);
+        beforeWorkstation.reset();
+        machine->fdc.eject(0);
+        machine->fdc.eject(1);
+        if (!cfg.disk.empty()) machine->fdc.loadImage(resolvePath(cfg.disk), 0);
+        if (!cfg.diskb.empty()) machine->fdc.loadImage(resolvePath(cfg.diskb), 1);
+    } else {
+        cfg.workstationVdi = false;
+    }
+    const Workstation options = beforeWorkstationOptions ? *beforeWorkstationOptions : Workstation{};
+    beforeWorkstationOptions.reset();
+    configureWorkstation(options);
+    workstationDisk.clear();
+    workstationPreset.clear();
+    workstationLock.reset();
+    glfwSetWindowTitle(window, "NeoST");
+    return true;
 }
 
 bool App::configureWorkstation(const Workstation& next) {

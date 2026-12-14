@@ -55,7 +55,6 @@
 // est lue (une Machine ne se construit pas sans savoir sa RAM ni son modèle).
 struct GLFWwindow;
 struct Workstation;
-struct WorkstationChild;
 namespace neost { struct MachinePreset; }
 struct GlScreen;
 class Audio;
@@ -448,7 +447,8 @@ struct App {
     std::string workstationPreset;        // identifiant du manifeste du profil ouvert
     std::string workstationHelpPreset;    // profil à installer
     bool workstationHelpExisting = false;
-    std::array<std::unique_ptr<WorkstationChild>, 2> workstationChildren;
+    std::unique_ptr<neost::appconfig::Config> beforeWorkstation;
+    std::unique_ptr<Workstation> beforeWorkstationOptions;
     std::shared_ptr<void> workstationLock; // verrou du disque personnel
     std::unique_ptr<Workstation> workstation; // autorisations de la session
     // ⚠ L'ORDRE de ces membres est un CONTRAT, pas une présentation : c'est l'ordre
@@ -549,7 +549,7 @@ struct App {
     void applyConfig();
     bool configureWorkstation(const Workstation& next);
     void openWorkstationPreset(const neost::MachinePreset& preset);
-    void pollWorkstationPresets();
+    bool leaveWorkstationPreset();
     void switchKioskMode(bool on);
     void toggleFullscreen();
 };
@@ -575,6 +575,8 @@ bool fileExists(const std::string& p);
 // sans sa ROM. romUnloadableReason rend "" si oui, sinon le message à afficher.
 bool romLoadable(const std::string& resolvedPath, MachineType model = MachineType::St);
 bool readWorkstationManifest(const std::string& path, std::string& theme, std::string& resolution);
+bool prepareWorkstation(const std::string& directory, Workstation& ws, neost::appconfig::Config& cfg,
+                        std::shared_ptr<void>& lock, std::string& preset);
 const char* workstationManifestPreset(const std::string& theme, const std::string& resolution);
 std::string romUnloadableReason(const std::string& resolvedPath, MachineType model = MachineType::St);
 // Famille ou format requis quand la ROM ne convient pas au profil demandé.

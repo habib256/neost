@@ -73,7 +73,7 @@ void drawWelcomeWindow(App& A, ConfigUi& ui) {
         if (ImGui::Button(all[i].label)) ui.reqStartPreset = all[i].id;
         theme::tooltip(all[i].note);
     }
-    theme::dimWrapped("Atari models restart the machine. Workstations open in a separate window.");
+    theme::dimWrapped("Selecting a model restarts the machine.");
 
     theme::heading("Good to know");
     ImGui::BulletText("Click the screen to give the mouse to the Atari; middle click takes it back.");

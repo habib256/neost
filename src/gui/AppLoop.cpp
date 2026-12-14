@@ -889,7 +889,7 @@ static void drawMenuBar(App& A, Frame& F) {
                     theme::tooltip(all[i].note);
                 }
                 ImGui::Separator();
-                ImGui::TextDisabled("Atari models restart. Workstations open in a separate window.");
+                ImGui::TextDisabled("Selecting a model restarts the machine.");
                 ImGui::EndMenu();
             }
             settings(ICON_FA_MEMORY " Memory...", kCfgMem);
@@ -1193,7 +1193,7 @@ static void drawToolbar(App& A, Frame& F) {
     ImGui::SetNextItemWidth(showModel ? modelWidth : buttonWidth);
     if (ImGui::BeginCombo("##machinePreset", presetLabel.c_str(),
                           ImGuiComboFlags_HeightLarge | (showModel ? 0 : ImGuiComboFlags_NoPreview))) {
-        ImGui::TextDisabled("Atari models restart. Workstations open in a separate window.");
+        ImGui::TextDisabled("Selecting a model restarts the machine.");
         ImGui::Separator();
         for (std::size_t i = 0; i < presetCount; ++i) {
             const bool workstation = neost::isWorkstationPreset(presets[i]);
@@ -2282,8 +2282,7 @@ static std::vector<UiCommand> paletteCommands(App& A, Frame& F) {
     const neost::MachinePreset* all = neost::machinePresets(n);
     for (std::size_t i = 0; i < n; ++i) {
         const auto& preset = all[i];
-        const char* action = neost::isWorkstationPreset(preset) ? " (opens separately)" : " (restarts)";
-        add("Model", std::string(preset.label) + action, "", [&F, i] { F.reqMachinePreset = int(i); },
+        add("Model", std::string(preset.label) + " (restarts)", "", [&F, i] { F.reqMachinePreset = int(i); },
             true, A.workstationPreset == preset.id);
     }
     for (const int percent : neost::pacing::kMachineSpeeds)
@@ -2880,7 +2879,6 @@ static void drawOverlays(App& A, Frame& F) {
 }
 
 static void drawWorkstationHelp(App& A) {
-    A.pollWorkstationPresets();
     if (const auto* preset = neost::findMachinePreset(A.workstationHelpPreset)) {
         const auto center = ImGui::GetMainViewport()->GetCenter();
         ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
@@ -3627,20 +3625,8 @@ static void applyRequests(App& A, Frame& F) {
                 A.stateMsg = std::string("No TOS for the ") + p.label + " in roms/"
                            + (p.emuTosOnly ? " (needs EmuTOS 512 KB)" : "");
                 A.stateMsgFrames = 300;
-            } else if (!A.workstationDisk.empty() && machine.ide.mountedPath(0) == A.workstationDisk
-                       && !machine.ide.unmount(0)) {
-                A.stateMsg = "Could not close the Workstation disk. Model unchanged.";
-                A.stateMsgFrames = 300;
-            } else {
-                // Une station ouvre son propre disque. Ne pas le réamorcer sur le
-                // Falcon choisi ensuite, ni éjecter un autre disque monté depuis.
-                if (!A.workstationDisk.empty()) {
-                    if (cfg.ide == A.workstationDisk) cfg.ide.clear();
-                    A.workstationDisk.clear();
-                    A.workstationPreset.clear();
-                    A.workstationLock.reset();
-                    glfwSetWindowTitle(A.window, "NeoST");
-                }
+            } else if (const bool fromWorkstation = bool(A.workstationLock); A.leaveWorkstationPreset()) {
+                if (fromWorkstation) F.reqPeripherals = true;
                 cfg.machine = machineName(p.machine);
                 cfg.mem = p.mem;
                 cfg.ttRamMiB = p.fastRamMiB;

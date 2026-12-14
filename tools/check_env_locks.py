@@ -38,8 +38,8 @@ SCANNED = ["src/core", "src/io"]
 
 VAR = re.compile(r"NEOST_[A-Z0-9_]+")
 # Noms NEOST_* du cœur qui ne sont pas des variables d'environnement : NEOST_F est la
-# macro des compteurs d'inconnues [F] (src/util/Unknowns.hpp), aucun getenv ne la lit.
-NOT_ENV = {"NEOST_F"}
+# macro des compteurs d'inconnues [F] et NEOST_VERSION vient de CMake pour NF_NAME.
+NOT_ENV = {"NEOST_F", "NEOST_VERSION"}
 
 
 def scan() -> set[str]:

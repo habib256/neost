@@ -386,12 +386,12 @@ static int parseCommandLine(Workstation& ws, App& A, int argc, char** argv,
 // viennent de la ligne de commande et du format, jamais des valeurs de l'INI.
 // Un second NeoST ne doit pas écrire sur un disque FAT déjà en service.
 // Le système libère le verrou du manifeste même après un arrêt brutal.
-static bool lockProfile(const std::filesystem::path& manifest, App& app) {
+static bool lockProfile(const std::filesystem::path& manifest, std::shared_ptr<void>& lock) {
 #ifdef _WIN32
     HANDLE file = CreateFileW(manifest.c_str(), GENERIC_READ, 0, nullptr, OPEN_EXISTING,
                               FILE_ATTRIBUTE_NORMAL, nullptr);
     if (file == INVALID_HANDLE_VALUE) return false;
-    app.workstationLock = std::shared_ptr<void>(file, [](HANDLE handle) { CloseHandle(handle); });
+    lock = std::shared_ptr<void>(file, [](HANDLE handle) { CloseHandle(handle); });
 #else
     const int fd = open(manifest.c_str(), O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
     if (fd < 0) return false;
@@ -399,7 +399,7 @@ static bool lockProfile(const std::filesystem::path& manifest, App& app) {
         close(fd);
         return false;
     }
-    app.workstationLock = std::shared_ptr<int>(new int(fd), [](int* handle) {
+    lock = std::shared_ptr<int>(new int(fd), [](int* handle) {
         close(*handle);
         delete handle;
     });
@@ -407,7 +407,8 @@ static bool lockProfile(const std::filesystem::path& manifest, App& app) {
     return true;
 }
 
-static bool prepareWorkstation(const std::string& directory, Workstation& ws, Config& cfg, App& app) {
+bool prepareWorkstation(const std::string& directory, Workstation& ws, Config& cfg,
+                        std::shared_ptr<void>& lock, std::string& preset) {
     std::error_code ec;
     const auto root = fs::canonical(fs::u8path(directory), ec);
     if (ec || !fs::is_directory(root, ec)) {
@@ -441,11 +442,11 @@ static bool prepareWorkstation(const std::string& directory, Workstation& ws, Co
         return false;
     }
 
-    if (!lockProfile(manifest, app)) {
+    if (!lockProfile(manifest, lock)) {
         std::fprintf(stderr, "--workstation: profile already open or unavailable\n");
         return false;
     }
-    app.workstationPreset = workstationManifestPreset(theme, resolution);
+    preset = workstationManifestPreset(theme, resolution);
     cfg.rom = romName;
     cfg.ide = disk.u8string();
     cfg.machine = "falcon";
@@ -453,6 +454,10 @@ static bool prepareWorkstation(const std::string& directory, Workstation& ws, Co
     cfg.falconCpuMhz = 32;
     cfg.mem = "14m";
     cfg.ttRamMiB = 64;
+    cfg.falconMonitor = "vga";
+    cfg.ideOrder = "auto";
+    cfg.fpu = false;
+    cfg.mono = false;
     ws.vdi = true;
     return true;
 }
@@ -592,7 +597,7 @@ int appInit(App& A, int argc, char** argv) {
             std::fprintf(stderr, "--workstation excludes positional ROM/floppy arguments and --nova\n");
             return 2;
         }
-        if (!prepareWorkstation(workstationDir, ws, cfg, A)) return 2;
+        if (!prepareWorkstation(workstationDir, ws, cfg, A.workstationLock, A.workstationPreset)) return 2;
         A.showCfg = A.showFloppy = false;
     }
     const std::string defRom = !cfg.rom.empty() ? cfg.rom
