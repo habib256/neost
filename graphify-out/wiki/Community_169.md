@@ -1,53 +1,66 @@
 # Community 169
 
-> 25 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **Tracer** (25 connections) — `src/core/Tracer.hpp`
-- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
-- **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **.setTracer()** (4 connections) — `src/core/Cpu68k.hpp`
-- **.close()** (3 connections) — `src/core/Tracer.hpp`
-- **.setCpu()** (3 connections) — `src/core/Tracer.hpp`
-- **.~Tracer()** (3 connections) — `src/core/Tracer.hpp`
-- **.close()** (2 connections) — `src/core/Tracer.hpp`
-- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
-- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
-- **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
-- **Tracer** (2 connections)
-- **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
-- **string** (1 connections)
-- **FILE** (1 connections)
-- **count_** (1 connections) — `src/core/Tracer.hpp`
-- **cpu_** (1 connections) — `src/core/Tracer.hpp`
-- **f_** (1 connections) — `src/core/Tracer.hpp`
-- **logIrq_** (1 connections) — `src/core/Tracer.hpp`
-- **logRegs_** (1 connections) — `src/core/Tracer.hpp`
-- **logRegs030_** (1 connections) — `src/core/Tracer.hpp`
-- **ownsFile_** (1 connections) — `src/core/Tracer.hpp`
+- **Machine::onHbl()** (24 connections) — `src/core/Machine.cpp`
+- **.scheduleFrameEvents()** (19 connections) — `src/core/Machine.hpp`
+- **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
+- **.setSecondCycles()** (12 connections) — `src/io/Rtc.hpp`
+- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
+- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
+- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
+- **.lineStartAt_()** (9 connections) — `src/core/Machine.hpp`
+- **Machine::beginFrame_()** (8 connections) — `src/core/Machine.cpp`
+- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
+- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlGrid()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
+- **kHblOff()** (7 connections) — `src/core/Machine.cpp`
+- **.geometry()** (6 connections) — `src/core/Shifter.hpp`
+- **.timerBStartOfLine()** (6 connections) — `src/io/Mfp.hpp`
+- **.frameTimingChanged()** (6 connections) — `src/core/Shifter.hpp`
+- **.liveLineLength()** (6 connections) — `src/core/Shifter.hpp`
+- **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
+- **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
+- **.timerBPos()** (5 connections) — `src/core/Machine.hpp`
+- **.timerBPosLine()** (5 connections) — `src/core/Machine.hpp`
+- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
+- **.timerBLinePos()** (5 connections) — `src/core/Shifter.hpp`
+- **.videlVblAt()** (4 connections) — `src/core/Shifter.hpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 51](Community_51.md) (6 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
+- [Community 6](Community_6.md) (22 shared connections)
+- [Community 10](Community_10.md) (21 shared connections)
+- [Community 5](Community_5.md) (21 shared connections)
+- [Community 118](Community_118.md) (7 shared connections)
+- [Community 27](Community_27.md) (7 shared connections)
+- [Community 187](Community_187.md) (5 shared connections)
+- [Community 472](Community_472.md) (5 shared connections)
+- [Community 161](Community_161.md) (5 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 186](Community_186.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
+- `src/io/Mfp.hpp`
+- `src/io/Rtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (83%)
-- INFERRED: 8 (17%)
+- EXTRACTED: 84 (48%)
+- INFERRED: 92 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

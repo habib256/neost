@@ -1,61 +1,66 @@
 # Community 26
 
-> 67 nodes
+> 75 nodes
 
 ## Key Concepts
 
-- **Ikbd.cpp** (90 connections) — `src/io/Ikbd.cpp`
-- **.schedule()** (58 connections) — `src/core/Scheduler.hpp`
-- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
-- **.firmwareEventTime()** (17 connections) — `src/io/Ikbd.hpp`
-- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
-- **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::bootRom()** (10 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
-- **.mouseEvent()** (9 connections) — `src/io/Ikbd.hpp`
-- **.pushRxDelayed()** (9 connections) — `src/io/Ikbd.hpp`
-- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
-- **.trace()** (9 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onRxDeliver()** (9 connections) — `src/io/Ikbd.cpp`
-- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
-- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
-- **.clockSciRx()** (7 connections) — `src/io/Ikbd.hpp`
-- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
-- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
-- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onAutoSend()** (7 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::stopJoystickSampling()** (7 connections) — `src/io/Ikbd.cpp`
-- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
-- **.readJoystickState()** (6 connections) — `src/io/Ikbd.hpp`
-- *... and 42 more nodes in this community*
+- **MoiraDataflow_cpp.h** (73 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **.getFC()** (15 connections) — `extern/moira/Moira/Moira.h`
+- **.addrMask()** (14 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::readInstr()** (12 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **.dsack()** (12 connections) — `src/core/Cpu68k.cpp`
+- **Moira::readBus()** (11 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **Moira::writeBus()** (11 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **.instrStreamRead()** (10 connections) — `extern/moira/Moira/Moira.h`
+- **willAccessBus()** (9 connections) — `extern/moira/Moira/MoiraInterface.h`
+- **portSize()** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **.watchAccessRead()** (8 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::makeFrame()** (8 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **.didReachWatchpoint()** (8 connections) — `src/core/Cpu68k.cpp`
+- **.setFC()** (7 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::write()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **didAccessBus()** (6 connections) — `extern/moira/Moira/MoiraInterface.h`
+- **Mode** (6 connections)
+- **Ce que NeoST attend du cœur** (6 connections) — `docs/CPU_SWAP_GATE.md`
+- **Watchpoints sur adresses normalisées, flux d'instructions strict (2026-11-30, chasse)** (6 connections) — `extern/moira/NEOST_VENDOR.md`
+- **.translate()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **.getIRD()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::read()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **Moira::readAcrossPages()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **Moira::writeAcrossPages()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **Moira::writeLongSplit()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [Community 7](Community_7.md) (62 shared connections)
-- [Community 6](Community_6.md) (25 shared connections)
-- [Community 738](Community_738.md) (16 shared connections)
-- [Community 183](Community_183.md) (14 shared connections)
-- [Community 472](Community_472.md) (6 shared connections)
-- [Community 411](Community_411.md) (5 shared connections)
-- [Community 282](Community_282.md) (5 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 451](Community_451.md) (4 shared connections)
-- [Community 262](Community_262.md) (4 shared connections)
-- [Community 95](Community_95.md) (4 shared connections)
+- [Community 2](Community_2.md) (48 shared connections)
+- [Community 41](Community_41.md) (15 shared connections)
+- [Community 16](Community_16.md) (10 shared connections)
+- [Community 125](Community_125.md) (8 shared connections)
+- [Community 112](Community_112.md) (7 shared connections)
+- [Community 113](Community_113.md) (7 shared connections)
+- [Community 8](Community_8.md) (6 shared connections)
+- [Community 284](Community_284.md) (6 shared connections)
+- [Community 391](Community_391.md) (5 shared connections)
+- [Community 247](Community_247.md) (5 shared connections)
+- [Community 134](Community_134.md) (3 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Scheduler.hpp`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `docs/CPU_SWAP_GATE.md`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraALU_cpp.h`
+- `extern/moira/Moira/MoiraDataflow_cpp.h`
+- `extern/moira/Moira/MoiraInterface.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/NEOST_VENDOR.md`
+- `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 228 (64%)
-- INFERRED: 131 (36%)
+- EXTRACTED: 159 (62%)
+- INFERRED: 99 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

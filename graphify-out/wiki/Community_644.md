@@ -1,34 +1,42 @@
 # Community 644
 
-> 9 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **PriorityRig** (9 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.write()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.acknowledge()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.pop()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.PriorityRig()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_ack_priority_logic.cpp`
+- **Vidéo (Shifter)** (16 connections) — `docs/IMPLEMENTED.md`
+- **.commitScanline()** (5 connections) — `src/core/Shifter.hpp`
+- **.onHbl()** (4 connections) — `src/core/Machine.hpp`
+- **Shifter::commitLinesBeforeBeam()** (4 connections) — `src/core/VideoCounter.cpp`
+- **.glueSelfTest()** (2 connections) — `src/core/Shifter.hpp`
+- **.syncCpuBus()** (2 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 49](Community_49.md) (3 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
+- [Community 5](Community_5.md) (4 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 46](Community_46.md) (2 shared connections)
+- [Community 118](Community_118.md) (2 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 759](Community_759.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 272](Community_272.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_ack_priority_logic.cpp`
+- `docs/IMPLEMENTED.md`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoCounter.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 10 (36%)
+- INFERRED: 18 (64%)
 - AMBIGUOUS: 0 (0%)
 
 ---

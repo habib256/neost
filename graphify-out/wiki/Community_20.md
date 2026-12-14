@@ -1,6 +1,6 @@
 # Community 20
 
-> 66 nodes
+> 67 nodes
 
 ## Key Concepts
 
@@ -29,33 +29,34 @@
 - **.renderAll()** (6 connections) — `src/core/Videl.hpp`
 - **beam_** (6 connections) — `src/core/Videl.hpp`
 - **.beamInDe()** (5 connections) — `src/core/Videl.hpp`
-- *... and 41 more nodes in this community*
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
 - [Community 162](Community_162.md) (45 shared connections)
-- [Community 170](Community_170.md) (23 shared connections)
-- [Community 193](Community_193.md) (9 shared connections)
-- [Community 643](Community_643.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
+- [Community 170](Community_170.md) (21 shared connections)
+- [Community 193](Community_193.md) (8 shared connections)
+- [Community 303](Community_303.md) (3 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 169](Community_169.md) (2 shared connections)
 - [Community 357](Community_357.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 731](Community_731.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
 - [Community 319](Community_319.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 - [Community 150](Community_150.md) (1 shared connections)
-- [Community 225](Community_225.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/CASE_STUDIES.md`
 - `docs/FALCON_BRINGUP.md`
 - `src/core/Videl.cpp`
 - `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 171 (74%)
-- INFERRED: 60 (26%)
+- EXTRACTED: 172 (74%)
+- INFERRED: 62 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

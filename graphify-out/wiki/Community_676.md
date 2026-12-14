@@ -1,27 +1,30 @@
 # Community 676
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **retro_execution_phase** (5 connections) — `src/libretro/libretro.h`
-- **RETRO_EXECUTION_PHASE_REPLAY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_EXECUTION_PHASE_RETAINED** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_EXECUTION_PHASE_SPECULATIVE** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_EXECUTION_PHASE_UNKNOWN** (1 connections) — `src/libretro/libretro.h`
+- **.write()** (5 connections) — `src/io/Hd6301.hpp`
+- **.push()** (5 connections) — `src/io/Hd6301.hpp`
+- **.push16()** (4 connections) — `src/io/Hd6301.hpp`
+- **.ioWrite()** (3 connections) — `src/io/Hd6301.hpp`
+- **Hd6301::stackAll()** (3 connections) — `src/io/Hd6301.cpp`
+- **.write16()** (3 connections) — `src/io/Hd6301.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 402](Community_402.md) (6 shared connections)
+- [Community 111](Community_111.md) (5 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/io/Hd6301.cpp`
+- `src/io/Hd6301.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (65%)
+- INFERRED: 6 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

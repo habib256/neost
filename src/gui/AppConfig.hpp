@@ -197,7 +197,7 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 bool uiWelcomeAlways = false;  // fenêtre d'accueil à chaque démarrage
                 int uiVersion = 0;
                 std::string uiAccent = "blue"; // accent de l'interface (gui/Theme)
-                float uiScale = 1.0f;          // taille des textes et des commandes
+                float uiScale = 0.0f;          // 0 si aucun zoom d’interface n’a été enregistré
                 bool dock = true;              // mode ancré (dockspace ImGui) — cf. renderDockSpace
                 bool autoZoom = true;          // zoom adaptatif de l'écran ST — cf. g_autoZoom
                 float mouseSpeed = 1.0f;       // sensibilité de la souris émulée — cf. App::mouseSpeed

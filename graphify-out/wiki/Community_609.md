@@ -1,33 +1,36 @@
 # Community 609
 
-> 10 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
-- **.frame()** (4 connections) — `src/net/NatBackend.cpp`
-- **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
-- **.qname()** (3 connections) — `src/net/NatBackend.cpp`
-- **string** (3 connections)
-- **.rd16()** (2 connections) — `src/net/NatBackend.cpp`
-- **map** (1 connections)
-- **time_point** (1 connections)
-- **asked** (1 connections) — `src/net/NatBackend.cpp`
-- **on** (1 connections) — `src/net/NatBackend.cpp`
+- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
+- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
+- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
+- **.sectorsCountView()** (4 connections) — `src/io/StxImage.hpp`
+- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
+- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **vector** (3 connections)
 
 ## Relationships
 
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 573](Community_573.md) (6 shared connections)
+- [Community 152](Community_152.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.cpp`
+- `src/io/StxImage.hpp`
+- `tests/stx_writetrack_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (86%)
+- INFERRED: 4 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

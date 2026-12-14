@@ -1,6 +1,6 @@
 # Community 61
 
-> 95 nodes
+> 94 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,20 @@
 - **raster_color()** (7 connections) — `tools/run_falcon_video.py`
 - **vscan_program()** (7 connections) — `tools/run_falcon_video.py`
 - **write_png()** (6 connections) — `tools/run_cyprian_blitter.py`
-- *... and 70 more nodes in this community*
+- *... and 69 more nodes in this community*
 
 ## Relationships
 
-- [Community 565](Community_565.md) (26 shared connections)
-- [Community 389](Community_389.md) (17 shared connections)
-- [Community 19](Community_19.md) (10 shared connections)
-- [Community 478](Community_478.md) (9 shared connections)
-- [Community 32](Community_32.md) (8 shared connections)
+- [Community 565](Community_565.md) (37 shared connections)
+- [Community 478](Community_478.md) (15 shared connections)
+- [Community 32](Community_32.md) (12 shared connections)
+- [Community 3](Community_3.md) (11 shared connections)
+- [Community 646](Community_646.md) (8 shared connections)
 - [Community 42](Community_42.md) (7 shared connections)
 - [Community 327](Community_327.md) (4 shared connections)
-- [Community 408](Community_408.md) (4 shared connections)
-- [Community 48](Community_48.md) (3 shared connections)
-- [Community 244](Community_244.md) (3 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 140](Community_140.md) (2 shared connections)
+- [Community 181](Community_181.md) (3 shared connections)
+- [Community 30](Community_30.md) (1 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
 
 ## Source Files
 
@@ -57,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 276 (99%)
+- EXTRACTED: 275 (99%)
 - INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 

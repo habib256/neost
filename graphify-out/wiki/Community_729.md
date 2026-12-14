@@ -1,22 +1,21 @@
 # Community 729
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Entry** (5 connections) — `src/util/AviWriter.hpp`
-- **flags** (1 connections) — `src/util/AviWriter.hpp`
-- **id** (1 connections) — `src/util/AviWriter.hpp`
-- **offset** (1 connections) — `src/util/AviWriter.hpp`
-- **size** (1 connections) — `src/util/AviWriter.hpp`
+- **Rgb** (5 connections) — `src/core/HeatMapView.hpp`
+- **b** (1 connections) — `src/core/HeatMapView.hpp`
+- **g** (1 connections) — `src/core/HeatMapView.hpp`
+- **r** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 325](Community_325.md) (1 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
 
 ## Source Files
 
-- `src/util/AviWriter.hpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 

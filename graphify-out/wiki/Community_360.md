@@ -1,41 +1,42 @@
 # Community 360
 
-> 13 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **.closeFileHandle()** (11 connections) — `src/io/GemdosHd.hpp`
-- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
-- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
-- **.replaceForcedTarget()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.unforceFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
-- **time_t** (3 connections)
-- **.closeInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.forgetInfHandles()** (2 connections) — `src/io/GemdosHd.hpp`
-- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
-- **errno2gemdos()** (2 connections) — `src/io/GemdosHd.cpp`
-- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
+- **Scope** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **Precision** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.setPrecision()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.precision()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.serialize()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.serialize()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **.Scope()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.operator=()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **restoreFlags** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **savedFlags** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **savedLimits** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **savedMode** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **savedPrecision** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **DOUBLE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **EXTENDED** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **SINGLE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 
 ## Relationships
 
-- [Community 200](Community_200.md) (10 shared connections)
-- [Community 17](Community_17.md) (9 shared connections)
-- [Community 487](Community_487.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
-- [Community 381](Community_381.md) (1 shared connections)
+- [Community 63](Community_63.md) (7 shared connections)
+- [Community 145](Community_145.md) (5 shared connections)
+- [Community 98](Community_98.md) (4 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `extern/moira/Moira/FPU/FPU.h`
+- `extern/moira/Moira/FPU/FpuEnv.h`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (73%)
-- INFERRED: 10 (27%)
+- EXTRACTED: 26 (81%)
+- INFERRED: 6 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

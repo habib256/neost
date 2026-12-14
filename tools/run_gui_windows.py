@@ -191,8 +191,25 @@ def labels_exist():
     return not lost and len(labels) >= 30
 
 
+def interface_zoom(gui, initial):
+    submenu = click("Display") + click("Interface")
+    commands = ["state zoom-initial"] + submenu + click("Zoom in") + ["state zoom-increased"]
+    commands += submenu + click("Zoom out") + ["state zoom-restored"]
+    commands += submenu + ["item ##uiscale", "wait 2", "drag left 680 0 8", "wait 6", "state zoom-maximum"]
+    commands += ["key ctrl+alt+0", "wait 6", "state zoom-reset"]
+    commands += submenu + click("Zoom in") + submenu + click("Reset to 100 %") + ["state zoom-menu-reset"]
+    expected = [f"state {tag}: ui={scale} " for tag, scale in (
+        ("zoom-initial", initial), ("zoom-increased", initial + 10),
+        ("zoom-restored", initial), ("zoom-maximum", 600),
+        ("zoom-reset", 100), ("zoom-menu-reset", 100),
+    )]
+    return run(gui, "interface-zoom", commands, expected, [])
+
+
 def main():
     gui = sys.argv[1] if len(sys.argv) > 1 else str(ROOT / "build" / "neost")
+    if len(sys.argv) == 4 and sys.argv[2] == "--interface-zoom":
+        return 0 if interface_zoom(gui, int(sys.argv[3])) else 1
     ok = [labels_exist()]
     with ThreadPoolExecutor(WORKERS) as pool:
         ok += pool.map(lambda item: run(gui, item[0], *item[1]), CASES.items())

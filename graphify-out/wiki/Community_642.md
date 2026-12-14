@@ -1,36 +1,34 @@
 # Community 642
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **AviWriter.cpp** (12 connections) — `src/util/AviWriter.cpp`
-- **.put()** (8 connections) — `src/util/AviWriter.hpp`
-- **.u32()** (6 connections) — `src/util/AviWriter.hpp`
-- **.chunk()** (5 connections) — `src/util/AviWriter.hpp`
-- **.video()** (5 connections) — `src/util/AviWriter.hpp`
-- **AviWriter::close()** (5 connections) — `src/util/AviWriter.cpp`
-- **AviWriter::header()** (5 connections) — `src/util/AviWriter.cpp`
-- **.u16()** (4 connections) — `src/util/AviWriter.hpp`
-- **size_t** (4 connections)
+- **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
+- **.write()** (2 connections) — `tests/psg_reset_logic.cpp`
+- **vector** (1 connections)
+- **Bus** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/psg_reset_logic.cpp`
+- **portACalls** (1 connections) — `tests/psg_reset_logic.cpp`
+- **portBCalls** (1 connections) — `tests/psg_reset_logic.cpp`
+- **printed** (1 connections) — `tests/psg_reset_logic.cpp`
+- **psg** (1 connections) — `tests/psg_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 325](Community_325.md) (12 shared connections)
-- [Community 268](Community_268.md) (1 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 643](Community_643.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/AviWriter.cpp`
-- `src/util/AviWriter.hpp`
+- `tests/psg_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (83%)
-- INFERRED: 6 (17%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

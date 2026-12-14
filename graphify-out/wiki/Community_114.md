@@ -1,60 +1,62 @@
 # Community 114
 
-> 49 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **Core** (42 connections) — `tools/libretro_frontend.py`
-- **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
-- **case_installed_hard_disks()** (13 connections) — `tools/run_libretro.py`
-- **sandbox()** (13 connections) — `tools/run_libretro.py`
-- **.load()** (11 connections) — `tools/libretro_frontend.py`
-- **.run()** (11 connections) — `tools/libretro_frontend.py`
-- **run_one()** (10 connections) — `tools/libretro_corpus.py`
-- **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
-- **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
-- **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
-- **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
-- **.close()** (7 connections) — `tools/libretro_frontend.py`
-- **free_program()** (7 connections) — `tools/run_libretro.py`
-- **AvInfo** (6 connections) — `tools/libretro_frontend.py`
-- **.load_state()** (6 connections) — `tools/libretro_frontend.py`
-- **.save_state()** (6 connections) — `tools/libretro_frontend.py`
-- **child()** (6 connections) — `tools/libretro_fuzz.py`
-- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
-- **case_av_query_after_frequency_change()** (4 connections) — `tools/run_libretro.py`
-- **.key()** (3 connections) — `tools/libretro_frontend.py`
-- **.ram()** (3 connections) — `tools/libretro_frontend.py`
-- **.set_option()** (3 connections) — `tools/libretro_frontend.py`
-- **.tap()** (3 connections) — `tools/libretro_frontend.py`
-- **.touch()** (3 connections) — `tools/libretro_frontend.py`
-- **bars_program()** (3 connections) — `tools/run_libretro.py`
-- *... and 24 more nodes in this community*
+- **MidiInHost.cpp** (34 connections) — `src/audio/MidiInHost.cpp`
+- **.setDevices()** (15 connections) — `src/audio/MidiInHost.hpp`
+- **.pushForTest()** (10 connections) — `src/audio/MidiInHost.hpp`
+- **.feed()** (8 connections) — `src/audio/MidiInHost.hpp`
+- **MidiInHost::sources()** (8 connections) — `src/audio/MidiInHost.cpp`
+- **vector** (7 connections)
+- **.deviceForTest()** (6 connections) — `src/audio/MidiInHost.hpp`
+- **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (6 connections) — `CHANGELOG.md`
+- **InBuffer** (5 connections) — `src/audio/MidiInHost.cpp`
+- **.emitMessage()** (5 connections) — `src/audio/MidiInHost.hpp`
+- **displayName()** (5 connections) — `src/audio/MidiInHost.cpp`
+- **uniqueId()** (5 connections) — `src/audio/MidiInHost.cpp`
+- **.closeDevice()** (4 connections) — `src/audio/MidiInHost.hpp`
+- **MidiInHost::openNames()** (4 connections) — `src/audio/MidiInHost.cpp`
+- **size_t** (4 connections)
+- **Device** (4 connections)
+- **.enqueue()** (3 connections) — `src/audio/MidiInHost.hpp`
+- **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
+- **MidiInHost::available()** (3 connections) — `src/audio/MidiInHost.cpp`
+- **string** (3 connections)
+- **asoundlib** (3 connections)
+- **MIDIPacketList** (2 connections) — `src/audio/MidiInHost.hpp`
+- **.readerLoop()** (2 connections) — `src/audio/MidiInHost.hpp`
+- **.sortDevices()** (2 connections) — `src/audio/MidiInHost.hpp`
+- **.portAvailable()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (17 shared connections)
-- [Community 39](Community_39.md) (9 shared connections)
-- [Community 140](Community_140.md) (9 shared connections)
-- [Community 80](Community_80.md) (7 shared connections)
-- [Community 206](Community_206.md) (6 shared connections)
-- [Community 176](Community_176.md) (5 shared connections)
-- [Community 353](Community_353.md) (4 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
-- [Community 408](Community_408.md) (1 shared connections)
+- [Community 220](Community_220.md) (17 shared connections)
+- [Community 573](Community_573.md) (6 shared connections)
+- [Community 52](Community_52.md) (5 shared connections)
+- [Community 24](Community_24.md) (5 shared connections)
+- [Community 93](Community_93.md) (4 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
+- [Community 126](Community_126.md) (2 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
+- [Community 96](Community_96.md) (2 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_corpus.py`
-- `tools/libretro_frontend.py`
-- `tools/libretro_fuzz.py`
-- `tools/run_libretro.py`
+- `CHANGELOG.md`
+- `src/audio/MidiInHost.cpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 106 (70%)
-- INFERRED: 46 (30%)
+- EXTRACTED: 92 (82%)
+- INFERRED: 20 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

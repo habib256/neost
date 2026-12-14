@@ -1,63 +1,54 @@
 # Community 487
 
-> 30 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **string** (29 connections)
+- **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (24 connections) — `CHANGELOG.md`
 - **.atariNames()** (10 connections) — `src/io/GemdosHd.hpp`
 - **determineMaxPartitions()** (9 connections) — `src/io/GemdosHd.cpp`
 - **.matchHostDirEntry()** (8 connections) — `src/io/GemdosHd.hpp`
-- **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
-- **.setExtraAttr()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.extraAttrOf()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.fileName2HardDriveID()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.findDriveNumber()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.renameHostEntry()** (4 connections) — `src/io/GemdosHd.hpp`
-- **convertAttribute()** (4 connections) — `src/io/GemdosHd.cpp`
+- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
 - **dirExists()** (4 connections) — `src/io/GemdosHd.cpp`
-- **hostAttrWrite()** (4 connections) — `src/io/GemdosHd.cpp`
-- **hostDriveFolderExists()** (4 connections) — `src/io/GemdosHd.cpp`
+- **fsfirst_match()** (4 connections) — `src/io/GemdosHd.cpp`
 - **closedir** (4 connections) — `src/libretro/libretro.h`
 - **opendir** (4 connections) — `src/libretro/libretro.h`
 - **readdir** (4 connections) — `src/libretro/libretro.h`
-- **.addRemainingPath()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.isDriveEmulated()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.markDeleted()** (3 connections) — `src/io/GemdosHd.hpp`
-- **clip_to_83()** (3 connections) — `src/io/GemdosHd.cpp`
+- **.processIack()** (3 connections) — `src/io/Scc.hpp`
 - **host2atari()** (3 connections) — `src/io/GemdosHd.cpp`
-- **hostAttrRead()** (3 connections) — `src/io/GemdosHd.cpp`
-- **hostFileReadOnly()** (3 connections) — `src/io/GemdosHd.cpp`
-- **access** (3 connections) — `src/io/Ncr5380.hpp`
-- *... and 5 more nodes in this community*
+- **Sur macOS, un fichier accentué du lecteur GEMDOS était introuvable (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **.registerWait()** (2 connections) — `src/io/Fdc.hpp`
+- **pair** (1 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 200](Community_200.md) (25 shared connections)
-- [Community 17](Community_17.md) (12 shared connections)
-- [Community 705](Community_705.md) (6 shared connections)
+- [Community 200](Community_200.md) (14 shared connections)
 - [Community 211](Community_211.md) (3 shared connections)
-- [Community 381](Community_381.md) (2 shared connections)
-- [Community 360](Community_360.md) (2 shared connections)
+- [Community 17](Community_17.md) (2 shared connections)
+- [Community 187](Community_187.md) (2 shared connections)
 - [Community 9](Community_9.md) (2 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
-- [Community 613](Community_613.md) (1 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 472](Community_472.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 75](Community_75.md) (2 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 705](Community_705.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `src/io/Fdc.hpp`
 - `src/io/GemdosHd.cpp`
 - `src/io/GemdosHd.hpp`
-- `src/io/Ncr5380.hpp`
+- `src/io/Scc.hpp`
 - `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 80 (77%)
-- INFERRED: 24 (23%)
+- EXTRACTED: 29 (43%)
+- INFERRED: 39 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

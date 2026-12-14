@@ -1,63 +1,62 @@
 # Community 745
 
-> 124 nodes
+> 107 nodes
 
 ## Key Concepts
 
 - **HeatMapView.cpp** (97 connections) — `src/core/HeatMapView.cpp`
-- **heatmapview_logic.cpp** (46 connections) — `tests/heatmapview_logic.cpp`
 - **Carte de chaleur des accès mémoire (`core/HeatMap`, `core/HeatMapView`, `gui/HeatMapWindow`)** (35 connections) — `DEV.md`
-- **testHeatMapView()** (30 connections) — `tests/heatmapview_logic.cpp`
 - **Transform** (29 connections) — `src/core/HeatMapView.hpp`
 - **composeColumn()** (28 connections) — `src/core/HeatMapView.cpp`
-- **check()** (27 connections) — `tests/heatmapview_logic.cpp`
-- **testHuntFixesView()** (26 connections) — `tests/heatmapview_logic.cpp`
-- **makeLayout()** (25 connections) — `src/core/HeatMapView.cpp`
 - **Layout** (24 connections)
-- **testWindowRules()** (23 connections) — `tests/heatmapview_logic.cpp`
-- **testRangeAndHistory()** (20 connections) — `tests/heatmapview_logic.cpp`
-- **CellRef** (18 connections) — `src/core/HeatMapView.hpp`
-- **testColdPages()** (18 connections) — `tests/heatmapview_logic.cpp`
-- **testMinimap()** (18 connections) — `tests/heatmapview_logic.cpp`
-- **.setManualClock()** (17 connections) — `src/core/HeatMap.hpp`
-- **centreOn()** (17 connections) — `src/core/HeatMapView.cpp`
-- **testHostEdgeCases()** (17 connections) — `tests/heatmapview_logic.cpp`
-- **params()** (16 connections) — `tests/heatmapview_logic.cpp`
-- **bench()** (15 connections) — `tests/heatmapview_logic.cpp`
-- **benchMachine()** (15 connections) — `tests/heatmapview_logic.cpp`
-- **testPartialCompose()** (15 connections) — `tests/heatmapview_logic.cpp`
-- **testRoundTrips()** (15 connections) — `tests/heatmapview_logic.cpp`
+- **VisibleSpan** (15 connections) — `src/core/HeatMapView.hpp`
+- **Minimap** (14 connections) — `src/core/HeatMapView.hpp`
 - **zoomAt()** (14 connections) — `src/core/HeatMapView.cpp`
-- **testLabelsAndMinimap()** (14 connections) — `tests/heatmapview_logic.cpp`
-- *... and 99 more nodes in this community*
+- **vector** (13 connections)
+- **axisLabels()** (11 connections) — `src/core/HeatMapView.cpp`
+- **HeatCell** (10 connections) — `src/core/HeatMapView.hpp`
+- **clampPan()** (10 connections) — `src/core/HeatMapView.cpp`
+- **ComposeStats** (9 connections) — `src/core/HeatMapView.hpp`
+- **hitScreen()** (9 connections) — `src/core/HeatMapView.cpp`
+- **makeAxis()** (9 connections) — `src/core/HeatMapView.cpp`
+- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
+- **fitZoom()** (8 connections) — `src/core/HeatMapView.cpp`
+- **minimapToCanvas()** (8 connections) — `src/core/HeatMapView.cpp`
+- **pagesMaxCount()** (8 connections) — `src/core/HeatMapView.cpp`
+- **segmentOutline()** (8 connections) — `src/core/HeatMapView.cpp`
+- **visiblePages()** (8 connections) — `src/core/HeatMapView.cpp`
+- **composeColor()** (7 connections) — `src/core/HeatMapView.cpp`
+- **finite()** (7 connections) — `src/core/HeatMapView.cpp`
+- **fit()** (7 connections) — `src/core/HeatMapView.cpp`
+- **placeMinimap()** (7 connections) — `src/core/HeatMapView.cpp`
+- *... and 82 more nodes in this community*
 
 ## Relationships
 
-- [Community 65](Community_65.md) (50 shared connections)
-- [Community 221](Community_221.md) (33 shared connections)
-- [Community 377](Community_377.md) (27 shared connections)
-- [Community 468](Community_468.md) (24 shared connections)
-- [Community 36](Community_36.md) (23 shared connections)
-- [Community 412](Community_412.md) (16 shared connections)
-- [Community 18](Community_18.md) (10 shared connections)
-- [Community 643](Community_643.md) (7 shared connections)
-- [Community 121](Community_121.md) (6 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 146](Community_146.md) (4 shared connections)
-- [Community 596](Community_596.md) (4 shared connections)
+- [Community 18](Community_18.md) (107 shared connections)
+- [Community 573](Community_573.md) (19 shared connections)
+- [Community 36](Community_36.md) (12 shared connections)
+- [Community 221](Community_221.md) (9 shared connections)
+- [Community 359](Community_359.md) (7 shared connections)
+- [Community 383](Community_383.md) (5 shared connections)
+- [Community 65](Community_65.md) (4 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
+- [Community 121](Community_121.md) (3 shared connections)
+- [Community 447](Community_447.md) (3 shared connections)
+- [Community 377](Community_377.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
 
 ## Source Files
 
 - `DEV.md`
-- `src/core/HeatMap.hpp`
 - `src/core/HeatMapView.cpp`
 - `src/core/HeatMapView.hpp`
 - `tests/heatmapview_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 406 (60%)
-- INFERRED: 272 (40%)
+- EXTRACTED: 295 (72%)
+- INFERRED: 115 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

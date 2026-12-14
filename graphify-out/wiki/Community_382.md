@@ -1,51 +1,56 @@
 # Community 382
 
-> 16 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **AndroidRoms.hpp** (24 connections) — `src/android/AndroidRoms.hpp`
-- **testAndroidRoms()** (20 connections) — `tests/selftest_logic.cpp`
-- **string** (10 connections)
-- **parseAndroidHw()** (7 connections) — `src/android/AndroidRoms.hpp`
-- **parseAndroidRomChoice()** (7 connections) — `src/android/AndroidRoms.hpp`
-- **AndroidMenu::refreshDrives()** (5 connections) — `src/android/AndroidMenu.cpp`
-- **androidTrim()** (5 connections) — `src/android/AndroidRoms.hpp`
-- **androidCdExt()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidColorMonitor()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidHardDiskExt()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidRomIndex()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **formatAndroidHw()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **formatAndroidRomChoice()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidBlank()** (3 connections) — `src/android/AndroidRoms.hpp`
-- **androidIdIndex()** (3 connections) — `src/android/AndroidRoms.hpp`
-- **androidRomFirstOfFile()** (3 connections) — `src/android/AndroidRoms.hpp`
+- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **AtcEntry** (13 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
+- **MmuReg** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **MMU030.h** (7 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::isValidExtMMU()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **busError** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **ci** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **fc** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **history** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **logical** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **modified** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **physical** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **valid** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 400](Community_400.md) (9 shared connections)
-- [Community 24](Community_24.md) (7 shared connections)
-- [Community 415](Community_415.md) (5 shared connections)
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 296](Community_296.md) (2 shared connections)
-- [Community 611](Community_611.md) (1 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
+- [Community 2](Community_2.md) (18 shared connections)
+- [Community 284](Community_284.md) (7 shared connections)
+- [Community 112](Community_112.md) (4 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 0](Community_0.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.cpp`
-- `src/android/AndroidRoms.hpp`
-- `tests/selftest_logic.cpp`
+- `extern/moira/Moira/MMU/MMU030.h`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraExecMMU_cpp.h`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (75%)
-- INFERRED: 18 (25%)
+- EXTRACTED: 59 (81%)
+- INFERRED: 14 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

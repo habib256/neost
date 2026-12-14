@@ -21,10 +21,10 @@
 
 - [Community 56](Community_56.md) (4 shared connections)
 - [Community 226](Community_226.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 636](Community_636.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 

@@ -22,6 +22,9 @@ l'ordre inverse. Version courante : **0.7.7**.
 - **YM2149**. Le DAC sur le port B retrouve son niveau et l’historique de son filtre
   au chargement d’un état. Le headless exporte le PSG en YM6 avec `--ym-dump`.
 
+- **Zoom de l’interface**. Au premier lancement, NeoST choisit une taille selon l’écran.
+  Le menu **Display → Interface** permet de régler les textes et les commandes de 75 % à 600 %.
+  NeoST garde la valeur choisie au lancement suivant.
 - **Panneau Configuration étroit**. L’aide du joystick et les noms de ports
   restent lisibles. Les commandes et boutons MIDI se répartissent sur plusieurs lignes.
 

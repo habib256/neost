@@ -15,6 +15,7 @@
 #include "core/MachinePresets.hpp"
 #include "core/Pacing.hpp"
 #include "BuildInfo.hpp"       // commit + horodatage de build (--version, hello)
+#include "gui/UiScale.hpp"
 #include "gui/GlHeaders.hpp"   // GLFW + GL, l'inclusion au même endroit pour tous
 #include "gui/CrtEffectStack.h"   // passe d'effets CRT (opt-in, façade moniteur)
 #include "core/Symbols.hpp"       // table de symboles du débogueur (noms ↔ adresses)
@@ -684,6 +685,11 @@ int appInit(App& A, int argc, char** argv) {
     // Pas de hint de profil → contexte legacy compatible (GL 2.1, immediate mode).
     // Fenêtre hôte large : elle héberge la fenêtre ImGui "Atari ST Screen" + le debug.
     GLFWwindow* window = nullptr;
+    GLFWmonitor* primary = glfwGetPrimaryMonitor();
+    if (cfg.uiScale == 0.0f) {
+        const GLFWvidmode* mode = primary ? glfwGetVideoMode(primary) : nullptr;
+        cfg.uiScale = mode ? neost::uiScale::initial(mode->width, mode->height) : 1.0f;
+    }
     if (A.kiosk) {
         int nmon = 0; GLFWmonitor** mons = glfwGetMonitors(&nmon);
         // Index borné DES DEUX côtés : --kiosk-monitor -1 passerait la borne haute
@@ -704,16 +710,15 @@ int appInit(App& A, int argc, char** argv) {
         window = glfwCreateWindow(vm ? vm->width : 1280, vm ? vm->height : 860,
                                   "NeoST", mon, nullptr);
     } else {
-        int width = 1280, height = 860;
-        if (workstationProfile) {
-            // Le grand écran fVDI est ajusté à l'espace disponible dans la fenêtre.
-            // La taille de la fenêtre elle-même reste en points du moniteur hôte.
-            if (GLFWmonitor* monitor = glfwGetPrimaryMonitor()) {
-                int availableW = 0, availableH = 0;
-                glfwGetMonitorWorkarea(monitor, nullptr, nullptr, &availableW, &availableH);
-                if (availableW > 80) width = std::min(width, availableW - 40);
-                if (availableH > 80) height = std::min(height, availableH - 48);
-            }
+        const float windowScale = std::max(1.0f, cfg.uiScale);
+        int width = int(1280 * windowScale), height = int(860 * windowScale);
+        if (primary) {
+            // Le chrome agrandi doit garder de la place, tout en laissant la
+            // décoration de la fenêtre dans la zone utile de l'écran hôte.
+            int availableW = 0, availableH = 0;
+            glfwGetMonitorWorkarea(primary, nullptr, nullptr, &availableW, &availableH);
+            if (availableW > 80) width = std::min(width, availableW - 40);
+            if (availableH > 80) height = std::min(height, availableH - 48);
         }
 #ifdef NEOST_VERSION
         const char* title = workstationProfile ? "NeoST " NEOST_VERSION " — Workstation"

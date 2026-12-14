@@ -1,54 +1,62 @@
 # Community 52
 
-> 45 nodes
+> 47 nodes
 
 ## Key Concepts
 
-- **render_shaders.py** (25 connections) — `tools/render_shaders.py`
-- **slang_to_glsl.py** (15 connections) — `tools/slang_to_glsl.py`
-- **check_glsl.py** (13 connections) — `tools/check_glsl.py`
-- **main()** (11 connections) — `tools/render_shaders.py`
-- **main()** (10 connections) — `tools/check_glsl.py`
-- **expand()** (8 connections) — `tools/slang_to_glsl.py`
-- **generate()** (7 connections) — `tools/slang_to_glsl.py`
-- **Pass** (6 connections) — `tools/slang_to_glsl.py`
-- **read_preset()** (6 connections) — `tools/render_shaders.py`
-- **render_glsl()** (6 connections) — `tools/render_shaders.py`
-- **slang_program()** (6 connections) — `tools/render_shaders.py`
-- **parse_slangp()** (6 connections) — `tools/slang_to_glsl.py`
-- **translate_pass()** (6 connections) — `tools/slang_to_glsl.py`
-- **compile_pass()** (5 connections) — `tools/check_glsl.py`
-- **render_slang()** (5 connections) — `tools/render_shaders.py`
-- **translate_preset()** (5 connections) — `tools/slang_to_glsl.py`
-- **es100_config()** (4 connections) — `tools/check_glsl.py`
-- **parameter_defaults()** (4 connections) — `tools/render_shaders.py`
-- **pass_sizes()** (4 connections) — `tools/render_shaders.py`
-- **params_of()** (3 connections) — `tools/check_glsl.py`
-- **preset_kv()** (3 connections) — `tools/check_glsl.py`
-- **glsl_program()** (3 connections) — `tools/render_shaders.py`
-- **set_uniform()** (3 connections) — `tools/render_shaders.py`
-- **test_card()** (3 connections) — `tools/render_shaders.py`
-- **main()** (3 connections) — `tools/slang_to_glsl.py`
-- *... and 20 more nodes in this community*
+- **MidiOutHost.cpp** (50 connections) — `src/audio/MidiOutHost.cpp`
+- **.setDestinations()** (15 connections) — `src/audio/MidiOutHost.hpp`
+- **DWORD** (9 connections) — `extern/lzma/7zTypes.h`
+- **.closeDest_()** (8 connections) — `src/audio/MidiOutHost.hpp`
+- **SysExJob** (7 connections) — `src/audio/MidiOutHost.cpp`
+- **.emit()** (7 connections) — `src/audio/MidiOutHost.hpp`
+- **.sendTo()** (7 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiOutHost::destinations()** (7 connections) — `src/audio/MidiOutHost.cpp`
+- **.panicTo_()** (6 connections) — `src/audio/MidiOutHost.hpp`
+- **.parse()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **.reapSysEx_()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **.releasePort_()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **.sendSysEx_()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiOutHost::closeDestinations()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **displayName()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **uniqueId()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **vector** (5 connections)
+- **MidiInHost::readerLoop()** (4 connections) — `src/audio/MidiInHost.cpp`
+- **MidiOutHost::openDestinations()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::openEndpoints()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::openVirtualPort()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::workerLoop()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **.ensurePort_()** (3 connections) — `src/audio/MidiOutHost.hpp`
+- **.updateTimerRes_()** (3 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiOutHost::closeVirtualPort()** (3 connections) — `src/audio/MidiOutHost.cpp`
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 565](Community_565.md) (24 shared connections)
-- [Community 389](Community_389.md) (6 shared connections)
-- [Community 478](Community_478.md) (4 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
+- [Community 44](Community_44.md) (32 shared connections)
+- [Community 114](Community_114.md) (5 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 105](Community_105.md) (4 shared connections)
+- [Community 464](Community_464.md) (3 shared connections)
+- [Community 93](Community_93.md) (3 shared connections)
+- [Community 195](Community_195.md) (2 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_glsl.py`
-- `tools/render_shaders.py`
-- `tools/slang_to_glsl.py`
+- `extern/lzma/7zTypes.h`
+- `src/audio/MidiInHost.cpp`
+- `src/audio/MidiOutHost.cpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 117 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 123 (84%)
+- INFERRED: 24 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

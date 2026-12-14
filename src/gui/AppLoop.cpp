@@ -100,6 +100,7 @@ using namespace neost::appconfig;
 #include "gui/SettingsIndex.hpp"
 #include "gui/FileDialog.hpp"
 #include "gui/Theme.hpp"
+#include "gui/UiScale.hpp"
 #include "gui/UiCommon.hpp"    // pictogrammes Font Awesome + IconButton
 #include "gui/MediaPages.hpp"  // pages Disquettes / Cartouche / Disque dur / Réseau
 
@@ -948,6 +949,25 @@ static void drawMenuBar(App& A, Frame& F) {
             ImGui::EndMenu();
         }
         if (ImGui::BeginMenu("Display")) {
+            if (ImGui::BeginMenu("Interface")) {
+                theme::heading("Zoom");
+                const auto setZoom = [&](float scale) {
+                    cfg.uiScale = std::clamp(scale, neost::uiScale::kMin, neost::uiScale::kMax);
+                    A.themeDirty = true;
+                };
+                ImGui::SetNextItemWidth(ImGui::GetFontSize() * 12.0f);
+                if (const float scale = theme::zoomSlider(cfg.uiScale); scale > 0.0f) {
+                    setZoom(scale);
+                    ImGui::CloseCurrentPopup();
+                }
+                if (ImGui::MenuItem("Zoom in", nullptr, false, cfg.uiScale < neost::uiScale::kMax))
+                    setZoom(cfg.uiScale + 0.10f);
+                if (ImGui::MenuItem("Zoom out", nullptr, false, cfg.uiScale > neost::uiScale::kMin))
+                    setZoom(cfg.uiScale - 0.10f);
+                if (ImGui::MenuItem("Reset to 100 %", "Ctrl+Alt+0")) setZoom(1.0f);
+                ImGui::EndMenu();
+            }
+            ImGui::Separator();
             const bool tt = A.machine->machineType() == MachineType::Tt;
             if (ImGui::MenuItem(tt ? ICON_FA_PALETTE " VGA (color)" : ICON_FA_PALETTE " Color (low res)",
                                 nullptr, color)) reqMonitor = 1;
@@ -1013,15 +1033,6 @@ static void drawMenuBar(App& A, Frame& F) {
                 std::size_t n = 0;
                 for (const theme::Accent* a = theme::accents(n); n--; ++a)
                     if (ImGui::MenuItem(a->label, nullptr, cfg.uiAccent == a->id)) { cfg.uiAccent = a->id; A.themeDirty = true; }
-                ImGui::EndMenu();
-            }
-            if (ImGui::BeginMenu("Size of the interface")) {
-                for (const int percent : {75, 90, 100, 110, 125, 150, 175, 200}) {
-                    const float scale = float(percent) / 100.0f;
-                    if (ImGui::MenuItem((std::to_string(percent) + " %").c_str(), nullptr, std::abs(cfg.uiScale - scale) < 0.01f)) {
-                        cfg.uiScale = scale; A.themeDirty = true;
-                    }
-                }
                 ImGui::EndMenu();
             }
             std::size_t n = 0;
@@ -1635,6 +1646,7 @@ static void consumeMachineRequests(App& A, Frame& F) {
         cfgUi.reqFastFdc = -1;
     }
     if (!cfgUi.reqUiAccent.empty()) { cfg.uiAccent = std::exchange(cfgUi.reqUiAccent, {}); A.themeDirty = true; }
+    if (std::exchange(A.uiZoomResetReq, false)) cfgUi.reqUiScale = 1.0f;
     if (cfgUi.reqUiScale > 0.0f) { cfg.uiScale = std::exchange(cfgUi.reqUiScale, 0.0f); A.themeDirty = true; }
     if (!cfgUi.reqLayout.empty()) {
         std::size_t k = 0;

@@ -1,39 +1,43 @@
 # Community 627
 
-> 12 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
-- **main()** (6 connections) — `tools/run_server_equiv.py`
-- **EmulatorFailed** (5 connections) — `tools/run_server_equiv.py`
-- **run_bin()** (5 connections) — `tools/run_server_equiv.py`
-- **run_cli()** (5 connections) — `tools/run_server_equiv.py`
-- **run_server()** (4 connections) — `tools/run_server_equiv.py`
-- **check()** (2 connections) — `tools/run_server_equiv.py`
-- **md5()** (2 connections) — `tools/run_server_equiv.py`
-- **Exception** (1 connections)
-- **Session serveur : rend la liste des réponses.** (1 connections) — `tools/run_server_equiv.py`
-- **Le binaire est sorti ≠ 0 : le message du binaire DOIT remonter, sinon le…** (1 connections) — `tools/run_server_equiv.py`
-- **Boucle --frames : la référence.** (1 connections) — `tools/run_server_equiv.py`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
+- **.setTtGpipLine()** (8 connections) — `src/io/Mfp.hpp`
+- **.write()** (7 connections) — `src/io/TtScsi.hpp`
+- **.read()** (6 connections) — `src/io/TtScsi.hpp`
+- **Bus::syncTtSccDmaIrq()** (4 connections) — `src/core/Bus.cpp`
+- **Bus** (4 connections)
+- **TtRtc::updateIrq()** (3 connections) — `src/io/TtRtc.cpp`
 
 ## Relationships
 
-- [Community 565](Community_565.md) (2 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 389](Community_389.md) (1 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 296](Community_296.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 91](Community_91.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 670](Community_670.md) (1 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_server_equiv.py`
+- `src/core/Bus.cpp`
+- `src/io/Mfp.hpp`
+- `src/io/TtRtc.cpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (46%)
+- INFERRED: 19 (54%)
 - AMBIGUOUS: 0 (0%)
 
 ---

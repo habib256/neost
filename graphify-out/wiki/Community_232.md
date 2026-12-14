@@ -1,6 +1,6 @@
 # Community 232
 
-> 54 nodes
+> 53 nodes
 
 ## Key Concepts
 
@@ -25,26 +25,26 @@
 - **MIGRATION_MOIRA_070.md** (9 connections) — `docs/MIGRATION_MOIRA_070.md`
 - **NETUSBEE.md** (9 connections) — `docs/NETUSBEE.md`
 - **PERFORMANCE.md** (9 connections) — `docs/PERFORMANCE.md`
-- **STEEM_DIVERGENCES.md** (9 connections) — `docs/STEEM_DIVERGENCES.md`
 - **HATARI_MAPPING.md** (8 connections) — `docs/HATARI_MAPPING.md`
 - **LLE_HLE.md** (8 connections) — `docs/LLE_HLE.md`
 - **MFP_IACK_MEASUREMENT.md** (8 connections) — `docs/MFP_IACK_MEASUREMENT.md`
-- *... and 29 more nodes in this community*
+- **CPU_SWAP_GATE.md** (7 connections) — `docs/CPU_SWAP_GATE.md`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
+- [Community 283](Community_283.md) (5 shared connections)
 - [Community 478](Community_478.md) (4 shared connections)
-- [Community 590](Community_590.md) (4 shared connections)
+- [Community 369](Community_369.md) (4 shared connections)
 - [Community 247](Community_247.md) (2 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 400](Community_400.md) (1 shared connections)
 - [Community 502](Community_502.md) (1 shared connections)
 - [Community 765](Community_765.md) (1 shared connections)
 - [Community 567](Community_567.md) (1 shared connections)
 - [Community 82](Community_82.md) (1 shared connections)
-- [Community 647](Community_647.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 272](Community_272.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
@@ -71,7 +71,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 289 (100%)
+- EXTRACTED: 285 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

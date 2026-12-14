@@ -145,6 +145,10 @@ void onKey(GLFWwindow*, int key, int scancode, int action, int mods) {
     // dès le callback pour recevoir aussi un appui bref entre deux trames.
     if (ctrlAlt) {
         switch (key) {
+            case GLFW_KEY_0:
+                if (A.kiosk || A.fullscreen) break;
+                A.uiZoomResetReq = true;
+                return;
             case GLFW_KEY_P: A.pauseToggleReq = true; return;
             case GLFW_KEY_K:
                 if (A.kiosk || A.fullscreen) break;

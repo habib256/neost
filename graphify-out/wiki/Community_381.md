@@ -1,15 +1,13 @@
 # Community 381
 
-> 11 nodes
+> 9 nodes
 
 ## Key Concepts
 
 - **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
 - **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Refermés** (5 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.setAutoStart()** (4 connections) — `src/io/GemdosHd.hpp`
-- **fsfirst_match()** (4 connections) — `src/io/GemdosHd.cpp`
 - **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
@@ -19,26 +17,23 @@
 ## Relationships
 
 - [Community 17](Community_17.md) (4 shared connections)
-- [Community 200](Community_200.md) (3 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 487](Community_487.md) (2 shared connections)
+- [Community 200](Community_200.md) (2 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
 - [Community 545](Community_545.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
-- [Community 732](Community_732.md) (1 shared connections)
+- [Community 481](Community_481.md) (1 shared connections)
+- [Community 143](Community_143.md) (1 shared connections)
+- [Community 487](Community_487.md) (1 shared connections)
 - [Community 776](Community_776.md) (1 shared connections)
-- [Community 360](Community_360.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/HATARI_DIVERGENCES.md`
-- `src/io/GemdosHd.cpp`
 - `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (48%)
-- INFERRED: 14 (52%)
+- EXTRACTED: 9 (45%)
+- INFERRED: 11 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

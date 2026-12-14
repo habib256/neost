@@ -1,58 +1,62 @@
 # Community 181
 
-> 24 nodes
+> 70 nodes
 
 ## Key Concepts
 
-- **TtRtc.cpp** (27 connections) — `src/io/TtRtc.cpp`
-- **TtRtc::onEvent()** (11 connections) — `src/io/TtRtc.cpp`
-- **.schedule()** (10 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::read()** (10 connections) — `src/io/TtRtc.cpp`
-- **.ticksAt()** (6 connections) — `src/io/TtRtc.hpp`
-- **.write()** (6 connections) — `src/io/TtRtc.hpp`
-- **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
-- **charconv** (6 connections)
-- **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
-- **.updating()** (5 connections) — `src/io/TtRtc.hpp`
-- **.writeCalendar()** (5 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::powerOn()** (5 connections) — `src/io/TtRtc.cpp`
-- **.updateIrq()** (4 connections) — `src/io/TtRtc.hpp`
-- **.cycleAt()** (3 connections) — `src/io/TtRtc.hpp`
-- **.now()** (3 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::disconnect()** (3 connections) — `src/io/TtRtc.cpp`
-- **TtRtc::now()** (3 connections) — `src/io/TtRtc.cpp`
-- **.advanceCalendar()** (2 connections) — `src/io/TtRtc.hpp`
-- **.decode()** (2 connections) — `src/io/TtRtc.hpp`
-- **.encode()** (2 connections) — `src/io/TtRtc.hpp`
-- **.periodicTicks()** (2 connections) — `src/io/TtRtc.hpp`
-- **.dividerRunning()** (2 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::periodicTicks()** (2 connections) — `src/io/TtRtc.cpp`
-- **DateTime** (1 connections)
+- **run_etalons.py** (35 connections) — `tools/run_etalons.py`
+- **run_spec512_truth.py** (18 connections) — `tools/run_spec512_truth.py`
+- **run_selftests.py** (16 connections) — `tools/run_selftests.py`
+- **main()** (15 connections) — `tools/run_etalons.py`
+- **run_one()** (14 connections) — `tools/run_etalons.py`
+- **main()** (14 connections) — `tools/run_spec512_truth.py`
+- **report_cases()** (11 connections) — `tools/suite_result.py`
+- **run_timed()** (10 connections) — `tools/run_etalons.py`
+- **suite_result.py** (10 connections) — `tools/suite_result.py`
+- **oracle_scan_pick()** (8 connections) — `tools/run_etalons.py`
+- **.check_cases()** (7 connections) — `tools/check_suite_result.py`
+- **run_one()** (7 connections) — `tools/run_selftests.py`
+- **Path** (7 connections)
+- **Fat** (6 connections) — `tools/run_spec512_truth.py`
+- **run_headless_capture()** (6 connections) — `tools/run_etalons.py`
+- **finish_results()** (6 connections) — `tools/run_spec512_truth.py`
+- **CoverageTests** (5 connections) — `tools/check_suite_result.py`
+- **compare_shots()** (5 connections) — `tools/run_etalons.py`
+- **headless_cmd()** (5 connections) — `tools/run_etalons.py`
+- **missing_disk()** (5 connections) — `tools/run_etalons.py`
+- **oracle_blocker()** (5 connections) — `tools/run_etalons.py`
+- **run_hatari_oracle()** (5 connections) — `tools/run_etalons.py`
+- **verify_refs()** (5 connections) — `tools/run_etalons.py`
+- **ensure_rom_asset()** (5 connections) — `tools/run_selftests.py`
+- **main()** (5 connections) — `tools/run_selftests.py`
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
-- [Community 124](Community_124.md) (24 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 177](Community_177.md) (5 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 701](Community_701.md) (1 shared connections)
-- [Community 185](Community_185.md) (1 shared connections)
-- [Community 300](Community_300.md) (1 shared connections)
-- [Community 363](Community_363.md) (1 shared connections)
+- [Community 565](Community_565.md) (25 shared connections)
+- [Community 244](Community_244.md) (10 shared connections)
+- [Community 32](Community_32.md) (7 shared connections)
+- [Community 478](Community_478.md) (5 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 61](Community_61.md) (3 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 253](Community_253.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/TtRtc.cpp`
-- `src/io/TtRtc.hpp`
+- `CHANGELOG.md`
+- `tools/check_suite_result.py`
+- `tools/run_etalons.py`
+- `tools/run_selftests.py`
+- `tools/run_spec512_truth.py`
+- `tools/suite_result.py`
 
 ## Audit Trail
 
-- EXTRACTED: 72 (81%)
-- INFERRED: 17 (19%)
+- EXTRACTED: 192 (96%)
+- INFERRED: 7 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---
