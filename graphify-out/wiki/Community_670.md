@@ -1,26 +1,28 @@
 # Community 670
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **retro_vr_eye** (4 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_EYE_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_EYE_LEFT** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_EYE_RIGHT** (1 connections) — `src/libretro/libretro.h`
+- **ColorWrite** (6 connections) — `src/core/Shifter.hpp`
+- **colour** (1 connections) — `src/core/Shifter.hpp`
+- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
+- **index** (1 connections) — `src/core/Shifter.hpp`
+- **pc** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (83%)
+- INFERRED: 1 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

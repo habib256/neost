@@ -1,64 +1,60 @@
 # Community 42
 
-> 82 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **Asm** (41 connections) — `tools/make_usatan_test.py`
-- **make_usatan_test.py** (18 connections) — `tools/make_usatan_test.py`
-- **build_floppy()** (17 connections) — `tools/make_usatan_test.py`
-- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
-- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
-- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
-- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
-- **main()** (10 connections) — `tools/check_server_media.py`
-- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
-- **main()** (9 connections) — `tools/run_nat_sting.py`
-- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
-- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
-- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
-- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
-- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
-- **.w()** (8 connections) — `tools/make_usatan_test.py`
-- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
-- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
-- **build()** (7 connections) — `tools/make_usatan_hd.py`
-- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
-- **build_prg()** (6 connections) — `tools/make_sting_test.py`
-- **.l32()** (6 connections) — `tools/make_usatan_test.py`
-- **Session** (5 connections) — `tools/check_server_media.py`
-- **build_code()** (5 connections) — `tools/make_sting_test.py`
-- **cartridge()** (5 connections) — `tools/make_mfp_iack_probe.py`
-- *... and 57 more nodes in this community*
+- **DmaSound.cpp** (50 connections) — `src/core/DmaSound.cpp`
+- **.mixSegment()** (9 connections) — `src/core/DmaSound.hpp`
+- **.mix()** (8 connections) — `src/core/DmaSound.hpp`
+- **.mixStereo()** (8 connections) — `src/core/DmaSound.hpp`
+- **DmaSound::updateDac()** (6 connections) — `src/core/DmaSound.cpp`
+- **dacHz()** (6 connections) — `src/core/DmaSound.cpp`
+- **dacRatio()** (6 connections) — `src/core/DmaSound.cpp`
+- **.capPullLR()** (5 connections) — `src/core/DmaSound.hpp`
+- **.applyToneStereo()** (4 connections) — `src/core/DmaSound.hpp`
+- **.capPush()** (4 connections) — `src/core/DmaSound.hpp`
+- **.capRenderAvail()** (4 connections) — `src/core/DmaSound.hpp`
+- **.applyTone()** (3 connections) — `src/core/DmaSound.hpp`
+- **.lmcYmFactor()** (3 connections) — `src/core/DmaSound.hpp`
+- **.lowPassPull()** (3 connections) — `src/core/DmaSound.hpp`
+- **.capAvail()** (3 connections) — `src/core/DmaSound.hpp`
+- **DmaSound::onTaiRise()** (3 connections) — `src/core/DmaSound.cpp`
+- **DmaSound::startNewFrame()** (3 connections) — `src/core/DmaSound.cpp`
+- **shelf1()** (3 connections) — `src/core/DmaSound.cpp`
+- **.applyHpfMono()** (2 connections) — `src/core/DmaSound.hpp`
+- **.fifoPull()** (2 connections) — `src/core/DmaSound.hpp`
+- **.syncAudioFromCpu()** (2 connections) — `src/core/DmaSound.hpp`
+- **DmaSound::decodeMicrowire()** (2 connections) — `src/core/DmaSound.cpp`
+- **DmaSound::fifoSetStereo()** (2 connections) — `src/core/DmaSound.cpp`
+- **DmaSound::gainLeft()** (2 connections) — `src/core/DmaSound.cpp`
+- **DmaSound::gainRight()** (2 connections) — `src/core/DmaSound.cpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 478](Community_478.md) (36 shared connections)
-- [Community 3](Community_3.md) (24 shared connections)
-- [Community 30](Community_30.md) (3 shared connections)
-- [Community 204](Community_204.md) (3 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 13](Community_13.md) (25 shared connections)
+- [Community 6](Community_6.md) (7 shared connections)
+- [Community 76](Community_76.md) (7 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 95](Community_95.md) (4 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 611](Community_611.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_server_media.py`
-- `tools/make_gemdos_irq_test.py`
-- `tools/make_mfp_iack_probe.py`
-- `tools/make_net_test.py`
-- `tools/make_reloc_probe.py`
-- `tools/make_sting_test.py`
-- `tools/make_usatan_hd.py`
-- `tools/make_usatan_test.py`
-- `tools/run_nat_sting.py`
+- `src/core/DmaSound.cpp`
+- `src/core/DmaSound.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 231 (95%)
-- INFERRED: 12 (5%)
+- EXTRACTED: 89 (82%)
+- INFERRED: 20 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

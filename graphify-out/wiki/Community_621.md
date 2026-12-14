@@ -4,29 +4,27 @@
 
 ## Key Concepts
 
-- **testAvi()** (10 connections) — `tests/media_ui_logic.cpp`
-- **le32()** (4 connections) — `tests/media_ui_logic.cpp`
-- **tag()** (4 connections) — `tests/media_ui_logic.cpp`
-- **.frames()** (2 connections) — `src/util/AviWriter.hpp`
-- **size_t** (2 connections)
-- **vector** (2 connections)
+- **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
+- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
+- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
+- **touchRight()** (5 connections) — `src/web/main_web.cpp`
+- **neost_touch_buttons()** (4 connections) — `src/web/main_web.cpp`
+- **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 590](Community_590.md) (5 shared connections)
-- [Community 325](Community_325.md) (3 shared connections)
-- [Community 672](Community_672.md) (1 shared connections)
-- [Community 763](Community_763.md) (1 shared connections)
+- [Community 68](Community_68.md) (9 shared connections)
+- [Community 668](Community_668.md) (2 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/AviWriter.hpp`
-- `tests/media_ui_logic.cpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (71%)
-- INFERRED: 5 (29%)
+- EXTRACTED: 19 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

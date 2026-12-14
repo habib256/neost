@@ -1,59 +1,59 @@
 # Community 81
 
-> 48 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **CdRom.cpp** (59 connections) — `src/io/CdRom.cpp`
-- **.executeCommand()** (22 connections) — `src/io/CdRom.hpp`
-- **.cmdReadSubChannel()** (17 connections) — `src/io/CdRom.hpp`
-- **.cmdReadCd()** (12 connections) — `src/io/CdRom.hpp`
-- **.cmdReadToc()** (12 connections) — `src/io/CdRom.hpp`
-- **.trackAt()** (11 connections) — `src/io/CdImage.hpp`
-- **.cmdReadHeader()** (10 connections) — `src/io/CdRom.hpp`
-- **.ready()** (10 connections) — `src/io/CdRom.hpp`
-- **.reply()** (10 connections) — `src/io/CdRom.hpp`
-- **.cmdPlay()** (9 connections) — `src/io/CdRom.hpp`
-- **be16()** (9 connections) — `src/io/CdRom.cpp`
-- **.advanceAudio()** (8 connections) — `src/io/CdRom.hpp`
-- **.cmdMechanismStatus()** (8 connections) — `src/io/CdRom.hpp`
-- **.cmdRead()** (8 connections) — `src/io/CdRom.hpp`
-- **.stopAudio()** (8 connections) — `src/io/CdRom.hpp`
-- **.tracks()** (8 connections) — `src/io/CdImage.hpp`
-- **.audioFrame()** (7 connections) — `src/io/CdRom.hpp`
-- **.audioLbaAt()** (7 connections) — `src/io/CdRom.hpp`
-- **.cmdModeSense()** (7 connections) — `src/io/CdRom.hpp`
-- **.cmdPlayTrackIndex()** (7 connections) — `src/io/CdRom.hpp`
-- **.failIllegalMode()** (6 connections) — `src/io/CdRom.hpp`
-- **.putAddress()** (6 connections) — `src/io/CdRom.hpp`
-- **.isOpen()** (6 connections) — `src/io/CdImage.hpp`
-- **.mediumPresent()** (6 connections) — `src/io/CdRom.hpp`
-- **.indexAt()** (5 connections) — `src/io/CdImage.hpp`
-- *... and 23 more nodes in this community*
+- **Core** (39 connections) — `tools/libretro_frontend.py`
+- **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
+- **case_installed_hard_disks()** (13 connections) — `tools/run_libretro.py`
+- **sandbox()** (13 connections) — `tools/run_libretro.py`
+- **.load()** (11 connections) — `tools/libretro_frontend.py`
+- **.run()** (11 connections) — `tools/libretro_frontend.py`
+- **run_one()** (10 connections) — `tools/libretro_corpus.py`
+- **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
+- **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
+- **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
+- **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
+- **.close()** (7 connections) — `tools/libretro_frontend.py`
+- **free_program()** (7 connections) — `tools/run_libretro.py`
+- **.load_state()** (6 connections) — `tools/libretro_frontend.py`
+- **.save_state()** (6 connections) — `tools/libretro_frontend.py`
+- **child()** (6 connections) — `tools/libretro_fuzz.py`
+- **Log** (5 connections) — `tools/libretro_fuzz.py`
+- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
+- **.key()** (3 connections) — `tools/libretro_frontend.py`
+- **.ram()** (3 connections) — `tools/libretro_frontend.py`
+- **.set_option()** (3 connections) — `tools/libretro_frontend.py`
+- **.tap()** (3 connections) — `tools/libretro_frontend.py`
+- **.touch()** (3 connections) — `tools/libretro_frontend.py`
+- **bars_program()** (3 connections) — `tools/run_libretro.py`
+- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 53](Community_53.md) (44 shared connections)
-- [Community 129](Community_129.md) (26 shared connections)
-- [Community 373](Community_373.md) (3 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 319](Community_319.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 699](Community_699.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
+- [Community 646](Community_646.md) (14 shared connections)
+- [Community 39](Community_39.md) (9 shared connections)
+- [Community 206](Community_206.md) (8 shared connections)
+- [Community 80](Community_80.md) (6 shared connections)
+- [Community 182](Community_182.md) (5 shared connections)
+- [Community 478](Community_478.md) (5 shared connections)
+- [Community 58](Community_58.md) (2 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 749](Community_749.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CdImage.hpp`
-- `src/io/CdRom.cpp`
-- `src/io/CdRom.hpp`
+- `tools/libretro_corpus.py`
+- `tools/libretro_frontend.py`
+- `tools/libretro_fuzz.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 143 (63%)
-- INFERRED: 84 (37%)
+- EXTRACTED: 101 (70%)
+- INFERRED: 43 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

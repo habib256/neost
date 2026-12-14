@@ -1,27 +1,25 @@
 # Community 726
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **boot_disk()** (5 connections) — `tools/make_rtl_screen.py`
-- **delay()** (3 connections) — `tools/make_rtl_screen.py`
-- **w()** (3 connections) — `tools/make_rtl_screen.py`
-- **trick()** (2 connections) — `tools/make_rtl_screen.py`
+- **LogCapture** (3 connections) — `tests/state_lost_logic.cpp`
+- **.LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
+- **.~LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_rtl_screen.py`
+- `tests/state_lost_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (88%)
-- INFERRED: 1 (12%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

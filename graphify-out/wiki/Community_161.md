@@ -1,56 +1,51 @@
 # Community 161
 
-> 22 nodes
+> 39 nodes
 
 ## Key Concepts
 
-- **CompDisks.cpp** (27 connections) — `src/io/CompDisks.cpp`
-- **string** (22 connections)
-- **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
-- **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
-- **.find()** (9 connections) — `src/io/CompDisks.hpp`
-- **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
-- **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
-- **.load()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadSupplement()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadFromText()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLegendIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLocalIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadFingerprints()** (5 connections) — `src/io/CompDisks.hpp`
-- **.loadLgdIndex()** (5 connections) — `src/io/CompDisks.hpp`
-- **lowerAscii()** (5 connections) — `src/io/CompDisks.cpp`
-- **normalizedStem()** (5 connections) — `src/io/CompDisks.cpp`
-- **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
-- **stemOf()** (5 connections) — `src/io/CompDisks.cpp`
-- **diskLetters()** (4 connections) — `src/io/CompDisks.cpp`
-- **normalizedSuperGauStem()** (4 connections) — `src/io/CompDisks.cpp`
-- **readText()** (4 connections) — `src/io/CompDisks.cpp`
-- **LocalIndex** (1 connections)
+- **osk_core()** (17 connections) — `tools/run_libretro.py`
+- **osk_typed()** (17 connections) — `tools/run_libretro.py`
+- **osk_parts()** (10 connections) — `tools/run_libretro.py`
+- **play()** (10 connections) — `tools/run_libretro.py`
+- **case_osk_runahead()** (8 connections) — `tools/run_libretro.py`
+- **osk_script()** (7 connections) — `tools/run_libretro.py`
+- **case_osk_help_release()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_one_shot()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_state()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_timing()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_type()** (6 connections) — `tools/run_libretro.py`
+- **case_state_callback_key()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_closed_image()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_help_pause()** (5 connections) — `tools/run_libretro.py`
+- **case_keyboard_shared_make()** (4 connections) — `tools/run_libretro.py`
+- **case_osk_layout()** (4 connections) — `tools/run_libretro.py`
+- **show_and_type()** (4 connections) — `tools/run_libretro.py`
+- **case_osk_pointer()** (4 connections) — `tools/run_libretro.py`
+- **case_mouse_held_across_reset()** (3 connections) — `tools/run_libretro.py`
+- **after()** (2 connections) — `tools/run_libretro.py`
+- **block()** (2 connections) — `tools/run_libretro.py`
+- **hold()** (2 connections) — `tools/run_libretro.py`
+- **Un bouton et la touche hôte qui se recouvrent ne tapent qu'un seul caractère.** (1 connections) — `tools/run_libretro.py`
+- **Caractères rangés par le programme témoin (la plus longue des copies en RAM).** (1 connections) — `tools/run_libretro.py`
+- **Machine (NSTM, sa taille est en tête) et bloc du clavier virtuel d'un état.** (1 connections) — `tools/run_libretro.py`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 300](Community_300.md) (15 shared connections)
-- [Community 392](Community_392.md) (11 shared connections)
-- [Community 118](Community_118.md) (5 shared connections)
-- [Community 24](Community_24.md) (5 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
+- [Community 646](Community_646.md) (20 shared connections)
+- [Community 182](Community_182.md) (6 shared connections)
+- [Community 406](Community_406.md) (3 shared connections)
+- [Community 206](Community_206.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.cpp`
-- `src/io/CompDisks.hpp`
-- `tests/selftest_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 90 (81%)
-- INFERRED: 21 (19%)
+- EXTRACTED: 94 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

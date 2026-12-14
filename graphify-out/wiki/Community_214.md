@@ -1,40 +1,46 @@
 # Community 214
 
-> 18 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **Options** (19 connections) — `src/core/HeatMapView.hpp`
-- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
-- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
-- **fadeFrames** (1 connections) — `src/core/HeatMapView.hpp`
-- **fill** (1 connections) — `src/core/HeatMapView.hpp`
-- **glow** (1 connections) — `src/core/HeatMapView.hpp`
-- **inspector** (1 connections) — `src/core/HeatMapView.hpp`
-- **minimap** (1 connections) — `src/core/HeatMapView.hpp`
-- **regions** (1 connections) — `src/core/HeatMapView.hpp`
-- **rowCells** (1 connections) — `src/core/HeatMapView.hpp`
-- **show** (1 connections) — `src/core/HeatMapView.hpp`
-- **showCartIo** (1 connections) — `src/core/HeatMapView.hpp`
-- **showRom** (1 connections) — `src/core/HeatMapView.hpp`
-- **showTtRam** (1 connections) — `src/core/HeatMapView.hpp`
-- **stRamBanks** (1 connections) — `src/core/HeatMapView.hpp`
-- **symbols** (1 connections) — `src/core/HeatMapView.hpp`
-- **trail** (1 connections) — `src/core/HeatMapView.hpp`
-- **video** (1 connections) — `src/core/HeatMapView.hpp`
+- **Reader::SevenZip** (16 connections) — `src/util/Archive.cpp`
+- **MemInStream** (8 connections) — `src/util/Archive.cpp`
+- **LookToRead2_CreateVTable()** (3 connections) — `extern/lzma/7zStream.c`
+- **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
+- **size** (2 connections) — `src/util/Archive.cpp`
+- **Byte** (1 connections)
+- **CSzArEx** (1 connections)
+- **ISeekInStream** (1 connections)
+- **data** (1 connections) — `src/util/Archive.cpp`
+- **pos** (1 connections) — `src/util/Archive.cpp`
+- **vt** (1 connections) — `src/util/Archive.cpp`
+- **blockIndex** (1 connections) — `src/util/Archive.cpp`
+- **db** (1 connections) — `src/util/Archive.cpp`
+- **look** (1 connections) — `src/util/Archive.cpp`
+- **lookBuf** (1 connections) — `src/util/Archive.cpp`
+- **mem** (1 connections) — `src/util/Archive.cpp`
+- **outBuffer** (1 connections) — `src/util/Archive.cpp`
+- **outBufferSize** (1 connections) — `src/util/Archive.cpp`
+- **UInt32** (1 connections)
 
 ## Relationships
 
-- [Community 65](Community_65.md) (2 shared connections)
+- [Community 376](Community_376.md) (6 shared connections)
+- [Community 285](Community_285.md) (2 shared connections)
+- [Community 164](Community_164.md) (1 shared connections)
+- [Community 575](Community_575.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `extern/lzma/7zStream.c`
+- `extern/lzma/7zTypes.h`
+- `src/util/Archive.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 27 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,16 +1,17 @@
 # Community 275
 
-> 21 nodes
+> 22 nodes
 
 ## Key Concepts
 
 - **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
 - **retro_unserialize()** (16 connections) — `src/libretro/neost_libretro.cpp`
-- **changeCd()** (11 connections) — `src/libretro/neost_libretro.cpp`
 - **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
 - **size_t** (10 connections)
 - **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **machineHasWakeState()** (8 connections) — `src/core/MachineType.hpp`
 - **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **2026-11-27 — Trois passes adversariales de chasse aux défauts : cinq corrigés** (6 connections) — `CHANGELOG.md`
 - **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
 - **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
 - **restoreAudioFilter()** (3 connections) — `src/libretro/neost_libretro.cpp`
@@ -29,26 +30,28 @@
 ## Relationships
 
 - [Community 48](Community_48.md) (13 shared connections)
-- [Community 693](Community_693.md) (10 shared connections)
-- [Community 699](Community_699.md) (7 shared connections)
-- [Community 58](Community_58.md) (6 shared connections)
+- [Community 551](Community_551.md) (9 shared connections)
+- [Community 693](Community_693.md) (5 shared connections)
 - [Community 10](Community_10.md) (4 shared connections)
+- [Community 415](Community_415.md) (3 shared connections)
+- [Community 242](Community_242.md) (3 shared connections)
+- [Community 761](Community_761.md) (3 shared connections)
 - [Community 239](Community_239.md) (2 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
 - [Community 301](Community_301.md) (2 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 614](Community_614.md) (1 shared connections)
-- [Community 242](Community_242.md) (1 shared connections)
+- [Community 186](Community_186.md) (2 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `src/core/MachineType.hpp`
 - `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (76%)
-- INFERRED: 19 (24%)
+- EXTRACTED: 58 (72%)
+- INFERRED: 23 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

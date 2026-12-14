@@ -1,6 +1,6 @@
 # Community 247
 
-> 51 nodes
+> 50 nodes
 
 ## Key Concepts
 
@@ -12,11 +12,10 @@
 - **.halt()** (5 connections) — `extern/moira/Moira/Moira.h`
 - **La porte** (4 connections) — `docs/CPU_SWAP_GATE.md`
 - **.coreChecksum()** (3 connections) — `src/core/Cpu68k.hpp`
-- **.checkForIrq()** (3 connections) — `extern/moira/Moira/Moira.h`
 - **Porte d'échange du cœur 68000 (Moira de NeoST → Moira officiel)** (3 connections) — `docs/CPU_SWAP_GATE.md`
+- **MC68030 : numéro du transfert d'opérande pour l'hôte (2026-12-05)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
 - **MC68030 : trame de bus error autoportante et bit RM (2026-11-30)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
 - **Mise à jour amont du 2026-12-09 : `6fe85982` → `8668f3d8`** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Patch local : STOP niveau-sensible (2026-07-03)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
 - **MC68030, immédiats vers registre de données (2026-12-11)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
 - **MC68030 : MOVE et MOVEA au tableau du 68030 (2026-12-10)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
 - **MC68030, recouvrement interne de MOVE.W (2026-12-10)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
@@ -29,22 +28,23 @@
 - **Mise à jour amont du 2026-12-11 — `990e3d57`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
 - **Patch local : instruction illégale délégable (`illegalOpcodeHook`) (2026-10-01)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
 - **Patch local : reset gardé (2026-07-08)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
-- *... and 26 more nodes in this community*
+- **addr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 16](Community_16.md) (6 shared connections)
-- [Community 165](Community_165.md) (6 shared connections)
+- [Community 16](Community_16.md) (8 shared connections)
+- [Community 165](Community_165.md) (7 shared connections)
 - [Community 391](Community_391.md) (5 shared connections)
 - [Community 41](Community_41.md) (5 shared connections)
 - [Community 284](Community_284.md) (3 shared connections)
 - [Community 217](Community_217.md) (3 shared connections)
 - [Community 2](Community_2.md) (2 shared connections)
-- [Community 424](Community_424.md) (2 shared connections)
 - [Community 26](Community_26.md) (2 shared connections)
-- [Community 134](Community_134.md) (2 shared connections)
 - [Community 232](Community_232.md) (2 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,7 +56,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 72 (73%)
+- EXTRACTED: 70 (73%)
 - INFERRED: 26 (27%)
 - AMBIGUOUS: 0 (0%)
 

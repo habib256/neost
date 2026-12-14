@@ -1,67 +1,32 @@
 # Community 733
 
-> 88 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Bus.cpp** (134 connections) — `src/core/Bus.cpp`
-- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
-- **.normalizeAddress()** (26 connections) — `src/core/Bus.hpp`
-- **.read8Slow()** (22 connections) — `src/core/Bus.hpp`
-- **.busFault()** (20 connections) — `src/core/Bus.hpp`
-- **.wide32()** (20 connections) — `src/core/Bus.hpp`
-- **.peek8()** (17 connections) — `src/core/Bus.hpp`
-- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
-- **.peekMapped8()** (14 connections) — `src/core/Bus.hpp`
-- **.write8Slow()** (14 connections) — `src/core/Bus.hpp`
-- **.busFaultN()** (14 connections) — `src/core/Bus.hpp`
-- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
-- **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
-- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
-- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
-- **cpuFastLimit()** (11 connections) — `src/core/Bus.hpp`
-- **.busFaultNSlow()** (10 connections) — `src/core/Bus.hpp`
-- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
-- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
-- **.heatNoteHostRange()** (9 connections) — `src/core/Bus.hpp`
-- **.protectedBusCycle()** (9 connections) — `src/core/Bus.hpp`
-- **.cartPortSelect()** (9 connections) — `src/core/Bus.hpp`
-- **Bus::heatLocate()** (9 connections) — `src/core/Bus.cpp`
-- **.ramCycleMask()** (9 connections) — `src/core/Bus.hpp`
-- *... and 63 more nodes in this community*
+- **UiMessage** (11 connections) — `src/gui/App.hpp`
+- **string** (2 connections)
+- **time_t** (1 connections)
+- **time_t** (1 connections)
+- **count** (1 connections) — `src/gui/App.hpp`
+- **frames** (1 connections) — `src/gui/App.hpp`
+- **text** (1 connections) — `src/gui/App.hpp`
+- **warning** (1 connections) — `src/gui/App.hpp`
+- **when** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (72 shared connections)
-- [Community 9](Community_9.md) (30 shared connections)
-- [Community 118](Community_118.md) (22 shared connections)
-- [Community 127](Community_127.md) (17 shared connections)
-- [Community 27](Community_27.md) (15 shared connections)
-- [Community 697](Community_697.md) (15 shared connections)
-- [Community 24](Community_24.md) (14 shared connections)
-- [Community 12](Community_12.md) (8 shared connections)
-- [Community 405](Community_405.md) (8 shared connections)
-- [Community 252](Community_252.md) (7 shared connections)
-- [Community 71](Community_71.md) (6 shared connections)
-- [Community 141](Community_141.md) (6 shared connections)
+- [Community 1](Community_1.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `docs/MAME_DIVERGENCES.md`
-- `docs/PERFORMANCE.md`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/MachineType.hpp`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 271 (50%)
-- INFERRED: 267 (50%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,25 +1,29 @@
 # Community 691
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_vfs_interface_info** (3 connections) — `src/libretro/libretro.h`
-- **iface** (1 connections) — `src/libretro/libretro.h`
-- **required_interface_version** (1 connections) — `src/libretro/libretro.h`
+- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
+- **HeatMap** (2 connections)
+- **Machine** (1 connections)
+- **Options** (1 connections)
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 745](Community_745.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/headless/HeatReport.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (71%)
+- INFERRED: 2 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

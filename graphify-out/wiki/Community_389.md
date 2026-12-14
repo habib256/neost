@@ -1,41 +1,37 @@
 # Community 389
 
-> 13 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **MoiraInfo_cpp.h** (11 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::availabilityMask()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::isAvailable()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::isValidExt()** (5 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **.availabilityMask()** (3 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::getAddrMask()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasFPU()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Mode** (3 connections)
-- **Moira::getCacrMask()** (2 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasCPI()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasExternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasInternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasMMU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **FetchCases** (16 connections) — `tools/check_fetch_disk.py`
+- **.fetch()** (10 connections) — `tools/check_fetch_disk.py`
+- **zip_of()** (5 connections) — `tools/check_fetch_disk.py`
+- **.test_existing_image_is_never_overwritten()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_member_paths_stay_in_the_destination()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_namesakes_in_one_archive_are_both_kept()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_oversized_member_is_not_extracted()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_content_disposition_names_the_image()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_direct_image_does_not_overwrite()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_error_page_is_not_saved_as_a_disk()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_local_file_urls_are_refused()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_oversized_download_is_refused()** (2 connections) — `tools/check_fetch_disk.py`
+- **.setUp()** (1 connections) — `tools/check_fetch_disk.py`
+- **.setUpClass()** (1 connections) — `tools/check_fetch_disk.py`
+- **.tearDownClass()** (1 connections) — `tools/check_fetch_disk.py`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (8 shared connections)
-- [Community 0](Community_0.md) (3 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 424](Community_424.md) (2 shared connections)
-- [Community 112](Community_112.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 244](Community_244.md) (6 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraInfo_cpp.h`
+- `tools/check_fetch_disk.py`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (82%)
-- INFERRED: 6 (18%)
+- EXTRACTED: 31 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,37 +1,35 @@
 # Community 392
 
-> 16 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Reader** (17 connections) — `src/io/CompDisks.cpp`
-- **.skipValue()** (8 connections) — `src/io/CompDisks.cpp`
-- **.eat()** (6 connections) — `src/io/CompDisks.cpp`
-- **.str()** (6 connections) — `src/io/CompDisks.cpp`
-- **.ws()** (6 connections) — `src/io/CompDisks.cpp`
-- **.take()** (4 connections) — `src/io/CompDisks.cpp`
-- **.peek()** (4 connections) — `src/io/CompDisks.cpp`
-- **.utf8()** (3 connections) — `src/io/CompDisks.cpp`
-- **.atEnd()** (3 connections) — `src/io/CompDisks.cpp`
-- **.isSpace()** (2 connections) — `src/io/CompDisks.cpp`
-- **.Reader()** (2 connections) — `src/io/CompDisks.cpp`
-- **.fail()** (2 connections) — `src/io/CompDisks.cpp`
-- **.digits()** (2 connections) — `src/io/CompDisks.cpp`
-- **.hex4()** (2 connections) — `src/io/CompDisks.cpp`
-- **size_t** (1 connections)
-- **i_** (1 connections) — `src/io/CompDisks.cpp`
+- **Device** (15 connections) — `src/io/PortDevices.hpp`
+- **Bat2** (1 connections) — `src/io/PortDevices.hpp`
+- **Count** (1 connections) — `src/io/PortDevices.hpp`
+- **Cricket** (1 connections) — `src/io/PortDevices.hpp`
+- **JeanneDArc** (1 connections) — `src/io/PortDevices.hpp`
+- **LeaderBoard** (1 connections) — `src/io/PortDevices.hpp`
+- **Multiface** (1 connections) — `src/io/PortDevices.hpp`
+- **MusicMaster** (1 connections) — `src/io/PortDevices.hpp`
+- **None** (1 connections) — `src/io/PortDevices.hpp`
+- **ProSound** (1 connections) — `src/io/PortDevices.hpp`
+- **Rugby** (1 connections) — `src/io/PortDevices.hpp`
+- **Soccer** (1 connections) — `src/io/PortDevices.hpp`
+- **TenthFrame** (1 connections) — `src/io/PortDevices.hpp`
+- **Urc** (1 connections) — `src/io/PortDevices.hpp`
 
 ## Relationships
 
-- [Community 161](Community_161.md) (11 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.cpp`
+- `src/io/PortDevices.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,43 +1,51 @@
 # Community 360
 
-> 12 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **.presentVidelFrame()** (13 connections) — `src/core/Shifter.hpp`
-- **Shifter::videlFrameShown()** (10 connections) — `src/core/Shifter.cpp`
-- **pixelUnits()** (9 connections) — `src/core/Shifter.cpp`
-- **Shifter::finishVidelFrame()** (6 connections) — `src/core/Shifter.cpp`
-- **VidelPixelUnits** (4 connections) — `src/core/Shifter.cpp`
-- **.pictureHeight()** (4 connections) — `src/core/Videl.hpp`
-- **.hasPicture()** (3 connections) — `src/core/Videl.hpp`
-- **.blankVidelFrame()** (2 connections) — `src/core/Shifter.hpp`
-- **.framePixelCycles()** (2 connections) — `src/core/Videl.hpp`
-- **Videl** (1 connections)
-- **x** (1 connections) — `src/core/Shifter.cpp`
-- **y** (1 connections) — `src/core/Shifter.cpp`
+- **Rig** (28 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.data()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **live** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **psg** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **sched** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 
 ## Relationships
 
-- [Community 170](Community_170.md) (8 shared connections)
-- [Community 319](Community_319.md) (5 shared connections)
-- [Community 5](Community_5.md) (4 shared connections)
-- [Community 162](Community_162.md) (4 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 233](Community_233.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
+- [Community 100](Community_100.md) (5 shared connections)
+- [Community 24](Community_24.md) (5 shared connections)
+- [Community 34](Community_34.md) (3 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/Videl.hpp`
+- `tests/stx_raw_track_wrap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (47%)
-- INFERRED: 23 (53%)
+- EXTRACTED: 37 (77%)
+- INFERRED: 11 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,77 +1,77 @@
 # Community 127
 
-> 142 nodes
+> 120 nodes
 
 ## Key Concepts
 
-- **cstdint** (198 connections)
-- **Bus.hpp** (95 connections) — `src/core/Bus.hpp`
-- **functional** (57 connections)
-- **Bus.hpp** (54 connections) — `src/core/Bus.hpp`
-- **Machine.hpp** (53 connections) — `src/core/Machine.hpp`
-- **array** (53 connections)
-- **YM2149.hpp** (27 connections) — `src/core/YM2149.hpp`
-- **Ikbd.hpp** (21 connections) — `src/io/Ikbd.hpp`
+- **cstdint** (197 connections)
+- **Bus.hpp** (94 connections) — `src/core/Bus.hpp`
+- **MachineType.hpp** (55 connections) — `src/core/MachineType.hpp`
+- **Bus.hpp** (53 connections) — `src/core/Bus.hpp`
+- **array** (52 connections)
+- **cstddef** (51 connections)
+- **HeatMapWindowState.hpp** (24 connections) — `src/gui/HeatMapWindowState.hpp`
 - **Acsi.hpp** (20 connections) — `src/io/Acsi.hpp`
+- **Crc32.hpp** (19 connections) — `src/util/Crc32.hpp`
 - **Osk.hpp** (18 connections) — `src/libretro/Osk.hpp`
 - **InputMap.hpp** (17 connections) — `src/libretro/InputMap.hpp`
-- **AudioMix.hpp** (17 connections) — `src/core/AudioMix.hpp`
-- **DmaSound.hpp** (16 connections) — `src/core/DmaSound.hpp`
+- **Archive.hpp** (17 connections) — `src/util/Archive.hpp`
 - **FalconIde.hpp** (16 connections) — `src/io/FalconIde.hpp`
-- **MidiAcia.hpp** (16 connections) — `src/io/MidiAcia.hpp`
-- **Audio.hpp** (15 connections) — `src/audio/Audio.hpp`
-- **Shifter.hpp** (15 connections) — `src/core/Shifter.hpp`
-- **Rtc.hpp** (15 connections) — `src/io/Rtc.hpp`
+- **StxImage.hpp** (16 connections) — `src/io/StxImage.hpp`
 - **string_view** (15 connections)
 - **FalconIde.hpp** (14 connections) — `src/io/FalconIde.hpp`
-- **Rtc.hpp** (13 connections) — `src/io/Rtc.hpp`
-- **UltraSatan.hpp** (13 connections) — `src/io/UltraSatan.hpp`
 - **Crossbar.hpp** (13 connections) — `src/core/Crossbar.hpp`
 - **CdRom.hpp** (13 connections) — `src/io/CdRom.hpp`
 - **Dsp56001.hpp** (13 connections) — `src/io/Dsp56001.hpp`
-- *... and 117 more nodes in this community*
+- **IpfImage.hpp** (13 connections) — `src/io/IpfImage.hpp`
+- **FirmwareCatalog.hpp** (12 connections) — `src/core/FirmwareCatalog.hpp`
+- **MediaPages.hpp** (12 connections) — `src/gui/MediaPages.hpp`
+- **Crossbar.hpp** (12 connections) — `src/core/Crossbar.hpp`
+- **PortDevices.hpp** (12 connections) — `src/io/PortDevices.hpp`
+- **Cheats.hpp** (11 connections) — `src/libretro/Cheats.hpp`
+- *... and 95 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (212 shared connections)
-- [Community 573](Community_573.md) (158 shared connections)
-- [Community 319](Community_319.md) (41 shared connections)
-- [Community 196](Community_196.md) (21 shared connections)
-- [Community 24](Community_24.md) (20 shared connections)
-- [Community 14](Community_14.md) (19 shared connections)
-- [Community 733](Community_733.md) (17 shared connections)
-- [Community 94](Community_94.md) (13 shared connections)
-- [Community 103](Community_103.md) (10 shared connections)
-- [Community 96](Community_96.md) (8 shared connections)
-- [Community 693](Community_693.md) (8 shared connections)
-- [Community 191](Community_191.md) (7 shared connections)
+- [Community 405](Community_405.md) (176 shared connections)
+- [Community 573](Community_573.md) (165 shared connections)
+- [Community 14](Community_14.md) (35 shared connections)
+- [Community 319](Community_319.md) (27 shared connections)
+- [Community 415](Community_415.md) (18 shared connections)
+- [Community 65](Community_65.md) (10 shared connections)
+- [Community 191](Community_191.md) (9 shared connections)
+- [Community 551](Community_551.md) (9 shared connections)
+- [Community 37](Community_37.md) (8 shared connections)
+- [Community 122](Community_122.md) (7 shared connections)
+- [Community 133](Community_133.md) (6 shared connections)
+- [Community 284](Community_284.md) (6 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.hpp`
-- `src/audio/DriveSound.hpp`
-- `src/audio/DriveSoundMix.hpp`
-- `src/audio/SampleRing.hpp`
-- `src/core/AudioMix.cpp`
-- `src/core/AudioMix.hpp`
-- `src/core/Blitter.hpp`
+- `extern/moira/Moira/MMU/MMU040.h`
+- `src/core/BitmapView.hpp`
 - `src/core/Bus.hpp`
 - `src/core/CartDevice.hpp`
 - `src/core/Crossbar.hpp`
 - `src/core/DebugReport.hpp`
-- `src/core/DmaSound.hpp`
-- `src/core/EmuFiber.hpp`
 - `src/core/FalconTrace.hpp`
+- `src/core/FirmwareCatalog.hpp`
 - `src/core/Framing.cpp`
-- `src/core/Machine.hpp`
+- `src/core/HeatMap.hpp`
+- `src/core/HeatSession.hpp`
+- `src/core/MachineType.hpp`
 - `src/core/MmuGlue.hpp`
-- `src/core/PsgAdcTap.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/ShifterPixels.hpp`
+- `src/core/Videl.hpp`
+- `src/gui/HeatMapWindowState.hpp`
+- `src/gui/MediaPages.hpp`
+- `src/gui/StKeyboardLayout.cpp`
+- `src/gui/StKeyboardLayout.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/CartridgeKey.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1077 (100%)
+- EXTRACTED: 975 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

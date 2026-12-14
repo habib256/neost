@@ -4,22 +4,22 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_transfer_logic.cpp`
-- **.expect()** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **count** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **TempDir** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.~TempDir()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **path** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.TempDir()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 171](Community_171.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/acsi_transfer_logic.cpp`
+- `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

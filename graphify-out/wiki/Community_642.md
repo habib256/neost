@@ -1,32 +1,38 @@
 # Community 642
 
-> 6 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **HeatMapWindow.hpp** (7 connections) — `src/gui/HeatMapWindow.hpp`
-- **HeatMapWindow.hpp** (6 connections) — `src/gui/HeatMapWindow.hpp`
-- **HeatWindowDeleter** (4 connections) — `src/gui/HeatMapWindow.hpp`
-- **App** (2 connections) — `src/gui/HeatMapWindow.hpp`
-- **HeatWindow** (2 connections) — `src/gui/HeatMapWindow.hpp`
-- **Machine** (2 connections) — `src/gui/HeatMapWindow.hpp`
+- **png_logic.cpp** (18 connections) — `tests/png_logic.cpp`
+- **testStructure()** (6 connections) — `tests/png_logic.cpp`
+- **testEdges()** (5 connections) — `tests/png_logic.cpp`
+- **testPng()** (5 connections) — `tests/png_logic.cpp`
+- **check()** (4 connections) — `tests/png_logic.cpp`
+- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
+- **sample()** (4 connections) — `tests/png_logic.cpp`
+- **testDeflate()** (3 connections) — `tests/png_logic.cpp`
+- **be32()** (2 connections) — `tests/png_logic.cpp`
+- **vector** (2 connections)
+- **stb_image** (2 connections)
 
 ## Relationships
 
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 216](Community_216.md) (1 shared connections)
+- [Community 127](Community_127.md) (4 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapWindow.hpp`
+- `tests/png_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 32 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,56 +1,55 @@
 # Community 101
 
-> 40 nodes
+> 32 nodes
 
 ## Key Concepts
 
 - **Precomp.h** (18 connections) — `extern/lzma/Precomp.h`
 - **CpuArch.h** (11 connections) — `extern/lzma/CpuArch.h`
-- **7zAlloc.c** (10 connections) — `extern/lzma/7zAlloc.c`
+- **Bcj2.h** (9 connections) — `extern/lzma/Bcj2.h`
 - **Bra.c** (8 connections) — `extern/lzma/Bra.c`
 - **Z7_BRANCH_FUNC_MAIN()** (7 connections) — `extern/lzma/Bra.c`
-- **7zBuf.c** (5 connections) — `extern/lzma/7zBuf.c`
-- **SzFree()** (4 connections) — `extern/lzma/7zAlloc.c`
-- **SzFreeTemp()** (4 connections) — `extern/lzma/7zAlloc.c`
-- **7zBuf.h** (4 connections) — `extern/lzma/7zBuf.h`
+- **Bcj2.c** (4 connections) — `extern/lzma/Bcj2.c`
 - **Bra86.c** (4 connections) — `extern/lzma/Bra86.c`
 - **Bra.h** (4 connections) — `extern/lzma/Bra.h`
 - **stdlib** (4 connections)
-- **Print_Alloc()** (3 connections) — `extern/lzma/7zAlloc.c`
-- **Print_Free()** (3 connections) — `extern/lzma/7zAlloc.c`
-- **SzAlloc()** (3 connections) — `extern/lzma/7zAlloc.c`
-- **SzAllocTemp()** (3 connections) — `extern/lzma/7zAlloc.c`
-- **Buf_Create()** (3 connections) — `extern/lzma/7zBuf.c`
-- **Buf_Free()** (3 connections) — `extern/lzma/7zBuf.c`
 - **Z7_CRC_NUM_TABLES_USE()** (3 connections) — `extern/lzma/7zCrcOpt.c`
-- **CBuf** (3 connections)
-- **7zAlloc.h** (3 connections) — `extern/lzma/7zAlloc.h`
+- **Bcj2Dec_Init()** (3 connections) — `extern/lzma/Bcj2.c`
 - **7zCrcOpt.c** (3 connections) — `extern/lzma/7zCrcOpt.c`
 - **Ppmd.h** (3 connections) — `extern/lzma/Ppmd.h`
-- **free** (3 connections) — `src/libretro/libretro.h`
-- **Buf_Init()** (2 connections) — `extern/lzma/7zBuf.c`
-- *... and 15 more nodes in this community*
+- **BranchConv_ARM64()** (2 connections) — `extern/lzma/Bra.c`
+- **BranchConv_SPARC()** (2 connections) — `extern/lzma/Bra.c`
+- **typedef()** (2 connections) — `extern/lzma/Ppmd.h`
+- **CBcj2Dec** (2 connections) — `extern/lzma/Bcj2.h`
+- **RotateDefs.h** (2 connections) — `extern/lzma/RotateDefs.h`
+- **BranchConv_ARM** (1 connections)
+- **BranchConv_ARMT** (1 connections)
+- **BranchConv_IA64** (1 connections)
+- **BranchConv_PPC** (1 connections)
+- **CRC_FUNC_PRE_BE** (1 connections)
+- **CRC_FUNC_PRE_LE** (1 connections)
+- **CBcj2Enc** (1 connections) — `extern/lzma/Bcj2.h`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 349](Community_349.md) (11 shared connections)
 - [Community 243](Community_243.md) (5 shared connections)
-- [Community 164](Community_164.md) (5 shared connections)
-- [Community 285](Community_285.md) (3 shared connections)
+- [Community 349](Community_349.md) (5 shared connections)
 - [Community 305](Community_305.md) (3 shared connections)
+- [Community 575](Community_575.md) (3 shared connections)
+- [Community 466](Community_466.md) (2 shared connections)
+- [Community 285](Community_285.md) (2 shared connections)
 - [Community 131](Community_131.md) (2 shared connections)
 - [Community 263](Community_263.md) (2 shared connections)
-- [Community 123](Community_123.md) (2 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 543](Community_543.md) (1 shared connections)
+- [Community 164](Community_164.md) (1 shared connections)
+- [Community 123](Community_123.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zAlloc.c`
-- `extern/lzma/7zAlloc.h`
-- `extern/lzma/7zBuf.c`
-- `extern/lzma/7zBuf.h`
 - `extern/lzma/7zCrcOpt.c`
+- `extern/lzma/Bcj2.c`
+- `extern/lzma/Bcj2.h`
 - `extern/lzma/Bra.c`
 - `extern/lzma/Bra.h`
 - `extern/lzma/Bra86.c`
@@ -60,12 +59,11 @@
 - `extern/lzma/Ppmd.h`
 - `extern/lzma/Precomp.h`
 - `extern/lzma/RotateDefs.h`
-- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 86 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 65 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

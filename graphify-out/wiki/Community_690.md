@@ -4,24 +4,22 @@
 
 ## Key Concepts
 
-- **Output** (7 connections) — `src/core/Crossbar.hpp`
-- **Headphone** (1 connections) — `src/core/Crossbar.hpp`
-- **Monitor** (1 connections) — `src/core/Crossbar.hpp`
-- **Speaker** (1 connections) — `src/core/Crossbar.hpp`
+- **Result** (4 connections) — `src/gui/FileDialog.hpp`
+- **Cancelled** (1 connections) — `src/gui/FileDialog.hpp`
+- **Selected** (1 connections) — `src/gui/FileDialog.hpp`
+- **Unavailable** (1 connections) — `src/gui/FileDialog.hpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `src/gui/FileDialog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

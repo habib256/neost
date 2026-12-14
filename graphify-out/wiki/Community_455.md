@@ -1,6 +1,6 @@
 # Community 455
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,6 @@
 - **Ce que ça ne dit pas** (1 connections) — `docs/STCPU_BENCH.md`
 - **Comment** (1 connections) — `docs/STCPU_BENCH.md`
 - **Contre-épreuves séparées** (1 connections) — `docs/STCPU_BENCH.md`
-- **Le compteur du son DMA** (1 connections) — `docs/STCPU_BENCH.md`
 - **Le pixel : une écriture du CPU, la trame qui sort** (1 connections) — `docs/STCPU_BENCH.md`
 - **Pourquoi** (1 connections) — `docs/STCPU_BENCH.md`
 - **Résultat (2026-11-04)** (1 connections) — `docs/STCPU_BENCH.md`
@@ -19,6 +18,7 @@
 ## Relationships
 
 - [Community 232](Community_232.md) (1 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
 
 ## Source Files
 

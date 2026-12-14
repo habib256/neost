@@ -1,33 +1,35 @@
 # Community 574
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **.execute()** (19 connections) — `src/io/Hd6301.hpp`
-- **.flag()** (7 connections) — `src/io/Hd6301.hpp`
-- **.nz8()** (6 connections) — `src/io/Hd6301.hpp`
-- **.add8()** (5 connections) — `src/io/Hd6301.hpp`
-- **.sub8()** (5 connections) — `src/io/Hd6301.hpp`
-- **.unary()** (5 connections) — `src/io/Hd6301.hpp`
-- **.pull()** (4 connections) — `src/io/Hd6301.hpp`
-- **.nz16()** (3 connections) — `src/io/Hd6301.hpp`
-- **.pull16()** (3 connections) — `src/io/Hd6301.hpp`
+- **ResetRig** (11 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.control()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.configure()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.resetChannel()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.ResetRig()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.pending()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.pop()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_channel_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 111](Community_111.md) (9 shared connections)
-- [Community 402](Community_402.md) (8 shared connections)
-- [Community 477](Community_477.md) (6 shared connections)
+- [Community 428](Community_428.md) (3 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Hd6301.hpp`
+- `tests/scc_channel_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (42%)
-- INFERRED: 23 (57%)
+- EXTRACTED: 20 (87%)
+- INFERRED: 3 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

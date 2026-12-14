@@ -1,6 +1,6 @@
 # Community 143
 
-> 77 nodes
+> 75 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **.restoreHeader()** (5 connections) — `src/io/Fpu.hpp`
 - **.romConstant()** (5 connections) — `src/io/Fpu.hpp`
 - **.setCC()** (5 connections) — `src/io/Fpu.hpp`
-- *... and 52 more nodes in this community*
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
 - [Community 405](Community_405.md) (6 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
 - [Community 15](Community_15.md) (5 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
-- [Community 71](Community_71.md) (3 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 467](Community_467.md) (2 shared connections)
-- [Community 733](Community_733.md) (2 shared connections)
+- [Community 79](Community_79.md) (4 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 697](Community_697.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
-- [Community 697](Community_697.md) (1 shared connections)
 - [Community 175](Community_175.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 144 (71%)
-- INFERRED: 60 (29%)
+- EXTRACTED: 143 (71%)
+- INFERRED: 58 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

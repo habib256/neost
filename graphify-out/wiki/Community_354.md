@@ -1,38 +1,38 @@
 # Community 354
 
-> 15 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
-- **condition_variable** (1 connections)
-- **mutex** (1 connections)
-- **size_t** (1 connections)
-- **pthread_t** (1 connections)
-- **cv** (1 connections) — `src/core/EmuFiber.cpp`
-- **fiber** (1 connections) — `src/core/EmuFiber.cpp`
-- **fiberTurn** (1 connections) — `src/core/EmuFiber.cpp`
-- **host** (1 connections) — `src/core/EmuFiber.cpp`
-- **m** (1 connections) — `src/core/EmuFiber.cpp`
-- **map** (1 connections) — `src/core/EmuFiber.cpp`
-- **mapBytes** (1 connections) — `src/core/EmuFiber.cpp`
-- **quit** (1 connections) — `src/core/EmuFiber.cpp`
-- **thread** (1 connections) — `src/core/EmuFiber.cpp`
-- **ucontext_t** (1 connections)
+- **ppm_flicker.py** (8 connections) — `tools/ppm_flicker.py`
+- **flicker()** (7 connections) — `tools/ppm_flicker.py`
+- **PpmCases** (6 connections) — `tools/check_shell_tools.py`
+- **ppm()** (4 connections) — `tools/check_shell_tools.py`
+- **.frames()** (4 connections) — `tools/check_shell_tools.py`
+- **.test_missing_frames_and_sizes()** (4 connections) — `tools/check_shell_tools.py`
+- **.test_small_change_is_flicker()** (4 connections) — `tools/check_shell_tools.py`
+- **.test_exit_codes()** (3 connections) — `tools/check_shell_tools.py`
+- **changed_pixels()** (3 connections) — `tools/ppm_flicker.py`
+- **read_ppm()** (3 connections) — `tools/ppm_flicker.py`
+- **main()** (2 connections) — `tools/ppm_flicker.py`
+- **.setUp()** (1 connections) — `tools/check_shell_tools.py`
+- **(largeur, hauteur, octets RVB) d'un PPM binaire 8 bits, ou ValueError.** (1 connections) — `tools/ppm_flicker.py`
+- **Compte les pixels qui changent entre captures PPM consécutives (flicker). Usage…** (1 connections) — `tools/ppm_flicker.py`
+- **Nombre de pixels différents, ou None si les deux images n'ont pas la même…** (1 connections) — `tools/ppm_flicker.py`
+- **(paires comparées, [(trame avant, trame après, pixels)]) sur les trames…** (1 connections) — `tools/ppm_flicker.py`
 
 ## Relationships
 
-- [Community 59](Community_59.md) (1 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
+- [Community 244](Community_244.md) (5 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `tools/check_shell_tools.py`
+- `tools/ppm_flicker.py`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 29 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

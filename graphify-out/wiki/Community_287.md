@@ -1,68 +1,65 @@
 # Community 287
 
-> 30 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **Audio** (18 connections) — `docs/IMPLEMENTED.md`
-- **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (12 connections) — `CHANGELOG.md`
-- **.read8()** (10 connections) — `src/core/DmaSound.hpp`
-- **5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.resbReset()** (6 connections) — `src/core/DmaSound.hpp`
-- **.fifoRefill()** (5 connections) — `src/core/DmaSound.hpp`
-- **.liveCounter()** (5 connections) — `src/core/DmaSound.hpp`
-- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
-- **.lmcYmFactor()** (4 connections) — `src/core/DmaSound.hpp`
-- **.onHbl()** (4 connections) — `src/core/DmaSound.hpp`
-- **.startNewFrame()** (4 connections) — `src/core/DmaSound.hpp`
-- **.trap()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.onHbl()** (4 connections) — `src/core/Machine.hpp`
-- **.setStfLowPass()** (4 connections) — `src/core/YM2149.hpp`
-- **.rdDmaSnd()** (3 connections) — `src/core/Bus.hpp`
-- **.catchUpMicrowire()** (3 connections) — `src/core/DmaSound.hpp`
-- **.liveCounter()** (3 connections) — `src/core/DmaSound.hpp`
-- **.setOutputScale()** (3 connections) — `src/core/YM2149.hpp`
-- **2026-12-05 — DSP56001 : erreurs du SSI d'après le manuel, rustine d'Hatari retirée** (3 connections) — `CHANGELOG.md`
-- **Le fetch du son DMA se mesure enfin — et c'est l'oracle qui ne se reproduit pas (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.armFrameEnd()** (2 connections) — `src/core/DmaSound.hpp`
-- **.fifoSetStereo()** (2 connections) — `src/core/DmaSound.hpp`
-- *... and 5 more nodes in this community*
+- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **FpuFormats** (15 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **MFloat80.cpp** (11 connections) — `extern/moira/Moira/FPU/MFloat80.cpp`
+- **.fromInt()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **.exponent()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
+- **.fromExtended()** (6 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **.toLongDouble()** (5 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **Int** (4 connections) — `extern/moira/Moira/StrWriter.h`
+- **.toInt32()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.fromInteger()** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **.str()** (3 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **.Ims()** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **.Int()** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **string** (1 connections)
+- **divisor** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **quotient** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **rem** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **small** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **unit** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **sizeOfDouble** (1 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **sizeOfExtended** (1 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **sizeOfPacked** (1 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **sizeOfSingle** (1 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 13](Community_13.md) (13 shared connections)
-- [Community 28](Community_28.md) (6 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 118](Community_118.md) (4 shared connections)
-- [Community 451](Community_451.md) (3 shared connections)
-- [Community 481](Community_481.md) (3 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
-- [Community 120](Community_120.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 289](Community_289.md) (2 shared connections)
+- [Community 145](Community_145.md) (14 shared connections)
+- [Community 63](Community_63.md) (14 shared connections)
+- [Community 98](Community_98.md) (11 shared connections)
+- [Community 202](Community_202.md) (9 shared connections)
+- [Community 74](Community_74.md) (6 shared connections)
+- [Community 2](Community_2.md) (4 shared connections)
+- [Community 109](Community_109.md) (3 shared connections)
+- [Community 112](Community_112.md) (3 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 215](Community_215.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/CYCLE_ACCURACY.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `src/core/Bus.hpp`
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/GemdosHd.hpp`
-- `tests/selftest_logic.cpp`
+- `extern/moira/Moira/FPU/FPU.cpp`
+- `extern/moira/Moira/FPU/FpuEnv.h`
+- `extern/moira/Moira/FPU/FpuFormats.h`
+- `extern/moira/Moira/FPU/MFloat80.cpp`
+- `extern/moira/Moira/FPU/MFloat80.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/Moira/StrWriter.h`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (30%)
-- INFERRED: 76 (70%)
+- EXTRACTED: 95 (91%)
+- INFERRED: 9 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

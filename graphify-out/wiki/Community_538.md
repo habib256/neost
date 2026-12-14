@@ -1,30 +1,33 @@
 # Community 538
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **retro_system_info** (7 connections) — `src/libretro/libretro.h`
-- **retro_get_system_info()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **block_extract** (1 connections) — `src/libretro/libretro.h`
-- **library_name** (1 connections) — `src/libretro/libretro.h`
-- **library_version** (1 connections) — `src/libretro/libretro.h`
-- **need_fullpath** (1 connections) — `src/libretro/libretro.h`
-- **valid_extensions** (1 connections) — `src/libretro/libretro.h`
+- **run_printer.py** (11 connections) — `tools/run_printer.py`
+- **main()** (5 connections) — `tools/run_printer.py`
+- **read_png()** (4 connections) — `tools/run_printer.py`
+- **program()** (3 connections) — `tools/run_printer.py`
+- **check()** (1 connections) — `tools/run_printer.py`
+- **ink()** (1 connections) — `tools/run_printer.py`
+- **Path** (1 connections)
+- **Programme GEMDOS : Bconout(PRN, octet) pour chaque octet de `payload`, puis…** (1 connections) — `tools/run_printer.py`
+- **(largeur, hauteur, rangées RVB) d'un PNG 8 bits RVB non entrelacé (util/Png).** (1 connections) — `tools/run_printer.py`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 693](Community_693.md) (1 shared connections)
+- [Community 478](Community_478.md) (3 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
-- `src/libretro/neost_libretro.cpp`
+- `tools/run_printer.py`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 18 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

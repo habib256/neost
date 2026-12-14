@@ -1,59 +1,59 @@
 # Community 212
 
-> 33 nodes
+> 51 nodes
 
 ## Key Concepts
 
-- **VideoCounter** (39 connections) — `src/core/Shifter.hpp`
-- **Shifter::reset()** (8 connections) — `src/core/Shifter.cpp`
-- **PixelFeed** (6 connections) — `src/core/Shifter.hpp`
-- **WriteMode** (5 connections) — `src/core/Shifter.hpp`
-- **Splice** (3 connections) — `src/core/Shifter.hpp`
-- **Shifter::restartVideoCounter()** (3 connections) — `src/core/VideoCounter.cpp`
-- **.applyWrite()** (3 connections) — `src/core/Shifter.hpp`
-- **array** (3 connections)
-- **.clearPendingWrites()** (2 connections) — `src/core/Shifter.hpp`
-- **.clearStopInc()** (2 connections) — `src/core/Shifter.hpp`
-- **.resetAll()** (2 connections) — `src/core/Shifter.hpp`
-- **.restart()** (2 connections) — `src/core/Shifter.hpp`
-- **bytes** (1 connections) — `src/core/Shifter.hpp`
-- **count** (1 connections) — `src/core/Shifter.hpp`
-- **off** (1 connections) — `src/core/Shifter.hpp`
-- **on** (1 connections) — `src/core/Shifter.hpp`
-- **delayedAddr** (1 connections) — `src/core/Shifter.hpp`
-- **delayedOffset** (1 connections) — `src/core/Shifter.hpp`
-- **frameBase** (1 connections) — `src/core/Shifter.hpp`
-- **kAddrMask** (1 connections) — `src/core/Shifter.hpp`
-- **kMaxSplices** (1 connections) — `src/core/Shifter.hpp`
-- **lineBase** (1 connections) — `src/core/Shifter.hpp`
-- **lineY** (1 connections) — `src/core/Shifter.hpp`
-- **restartBase** (1 connections) — `src/core/Shifter.hpp`
-- **restartLine** (1 connections) — `src/core/Shifter.hpp`
-- *... and 8 more nodes in this community*
+- **run_cdrom.py** (32 connections) — `tools/run_cdrom.py`
+- **iso_image()** (15 connections) — `tools/run_cdrom.py`
+- **main()** (15 connections) — `tools/run_cdrom.py`
+- **scsi_cart()** (15 connections) — `tools/run_cdrom.py`
+- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
+- **atapi_cart()** (10 connections) — `tools/run_cdrom.py`
+- **Cart** (9 connections) — `tools/run_cdrom.py`
+- **audio_track()** (8 connections) — `tools/run_cdrom.py`
+- **.copy()** (8 connections) — `tools/run_cdrom.py`
+- **.lea()** (7 connections) — `tools/run_cdrom.py`
+- **audio_body()** (6 connections) — `tools/run_cdrom.py`
+- **iso_walk()** (6 connections) — `tools/run_cdrom.py`
+- **judge()** (6 connections) — `tools/run_cdrom.py`
+- **judge_audio()** (6 connections) — `tools/run_cdrom.py`
+- **judge_sound()** (6 connections) — `tools/run_cdrom.py`
+- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
+- **.mark()** (5 connections) — `tools/run_cdrom.py`
+- **default_body()** (5 connections) — `tools/run_cdrom.py`
+- **read_wav()** (5 connections) — `tools/run_cdrom.py`
+- **audio_commands()** (4 connections) — `tools/run_cdrom.py`
+- **both16()** (4 connections) — `tools/run_cdrom.py`
+- **both32()** (4 connections) — `tools/run_cdrom.py`
+- **.data()** (4 connections) — `tools/run_cdrom.py`
+- **dir_record()** (4 connections) — `tools/run_cdrom.py`
+- **commands()** (3 connections) — `tools/run_cdrom.py`
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 242](Community_242.md) (10 shared connections)
-- [Community 46](Community_46.md) (5 shared connections)
-- [Community 5](Community_5.md) (5 shared connections)
-- [Community 319](Community_319.md) (3 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
-- [Community 219](Community_219.md) (1 shared connections)
-- [Community 396](Community_396.md) (1 shared connections)
-- [Community 502](Community_502.md) (1 shared connections)
-- [Community 614](Community_614.md) (1 shared connections)
+- [Community 204](Community_204.md) (13 shared connections)
+- [Community 646](Community_646.md) (9 shared connections)
+- [Community 3](Community_3.md) (9 shared connections)
+- [Community 206](Community_206.md) (4 shared connections)
+- [Community 478](Community_478.md) (4 shared connections)
+- [Community 69](Community_69.md) (3 shared connections)
+- [Community 58](Community_58.md) (2 shared connections)
+- [Community 171](Community_171.md) (2 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/VideoCounter.cpp`
+- `tools/run_cdrom.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 53 (83%)
-- INFERRED: 11 (17%)
+- EXTRACTED: 129 (88%)
+- INFERRED: 17 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

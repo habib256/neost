@@ -1,42 +1,40 @@
 # Community 466
 
-> 14 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **SccModemPort** (14 connections) — `src/net/HayesModem.cpp`
-- **.setRi()** (4 connections) — `src/net/HayesModem.cpp`
-- **.SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
-- **.~SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
-- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
-- **.dtr()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::dropIncoming()** (3 connections) — `src/net/HayesModem.cpp`
-- **.dtrAsserted()** (3 connections) — `src/io/Scc.hpp`
-- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
-- **function** (3 connections)
-- **Scc** (3 connections)
-- **ring_** (3 connections) — `src/net/HayesModem.cpp`
-- **ch_** (1 connections) — `src/net/HayesModem.cpp`
+- **7zAlloc.c** (10 connections) — `extern/lzma/7zAlloc.c`
+- **SzFree()** (4 connections) — `extern/lzma/7zAlloc.c`
+- **SzFreeTemp()** (4 connections) — `extern/lzma/7zAlloc.c`
+- **retro_memory_status** (3 connections) — `src/libretro/libretro.h`
+- **Print_Alloc()** (3 connections) — `extern/lzma/7zAlloc.c`
+- **Print_Free()** (3 connections) — `extern/lzma/7zAlloc.c`
+- **SzAlloc()** (3 connections) — `extern/lzma/7zAlloc.c`
+- **SzAllocTemp()** (3 connections) — `extern/lzma/7zAlloc.c`
+- **7zAlloc.h** (3 connections) — `extern/lzma/7zAlloc.h`
+- **free** (3 connections) — `src/libretro/libretro.h`
+- **total** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 142](Community_142.md) (8 shared connections)
-- [Community 85](Community_85.md) (4 shared connections)
-- [Community 262](Community_262.md) (3 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
+- [Community 349](Community_349.md) (4 shared connections)
+- [Community 101](Community_101.md) (2 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 123](Community_123.md) (1 shared connections)
+- [Community 575](Community_575.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `src/net/HayesModem.cpp`
+- `extern/lzma/7zAlloc.c`
+- `extern/lzma/7zAlloc.h`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (83%)
-- INFERRED: 6 (17%)
+- EXTRACTED: 23 (92%)
+- INFERRED: 2 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

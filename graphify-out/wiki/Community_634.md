@@ -4,25 +4,28 @@
 
 ## Key Concepts
 
-- **DacSample** (5 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::pendingDac()** (4 connections) — `src/core/Crossbar.cpp`
-- **vector** (1 connections)
-- **date** (1 connections) — `src/core/Crossbar.hpp`
-- **left** (1 connections) — `src/core/Crossbar.hpp`
-- **right** (1 connections) — `src/core/Crossbar.hpp`
+- **HeatMapWindow.hpp** (7 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatMapWindow.hpp** (6 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatWindowDeleter** (4 connections) — `src/gui/HeatMapWindow.hpp`
+- **App** (2 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatWindow** (2 connections) — `src/gui/HeatMapWindow.hpp`
+- **Machine** (2 connections) — `src/gui/HeatMapWindow.hpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (3 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
+- `src/gui/HeatMapWindow.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

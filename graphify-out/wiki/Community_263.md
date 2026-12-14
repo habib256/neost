@@ -1,6 +1,6 @@
 # Community 263
 
-> 42 nodes
+> 39 nodes
 
 ## Key Concepts
 
@@ -21,7 +21,6 @@
 - **MY_cpuidex_HACK()** (4 connections) — `extern/lzma/CpuArch.c`
 - **z7_sysctlbyname_Get_UInt32()** (4 connections) — `extern/lzma/CpuArch.c`
 - **z7_x86_cpuid_subFunc()** (4 connections) — `extern/lzma/CpuArch.c`
-- **void()** (3 connections) — `extern/lzma/7zCrc.c`
 - **CPU_IsSupported_AES()** (3 connections) — `extern/lzma/CpuArch.c`
 - **CPU_IsSupported_CMOV()** (3 connections) — `extern/lzma/CpuArch.c`
 - **CPU_IsSupported_NEON()** (3 connections) — `extern/lzma/CpuArch.c`
@@ -29,28 +28,28 @@
 - **CPU_IsSupported_SSE()** (3 connections) — `extern/lzma/CpuArch.c`
 - **CPU_IsSupported_SSE2()** (3 connections) — `extern/lzma/CpuArch.c`
 - **CPU_IsSupported_SSE41()** (3 connections) — `extern/lzma/CpuArch.c`
-- *... and 17 more nodes in this community*
+- **CPU_IsSupported_SSSE3()** (3 connections) — `extern/lzma/CpuArch.c`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
 - [Community 131](Community_131.md) (3 shared connections)
+- [Community 575](Community_575.md) (2 shared connections)
 - [Community 243](Community_243.md) (2 shared connections)
 - [Community 305](Community_305.md) (2 shared connections)
-- [Community 164](Community_164.md) (2 shared connections)
 - [Community 101](Community_101.md) (2 shared connections)
 - [Community 349](Community_349.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zCrc.c`
 - `extern/lzma/7zTypes.h`
 - `extern/lzma/7zWindows.h`
 - `extern/lzma/CpuArch.c`
 
 ## Audit Trail
 
-- EXTRACTED: 104 (99%)
+- EXTRACTED: 101 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

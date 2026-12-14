@@ -1,65 +1,55 @@
 # Community 252
 
-> 27 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **.rdStePads()** (7 connections) — `src/core/Bus.hpp`
-- **.triggerBusError()** (7 connections) — `src/core/Cpu68k.hpp`
-- **12. CPU 68000 et intégration — `Cpu68k.cpp`, `extern/moira` ↔ `cpu/newcpu.c`, `gencpu.c`, `hatari-glue.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **IoBlock** (6 connections) — `src/core/Bus.hpp`
-- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
-- **MmioRange** (5 connections) — `src/core/Bus.hpp`
-- **.wrStePads()** (5 connections) — `src/core/Bus.hpp`
-- **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
-- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
-- **Bus::machineIoBlocks()** (4 connections) — `src/core/Bus.cpp`
-- **vector** (3 connections)
-- **2026-12-10 — Bus errors du TT et du Falcon rejoués, sources de grade A recensées** (2 connections) — `CHANGELOG.md`
-- **Sources et usages dans NeoST** (2 connections) — `docs/HARDWARE_SOURCES.md`
-- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Verrous du cœur : verdicts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
-- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
-- **saved** (1 connections) — `src/core/Bus.cpp`
-- **hi** (1 connections) — `src/core/Bus.hpp`
-- **lo** (1 connections) — `src/core/Bus.hpp`
-- **longName** (1 connections) — `src/core/Bus.hpp`
-- **name** (1 connections) — `src/core/Bus.hpp`
-- **hi** (1 connections) — `src/core/Bus.hpp`
-- **lo** (1 connections) — `src/core/Bus.hpp`
-- **name** (1 connections) — `src/core/Bus.hpp`
-- *... and 2 more nodes in this community*
+- **run_os_judges.py** (34 connections) — `tools/run_os_judges.py`
+- **case_mint_netusbee()** (14 connections) — `tools/run_os_judges.py`
+- **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
+- **case_mint()** (9 connections) — `tools/run_os_judges.py`
+- **headless()** (7 connections) — `tools/run_os_judges.py`
+- **case_hddriver()** (7 connections) — `tools/run_os_judges.py`
+- **mint_tree()** (7 connections) — `tools/run_os_judges.py`
+- **main()** (6 connections) — `tools/run_os_judges.py`
+- **media()** (6 connections) — `tools/run_os_judges.py`
+- **TcpPeer** (5 connections) — `tools/run_os_judges.py`
+- **judge_mint()** (5 connections) — `tools/run_os_judges.py`
+- **launcher()** (5 connections) — `tools/run_os_judges.py`
+- **make_image()** (5 connections) — `tools/run_os_judges.py`
+- **mp_probe()** (5 connections) — `tools/run_os_judges.py`
+- **rom()** (5 connections) — `tools/run_os_judges.py`
+- **mget()** (4 connections) — `tools/run_os_judges.py`
+- **prg()** (4 connections) — `tools/run_os_judges.py`
+- **usb_file()** (4 connections) — `tools/run_os_judges.py`
+- **words()** (4 connections) — `tools/run_os_judges.py`
+- **sha256()** (3 connections) — `tools/run_os_judges.py`
+- **typed()** (2 connections) — `tools/run_os_judges.py`
+- **.__init__()** (1 connections) — `tools/run_os_judges.py`
+- **.run()** (1 connections) — `tools/run_os_judges.py`
+- **CompletedProcess** (1 connections)
+- **Reçoit NETUSBEE_DATA octets puis répond leur MD5 (32 caractères).** (1 connections) — `tools/run_os_judges.py`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 733](Community_733.md) (7 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 290](Community_290.md) (3 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 697](Community_697.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 480](Community_480.md) (1 shared connections)
-- [Community 481](Community_481.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
+- [Community 478](Community_478.md) (12 shared connections)
+- [Community 3](Community_3.md) (7 shared connections)
+- [Community 244](Community_244.md) (5 shared connections)
+- [Community 18](Community_18.md) (4 shared connections)
+- [Community 327](Community_327.md) (4 shared connections)
+- [Community 565](Community_565.md) (3 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HARDWARE_SOURCES.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
+- `tools/run_os_judges.py`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (72%)
-- INFERRED: 15 (28%)
+- EXTRACTED: 99 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

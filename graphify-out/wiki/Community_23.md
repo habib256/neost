@@ -1,17 +1,23 @@
 # Community 23
 
-> 38 nodes
+> 50 nodes
 
 ## Key Concepts
 
 - **socket** (20 connections)
 - **net_gateway80.py** (14 connections) — `tools/net_gateway80.py`
+- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
+- **threading** (13 connections)
+- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
+- **main()** (9 connections) — `tools/run_nat_sting.py`
 - **net_localdns.py** (9 connections) — `tools/net_localdns.py`
 - **handle()** (8 connections) — `tools/net_gateway80.py`
-- **quiet()** (7 connections) — `tools/check_net_helpers.py`
-- **DnsCases** (6 connections) — `tools/check_net_helpers.py`
+- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
+- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
+- **build_prg()** (6 connections) — `tools/make_sting_test.py`
 - **GatewayCases** (5 connections) — `tools/check_net_helpers.py`
-- **query()** (5 connections) — `tools/check_net_helpers.py`
+- **build_code()** (5 connections) — `tools/make_sting_test.py`
+- **main()** (5 connections) — `tools/make_sting_test.py`
 - **local_peer()** (5 connections) — `tools/net_gateway80.py`
 - **read_head()** (5 connections) — `tools/net_gateway80.py`
 - **serve()** (5 connections) — `tools/net_gateway80.py`
@@ -19,38 +25,38 @@
 - **upstream_host()** (5 connections) — `tools/net_gateway80.py`
 - **local_peer()** (5 connections) — `tools/net_localdns.py`
 - **ipaddress** (5 connections)
-- **.test_unknown_name_is_nxdomain()** (4 connections) — `tools/check_net_helpers.py`
 - **reply()** (4 connections) — `tools/net_localdns.py`
 - **serve()** (4 connections) — `tools/net_localdns.py`
-- **.test_malformed_questions()** (3 connections) — `tools/check_net_helpers.py`
 - **.test_only_loopback_peers_are_served()** (3 connections) — `tools/check_net_helpers.py`
-- **.test_query_is_answered_with_the_gateway()** (3 connections) — `tools/check_net_helpers.py`
-- **.test_response_packet_is_never_answered()** (3 connections) — `tools/check_net_helpers.py`
 - **.test_this_machine_is_never_the_upstream()** (3 connections) — `tools/check_net_helpers.py`
-- **main()** (3 connections) — `tools/net_gateway80.py`
-- **main()** (3 connections) — `tools/net_localdns.py`
-- *... and 13 more nodes in this community*
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 478](Community_478.md) (14 shared connections)
-- [Community 204](Community_204.md) (5 shared connections)
-- [Community 196](Community_196.md) (5 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
+- [Community 244](Community_244.md) (12 shared connections)
+- [Community 204](Community_204.md) (7 shared connections)
+- [Community 3](Community_3.md) (6 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
+- [Community 565](Community_565.md) (4 shared connections)
+- [Community 478](Community_478.md) (4 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 196](Community_196.md) (3 shared connections)
+- [Community 252](Community_252.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 435](Community_435.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/check_net_helpers.py`
+- `tools/make_sting_test.py`
 - `tools/net_gateway80.py`
 - `tools/net_localdns.py`
+- `tools/run_nat_sting.py`
 
 ## Audit Trail
 
-- EXTRACTED: 92 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 130 (97%)
+- INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,62 +1,53 @@
 # Community 141
 
-> 72 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **heatmapview_logic.cpp** (46 connections) — `tests/heatmapview_logic.cpp`
-- **testHeatMapView()** (30 connections) — `tests/heatmapview_logic.cpp`
-- **composeColumn()** (28 connections) — `src/core/HeatMapView.cpp`
-- **check()** (27 connections) — `tests/heatmapview_logic.cpp`
-- **testHuntFixesView()** (26 connections) — `tests/heatmapview_logic.cpp`
-- **makeLayout()** (25 connections) — `src/core/HeatMapView.cpp`
-- **.note()** (21 connections) — `src/core/HeatMap.hpp`
-- **testRangeAndHistory()** (20 connections) — `tests/heatmapview_logic.cpp`
-- **testColdPages()** (18 connections) — `tests/heatmapview_logic.cpp`
-- **testMinimap()** (18 connections) — `tests/heatmapview_logic.cpp`
-- **.setManualClock()** (17 connections) — `src/core/HeatMap.hpp`
-- **testHostEdgeCases()** (17 connections) — `tests/heatmapview_logic.cpp`
-- **LevelTable** (16 connections) — `src/core/HeatMapView.hpp`
-- **params()** (16 connections) — `tests/heatmapview_logic.cpp`
-- **namedRanges()** (15 connections) — `src/core/HeatMapView.cpp`
-- **bench()** (15 connections) — `tests/heatmapview_logic.cpp`
-- **benchMachine()** (15 connections) — `tests/heatmapview_logic.cpp`
-- **testHotList()** (15 connections) — `tests/heatmapview_logic.cpp`
-- **testPartialCompose()** (15 connections) — `tests/heatmapview_logic.cpp`
-- **testRoundTrips()** (15 connections) — `tests/heatmapview_logic.cpp`
-- **describeBus()** (14 connections) — `src/core/HeatMapView.cpp`
-- **testMachineIoBlocks()** (14 connections) — `tests/heatmapview_logic.cpp`
-- **.configure()** (13 connections) — `src/core/HeatMapView.hpp`
-- **testRelocatedCartridge()** (13 connections) — `tests/heatmapview_logic.cpp`
-- **testLargeMemory()** (12 connections) — `tests/heatmapview_logic.cpp`
-- *... and 47 more nodes in this community*
+- **VideoRecorder** (36 connections) — `src/gui/VideoRecorder.hpp`
+- **Item** (9 connections) — `src/gui/VideoRecorder.hpp`
+- **.start()** (7 connections) — `src/gui/VideoRecorder.hpp`
+- **.failed()** (4 connections) — `src/gui/VideoRecorder.hpp`
+- **.stop()** (3 connections) — `src/gui/VideoRecorder.hpp`
+- **.file()** (3 connections) — `src/gui/VideoRecorder.hpp`
+- **.seconds()** (3 connections) — `src/gui/VideoRecorder.hpp`
+- **VideoRecorder::stop()** (3 connections) — `src/gui/VideoRecorder.cpp`
+- **.bytes()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **.repeated()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **.~VideoRecorder()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **string** (2 connections)
+- **.run()** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **string** (1 connections)
+- **atomic** (1 connections)
+- **condition_variable** (1 connections)
+- **deque** (1 connections)
+- **mutex** (1 connections)
+- **thread** (1 connections)
+- **vector** (1 connections)
+- **base_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **den_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **framesDue_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **h_** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **frames** (1 connections) — `src/gui/VideoRecorder.hpp`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 82](Community_82.md) (99 shared connections)
-- [Community 221](Community_221.md) (53 shared connections)
-- [Community 65](Community_65.md) (25 shared connections)
-- [Community 468](Community_468.md) (11 shared connections)
-- [Community 618](Community_618.md) (9 shared connections)
-- [Community 321](Community_321.md) (6 shared connections)
-- [Community 733](Community_733.md) (6 shared connections)
-- [Community 405](Community_405.md) (6 shared connections)
-- [Community 4](Community_4.md) (4 shared connections)
-- [Community 406](Community_406.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
+- [Community 223](Community_223.md) (8 shared connections)
+- [Community 325](Community_325.md) (4 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMap.hpp`
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `src/gui/VideoRecorder.cpp`
+- `src/gui/VideoRecorder.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 242 (51%)
-- INFERRED: 237 (49%)
+- EXTRACTED: 50 (82%)
+- INFERRED: 11 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

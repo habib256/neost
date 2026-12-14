@@ -1,10 +1,11 @@
 # Community 1
 
-> 260 nodes
+> 261 nodes
 
 ## Key Concepts
 
 - **App** (335 connections) — `src/gui/App.hpp`
+- **.soundOutputApply()** (2 connections) — `src/gui/App.hpp`
 - **.applyConfig()** (1 connections) — `src/gui/App.hpp`
 - **.applyConfig()** (1 connections) — `src/gui/App.hpp`
 - **.applyPeripherals()** (1 connections) — `src/gui/App.hpp`
@@ -28,22 +29,21 @@
 - **.midiRingApply()** (1 connections) — `src/gui/App.hpp`
 - **.neBackend()** (1 connections) — `src/gui/App.hpp`
 - **.soundOutputApply()** (1 connections) — `src/gui/App.hpp`
-- **.toggleFullscreen()** (1 connections) — `src/gui/App.hpp`
-- *... and 235 more nodes in this community*
+- *... and 236 more nodes in this community*
 
 ## Relationships
 
 - [Community 573](Community_573.md) (18 shared connections)
-- [Community 54](Community_54.md) (15 shared connections)
-- [Community 49](Community_49.md) (7 shared connections)
-- [Community 699](Community_699.md) (5 shared connections)
-- [Community 558](Community_558.md) (2 shared connections)
+- [Community 54](Community_54.md) (10 shared connections)
+- [Community 40](Community_40.md) (7 shared connections)
+- [Community 761](Community_761.md) (4 shared connections)
+- [Community 415](Community_415.md) (4 shared connections)
+- [Community 51](Community_51.md) (3 shared connections)
+- [Community 183](Community_183.md) (3 shared connections)
+- [Community 733](Community_733.md) (2 shared connections)
 - [Community 43](Community_43.md) (2 shared connections)
-- [Community 62](Community_62.md) (2 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 118](Community_118.md) (2 shared connections)
-- [Community 223](Community_223.md) (2 shared connections)
-- [Community 647](Community_647.md) (1 shared connections)
+- [Community 220](Community_220.md) (2 shared connections)
+- [Community 779](Community_779.md) (1 shared connections)
 - [Community 185](Community_185.md) (1 shared connections)
 
 ## Source Files
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 323 (96%)
+- EXTRACTED: 324 (96%)
 - INFERRED: 12 (4%)
 - AMBIGUOUS: 0 (0%)
 
