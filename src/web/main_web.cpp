@@ -1341,7 +1341,12 @@ EMSCRIPTEN_KEEPALIVE int neost_preset_count() {
     return int(n);
 }
 EMSCRIPTEN_KEEPALIVE const char* neost_preset_id(int i)    { const auto* p = presetAt(i); return p ? p->id : ""; }
-EMSCRIPTEN_KEEPALIVE const char* neost_preset_label(int i) { const auto* p = presetAt(i); return p ? p->label : ""; }
+EMSCRIPTEN_KEEPALIVE const char* neost_preset_label(int i) {
+    const auto* p = presetAt(i);
+    if (!p) return "";
+    if (std::strcmp(p->id, kOceanProfile) == 0) return "NeoST Workstation 800x600 Ocean";
+    return p->label;
+}
 EMSCRIPTEN_KEEPALIVE const char* neost_preset_note(int i)  { const auto* p = presetAt(i); return p ? p->note : ""; }
 
 EMSCRIPTEN_KEEPALIVE const char* neost_preset_query(int i) {

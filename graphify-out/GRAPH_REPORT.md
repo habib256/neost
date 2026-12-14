@@ -1,17 +1,17 @@
 # Graph Report - neost-workstation-merge-1214  (2026-12-14)
 
 ## Corpus Check
-- 993 files · ~2,678,323 words
+- 993 files · ~2,678,438 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 112 file(s) not represented in the graph (top: .ppm 24, (none) 12, .patch 7)
 
 ## Summary
-- 26019 nodes · 61042 edges · 790 communities (711 shown, 79 thin omitted)
+- 26019 nodes · 61043 edges · 790 communities (711 shown, 79 thin omitted)
 - Extraction: 82% EXTRACTED · 18% INFERRED · 0% AMBIGUOUS · INFERRED: 10942 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `17b63514`
+- Built from commit: `f3fb0acb`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -3661,24 +3661,24 @@ Cohesion: 0.53
 Nodes (4): App, HeatWindow, HeatWindowDeleter, Machine
 
 ## Knowledge Gaps
-- **7313 isolated node(s):** `st_mode`, `st_dev`, `st_ino`, `st_nlink`, `st_size` (+7308 more)
+- **7313 isolated node(s):** `setup_`, `ABCD`, `ABCD_LOOP`, `ADD`, `ADD_LOOP` (+7308 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 12186 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **79 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Machine` connect `Machine` to `cstring`, `Mfp`, `.reset`, `.write16`, `Fdc`, `DmaSound`, `Chantier CLOSURE (Sync) — état de l'enquête`, `main`, `Cpu68k`, `YM2149`, `UltraSatan`, `MachineType`, `neost_libretro.cpp`, `dsp56001_logic.cpp`, `.serializeState`, `Machine::wireCrossbar`, `TtScsi`, `Rig`, `media_writeback_logic.cpp`, `Rewind`, `main`, `Dsp56001`, `appInit`, `EmuFiber`, `watchrange_logic.cpp`, `Blitter`, `Vidéo (Shifter)`, `Cas tranchés — diagnostics de terrain`, `.mmioWrite8`, `testSession`, `.saver`, `hatari_side.c`, `testPacing`, `Audio`, `App`, `Rig`, `EscpPrinter`, `cstdint`?**
-  _High betweenness centrality (0.060) - this node is a cross-community bridge._
+- **Why does `Dsp56001::Core` connect `Dsp56001::Core` to `Dsp56001Ops.cpp`, `u32`, `Dsp56001Sci.cpp`, `runSeed`, `SpinKey`, `Ssi`, `Dsp56001.cpp`, `Dsp56001::Core::dsp_update_rn_bitreverse`, `Dsp56001::Core::write_memory`, `cstdint`, `State`, `.read_memory`?**
+  _High betweenness centrality (0.047) - this node is a cross-community bridge._
 - **Are the 48 inferred relationships involving `Machine` (e.g. with `main()` and `runDueFrames()`) actually correct?**
   _`Machine` has 48 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `st_mode`, `st_dev`, `st_ino` to the rest of the system?**
+- **What connects `setup_`, `ABCD`, `ABCD_LOOP` to the rest of the system?**
   _7313 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Instr` be split into smaller, more focused modules?**
   _Cohesion score 0.006555336583341977 - nodes in this community are weakly interconnected._
-- **Why does `Dsp56001::Core` connect `Dsp56001::Core` to `Dsp56001Ops.cpp`, `u32`, `Dsp56001Sci.cpp`, `runSeed`, `SpinKey`, `Ssi`, `Dsp56001.cpp`, `Dsp56001::Core::dsp_update_rn_bitreverse`, `Dsp56001::Core::write_memory`, `cstdint`, `State`, `.read_memory`?**
-  _High betweenness centrality (0.056) - this node is a cross-community bridge._
+- **Why does `Machine` connect `Machine` to `cstring`, `Mfp`, `.reset`, `.write16`, `Fdc`, `DmaSound`, `Chantier CLOSURE (Sync) — état de l'enquête`, `main`, `Cpu68k`, `YM2149`, `UltraSatan`, `MachineType`, `neost_libretro.cpp`, `dsp56001_logic.cpp`, `.serializeState`, `Machine::wireCrossbar`, `TtScsi`, `Rig`, `media_writeback_logic.cpp`, `Rewind`, `main`, `Dsp56001`, `appInit`, `EmuFiber`, `watchrange_logic.cpp`, `Blitter`, `Vidéo (Shifter)`, `Cas tranchés — diagnostics de terrain`, `.mmioWrite8`, `testSession`, `.saver`, `hatari_side.c`, `testPacing`, `Audio`, `App`, `Rig`, `EscpPrinter`, `cstdint`?**
+  _High betweenness centrality (0.038) - this node is a cross-community bridge._
 - **Should `App` be split into smaller, more focused modules?**
   _Cohesion score 0.007272727272727273 - nodes in this community are weakly interconnected._
-- **Why does `Changelog — NeoST` connect `Changelog — NeoST` to `crossbar_logic.cpp`, `cstring`, `Crossbar`, `Mfp`, `.reset`, `stat`, `Machine`, `0.5.1 — Windows, et le vrai paquet Pi 400 (2026-08-10)`, `Fdc`, `VideoGlue`, `Blit HOG long sur le web et Android (2026-11-12)`, `Moira`, `src_io_softfloatfpsp`, `Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)`, `Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)`, `Chantier CLOSURE (Sync) — état de l'enquête`, `cstdio`, `AppConfig.cpp`, `write_floppy`, `MidiAcia`, `Cpu68k`, `YM2149`, `MachineType`, `MediaScan.cpp`, `neost_libretro.cpp`, `.serializeState`, `Machine::wireCrossbar`, `TtScsi`, `videl_logic.cpp`, `fdc_mount_guard_logic.cpp`, `.write16`, `7. Bus, mémoire, bus error — `Bus.cpp` ↔ `ioMem*.c`, `cpu/memory.c`, `stMemory.c``, `Shifter::glueSelfTest`, `src_io_joystickinput`, `main`, `appInit`, `Rig`, `stContentRegion`, `.geometry`, `.initDrives`, `CpuState`, `Mt32Synth`, `main_web.cpp`, `Socket.cpp`, `Blitter`, `HostPath.cpp`, `Vidéo (Shifter)`, `Touch`, `.mmioWrite8`, `A11 — l'oracle Hatari entre en CI, et sa première exécution trouve deux références non re-dérivables (2026-09-01)`, `MidiInHost`, `testPacing`, `Audio`, `Disquette (FDC WD1772 + DMA)`, `Scheduler`, `BitmapView.cpp`, `Acsi`, `CLAUDE.md`, `string`, `Évaluation d'architecture — regard extérieur après une journée dans le code (2026-08-28)`, `.loadImage`, `run_etalons.py`, `FatImage`?**
-  _High betweenness centrality (0.038) - this node is a cross-community bridge._
+- **Why does `retro_key` connect `retro_key` to `libretro.h`, `Session`?**
+  _High betweenness centrality (0.035) - this node is a cross-community bridge._

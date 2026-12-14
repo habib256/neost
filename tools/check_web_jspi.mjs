@@ -1497,7 +1497,7 @@ async function main() {
       await cdp.ev(`(() => {
         session.leaving = true;
         const s = document.getElementById('profileSel');
-        s.value = Array.from(s.options).find(o => o.textContent === 'NeoST Workstation 1440x900 Ocean').value;
+        s.value = Array.from(s.options).find(o => o.textContent === 'NeoST Workstation 800x600 Ocean').value;
         s.onchange();
         return 1;
       })()`);
@@ -1510,7 +1510,7 @@ async function main() {
       }
       if (!loaded) throw new Error('Ocean did not start from the model selector');
       const label = await cdp.ev("document.getElementById('profileSel').selectedOptions[0].textContent");
-      check(label === 'NeoST Workstation 1440x900 Ocean', 'Ocean selected on boot');
+      check(label === 'NeoST Workstation 800x600 Ocean', 'Ocean selected on boot');
       check(await cdp.ev(oceanRequests) === 1, 'Ocean fetches its disk once when selected');
       check(await cdp.ev("!document.getElementById('oceanFile')"), 'Ocean starts without a local disk chooser');
       const started = Date.now();
@@ -1530,15 +1530,15 @@ async function main() {
               const i = 4 * (y*w+x);
               return px[i]*65536 + px[i+1]*256 + px[i+2];
             };
-            resolve({ w, h, ocean: w === 1440 && h === 900 && rgb(350,90) === 0x0c2749
-              && rgb(590,600) === 0x244755 && rgb(1160,899) === 0x05172b });
+            resolve({ w, h, ocean: w === 800 && h === 600 && rgb(195,60) === 0x0c2749
+              && rgb(330,400) === 0x244755 && rgb(645,599) === 0x05172b });
           };
           Module.ccall('neost_screenshot', null, [], []);
         })`);
         console.log('[web-jspi] Ocean', frame, Math.round((Date.now() - started)/1000), 's');
         if (frame.ocean) break;
       }
-      check(frame.ocean, 'Ocean 1440x900: XaAES wallpaper down to the last row');
+      check(frame.ocean, 'Ocean 800x600: XaAES wallpaper down to the last row');
     }
     if (want('profiles')) {
       // Modèles (core/MachinePresets.hpp, 2026-12-09) : la liste de la page vient du cœur
@@ -1558,7 +1558,7 @@ async function main() {
       check(/machine=falcon/.test(st[0]) && /mem=14m/.test(st[0]) && /ttram=64m/.test(st[0])
             && /falconcpu=68040/.test(st[0]) && /mhz=32/.test(st[0]),
             '?profile=falcon040 expands into explicit parameters');
-      check(st[1].split('|').includes('NeoST Workstation 1440x900 Ocean') && !st[1].includes('Graphite'),
+      check(st[1].split('|').includes('NeoST Workstation 800x600 Ocean') && !st[1].includes('Graphite'),
             'Web model selector offers Ocean only among workstations');
       check(st[1].includes('Atari Falcon030 + DFB1 50 MHz') && !/Custom/.test(st[1]), 'the model list includes the DFB1 accelerator');
       check(logs.includes('generic 68040 at 32 MHz') && logs.includes('fast RAM: 64 MB')
