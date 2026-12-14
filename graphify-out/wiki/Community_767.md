@@ -1,27 +1,25 @@
 # Community 767
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **QuartzInfo** (7 connections) — `src/core/Pacing.hpp`
-- **busHz** (1 connections) — `src/core/Pacing.hpp`
-- **cpuHz** (1 connections) — `src/core/Pacing.hpp`
-- **label** (1 connections) — `src/core/Pacing.hpp`
-- **mclkHz** (1 connections) — `src/core/Pacing.hpp`
-- **name** (1 connections) — `src/core/Pacing.hpp`
+- **** (4 connections) — `src/io/IpfImage.hpp`
+- **CELL_0** (1 connections) — `src/io/IpfImage.hpp`
+- **CELL_1** (1 connections) — `src/io/IpfImage.hpp`
+- **CELL_WEAK** (1 connections) — `src/io/IpfImage.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (2 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Pacing.hpp`
+- `src/io/IpfImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

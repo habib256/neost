@@ -1,78 +1,78 @@
 # Community 415
 
-> 101 nodes
+> 161 nodes
 
 ## Key Concepts
 
 - **appInit()** (104 connections) — `src/gui/AppInit.cpp`
+- **App.cpp** (81 connections) — `src/gui/App.cpp`
 - **consumeMediaRequests()** (54 connections) — `src/gui/AppLoop.cpp`
-- **.machineType()** (52 connections) — `src/core/Machine.hpp`
-- **drawStatusBar()** (23 connections) — `src/gui/AppLoop.cpp`
+- **drawConfigWindow()** (49 connections) — `src/gui/ConfigWindow.cpp`
+- **App::applyConfig()** (43 connections) — `src/gui/App.cpp`
 - **string** (20 connections)
 - **resolveData()** (18 connections) — `src/gui/App.cpp`
-- **.blocker()** (17 connections) — `src/core/Rewind.hpp`
+- **machineName()** (17 connections) — `src/core/MachineType.hpp`
+- **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
 - **present()** (16 connections) — `src/gui/LevelsWindow.cpp`
+- **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
 - **.openWorkstationPreset()** (14 connections) — `src/gui/App.hpp`
+- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
 - **machineHasDmaScsi()** (14 connections) — `src/core/MachineType.hpp`
 - **string** (14 connections)
 - **.resolvePath()** (13 connections) — `src/gui/App.hpp`
 - **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **.enabled()** (12 connections) — `src/io/Ne2000.hpp`
+- **.loadTos()** (12 connections) — `src/core/Bus.hpp`
+- **CpuCore** (11 connections) — `src/core/Cpu68k.hpp`
+- **consumeApplyRequests()** (11 connections) — `src/gui/AppLoop.cpp`
 - **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
-- **Workstation** (10 connections) — `src/Workstation.hpp`
 - **.configureWorkstation()** (10 connections) — `src/gui/App.hpp`
+- **.unmount()** (10 connections) — `src/io/FalconIde.hpp`
 - **.mountedPath()** (10 connections) — `src/io/Acsi.hpp`
 - **.mountedPath()** (10 connections) — `src/io/FalconIde.hpp`
-- **parseCommandLine()** (10 connections) — `src/gui/AppInit.cpp`
-- **prepareWorkstation()** (10 connections) — `src/gui/AppInit.cpp`
-- **floppyProfileAffected()** (10 connections) — `src/gui/MediaPages.cpp`
-- **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
-- **App::falconIdeApply()** (9 connections) — `src/gui/App.cpp`
-- **App::usatanApply()** (9 connections) — `src/gui/App.cpp`
-- *... and 76 more nodes in this community*
+- *... and 136 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (60 shared connections)
-- [Community 10](Community_10.md) (51 shared connections)
-- [Community 573](Community_573.md) (30 shared connections)
-- [Community 1](Community_1.md) (15 shared connections)
-- [Community 64](Community_64.md) (15 shared connections)
-- [Community 696](Community_696.md) (14 shared connections)
-- [Community 47](Community_47.md) (13 shared connections)
-- [Community 40](Community_40.md) (12 shared connections)
-- [Community 18](Community_18.md) (11 shared connections)
-- [Community 548](Community_548.md) (11 shared connections)
-- [Community 12](Community_12.md) (11 shared connections)
-- [Community 9](Community_9.md) (11 shared connections)
+- [Community 54](Community_54.md) (88 shared connections)
+- [Community 573](Community_573.md) (62 shared connections)
+- [Community 10](Community_10.md) (42 shared connections)
+- [Community 49](Community_49.md) (27 shared connections)
+- [Community 187](Community_187.md) (19 shared connections)
+- [Community 47](Community_47.md) (19 shared connections)
+- [Community 167](Community_167.md) (18 shared connections)
+- [Community 1](Community_1.md) (17 shared connections)
+- [Community 556](Community_556.md) (15 shared connections)
+- [Community 27](Community_27.md) (14 shared connections)
+- [Community 64](Community_64.md) (14 shared connections)
+- [Community 195](Community_195.md) (13 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/Workstation.hpp`
+- `docs/HYPOTHESES_ST.md`
+- `src/audio/MidiOutHost.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
-- `src/core/Rewind.hpp`
 - `src/gui/App.cpp`
 - `src/gui/App.hpp`
 - `src/gui/AppConfig.hpp`
 - `src/gui/AppInit.cpp`
 - `src/gui/AppLoop.cpp`
+- `src/gui/ConfigWindow.cpp`
 - `src/gui/HeatMapHarness.cpp`
 - `src/gui/LevelsWindow.cpp`
-- `src/gui/MediaPages.cpp`
+- `src/gui/MachineSummary.hpp`
+- `src/gui/NfClipboard.hpp`
+- `src/gui/NfClipboard_mac.mm`
 - `src/gui/PrinterWindow.cpp`
-- `src/gui/RomsWindow.cpp`
 - `src/headless/main_headless.cpp`
-- `src/io/Acsi.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 218 (36%)
-- INFERRED: 385 (64%)
+- EXTRACTED: 443 (49%)
+- INFERRED: 469 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,9 +1,10 @@
 # Community 19
 
-> 100 nodes
+> 210 nodes
 
 ## Key Concepts
 
+- **struct** (234 connections)
 - **run_stcpu_shifter.py** (28 connections) — `tools/run_stcpu_shifter.py`
 - **P** (26 connections) — `tools/make_stcpu_rom.py`
 - **run_stcpu_lines.py** (22 connections) — `tools/run_stcpu_lines.py`
@@ -13,6 +14,7 @@
 - **make_stcpu_rom.py** (17 connections) — `tools/make_stcpu_rom.py`
 - **movebi()** (16 connections) — `tools/make_stcpu_rom.py`
 - **audit_vbl_witness.py** (16 connections) — `tools/audit_vbl_witness.py`
+- **concurrent_futures** (16 connections)
 - **make_stcpu_raster.py** (14 connections) — `tools/make_stcpu_raster.py`
 - **run_stcpu_bench.py** (14 connections) — `tools/run_stcpu_bench.py`
 - **run_stcpu_counter_write.py** (14 connections) — `tools/run_stcpu_counter_write.py`
@@ -20,51 +22,57 @@
 - **main()** (11 connections) — `tools/audit_vbl_witness.py`
 - **build_stcpu_bench.py** (11 connections) — `tools/build_stcpu_bench.py`
 - **capture()** (10 connections) — `tools/run_stcpu_shifter.py`
+- **make_cycle_bench.py** (10 connections) — `tools/make_cycle_bench.py`
+- **make_floppy.py** (10 connections) — `tools/make_floppy.py`
 - **main()** (9 connections) — `tools/run_stcpu_bench.py`
 - **main()** (9 connections) — `tools/run_stcpu_raster.py`
-- **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
-- **build()** (8 connections) — `tools/make_stcpu_raster.py`
-- **verdict()** (8 connections) — `tools/run_stcpu_lines.py`
-- **read_ppm()** (8 connections) — `tools/run_stcpu_raster.py`
-- **build()** (7 connections) — `tools/build_stcpu_bench.py`
-- **one()** (7 connections) — `tools/run_stcpu_raster.py`
-- **probe_frame()** (7 connections) — `tools/run_stcpu_raster.py`
-- *... and 75 more nodes in this community*
+- **appimage_ls.py** (9 connections) — `tools/appimage_ls.py`
+- **fix_short_reloc.py** (9 connections) — `tools/fix_short_reloc.py`
+- **test_stcpu_driver.py** (9 connections) — `tools/test_stcpu_driver.py`
+- *... and 185 more nodes in this community*
 
 ## Relationships
 
-- [Community 478](Community_478.md) (57 shared connections)
-- [Community 32](Community_32.md) (23 shared connections)
-- [Community 460](Community_460.md) (19 shared connections)
-- [Community 389](Community_389.md) (11 shared connections)
-- [Community 206](Community_206.md) (9 shared connections)
-- [Community 565](Community_565.md) (8 shared connections)
-- [Community 42](Community_42.md) (7 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 252](Community_252.md) (1 shared connections)
+- [Community 389](Community_389.md) (57 shared connections)
+- [Community 460](Community_460.md) (48 shared connections)
+- [Community 565](Community_565.md) (39 shared connections)
+- [Community 32](Community_32.md) (27 shared connections)
+- [Community 3](Community_3.md) (25 shared connections)
+- [Community 42](Community_42.md) (21 shared connections)
+- [Community 478](Community_478.md) (20 shared connections)
+- [Community 204](Community_204.md) (17 shared connections)
+- [Community 206](Community_206.md) (13 shared connections)
+- [Community 61](Community_61.md) (12 shared connections)
+- [Community 327](Community_327.md) (10 shared connections)
+- [Community 30](Community_30.md) (5 shared connections)
 
 ## Source Files
 
+- `tools/appimage_ls.py`
 - `tools/audit_vbl_witness.py`
 - `tools/build_stcpu_bench.py`
+- `tools/check_net_helpers.py`
+- `tools/fix_short_reloc.py`
+- `tools/make_blitter_test.py`
+- `tools/make_cycle_bench.py`
+- `tools/make_digidrum_test.py`
+- `tools/make_dmasnd_poll_test.py`
+- `tools/make_dmasnd_test.py`
+- `tools/make_floppy.py`
+- `tools/make_mfp_poll_test.py`
+- `tools/make_overscan_test.py`
 - `tools/make_rtl_screen.py`
+- `tools/make_scroll_test.py`
+- `tools/make_spec512_view.py`
 - `tools/make_stcpu_raster.py`
 - `tools/make_stcpu_rom.py`
 - `tools/make_stcpu_snd.py`
-- `tools/run_gstmcu_bench.py`
-- `tools/run_stcpu_bench.py`
-- `tools/run_stcpu_counter.py`
-- `tools/run_stcpu_counter_write.py`
-- `tools/run_stcpu_lines.py`
-- `tools/run_stcpu_raster.py`
-- `tools/run_stcpu_shifter.py`
-- `tools/run_vbl_entry_probe.py`
-- `tools/test_stcpu_driver.py`
+- `tools/make_trace_odd_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 342 (98%)
-- INFERRED: 8 (2%)
+- EXTRACTED: 721 (95%)
+- INFERRED: 35 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

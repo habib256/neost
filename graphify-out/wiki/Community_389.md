@@ -1,74 +1,78 @@
 # Community 389
 
-> 109 nodes
+> 155 nodes
 
 ## Key Concepts
 
 - **sys** (187 connections)
+- **pathlib** (161 connections)
 - **io** (30 connections)
+- **test_timing_oracle.py** (23 connections) — `tools/test_timing_oracle.py`
+- **check_net_helpers.py** (19 connections) — `tools/check_net_helpers.py`
 - **contextlib** (19 connections)
 - **FetchCases** (16 connections) — `tools/check_fetch_disk.py`
 - **check_shell_tools.py** (16 connections) — `tools/check_shell_tools.py`
+- **check_suite_result.py** (16 connections) — `tools/check_suite_result.py`
 - **fetch_disk.py** (16 connections) — `tools/fetch_disk.py`
+- **unittest** (16 connections)
 - **check_fetch_disk.py** (15 connections) — `tools/check_fetch_disk.py`
+- **stat** (15 connections)
+- **import_demozoo.py** (14 connections) — `tools/import_demozoo.py`
+- **check_atari_legend.py** (13 connections) — `tools/check_atari_legend.py`
 - **fetch_etalons.py** (13 connections) — `tools/fetch_etalons.py`
 - **check_cyclebench.py** (12 connections) — `tools/check_cyclebench.py`
+- **check_demozoo.py** (12 connections) — `tools/check_demozoo.py`
 - **check_floppy_dats.py** (12 connections) — `tools/check_floppy_dats.py`
+- **check_hd_image.py** (12 connections) — `tools/check_hd_image.py`
 - **check_perfbench.py** (12 connections) — `tools/check_perfbench.py`
-- **workstation_media.py** (12 connections) — `tools/workstation_media.py`
 - **unittest_mock** (12 connections)
+- **run_mfp_iack_probe.py** (11 connections) — `tools/run_mfp_iack_probe.py`
+- **run_printer.py** (11 connections) — `tools/run_printer.py`
 - **.fetch()** (10 connections) — `tools/check_fetch_disk.py`
-- **check_spec512_verdicts.py** (10 connections) — `tools/check_spec512_verdicts.py`
-- **download()** (9 connections) — `tools/fetch_disk.py`
-- **check_game_replays.py** (9 connections) — `tools/check_game_replays.py`
-- **check_gemdos_ab.py** (9 connections) — `tools/check_gemdos_ab.py`
-- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
-- **main()** (7 connections) — `tools/drive_memdiff.py`
-- **escp_model_table.py** (7 connections) — `tools/escp_model_table.py`
-- **Server** (6 connections) — `tools/drive_memdiff.py`
-- **acquire_one()** (6 connections) — `tools/workstation_media.py`
-- **main()** (6 connections) — `tools/check_game_replays.py`
-- **main()** (6 connections) — `tools/escp_model_table.py`
-- *... and 84 more nodes in this community*
+- *... and 130 more nodes in this community*
 
 ## Relationships
 
-- [Community 478](Community_478.md) (64 shared connections)
-- [Community 565](Community_565.md) (31 shared connections)
-- [Community 206](Community_206.md) (24 shared connections)
-- [Community 460](Community_460.md) (22 shared connections)
-- [Community 32](Community_32.md) (20 shared connections)
-- [Community 42](Community_42.md) (17 shared connections)
-- [Community 23](Community_23.md) (11 shared connections)
-- [Community 19](Community_19.md) (11 shared connections)
-- [Community 327](Community_327.md) (10 shared connections)
-- [Community 30](Community_30.md) (8 shared connections)
-- [Community 61](Community_61.md) (8 shared connections)
-- [Community 3](Community_3.md) (8 shared connections)
+- [Community 565](Community_565.md) (106 shared connections)
+- [Community 19](Community_19.md) (57 shared connections)
+- [Community 206](Community_206.md) (42 shared connections)
+- [Community 32](Community_32.md) (30 shared connections)
+- [Community 327](Community_327.md) (28 shared connections)
+- [Community 478](Community_478.md) (23 shared connections)
+- [Community 42](Community_42.md) (22 shared connections)
+- [Community 3](Community_3.md) (18 shared connections)
+- [Community 204](Community_204.md) (16 shared connections)
+- [Community 61](Community_61.md) (14 shared connections)
+- [Community 244](Community_244.md) (13 shared connections)
+- [Community 39](Community_39.md) (13 shared connections)
 
 ## Source Files
 
+- `linux/src/ataboot/patch_ataboot.py`
 - `linux/src/mkinitrd.py`
+- `tools/audit_citations.py`
+- `tools/check_atari_legend.py`
 - `tools/check_cyclebench.py`
+- `tools/check_demozoo.py`
+- `tools/check_disk_assets.py`
 - `tools/check_doc_anchors.py`
+- `tools/check_fat12_structure.py`
 - `tools/check_fetch_disk.py`
 - `tools/check_floppy_dats.py`
 - `tools/check_game_replays.py`
 - `tools/check_gemdos_ab.py`
+- `tools/check_hd_image.py`
+- `tools/check_icon_glyphs.py`
+- `tools/check_licenses.py`
+- `tools/check_net_helpers.py`
 - `tools/check_perfbench.py`
 - `tools/check_shell_tools.py`
 - `tools/check_spec512_verdicts.py`
-- `tools/drive.py`
-- `tools/drive_memdiff.py`
-- `tools/escp_model_table.py`
-- `tools/fetch_disk.py`
-- `tools/fetch_etalons.py`
-- `tools/workstation_media.py`
 
 ## Audit Trail
 
-- EXTRACTED: 484 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 788 (100%)
+- INFERRED: 3 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 481
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
 - **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
 - **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
+- **.setFalconWiring()** (4 connections) — `src/io/Mfp.hpp`
 - **.onFalconScsiEvent()** (3 connections) — `src/io/Fdc.hpp`
 - **.setPclkHz()** (3 connections) — `src/io/Scc.hpp`
 - **SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner)** (2 connections) — `docs/HATARI_DIVERGENCES.md`
@@ -19,18 +20,18 @@
 
 ## Relationships
 
-- [Community 174](Community_174.md) (6 shared connections)
+- [Community 174](Community_174.md) (7 shared connections)
 - [Community 12](Community_12.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 165](Community_165.md) (2 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
 - [Community 13](Community_13.md) (2 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 - [Community 187](Community_187.md) (1 shared connections)
 - [Community 133](Community_133.md) (1 shared connections)
 - [Community 64](Community_64.md) (1 shared connections)
-- [Community 162](Community_162.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
 
 ## Source Files
 
@@ -38,12 +39,13 @@
 - `docs/HATARI_DIVERGENCES.md`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
+- `src/io/Mfp.hpp`
 - `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (57%)
-- INFERRED: 18 (43%)
+- EXTRACTED: 25 (56%)
+- INFERRED: 20 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

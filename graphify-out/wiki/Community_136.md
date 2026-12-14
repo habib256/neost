@@ -1,62 +1,65 @@
 # Community 136
 
-> 55 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **Scc** (117 connections) — `src/io/Scc.hpp`
-- **.onBrgEvent()** (16 connections) — `src/io/Scc.hpp`
-- **.updateBrg()** (12 connections) — `src/io/Scc.hpp`
-- **.readControl()** (9 connections) — `src/io/Scc.hpp`
-- **.resetChannel()** (9 connections) — `src/io/Scc.hpp`
-- **.asyncBaud()** (7 connections) — `src/io/Scc.hpp`
-- **.doIACK()** (7 connections) — `src/io/Scc.hpp`
-- **.readDataReg()** (6 connections) — `src/io/Scc.hpp`
-- **.resetFull()** (6 connections) — `src/io/Scc.hpp`
-- **.rtxcClock()** (6 connections) — `src/io/Scc.hpp`
-- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **PinClock** (5 connections) — `src/io/Scc.hpp`
-- **.handleRead()** (5 connections) — `src/io/Scc.hpp`
-- **.pclkHz()** (5 connections) — `src/io/Scc.hpp`
-- **brgSource()** (5 connections) — `src/io/Scc.cpp`
-- **.nextBrgPeriod()** (4 connections) — `src/io/Scc.hpp`
-- **.popRx()** (4 connections) — `src/io/Scc.hpp`
-- **.updateRR2()** (4 connections) — `src/io/Scc.hpp`
-- **.setLineIRQ()** (4 connections) — `src/io/Scc.hpp`
-- **.updateTtClock()** (4 connections) — `src/io/Scc.hpp`
-- **SCC Z85C30 (Mega STE)** (4 connections) — `docs/MAME_DIVERGENCES.md`
-- **.dmaRequestA()** (3 connections) — `src/io/Scc.hpp`
-- **.Scc()** (3 connections) — `src/io/Scc.hpp`
-- **Scc::processIack()** (3 connections) — `src/io/Scc.cpp`
-- **Scc::reset()** (3 connections) — `src/io/Scc.cpp`
-- *... and 30 more nodes in this community*
+- **.reset()** (72 connections) — `src/core/Machine.hpp`
+- **bus030_logic.cpp** (21 connections) — `tests/bus030_logic.cpp`
+- **stepTimes()** (19 connections) — `tests/bus030_logic.cpp`
+- **testBus030Cycles()** (18 connections) — `tests/bus030_logic.cpp`
+- **romWith()** (17 connections) — `tests/bus030_logic.cpp`
+- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
+- **expect()** (15 connections) — `tests/bus030_logic.cpp`
+- **.falconNvram()** (14 connections) — `src/core/Bus.hpp`
+- **testFalconDspStreamResume()** (12 connections) — `tests/bus030_logic.cpp`
+- **testFalconMoveCache()** (11 connections) — `tests/bus030_logic.cpp`
+- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (11 connections) — `docs/IMPLEMENTED.md`
+- **testTtSubroutineStack()** (10 connections) — `tests/bus030_logic.cpp`
+- **loadRtcFromConfig()** (9 connections) — `src/gui/App.cpp`
+- **snapshotRtc()** (9 connections) — `src/gui/App.cpp`
+- **testFalconDspWordRead()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFieaCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFullFormatCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconOperands()** (9 connections) — `tests/bus030_logic.cpp`
+- **testTtImmediateRegister()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalcon()** (8 connections) — `tests/bus030_logic.cpp`
+- **testFalconCacheCase()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTt()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTtCompareDisplacement()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTtMovepStRam()** (8 connections) — `tests/bus030_logic.cpp`
+- **testFalconDspWordWrite()** (7 connections) — `tests/bus030_logic.cpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 226](Community_226.md) (85 shared connections)
-- [Community 24](Community_24.md) (9 shared connections)
-- [Community 85](Community_85.md) (8 shared connections)
-- [Community 6](Community_6.md) (8 shared connections)
+- [Community 10](Community_10.md) (31 shared connections)
+- [Community 24](Community_24.md) (12 shared connections)
+- [Community 27](Community_27.md) (9 shared connections)
+- [Community 415](Community_415.md) (8 shared connections)
+- [Community 247](Community_247.md) (8 shared connections)
+- [Community 165](Community_165.md) (7 shared connections)
+- [Community 54](Community_54.md) (6 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
 - [Community 172](Community_172.md) (4 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 56](Community_56.md) (2 shared connections)
-- [Community 258](Community_258.md) (1 shared connections)
-- [Community 569](Community_569.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 510](Community_510.md) (1 shared connections)
+- [Community 161](Community_161.md) (4 shared connections)
+- [Community 472](Community_472.md) (4 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/io/Scc.cpp`
-- `src/io/Scc.hpp`
+- `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
+- `extern/moira/NEOST_VENDOR.md`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/gui/App.cpp`
+- `tests/bus030_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 155 (71%)
-- INFERRED: 64 (29%)
+- EXTRACTED: 108 (42%)
+- INFERRED: 150 (58%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,66 +1,62 @@
 # Community 18
 
-> 25 nodes
+> 70 nodes
 
 ## Key Concepts
 
-- **TtScsi** (41 connections) — `src/io/TtScsi.hpp`
-- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
-- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
-- **.cdRom()** (9 connections) — `src/io/FalconIde.hpp`
-- **.cdRomId()** (9 connections) — `src/io/Ncr5380.hpp`
-- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **.isCdRom()** (7 connections) — `src/io/FalconIde.hpp`
-- **Machine::wireCdRoms()** (7 connections) — `src/core/Machine.cpp`
-- **.falconAudioIn()** (6 connections) — `src/core/Machine.hpp`
-- **Machine::cdAudioPlaying()** (6 connections) — `src/core/Machine.cpp`
-- **.unmount()** (6 connections) — `src/io/TtScsi.hpp`
-- **.reset()** (5 connections) — `src/io/TtScsi.hpp`
-- **.resetDmac()** (4 connections) — `src/io/TtScsi.hpp`
-- **.resetDmac()** (4 connections) — `src/io/TtScsi.hpp`
-- **.dmaControlReg()** (2 connections) — `src/io/TtScsi.hpp`
-- **.dmaCount()** (2 connections) — `src/io/TtScsi.hpp`
-- **.dmaPointer()** (2 connections) — `src/io/TtScsi.hpp`
-- **TtScsi::resetDmac()** (2 connections) — `src/io/TtScsi.cpp`
-- **2026-12-04 — Falcon030 : SCSI 5380 par le DMA ST ; TT : MC68881 au choix** (2 connections) — `CHANGELOG.md`
-- **array** (1 connections)
-- **Ncr5380** (1 connections)
-- **count_** (1 connections) — `src/io/TtScsi.hpp`
-- **dmaControl_** (1 connections) — `src/io/TtScsi.hpp`
-- **pointer_** (1 connections) — `src/io/TtScsi.hpp`
-- **residue_** (1 connections) — `src/io/TtScsi.hpp`
+- **heatmapview_logic.cpp** (46 connections) — `tests/heatmapview_logic.cpp`
+- **testHeatMapView()** (30 connections) — `tests/heatmapview_logic.cpp`
+- **composeColumn()** (28 connections) — `src/core/HeatMapView.cpp`
+- **check()** (27 connections) — `tests/heatmapview_logic.cpp`
+- **testHuntFixesView()** (26 connections) — `tests/heatmapview_logic.cpp`
+- **makeLayout()** (25 connections) — `src/core/HeatMapView.cpp`
+- **testWindowRules()** (23 connections) — `tests/heatmapview_logic.cpp`
+- **MemoryMap** (21 connections) — `src/core/HeatMapView.hpp`
+- **.note()** (21 connections) — `src/core/HeatMap.hpp`
+- **testRangeAndHistory()** (20 connections) — `tests/heatmapview_logic.cpp`
+- **testColdPages()** (18 connections) — `tests/heatmapview_logic.cpp`
+- **testMinimap()** (18 connections) — `tests/heatmapview_logic.cpp`
+- **.setManualClock()** (17 connections) — `src/core/HeatMap.hpp`
+- **testHostEdgeCases()** (17 connections) — `tests/heatmapview_logic.cpp`
+- **params()** (16 connections) — `tests/heatmapview_logic.cpp`
+- **testSession()** (16 connections) — `tests/heatmapview_logic.cpp`
+- **.setDetail()** (15 connections) — `src/core/HeatMap.hpp`
+- **namedRanges()** (15 connections) — `src/core/HeatMapView.cpp`
+- **bench()** (15 connections) — `tests/heatmapview_logic.cpp`
+- **benchMachine()** (15 connections) — `tests/heatmapview_logic.cpp`
+- **testHotList()** (15 connections) — `tests/heatmapview_logic.cpp`
+- **testPartialCompose()** (15 connections) — `tests/heatmapview_logic.cpp`
+- **testRoundTrips()** (15 connections) — `tests/heatmapview_logic.cpp`
+- **describeBus()** (14 connections) — `src/core/HeatMapView.cpp`
+- **testMachineIoBlocks()** (14 connections) — `tests/heatmapview_logic.cpp`
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (14 shared connections)
-- [Community 415](Community_415.md) (11 shared connections)
-- [Community 548](Community_548.md) (6 shared connections)
-- [Community 64](Community_64.md) (5 shared connections)
-- [Community 172](Community_172.md) (5 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 48](Community_48.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 245](Community_245.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 53](Community_53.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 745](Community_745.md) (99 shared connections)
+- [Community 221](Community_221.md) (40 shared connections)
+- [Community 36](Community_36.md) (14 shared connections)
+- [Community 412](Community_412.md) (12 shared connections)
+- [Community 82](Community_82.md) (12 shared connections)
+- [Community 468](Community_468.md) (10 shared connections)
+- [Community 556](Community_556.md) (7 shared connections)
+- [Community 573](Community_573.md) (7 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 121](Community_121.md) (5 shared connections)
+- [Community 65](Community_65.md) (5 shared connections)
+- [Community 290](Community_290.md) (5 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/DebugReport.cpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Ncr5380.hpp`
-- `src/io/TtScsi.cpp`
-- `src/io/TtScsi.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `src/core/HeatMap.hpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
+- `tests/heatmapview_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (51%)
-- INFERRED: 55 (49%)
+- EXTRACTED: 240 (48%)
+- INFERRED: 265 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,40 +1,40 @@
 # Community 424
 
-> 12 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **stx_absent_track_logic.cpp** (23 connections) — `tests/stx_absent_track_logic.cpp`
-- **testStxAbsentTrack()** (8 connections) — `tests/stx_absent_track_logic.cpp`
-- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **formatFlux()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **hatariCompatibleExtraBlocks()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **sectorIs()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **pattern()** (3 connections) — `tests/stx_absent_track_logic.cpp`
-- **vector** (3 connections)
-- **main()** (2 connections) — `tests/stx_absent_track_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **count** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **failures** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **Rig** (16 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.edge()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.deadline()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.selectStart()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.arm()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.count()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.cycle()** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **unique_ptr** (1 connections)
+- **Geometry** (1 connections)
+- **Machine** (1 connections)
+- **frameStart** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **geometry** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **live** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **machine** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (7 shared connections)
-- [Community 505](Community_505.md) (5 shared connections)
-- [Community 104](Community_104.md) (3 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 556](Community_556.md) (3 shared connections)
+- [Community 472](Community_472.md) (2 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_absent_track_logic.cpp`
+- `tests/machine_timer_b_aer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 16 (76%)
+- INFERRED: 5 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

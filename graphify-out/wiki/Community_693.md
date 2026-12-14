@@ -1,27 +1,31 @@
 # Community 693
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **RegEvent** (5 connections) — `src/core/YM2149.hpp`
-- **cycle** (1 connections) — `src/core/YM2149.hpp`
-- **reg** (1 connections) — `src/core/YM2149.hpp`
-- **val** (1 connections) — `src/core/YM2149.hpp`
+- **make_disk()** (8 connections) — `tools/make_doublerez_test.py`
+- **lines()** (5 connections) — `tools/make_doublerez_test.py`
+- **relative()** (4 connections) — `tools/make_doublerez_test.py`
+- **w()** (4 connections) — `tools/make_doublerez_test.py`
+- **delay()** (3 connections) — `tools/make_doublerez_test.py`
+- **label()** (3 connections) — `tools/make_doublerez_test.py`
+- **Path** (1 connections)
 
 ## Relationships
 
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 389](Community_389.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/YM2149.hpp`
+- `tools/make_doublerez_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 14 (88%)
+- INFERRED: 2 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

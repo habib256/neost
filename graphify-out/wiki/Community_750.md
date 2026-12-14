@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **count** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **Clip** (4 connections) — `src/core/NatFeats.hpp`
+- **Closed** (1 connections) — `src/core/NatFeats.hpp`
+- **Read** (1 connections) — `src/core/NatFeats.hpp`
+- **Write** (1 connections) — `src/core/NatFeats.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_media_change_logic.cpp`
+- `src/core/NatFeats.hpp`
 
 ## Audit Trail
 

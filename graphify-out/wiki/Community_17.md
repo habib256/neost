@@ -1,13 +1,12 @@
 # Community 17
 
-> 130 nodes
+> 129 nodes
 
 ## Key Concepts
 
 - **GemdosHd** (230 connections) — `src/io/GemdosHd.hpp`
 - **.reg()** (5 connections) — `src/io/GemdosHd.hpp`
 - **function** (5 connections)
-- **.setWriteProtect()** (4 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::partitionCount()** (3 connections) — `src/io/GemdosHd.cpp`
 - **.setAutoStartFilter()** (3 connections) — `src/io/GemdosHd.hpp`
 - **.setClockProvider()** (3 connections) — `src/io/GemdosHd.hpp`
@@ -29,22 +28,23 @@
 - **.clearAutoStart()** (1 connections) — `src/io/GemdosHd.hpp`
 - **.createHostFileName()** (1 connections) — `src/io/GemdosHd.hpp`
 - **.currentBasepage()** (1 connections) — `src/io/GemdosHd.hpp`
-- *... and 105 more nodes in this community*
+- **.currentDrive()** (1 connections) — `src/io/GemdosHd.hpp`
+- *... and 104 more nodes in this community*
 
 ## Relationships
 
-- [Community 487](Community_487.md) (37 shared connections)
-- [Community 200](Community_200.md) (27 shared connections)
-- [Community 705](Community_705.md) (9 shared connections)
-- [Community 160](Community_160.md) (7 shared connections)
+- [Community 200](Community_200.md) (42 shared connections)
+- [Community 487](Community_487.md) (14 shared connections)
+- [Community 360](Community_360.md) (9 shared connections)
+- [Community 160](Community_160.md) (8 shared connections)
 - [Community 9](Community_9.md) (6 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
+- [Community 762](Community_762.md) (4 shared connections)
 - [Community 415](Community_415.md) (4 shared connections)
 - [Community 573](Community_573.md) (4 shared connections)
 - [Community 381](Community_381.md) (4 shared connections)
-- [Community 48](Community_48.md) (4 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 392](Community_392.md) (1 shared connections)
+- [Community 545](Community_545.md) (3 shared connections)
+- [Community 705](Community_705.md) (2 shared connections)
+- [Community 165](Community_165.md) (2 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 233 (94%)
-- INFERRED: 16 (6%)
+- EXTRACTED: 233 (95%)
+- INFERRED: 13 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

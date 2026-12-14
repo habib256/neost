@@ -1,27 +1,31 @@
 # Community 702
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Slice** (5 connections) — `tests/blitter_share_gap_logic.cpp`
-- **accesses** (1 connections) — `tests/blitter_share_gap_logic.cpp`
-- **last** (1 connections) — `tests/blitter_share_gap_logic.cpp`
-- **start** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **ExportType** (7 connections) — `src/core/HeatMapView.hpp`
+- **ageText()** (3 connections) — `src/core/HeatMapView.cpp`
+- **string** (3 connections)
+- **Png** (1 connections) — `src/core/HeatMapView.hpp`
+- **Ppm** (1 connections) — `src/core/HeatMapView.hpp`
+- **Unknown** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 65](Community_65.md) (2 shared connections)
+- [Community 745](Community_745.md) (2 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/blitter_share_gap_logic.cpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (91%)
+- INFERRED: 1 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

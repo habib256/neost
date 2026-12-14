@@ -4,36 +4,33 @@
 
 ## Key Concepts
 
-- **IoBlock** (6 connections) — `src/core/Bus.hpp`
-- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
-- **MmioRange** (5 connections) — `src/core/Bus.hpp`
-- **Bus::machineIoBlocks()** (4 connections) — `src/core/Bus.cpp`
-- **vector** (3 connections)
-- **hi** (1 connections) — `src/core/Bus.hpp`
-- **lo** (1 connections) — `src/core/Bus.hpp`
-- **longName** (1 connections) — `src/core/Bus.hpp`
-- **name** (1 connections) — `src/core/Bus.hpp`
-- **hi** (1 connections) — `src/core/Bus.hpp`
-- **lo** (1 connections) — `src/core/Bus.hpp`
-- **name** (1 connections) — `src/core/Bus.hpp`
+- **Rig** (12 connections) — `tests/ikbd_autosend_logic.cpp`
+- **.due()** (3 connections) — `tests/ikbd_autosend_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
+- **.warm()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_autosend_logic.cpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 613](Community_613.md) (1 shared connections)
-- [Community 468](Community_468.md) (1 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
+- [Community 451](Community_451.md) (2 shared connections)
+- [Community 472](Community_472.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
+- `tests/ikbd_autosend_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (81%)
+- INFERRED: 3 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

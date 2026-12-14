@@ -1,16 +1,27 @@
 # Community 296
 
-> 26 nodes
+> 47 nodes
 
 ## Key Concepts
 
 - **main_android.cpp** (56 connections) — `src/android/main_android.cpp`
 - **AudioMix.hpp** (17 connections) — `src/core/AudioMix.hpp`
+- **FalconAudio** (15 connections) — `src/core/AudioMix.hpp`
+- **Audio.hpp** (15 connections) — `src/audio/Audio.hpp`
+- **Audio.hpp** (12 connections) — `src/audio/Audio.hpp`
+- **SampleRing.hpp** (10 connections) — `src/audio/SampleRing.hpp`
 - **AudioMix.hpp** (10 connections) — `src/core/AudioMix.hpp`
+- **AndroidMenu.hpp** (9 connections) — `src/android/AndroidMenu.hpp`
 - **FrameMixBuffers** (8 connections) — `src/core/AudioMix.hpp`
+- **AudioMix.cpp** (5 connections) — `src/core/AudioMix.cpp`
+- **MenuKey** (4 connections) — `src/android/AndroidMenu.hpp`
+- **GmSynth** (4 connections) — `src/audio/Audio.hpp`
+- **Mt32Synth** (4 connections) — `src/audio/Audio.hpp`
 - **compile()** (4 connections) — `src/android/main_android.cpp`
 - **stScancodeForSdl()** (4 connections) — `src/android/main_android.cpp`
 - **Crossbar** (3 connections) — `src/core/AudioMix.hpp`
+- **DmaSound** (3 connections) — `src/audio/Audio.hpp`
+- **YM2149** (3 connections) — `src/audio/Audio.hpp`
 - **drawScreen()** (3 connections) — `src/android/main_android.cpp`
 - **initGl()** (3 connections) — `src/android/main_android.cpp`
 - **positionalForSdl()** (3 connections) — `src/android/main_android.cpp`
@@ -18,42 +29,35 @@
 - **YM2149** (2 connections) — `src/core/AudioMix.hpp`
 - **audioCallback()** (2 connections) — `src/android/main_android.cpp`
 - **displaySize()** (2 connections) — `src/android/main_android.cpp`
-- **vector** (1 connections)
-- **SDL_Keysym** (1 connections)
-- **SDL_Scancode** (1 connections)
-- **GLenum** (1 connections)
-- **GLuint** (1 connections)
-- **st** (1 connections) — `src/core/AudioMix.hpp`
-- **ym** (1 connections) — `src/core/AudioMix.hpp`
-- **Uint8** (1 connections)
-- **imgui_impl_opengl3** (1 connections)
-- **imgui_impl_sdl2** (1 connections)
-- **sdl** (1 connections)
-- *... and 1 more nodes in this community*
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 167](Community_167.md) (24 shared connections)
-- [Community 573](Community_573.md) (9 shared connections)
-- [Community 505](Community_505.md) (8 shared connections)
-- [Community 405](Community_405.md) (7 shared connections)
+- [Community 573](Community_573.md) (32 shared connections)
+- [Community 167](Community_167.md) (26 shared connections)
+- [Community 94](Community_94.md) (11 shared connections)
 - [Community 757](Community_757.md) (6 shared connections)
-- [Community 94](Community_94.md) (4 shared connections)
-- [Community 614](Community_614.md) (2 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 319](Community_319.md) (5 shared connections)
+- [Community 690](Community_690.md) (3 shared connections)
+- [Community 92](Community_92.md) (3 shared connections)
+- [Community 113](Community_113.md) (2 shared connections)
 - [Community 594](Community_594.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
 
 ## Source Files
 
+- `src/android/AndroidMenu.hpp`
 - `src/android/main_android.cpp`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
+- `src/core/AudioMix.cpp`
 - `src/core/AudioMix.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 100 (100%)
+- EXTRACTED: 165 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

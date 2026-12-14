@@ -1,59 +1,53 @@
 # Community 325
 
-> 60 nodes
+> 40 nodes
 
 ## Key Concepts
 
 - **AviWriter** (35 connections) — `src/util/AviWriter.hpp`
 - **AviWriter.cpp** (12 connections) — `src/util/AviWriter.cpp`
-- **testAvi()** (10 connections) — `tests/media_ui_logic.cpp`
 - **VideoRecorder::run()** (9 connections) — `src/gui/VideoRecorder.cpp`
 - **.open()** (8 connections) — `src/util/AviWriter.hpp`
 - **.put()** (8 connections) — `src/util/AviWriter.hpp`
-- **MediaTitle** (6 connections) — `src/util/MediaTitle.hpp`
 - **.audio()** (6 connections) — `src/util/AviWriter.hpp`
 - **.u32()** (6 connections) — `src/util/AviWriter.hpp`
-- **testMediaUi()** (6 connections) — `tests/media_ui_logic.cpp`
-- **SettingEntry** (5 connections) — `src/gui/SettingsIndex.hpp`
 - **Entry** (5 connections) — `src/util/AviWriter.hpp`
 - **.chunk()** (5 connections) — `src/util/AviWriter.hpp`
 - **.video()** (5 connections) — `src/util/AviWriter.hpp`
 - **AviWriter::close()** (5 connections) — `src/util/AviWriter.cpp`
 - **AviWriter::header()** (5 connections) — `src/util/AviWriter.cpp`
-- **check()** (5 connections) — `tests/media_ui_logic.cpp`
 - **.u16()** (4 connections) — `src/util/AviWriter.hpp`
-- **settingMatches()** (4 connections) — `src/gui/SettingsIndex.hpp`
-- **mediaTitle()** (4 connections) — `src/util/MediaTitle.hpp`
-- **le32()** (4 connections) — `tests/media_ui_logic.cpp`
-- **tag()** (4 connections) — `tests/media_ui_logic.cpp`
-- **testSettings()** (4 connections) — `tests/media_ui_logic.cpp`
-- **testTitles()** (4 connections) — `tests/media_ui_logic.cpp`
 - **size_t** (4 connections)
-- *... and 35 more nodes in this community*
+- **.close()** (3 connections) — `src/util/AviWriter.hpp`
+- **.header()** (3 connections) — `src/util/AviWriter.hpp`
+- **.isOpen()** (3 connections) — `src/util/AviWriter.hpp`
+- **.bytes()** (2 connections) — `src/util/AviWriter.hpp`
+- **.frames()** (2 connections) — `src/util/AviWriter.hpp`
+- **.~AviWriter()** (2 connections) — `src/util/AviWriter.hpp`
+- **.AviWriter()** (1 connections) — `src/util/AviWriter.hpp`
+- **.operator=()** (1 connections) — `src/util/AviWriter.hpp`
+- **string** (1 connections)
+- **FILE** (1 connections)
+- **vector** (1 connections)
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (14 shared connections)
+- [Community 268](Community_268.md) (5 shared connections)
 - [Community 141](Community_141.md) (4 shared connections)
-- [Community 505](Community_505.md) (3 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 268](Community_268.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/SettingsIndex.hpp`
 - `src/gui/VideoRecorder.cpp`
 - `src/util/AviWriter.cpp`
 - `src/util/AviWriter.hpp`
-- `src/util/MediaTitle.hpp`
-- `tests/media_ui_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 99 (80%)
-- INFERRED: 25 (20%)
+- EXTRACTED: 63 (76%)
+- INFERRED: 20 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

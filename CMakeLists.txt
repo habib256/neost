@@ -805,7 +805,7 @@ if(EMSCRIPTEN)
         COMMAND python3 "${CMAKE_SOURCE_DIR}/tools/build_web_ocean.py"
         DEPENDS tools/build_web_ocean.py tools/workstation.py tools/workstation_media.py
                 tools/make_hd_image.py tools/workstation_style.py tools/workstation_wallpaper.py
-                roms/etos512us.img
+                packaging/web/ocean-readme.txt roms/etos512us.img
         WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
         VERBATIM)
     add_custom_target(neost-web-ocean DEPENDS "${NEOST_OCEAN_IMAGE}")

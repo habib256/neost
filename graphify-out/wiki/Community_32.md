@@ -1,68 +1,69 @@
 # Community 32
 
-> 114 nodes
+> 173 nodes
 
 ## Key Concepts
 
-- **shutil** (130 connections)
+- **argparse** (204 connections)
+- **MeasurementCases** (42 connections) — `tools/check_compare_titles.py`
 - **compare_titles.py** (35 connections) — `tools/compare_titles.py`
 - **check_compare_titles.py** (30 connections) — `tools/check_compare_titles.py`
 - **run_ste_dma_audio.py** (28 connections) — `tools/run_ste_dma_audio.py`
 - **compare_sound.py** (27 connections) — `tools/compare_sound.py`
 - **title_cmd.py** (21 connections) — `tools/title_cmd.py`
+- **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
+- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
 - **run_game_replay.py** (16 connections) — `tools/run_game_replay.py`
-- **concurrent_futures** (16 connections)
-- **unittest** (16 connections)
 - **compare()** (13 connections) — `tools/compare_sound.py`
-- **math** (13 connections)
 - **main()** (12 connections) — `tools/check_compare_titles.py`
+- **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
 - **build_parser()** (11 connections) — `tools/title_cmd.py`
 - **one()** (11 connections) — `tools/compare_titles.py`
-- **main()** (11 connections) — `tools/drive_oracle.py`
 - **test_replay()** (11 connections) — `tools/run_ste_dma_audio.py`
 - **hatari_shots()** (10 connections) — `tools/compare_titles.py`
 - **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
-- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
+- **read_smf()** (10 connections) — `tools/midi_compare.py`
+- **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
+- **parse()** (10 connections) — `tools/midi_simplify.py`
 - **neost_cmd()** (10 connections) — `tools/title_cmd.py`
-- **drive_oracle.py** (10 connections) — `tools/drive_oracle.py`
+- **.smf()** (9 connections) — `tools/check_compare_titles.py`
 - **main()** (9 connections) — `tools/compare_titles.py`
-- **test_cartridge()** (9 connections) — `tools/run_ste_dma_audio.py`
-- **finish_args()** (8 connections) — `tools/title_cmd.py`
-- **best_match()** (8 connections) — `tools/compare_titles.py`
-- *... and 89 more nodes in this community*
+- **build()** (9 connections) — `tools/midi_simplify.py`
+- *... and 148 more nodes in this community*
 
 ## Relationships
 
-- [Community 478](Community_478.md) (85 shared connections)
-- [Community 565](Community_565.md) (27 shared connections)
-- [Community 206](Community_206.md) (26 shared connections)
-- [Community 19](Community_19.md) (23 shared connections)
-- [Community 389](Community_389.md) (20 shared connections)
-- [Community 52](Community_52.md) (19 shared connections)
-- [Community 39](Community_39.md) (11 shared connections)
-- [Community 69](Community_69.md) (11 shared connections)
-- [Community 42](Community_42.md) (10 shared connections)
-- [Community 204](Community_204.md) (6 shared connections)
-- [Community 244](Community_244.md) (5 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
+- [Community 565](Community_565.md) (63 shared connections)
+- [Community 206](Community_206.md) (33 shared connections)
+- [Community 389](Community_389.md) (30 shared connections)
+- [Community 478](Community_478.md) (27 shared connections)
+- [Community 19](Community_19.md) (27 shared connections)
+- [Community 327](Community_327.md) (25 shared connections)
+- [Community 42](Community_42.md) (18 shared connections)
+- [Community 204](Community_204.md) (16 shared connections)
+- [Community 61](Community_61.md) (14 shared connections)
+- [Community 39](Community_39.md) (14 shared connections)
+- [Community 244](Community_244.md) (8 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
 
 ## Source Files
 
 - `docs/CASE_STUDIES.md`
 - `tools/check_compare_titles.py`
-- `tools/check_fat12_structure.py`
+- `tools/classify_selftests.py`
 - `tools/compare_sound.py`
 - `tools/compare_titles.py`
-- `tools/drive_oracle.py`
-- `tools/run_falcon_demos.py`
+- `tools/midi_compare.py`
+- `tools/midi_simplify.py`
 - `tools/run_game_replay.py`
 - `tools/run_ste_dma_audio.py`
 - `tools/title_cmd.py`
+- `tools/trace_tos206_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 525 (98%)
-- INFERRED: 12 (2%)
+- EXTRACTED: 692 (98%)
+- INFERRED: 17 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

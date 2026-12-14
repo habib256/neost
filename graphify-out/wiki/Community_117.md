@@ -1,50 +1,59 @@
 # Community 117
 
-> 58 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **.dsp_sub56()** (48 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_abs56()** (13 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_asl56()** (10 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_asr56()** (8 connections) — `src/io/Dsp56001Core.hpp`
-- **Dsp56001::Core::dsp_cmpm_a_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_b_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_x0_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_x0_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_x1_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_x1_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_y0_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_y0_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_y1_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_y1_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_div()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_norm()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_subl_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_subl_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_subr_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_subr_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_abs_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_abs_b()** (4 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_asl_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_asl_b()** (4 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_asr_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
-- *... and 33 more nodes in this community*
+- **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
+- **D56** (28 connections) — `tools/run_falcon_dsp.py`
+- **main()** (20 connections) — `tools/run_falcon_dsp.py`
+- **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
+- **.label()** (12 connections) — `tools/run_falcon_dsp.py`
+- **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
+- **.jmp()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.wait()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_burst()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_emit()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p1()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.alu()** (10 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p5()** (10 connections) — `tools/run_falcon_dsp.py`
+- **.to_htx()** (9 connections) — `tools/run_falcon_dsp.py`
+- **.from_hrx()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.movei()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.do()** (6 connections) — `tools/run_falcon_dsp.py`
+- **check_load()** (5 connections) — `tools/run_falcon_dsp.py`
+- **check_streams()** (4 connections) — `tools/run_falcon_dsp.py`
+- **.here()** (4 connections) — `tools/run_falcon_dsp.py`
+- **.movep_to()** (4 connections) — `tools/run_falcon_dsp.py`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 33](Community_33.md) (110 shared connections)
-- [Community 31](Community_31.md) (58 shared connections)
+- [Community 139](Community_139.md) (15 shared connections)
+- [Community 460](Community_460.md) (11 shared connections)
+- [Community 462](Community_462.md) (6 shared connections)
+- [Community 19](Community_19.md) (4 shared connections)
+- [Community 565](Community_565.md) (3 shared connections)
+- [Community 740](Community_740.md) (2 shared connections)
+- [Community 408](Community_408.md) (2 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 389](Community_389.md) (2 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001Core.hpp`
-- `src/io/Dsp56001Ops.cpp`
+- `tools/run_falcon_dsp.py`
+- `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 239 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 97 (53%)
+- INFERRED: 86 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

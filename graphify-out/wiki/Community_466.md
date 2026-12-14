@@ -1,40 +1,38 @@
 # Community 466
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **run_linux.py** (15 connections) — `tools/run_linux.py`
-- **run_net()** (10 connections) — `tools/run_linux.py`
-- **run_ssh()** (8 connections) — `tools/run_linux.py`
-- **make_disk()** (7 connections) — `tools/run_linux.py`
-- **run_check()** (7 connections) — `tools/run_linux.py`
-- **run_gui()** (7 connections) — `tools/run_linux.py`
-- **pick_rom()** (6 connections) — `tools/run_linux.py`
-- **main()** (6 connections) — `tools/run_linux.py`
-- **Path** (4 connections)
-- **ssh_cmd()** (2 connections) — `tools/run_linux.py`
-- **CompletedProcess** (1 connections)
-- **root sans mot de passe (dropbear -B) : SSH_ASKPASS rend un mot de passe vide.** (1 connections) — `tools/run_linux.py`
-- **Headless, réseau : attend Dropbear, se connecte en SSH, lance uname (ou tourne…** (1 connections) — `tools/run_linux.py`
-- **linux/hd sur une image FAT16 (copie : linux/hd n'est jamais écrit), ataboot en…** (1 connections) — `tools/run_linux.py`
+- **InterruptRig** (10 connections) — `tests/scc_mie_ius_logic.cpp`
+- **testSccMieIus()** (8 connections) — `tests/scc_mie_ius_logic.cpp`
+- **scc_mie_ius_logic.cpp** (6 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.control()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.master()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.receive()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.InterruptRig()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
+- **main()** (2 connections) — `tests/scc_mie_ius_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_mie_ius_logic.cpp`
 
 ## Relationships
 
-- [Community 478](Community_478.md) (9 shared connections)
-- [Community 565](Community_565.md) (5 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 389](Community_389.md) (3 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
+- [Community 85](Community_85.md) (4 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_linux.py`
+- `tests/scc_mie_ius_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 28 (85%)
+- INFERRED: 5 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

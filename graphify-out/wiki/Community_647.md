@@ -1,27 +1,35 @@
 # Community 647
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
-- **mapHovered** (1 connections) — `src/gui/App.hpp`
-- **popupOpen** (1 connections) — `src/gui/App.hpp`
-- **windowFocused** (1 connections) — `src/gui/App.hpp`
-- **windowHovered** (1 connections) — `src/gui/App.hpp`
+- **JoyScript.hpp** (16 connections) — `src/util/JoyScript.hpp`
+- **parse()** (6 connections) — `src/util/JoyScript.hpp`
+- **parseHexU32()** (5 connections) — `src/util/JoyScript.hpp`
+- **bitFor()** (2 connections) — `src/util/JoyScript.hpp`
+- **hexDigit()** (2 connections) — `src/util/JoyScript.hpp`
+- **isBlank()** (2 connections) — `src/util/JoyScript.hpp`
+- **string** (2 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 1](Community_1.md) (1 shared connections)
+- [Community 573](Community_573.md) (6 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 352](Community_352.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
+- `src/util/JoyScript.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 23 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -23,8 +23,7 @@
 
 ## Relationships
 
-- [Community 389](Community_389.md) (4 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
+- [Community 389](Community_389.md) (5 shared connections)
 
 ## Source Files
 

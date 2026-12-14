@@ -1,6 +1,6 @@
 # Community 151
 
-> 51 nodes
+> 50 nodes
 
 ## Key Concepts
 
@@ -20,7 +20,6 @@
 - **parseRtcConfig()** (6 connections) — `src/gui/AppConfig.cpp`
 - **persistableConfig()** (6 connections) — `src/gui/AppConfig.cpp`
 - **saveProfile()** (6 connections) — `src/gui/AppConfig.cpp`
-- **testChannelMask()** (6 connections) — `tests/selftest_logic.cpp`
 - **Profils de réglages nommés (2026-08-10)** (6 connections) — `CHANGELOG.md`
 - **completeNumber()** (5 connections) — `src/gui/AppConfig.cpp`
 - **configDecimal()** (5 connections) — `src/gui/AppConfig.cpp`
@@ -29,22 +28,23 @@
 - **parseChannelMask()** (5 connections) — `src/gui/AppConfig.cpp`
 - **stateSetupText()** (5 connections) — `src/gui/AppConfig.cpp`
 - **configInt()** (4 connections) — `src/gui/AppConfig.cpp`
-- *... and 26 more nodes in this community*
+- **crtF()** (4 connections) — `src/gui/AppConfig.cpp`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 24](Community_24.md) (14 shared connections)
+- [Community 24](Community_24.md) (15 shared connections)
 - [Community 21](Community_21.md) (11 shared connections)
-- [Community 573](Community_573.md) (9 shared connections)
-- [Community 54](Community_54.md) (9 shared connections)
+- [Community 573](Community_573.md) (10 shared connections)
+- [Community 54](Community_54.md) (10 shared connections)
+- [Community 415](Community_415.md) (8 shared connections)
 - [Community 130](Community_130.md) (8 shared connections)
-- [Community 505](Community_505.md) (7 shared connections)
-- [Community 415](Community_415.md) (4 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 70](Community_70.md) (2 shared connections)
-- [Community 268](Community_268.md) (2 shared connections)
-- [Community 632](Community_632.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
+- [Community 319](Community_319.md) (5 shared connections)
+- [Community 556](Community_556.md) (2 shared connections)
+- [Community 434](Community_434.md) (2 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 545](Community_545.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,7 +56,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 153 (68%)
+- EXTRACTED: 149 (68%)
 - INFERRED: 71 (32%)
 - AMBIGUOUS: 0 (0%)
 

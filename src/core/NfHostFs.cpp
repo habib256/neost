@@ -77,7 +77,13 @@ constexpr NativeHandle kInvalidHandle = -1;
 constexpr int kWriteAttributes = 0;
 constexpr int kOpenDir = O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC;
 constexpr auto hostClose = &close;
-constexpr auto hostOpenAt = &openat;
+// Bionic fournit plusieurs surcharges fortifiées d'openat.
+NativeHandle hostOpenAt(NativeHandle parent, const char* name, int flags) {
+    return openat(parent, name, flags);
+}
+NativeHandle hostOpenAt(NativeHandle parent, const char* name, int flags, mode_t mode) {
+    return openat(parent, name, flags, mode);
+}
 constexpr auto hostStat = &fstat;
 constexpr auto hostStatAt = &fstatat;
 constexpr auto hostSpace = &fstatvfs;

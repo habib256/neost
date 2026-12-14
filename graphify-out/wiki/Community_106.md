@@ -1,18 +1,10 @@
 # Community 106
 
-> 53 nodes
+> 44 nodes
 
 ## Key Concepts
 
 - **StePads** (56 connections) — `src/io/StePads.hpp`
-- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (11 connections) — `docs/IMPLEMENTED.md`
-- **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
-- **.sel()** (4 connections) — `src/io/StePads.hpp`
-- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
-- **.readDirections()** (3 connections) — `src/io/StePads.hpp`
-- **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
-- **.readAnalog()** (2 connections) — `src/io/StePads.hpp`
-- **.stickData()** (2 connections) — `src/io/StePads.hpp`
 - **.noteLowByteRead()** (1 connections) — `src/io/StePads.hpp`
 - **.readLightpen()** (1 connections) — `src/io/StePads.hpp`
 - **.resetSelect()** (1 connections) — `src/io/StePads.hpp`
@@ -22,39 +14,42 @@
 - **.setMegaSte()** (1 connections) — `src/io/StePads.hpp`
 - **.writeSelectByte()** (1 connections) — `src/io/StePads.hpp`
 - **.writeSelectWord()** (1 connections) — `src/io/StePads.hpp`
-- **StateArchive** (1 connections)
 - **analog_** (1 connections) — `src/io/StePads.hpp`
 - **ANALOG_MAX** (1 connections) — `src/io/StePads.hpp`
 - **ANALOG_MID** (1 connections) — `src/io/StePads.hpp`
 - **ANALOG_MIN** (1 connections) — `src/io/StePads.hpp`
 - **DOWN** (1 connections) — `src/io/StePads.hpp`
 - **FIRE** (1 connections) — `src/io/StePads.hpp`
-- *... and 28 more nodes in this community*
+- **hasAnalog_** (1 connections) — `src/io/StePads.hpp`
+- **JAG_0** (1 connections) — `src/io/StePads.hpp`
+- **JAG_1** (1 connections) — `src/io/StePads.hpp`
+- **JAG_2** (1 connections) — `src/io/StePads.hpp`
+- **JAG_3** (1 connections) — `src/io/StePads.hpp`
+- **JAG_4** (1 connections) — `src/io/StePads.hpp`
+- **JAG_5** (1 connections) — `src/io/StePads.hpp`
+- **JAG_6** (1 connections) — `src/io/StePads.hpp`
+- **JAG_7** (1 connections) — `src/io/StePads.hpp`
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 556](Community_556.md) (2 shared connections)
+- [Community 739](Community_739.md) (5 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
+- [Community 782](Community_782.md) (1 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 697](Community_697.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
 - `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 58 (78%)
-- INFERRED: 16 (22%)
+- EXTRACTED: 52 (93%)
+- INFERRED: 4 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

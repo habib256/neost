@@ -1,6 +1,6 @@
 # Community 180
 
-> 38 nodes
+> 42 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **Regs030** (26 connections) — `src/core/Cpu68k.hpp`
 - **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
 - **.atcLines()** (5 connections) — `src/core/Cpu68k.hpp`
+- **5. Manques dans Moira (épingle `5011f37f` + patches NeoST)** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **5.c Ce que NeoST a dû patcher pour le 68030 et ce qui serait à refaire** (4 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **Cpu68k::regs030()** (2 connections) — `src/core/Cpu68k.cpp`
 - **caar** (2 connections) — `src/core/Cpu68k.hpp`
@@ -28,15 +29,16 @@
 - **mmuEnabled** (2 connections) — `src/core/Cpu68k.hpp`
 - **mmusr** (2 connections) — `src/core/Cpu68k.hpp`
 - **msp** (2 connections) — `src/core/Cpu68k.hpp`
-- **sfc** (2 connections) — `src/core/Cpu68k.hpp`
-- *... and 13 more nodes in this community*
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
 - [Community 27](Community_27.md) (6 shared connections)
 - [Community 172](Community_172.md) (1 shared connections)
+- [Community 63](Community_63.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 556](Community_556.md) (1 shared connections)
 - [Community 97](Community_97.md) (1 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 66 (94%)
-- INFERRED: 4 (6%)
+- EXTRACTED: 70 (92%)
+- INFERRED: 6 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

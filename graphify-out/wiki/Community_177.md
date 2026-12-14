@@ -1,6 +1,6 @@
 # Community 177
 
-> 40 nodes
+> 39 nodes
 
 ## Key Concepts
 
@@ -19,7 +19,6 @@
 - **DateTime** (4 connections)
 - **.advanceDays()** (3 connections) — `src/io/Rtc.hpp`
 - **.catchUp()** (3 connections) — `src/io/Rtc.hpp`
-- **.restartSecond()** (3 connections) — `src/io/Rtc.hpp`
 - **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
 - **Rtc::catchUp()** (3 connections) — `src/io/Rtc.cpp`
 - **Rtc::initFromHostTime()** (3 connections) — `src/io/Rtc.cpp`
@@ -29,12 +28,13 @@
 - **.getDateTime()** (1 connections) — `src/io/Rtc.hpp`
 - **.getDateTime()** (1 connections) — `src/io/Rtc.hpp`
 - **.hour24()** (1 connections) — `src/io/Rtc.hpp`
-- *... and 15 more nodes in this community*
+- **.initFromHostTime()** (1 connections) — `src/io/Rtc.hpp`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 157](Community_157.md) (22 shared connections)
-- [Community 116](Community_116.md) (7 shared connections)
+- [Community 24](Community_24.md) (23 shared connections)
+- [Community 116](Community_116.md) (8 shared connections)
 - [Community 757](Community_757.md) (3 shared connections)
 - [Community 124](Community_124.md) (3 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
@@ -42,9 +42,9 @@
 - [Community 382](Community_382.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
 - [Community 580](Community_580.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 84 (73%)
-- INFERRED: 31 (27%)
+- EXTRACTED: 84 (74%)
+- INFERRED: 30 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

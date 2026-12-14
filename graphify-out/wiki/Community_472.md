@@ -1,67 +1,78 @@
 # Community 472
 
-> 35 nodes
+> 140 nodes
 
 ## Key Concepts
 
-- **testPortDevices()** (25 connections) — `tests/selftest_logic.cpp`
-- **.at()** (16 connections) — `src/io/PortDevices.hpp`
-- **.portsApply()** (12 connections) — `src/core/Machine.hpp`
-- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
-- **testMfpGpipComposite()** (10 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **.pressButton()** (8 connections) — `src/io/PortDevices.hpp`
-- **.setPortBDac()** (8 connections) — `src/core/YM2149.hpp`
-- **Périphériques des ports — un par port : clés joystick / série, DAC Pro Sound, boutons (`--plug`, GUI Dongles)** (8 connections) — `docs/EXTENSIONS.md`
-- **.onVbl()** (7 connections) — `src/io/PortDevices.hpp`
-- **.installGpipHook()** (7 connections) — `src/core/Machine.hpp`
-- **.setGpipReadHook()** (6 connections) — `src/io/Mfp.hpp`
-- **.setMonitorButton()** (6 connections) — `src/io/Mfp.hpp`
-- **.setRs232Ri()** (6 connections) — `src/io/Mfp.hpp`
-- **.onPortA()** (5 connections) — `src/io/PortDevices.hpp`
-- **.hostRxPending()** (5 connections) — `src/io/Mfp.hpp`
-- **.setRs232Dcd()** (5 connections) — `src/io/Mfp.hpp`
-- **.gpipRead()** (4 connections) — `src/io/PortDevices.hpp`
-- **.setParallelJoysticks()** (4 connections) — `src/core/Machine.hpp`
-- **.hasButton()** (4 connections) — `src/io/PortDevices.hpp`
-- **.hasSerial()** (4 connections) — `src/io/PortDevices.hpp`
-- **.usesPortBDac()** (4 connections) — `src/io/PortDevices.hpp`
-- **mfp_gpip_composite_logic.cpp** (4 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **.buttonPressed()** (3 connections) — `src/io/PortDevices.hpp`
-- **Mfp** (3 connections)
-- **Mfp** (3 connections)
-- *... and 10 more nodes in this community*
+- **.runTo()** (110 connections) — `src/core/Scheduler.hpp`
+- **.read8()** (72 connections) — `src/io/Mfp.hpp`
+- **.nextDue()** (59 connections) — `src/core/Scheduler.hpp`
+- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
+- **.rawCyclesUntil()** (51 connections) — `src/core/Scheduler.hpp`
+- **.serialize()** (42 connections) — `src/core/Scheduler.hpp`
+- **.now()** (38 connections) — `src/core/Scheduler.hpp`
+- **testDmaSoundMono()** (25 connections) — `tests/dmasound_mono_logic.cpp`
+- **.setScheduler()** (24 connections) — `src/io/Mfp.hpp`
+- **testMfpGpipLines()** (22 connections) — `tests/mfp_gpip_lines_logic.cpp`
+- **.serialize()** (21 connections) — `src/io/Mfp.hpp`
+- **.cyclesUntil()** (21 connections) — `src/core/Scheduler.hpp`
+- **testMfpAsyncBreak()** (21 connections) — `tests/mfp_async_break_logic.cpp`
+- **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (20 connections) — `CHANGELOG.md`
+- **testMfpTurnaround()** (18 connections) — `tests/mfp_turnaround_logic.cpp`
+- **testMfpRxTiming()** (17 connections) — `tests/mfp_rx_timing_logic.cpp`
+- **testMfpTx()** (17 connections) — `tests/mfp_tx_logic.cpp`
+- **.receiveByte()** (16 connections) — `src/io/Mfp.hpp`
+- **testMfpBreak()** (16 connections) — `tests/mfp_break_logic.cpp`
+- **testMfpRxEnable()** (16 connections) — `tests/mfp_rx_enable_logic.cpp`
+- **testMfpRxFormat()** (16 connections) — `tests/mfp_rx_format_logic.cpp`
+- **testMfpUnderrunClear()** (16 connections) — `tests/mfp_underrun_clear_logic.cpp`
+- **testMfpUnderrun()** (16 connections) — `tests/mfp_underrun_logic.cpp`
+- **Rig** (15 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **testMfpClock()** (15 connections) — `tests/mfp_clock_logic.cpp`
+- *... and 115 more nodes in this community*
 
 ## Relationships
 
-- [Community 51](Community_51.md) (21 shared connections)
-- [Community 6](Community_6.md) (15 shared connections)
-- [Community 24](Community_24.md) (13 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 167](Community_167.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 268](Community_268.md) (3 shared connections)
-- [Community 56](Community_56.md) (2 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 273](Community_273.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 510](Community_510.md) (1 shared connections)
+- [Community 24](Community_24.md) (103 shared connections)
+- [Community 6](Community_6.md) (93 shared connections)
+- [Community 451](Community_451.md) (75 shared connections)
+- [Community 405](Community_405.md) (49 shared connections)
+- [Community 437](Community_437.md) (20 shared connections)
+- [Community 292](Community_292.md) (18 shared connections)
+- [Community 13](Community_13.md) (16 shared connections)
+- [Community 71](Community_71.md) (15 shared connections)
+- [Community 85](Community_85.md) (13 shared connections)
+- [Community 10](Community_10.md) (11 shared connections)
+- [Community 100](Community_100.md) (10 shared connections)
+- [Community 163](Community_163.md) (6 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/EXTENSIONS.md`
+- `docs/FALCON_BRINGUP.md`
+- `docs/PERFORMANCE.md`
+- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
+- `src/core/Scheduler.hpp`
+- `src/io/Fdc.hpp`
 - `src/io/Mfp.hpp`
-- `src/io/PortDevices.hpp`
 - `src/net/HayesModem.cpp`
-- `tests/mfp_gpip_composite_logic.cpp`
-- `tests/selftest_logic.cpp`
+- `tests/blitter_rmw_logic.cpp`
+- `tests/dmasound_mono_logic.cpp`
+- `tests/fdc_media_change_logic.cpp`
+- `tests/fdc_mount_guard_logic.cpp`
+- `tests/fdc_register_logic.cpp`
+- `tests/fdc_written_marks_logic.cpp`
+- `tests/fuzz_diskimage.cpp`
+- `tests/ikbd_cpu_serial_logic.cpp`
+- `tests/ikbd_keycode_logic.cpp`
+- `tests/ikbd_response_logic.cpp`
+- `tests/ikbd_sci_framing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 71 (50%)
-- INFERRED: 72 (50%)
+- EXTRACTED: 285 (31%)
+- INFERRED: 639 (69%)
 - AMBIGUOUS: 0 (0%)
 
 ---

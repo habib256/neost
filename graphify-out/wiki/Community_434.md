@@ -1,15 +1,19 @@
 # Community 434
 
-> 21 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **** (28 connections) — `src/io/JoystickInput.hpp`
+- **Frontend & outillage** (18 connections) — `docs/IMPLEMENTED.md`
 - **** (14 connections) — `src/io/StJoyBits.hpp`
 - **compose()** (7 connections) — `src/io/JoystickInput.hpp`
+- **composeAux()** (4 connections) — `src/io/JoystickInput.hpp`
 - **debug()** (4 connections) — `src/io/JoystickInput.hpp`
 - **readStick()** (4 connections) — `src/io/JoystickInput.hpp`
+- **resolveAssign()** (4 connections) — `src/io/JoystickInput.hpp`
 - **Dongles joystick au bon port ; tir au clavier sur Alt droit (2026-11-13)** (4 connections) — `CHANGELOG.md`
+- **readAux()** (3 connections) — `src/io/JoystickInput.hpp`
 - **readStickRaw()** (3 connections) — `src/io/JoystickInput.hpp`
 - **kbdBit()** (2 connections) — `src/io/JoystickInput.hpp`
 - **analogDirections()** (2 connections) — `src/io/StJoyBits.hpp`
@@ -28,29 +32,30 @@
 
 ## Relationships
 
-- [Community 573](Community_573.md) (6 shared connections)
-- [Community 632](Community_632.md) (4 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 505](Community_505.md) (2 shared connections)
+- [Community 573](Community_573.md) (8 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 151](Community_151.md) (2 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
 - [Community 175](Community_175.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
 - [Community 68](Community_68.md) (1 shared connections)
 - [Community 294](Community_294.md) (1 shared connections)
 - [Community 614](Community_614.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
 - `src/io/JoystickInput.hpp`
 - `src/io/StJoyBits.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (90%)
-- INFERRED: 5 (10%)
+- EXTRACTED: 50 (69%)
+- INFERRED: 22 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---
