@@ -47,17 +47,17 @@ Avec Emscripten activé, préparer un disque neuf à partir des archives vérifi
 
 ```sh
 emcmake cmake -B build-web -DCMAKE_BUILD_TYPE=Release -DNEOST_WEB_FREE_ONLY=ON
-cmake --build build-web --target neost-web-ocean -j4
+cmake --build build-web --target neost-web -j4
 python3 -m http.server 8000 --bind 127.0.0.1 --directory wasm
 ```
 
-Ouvrir [Ocean](http://127.0.0.1:8000/?profile=ws-ocean) ou le choisir dans le menu. Seul Ocean demande `ocean.img.gz`. Pour recréer ce fichier depuis le cache, utiliser `python3 tools/build_web_ocean.py --offline`. La cible standard `neost-web` ne le génère pas. Si le fichier manque, sélectionner localement `workstations/Ocean/workstation.img`. Le navigateur travaille sur une copie en mémoire, sans envoyer le fichier au serveur. **Recharger la page efface les modifications.** Les services de partage de l’application native restent désactivés.
+Ouvrir [Ocean](http://127.0.0.1:8000/?profile=ws-ocean) ou le choisir dans le menu. Le site et le ZIP Web livrent `ocean.img.gz`, chargé uniquement quand Ocean démarre. Le disque public contient FreeMiNT, XaAES, TeraDesk et fVDI. Le navigateur travaille sur une copie en mémoire. **Recharger la page efface les modifications.** Les services de partage de l’application native restent désactivés et le Web tourne à la cadence de la machine choisie. Les sources du disque et le correctif fVDI accompagnent le paquet dans `ocean-sources/`.
 
 Le banc `node tools/check_web_jspi.mjs --only ocean,profiles` vérifie le sélecteur et le fond de bureau jusqu’à la dernière ligne avec le paquet local.
 
 ### Provenance et vérification
 
-L’installateur vérifie les tailles et empreintes SHA-256 du [paquet FreeMiNT](https://atari.joska.no/snapshots/freemint/bootable/freemint-1-19-816d5f70-tt_falcon_clones.zip) et du [pilote fVDI 020](https://atari.joska.no/snapshots/fvdi/fvdi-0.96a-57454496-020.zip) avant extraction. `--offline` impose le cache `build/os-media` ou les deux archives indiquées par `--mint` et `--fvdi`. `--cache DIR` change le cache. La ROM libre est celle du dépôt. Les composants conservent leurs licences respectives, voir [FreeMiNT](https://github.com/freemint/freemint/blob/816d5f70/COPYING), [fVDI](https://github.com/freemint/fvdi/blob/57454496eceb4e4b3e093333d22e8ac4d24ff451/fvdi/readme.now) et le fichier DOC/COPYING de TeraDesk. NeoST installe ces fichiers localement et ne publie aucune image préassemblée.
+L’installateur vérifie les tailles et empreintes SHA-256 du [paquet FreeMiNT](https://atari.joska.no/snapshots/freemint/bootable/freemint-1-19-816d5f70-tt_falcon_clones.zip) et du [pilote fVDI 020](https://atari.joska.no/snapshots/fvdi/fvdi-0.96a-57454496-020.zip) avant extraction. `--offline` impose le cache `build/os-media` ou les deux archives indiquées par `--mint` et `--fvdi`. `--cache DIR` change le cache. La ROM libre est celle du dépôt. Les composants conservent leurs licences respectives, voir [FreeMiNT](https://github.com/freemint/freemint/blob/816d5f70/COPYING), [fVDI](https://github.com/freemint/fvdi/blob/57454496eceb4e4b3e093333d22e8ac4d24ff451/fvdi/readme.now) et le fichier DOC/COPYING de TeraDesk. Le disque natif est fabriqué localement. Le paquet Web fabrique une image distincte avec une sélection de composants et joint leurs sources.
 
 Le [pilote ARAnyM de fVDI](https://github.com/freemint/fvdi/blob/57454496eceb4e4b3e093333d22e8ac4d24ff451/fvdi/drivers/aranym/spec.c#L387) arrondit la hauteur du bureau à un multiple de 16. Sans correction, XaAES reçoit 896 lignes sur 900 pour Ocean et 1072 sur 1080 pour Graphite. Sur la seule copie locale du pilote vérifiée par empreinte, `full_height` neutralise le masque des deux occurrences compilées. Le changement source équivalent est `wk->screen.coordinates.max_y = wk->screen.mfdb.height - 1;`. L’archive, l’émulateur et les autres modes de lancement gardent le comportement original.
 

@@ -799,11 +799,17 @@ if(EMSCRIPTEN)
         # minification (tools/link.py : MINIFY_WASM_EXPORT_NAMES = 0, réglage interne).
         "-sDECLARE_ASM_MODULE_EXPORTS=0"
         "SHELL:--shell-file ${CMAKE_SOURCE_DIR}/web/shell.html")
-    # Cible locale facultative. Jamais de copie du disque personnel dans le site.
-    add_custom_target(neost-web-ocean
+    # Le Web sert un disque libre neuf, téléchargé uniquement en mode Ocean.
+    set(NEOST_OCEAN_IMAGE "${CMAKE_SOURCE_DIR}/wasm/ocean.img.gz")
+    add_custom_command(OUTPUT "${NEOST_OCEAN_IMAGE}"
         COMMAND python3 "${CMAKE_SOURCE_DIR}/tools/build_web_ocean.py"
-        DEPENDS neost-web
+        DEPENDS tools/build_web_ocean.py tools/workstation.py tools/workstation_media.py
+                tools/make_hd_image.py tools/workstation_style.py tools/workstation_wallpaper.py
+                roms/etos512us.img
+        WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
         VERBATIM)
+    add_custom_target(neost-web-ocean DEPENDS "${NEOST_OCEAN_IMAGE}")
+    add_dependencies(neost-web neost-web-ocean)
     # Le shell entre au LIEN : sans cette dépendance, une page modifiée seule n'était
     # pas régénérée (wasm/index.html restait l'ancien jusqu'au prochain .cpp touché).
     set_property(TARGET neost-web APPEND PROPERTY LINK_DEPENDS "${CMAKE_SOURCE_DIR}/web/shell.html")

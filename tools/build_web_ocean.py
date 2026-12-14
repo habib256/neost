@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
-"""Fabrique un disque Ocean neuf pour le serveur Web local. Aucun disque personnel n’est lu."""
+"""Fabrique un disque Ocean neuf pour le paquet Web. Aucun disque personnel n’est lu."""
 
 import argparse
 import gzip
 from pathlib import Path
 import shutil
-import subprocess
-import sys
 import tempfile
 
-ROOT = Path(__file__).resolve().parents[1]
+from workstation import ROOT, install
 
 
 def main():
@@ -20,9 +18,8 @@ def main():
     output.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as work:
         profile = Path(work) / "Ocean"
-        subprocess.run([sys.executable, ROOT / "tools/workstation.py", "install",
-                        "--profile", profile, "--theme", "ocean"] + (["--offline"] if args.offline else []),
-                       check=True)
+        install(argparse.Namespace(profile=profile, theme="ocean", cache=ROOT / "build/os-media",
+                                   mint=None, fvdi=None, offline=args.offline), web=True)
         with tempfile.TemporaryDirectory(dir=output) as stage:
             packed = Path(stage) / "ocean.img.gz"
             with (profile / "workstation.img").open("rb") as src, gzip.open(packed, "wb", compresslevel=6) as dst:

@@ -10,8 +10,8 @@ l'ordre inverse. Version courante : **0.7.7**.
 
 - **NeoST Workstation** installe FreeMiNT, XaAES et TeraDesk sur un disque personnel.
   Le sélecteur redémarre la machine dans la fenêtre courante avec Ocean en 1440 × 900
-  ou Graphite en 1920 × 1080, en 32 bits. Ocean fonctionne aussi dans le navigateur
-  sur un disque temporaire.
+  ou Graphite en 1920 × 1080, en 32 bits. Sur le Web, Ocean démarre directement
+  depuis le disque temporaire livré avec NeoST. Le Web tourne à la cadence de la machine choisie.
 - **Échanges avec l’hôte** via NatFeats. Le presse-papiers texte, les dossiers HostFS
   et l’Ethernet virtuel s’activent à la demande. HostFS démarre en lecture seule.
 - **Nova ET4000AX** sur TT et Mega STE. Les bancs couvrent 1024 × 768 et les modes

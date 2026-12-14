@@ -79,7 +79,6 @@ int    g_texW = 0, g_texH = 0;
 neost::FrameMixBuffers g_mixBuf;
 GmSynth g_midiSynth;
 uint32_t g_audioRate     = 0;      // 0 = sortie fermée (rien n'est produit)
-int g_machineSpeed = 100;
 neost::pacing::AudioPacer g_pacer;  // A28 : report fractionnaire + servo + rampe anti-clic
 int      g_queuedFrames  = 0;      // profondeur de la file de la page (frames)
 int      g_cushionFrames = 0;      // coussin visé (frames) — cf. neost_audio_open
@@ -457,7 +456,7 @@ void produceAudioFrame() {
     // de l'AudioContext et celle de la machine (elles ne sont PAS les mêmes).
     // A28 : le calcul est PARTAGÉ (core/Pacing.hpp) — il était recopié à
     // l'identique ici, dans le GUI natif et dans l'Android.
-    const uint32_t guestRate = neost::pacing::guestAudioRate(g_audioRate, g_machineSpeed);
+    const uint32_t guestRate = g_audioRate;
     const int n = g_audioSinkPaces ? g_pacer.nominalSamplesForFrame(fc, guestRate)
         : g_pacer.samplesForFrame(fc, guestRate, g_cushionFrames, g_queuedFrames);
     if (n <= 0) { neost::mixEmulatedFrame(m.psg, &m.dmasnd, false, 0, 0, fc, g_mixBuf, 1.0f, 1.0f, m.falconAudio()); return; }
@@ -1027,13 +1026,6 @@ EMSCRIPTEN_KEEPALIVE int neost_set_autostart(const char* program) {
 // Arme la trace pour le prochain démarrage. Aucun tampon alloué dans le moteur.
 EMSCRIPTEN_KEEPALIVE void neost_set_falcon_trace(unsigned frames, unsigned detail) {
     if (g_machine && frames <= 100000) g_machine->bus.falconTrace.configure(frames, detail);
-}
-
-EMSCRIPTEN_KEEPALIVE int neost_set_machine_speed(int percent) {
-    if (!g_framePacer.setSpeed(percent, emscripten_get_now())) return 0;
-    g_machineSpeed = percent;
-    g_queuedFrames = 0;
-    return 1;
 }
 
 // Émulation joystick au clavier (flèches + Alt droit) : enabled != 0 active,
