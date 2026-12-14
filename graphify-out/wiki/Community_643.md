@@ -1,10 +1,11 @@
 # Community 643
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
 - **Rig** (7 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **.transfer()** (3 connections) — `tests/blitter_reset_retention_logic.cpp`
 - **.Rig()** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
 - **Blitter** (1 connections)
 - **Bus** (1 connections)
@@ -13,8 +14,8 @@
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
@@ -22,8 +23,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 7 (78%)
+- INFERRED: 2 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

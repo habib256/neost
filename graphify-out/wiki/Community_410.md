@@ -1,45 +1,49 @@
 # Community 410
 
-> 20 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.onBrgEvent()** (16 connections) — `src/io/Scc.hpp`
+- **.updateBrg()** (12 connections) — `src/io/Scc.hpp`
+- **.asyncBaud()** (7 connections) — `src/io/Scc.hpp`
+- **.rtxcClock()** (6 connections) — `src/io/Scc.hpp`
+- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **PinClock** (5 connections) — `src/io/Scc.hpp`
+- **.pclkHz()** (5 connections) — `src/io/Scc.hpp`
+- **.nextBrgPeriod()** (4 connections) — `src/io/Scc.hpp`
+- **.Rig()** (4 connections) — `tests/selftest_scc.cpp`
+- **.updateTtClock()** (4 connections) — `src/io/Scc.hpp`
+- **.trxcClock()** (3 connections) — `src/io/Scc.hpp`
+- **ttClock_** (2 connections) — `src/io/Scc.hpp`
+- **div** (1 connections) — `src/io/Scc.hpp`
+- **hz** (1 connections) — `src/io/Scc.hpp`
 
 ## Relationships
 
-- [Community 100](Community_100.md) (5 shared connections)
-- [Community 451](Community_451.md) (2 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 85](Community_85.md) (26 shared connections)
+- [Community 428](Community_428.md) (4 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 611](Community_611.md) (3 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
+- [Community 187](Community_187.md) (2 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 233](Community_233.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_write_destination_logic.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Scc.hpp`
+- `tests/selftest_scc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 26 (43%)
+- INFERRED: 35 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

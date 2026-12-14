@@ -1,45 +1,48 @@
 # Community 412
 
-> 20 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
-- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
-- **.data()** (3 connections) — `tests/fdc_acsi_logic.cpp`
-- **.ack()** (3 connections) — `tests/fdc_acsi_logic.cpp`
-- **.advance()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.start()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.irq()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **live** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
+- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
+- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **emscripten** (2 connections)
+- **mman** (1 connections)
+- **pthread** (1 connections)
+- **ucontext** (1 connections)
 
 ## Relationships
 
-- [Community 100](Community_100.md) (5 shared connections)
-- [Community 451](Community_451.md) (2 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
+- [Community 59](Community_59.md) (7 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 712](Community_712.md) (2 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
+- [Community 702](Community_702.md) (1 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
+- [Community 360](Community_360.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_acsi_logic.cpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 38 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

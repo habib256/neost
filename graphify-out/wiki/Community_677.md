@@ -4,25 +4,23 @@
 
 ## Key Concepts
 
-- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
-- **_flopwr_twice_prg()** (3 connections) — `tools/run_libretro.py`
-- **until()** (1 connections) — `tools/run_libretro.py`
-- **Flopwr de `first` (piste 79, face 1, secteur 9) du lecteur `dev`, « ONE! » à…** (1 connections) — `tools/run_libretro.py`
-- **Écritures jetées puis gardées en cours de partie, en A puis en B : la copie…** (1 connections) — `tools/run_libretro.py`
+- **3. MFP 68901 (timers, IACK, GPIP, USART), ACIA 6850, IKBD HD6301, boucles MIDI** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (3 shared connections)
-- [Community 206](Community_206.md) (1 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
+- [Community 692](Community_692.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

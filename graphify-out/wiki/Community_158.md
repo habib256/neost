@@ -1,52 +1,60 @@
 # Community 158
 
-> 25 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **Rig** (27 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.data()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_sector_dam_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_sector_dam_logic.cpp`
-- **live** (1 connections) — `tests/stx_sector_dam_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_sector_dam_logic.cpp`
-- **psg** (1 connections) — `tests/stx_sector_dam_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_sector_dam_logic.cpp`
-- **sched** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **HayesModem.cpp** (37 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
+- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
+- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
+- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
+- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
+- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
+- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
+- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
+- **.out()** (7 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
+- **string** (7 connections)
+- **dial_** (6 connections) — `src/net/HayesModem.hpp`
+- **.dropIncoming()** (6 connections) — `src/net/HayesModem.hpp`
+- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
+- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
+- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
+- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
+- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
+- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 24](Community_24.md) (6 shared connections)
-- [Community 100](Community_100.md) (5 shared connections)
-- [Community 645](Community_645.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 56](Community_56.md) (23 shared connections)
+- [Community 466](Community_466.md) (9 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
+- [Community 560](Community_560.md) (4 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 472](Community_472.md) (2 shared connections)
+- [Community 608](Community_608.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/stx_sector_dam_logic.cpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 96 (72%)
+- INFERRED: 37 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,40 +1,51 @@
 # Community 194
 
-> 12 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **stx_absent_track_logic.cpp** (23 connections) — `tests/stx_absent_track_logic.cpp`
-- **testStxAbsentTrack()** (8 connections) — `tests/stx_absent_track_logic.cpp`
-- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **formatFlux()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **hatariCompatibleExtraBlocks()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **sectorIs()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **pattern()** (3 connections) — `tests/stx_absent_track_logic.cpp`
-- **vector** (3 connections)
-- **main()** (2 connections) — `tests/stx_absent_track_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **count** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **failures** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **Rig** (27 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.data()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **live** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **psg** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **sched** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (7 shared connections)
-- [Community 573](Community_573.md) (5 shared connections)
-- [Community 104](Community_104.md) (3 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
+- [Community 100](Community_100.md) (5 shared connections)
+- [Community 24](Community_24.md) (5 shared connections)
 - [Community 127](Community_127.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_absent_track_logic.cpp`
+- `tests/stx_read_address_crc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 36 (77%)
+- INFERRED: 11 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

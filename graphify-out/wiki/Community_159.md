@@ -1,45 +1,64 @@
 # Community 159
 
-> 7 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (11 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
-- **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
-- **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
-- **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
-- **.setFalconWiring()** (4 connections) — `src/io/Mfp.hpp`
-- **.setPclkHz()** (3 connections) — `src/io/Scc.hpp`
+- **DataCycle** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **ByteReader** (9 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **ByteWriter** (8 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`** (6 connections) — `extern/moira/NEOST_VENDOR.md`
+- **.halt()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **.ByteReader()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.data()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.size()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **size_t** (4 connections)
+- **La porte** (4 connections) — `docs/CPU_SWAP_GATE.md`
+- **.coreChecksum()** (3 connections) — `src/core/Cpu68k.hpp`
+- **vector** (3 connections)
+- **Porte d'échange du cœur 68000 (Moira de NeoST → Moira officiel)** (3 connections) — `docs/CPU_SWAP_GATE.md`
+- **MC68030 : trame de bus error autoportante et bit RM (2026-11-30)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- **.consumed()** (2 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **Patch local : reset gardé (2026-07-08)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **buffer** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **length** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **position** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **buffer** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **addr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **completed** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **data** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **ssw** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (5 shared connections)
-- [Community 499](Community_499.md) (3 shared connections)
-- [Community 415](Community_415.md) (3 shared connections)
-- [Community 120](Community_120.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 481](Community_481.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
+- [Community 284](Community_284.md) (4 shared connections)
+- [Community 16](Community_16.md) (3 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
+- [Community 2](Community_2.md) (2 shared connections)
+- [Community 217](Community_217.md) (2 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 247](Community_247.md) (2 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/Scc.hpp`
+- `docs/CPU_SWAP_GATE.md`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraSerialization.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/NEOST_VENDOR.md`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (44%)
-- INFERRED: 19 (56%)
+- EXTRACTED: 43 (77%)
+- INFERRED: 13 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

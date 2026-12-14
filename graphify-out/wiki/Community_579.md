@@ -1,10 +1,11 @@
 # Community 579
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
 - **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
+- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
 - **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
 - **vector** (2 connections)
 - **Bus** (1 connections)
@@ -16,10 +17,10 @@
 
 ## Relationships
 
-- [Community 24](Community_24.md) (4 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 711](Community_711.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
@@ -27,8 +28,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 14 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 16 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

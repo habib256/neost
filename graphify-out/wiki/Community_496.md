@@ -1,37 +1,39 @@
 # Community 496
 
-> 10 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
-- **.hostRxPending()** (5 connections) — `src/io/Mfp.hpp`
-- **Mfp** (3 connections)
-- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
-- **.rxRoom()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
-- **size_t** (2 connections)
-- **lines_** (1 connections) — `src/net/HayesModem.cpp`
+- **StatusRegister** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::disassembleSR()** (2 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
+- **c** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **ipl** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **m** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **n** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **s** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **t0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **t1** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **v** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **x** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **z** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 
 ## Relationships
 
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
-- [Community 56](Community_56.md) (2 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 2](Community_2.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Mfp.hpp`
-- `src/net/HayesModem.cpp`
+- `extern/moira/Moira/MoiraDasm_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (71%)
-- INFERRED: 6 (29%)
+- EXTRACTED: 16 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

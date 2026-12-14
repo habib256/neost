@@ -571,6 +571,25 @@ faux. Verdicts titre par titre : `docs/CASE_STUDIES.md` § *Démos Falcon et TT*
 | Time Out | Mystic Bytes, 1998 | Falcon | <http://falcdemos.atari.org/archive/mystic_bytes/1998.time_out/time_out.zip> | `a6fc5aa28ad17fefee5a07a7266b727e1a2b58718363b5b3cead49455c1c05ee` |
 | Terrorise Your Soul | tSCc | Falcon (MMU selon Hatari) | <https://ftp.untergrund.net/users/ltk_tscc/fujiology/FALCON/TSCC/TERRORF.ZIP> | `0bc2e09265df9828196829ca204f178a3264c6fa546daf4a62ee09cdfcbe0c13` |
 
+### Shower 1.1 sur Falcon030
+
+La [compilation Floppyshop](https://www.exxosforum.co.uk/atari/PDL/FLOPPYSHOP/index.htm)
+`FALC-4787.zip` contient `F-4787/SHOWER/SHOWER.TTP` et sa notice du 4 juillet
+1995, signée Blade of New Core. SHA-256 du TTP
+`800d8a5d48fbf313b50670161f1403f3c3f22259564b61e2266cff7cc3d4703d`.
+Le [catalogue NewCore](https://demozoo.org/groups/2218/) répertorie les versions
+1.0 et 1.1. Le lien avec le [dépôt de Tord Bärnfors](https://github.com/tordbarnfors/shower/tree/2421ff39c6150249efb2f89e24cbb3165e5be68a)
+reste à confirmer.
+
+Essai manuel NeoST le 14 décembre 2026, Falcon030, TOS 4.04, 4 Mo, lecteur
+GEMDOS C: en lecture seule. Le lanceur de `tools/run_falcon_demos.py`
+(`launcher_program`, 5 VBL) appelle le TTP par Pexec avec le chemin absolu
+de l’image dans la ligne de commande, précédé de sa longueur. Espace aux
+trames 450 et 850, capture à 5200. Le damier DEGAS PI1 et le dégradé TGA
+24 bits non compressé (320 × 200 chacun) s’affichent en RGB et en VGA.
+En VGA, le PI1 est centré dans 640 × 480 et le TGA dans 320 × 240.
+Ces quatre essais vérifient le chargement et l’affichage initial.
+
 ### Catalogue Demozoo TT et Falcon
 
 Le relevé local du 2026-12-07 contient **79 entrées TT et 1 392 entrées

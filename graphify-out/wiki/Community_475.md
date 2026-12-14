@@ -1,47 +1,45 @@
 # Community 475
 
-> 11 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **.presentVidelFrame()** (13 connections) — `src/core/Shifter.hpp`
-- **Shifter::videlFrameShown()** (10 connections) — `src/core/Shifter.cpp`
-- **pixelUnits()** (9 connections) — `src/core/Shifter.cpp`
-- **retro_serialize_size()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **VidelPixelUnits** (4 connections) — `src/core/Shifter.cpp`
-- **.pictureHeight()** (4 connections) — `src/core/Videl.hpp`
-- **.hasPicture()** (3 connections) — `src/core/Videl.hpp`
-- **.framePixelCycles()** (2 connections) — `src/core/Videl.hpp`
-- **Videl** (1 connections)
-- **x** (1 connections) — `src/core/Shifter.cpp`
-- **y** (1 connections) — `src/core/Shifter.cpp`
+- **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
+- **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
+- **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
+- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
+- **put()** (8 connections) — `tests/gemdos_content_logic.cpp`
+- **path** (8 connections)
+- **.load()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **.save()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **eq()** (5 connections) — `tests/gemdos_content_logic.cpp`
+- **get()** (5 connections) — `tests/gemdos_content_logic.cpp`
+- **Bytes** (3 connections) — `tests/gemdos_content_logic.cpp`
 
 ## Relationships
 
-- [Community 170](Community_170.md) (9 shared connections)
-- [Community 319](Community_319.md) (4 shared connections)
-- [Community 233](Community_233.md) (3 shared connections)
-- [Community 5](Community_5.md) (3 shared connections)
-- [Community 162](Community_162.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 430](Community_430.md) (20 shared connections)
+- [Community 405](Community_405.md) (10 shared connections)
+- [Community 333](Community_333.md) (4 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 113](Community_113.md) (2 shared connections)
-- [Community 551](Community_551.md) (1 shared connections)
-- [Community 275](Community_275.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
+- [Community 711](Community_711.md) (1 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
+- [Community 392](Community_392.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/Videl.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `tests/gemdos_content_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (40%)
-- INFERRED: 27 (60%)
+- EXTRACTED: 64 (86%)
+- INFERRED: 10 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,55 +1,71 @@
 # Community 150
 
-> 28 nodes
+> 69 nodes
 
 ## Key Concepts
 
+- **Log.hpp** (54 connections) — `src/util/Log.hpp`
+- **libretro_frontier_logic.cpp** (30 connections) — `tests/libretro_frontier_logic.cpp`
+- **MidiAcia.cpp** (21 connections) — `src/io/MidiAcia.cpp`
 - **CrtEffectStack.cpp** (20 connections) — `src/gui/CrtEffectStack.cpp`
 - **OpenGLShader.cpp** (17 connections) — `src/gui/OpenGLShader.cpp`
+- **MidiAcia.hpp** (16 connections) — `src/io/MidiAcia.hpp`
+- **glfw3** (14 connections)
+- **GlHeaders.hpp** (11 connections) — `src/gui/GlHeaders.hpp`
+- **cstdarg** (10 connections)
+- **StKeysSymbolic.cpp** (7 connections) — `src/gui/StKeysSymbolic.cpp`
+- **Log.cpp** (7 connections) — `src/util/Log.cpp`
+- **InputCallbacks.hpp** (7 connections) — `src/gui/InputCallbacks.hpp`
 - **compileShaderProgram()** (6 connections) — `src/gui/OpenGLShader.cpp`
+- **StKeys.cpp** (6 connections) — `src/gui/StKeys.cpp`
+- **scancodeFor()** (5 connections) — `src/gui/StKeys.cpp`
+- **makeMachine()** (5 connections) — `tests/libretro_frontier_logic.cpp`
 - **GlslDialect** (4 connections) — `src/gui/OpenGLShader.cpp`
 - **CrtEffectStack::initialize()** (4 connections) — `src/gui/CrtEffectStack.cpp`
 - **framebufferTexture2DCompat()** (4 connections) — `src/gui/CrtEffectStack.cpp`
 - **glslDialects()** (4 connections) — `src/gui/OpenGLShader.cpp`
+- **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
+- **verboseFlag()** (4 connections) — `src/util/Log.hpp`
+- **InputCallbacks.hpp** (4 connections) — `src/gui/InputCallbacks.hpp`
 - **GLuint** (4 connections)
 - **bindFramebufferCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
-- **deleteFramebuffersCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
-- **genFramebuffersCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
-- **compileOne()** (3 connections) — `src/gui/OpenGLShader.cpp`
-- **loadEntryPoints()** (3 connections) — `src/gui/OpenGLShader.cpp`
-- **OpenGLShader.h** (3 connections) — `src/gui/OpenGLShader.h`
-- **GLenum** (3 connections)
-- **gl** (3 connections)
-- **glext** (3 connections)
-- **checkFramebufferStatusCompat()** (2 connections) — `src/gui/CrtEffectStack.cpp`
-- **loadEntryPoints()** (2 connections) — `src/gui/CrtEffectStack.cpp`
-- **string** (2 connections)
-- **GLsizei** (2 connections)
-- **gl3** (2 connections)
-- **CrtEffectStack::CrtEffectStack()** (1 connections) — `src/gui/CrtEffectStack.cpp`
-- **shaderRunningOnGLES()** (1 connections) — `src/gui/OpenGLShader.cpp`
-- **vector** (1 connections)
-- *... and 3 more nodes in this community*
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (9 shared connections)
+- [Community 573](Community_573.md) (32 shared connections)
+- [Community 405](Community_405.md) (22 shared connections)
+- [Community 25](Community_25.md) (14 shared connections)
+- [Community 127](Community_127.md) (11 shared connections)
+- [Community 696](Community_696.md) (7 shared connections)
+- [Community 47](Community_47.md) (5 shared connections)
+- [Community 54](Community_54.md) (5 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
 - [Community 43](Community_43.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
 - [Community 319](Community_319.md) (3 shared connections)
-- [Community 430](Community_430.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
 
 ## Source Files
 
 - `src/gui/CrtEffectStack.cpp`
+- `src/gui/GlHeaders.hpp`
+- `src/gui/InputCallbacks.hpp`
 - `src/gui/OpenGLShader.cpp`
 - `src/gui/OpenGLShader.h`
+- `src/gui/StKeys.cpp`
+- `src/gui/StKeys.hpp`
+- `src/gui/StKeysSymbolic.cpp`
+- `src/io/MidiAcia.cpp`
+- `src/io/MidiAcia.hpp`
+- `src/util/Log.cpp`
+- `src/util/Log.hpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 61 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 247 (96%)
+- INFERRED: 10 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

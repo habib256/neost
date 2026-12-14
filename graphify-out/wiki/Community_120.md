@@ -1,63 +1,56 @@
 # Community 120
 
-> 23 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **Audio** (18 connections) — `docs/IMPLEMENTED.md`
-- **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
-- **5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.liveCounter()** (6 connections) — `src/core/DmaSound.hpp`
-- **.resbReset()** (6 connections) — `src/core/DmaSound.hpp`
-- **.fifoRefill()** (5 connections) — `src/core/DmaSound.hpp`
-- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
-- **.lmcYmFactor()** (4 connections) — `src/core/DmaSound.hpp`
-- **.onHbl()** (4 connections) — `src/core/DmaSound.hpp`
-- **.startNewFrame()** (4 connections) — `src/core/DmaSound.hpp`
-- **.onHbl()** (4 connections) — `src/core/Machine.hpp`
-- **.reset()** (4 connections) — `src/io/Mfp.hpp`
-- **.setStfLowPass()** (4 connections) — `src/core/YM2149.hpp`
-- **.armFrameEnd()** (3 connections) — `src/core/DmaSound.hpp`
-- **.setOutputScale()** (3 connections) — `src/core/YM2149.hpp`
-- **2026-12-05 — DSP56001 : erreurs du SSI d'après le manuel, rustine d'Hatari retirée** (3 connections) — `CHANGELOG.md`
-- **Le fetch du son DMA se mesure enfin — et c'est l'oracle qui ne se reproduit pas (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Le compteur du son DMA** (3 connections) — `docs/STCPU_BENCH.md`
-- **.fifoSetStereo()** (2 connections) — `src/core/DmaSound.hpp`
-- **.updateDac()** (2 connections) — `src/core/DmaSound.hpp`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
+- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
+- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
+- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
+- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
+- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
+- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
+- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
+- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
+- **testHeatMap()** (5 connections) — `tests/heatmap_logic.cpp`
+- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
+- **check()** (4 connections) — `tests/heatmap_logic.cpp`
+- **program()** (3 connections) — `tests/heatmap_logic.cpp`
+- **vector** (3 connections)
+- **R** (3 connections) — `tests/heatmap_logic.cpp`
+- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
+- **size_t** (2 connections)
+- **unique_ptr** (2 connections)
+- **HeatMap** (2 connections)
+- **Kind** (2 connections)
+- **Machine** (2 connections)
+- **.Asm()** (1 connections) — `tests/heatmap_logic.cpp`
+- **.here()** (1 connections) — `tests/heatmap_logic.cpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 13](Community_13.md) (9 shared connections)
-- [Community 6](Community_6.md) (6 shared connections)
-- [Community 28](Community_28.md) (6 shared connections)
-- [Community 415](Community_415.md) (4 shared connections)
-- [Community 499](Community_499.md) (3 shared connections)
-- [Community 76](Community_76.md) (3 shared connections)
-- [Community 159](Community_159.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 728](Community_728.md) (1 shared connections)
+- [Community 221](Community_221.md) (12 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 82](Community_82.md) (3 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
+- [Community 468](Community_468.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `docs/STCPU_BENCH.md`
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/Mfp.hpp`
+- `tests/heatmap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (28%)
-- INFERRED: 62 (72%)
+- EXTRACTED: 67 (81%)
+- INFERRED: 16 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

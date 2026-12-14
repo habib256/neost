@@ -1,6 +1,6 @@
 # Community 391
 
-> 81 nodes
+> 79 nodes
 
 ## Key Concepts
 
@@ -25,42 +25,43 @@
 - **.burstEnabled()** (6 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.burstEnabled()** (6 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.first()** (6 connections) — `extern/moira/Moira/Cache/Cache.h`
-- **Moira::readRteFrame68010()** (6 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
 - **.externallyInhibited()** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.fetch()** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.longword()** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
-- *... and 56 more nodes in this community*
+- **testTtCback()** (5 connections) — `tests/tt_ciin_logic.cpp`
+- *... and 54 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (33 shared connections)
-- [Community 16](Community_16.md) (16 shared connections)
-- [Community 41](Community_41.md) (6 shared connections)
+- [Community 2](Community_2.md) (28 shared connections)
+- [Community 16](Community_16.md) (13 shared connections)
 - [Community 112](Community_112.md) (6 shared connections)
-- [Community 247](Community_247.md) (5 shared connections)
+- [Community 41](Community_41.md) (4 shared connections)
+- [Community 247](Community_247.md) (4 shared connections)
+- [Community 8](Community_8.md) (3 shared connections)
 - [Community 284](Community_284.md) (3 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 - [Community 215](Community_215.md) (1 shared connections)
+- [Community 159](Community_159.md) (1 shared connections)
 - [Community 134](Community_134.md) (1 shared connections)
-- [Community 74](Community_74.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `extern/moira/Moira/Cache/Cache.cpp`
 - `extern/moira/Moira/Cache/Cache.h`
 - `extern/moira/Moira/Moira.cpp`
 - `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraDataflow_cpp.h`
 - `extern/moira/Moira/MoiraExec_cpp.h`
 - `extern/moira/NEOST_VENDOR.md`
 - `src/core/Cpu68k.cpp`
+- `tests/tt_ciin_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 164 (68%)
-- INFERRED: 76 (32%)
+- EXTRACTED: 157 (67%)
+- INFERRED: 76 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

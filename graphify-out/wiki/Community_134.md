@@ -1,6 +1,6 @@
 # Community 134
 
-> 115 nodes
+> 114 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **Guards** (41 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **isize** (25 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **WatchRanges** (18 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.disassembleRange()** (9 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.watchpointMatches()** (9 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.guardNr()** (9 connections) — `extern/moira/Moira/MoiraDebugger.h`
@@ -29,22 +28,23 @@
 - **.loggedInstructions()** (6 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.softstopMatches()** (6 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.isDisabledAt()** (6 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- *... and 90 more nodes in this community*
+- **.isSetAt()** (6 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- *... and 89 more nodes in this community*
 
 ## Relationships
 
 - [Community 2](Community_2.md) (36 shared connections)
-- [Community 16](Community_16.md) (12 shared connections)
+- [Community 405](Community_405.md) (12 shared connections)
 - [Community 284](Community_284.md) (8 shared connections)
+- [Community 16](Community_16.md) (8 shared connections)
 - [Community 26](Community_26.md) (3 shared connections)
 - [Community 41](Community_41.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
 - [Community 151](Community_151.md) (2 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
 - [Community 74](Community_74.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 242](Community_242.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 - [Community 391](Community_391.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 287 (87%)
+- EXTRACTED: 280 (87%)
 - INFERRED: 42 (13%)
 - AMBIGUOUS: 0 (0%)
 

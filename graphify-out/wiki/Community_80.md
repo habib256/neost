@@ -1,6 +1,6 @@
 # Community 80
 
-> 51 nodes
+> 53 nodes
 
 ## Key Concepts
 
@@ -21,6 +21,7 @@
 - **main()** (5 connections) — `tools/libretro_fuzz.py`
 - **same_state()** (5 connections) — `tools/libretro_fuzz.py`
 - **stage_chaos()** (5 connections) — `tools/libretro_fuzz.py`
+- **asan_env()** (5 connections) — `tools/run_libretro.py`
 - **asan_python()** (5 connections) — `tools/run_libretro.py`
 - **first_diff()** (4 connections) — `tools/libretro_fuzz.py`
 - **stage_cheats()** (4 connections) — `tools/libretro_fuzz.py`
@@ -28,22 +29,22 @@
 - **stage_profiles()** (4 connections) — `tools/libretro_fuzz.py`
 - **fresh()** (4 connections) — `tools/libretro_fuzz.py`
 - **stage_states()** (4 connections) — `tools/libretro_fuzz.py`
-- **tail()** (4 connections) — `tools/libretro_fuzz.py`
-- *... and 26 more nodes in this community*
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (8 shared connections)
 - [Community 81](Community_81.md) (6 shared connections)
-- [Community 478](Community_478.md) (5 shared connections)
-- [Community 206](Community_206.md) (2 shared connections)
+- [Community 646](Community_646.md) (6 shared connections)
+- [Community 478](Community_478.md) (4 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 58](Community_58.md) (2 shared connections)
 - [Community 406](Community_406.md) (2 shared connections)
-- [Community 244](Community_244.md) (2 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
 - [Community 39](Community_39.md) (1 shared connections)
 - [Community 327](Community_327.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 474](Community_474.md) (1 shared connections)
 - [Community 18](Community_18.md) (1 shared connections)
+- [Community 533](Community_533.md) (1 shared connections)
+- [Community 538](Community_538.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,7 +54,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 130 (100%)
+- EXTRACTED: 133 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

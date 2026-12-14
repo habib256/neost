@@ -7,6 +7,7 @@
 // d'un octet (drapeau CHECK_WP partagé), drapeaux hôte hors état sauvegardé.
 #include "core/Machine.hpp"
 #include "core/WatchSpec.hpp"
+#include "core/MemorySearch.hpp"
 #include <algorithm>
 #include <chrono>
 #include <cstdio>
@@ -419,10 +420,34 @@ void testAddressOrSymbol() {
     check(ws::parseHex("00E00000", a) && a == 0xE00000 && !ws::parseHex("12z", a), "A3: strict hex for breakpoints");
 }
 
+void testMemorySearch() {
+    using neost::MemoryPattern;
+    const auto text = MemoryPattern::parse("ABA", false);
+    const auto hex = MemoryPattern::parse("4? ?? 4a", true);
+    auto peek = [](uint32_t addr, uint8_t& value) {
+        if (addr >= 6) return false;
+        value = "ABABAJ"[addr];
+        return true;
+    };
+    check(text && text->find(0, 6, peek) == 0 && text->find(1, 6, peek) == 2,
+          "memory search: overlapping matches");
+    check(hex && hex->find(0, 6, peek) == 3, "memory search: masked nibbles");
+    check(hex && !hex->find(0, 6, [&](uint32_t a, uint8_t& v) { return a != 4 && peek(a, v); }),
+          "memory search: wildcard cannot cross unmapped memory");
+    auto fill = [](uint32_t, uint8_t& v) { v = 0xff; return true; };
+    const auto full = MemoryPattern::parse(std::string(128, 'F'), true);
+    check(full && full->find(0xffffffc0, 1ull << 32, fill) == 0xffffffc0 &&
+          !full->find(0xffffffc1, 1ull << 32, fill), "memory search: final 64 bytes");
+    for (auto bad : {"", "  ", "4 E", "001", "0g"})
+        check(!MemoryPattern::parse(bad, true), "memory search: malformed hex");
+    check(!MemoryPattern::parse(std::string(65, 'A'), false), "memory search: text too long");
+}
+
 }  // namespace
 
 int testWatchRanges() {
     g_checks = g_failures = 0;
+    testMemorySearch();
     testSpec();
     testKinds();
     testBounds();

@@ -1,6 +1,6 @@
 # Community 128
 
-> 37 nodes
+> 47 nodes
 
 ## Key Concepts
 
@@ -9,10 +9,12 @@
 - **testCrossbar()** (22 connections) — `tests/crossbar_logic.cpp`
 - **.poke()** (21 connections) — `src/io/Dsp56001.hpp`
 - **check()** (20 connections) — `tests/crossbar_logic.cpp`
+- **2026-12-04 — TT030 et Falcon030 : restes des lots** (18 connections) — `CHANGELOG.md`
 - **testSsiStereoOrder()** (13 connections) — `tests/crossbar_logic.cpp`
 - **testDspHandshakeFirstWord()** (12 connections) — `tests/crossbar_logic.cpp`
 - **testSsiTightSlot()** (12 connections) — `tests/crossbar_logic.cpp`
 - **testDspHandshakeHeld()** (11 connections) — `tests/crossbar_logic.cpp`
+- **testAdcPsgRecord()** (10 connections) — `tests/crossbar_logic.cpp`
 - **testDspHandshakeLazy()** (10 connections) — `tests/crossbar_logic.cpp`
 - **testSsiEightSlots()** (10 connections) — `tests/crossbar_logic.cpp`
 - **.skipBootstrap()** (9 connections) — `src/io/Dsp56001.hpp`
@@ -27,37 +29,40 @@
 - **testSerialize()** (7 connections) — `tests/crossbar_logic.cpp`
 - **8. Sonolumineszenz dans le GUI d'un MacBook Air (2026-12-10)** (6 connections) — `docs/PERFORMANCE.md`
 - **.pc()** (5 connections) — `src/io/Dsp56001.hpp`
-- **checkNear()** (5 connections) — `tests/crossbar_logic.cpp`
-- **jclrPp()** (5 connections) — `tests/crossbar_logic.cpp`
-- *... and 12 more nodes in this community*
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 163](Community_163.md) (28 shared connections)
+- [Community 163](Community_163.md) (31 shared connections)
 - [Community 133](Community_133.md) (9 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 179](Community_179.md) (6 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
+- [Community 179](Community_179.md) (7 shared connections)
 - [Community 405](Community_405.md) (5 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 79](Community_79.md) (3 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
 - [Community 77](Community_77.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 262](Community_262.md) (1 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/FALCON_BRINGUP.md`
 - `docs/PERFORMANCE.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 - `src/io/Dsp56001.hpp`
 - `tests/crossbar_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 129 (61%)
-- INFERRED: 81 (39%)
+- EXTRACTED: 140 (56%)
+- INFERRED: 111 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

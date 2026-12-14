@@ -1,36 +1,70 @@
 # Community 533
 
-> 12 nodes
+> 79 nodes
 
 ## Key Concepts
 
+- **sys** (181 connections)
+- **trace_diff.py** (18 connections) — `tools/trace_diff.py`
+- **run_selftests.py** (16 connections) — `tools/run_selftests.py`
+- **TraceRegisters** (11 connections) — `tools/test_timing_oracle.py`
+- **Insn** (10 connections) — `tools/trace_diff.py`
+- **parse_hatari()** (10 connections) — `tools/trace_diff.py`
+- **main()** (9 connections) — `tools/trace_diff.py`
+- **report_periods()** (9 connections) — `tools/trace_diff.py`
 - **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
 - **main()** (7 connections) — `tools/drive_memdiff.py`
+- **run_one()** (7 connections) — `tools/run_selftests.py`
+- **escp_model_table.py** (7 connections) — `tools/escp_model_table.py`
 - **Server** (6 connections) — `tools/drive_memdiff.py`
-- **runs()** (3 connections) — `tools/drive_memdiff.py`
-- **.cmd()** (3 connections) — `tools/drive_memdiff.py`
-- **.dump()** (3 connections) — `tools/drive_memdiff.py`
-- **parse_hex()** (2 connections) — `tools/drive_memdiff.py`
-- **read_word()** (2 connections) — `tools/drive_memdiff.py`
-- **.close()** (2 connections) — `tools/drive_memdiff.py`
-- **.__init__()** (1 connections) — `tools/drive_memdiff.py`
-- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/drive_memdiff.py`
-- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/drive_memdiff.py`
+- **main()** (6 connections) — `tools/escp_model_table.py`
+- **audit_citations.py** (6 connections) — `tools/audit_citations.py`
+- **ensure_rom_asset()** (5 connections) — `tools/run_selftests.py`
+- **main()** (5 connections) — `tools/run_selftests.py`
+- **run_timed()** (5 connections) — `tools/run_selftests.py`
+- **detect_format()** (5 connections) — `tools/trace_diff.py`
+- **mkinitrd.py** (5 connections) — `linux/src/mkinitrd.py`
+- **check_doc_anchors.py** (5 connections) — `tools/check_doc_anchors.py`
+- **drive.py** (5 connections) — `tools/drive.py`
+- **make_blankline_test.py** (5 connections) — `tools/make_blankline_test.py`
+- **make_doublerez_test.py** (5 connections) — `tools/make_doublerez_test.py`
+- **main()** (4 connections) — `tools/drive.py`
+- *... and 54 more nodes in this community*
 
 ## Relationships
 
-- [Community 478](Community_478.md) (3 shared connections)
-- [Community 244](Community_244.md) (2 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
+- [Community 478](Community_478.md) (35 shared connections)
+- [Community 244](Community_244.md) (21 shared connections)
+- [Community 327](Community_327.md) (20 shared connections)
+- [Community 565](Community_565.md) (19 shared connections)
+- [Community 3](Community_3.md) (19 shared connections)
+- [Community 42](Community_42.md) (13 shared connections)
+- [Community 538](Community_538.md) (11 shared connections)
+- [Community 32](Community_32.md) (10 shared connections)
+- [Community 19](Community_19.md) (10 shared connections)
+- [Community 18](Community_18.md) (6 shared connections)
+- [Community 52](Community_52.md) (5 shared connections)
+- [Community 30](Community_30.md) (5 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `linux/src/mkinitrd.py`
+- `tools/audit_citations.py`
+- `tools/check_doc_anchors.py`
+- `tools/drive.py`
 - `tools/drive_memdiff.py`
+- `tools/escp_model_table.py`
+- `tools/make_blankline_test.py`
+- `tools/make_doublerez_test.py`
+- `tools/run_selftests.py`
+- `tools/test_timing_oracle.py`
+- `tools/trace_diff.py`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 343 (99%)
+- INFERRED: 4 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

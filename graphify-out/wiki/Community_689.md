@@ -4,19 +4,19 @@
 
 ## Key Concepts
 
-- **PalWrite** (5 connections) — `src/core/Videl.hpp`
-- **after** (1 connections) — `src/core/Videl.hpp`
-- **before** (1 connections) — `src/core/Videl.hpp`
-- **slot** (1 connections) — `src/core/Videl.hpp`
-- **x** (1 connections) — `src/core/Videl.hpp`
+- **retro_audio_callback** (5 connections) — `src/libretro/libretro.h`
+- **retro_audio_callback_t** (1 connections)
+- **retro_audio_set_state_callback_t** (1 connections)
+- **callback** (1 connections) — `src/libretro/libretro.h`
+- **set_state** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 162](Community_162.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 

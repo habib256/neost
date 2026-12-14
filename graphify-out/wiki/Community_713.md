@@ -1,24 +1,26 @@
 # Community 713
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **ScrollWrite** (3 connections) — `src/core/Shifter.hpp`
-- **count** (1 connections) — `src/core/Shifter.hpp`
-- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
+- **PrinterWindow.hpp** (5 connections) — `src/gui/PrinterWindow.hpp`
+- **PrinterWindow.hpp** (4 connections) — `src/gui/PrinterWindow.hpp`
+- **App** (2 connections) — `src/gui/PrinterWindow.hpp`
+- **Machine** (2 connections) — `src/gui/PrinterWindow.hpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (1 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `src/gui/PrinterWindow.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

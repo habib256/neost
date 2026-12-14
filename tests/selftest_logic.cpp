@@ -3075,6 +3075,80 @@ static void testDongleTable() {
     checkBool("identifiant inconnu → None", neost::cartKeyFromId("x") == CartridgeKey::Model::None, true);
 }
 
+// [B] Yamaha YM2149, sept. 1992, table 4 p. 8. Idée du balayage des
+// 16 formes : jenska/ym2149, emulation/envelope_test.go @ 2c482fb.
+// La rampe montante étalonne le DAC de la voie A, quelle que soit sa table.
+static void testYmEnvelopeShapes() {
+    YM2149 ym;
+    ym.reset();
+    ym.write8(0, 7); ym.write8(2, 0x3f);
+    ym.write8(0, 8); ym.write8(2, 0x10);
+    ym.write8(0, 11); ym.write8(2, 2);
+    auto restart = [&](int shape) {
+        ym.write8(0, 13); ym.write8(2, uint8_t(shape));
+        ym.tapApplyRegs();
+    };
+    restart(12);
+    double levels[32];
+    for (int i = 0; i < 32; ++i) {
+        if (i) ym.tapRaw(1);
+        levels[i] = ym.tapRaw(1);
+    }
+    checkBool("YM envelope: increasing amplitude", levels[31] > levels[0], true);
+    for (int shape = 0; shape < 16; ++shape) {
+        restart(shape);
+        bool valid = true;
+        for (int tick = 1; tick <= 257; ++tick) {
+            const int step = tick / 2;
+            const bool attack = (shape & 4) != 0;
+            const bool alternate = (shape & 2) != 0;
+            int level = step % 32;
+            if (step >= 32 && !(shape & 8)) level = 0;
+            else if (step >= 32 && (shape & 1)) level = attack != alternate ? 31 : 0;
+            else if (attack == (alternate && (step / 32) % 2)) level = 31 - level;
+            if (ym.tapRaw(1) != levels[level]) valid = false;
+        }
+        if (!valid) std::fprintf(stderr, "YM envelope mismatch: R13=$%X\n", shape);
+        checkBool("YM envelope: period, hold and repeat", valid, true);
+    }
+}
+
+// Même chronologie de registres, découpages différents des blocs de sortie.
+// Inspiré de jenska/ym2149, emulation/determinism_test.go @ 2c482fb.
+static void testYmAudioBlocks() {
+    auto render = [](bool split) {
+        YM2149 ym;
+        ym.reset();
+        auto write = [&](uint8_t reg, uint8_t value) {
+            ym.write8(0, reg);
+            ym.write8(2, value);
+        };
+        write(0, 113);
+        write(6, 11);
+        write(7, 0x36); // voie A avec bruit et ton
+        write(8, 0x10);
+        write(11, 23);
+        write(13, 0x0e);
+        std::vector<float> pcm(2048);
+        unsigned pos = 0;
+        for (unsigned end : {317u, 991u, 2048u}) {
+            while (pos < end) {
+                unsigned n = end - pos;
+                if (split) n = std::min(n, 1 + pos % 37);
+                ym.synthesize(pcm.data() + pos, n, 48000);
+                pos += n;
+            }
+            if (end == 317) write(6, 5);
+            if (end == 991) write(13, 0x0e);
+        }
+        return pcm;
+    };
+    const auto reference = render(false);
+    checkBool("YM audio: non-silent timeline", std::any_of(reference.begin(), reference.end(),
+              [](float v) { return std::abs(v) > 0.001f; }), true);
+    checkBool("YM audio: identical samples across block sizes", reference == render(true), true);
+}
+
 // [A] gwEm, Mega ST 2, oscilloscope, Alive 9 (nov. 2004), une seule voie :
 // http://alive.atari.org/alive9/ymvolum.php. Niveaux fixes, normalisés à $F.
 static void testYmFixedVolume() {
@@ -7012,6 +7086,8 @@ int main() {
     testCartridgeKey();
     testPortDevices();
     testYmFixedVolume();
+    testYmEnvelopeShapes();
+    testYmAudioBlocks();
     testYmEventDomain();
     testMidiTdre();
     testMidiInJitter();

@@ -1,60 +1,66 @@
 # Community 42
 
-> 31 nodes
+> 75 nodes
 
 ## Key Concepts
 
-- **DmaSound.cpp** (50 connections) — `src/core/DmaSound.cpp`
-- **.mixSegment()** (9 connections) — `src/core/DmaSound.hpp`
-- **.mix()** (8 connections) — `src/core/DmaSound.hpp`
-- **.mixStereo()** (8 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::updateDac()** (6 connections) — `src/core/DmaSound.cpp`
-- **dacHz()** (6 connections) — `src/core/DmaSound.cpp`
-- **dacRatio()** (6 connections) — `src/core/DmaSound.cpp`
-- **.capPullLR()** (5 connections) — `src/core/DmaSound.hpp`
-- **.applyToneStereo()** (4 connections) — `src/core/DmaSound.hpp`
-- **.capPush()** (4 connections) — `src/core/DmaSound.hpp`
-- **.capRenderAvail()** (4 connections) — `src/core/DmaSound.hpp`
-- **.applyTone()** (3 connections) — `src/core/DmaSound.hpp`
-- **.lmcYmFactor()** (3 connections) — `src/core/DmaSound.hpp`
-- **.lowPassPull()** (3 connections) — `src/core/DmaSound.hpp`
-- **.capAvail()** (3 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::onTaiRise()** (3 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::startNewFrame()** (3 connections) — `src/core/DmaSound.cpp`
-- **shelf1()** (3 connections) — `src/core/DmaSound.cpp`
-- **.applyHpfMono()** (2 connections) — `src/core/DmaSound.hpp`
-- **.fifoPull()** (2 connections) — `src/core/DmaSound.hpp`
-- **.syncAudioFromCpu()** (2 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::decodeMicrowire()** (2 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::fifoSetStereo()** (2 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::gainLeft()** (2 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::gainRight()** (2 connections) — `src/core/DmaSound.cpp`
-- *... and 6 more nodes in this community*
+- **os** (103 connections)
+- **make_hd_image.py** (26 connections) — `tools/make_hd_image.py`
+- **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
+- **run_falcon_ide.py** (23 connections) — `tools/run_falcon_ide.py`
+- **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
+- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
+- **root_sector()** (12 connections) — `tools/make_hd_image.py`
+- **check_hd_image.py** (12 connections) — `tools/check_hd_image.py`
+- **random** (11 connections)
+- **main()** (10 connections) — `tools/run_falcon_ide.py`
+- **scenarios()** (10 connections) — `tools/run_falcon_state.py`
+- **generate()** (9 connections) — `tools/make_hd_image.py`
+- **fat16_volume()** (9 connections) — `tools/run_falcon_ide.py`
+- **main()** (9 connections) — `tools/run_falcon_scsi.py`
+- **Server** (8 connections) — `tools/drive_explore.py`
+- **main()** (8 connections) — `tools/drive_explore.py`
+- **part_type()** (8 connections) — `tools/make_hd_image.py`
+- **write_image()** (8 connections) — `tools/make_hd_image.py`
+- **ide_disk()** (8 connections) — `tools/run_falcon_ide.py`
+- **run()** (7 connections) — `tools/make_hd_image.py`
+- **scsi_disk()** (7 connections) — `tools/run_falcon_scsi.py`
+- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
+- **find_donor()** (6 connections) — `tools/make_hd_image.py`
+- **probe_donor()** (6 connections) — `tools/make_hd_image.py`
+- **run_batched()** (6 connections) — `tools/make_hd_image.py`
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [Community 13](Community_13.md) (25 shared connections)
-- [Community 6](Community_6.md) (7 shared connections)
-- [Community 76](Community_76.md) (7 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 95](Community_95.md) (4 shared connections)
-- [Community 319](Community_319.md) (3 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 120](Community_120.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 611](Community_611.md) (1 shared connections)
+- [Community 478](Community_478.md) (51 shared connections)
+- [Community 3](Community_3.md) (15 shared connections)
+- [Community 204](Community_204.md) (14 shared connections)
+- [Community 533](Community_533.md) (13 shared connections)
+- [Community 18](Community_18.md) (10 shared connections)
+- [Community 39](Community_39.md) (10 shared connections)
+- [Community 538](Community_538.md) (10 shared connections)
+- [Community 58](Community_58.md) (8 shared connections)
+- [Community 19](Community_19.md) (8 shared connections)
+- [Community 244](Community_244.md) (7 shared connections)
+- [Community 30](Community_30.md) (7 shared connections)
+- [Community 32](Community_32.md) (6 shared connections)
 
 ## Source Files
 
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
+- `tools/check_hd_image.py`
+- `tools/drive_explore.py`
+- `tools/make_blitter_programs.py`
+- `tools/make_hd_image.py`
+- `tools/run_falcon_ide.py`
+- `tools/run_falcon_scsi.py`
+- `tools/run_falcon_state.py`
+- `tools/run_tt_scsi.py`
 
 ## Audit Trail
 
-- EXTRACTED: 89 (82%)
-- INFERRED: 20 (18%)
+- EXTRACTED: 350 (100%)
+- INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

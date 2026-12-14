@@ -1,12 +1,11 @@
 # Community 558
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
 - **FirstResetRig** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
 - **testSccFirstErrorReset()** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **scc_first_error_reset_logic.cpp** (6 connections) — `tests/scc_first_error_reset_logic.cpp`
 - **.command()** (5 connections) — `tests/scc_first_error_reset_logic.cpp`
 - **.write()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
 - **.read()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
@@ -19,9 +18,10 @@
 
 ## Relationships
 
-- [Community 428](Community_428.md) (3 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
 - [Community 405](Community_405.md) (3 shared connections)
+- [Community 428](Community_428.md) (3 shared connections)
+- [Community 711](Community_711.md) (2 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
 
 ## Source Files
 
@@ -29,8 +29,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 24 (86%)
-- INFERRED: 4 (14%)
+- EXTRACTED: 21 (84%)
+- INFERRED: 4 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

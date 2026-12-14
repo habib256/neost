@@ -1,16 +1,21 @@
 # Community 99
 
-> 17 nodes
+> 22 nodes
 
 ## Key Concepts
 
 - **PlaylistBoot** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **PerfCounters** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **MeasureCall** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **optional** (6 connections)
 - **.MeasureCall()** (2 connections) — `src/libretro/neost_libretro.cpp`
 - **.~MeasureCall()** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **start** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **target** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **displayed** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **hidden** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **restore** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **save** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **driveA** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **driveAConnection** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **driveB** (1 connections) — `src/libretro/neost_libretro.cpp`
@@ -24,10 +29,11 @@
 
 ## Relationships
 
-- [Community 48](Community_48.md) (2 shared connections)
-- [Community 551](Community_551.md) (2 shared connections)
-- [Community 693](Community_693.md) (2 shared connections)
+- [Community 693](Community_693.md) (5 shared connections)
+- [Community 545](Community_545.md) (2 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
 - [Community 186](Community_186.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
 
 ## Source Files
 
@@ -35,7 +41,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 24 (100%)
+- EXTRACTED: 32 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

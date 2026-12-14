@@ -1,6 +1,6 @@
 # Community 292
 
-> 138 nodes
+> 122 nodes
 
 ## Key Concepts
 
@@ -9,12 +9,13 @@
 - **StateArchive** (37 connections) — `src/core/StateArchive.hpp`
 - **.loading()** (36 connections) — `src/core/StateArchive.hpp`
 - **.ok()** (33 connections) — `src/core/StateArchive.hpp`
-- **testStateLost()** (25 connections) — `tests/state_lost_logic.cpp`
 - **.vec()** (21 connections) — `src/core/StateArchive.hpp`
 - **.appendMediaState_()** (20 connections) — `src/core/Machine.hpp`
+- **testFalconNvram()** (19 connections) — `tests/falcon_nvram_logic.cpp`
 - **.serialize()** (15 connections) — `src/core/Shifter.hpp`
 - **.raw()** (15 connections) — `src/core/StateArchive.hpp`
 - **.serialize()** (14 connections) — `src/core/Bus.hpp`
+- **.checkState()** (14 connections) — `src/io/Ncr5380.hpp`
 - **.arr()** (14 connections) — `src/core/StateArchive.hpp`
 - **.readMediaCopy()** (13 connections) — `src/io/Fdc.hpp`
 - **.appendState_()** (13 connections) — `src/core/Machine.hpp`
@@ -28,23 +29,22 @@
 - **.serialize()** (10 connections) — `src/io/CdRom.hpp`
 - **.serialize()** (10 connections) — `src/io/FalconIde.hpp`
 - **.serializeIdentity()** (10 connections) — `src/io/Ncr5380.hpp`
-- **.serialize()** (10 connections) — `src/io/UltraSatan.hpp`
-- *... and 113 more nodes in this community*
+- *... and 97 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (45 shared connections)
-- [Community 24](Community_24.md) (36 shared connections)
-- [Community 163](Community_163.md) (12 shared connections)
-- [Community 499](Community_499.md) (12 shared connections)
+- [Community 10](Community_10.md) (35 shared connections)
+- [Community 24](Community_24.md) (19 shared connections)
+- [Community 163](Community_163.md) (13 shared connections)
+- [Community 103](Community_103.md) (13 shared connections)
 - [Community 548](Community_548.md) (12 shared connections)
-- [Community 103](Community_103.md) (10 shared connections)
-- [Community 9](Community_9.md) (10 shared connections)
-- [Community 14](Community_14.md) (8 shared connections)
-- [Community 53](Community_53.md) (8 shared connections)
-- [Community 415](Community_415.md) (8 shared connections)
-- [Community 125](Community_125.md) (8 shared connections)
-- [Community 573](Community_573.md) (7 shared connections)
+- [Community 711](Community_711.md) (11 shared connections)
+- [Community 744](Community_744.md) (10 shared connections)
+- [Community 499](Community_499.md) (10 shared connections)
+- [Community 14](Community_14.md) (9 shared connections)
+- [Community 53](Community_53.md) (9 shared connections)
+- [Community 125](Community_125.md) (9 shared connections)
+- [Community 696](Community_696.md) (8 shared connections)
 
 ## Source Files
 
@@ -60,7 +60,6 @@
 - `src/core/PsgAdcTap.hpp`
 - `src/core/Shifter.hpp`
 - `src/core/StateArchive.hpp`
-- `src/core/Videl.hpp`
 - `src/core/YM2149.hpp`
 - `src/io/Acsi.hpp`
 - `src/io/CartridgeKey.hpp`
@@ -68,11 +67,12 @@
 - `src/io/CdRom.hpp`
 - `src/io/FalconIde.hpp`
 - `src/io/FalconNvram.hpp`
+- `src/io/Fdc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 285 (44%)
-- INFERRED: 370 (56%)
+- EXTRACTED: 270 (43%)
+- INFERRED: 354 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

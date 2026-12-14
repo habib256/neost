@@ -1,64 +1,59 @@
 # Community 76
 
-> 30 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **.write8()** (25 connections) — `src/core/DmaSound.hpp`
-- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
-- **.read8()** (10 connections) — `src/core/DmaSound.hpp`
-- **.updateDac()** (6 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::resbReset()** (6 connections) — `src/core/DmaSound.cpp`
-- **.armFrameEnd()** (5 connections) — `src/core/DmaSound.hpp`
-- **.fifoRefill()** (5 connections) — `src/core/DmaSound.hpp`
-- **.recordEvent()** (5 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::liveCounter()** (5 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::onHbl()** (5 connections) — `src/core/DmaSound.cpp`
-- **.rdDmaSnd()** (3 connections) — `src/core/Bus.hpp`
-- **.wrDmaSnd()** (3 connections) — `src/core/Bus.hpp`
-- **.catchUpMicrowire()** (3 connections) — `src/core/DmaSound.hpp`
-- **.decodeMicrowire()** (3 connections) — `src/core/DmaSound.hpp`
-- **.liveCounter()** (3 connections) — `src/core/DmaSound.hpp`
-- **.startNewFrame()** (3 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::fifoPull()** (3 connections) — `src/core/DmaSound.cpp`
-- **.fifoSetStereo()** (2 connections) — `src/core/DmaSound.hpp`
-- **.mwMaskRead()** (2 connections) — `src/core/DmaSound.hpp`
-- **.SndRig()** (2 connections) — `tests/selftest_logic.cpp`
-- **.setStart()** (2 connections) — `tests/selftest_logic.cpp`
-- **.setEnd()** (2 connections) — `tests/selftest_logic.cpp`
-- **.counter()** (2 connections) — `tests/selftest_logic.cpp`
-- **fetchWindowOpen** (2 connections) — `src/core/DmaSound.hpp`
+- **Cas tranchés — diagnostics de terrain** (32 connections) — `docs/CASE_STUDIES.md`
+- **Démos Falcon et TT (2026-12-04)** (6 connections) — `docs/CASE_STUDIES.md`
+- **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
+- **Sonolumineszenz et Electric Night : la VBL du VIDEL au VBB (2026-12-09)** (3 connections) — `docs/CASE_STUDIES.md`
+- **Cubase Lite « figé » au chargement d'un morceau : le câble MIDI de bouclage (2026-08-21)** (2 connections) — `docs/CASE_STUDIES.md`
+- **Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A (2026-12-05)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Systematic Error : le masque Microwire écrit en plein décalage (2026-11-11)** (2 connections) — `docs/CASE_STUDIES.md`
-- *... and 5 more nodes in this community*
+- **Autre échec : une interruption audio relance le timer arrêté** (1 connections) — `docs/CASE_STUDIES.md`
+- **Beams sur le web — flashes blancs entre les scènes (2026-12-10)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Conseils de compatibilité affichés dans Floppies** (1 connections) — `docs/CASE_STUDIES.md`
+- **Contre-épreuve des phases audio** (1 connections) — `docs/CASE_STUDIES.md`
+- **Croisement des deux images et des deux TOS (2026-11-05)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Cubase Lite sur le web avec EmuTOS** (1 connections) — `docs/CASE_STUDIES.md`
+- **Elite sous TOS 2.06 : intro qualifiée et course rejouée (2026-11-05)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Fuzion CD Menus 77, 78, 84 : la priorité fixe du MFP suffit (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Ika : affichage du bus CPU** (1 connections) — `docs/CASE_STUDIES.md`
+- **Infinite Live : comparaison temporelle du scroll** (1 connections) — `docs/CASE_STUDIES.md`
+- **Le réflexe qui tranche le plus de cas : la RAM (puis la ROM)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Lemmings : aligner le menu sur son entrée effective (2026-11-04)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Lethal Xcess STE : la bordure haute calibrée sur la gigue du MFP (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Lockup : traits au transfert DSP → 68030 (2026-12-12)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Magic Pockets STX sur STE : retour à gauche sensible à l’alignement (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Obnoxious : la démo programme son Timer D sans l'arrêter (2026-12-05, lot fin)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Premiers parcours souris : Bubble Ghost et Lemmings (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
+- **shforstv : flash après Espace en STF (2026-11-15)** (1 connections) — `docs/CASE_STUDIES.md`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 13](Community_13.md) (17 shared connections)
-- [Community 14](Community_14.md) (7 shared connections)
-- [Community 42](Community_42.md) (7 shared connections)
-- [Community 6](Community_6.md) (6 shared connections)
-- [Community 24](Community_24.md) (4 shared connections)
-- [Community 120](Community_120.md) (3 shared connections)
-- [Community 95](Community_95.md) (2 shared connections)
-- [Community 451](Community_451.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 282](Community_282.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 611](Community_611.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 212](Community_212.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/CASE_STUDIES.md`
-- `docs/CYCLE_ACCURACY.md`
-- `src/core/Bus.hpp`
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
-- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 56 (62%)
-- INFERRED: 35 (38%)
+- EXTRACTED: 31 (66%)
+- INFERRED: 16 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

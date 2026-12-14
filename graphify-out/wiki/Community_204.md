@@ -1,6 +1,6 @@
 # Community 204
 
-> 135 nodes
+> 153 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **run_ossc_overscan.py** (24 connections) — `tools/run_ossc_overscan.py`
 - **timing_extended.py** (22 connections) — `tools/timing_extended.py`
 - **cart()** (20 connections) — `tools/run_tt_scsi.py`
+- **socket** (20 connections)
 - **.branch()** (19 connections) — `tools/timing_extended.py`
 - **.finish()** (19 connections) — `tools/timing_extended.py`
 - **.label()** (19 connections) — `tools/timing_extended.py`
@@ -17,6 +18,7 @@
 - **run_falcon040.py** (17 connections) — `tools/run_falcon040.py`
 - **run_tt_serial.py** (17 connections) — `tools/run_tt_serial.py`
 - **probe_cart()** (16 connections) — `tools/run_falcon_scsi.py`
+- **scsi_cart()** (15 connections) — `tools/run_cdrom.py`
 - **probe_cart()** (15 connections) — `tools/run_falcon_ide.py`
 - **run_tt_lan.py** (15 connections) — `tools/run_tt_lan.py`
 - **run_tt_probes.py** (15 connections) — `tools/run_tt_probes.py`
@@ -27,27 +29,26 @@
 - **build_extended()** (14 connections) — `tools/timing_extended.py`
 - **hardware_disk()** (13 connections) — `tools/run_ossc_overscan.py`
 - **program()** (13 connections) — `tools/run_tt_lan.py`
-- **run_hwtst_loop.py** (13 connections) — `tools/run_hwtst_loop.py`
-- **program()** (12 connections) — `tools/run_falcon040.py`
-- *... and 110 more nodes in this community*
+- *... and 128 more nodes in this community*
 
 ## Relationships
 
 - [Community 478](Community_478.md) (28 shared connections)
-- [Community 3](Community_3.md) (25 shared connections)
-- [Community 327](Community_327.md) (21 shared connections)
-- [Community 244](Community_244.md) (14 shared connections)
-- [Community 212](Community_212.md) (13 shared connections)
-- [Community 23](Community_23.md) (7 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
-- [Community 206](Community_206.md) (2 shared connections)
-- [Community 58](Community_58.md) (2 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 30](Community_30.md) (2 shared connections)
+- [Community 327](Community_327.md) (22 shared connections)
+- [Community 42](Community_42.md) (14 shared connections)
+- [Community 212](Community_212.md) (12 shared connections)
+- [Community 3](Community_3.md) (12 shared connections)
+- [Community 23](Community_23.md) (8 shared connections)
+- [Community 538](Community_538.md) (8 shared connections)
+- [Community 32](Community_32.md) (5 shared connections)
+- [Community 533](Community_533.md) (5 shared connections)
+- [Community 196](Community_196.md) (5 shared connections)
+- [Community 58](Community_58.md) (4 shared connections)
+- [Community 565](Community_565.md) (3 shared connections)
 
 ## Source Files
 
+- `tools/make_timing_probe.py`
 - `tools/make_tt_ram_probe.py`
 - `tools/make_tt_timing_probe.py`
 - `tools/run_cdrom.py`
@@ -67,8 +68,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 348 (74%)
-- INFERRED: 121 (26%)
+- EXTRACTED: 392 (75%)
+- INFERRED: 134 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---
