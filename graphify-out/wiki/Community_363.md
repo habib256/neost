@@ -1,57 +1,42 @@
 # Community 363
 
-> 25 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
-- **.firmwareEventTime()** (17 connections) — `src/io/Ikbd.hpp`
-- **.trace()** (9 connections) — `src/io/Ikbd.hpp`
-- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
-- **.runMcu()** (7 connections) — `src/io/Ikbd.hpp`
-- **.readJoystickState()** (6 connections) — `src/io/Ikbd.hpp`
-- **.selectMouseMode()** (6 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onResetResponse()** (6 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::sciFramingError()** (5 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::startAutoSend()** (5 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::mcuLineLow()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::mcuMouse()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::receiveMcu()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **.syncMouseMode()** (4 connections) — `src/io/Ikbd.hpp`
-- **.receiveMcu()** (3 connections) — `src/io/Ikbd.hpp`
-- **.stopJoystickSampling()** (3 connections) — `src/io/Ikbd.hpp`
-- **.port0ToJoystick()** (3 connections) — `src/io/Ikbd.hpp`
-- **kbdTraceEnabled()** (3 connections) — `src/io/Ikbd.cpp`
-- **joyProbe_** (3 connections) — `src/io/Ikbd.hpp`
-- **.liftPause()** (2 connections) — `src/io/Ikbd.hpp`
-- **bcdCheck()** (2 connections) — `src/io/Ikbd.cpp`
-- **ABS** (1 connections) — `src/io/Ikbd.hpp`
-- **CURSOR** (1 connections) — `src/io/Ikbd.hpp`
-- **OFF** (1 connections) — `src/io/Ikbd.hpp`
-- **REL** (1 connections) — `src/io/Ikbd.hpp`
+- **SoftFloatDecimal.hpp** (20 connections) — `src/io/SoftFloatDecimal.hpp`
+- **toDecimalRaw()** (18 connections) — `src/io/SoftFloatDecimal.hpp`
+- **fromDecimalRaw()** (13 connections) — `src/io/SoftFloatDecimal.hpp`
+- **Status** (11 connections)
+- **div128by128()** (9 connections) — `src/io/SoftFloatDecimal.hpp`
+- **mul128by128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
+- **tentoint128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
+- **mul128by128round()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
+- **toPacked()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
+- **fromDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
+- **fromPacked()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
+- **toDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
+- **float128toint64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
+- **round128to64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
+- **mul128To256()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
+- **setRoundingMode()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
+- **mul128By64To192()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
+- **tentointdec()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
 
 ## Relationships
 
-- [Community 136](Community_136.md) (26 shared connections)
-- [Community 7](Community_7.md) (19 shared connections)
-- [Community 6](Community_6.md) (10 shared connections)
-- [Community 353](Community_353.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 332](Community_332.md) (2 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 788](Community_788.md) (1 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
+- [Community 15](Community_15.md) (34 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 564](Community_564.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/IkbdMcu.cpp`
+- `src/io/SoftFloatDecimal.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 78 (78%)
-- INFERRED: 22 (22%)
+- EXTRACTED: 59 (71%)
+- INFERRED: 24 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

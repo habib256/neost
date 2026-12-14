@@ -1,27 +1,30 @@
 # Community 609
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
-- **time_point** (2 connections)
-- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **bconout_midi()** (5 connections) — `tools/run_libretro.py`
+- **case_midi_hidden()** (5 connections) — `tools/run_libretro.py`
+- **case_midi_loopback()** (5 connections) — `tools/run_libretro.py`
+- **case_midi_out()** (5 connections) — `tools/run_libretro.py`
+- **Bconout(3, b) : un octet sur le port MIDI par le BIOS.** (1 connections) — `tools/run_libretro.py`
+- **MIDI OUT vers l'interface MIDI de RetroArch : note on envoyée par Bconout(3),…** (1 connections) — `tools/run_libretro.py`
+- **Trames cachées de l'anticipation (son coupé) : rien ne part vers le MIDI.** (1 connections) — `tools/run_libretro.py`
+- **Un octet fait le tour de l'ACIA, y compris en trame cachée.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 44](Community_44.md) (2 shared connections)
+- [Community 646](Community_646.md) (7 shared connections)
+- [Community 140](Community_140.md) (3 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 17 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

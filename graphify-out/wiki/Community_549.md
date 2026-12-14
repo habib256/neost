@@ -1,36 +1,36 @@
 # Community 549
 
-> 10 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **retro_init()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **systemNeostDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **size** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **buildOptions()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **registerDiskControl()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_environment_t** (1 connections)
+- **Crc32.cpp** (12 connections) — `src/util/Crc32.cpp`
+- **crc32()** (7 connections) — `src/util/Crc32.cpp`
+- **crc32Sliced()** (5 connections) — `src/util/Crc32.cpp`
+- **size_t** (5 connections)
+- **crc32Bytewise()** (4 connections) — `src/util/Crc32.cpp`
+- **tables()** (4 connections) — `src/util/Crc32.cpp`
+- **xPow8n()** (4 connections) — `src/util/Crc32.cpp`
+- **Tables** (3 connections) — `src/util/Crc32.cpp`
+- **hwRun()** (3 connections) — `src/util/Crc32.cpp`
+- **multModP()** (3 connections) — `src/util/Crc32.cpp`
+- **crc32Hardware()** (1 connections) — `src/util/Crc32.cpp`
+- **t** (1 connections) — `src/util/Crc32.cpp`
 
 ## Relationships
 
-- [Community 48](Community_48.md) (12 shared connections)
-- [Community 614](Community_614.md) (10 shared connections)
-- [Community 113](Community_113.md) (3 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
-- [Community 275](Community_275.md) (1 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 362](Community_362.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/util/Crc32.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 27 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

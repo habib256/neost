@@ -1,33 +1,28 @@
 # Community 634
 
-> 10 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Port** (7 connections) — `src/audio/MidiAlsa.hpp`
-- **enumerate()** (6 connections) — `src/audio/MidiAlsa.hpp`
-- **endpoints()** (4 connections) — `src/audio/MidiAlsa.hpp`
-- **cardLongname()** (3 connections) — `src/audio/MidiAlsa.hpp`
-- **vector** (2 connections)
-- **string** (1 connections)
-- **snd_seq_t** (1 connections)
-- **client** (1 connections) — `src/audio/MidiAlsa.hpp`
-- **ep** (1 connections) — `src/audio/MidiAlsa.hpp`
-- **port** (1 connections) — `src/audio/MidiAlsa.hpp`
+- **HostSpace** (7 connections) — `src/core/NfHostFs.win.hpp`
+- **f_bavail** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **f_blocks** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **f_favail** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **f_files** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **f_frsize** (1 connections) — `src/core/NfHostFs.win.hpp`
 
 ## Relationships
 
-- [Community 226](Community_226.md) (4 shared connections)
-- [Community 93](Community_93.md) (3 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiAlsa.hpp`
+- `src/core/NfHostFs.win.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

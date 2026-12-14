@@ -1,10 +1,10 @@
 # Community 210
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **with** (25 connections) — `.github/workflows/release.yml`
+- **with** (26 connections) — `.github/workflows/release.yml`
 - **cache** (1 connections) — `.github/workflows/release.yml`
 - **cache-dependency-path** (1 connections) — `.github/workflows/release.yml`
 - **distribution** (1 connections) — `.github/workflows/release.yml`
@@ -13,6 +13,7 @@
 - **java-version** (1 connections) — `.github/workflows/release.yml`
 - **msystem** (1 connections) — `.github/workflows/release.yml`
 - **name** (1 connections) — `.github/workflows/release.yml`
+- **node-version** (1 connections) — `.github/workflows/release.yml`
 - **pacboy** (1 connections) — `.github/workflows/release.yml`
 - **path** (1 connections) — `.github/workflows/release.yml`
 - **submodules** (1 connections) — `.github/workflows/release.yml`
@@ -37,7 +38,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
+- EXTRACTED: 26 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

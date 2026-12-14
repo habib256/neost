@@ -1,47 +1,61 @@
 # Community 282
 
-> 20 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **FdcRig** (16 connections) — `tests/selftest_logic.cpp`
-- **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
-- **.send()** (4 connections) — `tests/selftest_logic.cpp`
-- **Scheduler** (4 connections)
-- **.setMode()** (2 connections) — `tests/selftest_logic.cpp`
-- **.setDmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
-- **.dmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
-- **Mfp** (2 connections)
-- **initializer_list** (1 connections)
-- **Fdc** (1 connections)
-- **Ikbd** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/selftest_logic.cpp`
-- **fdc** (1 connections) — `tests/selftest_logic.cpp`
-- **mfp** (1 connections) — `tests/selftest_logic.cpp`
-- **psg** (1 connections) — `tests/selftest_logic.cpp`
-- **sched** (1 connections) — `tests/selftest_logic.cpp`
-- **ikbd** (1 connections) — `tests/selftest_logic.cpp`
-- **mfp** (1 connections) — `tests/selftest_logic.cpp`
-- **sched** (1 connections) — `tests/selftest_logic.cpp`
+- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
+- **.synthesizeFrame()** (14 connections) — `src/core/YM2149.hpp`
+- **.ym250Hz()** (9 connections) — `src/core/YM2149.hpp`
+- **.doSamples250()** (8 connections) — `src/core/YM2149.hpp`
+- **.renderHost()** (7 connections) — `src/core/YM2149.hpp`
+- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
+- **.nextResampleWeightedN()** (6 connections) — `src/core/YM2149.hpp`
+- **.synthBlock()** (6 connections) — `src/core/YM2149.hpp`
+- **.synthesize()** (6 connections) — `src/core/YM2149.hpp`
+- **.dacRaw()** (6 connections) — `src/core/YM2149.hpp`
+- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
+- **.ensureMargin()** (5 connections) — `src/core/YM2149.hpp`
+- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
+- **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
+- **YM2149::tick250()** (4 connections) — `src/core/YM2149.cpp`
+- **.applyPwm250()** (3 connections) — `src/core/YM2149.hpp`
+- **YM2149::dacTable()** (3 connections) — `src/core/YM2149.cpp`
+- **YM2149::tapApplyRegs()** (3 connections) — `src/core/YM2149.cpp`
+- **.envWaves()** (2 connections) — `src/core/YM2149.hpp`
+- **fixedToSample()** (2 connections) — `src/core/YM2149.cpp`
+- **mergeVoice()** (2 connections) — `src/core/YM2149.cpp`
+- **rndCompute()** (2 connections) — `src/core/YM2149.cpp`
+- **sampleToFixed()** (2 connections) — `src/core/YM2149.cpp`
+- **tonePeriod()** (2 connections) — `src/core/YM2149.cpp`
+- **array** (2 connections)
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 24](Community_24.md) (4 shared connections)
-- [Community 451](Community_451.md) (3 shared connections)
-- [Community 100](Community_100.md) (3 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 696](Community_696.md) (2 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
+- [Community 28](Community_28.md) (18 shared connections)
+- [Community 451](Community_451.md) (7 shared connections)
+- [Community 13](Community_13.md) (4 shared connections)
+- [Community 505](Community_505.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 165](Community_165.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 181](Community_181.md) (1 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/YM2149.cpp`
+- `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (89%)
-- INFERRED: 4 (11%)
+- EXTRACTED: 62 (63%)
+- INFERRED: 37 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

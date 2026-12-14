@@ -1,55 +1,34 @@
 # Community 590
 
-> 23 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **media_ui_logic.cpp** (20 connections) — `tests/media_ui_logic.cpp`
-- **testAvi()** (10 connections) — `tests/media_ui_logic.cpp`
-- **MediaTitle** (6 connections) — `src/util/MediaTitle.hpp`
-- **testMediaUi()** (6 connections) — `tests/media_ui_logic.cpp`
-- **SettingEntry** (5 connections) — `src/gui/SettingsIndex.hpp`
-- **check()** (5 connections) — `tests/media_ui_logic.cpp`
-- **MediaTitle.hpp** (5 connections) — `src/util/MediaTitle.hpp`
-- **settingMatches()** (4 connections) — `src/gui/SettingsIndex.hpp`
-- **mediaTitle()** (4 connections) — `src/util/MediaTitle.hpp`
-- **le32()** (4 connections) — `tests/media_ui_logic.cpp`
-- **tag()** (4 connections) — `tests/media_ui_logic.cpp`
-- **testSettings()** (4 connections) — `tests/media_ui_logic.cpp`
-- **testTitles()** (4 connections) — `tests/media_ui_logic.cpp`
-- **testGameDisks()** (3 connections) — `tests/media_ui_logic.cpp`
-- **.frames()** (2 connections) — `src/util/AviWriter.hpp`
-- **string** (2 connections)
-- **size_t** (2 connections)
-- **vector** (2 connections)
-- **page** (2 connections) — `src/gui/SettingsIndex.hpp`
-- **label** (1 connections) — `src/gui/SettingsIndex.hpp`
-- **words** (1 connections) — `src/gui/SettingsIndex.hpp`
-- **rest** (1 connections) — `src/util/MediaTitle.hpp`
-- **title** (1 connections) — `src/util/MediaTitle.hpp`
+- **build()** (10 connections) — `tools/make_selftest_cart.py`
+- **make_selftest_cart.py** (5 connections) — `tools/make_selftest_cart.py`
+- **raw()** (3 connections) — `tools/make_selftest_cart.py`
+- **stritem()** (3 connections) — `tools/make_selftest_cart.py`
+- **main()** (3 connections) — `tools/make_selftest_cart.py`
+- **lbl()** (2 connections) — `tools/make_selftest_cart.py`
+- **raw32()** (2 connections) — `tools/make_selftest_cart.py`
+- **br()** (1 connections) — `tools/make_selftest_cart.py`
+- **imm_addr()** (1 connections) — `tools/make_selftest_cart.py`
+- **vec()** (1 connections) — `tools/make_selftest_cart.py`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (8 shared connections)
-- [Community 325](Community_325.md) (5 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 628](Community_628.md) (1 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 478](Community_478.md) (2 shared connections)
+- [Community 389](Community_389.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/SettingsIndex.hpp`
-- `src/util/AviWriter.hpp`
-- `src/util/MediaTitle.hpp`
-- `tests/media_ui_logic.cpp`
+- `tools/make_selftest_cart.py`
 
 ## Audit Trail
 
-- EXTRACTED: 51 (84%)
-- INFERRED: 10 (16%)
+- EXTRACTED: 18 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

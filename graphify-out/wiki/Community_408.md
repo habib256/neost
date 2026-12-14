@@ -1,45 +1,50 @@
 # Community 408
 
-> 35 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **write_hard_disk()** (17 connections) — `tools/run_libretro.py`
-- **hd_writer_prg()** (11 connections) — `tools/run_libretro.py`
+- **write_floppy()** (47 connections) — `tools/run_libretro.py`
 - **fat12_volume()** (10 connections) — `tools/run_libretro.py`
-- **case_hard_disk_old_state()** (9 connections) — `tools/run_libretro.py`
-- **case_falcon_ide()** (8 connections) — `tools/run_libretro.py`
-- **case_hard_disk_runahead()** (7 connections) — `tools/run_libretro.py`
-- **case_hard_disk_state()** (7 connections) — `tools/run_libretro.py`
-- **case_falcon_ide_order()** (6 connections) — `tools/run_libretro.py`
-- **case_hard_disk_restart_runahead()** (6 connections) — `tools/run_libretro.py`
-- **case_hard_disk_standalone()** (6 connections) — `tools/run_libretro.py`
-- **case_hard_disks_write_back()** (6 connections) — `tools/run_libretro.py`
-- **case_zip_hard_disk_state()** (6 connections) — `tools/run_libretro.py`
-- **case_hard_disk()** (5 connections) — `tools/run_libretro.py`
+- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
+- **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
+- **case_disk_control_state()** (6 connections) — `tools/run_libretro.py`
+- **case_autorun()** (5 connections) — `tools/run_libretro.py`
+- **case_autorun_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_playlist_hatarib()** (5 connections) — `tools/run_libretro.py`
+- **case_tos_fallback()** (5 connections) — `tools/run_libretro.py`
+- **case_touch_pointer()** (5 connections) — `tools/run_libretro.py`
+- **case_aspect_tv()** (4 connections) — `tools/run_libretro.py`
+- **case_netplay_join_after_restart()** (4 connections) — `tools/run_libretro.py`
+- **case_video_doubling()** (4 connections) — `tools/run_libretro.py`
+- **case_fast_floppy()** (3 connections) — `tools/run_libretro.py`
+- **frames_to_title()** (3 connections) — `tools/run_libretro.py`
+- **floppy()** (3 connections) — `tools/run_libretro.py`
+- **_flopwr_twice_prg()** (3 connections) — `tools/run_libretro.py`
 - **alloc()** (2 connections) — `tools/run_libretro.py`
 - **fat()** (2 connections) — `tools/run_libretro.py`
-- **swap_pairs()** (2 connections) — `tools/run_libretro.py`
-- **copy_of()** (1 connections) — `tools/run_libretro.py`
-- **disk_copy()** (1 connections) — `tools/run_libretro.py`
-- **install()** (1 connections) — `tools/run_libretro.py`
-- **play()** (1 connections) — `tools/run_libretro.py`
-- **disk_copy()** (1 connections) — `tools/run_libretro.py`
+- **swap()** (1 connections) — `tools/run_libretro.py`
+- **legacy()** (1 connections) — `tools/run_libretro.py`
+- **tray()** (1 connections) — `tools/run_libretro.py`
+- **until()** (1 connections) — `tools/run_libretro.py`
+- **white()** (1 connections) — `tools/run_libretro.py`
 - **entry()** (1 connections) — `tools/run_libretro.py`
-- **Volume FAT12 de 720 Kio ou 1 440 Kio, NON amorçable. `files` = {"NOM.EXT" ou…** (1 connections) — `tools/run_libretro.py`
-- **Image de disque dur (.hd) : montée en ACSI 0, EmuTOS lit sa partition et lance…** (1 connections) — `tools/run_libretro.py`
-- **C:\\AUTO : Rwabs écrit le secteur logique 1000 de C: (libre), fond vert, puis…** (1 connections) — `tools/run_libretro.py`
-- *... and 10 more nodes in this community*
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (24 shared connections)
-- [Community 140](Community_140.md) (10 shared connections)
-- [Community 212](Community_212.md) (4 shared connections)
+- [Community 646](Community_646.md) (30 shared connections)
+- [Community 140](Community_140.md) (9 shared connections)
+- [Community 478](Community_478.md) (9 shared connections)
+- [Community 353](Community_353.md) (4 shared connections)
 - [Community 69](Community_69.md) (2 shared connections)
-- [Community 143](Community_143.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 204](Community_204.md) (2 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 139](Community_139.md) (2 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 85 (99%)
+- EXTRACTED: 109 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

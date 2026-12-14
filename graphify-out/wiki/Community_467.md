@@ -1,26 +1,39 @@
 # Community 467
 
-> 3 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **FrameScale** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **y** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **YmDump** (11 connections) — `src/headless/YmDump.hpp`
+- **.capture()** (5 connections) — `src/headless/YmDump.hpp`
+- **.shapeWrites()** (2 connections) — `src/core/YM2149.hpp`
+- **.YmDump()** (2 connections) — `src/headless/YmDump.hpp`
+- **.save()** (2 connections) — `src/headless/YmDump.hpp`
+- **YM2149** (2 connections)
+- **array** (1 connections)
+- **vector** (1 connections)
+- **changed_** (1 connections) — `src/headless/YmDump.hpp`
+- **clock_** (1 connections) — `src/headless/YmDump.hpp`
+- **frames_** (1 connections) — `src/headless/YmDump.hpp`
+- **rate_** (1 connections) — `src/headless/YmDump.hpp`
+- **writes_** (1 connections) — `src/headless/YmDump.hpp`
 
 ## Relationships
 
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 614](Community_614.md) (1 shared connections)
+- [Community 70](Community_70.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 282](Community_282.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/core/YM2149.hpp`
+- `src/headless/YmDump.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

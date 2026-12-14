@@ -1,44 +1,37 @@
 # Community 564
 
-> 17 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
-- **testIkbdMonitor()** (7 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.data()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.ready()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.monitorDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.rxDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.warm()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **main()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **period()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **fpu_decimal_oracle.cpp** (14 connections) — `tests/fpu_decimal_oracle.cpp`
+- **check()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **main()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **packedOutput()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **raw()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **oracleStatus()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
+- **packedInput()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
+- **flags()** (4 connections) — `tests/fpu_decimal_oracle.cpp`
+- **random64()** (2 connections) — `tests/fpu_decimal_oracle.cpp`
+- **softfloat** (1 connections)
 
 ## Relationships
 
-- [Community 24](Community_24.md) (5 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 451](Community_451.md) (2 shared connections)
-- [Community 437](Community_437.md) (2 shared connections)
-- [Community 353](Community_353.md) (1 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
+- [Community 15](Community_15.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 363](Community_363.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_monitor_logic.cpp`
+- `tests/fpu_decimal_oracle.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (77%)
-- INFERRED: 7 (23%)
+- EXTRACTED: 32 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,65 +1,62 @@
 # Community 226
 
-> 30 nodes
+> 52 nodes
 
 ## Key Concepts
 
-- **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **GemdosHd.hpp** (18 connections) — `src/io/GemdosHd.hpp`
-- **map** (18 connections)
-- **GemdosHd.hpp** (14 connections) — `src/io/GemdosHd.hpp`
-- **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **MidiAlsa.hpp** (12 connections) — `src/audio/MidiAlsa.hpp`
-- **GemdosContent.hpp** (12 connections) — `src/io/GemdosContent.hpp`
-- **gemdos_drive_mapping_logic.cpp** (11 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **snap.hpp** (6 connections) — `tools/dsp_lockstep/snap.hpp`
-- **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Checks** (4 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **testGemdosDirectoryEntries()** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Bus** (3 connections) — `src/io/GemdosHd.hpp`
-- **Cpu68k** (3 connections) — `src/io/GemdosHd.hpp`
-- **testGemdosDriveMapping()** (3 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **unordered_set** (3 connections)
-- **StateArchive** (2 connections) — `src/io/GemdosHd.hpp`
-- **main()** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **main()** (2 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **count** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Dsp56001** (1 connections) — `tools/dsp_lockstep/snap.hpp`
-- **.equal()** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **.equal()** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **hostIrq()** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **failures** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- *... and 5 more nodes in this community*
+- **Scc.cpp** (68 connections) — `src/io/Scc.cpp`
+- **.writeControl()** (33 connections) — `src/io/Scc.hpp`
+- **.onSerialEvent()** (27 connections) — `src/io/Scc.hpp`
+- **.updateSerial()** (22 connections) — `src/io/Scc.hpp`
+- **.updateRR0()** (18 connections) — `src/io/Scc.hpp`
+- **.queueSdlcFrame()** (17 connections) — `src/io/Scc.hpp`
+- **.receiveByte()** (17 connections) — `src/io/Scc.hpp`
+- **.setLoopback()** (15 connections) — `src/io/Scc.hpp`
+- **.processTX()** (14 connections) — `src/io/Scc.hpp`
+- **.sdlcMode()** (12 connections) — `src/io/Scc.hpp`
+- **.updateIRQ()** (12 connections) — `src/io/Scc.hpp`
+- **.writeDataReg()** (12 connections) — `src/io/Scc.hpp`
+- **.deliverByte()** (11 connections) — `src/io/Scc.hpp`
+- **.serialPeriod()** (11 connections) — `src/io/Scc.hpp`
+- **.receiveAllowed()** (10 connections) — `src/io/Scc.hpp`
+- **.updateRR3()** (10 connections) — `src/io/Scc.hpp`
+- **Scc::advanceSdlcRx()** (10 connections) — `src/io/Scc.cpp`
+- **.finishSdlcFrame()** (9 connections) — `src/io/Scc.hpp`
+- **.refreshRx()** (9 connections) — `src/io/Scc.hpp`
+- **.setDcdInput()** (8 connections) — `src/io/Scc.hpp`
+- **.transmitAllowed()** (8 connections) — `src/io/Scc.hpp`
+- **.updateRR3Bit()** (8 connections) — `src/io/Scc.hpp`
+- **.updateRR0Clear()** (8 connections) — `src/io/Scc.hpp`
+- **.copyTdrTsr()** (7 connections) — `src/io/Scc.hpp`
+- **.updateRR0Set()** (7 connections) — `src/io/Scc.hpp`
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (24 shared connections)
-- [Community 573](Community_573.md) (16 shared connections)
-- [Community 709](Community_709.md) (14 shared connections)
-- [Community 757](Community_757.md) (12 shared connections)
-- [Community 17](Community_17.md) (4 shared connections)
-- [Community 634](Community_634.md) (4 shared connections)
-- [Community 696](Community_696.md) (3 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 220](Community_220.md) (2 shared connections)
+- [Community 136](Community_136.md) (85 shared connections)
+- [Community 24](Community_24.md) (20 shared connections)
+- [Community 6](Community_6.md) (11 shared connections)
+- [Community 85](Community_85.md) (9 shared connections)
+- [Community 505](Community_505.md) (3 shared connections)
+- [Community 510](Community_510.md) (2 shared connections)
+- [Community 56](Community_56.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 - [Community 319](Community_319.md) (2 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
-- [Community 188](Community_188.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiAlsa.hpp`
-- `src/io/GemdosContent.hpp`
-- `src/io/GemdosHd.hpp`
-- `tests/gemdos_directory_entries_logic.cpp`
-- `tests/gemdos_drive_mapping_logic.cpp`
-- `tools/dsp_lockstep/dsp_lockstep.cpp`
-- `tools/dsp_lockstep/snap.hpp`
+- `docs/HATARI_MAPPING.md`
+- `src/io/Scc.cpp`
+- `src/io/Scc.hpp`
+- `src/net/HayesModem.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 133 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 140 (44%)
+- INFERRED: 181 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

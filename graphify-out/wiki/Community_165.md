@@ -1,23 +1,17 @@
 # Community 165
 
-> 24 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Machine::wireCrossbar()** (23 connections) — `src/core/Machine.cpp`
 - **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
-- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.tapRaw()** (7 connections) — `src/core/YM2149.hpp`
 - **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
-- **.attachSsi()** (5 connections) — `src/io/Dsp56001.hpp`
 - **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **.setSndintLevel()** (4 connections) — `src/io/Mfp.hpp`
 - **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
-- **.adcSamplesPsg()** (3 connections) — `src/core/Crossbar.hpp`
+- **.tick250()** (3 connections) — `src/core/YM2149.hpp`
 - **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
 - **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
-- **function** (1 connections)
-- **Dsp56001** (1 connections)
 - **YM2149** (1 connections)
 - **acc_** (1 connections) — `src/core/PsgAdcTap.hpp`
 - **accN_** (1 connections) — `src/core/PsgAdcTap.hpp`
@@ -31,32 +25,28 @@
 
 ## Relationships
 
-- [Community 133](Community_133.md) (7 shared connections)
-- [Community 556](Community_556.md) (4 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
 - [Community 10](Community_10.md) (3 shared connections)
 - [Community 28](Community_28.md) (3 shared connections)
-- [Community 179](Community_179.md) (2 shared connections)
-- [Community 128](Community_128.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 740](Community_740.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 451](Community_451.md) (3 shared connections)
+- [Community 282](Community_282.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
 - [Community 481](Community_481.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
+- [Community 181](Community_181.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/Crossbar.hpp`
-- `src/core/Machine.cpp`
 - `src/core/PsgAdcTap.hpp`
-- `src/io/Dsp56001.hpp`
-- `src/io/Mfp.hpp`
+- `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (58%)
-- INFERRED: 30 (42%)
+- EXTRACTED: 27 (68%)
+- INFERRED: 13 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

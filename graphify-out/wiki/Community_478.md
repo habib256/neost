@@ -1,78 +1,78 @@
 # Community 478
 
-> 165 nodes
+> 236 nodes
 
 ## Key Concepts
 
-- **subprocess** (266 connections)
-- **tempfile** (207 connections)
+- **subprocess** (264 connections)
+- **argparse** (204 connections)
+- **pathlib** (161 connections)
+- **hashlib** (83 connections)
 - **zipfile** (45 connections)
-- **check_headless_options.py** (31 connections) — `tools/check_headless_options.py`
-- **main()** (19 connections) — `tools/check_headless_options.py`
+- **run_os_judges.py** (38 connections) — `tools/run_os_judges.py`
+- **workstation.py** (26 connections) — `tools/workstation.py`
+- **run_nova_xaaes.py** (22 connections) — `tools/run_nova_xaaes.py`
+- **import_atari_legend.py** (19 connections) — `tools/import_atari_legend.py`
 - **run_tt_boot.py** (19 connections) — `tools/run_tt_boot.py`
-- **rc_of()** (18 connections) — `tools/check_headless_options.py`
-- **check()** (17 connections) — `tools/check_headless_options.py`
+- **check_workstation.py** (18 connections) — `tools/check_workstation.py`
+- **check_workstation_gui.py** (17 connections) — `tools/check_workstation_gui.py`
 - **run_coremark.py** (16 connections) — `tools/run_coremark.py`
+- **run_selftests.py** (16 connections) — `tools/run_selftests.py`
 - **run_stblitter_bench.py** (16 connections) — `tools/run_stblitter_bench.py`
-- **run_linux.py** (15 connections) — `tools/run_linux.py`
+- **bench_badmood_dfb1.py** (15 connections) — `tools/bench_badmood_dfb1.py`
+- **make_private_archives.py** (15 connections) — `tools/make_private_archives.py`
 - **run_nova.py** (15 connections) — `tools/run_nova.py`
+- **case_mint_netusbee()** (14 connections) — `tools/run_os_judges.py`
+- **libretro_netplay.py** (14 connections) — `tools/libretro_netplay.py`
+- **run_falcon_boot.py** (14 connections) — `tools/run_falcon_boot.py`
 - **run_nembench.py** (14 connections) — `tools/run_nembench.py`
-- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
-- **lot_2026_11_12()** (11 connections) — `tools/check_headless_options.py`
-- **main()** (11 connections) — `tools/run_stblitter_bench.py`
-- **run_dspbench.py** (11 connections) — `tools/run_dspbench.py`
-- **test_fpu_transcendental_oracle.py** (11 connections) — `tools/test_fpu_transcendental_oracle.py`
-- **run_net()** (10 connections) — `tools/run_linux.py`
-- **audit_tos_patches.py** (10 connections) — `tools/audit_tos_patches.py`
-- **check_hog_park.py** (10 connections) — `tools/check_hog_park.py`
-- **run_determinism.py** (10 connections) — `tools/run_determinism.py`
-- **main()** (9 connections) — `tools/run_tt_boot.py`
-- **test_fpu_arithmetic_oracle.py** (9 connections) — `tools/test_fpu_arithmetic_oracle.py`
-- **test_fpu_decimal_oracle.py** (9 connections) — `tools/test_fpu_decimal_oracle.py`
-- *... and 140 more nodes in this community*
+- **check_atari_legend.py** (13 connections) — `tools/check_atari_legend.py`
+- **run_natfeats.py** (13 connections) — `tools/run_natfeats.py`
+- **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
+- *... and 211 more nodes in this community*
 
 ## Relationships
 
-- [Community 206](Community_206.md) (114 shared connections)
-- [Community 19](Community_19.md) (64 shared connections)
-- [Community 252](Community_252.md) (57 shared connections)
-- [Community 32](Community_32.md) (53 shared connections)
-- [Community 565](Community_565.md) (48 shared connections)
-- [Community 42](Community_42.md) (37 shared connections)
-- [Community 39](Community_39.md) (28 shared connections)
-- [Community 61](Community_61.md) (26 shared connections)
-- [Community 69](Community_69.md) (20 shared connections)
-- [Community 23](Community_23.md) (13 shared connections)
-- [Community 646](Community_646.md) (11 shared connections)
-- [Community 204](Community_204.md) (11 shared connections)
+- [Community 565](Community_565.md) (150 shared connections)
+- [Community 32](Community_32.md) (85 shared connections)
+- [Community 206](Community_206.md) (72 shared connections)
+- [Community 389](Community_389.md) (64 shared connections)
+- [Community 19](Community_19.md) (57 shared connections)
+- [Community 42](Community_42.md) (49 shared connections)
+- [Community 39](Community_39.md) (40 shared connections)
+- [Community 61](Community_61.md) (40 shared connections)
+- [Community 204](Community_204.md) (39 shared connections)
+- [Community 327](Community_327.md) (23 shared connections)
+- [Community 3](Community_3.md) (20 shared connections)
+- [Community 460](Community_460.md) (18 shared connections)
 
 ## Source Files
 
+- `linux/src/ataboot/patch_ataboot.py`
+- `tools/audit_citations.py`
 - `tools/audit_tos_patches.py`
+- `tools/bench_badmood.py`
+- `tools/bench_badmood_dfb1.py`
+- `tools/build_web_ocean.py`
+- `tools/check_atari_legend.py`
 - `tools/check_disk_assets.py`
+- `tools/check_fmovecr_oracle.py`
 - `tools/check_frame_grid.py`
 - `tools/check_gui_captures.py`
-- `tools/check_headless_options.py`
-- `tools/check_hog_park.py`
-- `tools/drive.py`
+- `tools/check_workstation.py`
+- `tools/check_workstation_gui.py`
+- `tools/classify_selftests.py`
+- `tools/import_atari_legend.py`
+- `tools/libretro_netplay.py`
+- `tools/make_badmood_shareware.py`
+- `tools/make_private_archives.py`
+- `tools/probe_video_load.py`
 - `tools/run_coremark.py`
-- `tools/run_determinism.py`
-- `tools/run_dspbench.py`
-- `tools/run_fpu_oracles.py`
-- `tools/run_fullscreen_tabs.py`
-- `tools/run_hatari_suite.py`
-- `tools/run_linux.py`
-- `tools/run_midi_sequencer.py`
-- `tools/run_nembench.py`
-- `tools/run_nova.py`
-- `tools/run_stblitter_bench.py`
-- `tools/run_sting_boot.py`
-- `tools/run_tt_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 956 (100%)
-- INFERRED: 2 (0%)
+- EXTRACTED: 1390 (100%)
+- INFERRED: 5 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

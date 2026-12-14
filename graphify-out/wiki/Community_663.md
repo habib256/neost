@@ -1,25 +1,26 @@
 # Community 663
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **retro_device_power** (4 connections) — `src/libretro/libretro.h`
-- **percent** (1 connections) — `src/libretro/libretro.h`
-- **seconds** (1 connections) — `src/libretro/libretro.h`
-- **state** (1 connections) — `src/libretro/libretro.h`
+- **Demo** (5 connections) — `src/gui/WelcomeWindow.cpp`
+- **by** (1 connections) — `src/gui/WelcomeWindow.cpp`
+- **file** (1 connections) — `src/gui/WelcomeWindow.cpp`
+- **title** (1 connections) — `src/gui/WelcomeWindow.cpp`
+- **what** (1 connections) — `src/gui/WelcomeWindow.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/gui/WelcomeWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

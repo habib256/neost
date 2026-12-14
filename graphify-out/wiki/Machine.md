@@ -39,8 +39,8 @@
 - .serializeState() `EXTRACTED`
 - .reset() `EXTRACTED`
 - .hardReset() `EXTRACTED`
-- .machineType() `EXTRACTED`
 - .reconfigure() `EXTRACTED`
+- .machineType() `EXTRACTED`
 - Machine::installSchedulerCallbacks() `EXTRACTED`
 - .restartLostSession_() `EXTRACTED`
 - Machine::onHbl() `EXTRACTED`
@@ -63,8 +63,8 @@
 - MachineType `EXTRACTED`
 - EscpPrinter `EXTRACTED`
 - testTosImageLoad() `INFERRED`
-- PortDevices `EXTRACTED`
 - CartridgeKey `EXTRACTED`
+- PortDevices `EXTRACTED`
 - main() `INFERRED`
 - runDueFrames() `INFERRED`
 - EmuFiber `EXTRACTED`

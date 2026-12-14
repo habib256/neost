@@ -1,67 +1,60 @@
 # Community 252
 
-> 95 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **hashlib** (83 connections)
-- **run_os_judges.py** (38 connections) — `tools/run_os_judges.py`
-- **workstation.py** (24 connections) — `tools/workstation.py`
-- **run_nova_xaaes.py** (22 connections) — `tools/run_nova_xaaes.py`
-- **check_workstation.py** (18 connections) — `tools/check_workstation.py`
-- **check_workstation_gui.py** (17 connections) — `tools/check_workstation_gui.py`
-- **make_private_archives.py** (15 connections) — `tools/make_private_archives.py`
-- **case_mint_netusbee()** (14 connections) — `tools/run_os_judges.py`
-- **make_ref_traces.py** (14 connections) — `tools/make_ref_traces.py`
-- **run_natfeats.py** (13 connections) — `tools/run_natfeats.py`
-- **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
 - **workstation_wallpaper.py** (12 connections) — `tools/workstation_wallpaper.py`
-- **mget()** (10 connections) — `tools/run_os_judges.py`
-- **mint_tree()** (10 connections) — `tools/run_os_judges.py`
-- **capture()** (9 connections) — `tools/make_ref_traces.py`
-- **case_mint()** (9 connections) — `tools/run_os_judges.py`
-- **verify()** (8 connections) — `tools/check_workstation.py`
-- **main()** (8 connections) — `tools/make_private_archives.py`
-- **make_image()** (8 connections) — `tools/run_os_judges.py`
-- **install()** (8 connections) — `tools/workstation.py`
-- **headless()** (7 connections) — `tools/run_os_judges.py`
-- **check_boot()** (7 connections) — `tools/check_workstation_gui.py`
-- **check_mint()** (7 connections) — `tools/run_natfeats.py`
-- **run()** (7 connections) — `tools/run_nova_xaaes.py`
-- **case_hddriver()** (7 connections) — `tools/run_os_judges.py`
-- *... and 70 more nodes in this community*
+- **random** (12 connections)
+- **Server** (8 connections) — `tools/drive_explore.py`
+- **main()** (8 connections) — `tools/drive_explore.py`
+- **landscape()** (7 connections) — `tools/workstation_wallpaper.py`
+- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
+- **relative_path()** (5 connections) — `tools/workstation_wallpaper.py`
+- **build()** (5 connections) — `tools/make_blitter_programs.py`
+- **write()** (5 connections) — `tools/workstation_wallpaper.py`
+- **.cmd()** (4 connections) — `tools/drive_explore.py`
+- **.fields()** (3 connections) — `tools/drive_explore.py`
+- **mix()** (3 connections) — `tools/workstation_wallpaper.py`
+- **palette()** (3 connections) — `tools/workstation_wallpaper.py`
+- **.close()** (2 connections) — `tools/drive_explore.py`
+- **.tail()** (2 connections) — `tools/drive_explore.py`
+- **rgb()** (2 connections) — `tools/workstation_wallpaper.py`
+- **Path** (2 connections)
+- **key_of()** (1 connections) — `tools/drive_explore.py`
+- **score_of()** (1 connections) — `tools/drive_explore.py`
+- **.__init__()** (1 connections) — `tools/drive_explore.py`
+- **span()** (1 connections) — `tools/workstation_wallpaper.py`
+- **Le serveur NeoST au bout d'un tuyau : une commande, une réponse.** (1 connections) — `tools/drive_explore.py`
+- **Réponse « frame=… screen=… ram=… nom=0x… » → dictionnaire.** (1 connections) — `tools/drive_explore.py`
+- **Paysage original NeoST, au format MFDB natif de XaAES (mots 00RRGGBB).** (1 connections) — `tools/workstation_wallpaper.py`
+- **Crépuscule, reliefs et reflet. La partie haute gauche reste libre pour les…** (1 connections) — `tools/workstation_wallpaper.py`
 
 ## Relationships
 
-- [Community 478](Community_478.md) (57 shared connections)
-- [Community 206](Community_206.md) (33 shared connections)
-- [Community 19](Community_19.md) (22 shared connections)
-- [Community 32](Community_32.md) (22 shared connections)
-- [Community 61](Community_61.md) (13 shared connections)
-- [Community 42](Community_42.md) (10 shared connections)
-- [Community 69](Community_69.md) (9 shared connections)
-- [Community 327](Community_327.md) (8 shared connections)
-- [Community 565](Community_565.md) (7 shared connections)
-- [Community 39](Community_39.md) (6 shared connections)
-- [Community 232](Community_232.md) (4 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
+- [Community 478](Community_478.md) (10 shared connections)
+- [Community 73](Community_73.md) (3 shared connections)
+- [Community 389](Community_389.md) (2 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 614](Community_614.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 80](Community_80.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_workstation.py`
-- `tools/check_workstation_gui.py`
-- `tools/make_private_archives.py`
-- `tools/make_ref_traces.py`
-- `tools/run_natfeats.py`
-- `tools/run_nova_xaaes.py`
-- `tools/run_os_judges.py`
-- `tools/workstation.py`
+- `tools/drive_explore.py`
+- `tools/make_blitter_programs.py`
 - `tools/workstation_wallpaper.py`
 
 ## Audit Trail
 
-- EXTRACTED: 407 (99%)
-- INFERRED: 3 (1%)
+- EXTRACTED: 61 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

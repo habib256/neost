@@ -1,38 +1,41 @@
 # Community 400
 
-> 14 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **SdlcRig** (16 connections) — `tests/tt_sdlc_logic.cpp`
-- **.cmd()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.send()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.drain()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.rr()** (4 connections) — `tests/tt_sdlc_logic.cpp`
-- **.wr()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **.tx()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **.pop()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **vector** (3 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **scc** (1 connections) — `tests/tt_sdlc_logic.cpp`
-- **sched** (1 connections) — `tests/tt_sdlc_logic.cpp`
-- **wire** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **Surface** (24 connections) — `src/core/NfVdi.cpp`
+- **.put()** (10 connections) — `src/core/NfVdi.cpp`
+- **.get()** (8 connections) — `src/core/NfVdi.cpp`
+- **.row()** (4 connections) — `src/core/NfVdi.cpp`
+- **.planeWord()** (4 connections) — `src/core/NfVdi.cpp`
+- **.contains()** (3 connections) — `src/core/NfVdi.cpp`
+- **.bytesPerPixel()** (3 connections) — `src/core/NfVdi.cpp`
+- **maskFor()** (2 connections) — `src/core/NfVdi.cpp`
+- **address** (1 connections) — `src/core/NfVdi.cpp`
+- **depth** (1 connections) — `src/core/NfVdi.cpp`
+- **height** (1 connections) — `src/core/NfVdi.cpp`
+- **pitch** (1 connections) — `src/core/NfVdi.cpp`
+- **pixels** (1 connections) — `src/core/NfVdi.cpp`
+- **planar** (1 connections) — `src/core/NfVdi.cpp`
+- **standard** (1 connections) — `src/core/NfVdi.cpp`
+- **width** (1 connections) — `src/core/NfVdi.cpp`
 
 ## Relationships
 
-- [Community 85](Community_85.md) (6 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 58](Community_58.md) (14 shared connections)
+- [Community 428](Community_428.md) (2 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/tt_sdlc_logic.cpp`
+- `src/core/NfVdi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (87%)
-- INFERRED: 4 (13%)
+- EXTRACTED: 42 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 39
 
-> 116 nodes
+> 107 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **Bench** (17 connections) — `tools/libretro_bench.py`
 - **worker()** (17 connections) — `tools/libretro_bench.py`
 - **libretro_frontend.py** (16 connections) — `tools/libretro_frontend.py`
-- **bench_badmood_dfb1.py** (15 connections) — `tools/bench_badmood_dfb1.py`
 - **main()** (13 connections) — `tools/bench_badmood.py`
 - **run_closure_intro_guard.py** (13 connections) — `tools/run_closure_intro_guard.py`
 - **light_core_class()** (12 connections) — `tools/libretro_bench.py`
@@ -22,34 +21,34 @@
 - **sandbox()** (9 connections) — `tools/libretro_bench.py`
 - **main()** (9 connections) — `tools/run_closure_intro_guard.py`
 - **statistics** (9 connections)
-- **measure()** (8 connections) — `tools/bench_badmood_dfb1.py`
 - **main()** (8 connections) — `tools/libretro_bench.py`
 - **ctypes** (8 connections)
 - **.run()** (7 connections) — `tools/libretro_bench.py`
 - **run()** (7 connections) — `tools/run_perfbench.py`
 - **platform** (7 connections)
 - **SystemInfo** (6 connections) — `tools/libretro_frontend.py`
-- *... and 91 more nodes in this community*
+- **prepare_hatari()** (6 connections) — `tools/bench_badmood.py`
+- **.wait_drive_quiet()** (6 connections) — `tools/libretro_bench.py`
+- *... and 82 more nodes in this community*
 
 ## Relationships
 
-- [Community 206](Community_206.md) (29 shared connections)
-- [Community 478](Community_478.md) (28 shared connections)
-- [Community 32](Community_32.md) (14 shared connections)
+- [Community 478](Community_478.md) (40 shared connections)
+- [Community 206](Community_206.md) (14 shared connections)
+- [Community 565](Community_565.md) (12 shared connections)
+- [Community 32](Community_32.md) (11 shared connections)
 - [Community 42](Community_42.md) (11 shared connections)
-- [Community 19](Community_19.md) (9 shared connections)
 - [Community 114](Community_114.md) (8 shared connections)
-- [Community 565](Community_565.md) (7 shared connections)
-- [Community 252](Community_252.md) (6 shared connections)
-- [Community 23](Community_23.md) (4 shared connections)
-- [Community 69](Community_69.md) (4 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
+- [Community 389](Community_389.md) (6 shared connections)
+- [Community 228](Community_228.md) (2 shared connections)
+- [Community 408](Community_408.md) (2 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 192](Community_192.md) (2 shared connections)
 - [Community 646](Community_646.md) (2 shared connections)
 
 ## Source Files
 
 - `tools/bench_badmood.py`
-- `tools/bench_badmood_dfb1.py`
 - `tools/libretro_bench.py`
 - `tools/libretro_frontend.py`
 - `tools/libretro_game_bench.py`
@@ -58,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 345 (97%)
-- INFERRED: 12 (3%)
+- EXTRACTED: 316 (96%)
+- INFERRED: 14 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

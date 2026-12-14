@@ -1,6 +1,6 @@
 # Community 125
 
-> 91 nodes
+> 99 nodes
 
 ## Key Concepts
 
@@ -12,11 +12,10 @@
 - **.sync()** (16 connections) — `src/core/Cpu68k.cpp`
 - **.bus030Cycle()** (14 connections) — `src/core/Cpu68k.cpp`
 - **.faultOrHalt()** (14 connections) — `src/core/Cpu68k.cpp`
-- **neostUpdateIpl()** (14 connections) — `src/core/Cpu68k.cpp`
-- **.getPC0()** (12 connections) — `extern/moira/Moira/Moira.h`
 - **.latchDb()** (12 connections) — `src/core/Cpu68k.cpp`
 - **.read8()** (12 connections) — `src/core/Cpu68k.cpp`
 - **.write16()** (12 connections) — `src/core/Cpu68k.cpp`
+- **.serializeState()** (11 connections) — `src/core/Cpu68k.cpp`
 - **.syncElapsed()** (11 connections) — `src/core/Cpu68k.cpp`
 - **.write8()** (11 connections) — `src/core/Cpu68k.cpp`
 - **.write32Card040()** (10 connections) — `src/core/Cpu68k.cpp`
@@ -29,36 +28,38 @@
 - **.alignRamBus()** (8 connections) — `src/core/Cpu68k.cpp`
 - **.busDiag()** (8 connections) — `src/core/Cpu68k.cpp`
 - **.card040Cycle()** (8 connections) — `src/core/Cpu68k.cpp`
-- *... and 66 more nodes in this community*
+- **.dspHostDone()** (8 connections) — `src/core/Cpu68k.cpp`
+- *... and 74 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (50 shared connections)
-- [Community 27](Community_27.md) (18 shared connections)
+- [Community 2](Community_2.md) (49 shared connections)
+- [Community 27](Community_27.md) (13 shared connections)
 - [Community 284](Community_284.md) (10 shared connections)
-- [Community 112](Community_112.md) (10 shared connections)
-- [Community 26](Community_26.md) (9 shared connections)
+- [Community 112](Community_112.md) (9 shared connections)
 - [Community 292](Community_292.md) (9 shared connections)
+- [Community 26](Community_26.md) (8 shared connections)
 - [Community 41](Community_41.md) (8 shared connections)
 - [Community 16](Community_16.md) (8 shared connections)
-- [Community 556](Community_556.md) (7 shared connections)
-- [Community 71](Community_71.md) (3 shared connections)
+- [Community 247](Community_247.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 556](Community_556.md) (3 shared connections)
 - [Community 66](Community_66.md) (2 shared connections)
-- [Community 133](Community_133.md) (2 shared connections)
 
 ## Source Files
 
+- `docs/FALCON_BRINGUP.md`
+- `docs/HATARI_MAPPING.md`
 - `docs/PERFORMANCE.md`
 - `extern/moira/Moira/Moira.cpp`
 - `extern/moira/Moira/Moira.h`
 - `src/core/Cpu68k.cpp`
 - `src/core/Crossbar.hpp`
-- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 315 (76%)
-- INFERRED: 99 (24%)
+- EXTRACTED: 325 (76%)
+- INFERRED: 100 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---
