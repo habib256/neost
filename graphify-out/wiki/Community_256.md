@@ -1,11 +1,12 @@
 # Community 256
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
 - **Listing** (12 connections) — `src/core/NfHostFs.cpp`
 - **Cookie** (12 connections) — `src/core/NfHostFs.cpp`
+- **cookie** (5 connections) — `src/core/NfHostFs.cpp`
 - **Directory** (2 connections) — `src/core/NfHostFs.cpp`
 - **detached** (1 connections) — `src/core/NfHostFs.cpp`
 - **dev** (1 connections) — `src/core/NfHostFs.cpp`
@@ -21,8 +22,9 @@
 
 ## Relationships
 
-- [Community 768](Community_768.md) (6 shared connections)
+- [Community 768](Community_768.md) (7 shared connections)
 - [Community 79](Community_79.md) (5 shared connections)
+- [Community 182](Community_182.md) (2 shared connections)
 
 ## Source Files
 
@@ -30,7 +32,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 24 (100%)
+- EXTRACTED: 28 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

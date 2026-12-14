@@ -1,68 +1,61 @@
 # Community 157
 
-> 33 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **.setDateTime()** (18 connections) — `src/io/Rtc.hpp`
-- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
-- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
-- **.setSecondCycles()** (12 connections) — `src/io/Rtc.hpp`
-- **.write8()** (11 connections) — `src/io/Rtc.hpp`
-- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
-- **.setClock()** (10 connections) — `src/io/Rtc.hpp`
-- **.advanceSeconds()** (9 connections) — `src/io/Rtc.hpp`
-- **testRtcSecond()** (8 connections) — `tests/selftest_logic.cpp`
-- **.read8()** (7 connections) — `src/io/Rtc.hpp`
-- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
-- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **Machine::freezeHostClocks()** (5 connections) — `src/core/Machine.cpp`
-- **TtRtc::advanceCalendar()** (5 connections) — `src/io/TtRtc.cpp`
-- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
-- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
-- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
-- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
-- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_bank_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- *... and 8 more nodes in this community*
+- **DriveSound** (30 connections) — `src/audio/DriveSound.hpp`
+- **FdcSound** (14 connections) — `src/io/Fdc.hpp`
+- **.init()** (6 connections) — `src/audio/DriveSound.hpp`
+- **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
+- **.shutdown()** (4 connections) — `src/audio/DriveSound.hpp`
+- **.setEnabled()** (4 connections) — `src/audio/DriveSound.hpp`
+- **.~DriveSound()** (3 connections) — `src/audio/DriveSound.hpp`
+- **.shutdown()** (2 connections) — `src/audio/DriveSound.hpp`
+- **.setGain()** (2 connections) — `src/audio/DriveSound.hpp`
+- **.setMotor()** (2 connections) — `src/audio/DriveSound.hpp`
+- **.setSpeed()** (2 connections) — `src/audio/DriveSound.hpp`
+- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
+- **.DriveSound()** (1 connections) — `src/audio/DriveSound.hpp`
+- **.operator=()** (1 connections) — `src/audio/DriveSound.hpp`
+- **string** (1 connections)
+- **array** (1 connections)
+- **atomic** (1 connections)
+- **device_** (1 connections) — `src/audio/DriveSound.hpp`
+- **enabled_** (1 connections) — `src/audio/DriveSound.hpp`
+- **events_** (1 connections) — `src/audio/DriveSound.hpp`
+- **gain_** (1 connections) — `src/audio/DriveSound.hpp`
+- **kEventCapacity** (1 connections) — `src/audio/DriveSound.hpp`
+- **mixer_** (1 connections) — `src/audio/DriveSound.hpp`
+- **motor_** (1 connections) — `src/audio/DriveSound.hpp`
+- **read_** (1 connections) — `src/audio/DriveSound.hpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 177](Community_177.md) (22 shared connections)
-- [Community 24](Community_24.md) (15 shared connections)
-- [Community 757](Community_757.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 405](Community_405.md) (6 shared connections)
-- [Community 9](Community_9.md) (5 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 124](Community_124.md) (3 shared connections)
-- [Community 116](Community_116.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
-- [Community 29](Community_29.md) (1 shared connections)
+- [Community 54](Community_54.md) (6 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
+- [Community 415](Community_415.md) (3 shared connections)
+- [Community 242](Community_242.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 96](Community_96.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.cpp`
-- `src/io/Rtc.hpp`
-- `src/io/TtRtc.cpp`
-- `tests/rtc_bank_logic.cpp`
-- `tests/rtc_elapsed_differential_logic.cpp`
-- `tests/rtc_long_elapsed_logic.cpp`
-- `tests/rtc_long_phase_logic.cpp`
-- `tests/rtc_timer_logic.cpp`
-- `tests/rtc_write_only_logic.cpp`
-- `tests/selftest_logic.cpp`
+- `src/audio/DriveSound.cpp`
+- `src/audio/DriveSound.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 67 (48%)
-- INFERRED: 73 (52%)
+- EXTRACTED: 46 (77%)
+- INFERRED: 14 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

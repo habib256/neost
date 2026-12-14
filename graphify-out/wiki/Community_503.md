@@ -4,33 +4,34 @@
 
 ## Key Concepts
 
-- **VideoGeometry** (10 connections) — `src/core/Shifter.hpp`
-- **Frame** (6 connections) — `src/core/Shifter.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
-- **displayLines** (1 connections) — `src/core/Shifter.hpp`
-- **dispStartLine** (1 connections) — `src/core/Shifter.hpp`
-- **lineEndCycle** (1 connections) — `src/core/Shifter.hpp`
-- **linesPerFrame** (1 connections) — `src/core/Shifter.hpp`
-- **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
-- **geo** (1 connections) — `src/core/Shifter.hpp`
-- **mode** (1 connections) — `src/core/Shifter.hpp`
-- **startRes** (1 connections) — `src/core/Shifter.hpp`
-- **sync** (1 connections) — `src/core/Shifter.hpp`
+- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
+- **main()** (7 connections) — `tools/drive_memdiff.py`
+- **Server** (6 connections) — `tools/drive_memdiff.py`
+- **runs()** (3 connections) — `tools/drive_memdiff.py`
+- **.cmd()** (3 connections) — `tools/drive_memdiff.py`
+- **.dump()** (3 connections) — `tools/drive_memdiff.py`
+- **parse_hex()** (2 connections) — `tools/drive_memdiff.py`
+- **read_word()** (2 connections) — `tools/drive_memdiff.py`
+- **.close()** (2 connections) — `tools/drive_memdiff.py`
+- **.__init__()** (1 connections) — `tools/drive_memdiff.py`
+- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/drive_memdiff.py`
+- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/drive_memdiff.py`
 
 ## Relationships
 
-- [Community 396](Community_396.md) (2 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 389](Community_389.md) (2 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `tools/drive_memdiff.py`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 23 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

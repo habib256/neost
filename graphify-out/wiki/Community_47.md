@@ -1,69 +1,72 @@
 # Community 47
 
-> 94 nodes
+> 88 nodes
 
 ## Key Concepts
 
+- **main()** (101 connections) — `src/headless/main_headless.cpp`
 - **Rewind** (47 connections) — `src/core/Rewind.hpp`
-- **DriveSoundMix** (23 connections) — `src/audio/DriveSoundMix.hpp`
 - **testMediaState()** (21 connections) — `tests/libretro_frontier_logic.cpp`
 - **.onFrame()** (20 connections) — `src/core/Rewind.hpp`
-- **handleQuickState()** (15 connections) — `src/gui/AppLoop.cpp`
+- **.parkedInInstruction()** (19 connections) — `src/core/Machine.hpp`
+- **.blocker()** (17 connections) — `src/core/Rewind.hpp`
 - **Rewind.cpp** (15 connections) — `src/core/Rewind.cpp`
 - **.restore()** (14 connections) — `src/core/Rewind.hpp`
-- **loadQuickState()** (13 connections) — `src/gui/AppLoop.cpp`
 - **.stepBack()** (12 connections) — `src/core/Rewind.hpp`
 - **drawRewindWindow()** (12 connections) — `src/gui/RewindWindow.cpp`
 - **Snap** (10 connections) — `src/core/Rewind.hpp`
 - **.stepTo()** (9 connections) — `src/core/Rewind.hpp`
-- **.count()** (9 connections) — `src/core/Rewind.hpp`
-- **consumeSessionRequests()** (9 connections) — `src/gui/AppLoop.cpp`
 - **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
+- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
+- **.device()** (6 connections) — `src/io/Isp1160.hpp`
 - **.setBudget()** (6 connections) — `src/core/Rewind.hpp`
+- **argKeys()** (6 connections) — `src/headless/main_headless.cpp`
+- **stScancode()** (6 connections) — `src/headless/main_headless.cpp`
 - **Machine** (6 connections)
-- **Voice** (5 connections) — `src/audio/DriveSoundMix.hpp`
 - **.render()** (5 connections) — `src/audio/DriveSound.hpp`
 - **.dropIrreversible()** (5 connections) — `src/core/Rewind.hpp`
 - **.onEvent()** (5 connections) — `src/audio/DriveSoundMix.hpp`
 - **.enabled()** (5 connections) — `src/core/Rewind.hpp`
 - **.secondsAgo()** (5 connections) — `src/core/Rewind.hpp`
-- **writeFile()** (5 connections) — `tests/libretro_frontier_logic.cpp`
-- **.mix()** (4 connections) — `src/audio/DriveSoundMix.hpp`
-- *... and 69 more nodes in this community*
+- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
+- *... and 63 more nodes in this community*
 
 ## Relationships
 
+- [Community 573](Community_573.md) (24 shared connections)
 - [Community 54](Community_54.md) (19 shared connections)
-- [Community 415](Community_415.md) (13 shared connections)
-- [Community 505](Community_505.md) (12 shared connections)
-- [Community 10](Community_10.md) (10 shared connections)
-- [Community 70](Community_70.md) (8 shared connections)
-- [Community 141](Community_141.md) (8 shared connections)
-- [Community 242](Community_242.md) (8 shared connections)
+- [Community 415](Community_415.md) (19 shared connections)
+- [Community 10](Community_10.md) (19 shared connections)
+- [Community 49](Community_49.md) (9 shared connections)
 - [Community 167](Community_167.md) (7 shared connections)
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 499](Community_499.md) (4 shared connections)
-- [Community 696](Community_696.md) (4 shared connections)
-- [Community 12](Community_12.md) (3 shared connections)
+- [Community 242](Community_242.md) (7 shared connections)
+- [Community 51](Community_51.md) (7 shared connections)
+- [Community 220](Community_220.md) (6 shared connections)
+- [Community 70](Community_70.md) (6 shared connections)
+- [Community 169](Community_169.md) (6 shared connections)
+- [Community 163](Community_163.md) (5 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/audio/DriveSound.hpp`
-- `src/audio/DriveSoundMix.cpp`
 - `src/audio/DriveSoundMix.hpp`
+- `src/audio/MidiInHost.hpp`
+- `src/core/EmuFiber.hpp`
 - `src/core/Machine.hpp`
 - `src/core/Rewind.cpp`
 - `src/core/Rewind.hpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
+- `src/gui/App.cpp`
 - `src/gui/RewindWindow.cpp`
+- `src/headless/main_headless.cpp`
 - `src/io/Fdc.hpp`
+- `src/io/Isp1160.hpp`
 - `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 165 (63%)
-- INFERRED: 98 (37%)
+- EXTRACTED: 189 (53%)
+- INFERRED: 167 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

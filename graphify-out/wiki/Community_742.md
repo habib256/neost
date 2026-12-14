@@ -1,34 +1,26 @@
 # Community 742
 
-> 9 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.Ne2000()** (5 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::powerCycle()** (5 connections) — `src/io/Ne2000.cpp`
-- **.loadProm()** (4 connections) — `src/io/Ne2000.hpp`
-- **.powerUpConfig()** (3 connections) — `src/io/Ne2000.hpp`
-- **.setMac()** (3 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::reset()** (3 connections) — `src/io/Ne2000.cpp`
-- **.loadProm()** (2 connections) — `src/io/Ne2000.hpp`
-- **.powerUpConfig()** (2 connections) — `src/io/Ne2000.hpp`
-- **.reset()** (2 connections) — `src/io/Ne2000.hpp`
+- **Pour le TT et le Falcon, le débit mémoire est le seul juge du fer** (4 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **CENTEK, GemBench et les notes de crossbar.c** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **CoreMark de Christian Zietz, le plus facile à lancer** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **NemBench 2.1, le plus riche** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
 
 ## Relationships
 
-- [Community 89](Community_89.md) (9 shared connections)
-- [Community 461](Community_461.md) (3 shared connections)
-- [Community 504](Community_504.md) (1 shared connections)
+- [Community 181](Community_181.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ne2000.cpp`
-- `src/io/Ne2000.hpp`
+- `docs/archive/recherche-2026-12-10/rapport.md`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (90%)
-- INFERRED: 2 (10%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

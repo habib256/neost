@@ -1,60 +1,58 @@
 # Community 252
 
-> 25 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **workstation_wallpaper.py** (12 connections) — `tools/workstation_wallpaper.py`
-- **random** (12 connections)
-- **Server** (8 connections) — `tools/drive_explore.py`
-- **main()** (8 connections) — `tools/drive_explore.py`
-- **landscape()** (7 connections) — `tools/workstation_wallpaper.py`
-- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
-- **relative_path()** (5 connections) — `tools/workstation_wallpaper.py`
-- **build()** (5 connections) — `tools/make_blitter_programs.py`
-- **write()** (5 connections) — `tools/workstation_wallpaper.py`
-- **.cmd()** (4 connections) — `tools/drive_explore.py`
-- **.fields()** (3 connections) — `tools/drive_explore.py`
-- **mix()** (3 connections) — `tools/workstation_wallpaper.py`
-- **palette()** (3 connections) — `tools/workstation_wallpaper.py`
-- **.close()** (2 connections) — `tools/drive_explore.py`
-- **.tail()** (2 connections) — `tools/drive_explore.py`
-- **rgb()** (2 connections) — `tools/workstation_wallpaper.py`
-- **Path** (2 connections)
-- **key_of()** (1 connections) — `tools/drive_explore.py`
-- **score_of()** (1 connections) — `tools/drive_explore.py`
-- **.__init__()** (1 connections) — `tools/drive_explore.py`
-- **span()** (1 connections) — `tools/workstation_wallpaper.py`
-- **Le serveur NeoST au bout d'un tuyau : une commande, une réponse.** (1 connections) — `tools/drive_explore.py`
-- **Réponse « frame=… screen=… ram=… nom=0x… » → dictionnaire.** (1 connections) — `tools/drive_explore.py`
-- **Paysage original NeoST, au format MFDB natif de XaAES (mots 00RRGGBB).** (1 connections) — `tools/workstation_wallpaper.py`
-- **Crépuscule, reliefs et reflet. La partie haute gauche reste libre pour les…** (1 connections) — `tools/workstation_wallpaper.py`
+- **PerfWindow** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **PerfCounters** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_load_game()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
+- **retro_unload_game()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **reset** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **Principe** (4 connections) — `docs/LIBRETRO.md`
+- **audioRateOption()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **.add()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_cheat_reset()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_load_game_special()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **setInputDescriptors()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **count** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **.mean()** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **.peak()** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **data** (1 connections) — `src/libretro/libretro.h`
+- **meta** (1 connections) — `src/libretro/libretro.h`
+- **path** (1 connections) — `src/libretro/libretro.h`
+- **size** (1 connections) — `src/libretro/libretro.h`
+- **displayed** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **hidden** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **restore** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **save** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **next** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **samples** (1 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 478](Community_478.md) (10 shared connections)
-- [Community 73](Community_73.md) (3 shared connections)
-- [Community 389](Community_389.md) (2 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
-- [Community 505](Community_505.md) (2 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 614](Community_614.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 80](Community_80.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
+- [Community 614](Community_614.md) (10 shared connections)
+- [Community 245](Community_245.md) (3 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 545](Community_545.md) (2 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 99](Community_99.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 161](Community_161.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/drive_explore.py`
-- `tools/make_blitter_programs.py`
-- `tools/workstation_wallpaper.py`
+- `docs/LIBRETRO.md`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 61 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 44 (90%)
+- INFERRED: 5 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

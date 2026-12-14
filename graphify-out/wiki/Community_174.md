@@ -1,6 +1,6 @@
 # Community 174
 
-> 93 nodes
+> 88 nodes
 
 ## Key Concepts
 
@@ -24,27 +24,27 @@
 - **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
 - **.updateFloppyDensity()** (12 connections) — `src/io/Fdc.hpp`
 - **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
-- **.fdcSetIrq()** (11 connections) — `src/io/Fdc.hpp`
 - **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
 - **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
 - **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
 - **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
-- *... and 68 more nodes in this community*
+- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
+- *... and 63 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (114 shared connections)
-- [Community 499](Community_499.md) (59 shared connections)
-- [Community 100](Community_100.md) (12 shared connections)
-- [Community 405](Community_405.md) (8 shared connections)
-- [Community 292](Community_292.md) (7 shared connections)
-- [Community 481](Community_481.md) (6 shared connections)
-- [Community 57](Community_57.md) (6 shared connections)
-- [Community 505](Community_505.md) (6 shared connections)
-- [Community 103](Community_103.md) (5 shared connections)
+- [Community 12](Community_12.md) (110 shared connections)
+- [Community 499](Community_499.md) (56 shared connections)
+- [Community 596](Community_596.md) (18 shared connections)
+- [Community 100](Community_100.md) (13 shared connections)
+- [Community 573](Community_573.md) (8 shared connections)
+- [Community 481](Community_481.md) (7 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 57](Community_57.md) (5 shared connections)
 - [Community 6](Community_6.md) (5 shared connections)
-- [Community 611](Community_611.md) (5 shared connections)
-- [Community 319](Community_319.md) (4 shared connections)
+- [Community 319](Community_319.md) (5 shared connections)
+- [Community 548](Community_548.md) (4 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 424 (76%)
-- INFERRED: 136 (24%)
+- EXTRACTED: 417 (76%)
+- INFERRED: 132 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,30 +4,32 @@
 
 ## Key Concepts
 
-- **Cursor** (11 connections) — `src/core/NfVdi.hpp`
-- **array** (2 connections)
-- **bg** (1 connections) — `src/core/NfVdi.hpp`
-- **fg** (1 connections) — `src/core/NfVdi.hpp`
-- **hotX** (1 connections) — `src/core/NfVdi.hpp`
-- **hotY** (1 connections) — `src/core/NfVdi.hpp`
-- **mask** (1 connections) — `src/core/NfVdi.hpp`
-- **shape** (1 connections) — `src/core/NfVdi.hpp`
-- **shown** (1 connections) — `src/core/NfVdi.hpp`
-- **x** (1 connections) — `src/core/NfVdi.hpp`
-- **y** (1 connections) — `src/core/NfVdi.hpp`
+- **ResetRig** (11 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.control()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.configure()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.resetChannel()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.ResetRig()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.pending()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.pop()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_channel_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 88](Community_88.md) (2 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfVdi.hpp`
+- `tests/scc_channel_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (87%)
+- INFERRED: 3 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

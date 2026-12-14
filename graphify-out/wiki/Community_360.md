@@ -1,41 +1,47 @@
 # Community 360
 
-> 19 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **DebugView** (19 connections) — `src/io/Ncr5380.hpp`
-- **array** (2 connections)
-- **arbitration** (1 connections) — `src/io/Ncr5380.hpp`
-- **busyError** (1 connections) — `src/io/Ncr5380.hpp`
-- **cdb** (1 connections) — `src/io/Ncr5380.hpp`
-- **endOfDma** (1 connections) — `src/io/Ncr5380.hpp`
-- **icr** (1 connections) — `src/io/Ncr5380.hpp`
-- **initiatorMask** (1 connections) — `src/io/Ncr5380.hpp`
-- **input** (1 connections) — `src/io/Ncr5380.hpp`
-- **irq** (1 connections) — `src/io/Ncr5380.hpp`
-- **mode** (1 connections) — `src/io/Ncr5380.hpp`
-- **offset** (1 connections) — `src/io/Ncr5380.hpp`
-- **opcode** (1 connections) — `src/io/Ncr5380.hpp`
-- **output** (1 connections) — `src/io/Ncr5380.hpp`
-- **phase** (1 connections) — `src/io/Ncr5380.hpp`
-- **selectEnable** (1 connections) — `src/io/Ncr5380.hpp`
-- **selecting** (1 connections) — `src/io/Ncr5380.hpp`
-- **target** (1 connections) — `src/io/Ncr5380.hpp`
-- **tcr** (1 connections) — `src/io/Ncr5380.hpp`
+- **.closeFileHandle()** (11 connections) — `src/io/GemdosHd.hpp`
+- **.peek16()** (7 connections) — `src/core/Bus.hpp`
+- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
+- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
+- **.replaceForcedTarget()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.unforceFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
+- **time_t** (3 connections)
+- **.closeInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.forgetInfHandles()** (2 connections) — `src/io/GemdosHd.hpp`
+- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
+- **errno2gemdos()** (2 connections) — `src/io/GemdosHd.cpp`
+- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
 
 ## Relationships
 
-- [Community 548](Community_548.md) (2 shared connections)
+- [Community 200](Community_200.md) (10 shared connections)
+- [Community 17](Community_17.md) (9 shared connections)
+- [Community 487](Community_487.md) (2 shared connections)
+- [Community 186](Community_186.md) (2 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 381](Community_381.md) (1 shared connections)
+- [Community 556](Community_556.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ncr5380.hpp`
+- `src/core/Bus.hpp`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 29 (67%)
+- INFERRED: 14 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

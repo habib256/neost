@@ -1,34 +1,37 @@
 # Community 551
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **presetAt()** (6 connections) — `src/web/main_web.cpp`
-- **presetQuery()** (6 connections) — `src/web/main_web.cpp`
-- **neost_preset_query()** (4 connections) — `src/web/main_web.cpp`
-- **MachinePreset** (4 connections)
-- **neost_preset_id()** (3 connections) — `src/web/main_web.cpp`
-- **neost_preset_label()** (3 connections) — `src/web/main_web.cpp`
-- **neost_preset_note()** (3 connections) — `src/web/main_web.cpp`
-- **string** (1 connections)
+- **GlScreen** (12 connections) — `src/gui/StScreenView.hpp`
+- **.blitTexFullscreen()** (5 connections) — `src/gui/StScreenView.hpp`
+- **.drawFullscreen()** (2 connections) — `src/gui/StScreenView.hpp`
+- **.init()** (2 connections) — `src/gui/StScreenView.hpp`
+- **.update()** (2 connections) — `src/gui/StScreenView.hpp`
+- **GLuint** (2 connections)
+- **h** (1 connections) — `src/gui/StScreenView.hpp`
+- **sx** (1 connections) — `src/gui/StScreenView.hpp`
+- **sy** (1 connections) — `src/gui/StScreenView.hpp`
+- **tex** (1 connections) — `src/gui/StScreenView.hpp`
+- **w** (1 connections) — `src/gui/StScreenView.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (10 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
+- [Community 745](Community_745.md) (1 shared connections)
 - [Community 415](Community_415.md) (1 shared connections)
-- [Community 268](Community_268.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/gui/StScreenView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 15 (83%)
+- INFERRED: 3 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

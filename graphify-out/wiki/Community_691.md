@@ -1,26 +1,29 @@
 # Community 691
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Source** (6 connections) — `src/core/Crossbar.hpp`
-- **Adc** (1 connections) — `src/core/Crossbar.hpp`
-- **DmaPlay** (1 connections) — `src/core/Crossbar.hpp`
-- **DspXmit** (1 connections) — `src/core/Crossbar.hpp`
-- **ExtIn** (1 connections) — `src/core/Crossbar.hpp`
+- **UiMessage** (10 connections) — `src/gui/App.hpp`
+- **time_t** (1 connections)
+- **count** (1 connections) — `src/gui/App.hpp`
+- **frames** (1 connections) — `src/gui/App.hpp`
+- **text** (1 connections) — `src/gui/App.hpp`
+- **warning** (1 connections) — `src/gui/App.hpp`
+- **when** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
+- [Community 1](Community_1.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

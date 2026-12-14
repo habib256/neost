@@ -1,37 +1,41 @@
 # Community 592
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
+- **Disque dur GEMDOS (émulation HD façon Hatari)** (7 connections) — `docs/IMPLEMENTED.md`
 - **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
 - **neost_set_autostart()** (5 connections) — `src/web/main_web.cpp`
-- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
 - **coldBoot()** (4 connections) — `src/web/main_web.cpp`
 - **configureMegaCpu()** (4 connections) — `src/web/main_web.cpp`
 - **Machine** (3 connections)
 - **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
 - **warmBoot()** (2 connections) — `src/web/main_web.cpp`
-- **function** (2 connections)
 
 ## Relationships
 
-- [Community 68](Community_68.md) (12 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
+- [Community 68](Community_68.md) (9 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 - [Community 636](Community_636.md) (1 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 556](Community_556.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 381](Community_381.md) (1 shared connections)
+- [Community 776](Community_776.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
 - `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (81%)
-- INFERRED: 5 (19%)
+- EXTRACTED: 17 (65%)
+- INFERRED: 9 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

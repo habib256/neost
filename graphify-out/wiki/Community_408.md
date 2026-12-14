@@ -1,6 +1,6 @@
 # Community 408
 
-> 40 nodes
+> 41 nodes
 
 ## Key Concepts
 
@@ -14,7 +14,8 @@
 - **case_playlist_hatarib()** (5 connections) — `tools/run_libretro.py`
 - **case_tos_fallback()** (5 connections) — `tools/run_libretro.py`
 - **case_touch_pointer()** (5 connections) — `tools/run_libretro.py`
-- **case_aspect_tv()** (4 connections) — `tools/run_libretro.py`
+- **case_archive_as_disk()** (4 connections) — `tools/run_libretro.py`
+- **setup()** (4 connections) — `tools/run_libretro.py`
 - **case_netplay_join_after_restart()** (4 connections) — `tools/run_libretro.py`
 - **case_video_doubling()** (4 connections) — `tools/run_libretro.py`
 - **case_fast_floppy()** (3 connections) — `tools/run_libretro.py`
@@ -28,23 +29,22 @@
 - **tray()** (1 connections) — `tools/run_libretro.py`
 - **until()** (1 connections) — `tools/run_libretro.py`
 - **white()** (1 connections) — `tools/run_libretro.py`
-- **entry()** (1 connections) — `tools/run_libretro.py`
-- *... and 15 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
 - [Community 646](Community_646.md) (30 shared connections)
-- [Community 140](Community_140.md) (9 shared connections)
-- [Community 478](Community_478.md) (9 shared connections)
+- [Community 140](Community_140.md) (10 shared connections)
+- [Community 565](Community_565.md) (7 shared connections)
+- [Community 61](Community_61.md) (4 shared connections)
 - [Community 353](Community_353.md) (4 shared connections)
 - [Community 69](Community_69.md) (2 shared connections)
 - [Community 39](Community_39.md) (2 shared connections)
 - [Community 204](Community_204.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 139](Community_139.md) (2 shared connections)
+- [Community 117](Community_117.md) (2 shared connections)
+- [Community 462](Community_462.md) (2 shared connections)
 - [Community 42](Community_42.md) (2 shared connections)
-- [Community 61](Community_61.md) (2 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
+- [Community 80](Community_80.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 109 (99%)
+- EXTRACTED: 112 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

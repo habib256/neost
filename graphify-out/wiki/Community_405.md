@@ -1,12 +1,10 @@
 # Community 405
 
-> 216 nodes
+> 302 nodes
 
 ## Key Concepts
 
 - **cstdio** (308 connections)
-- **vector** (287 connections)
-- **Bus.cpp** (135 connections) — `src/core/Bus.cpp`
 - **Mfp.hpp** (107 connections) — `src/io/Mfp.hpp`
 - **Pacing.hpp** (78 connections) — `src/core/Pacing.hpp`
 - **Scheduler.hpp** (67 connections) — `src/core/Scheduler.hpp`
@@ -15,47 +13,43 @@
 - **Fdc.hpp** (48 connections) — `src/io/Fdc.hpp`
 - **Ikbd.hpp** (34 connections) — `src/io/Ikbd.hpp`
 - **utility** (34 connections)
-- **Blitter.cpp** (31 connections) — `src/core/Blitter.cpp`
-- **ipf_image_logic.cpp** (28 connections) — `tests/ipf_image_logic.cpp`
+- **IkbdMcu.cpp** (25 connections) — `src/io/IkbdMcu.cpp`
 - **DmaSound.hpp** (22 connections) — `src/core/DmaSound.hpp`
 - **MidiAcia.hpp** (21 connections) — `src/io/MidiAcia.hpp`
 - **stx_sector_dam_logic.cpp** (18 connections) — `tests/stx_sector_dam_logic.cpp`
 - **initializer_list** (18 connections)
-- **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **Audio.cpp** (17 connections) — `src/audio/Audio.cpp`
 - **fdc_timing_logic.cpp** (17 connections) — `tests/fdc_timing_logic.cpp`
-- **fdc_written_marks_logic.cpp** (16 connections) — `tests/fdc_written_marks_logic.cpp`
-- **stx_deleted_track_logic.cpp** (16 connections) — `tests/stx_deleted_track_logic.cpp`
 - **stx_sector_rewrite_logic.cpp** (16 connections) — `tests/stx_sector_rewrite_logic.cpp`
 - **Blitter.hpp** (16 connections) — `src/core/Blitter.hpp`
-- **StxImage.hpp** (16 connections) — `src/io/StxImage.hpp`
-- *... and 191 more nodes in this community*
+- **acsi_write_destination_logic.cpp** (15 connections) — `tests/acsi_write_destination_logic.cpp`
+- **stx_data_crc_write_logic.cpp** (15 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **fdc_force_interrupt_logic.cpp** (14 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **fdc_acsi_logic.cpp** (14 connections) — `tests/fdc_acsi_logic.cpp`
+- **acsi_transfer_logic.cpp** (14 connections) — `tests/acsi_transfer_logic.cpp`
+- **fdc_track_id_location_logic.cpp** (14 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **fdc_register_logic.cpp** (13 connections) — `tests/fdc_register_logic.cpp`
+- **stx_written_track_logic.cpp** (13 connections) — `tests/stx_written_track_logic.cpp`
+- *... and 277 more nodes in this community*
 
 ## Relationships
 
-- [Community 505](Community_505.md) (200 shared connections)
-- [Community 757](Community_757.md) (168 shared connections)
-- [Community 24](Community_24.md) (167 shared connections)
-- [Community 573](Community_573.md) (106 shared connections)
-- [Community 319](Community_319.md) (42 shared connections)
-- [Community 85](Community_85.md) (33 shared connections)
-- [Community 556](Community_556.md) (27 shared connections)
-- [Community 71](Community_71.md) (24 shared connections)
-- [Community 14](Community_14.md) (23 shared connections)
-- [Community 9](Community_9.md) (22 shared connections)
-- [Community 10](Community_10.md) (14 shared connections)
-- [Community 94](Community_94.md) (14 shared connections)
+- [Community 573](Community_573.md) (250 shared connections)
+- [Community 24](Community_24.md) (122 shared connections)
+- [Community 757](Community_757.md) (91 shared connections)
+- [Community 319](Community_319.md) (64 shared connections)
+- [Community 472](Community_472.md) (49 shared connections)
+- [Community 85](Community_85.md) (37 shared connections)
+- [Community 13](Community_13.md) (13 shared connections)
+- [Community 127](Community_127.md) (13 shared connections)
+- [Community 6](Community_6.md) (11 shared connections)
+- [Community 451](Community_451.md) (10 shared connections)
+- [Community 556](Community_556.md) (10 shared connections)
+- [Community 437](Community_437.md) (10 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `extern/moira/Moira/MoiraDebugger.h`
-- `src/audio/Audio.cpp`
-- `src/audio/Mt32Synth.hpp`
-- `src/core/AudioMix.cpp`
-- `src/core/Blitter.cpp`
 - `src/core/Blitter.hpp`
-- `src/core/Bus.cpp`
 - `src/core/DmaSound.hpp`
 - `src/core/Pacing.hpp`
 - `src/core/Scheduler.hpp`
@@ -63,16 +57,22 @@
 - `src/headless/YmDump.hpp`
 - `src/io/Fdc.hpp`
 - `src/io/Ikbd.hpp`
+- `src/io/IkbdMcu.cpp`
 - `src/io/Mfp.hpp`
 - `src/io/MidiAcia.hpp`
-- `src/io/Ne2000.hpp`
 - `src/io/Scc.hpp`
-- `src/io/StxImage.hpp`
+- `tests/acia_odd_byte_logic.cpp`
+- `tests/acsi_transfer_logic.cpp`
+- `tests/acsi_write_destination_logic.cpp`
+- `tests/blitter_reset_retention_logic.cpp`
+- `tests/blitter_rmw_logic.cpp`
+- `tests/blitter_share_gap_logic.cpp`
+- `tests/bus_mmio_mirror_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1854 (99%)
-- INFERRED: 22 (1%)
+- EXTRACTED: 1510 (98%)
+- INFERRED: 25 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

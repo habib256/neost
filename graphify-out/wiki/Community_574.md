@@ -1,36 +1,38 @@
 # Community 574
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
-- **App::loadDongleTable()** (4 connections) — `src/gui/App.cpp`
-- **vector** (2 connections)
-- **string** (1 connections)
-- **cart** (1 connections) — `src/io/DongleTable.hpp`
-- **dev** (1 connections) — `src/io/DongleTable.hpp`
-- **key** (1 connections) — `src/io/DongleTable.hpp`
-- **pattern** (1 connections) — `src/io/DongleTable.hpp`
-- **port** (1 connections) — `src/io/DongleTable.hpp`
-- **Port** (1 connections)
+- **stx_deleted_track_logic.cpp** (16 connections) — `tests/stx_deleted_track_logic.cpp`
+- **testStxDeletedTrack()** (7 connections) — `tests/stx_deleted_track_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **formattedTrack()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **main()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_deleted_track_logic.cpp`
 
 ## Relationships
 
-- [Community 273](Community_273.md) (4 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
 - [Community 573](Community_573.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.cpp`
-- `src/io/DongleTable.hpp`
+- `tests/stx_deleted_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

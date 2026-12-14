@@ -1,6 +1,6 @@
 # Community 63
 
-> 111 nodes
+> 108 nodes
 
 ## Key Concepts
 
@@ -13,7 +13,6 @@
 - **.frem()** (14 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **.fcmp()** (12 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **.fsglmul()** (12 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **.moveOutExtended()** (11 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **.fgetexp()** (10 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **.fgetman()** (10 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **.round()** (10 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
@@ -29,22 +28,23 @@
 - **.fintrz()** (6 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **.readCR()** (6 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **.reset()** (6 connections) — `extern/moira/Moira/FPU/FPU.h`
-- *... and 86 more nodes in this community*
+- **.stateFrameSize()** (6 connections) — `extern/moira/Moira/FPU/FPU.h`
+- *... and 83 more nodes in this community*
 
 ## Relationships
 
-- [Community 145](Community_145.md) (95 shared connections)
-- [Community 202](Community_202.md) (77 shared connections)
-- [Community 98](Community_98.md) (27 shared connections)
+- [Community 145](Community_145.md) (112 shared connections)
+- [Community 202](Community_202.md) (76 shared connections)
 - [Community 2](Community_2.md) (19 shared connections)
-- [Community 38](Community_38.md) (14 shared connections)
-- [Community 287](Community_287.md) (11 shared connections)
+- [Community 287](Community_287.md) (13 shared connections)
+- [Community 38](Community_38.md) (13 shared connections)
+- [Community 98](Community_98.md) (12 shared connections)
 - [Community 112](Community_112.md) (8 shared connections)
-- [Community 16](Community_16.md) (4 shared connections)
+- [Community 16](Community_16.md) (3 shared connections)
 - [Community 0](Community_0.md) (2 shared connections)
-- [Community 215](Community_215.md) (1 shared connections)
-- [Community 97](Community_97.md) (1 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
+- [Community 391](Community_391.md) (2 shared connections)
+- [Community 180](Community_180.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 404 (73%)
-- INFERRED: 153 (27%)
+- EXTRACTED: 401 (73%)
+- INFERRED: 148 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

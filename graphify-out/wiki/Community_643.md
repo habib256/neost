@@ -1,30 +1,36 @@
 # Community 643
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **keyboard_modifiers()** (6 connections) — `tools/run_libretro.py`
-- **case_keyboard_shared_sources()** (4 connections) — `tools/run_libretro.py`
-- **case_keyboard_alias()** (3 connections) — `tools/run_libretro.py`
-- **shift()** (1 connections) — `tools/run_libretro.py`
-- **Le BIOS doit voir Ctrl tant qu'au moins une des deux touches physiques reste…** (1 connections) — `tools/run_libretro.py`
-- **Le clavier et un bouton de manette tiennent la même touche Atari.** (1 connections) — `tools/run_libretro.py`
+- **ImageKey.hpp** (13 connections) — `src/util/ImageKey.hpp`
+- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
+- **hashImageBytes()** (7 connections) — `src/util/ImageKey.hpp`
+- **imageKey()** (5 connections) — `src/util/ImageKey.hpp`
+- **imageNameHash()** (5 connections) — `src/util/ImageKey.hpp`
+- **path** (2 connections)
+- **string** (2 connections)
+- **size_t** (1 connections)
 
 ## Relationships
 
-- [Community 646](Community_646.md) (4 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 140](Community_140.md) (1 shared connections)
+- [Community 545](Community_545.md) (6 shared connections)
+- [Community 235](Community_235.md) (5 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 614](Community_614.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/util/ImageKey.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 22 (67%)
+- INFERRED: 11 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

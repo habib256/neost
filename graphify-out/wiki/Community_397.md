@@ -1,56 +1,49 @@
 # Community 397
 
-> 17 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **machineIsSte()** (33 connections) — `src/core/MachineType.hpp`
-- **Hypothèses ST dans le code — ce que le TT et le Falcon remettent en cause** (10 connections) — `docs/HYPOTHESES_ST.md`
-- **.resetGlue()** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::pixelModelFrame()** (4 connections) — `src/core/ShifterMixed.cpp`
-- **3. Types de machine** (4 connections) — `docs/HYPOTHESES_ST.md`
-- **5. Vidéo, par classe** (4 connections) — `docs/HYPOTHESES_ST.md`
-- **DmaSound::hasTaiShiftRegister()** (3 connections) — `src/core/DmaSound.cpp`
-- **Shifter::pixelClockPhase()** (3 connections) — `src/core/ShifterMixed.cpp`
-- **VideoGlue::updateGlueRes()** (3 connections) — `src/core/VideoGlue.cpp`
-- **VideoGlue::vblankAtLine()** (3 connections) — `src/core/VideoGlue.cpp`
-- **1. Masques d'adresse 24 bits** (3 connections) — `docs/HYPOTHESES_ST.md`
-- **.claimsStePads()** (2 connections) — `src/core/Bus.hpp`
-- **VideoGlue::updateGlueState()** (2 connections) — `src/core/VideoGlue.cpp`
-- **border336At** (2 connections) — `src/core/Shifter.hpp`
-- **Chiffrage** (2 connections) — `docs/HYPOTHESES_ST.md`
-- **4. Le 68000, hors du cœur** (1 connections) — `docs/HYPOTHESES_ST.md`
-- **6. Divers** (1 connections) — `docs/HYPOTHESES_ST.md`
+- **testPacing()** (21 connections) — `tests/selftest_logic.cpp`
+- **AudioPacer** (15 connections) — `src/core/Pacing.hpp`
+- **7. 📦 Livraison et interface** (6 connections) — `TODO.md`
+- **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
+- **.nominalSamplesForFrame()** (4 connections) — `src/core/Pacing.hpp`
+- **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
+- **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
+- **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
+- **guestAudioRate()** (2 connections) — `src/core/Pacing.hpp`
+- **.carry()** (1 connections) — `src/core/Pacing.hpp`
+- **kMaxAdjust** (1 connections) — `src/core/Pacing.hpp`
+- **kServoDivisor** (1 connections) — `src/core/Pacing.hpp`
+- **volSmooth_** (1 connections) — `src/core/Pacing.hpp`
+- **Scène démo et outils de développement** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 319](Community_319.md) (6 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 46](Community_46.md) (3 shared connections)
-- [Community 5](Community_5.md) (3 shared connections)
-- [Community 48](Community_48.md) (3 shared connections)
-- [Community 576](Community_576.md) (3 shared connections)
-- [Community 187](Community_187.md) (3 shared connections)
-- [Community 396](Community_396.md) (3 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 451](Community_451.md) (2 shared connections)
-- [Community 556](Community_556.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
+- [Community 349](Community_349.md) (8 shared connections)
+- [Community 94](Community_94.md) (5 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
+- [Community 275](Community_275.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 719](Community_719.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HYPOTHESES_ST.md`
-- `src/core/Bus.hpp`
-- `src/core/DmaSound.cpp`
-- `src/core/MachineType.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/ShifterMixed.cpp`
-- `src/core/VideoGlue.cpp`
+- `TODO.md`
+- `src/core/Pacing.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (36%)
-- INFERRED: 44 (64%)
+- EXTRACTED: 25 (52%)
+- INFERRED: 23 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

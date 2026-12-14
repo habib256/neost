@@ -1,26 +1,44 @@
 # Community 242
 
-> 10 nodes
+> 28 nodes
 
 ## Key Concepts
 
+- **DriveSoundMix** (23 connections) — `src/audio/DriveSoundMix.hpp`
 - **DriveSoundMix.cpp** (15 connections) — `src/audio/DriveSoundMix.cpp`
 - **.load()** (9 connections) — `src/audio/DriveSoundMix.hpp`
 - **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
+- **Voice** (5 connections) — `src/audio/DriveSoundMix.hpp`
 - **joinLoop()** (3 connections) — `src/audio/DriveSoundMix.cpp`
 - **shapeClip()** (3 connections) — `src/audio/DriveSoundMix.cpp`
 - **vector** (3 connections)
 - **.loaded()** (2 connections) — `src/audio/DriveSoundMix.hpp`
+- **DriveSoundMix::reset()** (2 connections) — `src/audio/DriveSoundMix.cpp`
 - **le16()** (2 connections) — `src/audio/DriveSoundMix.cpp`
 - **le32()** (2 connections) — `src/audio/DriveSoundMix.cpp`
 - **string** (2 connections)
+- **vector** (2 connections)
+- **.reset()** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **click_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **mixGain_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **motor_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **motorLevel_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **motorRamp_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **seek_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **spin_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **spinPos_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **startup_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **gain** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 47](Community_47.md) (8 shared connections)
-- [Community 505](Community_505.md) (4 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 47](Community_47.md) (7 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 157](Community_157.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
@@ -29,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 27 (87%)
-- INFERRED: 4 (13%)
+- EXTRACTED: 51 (93%)
+- INFERRED: 4 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---
