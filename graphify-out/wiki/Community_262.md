@@ -1,55 +1,55 @@
 # Community 262
 
-> 21 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **IkbdMcu.cpp** (25 connections) — `src/io/IkbdMcu.cpp`
-- **.runMcu()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::resetMcu()** (5 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::serializeMcu()** (5 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::loadMcuRom()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::mcuLineLow()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::mcuMouse()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::receiveMcu()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::Ikbd()** (3 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::armMcuDelivery()** (3 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::mcuDelivered()** (3 connections) — `src/io/IkbdMcu.cpp`
-- **.armMcuDelivery()** (2 connections) — `src/io/Ikbd.hpp`
-- **.initClockFromHostTime()** (2 connections) — `src/io/Ikbd.hpp`
-- **.setMcuRom()** (2 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::mcuClock()** (2 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::mcuMouseReady()** (2 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::rearmMcuClock()** (2 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::runMcu()** (2 connections) — `src/io/IkbdMcu.cpp`
-- **string** (1 connections)
-- **Mfp** (1 connections)
-- **StateArchive** (1 connections)
+- **SizeT** (19 connections) — `extern/lzma/7zTypes.h`
+- **Lzma2Dec.c** (14 connections) — `extern/lzma/Lzma2Dec.c`
+- **Lzma2Dec_DecodeToDic()** (13 connections) — `extern/lzma/Lzma2Dec.c`
+- **Lzma2Decode()** (10 connections) — `extern/lzma/Lzma2Dec.c`
+- **Byte** (9 connections)
+- **Lzma2Dec_AllocateProbs()** (8 connections) — `extern/lzma/Lzma2Dec.c`
+- **Lzma2Dec_DecodeToBuf()** (8 connections) — `extern/lzma/Lzma2Dec.c`
+- **CLzma2Dec** (7 connections)
+- **Lzma2Dec_Allocate()** (6 connections) — `extern/lzma/Lzma2Dec.c`
+- **Lzma2Dec_Parse()** (6 connections) — `extern/lzma/Lzma2Dec.c`
+- **Lzma2Dec_Init()** (5 connections) — `extern/lzma/Lzma2Dec.c`
+- **Lzma2Dec_UpdateState()** (5 connections) — `extern/lzma/Lzma2Dec.c`
+- **LzmaDec_UpdateWithUncompressed()** (5 connections) — `extern/lzma/Lzma2Dec.c`
+- **Delta.c** (5 connections) — `extern/lzma/Delta.c`
+- **Delta_Decode()** (3 connections) — `extern/lzma/Delta.c`
+- **Delta_Encode()** (3 connections) — `extern/lzma/Delta.c`
+- **Lzma2Dec_GetOldProps()** (3 connections) — `extern/lzma/Lzma2Dec.c`
+- **Byte** (3 connections)
+- **Delta.h** (3 connections) — `extern/lzma/Delta.h`
+- **ELzmaFinishMode** (3 connections)
+- **ELzmaStatus** (3 connections)
+- **Delta_Init()** (2 connections) — `extern/lzma/Delta.c`
+- **CLzmaDec** (1 connections)
 
 ## Relationships
 
-- [Community 7](Community_7.md) (16 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 26](Community_26.md) (4 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 183](Community_183.md) (3 shared connections)
-- [Community 643](Community_643.md) (2 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 205](Community_205.md) (1 shared connections)
+- [Community 74](Community_74.md) (9 shared connections)
+- [Community 87](Community_87.md) (9 shared connections)
+- [Community 164](Community_164.md) (8 shared connections)
+- [Community 101](Community_101.md) (4 shared connections)
+- [Community 285](Community_285.md) (3 shared connections)
+- [Community 305](Community_305.md) (1 shared connections)
+- [Community 123](Community_123.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
-- `src/io/IkbdMcu.cpp`
+- `extern/lzma/7zTypes.h`
+- `extern/lzma/Delta.c`
+- `extern/lzma/Delta.h`
+- `extern/lzma/Lzma2Dec.c`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (84%)
-- INFERRED: 10 (16%)
+- EXTRACTED: 83 (92%)
+- INFERRED: 7 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

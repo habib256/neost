@@ -1,32 +1,36 @@
 # Community 617
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **ScreenFit** (10 connections) — `src/gui/StScreenView.cpp`
-- **fullH** (1 connections) — `src/gui/StScreenView.cpp`
-- **fullW** (1 connections) — `src/gui/StScreenView.cpp`
-- **h** (1 connections) — `src/gui/StScreenView.cpp`
-- **u0** (1 connections) — `src/gui/StScreenView.cpp`
-- **u1** (1 connections) — `src/gui/StScreenView.cpp`
-- **v0** (1 connections) — `src/gui/StScreenView.cpp`
-- **v1** (1 connections) — `src/gui/StScreenView.cpp`
-- **w** (1 connections) — `src/gui/StScreenView.cpp`
+- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
+- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
+- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
+- **vector** (2 connections)
+- **Bus** (1 connections)
+- **DmaSound** (1 connections)
+- **Scheduler** (1 connections)
+- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
 
 ## Relationships
 
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 472](Community_472.md) (2 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 410](Community_410.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StScreenView.cpp`
+- `tests/dmasound_mono_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

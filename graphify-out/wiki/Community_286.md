@@ -1,6 +1,6 @@
 # Community 286
 
-> 24 nodes
+> 23 nodes
 
 ## Key Concepts
 
@@ -11,7 +11,6 @@
 - **Interruptions et horloge** (3 connections) — `docs/TT_BRINGUP.md`
 - **Amorçage avec EmuTOS** (2 connections) — `docs/TT_BRINGUP.md`
 - **Son DMA et cache des E/S** (2 connections) — `docs/TT_BRINGUP.md`
-- **Trames SDLC sur le port LAN** (2 connections) — `docs/TT_BRINGUP.md`
 - **Balayage TT, moniteur et palette** (1 connections) — `docs/TT_BRINGUP.md`
 - **Bureau GEM en TT-low** (1 connections) — `docs/TT_BRINGUP.md`
 - **Bureau GEM en TT-medium** (1 connections) — `docs/TT_BRINGUP.md`
@@ -32,12 +31,12 @@
 ## Relationships
 
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
+- [Community 97](Community_97.md) (1 shared connections)
 - [Community 383](Community_383.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 - [Community 167](Community_167.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 27 (90%)
-- INFERRED: 3 (10%)
+- EXTRACTED: 27 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

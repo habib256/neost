@@ -1,33 +1,50 @@
 # Community 282
 
-> 9 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
-- **.selectMouseMode()** (6 connections) — `src/io/Ikbd.hpp`
-- **.syncMouseMode()** (4 connections) — `src/io/Ikbd.hpp`
-- **.stopJoystickSampling()** (3 connections) — `src/io/Ikbd.hpp`
-- **.port0ToJoystick()** (3 connections) — `src/io/Ikbd.hpp`
-- **ABS** (1 connections) — `src/io/Ikbd.hpp`
-- **CURSOR** (1 connections) — `src/io/Ikbd.hpp`
-- **OFF** (1 connections) — `src/io/Ikbd.hpp`
-- **REL** (1 connections) — `src/io/Ikbd.hpp`
+- **LineTiming** (29 connections) — `src/core/Videl.hpp`
+- **.startLine()** (10 connections) — `src/core/Videl.hpp`
+- **.verticalFlags()** (7 connections) — `src/core/Videl.hpp`
+- **VIDEL** (5 connections) — `docs/FALCON_BRINGUP.md`
+- **.linePixel()** (3 connections) — `src/core/Videl.hpp`
+- **.linePixels()** (2 connections) — `src/core/Videl.hpp`
+- **clk25** (1 connections) — `src/core/Videl.hpp`
+- **cycles** (1 connections) — `src/core/Videl.hpp`
+- **deEnd** (1 connections) — `src/core/Videl.hpp`
+- **deStart** (1 connections) — `src/core/Videl.hpp`
+- **div** (1 connections) — `src/core/Videl.hpp`
+- **flags** (1 connections) — `src/core/Videl.hpp`
+- **hEnd** (1 connections) — `src/core/Videl.hpp`
+- **hStart** (1 connections) — `src/core/Videl.hpp`
+- **pixDen** (1 connections) — `src/core/Videl.hpp`
+- **pixels** (1 connections) — `src/core/Videl.hpp`
+- **pixNum** (1 connections) — `src/core/Videl.hpp`
+- **start** (1 connections) — `src/core/Videl.hpp`
+- **units** (1 connections) — `src/core/Videl.hpp`
+- **visEnd** (1 connections) — `src/core/Videl.hpp`
+- **visStart** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (5 shared connections)
-- [Community 26](Community_26.md) (5 shared connections)
-- [Community 776](Community_776.md) (1 shared connections)
+- [Community 20](Community_20.md) (11 shared connections)
+- [Community 162](Community_162.md) (5 shared connections)
+- [Community 193](Community_193.md) (4 shared connections)
+- [Community 170](Community_170.md) (4 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 225](Community_225.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `docs/FALCON_BRINGUP.md`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (84%)
-- INFERRED: 3 (16%)
+- EXTRACTED: 34 (69%)
+- INFERRED: 15 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

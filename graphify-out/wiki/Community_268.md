@@ -1,57 +1,56 @@
 # Community 268
 
-> 23 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **media_ui_logic.cpp** (20 connections) — `tests/media_ui_logic.cpp`
-- **testAvi()** (10 connections) — `tests/media_ui_logic.cpp`
-- **MediaTitle** (6 connections) — `src/util/MediaTitle.hpp`
-- **testMediaUi()** (6 connections) — `tests/media_ui_logic.cpp`
-- **SettingEntry** (5 connections) — `src/gui/SettingsIndex.hpp`
-- **check()** (5 connections) — `tests/media_ui_logic.cpp`
-- **MediaTitle.hpp** (5 connections) — `src/util/MediaTitle.hpp`
-- **settingMatches()** (4 connections) — `src/gui/SettingsIndex.hpp`
-- **mediaTitle()** (4 connections) — `src/util/MediaTitle.hpp`
-- **le32()** (4 connections) — `tests/media_ui_logic.cpp`
-- **tag()** (4 connections) — `tests/media_ui_logic.cpp`
-- **testSettings()** (4 connections) — `tests/media_ui_logic.cpp`
-- **testTitles()** (4 connections) — `tests/media_ui_logic.cpp`
-- **testGameDisks()** (3 connections) — `tests/media_ui_logic.cpp`
-- **.frames()** (2 connections) — `src/util/AviWriter.hpp`
-- **string** (2 connections)
-- **size_t** (2 connections)
-- **vector** (2 connections)
-- **page** (2 connections) — `src/gui/SettingsIndex.hpp`
-- **label** (1 connections) — `src/gui/SettingsIndex.hpp`
-- **words** (1 connections) — `src/gui/SettingsIndex.hpp`
-- **rest** (1 connections) — `src/util/MediaTitle.hpp`
-- **title** (1 connections) — `src/util/MediaTitle.hpp`
+- **run_ste_dma_audio.py** (28 connections) — `tools/run_ste_dma_audio.py`
+- **run_game_replay.py** (16 connections) — `tools/run_game_replay.py`
+- **test_replay()** (11 connections) — `tools/run_ste_dma_audio.py`
+- **test_cartridge()** (9 connections) — `tools/run_ste_dma_audio.py`
+- **play()** (8 connections) — `tools/run_game_replay.py`
+- **compare_argv()** (7 connections) — `tools/run_game_replay.py`
+- **main()** (7 connections) — `tools/run_game_replay.py`
+- **play_snapshot()** (7 connections) — `tools/run_game_replay.py`
+- **main()** (6 connections) — `tools/run_ste_dma_audio.py`
+- **assess()** (5 connections) — `tools/run_game_replay.py`
+- **capture()** (5 connections) — `tools/run_ste_dma_audio.py`
+- **check_audio()** (5 connections) — `tools/run_ste_dma_audio.py`
+- **audio_window()** (4 connections) — `tools/run_ste_dma_audio.py`
+- **check_ack()** (3 connections) — `tools/run_ste_dma_audio.py`
+- **window()** (3 connections) — `tools/run_ste_dma_audio.py`
+- **Path** (3 connections)
+- **Path** (3 connections)
+- **Un accord pixel ne suffit pas si le CPU est arrêté ou une capture manque.** (1 connections) — `tools/run_game_replay.py`
+- **Parcours natif inspecté : aucune conclusion d'accord avec Hatari ou le matériel.** (1 connections) — `tools/run_game_replay.py`
+- **Options de compare_titles.py pour un parcours du manifeste (sans SORTIE ni…** (1 connections) — `tools/run_game_replay.py`
+- **Régression son DMA STE et Mega STE, sans oracle externe. La cartouche joue une…** (1 connections) — `tools/run_ste_dma_audio.py`
+- **bisect** (1 connections)
 
 ## Relationships
 
-- [Community 573](Community_573.md) (8 shared connections)
-- [Community 325](Community_325.md) (4 shared connections)
-- [Community 643](Community_643.md) (4 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
-- [Community 642](Community_642.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 389](Community_389.md) (8 shared connections)
+- [Community 565](Community_565.md) (8 shared connections)
+- [Community 206](Community_206.md) (6 shared connections)
+- [Community 32](Community_32.md) (6 shared connections)
+- [Community 244](Community_244.md) (5 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 327](Community_327.md) (3 shared connections)
+- [Community 204](Community_204.md) (3 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 301](Community_301.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/SettingsIndex.hpp`
-- `src/util/AviWriter.hpp`
-- `src/util/MediaTitle.hpp`
-- `tests/media_ui_logic.cpp`
+- `tools/run_game_replay.py`
+- `tools/run_ste_dma_audio.py`
 
 ## Audit Trail
 
-- EXTRACTED: 51 (84%)
-- INFERRED: 10 (16%)
+- EXTRACTED: 91 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,29 +1,25 @@
 # Community 750
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **.resume()** (5 connections) — `src/core/EmuFiber.hpp`
-- **.switchToFiber()** (3 connections) — `src/core/EmuFiber.hpp`
-- **EmuFiber::abort()** (2 connections) — `src/core/EmuFiber.cpp`
-- **function** (1 connections)
+- **retro_vfs_interface_info** (3 connections) — `src/libretro/libretro.h`
+- **iface** (1 connections) — `src/libretro/libretro.h`
+- **required_interface_version** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 423](Community_423.md) (2 shared connections)
-- [Community 59](Community_59.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (62%)
-- INFERRED: 3 (38%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

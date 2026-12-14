@@ -1,32 +1,36 @@
 # Community 575
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **HostReg** (11 connections) — `src/io/Dsp56001.hpp`
-- **CVR** (1 connections) — `src/io/Dsp56001.hpp`
-- **ICR** (1 connections) — `src/io/Dsp56001.hpp`
-- **ISR** (1 connections) — `src/io/Dsp56001.hpp`
-- **IVR** (1 connections) — `src/io/Dsp56001.hpp`
-- **RXH** (1 connections) — `src/io/Dsp56001.hpp`
-- **RXL** (1 connections) — `src/io/Dsp56001.hpp`
-- **RXM** (1 connections) — `src/io/Dsp56001.hpp`
-- **TXH** (1 connections) — `src/io/Dsp56001.hpp`
-- **TXL** (1 connections) — `src/io/Dsp56001.hpp`
-- **TXM** (1 connections) — `src/io/Dsp56001.hpp`
+- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ramForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **restarts** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **rom** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **tosOverride** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **triedTos** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **valid** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 179](Community_179.md) (1 shared connections)
+- [Community 90](Community_90.md) (2 shared connections)
+- [Community 117](Community_117.md) (2 shared connections)
+- [Community 726](Community_726.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 17 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

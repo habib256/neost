@@ -1,6 +1,6 @@
 # Community 220
 
-> 76 nodes
+> 77 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **MidiInHost::available()** (3 connections) — `src/audio/MidiInHost.cpp`
 - **MidiInHost::close()** (3 connections) — `src/audio/MidiInHost.cpp`
 - **string** (3 connections)
-- *... and 51 more nodes in this community*
+- *... and 52 more nodes in this community*
 
 ## Relationships
 
 - [Community 86](Community_86.md) (8 shared connections)
-- [Community 51](Community_51.md) (6 shared connections)
-- [Community 573](Community_573.md) (6 shared connections)
+- [Community 573](Community_573.md) (7 shared connections)
+- [Community 47](Community_47.md) (6 shared connections)
 - [Community 24](Community_24.md) (4 shared connections)
-- [Community 54](Community_54.md) (4 shared connections)
 - [Community 464](Community_464.md) (4 shared connections)
 - [Community 195](Community_195.md) (3 shared connections)
-- [Community 643](Community_643.md) (3 shared connections)
+- [Community 93](Community_93.md) (3 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
-- [Community 93](Community_93.md) (2 shared connections)
+- [Community 643](Community_643.md) (2 shared connections)
 - [Community 405](Community_405.md) (2 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
 
 ## Source Files
 
@@ -55,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 145 (85%)
+- EXTRACTED: 147 (85%)
 - INFERRED: 25 (15%)
 - AMBIGUOUS: 0 (0%)
 

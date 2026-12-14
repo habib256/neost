@@ -1,57 +1,58 @@
 # Community 573
 
-> 201 nodes
+> 195 nodes
 
 ## Key Concepts
 
-- **string** (195 connections)
-- **AppInit.cpp** (77 connections) — `src/gui/AppInit.cpp`
+- **string** (193 connections)
+- **AppLoop.cpp** (124 connections) — `src/gui/AppLoop.cpp`
+- **App.cpp** (81 connections) — `src/gui/App.cpp`
+- **AppInit.cpp** (76 connections) — `src/gui/AppInit.cpp`
+- **main_headless.cpp** (72 connections) — `src/headless/main_headless.cpp`
 - **App.hpp** (70 connections) — `src/gui/App.hpp`
-- **cstddef** (53 connections)
+- **MachineType.hpp** (54 connections) — `src/core/MachineType.hpp`
 - **MediaPages.cpp** (52 connections) — `src/gui/MediaPages.cpp`
+- **cstddef** (52 connections)
 - **StateSlots.cpp** (47 connections) — `src/gui/StateSlots.cpp`
-- **App.hpp** (45 connections) — `src/gui/App.hpp`
-- **ConfigWindow.cpp** (41 connections) — `src/gui/ConfigWindow.cpp`
+- **cmath** (47 connections)
+- **ConfigWindow.cpp** (40 connections) — `src/gui/ConfigWindow.cpp`
 - **DebugWindows.cpp** (36 connections) — `src/gui/DebugWindows.cpp`
 - **cctype** (31 connections)
 - **MidiEndpoint.hpp** (28 connections) — `src/audio/MidiEndpoint.hpp`
+- **iterator** (27 connections)
 - **imgui** (26 connections)
 - **ConfigWindow.hpp** (24 connections) — `src/gui/ConfigWindow.hpp`
-- **AppConfig.hpp** (24 connections) — `src/gui/AppConfig.hpp`
+- **AppConfig.hpp** (23 connections) — `src/gui/AppConfig.hpp`
+- **StKeys.hpp** (23 connections) — `src/gui/StKeys.hpp`
 - **UiCommon.hpp** (23 connections) — `src/gui/UiCommon.hpp`
 - **MidiInHost.hpp** (22 connections) — `src/audio/MidiInHost.hpp`
+- **media_ui_logic.cpp** (20 connections) — `tests/media_ui_logic.cpp`
 - **Theme.hpp** (20 connections) — `src/gui/Theme.hpp`
-- **deque** (20 connections)
 - **KioskMenu.cpp** (19 connections) — `src/gui/KioskMenu.cpp`
-- **MidiOutHost.hpp** (19 connections) — `src/audio/MidiOutHost.hpp`
-- **Crc32.hpp** (19 connections) — `src/util/Crc32.hpp`
-- **RomsWindow.cpp** (18 connections) — `src/gui/RomsWindow.cpp`
-- **GemdosHd.hpp** (18 connections) — `src/io/GemdosHd.hpp`
-- **map** (18 connections)
-- **string_view** (18 connections)
-- *... and 176 more nodes in this community*
+- *... and 170 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (144 shared connections)
-- [Community 643](Community_643.md) (124 shared connections)
-- [Community 405](Community_405.md) (106 shared connections)
-- [Community 54](Community_54.md) (95 shared connections)
-- [Community 415](Community_415.md) (34 shared connections)
-- [Community 4](Community_4.md) (24 shared connections)
-- [Community 223](Community_223.md) (23 shared connections)
-- [Community 24](Community_24.md) (19 shared connections)
-- [Community 1](Community_1.md) (18 shared connections)
-- [Community 319](Community_319.md) (17 shared connections)
-- [Community 93](Community_93.md) (16 shared connections)
-- [Community 150](Community_150.md) (16 shared connections)
+- [Community 757](Community_757.md) (157 shared connections)
+- [Community 405](Community_405.md) (144 shared connections)
+- [Community 643](Community_643.md) (88 shared connections)
+- [Community 54](Community_54.md) (60 shared connections)
+- [Community 410](Community_410.md) (55 shared connections)
+- [Community 751](Community_751.md) (41 shared connections)
+- [Community 167](Community_167.md) (40 shared connections)
+- [Community 24](Community_24.md) (27 shared connections)
+- [Community 223](Community_223.md) (26 shared connections)
+- [Community 4](Community_4.md) (20 shared connections)
+- [Community 296](Community_296.md) (20 shared connections)
+- [Community 47](Community_47.md) (19 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraSerialization.h`
+- `CHANGELOG.md`
 - `src/BuildInfo.hpp`
 - `src/Workstation.hpp`
 - `src/android/AndroidMenu.cpp`
+- `src/android/AndroidMenu.hpp`
 - `src/audio/DriveSound.hpp`
 - `src/audio/GmSynth.hpp`
 - `src/audio/MidiAlsa.hpp`
@@ -63,16 +64,15 @@
 - `src/audio/MidiTimecode.hpp`
 - `src/audio/MidiZones.hpp`
 - `src/audio/Mt32Synth.hpp`
-- `src/core/BitmapView.hpp`
+- `src/core/DebugReport.hpp`
 - `src/core/EmulationLevels.hpp`
 - `src/core/FirmwareCatalog.hpp`
 - `src/core/Framing.cpp`
-- `src/core/Framing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1585 (100%)
-- INFERRED: 5 (0%)
+- EXTRACTED: 1926 (100%)
+- INFERRED: 8 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

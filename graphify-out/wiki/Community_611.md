@@ -1,37 +1,42 @@
 # Community 611
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **.draw()** (12 connections) — `src/android/AndroidMenu.hpp`
-- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
-- **lowerOf()** (4 connections) — `src/android/AndroidMenu.cpp`
-- **main()** (3 connections) — `tests/android_menu_preview.cpp`
-- **.refreshDrives()** (2 connections) — `src/android/AndroidMenu.hpp`
-- **dragScroll()** (2 connections) — `src/android/AndroidMenu.cpp`
-- **string** (1 connections)
-- **ImVec2** (1 connections)
-- **ImVec4** (1 connections)
+- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
+- **vector** (7 connections)
+- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
+- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
+- **.sttBytes()** (2 connections) — `src/io/StxImage.hpp`
+- **data** (2 connections) — `src/io/StxImage.hpp`
+- **bytes** (1 connections) — `src/io/StxImage.hpp`
+- **present** (1 connections) — `src/io/StxImage.hpp`
+- **side** (1 connections) — `src/io/StxImage.hpp`
+- **track** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (5 shared connections)
-- [Community 51](Community_51.md) (4 shared connections)
-- [Community 92](Community_92.md) (3 shared connections)
-- [Community 161](Community_161.md) (1 shared connections)
-- [Community 382](Community_382.md) (1 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 152](Community_152.md) (2 shared connections)
+- [Community 759](Community_759.md) (1 shared connections)
+- [Community 470](Community_470.md) (1 shared connections)
+- [Community 690](Community_690.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 562](Community_562.md) (1 shared connections)
+- [Community 287](Community_287.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 539](Community_539.md) (1 shared connections)
+- [Community 233](Community_233.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.cpp`
-- `src/android/AndroidMenu.hpp`
-- `tests/android_menu_preview.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (77%)
-- INFERRED: 5 (23%)
+- EXTRACTED: 19 (79%)
+- INFERRED: 5 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

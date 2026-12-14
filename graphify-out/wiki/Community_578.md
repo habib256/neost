@@ -1,38 +1,40 @@
 # Community 578
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **stx_sector_dam_logic.cpp** (18 connections) — `tests/stx_sector_dam_logic.cpp`
-- **testStxSectorDam()** (9 connections) — `tests/stx_sector_dam_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **formattedTrack()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.equal()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **main()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **vector** (1 connections)
-- **count** (1 connections) — `tests/stx_sector_dam_logic.cpp`
-- **failures** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
+- **follow()** (8 connections) — `tests/hog_rig.hpp`
+- **unpark()** (7 connections) — `tests/hog_rig.hpp`
+- **park()** (6 connections) — `tests/hog_rig.hpp`
+- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
+- **bare()** (5 connections) — `tests/hog_rig.hpp`
+- **boot()** (5 connections) — `tests/hog_rig.hpp`
+- **Machine** (5 connections)
+- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
+- **resign()** (3 connections) — `tests/hog_rig.hpp`
+- **vector** (3 connections)
+- **unique_ptr** (2 connections)
 
 ## Relationships
 
-- [Community 405](Community_405.md) (7 shared connections)
-- [Community 158](Community_158.md) (3 shared connections)
-- [Community 643](Community_643.md) (3 shared connections)
-- [Community 472](Community_472.md) (2 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 643](Community_643.md) (5 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 - [Community 24](Community_24.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_sector_dam_logic.cpp`
+- `tests/hog_rig.hpp`
+- `tests/state_refusal_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 28 (65%)
+- INFERRED: 15 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

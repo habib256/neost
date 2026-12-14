@@ -1,62 +1,43 @@
 # Community 460
 
-> 50 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **.code()** (75 connections) — `tools/run_falcon_dsp.py`
-- **make_freqswitch_test.py** (9 connections) — `tools/make_freqswitch_test.py`
-- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
-- **make_poll_test.py** (9 connections) — `tools/make_poll_test.py`
-- **make_spec512_test.py** (9 connections) — `tools/make_spec512_test.py`
-- **make_vblank_test.py** (8 connections) — `tools/make_vblank_test.py`
-- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
-- **boot_disk()** (5 connections) — `tools/make_rtl_screen.py`
-- **w()** (5 connections) — `tools/make_vblank_test.py`
-- **delay()** (4 connections) — `tools/make_blankline_test.py`
-- **relative()** (4 connections) — `tools/make_blankline_test.py`
-- **w()** (4 connections) — `tools/make_poll_entry_test.py`
-- **w()** (4 connections) — `tools/make_poll_test.py`
-- **delay()** (4 connections) — `tools/make_vblank_test.py`
-- **relative()** (4 connections) — `tools/make_vblank_test.py`
-- **label()** (3 connections) — `tools/make_blankline_test.py`
-- **w()** (3 connections) — `tools/make_blankline_test.py`
-- **dbra()** (3 connections) — `tools/make_freqswitch_test.py`
-- **w()** (3 connections) — `tools/make_freqswitch_test.py`
-- **dbra()** (3 connections) — `tools/make_poll_entry_test.py`
-- **lea_pc()** (3 connections) — `tools/make_poll_entry_test.py`
-- **dbra()** (3 connections) — `tools/make_poll_test.py`
-- **lea_pc()** (3 connections) — `tools/make_poll_test.py`
-- **delay()** (3 connections) — `tools/make_rtl_screen.py`
-- **w()** (3 connections) — `tools/make_rtl_screen.py`
-- *... and 25 more nodes in this community*
+- **Six relevés du fer attendent encore NeoST** (10 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **.dacTable()** (9 connections) — `src/core/YM2149.hpp`
+- **Trois relevés ST/STE nouveaux départagent déjà NeoST et Hatari** (4 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **rapport.md** (2 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Le son : loi de volume YM et fréquence DMA** (2 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Prochaines étapes pour NeoST, par priorité** (2 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Tableau de décision des candidats nouveaux** (2 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Ce qui manque presque partout : le binaire, la licence ou le fer** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Conclusion** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Le CPU nu plafonne au grade D** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Le hardscroll de 4 px de Paulo Simoes, relevé sur deux STF** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Les captures OSSC des bordures d'overscan** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **NeoST exploite déjà neuf sources, dont deux seulement à l'échelon `hardware`** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Recherches non abouties** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
 
 ## Relationships
 
-- [Community 19](Community_19.md) (48 shared connections)
-- [Community 117](Community_117.md) (11 shared connections)
-- [Community 389](Community_389.md) (6 shared connections)
-- [Community 108](Community_108.md) (4 shared connections)
-- [Community 683](Community_683.md) (4 shared connections)
-- [Community 684](Community_684.md) (4 shared connections)
-- [Community 693](Community_693.md) (2 shared connections)
-- [Community 740](Community_740.md) (1 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 700](Community_700.md) (1 shared connections)
+- [Community 707](Community_707.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_blankline_test.py`
-- `tools/make_freqswitch_test.py`
-- `tools/make_poll_entry_test.py`
-- `tools/make_poll_test.py`
-- `tools/make_rtl_screen.py`
-- `tools/make_spec512_test.py`
-- `tools/make_vblank_test.py`
-- `tools/run_falcon_dsp.py`
+- `docs/archive/recherche-2026-12-10/rapport.md`
+- `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 87 (54%)
-- INFERRED: 74 (46%)
+- EXTRACTED: 15 (65%)
+- INFERRED: 8 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

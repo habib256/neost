@@ -1,43 +1,50 @@
 # Community 248
 
-> 12 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **testHostFrontend()** (12 connections) — `tests/host_frontend_logic.cpp`
-- **KeyGate** (8 connections) — `src/gui/StKeys.hpp`
-- **MenuInputGate** (3 connections) — `src/gui/NavRepeat.hpp`
-- **.filter()** (3 connections) — `src/gui/NavRepeat.hpp`
-- **.release()** (3 connections) — `src/gui/StKeys.hpp`
-- **.hold()** (2 connections) — `src/gui/StKeys.hpp`
-- **.keep()** (2 connections) — `src/gui/StKeys.hpp`
-- **pair** (1 connections)
-- **vector** (1 connections)
-- **blocked_** (1 connections) — `src/gui/NavRepeat.hpp`
-- **holding_** (1 connections) — `src/gui/StKeys.hpp`
-- **kept_** (1 connections) — `src/gui/StKeys.hpp`
+- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
+- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
+- **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
+- **Blitter** (2 connections)
+- **Bus** (2 connections)
+- **Cpu68k** (2 connections)
+- **Scheduler** (2 connections)
+- **Mfp** (1 connections)
+- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **writeBeforeService** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **writeCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
 
 ## Relationships
 
-- [Community 93](Community_93.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 564](Community_564.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
+- [Community 472](Community_472.md) (4 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/NavRepeat.hpp`
-- `src/gui/StKeys.hpp`
-- `tests/host_frontend_logic.cpp`
+- `tests/blitter_rmw_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (52%)
-- INFERRED: 12 (48%)
+- EXTRACTED: 35 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

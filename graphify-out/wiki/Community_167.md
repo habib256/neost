@@ -1,67 +1,78 @@
 # Community 167
 
-> 27 nodes
+> 148 nodes
 
 ## Key Concepts
 
+- **appInit()** (104 connections) — `src/gui/AppInit.cpp`
+- **consumeMediaRequests()** (54 connections) — `src/gui/AppLoop.cpp`
+- **.machineType()** (52 connections) — `src/core/Machine.hpp`
+- **App::applyConfig()** (43 connections) — `src/gui/App.cpp`
 - **TtScsi** (41 connections) — `src/io/TtScsi.hpp`
+- **applyRequests()** (21 connections) — `src/gui/AppLoop.cpp`
+- **string** (20 connections)
+- **resolveData()** (18 connections) — `src/gui/App.cpp`
+- **machineName()** (17 connections) — `src/core/MachineType.hpp`
+- **.colorMonitor()** (16 connections) — `src/io/Mfp.hpp`
+- **switchRom()** (16 connections) — `src/android/main_android.cpp`
+- **present()** (16 connections) — `src/gui/LevelsWindow.cpp`
+- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
+- **.openWorkstationPreset()** (14 connections) — `src/gui/App.hpp`
+- **.falconNvram()** (14 connections) — `src/core/Bus.hpp`
+- **string** (14 connections)
+- **.resolvePath()** (13 connections) — `src/gui/App.hpp`
+- **.eject()** (13 connections) — `src/io/Fdc.hpp`
+- **.setClocks()** (13 connections) — `src/core/Machine.hpp`
+- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
+- **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
 - **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
-- **.mount()** (11 connections) — `src/io/TtScsi.hpp`
-- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
-- **.setOverlayOrigin()** (8 connections) — `src/io/Acsi.hpp`
-- **.Tt()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.connectScsiCdRom()** (7 connections) — `src/core/Machine.hpp`
-- **.unmount()** (6 connections) — `src/io/TtScsi.hpp`
-- **.disconnectScsiCdRom()** (5 connections) — `src/core/Machine.hpp`
-- **.reset()** (5 connections) — `src/io/TtScsi.hpp`
-- **.resetDmac()** (4 connections) — `src/io/TtScsi.hpp`
-- **.resetDmac()** (4 connections) — `src/io/TtScsi.hpp`
-- **.setOverlayOrigin()** (4 connections) — `src/io/Ncr5380.hpp`
-- **.setWriteOverlay()** (4 connections) — `src/io/Ncr5380.hpp`
-- **.dmaControlReg()** (2 connections) — `src/io/TtScsi.hpp`
-- **.dmaCount()** (2 connections) — `src/io/TtScsi.hpp`
-- **.dmaPointer()** (2 connections) — `src/io/TtScsi.hpp`
-- **TtScsi::resetDmac()** (2 connections) — `src/io/TtScsi.cpp`
-- **string** (2 connections)
-- **2026-12-04 — Falcon030 : SCSI 5380 par le DMA ST ; TT : MC68881 au choix** (2 connections) — `CHANGELOG.md`
-- **array** (1 connections)
-- **string** (1 connections)
-- **Ncr5380** (1 connections)
-- **count_** (1 connections) — `src/io/TtScsi.hpp`
-- **dmaControl_** (1 connections) — `src/io/TtScsi.hpp`
-- *... and 2 more nodes in this community*
+- **consumeStorageRequests()** (12 connections) — `src/gui/AppLoop.cpp`
+- **Quartz** (11 connections) — `src/core/Pacing.hpp`
+- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
+- *... and 123 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (12 shared connections)
-- [Community 545](Community_545.md) (11 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 548](Community_548.md) (8 shared connections)
-- [Community 103](Community_103.md) (5 shared connections)
-- [Community 172](Community_172.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 82](Community_82.md) (3 shared connections)
-- [Community 51](Community_51.md) (3 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 91](Community_91.md) (2 shared connections)
+- [Community 10](Community_10.md) (72 shared connections)
+- [Community 54](Community_54.md) (55 shared connections)
+- [Community 573](Community_573.md) (40 shared connections)
+- [Community 47](Community_47.md) (33 shared connections)
+- [Community 117](Community_117.md) (27 shared connections)
+- [Community 751](Community_751.md) (25 shared connections)
+- [Community 40](Community_40.md) (20 shared connections)
+- [Community 64](Community_64.md) (19 shared connections)
+- [Community 172](Community_172.md) (17 shared connections)
+- [Community 1](Community_1.md) (15 shared connections)
+- [Community 103](Community_103.md) (13 shared connections)
+- [Community 226](Community_226.md) (12 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `src/Workstation.hpp`
 - `src/android/main_android.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/DebugReport.cpp`
+- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/io/Acsi.hpp`
-- `src/io/Ncr5380.hpp`
-- `src/io/TtScsi.cpp`
-- `src/io/TtScsi.hpp`
-- `tests/tt_scsi_overlay_logic.cpp`
+- `src/core/MachineType.hpp`
+- `src/core/Pacing.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppConfig.hpp`
+- `src/gui/AppInit.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/HeatMapHarness.cpp`
+- `src/gui/LevelsWindow.cpp`
+- `src/gui/MediaPages.cpp`
+- `src/gui/PrinterWindow.cpp`
+- `src/headless/main_headless.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (50%)
-- INFERRED: 56 (50%)
+- EXTRACTED: 360 (40%)
+- INFERRED: 546 (60%)
 - AMBIGUOUS: 0 (0%)
 
 ---

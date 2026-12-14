@@ -1,41 +1,41 @@
 # Community 360
 
-> 13 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **.closeFileHandle()** (11 connections) — `src/io/GemdosHd.hpp`
 - **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
 - **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
+- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.setAutoStart()** (4 connections) — `src/io/GemdosHd.hpp`
 - **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
-- **.replaceForcedTarget()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.unforceFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
 - **time_t** (3 connections)
-- **.closeInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.forgetInfHandles()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
 - **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
-- **errno2gemdos()** (2 connections) — `src/io/GemdosHd.cpp`
 - **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
 
 ## Relationships
 
-- [Community 200](Community_200.md) (10 shared connections)
-- [Community 17](Community_17.md) (9 shared connections)
-- [Community 487](Community_487.md) (2 shared connections)
+- [Community 17](Community_17.md) (7 shared connections)
+- [Community 200](Community_200.md) (5 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
-- [Community 381](Community_381.md) (1 shared connections)
+- [Community 690](Community_690.md) (1 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 487](Community_487.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/HATARI_DIVERGENCES.md`
 - `src/io/GemdosHd.cpp`
 - `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (73%)
-- INFERRED: 10 (27%)
+- EXTRACTED: 17 (61%)
+- INFERRED: 11 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

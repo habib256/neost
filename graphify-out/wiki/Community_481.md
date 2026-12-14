@@ -1,6 +1,6 @@
 # Community 481
 
-> 13 nodes
+> 11 nodes
 
 ## Key Concepts
 
@@ -11,27 +11,25 @@
 - **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
 - **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
 - **.setFalconWiring()** (4 connections) — `src/io/Mfp.hpp`
-- **.onFalconScsiEvent()** (3 connections) — `src/io/Fdc.hpp`
 - **.setPclkHz()** (3 connections) — `src/io/Scc.hpp`
-- **SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner)** (2 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Falcon à 68040 générique — `Cpu68k.cpp`, `Bus.hpp` ↔ `tos.c`, `cpu/memory.c`, `ioMemTabFalcon.c` @ `36a8acf0`** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 174](Community_174.md) (7 shared connections)
-- [Community 12](Community_12.md) (4 shared connections)
-- [Community 415](Community_415.md) (3 shared connections)
+- [Community 12](Community_12.md) (6 shared connections)
+- [Community 499](Community_499.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 13](Community_13.md) (2 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
 - [Community 472](Community_472.md) (1 shared connections)
 - [Community 85](Community_85.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
 - [Community 64](Community_64.md) (1 shared connections)
 - [Community 193](Community_193.md) (1 shared connections)
-- [Community 732](Community_732.md) (1 shared connections)
-- [Community 363](Community_363.md) (1 shared connections)
 
 ## Source Files
 
@@ -44,8 +42,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 25 (56%)
-- INFERRED: 20 (44%)
+- EXTRACTED: 23 (55%)
+- INFERRED: 19 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

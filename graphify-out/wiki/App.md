@@ -1,6 +1,6 @@
 # App
 
-> God node · 351 connections · `src/gui/App.hpp`
+> God node · 333 connections · `src/gui/App.hpp`
 
 **Community:** [Community 1](Community_1.md)
 
@@ -8,7 +8,6 @@
 
 ### contains
 - App.cpp `EXTRACTED`
-- App.hpp `EXTRACTED`
 - App.hpp `EXTRACTED`
 - HeatKeyOwner `EXTRACTED`
 
@@ -56,7 +55,7 @@
 - .persistedDomains() `EXTRACTED`
 - App::midiRingApply() `EXTRACTED`
 - .addStateMsg() `EXTRACTED`
-- *…and 41 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 24 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - Config `EXTRACTED`

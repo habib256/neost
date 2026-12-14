@@ -12,9 +12,9 @@
 - **HeatWindow** (18 connections)
 - **statusLine()** (17 connections) — `src/gui/HeatMapWindow.cpp`
 - **App** (14 connections)
+- **.frameCycles()** (13 connections) — `src/core/Machine.hpp`
 - **heatOpenCell()** (12 connections) — `src/gui/HeatMapWindow.cpp`
 - **gotoText()** (10 connections) — `src/gui/HeatMapWindow.cpp`
-- **.nameFor()** (9 connections) — `src/core/Symbols.hpp`
 - **exportMap()** (9 connections) — `src/gui/HeatMapWindow.cpp`
 - **freezeNow()** (9 connections) — `src/gui/HeatMapWindow.cpp`
 - **heatSetWatch()** (9 connections) — `src/gui/HeatMapWindow.cpp`
@@ -34,20 +34,21 @@
 ## Relationships
 
 - [Community 221](Community_221.md) (21 shared connections)
-- [Community 643](Community_643.md) (15 shared connections)
-- [Community 27](Community_27.md) (9 shared connections)
-- [Community 185](Community_185.md) (7 shared connections)
-- [Community 54](Community_54.md) (7 shared connections)
-- [Community 745](Community_745.md) (6 shared connections)
-- [Community 573](Community_573.md) (5 shared connections)
-- [Community 545](Community_545.md) (4 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
+- [Community 643](Community_643.md) (12 shared connections)
+- [Community 573](Community_573.md) (8 shared connections)
+- [Community 745](Community_745.md) (8 shared connections)
+- [Community 27](Community_27.md) (7 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 47](Community_47.md) (5 shared connections)
+- [Community 185](Community_185.md) (5 shared connections)
+- [Community 412](Community_412.md) (4 shared connections)
+- [Community 216](Community_216.md) (4 shared connections)
 - [Community 146](Community_146.md) (3 shared connections)
-- [Community 36](Community_36.md) (3 shared connections)
-- [Community 412](Community_412.md) (3 shared connections)
+- [Community 167](Community_167.md) (3 shared connections)
 
 ## Source Files
 
+- `src/core/Machine.hpp`
 - `src/core/Symbols.hpp`
 - `src/gui/DebugWindows.cpp`
 - `src/gui/HeatMapCanvas.cpp`
@@ -56,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 221 (74%)
-- INFERRED: 78 (26%)
+- EXTRACTED: 219 (73%)
+- INFERRED: 82 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

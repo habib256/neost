@@ -4,33 +4,28 @@
 
 ## Key Concepts
 
-- **AviWriter.cpp** (12 connections) — `src/util/AviWriter.cpp`
-- **.put()** (8 connections) — `src/util/AviWriter.hpp`
-- **.u32()** (6 connections) — `src/util/AviWriter.hpp`
-- **.chunk()** (5 connections) — `src/util/AviWriter.hpp`
-- **.video()** (5 connections) — `src/util/AviWriter.hpp`
-- **AviWriter::close()** (5 connections) — `src/util/AviWriter.cpp`
-- **AviWriter::header()** (5 connections) — `src/util/AviWriter.cpp`
-- **.u16()** (4 connections) — `src/util/AviWriter.hpp`
-- **size_t** (4 connections)
+- **Domain** (10 connections) — `src/core/Crossbar.hpp`
+- **clock** (1 connections) — `src/core/Crossbar.hpp`
+- **den** (1 connections) — `src/core/Crossbar.hpp`
+- **epoch** (1 connections) — `src/core/Crossbar.hpp`
+- **n** (1 connections) — `src/core/Crossbar.hpp`
+- **num** (1 connections) — `src/core/Crossbar.hpp`
+- **slot** (1 connections) — `src/core/Crossbar.hpp`
+- **ticks** (1 connections) — `src/core/Crossbar.hpp`
+- **words** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 325](Community_325.md) (12 shared connections)
-- [Community 268](Community_268.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 643](Community_643.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 
 ## Source Files
 
-- `src/util/AviWriter.cpp`
-- `src/util/AviWriter.hpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (83%)
-- INFERRED: 6 (17%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

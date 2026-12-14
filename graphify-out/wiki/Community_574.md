@@ -1,38 +1,49 @@
 # Community 574
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **stx_deleted_track_logic.cpp** (16 connections) — `tests/stx_deleted_track_logic.cpp`
-- **testStxDeletedTrack()** (7 connections) — `tests/stx_deleted_track_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_deleted_track_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
-- **formattedTrack()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **main()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **vector** (1 connections)
-- **count** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **failures** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
+- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
+- **falconCpuIs040()** (7 connections) — `src/core/MachineType.hpp`
+- **falconCpuName()** (7 connections) — `src/core/MachineType.hpp`
+- **.setFalconCpu()** (5 connections) — `src/core/Cpu68k.hpp`
+- **.setFalcon040()** (4 connections) — `src/core/Bus.hpp`
+- **.setFalconCpu()** (4 connections) — `src/core/Bus.hpp`
+- **Cpu68k::falconCpu()** (3 connections) — `src/core/Cpu68k.cpp`
+- **Dfb1** (1 connections) — `src/core/MachineType.hpp`
+- **Mc68030** (1 connections) — `src/core/MachineType.hpp`
+- **Mc68040** (1 connections) — `src/core/MachineType.hpp`
+- **Mc68LC040** (1 connections) — `src/core/MachineType.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (7 shared connections)
-- [Community 472](Community_472.md) (2 shared connections)
-- [Community 175](Community_175.md) (2 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 643](Community_643.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 167](Community_167.md) (4 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 415](Community_415.md) (2 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 419](Community_419.md) (1 shared connections)
+- [Community 751](Community_751.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_deleted_track_logic.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 27 (56%)
+- INFERRED: 21 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---
