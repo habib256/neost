@@ -1747,6 +1747,19 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   pendant l'actualisation et relève le résultat sans attendre le scan. Un balayage
   périodique long pouvait vider l'anneau audio même si la boucle rattrapait ensuite
   son retard et affichait 50 trames/s en moyenne.
+- **Tests YM2149** — `testYmEnvelopeShapes` vérifie les 16 formes sur la sortie
+  brute du DAC, repli et maintien compris. `testYmAudioBlocks` vérifie que le
+  découpage des blocs audio conserve les échantillons, avec changement de bruit
+  et réécriture de R13. Ces scénarios s’inspirent des
+  [tests de Jens](https://github.com/jenska/ym2149/tree/2c482fbd656cd2264f274400615668351dc2d03b/emulation).
+  Deux différences comptent pour comparer les résultats. [D] Dans cette version,
+  `tables.go:9` et `chip.go:210–223,462–480` avancent le compteur du bruit à
+  250 kHz pour 2 MHz, et `chip.go:454–459` lit les bits 6 et 7 à 1 comme des entrées.
+  [B] Yamaha YM2149, sept. 1992, § (2) et (3) p. 6, table 4 p. 8 (SHA-256
+  `a4b946bf525fc1a7c6dec9e7662ce2342d3a3c627f980c7c3b1a396df7e91d20`).
+  La fiche donne 125 kHz avant division par la période du bruit et 0 pour
+  une entrée. NeoST applique cette cadence. La direction des ports reste
+  partiellement modélisée dans `YM2149.hpp`.
 - **YM2149** : 3 voies carrées + bruit, enveloppe (R11-13, formes via Continue/Attack/
   Alternate/Hold), vitesse d'enveloppe corrigée (diviseur de pas). Backend miniaudio (CoreAudio).
   **`YM2149::reset()`** remet tous les registres à 0 (volumes 0 = SILENCE) et est appelé par
@@ -2826,6 +2839,14 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   Préparation de tous les handles avant commit, après validation des puces.
   Le contenu des fichiers hôtes reste extérieur à l'état. Échecs de sauvegarde
   remontés au GUI et au serveur, ancien slot serveur conservé.
+- **Recherche dans Memory (hex)** — saisir des paires hexadécimales
+  (`4E 75`, `6? ??`) ou décocher **Hex** pour chercher du texte exact.
+  **Find** examine jusqu’à 1 Mio de positions depuis la base. **Find next**
+  repart un octet après le résultat ou poursuit dans le Mio suivant.
+  Le surlignage couvre le motif entier (64 octets maximum). Un octet
+  inaccessible interrompt même un joker. La recherche utilise les mêmes
+  lectures sans effet de bord que l’affichage. Inspiration pour les masques
+  et la recherche successive, [memfind du fork Hatari de krona2k](https://github.com/krona2k/hatari_hrdb_gdb/blob/1af594f8edbe5978658306425a999522099c15ea/src/debug/remotedebug.c#L1173).
 - **Débogueur interactif — breakpoints, watchpoints, pas-à-pas, symboles (2026-07-11)** :
   réutilise le `Debugger` intégré de Moira (conteneur `Guards`). **Breakpoints PC**
   « break-before » (pré-check dans `Cpu68k::run`, coût nul si aucun ; skip-once à la

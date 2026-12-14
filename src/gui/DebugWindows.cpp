@@ -18,6 +18,7 @@
 
 #include "core/HeatMapView.hpp"
 #include "core/WatchSpec.hpp"
+#include "core/MemorySearch.hpp"
 #include "core/BitmapView.hpp"
 #include "core/DebugReport.hpp"
 #include "core/Machine.hpp"
@@ -75,30 +76,81 @@ void drawHexViewer(App& A, Bus& bus) {
     // champ garde le focus.
     if (ImGui::IsItemDeactivated())
         ImGui::SetWindowFocus(nullptr);
-    if (A.hexMarkLen) {
-        ImGui::SameLine();
-        ImGui::TextDisabled("marked $%0*X", digits, A.hexMark);
-    }
-    // Molette sur la fenêtre : trois lignes par cran.
-    // Les petits deltas d'un trackpad s'accumulent : tronqués un à un, ils ne
-    // faisaient jamais bouger la vue (hv::wheelRows).
-    static float wheelRest = 0.0f;
-    if (ImGui::IsWindowHovered(ImGuiHoveredFlags_ChildWindows) && ImGui::GetIO().MouseWheel != 0.0f) {
-        const int64_t d = -neost::heatview::wheelRows(ImGui::GetIO().MouseWheel * 3.0f, wheelRest) * int64_t(kRowBytes);
-        base = uint32_t(std::clamp<int64_t>(int64_t(base) + d, 0, int64_t(mask)));
-    }
-    // Borne haute : la dernière ligne ne déborde pas de l'espace d'adresses.
-    base &= ~(kRowBytes - 1);
-    base = std::min(base & mask, (mask - (page - 1)) & ~(kRowBytes - 1));
-    A.hexBase = base;
     // Lecture sans effet de bord : la RAM vue par la MMU, la ROM, la cartouche, la
-    // TT-RAM ; les registres d'E/S et les trous restent « -- », jamais dispatchés.
+    // TT-RAM et registres DFB lisibles par peek. Les trous interrompent la recherche.
     // $0-$7 : le CPU y lit les vecteurs reset de la ROM (Bus::peek8, cf. read8Slow).
     auto peekCpu = [&](uint32_t a, uint8_t& v) {
         if (!bus.peekMapped8(a, v)) return false;
         if (a < 8) v = bus.peek8(a);
         return true;
     };
+    // Recherche bornée à un Mio de positions par clic, même sur le TT.
+    static char query[192] = "";
+    static bool hex = true;
+    static uint64_t next = 0;
+    static std::string status;
+    const bool reset = jump || ImGui::IsItemEdited() || base != A.hexBase;
+    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 14);
+    const bool enter = ImGui::InputTextWithHint("##memfind", hex ? "4E 75 or 6? ??" : "Text (exact bytes)",
+                                               query, sizeof query, ImGuiInputTextFlags_EnterReturnsTrue);
+    const bool edited = ImGui::IsItemEdited();
+    if (ImGui::IsItemDeactivated()) ImGui::SetWindowFocus(nullptr);
+    ImGui::SameLine();
+    if (ImGui::Checkbox("Hex", &hex) || reset || edited) {
+        if (!jump && !status.empty()) A.hexMarkLen = 0;
+        status.clear();
+    }
+    ImGui::SameLine();
+    const uint64_t limit = uint64_t(mask) + 1;
+    const bool atEnd = !status.empty() && next >= limit;
+    if (ImGui::Button(status.empty() ? "Find" : atEnd ? "From start" : "Find next") || enter) {
+        const auto pattern = neost::MemoryPattern::parse(query, hex);
+        if (!pattern) {
+            status.clear();
+            ImGui::OpenPopup("Invalid pattern");
+        } else {
+            const uint64_t start = status.empty() ? (base & mask) : atEnd ? 0 : next;
+            const uint64_t stop = std::min(limit, start + (1u << 20));
+            const auto hit = pattern->find(start, std::min(limit, stop + pattern->size - 1), peekCpu);
+            char message[80];
+            if (hit) {
+                A.hexMark = *hit;
+                A.hexMarkLen = pattern->size;
+                base = *hit - std::min(*hit, 4 * kRowBytes);
+                next = uint64_t(*hit) + 1;
+                std::snprintf(message, sizeof message, "Found at $%0*X", digits, *hit);
+            } else {
+                A.hexMarkLen = 0;
+                next = stop;
+                std::snprintf(message, sizeof message, "No match from $%0*X through $%0*X",
+                              digits, uint32_t(start), digits, uint32_t(stop - 1));
+            }
+            status = message;
+        }
+    }
+    theme::tooltip("Search up to 1 MiB from the base address. Use ? for any hex digit. Up to 64 bytes.");
+    if (ImGui::BeginPopup("Invalid pattern")) {
+        ImGui::TextUnformatted(hex ? "Enter 1-64 hex pairs, e.g. 4E ?? 60." : "Enter 1-64 bytes of text.");
+        ImGui::EndPopup();
+    }
+    if (!status.empty()) ImGui::TextUnformatted(status.c_str());
+    else if (A.hexMarkLen) ImGui::TextDisabled("Marked $%0*X", digits, A.hexMark);
+    // Molette sur la fenêtre : trois lignes par cran.
+    // Les petits deltas d'un trackpad s'accumulent : tronqués un à un, ils ne
+    // faisaient jamais bouger la vue (hv::wheelRows).
+    static float wheelRest = 0.0f;
+    if (ImGui::IsWindowHovered(ImGuiHoveredFlags_ChildWindows) && ImGui::GetIO().MouseWheel != 0.0f) {
+        const int64_t d = -neost::heatview::wheelRows(ImGui::GetIO().MouseWheel * 3.0f, wheelRest) * int64_t(kRowBytes);
+        if (d && !status.empty()) {
+            status.clear();
+            A.hexMarkLen = 0;
+        }
+        base = uint32_t(std::clamp<int64_t>(int64_t(base) + d, 0, int64_t(mask)));
+    }
+    // Borne haute : la dernière ligne ne déborde pas de l'espace d'adresses.
+    base &= ~(kRowBytes - 1);
+    base = std::min(base & mask, (mask - (page - 1)) & ~(kRowBytes - 1));
+    A.hexBase = base;
     ImDrawList* dl = ImGui::GetWindowDrawList();
     ImGui::PushFont(A.monoFont, 0.0f);
     for (uint32_t row = 0; row < kRows; ++row) {

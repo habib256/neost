@@ -70,6 +70,10 @@ CASES = {
     "rewind-timeline": (palette("open rewind") + click("rewind>Keep the last moments in memory") + ["wait 260",
                         "item rewind>##timeline", "wait 3", "click left", "wait 6"], ["[rewind] Back"], []),
     # À l'arrêt l'émulation n'avance plus, seules les trames de l'interface comptent : le script finit par la reprise.
+    "memory-find": (palette("open memory") + click("Memory (hex)>##memfind")
+                    + ["type ????", "wait 3", "key enter", "wait 4", "state first-match"]
+                    + click("Memory (hex)>Find next"),
+                    ["mark=$000000/2", "mark=$000001/2"], []),
     "debugger-margin": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 5", "key ctrl+alt+n", "wait 5",
                         "item ##margin", "wait 2", "click left", "wait 3", "click left", "wait 3", "key ctrl+alt+p", "wait 5"],
                         [], []),
