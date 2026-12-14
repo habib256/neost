@@ -48,6 +48,24 @@ CASES = {
                                                                             "click left", "wait 4"], [], []),
     "configuration-interface": (palette("interface accent") + click("Configuration>Red (Fuji)")
                                 + click("Configuration>100 %"), [], []),
+    "workstation": (palette("workstation") + click("Configuration>NatFeats") +
+                    click("Configuration>fVDI virtual display") +
+                    click("Configuration>*Apply and restart") +
+                    ["item Configuration>Mount HostFS at P:", "wait 2"],
+                    ["[workstation] settings applied; restarting machine"], []),
+    "workstation-hostfs": (palette("workstation") + click("Configuration>Mount HostFS at P:") +
+                           click("Configuration>##hostfs-directory") + ["type {hostfs}", "wait 4"] +
+                           click("Configuration>*Apply and restart") +
+                           click("Configuration>Allow HostFS writes") +
+                           click("Configuration>*Apply and restart"),
+                           ["[workstation] HostFS on P: (read-only)", "[workstation] HostFS on P: (read/write)"], []),
+    "workstation-model-menu": (palette("1440x900 ocean") + ["inwin Install Workstation", "wait 2"] +
+                               click("Install Workstation>Copy install command") +
+                               click("Install Workstation>Close") +
+                               palette("1920x1080 graphite") + ["inwin Install Workstation", "wait 2"] +
+                               click("Install Workstation>Close"),
+                               ["[workstation] ws-ocean: not installed", "[workstation] ws-graphite: not installed"],
+                               ["[main] model ws-"]),
     "escape-closes-palette": (["key ctrl+alt+k", "wait 4", "type zzz", "wait 3", "key escape", "wait 4"]
                               + palette("open about") + ["item about>*Copy for a bug report", "wait 2"], [], []),
     "open-and-start": (["key ctrl+alt+o", "wait 10"], ["[open]", "opened_a.msa"], ["No file chooser"]),
@@ -106,11 +124,20 @@ EXPECTED_FAILED = ("This slot is empty",)
 
 def run(gui, name, commands, expected, forbidden):
     args = [gui, ROM, "--no-config", "--verbose", "--run-frames", str(FRAMES.get(name, 420))]
-    for command in commands + ["state journey-end"]:                       # une commande due attend la fin de la précédente
-        args += ["--heat-at", "60", command]
     with tempfile.TemporaryDirectory(prefix="neost-gui-windows-") as tmp:
+        hostfs = Path(tmp) / "share"
+        if name == "workstation-hostfs":
+            hostfs.mkdir()
+        for command in commands + ["state journey-end"]:                    # une commande due attend la fin de la précédente
+            args += ["--heat-at", "60", command.replace("{hostfs}", str(hostfs))]
         cwd = ROOT
         disk_dir = Path(tmp)
+        if name == "workstation-model-menu":
+            # Isoler la recherche des profils pour tester l'aide sans les installations locales.
+            cwd = disk_dir
+            copy = cwd / Path(gui).name
+            shutil.copy2(Path(gui).resolve(), copy)
+            args[:2] = [str(copy), str(ROOT / ROM)]
         if name == "mounted-media-lock":
             # La bibliothèque doit indexer les copies inscriptibles du banc.
             cwd = disk_dir

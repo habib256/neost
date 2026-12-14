@@ -44,10 +44,9 @@ Dans cet ordre. Les critères et dépendances de chaque chantier figurent dans s
 
 | # | Axe | Pourquoi | Premier chantier | Items |
 | --- | --- | --- | --- | --- |
-| 1 | **Fidélité du STE sur documents Atari** | Deux écarts se tranchent avec les sources en main. | Le retard de TAI (plein écran avec scroll fin réglé le 2026-12-12 : *E605*, *Big Wobble*, *Tekila*). | § 3.1 « STE : écritures du compteur vidéo pendant DE » · § 3.4 « Retard de TAI par le 74LS164 U900 sur STE » |
-| 2 | **Preuve croisée à plusieurs émulateurs** | Hatari est le seul témoin automatique ; Steem SSE est un code indépendant. | Comparer le code et le comportement de Steem SSE 4.2.1 ; puis recenser les grades au palier `fast`. | § 5.1 « Steem SSE, second témoin » · § 5.4 « Recensement des grades du code » |
-| 3 | **Station de travail : TT, Mega STE, FreeMiNT** | FreeMiNT, XaAES, réseau et USB fonctionnent ; il manque la haute résolution en couleurs. | Réunir les documents de l'ET4000 et de la Nova, puis une seule carte VME. | § 6 « Cartes graphiques VME » |
-| 4 | **Accès sans installation : web et libretro** | Un onglet fermé par erreur perd le travail sur C: et D:. | Garder `/hd` dans le navigateur ; puis RetroArch sur des appareils. | § 7 « Web : le travail des étudiants survit au rechargement » · « Le module dans un vrai RetroArch » |
+| 1 | **Preuve croisée à plusieurs émulateurs** | Hatari est le seul témoin automatique ; Steem SSE est un code indépendant. | Comparer le code et le comportement de Steem SSE 4.2.1 ; puis recenser les grades au palier `fast`. | § 5.1 « Steem SSE, second témoin » · § 5.4 « Recensement des grades du code » |
+| 2 | **Station de travail : TT, Mega STE, FreeMiNT** | GEM en 1024 × 768 × 32 via fVDI et en 16 ou 256 couleurs sur Nova. | Qualifier le redessin et le changement de mode sous XaAES. | § 6 « Cartes graphiques VME » |
+| 3 | **Accès sans installation : web et libretro** | Un onglet fermé par erreur perd le travail sur C: et D:. | Garder `/hd` dans le navigateur ; puis RetroArch sur des appareils. | § 7 « Web : le travail des étudiants survit au rechargement » · « Le module dans un vrai RetroArch » |
 
 Propositions encore ouvertes, hors de ces axes : démos du Falcon comme juges (§ 10, attend une capture), kit de
 mesure pour les possesseurs (§ 5.3), horloge vidéo externe du Falcon (§ 10).
@@ -326,12 +325,6 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   (C528-C536 = 8,2 nF [B] ; the-st annonce 6,8 nF d'après un magazine, à tort). Code de mixage 00 :
   la fiche dit « OPEN », l'addendum STE −12 dB (NeoST suit l'addendum) ; tranché par le routage de
   la feuille 5.
-- **Retard de TAI par le 74LS164 U900 sur STE** · P2 ⭘ · [D → B] — [B] schéma STE C300780-001 rév. A,
-  feuille 2 (`extern/mistery/doc`) : XSINT passe par U211A puis U900 cadencé par CLK2, sortie QH
-  (broche 13) vers TAI (broche 19) ; un front arrive ~4 µs (~32 cycles) plus tard, l'autre est
-  immédiat (remise à zéro). NeoST ne le modélise que sur TT (`DmaSound.cpp`, `DmaSound.hpp`) et
-  `docs/HATARI_MAPPING.md` le dit non émulé ; Hatari le réserve aux « later revisions », ce que la
-  rév. A contredit. Lire la polarité sur la feuille 2, puis l'activer sur STE et Mega STE.
 - **Filtre de sortie du son DMA** · P3 ⏸ voulu · [B] — l'addendum STE d'Atari (25 mai 1989,
   § « Overview » du son DMA) décrit un passe-bas à quatre pôles, à capacités commutées, coupant à
   40 % de la fréquence d'échantillonnage, puis un deux-pôles fixe à 16 kHz, avant le LMC1992 ; le
@@ -462,6 +455,11 @@ Dangerous II, Stardust, Spectrum 512 STE, Blood Money, Arkanoid, Wings of Death�
 Récit, traces et recettes de chacun : [`docs/CASE_STUDIES.md`](docs/CASE_STUDIES.md).
 
 ### Campagnes à mener
+
+- **VDI sous FreeMiNT : qualifier fVDI et NVDI** · P2 ⭘ — Sur TT puis Falcon, relever le rendu des
+  polices, le redessin des fenêtres et les modes utilisables sous XaAES, avec le VDI d'EmuTOS
+  comme point de départ. Essayer fVDI, puis NVDI fourni localement par l'utilisateur.
+  → [Logiciels étalons](docs/TEST_SOFTWARE.md#tt-et-falcon--systèmes-et-pilotes-réels)
 
 - **VirtualCD et BetaDOS sur STE** · P2 ⭘ — Sous EmuTOS, monter un ISO puis un CUE mixte depuis l’accessoire GEM et vérifier la lecture d’un fichier depuis le bureau.
   Essayer aussi une piste audio et un WAV. BlankVector rapporte un essai réussi sur STE réel sans préciser les médias ni les fonctions exercées.
@@ -624,6 +622,11 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
 
 ### 5.4 Instruments du harnais
 
+- **FreeMiNT : régression disque et réseau en parallèle** · P2 ⭘ — Étendre `run_os_judges.py`
+  sur le Falcon 040 avec NetUSBee. Faire coïncider une copie sur disque et un transfert TCP
+  vers l'hôte, puis vérifier les empreintes des deux fichiers et la fin des deux tâches.
+  → [Banc FreeMiNT et NetUSBee](docs/NETUSBEE.md#freemint-sur-falcon-040)
+
 - **CoreMark : configurations du wiki à lire dans les messages sources** · P3 ⭘ · [F → A] — les cas
   Falcon de `tools/run_coremark.py` reconstruisent moniteur et résolution ([F]) ; la ligne « TT,
   68030 running at 16 MHz » (7,80) n'est pas jouée. Lire forum.atari-home.de topic 15024
@@ -713,17 +716,9 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
   FTP, aux ports des clients AERA ; les services lourds (images, scripts, PDF) restent à une
   AERA externe. Lire d'abord le protocole d'EWeb sur le fil, avec la vraie passerelle.
 
-- **Cartes graphiques VME : Nova, ET4000, Mach32** · P2 ⏸ source · [E → B] — GEM, XaAES et MagiC en haute
-  résolution sur Mega STE et TT030 ; leur absence écarte les usages « station de travail ».
-  *En place* : le SCU (masques, interrupteur et niveaux 5, 6 et 3 du VME, `io/Scu`) et l'inhibition
-  du cache du 68030 sur la fenêtre `$FE000000` du TT (`Cpu68k.cpp`). *Absent* : toute carte ; un accès au
-  connecteur rend une erreur de bus, verdict attendu des diagnostics sans carte.
-  *Ailleurs* : Hatari @ 36a8acf0 n'émule pas non plus de carte VME. Il offre des résolutions VDI étendues en
-  modifiant le TOS (option absente de NeoST, [correspondances](docs/HATARI_MAPPING.md)).
-  *Étapes* : 1. fenêtres A16/A24 du Mega STE et du TT, acquittement et vecteur d'interruption sur le `Bus` ;
-  2. une seule puce, l'ET4000 (registres VGA, banques, modes 8 et 16 bits), affichée à la place du Shifter ;
-  3. un pilote Nova réel sous TOS, puis XaAES sous FreeMiNT ; 4. le blitter de la Mach32 ensuite.
-  Tranché par : la fiche Tseng ET4000, le plan d'adresses et les interruptions d'une Nova (schéma ou relevé).
+- **Cartes graphiques VME : Nova, ET4000, Mach32** · P2 ◐ — [Nova ET4000](docs/NOVA.md) en 1024 × 768
+  avec les pilotes Joebar sur TT et Mega STE. Mesurer les attentes, le retour
+  vertical et les interruptions sur carte. La Mach32 et son accélérateur restent à étudier.
 - **Cartouches Ultimate Ripper et Multiface ST** · P3 ⏸ média — les boutons et leurs lignes d'interruption sont
   émulés (`--plug`, `multiface` et `urc`) ; aucune des deux ROM n'a encore tourné. Vérifier gel, menu et
   reprise avec un dump fourni par l'utilisateur (`--cart`). Les clés Cubase 2 et 3 et Notator existent ; pour
@@ -752,6 +747,10 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
 *Après la 0.6.5 : idées relevées le 2026-11-13 dans [BMAtariST v0.1.1](https://github.com/jhonnaker1/bmatarist/releases/tag/v0.1.1)
 (Hatari non modifié, bare metal sur Raspberry Pi avec Circle, GPL-3.0 comme NeoST).*
 
+- **Profil FreeMiNT prêt à démarrer sur le bureau** · P2 ⭘ — Reprendre le profil Falcon 040 de
+  la démo web. Préparer une image amorçable à partir de versions libres épinglées d'EmuTOS et
+  de FreeMiNT, lancer XaAES et TeraDesk, puis vérifier qu'un fichier créé survit au redémarrage
+  sur la copie de travail. → [Profil web](web/shell.html) · [Recette du banc](tools/run_os_judges.py)
 - **Disquettes `.zip`, `.7z` et `.gz` sur le web et Android** · P3 ⭘ — le GUI de bureau et la
   borne les montent depuis le 2026-11-26 (`util/ArchiveDisks`) ; la page web et l'APK n'en
   montent pas encore. Le web extrairait dans son FS (ou IDBFS, item suivant) ; Android
@@ -862,6 +861,9 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
 
 *Annoncé seulement une fois livré : [ce qu'une annonce peut affirmer](docs/outreach.md#ce-quune-annonce-peut-affirmer-aujourdhui).*
 
+- **Carte mère vivante** · P2 ⭘ — afficher dans le [débogueur](src/gui/Panels.cpp) un schéma interactif de la machine.
+  Animer les échanges observés sur le bus et ouvrir les registres d’une puce au clic. En pause, avancer événement par événement.
+  Premier cas sur STE et Mega STE — suivre la fin d’un bloc DMA audio, le front sur TAI et le décompte du Timer A du MFP.
 - **Commandes de débogage dans `--server`** · P2 ⭘ — le serveur sait lancer, sauver, reprendre et observer
   ([protocole](docs/SERVER.md#5-le-mode-serveur----server)). Ajouter : arrêt sur adresse ou symbole, pas à pas, registres,
   lecture et écriture de la mémoire, désassemblage, carte de chaleur. Les briques existent en ligne de commande
@@ -872,19 +874,9 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
 - **Symboles DWARF** · P2 ⭘ — `--symbols` lit les tables `nm` et les symboles DRI et GST, pas le DWARF. Lire la
   correspondance adresse → fichier et ligne d'un ELF de gcc-m68k ou de vasm, puis l'afficher dans le débogueur, les
   traces et la carte de chaleur. Clôture : s'arrêter sur `fichier.c:ligne`.
-- **NatFeats (Native Features)** · P2 ⭘ *(demandé par l'auteur le 2026-12-12)* — n'existe pas dans NeoST. Interface
-  commune à ARAnyM et Hatari : un programme de l'Atari appelle l'émulateur par deux opcodes illégaux, `$7300` (demander
-  l'identifiant d'une fonction par son nom) et `$7301` (l'appeler), arguments sur la pile, résultat dans D0. [D] Hatari
-  `src/debug/natfeats.c:295-420 @ 36a8acf0`.
-  - **D'abord** `NF_NAME`, `NF_VERSION`, `NF_STDERR`, `NF_CYCLES`, `NF_EXIT`, `NF_SHUTDOWN`, `NF_DEBUGGER` et
-    `NF_FASTFORWARD`. EmuTOS, FreeMiNT et Linux/m68k savent y écrire leurs messages : un journal de démarrage
-    lisible, et des tests qui s'arrêtent seuls avec un code de retour.
-  - **Ensuite, au choix** : disque (`NF_SCSIDRV` d'Hatari), réseau et fichiers de l'hôte (côté ARAnyM).
-  - **Contraintes** : désactivé par défaut, car un vrai 68000 prend une exception « instruction illégale » sur ces
-    opcodes ; brancher par l'exception, sans toucher à Moira ; contrôler chaque adresse reçue, MMU comprise ; garder les
-    appels réservés au superviseur ; jamais de commande de l'hôte (`NF_COMMAND` est désactivé chez Hatari aussi).
-  - **Clôture** : le programme de test d'Hatari (`extern/hatari/tests/natfeats`) passe, EmuTOS écrit dans le journal, et
-    sans l'option l'exception reste celle du vrai processeur.
+- **NatFeats (Native Features)** · P2 ◐ — [socle et pilotes](docs/WORKSTATION.md) testés sous EmuTOS et FreeMiNT.
+  Vérifier le presse-papiers GLFW hors macOS sur un bureau isolé, le premier résultat natif du banc HostFS Windows et la reprise
+  des descripteurs après chargement. Étudier le vecteur 8 pour les appels interdits et le pilote disque NF_SCSIDRV.
 - **Exemples par chaîne d'outils** · P3 ⭘ — vasm, gcc-m68k et rmac/rln : un projet minimal et une commande qui
   assemble, lance NeoST, s'arrête sur un symbole et lit une variable.
 - **Installer son TOS sans chercher** · P3 ⭘ *(proposé)* — les paquets livrent EmuTOS et aucun TOS d'Atari, sous droits :

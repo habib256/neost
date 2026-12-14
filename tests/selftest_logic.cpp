@@ -126,6 +126,10 @@ bool testSccEchoTxClock(); // horloge TX indépendante de l’écho RX
 bool testSccEchoBrgConfig(); // TC BRG sans effet sur écho RX à horloge directe
 bool testSccEchoBrgControl(); // contrôle BRG indépendant de RXdirect, reprise écho invalidé
 int testBusMmioMirror(); // écriture blitter atomique aussi aux miroirs24bits
+int testNatFeats();
+int testNfVdi();
+int testNfHostFs();
+int testNova(); // ET4000 via le bus VME
 int testAciaOddByte(); // STE : octet impair ACIA = cycle de la puce
 int testBlitterResetRetention(); // RAM halftone et pipeline source conservés au reset chaud
 bool testSccExtendedRead(); // images WR via WR7' D6 sur Z85C30
@@ -667,7 +671,7 @@ static void testMachinePresets() {
     std::printf("Modèles de la barre d'outils\n");
     std::size_t n = 0;
     const neost::MachinePreset* all = neost::machinePresets(n);
-    checkBool("dix modèles", n == 10, true);
+    checkBool("dix modèles et deux bureaux", n == 12, true);
     bool idsOk = true, memOk = true, matchOk = true, monOk = true, falconOk = true;
     for (std::size_t i = 0; i < n; ++i) {
         const auto& p = all[i];
@@ -676,7 +680,9 @@ static void testMachinePresets() {
         const std::size_t ram = parseRamBytes(p.mem);
         memOk &= ram != 0 && machineRamBytes(p.machine, ram) == ram;
         const auto* m = neost::matchMachinePreset(p.machine, ram, p.fastRamMiB, p.falconCpu, p.falconMhz, p.fpu);
-        if (m != &p) { matchOk = false; std::printf("  %s reconnu comme %s\n", p.id, m ? m->id : "aucun"); }
+        if (neost::isWorkstationPreset(p)) {
+            matchOk &= m && std::string(m->id) == "falcon040";
+        } else if (m != &p) { matchOk = false; std::printf("  %s reconnu comme %s\n", p.id, m ? m->id : "aucun"); }
         if (p.machine == MachineType::Falcon) monOk &= neost::presetFalconMonitorId(p.monitor) != nullptr;
         if (falconCpuIs040(p.falconCpu)) falconOk &= p.machine == MachineType::Falcon && p.emuTosOnly;
     }
@@ -3111,6 +3117,49 @@ static void testYmEnvelopeShapes() {
         if (!valid) std::fprintf(stderr, "YM envelope mismatch: R13=$%X\n", shape);
         checkBool("YM envelope: period, hold and repeat", valid, true);
     }
+}
+
+// Rejeu de R13 sur la grille interne 250 kHz. Scénario de part et d'autre
+// d'un front inspiré de jenska/ym2149, emulation/bus_timing_test.go @ 2c482fb.
+static void testYmEnvelopeRestartEdge() {
+    constexpr int cyclesPerTick = 32, edge = 8, frames = 32;
+    auto render = [](int rewriteCycle) {
+        YM2149 ym;
+        ym.reset();
+        ym.setStfLowPass(false);
+        ym.setHpfBypass(true);
+        int64_t cycle = 0;
+        ym.setCycleClock([&] { return cycle; });
+        auto write = [&](uint8_t reg, uint8_t value) {
+            ym.write8(0, reg);
+            ym.write8(2, value);
+        };
+        write(7, 0x3f);
+        write(8, 0x10);
+        write(11, 2);
+        write(13, 8);  // enveloppe descendante répétée
+        if (rewriteCycle >= 0) {
+            cycle = rewriteCycle;
+            write(13, 8);  // même valeur, mais redémarrage du motif et du diviseur
+        }
+        std::array<float, frames> pcm{};
+        ym.synthesizeFrame(pcm.data(), frames, ym.ym250Hz(), frames * cyclesPerTick);
+        return pcm;
+    };
+    const auto base = render(-1);
+    const auto before = render(edge * cyclesPerTick - 1);
+    const auto after = render(edge * cyclesPerTick + 1);
+    checkBool("YM R13: no effect ahead of the write",
+              std::equal(base.begin(), base.begin() + edge - 1, before.begin())
+              && std::equal(base.begin(), base.begin() + edge, after.begin()), true);
+    // À la remontée, applyPwm250 transmet le maximum du DAC tel quel.
+    // À la sortie suivante, la période 2 repart sur le deuxième tick.
+    checkBool("YM R13: restart before the eighth tick",
+              before[edge - 1] == base[0] && before[edge - 1] > base[edge - 1]
+              && before[edge] < before[edge - 1], true);
+    checkBool("YM R13: restart after the eighth tick",
+              after[edge] == base[0] && after[edge] > base[edge]
+              && after[edge + 1] < after[edge], true);
 }
 
 // Même chronologie de registres, découpages différents des blocs de sortie.
@@ -6791,20 +6840,31 @@ static void testYmDacContinuity() {
     std::vector<float> fa(kFrames), fb(kFrames);
     a.synthesizeFrame(fa.data(), kFrames, kRate, kFrameCycles);
     checkBool("branchement R15=0 : 1er échantillon sans échelon", std::fabs(fa[0]) < 0.01f, true);
-    for (int i = 0; i < 20; ++i) a.synthesizeFrame(fa.data(), kFrames, kRate, kFrameCycles);
-    std::vector<uint8_t> buf;
-    { StateArchive s = StateArchive::saver(buf); a.serialize(s); }
-    // Retour arrière dans la même session : même instance, puis re-câblage du DAC.
-    YM2149 b; make(b);
-    for (int i = 0; i < 21; ++i) b.synthesizeFrame(fb.data(), kFrames, kRate, kFrameCycles);
-    { StateArchive l = StateArchive::loader(buf.data(), buf.size()); b.serialize(l);
-      checkBool("état YM rechargé", l.ok(), true); }
-    b.setPortBDac(true);                           // ce que fait Machine::portsApply(fromLoad)
+    auto writeDac = [](YM2149& p, uint8_t level) {
+        p.write8(0xff8800, 15);
+        p.write8(0xff8802, level);
+    };
+    writeDac(a, 192);
     a.synthesizeFrame(fa.data(), kFrames, kRate, kFrameCycles);
-    b.synthesizeFrame(fb.data(), kFrames, kRate, kFrameCycles);
-    float worst = 0.0f;
-    for (uint32_t i = 0; i < kFrames; ++i) worst = std::max(worst, std::fabs(fa[i] - fb[i]));
-    checkBool("chargement : sortie identique au flux continu (écart < 1e-3)", worst < 1e-3f, true);
+    // Le passe-haut décroît encore pendant que le prochain octet attend son rejeu.
+    writeDac(a, 64);
+    std::vector<uint8_t> buf;
+    { StateArchive s = StateArchive::saver(buf); a.serialize(s); a.serializePortBDac(s, true); }
+    a.synthesizeFrame(fa.data(), kFrames, kRate, kFrameCycles);
+    for (bool alreadyPlugged : {false, true}) {
+        YM2149 b;
+        b.reset();
+        b.setCycleClock([] { return int64_t(0); });
+        b.setPortBDac(alreadyPlugged);
+        { StateArchive l = StateArchive::loader(buf.data(), buf.size()); b.serialize(l);
+          b.serializePortBDac(l, true);
+          checkBool("état YM avec écriture DAC en attente rechargé", l.ok(), true); }
+        b.setPortBDac(true, /*fromLoad=*/true);
+        b.synthesizeFrame(fb.data(), kFrames, kRate, kFrameCycles);
+        checkBool(alreadyPlugged ? "rechargement DAC : historique du filtre restauré"
+                                 : "rechargement DAC : historique et niveau avant écriture restaurés",
+                  fa == fb, true);
+    }
 }
 
 // [B] MC68901 janv. 1984 § 5.1.1 p. 5-1 : une donnée non nulle ne se relit jamais $00,
@@ -7087,6 +7147,7 @@ int main() {
     testPortDevices();
     testYmFixedVolume();
     testYmEnvelopeShapes();
+    testYmEnvelopeRestartEdge();
     testYmAudioBlocks();
     testYmEventDomain();
     testMidiTdre();
@@ -7150,6 +7211,10 @@ int main() {
     if (testSccEchoBrgConfig()) ++g_ok; else ++g_fail;
     if (testSccEchoBrgControl()) ++g_ok; else ++g_fail;
     if (const int failures = testBusMmioMirror()) g_fail += failures; else ++g_ok;
+    if (const int failures = testNatFeats()) g_fail += failures; else ++g_ok;
+    if (const int failures = testNfVdi()) g_fail += failures; else ++g_ok;
+    if (const int failures = testNfHostFs()) g_fail += failures; else ++g_ok;
+    if (const int failures = testNova()) g_fail += failures; else ++g_ok;
     if (const int failures = testAciaOddByte()) g_fail += failures; else ++g_ok;
     if (const int failures = testBlitterResetRetention()) g_fail += failures; else ++g_ok;
     if (testSccExtendedRead()) ++g_ok; else ++g_fail;

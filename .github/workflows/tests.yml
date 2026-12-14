@@ -21,6 +21,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  hostfs-windows:
+    name: HostFS natif (Windows, lecture et écriture)
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Compiler le banc HostFS avec MinGW
+        shell: pwsh
+        run: |
+          g++ -std=c++17 -O2 -Wall -Wextra -Isrc tests/nfhostfs_main.cpp tests/nfhostfs_logic.cpp src/core/NfHostFs.cpp src/util/HostPath.cpp -o hostfs-test.exe
+      - name: Tester sur le volume NTFS du runner
+        run: .\hostfs-test.exe
+
   # NAT intégré : le même code est livré sur toutes les cibles de bureau.
   nat:
     name: NAT intégré (NE2000, IPv4/IPv6, TCP/UDP)

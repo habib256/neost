@@ -524,6 +524,7 @@ static void runDueFrames(App& A) {
                 }
             }
             machine.runFrame();                          // une trame (timing + décodage)
+            if (machine.nf.exiting || machine.nf.debugger) break;
             audio.produceFrame(machine.frameCycles(), machine.sched.now(), A.machineSpeed);
             if (!audio.ok() && A.recorder.recording()) {   // sans périphérique, pas de prise (Audio::setTap) : image et silence
                 int sx = 1, sy = 1;
@@ -554,8 +555,13 @@ static void runDueFrames(App& A) {
                                  midiIn.isOpen() ? midiIn.openNames().front().c_str() : "",
                                  (unsigned long long)midiIn.dropped());
                 if (!A.shotPath.empty()) {
-                    const uint32_t* px = machine.shifter.pixels();
-                    const int w = machine.shifter.width(), h = machine.shifter.height();
+                    int w = 0, h = 0;
+                    const uint32_t* px = machine.nf.display(w, h);
+                    if (!px) {
+                        px = machine.shifter.pixels();
+                        w = machine.shifter.width();
+                        h = machine.shifter.height();
+                    }
                     std::FILE* f = std::fopen(A.shotPath.c_str(), "wb");
                     bool ok = f != nullptr;
                     if (f) {
@@ -746,9 +752,27 @@ static void beginDraw(App& A, Frame& F) {
     GlScreen& screen = *A.screen;
     int& fbw = F.fbw;
     int& fbh = F.fbh;
-    screen.update(machine.shifter.pixels(), machine.shifter.width(), machine.shifter.height());
-    neost::displayScale(machine.shifter, screen.sx, screen.sy);
+    int width = 0, height = 0;
+    const auto* pixels = machine.nf.display(width, height);
+    if (pixels) {
+        screen.update(pixels, width, height);
+        screen.sx = screen.sy = 1;
+    } else {
+        screen.update(machine.shifter.pixels(), machine.shifter.width(), machine.shifter.height());
+        neost::displayScale(machine.shifter, screen.sx, screen.sy);
+    }
 
+    if (machine.nf.exiting) {
+        A.nfStatus = machine.nf.exitCode;
+        glfwSetWindowShouldClose(window, GLFW_TRUE);
+    }
+    if (machine.nf.debugger) {
+        machine.nf.debugger = false;
+        if (!A.kiosk) {
+            A.dbgPaused = true;
+            A.showDbg = true;
+        }
+    }
     glfwGetFramebufferSize(window, &fbw, &fbh);
     glViewport(0, 0, fbw, fbh);
     if (A.kiosk || A.fullscreen) glClearColor(0.f, 0.f, 0.f, 1.f);
@@ -757,7 +781,7 @@ static void beginDraw(App& A, Frame& F) {
 
     // Suivre l'hystérésis de l'overscan même quand le zoom est coupé.
     const auto content = neost::stContentRegion(machine.shifter, A.framing);
-    F.screenRegion = A.autoZoom ? content : neost::ContentRegion{0, 0, screen.w, screen.h};
+    F.screenRegion = A.autoZoom && !pixels ? content : neost::ContentRegion{0, 0, screen.w, screen.h};
 }
 
 // Dessin : dossiers et profils dans le `static ConfigUi` (un seul pour la vie
@@ -853,21 +877,26 @@ static void drawMenuBar(App& A, Frame& F) {
                 std::size_t n = 0;
                 const neost::MachinePreset* all = neost::machinePresets(n);
                 const MachineType mt = machine.machineType();
-                const neost::MachinePreset* cur = neost::matchMachinePreset(
+                const neost::MachinePreset* cur = A.workstationPreset.empty() ? neost::matchMachinePreset(
                     mt, machine.bus.ram.size(), mt == MachineType::Tt || machine.bus.falconFastRam() ? int(machine.bus.ttRam.size() >> 20) : 0,
-                    machine.cpu.falconCpu(), machine.cpu.falconCpuMhz(), machine.bus.fpu.present);
+                    machine.cpu.falconCpu(), machine.cpu.falconCpuMhz(), machine.bus.fpu.present)
+                    : neost::findMachinePreset(A.workstationPreset);
                 for (std::size_t i = 0; i < n; ++i) {
-                    if (ImGui::MenuItem(all[i].label, nullptr, &all[i] == cur)) F.reqMachinePreset = int(i);
+                    const bool workstation = neost::isWorkstationPreset(all[i]);
+                    if (i && workstation && !neost::isWorkstationPreset(all[i - 1])) ImGui::Separator();
+                    if (ImGui::MenuItem(all[i].label, nullptr, &all[i] == cur))
+                        F.reqMachinePreset = int(i);
                     theme::tooltip(all[i].note);
                 }
                 ImGui::Separator();
-                ImGui::TextDisabled("Picking one restarts the machine.");
+                ImGui::TextDisabled("Atari models restart. Workstations open in a separate window.");
                 ImGui::EndMenu();
             }
             settings(ICON_FA_MEMORY " Memory...", kCfgMem);
             panel("roms");
             panel("levels");
             settings(ICON_FA_BOLT " Emulation and rewind...", kCfgEmul);
+            settings(ICON_FA_DESKTOP " Workstation...", kCfgWorkstation);
             ImGui::Separator();
             panel("config");
             ImGui::EndMenu();
@@ -1152,9 +1181,9 @@ static void drawToolbar(App& A, Frame& F) {
     // reconstruit la machine et la relance ; la dernière entrée ouvre la page Machine.
     const MachineType mt = machine.machineType();
     const int fastMiB = (mt == MachineType::Tt || machine.bus.falconFastRam()) ? int(machine.bus.ttRam.size() >> 20) : 0;
-    const neost::MachinePreset* curPreset = neost::matchMachinePreset(
+    const neost::MachinePreset* curPreset = A.workstationPreset.empty() ? neost::matchMachinePreset(
         mt, machine.bus.ram.size(), fastMiB, machine.cpu.falconCpu(), machine.cpu.falconCpuMhz(),
-        machine.bus.fpu.present);
+        machine.bus.fpu.present) : neost::findMachinePreset(A.workstationPreset);
     const std::string presetLabel = std::string(ICON_FA_DESKTOP "  ")
                                   + (curPreset ? curPreset->label : model);
     bool machineClicked = false;
@@ -1164,9 +1193,11 @@ static void drawToolbar(App& A, Frame& F) {
     ImGui::SetNextItemWidth(showModel ? modelWidth : buttonWidth);
     if (ImGui::BeginCombo("##machinePreset", presetLabel.c_str(),
                           ImGuiComboFlags_HeightLarge | (showModel ? 0 : ImGuiComboFlags_NoPreview))) {
-        ImGui::TextDisabled("Atari model - picking one restarts the machine");
+        ImGui::TextDisabled("Atari models restart. Workstations open in a separate window.");
         ImGui::Separator();
         for (std::size_t i = 0; i < presetCount; ++i) {
+            const bool workstation = neost::isWorkstationPreset(presets[i]);
+            if (i && workstation && !neost::isWorkstationPreset(presets[i - 1])) ImGui::Separator();
             if (ImGui::Selectable(presets[i].label, &presets[i] == curPreset)) F.reqMachinePreset = int(i);
             ImGui::SameLine(nameW + colGap);
             ImGui::TextDisabled("%s", presets[i].note);
@@ -1885,6 +1916,40 @@ static void consumeApplyRequests(App& A, Frame& F) {
     const std::string& romsDir = A.romsDir;
     bool& reqRebuild = F.reqRebuild;
     ConfigUi& cfgUi = *F.cfgUi;
+    if (cfgUi.reqWorkstation) {
+        cfgUi.reqWorkstation = false;
+        auto next = cfgUi.pendWorkstation;
+        const auto previous = *A.workstation;
+        if (!next.hostfs.empty()) {
+            // Le chemin est résolu au moment de donner accès à ce dossier.
+            std::error_code ec;
+            const auto absolute = fs::canonical(fs::u8path(next.hostfs), ec);
+            if (!ec) next.hostfs = absolute.u8string();
+            else next.hostfs.clear();
+        }
+        if (cfgUi.mountWorkstationFolder && next.hostfs.empty()) {
+            cfgUi.workstationError = "HostFS directory could not be opened.";
+        } else if (A.configureWorkstation(next)) {
+            if (next.natfeats != previous.natfeats) cfg.workstationNatFeats = next.natfeats;
+            if (next.vdi != previous.vdi) cfg.workstationVdi = next.vdi;
+            if (next.nova != previous.nova) cfg.workstationNova = next.nova;
+            if (next.vdi && next.vdi != previous.vdi) cfg.workstationNova = false;
+            if (next.nova && next.nova != previous.nova) cfg.workstationVdi = false;
+            const std::string& previousFolder = previous.hostfs.empty() ? cfg.workstationHostFs : previous.hostfs;
+            if (cfgUi.workstationFolder.data() != previousFolder)
+                cfg.workstationHostFs = next.hostfs.empty() ? cfgUi.workstationFolder.data() : next.hostfs;
+            cfgUi.workstationError.clear();
+            cfgUi.workstationInit = false;
+            A.rewind.clear();
+            F.reqHardReset = true;
+            saveConfig(A, exeDir, cfg, &machine);
+            if (!next.hostfs.empty())
+                std::fprintf(stderr, "[workstation] HostFS on P: (%s)\n", next.hostfsWrite ? "read/write" : "read-only");
+            std::fprintf(stderr, "[workstation] settings applied; restarting machine\n");
+        } else {
+            cfgUi.workstationError = "Could not apply workstation settings. Check the directory and device settings.";
+        }
+    }
     // « Appliquer et redémarrer » : les quatre réglages matériels d'un coup,
     // UN seul rebuild. Mega STE + TOS trop ancien → on remonte un TOS ≥ 2.06,
     // sinon « choisir Mega STE » redonnait un simple STE (cf. pickTosForMachine).
@@ -2209,14 +2274,18 @@ static std::vector<UiCommand> paletteCommands(App& A, Frame& F) {
         {kCfgMachine, "Machine model"}, {kCfgMem, "Memory"}, {kCfgRom, "ROM and TOS"}, {kCfgHd, "Hard disks and folders"},
         {kCfgCart, "Cartridge"}, {kCfgNet, "Network and expansion"}, {kCfgDongle, "Dongles and port adapters"},
         {kCfgScreen, "Screen"}, {kCfgSound, "Sound"}, {kCfgMidi, "MIDI"}, {kCfgInput, "Mouse and joysticks"},
-        {kCfgEmul, "Emulation, rewind, fast floppy"}, {kCfgInterface, "Interface: accent, size, layout"}, {kCfgProfiles, "Settings profiles"}, {kCfgKiosk, "Kiosk"}};
+        {kCfgEmul, "Emulation, rewind, fast floppy"}, {kCfgWorkstation, "Workstation"}, {kCfgInterface, "Interface: accent, size, layout"}, {kCfgProfiles, "Settings profiles"}, {kCfgKiosk, "Kiosk"}};
     for (const auto& p : kPages)
         add("Settings", p.label, "", [&A, page = p.page] { A.showCfg = true; A.cfgPage = page; A.cfgFocusReq = true; });
     for (const SettingEntry& s : kSettings)
         add("Settings", s.label, "", [&A, &s] { A.showCfg = true; A.cfgPage = s.page; A.cfgFind = s.label; A.cfgFocusReq = true; });
     const neost::MachinePreset* all = neost::machinePresets(n);
-    for (std::size_t i = 0; i < n; ++i)
-        add("Model", std::string(all[i].label) + " (restarts)", "", [&F, i] { F.reqMachinePreset = int(i); });
+    for (std::size_t i = 0; i < n; ++i) {
+        const auto& preset = all[i];
+        const char* action = neost::isWorkstationPreset(preset) ? " (opens separately)" : " (restarts)";
+        add("Model", std::string(preset.label) + action, "", [&F, i] { F.reqMachinePreset = int(i); },
+            true, A.workstationPreset == preset.id);
+    }
     for (const int percent : neost::pacing::kMachineSpeeds)
         add("Speed", std::to_string(percent) + " %", "", [&A, percent] {
             A.machineSpeed = percent; A.emuNext = std::chrono::steady_clock::now(); }, true, A.machineSpeed == percent);
@@ -2808,6 +2877,35 @@ static void drawOverlays(App& A, Frame& F) {
     collectMessages(A);
     const bool bar = !A.kiosk && !A.fullscreen;
     drawMessageToasts(A, ImGui::GetIO().DisplaySize.y - (bar ? ImGui::GetFrameHeight() + F.toolPadY * 2.0f : 0.0f) - 12.0f);
+}
+
+static void drawWorkstationHelp(App& A) {
+    A.pollWorkstationPresets();
+    if (const auto* preset = neost::findMachinePreset(A.workstationHelpPreset)) {
+        const auto center = ImGui::GetMainViewport()->GetCenter();
+        ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+        bool open = true;
+        constexpr auto flags = ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoSavedSettings;
+        if (ImGui::Begin("Install Workstation", &open, flags)) {
+            const bool ocean = std::strcmp(preset->id, "ws-ocean") == 0;
+            const std::string command = std::string("python3 tools/workstation.py install --theme ") +
+                                        (ocean ? "ocean" : "graphite") + " --profile workstations/" + preset->workstationDir;
+            ImGui::TextUnformatted(preset->label);
+            ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + ImGui::GetFontSize() * 40.f);
+            if (A.workstationHelpExisting) {
+                ImGui::TextWrapped("The existing folder does not match this preset. Move it before installing into this location.");
+            } else {
+                ImGui::TextWrapped("This Workstation is not installed. Run this command from the NeoST source folder, then select it again.");
+            }
+            ImGui::TextWrapped("%s", command.c_str());
+            ImGui::PopTextWrapPos();
+            if (ImGui::Button("Copy install command")) ImGui::SetClipboardText(command.c_str());
+            ImGui::SameLine();
+            if (ImGui::Button("Close")) open = false;
+        }
+        ImGui::End();
+        if (!open) A.workstationHelpPreset.clear();
+    }
 }
 
 // Dessin : rendu ImGui (et image kiosk/plein écran dessous).
@@ -3515,6 +3613,13 @@ static void applyRequests(App& A, Frame& F) {
         const neost::MachinePreset* all = neost::machinePresets(n);
         if (std::size_t(F.reqMachinePreset) < n) {
             const neost::MachinePreset& p = all[F.reqMachinePreset];
+            if (neost::isWorkstationPreset(p)) {
+                F.reqMachinePreset = -1;
+                A.openWorkstationPreset(p);
+            }
+        }
+        if (F.reqMachinePreset >= 0 && std::size_t(F.reqMachinePreset) < n) {
+            const neost::MachinePreset& p = all[F.reqMachinePreset];
             std::string rom = F.presetRom;
             if (rom.empty() || !romLoadable(rom, p.machine))
                 rom = pickRomForPreset(F.cfgUi ? F.cfgUi->romsDir : std::string("roms"), resolveData(cfg.rom, exeDir), p);
@@ -3522,7 +3627,20 @@ static void applyRequests(App& A, Frame& F) {
                 A.stateMsg = std::string("No TOS for the ") + p.label + " in roms/"
                            + (p.emuTosOnly ? " (needs EmuTOS 512 KB)" : "");
                 A.stateMsgFrames = 300;
+            } else if (!A.workstationDisk.empty() && machine.ide.mountedPath(0) == A.workstationDisk
+                       && !machine.ide.unmount(0)) {
+                A.stateMsg = "Could not close the Workstation disk. Model unchanged.";
+                A.stateMsgFrames = 300;
             } else {
+                // Une station ouvre son propre disque. Ne pas le réamorcer sur le
+                // Falcon choisi ensuite, ni éjecter un autre disque monté depuis.
+                if (!A.workstationDisk.empty()) {
+                    if (cfg.ide == A.workstationDisk) cfg.ide.clear();
+                    A.workstationDisk.clear();
+                    A.workstationPreset.clear();
+                    A.workstationLock.reset();
+                    glfwSetWindowTitle(A.window, "NeoST");
+                }
                 cfg.machine = machineName(p.machine);
                 cfg.mem = p.mem;
                 cfg.ttRamMiB = p.fastRamMiB;
@@ -3734,6 +3852,7 @@ void appLoop(App& A) {
         if (A.kiosk) runKioskMenu(A, F);
 
         drawOverlays(A, F);
+        drawWorkstationHelp(A);
         // Carte de chaleur : attachée seulement si sa fenêtre vient d'être dessinée —
         // ici, quel que soit le mode (bureau, borne, plein écran), on constate le
         // contraire et on la détache.

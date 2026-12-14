@@ -286,3 +286,9 @@ terms, unmodified (file last changed upstream in commit
 The 7z decoder (`extern/lzma`) is the C decoder of the LZMA SDK as shipped in 7-Zip 24.09
 by Igor Pavlov, placed in the public domain (https://www.7-zip.org/sdk.html); upstream
 code is unmodified, see `extern/lzma/NEOST_VENDOR.md`.
+
+NeoST Workstation
+-----------------
+The optional installer retrieves FreeMiNT and XaAES (GPLv2), TeraDesk
+(GPLv2 or later) and fVDI (GPLv2 or later) to build the local guest disk.
+See docs/WORKSTATION.md for the pinned upstream archives and licence files.

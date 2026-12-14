@@ -25,6 +25,23 @@ std::vector<float> render(int r6, bool noise, bool stfLowPass, int tonePeriod) {
     return out;
 }
 
+std::vector<float> parallelPulse(bool pulse) {
+    YM2149 psg;
+    int64_t cycle = 0;
+    psg.setCycleClock([&] { return cycle; });
+    setReg(psg, 15, 128); // niveau de repos avant branchement
+    psg.setPortBDac(true);
+    if (pulse) {
+        cycle = 40200;
+        setReg(psg, 15, 192);
+        cycle = 80200;
+        setReg(psg, 15, 128);
+    }
+    std::vector<float> out(400);
+    psg.synthesizeFrame(out.data(), 400, 48000, 160000);
+    return out;
+}
+
 float swing(const std::vector<float>& s) {
     const auto first = s.begin() + 4096;   // le filtre et le rééchantillonneur sont établis
     const auto [lo, hi] = std::minmax_element(first, s.end());
@@ -45,5 +62,12 @@ bool testYmC10Noise() {
     const float ste = swing(render(0, false, false, 12));
     std::fprintf(stderr, "[ym-c10-noise] swing STF %.4f, sans C10 %.4f\n", stf, ste);
     check(stf < 0.6f * ste, "C10: a 10.4 kHz tone is attenuated");
+    const auto idle = parallelPulse(false);
+    const auto pulse = parallelPulse(true);
+    check(std::equal(pulse.begin(), pulse.begin() + 100, idle.begin()),
+          "parallel DAC: no output before the write");
+    check(pulse[100] - idle[100] == 0.125f && pulse[101] - idle[101] > 0.24f,
+          "parallel DAC: retain a pulse and average its first half sample");
+    check(pulse[201] < idle[201], "parallel DAC: pulse falls in the same frame");
     return failures == 0;
 }

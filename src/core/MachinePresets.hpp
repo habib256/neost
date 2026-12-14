@@ -47,7 +47,10 @@ struct MachinePreset {
     uint16_t      falconBootMode;
     bool          emuTosOnly;  // aucun TOS Atari ne démarre ce profil tel quel
     const char*   note;        // une ligne pour l'infobulle (anglais)
+    const char* workstationDir = nullptr;  // dossier du bureau FreeMiNT sous workstations/
 };
+
+inline bool isWorkstationPreset(const MachinePreset& p) { return p.workstationDir != nullptr; }
 
 // Les profils, dans l'ordre du menu.
 const MachinePreset* machinePresets(std::size_t& count);

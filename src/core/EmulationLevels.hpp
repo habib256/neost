@@ -27,7 +27,7 @@ constexpr bool levelIsLow(Level l) { return l <= Level::L2; }
 // Présence, évaluée par l'interface d'après la machine.
 enum class Presence { Always, StFamily, Ste, MegaSte, Has68030, Tt, Falcon, KeyboardRom, NoKeyboardRom, Fpu, Blitter,
                       GemdosDrive, AcsiDisk, FalconIde, ScsiDisk, NetworkCard, UsbHost, Mt32, GmSynth, Printer,
-                      FastFloppy, AccurateFloppy, SerialModem };
+                      FastFloppy, AccurateFloppy, SerialModem, Nova, NatFeats };
 
 struct LevelEntry {
     const char* id;

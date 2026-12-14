@@ -57,6 +57,9 @@ const LevelEntry* levelEntries(std::size_t& count) {
      "A few border positions still await a capture from a real Falcon."},
     {"ttvideo", "Video", "TT video", L::L1, P::Tt,
      "The six TT modes, palettes and the ECL high resolution.", "The palette can change within a line. No capture of a real TT has been compared yet."},
+    {"nova", "Video", "Nova ET4000AX", L::L1, P::Nova,
+     "VME memory, VGA registers, banks, RAMDAC and graphics output.",
+     "Approximate retrace. No planar VGA latches, text mode or accelerator."},
     {"crt", "Video", "Monitor look", L::H2, P::Always,
      "Scanlines, mask, curvature and colour, drawn by your graphics card.", "An effect to your taste, not a measured tube."},
     // --- son ---
@@ -111,6 +114,9 @@ const LevelEntry* levelEntries(std::size_t& count) {
     {"ide", "Storage", "IDE", L::L2, P::FalconIde,
      "ATA and ATAPI registers; the disk is a host file.", "No seek time."},
     // --- extensions ---
+    {"natfeats", "Expansion", "Native Features", L::H2, P::NatFeats,
+     "Atari software calls NeoST for diagnostics and optional host services.",
+     "Virtual graphics, shared files, clipboard and Ethernet each require explicit activation."},
     {"ne2000", "Expansion", "NE2000 network card", L::L2, P::NetworkCard,
      "The RTL8019AS registers, ring buffer and interrupts; Atari drivers run unmodified.",
      "Packets leave through a built-in address translator, not through your network card."},

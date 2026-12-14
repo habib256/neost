@@ -7,6 +7,10 @@ vient répondre à « NeoST gère-t-il X ? ».
 Pour *quand* une chose est arrivée → [`../CHANGELOG.md`](../CHANGELOG.md).
 Pour ce qui reste → [`../TODO.md`](../TODO.md).
 
+**Station de travail** — [NatFeats, fVDI, presse-papiers texte, HostFS et Ethernet](WORKSTATION.md)
+dans **Computer → Workstation**. Le profil `--workstation DIR` démarre FreeMiNT, XaAES et TeraDesk sur disque IDE personnel. Le sélecteur propose Ocean en 1440 × 900 et Graphite en 1920 × 1080, en 32 bits. Le Web propose Ocean sur disque temporaire.
+HostFS monte P: en lecture seule par défaut, avec écriture sur demande. La [Nova ET4000AX](NOVA.md) est une carte VME distincte du pilote graphique virtuel.
+
 **Une section par puce ou par sous-système** : Cœur & boot · Types de machine & mémoire ·
 Vidéo · MFP · Clavier/IKBD/MIDI · Disquette/ACSI · GEMDOS · Audio · Bus & bus error ·
 Blitter · Mega ST/STE (RTC, SCU, cache, SCC) · FPU · Ports et clés · Passes d'audit ·
@@ -1750,7 +1754,10 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 - **Tests YM2149** — `testYmEnvelopeShapes` vérifie les 16 formes sur la sortie
   brute du DAC, repli et maintien compris. `testYmAudioBlocks` vérifie que le
   découpage des blocs audio conserve les échantillons, avec changement de bruit
-  et réécriture de R13. Ces scénarios s’inspirent des
+  et réécriture de R13. `testYmEnvelopeRestartEdge` réécrit la même valeur de
+  R13 un cycle bus avant ou après un front de la grille interne 250 kHz et
+  vérifie le redémarrage du motif et du diviseur dans le PCM. La phase
+  absolue entre bus et puce reste à mesurer sur matériel. Ces scénarios s’inspirent des
   [tests de Jens](https://github.com/jenska/ym2149/tree/2c482fbd656cd2264f274400615668351dc2d03b/emulation).
   Deux différences comptent pour comparer les résultats. [D] Dans cette version,
   `tables.go:9` et `chip.go:210–223,462–480` avancent le compteur du bruit à
@@ -1844,11 +1851,19 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   (RAM/ROM/Clavier/**Audio sweep A·B·C**/Timing) **byte-identique sur Musashi ET Moira**.
 - **Son DMA STE** (`DmaSound`, `$FF8900-$FF8925`) : échantillons 8 bits signés en RAM
   (6.25/12.5/25/50 kHz, mono/stéréo, play/repeat, compteur d'adresse), mixé au YM2149.
-  **Ligne XSINT** datée (`Scheduler::DMASND`) câblée aux DEUX entrées MFP — GPIP7 ET TAI
-  du Timer A — comme `DmaSnd_Update_XSINT_Line`. Timer A **event-count** (port
-  `MFP_TimerA_Set_Line_Input`) : compte sur le front sélectionné par l'AER GPIP4 (défaut
-  bit4=0 → fins de trame), recharge à 1 (data reg 0 = 256), IRQ canal 13 — double-buffering
-  streamé STE.
+  **Ligne XSINT** datée (`Scheduler::DMASND`) : GPIP7 change sans délai d'horloge.
+  [B] Atari STE C300780-001 rév. A (3 oct. 1989, `extern/mistery/doc`, SHA-256 408a1394…), f. 2 :
+  TAI reçoit QH du 74LS164 U900. La descente arrive immédiatement par /CLR et reste le front de
+  comptage par défaut (AER GPIP4 = 0, IRQ canal 13). La montée attend le huitième front de CLK2
+  (28 à 32 cycles du bus sur la grille émulée). [B] Même câblage sur [Mega STE rév. 2, f. 3](https://wizztronics.com/wp-content/uploads/2024/03/Recovered-Mega-STe-Rev2-1.pdf#page=3)
+  (20 avr. 1990, SHA-256 eda181ef…) avec U309A et U307, sans dépendance au réglage 8/16 MHz du CPU.
+  [F] Phase de CLK2 à mesurer sur les cartes. L'état v98 sauvegarde le front en attente sur les deux modèles.
+  Banc de régression `python3 tools/run_ste_dma_audio.py` (palier complet). Une cartouche génère
+  un signal périodique à 50 kHz sur STE et Mega STE et vérifie les dates des requêtes Timer A
+  et leurs acquittements sur les deux fronts. Avec les médias locaux, le banc rejoue aussi
+  *Just Musix 2* à 25 kHz (Timer A en mode délai) et *Lethal Xcess* à 12,5 kHz
+  (front descendant au dernier fetch). Il vérifie l'absence de fenêtres de silence dans le
+  canal gauche du WAV pour les extraits retenus. `--out` conserve le journal et les WAV.
 - **Fidélité DMA STE** (port de `dmaSnd.c`, suite à l'ancien `SOUND_HATARI_DIFF.md`, supprimé —
   cf. [`HATARI_DIVERGENCES.md`](HATARI_DIVERGENCES.md)) :
   - **Cas `start==end`** (`DmaSnd_StartNewFrame`, dmaSnd.c:471-480) : trame vide + repeat off →

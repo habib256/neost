@@ -145,3 +145,6 @@ wasm/
 /disks/etalons/froggies_over_the_fence/
 # Pilotes USB4TOS officiels pour le banc logiciel optionnel (non redistribués).
 extern/usb4tos/
+
+# Profils FreeMiNT personnels et disques modifiables
+/workstations/

@@ -3,6 +3,9 @@
 (c) 2026 VERHILLE Arnaud. Référence technique : architecture, débogage, pièges matériels.
 Orientation et méthode de travail → [`CLAUDE.md`](CLAUDE.md). État → [`CHANGELOG.md`](CHANGELOG.md) / [`TODO.md`](TODO.md).
 
+La [station de travail](docs/WORKSTATION.md) regroupe les options NatFeats et les bancs invités.
+La [Nova VME](docs/NOVA.md) se branche directement sur le bus du TT ou du Mega STE.
+
 ## Architecture
 
 Deux idées structurantes : **le `Bus` *est* le plan mémoire** (il ne fait que router
@@ -410,6 +413,7 @@ le préfixe comparé à MAME (`trace_diff.py`) ne change pas.
 ./build/neost-headless roms/tos404.img --machine falcon --frames 400 --inspect-at 399 dsp,videl
 tail t.txt                                   # localiser la boucle d'attente (PC qui tourne)
 ./build/neost-headless <rom> --frames N --screenshot s.ppm   # sips -s format png s.ppm --out s.png
+./build/neost-headless <rom> --frames N --ym-dump s.ym       # YM6 pour sndh-player, PSG seul
 ./build/neost-headless <rom> --frames N --sound-dump s.wav   # WAV 48 kHz (YM+DMA+LMC, chaîne GUI)
 #   → A/B audio vs oracle Hatari (WAV) ou entre configs ; RMS/profil par seconde en python
 #   DMA STE : NEOST_DMASND_TRACE=1 émet chaque fetch FIFO au format « DMA snd fifo refill »
@@ -435,6 +439,13 @@ tail t.txt                                   # localiser la boucle d'attente (PC
 python3 tools/fetch_etalons.py && python3 tools/run_etalons.py --update-ref
 python3 tools/run_etalons.py
 ```
+
+`--ym-dump` produit un YM6 non compressé lisible par [sndh-player](https://github.com/arnaud-carre/sndh-player).
+Il prend R0 à R13 en fin de trame vidéo. La première trame initialise la forme
+d’enveloppe. Ensuite, R13 vaut `$FF` sauf en cas d’écriture, même à valeur identique.
+Le fichier garde une cadence unique (la dernière en cas de changement, signalé sur stderr).
+Pour comparer, ajouter `--sound-dump s.wav` à la même commande. Seul le WAV conserve le
+mixage DMA, les filtres et le détail des écritures dans la trame (digidrums, synchronisations).
 
 Options : `--cpu moira` (seul cœur, optionnel), `--machine st|megast|ste|megaste`,
 `--mem 256k|512k|1m|2m|2176k|2560k|4m` (`2.5m` = alias de `2560k`), `--cart FILE`, `--disk`, `--diskb`, `--mono`, `--until-pc HEX`,

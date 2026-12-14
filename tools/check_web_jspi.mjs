@@ -1506,6 +1506,53 @@ async function main() {
         check(page[2].includes(c.mem === '14m' ? '14 MB' : '4 MB'), `${c.q}: badge names the RAM built`);
       }
     }
+    // Le disque de travail, facultatif, est généré par neost-web-ocean.
+    if (only.includes('ocean')) {
+      await loadPage(cdp, base, '?profile=520st', {});
+      await cdp.ev(`(() => {
+        session.leaving = true;
+        const s = document.getElementById('profileSel');
+        s.value = Array.from(s.options).find(o => o.textContent === 'NeoST Workstation 1440x900 Ocean').value;
+        s.onchange();
+        return 1;
+      })()`);
+      let loaded = false;
+      for (let i = 0; i < 300 && !loaded; i++) {
+        await sleep(100);
+        try {
+          loaded = await cdp.ev("/profile=ws-ocean/.test(location.search) && typeof ready !== 'undefined' && ready === true");
+        } catch {}
+      }
+      if (!loaded) throw new Error('Ocean did not start from the model selector');
+      const label = await cdp.ev("document.getElementById('profileSel').selectedOptions[0].textContent");
+      check(label === 'NeoST Workstation 1440x900 Ocean', 'Ocean selected on boot');
+      const started = Date.now();
+      let frame = {};
+      while (Date.now() - started < 420000) {
+        await sleep(5000);
+        frame = await cdp.ev(`new Promise((resolve, reject) => {
+          const previous = window.neostOnScreenshot;
+          const timer = setTimeout(() => {
+            window.neostOnScreenshot = previous;
+            reject(new Error('Ocean screenshot timed out'));
+          }, 10000);
+          window.neostOnScreenshot = (px, w, h) => {
+            clearTimeout(timer);
+            window.neostOnScreenshot = previous;
+            const rgb = (x, y) => {
+              const i = 4 * (y*w+x);
+              return px[i]*65536 + px[i+1]*256 + px[i+2];
+            };
+            resolve({ w, h, ocean: w === 1440 && h === 900 && rgb(350,90) === 0x0c2749
+              && rgb(590,600) === 0x244755 && rgb(1160,899) === 0x05172b });
+          };
+          Module.ccall('neost_screenshot', null, [], []);
+        })`);
+        console.log('[web-jspi] Ocean', frame, Math.round((Date.now() - started)/1000), 's');
+        if (frame.ocean) break;
+      }
+      check(frame.ocean, 'Ocean 1440x900: XaAES wallpaper down to the last row');
+    }
     if (want('profiles')) {
       // Modèles (core/MachinePresets.hpp, 2026-12-09) : la liste de la page vient du cœur
       // (exports neost_preset_*) ; ?profile=ID seul se développe en paramètres explicites
@@ -1524,6 +1571,8 @@ async function main() {
       check(/machine=falcon/.test(st[0]) && /mem=14m/.test(st[0]) && /ttram=64m/.test(st[0])
             && /falconcpu=68040/.test(st[0]) && /mhz=32/.test(st[0]),
             '?profile=falcon040 expands into explicit parameters');
+      check(st[1].split('|').includes('NeoST Workstation 1440x900 Ocean') && !st[1].includes('Graphite'),
+            'Web model selector offers Ocean only among workstations');
       check(st[1].includes('Atari Falcon030 + DFB1 50 MHz') && !/Custom/.test(st[1]), 'the model list includes the DFB1 accelerator');
       check(logs.includes('generic 68040 at 32 MHz') && logs.includes('fast RAM: 64 MB')
             && logs.includes('machine: falcon | RAM: 14m'),

@@ -256,8 +256,14 @@
   <div id="play">
     <fieldset>
       <legend>Play</legend>
+      <div id="oceanLocal" hidden>
+        <label>Open workstations/Ocean/workstation.img locally
+          <input type="file" id="oceanFile" accept=".img">
+        </label>
+        <a href="?profile=falcon040">Back to Falcon 040</a>
+      </div>
       <div class="row">
-        <select id="profileSel" title="Atari model as sold: machine, RAM, fast RAM, processor and monitor (reloads the page)">
+        <select id="profileSel" title="Atari model or NeoST Workstation (reloads the page)">
         <option value="">Model…</option>
         </select>
       </div>
@@ -456,6 +462,7 @@
       <li><b>Drag and drop</b>: drop a <code>.st</code> / <code>.msa</code> / <code>.dim</code> / <code>.stt</code> / <code>.stx</code> / <code>.ipf</code> image onto the screen to <b>insert</b> it in A: without a reset — that is how you swap to "disk 2" mid-game. Hold <kbd>Shift</kbd> while dropping to mount it <b>and reboot</b>.</li>
       <li><b>Your floppies live in this page only</b>: what the ST writes to them (saved games…) is lost when the page is closed or reloaded. <b>⤓ Download A:</b> saves the floppy in A: with its writes (for <code>.stx</code>/<code>.ipf</code>, which are never rewritten, it saves the <code>.wd1772</code> file that holds the writes — Hatari reads it too).</li>
       <li><b>Hard disk (GEMDOS)</b>: <b>Folder as C:…</b> and <b>Folder as D:…</b> copy a folder of your computer into the page and show it to the ST as a hard disk — tools on C:, your work on D:, for example. <b>Empty D:</b> gives a blank D:. <b>Start at boot</b> names a program the desktop launches at each boot (<code>C:\DEVPAC\DEVPAC.PRG</code>). Each change reboots the ST. Nothing is uploaded, and <b>the files live in this page only</b>: <b>⤓ Download C:/D: (.zip)</b> saves them, with what the ST wrote, before you close or reload it; <b>Load .zip…</b> brings such an archive back next time. A teacher can also give a link that sets everything up: <code>index.html?machine=st&amp;mem=1m&amp;mono=1&amp;hd=course.zip&amp;boot=C:\DEVPAC\DEVPAC.PRG</code> loads <code>course.zip</code> (served next to the page, with <code>C/</code> and <code>D/</code> folders) and starts the program. Pages that embed NeoST can do the same from JavaScript (README, "GEMDOS drives for pages embedding NeoST").</li>
+      <li><b>NeoST Workstation 1440x900 Ocean</b> boots FreeMiNT, XaAES and TeraDesk on a temporary disk. If prompted, select the image created by <code>python3 tools/workstation.py install</code>. No files are uploaded.</li>
       <li><b>Model</b>: the Atari as it was sold — 520 ST, 1040 ST, Mega ST, 520 STE, 1040 STE, Mega STE, TT030, Falcon 030, Falcon030 + DFB1 (50 MHz, 64 MB of local RAM), and Falcon 040: a Falcon030 with a generic 68040 at 32 MHz and 64 MB of fast RAM. Each model sets the machine, the RAM, the processor and the monitor it came with, and reloads the page (<code>?profile=falcon040</code> in a link does the same). Choosing a different machine under <b>More settings → Machine</b> restarts it with the ROM for that machine.</li>
       <li><b>Machine &amp; RAM</b>: fixed when the machine is built → changing them reloads the page (URL parameters <code>?machine=</code> and <code>?mem=</code>, shareable). The TT030 and the Falcon030 start on EmuTOS 512 KB, and the Falcon030 has a monitor choice (<code>?monitor=vga|rgb|tv</code>; monochrome is the Screen button). You are asked first when a floppy of yours is in use.</li>
       <li><b>Sound</b>: the first click or key press anywhere on the page unlocks audio, including the built-in General MIDI synth.</li>
@@ -540,6 +547,16 @@
     // Paramètres de construction (machine + RAM), lus une fois : aussi affichés
     // dans le badge sous l'écran et utilisés pour préselectionner la bonne ROM.
     var urlParams = new URLSearchParams(location.search);
+    var ocean = urlParams.get('profile') === 'ws-ocean';
+    if (ocean) {
+      // Un lien court et le menu doivent présenter les mêmes réglages.
+      urlParams.set('machine', 'falcon');
+      urlParams.set('mem', '14m');
+      urlParams.set('ttram', '64m');
+      urlParams.set('falconcpu', '68040');
+      urlParams.delete('hd');
+      urlParams.delete('demo');
+    }
     var machineParam = urlParams.get('machine') || 'st';
     var memParam = urlParams.get('mem') || '';
     // TT030 et Falcon030 (profils expérimentaux, 2026-12-04) : leurs tailles de RAM ne
@@ -683,6 +700,63 @@
         if (statusEl) { statusEl.textContent = 'Machine restarted.'; statusEl.className = 'ok'; }
       }
     };
+    // Le disque reste dans MEMFS et n'est chargé qu'à la demande. Les sites sans
+    // le paquet local peuvent utiliser une image Ocean choisie dans le navigateur.
+    if (ocean) Module.preRun = [function () {
+      Module.addRunDependency('ocean');
+      var size = 31 * 1024 * 1024;
+      function mount(bytes) {
+        if (bytes.length !== size || bytes[454] !== 1 ||
+            String.fromCharCode(bytes[455], bytes[456], bytes[457]) !== 'GEM')
+          throw new Error('Expected a 31 MiB NeoST Workstation Ocean image.');
+        Module.FS.writeFile('/workstation.img', bytes);
+        Module.removeRunDependency('ocean');
+      }
+      function localImage() {
+        var row = document.getElementById('oceanLocal');
+        row.hidden = false;
+        document.getElementById('oceanFile').onchange = async function () {
+          var file = this.files[0];
+          if (!file) return;
+          try {
+            if (file.size !== size) throw new Error('Expected a 31 MiB image.');
+            row.hidden = true;
+            var bytes = new Uint8Array(await file.arrayBuffer());
+            // La géométrie seule ne distingue pas les deux disques de 31 Mio.
+            var mode = new TextEncoder().encode('aranym.sys mode 1440x900x32');
+            var pos = bytes.indexOf(mode[0]);
+            while (pos !== -1 && !mode.every(function (b, i) { return bytes[pos + i] === b; }))
+              pos = bytes.indexOf(mode[0], pos + 1);
+            if (pos === -1) throw new Error('Choose the 1440x900 Ocean image.');
+            mount(bytes);
+          } catch (e) {
+            row.hidden = false;
+            Module.setStatus(e.message);
+          }
+        };
+        Module.setStatus('Choose the Ocean disk to start FreeMiNT.');
+      }
+      async function loadOcean() {
+        Module.setStatus('Loading NeoST Workstation Ocean…');
+        var response = await fetch('ocean.img.gz');
+        if (!response.ok) throw new Error('Ocean disk not installed on this server');
+        var reader = response.body.pipeThrough(new DecompressionStream('gzip')).getReader();
+        var bytes = new Uint8Array(size), offset = 0;
+        for (;;) {
+          var part = await reader.read();
+          if (part.done) break;
+          bytes.set(part.value, offset);
+          offset += part.value.length;
+        }
+        if (offset !== size) throw new Error('Incomplete Ocean disk');
+        return bytes;
+      }
+      loadOcean().then(mount).catch(function (error) {
+        console.warn(error);
+        localImage();
+      });
+    }];
+
     // JSPI (JavaScript Promise Integration) : un blit HOG de plusieurs secondes rend
     // la main à chaque trame au lieu de figer l'onglet (cf. src/web/main_web.cpp,
     // neost_jspi_start_loop, et src/core/EmuFiber.cpp). Il faut, AVANT l'instanciation,
@@ -770,8 +844,9 @@
         var o = document.createElement('option');
         o.value = String(i);
         var id = Module.ccall('neost_preset_id', 'string', ['number'], [i]);
+        if (id === 'ws-graphite') continue;
         var mega = id === 'megast' || id === 'megaste';
-        o.textContent = 'Atari ' + (mega ? MACHINE_LABELS[id] : Module.ccall('neost_preset_label', 'string', ['number'], [i]));
+        o.textContent = (id === 'ws-ocean' ? '' : 'Atari ') + (mega ? MACHINE_LABELS[id] : Module.ccall('neost_preset_label', 'string', ['number'], [i]));
         o.title = id === 'megast' ? '68000 accelerated to 16 MHz, 4 MB, colour monitor'
                                  : Module.ccall('neost_preset_note', 'string', ['number'], [i]);
         sel.appendChild(o);
@@ -787,6 +862,7 @@
         var p = new URLSearchParams(location.search);
         ['demo', 'machine', 'mem', 'ttram', 'monitor', 'mono', 'falconcpu', 'mhz', 'fpu', 'vmode', 'profile']
           .forEach(function (k) { p.delete(k); });
+        if (q.get('profile') === 'ws-ocean') p.delete('hd');
         q.forEach(function (v, k) { p.set(k, v); });
         location.search = p.toString();
       };
@@ -799,7 +875,12 @@
       populateProfiles();
       onFullscreenChange();
       session.live = true;
-      setStatusOk('Ready');
+      if (ocean) {
+        ['memSel', 'ttRamSel', 'monitorSel'].forEach(function (id) {
+          document.getElementById(id).disabled = true;
+        });
+      }
+      setStatusOk(ocean ? 'Ocean · Temporary disk, changes are lost on reload' : 'Ready');
       // Peuple les menus depuis le FS virtuel : montre exactement ce qui a été
       // embarqué (tout en local, EmuTOS+diskA pour le déploiement libre). La ROM
       // présélectionnée suit la machine : EmuTOS 256 Ko (STE/Mega STE) ou 192 Ko.
@@ -2276,7 +2357,8 @@
       // refusée, le disque remplacé ou éjecté ne garde pas sa copie en mémoire (chaque CD
       // laissait sinon son dossier /cdrom/N jusqu'à la fermeture de la page). Une sauvegarde
       // d'état ne relit que le disque présent (identité et date de son fichier, CdRom).
-      var hdName = '', cdName = '', upload = 0, hdPathCur = '', cdDirCur = '';
+      var hdName = ocean ? 'Workstation Ocean' : '', cdName = '', upload = 0,
+          hdPathCur = ocean ? '/workstation.img' : '', cdDirCur = '';
       function dropFile(p) { if (p && fsExists(p)) Module.FS.unlink(p); }
       function show() {
         document.getElementById('drivesInfo').textContent =

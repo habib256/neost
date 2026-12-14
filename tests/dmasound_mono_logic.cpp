@@ -164,35 +164,59 @@ int testDmaSoundMono() {
                       static_cast<long long>(playAt), onset, static_cast<long long>(expect));
         check(int64_t(onset) >= expect && int64_t(onset) <= expect + 2, label);
     }
-    std::printf("[dmasound-mono] %d checks, %d FAIL\n", checks, failures);
-    {
-        // TT : TAI du MFP derrière le 74LS164 U309 ([B] schéma C301762-001 f. 3, A = B = CLR) :
-        // la montée de XSINT arrive au 8ᵉ front de CLK2 (28 à 32 unités), la descente
-        // aussitôt. Timer A en comptage d'événements, front montant (AER bit 4 = 1), TADR = 1.
-        for (int delay = 0; delay < 2; ++delay) {
+    for (const auto model : {MachineType::Ste, MachineType::Tt, MachineType::MegaSte}) {
+        for (const bool rising : {true, false}) {
             Bus bus; Scheduler sched; Mfp mfp; DmaSound snd{bus};
-            bus.machine = MachineType::Tt; bus.dmasnd = &snd;
+            bus.machine = model; bus.dmasnd = &snd;
             snd.setScheduler(&sched); mfp.setScheduler(&sched);
-            snd.setMfp(&mfp); snd.setTaiDelay(delay != 0);
-            sched.setCallback(Scheduler::TT_TAI, [&snd] { snd.onTaiRise(); });
-            mfp.write8(0xFFFA03, 0x10); mfp.write8(0xFFFA1F, 1); mfp.write8(0xFFFA19, 8);
+            snd.setMfp(&mfp);
+            sched.setCallback(Scheduler::DMA_TAI, [&snd] { snd.onTaiRise(); });
+            mfp.write8(0xFFFA03, rising ? 0x10 : 0); // AER : front actif de TAI
+            mfp.write8(0xFFFA1F, 1); mfp.write8(0xFFFA19, 8);
             mfp.write8(0xFFFA07, 0x20);
+            const auto pending = [&] { return (mfp.ipra & 0x20) != 0; };
             sched.runTo(1001);
             bus.write8(0xFF8903, 0x00); bus.write8(0xFF8905, 0x10); bus.write8(0xFF8907, 0x00);
-            bus.write8(0xFF890F, 0x00); bus.write8(0xFF8911, 0x20); bus.write8(0xFF8913, 0x00);
-            bus.write8(0xFF8901, 0x01);                 // PLAY : XSINT monte
-            const bool now = (mfp.ipra & 0x20) != 0;
-            sched.runTo(1001 + 27);
-            const bool early = (mfp.ipra & 0x20) != 0;
-            sched.runTo(1001 + 33);
-            const bool late = (mfp.ipra & 0x20) != 0;
-            if (delay) {
-                check(!now && !early && late, "TT: TAI rise 28..32 units after XSINT (U309)");
-            } else {
-                check(now, "STE path: TAI follows XSINT at once");
+            bus.write8(0xFF890F, 0x00); bus.write8(0xFF8911, 0x10); bus.write8(0xFF8913, 0x02);
+            const auto gpipBefore = mfp.read8(0xFFFA01);
+            bus.write8(0xFF8901, 0x01); // PLAY : le signal de trame monte
+            check(((mfp.read8(0xFFFA01) ^ gpipBefore) & 0x80) != 0,
+                  "DMA sound: GPIP7 follows PLAY immediately");
+            check(!pending(), "DMA sound: TAI at PLAY");
+            std::vector<uint8_t> inFlight;
+            auto archive = [&](StateArchive& ar) {
+                sched.serialize(ar, false);
+                mfp.serialize(ar);
+                snd.serialize(ar);
+            };
+            if (rising) {
+                auto ar = StateArchive::saver(inFlight);
+                archive(ar);
             }
+            sched.runTo(1031);
+            check(!pending(), "DMA sound: TAI before the eighth CLK2 edge");
+            sched.runTo(1032);
+            check(pending() == rising, "DMA sound: TAI at the eighth CLK2 edge");
+            if (!inFlight.empty()) {
+                auto ar = StateArchive::loader(inFlight.data(), inFlight.size());
+                archive(ar);
+                check(ar.ok() && !pending(), "DMA sound: restore before the delayed TAI edge");
+                sched.runTo(1031);
+                check(!pending(), "DMA sound: restored TAI remains low until CLK2");
+                sched.runTo(1032);
+                check(pending(), "DMA sound: restored TAI edge arrives at the saved cycle");
+            }
+            mfp.write8(0xFFFA0B, 0xDF);
+            snd.onHbl(); // la FIFO précharge le seul mot du tampon et termine la trame
+            check(pending() == !rising, "DMA sound: TAI falls immediately at the final fetch");
+            mfp.write8(0xFFFA0B, 0xDF);
+            bus.write8(0xFF8901, 0x01);
+            bus.write8(0xFF8901, 0x00);
+            sched.runTo(1065);
+            check(!pending(), "DMA sound: short PLAY pulse is suppressed by the shift register");
         }
     }
+    std::printf("[dmasound-mono] %d checks, %d FAIL\n", checks, failures);
     return failures;
 }
 

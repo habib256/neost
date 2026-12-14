@@ -329,6 +329,8 @@ FULL = FAST + [
      [sys.executable, str(TOOLS / "run_falcon_boot.py"), "404", "--hd"]),
     ("falcon-dsp", "Falcon030 DSP56001 : XBIOS de TOS 4.04 (ExecBoot, chargeur .LOD, ExecProg, SetVectors, IOStream, BlkHandShake)",
      [sys.executable, str(TOOLS / "run_falcon_dsp.py")]),
+    ("ste-dma-audio", "DMA son STE et Mega STE : boucles 50 kHz, Timer A et continuité du WAV",
+     [sys.executable, str(TOOLS / "run_ste_dma_audio.py")]),
     ("falcon-sound", "Falcon030 Crossbar : rampes du DMA son et du SSI du DSP (devconnect) vers le DAC",
      [sys.executable, str(TOOLS / "run_falcon_sound.py")]),
     ("falcon-ide", "Falcon030 port IDE : sonde 68030, secteur racine TOS 4.04, C: sous EmuTOS 512k",

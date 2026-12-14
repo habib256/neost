@@ -451,9 +451,6 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     blitter.setScheduler(&sched);  // tranches non-hog du blitter (cf. Scheduler::BLITTER)
     dmasnd.setScheduler(&sched);   // le son DMA date sa consommation DAC (FIFO → Timer A)
     dmasnd.setMfp(&mfp);
-    // [B] Schéma TT C301762-001 f. 3 : TAI derrière le 74LS164 U309 (cf. DmaSound::setXsint).
-    dmasnd.setTaiDelay(machineType_ == MachineType::Tt);
-    sched.setCallback(Scheduler::TT_TAI, [this] { dmasnd.onTaiRise(); cpu.updateIpl(); });
     wireDmaFetchWindow();
     applyAudioPath();
 
@@ -782,6 +779,7 @@ void Machine::installSchedulerCallbacks() {
     // Son DMA STE : fetch du dernier mot de la trame, daté hors DE (DmaSound::armFrameEnd).
     // Fin de trame → XSINT → Timer A / GPIP7. Mega STE : jamais armé, fin au HBL.
     sched.setCallback(Scheduler::DMASND, [this] { dmasnd.onFetchEvent(); cpu.updateIpl(); });
+    sched.setCallback(Scheduler::DMA_TAI, [this] { dmasnd.onTaiRise(); cpu.updateIpl(); });
     // Réponse de reset du clavier ($F1) : l'IKBD l'a datée → on l'émet + IRQ ACIA.
     sched.setCallback(Scheduler::IKBD,   [this] { ikbd.onResetResponse(); cpu.updateIpl(); });
     // Livraison cadencée IKBD → ACIA (un octet série ≈ 10240 cycles) : l'octet en
@@ -1223,6 +1221,12 @@ void Machine::onVbl() {
 //  d'événement en événement (carry du dépassement), puis on finit le décodage.
 // -----------------------------------------------------------------------------
 void Machine::runFrame() {
+    if (nf.enabled) {
+        if (nf.exiting) return;
+        if (nf.reboot == 1) reset();
+        else if (nf.reboot == 2) hardReset();
+        nf.poll();
+    }
     // Sur la coroutine : une instruction garée (blit HOG à cheval sur la fin de
     // trame) y reste vivante entre deux appels ; reprise si c'est le cas.
     if (fiber_) {
@@ -1332,6 +1336,7 @@ void Machine::runFrameBody_() {
         const int ran = cpu.run(static_cast<int>(want > 0 ? want : 1));
         sched.endRun();
         sched.runTo(sched.now() + ran);
+        if (nf.exiting || nf.reboot || nf.debugger) { lastRunFrames_ = rolledFrames_; return; }
         if (debugBreakHit()) { lastRunFrames_ = rolledFrames_; return; }  // débogueur : rend la main SANS finaliser (résumable)
     }
     // Trame(s) close(s) en cours d'instruction (blit HOG) : la suivante est déjà amorcée
@@ -1513,7 +1518,8 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 96; // vrai processeur du clavier
+static constexpr uint16_t kStateVersion = 100; // v100 : verrous VGA de Nova, v99 : écrans fVDI et Nova
+// v98 : échéance du front de TAI sur STE et Mega STE
 static bool supportedStateVersion(uint16_t version) {
     return version >= 91 && version <= kStateVersion;
 }
@@ -1843,8 +1849,11 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
         bus.ttRtc().serialize(ar);
     }
     mapAt("psg", ar.saveSize());
-    psg.serialize(ar);      mapAt("dmasnd",  ar.saveSize());
-    dmasnd.serialize(ar);   mapAt("blitter", ar.saveSize());
+    psg.serialize(ar);
+    psg.serializePortBDac(ar, version >= 97);
+    mapAt("dmasnd", ar.saveSize());
+    dmasnd.serialize(ar, version >= 98 || machineType_ == MachineType::Tt);
+    mapAt("blitter", ar.saveSize());
     blitter.serialize(ar);  mapAt("ikbd",    ar.saveSize());
     ikbd.serialize(ar, version >= 96); mapAt("midi",    ar.saveSize());
     midi.serialize(ar);     mapAt("rtc",     ar.saveSize());
@@ -1913,6 +1922,12 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     if (ar.loading()) for (uint8_t route : keyRoute_) ar.check(route <= 2, "USB keyboard routing");
     mapAt("dongle", ar.saveSize());
     dongle.serialize(ar);   mapAt("ports",   ar.saveSize());   // clé cartouche (v14/v15)
+    if (machineType_ == MachineType::Tt || machineType_ == MachineType::MegaSte) {
+        if (version >= 99) bus.serializeNova(ar, version >= 100);
+        else if (ar.loading()) bus.resetNova();
+    }
+    if (version >= 99) nf.serializeDisplay(ar);
+    else if (ar.loading()) ar.check(!nf.hasVdi(), "Legacy state without virtual display");
     ports.serialize(ar);    mapAt("gemdos",  ar.saveSize());   // périphériques des ports (v16)
     if (ar.loading()) {
         // tbScheduledAt_ n'est pas dans le flux : chaque schedule(TIMER_B) lui est
@@ -2200,8 +2215,8 @@ bool Machine::stateFormatOk_(const uint8_t* data, std::size_t n) {
     if (magic != 0x4E535453u) { lastStateError_ = "Not a NeoST state file"; return false; }
     if (!supportedStateVersion(version)) {
         neost::log::err("[state] rejected: unsupported format v%u (this build of "
-                        "NeoST writes v%u) — supported versions: 91 and 92\n",
-                        version, static_cast<unsigned>(kStateVersion));
+                        "NeoST writes v%u) — supported versions: 91 to %u\n",
+                        version, static_cast<unsigned>(kStateVersion), static_cast<unsigned>(kStateVersion));
         lastStateError_ = "State from another NeoST version";
         return false;
     }
@@ -2448,6 +2463,7 @@ bool Machine::loadStateBody_(const uint8_t* data, std::size_t n) {
     } else if (!read(StateArchive::loader(data, n))) {
         return refuse();
     }
+    if (nf.enabled) nf.afterLoad();
     // Carte de chaleur : tout chargement (plus tôt OU plus tard, retour arrière compris)
     // quitte la chronologie dont la carte gardait les accès.
     cpu.heatNewEpoch();
@@ -2474,6 +2490,8 @@ void Machine::restartLostSession_(const SessionConfig& keep) {
             blank.bus.romBase = bus.romBase;
             blank.bus.tosVersion = bus.tosVersion;
             blank.bus.cart = keep.cart;
+            if (nf.hasVdi()) blank.nf.enableVdi();
+            blank.bus.setNovaEnabled(bus.novaEnabled());
             blank.bus.setFpuPresent(keep.fpu);
             blank.bus.setTtHdFloppy(bus.ttHdFloppy());
             if (machineType_ == MachineType::Falcon)

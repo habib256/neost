@@ -102,6 +102,19 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-14 — Station de travail
+
+- Profil NeoST Workstation sur Falcon 040, installation automatisée de FreeMiNT, XaAES, TeraDesk et fVDI.
+  Le sélecteur de machines propose Ocean en 1440 × 900 et Graphite en 1920 × 1080 avec fonds et icônes couleur en 32 bits. Le Web propose Ocean sur disque temporaire.
+  Le lanceur protège le disque personnel contre les doubles lancements.
+
+- [NatFeats](docs/WORKSTATION.md) en option, fVDI en couleur, presse-papiers texte du bureau, partage
+  HostFS avec écriture facultative et Ethernet virtuel relié au NAT. Réglages dans Workstation. Banc invité sous EmuTOS et FreeMiNT.
+- HostFS Windows accepte l’écriture sur demande. Le banc Windows couvre aussi le refus des liens et la lecture seule.
+- [Nova ET4000AX](docs/NOVA.md) en 1024 × 768 sur TT (16 couleurs) et Mega STE (256 couleurs).
+  Correction de la largeur HiColor en RGB555 et RGB565. Bancs XaAES et TeraDesk sur TT.
+  Les états v100 conservent aussi les verrous VGA et relisent les états v99.
+
 ## 2026-12-13 — Icône web
 
 - L’en-tête et le favicon de la page web sont désormais générés ensemble à partir de

@@ -12,6 +12,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "core/TosChoice.hpp"
+#include "core/MachinePresets.hpp"
 #include "core/Pacing.hpp"
 #include "BuildInfo.hpp"       // commit + horodatage de build (--version, hello)
 #include "gui/GlHeaders.hpp"   // GLFW + GL, l'inclusion au même endroit pour tous
@@ -46,9 +47,16 @@
 #include <windows.h>           // GetModuleFileNameW (résolution du chemin exécutable)
 #endif
 
+#if !defined(_WIN32)
+#include <fcntl.h>
+#include <sys/file.h>
+#include <unistd.h>
+#endif
+
 #include "core/Machine.hpp"
 #include "net/NetBackend.hpp"
 #include "net/NatBackend.hpp"
+#include "Workstation.hpp"
 #ifdef NEOST_WITH_NET
 #include "net/HayesModem.hpp"
 #endif
@@ -120,7 +128,8 @@ using namespace neost::appconfig;
 // ⚠ Une option inconnue est REFUSÉE, pas ignorée : jusqu'au 2026-08-26 une faute de
 // frappe (`--kisok`, `--crt-presets`) partait sans le moindre message et l'utilisateur
 // croyait l'avoir activée.
-static int parseCommandLine(App& A, int argc, char** argv, std::vector<std::string>& pos) {
+static int parseCommandLine(Workstation& ws, App& A, int argc, char** argv,
+                            std::vector<std::string>& pos, std::string& workstationDir) {
     Config& cfg = A.cfg;
     int audioLatencyCli = 0;   // 0 = pas d'override CLI (on garde la valeur du neost.cfg)
     //   --kiosk            : borne en vrai plein écran EXCLUSIF (reste au-dessus de
@@ -165,6 +174,15 @@ static int parseCommandLine(App& A, int argc, char** argv, std::vector<std::stri
                 "                        costs an audible gap, a little more latency does not)\n"
                 "  --crt                 enable CRT effects\n"
                 "  --crt-preset NAME     off|light|arcade|phosphor (implies --crt)\n"
+                "  --workstation DIR     boot a generated NeoST Workstation on a Falcon 040\n"
+                "                        using only the profile files and explicit host access flags\n"
+                "  --natfeats            enable native calls (logging, timing, exit, reset, debugger)\n"
+                "  --fvdi                virtual fVDI graphics (guest driver required)\n"
+                "  --nova                NOVA ET4000 on TT or Mega STE, excludes --fvdi\n"
+                "  --hostfs DIR          HostFS on P:, read-only by default (MiNT driver required)\n"
+                "  --hostfs-write        allow HostFS writes for this session (requires --hostfs DIR)\n"
+                "  --nf-ethernet         virtual Ethernet with built-in NAT (nfeth driver)\n"
+                "  --nf-clipboard        share desktop text clipboard with guest (read and write)\n"
                 "  --run-frames N        quit after N emulated frames (harness use)\n"
                 "  --printer-fx80        plug the Epson FX-80 printer and open its window; printed\n"
                 "                        sheets are saved as PNG in the printouts folder\n"
@@ -216,6 +234,30 @@ static int parseCommandLine(App& A, int argc, char** argv, std::vector<std::stri
         //   N trames et comparer la capture, là où le GUI n'était testable que sur ses
         //   arguments. En interactif, permet aussi de capturer l'état exact d'un rapport
         //   utilisateur (« l'écran est cassé à tel moment ») sans outil externe.
+        else if (a == "--workstation") {
+            if (i + 1 >= argc || std::string(argv[i + 1]).rfind("--", 0) == 0 || !*argv[i + 1]) {
+                std::fprintf(stderr, "--workstation requires a directory\n");
+                return 2;
+            }
+            if (!workstationDir.empty()) {
+                std::fprintf(stderr, "--workstation can only be specified once\n");
+                return 2;
+            }
+            workstationDir = argv[++i];
+        }
+        else if (a == "--natfeats") ws.natfeats = true;
+        else if (a == "--fvdi") ws.vdi = true;
+        else if (a == "--nova") ws.nova = true;
+        else if (a == "--nf-clipboard") ws.clipboard = true;
+        else if (a == "--nf-ethernet") ws.ethernet = true;
+        else if (a == "--hostfs-write") ws.hostfsWrite = true;
+        else if (a == "--hostfs") {
+            if (i + 1 >= argc || std::string(argv[i + 1]).rfind("--", 0) == 0 || !*argv[i + 1]) {
+                std::fprintf(stderr, "--hostfs requires a directory\n");
+                return 2;
+            }
+            ws.hostfs = argv[++i];
+        }
         else if (a == "--run-frames" && i + 1 < argc) { A.runFrames = std::atol(argv[++i]); A.harnessRun = true; }
         //   --no-config : un banc ne doit pas dépendre du neost.cfg de la machine. Le boot
         //   GUI du palier fast montait le dossier GEMDOS de l'utilisateur (C: tiré de son
@@ -325,11 +367,94 @@ static int parseCommandLine(App& A, int argc, char** argv, std::vector<std::stri
         }
         else if (!a.empty()) pos.push_back(a);
     }
+    if (ws.hostfsWrite && ws.hostfs.empty()) {
+        std::fprintf(stderr, "--hostfs-write requires --hostfs DIR\n");
+        return 2;
+    }
+    if (ws.vdi && ws.nova) {
+        std::fprintf(stderr, "--nova excludes --fvdi\n");
+        return 2;
+    }
     // Les overrides CLI priment sur le cfg (et resteront cohérents si le panneau
     // déclenche un save ultérieur en mode fenêtré).
     cfg.crt = A.crtOn; cfg.crtParams = A.crtParams;
     if (audioLatencyCli > 0) cfg.audioLatencyMs = clampAudioLatencyMs(audioLatencyCli);
     return -1;
+}
+
+// Le manifeste identifie le format du profil. Les chemins et les autorisations
+// viennent de la ligne de commande et du format, jamais des valeurs de l'INI.
+// Un second NeoST ne doit pas écrire sur un disque FAT déjà en service.
+// Le système libère le verrou du manifeste même après un arrêt brutal.
+static bool lockProfile(const std::filesystem::path& manifest, App& app) {
+#ifdef _WIN32
+    HANDLE file = CreateFileW(manifest.c_str(), GENERIC_READ, 0, nullptr, OPEN_EXISTING,
+                              FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (file == INVALID_HANDLE_VALUE) return false;
+    app.workstationLock = std::shared_ptr<void>(file, [](HANDLE handle) { CloseHandle(handle); });
+#else
+    const int fd = open(manifest.c_str(), O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
+    if (fd < 0) return false;
+    if (flock(fd, LOCK_EX | LOCK_NB) != 0) {
+        close(fd);
+        return false;
+    }
+    app.workstationLock = std::shared_ptr<int>(new int(fd), [](int* handle) {
+        close(*handle);
+        delete handle;
+    });
+#endif
+    return true;
+}
+
+static bool prepareWorkstation(const std::string& directory, Workstation& ws, Config& cfg, App& app) {
+    std::error_code ec;
+    const auto root = fs::canonical(fs::u8path(directory), ec);
+    if (ec || !fs::is_directory(root, ec)) {
+        std::fprintf(stderr, "--workstation: directory not found: %s\n", directory.c_str());
+        return false;
+    }
+    const auto manifest = root / "workstation.ini", rom = root / "etos512us.img", disk = root / "workstation.img";
+    for (const auto& file : {manifest, rom, disk}) {
+        if (!fs::is_regular_file(fs::symlink_status(file, ec))) {
+            std::fprintf(stderr, "--workstation: expected a regular file: %s\n", file.u8string().c_str());
+            return false;
+        }
+    }
+
+    std::string theme, resolution;
+    if (!readWorkstationManifest(manifest.u8string(), theme, resolution)) {
+        std::fprintf(stderr, "--workstation: unsupported workstation.ini (expected format=1)\n");
+        return false;
+    }
+
+    neost::TosInfo info;
+    const std::string romName = rom.u8string();
+    if (!neost::romprobe::looksLikeTosRom(romName) || !neost::readTosInfo(romName, info) ||
+        !info.emuTos || info.size != 512u * 1024 || info.country != 0) {
+        std::fprintf(stderr, "--workstation: expected a 512 KiB US EmuTOS ROM in etos512us.img\n");
+        return false;
+    }
+    const auto diskSize = fs::file_size(disk, ec);
+    if (ec || diskSize < 1024 || diskSize % 512 != 0) {
+        std::fprintf(stderr, "--workstation: workstation.img is not a sector-aligned disk image\n");
+        return false;
+    }
+
+    if (!lockProfile(manifest, app)) {
+        std::fprintf(stderr, "--workstation: profile already open or unavailable\n");
+        return false;
+    }
+    app.workstationPreset = workstationManifestPreset(theme, resolution);
+    cfg.rom = romName;
+    cfg.ide = disk.u8string();
+    cfg.machine = "falcon";
+    cfg.falconCpu = "68040";
+    cfg.falconCpuMhz = 32;
+    cfg.mem = "14m";
+    cfg.ttRamMiB = 64;
+    ws.vdi = true;
+    return true;
 }
 
 // Langue de l'ordinateur : le français seul change quelque chose (menus et clavier d'EmuTOS).
@@ -423,8 +548,10 @@ int appInit(App& A, int argc, char** argv) {
     // Préférences mémorisées (dernier ROM + type de moniteur).
     // --no-config se lit ICI : la ligne de commande n'est analysée qu'après le chargement
     // des préférences (parseCommandLine, plus bas), où l'option arrivait donc trop tard.
-    for (int i = 1; i < argc; ++i)
-        if (std::string(argv[i]) == "--no-config") A.noConfig = A.harnessRun = true;
+    for (int i = 1; i < argc; ++i) {
+        const std::string option = argv[i] ? argv[i] : "";
+        if (option == "--no-config" || option == "--workstation") A.noConfig = A.harnessRun = true;
+    }
     A.cfg = A.noConfig ? Config{} : loadConfig(exeDir);
     Config& cfg = A.cfg;
     A.netDomainsSaved = cfg.netAllowDomains;
@@ -452,13 +579,24 @@ int appInit(App& A, int argc, char** argv) {
     // Sans rom= : EmuTOS britannique, qui donne le 50 Hz des logiciels européens avec un clavier QWERTY (français sur un
     // ordinateur en français) ; celui de 512 Ko pour un TT ou un Falcon demandé (machine= seule) —
     // le 192 Ko ne fait tourner ni l'un ni l'autre.
-    const std::string defRom = !cfg.rom.empty() ? cfg.rom
-        : defaultEmuTos(machineHas68030(parseMachine(cfg.machine)), !A.harnessRun && hostSpeaksFrench(), exeDir);
     // Ligne de commande : arguments POSITIONNELS (ROM, disque) + DRAPEAUX. Le
     // parseur vit à part — c'est la seule surface du frontend qu'un test peut
     // exercer sans écran (--help / --version sortent AVANT la moindre fenêtre).
     std::vector<std::string> pos;
-    if (const int rc = parseCommandLine(A, argc, argv, pos); rc >= 0) return rc;
+    Workstation ws;
+    std::string workstationDir;
+    if (const int rc = parseCommandLine(ws, A, argc, argv, pos, workstationDir); rc >= 0) return rc;
+    const bool workstationProfile = !workstationDir.empty();
+    if (workstationProfile) {
+        if (!pos.empty() || ws.nova) {
+            std::fprintf(stderr, "--workstation excludes positional ROM/floppy arguments and --nova\n");
+            return 2;
+        }
+        if (!prepareWorkstation(workstationDir, ws, cfg, A)) return 2;
+        A.showCfg = A.showFloppy = false;
+    }
+    const std::string defRom = !cfg.rom.empty() ? cfg.rom
+        : defaultEmuTos(machineHas68030(parseMachine(cfg.machine)), !A.harnessRun && hostSpeaksFrench(), exeDir);
     // Sans argument positionnel, ./neost recharge le dernier ROM (ou EmuTOS).
     // Le premier positionnel est REGARDÉ avant d'être pris pour une ROM (util/RomProbe) :
     // jusqu'au 2026-11-12, `neost jeu.st` chargeait la disquette dans la fenêtre ROM
@@ -507,7 +645,8 @@ int appInit(App& A, int argc, char** argv) {
     const std::string defDisk  = cfg.disk.empty() ? std::string("disks/diskA.st") : cfg.disk;
     // Une archive de programmes peut fournir le dossier GEMDOS dès le démarrage.
     std::string archiveGemdosDir;
-    const std::string diskPath = mountableFloppy(A, resolveData(!floppyArg.empty() ? floppyArg
+    const std::string diskPath = workstationProfile ? std::string{} :
+        mountableFloppy(A, resolveData(!floppyArg.empty() ? floppyArg
                                              : pos.size() > 1 ? pos[1] : defDisk, exeDir),
                                              A.kiosk ? nullptr : &archiveGemdosDir);
     if (!floppyArg.empty() && !diskPath.empty())
@@ -560,13 +699,28 @@ int appInit(App& A, int argc, char** argv) {
         window = glfwCreateWindow(vm ? vm->width : 1280, vm ? vm->height : 860,
                                   "NeoST", mon, nullptr);
     } else {
+        int width = 1280, height = 860;
+        if (workstationProfile) {
+            // Le grand écran fVDI est ajusté à l'espace disponible dans la fenêtre.
+            // La taille de la fenêtre elle-même reste en points du moniteur hôte.
+            if (GLFWmonitor* monitor = glfwGetPrimaryMonitor()) {
+                int availableW = 0, availableH = 0;
+                glfwGetMonitorWorkarea(monitor, nullptr, nullptr, &availableW, &availableH);
+                if (availableW > 80) width = std::min(width, availableW - 40);
+                if (availableH > 80) height = std::min(height, availableH - 48);
+            }
+        }
 #ifdef NEOST_VERSION
-        window = glfwCreateWindow(1280, 860, "NeoST " NEOST_VERSION " — Atari ST", nullptr, nullptr);
+        const char* title = workstationProfile ? "NeoST " NEOST_VERSION " — Workstation"
+                                               : "NeoST " NEOST_VERSION " — Atari ST";
 #else
-        window = glfwCreateWindow(1280, 860, "NeoST — Atari ST", nullptr, nullptr);
+        const char* title = workstationProfile ? "NeoST — Workstation" : "NeoST — Atari ST";
 #endif
+        const auto* preset = neost::findMachinePreset(A.workstationPreset);
+        window = glfwCreateWindow(width, height, preset ? preset->label : title, nullptr, nullptr);
     }
     if (!window) { glfwTerminate(); return 1; }
+    A.window = window;
     glfwMakeContextCurrent(window);
     if (A.kiosk) {
         // Curseur masqué + souris capturée d'emblée : les jeux GEM (souris) comme les
@@ -607,6 +761,23 @@ int appInit(App& A, int argc, char** argv) {
     A.machine = std::make_unique<Machine>(parseRamBytes(cfg.mem), Cpu68k::parseCore(cfg.cpu),
                                           machType0);   // RAM + cœur + modèle (cfg, ajusté au TOS)
     Machine& machine = *A.machine;
+    if (ws.nova && machType0 != MachineType::Tt && machType0 != MachineType::MegaSte) {
+        std::fprintf(stderr, "--nova requires TT or Mega STE\n");
+        return 2;
+    }
+    ws.natfeats = ws.natfeats || cfg.workstationNatFeats;
+    if (!ws.nova && !ws.vdi) {
+        ws.vdi = cfg.workstationVdi;
+        ws.nova = !ws.vdi && cfg.workstationNova;
+    }
+    A.workstation = std::make_unique<Workstation>();
+    if (!A.configureWorkstation(ws)) return 2;
+    machine.nf.speed = [&A, previous = A.machineSpeed, active = false](bool fast) mutable {
+        if (fast == active) return;
+        if (fast) previous = A.machineSpeed;
+        A.machineSpeed = fast ? 400 : previous;
+        active = fast;
+    };
     // Falcon à 68040 générique (falcon_cpu= de neost.cfg, expérimental ; pas encore de
     // contrôle dans la page Machine) : même RAM rapide que le TT, en $01000000.
     if (machType0 == MachineType::Falcon) {
@@ -625,6 +796,10 @@ int appInit(App& A, int argc, char** argv) {
                      Cpu68k::coreName(machine.cpu.core()),
                      machineName(machType0), cfg.mem.c_str());
     if (!machine.loadTos(tosPath)) {
+        if (workstationProfile) {
+            std::fprintf(stderr, "--workstation: could not load etos512us.img\n");
+            return 2;
+        }
         std::fprintf(stderr, "[main] Starting without a TOS (the CPU will run on nothing).\n");
     } else {
         // Ce qui TOURNE (cf. App::hwRom) : la référence à laquelle applyConfig revient
@@ -635,7 +810,7 @@ int appInit(App& A, int argc, char** argv) {
     }
     neost::stkeys::setCountryFromTos(machine.bus.rom);    // pays du TOS → surcharges keymap (FR/DE/UK…)
     if (!neost::log::verbose()) std::fprintf(stderr, "%s\n", neost::machineSummary(machine, tosPath).c_str());
-    if (archiveGemdosDir.empty() && !machine.loadDisk(diskPath))
+    if (!workstationProfile && archiveGemdosDir.empty() && !machine.loadDisk(diskPath))
         std::fprintf(stderr, "[main] No floppy mounted (%s).\n", diskPath.c_str());
     // Lecteur B mémorisé (diskb=) : remonté au démarrage comme le A. Silencieux si
     // l'image a disparu — un second lecteur vide est un état parfaitement normal. Un
@@ -658,12 +833,12 @@ int appInit(App& A, int argc, char** argv) {
     A.envOverrides.savedGemdos = cfg.gemdos;
     A.envOverrides.savedAcsi   = cfg.acsi;
     A.envOverrides.savedCart   = cfg.cart;
-    if (const char* gd = std::getenv("NEOST_GEMDOS_DIR"); gd && *gd) {
+    if (const char* gd = std::getenv("NEOST_GEMDOS_DIR"); !workstationProfile && gd && *gd) {
         A.envOverrides.gemdos = gd; cfg.gemdos = gd;
     } else if (!archiveGemdosDir.empty()) {
         cfg.gemdos = archiveGemdosDir;
     }
-    if (const char* hd = std::getenv("NEOST_ACSI_IMG"); hd && *hd) {
+    if (const char* hd = std::getenv("NEOST_ACSI_IMG"); !workstationProfile && hd && *hd) {
         A.envOverrides.acsi = hd; cfg.acsi = hd;
     }
     // Imprimante FX-80 branchée à la dernière session (printer_fx80=).
@@ -715,6 +890,16 @@ int appInit(App& A, int argc, char** argv) {
         if (!key.empty() && !machine.bus.ttScsi.mount(A.resolvePath(key), id)) key.clear();
     }
     A.falconIdeApply();
+    if (workstationProfile) {
+        if (machine.ide.mountedPath(0).empty()) {
+            std::fprintf(stderr, "--workstation: could not mount workstation.img on IDE\n");
+            return 2;
+        }
+        A.workstationDisk = machine.ide.mountedPath(0);
+        std::fprintf(stderr, "[workstation] Falcon %s at %d MHz, %zu MiB ST-RAM, %zu MiB fast RAM, fVDI\n",
+                     falconCpuName(machine.cpu.falconCpu()), machine.cpu.falconCpuMhz(),
+                     machine.bus.ram.size() >> 20, machine.bus.ttRam.size() >> 20);
+    }
     A.cdRomApply();
     A.usatanApply();
     // Modem Hayes (modem= dans neost.cfg) : commandes AT sur l'USART → pont TCP.
@@ -887,7 +1072,6 @@ int appInit(App& A, int argc, char** argv) {
     // Enregistre la taille de la fenêtre PRINCIPALE dans imgui.ini : gestionnaire de
     // réglages personnalisé, posé AVANT le 1er NewFrame (qui charge imgui.ini et applique
     // la taille relue). Un resize marque les réglages « sales » → ImGui resauvegarde.
-    A.window = window;
     registerWindowSettings(A);
     glfwSetWindowSizeCallback(window, [](GLFWwindow*, int, int) {
         if (ImGui::GetCurrentContext()) ImGui::MarkIniSettingsDirty();

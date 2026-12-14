@@ -1641,12 +1641,21 @@ void Mfp::raise(int source) {
     raiseAt(source, sched_ ? sched_->liveNow() : 0);
 }
 
+// Observations du canal Timer A du MFP pour le banc son DMA.
+static bool traceDmaTimerA() {
+    static const bool enabled = std::getenv("NEOST_DMASND_EVENTS") != nullptr;
+    return enabled;
+}
+
 void Mfp::raiseAt(int source, int64_t when) {
     const uint8_t bit = uint8_t(1u << (source & 7));
     uint8_t& ier = source >= 8 ? iera : ierb;
     uint8_t& ipr = source >= 8 ? ipra : iprb;
     const uint8_t imr = source >= 8 ? imra : imrb;
     if (ier & bit) {
+        if (source == SRC_TIMERA && traceDmaTimerA())
+            neost::log::err("[dma-audio] timer-a cycle=%lld edge=%u ctrl=%u\n",
+                           (long long)when, unsigned(tai_), unsigned(timerCtrl(0)));
         ipr |= bit;
         pendingTime_[source] = when;
         if ((imr & bit) && when < pendingTimeMin_) pendingTimeMin_ = when;
@@ -1784,6 +1793,9 @@ int Mfp::iack() {
     // [B] MC68901 § 2.2.2 p. 2-8 : sans requête, ni donnée ni DTACK. [D] Hatari mfp.c:822 @ f0736b24 ne fait que l'envisager.
     if (!irq_ || currentInt_ < 0) return -1;          // plus rien → spurious interrupt
     const int s = currentInt_;
+    if (s == SRC_TIMERA && traceDmaTimerA())
+        neost::log::err("[dma-audio] iack cycle=%lld request=%lld\n",
+                       (long long)now, (long long)pendingTime_[s]);
     const uint8_t bit = uint8_t(1u << (s & 7));
     if (s >= 8) { ipra &= ~bit; if (vr & 0x08) isra |= bit; else isra &= ~bit; }
     else        { iprb &= ~bit; if (vr & 0x08) isrb |= bit; else isrb &= ~bit; }

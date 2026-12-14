@@ -8,17 +8,35 @@
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
+#include "Workstation.hpp"
+#include "gui/NfClipboard.hpp"
 #include "gui/App.hpp"
 #include "gui/DockLayout.hpp"   // onglets au premier plan à travers le plein écran
 #include "util/Log.hpp"
 #include "gui/MachineSummary.hpp"
 
 #include <algorithm>
+#include <cerrno>
+#include <cstring>
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
 #include <iterator>
 #include <vector>
+
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#include <windows.h>
+#else
+#include <spawn.h>
+#include <sys/wait.h>
+extern char** environ;
+#endif
 
 #include <GLFW/glfw3.h>
 
@@ -29,6 +47,7 @@
 #include "audio/Mt32Synth.hpp"
 #include "audio/GmSynth.hpp"
 #include "core/Machine.hpp"
+#include "core/MachinePresets.hpp"
 #include "gui/InputCallbacks.hpp"
 #include "gui/KeyboardWindow.hpp"
 #include "gui/StKeys.hpp"
@@ -46,6 +65,15 @@
 
 namespace fs = std::filesystem;
 using namespace neost::appconfig;
+
+struct WorkstationChild {
+#ifdef _WIN32
+    HANDLE process = nullptr;
+    ~WorkstationChild() { if (process) CloseHandle(process); }
+#else
+    pid_t pid = -1;
+#endif
+};
 
 // Les périphériques hôtes sont des types INCOMPLETS dans App.hpp (unique_ptr) :
 // leurs destructeurs doivent être instanciés ICI, où ils sont complets.
@@ -900,6 +928,121 @@ void App::cdRomApply() {
     if (!m.connectScsiCdRom(cfg.scsiCdId, std::string())) cfg.scsiCdId = -1;
 }
 
+bool readWorkstationManifest(const std::string& path, std::string& theme, std::string& resolution) {
+    std::error_code ec;
+    const auto file = fs::u8path(path);
+    if (!fs::is_regular_file(fs::symlink_status(file, ec)) || fs::file_size(file, ec) > 32768) return false;
+    std::ifstream input(file);
+    std::string section, format, line;
+    if (!std::getline(input, section) || !std::getline(input, format)) return false;
+    trimConfigLine(section);
+    trimConfigLine(format);
+    if (section != "[workstation]" || format != "format=1") return false;
+    theme.clear();
+    resolution.clear();
+    while (std::getline(input, line)) {
+        trimConfigLine(line);
+        if (!line.empty() && line.front() == '[') break;
+        if (line.rfind("theme=", 0) == 0) theme = line.substr(6);
+        if (line.rfind("resolution=", 0) == 0) resolution = line.substr(11);
+    }
+    return true;
+}
+
+const char* workstationManifestPreset(const std::string& theme, const std::string& resolution) {
+    if (theme == "ocean" && resolution == "1440x900") return "ws-ocean";
+    if (theme == "graphite" && resolution == "1920x1080") return "ws-graphite";
+    return "";
+}
+
+void App::openWorkstationPreset(const neost::MachinePreset& preset) {
+    const std::size_t index = std::strcmp(preset.id, "ws-ocean") == 0 ? 0 : 1;
+    if (workstationPreset == preset.id || workstationChildren[index]) {
+        stateMsg = std::string(preset.label) + " is already open";
+        stateMsgFrames = 240;
+        std::fprintf(stderr, "[workstation] %s is already open\n", preset.id);
+        return;
+    }
+    const auto relative = std::string("workstations/") + preset.workstationDir;
+    std::error_code ec;
+    const auto path = fs::absolute(fs::u8path(resolveData(relative, exeDir)), ec).lexically_normal();
+    const auto regular = [&](const char* name) {
+        std::error_code error;
+        return fs::is_regular_file(fs::symlink_status(path / name, error));
+    };
+    std::string theme, resolution;
+    if (ec || !regular("etos512us.img") || !regular("workstation.img") ||
+        !readWorkstationManifest((path / "workstation.ini").u8string(), theme, resolution) ||
+        std::strcmp(workstationManifestPreset(theme, resolution), preset.id) != 0) {
+        workstationHelpPreset = preset.id;
+        workstationHelpExisting = fs::exists(fs::symlink_status(path, ec));
+        std::fprintf(stderr, "[workstation] %s: %s\n", preset.id,
+                     workstationHelpExisting ? "profile incomplete or does not match" : "not installed");
+        return;
+    }
+
+    auto child = std::make_unique<WorkstationChild>();
+#ifdef _WIN32
+    const auto executable = fs::absolute(fs::path(exeDir) / "neost.exe", ec);
+    std::wstring command = L"\"" + executable.wstring() + L"\" --workstation \"" + path.wstring() + L"\"";
+    STARTUPINFOW startup{};
+    startup.cb = sizeof(startup);
+    PROCESS_INFORMATION process{};
+    const bool started = !ec && CreateProcessW(executable.c_str(), command.data(), nullptr, nullptr, FALSE,
+                                              0, nullptr, nullptr, &startup, &process);
+    if (started) {
+        CloseHandle(process.hThread);
+        child->process = process.hProcess;
+    }
+#else
+    auto executable = fs::absolute(fs::path(exeDir) / "neost", ec).native();
+    auto directory = path.native();
+    char option[] = "--workstation";
+    char* args[] = {executable.data(), option, directory.data(), nullptr};
+    const bool started = !ec && posix_spawn(&child->pid, executable.c_str(), nullptr, nullptr, args, environ) == 0;
+#endif
+    if (started) {
+        workstationChildren[index] = std::move(child);
+        stateMsg = std::string("Opening ") + preset.label + " in a new window";
+        std::fprintf(stderr, "[workstation] opening %s in a new process\n", preset.id);
+    } else {
+        stateMsg = std::string("Could not start ") + preset.label;
+        std::fprintf(stderr, "[workstation] could not start %s\n", preset.id);
+    }
+    stateMsgFrames = 300;
+}
+
+void App::pollWorkstationPresets() {
+    for (auto& child : workstationChildren) {
+        if (!child) continue;
+#ifdef _WIN32
+        if (WaitForSingleObject(child->process, 0) != WAIT_OBJECT_0) continue;
+        DWORD code = 0;
+        const bool failed = !GetExitCodeProcess(child->process, &code) || code != 0;
+#else
+        int status = 0;
+        const pid_t ret = waitpid(child->pid, &status, WNOHANG);
+        if (ret == 0 || (ret < 0 && errno == EINTR)) continue;
+        const bool failed = ret < 0 || !WIFEXITED(status) || WEXITSTATUS(status) != 0;
+#endif
+        child.reset();
+        if (failed) {
+            stateMsg = "Workstation could not open or exited with an error. Check the terminal log.";
+            stateMsgFrames = 300;
+        }
+    }
+}
+
+bool App::configureWorkstation(const Workstation& next) {
+    Workstation effective = next;
+    const auto model = machine->machineType();
+    effective.nova = next.nova && (model == MachineType::Tt || model == MachineType::MegaSte);
+    if (!effective.configure(*machine, {cfg.natRestricted, false, {}, cfg.netAllowDomains})) return false;
+    if (next.clipboard) connectNfClipboard(machine->nf, window);
+    *workstation = next;
+    return true;
+}
+
 void App::applyConfig() {
     App& A = *this;
     A.desktopPointer.reset();
@@ -951,6 +1094,10 @@ void App::applyConfig() {
         machine.reconfigure(parseRamBytes(cfg.mem), Cpu68k::parseCore(cfg.cpu), machTypeR);
         romOk = machine.loadTos(romP);
     }
+    // La carte NOVA ne se raccorde qu'aux deux machines compatibles.
+    if (A.workstation && A.workstation->nova &&
+        (machTypeR == MachineType::Tt || machTypeR == MachineType::MegaSte))
+        machine.bus.setNovaEnabled(true);
     // Falcon à 68040 générique (falcon_cpu= de neost.cfg, expérimental ; pas encore de
     // contrôle dans la page Machine) : même RAM rapide que le TT, en $01000000.
     if (machTypeR == MachineType::Falcon) {

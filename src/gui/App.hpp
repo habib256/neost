@@ -25,6 +25,7 @@
 #include "io/CompDisks.hpp"
 #include "util/DesktopPointer.hpp"
 
+#include <array>
 #include <chrono>
 #include <cstdint>
 #include <ctime>
@@ -53,6 +54,9 @@
 // l'inclut. C'est aussi ce qui permet de les construire APRÈS App, quand la config
 // est lue (une Machine ne se construit pas sans savoir sa RAM ni son modèle).
 struct GLFWwindow;
+struct Workstation;
+struct WorkstationChild;
+namespace neost { struct MachinePreset; }
 struct GlScreen;
 class Audio;
 class DriveSound;
@@ -82,6 +86,7 @@ struct ImFont;
 struct UiMessage { std::string text; std::time_t when = 0; int frames = 0, count = 1; bool warning = false; };
 
 struct App {
+    int nfStatus = 0;
     // ─── Fenêtre hôte ────────────────────────────────────────────────────────
     GLFWwindow* window = nullptr;          // fenêtre GLFW (pour l'interroger/la poser)
 
@@ -439,6 +444,13 @@ struct App {
     // de la scène dans la ludothèque et la borne. Vide si le fichier manque.
     neost::CompDiskCatalog compDisks;
     neost::appconfig::Config cfg;          // la config de TRAVAIL (cf. cfgPristine)
+    std::string workstationDisk;          // disque de démarrage à retirer au retour à un modèle Atari
+    std::string workstationPreset;        // identifiant du manifeste du profil ouvert
+    std::string workstationHelpPreset;    // profil à installer
+    bool workstationHelpExisting = false;
+    std::array<std::unique_ptr<WorkstationChild>, 2> workstationChildren;
+    std::shared_ptr<void> workstationLock; // verrou du disque personnel
+    std::unique_ptr<Workstation> workstation; // autorisations de la session
     // ⚠ L'ORDRE de ces membres est un CONTRAT, pas une présentation : c'est l'ordre
     // de construction de l'ancien main(), et la destruction le déroule À L'ENVERS.
     // `audio` doit être détruit avant les synthés MIDI et `machine`, qu'il
@@ -535,6 +547,9 @@ struct App {
     bool keyboardApply();         // vrai processeur du clavier selon cfg.realKeyboard ; faux si la ROM manque
     void applyPeripherals();
     void applyConfig();
+    bool configureWorkstation(const Workstation& next);
+    void openWorkstationPreset(const neost::MachinePreset& preset);
+    void pollWorkstationPresets();
     void switchKioskMode(bool on);
     void toggleFullscreen();
 };
@@ -559,6 +574,8 @@ bool fileExists(const std::string& p);
 // compatibilité TOS/modèle). Test fait AVANT d'appliquer un modèle, pour ne jamais le laisser
 // sans sa ROM. romUnloadableReason rend "" si oui, sinon le message à afficher.
 bool romLoadable(const std::string& resolvedPath, MachineType model = MachineType::St);
+bool readWorkstationManifest(const std::string& path, std::string& theme, std::string& resolution);
+const char* workstationManifestPreset(const std::string& theme, const std::string& resolution);
 std::string romUnloadableReason(const std::string& resolvedPath, MachineType model = MachineType::St);
 // Famille ou format requis quand la ROM ne convient pas au profil demandé.
 const char* tosFileUnsupportedMachine(const std::string& resolvedPath, MachineType model = MachineType::St);

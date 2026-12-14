@@ -461,14 +461,34 @@ def lot_2026_12_03() -> None:
     rom = str(ROM)
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
+        # Cartouche diagnostic : ton A, enveloppe 10, attente DBRA de plusieurs
+        # trames, même écriture R13, boucle. Comparer les valeurs seules perd la relance.
+        words = [0xfa52, 0x235f, 0x46fc, 0x2700]
+        for reg, value in [(0, 250), (7, 62), (8, 16), (11, 100), (13, 10)]:
+            words.extend([0x11fc, reg, 0x8800, 0x11fc, value, 0x8802])
+        words.extend([0x303c, 50000, 0x51c8, 0xfffe, 0x11fc, 10, 0x8802, 0x60fe])
+        cart, ym = tmp / "psg.cart", tmp / "psg.ym"
+        cart.write_bytes(struct.pack(f">{len(words)}H", *words))
+        rc, out = rc_of([rom, "--no-disk", "--cart", cart, "--frames", "10",
+                         "--sound-dump", tmp / "psg.wav", "--ym-dump", ym])
+        data = ym.read_bytes() if ym.exists() else b""
+        body = data[34:-4].split(b"\0", 3)[-1]
+        shapes = body[13::16]
+        check("--ym-dump YM6 et réarmement R13", rc == 0 and data[:12] == b"YM6!LeOnArD!"
+              and struct.unpack_from(">IIHIHIH", data, 12)[:3] == (10, 0, 0)
+              and data.endswith(b"End!") and len(body) == 160 and body[0::16] == bytes([250])*10
+              and shapes[0] == 10 and shapes.count(10) == 2 and shapes.count(255) == 8
+              and not any(body[14::16] + body[15::16]),
+              "Deux écritures identiques de R13 doivent produire deux relances.", out[-300:])
         # --server : sorties que seule la boucle --frames écrit.
-        for opt in ("--scc-dump", "--unknowns"):
+        for opt in ("--scc-dump", "--unknowns", "--ym-dump"):
             rc, out = rc_of([rom, opt, tmp / "x", "--server"], stdin="quit\n")
             check(f"12-03 --server refuse {opt}", rc == 2 and opt in out,
                   "l'option était ignorée en silence : aucun fichier, code 0.", out[-300:])
         # Bancs d'état : entrées datées et sorties de fin de run jamais appliquées.
         for test in ("--save-state-test", "--rewind-test"):
             for extra in (["--screenshot", tmp / "q.ppm"], ["--sound-dump", tmp / "q.wav"],
+                          ["--ym-dump", tmp / "q.ym"],
                           ["--save-state", tmp / "q.state"], ["--dump-at", "1", "0", "4", tmp / "q.bin"],
                           ["--keys-at", "2", "a"], ["--unknowns", tmp / "q.txt"]):
                 rc, out = rc_of([rom, "--frames", "5", test, *extra])

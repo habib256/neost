@@ -89,13 +89,18 @@ void DmaSound::setMfp(Mfp* m) {
 // [B] Atari, SMOD.TXT (4 avril 1988, § « Three new signal pins ») spécifie une
 // impulsion SINT haute de 480 ns à la frontière. ST-4081 rév. A, feuille 20
 // (8 novembre 1988), distingue le PAD SINT (PK001–004) de SFRAME (PK054–056).
-// [F] Largeur et polarité au MFP pendant le repeat sur carte STE de série :
-// à relever simultanément au pad et sur GPIP7/TAI ; ici les deux fronts coïncident.
-// Met à jour la ligne XSINT et la propage au MFP. Réf. Hatari DmaSnd_Update_XSINT_Line :
-// HAUT = trame en cours, BAS = son DMA inactif. La ligne est câblée à DEUX entrées du
-// MFP — GPIP7 (XOR détection moniteur) ET TAI du Timer A (event-count) — donc chaque
-// transition pilote les deux. C'est la transition vers 0 (fin de trame, AER GPIP4=0 par
-// défaut) qui décompte le Timer A pour le double-buffering audio STE.
+// [F] Largeur et polarité du SINT au pad en boucle sur carte STE de série :
+// à relever simultanément au pad et sur GPIP7/TAI.
+// Ici xsint_ suit la sortie normalisée de l'inverseur : haute pendant la trame.
+// [B] Atari STE C300780-001 rév. A (3 oct. 1989, extern/mistery/doc, SHA-256 408a1394…), f. 2 :
+// U211A inverse XSINT. Sa sortie rejoint le XOR du moniteur pour GPIP7 et A, B et /CLR
+// du 74LS164 U900 (broches 1, 2 et 9). CLK2 cadence la broche 8 et QH (13) rejoint
+// TAI (MFP, broche 19). Le niveau bas efface QH sans délai d'horloge et déclenche
+// le comptage sur le front descendant lorsque AER bit 4 vaut 0.
+// [B] Atari Mega STE rév. 2 (20 avr. 1990), f. 3, copie Wizztronics SHA-256 eda181ef… :
+// U309A inverse XSINT et alimente A, B et /CLR de U307 (74LS164), ainsi que le XOR U308D
+// pour GPIP7. CLK2 cadence U307, QH rejoint TAI (U306, broche 22). Même délai sur la grille
+// du bus à 8 MHz, quelle que soit la vitesse du CPU du Mega STE.
 // TT : le TAI du MFP-ST ne reçoit pas XSINT directement.
 // [B] Schéma TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…), feuille 3 :
 //     registre à décalage U309 (74LS164),
@@ -118,24 +123,28 @@ void DmaSound::setMfp(Mfp* m) {
 //     la sortie de U907C suit la convention XSINT du STE (haute pendant une trame), notée
 //     XSINT ici.
 // [F] Phase de CLK2 contre la grille (fronts pris aux multiples de 4 de l'horloge absolue).
+bool DmaSound::hasTaiShiftRegister() const {
+    return machineIsSte(bus_.machine) || bus_.machine == MachineType::Tt;
+}
+
 void DmaSound::setXsint(bool level) {
     if (level == xsint_) return;                  // pas de transition → rien à faire
     xsint_ = level;
     if (!mfp_) return;
     mfp_->setXsintLine(xsint_);                   // → GPIP7
-    if (!taiDelay_ || !sched_) {
+    if (!hasTaiShiftRegister() || !sched_) {
         mfp_->timerA_setLineInput(xsint_);        // → TAI (Timer A event-count, polarité AER)
         return;
     }
     if (!xsint_) {                                // CLR : TAI tombe tout de suite
         taiRiseAt_ = -1;
-        sched_->cancel(Scheduler::TT_TAI);
+        sched_->cancel(Scheduler::DMA_TAI);
         mfp_->timerA_setLineInput(false);
         return;
     }
     const int64_t now = sched_->liveNow();
     taiRiseAt_ = (now / 4 + 1) * 4 + 7 * 4;       // 8ᵉ front de CLK2 après la montée
-    sched_->schedule(Scheduler::TT_TAI, taiRiseAt_);
+    sched_->schedule(Scheduler::DMA_TAI, taiRiseAt_);
 }
 
 void DmaSound::onTaiRise() {
@@ -207,6 +216,11 @@ void DmaSound::fifoRefill() {
             // AUCUNE interruption de fin de trame n'est générée ([D] dmaSnd.c:336-341 @ f0736b24)
             // — le fetch vient de wrapper sur début, on continue SANS pulser XSINT.
             if ((ctrl_ & 0x02) && frameEndAddr_ == frameStartAddr_) continue;
+            static const bool traceEvents = std::getenv("NEOST_DMASND_EVENTS") != nullptr;
+            if (traceEvents && sched_)
+                neost::log::err("[dma-audio] end cycle=%lld mode=%02x start=%06x end=%06x repeat=%u\n",
+                               (long long)sched_->liveNow(), unsigned(mode_), frameStartAddr_,
+                               frameEndAddr_, unsigned((ctrl_ >> 1) & 1));
             setXsint(false);                           // XSINT → BAS (compte Timer A si AER bit4=0)
             if (ctrl_ & 0x02) {
                 startNewFrame();                       // repeat : relatch depuis les registres → XSINT HAUT
@@ -399,7 +413,11 @@ void DmaSound::reset(bool cold) {
     startAddr_ = endAddr_ = curAddr_ = 0;
     mwShift_ = 0; mwSteps_ = 0;                     // transfert série Microwire éventuel annulé
     setXsint(false);                               // son DMA inactif au reset → XSINT BAS
-    if (sched_) sched_->cancel(Scheduler::DMASND); // plus de fin de trame à dater
+    taiRiseAt_ = -1;
+    if (sched_) {
+        sched_->cancel(Scheduler::DMA_TAI);
+        sched_->cancel(Scheduler::DMASND); // plus de fin de trame à dater
+    }
     // Le LMC1992/Microwire n'a PAS de broche de reset : ses registres (volumes, basses/
     // aigus, mixage) PERSISTENT au reset à chaud (cf. Hatari, bloc `if (bCold)`). On ne
     // les réinitialise qu'à FROID. NeoST garde des défauts à 0 dB (et non muets comme le

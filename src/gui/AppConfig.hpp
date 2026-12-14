@@ -47,6 +47,9 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 std::vector<std::string> libraryFavorites, libraryRecent;
                 static constexpr std::size_t kLibraryRecentLimit = 24;
                 std::string gemdos;   // HD GEMDOS : dossier hôte monté en C: (vide = off)
+                // Préférences locales. Le chemin HostFS suggère un dossier dans l'interface.
+                bool workstationNatFeats = false, workstationVdi = false, workstationNova = false;
+                std::string workstationHostFs;
                 bool gemdosRo = false; // HD GEMDOS protégé en écriture (EWRPRO, hôte intact)
                 std::string scsi;     // image SCSI cible 0 du TT
                 std::array<std::string, 7> scsiIds; // scsi1= … scsi6= : cibles 1 à 6 ([0] inutilisé)
