@@ -60,6 +60,10 @@ constexpr MachinePreset kPresets[] = {
      PresetMonitor::Vga, 0x001A, false, "68030 50 MHz, 14 MB + 64 MB local SDRAM, DSP56001, VGA"},
     {"falcon040", "Falcon 040", MachineType::Falcon, "14m", 64, FalconCpu::Mc68040, 32, false, "68882",
      PresetMonitor::Vga, 0x001A, true, "68040 32 MHz with its FPU, DSP56001, 14 MB + 64 MB fast RAM, VGA 640 x 480, EmuTOS"},
+    {"ws-ocean", "NeoST Workstation 1440x900 Ocean", MachineType::Falcon, "14m", 64, FalconCpu::Mc68040, 32, false, "68882",
+     PresetMonitor::Vga, 0x001A, true, "FreeMiNT, XaAES and TeraDesk, fVDI 1440 x 900, 32-bit", "Ocean"},
+    {"ws-graphite", "NeoST Workstation 1920x1080 Graphite", MachineType::Falcon, "14m", 64, FalconCpu::Mc68040, 32, false, "68882",
+     PresetMonitor::Vga, 0x001A, true, "FreeMiNT, XaAES and TeraDesk, fVDI 1920 x 1080, 32-bit", "Graphite"},
 };
 
 std::size_t ramOf(const MachinePreset& p) { return machineRamBytes(p.machine, parseRamBytes(p.mem)); }
@@ -80,7 +84,8 @@ const MachinePreset* findMachinePreset(const std::string& id) {
 const MachinePreset* matchMachinePreset(MachineType m, std::size_t ramBytes, int fastRamMiB,
                                         FalconCpu falconCpu, int falconMhz, bool socketFpu) {
     for (const auto& p : kPresets) {
-        if (p.machine != m || ramOf(p) != ramBytes) continue;
+        // La RAM et le processeur ne permettent pas d'identifier un disque personnel.
+        if (isWorkstationPreset(p) || p.machine != m || ramOf(p) != ramBytes) continue;
         if (presetHasFpuSocket(p) && p.fpu != socketFpu) continue;
         if ((m == MachineType::Tt || m == MachineType::Falcon) && p.fastRamMiB != fastRamMiB) continue;
         if (m == MachineType::Falcon && (p.falconCpu != falconCpu || p.falconMhz != falconMhz)) continue;

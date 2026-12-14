@@ -16,6 +16,7 @@
 #include "core/Blitter.hpp"
 #include "core/Bus.hpp"
 #include "core/Scheduler.hpp"
+#include "core/NatFeats.hpp"
 #include "core/StateArchive.hpp"
 #include "core/Tracer.hpp"
 #include "io/Mfp.hpp"
@@ -69,6 +70,7 @@ struct HeatExecState {
 };
 
 struct CpuState {
+    NatFeats* nf = nullptr;
     Bus*        bus          = nullptr;   // bus actif vu par les callbacks CPU
     Scheduler*  sched        = nullptr;   // ordonnanceur piloté par sync() (cf. NeostMoira::sync)
     Cpu68k*     cpuSelf      = nullptr;   // instance courante (rebase de quantum depuis les hooks)
@@ -564,6 +566,13 @@ public:
     // empilé désignait encore l'opcode magique, rejoué au rte → un Fread servi deux
     // fois, un bloc de fichier sauté en silence (TOSFC, Verify sur C:).
     bool illegalOpcodeHook(moira::u16 opcode) override {
+        auto* nf = g_cur->nf;
+        if ((opcode == 0x7300 || opcode == 0x7301) && nf && nf->enabled) {
+            const auto cycles = g_cur->sched ? g_cur->sched->liveNow() : busOfClock(getClock());
+            setD(0, uint32_t(nf->invoke(opcode == 0x7300, getSP(), superNow(), uint32_t(cycles))));
+            if (nf->exiting || nf->reboot || nf->debugger) g_cur->endSlice = true;
+            return true;
+        }
         if (opcode < 0x0008 || opcode > 0x000A || !g_cur->bus || !g_cur->bus->gemdos)
             return false;
         const moira::u32 pc0 = g_cur->bus->normalizeAddress(getPC0());
@@ -1931,7 +1940,9 @@ public:
             *vector = moira::u8(v);
             return moira::IrqMode::USER;
         }
-        if (level == 5 && g_cur->bus->scc) {                 // SCC série : vecteur vectorisé (IACK)
+        // Le port natif partage le niveau 5, mais le SCC garde son vecteur propre.
+        if (level == 5 && g_cur->bus->scc &&
+            (!(g_cur->nf && g_cur->nf->irq()) || g_cur->bus->scc->irqActive())) {                 // SCC série : vecteur vectorisé (IACK)
             const int v = g_cur->bus->scc->processIack();
             if (g_cur->tracer) g_cur->tracer->onInterrupt(level, v);
             neostUpdateIpl();
@@ -2016,6 +2027,9 @@ void neostUpdateIpl(bool commit) {
     } else {
         lvl = mfp6 ? 6 : g_cur->vblPending ? 4 : g_cur->hblPending ? 2 : 0;
     }
+    // [D] ARAnyM ethernet.cpp:553-565 @ 657080fe permet 3, 4 ou 5.
+    // FreeMiNT masque le niveau 3 pendant l'attente de la réponse ARP.
+    if (lvl < 5 && g_cur->nf && g_cur->nf->irq()) lvl = 5;
     if (g_cur->moira) {
         if (commit) { g_cur->moira->commitIpl(static_cast<moira::u8>(lvl)); g_cur->desiredIpl = g_cur->appliedIpl = lvl; }
         else if (g_iplDelay) {
@@ -2868,6 +2882,8 @@ void Cpu68k::setSr(uint16_t v) {
 uint32_t Cpu68k::usp() const {
     return state_->moira->getUSP();
 }
+
+void Cpu68k::setNatFeats(NatFeats* nf) { state_->nf = nf; }
 
 void Cpu68k::setTrapObserver(std::function<void(uint16_t vector)> observer) {
     state_->trapObserver = std::move(observer);

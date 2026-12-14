@@ -8,12 +8,15 @@
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
+#include "Workstation.hpp"
+#include "gui/NfClipboard.hpp"
 #include "gui/App.hpp"
 #include "gui/DockLayout.hpp"   // onglets au premier plan à travers le plein écran
 #include "util/Log.hpp"
 #include "gui/MachineSummary.hpp"
 
 #include <algorithm>
+#include <cstring>
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
@@ -29,6 +32,7 @@
 #include "audio/Mt32Synth.hpp"
 #include "audio/GmSynth.hpp"
 #include "core/Machine.hpp"
+#include "core/MachinePresets.hpp"
 #include "gui/InputCallbacks.hpp"
 #include "gui/KeyboardWindow.hpp"
 #include "gui/StKeys.hpp"
@@ -289,6 +293,7 @@ void snapshotRtc(Machine& m, Config& c) {
 // réglage que la borne a le droit de persister : le dossier ROM additionnel choisi via
 // le menu in-game (le reste de la config kiosk reste identique à ce qui a été chargé).
 void saveConfig(App& A, const std::string& exeDir, Config& c, Machine* machine, bool force) {
+    if (A.workstationLock) return;                        // session Workstation indépendante
     if (A.harnessRun) return;                             // harnais : zéro écriture, quel que soit l'appelant
     if ((A.kiosk || A.kioskLaunched) && !force) return;   // kiosk : configuration figée — la borne repart toujours identique
     if (machine) snapshotRtc(*machine, c);
@@ -900,6 +905,145 @@ void App::cdRomApply() {
     if (!m.connectScsiCdRom(cfg.scsiCdId, std::string())) cfg.scsiCdId = -1;
 }
 
+bool readWorkstationManifest(const std::string& path, std::string& theme, std::string& resolution) {
+    std::error_code ec;
+    const auto file = fs::u8path(path);
+    if (!fs::is_regular_file(fs::symlink_status(file, ec)) || fs::file_size(file, ec) > 32768) return false;
+    std::ifstream input(file);
+    std::string section, format, line;
+    if (!std::getline(input, section) || !std::getline(input, format)) return false;
+    trimConfigLine(section);
+    trimConfigLine(format);
+    if (section != "[workstation]" || format != "format=1") return false;
+    theme.clear();
+    resolution.clear();
+    while (std::getline(input, line)) {
+        trimConfigLine(line);
+        if (!line.empty() && line.front() == '[') break;
+        if (line.rfind("theme=", 0) == 0) theme = line.substr(6);
+        if (line.rfind("resolution=", 0) == 0) resolution = line.substr(11);
+    }
+    return true;
+}
+
+const char* workstationManifestPreset(const std::string& theme, const std::string& resolution) {
+    if (theme == "ocean" && resolution == "1440x900") return "ws-ocean";
+    if (theme == "graphite" && resolution == "1920x1080") return "ws-graphite";
+    return "";
+}
+
+void App::openWorkstationPreset(const neost::MachinePreset& preset) {
+    if (workstationPreset == preset.id) {
+        stateMsg = std::string(preset.label) + " is already open";
+        stateMsgFrames = 240;
+        std::fprintf(stderr, "[workstation] %s is already open\n", preset.id);
+        return;
+    }
+    const auto relative = std::string("workstations/") + preset.workstationDir;
+    std::error_code ec;
+    const auto path = fs::absolute(fs::u8path(resolveData(relative, exeDir)), ec).lexically_normal();
+    const auto regular = [&](const char* name) {
+        std::error_code error;
+        return fs::is_regular_file(fs::symlink_status(path / name, error));
+    };
+    std::string theme, resolution;
+    if (ec || !regular("etos512us.img") || !regular("workstation.img") ||
+        !readWorkstationManifest((path / "workstation.ini").u8string(), theme, resolution) ||
+        std::strcmp(workstationManifestPreset(theme, resolution), preset.id) != 0) {
+        workstationHelpPreset = preset.id;
+        workstationHelpExisting = fs::exists(fs::symlink_status(path, ec));
+        std::fprintf(stderr, "[workstation] %s: %s\n", preset.id,
+                     workstationHelpExisting ? "profile incomplete or does not match" : "not installed");
+        return;
+    }
+
+    Config next = cfg;
+    next.disk.clear();
+    next.diskb.clear();
+    next.cart.clear();
+    next.gemdos.clear();
+    next.acsi.clear();
+    next.scsi.clear();
+    next.scsiIds = {};
+    next.scsiCdId = -1;
+    next.ide2.clear();
+    next.ideCd = {};
+    next.ultrasatan = next.ethernec = next.netusbee = next.modem = next.slirp = false;
+    next.dongle.clear();
+    next.workstationNatFeats = next.workstationNova = false;
+    next.workstationVdi = true;
+
+    Workstation options;
+    std::shared_ptr<void> lock;
+    std::string id;
+    if (!prepareWorkstation(path.u8string(), options, next, lock, id) || id != preset.id ||
+        !machine->ide.mount(0, next.ide)) {
+        stateMsg = std::string("Could not open ") + preset.label + ". Check the terminal log.";
+        stateMsgFrames = 300;
+        return;
+    }
+    if (!workstationLock) {
+        beforeWorkstation = std::make_unique<Config>(cfg);
+        beforeWorkstation->disk = machine->fdc.mountedPath();
+        beforeWorkstation->diskb = machine->fdc.mountedPath(1);
+        beforeWorkstationOptions = std::make_unique<Workstation>(*workstation);
+    }
+    workstationLock = std::move(lock);
+    workstationDisk = next.ide;
+    workstationPreset = id;
+    workstationHelpPreset.clear();
+
+    machine->fdc.eject(0);
+    machine->fdc.eject(1);
+    cfg = std::move(next);
+    configureWorkstation(options);
+    applyConfig();
+    applyPeripherals();
+    cfgUiResync = true;
+    glfwSetWindowTitle(window, preset.label);
+    stateMsg = preset.label;
+    stateMsgFrames = 240;
+    std::fprintf(stderr, "[workstation] %s started in the current window\n", preset.id);
+}
+
+bool App::leaveWorkstationPreset() {
+    if (!workstationLock) return true;
+    if (machine->ide.mountedPath(0) == workstationDisk && !machine->ide.unmount(0)) {
+        stateMsg = "Could not close the Workstation disk. Model unchanged.";
+        stateMsgFrames = 300;
+        return false;
+    }
+    if (cfg.ide == workstationDisk) cfg.ide.clear();
+    if (beforeWorkstation) {
+        cfg = std::move(*beforeWorkstation);
+        beforeWorkstation.reset();
+        machine->fdc.eject(0);
+        machine->fdc.eject(1);
+        if (!cfg.disk.empty()) machine->fdc.loadImage(resolvePath(cfg.disk), 0);
+        if (!cfg.diskb.empty()) machine->fdc.loadImage(resolvePath(cfg.diskb), 1);
+    } else {
+        cfg.workstationVdi = false;
+    }
+    const Workstation options = beforeWorkstationOptions ? *beforeWorkstationOptions : Workstation{};
+    beforeWorkstationOptions.reset();
+    configureWorkstation(options);
+    workstationDisk.clear();
+    workstationPreset.clear();
+    workstationLock.reset();
+    glfwSetWindowTitle(window, "NeoST");
+    return true;
+}
+
+bool App::configureWorkstation(const Workstation& next) {
+    Workstation effective = next;
+    const auto model = machine->machineType();
+    effective.nova = next.nova && (model == MachineType::Tt || model == MachineType::MegaSte);
+    if (!effective.configure(*machine, {cfg.natRestricted, false, {}, cfg.netAllowDomains})) return false;
+    if (next.clipboard) connectNfClipboard(machine->nf, window);
+    *workstation = next;
+    return true;
+}
+
 void App::applyConfig() {
     App& A = *this;
     A.desktopPointer.reset();
@@ -951,6 +1095,10 @@ void App::applyConfig() {
         machine.reconfigure(parseRamBytes(cfg.mem), Cpu68k::parseCore(cfg.cpu), machTypeR);
         romOk = machine.loadTos(romP);
     }
+    // La carte NOVA ne se raccorde qu'aux deux machines compatibles.
+    if (A.workstation && A.workstation->nova &&
+        (machTypeR == MachineType::Tt || machTypeR == MachineType::MegaSte))
+        machine.bus.setNovaEnabled(true);
     // Falcon à 68040 générique (falcon_cpu= de neost.cfg, expérimental ; pas encore de
     // contrôle dans la page Machine) : même RAM rapide que le TT, en $01000000.
     if (machTypeR == MachineType::Falcon) {

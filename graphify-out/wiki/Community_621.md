@@ -1,35 +1,38 @@
 # Community 621
 
-> 7 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **.reset()** (6 connections) — `src/io/Fpu.hpp`
-- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
-- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
-- **Machine** (2 connections)
-- **unique_ptr** (1 connections)
+- **check_hog_park.py** (10 connections) — `tools/check_hog_park.py`
+- **hog_prg()** (8 connections) — `tools/check_hog_park.py`
+- **main()** (7 connections) — `tools/check_hog_park.py`
+- **run()** (5 connections) — `tools/check_hog_park.py`
+- **hashes()** (2 connections) — `tools/check_hog_park.py`
+- **Path** (2 connections)
+- **mvb()** (1 connections) — `tools/check_hog_park.py`
+- **mvl()** (1 connections) — `tools/check_hog_park.py`
+- **mvw()** (1 connections) — `tools/check_hog_park.py`
+- **check()** (1 connections) — `tools/check_hog_park.py`
+- **CompletedProcess** (1 connections)
+- **PRG superviseur : blit HOG xcount×ycount mots, puis compteur en $600.** (1 connections) — `tools/check_hog_park.py`
 
 ## Relationships
 
-- [Community 153](Community_153.md) (4 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
-- [Community 143](Community_143.md) (1 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
+- [Community 19](Community_19.md) (4 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 478](Community_478.md) (2 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 389](Community_389.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
-- `tests/cpu_glue_logic.cpp`
+- `tools/check_hog_park.py`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (73%)
-- INFERRED: 6 (27%)
+- EXTRACTED: 25 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

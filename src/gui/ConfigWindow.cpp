@@ -347,6 +347,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
     static constexpr Page kPages[] = {
         {kCfgMachine, ICON_FA_DESKTOP, "Machine", "Computer"},      {kCfgMem, ICON_FA_MEMORY, "Memory", "Computer"},
         {kCfgRom, ICON_FA_MICROCHIP, "ROM and TOS", "Computer"},    {kCfgEmul, ICON_FA_BOLT, "Emulation", "Computer"},
+        {kCfgWorkstation, ICON_FA_DESKTOP, "Workstation", "Computer"},
         {kCfgHd, ICON_FA_HDD, "Hard disks", "Storage"},             {kCfgCart, ICON_FA_COMPACT_DISC, "Cartridge", "Storage"},
         {kCfgScreen, ICON_FA_PALETTE, "Screen", "Screen and sound"}, {kCfgSound, ICON_FA_VOLUME_UP, "Sound", "Screen and sound"},
         {kCfgMidi, ICON_FA_MUSIC, "MIDI", "Screen and sound"},
@@ -388,6 +389,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
     // (« st/Blood Money (1989)(Psygnosis)[cr Delight][m Superior][t].st ») et la
     // fenêtre est étroite quand elle est ancrée sur le côté — sans elle, la moitié
     // du nom est simplement invisible, sans aucun moyen d'aller la voir.
+    bool workstationChanged = false, workstationCanApply = false;
     ImGui::BeginChild("##cfgPage", ImVec2(0, -footH), true, ImGuiWindowFlags_HorizontalScrollbar);
     ImGui::PushFont(nullptr, ImGui::GetStyle().FontSizeBase * 1.3f);
     ImGui::TextUnformatted(query[0] ? "Settings found" : shown->name);
@@ -1426,6 +1428,59 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
                           "remembers.");
         break;
     }
+    case kCfgWorkstation: {
+        const auto& active = *A.workstation;
+        auto& pending = ui.pendWorkstation;
+        if (!ui.workstationInit) {
+            pending = active;
+            const auto& folder = active.hostfs.empty() ? cfg.workstationHostFs : active.hostfs;
+            std::snprintf(ui.workstationFolder.data(), ui.workstationFolder.size(), "%s", folder.c_str());
+            ui.mountWorkstationFolder = !active.hostfs.empty();
+            ui.workstationInit = true;
+        }
+
+        if (!ui.workstationError.empty())
+            ImGui::TextColored(theme::palette().warn, "%s", ui.workstationError.c_str());
+        theme::heading("Guest extensions");
+        ImGui::Checkbox("NatFeats", &pending.natfeats);
+        theme::dimWrapped("Native calls for guest logging, timing, exit and debugging. Native devices also use NatFeats.");
+        if (ImGui::Checkbox("fVDI virtual display", &pending.vdi) && pending.vdi) pending.nova = false;
+        theme::tooltip("Requires the ARAnyM driver for fVDI inside the guest.");
+        const auto model = ui.machine->machineType();
+        const bool novaAvailable = model == MachineType::Tt || model == MachineType::MegaSte;
+        ImGui::BeginDisabled(!novaAvailable && !pending.nova);
+        if (ImGui::Checkbox("NOVA ET4000", &pending.nova) && pending.nova) pending.vdi = false;
+        ImGui::EndDisabled();
+        if (!novaAvailable) theme::dimWrapped("NOVA is available on TT and Mega STE.");
+        else theme::tooltip("Requires a NOVA driver for this Atari model.");
+
+        theme::heading("Host access for this session");
+        ImGui::Checkbox("Share text clipboard", &pending.clipboard);
+        theme::tooltip("The guest can read and replace desktop clipboard text.");
+        ImGui::Checkbox("NatFeat Ethernet", &pending.ethernet);
+        theme::tooltip("Connect the guest nfeth driver through built-in NAT.");
+        if (ImGui::Checkbox("Mount HostFS at P:", &ui.mountWorkstationFolder) && !ui.mountWorkstationFolder)
+            pending.hostfsWrite = false;
+        ImGui::SetNextItemWidth(-FLT_MIN);
+        if (ImGui::InputTextWithHint("##hostfs-directory", "Host directory path",
+                                     ui.workstationFolder.data(), ui.workstationFolder.size()))
+            pending.hostfsWrite = false;
+        const std::string folder = ui.workstationFolder.data();
+        pending.hostfs = ui.mountWorkstationFolder ? folder : std::string{};
+        ImGui::BeginDisabled(pending.hostfs.empty());
+        ImGui::Checkbox("Allow HostFS writes", &pending.hostfsWrite);
+        ImGui::EndDisabled();
+        theme::dimWrapped("HostFS uses a MiNT driver. With writes enabled, the guest can change files in the mounted directory.");
+        if (!active.hostfs.empty()) ImGui::TextDisabled("Active on P: (%s)", active.hostfsWrite ? "read/write" : "read-only");
+
+        const std::string& previousFolder = active.hostfs.empty() ? cfg.workstationHostFs : active.hostfs;
+        workstationChanged = pending.natfeats != active.natfeats || pending.vdi != active.vdi ||
+                             pending.nova != active.nova || pending.clipboard != active.clipboard ||
+                             pending.ethernet != active.ethernet || pending.hostfs != active.hostfs ||
+                             pending.hostfsWrite != active.hostfsWrite || folder != previousFolder;
+        workstationCanApply = workstationChanged && (!ui.mountWorkstationFolder || !folder.empty());
+        break;
+    }
     case kCfgKiosk: {
         ImGui::TextWrapped("Kiosk mode goes full screen with no chrome, freezes the "
                            "configuration (nothing more is written to neost.cfg) and "
@@ -1449,7 +1504,22 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
     if (ui.pendFpuModel != cfg.fpuModel) ++pending;
     if (ui.pendQuartz  != cfg.quartz)  ++pending;
     if (!sameRom(ui.pendRom, cfg.rom, A.exeDir)) ++pending;
-    if (pending > 0) {
+    if (A.cfgPage == kCfgWorkstation && !query[0]) {
+        if (workstationChanged)
+            ImGui::TextColored(theme::palette().warn, ICON_FA_REDO " Pending workstation settings");
+        else
+            theme::dimWrapped("Workstation settings apply after a restart.");
+        ImGui::BeginDisabled(!workstationChanged);
+        if (ImGui::Button("Revert changes")) {
+            ui.workstationInit = false;
+            ui.workstationError.clear();
+        }
+        ImGui::EndDisabled();
+        ImGui::SameLine();
+        ImGui::BeginDisabled(!workstationCanApply);
+        if (ImGui::Button(ICON_FA_POWER_OFF " Apply and restart")) ui.reqWorkstation = true;
+        ImGui::EndDisabled();
+    } else if (pending > 0) {
         // Texte PUIS boutons sur leur propre ligne : ancrée sur le côté, la fenêtre
         // est étroite et « Appliquer et redémarrer » sortait du cadre.
         ImGui::TextColored(theme::palette().warn, ICON_FA_REDO " %d pending hardware setting%s",

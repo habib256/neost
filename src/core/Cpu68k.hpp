@@ -15,6 +15,7 @@
 #include <string>
 #include "core/MachineType.hpp"
 
+class NatFeats;
 class Bus;
 class Tracer;
 class HeatMap;
@@ -304,6 +305,8 @@ public:
     void     setReg(int idx, uint32_t v);
     void     setSr(uint16_t v);
     uint32_t usp() const;          // pointeur de pile UTILISATEUR (regs.usp)
+
+    void setNatFeats(NatFeats* nf);
 
     // Observateur des TRAP #n, appelé À L'ENTRÉE de l'exception avec le vecteur
     // (32 + n) : SR et pile de l'appelant encore en place, A7 pointe donc sur ses

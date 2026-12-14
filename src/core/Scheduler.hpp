@@ -85,10 +85,10 @@ public:
                   // (Crossbar::nextEvent) ; IDE et SCSI_F = fins de commande des
                   // contrôleurs IDE et NCR 5380 du Falcon.
                   DSP, XBAR, IDE, SCSI_F,
-                  // TT030 : front montant de TAI retardé par le 74LS164 U309 (DmaSound).
+                  // STE, Mega STE et TT : front montant de TAI retardé par le 74LS164 (DmaSound).
                   // Hors des formats de l'ordonnanceur : DmaSound sérialise l'échéance et
                   // la réarme au chargement.
-                  TT_TAI, SRC_COUNT };
+                  DMA_TAI, SRC_COUNT };
     static_assert(TT_TIMER_A == 32 && SRC_COUNT <= 64, "v69 has 32 scheduler sources");
     // Fin des sources que porte l'état d'un TT (format inchangé par les ajouts Falcon).
     static constexpr int TT_SOURCE_END = TT_RTC + 1;

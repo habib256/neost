@@ -4,24 +4,27 @@
 
 ## Key Concepts
 
-- **Layout** (6 connections) — `src/gui/Panels.hpp`
-- **icon** (1 connections) — `src/gui/Panels.hpp`
-- **id** (1 connections) — `src/gui/Panels.hpp`
-- **label** (1 connections) — `src/gui/Panels.hpp`
-- **tip** (1 connections) — `src/gui/Panels.hpp`
+- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
+- **alloc()** (2 connections) — `tools/run_libretro.py`
+- **fat()** (2 connections) — `tools/run_libretro.py`
+- **entry()** (1 connections) — `tools/run_libretro.py`
+- **Volume FAT12 de 720 Kio ou 1 440 Kio, NON amorçable. `files` = {"NOM.EXT" ou…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (2 shared connections)
+- [Community 478](Community_478.md) (2 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
+- [Community 408](Community_408.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/Panels.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (91%)
+- INFERRED: 1 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

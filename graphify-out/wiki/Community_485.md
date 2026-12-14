@@ -1,39 +1,40 @@
 # Community 485
 
-> 13 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Rig** (17 connections) — `tests/ikbd_response_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.due()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.froggies()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **FatImage** (16 connections) — `tests/selftest_logic.cpp`
+- **.fat()** (4 connections) — `tests/selftest_logic.cpp`
+- **.folder()** (4 connections) — `tests/selftest_logic.cpp`
+- **.entry()** (3 connections) — `tests/selftest_logic.cpp`
+- **.file()** (3 connections) — `tests/selftest_logic.cpp`
+- **.catalog()** (3 connections) — `tests/selftest_logic.cpp`
+- **.pick()** (3 connections) — `tests/selftest_logic.cpp`
+- **vector** (3 connections)
+- **.FatImage()** (2 connections) — `tests/selftest_logic.cpp`
+- **.autoFolder()** (2 connections) — `tests/selftest_logic.cpp`
+- **.bootable()** (1 connections) — `tests/selftest_logic.cpp`
+- **img** (1 connections) — `tests/selftest_logic.cpp`
+- **kData** (1 connections) — `tests/selftest_logic.cpp`
+- **kRoot** (1 connections) — `tests/selftest_logic.cpp`
+- **next** (1 connections) — `tests/selftest_logic.cpp`
+- **slot** (1 connections) — `tests/selftest_logic.cpp`
 
 ## Relationships
 
-- [Community 24](Community_24.md) (5 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
-- [Community 711](Community_711.md) (1 shared connections)
+- [Community 696](Community_696.md) (3 shared connections)
+- [Community 246](Community_246.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_response_logic.cpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (82%)
-- INFERRED: 4 (18%)
+- EXTRACTED: 27 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

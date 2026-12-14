@@ -1,31 +1,42 @@
 # Community 564
 
-> 7 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Level** (12 connections) — `src/core/EmulationLevels.hpp`
-- **levelIsLow()** (2 connections) — `src/core/EmulationLevels.hpp`
-- **H1** (1 connections) — `src/core/EmulationLevels.hpp`
-- **H2** (1 connections) — `src/core/EmulationLevels.hpp`
-- **L0** (1 connections) — `src/core/EmulationLevels.hpp`
-- **L1** (1 connections) — `src/core/EmulationLevels.hpp`
-- **L2** (1 connections) — `src/core/EmulationLevels.hpp`
+- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
+- **YM2149.hpp** (14 connections) — `src/core/YM2149.hpp`
+- **.nextResampleWeightedN()** (6 connections) — `src/core/YM2149.hpp`
+- **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
+- **YM2149::dacTable()** (3 connections) — `src/core/YM2149.cpp`
+- **fixedToSample()** (2 connections) — `src/core/YM2149.cpp`
+- **mergeVoice()** (2 connections) — `src/core/YM2149.cpp`
+- **sampleToFixed()** (2 connections) — `src/core/YM2149.cpp`
+- **array** (2 connections)
+- **ENV_DOWN** (1 connections) — `src/core/YM2149.cpp`
+- **ENV_GODOWN** (1 connections) — `src/core/YM2149.cpp`
+- **ENV_GOUP** (1 connections) — `src/core/YM2149.cpp`
+- **ENV_UP** (1 connections) — `src/core/YM2149.cpp`
 
 ## Relationships
 
-- [Community 624](Community_624.md) (4 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 28](Community_28.md) (17 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 319](Community_319.md) (5 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 696](Community_696.md) (3 shared connections)
+- [Community 268](Community_268.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmulationLevels.hpp`
+- `src/core/YM2149.cpp`
+- `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 52 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

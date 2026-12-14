@@ -4,22 +4,23 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **.equal()** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **count** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
+- **file** (1 connections) — `src/android/AndroidRoms.hpp`
+- **label** (1 connections) — `src/android/AndroidRoms.hpp`
+- **machine** (1 connections) — `src/android/AndroidRoms.hpp`
 
 ## Relationships
 
-- [Community 127](Community_127.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_capacity_limit_logic.cpp`
+- `src/android/AndroidRoms.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -20,6 +20,7 @@
 #include "core/FalconTrace.hpp"
 #include "io/TtRtc.hpp"
 #include "io/Scu.hpp"
+#include "io/Nova.hpp"
 #include "io/StePads.hpp"
 #include "io/TtScsi.hpp"
 #include <cstdint>
@@ -160,6 +161,13 @@ public:
     }
     uint32_t ramCycleMask() const { return machineHas68030(machine) ? stmap::ADDR_MASK : 0x3FFFFFu; }
     void resetTtIo();
+    void setNovaEnabled(bool enabled);
+    bool novaEnabled() const { return nova_.enabled(); }
+    void resetNova(bool cold = true) { nova_.reset(cold); }
+    void serializeNova(StateArchive& ar, bool withLatches = true) { nova_.serialize(ar, withLatches); }
+    bool renderNova(std::vector<uint32_t>& pixels, int& width, int& height) const {
+        return nova_.render(pixels, width, height);
+    }
     void setTtHdFloppy(bool enabled) { ttHdFloppy_ = enabled; }
     bool ttHdFloppy() const { return ttHdFloppy_; }
     void runTtSccDma();
@@ -766,6 +774,18 @@ public:
     uint32_t stePadButtons_[2] = {0, 0};
 
 private:
+    Nova nova_;
+    uint32_t novaMemoryBase() const { return machine == MachineType::Tt ? 0xFEC00000u : 0x00C00000u; }
+    uint32_t novaIoBase() const { return machine == MachineType::Tt ? 0xFEDC0000u : 0x00DC0000u; }
+    uint32_t novaIoOffset(uint32_t addr) const { return addr - novaIoBase(); }
+    bool novaMemorySelect(uint32_t addr) const {
+        return novaEnabled() && addr - novaMemoryBase() < Nova::kVramSize;
+    }
+    bool novaIoSelect(uint32_t addr) const {
+        // [C, contrat du pilote] EmuTOS init_nova/detect_mach lit le port
+        // $6EEC sans handler d'erreur, même si seul l'ET4000 est présent.
+        return novaEnabled() && novaIoOffset(addr) < 0x10000;
+    }
     uint8_t  read8Slow (uint32_t addr);          // décodage complet (cf. read8)
     uint8_t  ramSpaceRead8(uint32_t addr);       // $0-$3FFFFF par le MMU, banque vide = bus ouvert
     uint16_t ramCycleRead16Slow(uint32_t addr);  // cf. ramCycleRead16

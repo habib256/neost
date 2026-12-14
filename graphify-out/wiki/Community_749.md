@@ -1,29 +1,25 @@
 # Community 749
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **case_video_formats()** (6 connections) — `tools/run_libretro.py`
-- **_env()** (4 connections) — `tools/run_libretro.py`
-- **_env()** (2 connections) — `tools/run_libretro.py`
-- **frames()** (1 connections) — `tools/run_libretro.py`
-- **_video()** (1 connections) — `tools/run_libretro.py`
-- **Frontends 16 bits : pixels, pas de ligne et clavier virtuel, y compris sans…** (1 connections) — `tools/run_libretro.py`
+- **Checks** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **count** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_live_media_logic.cpp`
 
 ## Relationships
 
-- [Community 58](Community_58.md) (1 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tests/fdc_live_media_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,39 +1,28 @@
 # Community 609
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **FdcSound** (14 connections) — `src/io/Fdc.hpp`
-- **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
-- **Index** (1 connections) — `src/io/Fdc.hpp`
-- **MotorOff** (1 connections) — `src/io/Fdc.hpp`
-- **MotorOn** (1 connections) — `src/io/Fdc.hpp`
-- **Seek** (1 connections) — `src/io/Fdc.hpp`
-- **Step** (1 connections) — `src/io/Fdc.hpp`
+- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
+- **time_point** (2 connections)
+- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
 
 ## Relationships
 
-- [Community 296](Community_296.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 256](Community_256.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 96](Community_96.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 419](Community_419.md) (1 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.hpp`
-- `src/io/Fdc.hpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (82%)
-- INFERRED: 3 (18%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

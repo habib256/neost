@@ -1,19 +1,24 @@
 # Community 400
 
-> 16 nodes
+> 21 nodes
 
 ## Key Concepts
 
 - **SdlcRig** (16 connections) — `tests/tt_sdlc_logic.cpp`
+- **.SdlcRig()** (7 connections) — `tests/tt_sdlc_logic.cpp`
 - **.event()** (7 connections) — `tests/tt_sdlc_logic.cpp`
+- **.open()** (6 connections) — `src/headless/TtLan.hpp`
 - **.cmd()** (5 connections) — `tests/tt_sdlc_logic.cpp`
 - **.send()** (5 connections) — `tests/tt_sdlc_logic.cpp`
 - **.drain()** (5 connections) — `tests/tt_sdlc_logic.cpp`
 - **.rr()** (4 connections) — `tests/tt_sdlc_logic.cpp`
+- **.setSdlcSink()** (4 connections) — `src/io/Scc.hpp`
 - **.wr()** (3 connections) — `tests/tt_sdlc_logic.cpp`
 - **.tx()** (3 connections) — `tests/tt_sdlc_logic.cpp`
 - **.pop()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **endpoint()** (3 connections) — `src/headless/TtLan.cpp`
 - **vector** (3 connections)
+- **sockaddr_in** (1 connections)
 - **Scc** (1 connections)
 - **Scheduler** (1 connections)
 - **Source** (1 connections)
@@ -23,20 +28,25 @@
 
 ## Relationships
 
-- [Community 428](Community_428.md) (4 shared connections)
-- [Community 187](Community_187.md) (2 shared connections)
+- [Community 85](Community_85.md) (9 shared connections)
+- [Community 196](Community_196.md) (4 shared connections)
 - [Community 24](Community_24.md) (2 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
+- `src/headless/TtLan.cpp`
+- `src/headless/TtLan.hpp`
+- `src/io/Scc.hpp`
 - `tests/tt_sdlc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (80%)
-- INFERRED: 7 (20%)
+- EXTRACTED: 35 (70%)
+- INFERRED: 15 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

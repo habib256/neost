@@ -248,7 +248,7 @@ CPU revendiqué. Masques de largeur MMIO et rebouclage en RAM conservés.
 | Hatari | NeoST | Statut | Note |
 |---|---|---|---|
 | dmaSnd.c:240-276 (DmaSnd_Reset) | DmaSound.cpp:216-247 | porté | Fix « Brace » ; défauts LMC 0 dB au cold = divergence assumée commentée. |
-| dmaSnd.c:305-322 (XSINT lines) | DmaSound.cpp:51-58 + Mfp.cpp:852-869, 877-882 | porté | GPIP7 + TAI ; délai 74LS164 non émulé des deux côtés. |
+| dmaSnd.c:305-322 (XSINT lines) | DmaSound.cpp:51-58 + Mfp.cpp:852-869, 877-882 | porté | GPIP7 direct. Sur STE et Mega STE, NeoST retarde la montée de TAI au 8ᵉ front de CLK2 ([B] C300780-001 rév. A, f. 2 et Mega STE rév. 2, f. 3). Hatari ne modélise pas le 74LS164. |
 | dmaSnd.c:342-368 (FIFO_Refill) | DmaSound.cpp:94-129 | porté | S2 ✅ : anneau 8 o par mots, fin de trame au fetch, cas 2^24. |
 | dmaSnd.c:387-409 (FIFO_PullByte) | DmaSound.cpp:131-143 | porté | Refill-sur-vide identique. |
 | dmaSnd.c:419-438 (FIFO_SetStereo) | DmaSound.cpp:145-153 | porté | Réalignement mono→stéréo. |
@@ -376,7 +376,7 @@ MFP d'Hatari en cycles bus laisse +3/+4 cycles à 16 MHz : la constante reste
 | clocks_timings.c:498-530 (durée VBL µs → IKBD) | Machine.cpp:630-631 | porté | 8 MHz nominal, écart ~0,27 % négligeable. |
 | hatari-glue.c:85-99 (intlev) | Cpu68k.cpp:826-859 + Scu.hpp:59-73 | porté | Y compris soft IRQ1 SCU ; commit à frontière (RAISE_COMMIT=3). |
 | hatari-glue.c:49-77 + newcpu.c (customreset) | `Cpu68k::didExecute`, `Bus::peripheralReset` | déjà porté, revérifié le 2026-10-19 | Le hook Moira appelle les resets périphériques et recalcule IPL ; ancienne affirmation « ne resette rien » périmée. |
-| hatari-glue.c:195-325 (opcodes cartouche + CpuDoNOP) | Cpu68k.cpp:290-313 | porté | VDI/NatFeats hors-champ documenté. |
+| hatari-glue.c:195-325 (opcodes cartouche + CpuDoNOP) | Cpu68k.cpp:290-313 | porté | NatFeats par le délégué des instructions illégales, [fVDI virtuel](WORKSTATION.md) par pilote invité. |
 | m68000.c:791-861 (WaitState/EClock/SyncCpuBus) | Cpu68k.cpp:1128-1166 + alignRamBus (501-511) | porté | RAM_SLOT étend l'alignement à toute la RAM (assumé, mesuré). |
 | newcpu.c:2958-3019 (iack_cycle E-clock) | Cpu68k.cpp:715-792 | porté | Motif mod-20 fidèle, spurious $60. |
 | newcpu.c:9234 (STOP CE, boucle 4 cyc) | Cpu68k.cpp:1066-1105 + patch Moira niveau-sensible | volontaire ⚠ | Téléportation à l'événement (assumé) MAIS granularité de réveil 2 cyc vs quantum 4 CONFIRMÉE → phase E-clock d'IACK mod 4 après STOP. → candidat n°10. |

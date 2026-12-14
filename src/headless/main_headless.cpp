@@ -58,6 +58,7 @@
 #include "gui/AppConfig.hpp"   // neost.cfg : UNE définition du rognage de ligne
 #include "net/NetBackend.hpp"
 #include "net/NatBackend.hpp"
+#include "Workstation.hpp"
 #include "audio/MidiInHost.hpp"   // hors NEOST_WITH_NET : utilisé sans condition (--midi-in-device)
 #ifdef NEOST_WITH_NET
 #include "net/HayesModem.hpp"
@@ -70,6 +71,7 @@
 #include "io/PortDevices.hpp"
 #include "io/DongleTable.hpp"
 #include "core/Symbols.hpp"
+#include "YmDump.hpp"
 #include "core/AudioMix.hpp"   // chaîne de mixage partagée (--sound-dump)
 #include "util/JoyScript.hpp"  // grammaire des scripts joystick (logique pure)
 #include "util/Unknowns.hpp"   // --unknowns : passages dans les chemins [F]
@@ -88,6 +90,7 @@ void usage() {
     std::printf(
         "Usage: neost-headless [options] [rom]\n"
         "  --frames N        number of frames to run (default 200, ~4 s of ST time)\n"
+        "  --ym-dump F       YM6 PSG registers once per video frame (no DMA or subframe effects)\n"
         "  --sound-dump F    WAV audio dump (48 kHz stereo s16): YM2149 + STE DMA + LMC,\n"
         "                    same chain as the GUI (--frames loop only)\n"
         "  --trace FILE      write the instruction trace ('-' = stdout)\n"
@@ -268,6 +271,15 @@ void usage() {
         "                    (default) or 0.0.0.0; PORT 0 picks a free port\n"
         "  --ethernec        NE2000/EtherNEC on the cartridge port (loopback backend;\n"
         "                    for STinG/MiNTnet drivers — exclusive with --cart)\n"
+        "  --natfeats        enable native calls (logging, timing, exit, reset, debugger)\n"
+        "  --fvdi            virtual fVDI graphics (guest driver required)\n"
+        "  --nova            Nova ET4000 on TT or Mega STE, excludes --fvdi\n"
+        "  --hostfs DIR      HostFS on P:, read-only by default (MiNT driver required)\n"
+#ifndef __EMSCRIPTEN__
+        "  --hostfs-write    allow guest writes in the selected HostFS directory\n"
+#endif
+        "  --nf-clipboard-text TEXT  private test clipboard, no access to the desktop\n"
+        "  --nf-ethernet     virtual Ethernet with built-in NAT (nfeth driver)\n"
         "  --netusbee        NetUSBee on the cartridge port: NE2000 (as EtherNEC) +\n"
         "                    ISP1160 USB host controller (exclusive with --cart)\n"
         "  --usb1 SPEC       NetUSBee port 1: none, keyboard, mouse, disk:IMAGE, disk-ro:IMAGE\n"
@@ -1705,6 +1717,8 @@ int main(int argc, char** argv) {
     std::string printerPath;                     // --printer FILE : capture Centronics (port parallèle)
     std::string printerPagesDir;                 // --printer-pages DIR : FX-80, une image par feuille
     std::string printerModel;                    // --printer-model M : modèle (io/EscpModels.hpp)
+    Workstation ws;
+    std::string nfText;
     std::string gemdosDir;                       // --gemdos DIR : disque dur GEMDOS (dossier hôte)
     bool        gemdosRo = false;                // --gemdos-ro : lecteur GEMDOS protégé en écriture
     std::string configuredScsi;                 // image mémorisée pour le profil TT ou Falcon
@@ -1743,6 +1757,7 @@ int main(int argc, char** argv) {
     int         midiNetListen  = 6820;           // port d'écoute par défaut
     std::vector<MidiInHost::Want> midiInDevices; // --midi-in-device (répétable) : appareils hôtes → MIDI IN
     bool        midiList = false;                // --midi-list : énumère puis sort
+    std::string ymDumpPath;
     std::string soundDumpPath;                   // --sound-dump F : WAV 48 kHz de la boucle --frames
     std::string serialDumpPath;                  // --serial-dump F : octets série RS-232 bruts (verdicts)
     std::string sccDumpPath;                     // --scc-dump F : octets émis sur le canal B du SCC
@@ -1945,6 +1960,7 @@ int main(int argc, char** argv) {
             }
             frames = int(v);
         }
+        else if (!std::strcmp(a, "--ym-dump")) ymDumpPath = next(a);
         else if (!std::strcmp(a, "--sound-dump")) soundDumpPath = next(a);
         else if (!std::strcmp(a, "--serial-dump")) serialDumpPath = next(a);
         else if (!std::strcmp(a, "--scc-dump")) sccDumpPath = next(a);
@@ -1992,6 +2008,19 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--quartz"))     quartzSpec = next(a);
         else if (!std::strcmp(a, "--disk-ro"))    diskRo    = true;
         else if (!std::strcmp(a, "--cart"))       cartPath  = next(a);
+        else if (!std::strcmp(a, "--natfeats")) ws.natfeats = true;
+        else if (!std::strcmp(a, "--fvdi")) ws.vdi = true;
+        else if (!std::strcmp(a, "--nova")) ws.nova = true;
+        else if (!std::strcmp(a, "--nf-clipboard-text")) {
+            nfText = next(a);
+            ws.clipboard = true;
+        }
+        else if (!std::strcmp(a, "--nf-ethernet")) ws.ethernet = true;
+        else if (!std::strcmp(a, "--hostfs-write")) ws.hostfsWrite = true;
+        else if (!std::strcmp(a, "--hostfs")) {
+            ws.hostfs = next(a);
+            if (ws.hostfs.empty()) return 2;
+        }
         else if (!std::strcmp(a, "--gemdos"))     gemdosDir = next(a);
         else if (!std::strcmp(a, "--gemdos-ro"))  gemdosRo = true;
         else if (!std::strcmp(a, "--printer"))    printerPath = next(a);
@@ -2763,6 +2792,7 @@ int main(int argc, char** argv) {
         refuse(archHashEvery > 0, "--arch-hash-every");
         refuse(!heatmapPath.empty() || heatmapTop > 0, "--heatmap/--heatmap-top");
         refuse(traceFrom > 0, "--trace-from");
+        refuse(!ymDumpPath.empty(), "--ym-dump");
         refuse(!sccDumpPath.empty(), "--scc-dump");
         refuse(!sccADumpPath.empty(), "--scc-a-dump");
         refuse(!serial1DumpPath.empty(), "--serial1-dump");
@@ -2803,6 +2833,7 @@ int main(int argc, char** argv) {
         refuse(!soundDumpPath.empty(), "--sound-dump");
         refuse(!saveStatePath.empty(), "--save-state");
         refuse(!serialDumpPath.empty(), "--serial-dump");
+        refuse(!ymDumpPath.empty(), "--ym-dump");
         refuse(!sccDumpPath.empty(), "--scc-dump");
         refuse(!sccADumpPath.empty(), "--scc-a-dump");
         refuse(!serial1DumpPath.empty(), "--serial1-dump");
@@ -2881,7 +2912,7 @@ int main(int argc, char** argv) {
         outputs.insert(outputs.end(), {
             {"--save-state", saveStatePath}, {"--screenshot", shotPath},
             {"--heatmap", heatmapPath}, {"--unknowns", unknownsPath},
-            {"--sound-dump", soundDumpPath}, {"--serial-dump", serialDumpPath},
+            {"--ym-dump", ymDumpPath}, {"--sound-dump", soundDumpPath}, {"--serial-dump", serialDumpPath},
             {"--serial1-dump", serial1DumpPath}, {"--scc-dump", sccDumpPath},
             {"--scc-a-dump", sccADumpPath}, {"--midi-dump", midiDumpPath},
         });
@@ -3004,6 +3035,14 @@ int main(int argc, char** argv) {
         return 2;
     }
     Machine machine(ramBytes, cpuCore, machType);
+    if (!ws.configure(machine, {slirpRestricted, natAllowLoopback, {}, netAllowDomains})) return 2;
+    if (ws.clipboard) {
+        machine.nf.getText = [&nfText] { return nfText; };
+        machine.nf.putText = [&nfText](const std::string& text) {
+            nfText = text;
+            std::fprintf(stderr, "[natfeats] private clipboard updated (%zu bytes)\n", text.size());
+        };
+    }
     machine.bus.setTtHdFloppy(ttHdFloppy);
     if (machType == MachineType::Tt && !ttNvram.empty() &&
         !machine.bus.ttRtc().loadBatteryImage(ttNvram)) {
@@ -3597,7 +3636,7 @@ int main(int argc, char** argv) {
                          netusbeeFlag ? "netusbee" : "ethernec");
             outFail = true;
         }
-    } else if (slirpFlag) {
+    } else if (slirpFlag && !ws.ethernet) {
         std::fprintf(stderr, "[headless] --nat ignored: needs --ethernec or --netusbee\n");
     }
     for (unsigned port = 0; port < 2; ++port) if (!usbSpecs[port].empty()) {
@@ -3855,6 +3894,7 @@ int main(int argc, char** argv) {
     std::vector<int16_t> dumpPcm;                 // stéréo entrelacé s16
     neost::FrameMixBuffers dumpBuf;
     double dumpCarry = 0.0;
+    YmDump ymDump(machine.psg);
     const bool soundDump = !soundDumpPath.empty();
     if (soundDump) {
         machine.armAudioClocks();
@@ -4376,6 +4416,7 @@ int main(int argc, char** argv) {
         machine.runFrame();
         ++framesRun;
         hashLines(framesRun);
+        if (!ymDumpPath.empty()) ymDump.capture(machine.psg, machine.shifter.refreshHz());
         if (soundDump) dumpFrame(); else drainFalconAudio();
         periodicShot(framesRun);
         stoppedEarly = reportStop(framesRun - 1);
@@ -4566,6 +4607,15 @@ int main(int argc, char** argv) {
         }
         joyScriptWasActive = joyMask != nullptr;
         machine.runFrame();
+        if (machine.nf.debugger) {
+            std::fprintf(stderr, "[natfeats] debugger requested at frame %d, continuing headless\n", frame);
+            machine.nf.debugger = false;
+        }
+        if (machine.nf.exiting) {
+            framesRun = frame + 1;
+            std::fprintf(stderr, "[natfeats] exit(%d)\n", machine.nf.exitCode);
+            break;
+        }
         hashLines(frame + 1);
         framesRun = frame + 1;
         // NEOST_BAND_DIAG=1 : signale l'APPARITION d'une bande pleine largeur d'une
@@ -4645,6 +4695,7 @@ int main(int argc, char** argv) {
         // a bien été jouée (le CPU s'est figé en cours de route, les puces ont fini la
         // trame) — elle sortait sans son ni P<F>.ppm, le WAV et la série d'images
         // s'arrêtant une trame avant l'arrêt annoncé.
+        if (!ymDumpPath.empty()) ymDump.capture(machine.psg, machine.shifter.refreshHz());
         if (soundDump) dumpFrame(); else drainFalconAudio();
         periodicShot(frame + 1);
         stoppedEarly = reportStop(frame);
@@ -4758,6 +4809,11 @@ int main(int argc, char** argv) {
         if (!ok) outFail = true;
     }
 
+    if (!ymDumpPath.empty() && !ymDump.save(ymDumpPath.c_str())) {
+        std::fprintf(stderr, "[headless] --ym-dump failed (empty capture or write error): %s\n", ymDumpPath.c_str());
+        outFail = true;
+    }
+
     // Écriture du WAV (--sound-dump) : PCM 16 bits stéréo 48 kHz, en-tête RIFF canonique.
     if (soundDump && dumpPcm.empty()) {
         // Zéro échantillon → AUCUN fichier écrit : le dire et échouer, sinon un WAV
@@ -4824,10 +4880,12 @@ int main(int argc, char** argv) {
                  (long long)machine.frameCycles());
 
     if (!shotPath.empty()) {
-        if (observe::writePpm(shotPath.c_str(), machine.shifter.pixels(),
-                     machine.shifter.width(), machine.shifter.height()))
+        int w = machine.shifter.width(), h = machine.shifter.height();
+        const auto* pixels = machine.nf.display(w, h);
+        if (!pixels) { pixels = machine.shifter.pixels(); w = machine.shifter.width(); h = machine.shifter.height(); }
+        if (observe::writePpm(shotPath.c_str(), pixels, w, h))
             std::fprintf(stderr, "[headless] screenshot → %s (%dx%d)\n",
-                         shotPath.c_str(), machine.shifter.width(), machine.shifter.height());
+                         shotPath.c_str(), w, h);
         else {
             std::fprintf(stderr, "[headless] FAILED screenshot %s\n", shotPath.c_str());
             outFail = true;
@@ -4981,5 +5039,5 @@ int main(int argc, char** argv) {
         std::fprintf(stderr, "[headless] FAILED to write stdout — output is incomplete\n");
         outFail = true;
     }
-    return finishPrinter(outFail ? 1 : 0);   // une sortie fichier a échoué → visible du runner
+    return finishPrinter(outFail ? 1 : machine.nf.exitCode);   // une sortie fichier a échoué → visible du runner
 }

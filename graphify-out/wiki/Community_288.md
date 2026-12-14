@@ -1,6 +1,6 @@
 # Community 288
 
-> 22 nodes
+> 19 nodes
 
 ## Key Concepts
 
@@ -8,32 +8,29 @@
 - **.bulk()** (7 connections) — `src/io/UsbDevice.hpp`
 - **.report()** (5 connections) — `src/io/UsbDevice.hpp`
 - **.transfer()** (5 connections) — `src/io/UsbDevice.hpp`
-- **Result** (5 connections)
-- **.attach()** (4 connections) — `src/io/UsbDevice.hpp`
 - **.descriptor()** (4 connections) — `src/io/UsbDevice.hpp`
 - **.scsi()** (4 connections) — `src/io/UsbDevice.hpp`
 - **UsbDevice::setup()** (4 connections) — `src/io/UsbDevice.cpp`
 - **.control()** (3 connections) — `src/io/UsbDevice.hpp`
 - **le16()** (3 connections) — `src/io/UsbDevice.cpp`
 - **le32()** (3 connections) — `src/io/UsbDevice.cpp`
+- **Result** (3 connections)
 - **.keyEvent()** (2 connections) — `src/io/UsbDevice.hpp`
 - **.mouseEvent()** (2 connections) — `src/io/UsbDevice.hpp`
 - **UsbDevice::reset()** (2 connections) — `src/io/UsbDevice.cpp`
 - **UsbDevice::tick()** (2 connections) — `src/io/UsbDevice.cpp`
 - **be32()** (2 connections) — `src/io/UsbDevice.cpp`
 - **put32()** (2 connections) — `src/io/UsbDevice.cpp`
-- **string** (2 connections)
 - **vector** (2 connections)
-- **Kind** (2 connections)
 - **UsbDevice::~UsbDevice()** (1 connections) — `src/io/UsbDevice.cpp`
 
 ## Relationships
 
-- [Community 22](Community_22.md) (11 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 47](Community_47.md) (3 shared connections)
-- [Community 196](Community_196.md) (2 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
+- [Community 22](Community_22.md) (10 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 742](Community_742.md) (2 shared connections)
+- [Community 157](Community_157.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
@@ -43,8 +40,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 50 (91%)
-- INFERRED: 5 (9%)
+- EXTRACTED: 43 (90%)
+- INFERRED: 5 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

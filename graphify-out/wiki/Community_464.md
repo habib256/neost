@@ -1,36 +1,60 @@
 # Community 464
 
-> 13 nodes
+> 52 nodes
 
 ## Key Concepts
 
+- **MidiOutHost.cpp** (50 connections) — `src/audio/MidiOutHost.cpp`
+- **.setDestinations()** (15 connections) — `src/audio/MidiOutHost.hpp`
 - **OpenDest** (11 connections) — `src/audio/MidiOutHost.hpp`
-- **Dest** (5 connections) — `src/audio/MidiOutHost.hpp`
-- **string** (3 connections)
-- **.destinationCount()** (2 connections) — `src/audio/MidiOutHost.hpp`
-- **size_t** (2 connections)
-- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **configIndex** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **ep** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **.closeDest_()** (8 connections) — `src/audio/MidiOutHost.hpp`
+- **SysExJob** (7 connections) — `src/audio/MidiOutHost.cpp`
+- **.emit()** (7 connections) — `src/audio/MidiOutHost.hpp`
+- **.sendTo()** (7 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiOutHost::destinations()** (7 connections) — `src/audio/MidiOutHost.cpp`
+- **.panicTo_()** (6 connections) — `src/audio/MidiOutHost.hpp`
+- **.parse()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **.reapSysEx_()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **.releasePort_()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **.sendSysEx_()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiOutHost::closeDestinations()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **displayName()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **uniqueId()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **vector** (5 connections)
+- **MidiOutHost::openDestinations()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::openEndpoints()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::openVirtualPort()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::workerLoop()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **.ensurePort_()** (3 connections) — `src/audio/MidiOutHost.hpp`
+- **.updateTimerRes_()** (3 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiOutHost::closeVirtualPort()** (3 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::destinationsAvailable()** (3 connections) — `src/audio/MidiOutHost.cpp`
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 44](Community_44.md) (4 shared connections)
-- [Community 671](Community_671.md) (3 shared connections)
+- [Community 44](Community_44.md) (34 shared connections)
+- [Community 220](Community_220.md) (4 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
+- [Community 105](Community_105.md) (4 shared connections)
+- [Community 93](Community_93.md) (3 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 195](Community_195.md) (2 shared connections)
+- [Community 415](Community_415.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 
 ## Source Files
 
+- `src/audio/MidiOutHost.cpp`
 - `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 126 (86%)
+- INFERRED: 20 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 618
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
@@ -9,13 +9,13 @@
 - **.find()** (2 connections) — `src/core/MemorySearch.hpp`
 - **optional** (2 connections)
 - **array** (1 connections)
+- **string_view** (1 connections)
 - **accepts** (1 connections) — `src/core/MemorySearch.hpp`
 - **size** (1 connections) — `src/core/MemorySearch.hpp`
 
 ## Relationships
 
 - [Community 573](Community_573.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 

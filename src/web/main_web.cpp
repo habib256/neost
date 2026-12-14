@@ -40,6 +40,7 @@
 #include "core/Rewind.hpp"
 #include "io/DongleTable.hpp"
 #include "io/JoystickInput.hpp"
+#include "util/MouseScale.hpp"
 
 namespace {
 
@@ -50,6 +51,9 @@ std::string g_autoStartProgram;           // configuration du prochain démarrag
 Rewind g_rewind;
 constexpr std::size_t kWebRewindBudget = 32u << 20;
 std::string g_bootRom;   // ROM de démarrage, pour le menu ROM de la page (neost_boot_rom)
+const neost::MachinePreset* g_workstation = nullptr;
+constexpr const char* kOceanProfile = "ws-ocean";
+constexpr const char* kWorkstationImage = "/workstation.img";
 MachineType g_reqMachine = MachineType::St;  // machine DEMANDÉE (?machine=…) — cf. neost_load_tos
 GLFWwindow* g_window = nullptr;
 bool   g_kbdJoy = false;                 // émulation joystick clavier (flèches + Alt droit)
@@ -91,6 +95,8 @@ bool   g_autoZoom = true;
 // --- État souris -------------------------------------------------------------
 bool   g_mouseCaptured = false;
 double g_lastMx = 0, g_lastMy = 0;
+double g_mouseAccX = 0, g_mouseAccY = 0, g_touchAccX = 0, g_touchAccY = 0;
+float g_mouseScale = 1.f, g_touchScale = 1.f;
 
 // --- Commandes tactiles (page web) --------------------------------------------
 // Même grammaire que l'APK Android (main_android.cpp, handleTouch) : glisser = souris
@@ -217,6 +223,23 @@ void initGl() {
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 }
 
+struct VideoFrame {
+    const uint32_t* pixels = nullptr;
+    int width = 0, height = 0;
+    bool native = false;
+};
+
+VideoFrame currentVideo() {
+    VideoFrame frame;
+    frame.pixels = g_machine->nf.display(frame.width, frame.height);
+    if (frame.pixels) {
+        frame.native = true;
+        return frame;
+    }
+    const auto& shifter = g_machine->shifter;
+    return {shifter.pixels(), shifter.width(), shifter.height(), false};
+}
+
 // Taille d'AFFICHAGE d'un buffer ST, aspect pixel compris — même règle que le
 // frontend bureau (cf. drawStScreen/drawStKiosk dans main.cpp) : les pixels de
 // basse résolution sont deux fois plus larges ET deux fois plus hauts que ceux
@@ -225,12 +248,26 @@ void initGl() {
 // rés (×2), ≤ 300 lignes = classe 200 lignes (×2).
 // Depuis le 2026-12-09 : facteurs de neost::displayScale (core/Framing), qui suit aussi
 // les lignes doublées du VIDEL, calculés sur le tampon entier et non sur la vue cadrée.
-void displaySize(int w, int h, int& dw, int& dh) {
+void displaySize(int w, int h, bool native, int& dw, int& dh) {
     int sx = 1, sy = 1;
-    if (g_machine) neost::displayScale(g_machine->shifter, sx, sy);
-    else { sx = (w <= 480) ? 2 : 1; sy = (h <= 300) ? 2 : 1; }
+    if (!native) neost::displayScale(g_machine->shifter, sx, sy);
     dw = w * sx;
     dh = h * sy;
+}
+
+void updateMouseScale(const VideoFrame& frame) {
+    g_mouseScale = g_touchScale = 1.f;
+    if (!g_workstation || !frame.native) return;
+    double cssW = 0, cssH = 0;
+    if (emscripten_get_element_css_size("#canvas", &cssW, &cssH) == EMSCRIPTEN_RESULT_SUCCESS
+        && cssW > 0 && cssH > 0) {
+        // Plein écran : object-fit:contain conserve le ratio, y compris si
+        // le rectangle CSS du canvas contient aussi les bandes latérales.
+        g_mouseScale = float(std::max(frame.width / cssW, frame.height / cssH));
+    }
+    // La page normalise le déplacement tactile par largeur (900 pas par
+    // écran). Garder la même course quand fVDI passe à 1440 pixels.
+    g_touchScale = float(frame.width) / 900.f;
 }
 
 void uploadFrame(const uint32_t* px, int w, int h) {
@@ -305,6 +342,7 @@ void setMouseCaptured(GLFWwindow* w, bool captured) {
     // Rendre la souris relâche ses boutons : leur relâchement ne sera plus transmis.
     if (g_mouseCaptured && !captured && g_machine) g_machine->mouseEvent(0, 0, false, false);
     g_mouseCaptured = captured;
+    g_mouseAccX = g_mouseAccY = 0;
     glfwSetInputMode(w, GLFW_CURSOR,
                      g_mouseCaptured ? GLFW_CURSOR_DISABLED : GLFW_CURSOR_NORMAL);
     if (g_mouseCaptured) glfwGetCursorPos(w, &g_lastMx, &g_lastMy);
@@ -457,9 +495,10 @@ void pollHostInput() {
     if (g_mouseCaptured) {                  // mouvement relatif → paquet IKBD
         double mx, my;
         glfwGetCursorPos(g_window, &mx, &my);
-        const int dx = int(mx - g_lastMx), dy = int(my - g_lastMy);
+        const int dx = neost::mousescale::step(mx - g_lastMx, g_mouseScale, g_mouseAccX);
+        const int dy = neost::mousescale::step(my - g_lastMy, g_mouseScale, g_mouseAccY);
+        g_lastMx = mx; g_lastMy = my;
         if (dx || dy) {
-            g_lastMx += dx; g_lastMy += dy;
             const bool l = glfwGetMouseButton(g_window, GLFW_MOUSE_BUTTON_LEFT)  == GLFW_PRESS;
             const bool r = glfwGetMouseButton(g_window, GLFW_MOUSE_BUTTON_RIGHT) == GLFW_PRESS;
             g_machine->mouseEvent(dx * MOUSE_X_SIGN, dy * MOUSE_Y_SIGN, l, r);
@@ -572,16 +611,17 @@ std::vector<uint8_t> g_shotRgba;
 // presentFrame. Pendant une instruction garée, le Shifter dessine déjà la trame suivante.
 void deliverScreenshot() {
     g_shotPending = false;
-    const Shifter& sh = g_machine->shifter;
-    const int w = sh.width(), h = sh.height();
+    const auto frame = currentVideo();
+    const int w = frame.width, h = frame.height;
+    if (!frame.pixels || w <= 0 || h <= 0) return;
     // Bornes défensives : la résolution a pu changer depuis la dernière vue posée.
     const int vx = std::max(0, std::min(g_viewX, w - 1)), vy = std::max(0, std::min(g_viewY, h - 1));
     const int vw = std::max(1, std::min(g_viewW > 0 ? g_viewW : w, w - vx));
     const int vh = std::max(1, std::min(g_viewH > 0 ? g_viewH : h, h - vy));
     int dw = 0, dh = 0;
-    displaySize(vw, vh, dw, dh);
+    displaySize(vw, vh, frame.native, dw, dh);
     g_shotRgba.resize(std::size_t(dw) * std::size_t(dh) * 4u);
-    const uint32_t* px = sh.pixels();
+    const uint32_t* px = frame.pixels;
     uint8_t* o = g_shotRgba.data();
     for (int y = 0; y < dh; ++y) {
         const uint32_t* row = px + std::size_t(vy + y * vh / dh) * std::size_t(w) + vx;
@@ -594,7 +634,7 @@ void deliverScreenshot() {
         if (window.neostOnScreenshot)
             window.neostOnScreenshot(HEAPU8.slice($0, $0 + $1 * $2 * 4), $1, $2);
     }, g_shotRgba.data(), dw, dh);
-    std::vector<uint8_t>().swap(g_shotRgba);             // ~2 Mo : rendus au tas
+    std::vector<uint8_t>().swap(g_shotRgba);             // la copie redevient disponible pour le tas
 }
 
 // Exécute les trames dues (0, 1 ou plus) ; rend leur nombre.
@@ -649,21 +689,24 @@ void mainLoop() { mainLoopBody(); }
 
 // Affiche la dernière trame émulée.
 void presentFrame() {
-    const int w = g_machine->shifter.width(), h = g_machine->shifter.height();
-    uploadFrame(g_machine->shifter.pixels(), w, h);
+    const auto frame = currentVideo();
+    const int w = frame.width, h = frame.height;
+    if (!frame.pixels || w <= 0 || h <= 0) return;
+    uploadFrame(frame.pixels, w, h);
 
     // Région de contenu calculée à CHAQUE trame rendue, plein écran ou non :
     // l'hystérésis se compte en trames, et le passage en plein écran hérite
     // ainsi d'un latch déjà à jour au lieu de partir à froid.
     static neost::FramingLatch framing;   // la page n'a qu'une machine, qu'un affichage
     const auto content = neost::stContentRegion(g_machine->shifter, framing);
-    const auto view = g_autoZoom ? content : neost::ContentRegion{0, 0, w, h};
+    const auto view = g_autoZoom && !frame.native ? content : neost::ContentRegion{0, 0, w, h};
     g_viewX = view.x; g_viewY = view.y;
     g_viewW = view.w; g_viewH = view.h;
     if (g_shotPending) deliverScreenshot();
     int dispW = 0, dispH = 0;
-    displaySize(view.w, view.h, dispW, dispH);
+    displaySize(view.w, view.h, frame.native, dispW, dispH);
     if (!syncCanvasSize(dispW, dispH)) return;
+    updateMouseScale(frame);
     drawScreen(float(view.x) / w, float(view.y) / h,
                float(view.x + view.w) / w, float(view.y + view.h) / h, dispW, dispH);
     glfwSwapBuffers(g_window);
@@ -1244,7 +1287,10 @@ EMSCRIPTEN_KEEPALIVE void neost_set_mouse_capture(int captured) {
 }
 
 EMSCRIPTEN_KEEPALIVE void neost_touch_mouse(int dx, int dy) {
-    if (g_machine && (dx || dy))
+    if (!g_machine) return;
+    dx = neost::mousescale::step(dx, g_touchScale, g_touchAccX);
+    dy = neost::mousescale::step(dy, g_touchScale, g_touchAccY);
+    if (dx || dy)
         g_machine->mouseEvent(dx * MOUSE_X_SIGN, dy * MOUSE_Y_SIGN, touchLeft(), touchRight());
 }
 
@@ -1318,8 +1364,8 @@ EMSCRIPTEN_KEEPALIVE int neost_preset_current() {
     Machine& m = *g_machine;
     const MachineType t = m.machineType();
     const int fast = (t == MachineType::Tt || m.bus.falconFastRam()) ? int(m.bus.ttRam.size() >> 20) : 0;
-    const auto* cur = neost::matchMachinePreset(t, m.bus.ram.size(), fast, m.cpu.falconCpu(), m.cpu.falconCpuMhz(),
-                                                m.bus.fpu.present);
+    const auto* cur = g_workstation ? g_workstation : neost::matchMachinePreset(
+        t, m.bus.ram.size(), fast, m.cpu.falconCpu(), m.cpu.falconCpuMhz(), m.bus.fpu.present);
     std::size_t n = 0;
     const neost::MachinePreset* all = neost::machinePresets(n);
     return cur ? int(cur - all) : -1;
@@ -1330,28 +1376,34 @@ EMSCRIPTEN_KEEPALIVE int neost_preset_current() {
 int main(int argc, char** argv) {
     const std::string diskPath = (argc > 2) ? argv[2] : "/disks/diskA.st";
 
-    // ?profile=ID sans ?machine= (lien écrit à la main) : la page est rechargée avec les
-    // paramètres explicites du modèle, que la page et le cœur lisent ensuite comme
-    // d'habitude. Un seul aller-retour : l'URL rechargée porte ?machine=.
-    {
-        char profBuf[32] = "";
-        int hasMachine = EM_ASM_INT({
-            var p = new URLSearchParams(location.search);
-            stringToUTF8(p.get('profile') || '', $0, 32);
-            return p.has('machine') ? 1 : 0;
-        }, profBuf);
-        if (profBuf[0] && !hasMachine) {
-            if (const auto* p = neost::findMachinePreset(profBuf)) {
-                const std::string q = presetQuery(*p);
-                EM_ASM({
-                    var p = new URLSearchParams(location.search);
-                    new URLSearchParams(UTF8ToString($0)).forEach(function (v, k) { p.set(k, v); });
-                    location.replace('?' + p.toString());
-                }, q.c_str());
-                return 0;
-            }
-            std::fprintf(stderr, "[web] ?profile=%s unknown\n", profBuf);
+    // Les profils matériels conservent leur expansion d'URL. Ocean utilise
+    // directement la table afin de garder le disque déjà chargé par preRun.
+    char profBuf[32] = "";
+    const int hasMachine = EM_ASM_INT({
+        var p = new URLSearchParams(location.search);
+        stringToUTF8(p.get('profile') || '', $0, 32);
+        return p.has('machine') ? 1 : 0;
+    }, profBuf);
+    const auto* preset = profBuf[0] ? neost::findMachinePreset(profBuf) : nullptr;
+    if (!std::strcmp(profBuf, kOceanProfile)) {
+        if (!preset) {
+            std::fprintf(stderr, "[web] Ocean workstation profile unavailable\n");
+            return 1;
         }
+        g_workstation = preset;
+    } else if (preset && neost::isWorkstationPreset(*preset)) {
+        std::fprintf(stderr, "[web] Workstation profile %s is unavailable on the Web\n", profBuf);
+        return 1;
+    } else if (preset && !hasMachine) {
+        const std::string q = presetQuery(*preset);
+        EM_ASM({
+            var p = new URLSearchParams(location.search);
+            new URLSearchParams(UTF8ToString($0)).forEach(function (v, k) { p.set(k, v); });
+            location.replace('?' + p.toString());
+        }, q.c_str());
+        return 0;
+    } else if (profBuf[0] && !hasMachine) {
+        std::fprintf(stderr, "[web] ?profile=%s unknown\n", profBuf);
     }
 
     // NeoST n'a plus qu'un seul cœur 68000 : Moira (cycle-exact). Le paramètre d'URL
@@ -1373,7 +1425,7 @@ int main(int argc, char** argv) {
         var m = new URLSearchParams(location.search).get('machine') || 'st';
         stringToUTF8(m, $0, 16);
     }, machBuf);
-    const MachineType machType = parseMachine(machBuf);
+    const MachineType machType = g_workstation ? g_workstation->machine : parseMachine(machBuf);
 
     // Taille de ST-RAM choisie par ?mem=256k|512k|1m|2m|2176k|2560k|4m (défaut 1 Mo),
     // 2m|4m|10m sur TT et 1m|4m|14m sur Falcon (défaut 4 Mo, comme le headless). Une
@@ -1384,7 +1436,9 @@ int main(int argc, char** argv) {
         stringToUTF8(m, $0, 16);
     }, memBuf);
     const std::size_t ramBytes = machineRamBytes(machType,
-        memBuf[0] ? parseRamBytes(memBuf) : machineHas68030(machType) ? (4u << 20) : (1u << 20));
+        g_workstation ? parseRamBytes(g_workstation->mem)
+                     : memBuf[0] ? parseRamBytes(memBuf)
+                                 : machineHas68030(machType) ? (4u << 20) : (1u << 20));
 
     // Moniteur couleur du Falcon : ?monitor=vga|rgb|tv (défaut VGA, comme le headless et
     // libretro). Le monochrome reste ?mono=1 / le bouton Screen (Mfp::colorMonitor).
@@ -1393,7 +1447,8 @@ int main(int argc, char** argv) {
         var m = new URLSearchParams(location.search).get('monitor') || 'vga';
         stringToUTF8(m, $0, 8);
     }, monBuf);
-    const std::string monitor = monBuf;
+    const std::string monitor = g_workstation ? neost::presetFalconMonitorId(g_workstation->monitor)
+                                               : monBuf;
 
     // Carte de TT-RAM du TT : ?ttram=0|Nm, N multiple de 4 jusqu'à 256 ici — même grammaire que
     // neost.cfg, --tt-ram et le cœur libretro (parseTtRamMiB) : cartes d'Atari de 4 ou 16 Mio
@@ -1411,7 +1466,8 @@ int main(int argc, char** argv) {
     //     la machine et un seul état dépasseraient le tas. Non mesuré au-delà de 48 Mio. Tranché
     //     par : un état sauvegardé à chaque taille dans un navigateur, ou -sMAXIMUM_MEMORY=4GB.
     constexpr int kWebTtRamMaxMiB = 256;
-    int ttRamMiB = ttRamArg.empty() ? 0 : parseTtRamMiB(ttRamArg);
+    int ttRamMiB = g_workstation ? g_workstation->fastRamMiB
+                                : ttRamArg.empty() ? 0 : parseTtRamMiB(ttRamArg);
     if (ttRamMiB > kWebTtRamMaxMiB) ttRamMiB = -1;
     if (ttRamMiB < 0)
         std::fprintf(stderr, "[web] ?ttram=%s ignored (0, or 4m to %dm in steps of 4m)\n",
@@ -1435,34 +1491,30 @@ int main(int argc, char** argv) {
     // du 68030 et que le Bus accepte sur ces profils (Bus::loadTos).
     const bool wantsSte     = (machType == MachineType::Ste);
     const bool wantsMegaSte = (machType == MachineType::MegaSte);
-    std::string romPath = (argc > 1) ? argv[1]
+    std::string romPath = g_workstation ? "/roms/etos512us.img" : (argc > 1) ? argv[1]
         : machineHas68030(machType) ? "/roms/etos512us.img"
         : (wantsSte || wantsMegaSte ? "/roms/etos256us.img"
                                     : "/roms/etos192us.img");
     // Modèle choisi (?profile=) sans ROM imposée : son TOS d'Atari d'origine s'il est dans
     // /roms (build local), sinon l'EmuTOS de sa taille (core/MachinePresets.hpp,
     // pickTosForPreset), au pays de la ROM par défaut (US).
-    if (argc <= 1) {
-        char profBuf[32] = "";
-        EM_ASM({ stringToUTF8(new URLSearchParams(location.search).get('profile') || '', $0, 32); }, profBuf);
-        if (const auto* preset = profBuf[0] ? neost::findMachinePreset(profBuf) : nullptr) {
-            namespace fs = std::filesystem;
-            std::error_code ec;
-            std::vector<std::string> paths;
-            for (fs::directory_iterator it("/roms", ec), end; !ec && it != end; it.increment(ec))
-                if (it->is_regular_file(ec)) paths.push_back(it->path().string());
-            std::sort(paths.begin(), paths.end());
-            std::vector<neost::TosInfo> infos;
-            std::vector<std::string> ok;
-            for (const auto& p : paths) {
-                neost::TosInfo t;
-                if (neost::readTosInfo(p, t)) { infos.push_back(t); ok.push_back(p); }
-            }
-            neost::TosInfo def;
-            const bool haveDef = neost::readTosInfo(romPath, def);
-            const int i = neost::pickTosForPreset(*preset, haveDef ? &def : nullptr, infos);
-            if (i >= 0) romPath = ok[std::size_t(i)];
+    if (argc <= 1 && preset && !g_workstation) {
+        namespace fs = std::filesystem;
+        std::error_code ec;
+        std::vector<std::string> paths;
+        for (fs::directory_iterator it("/roms", ec), end; !ec && it != end; it.increment(ec))
+            if (it->is_regular_file(ec)) paths.push_back(it->path().string());
+        std::sort(paths.begin(), paths.end());
+        std::vector<neost::TosInfo> infos;
+        std::vector<std::string> ok;
+        for (const auto& p : paths) {
+            neost::TosInfo t;
+            if (neost::readTosInfo(p, t)) { infos.push_back(t); ok.push_back(p); }
         }
+        neost::TosInfo def;
+        const bool haveDef = neost::readTosInfo(romPath, def);
+        const int i = neost::pickTosForPreset(*preset, haveDef ? &def : nullptr, infos);
+        if (i >= 0) romPath = ok[std::size_t(i)];
     }
     g_bootRom = romPath;
 
@@ -1494,6 +1546,10 @@ int main(int argc, char** argv) {
     std::fprintf(stderr, "[web] CPU core: %s | machine: %s | RAM: %s\n",
                  Cpu68k::coreName(machine.cpu.core()), machineName(machTypeAdj), ramLabel(ramBytes));
     if (!machine.loadTos(romPath)) {
+        if (g_workstation) {
+            std::fprintf(stderr, "[web] Ocean requires the bundled EmuTOS 512 KiB ROM\n");
+            return 1;
+        }
         std::fprintf(stderr, "[web] TOS not found (%s) — falling back to EmuTOS 192 KB.\n", romPath.c_str());
         // switchTos et non loadTos : le repli rejoue la garde machine/TOS (une machine
         // construite en STE pour la ROM demandée redescend en ST sous EmuTOS 192 Ko).
@@ -1501,7 +1557,7 @@ int main(int argc, char** argv) {
             std::fprintf(stderr, "[web] no loadable TOS — CPU running on nothing.\n");
     }
     neost::stkeys::setCountryFromTos(machine.bus.rom);   // pays clavier du TOS de boot
-    if (!machine.loadDisk(diskPath))
+    if ((!g_workstation || argc > 2) && !machine.loadDisk(diskPath))
         std::fprintf(stderr, "[web] floppy not found (%s).\n", diskPath.c_str());
     machine.mfp.setColorMonitor(true);  // couleur (basse rés) par défaut
     if (machTypeAdj == MachineType::Falcon)
@@ -1516,11 +1572,13 @@ int main(int argc, char** argv) {
             stringToUTF8(p.get('falconcpu') || '', $0, 16);
             stringToUTF8(p.get('mhz') || '', $1, 8);
         }, fcBuf, mhzBuf);
-        FalconCpu fc = FalconCpu::Mc68030;
-        if (fcBuf[0] && parseFalconCpu(fcBuf, fc) && fc != FalconCpu::Mc68030) {
-            const int mhz = fc == FalconCpu::Dfb1 ? 50 : std::strcmp(mhzBuf, "32") == 0 ? 32 : 16;
+        FalconCpu fc = g_workstation ? g_workstation->falconCpu : FalconCpu::Mc68030;
+        if (g_workstation || (fcBuf[0] && parseFalconCpu(fcBuf, fc) && fc != FalconCpu::Mc68030)) {
+            const int mhz = g_workstation ? g_workstation->falconMhz
+                : fc == FalconCpu::Dfb1 ? 50 : std::strcmp(mhzBuf, "32") == 0 ? 32 : 16;
             if (machine.setFalconCpu(fc, mhz))
                 std::fprintf(stderr, "[web] Falcon030 processor: generic %s at %d MHz\n", falconCpuName(fc), mhz);
+            else if (g_workstation) return 1;
         }
     }
     // Mode vidéo de démarrage du Falcon (?vmode=HEX, mot Vsetmode du modèle choisi), écrit
@@ -1529,8 +1587,9 @@ int main(int argc, char** argv) {
         char vmBuf[8] = "";
         EM_ASM({ stringToUTF8(new URLSearchParams(location.search).get('vmode') || '', $0, 8); }, vmBuf);
         char* end = nullptr;
-        const unsigned long vm = vmBuf[0] ? std::strtoul(vmBuf, &end, 16) : 0;
-        if (vmBuf[0] && end && *end == '\0' && vm > 0 && vm <= 0x1FF) {
+        const unsigned long vm = g_workstation ? g_workstation->falconBootMode
+                                              : vmBuf[0] ? std::strtoul(vmBuf, &end, 16) : 0;
+        if ((g_workstation || (vmBuf[0] && end && *end == '\0')) && vm > 0 && vm <= 0x1FF) {
             machine.bus.falconNvram().setBootVideoMode(uint16_t(vm));
             std::fprintf(stderr, "[web] Falcon boot mode %04lX\n", vm);
         }
@@ -1549,6 +1608,21 @@ int main(int argc, char** argv) {
         && machine.setTtRamSize(ttRamBytes))
         std::fprintf(stderr, "[web] %s: %zu MB\n", machTypeAdj == MachineType::Tt ? "TT-RAM" : "fast RAM",
                      ttRamBytes >> 20);
+
+    if (g_workstation) {
+        if (machine.machineType() != MachineType::Falcon || machine.bus.ttRam.size() != ttRamBytes) {
+            std::fprintf(stderr, "[web] Ocean requires Falcon fast RAM\n");
+            return 1;
+        }
+        if (!machine.ide.mount(0, kWorkstationImage)) {
+            std::fprintf(stderr, "[web] Cannot mount Ocean boot image %s\n", kWorkstationImage);
+            return 1;
+        }
+        // Le fichier reste dans MEMFS. IDE lit les secteurs via ce handle sans
+        // recopier l'image dans le tas qui contient déjà les deux RAM invitées.
+        machine.nf.enableVdi();
+        std::fprintf(stderr, "[web] Ocean workstation: IDE master %s, fVDI enabled\n", kWorkstationImage);
+    }
 
     // FDC RAPIDE par défaut en WASM (délais commande/transfert ÷10, ≙ --fastfdc du
     // headless et la case « Fast floppy » du GUI). Le navigateur est le seul frontend

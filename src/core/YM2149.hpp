@@ -106,6 +106,7 @@ public:
                 if      (selected_ == 1 || selected_ == 3 || selected_ == 5 || selected_ == 13) v &= 0x0F;
                 else if (selected_ == 6 || selected_ == 8 || selected_ == 9 || selected_ == 10) v &= 0x1F;
                 regs_[selected_] = v;                     // valeur visible CPU (relue par read8)
+                if (selected_ == 13) ++shapeWrites_;
                 if (selected_ < 14 && regWriteHook_) regWriteHook_(selected_, v);
                 // Mode PUSH (horloge câblée par le frontend) : on HORODATE l'écriture des
                 // registres sonores (0-13) au cycle CPU dans la trame, pour la rejouer au
@@ -247,20 +248,18 @@ public:
     // les écritures de R15 sont horodatées et rejouées comme un niveau continu ajouté
     // à la voie YM. [E] R-2R non signé, 128 = repos : affirmé sans source, ici comme dans
     // io/PortDevices.hpp. Le HPF aval ôte la composante continue.
-    void setPortBDac(bool on) {
+    void setPortBDac(bool on, bool fromLoad = false) {
         const bool wasOn = portBDac_;
         portBDac_ = on;
-        // DAC déjà branché (re-câblage au chargement d'un état, retour arrière) : le bloc DC
-        // continue tel quel, et audioRegs_ (restauré, écritures R15 en file comprises) aussi.
-        // Le réamorcer faisait sortir un échelon plein niveau (−16352 au 1er échantillon quand
-        // R15 vaut 0) qui mettait ~140 ms à s'éteindre à chaque chargement.
-        if (on && wasOn) return;
+        // Au chargement, R15 avant rejeu et l'historique du filtre viennent de l'état.
+        // Un changement de connecteur en cours de session amorce le filtre au niveau courant.
+        if (fromLoad || (on && wasOn)) return;
         audioRegs_[15] = regs_[15];
         // Bloc DC PROPRE au DAC, amorcé au branchement : entrée précédente = niveau courant,
         // SORTIE précédente = 0. Avec y[n] = x[n] − x[n−1] + p·y[n−1], un niveau constant sort
         // alors à 0 dès le 1er échantillon. L'ancien amorçage y = x sortait p·x ≈ x : le clic
         // plein niveau (R15 = 0 ou $FF) que ce bloc devait justement éviter.
-        dacLevel_ = dacHpX1_ = on ? dacRaw(audioRegs_[15]) : 0.0f;
+        dacHpX1_ = on ? dacRaw(audioRegs_[15]) : 0.0f;
         dacHpY0_ = 0.0f;
     }
     bool portBDac() const { return portBDac_; }
@@ -280,6 +279,9 @@ public:
     // --- Synthèse (appelée par le thread audio miniaudio) -------------------
     // Remplit `out` (mono, float -1..+1) à la fréquence sampleRate.
     void synthesize(float* out, uint32_t frames, uint32_t sampleRate);
+
+    // Compteur d’observation hors état émulé. Même une réécriture identique relance R13.
+    uint64_t shapeWrites() const { return shapeWrites_; }
 
     // Registres bruts exposés au débogueur.
     std::array<uint8_t, 16> regs_{};
@@ -339,6 +341,19 @@ public:
         ar(lastStrobe_);
     }
 
+    void serializePortBDac(StateArchive& ar, bool hasFilterHistory) {
+        if (hasFilterHistory) {
+            ar(dacHpX1_);
+            ar(dacHpY0_);
+            ar.check(dacHpX1_ >= -0.5f && dacHpX1_ <= 0.5f);
+            ar.check(dacHpY0_ >= -1.0f && dacHpY0_ <= 1.0f);
+        } else if (ar.loading()) {
+            // Les anciens états reprennent au niveau maintenu avant les écritures en file.
+            dacHpX1_ = dacRaw(audioRegs_[15]);
+            dacHpY0_ = 0.0f;
+        }
+    }
+
     // --- Sonde d'émulation (instance séparée, thread d'émulation seul) ----------
     // Le Falcon numérise le PSG par l'ADC du codec PENDANT l'émulation (enregistrement
     // par le DMA, traitement par le DSP) : il faut sa sortie datée, que la synthèse de
@@ -365,13 +380,15 @@ public:
     void setRegWriteHook(std::function<void(uint8_t reg, uint8_t v)> h) { regWriteHook_ = std::move(h); }
 
 private:
+    uint64_t shapeWrites_ = 0;
     std::function<void(uint8_t, uint8_t)> regWriteHook_;
     // Synthétise un BLOC de `frames` échantillons depuis la source de registres `r`
     // (16 octets). Mutualisé entre synthesize (legacy, r=regs_) et synthesizeFrame
     // (push, r=audioRegs_, appelé par segments entre deux écritures rejouées).
     void synthBlock(const uint8_t* r, float* out, uint32_t frames, uint32_t sampleRate);
     void applyRegs(const uint8_t* r);      // état dérivé + rechargement d'enveloppe
-    void renderHost(float* out, uint32_t frames, uint32_t sampleRate);  // 250 kHz → hôte
+    void renderHost(float* out, uint32_t frames, uint32_t sampleRate,
+                    float dacLevel, int64_t frameCycles = 0);
 
     // Met à jour périodes/mixeurs/volumes depuis les registres (port Sound_WriteReg).
     void updateFromRegs(const uint8_t* r);
@@ -466,7 +483,6 @@ private:
     bool   hpfBypass_ = false;   // STE : HPF déplacé sur le mix (non sérialisé, config machine)
     bool   portBDac_  = false;   // Pro Sound Designer : R15 → DAC (config, non sérialisé)
     float  dacGain_   = 1.0f;    // fader utilisateur (config)
-    float  dacLevel_  = 0.0f;    // niveau brut courant du DAC (±0.5)
     float  dacHpX1_ = 0.0f, dacHpY0_ = 0.0f;   // bloc DC du DAC (amorcé au branchement)
     static float dacRaw(uint8_t r15) { return (float(r15) - 128.0f) / 256.0f; }
 

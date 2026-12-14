@@ -1,78 +1,67 @@
 # Community 244
 
-> 129 nodes
+> 94 nodes
 
 ## Key Concepts
 
-- **json** (108 connections)
-- **io** (30 connections)
+- **run_etalons.py** (35 connections) — `tools/run_etalons.py`
 - **run_all.py** (22 connections) — `tools/run_all.py`
-- **contextlib** (19 connections)
-- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
 - **run_spec512_truth.py** (18 connections) — `tools/run_spec512_truth.py`
-- **rank_unknowns.py** (17 connections) — `tools/rank_unknowns.py`
-- **check_suite_result.py** (16 connections) — `tools/check_suite_result.py`
-- **run_cyclebench.py** (15 connections) — `tools/run_cyclebench.py`
-- **run_game_replay.py** (15 connections) — `tools/run_game_replay.py`
+- **run_selftests.py** (16 connections) — `tools/run_selftests.py`
+- **main()** (15 connections) — `tools/run_etalons.py`
+- **run_one()** (14 connections) — `tools/run_etalons.py`
 - **main()** (14 connections) — `tools/run_spec512_truth.py`
-- **collections** (14 connections)
-- **fetch_etalons.py** (13 connections) — `tools/fetch_etalons.py`
-- **check_cyclebench.py** (12 connections) — `tools/check_cyclebench.py`
-- **check_floppy_dats.py** (12 connections) — `tools/check_floppy_dats.py`
-- **check_perfbench.py** (12 connections) — `tools/check_perfbench.py`
-- **unittest_mock** (12 connections)
 - **report_cases()** (11 connections) — `tools/suite_result.py`
-- **check_spec512_verdicts.py** (10 connections) — `tools/check_spec512_verdicts.py`
+- **run_timed()** (10 connections) — `tools/run_etalons.py`
 - **suite_result.py** (10 connections) — `tools/suite_result.py`
-- **check_game_replays.py** (9 connections) — `tools/check_game_replays.py`
-- **check_gemdos_ab.py** (9 connections) — `tools/check_gemdos_ab.py`
 - **main()** (8 connections) — `tools/run_all.py`
-- **play()** (8 connections) — `tools/run_game_replay.py`
-- **main()** (8 connections) — `tools/run_glue_sweep.py`
-- *... and 104 more nodes in this community*
+- **oracle_scan_pick()** (8 connections) — `tools/run_etalons.py`
+- **.check_cases()** (7 connections) — `tools/check_suite_result.py`
+- **run_one()** (7 connections) — `tools/run_selftests.py`
+- **Path** (7 connections)
+- **Fat** (6 connections) — `tools/run_spec512_truth.py`
+- **main()** (6 connections) — `tools/check_spec512_verdicts.py`
+- **run_tier()** (6 connections) — `tools/run_all.py`
+- **run_headless_capture()** (6 connections) — `tools/run_etalons.py`
+- **finish_results()** (6 connections) — `tools/run_spec512_truth.py`
+- **CoverageTests** (5 connections) — `tools/check_suite_result.py`
+- **ReplayTests** (5 connections) — `tools/check_suite_result.py`
+- **run_step()** (5 connections) — `tools/run_all.py`
+- **compare_shots()** (5 connections) — `tools/run_etalons.py`
+- **headless_cmd()** (5 connections) — `tools/run_etalons.py`
+- *... and 69 more nodes in this community*
 
 ## Relationships
 
-- [Community 478](Community_478.md) (58 shared connections)
-- [Community 18](Community_18.md) (25 shared connections)
-- [Community 538](Community_538.md) (23 shared connections)
-- [Community 327](Community_327.md) (22 shared connections)
-- [Community 533](Community_533.md) (21 shared connections)
-- [Community 565](Community_565.md) (16 shared connections)
-- [Community 39](Community_39.md) (14 shared connections)
-- [Community 19](Community_19.md) (10 shared connections)
-- [Community 97](Community_97.md) (8 shared connections)
-- [Community 175](Community_175.md) (7 shared connections)
-- [Community 42](Community_42.md) (7 shared connections)
-- [Community 214](Community_214.md) (7 shared connections)
+- [Community 19](Community_19.md) (22 shared connections)
+- [Community 206](Community_206.md) (12 shared connections)
+- [Community 389](Community_389.md) (11 shared connections)
+- [Community 478](Community_478.md) (9 shared connections)
+- [Community 18](Community_18.md) (5 shared connections)
+- [Community 32](Community_32.md) (5 shared connections)
+- [Community 42](Community_42.md) (3 shared connections)
+- [Community 61](Community_61.md) (3 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 435](Community_435.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `tools/check_compare_titles.py`
-- `tools/check_cyclebench.py`
-- `tools/check_env_locks.py`
-- `tools/check_fetch_disk.py`
-- `tools/check_floppy_dats.py`
-- `tools/check_game_replays.py`
-- `tools/check_gemdos_ab.py`
-- `tools/check_perfbench.py`
+- `docs/HATARI_AUTOMATION.md`
 - `tools/check_spec512_verdicts.py`
 - `tools/check_suite_result.py`
-- `tools/check_warum_dsp_trace.py`
-- `tools/fetch_etalons.py`
-- `tools/probe_vroom_intro_glue.py`
-- `tools/rank_unknowns.py`
 - `tools/run_all.py`
-- `tools/run_cyclebench.py`
-- `tools/run_game_replay.py`
-- `tools/run_glue_sweep.py`
+- `tools/run_etalons.py`
+- `tools/run_selftests.py`
 - `tools/run_spec512_truth.py`
+- `tools/suite_result.py`
 
 ## Audit Trail
 
-- EXTRACTED: 507 (98%)
-- INFERRED: 8 (2%)
+- EXTRACTED: 249 (97%)
+- INFERRED: 9 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

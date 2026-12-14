@@ -1,57 +1,63 @@
 # Community 175
 
-> 34 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **run_etalons.py** (35 connections) — `tools/run_etalons.py`
-- **main()** (15 connections) — `tools/run_etalons.py`
-- **run_one()** (14 connections) — `tools/run_etalons.py`
-- **run_timed()** (10 connections) — `tools/run_etalons.py`
-- **oracle_scan_pick()** (8 connections) — `tools/run_etalons.py`
-- **Path** (7 connections)
-- **run_headless_capture()** (6 connections) — `tools/run_etalons.py`
-- **compare_shots()** (5 connections) — `tools/run_etalons.py`
-- **headless_cmd()** (5 connections) — `tools/run_etalons.py`
-- **missing_disk()** (5 connections) — `tools/run_etalons.py`
-- **oracle_blocker()** (5 connections) — `tools/run_etalons.py`
-- **run_hatari_oracle()** (5 connections) — `tools/run_etalons.py`
-- **verify_refs()** (5 connections) — `tools/run_etalons.py`
-- **oracle_env()** (4 connections) — `tools/run_etalons.py`
-- **_ref_content()** (4 connections) — `tools/run_etalons.py`
-- **resolve_ref()** (4 connections) — `tools/run_etalons.py`
-- **uses_media()** (4 connections) — `tools/run_etalons.py`
-- **ensure_disk()** (3 connections) — `tools/run_etalons.py`
-- **ladder_errors()** (3 connections) — `tools/run_etalons.py`
-- **load_manifest()** (3 connections) — `tools/run_etalons.py`
-- **_png_dims()** (3 connections) — `tools/run_etalons.py`
-- **rom_is_free()** (3 connections) — `tools/run_etalons.py`
-- **_run_one_buffered()** (3 connections) — `tools/run_etalons.py`
-- **run_selftest()** (3 connections) — `tools/run_etalons.py`
-- **ladder_summary()** (2 connections) — `tools/run_etalons.py`
-- *... and 9 more nodes in this community*
+- **InputCallbacks.cpp** (21 connections) — `src/gui/InputCallbacks.cpp`
+- **KeyboardWindow.cpp** (12 connections) — `src/gui/KeyboardWindow.cpp`
+- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
+- **App::toggleFullscreen()** (8 connections) — `src/gui/App.cpp`
+- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
+- **GLFWwindow** (7 connections)
+- **onKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **onMouseButton()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **hostButtonDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
+- **hostKeyDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
+- **drawArrow()** (5 connections) — `src/gui/KeyboardWindow.cpp`
+- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
+- **hostSetCursorMode()** (4 connections) — `src/gui/InputCallbacks.cpp`
+- **hostWindowFocused()** (4 connections) — `src/gui/InputCallbacks.cpp`
+- **cfloat** (4 connections)
+- **mouseReachesSt()** (3 connections) — `src/gui/InputCallbacks.cpp`
+- **Machine** (3 connections)
+- **Machine** (2 connections) — `src/gui/KeyboardWindow.hpp`
+- **holdKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
+- **releaseHeldKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
+- **sendKey()** (2 connections) — `src/gui/InputCallbacks.cpp`
+- **isArrow()** (2 connections) — `src/gui/KeyboardWindow.cpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 244](Community_244.md) (7 shared connections)
-- [Community 18](Community_18.md) (5 shared connections)
-- [Community 478](Community_478.md) (4 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
-- [Community 533](Community_533.md) (2 shared connections)
-- [Community 253](Community_253.md) (1 shared connections)
-- [Community 435](Community_435.md) (1 shared connections)
-- [Community 538](Community_538.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 54](Community_54.md) (15 shared connections)
+- [Community 573](Community_573.md) (7 shared connections)
+- [Community 216](Community_216.md) (4 shared connections)
+- [Community 319](Community_319.md) (4 shared connections)
+- [Community 49](Community_49.md) (3 shared connections)
+- [Community 745](Community_745.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 236](Community_236.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `tools/run_etalons.py`
+- `src/gui/App.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/InputCallbacks.cpp`
+- `src/gui/KeyboardWindow.cpp`
+- `src/gui/KeyboardWindow.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 96 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 67 (67%)
+- INFERRED: 33 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

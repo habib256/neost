@@ -306,6 +306,10 @@ void parseConfigLine(Config& c, std::string line) {
         const auto v = line.substr(9);
         c.cdAudio = (v == "mic" || v == "off" || v == "audioin") ? v : "line";
     }
+    else if (line.rfind("workstation_natfeats=", 0) == 0) c.workstationNatFeats = line.substr(21) == "1";
+    else if (line.rfind("workstation_fvdi=", 0) == 0) c.workstationVdi = line.substr(17) == "1";
+    else if (line.rfind("workstation_nova=", 0) == 0) c.workstationNova = line.substr(17) == "1";
+    else if (line.rfind("workstation_hostfs=", 0) == 0) c.workstationHostFs = line.substr(19);
     else if (line.rfind("modem=", 0) == 0) c.modem = (line.substr(6) == "1");
     else if (line.rfind("modem_port=", 0) == 0) {
         const auto v = line.substr(11);
@@ -691,6 +695,10 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
       << "\ncrt_center=" << w.crtParams.centerLighting
       << "\ncrt_gamma=" << w.crtParams.phosphorGamma << "\n";
     if (full) {
+        f << "workstation_natfeats=" << (w.workstationNatFeats ? 1 : 0)
+          << "\nworkstation_fvdi=" << (w.workstationVdi ? 1 : 0)
+          << "\nworkstation_nova=" << (w.workstationNova ? 1 : 0)
+          << "\nworkstation_hostfs=" << oneLine(w.workstationHostFs) << "\n";
         f << "rtc=" << oneLine(w.rtc) << "\nrtc_saved=" << w.rtcSaved << "\n";
         if (!w.ttNvram.empty()) f << "tt_nvram=" << oneLine(w.ttNvram) << "\n";
         if (!w.falconNvram.empty()) f << "falcon_nvram=" << oneLine(w.falconNvram) << "\n";
@@ -871,7 +879,8 @@ bool loadProfileInto(const std::string& dir, const std::string& name, Config& c)
     bool inputDeclared = false, outputDeclared = false;
     while (std::getline(f, line)) {
         trimConfigLine(line);
-        if (line.rfind("library_favorite=", 0) == 0 || line.rfind("library_recent=", 0) == 0) continue;
+        if (line.rfind("library_favorite=", 0) == 0 || line.rfind("library_recent=", 0) == 0 ||
+            line.rfind("workstation_", 0) == 0) continue;
         // Les clés MIDI historiques sont répétables dans le fichier, mais le
         // premier appareil d'un profil inaugure une nouvelle liste.
         if (line.rfind("midi_in_devices=", 0) == 0) inputDeclared = true;

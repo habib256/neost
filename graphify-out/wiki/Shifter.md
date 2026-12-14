@@ -1,6 +1,6 @@
 # Shifter
 
-> God node · 328 connections · `src/core/Shifter.hpp`
+> God node · 329 connections · `src/core/Shifter.hpp`
 
 **Community:** [Community 5](Community_5.md)
 
@@ -60,22 +60,22 @@
 - .resizeFor() `EXTRACTED`
 - .nativeTiming() `EXTRACTED`
 - Shifter::stepPixelModel() `EXTRACTED`
-- *…and 180 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 181 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - loadContent() `INFERRED`
+- .reset() `INFERRED`
 - VideoGlue `EXTRACTED`
 - .hardReset() `INFERRED`
-- .reset() `INFERRED`
 - Machine::installSchedulerCallbacks() `INFERRED`
 - VideoCounter `EXTRACTED`
 - ShifterPixels `EXTRACTED`
 - Machine::onHbl() `INFERRED`
 - .scheduleFrameEvents() `INFERRED`
+- In `EXTRACTED`
 - .retargetTimerB() `INFERRED`
 - .mmioWrite8() `INFERRED`
 - Machine::finalizeFrame_() `INFERRED`
-- In `EXTRACTED`
 - Machine::onTimerB() `INFERRED`
 - loadWithSavedWakeState() `INFERRED`
 - .timerBEdgeCycle() `INFERRED`

@@ -1,6 +1,6 @@
 # Community 307
 
-> 38 nodes
+> 37 nodes
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - **.dsp_bset_pp()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
 - **.dsp_bset_reg()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
 - **.dsp_btst_aa()** (1 connections) — `src/io/Dsp56001Disasm.cpp`
-- *... and 13 more nodes in this community*
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
@@ -38,7 +38,8 @@
 - [Community 623](Community_623.md) (11 shared connections)
 - [Community 659](Community_659.md) (6 shared connections)
 - [Community 703](Community_703.md) (3 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 2](Community_2.md) (1 shared connections)
+- [Community 782](Community_782.md) (1 shared connections)
 
 ## Source Files
 

@@ -1,0 +1,143 @@
+# Station de travail NeoST
+
+## Profil NeoST Workstation
+
+Le profil associe le Falcon 68040 générique de NeoST à 32 MHz, 14 Mio de ST-RAM, 64 Mio de RAM rapide, EmuTOS 1.4 US, FreeMiNT 1.19, XaAES, TeraDesk, TOSWIN2 et fVDI en 32 bits. L’organisation reprend l’idée du [bureau FreeMiNT du FireBee](https://firebee.org/fb-bin/page?label=freemint_setup&lng=EN). Le processeur invité est un 68040. Ce noyau `mintara.prg` démarre sans protection mémoire PMMU.
+
+Dans le sélecteur de machines, le profil choisi redémarre la machine dans la fenêtre courante. Si le profil manque, NeoST propose de copier la commande d’installation.
+
+| Machine | Dossier | Disponibilité |
+| --- | --- | --- |
+| NeoST Workstation 1440x900 Ocean | `workstations/Ocean` | Application et Web |
+| NeoST Workstation 1920x1080 Graphite | `workstations/Graphite` | Application |
+
+### Installer et démarrer
+
+Depuis la racine du dépôt, disposer du binaire `build/neost`, de Python 3.10 ou plus récent et de mtools (sur macOS, `brew install mtools`). Le lanceur [NeoST Workstation.command](../NeoST%20Workstation.command) fonctionne par double-clic dans le Finder. Il installe Ocean si le dossier n’existe pas. En terminal, la variante `--graphite` installe et lance un second bureau indépendant.
+
+```sh
+./"NeoST Workstation.command"
+./"NeoST Workstation.command" --graphite
+```
+
+On peut séparer l’installation du lancement. Exécuter uniquement la commande de lancement quand le profil existe déjà.
+
+```sh
+python3 tools/workstation.py install
+python3 tools/workstation.py run
+# Avec les trois services, dossier Shared en lecture seule
+python3 tools/workstation.py run --ethernet --clipboard --share
+# Autre profil, exemple de montage en écriture
+python3 tools/workstation.py install --theme graphite --profile workstations/Graphite
+python3 tools/workstation.py run --profile workstations/Graphite --share --write
+```
+
+Chaque dossier contient le disque IDE personnel `workstation.img` de 31 Mio, le manifeste `workstation.ini`, la copie d’EmuTOS et le dossier `Shared`. L’installation refuse un répertoire existant. Les bureaux ont chacun leurs fichiers et leurs réglages. Quitter proprement FreeMiNT avant de fermer NeoST et sauvegarder le dossier quand la machine est arrêtée. Un verrou sur le manifeste empêche deux lancements simultanés du même profil par `--workstation`. Les fichiers personnels sous `workstations/` sont exclus de Git.
+
+Les anciens profils restent accessibles avec leur chemin, par exemple `./build/neost --workstation workstations/NeoST` pour l’ancien Ocean en Full HD. Le lancement direct accepte aussi les nouveaux dossiers. NeoST ignore les préférences usuelles et ne les réécrit pas. Les options de la table ci-dessous restent disponibles pour autoriser explicitement des services. L’activation de fVDI est automatique dans ce profil.
+
+- **Fichiers**. Avec `--share`, ouvrir **Host Files** sur P:. Le raccourci reste visible sans montage. Avec `--share /chemin`, seul ce dossier remplace le partage par défaut. Ajouter `--write` pour permettre les modifications.
+- **Presse-papiers**. Avec `--clipboard`, XaAES utilise le fichier texte partagé de `U:\HOST\CLIPBRD`. Sans cette option, il conserve un dossier local sur C:.
+- **Réseau**. Avec `--ethernet`, le script invité configure `eth0`, la route et le DNS du NAT. Le banc teste la passerelle locale.
+- **Présentation**. Ocean et Graphite installent chacun un jeu de couleurs et de textures XaAES, des icônes CICON et un paysage original au format MFDB. Le fichier `C:\MINT\1-19-816\XAAES\1440900.32\XA_FORM.MFD` pour Ocean (dossier `19201080.32` pour Graphite) contient les pixels du fond, quatre octets par pixel dans l’ordre 00 RR VV BB. Le rendu se fait dans l’invité.
+
+### Ocean dans le navigateur
+
+Avec Emscripten activé, préparer un disque neuf à partir des archives vérifiées et servir le dossier localement.
+
+```sh
+emcmake cmake -B build-web -DCMAKE_BUILD_TYPE=Release -DNEOST_WEB_FREE_ONLY=ON
+cmake --build build-web --target neost-web-ocean -j4
+python3 -m http.server 8000 --bind 127.0.0.1 --directory wasm
+```
+
+Ouvrir [Ocean](http://127.0.0.1:8000/?profile=ws-ocean) ou le choisir dans le menu. Seul Ocean demande `ocean.img.gz`. Pour recréer ce fichier depuis le cache, utiliser `python3 tools/build_web_ocean.py --offline`. La cible standard `neost-web` ne le génère pas. Si le fichier manque, sélectionner localement `workstations/Ocean/workstation.img`. Le navigateur travaille sur une copie en mémoire, sans envoyer le fichier au serveur. **Recharger la page efface les modifications.** Les services de partage de l’application native restent désactivés.
+
+Le banc `node tools/check_web_jspi.mjs --only ocean,profiles` vérifie le sélecteur et le fond de bureau jusqu’à la dernière ligne avec le paquet local.
+
+### Provenance et vérification
+
+L’installateur vérifie les tailles et empreintes SHA-256 du [paquet FreeMiNT](https://atari.joska.no/snapshots/freemint/bootable/freemint-1-19-816d5f70-tt_falcon_clones.zip) et du [pilote fVDI 020](https://atari.joska.no/snapshots/fvdi/fvdi-0.96a-57454496-020.zip) avant extraction. `--offline` impose le cache `build/os-media` ou les deux archives indiquées par `--mint` et `--fvdi`. `--cache DIR` change le cache. La ROM libre est celle du dépôt. Les composants conservent leurs licences respectives, voir [FreeMiNT](https://github.com/freemint/freemint/blob/816d5f70/COPYING), [fVDI](https://github.com/freemint/fvdi/blob/57454496eceb4e4b3e093333d22e8ac4d24ff451/fvdi/readme.now) et le fichier DOC/COPYING de TeraDesk. NeoST installe ces fichiers localement et ne publie aucune image préassemblée.
+
+Le [pilote ARAnyM de fVDI](https://github.com/freemint/fvdi/blob/57454496eceb4e4b3e093333d22e8ac4d24ff451/fvdi/drivers/aranym/spec.c#L387) arrondit la hauteur du bureau à un multiple de 16. Sans correction, XaAES reçoit 896 lignes sur 900 pour Ocean et 1072 sur 1080 pour Graphite. Sur la seule copie locale du pilote vérifiée par empreinte, `full_height` neutralise le masque des deux occurrences compilées. Le changement source équivalent est `wk->screen.coordinates.max_y = wk->screen.mfdb.height - 1;`. L’archive, l’émulateur et les autres modes de lancement gardent le comportement original.
+
+Les deux vérifications suivantes travaillent sur des copies jetables. La première utilise un presse-papiers privé et un partage temporaire. Elle contrôle le journal de XaAES, le processus TeraDesk, la dernière ligne de l’écran, la lecture et l’écriture et trois réponses au ping. La seconde ouvre une fenêtre et vérifie aussi l’isolation des réglages.
+
+```sh
+python3 tools/check_workstation.py --screenshot /tmp/workstation.ppm
+python3 tools/check_workstation_gui.py --profile workstations/Ocean --frames 3600
+```
+
+## Options de session
+
+Le bureau propose ces réglages dans **Computer → Workstation**. **Apply and restart** redémarre la machine. Par défaut, tout est désactivé. Le bureau mémorise les choix NatFeats et vidéo ainsi que le dernier chemin HostFS. Le montage, l’écriture, le réseau et le presse-papiers demandent une nouvelle activation à chaque session. On peut aussi passer les options en ligne de commande au bureau ou à `neost-headless`. Les services virtuels activent automatiquement le socle NatFeats. La [carte Nova](NOVA.md) fonctionne indépendamment.
+
+| Option | Effet | Logiciel invité |
+| --- | --- | --- |
+| `--natfeats` | Console, compteur de cycles, contrôle d'exécution | EmuTOS, programme utilisant les Native Features |
+| `--fvdi` | Affichage virtuel en 8, 15, 16, 24 ou 32 bits | fVDI et son pilote `aranym.sys` |
+| `--nova` | Carte ET4000AX sur TT ou Mega STE | EmuTOS ou pilote Nova. Incompatible avec `--fvdi` |
+| `--nf-clipboard` | Lecture et écriture du texte du presse-papiers de l'hôte, bureau uniquement | FreeMiNT et `aranym.xfs` |
+| `--hostfs DIR` | Un dossier en lecture seule sur P: | FreeMiNT avec HostFS v4 |
+| `--hostfs-write` | Autorise les modifications dans le dossier indiqué par `--hostfs DIR` | FreeMiNT avec HostFS v4 |
+| `--nf-ethernet` | Une interface Ethernet sur le NAT intégré | FreeMiNT avec `nfeth.xif` |
+
+## Démarrer GEM en couleur
+
+Exemple avec le [paquet fVDI 020](https://github.com/freemint/fvdi/tree/5745449) sans FreeType. Sur une copie du disque C:, placer `AUTO/FVDI.PRG`, `GEMSYS/ARANYM.SYS` et le fichier de configuration `FVDIARA.SYS` sous le nom `FVDI.SYS` à la racine. Le paquet testé sélectionne le mode 1, soit 1024 × 768 en 32 bits.
+
+```sh
+./build/neost-headless roms/etos512uk.img --machine tt --tt-ram 4m --mem 4m \
+    --gemdos /tmp/fvdi-c --no-disk --fvdi --frames 1100 --screenshot /tmp/gem.ppm
+```
+
+Le bureau et la capture finale affichent la surface lorsque le pilote ouvre sa station. La limite est de 4 096 pixels par axe et 8 388 608 pixels au total. Les entrées passent par l'IKBD. Le texte peut revenir au rendu du pilote invité. Le débogueur du Shifter, les mesures raster et l'enregistrement vidéo continuent de suivre la sortie Atari native.
+
+## Bureau FreeMiNT avec XaAES
+
+Le banc [XaAES](../tools/run_nova_xaaes.py) démarre un TT avec 4 Mio de ST-RAM et 32 Mio de TT-RAM. Il installe la VDI avant le noyau dans AUTO sur un disque SCSI temporaire. Il vérifie le mode ouvert dans le journal XaAES, la présence du processus TeraDesk et les pixels du bureau. Pour fVDI, le pilote du paquet 020 ouvre un écran de 1024 × 768 en 32 bits.
+
+```sh
+python3 tools/run_nova_xaaes.py /tmp/fvdi-latest-020.zip \
+  build/os-media/freemint-1-19-428c9f2f-tt_falcon_clones.zip --mode fvdi --keep /tmp/tt-fvdi
+```
+
+Le noyau, XaAES et TeraDesk viennent du paquet TT/Falcon. Le thème, les icônes et le fond dépendent des fichiers installés dans le système invité. Voir [Nova](NOVA.md) pour les variantes ET4000.
+
+## Utiliser les services FreeMiNT
+
+Le noyau doit intégrer `WITH_NATIVE_FEATURES`. Dans le paquet TT/Falcon/clones `816d5f70`, `mint040.prg` ne publie pas ces appels aux pilotes. Le banc installe le noyau 040 `mintara.prg` intact sous le nom choisi par le chargeur sur une image temporaire. Ce noyau inclut HostFS. Copier `aranym/nfeth.xif` et, pour le presse-papiers, `aranym/aranym.xfs` dans le répertoire des pilotes de cette version.
+
+- **HostFS** rend le dossier visible via `U:\P`. Les noms longs doivent être représentables dans le jeu Atari. Sur les hôtes POSIX, chaque composant est ouvert sous le répertoire sélectionné, sans suivre les liens symboliques. Sous Windows, le parcours utilise des handles relatifs et refuse les points de réanalyse. Sous Windows, le renommage ne remplace pas une destination existante et peut nécessiter la fermeture des fichiers dans le dossier. Le banc Windows est compilé avec MinGW. La validation native est confiée au job `hostfs-windows` de la CI. Le Web ne propose pas de montage. Avec **Allow HostFS writes**, l’invité peut créer, modifier, renommer et supprimer des fichiers dans le dossier. Toute application invitée peut lire les fichiers du partage. Réserver un répertoire à cet usage.
+- **Presse-papiers**. Le pilote expose `U:\HOST\CLIPBRD\SCRAP.TXT`. Le service convertit le texte Atari ST et UTF-8 ainsi que les fins de ligne. Il accepte au plus 1 Mio par transfert de texte et remplace les glyphes inconnus par `?`. Une fois activé, tout programme invité peut lire et remplacer le texte du bureau. La commande headless `--nf-clipboard-text TEXTE` initialise un presse-papiers en mémoire isolé du bureau pour le banc invité. La fermeture après une ouverture en écriture sans données vide le texte. Le pilote `aranym.xfs` effectue cette opération avant de rouvrir le fichier pour une redirection shell.
+- **Ethernet**. L'interface `eth0` utilise le NAT de NeoST. Elle fonctionne sans carte sur le port cartouche. L'activation permet les connexions sortantes. La boucle locale de l'hôte reste inaccessible par défaut. Le DNS virtuel est `10.0.2.3`. Dans le shell invité, configurer la route avant le ping.
+
+```sh
+ifconfig eth0 addr 10.0.2.15 netmask 255.255.255.0 up
+route add default eth0 gw 10.0.2.2
+ping -c 3 10.0.2.2
+```
+
+Le pilote acquitte chaque paquet avec `XIF_IRQ`. Le niveau 5, vecteur 29, permet au noyau testé de traiter ARP à temps. Au niveau 3, quatre requêtes ARP partaient avant le premier acquittement. Le SCC garde la priorité pour son vecteur propre. [D] [ARAnyM, ethernet.cpp, lignes 548 à 571](https://github.com/aranym/aranym/blob/657080fe5c983e6e5e7d5054f08350bdd76a8da7/src/natfeat/ethernet.cpp#L548-L571).
+
+## Contrat et limites
+
+Le délégué des instructions illégales de Moira distribue `$7300` et `$7301` uniquement si les NatFeats sont actives. Les paramètres commencent à SP+4 et le résultat revient en D0. L'identifiant réserve 20 bits à la sous-fonction. Le cœur traduit les pages avec la MMU et ne donne accès qu'à la RAM et à la ROM en lecture. Les écritures sont limitées à la RAM. Un appel utilisateur à `NF_SHUTDOWN`, `HOSTFS` ou `ETHERNET` renvoie −36. Cette erreur diffère du vecteur 8 d'ARAnyM. Aucune commande hôte n'est exposée.
+
+Le socle fournit `NF_NAME`, `NF_VERSION`, `NF_STDERR`, `NF_CYCLES`, `NF_SHUTDOWN`, `NF_EXIT`, `NF_DEBUGGER` et `NF_FASTFORWARD`. En mode bureau, les deux derniers demandent la pause et la vitesse 400 %. Le headless journalise la demande de débogage et continue à pleine vitesse. Un invité peut arrêter sa session et fournir son code de sortie au lanceur.
+
+Les états v99 incluent les registres et la VRAM Nova ou la surface fVDI et son curseur. La v100 ajoute les verrous des quatre plans VGA et relit les états v99. Restaurer avec la même option vidéo. Un état ne donne aucune autorisation hôte. Les descripteurs HostFS, les connexions réseau et le presse-papiers ne sont pas restaurés. Redémarrer FreeMiNT pour remonter HostFS après un chargement.
+
+[D] [ARAnyM, répartition des appels](https://github.com/aranym/aranym/blob/657080fe5c983e6e5e7d5054f08350bdd76a8da7/src/natfeats.cpp#L19-L69), Hatari `src/debug/natfeats.c:295-420` à `36a8acf0`. Contrats des pilotes [FreeMiNT](https://github.com/freemint/freemint/tree/154de4d/sys/xfs) et [fVDI](https://github.com/freemint/fvdi/tree/5745449/fvdi/drivers/aranym).
+
+## Vérifier
+
+```sh
+./build/neost-selftest
+python3 tools/run_natfeats.py
+python3 tools/run_natfeats.py --fvdi /tmp/fvdi-latest-020.zip --mint
+```
+
+Sur macOS, `cmake --build build --target neost-clipboard-test && ./build/neost-clipboard-test` vérifie les conversions avec un presse-papiers AppKit privé, sans modifier celui du bureau.
+
+Le premier essai invité exécute le binaire AHCC de Hatari sous EmuTOS. Les deux options de banc ajoutent le pilote fVDI 020 du 57454496ec et le paquet local `build/os-media/freemint-1-19-816d5f70-tt_falcon_clones.zip`. Le banc génère un disque de test, vérifie les deux sens du presse-papiers avec `aranym.xfs`, le remplacement du texte par redirection puis par copie, la lecture et l’écriture de noms longs et les trois réponses de la passerelle locale. Le paramètre `--keep` accepte un nouveau répertoire pour conserver les journaux et images.

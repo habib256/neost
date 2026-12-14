@@ -1,64 +1,47 @@
 # Community 159
 
-> 26 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **DataCycle** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **ByteReader** (9 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **ByteWriter** (8 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`** (6 connections) — `extern/moira/NEOST_VENDOR.md`
-- **.halt()** (5 connections) — `extern/moira/Moira/Moira.h`
-- **.ByteReader()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.data()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.size()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **size_t** (4 connections)
-- **La porte** (4 connections) — `docs/CPU_SWAP_GATE.md`
-- **.coreChecksum()** (3 connections) — `src/core/Cpu68k.hpp`
-- **vector** (3 connections)
-- **Porte d'échange du cœur 68000 (Moira de NeoST → Moira officiel)** (3 connections) — `docs/CPU_SWAP_GATE.md`
-- **MC68030 : trame de bus error autoportante et bit RM (2026-11-30)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **.consumed()** (2 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **Patch local : reset gardé (2026-07-08)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
-- **buffer** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **length** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **position** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **buffer** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **addr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **completed** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **data** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **ssw** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- *... and 1 more nodes in this community*
+- **Function** (21 connections) — `src/core/NfVdi.cpp`
+- **CPU_Sys_Is_SSE_Supported()** (3 connections) — `extern/lzma/CpuArch.c`
+- **GetVersion** (2 connections) — `src/core/NfVdi.cpp`
+- **Z7_FORCE_INLINE** (1 connections)
+- **BlitArea** (1 connections) — `src/core/NfVdi.cpp`
+- **CloseWk** (1 connections) — `src/core/NfVdi.cpp`
+- **Event** (1 connections) — `src/core/NfVdi.cpp`
+- **ExpandArea** (1 connections) — `src/core/NfVdi.cpp`
+- **FillArea** (1 connections) — `src/core/NfVdi.cpp`
+- **FillPolygon** (1 connections) — `src/core/NfVdi.cpp`
+- **GetBpp** (1 connections) — `src/core/NfVdi.cpp`
+- **GetFbAddr** (1 connections) — `src/core/NfVdi.cpp`
+- **GetHeight** (1 connections) — `src/core/NfVdi.cpp`
+- **GetHwColor** (1 connections) — `src/core/NfVdi.cpp`
+- **GetPixel** (1 connections) — `src/core/NfVdi.cpp`
+- **GetWidth** (1 connections) — `src/core/NfVdi.cpp`
+- **Line** (1 connections) — `src/core/NfVdi.cpp`
+- **Mouse** (1 connections) — `src/core/NfVdi.cpp`
+- **OpenWk** (1 connections) — `src/core/NfVdi.cpp`
+- **PutPixel** (1 connections) — `src/core/NfVdi.cpp`
+- **SetColor** (1 connections) — `src/core/NfVdi.cpp`
+- **SetResolution** (1 connections) — `src/core/NfVdi.cpp`
+- **TextArea** (1 connections) — `src/core/NfVdi.cpp`
 
 ## Relationships
 
-- [Community 284](Community_284.md) (4 shared connections)
-- [Community 16](Community_16.md) (3 shared connections)
-- [Community 98](Community_98.md) (3 shared connections)
-- [Community 2](Community_2.md) (2 shared connections)
-- [Community 217](Community_217.md) (2 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 247](Community_247.md) (2 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
+- [Community 263](Community_263.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/CPU_SWAP_GATE.md`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraSerialization.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/NEOST_VENDOR.md`
-- `src/core/Cpu68k.hpp`
+- `extern/lzma/CpuArch.c`
+- `src/core/NfVdi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (77%)
-- INFERRED: 13 (23%)
+- EXTRACTED: 23 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

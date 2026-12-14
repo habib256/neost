@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **Fdc.hpp** (53 connections) — `src/io/Fdc.hpp`
+- **Fdc.hpp** (49 connections) — `src/io/Fdc.hpp`
 - **Bus** (4 connections) — `src/io/Fdc.hpp`
 - **Mfp** (4 connections) — `src/io/Fdc.hpp`
 - **YM2149** (4 connections) — `src/io/Fdc.hpp`
@@ -33,13 +33,12 @@
 
 ## Relationships
 
-- [Community 573](Community_573.md) (8 shared connections)
-- [Community 127](Community_127.md) (7 shared connections)
+- [Community 405](Community_405.md) (9 shared connections)
 - [Community 12](Community_12.md) (6 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
+- [Community 573](Community_573.md) (6 shared connections)
 - [Community 499](Community_499.md) (1 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
-- [Community 609](Community_609.md) (1 shared connections)
+- [Community 424](Community_424.md) (1 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,7 +47,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 63 (100%)
+- EXTRACTED: 59 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

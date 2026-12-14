@@ -110,6 +110,10 @@ endif()
 add_library(neost_core STATIC
     src/core/Bus.cpp
     src/core/Cpu68k.cpp
+    src/core/NatFeats.cpp
+    src/core/NfHostFs.cpp
+    src/core/NfVdi.cpp
+    src/io/Nova.cpp
     src/core/Shifter.cpp
     # A32 : Shifter.cpp portait SIX rôles en 2 917 lignes. Découpé par rôle —
     # la machine à états des bordures et le compteur vidéo ont leur fichier.
@@ -180,6 +184,7 @@ add_library(neost_core STATIC
     src/util/RomProbe.cpp     # TOS ou disquette ? (argument positionnel du GUI, testable)
     src/gui/AppConfig.cpp)
 
+set_source_files_properties(src/core/NatFeats.cpp PROPERTIES COMPILE_DEFINITIONS "NEOST_VERSION=\"${NEOST_VERSION_STR}\"")
 target_include_directories(neost_core PUBLIC "${CMAKE_SOURCE_DIR}/src")
 # stb_image (domaine public) : son décodeur deflate sert util/Archive.cpp.
 target_include_directories(neost_core PRIVATE "${CMAKE_SOURCE_DIR}/extern/stb")
@@ -299,6 +304,7 @@ endif()
 #  -Wpedantic strict, cf. le bloc Moira plus bas.)
 set_source_files_properties(
     src/io/UsbDevice.cpp
+    src/core/NatFeats.cpp src/core/NfVdi.cpp src/core/NfHostFs.cpp src/io/Nova.cpp
     src/core/Bus.cpp src/core/Shifter.cpp src/core/VideoGlue.cpp
     src/io/FalconNvram.cpp src/io/TtRtc.cpp
     src/core/VideoCounter.cpp src/core/ShifterMixed.cpp src/core/YM2149.cpp src/core/DmaSound.cpp src/core/Crossbar.cpp src/core/Videl.cpp
@@ -494,7 +500,9 @@ set_source_files_properties(src/headless/main_headless.cpp src/headless/Server.c
 # contre neost_core.
 # StKeysSymbolic y entre pour les TABLES CLAVIER PAR PAYS du TOS (caractère hôte →
 # scancode ST) : sans GLFW, séparé de StKeys.cpp à cette fin.
-add_executable(neost-selftest tests/selftest_logic.cpp tests/libretro_frontier_logic.cpp tests/selftest_scc.cpp tests/scc_serial_logic.cpp
+add_executable(neost-selftest tests/selftest_logic.cpp
+    tests/nova_logic.cpp tests/natfeats_logic.cpp tests/nfvdi_logic.cpp tests/nfhostfs_logic.cpp
+    tests/libretro_frontier_logic.cpp tests/selftest_scc.cpp tests/scc_serial_logic.cpp
     tests/scc_rx_fifo_logic.cpp tests/ikbd_cpu_serial_logic.cpp
     tests/midi_serial_logic.cpp tests/ikbd_acia_format_logic.cpp
     tests/machine_midi_logic.cpp tests/mfp_serial_logic.cpp
@@ -782,7 +790,7 @@ if(EMSCRIPTEN)
     target_link_options(neost-web PRIVATE
         "-sUSE_GLFW=3"
         "-sALLOW_MEMORY_GROWTH=1"
-        "-sEXPORTED_RUNTIME_METHODS=ccall,cwrap,FS,HEAPF32"
+        "-sEXPORTED_RUNTIME_METHODS=ccall,cwrap,FS,HEAPF32,addRunDependency,removeRunDependency"
         "-sEXPORTED_FUNCTIONS=_main,_neost_reset,_neost_hard_reset,_neost_set_mono,_neost_mount_disk,_neost_mount_disk_b,_neost_mount_hd,_neost_eject_hd,_neost_insert_cd,_neost_eject_cd,_neost_set_gemdos,_neost_set_autostart,_neost_load_tos,_neost_set_kbd_joystick,_neost_set_joy_deadzone,_neost_set_auto_zoom,_neost_audio_open,_neost_audio_close,_neost_audio_set_queued,_neost_set_volume,_neost_get_volume,_neost_set_rewind,_neost_rewind,_neost_web_tick,_neost_web_parked_frame,_neost_web_park_due,_neost_cart_key_label,_neost_port_device_count,_neost_port_device_label,_neost_set_cart_key,_neost_plug_port,_neost_press_port_button,_neost_get_dongles,_neost_set_dongles,_neost_get_cart_key,_neost_get_port_device,_neost_save_state,_neost_load_state,_neost_state_error,_neost_screenshot,_neost_set_mouse_capture,_neost_touch_mouse,_neost_touch_buttons,_neost_touch_tap,_neost_key_event,_neost_set_touch_joystick,_neost_tos_country,_neost_preset_count,_neost_preset_id,_neost_preset_label,_neost_preset_note,_neost_preset_query,_neost_preset_current,_neost_boot_rom,_malloc,_free"
         # JSPI (blit HOG long, cf. src/web/main_web.cpp) : web/shell.html enveloppe
         # l'import env.neost_jspi_park et l'export neost_web_tick PAR LEUR NOM à
@@ -791,6 +799,11 @@ if(EMSCRIPTEN)
         # minification (tools/link.py : MINIFY_WASM_EXPORT_NAMES = 0, réglage interne).
         "-sDECLARE_ASM_MODULE_EXPORTS=0"
         "SHELL:--shell-file ${CMAKE_SOURCE_DIR}/web/shell.html")
+    # Cible locale facultative. Jamais de copie du disque personnel dans le site.
+    add_custom_target(neost-web-ocean
+        COMMAND python3 "${CMAKE_SOURCE_DIR}/tools/build_web_ocean.py"
+        DEPENDS neost-web
+        VERBATIM)
     # Le shell entre au LIEN : sans cette dépendance, une page modifiée seule n'était
     # pas régénérée (wasm/index.html restait l'ancien jusqu'au prochain .cpp touché).
     set_property(TARGET neost-web APPEND PROPERTY LINK_DEPENDS "${CMAKE_SOURCE_DIR}/web/shell.html")
@@ -1092,7 +1105,9 @@ if(APPLE)
     target_link_libraries(neost PRIVATE
         "-framework CoreFoundation" "-framework CoreAudio"
         "-framework AudioToolbox"   "-framework AudioUnit"   "-framework CoreMIDI" "-framework AppKit")
-    target_sources(neost PRIVATE src/gui/FileDialog_mac.mm)
+    target_sources(neost PRIVATE src/gui/FileDialog_mac.mm src/gui/NfClipboard_mac.mm)
+    add_executable(neost-clipboard-test EXCLUDE_FROM_ALL tests/nfclipboard_mac.mm src/gui/NfClipboard_mac.mm)
+    target_link_libraries(neost-clipboard-test PRIVATE neost_core "-framework AppKit")
 endif()
 
 # --- Dear ImGui (GUI uniquement, obligatoire pour la cible neost) ------------

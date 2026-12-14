@@ -1,27 +1,37 @@
 # Community 613
 
-> 6 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **JoystickMode** (6 connections) — `src/io/Ikbd.hpp`
-- **JOY_AUTO** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_FIRE** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_KEYCODE** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_MONITOR** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_OFF** (1 connections) — `src/io/Ikbd.hpp`
+- **Rect** (8 connections) — `src/core/NfVdi.cpp`
+- **Ink** (7 connections) — `src/core/NfVdi.cpp`
+- **line()** (7 connections) — `src/core/NfVdi.cpp`
+- **Point** (5 connections) — `src/core/NfVdi.cpp`
+- **.draw()** (3 connections) — `src/core/NfVdi.cpp`
+- **.contains()** (1 connections) — `src/core/NfVdi.cpp`
+- **background** (1 connections) — `src/core/NfVdi.cpp`
+- **foreground** (1 connections) — `src/core/NfVdi.cpp`
+- **mode** (1 connections) — `src/core/NfVdi.cpp`
+- **x** (1 connections) — `src/core/NfVdi.cpp`
+- **y** (1 connections) — `src/core/NfVdi.cpp`
+- **bottom** (1 connections) — `src/core/NfVdi.cpp`
+- **left** (1 connections) — `src/core/NfVdi.cpp`
+- **right** (1 connections) — `src/core/NfVdi.cpp`
+- **top** (1 connections) — `src/core/NfVdi.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 58](Community_58.md) (10 shared connections)
+- [Community 470](Community_470.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `src/core/NfVdi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 26 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

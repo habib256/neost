@@ -43,6 +43,8 @@ bool present(Presence w, const ConfigUi& ui) {
     case Presence::NoKeyboardRom:  return !m.ikbd.hasMcu();
     case Presence::Fpu:            return m.bus.fpu.present || tt;
     case Presence::Blitter:        return machineHasBlitter(t);
+    case Presence::Nova:           return m.bus.novaEnabled();
+    case Presence::NatFeats:       return m.nf.enabled;
     case Presence::GemdosDrive:    return m.gemdos.active();
     case Presence::AcsiDisk:       return m.fdc.acsiActive();
     case Presence::FalconIde:      return falcon && !m.ide.mountedPath(0).empty();

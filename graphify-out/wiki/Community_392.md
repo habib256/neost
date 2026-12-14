@@ -1,6 +1,6 @@
 # Community 392
 
-> 15 nodes
+> 16 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
 - **string** (3 connections)
 - **.bytesRead()** (2 connections) — `src/io/GemdosContent.hpp`
+- **GemdosContent::replacedAll()** (2 connections) — `src/io/GemdosContent.cpp`
 - **.replacedAll()** (1 connections) — `src/io/GemdosContent.hpp`
 - **.GuestEdit()** (1 connections) — `src/io/GemdosContent.hpp`
 - **.operator=()** (1 connections) — `src/io/GemdosContent.hpp`
@@ -32,11 +33,12 @@
 
 ## Source Files
 
+- `src/io/GemdosContent.cpp`
 - `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (94%)
+- EXTRACTED: 32 (94%)
 - INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 

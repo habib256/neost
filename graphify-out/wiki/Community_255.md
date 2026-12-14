@@ -1,57 +1,47 @@
 # Community 255
 
-> 35 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **run_bus030_bench.py** (20 connections) — `tools/run_bus030_bench.py`
 - **run_heatmap_gestures.py** (15 connections) — `tools/run_heatmap_gestures.py`
 - **checks()** (7 connections) — `tools/run_heatmap_gestures.py`
 - **checks_more()** (7 connections) — `tools/run_heatmap_gestures.py`
-- **main()** (6 connections) — `tools/run_bus030_bench.py`
-- **w()** (6 connections) — `tools/run_bus030_bench.py`
 - **fnum()** (6 connections) — `tools/run_heatmap_gestures.py`
-- **bus030_prg()** (5 connections) — `tools/run_bus030_bench.py`
-- **entracte_prg()** (5 connections) — `tools/run_bus030_bench.py`
 - **scenario()** (5 connections) — `tools/run_heatmap_gestures.py`
-- **prg()** (4 connections) — `tools/run_bus030_bench.py`
 - **main()** (4 connections) — `tools/run_heatmap_gestures.py`
 - **opt()** (4 connections) — `tools/run_heatmap_gestures.py`
-- **dsp_width_cases()** (3 connections) — `tools/run_bus030_bench.py`
-- **falcon_nvram_hex()** (3 connections) — `tools/run_bus030_bench.py`
-- **run()** (3 connections) — `tools/run_bus030_bench.py`
 - **more()** (3 connections) — `tools/run_heatmap_gestures.py`
-- **machines()** (2 connections) — `tools/run_bus030_bench.py`
-- **run_hatari_widths()** (2 connections) — `tools/run_bus030_bench.py`
 - **f()** (2 connections) — `tools/run_heatmap_gestures.py`
 - **f()** (2 connections) — `tools/run_heatmap_gestures.py`
 - **pair()** (2 connections) — `tools/run_heatmap_gestures.py`
 - **pair()** (2 connections) — `tools/run_heatmap_gestures.py`
 - **parse()** (2 connections) — `tools/run_heatmap_gestures.py`
-- **menu()** (2 connections) — `tools/run_heatmap_gestures.py`
-- *... and 10 more nodes in this community*
+- **.setUpClass()** (2 connections) — `tools/test_timing_oracle.py`
+- **near()** (1 connections) — `tools/run_heatmap_gestures.py`
+- **near()** (1 connections) — `tools/run_heatmap_gestures.py`
+- **menu()** (1 connections) — `tools/run_heatmap_gestures.py`
+- **submenu()** (1 connections) — `tools/run_heatmap_gestures.py`
+- **Lot 6 : trackpad, AZERTY, ancrage et taille, chaque bouton cliqué à sa place,…** (1 connections) — `tools/run_heatmap_gestures.py`
+- **opt=C<cum>S<show>F<fade>W<row>:<12 bascules> (cf. optCode, HeatMapHarness.cpp).** (1 connections) — `tools/run_heatmap_gestures.py`
 
 ## Relationships
 
-- [Community 478](Community_478.md) (6 shared connections)
-- [Community 565](Community_565.md) (3 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
-- [Community 533](Community_533.md) (2 shared connections)
-- [Community 538](Community_538.md) (2 shared connections)
+- [Community 478](Community_478.md) (3 shared connections)
+- [Community 19](Community_19.md) (3 shared connections)
 - [Community 327](Community_327.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 389](Community_389.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_bus030_bench.py`
 - `tools/run_heatmap_gestures.py`
 - `tools/test_timing_oracle.py`
 
 ## Audit Trail
 
-- EXTRACTED: 73 (96%)
-- INFERRED: 3 (4%)
+- EXTRACTED: 38 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

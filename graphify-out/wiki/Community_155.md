@@ -1,14 +1,15 @@
 # Community 155
 
-> 43 nodes
+> 44 nodes
 
 ## Key Concepts
 
 - **ShifterPixels** (34 connections) — `src/core/ShifterPixels.hpp`
-- **In** (13 connections) — `src/core/ShifterPixels.hpp`
+- **In** (18 connections) — `src/core/ShifterPixels.hpp`
 - **Shifter::stepPixelModel()** (11 connections) — `src/core/ShifterMixed.cpp`
 - **.step()** (9 connections) — `src/core/ShifterPixels.hpp`
 - **.stepLow4()** (6 connections) — `src/core/ShifterPixels.hpp`
+- **Shifter::pixelInkEdges()** (4 connections) — `src/core/ShifterMixed.cpp`
 - **.settle()** (4 connections) — `src/core/ShifterPixels.hpp`
 - **.shiftedIndex()** (4 connections) — `src/core/ShifterPixels.hpp`
 - **.pixelClockPhase()** (3 connections) — `src/core/Shifter.hpp`
@@ -18,26 +19,26 @@
 - **.setClockPhase()** (3 connections) — `src/core/ShifterPixels.hpp`
 - **.stepScrollWindow()** (3 connections) — `src/core/ShifterPixels.hpp`
 - **.stepShiftArray()** (3 connections) — `src/core/ShifterPixels.hpp`
+- **busSlot()** (3 connections) — `src/core/ShifterMixed.cpp`
 - **.output()** (2 connections) — `src/core/ShifterPixels.hpp`
 - **.serialize()** (2 connections) — `src/core/ShifterPixels.hpp`
 - **.settled()** (2 connections) — `src/core/ShifterPixels.hpp`
-- **busSlot()** (2 connections) — `src/core/ShifterMixed.cpp`
+- **vector** (2 connections)
 - **.sameState()** (1 connections) — `src/core/ShifterPixels.hpp`
-- **vector** (1 connections)
 - **delayReg_** (1 connections) — `src/core/ShifterPixels.hpp`
 - **de** (1 connections) — `src/core/ShifterPixels.hpp`
 - **din** (1 connections) — `src/core/ShifterPixels.hpp`
 - **ink** (1 connections) — `src/core/ShifterPixels.hpp`
-- **load** (1 connections) — `src/core/ShifterPixels.hpp`
-- *... and 18 more nodes in this community*
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (4 shared connections)
-- [Community 319](Community_319.md) (3 shared connections)
+- [Community 5](Community_5.md) (5 shared connections)
+- [Community 196](Community_196.md) (4 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
 - [Community 46](Community_46.md) (3 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
@@ -48,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 65 (88%)
-- INFERRED: 9 (12%)
+- EXTRACTED: 74 (89%)
+- INFERRED: 9 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

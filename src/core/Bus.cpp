@@ -37,6 +37,13 @@ Bus::Bus(std::size_t ramBytes, MachineType profile) : machine(profile) {
     ram.assign(ramBytes, 0);
 }
 
+// [C, contrat du pilote] EmuTOS bios/nova.c, detect_nova : ET4000 sur le GAL
+// Mega STE, y compris dans le TT ($FEDC0000 et $FEC00000). Sur Mega STE
+// l'octet haut n'est pas câblé ; normalizeAddress applique déjà ce masque.
+void Bus::setNovaEnabled(bool enabled) {
+    nova_.setEnabled(enabled && (machine == MachineType::Tt || machine == MachineType::MegaSte));
+}
+
 // Save-state : la RAM (gros bloc, taille préfixée par vec → le load restaure aussi la
 // bonne taille) PUIS l'état MMIO/config RUNTIME du Bus. NE SONT PAS sérialisés :
 //  - rom        : image ROM, rechargée depuis son fichier (pas du state).
@@ -156,6 +163,7 @@ void Bus::serialize(StateArchive& ar) {
 // parasites dans son propre code), le moteur disquette en rotation et la Glue sur la
 // fréquence/résolution précédente.
 void Bus::peripheralReset() {
+    resetNova(false);
     gameCart = false;                      // GAMECART effacé par RESB (netlist 4081P10)
     stePads.resetSelect();                 // JOYWE remis à 1 par le reset (gstmcu.v:352)
     if (ikbd)    ikbd->resetHw();          // IKBD_Reset(false) : SCI + boot ROM
@@ -636,6 +644,8 @@ uint8_t Bus::read8Slow(uint32_t addr) {
     // datent leur cellule, seul celui qui l'ouvre la compte — le premier octet de
     // l'accès compte toujours (mot ou long désaligné du 68030, heatFirst_).
     if (heat_) heatNoteAccess(addr, 1, false, heatCounts(addr));
+    if (novaMemorySelect(addr)) return nova_.readMemory(addr - novaMemoryBase());
+    if (novaIoSelect(addr)) return nova_.readPort(novaIoOffset(addr), cpu ? cpu->busClockNow() : 0);
     if (wide32() && addr >= kTtRamBase) {
         const uint32_t off = addr - kTtRamBase;
         return off < ttRam.size() ? ttRam[off] : 0xFF;
@@ -751,6 +761,8 @@ uint8_t Bus::read8Slow(uint32_t addr) {
 void Bus::write8Slow(uint32_t addr, uint8_t v) {
     addr = normalizeAddress(addr);
     if (heat_) heatNoteAccess(addr, 1, true, heatCounts(addr));   // cf. read8Slow
+    if (novaMemorySelect(addr)) { nova_.writeMemory(addr - novaMemoryBase(), v); return; }
+    if (novaIoSelect(addr)) { nova_.writePort(novaIoOffset(addr), v); return; }
     if (wide32() && addr >= kTtRamBase) {
         const uint32_t off = addr - kTtRamBase;
         if (off < ttRam.size()) ttRam[off] = v;
@@ -931,6 +943,7 @@ void Bus::buildIoFault() const {
 
 bool Bus::busFault(uint32_t addr) const {
     addr = normalizeAddress(addr);
+    if (novaMemorySelect(addr) || novaIoSelect(addr)) return false;
     if (wide32() && addr >= kTtRamBase) {
         const uint32_t off = addr - kTtRamBase;
         return off >= ttRam.size();
@@ -1065,6 +1078,9 @@ bool Bus::busFaultNSlow(uint32_t addr, unsigned n, bool write) const {
     if (wide && (last < addr || last - addr != n - 1)) return true;
 
     if (protectedBusCycle(addr, write)) return true;
+
+    if (novaEnabled() && (novaMemorySelect(addr) || novaMemorySelect(last) ||
+                          novaIoSelect(addr) || novaIoSelect(last))) return false;
 
     // 3) Banque sélectionnée par l'adresse de DÉPART (Hatari cpu/memory.c : le
     //    dispatch lget/wget choisit la banque sur le premier octet). Un accès qui
@@ -1252,6 +1268,7 @@ uint16_t Bus::ramCycleRead16Slow(uint32_t addr) {
 // de dispatch MMIO, pas de wait state, pas de bus error). Cf. Bus.hpp.
 uint8_t Bus::peek8(uint32_t addr) const {
     addr = normalizeAddress(addr);
+    if (novaMemorySelect(addr)) return nova_.peekMemory(addr - novaMemoryBase());
     if (dfbRegister(addr)) return dfbReadRegister(addr);
     if (wide32() && addr >= kTtRamBase) {
         const uint32_t off = addr - kTtRamBase;
@@ -1272,6 +1289,7 @@ uint8_t Bus::peek8(uint32_t addr) const {
 
 bool Bus::peekMapped8(uint32_t addr, uint8_t& v) const {
     addr = normalizeAddress(addr);
+    if (novaMemorySelect(addr)) { v = nova_.peekMemory(addr - novaMemoryBase()); return true; }
     if (dfbRegister(addr)) { v = dfbReadRegister(addr); return true; }
     if (wide32() && addr >= kTtRamBase) {
         const uint32_t off = addr - kTtRamBase;
@@ -1319,6 +1337,12 @@ uint16_t Bus::read16Slow(uint32_t addr) {
     AccessWidth width(ioAccessWidth_);
     if (heat_ && width.saved < 2) heatFirst_ = normalizeAddress(addr);   // cf. heatCounts
     ioAccessWidth_ = 2;
+    // [C, contrat du pilote] EmuTOS bios/nova.c, VGAREG_W : ordre ISA sur
+    // les ports VGA, indépendamment de l'ordre des octets de la mémoire vidéo.
+    if (!(addr & 1) && nova_.wideIo() && novaIoSelect(normalizeAddress(addr))) {
+        const uint16_t lo = read8(addr);
+        return uint16_t(lo | (uint16_t(read8(addr + 1)) << 8));
+    }
     // Séquencement EXPLICITE octet fort puis octet faible : les opérandes de « | »
     // ne sont pas ordonnés en C++, or la MMIO a des effets de bord — l'ordre des
     // dispatchs doit être reproductible quel que soit le compilateur (déterminisme
@@ -1341,6 +1365,11 @@ void Bus::write16(uint32_t addr, uint16_t v) {
     AccessWidth width(ioAccessWidth_);
     if (heat_ && width.saved < 2) heatFirst_ = normalizeAddress(addr);   // cf. heatCounts
     ioAccessWidth_ = 2;
+    if (!(addr & 1) && nova_.wideIo() && novaIoSelect(normalizeAddress(addr))) {
+        write8(addr, static_cast<uint8_t>(v));
+        write8(addr + 1, static_cast<uint8_t>(v >> 8));
+        return;
+    }
     // Blitter ($FF8A00-$FF8A3F) : écriture MOT atomique — le registre contrôle
     // (BUSY, $FF8A3C) et le skew ($FF8A3D) tiennent dans un même mot ; il faut poser
     // les DEUX octets avant que BUSY ne démarre run() (sinon skew périmé → plans

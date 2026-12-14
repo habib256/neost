@@ -1,42 +1,31 @@
 # Community 551
 
-> 16 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **retro_init()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **selectCartridge()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **systemNeostDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **size** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **isCartridgeExt()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **buildOptions()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **registerDiskControl()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_environment_t** (1 connections)
-- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **presetAt()** (6 connections) — `src/web/main_web.cpp`
+- **presetQuery()** (6 connections) — `src/web/main_web.cpp`
+- **neost_preset_query()** (4 connections) — `src/web/main_web.cpp`
+- **neost_preset_id()** (3 connections) — `src/web/main_web.cpp`
+- **neost_preset_label()** (3 connections) — `src/web/main_web.cpp`
+- **neost_preset_note()** (3 connections) — `src/web/main_web.cpp`
+- **MachinePreset** (2 connections)
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 693](Community_693.md) (13 shared connections)
-- [Community 48](Community_48.md) (11 shared connections)
-- [Community 545](Community_545.md) (10 shared connections)
-- [Community 301](Community_301.md) (3 shared connections)
-- [Community 186](Community_186.md) (2 shared connections)
+- [Community 68](Community_68.md) (10 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 63 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 18 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

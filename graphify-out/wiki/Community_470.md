@@ -1,38 +1,40 @@
 # Community 470
 
-> 12 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
-- **main()** (6 connections) — `tools/run_server_equiv.py`
-- **EmulatorFailed** (5 connections) — `tools/run_server_equiv.py`
-- **run_bin()** (5 connections) — `tools/run_server_equiv.py`
-- **run_cli()** (5 connections) — `tools/run_server_equiv.py`
-- **run_server()** (4 connections) — `tools/run_server_equiv.py`
-- **check()** (2 connections) — `tools/run_server_equiv.py`
-- **md5()** (2 connections) — `tools/run_server_equiv.py`
-- **Exception** (1 connections)
-- **Session serveur : rend la liste des réponses.** (1 connections) — `tools/run_server_equiv.py`
-- **Le binaire est sorti ≠ 0 : le message du binaire DOIT remonter, sinon le…** (1 connections) — `tools/run_server_equiv.py`
-- **Boucle --frames : la référence.** (1 connections) — `tools/run_server_equiv.py`
+- **Surface** (24 connections) — `src/core/NfVdi.cpp`
+- **.put()** (10 connections) — `src/core/NfVdi.cpp`
+- **.get()** (8 connections) — `src/core/NfVdi.cpp`
+- **.row()** (4 connections) — `src/core/NfVdi.cpp`
+- **.planeWord()** (4 connections) — `src/core/NfVdi.cpp`
+- **.contains()** (3 connections) — `src/core/NfVdi.cpp`
+- **.bytesPerPixel()** (3 connections) — `src/core/NfVdi.cpp`
+- **maskFor()** (2 connections) — `src/core/NfVdi.cpp`
+- **address** (1 connections) — `src/core/NfVdi.cpp`
+- **depth** (1 connections) — `src/core/NfVdi.cpp`
+- **height** (1 connections) — `src/core/NfVdi.cpp`
+- **pitch** (1 connections) — `src/core/NfVdi.cpp`
+- **pixels** (1 connections) — `src/core/NfVdi.cpp`
+- **planar** (1 connections) — `src/core/NfVdi.cpp`
+- **standard** (1 connections) — `src/core/NfVdi.cpp`
+- **width** (1 connections) — `src/core/NfVdi.cpp`
 
 ## Relationships
 
-- [Community 478](Community_478.md) (2 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 533](Community_533.md) (1 shared connections)
+- [Community 58](Community_58.md) (14 shared connections)
+- [Community 613](Community_613.md) (2 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_server_equiv.py`
+- `src/core/NfVdi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
+- EXTRACTED: 42 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

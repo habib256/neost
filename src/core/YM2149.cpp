@@ -395,20 +395,41 @@ void YM2149::applyRegs(const uint8_t* r) {
 
 void YM2149::synthBlock(const uint8_t* r, float* out, uint32_t frames, uint32_t sampleRate) {
     applyRegs(r);
-    renderHost(out, frames, sampleRate);
+    renderHost(out, frames, sampleRate, dacRaw(r[15]));
 }
 
 // Rend `frames` échantillons HÔTE depuis le tampon 250 kHz (rééchantillonnage pondéré).
 // Ne touche PAS aux registres : l'état a déjà été posé par applyRegs.
-void YM2149::renderHost(float* out, uint32_t frames, uint32_t sampleRate) {
+void YM2149::renderHost(float* out, uint32_t frames, uint32_t sampleRate,
+                       float dacLevel, int64_t frameCycles) {
+    auto event = frameCycles > 0 ? events_.cbegin() : events_.cend();
+    const auto end = events_.cend();
     for (uint32_t i = 0; i < frames; ++i) {
         ensureMargin(sampleRate);
         float s = nextResampleWeightedN(sampleRate);
         // DAC du port parallèle (Pro Sound Designer) : son propre bloc DC (même pôle
         // que le HPF YM), amorcé au branchement — pas d'échelon —, puis le fader.
         if (portBDac_) {
-            const float hp = dacLevel_ - dacHpX1_ + float(kHpfPole) * dacHpY0_;
-            dacHpX1_ = dacLevel_; dacHpY0_ = hp;
+            float sample = dacLevel;
+            if (event != end) {
+                // Dans cette unité, une trame vaut frames × frameCycles et
+                // un échantillon vaut frameCycles. Intégrer le niveau maintenu
+                // entre deux écritures, y compris au milieu d'un échantillon.
+                int64_t pos = int64_t(i) * frameCycles;
+                const int64_t limit = pos + frameCycles;
+                double sum = 0;
+                for (; event != end; ++event) {
+                    if (event->reg != 15) continue;
+                    const int64_t offset = int64_t(event->cycle) * frames;
+                    if (offset >= limit) break;
+                    sum += double(dacLevel) * (offset - pos);
+                    pos = offset;
+                    dacLevel = dacRaw(event->val);
+                }
+                sample = float((sum + double(dacLevel) * (limit - pos)) / frameCycles);
+            }
+            const float hp = sample - dacHpX1_ + float(kHpfPole) * dacHpY0_;
+            dacHpX1_ = sample; dacHpY0_ = hp;
             s += hp * dacGain_;
         }
 
@@ -429,9 +450,8 @@ void YM2149::synthesize(float* out, uint32_t frames, uint32_t sampleRate) {
 
 void YM2149::synthesizeFrame(float* out, uint32_t frames, uint32_t sampleRate, int64_t frameCycles) {
     if (frameCycles <= 0) frameCycles = 1;
-    // Pro Sound Designer : niveau du DAC parallèle (R15) ajouté à chaque segment.
-    auto dacSync = [&] { dacLevel_ = portBDac_ ? dacRaw(audioRegs_[15]) : 0.0f; };
-    dacSync();
+    // Valeur maintenue par le DAC parallèle avant la première écriture de la trame.
+    const float initialDacLevel = dacRaw(audioRegs_[15]);
 
     // ⚠ LES ÉVÉNEMENTS SONT DATÉS SUR LA GRILLE 250 kHz, PAS SUR L'ÉCHANTILLON HÔTE.
     // C'était le défaut (corrigé le 2026-09-02) : l'ancienne version calculait l'offset
@@ -456,7 +476,6 @@ void YM2149::synthesizeFrame(float* out, uint32_t frames, uint32_t sampleRate, i
         const int reg = e.reg & 15;
         audioRegs_[reg] = e.val;
         if (reg == 13) envReload_ = true;
-        if (reg == 15) dacSync();
         applyRegs(audioRegs_.data());     // l'écriture prend effet ICI, au pas 250 kHz
     }
     // NEOST_YMEV_DIAG=1 : par trame, le NOMBRE d'écritures registre, le nombre
@@ -494,6 +513,6 @@ void YM2149::synthesizeFrame(float* out, uint32_t frames, uint32_t sampleRate, i
                         fr, events_.size(), inst, dh, dq, lt32, lt64, ge64);
       } }
     if (gen < n250) doSamples250(int(n250 - gen));
+    renderHost(out, frames, sampleRate, initialDacLevel, frameCycles);
     events_.clear();
-    renderHost(out, frames, sampleRate);
 }

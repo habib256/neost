@@ -7,7 +7,7 @@
 - **.read_memory()** (24 connections) — `src/io/Dsp56001Disasm.cpp`
 - **.dsp_jsset_ea()** (3 connections) — `src/io/Dsp56001Disasm.cpp`
 - **.dsp_do_ea()** (3 connections) — `src/io/Dsp56001Disasm.cpp`
-- **.dsp_jsclr_ea()** (3 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_jclr_ea()** (3 connections) — `src/io/Dsp56001Disasm.cpp`
 - **.dsp_jset_ea()** (3 connections) — `src/io/Dsp56001Disasm.cpp`
 - **.dsp_jset_pp()** (2 connections) — `src/io/Dsp56001Disasm.cpp`
 - **.dsp_jset_reg()** (2 connections) — `src/io/Dsp56001Disasm.cpp`

@@ -1,40 +1,42 @@
 # Community 303
 
-> 16 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **FatImage** (16 connections) — `tests/selftest_logic.cpp`
-- **.fat()** (4 connections) — `tests/selftest_logic.cpp`
-- **.folder()** (4 connections) — `tests/selftest_logic.cpp`
-- **.entry()** (3 connections) — `tests/selftest_logic.cpp`
-- **.file()** (3 connections) — `tests/selftest_logic.cpp`
-- **.catalog()** (3 connections) — `tests/selftest_logic.cpp`
-- **.pick()** (3 connections) — `tests/selftest_logic.cpp`
-- **vector** (3 connections)
-- **.FatImage()** (2 connections) — `tests/selftest_logic.cpp`
-- **.autoFolder()** (2 connections) — `tests/selftest_logic.cpp`
-- **.bootable()** (1 connections) — `tests/selftest_logic.cpp`
-- **img** (1 connections) — `tests/selftest_logic.cpp`
-- **kData** (1 connections) — `tests/selftest_logic.cpp`
-- **kRoot** (1 connections) — `tests/selftest_logic.cpp`
-- **next** (1 connections) — `tests/selftest_logic.cpp`
-- **slot** (1 connections) — `tests/selftest_logic.cpp`
+- **.presentVidelFrame()** (13 connections) — `src/core/Shifter.hpp`
+- **Shifter::videlFrameShown()** (10 connections) — `src/core/Shifter.cpp`
+- **pixelUnits()** (9 connections) — `src/core/Shifter.cpp`
+- **VidelPixelUnits** (4 connections) — `src/core/Shifter.cpp`
+- **.pictureHeight()** (4 connections) — `src/core/Videl.hpp`
+- **.hasPicture()** (3 connections) — `src/core/Videl.hpp`
+- **.blankVidelFrame()** (2 connections) — `src/core/Shifter.hpp`
+- **.framePixelCycles()** (2 connections) — `src/core/Videl.hpp`
+- **Videl** (1 connections)
+- **x** (1 connections) — `src/core/Shifter.cpp`
+- **y** (1 connections) — `src/core/Shifter.cpp`
 
 ## Relationships
 
-- [Community 696](Community_696.md) (3 shared connections)
-- [Community 246](Community_246.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 170](Community_170.md) (8 shared connections)
+- [Community 319](Community_319.md) (4 shared connections)
+- [Community 5](Community_5.md) (3 shared connections)
+- [Community 193](Community_193.md) (3 shared connections)
+- [Community 162](Community_162.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_logic.cpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 18 (47%)
+- INFERRED: 20 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

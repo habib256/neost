@@ -1,6 +1,6 @@
 # Community 356
 
-> 16 nodes
+> 17 nodes
 
 ## Key Concepts
 
@@ -18,16 +18,18 @@
 - **fieldChecksum()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 - **.equal()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 - **main()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **path** (1 connections)
 - **count** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 - **failures** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 
 ## Relationships
 
-- [Community 127](Community_127.md) (8 shared connections)
+- [Community 405](Community_405.md) (8 shared connections)
 - [Community 229](Community_229.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
 - [Community 696](Community_696.md) (1 shared connections)
-- [Community 207](Community_207.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 424](Community_424.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 

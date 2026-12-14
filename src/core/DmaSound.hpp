@@ -156,7 +156,7 @@ public:
     // ---- Save-state : transfère TOUT l'état runtime (save ET load, symétrique) -----
     // Un seul passage, ordre fixe. Les références (bus_), pointeurs moteur (mfp_,
     // sched_) et std::function (cycleClock_) NE sont PAS sérialisés (recâblés au load).
-    void serialize(StateArchive& ar) {
+    void serialize(StateArchive& ar, bool hasTaiState = true) {
         // Registres / adresses latchées.
         ar(ctrl_); ar(mode_); ar(pad20_);
         ar(startAddr_); ar(endAddr_); ar(curAddr_);
@@ -192,19 +192,19 @@ public:
         });
         // Ligne XSINT.
         ar(xsint_);
-        // TT (format v79) : front montant de TAI en attente dans U309, réarmé au chargement.
-        if (taiDelay_) {
+        // Front de TAI en attente (TT depuis v79, STE/Mega STE depuis v98).
+        if (hasTaiShiftRegister() && hasTaiState) {
             ar(taiRiseAt_);
             if (ar.loading()) {
                 const int64_t now = sched_ ? sched_->now() : 0;
                 ar.check(taiRiseAt_ == -1 || (taiRiseAt_ >= 0 && taiRiseAt_ <= now + 64),
                          "DmaSound: TAI rise out of range");
-                if (sched_) {
-                    if (taiRiseAt_ >= 0) sched_->schedule(Scheduler::TT_TAI, taiRiseAt_);
-                    else sched_->cancel(Scheduler::TT_TAI);
-                }
+                if (sched_ && taiRiseAt_ >= 0) sched_->schedule(Scheduler::DMA_TAI, taiRiseAt_);
             }
+        } else if (ar.loading()) {
+            taiRiseAt_ = -1; // Les anciens états STE et Mega STE ne datent aucun front de TAI.
         }
+        if (ar.loading() && sched_ && taiRiseAt_ < 0) sched_->cancel(Scheduler::DMA_TAI);
         // Filtres de tonalité (biquads).
         ar(bx1_); ar(bx2_); ar(by1_); ar(by2_);
         ar(tx1_); ar(tx2_); ar(ty1_); ar(ty2_);
@@ -261,9 +261,7 @@ private:
     void    startNewFrame();                              // (re)démarre une trame (gère start==end)
     void    setXsint(bool level);                         // pilote la ligne XSINT (→ MFP GPIP7)
 public:
-    // TT030 : TAI du MFP-ST derrière le registre à décalage U309 (cf. setXsint).
-    void setTaiDelay(bool on) { taiDelay_ = on; }
-    void onTaiRise();                                     // échéance Scheduler::TT_TAI
+    void onTaiRise();                                     // échéance Scheduler::DMA_TAI
 private:
     // Compteur de trame $FF8909/0B/0D : synchronise la consommation DAC + le fetch
     // FIFO jusqu'à l'instant émulé courant puis rend l'adresse de FETCH (port exact
@@ -381,8 +379,8 @@ private:
     // fin de trame détectée au fetch, cf. fifoRefill) ET à GPIP7 du MFP (XOR moniteur).
     // Réf. Hatari DmaSnd_Update_XSINT_Line / DmaSnd_Get_XSINT_Line.
     bool     xsint_ = false;
-    bool     taiDelay_ = false;                           // configuration (TT), hors état
-    int64_t  taiRiseAt_ = -1;                             // TT : front montant de TAI en attente
+    bool hasTaiShiftRegister() const;
+    int64_t  taiRiseAt_ = -1;                             // front montant de TAI en attente
 
     // État des filtres de tonalité (biquads Direct Form I), thread audio. Le jeu
     // « sans suffixe » sert le canal GAUCHE (et le chemin mono WASM) ; le jeu *R_ le

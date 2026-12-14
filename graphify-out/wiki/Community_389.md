@@ -1,57 +1,77 @@
 # Community 389
 
-> 39 nodes
+> 109 nodes
 
 ## Key Concepts
 
+- **sys** (188 connections)
+- **io** (30 connections)
+- **contextlib** (19 connections)
 - **FetchCases** (16 connections) — `tools/check_fetch_disk.py`
+- **check_shell_tools.py** (16 connections) — `tools/check_shell_tools.py`
 - **fetch_disk.py** (16 connections) — `tools/fetch_disk.py`
+- **run_game_replay.py** (16 connections) — `tools/run_game_replay.py`
 - **check_fetch_disk.py** (15 connections) — `tools/check_fetch_disk.py`
+- **fetch_etalons.py** (13 connections) — `tools/fetch_etalons.py`
+- **check_floppy_dats.py** (12 connections) — `tools/check_floppy_dats.py`
+- **check_perfbench.py** (12 connections) — `tools/check_perfbench.py`
+- **unittest_mock** (12 connections)
+- **main()** (11 connections) — `tools/drive_oracle.py`
 - **.fetch()** (10 connections) — `tools/check_fetch_disk.py`
+- **check_spec512_verdicts.py** (10 connections) — `tools/check_spec512_verdicts.py`
+- **drive_oracle.py** (10 connections) — `tools/drive_oracle.py`
 - **download()** (9 connections) — `tools/fetch_disk.py`
-- **main()** (6 connections) — `tools/fetch_disk.py`
-- **zip_of()** (5 connections) — `tools/check_fetch_disk.py`
-- **candidate_links()** (5 connections) — `tools/fetch_disk.py`
-- **find_download_links()** (5 connections) — `tools/fetch_disk.py`
-- **is_direct_link()** (4 connections) — `tools/fetch_disk.py`
-- **Handler** (3 connections) — `tools/check_fetch_disk.py`
-- **.test_existing_image_is_never_overwritten()** (3 connections) — `tools/check_fetch_disk.py`
-- **.test_member_paths_stay_in_the_destination()** (3 connections) — `tools/check_fetch_disk.py`
-- **.test_namesakes_in_one_archive_are_both_kept()** (3 connections) — `tools/check_fetch_disk.py`
-- **.test_oversized_member_is_not_extracted()** (3 connections) — `tools/check_fetch_disk.py`
-- **image_name()** (3 connections) — `tools/fetch_disk.py`
-- **is_http()** (3 connections) — `tools/fetch_disk.py`
-- **write_new()** (3 connections) — `tools/fetch_disk.py`
-- **EtalonCases** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_content_disposition_names_the_image()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_direct_image_does_not_overwrite()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_direct_link_with_query_is_direct()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_error_page_is_not_saved_as_a_disk()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_local_file_urls_are_refused()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_oversized_download_is_refused()** (2 connections) — `tools/check_fetch_disk.py`
-- *... and 14 more nodes in this community*
+- **check_game_replays.py** (9 connections) — `tools/check_game_replays.py`
+- **check_gemdos_ab.py** (9 connections) — `tools/check_gemdos_ab.py`
+- **play()** (8 connections) — `tools/run_game_replay.py`
+- **compare_argv()** (7 connections) — `tools/run_game_replay.py`
+- **main()** (7 connections) — `tools/run_game_replay.py`
+- **play_snapshot()** (7 connections) — `tools/run_game_replay.py`
+- **escp_model_table.py** (7 connections) — `tools/escp_model_table.py`
+- **main()** (6 connections) — `tools/check_game_replays.py`
+- *... and 84 more nodes in this community*
 
 ## Relationships
 
-- [Community 244](Community_244.md) (6 shared connections)
-- [Community 478](Community_478.md) (4 shared connections)
-- [Community 533](Community_533.md) (3 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 538](Community_538.md) (1 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
+- [Community 19](Community_19.md) (53 shared connections)
+- [Community 478](Community_478.md) (39 shared connections)
+- [Community 32](Community_32.md) (33 shared connections)
+- [Community 206](Community_206.md) (25 shared connections)
+- [Community 42](Community_42.md) (20 shared connections)
+- [Community 327](Community_327.md) (17 shared connections)
+- [Community 23](Community_23.md) (14 shared connections)
+- [Community 244](Community_244.md) (11 shared connections)
+- [Community 18](Community_18.md) (9 shared connections)
+- [Community 30](Community_30.md) (8 shared connections)
+- [Community 154](Community_154.md) (8 shared connections)
+- [Community 61](Community_61.md) (8 shared connections)
 
 ## Source Files
 
+- `linux/src/ataboot/patch_ataboot.py`
+- `linux/src/mkinitrd.py`
+- `tools/check_compare_titles.py`
+- `tools/check_doc_anchors.py`
 - `tools/check_fetch_disk.py`
+- `tools/check_floppy_dats.py`
+- `tools/check_game_replays.py`
+- `tools/check_gemdos_ab.py`
+- `tools/check_perfbench.py`
+- `tools/check_shell_tools.py`
+- `tools/check_spec512_verdicts.py`
+- `tools/drive.py`
+- `tools/drive_oracle.py`
+- `tools/escp_model_table.py`
 - `tools/fetch_disk.py`
+- `tools/fetch_etalons.py`
+- `tools/make_blankline_test.py`
+- `tools/make_doublerez_test.py`
+- `tools/run_game_replay.py`
 
 ## Audit Trail
 
-- EXTRACTED: 82 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 500 (99%)
+- INFERRED: 3 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

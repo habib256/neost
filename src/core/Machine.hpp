@@ -18,6 +18,7 @@
 
 #include "core/Bus.hpp"
 #include "core/Cpu68k.hpp"
+#include "core/NatFeats.hpp"
 #include "core/Shifter.hpp"
 #include "core/YM2149.hpp"
 #include "core/DmaSound.hpp"
@@ -174,6 +175,8 @@ public:
     // IKBD_Reset (→ $F1 différé) et recopie des vecteurs reset $0-$7 en RAM.
     void reset() {
         abortParked_();   // une instruction garée (blit HOG) est coupée par le reset
+        nf.reset();
+        bus.resetNova(false);
         bus.falconTrace.restart();
         cpu.heatNewEpoch();   // carte de chaleur : une nouvelle chronologie commence
         if (machineType_ == MachineType::Falcon) bus.resetFalconIo(/*cold=*/false);
@@ -215,6 +218,8 @@ public:
     // re-init OS) au lieu du boot à chaud d'un simple reset. Puis reset matériel.
     void hardReset() {
         abortParked_();
+        nf.reset();
+        bus.resetNova();
         bus.falconTrace.restart();
         cpu.heatNewEpoch();
         bus.ram.assign(bus.ram.size(), 0);
@@ -295,11 +300,10 @@ public:
         }
         if (machine == MachineType::Falcon) bus.resetFalconIo();
         bus.machine     = machine;
+        if (machine != MachineType::Tt && machine != MachineType::MegaSte) bus.setNovaEnabled(false);
         machineType_    = machine;
         mfp.setHasBlitter(machineHasBlitter(machine));   // GPIP3 : pull-up R4 sans blitter
         mfp.setFalconWiring(machine == MachineType::Falcon);
-        dmasnd.setTaiDelay(machine == MachineType::Tt);   // U309 du TT (DmaSound::setXsint)
-        if (machine != MachineType::Tt) sched.cancel(Scheduler::TT_TAI);
         bus.scc         = machineHasScc(machine) ? &scc : nullptr;
         bus.falconIde   = machineHasFalconIde(machine) ? &ide : nullptr;
         ide.powerOn();
@@ -511,6 +515,7 @@ public:
     Rtc       rtc;
     MidiAcia  midi{mfp};
     Cpu68k    cpu{bus};
+    NatFeats  nf{bus, cpu};
     // Émulation disque dur GEMDOS (redirection vers un dossier hôte). Inactive tant
     // que le frontend n'a pas appelé gemdos.setDirectory(...) — cf. io/GemdosHd.hpp.
     GemdosHd  gemdos{bus, cpu};
@@ -753,7 +758,7 @@ public:
     // d'Arc mi-protection, bouclage DTR) et gpipSetLine pourrait lever une IRQ GPIP
     // fantôme au chargement. Seule GPIP7 (monButton_, hors snapshot) est re-dérivée.
     void portsApply(bool fromLoad = false) {
-        psg.setPortBDac(ports.usesPortBDac());
+        psg.setPortBDac(ports.usesPortBDac(), fromLoad);
         if (fromLoad) {
             mfp.setMonitorButton(ports.buttonPressed() &&
                 ports.at(PortDevices::Port::CartButton) == PortDevices::Device::Multiface);

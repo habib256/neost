@@ -15,6 +15,9 @@ La question n'est pas « est-ce bien fait ? » mais « **à qui parle le logicie
 | **H1** | Imitated program | NeoST, qui joue un programme : celui d'une puce, ou un morceau du système | clavier sans sa ROM, dossier monté en C: |
 | **H2** | Host service | l'ordinateur hôte, sans équivalent matériel | synthé General MIDI, effets de moniteur, retour arrière |
 
+La [Nova ET4000](NOVA.md) relève de L1, avec un retour vertical approximatif. Les [NatFeats](WORKSTATION.md)
+relèvent de H2, y compris le pilote fVDI virtuel, le presse-papiers, HostFS et Ethernet.
+
 L0 à L2 forment le bas niveau (LLE), H1 et H2 le haut niveau (HLE). **Un H1 n'est pas une faute** : sans la ROM du clavier,
 que NeoST ne peut pas fournir, l'imitation est la seule réponse possible. Le descendre d'un cran est un progrès quand un
 logiciel voit la différence.

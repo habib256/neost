@@ -1,6 +1,6 @@
 # Community 333
 
-> 27 nodes
+> 26 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,7 @@
 - **string** (10 connections)
 - **Reader** (9 connections) — `src/io/GemdosContent.cpp`
 - **.readAll()** (9 connections) — `src/io/GemdosContent.hpp`
-- **.metaOf()** (7 connections) — `src/io/GemdosContent.hpp`
+- **.metaOf()** (6 connections) — `src/io/GemdosContent.hpp`
 - **.saw()** (5 connections) — `src/io/GemdosContent.hpp`
 - **.wrote()** (5 connections) — `src/io/GemdosContent.hpp`
 - **blockHash()** (5 connections) — `src/io/GemdosContent.cpp`
@@ -25,22 +25,20 @@
 - **blocksFor()** (3 connections) — `src/io/GemdosContent.cpp`
 - **mix()** (3 connections) — `src/io/GemdosContent.cpp`
 - **size_t** (3 connections)
-- **GemdosContent::replacedAll()** (2 connections) — `src/io/GemdosContent.cpp`
 - **.~Reader()** (1 connections) — `src/io/GemdosContent.cpp`
 - **.operator=()** (1 connections) — `src/io/GemdosContent.cpp`
 - **vector** (1 connections)
-- *... and 2 more nodes in this community*
+- **fd_** (1 connections) — `src/io/GemdosContent.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
 - [Community 392](Community_392.md) (10 shared connections)
 - [Community 475](Community_475.md) (4 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 - [Community 585](Community_585.md) (1 shared connections)
-- [Community 487](Community_487.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
+- [Community 478](Community_478.md) (1 shared connections)
 - [Community 573](Community_573.md) (1 shared connections)
 - [Community 90](Community_90.md) (1 shared connections)
 - [Community 129](Community_129.md) (1 shared connections)
@@ -53,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 67 (86%)
-- INFERRED: 11 (14%)
+- EXTRACTED: 66 (87%)
+- INFERRED: 10 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

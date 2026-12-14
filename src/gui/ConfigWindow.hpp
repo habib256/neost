@@ -10,6 +10,7 @@
 // =============================================================================
 #pragma once
 
+#include "Workstation.hpp"
 #include "core/MachinePresets.hpp"
 #include <array>
 #include <cstdint>
@@ -86,6 +87,11 @@ struct ConfigUi {
     bool pendFpu  = false;
     std::string pendFpuModel;     // TT et Falcon : "68882" ou "68881"
     bool pendInit = false;        // faux tant que les champs ci-dessus n'ont pas été semés
+
+    Workstation pendWorkstation;
+    std::array<char, 4096> workstationFolder{};
+    bool workstationInit = false, mountWorkstationFolder = false, reqWorkstation = false;
+    std::string workstationError;
 
     // Requêtes sortantes (toutes consommées puis remises à zéro par l'appelant).
     std::string reqMountA, reqMountB, reqMountCart, reqMountGemdos, reqMountAcsi, reqMountScsi;
@@ -188,7 +194,7 @@ struct ConfigUi {
 // Page ouverte (App::cfgPage) : on revient là où on était en rouvrant la fenêtre.
 enum ConfigPage {
     kCfgMachine = 0, kCfgMem, kCfgRom, kCfgHd, kCfgCart, kCfgNet, kCfgDongle,
-    kCfgScreen, kCfgSound, kCfgMidi, kCfgInput, kCfgEmul, kCfgProfiles, kCfgKiosk, kCfgInterface, kCfgCount
+    kCfgScreen, kCfgSound, kCfgMidi, kCfgInput, kCfgEmul, kCfgProfiles, kCfgKiosk, kCfgInterface, kCfgWorkstation, kCfgCount
 };
 
 // Sème les réglages matériels « en attente » depuis neost.cfg s'ils ne le sont pas.

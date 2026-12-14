@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""Installer, vérifier et lancer un bureau personnel FreeMiNT sous NeoST."""
+
+import argparse
+from configparser import ConfigParser, Error as ConfigError
+import hashlib
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import zipfile
+
+import workstation_style
+import workstation_wallpaper
+
+ROOT = Path(__file__).resolve().parents[1]
+PROFILES = {"ocean": ("Ocean", 1440, 900), "graphite": ("Graphite", 1920, 1080)}
+ROM = "etos512us.img"
+DRIVER_HASH = "01a7dad00912b675c58fc2778f18a5d86d6e35b4949154b8224516d311930b6d"
+VERSION = "1-19-816"
+BOOT = r"""# NeoST Workstation
+if test -d /host/clipbrd; then
+    echo 'clipboard = u:\host\clipbrd\' > /c/wsclip.cnf
+else
+    echo 'clipboard = c:\clipbrd\' > /c/wsclip.cnf
+fi
+ifconfig eth0 addr 10.0.2.15 netmask 255.255.255.0 up >/dev/null 2>&1 &&
+    route add default eth0 gw 10.0.2.2 >/dev/null 2>&1
+true
+"""
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def default_profile(theme):
+    return ROOT / "workstations" / PROFILES[theme][0]
+
+
+def profile_size(profile):
+    manifest = ConfigParser(interpolation=None)
+    try:
+        with (profile / "workstation.ini").open(encoding="ascii") as source:
+            manifest.read_file(source)
+    except ConfigError as error:
+        raise ValueError(f"{profile}: invalid workstation.ini") from error
+    theme = manifest.get("workstation", "theme", fallback="")
+    if theme not in PROFILES:
+        raise ValueError(f"{profile}: unknown Workstation theme {theme!r}")
+    _, width, height = PROFILES[theme]
+    if manifest.get("workstation", "resolution", fallback="") != f"{width}x{height}":
+        raise ValueError(f"{profile}: expected {width}x{height} for {theme}")
+    return width, height
+
+
+def full_height(driver):
+    # fVDI 57454496, fvdi/drivers/aranym/spec.c:387. Dans cette seule copie
+    # destinée à XaAES, conserver les 8 lignes que le masque retire pour EmuDesk.
+    # Les deux copies compilées de la fonction ont la même séquence 68020.
+    if hashlib.sha256(driver).hexdigest() != DRIVER_HASH:
+        raise ValueError("Unexpected fVDI ARAnyM driver")
+    original = bytes.fromhex("0242 fff0 5342 3542 0048")
+    if driver.count(original) != 2:
+        raise ValueError("Unexpected fVDI desktop coordinate calculation")
+    return driver.replace(original, bytes.fromhex("0242 ffff 5342 3542 0048"))
+
+
+def configure(tree, mint, fvdi, theme):
+    # Les deux archives sont épinglées et contrôlées AVANT extraction par acquire.
+    system = tree / "mint" / VERSION
+    _, width, height = PROFILES[theme]
+    with zipfile.ZipFile(mint) as package:
+        for member in package.namelist():
+            if not member.startswith(("mint/", "auto/")):
+                continue
+            if member.startswith(f"mint/{VERSION}/sys-root/opt/GEM/"):
+                app = member.split("/")[5]
+                if app not in ("", "teradesk", "toswin2", "qed"):
+                    continue
+            package.extract(member, tree)
+    # Le chargeur Falcon cherche mint040.prg. mintara.prg est la variante 040
+    # compilée avec les Native Features, nécessaire pour HostFS et les XIF/XFS.
+    kernel = (system / "mintara.prg").read_bytes()
+    for path in system.glob("mint*.prg"):
+        path.unlink()
+    (system / "mint040.prg").write_bytes(kernel)
+    for name in ("nfeth.xif", "aranym.xfs"):
+        shutil.copyfile(system / "aranym" / name, system / name)
+    (system / "sys-root/etc/resolv.conf").write_bytes(b"nameserver 10.0.2.3\n")
+    (tree / "clipbrd").mkdir()
+    (tree / "wsboot.sh").write_bytes(BOOT.encode("ascii"))
+    cnf = system / "mint.cnf"
+    gem = b"GEM=${SYSDIR}xaaes/xaloader.prg"
+    data = cnf.read_bytes()
+    if data.count(gem) != 1:
+        raise ValueError("Missing FreeMiNT AES launch entry")
+    cnf.write_bytes(data.replace(gem, b"exec u:/bin/bash u:/c/wsboot.sh\r\n" + gem))
+    with zipfile.ZipFile(fvdi) as package:
+        (tree / "auto/fvdi.prg").write_bytes(package.read("fvdi/auto/fvdi.prg"))
+        (tree / "gemsys").mkdir()
+        driver = full_height(package.read("fvdi/gemsys/aranym.sys"))
+        (tree / "gemsys/aranym.sys").write_bytes(driver)
+        config = package.read("fvdi/fvdiara.sys")
+        (tree / "fvdi.sys").write_bytes(config.replace(b"1024x768x32", f"{width}x{height}x32".encode("ascii")))
+    workstation_style.apply(tree, system, width, height, theme)
+    xa = system / "xaaes/xaaes.cnf"
+    with xa.open("ab") as out:
+        out.write(b"\r\ninclude c:\\wsclip.cnf\r\n")
+    workstation_wallpaper.write(system, width, height, theme)
+
+
+def install(args):
+    from workstation_media import acquire
+    destination = args.profile
+    _, width, height = PROFILES[args.theme]
+    if destination.exists() or destination.is_symlink():
+        raise ValueError(f"{destination} already exists. Choose a new --profile directory.")
+    for tool in ("mcopy", "mmd", "mdir", "mformat"):
+        if not shutil.which(tool):
+            raise ValueError(f"Missing {tool}. Install mtools first.")
+    rom = ROOT / "roms" / ROM
+    if sha(rom) != "167f5f148419a684a3646519ef12cd7be00e1a35e10040358184f4d471e27da9":
+        raise ValueError("Expected EmuTOS 1.4 US 512 KiB")
+    mint, fvdi = acquire(args.cache, args.mint, args.fvdi, args.offline)
+    destination.parent.mkdir(exist_ok=True, parents=True)
+    with tempfile.TemporaryDirectory(dir=destination.parent, prefix=".neost-") as tmp:
+        tree, profile = Path(tmp) / "tree", Path(tmp) / "profile"
+        profile.mkdir()
+        configure(tree, mint, fvdi, args.theme)
+        # make_hd_image trie AUTO. FVDI.PRG passe avant MINT-816.PRG.
+        subprocess.run([sys.executable, ROOT / "tools/make_hd_image.py", tree,
+                        profile / "workstation.img", "--size-mb", "31", "--no-driver",
+                        "--label", "NEOST"], check=True)
+        shutil.copyfile(rom, profile / ROM)
+        (profile / "Shared").mkdir()
+        (profile / "workstation.ini").write_text(
+            f"[workstation]\nformat=1\ntheme={args.theme}\nresolution={width}x{height}\n"
+            f"mint_sha256={sha(mint)}\nfvdi_sha256={sha(fvdi)}\nrom_sha256={sha(rom)}\n",
+            encoding="ascii")
+        (profile / "README.txt").write_text(
+            "NeoST Workstation | FreeMiNT + XaAES + TeraDesk\n"
+            "Start with neost --workstation <this directory>. Keep a backup of workstation.img.\n"
+            "Host access is off by default. See docs/WORKSTATION.md for session options.\n"
+            f"Local fVDI 57454496 modification: expose all {height} lines in aranym.sys.\n"
+            "Source and license information: docs/WORKSTATION.md.\n", encoding="ascii")
+        profile.rename(destination)
+    print(f"Installed NeoST Workstation in {destination}")
+
+
+def run(args):
+    profile = args.profile
+    if args.write and args.share is None:
+        raise ValueError("--write requires --share [DIR]")
+    cmd = [args.gui.resolve(), "--workstation", profile]
+    if args.ethernet:
+        cmd.append("--nf-ethernet")
+    if args.clipboard:
+        cmd.append("--nf-clipboard")
+    if args.share is not None:
+        shared = profile / "Shared" if args.share == "" else Path(args.share).expanduser().resolve()
+        if not shared.is_dir():
+            raise ValueError(f"Not a shared directory: {shared}")
+        cmd.extend(["--hostfs", shared])
+        if args.write:
+            cmd.append("--hostfs-write")
+    return subprocess.run(cmd, cwd=ROOT).returncode
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    create = commands.add_parser("install", help="create a new personal disk")
+    create.add_argument("--cache", type=Path, default=ROOT / "build/os-media")
+    create.add_argument("--offline", action="store_true")
+    create.add_argument("--mint", type=Path)
+    create.add_argument("--fvdi", type=Path)
+    launch = commands.add_parser("run", help="boot this profile")
+    launch.add_argument("--gui", type=Path, default=ROOT / "build" / ("neost.exe" if os.name == "nt" else "neost"))
+    launch.add_argument("--ethernet", action="store_true")
+    launch.add_argument("--clipboard", action="store_true")
+    launch.add_argument("--share", nargs="?", const="", metavar="DIR", help="mount DIR or Shared on P: (read-only)")
+    launch.add_argument("--write", action="store_true", help="enable writes to the selected share")
+    for action in (create, launch):
+        action.add_argument("--theme", choices=PROFILES, default="ocean",
+                            help="profile theme (default: ocean)")
+        action.add_argument("--profile", type=Path,
+                            help="profile directory (defaults to workstations/Ocean or workstations/Graphite)")
+    args = parser.parse_args()
+    args.profile = (args.profile or default_profile(args.theme)).expanduser().absolute()
+    try:
+        if args.command == "install":
+            install(args)
+            return 0
+        return run(args)
+    except (OSError, ValueError, RuntimeError, zipfile.BadZipFile, KeyError, subprocess.SubprocessError) as error:
+        print(f"Workstation: {error}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

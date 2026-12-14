@@ -1,48 +1,58 @@
 # Community 154
 
-> 22 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **live** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **import_atari_legend.py** (19 connections) — `tools/import_atari_legend.py`
+- **LegendCases** (14 connections) — `tools/check_atari_legend.py`
+- **import_demozoo.py** (14 connections) — `tools/import_demozoo.py`
+- **.export()** (13 connections) — `tools/check_atari_legend.py`
+- **check_atari_legend.py** (13 connections) — `tools/check_atari_legend.py`
+- **check_demozoo.py** (12 connections) — `tools/check_demozoo.py`
+- **gzip** (10 connections)
+- **main()** (9 connections) — `tools/import_atari_legend.py`
+- **csv** (9 connections)
+- **make_catalogue()** (7 connections) — `tools/import_atari_legend.py`
+- **main()** (7 connections) — `tools/import_demozoo.py`
+- **read_export()** (6 connections) — `tools/import_atari_legend.py`
+- **recognise()** (5 connections) — `tools/import_atari_legend.py`
+- **read_export()** (5 connections) — `tools/import_demozoo.py`
+- **.test_zip_contains_second_mountable_disk()** (4 connections) — `tools/check_atari_legend.py`
+- **game_label()** (4 connections) — `tools/import_atari_legend.py`
+- **label()** (4 connections) — `tools/import_atari_legend.py`
+- **decode()** (4 connections) — `tools/import_demozoo.py`
+- **.test_archive_and_raw_image_agree()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_failed_publication_cleans_temp()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_literal_null_title()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_sql_whitespace_escapes()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_unterminated_final_insert()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_uppercase_dump_format()** (3 connections) — `tools/check_atari_legend.py`
+- **read_values()** (3 connections) — `tools/import_atari_legend.py`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 100](Community_100.md) (5 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 478](Community_478.md) (17 shared connections)
+- [Community 19](Community_19.md) (10 shared connections)
+- [Community 389](Community_389.md) (8 shared connections)
+- [Community 401](Community_401.md) (3 shared connections)
+- [Community 327](Community_327.md) (3 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 206](Community_206.md) (2 shared connections)
+- [Community 252](Community_252.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/fdc_track_id_location_logic.cpp`
+- `tools/check_atari_legend.py`
+- `tools/check_demozoo.py`
+- `tools/import_atari_legend.py`
+- `tools/import_demozoo.py`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (77%)
-- INFERRED: 9 (23%)
+- EXTRACTED: 124 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

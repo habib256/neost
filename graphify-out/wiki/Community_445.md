@@ -1,37 +1,32 @@
 # Community 445
 
-> 12 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **.deliverFrame()** (8 connections) — `src/io/Ne2000.hpp`
-- **.setIsr()** (7 connections) — `src/io/Ne2000.hpp`
-- **.remoteDmaWriteByte()** (6 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::transmit()** (6 connections) — `src/io/Ne2000.cpp`
-- **Ne2000::remoteDmaReadByte()** (5 connections) — `src/io/Ne2000.cpp`
-- **.localDmaOff()** (4 connections) — `src/io/Ne2000.hpp`
-- **.advanceRemoteDma()** (3 connections) — `src/io/Ne2000.hpp`
-- **.multicastHit()** (3 connections) — `src/io/Ne2000.hpp`
-- **.trace()** (3 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::countMissed()** (3 connections) — `src/io/Ne2000.cpp`
-- **.poweredDown()** (3 connections) — `src/io/Ne2000.hpp`
-- **.countMissed()** (2 connections) — `src/io/Ne2000.hpp`
+- **Item** (10 connections) — `src/gui/ImGuiProbe.hpp`
+- **string** (1 connections)
+- **ImGuiID** (1 connections)
+- **ImVec2** (1 connections)
+- **id** (1 connections) — `src/gui/ImGuiProbe.hpp`
+- **label** (1 connections) — `src/gui/ImGuiProbe.hpp`
+- **max** (1 connections) — `src/gui/ImGuiProbe.hpp`
+- **min** (1 connections) — `src/gui/ImGuiProbe.hpp`
+- **visible** (1 connections) — `src/gui/ImGuiProbe.hpp`
+- **window** (1 connections) — `src/gui/ImGuiProbe.hpp`
 
 ## Relationships
 
-- [Community 89](Community_89.md) (12 shared connections)
-- [Community 228](Community_228.md) (9 shared connections)
-- [Community 291](Community_291.md) (2 shared connections)
+- [Community 173](Community_173.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ne2000.cpp`
-- `src/io/Ne2000.hpp`
+- `src/gui/ImGuiProbe.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (74%)
-- INFERRED: 10 (26%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

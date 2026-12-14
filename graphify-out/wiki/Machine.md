@@ -1,6 +1,6 @@
 # Machine
 
-> God node · 367 connections · `src/core/Machine.hpp`
+> God node · 389 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
@@ -31,35 +31,34 @@
 - rtc `EXTRACTED`
 - midi `EXTRACTED`
 - cpu `EXTRACTED`
+- nf `EXTRACTED`
 - gemdos `EXTRACTED`
-- scc `EXTRACTED`
-- *…and 63 more `defines` connection(s) not listed (lowest-degree first to go)*
+- *…and 64 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
 - .serializeState() `EXTRACTED`
-- .hardReset() `EXTRACTED`
-- .reconfigure() `EXTRACTED`
-- .machineType() `EXTRACTED`
 - .reset() `EXTRACTED`
+- .hardReset() `EXTRACTED`
+- .machineType() `EXTRACTED`
+- .reconfigure() `EXTRACTED`
 - Machine::installSchedulerCallbacks() `EXTRACTED`
 - .restartLostSession_() `EXTRACTED`
 - Machine::onHbl() `EXTRACTED`
 - .stateMatchesSession_() `EXTRACTED`
 - Machine::wireCrossbar() `EXTRACTED`
-- .loadStateBody_() `EXTRACTED`
 - .saveState() `EXTRACTED`
+- .loadStateBody_() `EXTRACTED`
 - .loadStateWithMedia() `EXTRACTED`
 - .mouseEvent() `EXTRACTED`
+- .loadState() `EXTRACTED`
 - .appendMediaState_() `EXTRACTED`
 - .parkedInInstruction() `EXTRACTED`
-- .loadState() `EXTRACTED`
 - .scheduleFrameEvents() `EXTRACTED`
+- .runFrame() `EXTRACTED`
 - .retargetTimerB() `EXTRACTED`
-- .saveStateWithMedia() `EXTRACTED`
 - *…and 187 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
-- FalconIde `EXTRACTED`
 - loadContent() `INFERRED`
 - MachineType `EXTRACTED`
 - EscpPrinter `EXTRACTED`
@@ -73,13 +72,14 @@
 - run() `INFERRED`
 - testStateLost() `INFERRED`
 - PsgAdcTap `EXTRACTED`
+- stepTimes() `INFERRED`
 - adoptStateMachine() `INFERRED`
 - FalconAudio `EXTRACTED`
 - testHostileStates() `INFERRED`
 - testDataCycle030() `INFERRED`
 - testDataCycleNested030() `INFERRED`
 - string `EXTRACTED`
-- *…and 53 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 74 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

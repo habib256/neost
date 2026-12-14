@@ -1,15 +1,15 @@
 # Community 171
 
-> 27 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **fdc_mount_guard_logic.cpp** (32 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **Path** (29 connections)
+- **fdc_mount_guard_logic.cpp** (34 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **Checks** (13 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stxOverlayStateCases()** (12 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **testFdcMountGuards()** (11 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **writeFile()** (11 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **path** (11 connections)
 - **sameFileCases()** (9 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **sttCases()** (9 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **refusedSwapCases()** (8 connections) — `tests/fdc_mount_guard_logic.cpp`
@@ -29,22 +29,21 @@
 - **.TempDir()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **.equal()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **unique_ptr** (1 connections)
-- *... and 2 more nodes in this community*
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 127](Community_127.md) (8 shared connections)
-- [Community 235](Community_235.md) (6 shared connections)
-- [Community 499](Community_499.md) (4 shared connections)
-- [Community 711](Community_711.md) (4 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 304](Community_304.md) (3 shared connections)
+- [Community 405](Community_405.md) (12 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
+- [Community 499](Community_499.md) (3 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 696](Community_696.md) (2 shared connections)
-- [Community 415](Community_415.md) (2 shared connections)
-- [Community 212](Community_212.md) (2 shared connections)
-- [Community 478](Community_478.md) (2 shared connections)
-- [Community 69](Community_69.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 122](Community_122.md) (1 shared connections)
+- [Community 406](Community_406.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 120 (98%)
-- INFERRED: 3 (2%)
+- EXTRACTED: 104 (97%)
+- INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,29 +1,38 @@
 # Community 670
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Phase** (7 connections) — `src/io/FalconIde.hpp`
-- **Busy** (1 connections) — `src/io/FalconIde.hpp`
-- **DataIn** (1 connections) — `src/io/FalconIde.hpp`
-- **DataOut** (1 connections) — `src/io/FalconIde.hpp`
-- **Idle** (1 connections) — `src/io/FalconIde.hpp`
-- **Packet** (1 connections) — `src/io/FalconIde.hpp`
+- **stkeyboard_layout_logic.cpp** (7 connections) — `tests/stkeyboard_layout_logic.cpp`
+- **StKeyboardLayout.hpp** (6 connections) — `src/gui/StKeyboardLayout.hpp`
+- **testStKeyboardLayout()** (3 connections) — `tests/stkeyboard_layout_logic.cpp`
+- **StKeyboardLayout.cpp** (3 connections) — `src/gui/StKeyboardLayout.cpp`
+- **keyCount()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
+- **keys()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
+- **check()** (2 connections) — `tests/stkeyboard_layout_logic.cpp`
+- **size_t** (1 connections)
+- **Key** (1 connections)
 
 ## Relationships
 
-- [Community 217](Community_217.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 374](Community_374.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FalconIde.hpp`
+- `src/gui/StKeyboardLayout.cpp`
+- `src/gui/StKeyboardLayout.hpp`
+- `tests/stkeyboard_layout_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

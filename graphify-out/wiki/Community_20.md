@@ -1,60 +1,51 @@
 # Community 20
 
-> 63 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **Fdc::updateReadTrack()** (17 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateWriteTrack()** (17 connections) — `src/io/Fdc.cpp`
-- **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
-- **.readTrackStx()** (14 connections) — `src/io/Fdc.hpp`
-- **.writeSectorST()** (14 connections) — `src/io/Fdc.hpp`
-- **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
-- **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
-- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
-- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
-- **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
-- **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
-- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
-- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
-- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
-- **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
-- **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
-- **.readSectorST()** (9 connections) — `src/io/Fdc.hpp`
-- **.bufferSize()** (9 connections) — `src/io/Fdc.hpp`
-- **.parseWrittenTrack()** (8 connections) — `src/io/Fdc.hpp`
-- *... and 38 more nodes in this community*
+- **LineMode** (14 connections) — `src/core/Videl.hpp`
+- **.renderPixels()** (11 connections) — `src/core/Videl.hpp`
+- **.currentMode()** (10 connections) — `src/core/Videl.hpp`
+- **.borderColor()** (9 connections) — `src/core/Videl.hpp`
+- **.lineFetch()** (8 connections) — `src/core/Videl.hpp`
+- **.ramWait16()** (8 connections) — `src/core/Videl.hpp`
+- **Videl::counter()** (8 connections) — `src/core/Videl.cpp`
+- **.bppOf()** (7 connections) — `src/core/Videl.hpp`
+- **.lineAdvance()** (6 connections) — `src/core/Videl.hpp`
+- **.lineDisplayed()** (6 connections) — `src/core/Videl.hpp`
+- **.locate()** (6 connections) — `src/core/Videl.hpp`
+- **beam_** (6 connections) — `src/core/Videl.hpp`
+- **.beamInDe()** (5 connections) — `src/core/Videl.hpp`
+- **.lineAddress()** (5 connections) — `src/core/Videl.hpp`
+- **Videl::logBorder()** (5 connections) — `src/core/Videl.cpp`
+- **.falconArgb()** (4 connections) — `src/core/Videl.hpp`
+- **.logPalette()** (4 connections) — `src/core/Videl.hpp`
+- **Videl::bpp()** (4 connections) — `src/core/Videl.cpp`
+- **Videl::latchMode()** (4 connections) — `src/core/Videl.cpp`
+- **Videl::currentMode()** (3 connections) — `src/core/Videl.cpp`
+- **steToArgb()** (3 connections) — `src/core/Videl.cpp`
+- **lwd** (1 connections) — `src/core/Videl.hpp`
+- **prefetch** (1 connections) — `src/core/Videl.hpp`
+- **scroll** (1 connections) — `src/core/Videl.hpp`
+- **spshift** (1 connections) — `src/core/Videl.hpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 499](Community_499.md) (64 shared connections)
-- [Community 12](Community_12.md) (64 shared connections)
-- [Community 100](Community_100.md) (4 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 298](Community_298.md) (2 shared connections)
-- [Community 57](Community_57.md) (2 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 424](Community_424.md) (1 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 609](Community_609.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 193](Community_193.md) (25 shared connections)
+- [Community 162](Community_162.md) (20 shared connections)
+- [Community 170](Community_170.md) (9 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `src/core/Videl.cpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 232 (74%)
-- INFERRED: 83 (26%)
+- EXTRACTED: 67 (68%)
+- INFERRED: 31 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

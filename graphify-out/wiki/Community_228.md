@@ -1,51 +1,65 @@
 # Community 228
 
-> 18 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **Ne2000.cpp** (34 connections) — `src/io/Ne2000.cpp`
-- **.readReg()** (7 connections) — `src/io/Ne2000.hpp`
-- **.writeReg()** (7 connections) — `src/io/Ne2000.hpp`
-- **.page3Write()** (4 connections) — `src/io/Ne2000.hpp`
-- **.cartRead()** (3 connections) — `src/io/Ne2000.hpp`
-- **.loadConfig()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page0Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page0Write()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page1Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page1Write()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page2Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page3Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::powerUpConfig()** (3 connections) — `src/io/Ne2000.cpp`
-- **.remoteDmaReadByte()** (2 connections) — `src/io/Ne2000.hpp`
-- **.transmit()** (2 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::advanceRemoteDma()** (2 connections) — `src/io/Ne2000.cpp`
-- **Ne2000::loadConfig()** (2 connections) — `src/io/Ne2000.cpp`
-- **Ne2000::loadProm()** (2 connections) — `src/io/Ne2000.cpp`
+- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
+- **gemdos_process_logic.cpp** (16 connections) — `tests/gemdos_process_logic.cpp`
+- **FileDialog.cpp** (15 connections) — `src/gui/FileDialog.cpp`
+- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
+- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
+- **cerrno** (10 connections)
+- **openNative()** (7 connections) — `src/gui/FileDialog.cpp`
+- **windows** (7 connections)
+- **FileDialog.hpp** (6 connections) — `src/gui/FileDialog.hpp`
+- **Result** (4 connections) — `src/gui/FileDialog.hpp`
+- **open()** (4 connections) — `src/gui/FileDialog.cpp`
+- **string** (4 connections)
+- **verilated** (4 connections)
+- **findOnPath()** (3 connections) — `src/gui/FileDialog.cpp`
+- **patterns()** (3 connections) — `src/gui/FileDialog.cpp`
+- **testGemdosProcess()** (3 connections) — `tests/gemdos_process_logic.cpp`
+- **halfCycle()** (3 connections) — `tools/stblitter_bench.cpp`
+- **observe()** (3 connections) — `tools/stblitter_bench.cpp`
+- **main()** (3 connections) — `tools/stcpu_bench.cpp`
+- **csignal** (3 connections)
+- **wait** (3 connections)
+- **main()** (2 connections) — `tests/gemdos_process_logic.cpp`
+- **main()** (2 connections) — `tools/stblitter_bench.cpp`
+- **ramWord()** (2 connections) — `tools/stblitter_bench.cpp`
+- **tick()** (2 connections) — `tools/stcpu_bench.cpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 89](Community_89.md) (17 shared connections)
-- [Community 445](Community_445.md) (9 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 504](Community_504.md) (3 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 405](Community_405.md) (16 shared connections)
+- [Community 573](Community_573.md) (14 shared connections)
+- [Community 223](Community_223.md) (8 shared connections)
+- [Community 319](Community_319.md) (7 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 200](Community_200.md) (2 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
+- [Community 352](Community_352.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ne2000.cpp`
-- `src/io/Ne2000.hpp`
+- `src/gui/FileDialog.cpp`
+- `src/gui/FileDialog.hpp`
+- `src/gui/FileDialog_mac.mm`
+- `src/headless/Server.cpp`
+- `tests/gemdos_process_logic.cpp`
+- `tools/stblitter_bench.cpp`
+- `tools/stcpu_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (81%)
-- INFERRED: 12 (19%)
+- EXTRACTED: 112 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

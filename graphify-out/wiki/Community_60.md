@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **HeatWindow** (126 connections) — `src/gui/HeatMapWindowState.hpp`
+- **HeatWindow** (125 connections) — `src/gui/HeatMapWindowState.hpp`
 - **HeatDockState** (9 connections) — `src/gui/HeatMapWindowState.hpp`
 - **HarnessStep** (4 connections) — `src/gui/HeatMapWindowState.hpp`
 - **.operator==()** (1 connections) — `src/gui/HeatMapWindowState.hpp`
@@ -15,7 +15,7 @@
 - **unique_ptr** (1 connections)
 - **ImVec2** (1 connections)
 - **ImVec4** (1 connections)
-- **Options** (1 connections)
+- **Layout** (1 connections)
 - **Session** (1 connections)
 - **docked** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **h** (1 connections) — `src/gui/HeatMapWindowState.hpp`
@@ -34,13 +34,13 @@
 ## Relationships
 
 - [Community 745](Community_745.md) (3 shared connections)
-- [Community 65](Community_65.md) (3 shared connections)
 - [Community 388](Community_388.md) (2 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
 - [Community 146](Community_146.md) (2 shared connections)
+- [Community 604](Community_604.md) (2 shared connections)
+- [Community 65](Community_65.md) (2 shared connections)
 - [Community 36](Community_36.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 137 (100%)
+- EXTRACTED: 136 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

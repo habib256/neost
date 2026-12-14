@@ -7,7 +7,6 @@
 - **Frame** (23 connections) — `src/core/Videl.hpp`
 - **Layout** (15 connections) — `src/core/Videl.hpp`
 - **Layout** (15 connections) — `src/core/Videl.hpp`
-- **timing** (2 connections) — `src/core/Videl.hpp`
 - **bottom** (2 connections) — `src/core/Videl.hpp`
 - **bpp** (2 connections) — `src/core/Videl.hpp`
 - **dbl** (2 connections) — `src/core/Videl.hpp`
@@ -29,13 +28,14 @@
 - **noSignal** (1 connections) — `src/core/Videl.hpp`
 - **prefetch** (1 connections) — `src/core/Videl.hpp`
 - **refClk25** (1 connections) — `src/core/Videl.hpp`
+- **refCpp** (1 connections) — `src/core/Videl.hpp`
 - *... and 9 more nodes in this community*
 
 ## Relationships
 
 - [Community 162](Community_162.md) (3 shared connections)
-- [Community 170](Community_170.md) (3 shared connections)
-- [Community 193](Community_193.md) (1 shared connections)
+- [Community 170](Community_170.md) (2 shared connections)
+- [Community 474](Community_474.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,8 +43,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 51 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 51 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---
