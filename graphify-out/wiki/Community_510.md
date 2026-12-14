@@ -1,35 +1,43 @@
 # Community 510
 
-> 10 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
-- **string** (7 connections)
-- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
-- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
-- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
-- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
-- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
-- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
-- **bytes** (1 connections) — `src/io/StxImage.hpp`
-- **present** (1 connections) — `src/io/StxImage.hpp`
+- **SccModemPort** (14 connections) — `src/net/HayesModem.cpp`
+- **makeSccModemPort()** (8 connections) — `src/net/HayesModem.cpp`
+- **.setRi()** (4 connections) — `src/net/HayesModem.cpp`
+- **.SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
+- **.~SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
+- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
+- **.dtr()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::dropIncoming()** (3 connections) — `src/net/HayesModem.cpp`
+- **.dtrAsserted()** (3 connections) — `src/io/Scc.hpp`
+- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
+- **function** (3 connections)
+- **Scc** (3 connections)
+- **ring_** (3 connections) — `src/net/HayesModem.cpp`
+- **ch_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (7 shared connections)
-- [Community 353](Community_353.md) (7 shared connections)
-- [Community 174](Community_174.md) (2 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
+- [Community 183](Community_183.md) (9 shared connections)
+- [Community 472](Community_472.md) (4 shared connections)
+- [Community 85](Community_85.md) (4 shared connections)
+- [Community 56](Community_56.md) (3 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `src/io/Scc.hpp`
+- `src/net/HayesModem.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (76%)
-- INFERRED: 8 (24%)
+- EXTRACTED: 32 (78%)
+- INFERRED: 9 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

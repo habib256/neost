@@ -1,30 +1,42 @@
 # Community 619
 
-> 7 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **After** (9 connections) — `src/io/Fpu.hpp`
-- **CtrlIn** (1 connections) — `src/io/Fpu.hpp`
-- **GenOp** (1 connections) — `src/io/Fpu.hpp`
-- **MovemIn** (1 connections) — `src/io/Fpu.hpp`
-- **MoveOutDone** (1 connections) — `src/io/Fpu.hpp`
-- **None** (1 connections) — `src/io/Fpu.hpp`
-- **RestoreIn** (1 connections) — `src/io/Fpu.hpp`
+- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
+- **follow()** (8 connections) — `tests/hog_rig.hpp`
+- **unpark()** (7 connections) — `tests/hog_rig.hpp`
+- **park()** (6 connections) — `tests/hog_rig.hpp`
+- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
+- **bare()** (5 connections) — `tests/hog_rig.hpp`
+- **boot()** (5 connections) — `tests/hog_rig.hpp`
+- **Machine** (5 connections)
+- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
+- **resign()** (3 connections) — `tests/hog_rig.hpp`
+- **vector** (3 connections)
+- **unique_ptr** (2 connections)
 
 ## Relationships
 
-- [Community 153](Community_153.md) (2 shared connections)
-- [Community 143](Community_143.md) (1 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 696](Community_696.md) (2 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `tests/hog_rig.hpp`
+- `tests/state_refusal_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 28 (65%)
+- INFERRED: 15 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

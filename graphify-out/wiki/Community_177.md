@@ -13,7 +13,7 @@
 - **.setDigits()** (6 connections) — `src/io/Rtc.hpp`
 - **.setHour24()** (6 connections) — `src/io/Rtc.hpp`
 - **.catchUp()** (5 connections) — `src/io/Rtc.hpp`
-- **Machine::freezeHostClocks()** (5 connections) — `src/core/Machine.cpp`
+- **.writeCalendar()** (5 connections) — `src/io/TtRtc.hpp`
 - **Rtc::getDateTime()** (5 connections) — `src/io/Rtc.cpp`
 - **TtRtc::advanceCalendar()** (5 connections) — `src/io/TtRtc.cpp`
 - **.hour24()** (4 connections) — `src/io/Rtc.hpp`
@@ -33,30 +33,30 @@
 
 ## Relationships
 
-- [Community 157](Community_157.md) (19 shared connections)
+- [Community 157](Community_157.md) (22 shared connections)
 - [Community 116](Community_116.md) (10 shared connections)
-- [Community 124](Community_124.md) (6 shared connections)
-- [Community 127](Community_127.md) (4 shared connections)
-- [Community 580](Community_580.md) (4 shared connections)
-- [Community 79](Community_79.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 696](Community_696.md) (2 shared connections)
-- [Community 415](Community_415.md) (2 shared connections)
+- [Community 124](Community_124.md) (7 shared connections)
+- [Community 696](Community_696.md) (5 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 49](Community_49.md) (3 shared connections)
+- [Community 497](Community_497.md) (2 shared connections)
 - [Community 53](Community_53.md) (1 shared connections)
 - [Community 382](Community_382.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 580](Community_580.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.cpp`
 - `src/io/Rtc.cpp`
 - `src/io/Rtc.hpp`
 - `src/io/TtRtc.cpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 87 (63%)
-- INFERRED: 51 (37%)
+- EXTRACTED: 87 (64%)
+- INFERRED: 50 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,32 +1,36 @@
 # Community 644
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **case_audio_output_filter()** (8 connections) — `tools/run_libretro.py`
-- **case_audio_sample_callback()** (5 connections) — `tools/run_libretro.py`
-- **batch()** (2 connections) — `tools/run_libretro.py`
-- **batch()** (1 connections) — `tools/run_libretro.py`
-- **capture()** (1 connections) — `tools/run_libretro.py`
-- **swing()** (1 connections) — `tools/run_libretro.py`
-- **sample()** (1 connections) — `tools/run_libretro.py`
-- **Le rappel échantillon rend les mêmes paires PCM que le rappel par blocs.** (1 connections) — `tools/run_libretro.py`
-- **Les filtres agissent sur le PCM et conservent leur phase à la reprise.** (1 connections) — `tools/run_libretro.py`
+- **fpu_decimal_oracle.cpp** (14 connections) — `tests/fpu_decimal_oracle.cpp`
+- **check()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **main()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **packedOutput()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **raw()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **oracleStatus()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
+- **packedInput()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
+- **flags()** (4 connections) — `tests/fpu_decimal_oracle.cpp`
+- **random64()** (2 connections) — `tests/fpu_decimal_oracle.cpp`
+- **softfloat** (1 connections)
 
 ## Relationships
 
-- [Community 646](Community_646.md) (4 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
+- [Community 15](Community_15.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 233](Community_233.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tests/fpu_decimal_oracle.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (77%)
-- INFERRED: 3 (23%)
+- EXTRACTED: 32 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

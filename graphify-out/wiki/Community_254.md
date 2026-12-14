@@ -1,6 +1,6 @@
 # Community 254
 
-> 35 nodes
+> 36 nodes
 
 ## Key Concepts
 
@@ -9,10 +9,11 @@
 - **⚠ Configuration : PAL/NTSC et couverture de la suite** (4 connections) — `docs/TEST_SOFTWARE.md`
 - **1. Shifter / synchro CPU-vidéo** (3 connections) — `docs/TEST_SOFTWARE.md`
 - **4 quater. Réseau — installer STinG (EtherNEC + NAT, modem)** (3 connections) — `docs/TEST_SOFTWARE.md`
+- **Démos Falcon et TT (2026-12-04)** (3 connections) — `docs/TEST_SOFTWARE.md`
 - **Démos ajoutées le 15 novembre 2026** (2 connections) — `docs/TEST_SOFTWARE.md`
-- **Démos Falcon et TT (2026-12-04)** (2 connections) — `docs/TEST_SOFTWARE.md`
 - **Falcon — DSP56001 et Crossbar** (2 connections) — `docs/TEST_SOFTWARE.md`
 - **Lignes masquées ST/STE (2026-10-19)** (2 connections) — `docs/TEST_SOFTWARE.md`
+- **Shower 1.1 sur Falcon030** (2 connections) — `docs/TEST_SOFTWARE.md`
 - **2. MFP 68901 / interruptions** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **3. YM2149 PSG / digidrums (PCM)** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **4 bis. Séquenceurs MIDI — Cubase Lite joue un SMF (2026-08-23)** (1 connections) — `docs/TEST_SOFTWARE.md`
@@ -28,14 +29,14 @@
 - **Orchestration par paliers + hook pre-push** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Ordre de débogage affichage conseillé** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Par l'EtherNEC et le NAT (chemin livré)** (1 connections) — `docs/TEST_SOFTWARE.md`
-- **Par le modem Hayes en SLIP (banc à poser)** (1 connections) — `docs/TEST_SOFTWARE.md`
-- *... and 10 more nodes in this community*
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 728](Community_728.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
+- [Community 478](Community_478.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 35 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 36 (92%)
+- INFERRED: 3 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

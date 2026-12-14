@@ -1,6 +1,6 @@
 # App
 
-> God node · 335 connections · `src/gui/App.hpp`
+> God node · 333 connections · `src/gui/App.hpp`
 
 **Community:** [Community 1](Community_1.md)
 
@@ -9,54 +9,53 @@
 ### contains
 - App.cpp `EXTRACTED`
 - App.hpp `EXTRACTED`
-- App.hpp `EXTRACTED`
 - HeatKeyOwner `EXTRACTED`
 
 ### defines
-- showRewind `EXTRACTED`
-- rewindTo `EXTRACTED`
-- joyListen `EXTRACTED`
-- dbgRunTo `EXTRACTED`
-- dbgRunToAddr `EXTRACTED`
-- monoFont `EXTRACTED`
-- showMessages `EXTRACTED`
-- showStates `EXTRACTED`
-- showWelcome `EXTRACTED`
-- showPalette `EXTRACTED`
-- panelFocus `EXTRACTED`
-- panelFocusTries `EXTRACTED`
-- dockLayout `EXTRACTED`
-- themeDirty `EXTRACTED`
-- showBitmap `EXTRACTED`
-- showChips `EXTRACTED`
-- showHeat `EXTRACTED`
-- heatOpts `EXTRACTED`
-- gotoMemReq `EXTRACTED`
-- gotoMemAddr `EXTRACTED`
-- *…and 201 more `defines` connection(s) not listed (lowest-degree first to go)*
+- kioskLaunched `EXTRACTED`
+- kioskMonitor `EXTRACTED`
+- kioskSwitchReq `EXTRACTED`
+- resumeAtariReq `EXTRACTED`
+- kioskMenuToggleReq `EXTRACTED`
+- kioskZoomToggleReq `EXTRACTED`
+- saveStateReq `EXTRACTED`
+- loadStateReq `EXTRACTED`
+- loadSlotReq `EXTRACTED`
+- saveSlotReq `EXTRACTED`
+- stateSwitchSlot `EXTRACTED`
+- stateAfterSwitch `EXTRACTED`
+- screenshotReq `EXTRACTED`
+- recordReq `EXTRACTED`
+- recorder `EXTRACTED`
+- nextDiskReq `EXTRACTED`
+- diskSource `EXTRACTED`
+- gameSet `EXTRACTED`
+- gameSetIndex `EXTRACTED`
+- arrowPresses `EXTRACTED`
+- *…and 210 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
 - App::applyConfig() `EXTRACTED`
 - App::midiOutApply() `EXTRACTED`
-- .switchKioskMode() `EXTRACTED`
 - App::applyPeripherals() `EXTRACTED`
+- .switchKioskMode() `EXTRACTED`
 - .netUsbeeApply() `EXTRACTED`
+- .openWorkstationPreset() `EXTRACTED`
 - App::cdRomApply() `EXTRACTED`
 - .resolvePath() `EXTRACTED`
 - .natApply() `EXTRACTED`
 - .etherApply() `EXTRACTED`
+- .configureWorkstation() `EXTRACTED`
 - App::usatanApply() `EXTRACTED`
 - App::falconIdeApply() `EXTRACTED`
+- App::leaveWorkstationPreset() `EXTRACTED`
 - App::toggleFullscreen() `EXTRACTED`
 - App::hardwareOptionsApply() `EXTRACTED`
 - App::midiInApply() `EXTRACTED`
 - .persistedDomains() `EXTRACTED`
 - App::midiRingApply() `EXTRACTED`
 - .addStateMsg() `EXTRACTED`
-- App::loadDongleTable() `EXTRACTED`
-- App::neBackend() `EXTRACTED`
-- App::keyboardApply() `EXTRACTED`
-- *…and 36 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 24 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - Config `EXTRACTED`
@@ -72,14 +71,14 @@
 - SymbolTable `EXTRACTED`
 - CrtParams `EXTRACTED`
 - applyRequests() `INFERRED`
-- Model `EXTRACTED`
 - FramingLatch `EXTRACTED`
+- Model `EXTRACTED`
 - autoDongleSync() `EXTRACTED`
 - consumeMachineRequests() `INFERRED`
 - consumeStorageRequests() `INFERRED`
 - consumeUsbNatRequests() `INFERRED`
-- UiMessage `EXTRACTED`
-- *…and 34 more `references` connection(s) not listed (lowest-degree first to go)*
+- consumeMixMidiRequests() `INFERRED`
+- *…and 36 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

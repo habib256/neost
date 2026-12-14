@@ -1,31 +1,46 @@
 # Community 207
 
-> 8 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **ParentDirTime** (9 connections) — `src/io/GemdosHd.cpp`
-- **.ParentDirTime()** (2 connections) — `src/io/GemdosHd.cpp`
-- **path** (2 connections)
-- **.~ParentDirTime()** (1 connections) — `src/io/GemdosHd.cpp`
-- **.operator=()** (1 connections) — `src/io/GemdosHd.cpp`
-- **dir_** (1 connections) — `src/io/GemdosHd.cpp`
-- **ok_** (1 connections) — `src/io/GemdosHd.cpp`
-- **time_** (1 connections) — `src/io/GemdosHd.cpp`
+- **RuntimeOptions** (19 connections) — `src/libretro/neost_libretro.cpp`
+- **FloppyIndicators** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **VideoDouble** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **driveSound** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **driveVolume** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **fastFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Activity** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Off** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Status** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **haltResetRepeat** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **haltResetSeconds** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **highPass** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **hostKeyboard** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **hostMouse** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **lowPass** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **midiOut** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mouseHostGain** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mousePadGain** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mouseStick** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **overscanMargin** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Both** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Medium** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Off** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 487](Community_487.md) (2 shared connections)
-- [Community 300](Community_300.md) (1 shared connections)
-- [Community 356](Community_356.md) (1 shared connections)
+- [Community 697](Community_697.md) (1 shared connections)
+- [Community 191](Community_191.md) (1 shared connections)
+- [Community 614](Community_614.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

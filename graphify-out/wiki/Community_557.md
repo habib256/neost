@@ -1,47 +1,46 @@
 # Community 557
 
-> 10 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
-- **.fixBools()** (8 connections) — `src/core/StateArchive.hpp`
-- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
-- **.fixSerializedBools()** (4 connections) — `src/io/Fpu.hpp`
-- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
-- **tag** (1 connections) — `src/core/Bus.hpp`
-- **valid** (1 connections) — `src/core/Bus.hpp`
-- **value** (1 connections) — `src/core/Bus.hpp`
-- **StateArchive** (1 connections)
-- **StateArchive** (1 connections)
+- **whenUnparked()** (17 connections) — `src/web/main_web.cpp`
+- **Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30)** (6 connections) — `CHANGELOG.md`
+- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
+- **neost_hard_reset()** (4 connections) — `src/web/main_web.cpp`
+- **neost_plug_port()** (4 connections) — `src/web/main_web.cpp`
+- **neost_reset()** (4 connections) — `src/web/main_web.cpp`
+- **neost_set_cart_key()** (4 connections) — `src/web/main_web.cpp`
+- **neost_set_dongles()** (4 connections) — `src/web/main_web.cpp`
+- **neost_eject_hd()** (3 connections) — `src/web/main_web.cpp`
+- **neost_press_port_button()** (3 connections) — `src/web/main_web.cpp`
+- **neost_set_joy_deadzone()** (3 connections) — `src/web/main_web.cpp`
+- **neost_set_mono()** (3 connections) — `src/web/main_web.cpp`
+- **function** (2 connections)
 
 ## Relationships
 
-- [Community 143](Community_143.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 106](Community_106.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 170](Community_170.md) (1 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
+- [Community 68](Community_68.md) (20 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 761](Community_761.md) (2 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 636](Community_636.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 258](Community_258.md) (1 shared connections)
-- [Community 697](Community_697.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/Bus.hpp`
-- `src/core/StateArchive.hpp`
-- `src/io/Fpu.hpp`
-- `src/io/StePads.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (37%)
-- INFERRED: 17 (63%)
+- EXTRACTED: 42 (88%)
+- INFERRED: 6 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,10 +1,10 @@
 # Community 156
 
-> 17 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **ConfigPage** (18 connections) — `src/gui/ConfigWindow.hpp`
+- **ConfigPage** (19 connections) — `src/gui/ConfigWindow.hpp`
 - **kCfgCart** (1 connections) — `src/gui/ConfigWindow.hpp`
 - **kCfgCount** (1 connections) — `src/gui/ConfigWindow.hpp`
 - **kCfgDongle** (1 connections) — `src/gui/ConfigWindow.hpp`
@@ -21,6 +21,7 @@
 - **kCfgRom** (1 connections) — `src/gui/ConfigWindow.hpp`
 - **kCfgScreen** (1 connections) — `src/gui/ConfigWindow.hpp`
 - **kCfgSound** (1 connections) — `src/gui/ConfigWindow.hpp`
+- **kCfgWorkstation** (1 connections) — `src/gui/ConfigWindow.hpp`
 
 ## Relationships
 
@@ -32,7 +33,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
+- EXTRACTED: 19 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

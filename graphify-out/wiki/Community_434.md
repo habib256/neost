@@ -1,63 +1,65 @@
 # Community 434
 
-> 28 nodes
+> 42 nodes
 
 ## Key Concepts
 
 - **** (28 connections) — `src/io/JoystickInput.hpp`
+- **Frontend & outillage** (18 connections) — `docs/IMPLEMENTED.md`
+- **MediaScan.cpp** (17 connections) — `src/io/MediaScan.cpp`
 - **** (14 connections) — `src/io/StJoyBits.hpp`
-- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (8 connections) — `docs/HATARI_MAPPING.md`
+- **areSiblingImages()** (10 connections) — `src/io/MediaScan.cpp`
+- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
 - **compose()** (7 connections) — `src/io/JoystickInput.hpp`
+- **sameGameOtherDisk()** (7 connections) — `src/io/MediaScan.cpp`
+- **string** (7 connections)
+- **gameDisks()** (6 connections) — `src/io/MediaScan.cpp`
+- **resolveAssign()** (5 connections) — `src/io/JoystickInput.hpp`
+- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
+- **2026-11-25 — Libretro : le cœur `neost_libretro`** (5 connections) — `CHANGELOG.md`
+- **Terminal sobre ; la page ROM choisit le modèle (2026-11-13)** (5 connections) — `CHANGELOG.md`
+- **composeAux()** (4 connections) — `src/io/JoystickInput.hpp`
 - **debug()** (4 connections) — `src/io/JoystickInput.hpp`
 - **readStick()** (4 connections) — `src/io/JoystickInput.hpp`
-- **resolveAssign()** (4 connections) — `src/io/JoystickInput.hpp`
+- **readStickRaw()** (4 connections) — `src/io/JoystickInput.hpp`
+- **lowerOf()** (4 connections) — `src/io/MediaScan.cpp`
 - **Dongles joystick au bon port ; tir au clavier sur Alt droit (2026-11-13)** (4 connections) — `CHANGELOG.md`
-- **.serialize()** (3 connections) — `src/io/GemdosHd.hpp`
-- **composeAux()** (3 connections) — `src/io/JoystickInput.hpp`
-- **readStickRaw()** (3 connections) — `src/io/JoystickInput.hpp`
-- **kbdBit()** (2 connections) — `src/io/JoystickInput.hpp`
-- **readAux()** (2 connections) — `src/io/JoystickInput.hpp`
-- **analogDirections()** (2 connections) — `src/io/StJoyBits.hpp`
-- **GLFWwindow** (2 connections)
-- **AUX_RETURN** (1 connections) — `src/io/JoystickInput.hpp`
-- **AUX_SPACE** (1 connections) — `src/io/JoystickInput.hpp`
-- **ROLE_AUTO** (1 connections) — `src/io/JoystickInput.hpp`
-- **ROLE_OFF** (1 connections) — `src/io/JoystickInput.hpp`
-- **ROLE_PORT0** (1 connections) — `src/io/JoystickInput.hpp`
-- **ROLE_PORT1** (1 connections) — `src/io/JoystickInput.hpp`
-- **DOWN** (1 connections) — `src/io/StJoyBits.hpp`
-- **FIRE** (1 connections) — `src/io/StJoyBits.hpp`
-- **LEFT** (1 connections) — `src/io/StJoyBits.hpp`
-- **RIGHT** (1 connections) — `src/io/StJoyBits.hpp`
-- *... and 3 more nodes in this community*
+- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
+- **refillThreshold()** (3 connections) — `src/core/Pacing.hpp`
+- **readAux()** (3 connections) — `src/io/JoystickInput.hpp`
+- **diskIndexToken()** (3 connections) — `src/io/MediaScan.cpp`
+- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (6 shared connections)
-- [Community 150](Community_150.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 573](Community_573.md) (10 shared connections)
+- [Community 319](Community_319.md) (9 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 130](Community_130.md) (4 shared connections)
+- [Community 696](Community_696.md) (3 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 43](Community_43.md) (2 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 151](Community_151.md) (2 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
 - [Community 68](Community_68.md) (1 shared connections)
-- [Community 294](Community_294.md) (1 shared connections)
-- [Community 693](Community_693.md) (1 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/HATARI_MAPPING.md`
-- `src/io/GemdosHd.hpp`
+- `docs/IMPLEMENTED.md`
+- `src/android/AndroidMenu.cpp`
+- `src/core/Pacing.hpp`
 - `src/io/JoystickInput.hpp`
+- `src/io/MediaScan.cpp`
 - `src/io/StJoyBits.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (86%)
-- INFERRED: 9 (14%)
+- EXTRACTED: 93 (70%)
+- INFERRED: 40 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

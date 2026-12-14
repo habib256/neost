@@ -1,53 +1,44 @@
 # Community 214
 
-> 20 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
-- **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
-- **default_module()** (10 connections) — `tools/run_libretro.py`
-- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
-- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
-- **main()** (7 connections) — `tools/libretro_corpus.py`
-- **worker()** (7 connections) — `tools/libretro_sync_campaign.py`
-- **multiprocessing** (7 connections)
-- **apply()** (5 connections) — `tools/libretro_sync_campaign.py`
-- **h()** (5 connections) — `tools/libretro_sync_campaign.py`
-- **run_runahead()** (5 connections) — `tools/libretro_sync_campaign.py`
-- **make_core()** (4 connections) — `tools/libretro_sync_campaign.py`
-- **run_plain()** (4 connections) — `tools/libretro_sync_campaign.py`
-- **main()** (4 connections) — `tools/run_libretro.py`
-- **inputs()** (3 connections) — `tools/libretro_sync_campaign.py`
-- **contact_sheet()** (2 connections) — `tools/libretro_corpus.py`
-- **Campagne de compatibilité du cœur libretro sur une collection de disquettes.…** (1 connections) — `tools/libretro_corpus.py`
-- **Anticipation simulée ; rend la première trame où la RAM diffère de `ref`, ou…** (1 connections) — `tools/libretro_sync_campaign.py`
-- **Campagne de synchronisation du cœur libretro sur une collection de disquettes.…** (1 connections) — `tools/libretro_sync_campaign.py`
-- **Entrées, fonction de la trame seule : de quoi passer des écrans titres (Espace,…** (1 connections) — `tools/libretro_sync_campaign.py`
+- **AvTracker** (17 connections) — `src/core/Pacing.hpp`
+- **Av** (6 connections) — `src/core/Pacing.hpp`
+- **Change** (4 connections) — `src/core/Pacing.hpp`
+- **.onFrame()** (3 connections) — `src/core/Pacing.hpp`
+- **.same()** (3 connections) — `src/core/Pacing.hpp`
+- **.announced()** (2 connections) — `src/core/Pacing.hpp`
+- **.reset()** (1 connections) — `src/core/Pacing.hpp`
+- **armed_** (1 connections) — `src/core/Pacing.hpp`
+- **frameCycles** (1 connections) — `src/core/Pacing.hpp`
+- **height** (1 connections) — `src/core/Pacing.hpp`
+- **width** (1 connections) — `src/core/Pacing.hpp`
+- **candidate_** (1 connections) — `src/core/Pacing.hpp`
+- **Geometry** (1 connections) — `src/core/Pacing.hpp`
+- **None** (1 connections) — `src/core/Pacing.hpp`
+- **Timing** (1 connections) — `src/core/Pacing.hpp`
+- **kStable** (1 connections) — `src/core/Pacing.hpp`
+- **streak_** (1 connections) — `src/core/Pacing.hpp`
 
 ## Relationships
 
-- [Community 478](Community_478.md) (13 shared connections)
-- [Community 244](Community_244.md) (7 shared connections)
-- [Community 81](Community_81.md) (6 shared connections)
-- [Community 18](Community_18.md) (5 shared connections)
-- [Community 39](Community_39.md) (4 shared connections)
-- [Community 80](Community_80.md) (3 shared connections)
-- [Community 646](Community_646.md) (3 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 533](Community_533.md) (2 shared connections)
-- [Community 538](Community_538.md) (2 shared connections)
+- [Community 113](Community_113.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 728](Community_728.md) (1 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_corpus.py`
-- `tools/libretro_sync_campaign.py`
-- `tools/run_libretro.py`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 82 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 22 (81%)
+- INFERRED: 5 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

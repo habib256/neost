@@ -1,6 +1,6 @@
 # Community 147
 
-> 45 nodes
+> 47 nodes
 
 ## Key Concepts
 
@@ -19,6 +19,7 @@
 - **.wrw()** (2 connections) — `tests/falcon_ide_logic.cpp`
 - **.wrw()** (2 connections) — `tests/cdrom_logic.cpp`
 - **.rdw()** (2 connections) — `tests/cdrom_logic.cpp`
+- **FalconIde** (1 connections)
 - **Scheduler** (1 connections)
 - **CMD** (1 connections) — `tests/cdrom_logic.cpp`
 - **CNT** (1 connections) — `tests/cdrom_logic.cpp`
@@ -28,14 +29,14 @@
 - **DATA** (1 connections) — `tests/cdrom_logic.cpp`
 - **ERR** (1 connections) — `tests/cdrom_logic.cpp`
 - **HEAD** (1 connections) — `tests/cdrom_logic.cpp`
-- **ide** (1 connections) — `tests/cdrom_logic.cpp`
-- *... and 20 more nodes in this community*
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 64](Community_64.md) (9 shared connections)
-- [Community 24](Community_24.md) (4 shared connections)
+- [Community 64](Community_64.md) (7 shared connections)
 - [Community 405](Community_405.md) (2 shared connections)
+- [Community 451](Community_451.md) (2 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
 
 ## Source Files
 

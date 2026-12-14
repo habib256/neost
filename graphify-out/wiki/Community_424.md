@@ -1,51 +1,64 @@
 # Community 424
 
-> 13 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
+- **iterator** (27 connections)
+- **stx_absent_track_logic.cpp** (23 connections) — `tests/stx_absent_track_logic.cpp`
+- **stx_sector_dam_logic.cpp** (18 connections) — `tests/stx_sector_dam_logic.cpp`
+- **StxImage.hpp** (16 connections) — `src/io/StxImage.hpp`
 - **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
+- **testStxSectorDam()** (9 connections) — `tests/stx_sector_dam_logic.cpp`
+- **KioskMenu.hpp** (9 connections) — `src/gui/KioskMenu.hpp`
+- **KioskMenu.hpp** (9 connections) — `src/gui/KioskMenu.hpp`
+- **testStxAbsentTrack()** (8 connections) — `tests/stx_absent_track_logic.cpp`
 - **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
-- **cassert** (7 connections)
+- **KioskKey** (5 connections) — `src/gui/KioskMenu.hpp`
+- **Checks** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
 - **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
-- **.sectorsCountView()** (4 connections) — `src/io/StxImage.hpp`
+- **shared_probe.cpp** (5 connections) — `tests/shared_probe.cpp`
+- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **kioskMoveKey()** (4 connections) — `src/gui/KioskMenu.hpp`
+- **formatFlux()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **hatariCompatibleExtraBlocks()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **sectorIs()** (4 connections) — `tests/stx_absent_track_logic.cpp`
 - **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
+- **pattern()** (3 connections) — `tests/stx_absent_track_logic.cpp`
+- **formattedTrack()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
 - **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
 - **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **vector** (3 connections)
-- **MoiraCore68000.cpp** (1 connections) — `extern/moira/Moira/MoiraCore68000.cpp`
-- **MoiraCore68010.cpp** (1 connections) — `extern/moira/Moira/MoiraCore68010.cpp`
-- **MoiraCore68020.cpp** (1 connections) — `extern/moira/Moira/MoiraCore68020.cpp`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (6 shared connections)
-- [Community 127](Community_127.md) (4 shared connections)
-- [Community 16](Community_16.md) (4 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
-- [Community 74](Community_74.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 405](Community_405.md) (28 shared connections)
+- [Community 573](Community_573.md) (16 shared connections)
+- [Community 319](Community_319.md) (10 shared connections)
+- [Community 696](Community_696.md) (4 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
+- [Community 104](Community_104.md) (3 shared connections)
+- [Community 158](Community_158.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 122](Community_122.md) (2 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraCore68000.cpp`
-- `extern/moira/Moira/MoiraCore68010.cpp`
-- `extern/moira/Moira/MoiraCore68020.cpp`
-- `extern/moira/Moira/MoiraCore_cpp.h`
+- `src/gui/KioskMenu.hpp`
 - `src/io/StxImage.hpp`
+- `tests/shared_probe.cpp`
+- `tests/stx_absent_track_logic.cpp`
+- `tests/stx_sector_dam_logic.cpp`
 - `tests/stx_writetrack_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (92%)
-- INFERRED: 4 (8%)
+- EXTRACTED: 155 (96%)
+- INFERRED: 6 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

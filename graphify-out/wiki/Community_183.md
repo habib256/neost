@@ -1,59 +1,59 @@
 # Community 183
 
-> 23 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **InputCallbacks.cpp** (21 connections) — `src/gui/InputCallbacks.cpp`
-- **GLFWwindow** (11 connections)
-- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
-- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
-- **onKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **onMouseButton()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **hostButtonDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
-- **hostKeyDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
-- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
-- **heatMapClaimsKey()** (4 connections) — `src/gui/HeatMapWindow.cpp`
-- **hostSetCursorMode()** (4 connections) — `src/gui/InputCallbacks.cpp`
-- **hostWindowFocused()** (4 connections) — `src/gui/InputCallbacks.cpp`
-- **mouseReachesSt()** (3 connections) — `src/gui/InputCallbacks.cpp`
-- **Machine** (3 connections)
-- **holdKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
-- **releaseHeldKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
-- **sendKey()** (2 connections) — `src/gui/InputCallbacks.cpp`
-- **isArrow()** (2 connections) — `src/gui/KeyboardWindow.cpp`
-- **onGlfwError()** (1 connections) — `src/gui/InputCallbacks.cpp`
-- **Machine** (1 connections)
+- **HayesModem.cpp** (37 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
+- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
+- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
+- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
+- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
+- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
+- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
+- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
+- **.out()** (7 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
+- **string** (7 connections)
+- **dial_** (6 connections) — `src/net/HayesModem.hpp`
+- **.dropIncoming()** (6 connections) — `src/net/HayesModem.hpp`
+- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
+- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
+- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
+- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
+- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
+- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::~HayesModem()** (3 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 54](Community_54.md) (18 shared connections)
-- [Community 304](Community_304.md) (5 shared connections)
-- [Community 745](Community_745.md) (4 shared connections)
+- [Community 56](Community_56.md) (25 shared connections)
+- [Community 510](Community_510.md) (9 shared connections)
+- [Community 472](Community_472.md) (5 shared connections)
 - [Community 573](Community_573.md) (4 shared connections)
-- [Community 216](Community_216.md) (3 shared connections)
-- [Community 413](Community_413.md) (3 shared connections)
+- [Community 47](Community_47.md) (3 shared connections)
+- [Community 196](Community_196.md) (3 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
 - [Community 405](Community_405.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 634](Community_634.md) (1 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
+- [Community 608](Community_608.md) (2 shared connections)
+- [Community 227](Community_227.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/AppLoop.cpp`
-- `src/gui/HeatMapWindow.cpp`
-- `src/gui/InputCallbacks.cpp`
-- `src/gui/KeyboardWindow.cpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (64%)
-- INFERRED: 31 (36%)
+- EXTRACTED: 93 (73%)
+- INFERRED: 35 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,29 +1,31 @@
 # Community 760
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **assemble()** (7 connections) — `tools/run_falcon_dsp.py`
-- **emit()** (3 connections) — `tools/run_falcon_dsp.py`
-- **pcrel()** (3 connections) — `tools/run_falcon_dsp.py`
-- **xbios()** (2 connections) — `tools/run_falcon_dsp.py`
-- **Texte du PRG (mots 68000), adresses PC-relatives résolues ici.** (1 connections) — `tools/run_falcon_dsp.py`
+- **Kind** (10 connections) — `tests/ipf_image_logic.cpp`
+- **BAD_DATA_CRC** (1 connections) — `tests/ipf_image_logic.cpp`
+- **BAD_ID_CRC** (1 connections) — `tests/ipf_image_logic.cpp`
+- **DELETED** (1 connections) — `tests/ipf_image_logic.cpp`
+- **NO_DAM** (1 connections) — `tests/ipf_image_logic.cpp`
+- **NORMAL** (1 connections) — `tests/ipf_image_logic.cpp`
+- **WEAK** (1 connections) — `tests/ipf_image_logic.cpp`
+- **WEAK_BYTE** (1 connections) — `tests/ipf_image_logic.cpp`
 
 ## Relationships
 
-- [Community 139](Community_139.md) (2 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
+- [Community 78](Community_78.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_dsp.py`
+- `tests/ipf_image_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

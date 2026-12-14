@@ -7,10 +7,10 @@
 - **State** (18 connections) — `src/libretro/Osk.cpp`
 - **Help** (5 connections) — `src/libretro/Osk.cpp`
 - **Shot** (4 connections) — `src/libretro/Osk.cpp`
-- **Media** (2 connections) — `src/libretro/Osk.cpp`
 - **bottom** (1 connections) — `src/libretro/Osk.cpp`
 - **cursor** (1 connections) — `src/libretro/Osk.cpp`
 - **Controls** (1 connections) — `src/libretro/Osk.cpp`
+- **Media** (1 connections) — `src/libretro/Osk.cpp`
 - **Off** (1 connections) — `src/libretro/Osk.cpp`
 - **Performance** (1 connections) — `src/libretro/Osk.cpp`
 - **l3Count** (1 connections) — `src/libretro/Osk.cpp`
@@ -33,7 +33,6 @@
 ## Relationships
 
 - [Community 586](Community_586.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
@@ -41,7 +40,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 26 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

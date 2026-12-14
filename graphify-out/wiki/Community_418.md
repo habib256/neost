@@ -1,39 +1,33 @@
 # Community 418
 
-> 14 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **ComposeParams** (22 connections) — `src/core/HeatMapView.hpp`
-- **changed** (1 connections) — `src/core/HeatMapView.hpp`
-- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
-- **heat** (1 connections) — `src/core/HeatMapView.hpp`
-- **layout** (1 connections) — `src/core/HeatMapView.hpp`
-- **levels** (1 connections) — `src/core/HeatMapView.hpp`
-- **map** (1 connections) — `src/core/HeatMapView.hpp`
-- **maxCount** (1 connections) — `src/core/HeatMapView.hpp`
-- **now** (1 connections) — `src/core/HeatMapView.hpp`
-- **show** (1 connections) — `src/core/HeatMapView.hpp`
-- **t** (1 connections) — `src/core/HeatMapView.hpp`
-- **viewH** (1 connections) — `src/core/HeatMapView.hpp`
-- **viewW** (1 connections) — `src/core/HeatMapView.hpp`
-- **HeatMap** (1 connections)
+- **Échelle des références** (10 connections) — `docs/REFERENCE_LADDER.md`
+- **Les verdicts hors étalons pixel** (2 connections) — `docs/REFERENCE_LADDER.md`
+- **Ce que le modèle confirme déjà** (1 connections) — `docs/REFERENCE_LADDER.md`
+- **L'échelon `rtl`** (1 connections) — `docs/REFERENCE_LADDER.md`
+- **Les documents primaires** (1 connections) — `docs/REFERENCE_LADDER.md`
+- **Les règles d'arbitrage** (1 connections) — `docs/REFERENCE_LADDER.md`
+- **Les échelons** (1 connections) — `docs/REFERENCE_LADDER.md`
+- **Quand le RTL se trompe (2026-11-04)** (1 connections) — `docs/REFERENCE_LADDER.md`
+- **Quand une fiche lue à la lettre bloque le logiciel réel (2026-11-04)** (1 connections) — `docs/REFERENCE_LADDER.md`
+- **Sans machine réelle** (1 connections) — `docs/REFERENCE_LADDER.md`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (4 shared connections)
-- [Community 65](Community_65.md) (3 shared connections)
-- [Community 745](Community_745.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `docs/REFERENCE_LADDER.md`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (91%)
+- INFERRED: 1 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

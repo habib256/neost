@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - **.dsp_calc_ea()** (26 connections) — `src/io/Dsp56001Disasm.cpp`
-- **.dsp_jclr_ea()** (3 connections) — `src/io/Dsp56001Disasm.cpp`
+- **.dsp_jsclr_ea()** (3 connections) — `src/io/Dsp56001Disasm.cpp`
 - **.dsp_jsr_ea()** (2 connections) — `src/io/Dsp56001Disasm.cpp`
 - **.dsp_lua()** (2 connections) — `src/io/Dsp56001Disasm.cpp`
 - **.dsp_movec_ea()** (2 connections) — `src/io/Dsp56001Disasm.cpp`

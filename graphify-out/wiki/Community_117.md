@@ -1,60 +1,53 @@
 # Community 117
 
-> 36 nodes
+> 55 nodes
 
 ## Key Concepts
 
-- **MachinePreset** (28 connections) — `src/core/MachinePresets.hpp`
-- **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
-- **PresetMonitor** (8 connections) — `src/core/MachinePresets.hpp`
-- **pickTosForPreset()** (8 connections) — `src/core/MachinePresets.cpp`
-- **matchMachinePreset()** (7 connections) — `src/core/MachinePresets.cpp`
-- **ramOf()** (6 connections) — `src/core/MachinePresets.cpp`
-- **presetQuery()** (6 connections) — `src/web/main_web.cpp`
-- **atariRank()** (5 connections) — `src/core/MachinePresets.cpp`
-- **presetHasFpuSocket()** (4 connections) — `src/core/MachinePresets.cpp`
-- **findMachinePreset()** (3 connections) — `src/core/MachinePresets.cpp`
-- **machinePresets()** (3 connections) — `src/core/MachinePresets.cpp`
-- **neost_boot_rom()** (3 connections) — `src/web/main_web.cpp`
-- **size_t** (3 connections)
-- **2026-12-09 — Modèles en un clic, résolution de démarrage du Falcon** (3 connections) — `CHANGELOG.md`
-- **presetFalconMonitorId()** (2 connections) — `src/core/MachinePresets.cpp`
-- **string** (1 connections)
-- **vector** (1 connections)
-- **string** (1 connections)
-- **emuTosOnly** (1 connections) — `src/core/MachinePresets.hpp`
-- **falconBootMode** (1 connections) — `src/core/MachinePresets.hpp`
-- **falconCpu** (1 connections) — `src/core/MachinePresets.hpp`
-- **falconMhz** (1 connections) — `src/core/MachinePresets.hpp`
-- **fastRamMiB** (1 connections) — `src/core/MachinePresets.hpp`
-- **fpu** (1 connections) — `src/core/MachinePresets.hpp`
-- **fpuModel** (1 connections) — `src/core/MachinePresets.hpp`
-- *... and 11 more nodes in this community*
+- **** (60 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80** (39 connections) — `src/io/SoftFloatFpsp.hpp`
+- **float_status** (37 connections) — `src/io/SoftFloatFpsp.hpp`
+- **packFloatx80()** (27 connections) — `src/io/SoftFloatFpsp.hpp`
+- **propagateFloatx80NaNOneArg()** (25 connections) — `src/io/SoftFloatFpsp.hpp`
+- **extractFloatx80Exp()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
+- **extractFloatx80Frac()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
+- **extractFloatx80Sign()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
+- **float_raise()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_etox()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_logn()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
+- **float64_to_floatx80()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_lognp1()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_sinh()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **resetPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **setPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **float32_to_floatx80()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_add()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_etoxm1()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_mul()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_tan()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_acos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_asin()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_atan()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_cos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 415](Community_415.md) (9 shared connections)
-- [Community 68](Community_68.md) (5 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 15](Community_15.md) (15 shared connections)
+- [Community 791](Community_791.md) (3 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 233](Community_233.md) (1 shared connections)
+- [Community 644](Community_644.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/MachinePresets.cpp`
-- `src/core/MachinePresets.hpp`
-- `src/web/main_web.cpp`
+- `src/io/SoftFloatFpsp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 65 (88%)
-- INFERRED: 9 (12%)
+- EXTRACTED: 469 (97%)
+- INFERRED: 15 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

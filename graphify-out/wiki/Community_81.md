@@ -1,60 +1,59 @@
 # Community 81
 
-> 50 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **Core** (39 connections) — `tools/libretro_frontend.py`
-- **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
-- **case_installed_hard_disks()** (13 connections) — `tools/run_libretro.py`
-- **sandbox()** (13 connections) — `tools/run_libretro.py`
-- **.load()** (11 connections) — `tools/libretro_frontend.py`
-- **.run()** (11 connections) — `tools/libretro_frontend.py`
-- **run_one()** (10 connections) — `tools/libretro_corpus.py`
-- **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
-- **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
-- **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
-- **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
-- **.close()** (7 connections) — `tools/libretro_frontend.py`
-- **free_program()** (7 connections) — `tools/run_libretro.py`
-- **.load_state()** (6 connections) — `tools/libretro_frontend.py`
-- **.save_state()** (6 connections) — `tools/libretro_frontend.py`
-- **child()** (6 connections) — `tools/libretro_fuzz.py`
-- **Log** (5 connections) — `tools/libretro_fuzz.py`
-- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
-- **.key()** (3 connections) — `tools/libretro_frontend.py`
-- **.ram()** (3 connections) — `tools/libretro_frontend.py`
-- **.set_option()** (3 connections) — `tools/libretro_frontend.py`
-- **.tap()** (3 connections) — `tools/libretro_frontend.py`
-- **.touch()** (3 connections) — `tools/libretro_frontend.py`
-- **bars_program()** (3 connections) — `tools/run_libretro.py`
-- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
-- *... and 25 more nodes in this community*
+- **Nova** (28 connections) — `src/io/Nova.hpp`
+- **Nova.cpp** (20 connections) — `src/io/Nova.cpp`
+- **.render()** (10 connections) — `src/io/Nova.hpp`
+- **.peekMemory()** (7 connections) — `src/io/Nova.hpp`
+- **.resetNova()** (7 connections) — `src/core/Bus.hpp`
+- **.planarAccess()** (6 connections) — `src/io/Nova.hpp`
+- **.readMemory()** (6 connections) — `src/io/Nova.hpp`
+- **.memoryOffset()** (5 connections) — `src/io/Nova.hpp`
+- **.readPlanes()** (5 connections) — `src/io/Nova.hpp`
+- **.writeMemory()** (5 connections) — `src/io/Nova.hpp`
+- **.readPort()** (4 connections) — `src/io/Nova.hpp`
+- **.setEnabled()** (4 connections) — `src/io/Nova.hpp`
+- **.writePort()** (4 connections) — `src/io/Nova.hpp`
+- **.attributeColor()** (3 connections) — `src/io/Nova.hpp`
+- **.packed()** (3 connections) — `src/io/Nova.hpp`
+- **.reset()** (3 connections) — `src/io/Nova.hpp`
+- **.enabled()** (3 connections) — `src/io/Nova.hpp`
+- **Nova::planarAccess()** (3 connections) — `src/io/Nova.cpp`
+- **.unlocked()** (3 connections) — `src/io/Nova.hpp`
+- **Nova::packed()** (2 connections) — `src/io/Nova.cpp`
+- **argb()** (2 connections) — `src/io/Nova.cpp`
+- **expand5()** (2 connections) — `src/io/Nova.cpp`
+- **expand6()** (2 connections) — `src/io/Nova.cpp`
+- **.packed()** (1 connections) — `src/io/Nova.hpp`
+- **.planarAccess()** (1 connections) — `src/io/Nova.hpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (14 shared connections)
-- [Community 39](Community_39.md) (7 shared connections)
-- [Community 214](Community_214.md) (6 shared connections)
-- [Community 80](Community_80.md) (6 shared connections)
-- [Community 58](Community_58.md) (6 shared connections)
-- [Community 182](Community_182.md) (5 shared connections)
-- [Community 206](Community_206.md) (4 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 749](Community_749.md) (1 shared connections)
+- [Community 556](Community_556.md) (9 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
+- [Community 497](Community_497.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_corpus.py`
-- `tools/libretro_frontend.py`
-- `tools/libretro_fuzz.py`
-- `tools/run_libretro.py`
+- `src/core/Bus.hpp`
+- `src/io/Nova.cpp`
+- `src/io/Nova.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 101 (70%)
-- INFERRED: 43 (30%)
+- EXTRACTED: 57 (67%)
+- INFERRED: 28 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

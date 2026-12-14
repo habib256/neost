@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - **Six relevés du fer attendent encore NeoST** (10 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
-- **.dacTable()** (7 connections) — `src/core/YM2149.hpp`
+- **.dacTable()** (9 connections) — `src/core/YM2149.hpp`
 - **Trois relevés ST/STE nouveaux départagent déjà NeoST et Hatari** (4 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
 - **rapport.md** (2 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
 - **Le son : loi de volume YM et fréquence DMA** (2 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
@@ -21,7 +21,8 @@
 
 ## Relationships
 
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
 - [Community 13](Community_13.md) (1 shared connections)
 - [Community 676](Community_676.md) (1 shared connections)
 - [Community 686](Community_686.md) (1 shared connections)
@@ -35,8 +36,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 15 (71%)
-- INFERRED: 6 (29%)
+- EXTRACTED: 15 (65%)
+- INFERRED: 8 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

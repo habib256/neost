@@ -1,59 +1,43 @@
 # Community 419
 
-> 22 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Audio.cpp** (17 connections) — `src/audio/Audio.cpp`
-- **AudioMix.hpp** (17 connections) — `src/core/AudioMix.hpp`
-- **Audio.hpp** (15 connections) — `src/audio/Audio.hpp`
-- **Audio.hpp** (12 connections) — `src/audio/Audio.hpp`
-- **DriveSound.cpp** (10 connections) — `src/audio/DriveSound.cpp`
-- **SampleRing.hpp** (10 connections) — `src/audio/SampleRing.hpp`
-- **AudioMix.hpp** (10 connections) — `src/core/AudioMix.hpp`
-- **FrameMixBuffers** (8 connections) — `src/core/AudioMix.hpp`
-- **GmSynth** (4 connections) — `src/audio/Audio.hpp`
-- **Mt32Synth** (4 connections) — `src/audio/Audio.hpp`
-- **Crossbar** (3 connections) — `src/core/AudioMix.hpp`
-- **DmaSound** (3 connections) — `src/audio/Audio.hpp`
-- **YM2149** (3 connections) — `src/audio/Audio.hpp`
-- **dataCallback()** (3 connections) — `src/audio/Audio.cpp`
-- **DmaSound** (2 connections) — `src/core/AudioMix.hpp`
-- **YM2149** (2 connections) — `src/core/AudioMix.hpp`
-- **miniaudio** (2 connections)
-- **vector** (1 connections)
-- **ma_device** (1 connections)
-- **ma_uint32** (1 connections)
-- **st** (1 connections) — `src/core/AudioMix.hpp`
-- **ym** (1 connections) — `src/core/AudioMix.hpp`
+- **case_drive_overlay()** (12 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_a_disconnect()** (8 connections) — `tools/run_libretro.py`
+- **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
+- **case_personal_save_floppy()** (5 connections) — `tools/run_libretro.py`
+- **_floppy_probe_result()** (5 connections) — `tools/run_libretro.py`
+- **_env()** (4 connections) — `tools/run_libretro.py`
+- **badge()** (2 connections) — `tools/run_libretro.py`
+- **_env()** (2 connections) — `tools/run_libretro.py`
+- **pixels()** (2 connections) — `tools/run_libretro.py`
+- **color()** (1 connections) — `tools/run_libretro.py`
+- **Super, puis XBIOS 8 (lecture) ou 9 (écriture), piste 79, secteur 9. D0 est…** (1 connections) — `tools/run_libretro.py`
+- **Un SF354 ignore la seconde face, indépendamment de la géométrie du média.** (1 connections) — `tools/run_libretro.py`
+- **Une M3U débranche A. Disc Control pilote B et la reprise conserve le tiroir.** (1 connections) — `tools/run_libretro.py`
+- **La languette déclarée suit le média après échange et reprise de l'état.** (1 connections) — `tools/run_libretro.py`
+- **Une disquette de sauvegarde formatée et persistante, isolée par contenu.** (1 connections) — `tools/run_libretro.py`
+- **Les témoins vidéo suivent un accès réel et le tiroir, sans interface LED.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (16 shared connections)
-- [Community 94](Community_94.md) (15 shared connections)
-- [Community 127](Community_127.md) (12 shared connections)
-- [Community 405](Community_405.md) (9 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 150](Community_150.md) (2 shared connections)
-- [Community 442](Community_442.md) (2 shared connections)
-- [Community 296](Community_296.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
-- [Community 609](Community_609.md) (1 shared connections)
+- [Community 646](Community_646.md) (16 shared connections)
+- [Community 408](Community_408.md) (5 shared connections)
+- [Community 114](Community_114.md) (3 shared connections)
+- [Community 212](Community_212.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.cpp`
-- `src/audio/Audio.hpp`
-- `src/audio/DriveSound.cpp`
-- `src/audio/SampleRing.hpp`
-- `src/core/AudioMix.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 100 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 46 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

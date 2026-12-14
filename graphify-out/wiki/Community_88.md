@@ -1,50 +1,55 @@
 # Community 88
 
-> 29 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **RuntimeOptions** (19 connections) — `src/libretro/neost_libretro.cpp`
-- **Framing** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **FloppyIndicators** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **VideoDouble** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **driveSound** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **driveVolume** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **fastFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Activity** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Off** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Status** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Active** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Adaptive** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Crop240** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Crop270** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Full** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **haltResetRepeat** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **haltResetSeconds** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **highPass** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **hostKeyboard** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **hostMouse** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **lowPass** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **midiOut** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **mouseHostGain** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **mousePadGain** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **mouseStick** (1 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 4 more nodes in this community*
+- **NfVdi** (20 connections) — `src/core/NfVdi.hpp`
+- **.display()** (10 connections) — `src/core/NatFeats.hpp`
+- **.serialize()** (8 connections) — `src/core/NfVdi.hpp`
+- **testNfVdi()** (7 connections) — `tests/nfvdi_logic.cpp`
+- **.pixels()** (6 connections) — `src/core/NfVdi.hpp`
+- **.reset()** (4 connections) — `src/core/NfVdi.hpp`
+- **.setResolution()** (4 connections) — `src/core/NfVdi.hpp`
+- **vector** (4 connections)
+- **.argb()** (3 connections) — `src/core/NfVdi.hpp`
+- **.active()** (3 connections) — `src/core/NfVdi.hpp`
+- **.width()** (3 connections) — `src/core/NfVdi.hpp`
+- **.height()** (2 connections) — `src/core/NfVdi.hpp`
+- **vector** (1 connections)
+- **StateArchive** (1 connections)
+- **depth_** (1 connections) — `src/core/NfVdi.hpp`
+- **dirty_** (1 connections) — `src/core/NfVdi.hpp`
+- **native_** (1 connections) — `src/core/NfVdi.hpp`
+- **open_** (1 connections) — `src/core/NfVdi.hpp`
+- **palette_** (1 connections) — `src/core/NfVdi.hpp`
+- **rendered_** (1 connections) — `src/core/NfVdi.hpp`
 
 ## Relationships
 
-- [Community 191](Community_191.md) (1 shared connections)
-- [Community 693](Community_693.md) (1 shared connections)
-- [Community 697](Community_697.md) (1 shared connections)
+- [Community 58](Community_58.md) (11 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 628](Community_628.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 504](Community_504.md) (2 shared connections)
+- [Community 556](Community_556.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
+- [Community 470](Community_470.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/core/NatFeats.hpp`
+- `src/core/NfVdi.hpp`
+- `tests/nfvdi_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 34 (62%)
+- INFERRED: 21 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

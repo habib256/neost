@@ -1,58 +1,62 @@
 # Community 165
 
-> 25 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **bus030_logic.cpp** (21 connections) — `tests/bus030_logic.cpp`
-- **testBus030Cycles()** (18 connections) — `tests/bus030_logic.cpp`
-- **romWith()** (17 connections) — `tests/bus030_logic.cpp`
-- **stepTimes()** (17 connections) — `tests/bus030_logic.cpp`
-- **expect()** (15 connections) — `tests/bus030_logic.cpp`
-- **testFalconMoveCache()** (8 connections) — `tests/bus030_logic.cpp`
-- **testFalconDspWordRead()** (7 connections) — `tests/bus030_logic.cpp`
-- **testFalconFieaCache()** (6 connections) — `tests/bus030_logic.cpp`
-- **testFalconFullFormatCache()** (6 connections) — `tests/bus030_logic.cpp`
-- **testFalconOperands()** (6 connections) — `tests/bus030_logic.cpp`
-- **testTtCompareDisplacement()** (6 connections) — `tests/bus030_logic.cpp`
-- **testTtImmediateRegister()** (6 connections) — `tests/bus030_logic.cpp`
-- **testTtMovepStRam()** (6 connections) — `tests/bus030_logic.cpp`
-- **testTtSubroutineStack()** (6 connections) — `tests/bus030_logic.cpp`
-- **testFalcon()** (5 connections) — `tests/bus030_logic.cpp`
-- **testFalconCacheCase()** (5 connections) — `tests/bus030_logic.cpp`
-- **testFalconDspStreamResume()** (5 connections) — `tests/bus030_logic.cpp`
-- **testFalconDspWordWrite()** (5 connections) — `tests/bus030_logic.cpp`
-- **testTt()** (5 connections) — `tests/bus030_logic.cpp`
-- **Machine** (5 connections)
-- **2026-12-10 — MOVE du 68030 au tableau du manuel, port du DSP recalé** (3 connections) — `CHANGELOG.md`
-- **MC68030, comparaisons et appels de sous-programmes (2026-12-11)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **initializer_list** (2 connections)
-- **vector** (2 connections)
-- **2026-12-04 — Cycles de bus du 68030 sur le Falcon et le TT** (2 connections) — `CHANGELOG.md`
+- **Machine::wireCrossbar()** (23 connections) — `src/core/Machine.cpp`
+- **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
+- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
+- **.attachSsi()** (5 connections) — `src/io/Dsp56001.hpp`
+- **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.setSndintLevel()** (4 connections) — `src/io/Mfp.hpp`
+- **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
+- **.adcSamplesPsg()** (3 connections) — `src/core/Crossbar.hpp`
+- **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
+- **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
+- **function** (1 connections)
+- **Dsp56001** (1 connections)
+- **YM2149** (1 connections)
+- **acc_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **accN_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **dc_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **kHpfPerStep** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **kMaxStepsPerSample** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **last_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **primed_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **step_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **ym_** (1 connections) — `src/core/PsgAdcTap.hpp`
 
 ## Relationships
 
-- [Community 247](Community_247.md) (8 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 112](Community_112.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
-- [Community 353](Community_353.md) (1 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 133](Community_133.md) (7 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 696](Community_696.md) (3 shared connections)
+- [Community 179](Community_179.md) (2 shared connections)
+- [Community 167](Community_167.md) (2 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `extern/moira/NEOST_VENDOR.md`
-- `tests/bus030_logic.cpp`
+- `src/core/Crossbar.hpp`
+- `src/core/Machine.cpp`
+- `src/core/PsgAdcTap.hpp`
+- `src/io/Dsp56001.hpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 88 (85%)
-- INFERRED: 16 (15%)
+- EXTRACTED: 41 (58%)
+- INFERRED: 30 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

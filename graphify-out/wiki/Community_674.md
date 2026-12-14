@@ -1,28 +1,36 @@
 # Community 674
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **DebugWindows.hpp** (10 connections) — `src/gui/DebugWindows.hpp`
-- **App** (1 connections) — `src/gui/DebugWindows.hpp`
-- **Bus** (1 connections) — `src/gui/DebugWindows.hpp`
-- **Cpu68k** (1 connections) — `src/gui/DebugWindows.hpp`
-- **GLFWwindow** (1 connections) — `src/gui/DebugWindows.hpp`
-- **Machine** (1 connections) — `src/gui/DebugWindows.hpp`
+- **GmSynth.cpp** (17 connections) — `src/audio/GmSynth.cpp`
+- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
+- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
+- **GmSynth::panic()** (3 connections) — `src/audio/GmSynth.cpp`
+- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
+- **path** (2 connections)
+- **tsf** (2 connections)
+- **GmSynth::GmSynth()** (1 connections) — `src/audio/GmSynth.cpp`
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 573](Community_573.md) (3 shared connections)
+- [Community 195](Community_195.md) (7 shared connections)
 - [Community 405](Community_405.md) (2 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
+- [Community 560](Community_560.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/DebugWindows.hpp`
+- `src/audio/GmSynth.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 26 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

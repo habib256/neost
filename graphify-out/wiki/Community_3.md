@@ -1,76 +1,67 @@
 # Community 3
 
-> 160 nodes
+> 71 nodes
 
 ## Key Concepts
 
-- **struct** (232 connections)
-- **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
-- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
-- **build()** (10 connections) — `tools/make_selftest_cart.py`
-- **read_smf()** (10 connections) — `tools/midi_compare.py`
-- **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
-- **parse()** (10 connections) — `tools/midi_simplify.py`
-- **make_cycle_bench.py** (10 connections) — `tools/make_cycle_bench.py`
-- **make_floppy.py** (10 connections) — `tools/make_floppy.py`
-- **build()** (9 connections) — `tools/midi_simplify.py`
-- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
-- **fix_short_reloc.py** (9 connections) — `tools/fix_short_reloc.py`
-- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
-- **make_respulse_test.py** (9 connections) — `tools/make_respulse_test.py`
-- **compare()** (8 connections) — `tools/midi_compare.py`
-- **make_blitter_test.py** (8 connections) — `tools/make_blitter_test.py`
-- **make_digidrum_test.py** (8 connections) — `tools/make_digidrum_test.py`
-- **make_dmasnd_poll_test.py** (8 connections) — `tools/make_dmasnd_poll_test.py`
-- **make_mfp_poll_test.py** (8 connections) — `tools/make_mfp_poll_test.py`
-- **make_overscan_test.py** (8 connections) — `tools/make_overscan_test.py`
-- **make_spec512_view.py** (8 connections) — `tools/make_spec512_view.py`
-- **make_trace_odd_test.py** (8 connections) — `tools/make_trace_odd_test.py`
-- **read_log()** (7 connections) — `tools/midi_compare.py`
-- **wr_vlq()** (7 connections) — `tools/midi_compare.py`
-- **main()** (7 connections) — `tools/midi_simplify.py`
-- *... and 135 more nodes in this community*
+- **Asm** (41 connections) — `tools/make_usatan_test.py`
+- **make_usatan_test.py** (18 connections) — `tools/make_usatan_test.py`
+- **build_floppy()** (17 connections) — `tools/make_usatan_test.py`
+- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
+- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
+- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
+- **make_netusbee_test.py** (11 connections) — `tools/make_netusbee_test.py`
+- **run_netusbee_boot.py** (11 connections) — `tools/run_netusbee_boot.py`
+- **main()** (10 connections) — `tools/check_server_media.py`
+- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
+- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
+- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
+- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
+- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
+- **.w()** (8 connections) — `tools/make_usatan_test.py`
+- **main()** (8 connections) — `tools/run_netusbee_boot.py`
+- **build()** (7 connections) — `tools/make_netusbee_test.py`
+- **build()** (7 connections) — `tools/make_usatan_hd.py`
+- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
+- **.l32()** (6 connections) — `tools/make_usatan_test.py`
+- **Session** (5 connections) — `tools/check_server_media.py`
+- **cartridge()** (5 connections) — `tools/make_mfp_iack_probe.py`
+- **prg()** (5 connections) — `tools/make_mfp_iack_probe.py`
+- **build_prg()** (5 connections) — `tools/make_net_test.py`
+- **write_fs()** (5 connections) — `tools/make_usatan_test.py`
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [Community 52](Community_52.md) (52 shared connections)
-- [Community 32](Community_32.md) (25 shared connections)
-- [Community 18](Community_18.md) (19 shared connections)
-- [Community 533](Community_533.md) (19 shared connections)
-- [Community 42](Community_42.md) (15 shared connections)
-- [Community 19](Community_19.md) (15 shared connections)
-- [Community 204](Community_204.md) (12 shared connections)
-- [Community 327](Community_327.md) (10 shared connections)
-- [Community 478](Community_478.md) (8 shared connections)
-- [Community 538](Community_538.md) (8 shared connections)
-- [Community 212](Community_212.md) (8 shared connections)
-- [Community 61](Community_61.md) (7 shared connections)
+- [Community 32](Community_32.md) (20 shared connections)
+- [Community 19](Community_19.md) (12 shared connections)
+- [Community 389](Community_389.md) (8 shared connections)
+- [Community 478](Community_478.md) (6 shared connections)
+- [Community 327](Community_327.md) (6 shared connections)
+- [Community 42](Community_42.md) (5 shared connections)
+- [Community 23](Community_23.md) (4 shared connections)
+- [Community 30](Community_30.md) (3 shared connections)
+- [Community 204](Community_204.md) (3 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 206](Community_206.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/fix_short_reloc.py`
-- `tools/make_blitter_test.py`
-- `tools/make_cycle_bench.py`
-- `tools/make_digidrum_test.py`
-- `tools/make_dmasnd_poll_test.py`
-- `tools/make_dmasnd_test.py`
-- `tools/make_floppy.py`
-- `tools/make_mfp_poll_test.py`
-- `tools/make_overscan_test.py`
-- `tools/make_poll_entry_test.py`
-- `tools/make_respulse_test.py`
-- `tools/make_scroll_test.py`
-- `tools/make_selftest_cart.py`
-- `tools/make_spec512_view.py`
-- `tools/make_trace_odd_test.py`
-- `tools/midi_compare.py`
-- `tools/midi_simplify.py`
+- `tools/check_server_media.py`
+- `tools/make_gemdos_irq_test.py`
+- `tools/make_mfp_iack_probe.py`
+- `tools/make_net_test.py`
+- `tools/make_netusbee_test.py`
+- `tools/make_reloc_probe.py`
+- `tools/make_usatan_hd.py`
+- `tools/make_usatan_test.py`
+- `tools/run_netusbee_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 490 (93%)
-- INFERRED: 39 (7%)
+- EXTRACTED: 213 (95%)
+- INFERRED: 11 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

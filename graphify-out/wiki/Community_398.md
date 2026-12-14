@@ -1,34 +1,34 @@
 # Community 398
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **WrittenTrack.cpp** (7 connections) — `src/io/WrittenTrack.cpp`
-- **decode()** (6 connections) — `src/io/WrittenTrack.cpp`
-- **parseReadback()** (5 connections) — `src/io/WrittenTrack.cpp`
-- **readback()** (5 connections) — `src/io/WrittenTrack.cpp`
-- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
-- **vector** (4 connections)
-- **Sector** (4 connections)
-- **A4. READ TRACK : le premier $A1 d'une synchro ne se relit jamais $A1** (3 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
-- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
+- **HostFsTest** (11 connections) — `tests/nfhostfs_logic.cpp`
+- **.call()** (3 connections) — `tests/nfhostfs_logic.cpp`
+- **.put()** (2 connections) — `tests/nfhostfs_logic.cpp`
+- **.expect()** (1 connections) — `tests/nfhostfs_logic.cpp`
+- **.get()** (1 connections) — `tests/nfhostfs_logic.cpp`
+- **.name()** (1 connections) — `tests/nfhostfs_logic.cpp`
+- **array** (1 connections)
+- **NfHostFs** (1 connections)
+- **failures** (1 connections) — `tests/nfhostfs_logic.cpp`
+- **host** (1 connections) — `tests/nfhostfs_logic.cpp`
+- **ram** (1 connections) — `tests/nfhostfs_logic.cpp`
 
 ## Relationships
 
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 561](Community_561.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
-- `src/io/WrittenTrack.cpp`
+- `tests/nfhostfs_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

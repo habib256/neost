@@ -22,21 +22,23 @@
 - **string** (2 connections)
 - **size_t** (2 connections)
 - **vector** (2 connections)
+- **page** (2 connections) — `src/gui/SettingsIndex.hpp`
 - **label** (1 connections) — `src/gui/SettingsIndex.hpp`
-- **page** (1 connections) — `src/gui/SettingsIndex.hpp`
 - **words** (1 connections) — `src/gui/SettingsIndex.hpp`
 - **rest** (1 connections) — `src/util/MediaTitle.hpp`
 - **title** (1 connections) — `src/util/MediaTitle.hpp`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (9 shared connections)
+- [Community 319](Community_319.md) (6 shared connections)
 - [Community 325](Community_325.md) (5 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
 - [Community 405](Community_405.md) (4 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
 - [Community 4](Community_4.md) (1 shared connections)
 - [Community 415](Community_415.md) (1 shared connections)
 - [Community 696](Community_696.md) (1 shared connections)
+- [Community 424](Community_424.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 51 (85%)
-- INFERRED: 9 (15%)
+- EXTRACTED: 51 (84%)
+- INFERRED: 10 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

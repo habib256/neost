@@ -1,29 +1,30 @@
 # Community 575
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Z7_C_IFACE_DECL()** (8 connections) — `extern/lzma/7zTypes.h`
-- **ISeekInStream** (1 connections)
-- **IByteIn** (1 connections)
-- **IByteOut** (1 connections)
-- **ICompressProgress** (1 connections)
-- **ILookInStream** (1 connections)
-- **ISeqInStream** (1 connections)
-- **ISeqOutStream** (1 connections)
+- **utcOffset()** (8 connections) — `src/core/NfHostFs.cpp`
+- **.dateTime()** (7 connections) — `src/core/NfHostFs.cpp`
+- **hostLocalTime()** (7 connections) — `src/core/NfHostFs.cpp`
+- **hostUtcOffset()** (6 connections) — `src/core/NfHostFs.cpp`
+- **packDosTime()** (5 connections) — `src/core/NfHostFs.cpp`
+- **time_t** (5 connections)
+- **time_t** (5 connections)
+- **tm** (2 connections)
+- **tm** (2 connections)
 
 ## Relationships
 
-- [Community 164](Community_164.md) (1 shared connections)
+- [Community 79](Community_79.md) (9 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zTypes.h`
+- `src/core/NfHostFs.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 28 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

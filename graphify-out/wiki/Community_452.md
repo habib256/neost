@@ -1,40 +1,40 @@
 # Community 452
 
-> 14 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **ErrorModeRig** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **testSccRxErrorMode()** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **scc_rx_error_mode_logic.cpp** (6 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.lockError()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.pending()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.pop()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.resetError()** (3 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.ErrorModeRig()** (2 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **main()** (2 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **Scc** (1 connections)
-- **channel** (1 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **scc** (1 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **HeatViewKey** (18 connections) — `src/gui/HeatMapWindowState.hpp`
+- **.operator==()** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **cumulative** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **epoch** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **frozen** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **h** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **horizon** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **layoutSig** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **maxRef** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **panX** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **panY** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **show** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **sx** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **sy** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **trail** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **w** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **zoom** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 
 ## Relationships
 
-- [Community 428](Community_428.md) (7 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 711](Community_711.md) (2 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
+- [Community 146](Community_146.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_rx_error_mode_logic.cpp`
+- `src/gui/HeatMapWindowState.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (76%)
-- INFERRED: 9 (24%)
+- EXTRACTED: 18 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

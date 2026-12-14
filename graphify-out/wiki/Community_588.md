@@ -1,38 +1,39 @@
 # Community 588
 
-> 14 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **UiCommand** (11 connections) — `src/gui/InfoWindows.hpp`
-- **drawCommandPalette()** (7 connections) — `src/gui/HelpWindows.cpp`
-- **lower()** (4 connections) — `src/gui/HelpWindows.cpp`
-- **rank()** (4 connections) — `src/gui/HelpWindows.cpp`
-- **string** (2 connections)
-- **vector** (1 connections)
-- **function** (1 connections)
-- **string** (1 connections)
-- **checked** (1 connections) — `src/gui/InfoWindows.hpp`
-- **enabled** (1 connections) — `src/gui/InfoWindows.hpp`
-- **group** (1 connections) — `src/gui/InfoWindows.hpp`
-- **keys** (1 connections) — `src/gui/InfoWindows.hpp`
-- **label** (1 connections) — `src/gui/InfoWindows.hpp`
-- **run** (1 connections) — `src/gui/InfoWindows.hpp`
+- **drawLevelsWindow()** (12 connections) — `src/gui/LevelsWindow.cpp`
+- **details()** (6 connections) — `src/gui/LevelsWindow.cpp`
+- **levelEntries()** (5 connections) — `src/core/EmulationLevels.cpp`
+- **levelColor()** (5 connections) — `src/gui/LevelsWindow.cpp`
+- **EmulationLevels.cpp** (5 connections) — `src/core/EmulationLevels.cpp`
+- **levelName()** (4 connections) — `src/core/EmulationLevels.cpp`
+- **levelTitle()** (4 connections) — `src/core/EmulationLevels.cpp`
+- **levelHelp()** (3 connections) — `src/core/EmulationLevels.cpp`
+- **ConfigUi** (2 connections)
+- **size_t** (1 connections)
+- **App** (1 connections)
+- **ImVec4** (1 connections)
 
 ## Relationships
 
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 54](Community_54.md) (3 shared connections)
+- [Community 764](Community_764.md) (4 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
+- [Community 741](Community_741.md) (2 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/HelpWindows.cpp`
-- `src/gui/InfoWindows.hpp`
+- `src/core/EmulationLevels.cpp`
+- `src/gui/LevelsWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 23 (72%)
+- INFERRED: 9 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

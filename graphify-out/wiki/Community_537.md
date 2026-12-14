@@ -1,34 +1,32 @@
 # Community 537
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **PriorityRig** (9 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.write()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.acknowledge()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.pop()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.PriorityRig()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_ack_priority_logic.cpp`
+- **NfHostFs** (12 connections) — `src/core/NfHostFs.hpp`
+- **.mounted()** (2 connections) — `src/core/NfHostFs.hpp`
+- **.unmount()** (2 connections) — `src/core/NfHostFs.hpp`
+- **.NfHostFs()** (1 connections) — `src/core/NfHostFs.hpp`
+- **.operator=()** (1 connections) — `src/core/NfHostFs.hpp`
+- **unique_ptr** (1 connections)
+- **nextId_** (1 connections) — `src/core/NfHostFs.hpp`
+- **State** (1 connections)
 
 ## Relationships
 
-- [Community 428](Community_428.md) (3 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 711](Community_711.md) (1 shared connections)
+- [Community 79](Community_79.md) (5 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_ack_priority_logic.cpp`
+- `src/core/NfHostFs.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 14 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

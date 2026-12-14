@@ -1,39 +1,29 @@
 # Community 624
 
-> 12 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **drawLevelsWindow()** (12 connections) — `src/gui/LevelsWindow.cpp`
-- **details()** (6 connections) — `src/gui/LevelsWindow.cpp`
-- **levelEntries()** (5 connections) — `src/core/EmulationLevels.cpp`
-- **levelColor()** (5 connections) — `src/gui/LevelsWindow.cpp`
-- **EmulationLevels.cpp** (5 connections) — `src/core/EmulationLevels.cpp`
-- **levelName()** (4 connections) — `src/core/EmulationLevels.cpp`
-- **levelTitle()** (4 connections) — `src/core/EmulationLevels.cpp`
-- **levelHelp()** (3 connections) — `src/core/EmulationLevels.cpp`
-- **ConfigUi** (2 connections)
-- **size_t** (1 connections)
-- **App** (1 connections)
-- **ImVec4** (1 connections)
+- **keysFor()** (6 connections) — `src/libretro/InputMap.cpp`
+- **addDirectionKeys()** (4 connections) — `src/libretro/InputMap.cpp`
+- **keysBefore()** (4 connections) — `src/libretro/InputMap.cpp`
+- **array** (4 connections)
+- **saveState()** (3 connections) — `src/libretro/InputMap.cpp`
+- **put32()** (2 connections) — `src/libretro/InputMap.cpp`
 
 ## Relationships
 
-- [Community 564](Community_564.md) (4 shared connections)
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 54](Community_54.md) (4 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
+- [Community 294](Community_294.md) (5 shared connections)
+- [Community 425](Community_425.md) (4 shared connections)
 
 ## Source Files
 
-- `src/core/EmulationLevels.cpp`
-- `src/gui/LevelsWindow.cpp`
+- `src/libretro/InputMap.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (72%)
-- INFERRED: 9 (28%)
+- EXTRACTED: 16 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

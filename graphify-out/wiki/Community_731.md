@@ -1,26 +1,35 @@
 # Community 731
 
-> 5 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Demo** (5 connections) — `src/gui/WelcomeWindow.cpp`
-- **by** (1 connections) — `src/gui/WelcomeWindow.cpp`
-- **file** (1 connections) — `src/gui/WelcomeWindow.cpp`
-- **title** (1 connections) — `src/gui/WelcomeWindow.cpp`
-- **what** (1 connections) — `src/gui/WelcomeWindow.cpp`
+- **run_printer.py** (11 connections) — `tools/run_printer.py`
+- **main()** (5 connections) — `tools/run_printer.py`
+- **read_png()** (4 connections) — `tools/run_printer.py`
+- **program()** (3 connections) — `tools/run_printer.py`
+- **check()** (1 connections) — `tools/run_printer.py`
+- **ink()** (1 connections) — `tools/run_printer.py`
+- **Path** (1 connections)
+- **Programme GEMDOS : Bconout(PRN, octet) pour chaque octet de `payload`, puis…** (1 connections) — `tools/run_printer.py`
+- **(largeur, hauteur, rangées RVB) d'un PNG 8 bits RVB non entrelacé (util/Png).** (1 connections) — `tools/run_printer.py`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 19](Community_19.md) (3 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 389](Community_389.md) (1 shared connections)
+- [Community 478](Community_478.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/WelcomeWindow.cpp`
+- `tools/run_printer.py`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 18 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

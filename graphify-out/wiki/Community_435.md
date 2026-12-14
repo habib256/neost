@@ -1,6 +1,6 @@
 # Community 435
 
-> 25 nodes
+> 24 nodes
 
 ## Key Concepts
 
@@ -27,22 +27,20 @@
 - **Le blitter écrit sa RAM de demi-teinte ($FF8A00), le CPU la relit, puis le…** (1 connections) — `tools/cpu_swap_gate.py`
 - **(id, statut, empreintes). Statut : 'ok', ou 'skip: …', ou 'error: …'.** (1 connections) — `tools/cpu_swap_gate.py`
 - **None si accord ; sinon la description de la première divergence.** (1 connections) — `tools/cpu_swap_gate.py`
-- **dataclasses** (1 connections)
 - **typing** (1 connections)
 
 ## Relationships
 
-- [Community 478](Community_478.md) (7 shared connections)
-- [Community 244](Community_244.md) (4 shared connections)
+- [Community 19](Community_19.md) (6 shared connections)
+- [Community 478](Community_478.md) (4 shared connections)
+- [Community 206](Community_206.md) (3 shared connections)
 - [Community 42](Community_42.md) (2 shared connections)
 - [Community 39](Community_39.md) (2 shared connections)
 - [Community 18](Community_18.md) (2 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
-- [Community 533](Community_533.md) (1 shared connections)
+- [Community 389](Community_389.md) (2 shared connections)
 - [Community 23](Community_23.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 538](Community_538.md) (1 shared connections)
+- [Community 244](Community_244.md) (1 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
 
 ## Source Files
 

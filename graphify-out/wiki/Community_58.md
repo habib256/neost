@@ -1,59 +1,56 @@
 # Community 58
 
-> 72 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **write_prg()** (77 connections) — `tools/run_libretro.py`
-- **write_floppy()** (45 connections) — `tools/run_libretro.py`
-- **case_drive_overlay()** (11 connections) — `tools/run_libretro.py`
-- **case_floppy_drive_a_disconnect()** (8 connections) — `tools/run_libretro.py`
-- **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
-- **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
-- **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
-- **case_floppy_write_options()** (7 connections) — `tools/run_libretro.py`
-- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
-- **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
-- **case_disk_control_state()** (6 connections) — `tools/run_libretro.py`
-- **case_autorun()** (5 connections) — `tools/run_libretro.py`
-- **case_autorun_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_netplay_keyboard()** (5 connections) — `tools/run_libretro.py`
-- **case_personal_save_floppy()** (5 connections) — `tools/run_libretro.py`
-- **case_playlist_hatarib()** (5 connections) — `tools/run_libretro.py`
-- **case_restart_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_tos_fallback()** (5 connections) — `tools/run_libretro.py`
-- **case_touch_pointer()** (5 connections) — `tools/run_libretro.py`
-- **_floppy_probe_result()** (5 connections) — `tools/run_libretro.py`
-- **case_aspect_tv()** (4 connections) — `tools/run_libretro.py`
-- **case_av_query_after_frequency_change()** (4 connections) — `tools/run_libretro.py`
-- **case_blitter_megast_fallback()** (4 connections) — `tools/run_libretro.py`
-- **case_needs_ste()** (4 connections) — `tools/run_libretro.py`
-- **case_netplay_join_after_restart()** (4 connections) — `tools/run_libretro.py`
-- *... and 47 more nodes in this community*
+- **NfVdi.cpp** (40 connections) — `src/core/NfVdi.cpp`
+- **.call()** (22 connections) — `src/core/NfVdi.hpp`
+- **NfArgs** (17 connections)
+- **read()** (10 connections) — `src/core/NfVdi.cpp`
+- **decode()** (8 connections) — `src/core/NfVdi.cpp`
+- **getSurface()** (8 connections) — `src/core/NfVdi.cpp`
+- **clipRect()** (7 connections) — `src/core/NfVdi.cpp`
+- **fill()** (7 connections) — `src/core/NfVdi.cpp`
+- **getPattern()** (7 connections) — `src/core/NfVdi.cpp`
+- **readPoints()** (7 connections) — `src/core/NfVdi.cpp`
+- **readValue()** (7 connections) — `src/core/NfVdi.cpp`
+- **transfer()** (7 connections) — `src/core/NfVdi.cpp`
+- **readMoves()** (6 connections) — `src/core/NfVdi.cpp`
+- **workstation()** (6 connections) — `src/core/NfVdi.cpp`
+- **.mouse()** (5 connections) — `src/core/NfVdi.hpp`
+- **writeValue()** (5 connections) — `src/core/NfVdi.cpp`
+- **rgb()** (3 connections) — `src/core/NfVdi.cpp`
+- **Pattern** (3 connections) — `src/core/NfVdi.cpp`
+- **new** (3 connections)
+- **component()** (2 connections) — `src/core/NfVdi.cpp`
+- **endAt()** (2 connections) — `src/core/NfVdi.cpp`
+- **mixRgb()** (2 connections) — `src/core/NfVdi.cpp`
+- **rasterOp()** (2 connections) — `src/core/NfVdi.cpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (69 shared connections)
-- [Community 206](Community_206.md) (13 shared connections)
-- [Community 478](Community_478.md) (12 shared connections)
-- [Community 42](Community_42.md) (8 shared connections)
-- [Community 81](Community_81.md) (6 shared connections)
-- [Community 69](Community_69.md) (6 shared connections)
-- [Community 204](Community_204.md) (4 shared connections)
-- [Community 408](Community_408.md) (4 shared connections)
-- [Community 212](Community_212.md) (3 shared connections)
-- [Community 80](Community_80.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 139](Community_139.md) (2 shared connections)
+- [Community 470](Community_470.md) (14 shared connections)
+- [Community 88](Community_88.md) (11 shared connections)
+- [Community 613](Community_613.md) (10 shared connections)
+- [Community 504](Community_504.md) (3 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 159](Community_159.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/NfVdi.cpp`
+- `src/core/NfVdi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 232 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 111 (95%)
+- INFERRED: 6 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

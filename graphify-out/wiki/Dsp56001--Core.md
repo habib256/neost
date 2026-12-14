@@ -58,8 +58,8 @@
 - *…and 818 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
-- DspSsiLink `EXTRACTED`
 - Op `EXTRACTED`
+- DspSsiLink `EXTRACTED`
 - vector `EXTRACTED`
 
 ---

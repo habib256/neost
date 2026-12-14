@@ -1,48 +1,78 @@
 # Community 556
 
-> 10 nodes
+> 80 nodes
 
 ## Key Concepts
 
-- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
-- **.rdStePads()** (7 connections) — `src/core/Bus.hpp`
-- **.triggerBusError()** (7 connections) — `src/core/Cpu68k.hpp`
-- **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
-- **Socle matériel (2026-12-04)** (3 connections) — `docs/FALCON_BRINGUP.md`
-- **2026-12-10 — Bus errors du TT et du Falcon rejoués, sources de grade A recensées** (2 connections) — `CHANGELOG.md`
-- **Sources et usages dans NeoST** (2 connections) — `docs/HARDWARE_SOURCES.md`
-- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Blitter** (1 connections) — `docs/MAME_DIVERGENCES.md`
-- **Écarts qu'une source de rang supérieur tranche** (1 connections) — `docs/MAME_DIVERGENCES.md`
+- **.write16()** (70 connections) — `src/core/Bus.hpp`
+- **.write8()** (49 connections) — `src/core/Bus.hpp`
+- **.read8()** (40 connections) — `src/core/Bus.hpp`
+- **.read16()** (30 connections) — `src/core/Bus.hpp`
+- **.read8Slow()** (29 connections) — `src/core/Bus.hpp`
+- **.normalizeAddress()** (27 connections) — `src/core/Bus.hpp`
+- **testMmuMapping()** (26 connections) — `tests/mmu_logic.cpp`
+- **.busFault()** (23 connections) — `src/core/Bus.hpp`
+- **.peek8()** (21 connections) — `src/core/Bus.hpp`
+- **.write8Slow()** (20 connections) — `src/core/Bus.hpp`
+- **.wide32()** (20 connections) — `src/core/Bus.hpp`
+- **testFalconNvram()** (19 connections) — `tests/falcon_nvram_logic.cpp`
+- **testNova()** (19 connections) — `tests/nova_logic.cpp`
+- **testFalconScsi()** (18 connections) — `tests/falcon_scsi_logic.cpp`
+- **.peekMapped8()** (17 connections) — `src/core/Bus.hpp`
+- **.busFaultN()** (15 connections) — `src/core/Bus.hpp`
+- **.busFaultNSlow()** (13 connections) — `src/core/Bus.hpp`
+- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
+- **testMmioFidelity()** (13 connections) — `tests/mmio_fidelity_logic.cpp`
+- **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
+- **testMfpMmioDecode()** (12 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
+- **cpuFastLimit()** (11 connections) — `src/core/Bus.hpp`
+- **testBusMmioMirror()** (11 connections) — `tests/bus_mmio_mirror_logic.cpp`
+- **.resetFalconIo()** (10 connections) — `src/core/Bus.hpp`
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 100](Community_100.md) (4 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 225](Community_225.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 480](Community_480.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 14](Community_14.md) (95 shared connections)
+- [Community 9](Community_9.md) (52 shared connections)
+- [Community 696](Community_696.md) (35 shared connections)
+- [Community 24](Community_24.md) (18 shared connections)
+- [Community 405](Community_405.md) (18 shared connections)
+- [Community 27](Community_27.md) (14 shared connections)
+- [Community 81](Community_81.md) (9 shared connections)
+- [Community 292](Community_292.md) (9 shared connections)
+- [Community 757](Community_757.md) (8 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
+- [Community 54](Community_54.md) (8 shared connections)
+- [Community 163](Community_163.md) (8 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/FALCON_BRINGUP.md`
-- `docs/HARDWARE_SOURCES.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/MAME_DIVERGENCES.md`
+- `docs/HYPOTHESES_ST.md`
+- `docs/PERFORMANCE.md`
+- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
+- `src/gui/DebugWindows.cpp`
+- `src/io/Nova.hpp`
+- `tests/acia_odd_byte_logic.cpp`
+- `tests/bus_mmio_mirror_logic.cpp`
+- `tests/dmasound_mmio_state_logic.cpp`
+- `tests/falcon_blitter_cpu030_logic.cpp`
+- `tests/falcon_nvram_logic.cpp`
+- `tests/falcon_scsi_logic.cpp`
+- `tests/gemdos_directory_entries_logic.cpp`
+- `tests/gemdos_dta_reuse_logic.cpp`
+- `tests/gemdos_process_logic.cpp`
+- `tests/machine_fdc_media_vbl_logic.cpp`
+- `tests/mfp_mmio_decode_logic.cpp`
+- `tests/mmio_fidelity_logic.cpp`
+- `tests/mmu_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (55%)
-- INFERRED: 13 (45%)
+- EXTRACTED: 168 (26%)
+- INFERRED: 466 (74%)
 - AMBIGUOUS: 0 (0%)
 
 ---

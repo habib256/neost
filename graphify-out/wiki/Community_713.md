@@ -4,23 +4,23 @@
 
 ## Key Concepts
 
-- **PrinterWindow.hpp** (5 connections) — `src/gui/PrinterWindow.hpp`
-- **PrinterWindow.hpp** (4 connections) — `src/gui/PrinterWindow.hpp`
-- **App** (2 connections) — `src/gui/PrinterWindow.hpp`
-- **Machine** (2 connections) — `src/gui/PrinterWindow.hpp`
+- **hostfs-windows** (5 connections) — `.github/workflows/tests.yml`
+- **name** (1 connections) — `.github/workflows/tests.yml`
+- **runs-on** (1 connections) — `.github/workflows/tests.yml`
+- **timeout-minutes** (1 connections) — `.github/workflows/tests.yml`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 199](Community_199.md) (1 shared connections)
+- [Community 231](Community_231.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/PrinterWindow.hpp`
+- `.github/workflows/tests.yml`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
