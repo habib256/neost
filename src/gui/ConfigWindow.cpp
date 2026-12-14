@@ -398,6 +398,19 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
     // Les textes se plient à la largeur VISIBLE ; la barre horizontale ne reste que pour les libellés qu'on ne plie pas.
     ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x);
 
+    // Ne commencer une ligne partagée que si le prochain contrôle tient en entier.
+    const auto sameLineIfRoom = [](float width) {
+        const float right = ImGui::GetCursorScreenPos().x + ImGui::GetContentRegionAvail().x;
+        if (ImGui::GetItemRectMax().x + ImGui::GetStyle().ItemSpacing.x + width <= right)
+            ImGui::SameLine();
+    };
+    const auto buttonWidth = [](const char* label) {
+        return ImGui::CalcTextSize(label, nullptr, true).x + ImGui::GetStyle().FramePadding.x * 2.0f;
+    };
+    const auto itemWidth = [](float maxWidth) {
+        ImGui::SetNextItemWidth(std::min(maxWidth, ImGui::GetContentRegionAvail().x));
+    };
+
     if (!A.cfgFind.empty()) {
         static int foundOn = -1;
         static std::string found;
@@ -412,10 +425,13 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
             const char* where = "";
             for (const Page& page : kPages) if (page.id == s.page) where = page.name;
             ImGui::PushID(hits++);
-            if (ImGui::Selectable(s.label)) { A.cfgPage = s.page; A.cfgFind = s.label; query[0] = 0; }
+            const float width = std::min(ImGui::CalcTextSize(s.label).x, ImGui::GetContentRegionAvail().x);
+            if (ImGui::Selectable(s.label, false, 0, ImVec2(width, 0))) {
+                A.cfgPage = s.page; A.cfgFind = s.label; query[0] = 0;
+            }
             ImGui::PopID();
-            ImGui::SameLine();
-            ImGui::TextDisabled("%s", where);
+            sameLineIfRoom(ImGui::CalcTextSize(where).x);
+            theme::dimWrapped("%s", where);
         }
         if (!hits) ImGui::TextDisabled("No setting matches.");
     } else switch (A.cfgPage) {
@@ -479,11 +495,13 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         {
             static const char* qids[] = { "pal", "32042", "32216", "auto" };
             static const char* qlabels[] = { "32.084988 MHz (PAL, default)",
-                                             "32.0424 MHz (NTSC STF, some PAL STF/Mega ST)",
+                                             "32.0424 MHz (STF / Mega ST)",
                                              "32.215905 MHz (NTSC STE/Mega STE)",
                                              "Auto (machine + ROM region)" };
-            for (int i = 0; i < 4; ++i)
+            for (int i = 0; i < 4; ++i) {
                 if (ImGui::RadioButton(qlabels[i], ui.pendQuartz == qids[i])) ui.pendQuartz = qids[i];
+                if (i == 1) theme::tooltip("NTSC STF and some PAL STF or Mega ST machines.");
+            }
             ImGui::TextWrapped("Measured on real machines (HWTST): 8.021 MHz on PAL STE and "
                                "most STFM, 8.010 MHz on some STF and Mega ST, 8.054 MHz on "
                                "an NTSC Mega STE. Changes the CPU/MFP timer ratio.");
@@ -639,11 +657,18 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         int dk = cfg.dongle == "cubase2" ? 1 : cfg.dongle == "cubase3" ? 2 : cfg.dongle == "auto" ? 3
                : cfg.dongle == "notator" ? 4 : 0;
         bool dkCh = false;
-        dkCh |= ImGui::RadioButton("None##key", &dk, 0); ImGui::SameLine();
-        dkCh |= ImGui::RadioButton("Red key (Cubase 3.1 / Score / Audio)", &dk, 2);
-        dkCh |= ImGui::RadioButton("Black key (Cubase 2.01)", &dk, 1); ImGui::SameLine();
-        dkCh |= ImGui::RadioButton("Auto (red/black)", &dk, 3);
-        dkCh |= ImGui::RadioButton("C-Lab key (Notator / Creator, Unitor-N)", &dk, 4);
+        auto keyRadio = [&](const char* label, int value, bool inlineChoice) {
+            if (inlineChoice) sameLineIfRoom(ImGui::GetFrameHeight() + ImGui::GetStyle().ItemInnerSpacing.x
+                                            + ImGui::CalcTextSize(label).x);
+            dkCh |= ImGui::RadioButton(label, &dk, value);
+        };
+        keyRadio("None##key", 0, false);
+        keyRadio("Red key (Cubase 3.1)", 2, true);
+        theme::tooltip("Cubase 3.1, Score and Audio.");
+        keyRadio("Black key (Cubase 2.01)", 1, false);
+        keyRadio("Auto (red/black)", 3, true);
+        keyRadio("C-Lab key (Notator / Creator)", 4, false);
+        theme::tooltip("C-Lab Unitor-N.");
         if (dkCh) ui.reqDongle = dk;
         ImGui::TextDisabled("  PAL16R8 / 5C060 / EP600 state machines (MiSTery + TPH equations).");
         ImGui::TextDisabled("  Cubase Lite needs none. Black key: clocked by every CPU bus cycle - best effort.");
@@ -662,8 +687,10 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         for (int pi = 0; pi < int(PortDevices::Port::Count); ++pi) {
             const auto port = PortDevices::Port(pi);
             const PortDevices::Device cur = ui.machine->ports.at(port);
-            ImGui::SetNextItemWidth(260);
-            if (ImGui::BeginCombo(portNames[pi], PortDevices::label(cur))) {
+            ImGui::PushID(pi);
+            theme::dimWrapped("%s", portNames[pi]);
+            itemWidth(260.0f);
+            if (ImGui::BeginCombo("##port", PortDevices::label(cur))) {
                 for (int di = 0; di < int(PortDevices::Device::Count); ++di) {
                     const auto d = PortDevices::Device(di);
                     if (!PortDevices::fits(port, d)) continue;   // seulement le port de son jeu
@@ -671,14 +698,14 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
                 }
                 ImGui::EndCombo();
             }
+            ImGui::PopID();
         }
         ImGui::Spacing();
         if (ui.machine->ports.hasButton()) {
             const bool mf = ui.machine->ports.at(PortDevices::Port::CartButton) == PortDevices::Device::Multiface;
             if (ImGui::Button(mf ? "Press FREEZE button" : "Press RIPPER button")) ui.reqPortButton = true;
-            ImGui::SameLine();
-            ImGui::TextDisabled(mf ? "pulls GPIP7 (monitor) low until next VBL - load the ROM as a cartridge"
-                                   : "pulls RI (GPIP6) until next VBL - load the ROM as a cartridge");
+            theme::dimWrapped(mf ? "Pulls GPIP7 (monitor) low until the next VBL. Load the ROM as a cartridge."
+                                 : "Pulls RI (GPIP6) until the next VBL. Load the ROM as a cartridge.");
         }
         ImGui::TextWrapped("Joystick keys override the directions the IKBD reports (Leader Board: up+down "
                            "at once; Cricket & co: an oscillator) - a game only looks at one port, plug the "
@@ -775,9 +802,8 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         if (!ui.driveSoundAvail)
             ImGui::TextDisabled("Floppy drive effects unavailable.");
         ImGui::Separator();
-        ImGui::TextDisabled("Audio latency is set at launch (--audio-latency MS, stored");
-        ImGui::TextDisabled("in neost.cfg): changing it live would rebuild the audio");
-        ImGui::TextDisabled("ring mid-playback.");
+        theme::dimWrapped("Audio latency is set at launch with --audio-latency MS. Changing it "
+                          "during playback would rebuild the audio buffer.");
         ImGui::Text("Target cushion: %u ms", Audio::effectiveLatencyMs(uint32_t(cfg.audioLatencyMs), falcon));
         // --- Mixeur : un fader par source de NeoST ---------------------------------
         ImGui::Separator();
@@ -786,11 +812,14 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
             auto fader = [&](const char* label, float& v, bool enabled, const char* why) {
                 int pct = int(v * 100.0f + 0.5f);
                 ImGui::BeginDisabled(!enabled);
-                ImGui::SetNextItemWidth(220.0f);
-                if (ImGui::SliderInt(label, &pct, 0, 200, "%d %%")) { v = float(pct) / 100.0f; ui.mixDirty = true; }
+                ImGui::PushID(label);
+                theme::dimWrapped("%s", label);
+                itemWidth(220.0f);
+                if (ImGui::SliderInt("##gain", &pct, 0, 200, "%d %%")) { v = float(pct) / 100.0f; ui.mixDirty = true; }
                 if (ImGui::IsItemDeactivatedAfterEdit()) ui.mixDone = true;
+                ImGui::PopID();
                 ImGui::EndDisabled();
-                if (!enabled && why) { ImGui::SameLine(); ImGui::TextDisabled("%s", why); }
+                if (!enabled && why) theme::dimWrapped("%s", why);
             };
             const bool isSte = ui.machine && (ui.machine->machineType() == MachineType::Ste
                                                || ui.machine->machineType() == MachineType::MegaSte);
@@ -858,23 +887,24 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
 
         // Rangée de 16 canaux. Boutons plutôt que cases à cocher : à cette densité
         // c'est le NUMÉRO qu'on cherche des yeux, pas la case.
-        auto channelRow = [](uint16_t& mask) {
+        auto channelRow = [&](uint16_t& mask) {
             bool changed = false;
             for (int ch = 0; ch < 16; ++ch) {
                 ImGui::PushID(ch);
                 const bool on = ((mask >> ch) & 1) != 0;
                 if (on) ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.20f, 0.50f, 0.28f, 1.f));
                 char lbl[8]; std::snprintf(lbl, sizeof lbl, "%d", ch + 1);
-                if (ImGui::Button(lbl, ImVec2(26, 0))) {
+                const float width = std::max(26.0f, buttonWidth("16"));
+                if (ch > 0) sameLineIfRoom(width);
+                if (ImGui::Button(lbl, ImVec2(width, 0))) {
                     mask = uint16_t(mask ^ (1u << ch)); changed = true;
                 }
                 if (on) ImGui::PopStyleColor();
                 ImGui::PopID();
-                if (ch < 15) ImGui::SameLine(0.f, 2.f);
             }
-            ImGui::SameLine(0.f, 10.f);
+            sameLineIfRoom(buttonWidth("all"));
             if (ImGui::SmallButton("all"))  { mask = 0xFFFF; changed = true; }
-            ImGui::SameLine(0.f, 4.f);
+            sameLineIfRoom(buttonWidth("none"));
             if (ImGui::SmallButton("none")) { mask = 0;      changed = true; }
             return changed;
         };
@@ -980,8 +1010,9 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         // lui, on baisse à l'aveugle jusqu'à ce que « ça sonne bizarre ».
         {
             int lead = cfg.midiLeadMs;
-            ImGui::SetNextItemWidth(220.f);
-            if (ImGui::SliderInt("Output lead (ms)", &lead, 0, 100)) ui.reqMidiLead = lead;
+            theme::dimWrapped("Output lead (ms)");
+            itemWidth(220.0f);
+            if (ImGui::SliderInt("##midi-lead", &lead, 0, 100)) ui.reqMidiLead = lead;
             if (ui.midiLateBytes)
                 ImGui::TextColored(ImVec4(1.f, .7f, .35f, 1.f),
                                    "  %llu bytes sent late - raise the lead.",
@@ -997,8 +1028,9 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
             static const char* labels[] = {"off", "24 fps", "25 fps", "29.97 drop", "30 fps"};
             int cur = 0;
             for (int i = 0; i < 5; ++i) if (rates[i] == cfg.midiMtc) cur = i;
-            ImGui::SetNextItemWidth(140.f);
-            if (ImGui::BeginCombo("MIDI Time Code out", labels[cur])) {
+            theme::dimWrapped("MIDI Time Code out");
+            itemWidth(140.0f);
+            if (ImGui::BeginCombo("##midi-time-code", labels[cur])) {
                 for (int i = 0; i < 5; ++i)
                     if (ImGui::Selectable(labels[i], i == cur)) ui.reqMidiMtc = rates[i];
                 ImGui::EndCombo();
@@ -1036,11 +1068,11 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
                 else if (on && !r.plugged)     ImGui::TextDisabled("%s  (not connected)", r.label.c_str());
                 else                           ImGui::TextUnformatted(r.label.c_str());
                 if (want) {
-                    ImGui::SameLine();
+                    sameLineIfRoom(130.0f);
                     char cur[24];
                     if (chan) std::snprintf(cur, sizeof cur, "channel %d", chan);
                     else      std::snprintf(cur, sizeof cur, "as-is");
-                    ImGui::SetNextItemWidth(130.f);
+                    itemWidth(130.0f);
                     if (ImGui::BeginCombo("##ch", cur)) {
                         if (ImGui::Selectable("as-is", chan == 0)) { chan = 0; changed = true; }
                         for (int c = 1; c <= 16; ++c) {
@@ -1055,10 +1087,10 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
                     std::vector<neost::midi::KeyZone> zones =
                         on ? cfg.midiInDevices[std::size_t(r.cfgIdx)].zones
                            : std::vector<neost::midi::KeyZone>{};
-                    ImGui::SameLine();
+                    sameLineIfRoom(200.0f);
                     char zbuf[160];
                     std::snprintf(zbuf, sizeof zbuf, "%s", neost::midi::formatZones(zones).c_str());
-                    ImGui::SetNextItemWidth(200.f);
+                    itemWidth(200.0f);
                     // Dernier refus, affiché sous la SEULE ligne qui l'a provoqué.
                     static std::string zonesError, zonesErrorRow;
                     if (ImGui::InputTextWithHint("##zones", "zones: 0-59:2,60-127:1+12", zbuf,
@@ -1105,18 +1137,19 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         // MIDI OUT part vers le pair AVAL, le MIDI IN vient de l'amont sur le port
         // d'écoute local ; un anneau ouvert remplace les appareils MIDI IN hôtes.
         ImGui::TextDisabled("MIDI RING OVER UDP (MIDI Maze online)");
-        ImGui::SetNextItemWidth(220.0f);
+        itemWidth(220.0f);
         const bool netEnter = ImGui::InputTextWithHint("##midinet", "next ST: host:port[:listen]",
                                                        ui.midiNetEdit, sizeof ui.midiNetEdit,
                                                        ImGuiInputTextFlags_EnterReturnsTrue);
         // Le champ ne garde pas le clavier du ST (cf. drawHexViewer).
         if (ImGui::IsItemDeactivated()) ImGui::SetWindowFocus(nullptr);
-        ImGui::SameLine();
-        if ((ImGui::Button(ui.midiNetOpen ? "Reconnect" : "Connect") || netEnter) && ui.midiNetEdit[0]) {
+        const char* connect = ui.midiNetOpen ? "Reconnect" : "Connect";
+        sameLineIfRoom(buttonWidth(connect));
+        if ((ImGui::Button(connect) || netEnter) && ui.midiNetEdit[0]) {
             ui.reqMidiNet = true;
             ui.reqMidiNetSpec = ui.midiNetEdit;
         }
-        ImGui::SameLine();
+        sameLineIfRoom(buttonWidth("Off"));
         ImGui::BeginDisabled(!ui.midiNetOpen && cfg.midiNet.empty());
         if (ImGui::Button("Off##midinet")) {
             ui.reqMidiNet = true;
@@ -1139,8 +1172,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
 
         // Panique : indispensable dès qu'on coupe une sortie en plein accord.
         if (ImGui::Button("Panic - all notes off")) ui.reqMidiPanic = true;
-        ImGui::SameLine();
-        ImGui::TextDisabled("(CC 120/121/123 on the 16 channels)");
+        theme::dimWrapped("Sends CC 120, 121 and 123 on all 16 channels.");
         ImGui::TextWrapped("A synth never releases a note by itself: stop a program "
                            "mid-chord and the notes hang until told otherwise.");
         break;
@@ -1173,8 +1205,9 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
             else if (kbdHere)        std::snprintf(cur, sizeof cur, "Keyboard joystick (arrows + right Alt)");
             else if (port == 0)      std::snprintf(cur, sizeof cur, A.port0Auto ? (autoJid >= 0 ? "Auto: 2nd pad (%s)" : "Auto: 2nd pad (none yet)") : "Mouse", autoJid >= 0 ? padName(autoJid) : "");
             else                     std::snprintf(cur, sizeof cur, autoJid >= 0 ? "Auto: first pad (%s)" : "Auto: first pad (none detected)", autoJid >= 0 ? padName(autoJid) : "");
-            ImGui::SetNextItemWidth(320);
-            if (ImGui::BeginCombo(port == 0 ? "Port 0 (mouse port)" : "Port 1 (joystick port)", cur)) {
+            theme::dimWrapped("%s", port == 0 ? "Port 0 (mouse port)" : "Port 1 (joystick port)");
+            itemWidth(320.0f);
+            if (ImGui::BeginCombo(port == 0 ? "##mouse-port" : "##joystick-port", cur)) {
                 if (port == 0) {
                     if (ImGui::Selectable("Mouse", pinnedJid < 0 && !kbdHere && !A.port0Auto)) {
                         unpin(0); A.port0Auto = false; if (kbdHere) A.kbdJoyPort = 1; A.joyCfgDirty = true;
@@ -1204,18 +1237,18 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
             }
             // Clé de protection branchée sur ce port (page Dongles) : elle s'ajoute.
             const auto key = ui.machine->ports.at(port == 0 ? PortDevices::Port::Joy0 : PortDevices::Port::Joy1);
-            if (key != PortDevices::Device::None) { ImGui::SameLine(); ImGui::TextDisabled("+ %s (Dongles page)", PortDevices::label(key)); }
+            if (key != PortDevices::Device::None) theme::dimWrapped("+ %s (Dongles page)", PortDevices::label(key));
         }
         if (A.port0Joystick) ImGui::TextDisabled("  A joystick occupies port 0: the host mouse is unplugged from the ST.");
         ImGui::TextDisabled("  Two players: put a pad on port 0 (games disable the mouse themselves).");
         ImGui::Separator();
         if (ImGui::Checkbox("Keyboard joystick emulation active", &A.kbdJoy)) A.joyCfgDirty = true;
-        ImGui::SameLine(); ImGui::TextDisabled("(F11 - session only: it swallows the arrow keys)");
+        theme::dimWrapped("F11 toggles this for the current session. Arrow keys control the joystick while enabled.");
         ImGui::Separator();
         // Zone morte centrale des sticks analogiques (anti-drift). Le D-pad numérique
         // n'est pas concerné. Mémorisée à la validation du slider.
         ImGui::TextDisabled("Analog stick dead zone");
-        ImGui::SetNextItemWidth(220.0f);
+        itemWidth(220.0f);
         ImGui::SliderFloat("##deadzone", &A.joyDeadzone, 0.0f, 0.95f, "%.2f");
         if (ImGui::IsItemDeactivatedAfterEdit()) {
             A.joyDeadzone = A.joyDeadzone < 0.0f ? 0.0f : (A.joyDeadzone > 0.95f ? 0.95f : A.joyDeadzone);
@@ -1236,14 +1269,14 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         ImGui::TextDisabled("Point inside the ST image. Middle-click still toggles relative capture.");
         ImGui::TextDisabled("Desktop mode needs an initialized GEM mouse driver; games use capture.");
         ImGui::TextDisabled("Emulated mouse speed (relative capture)");
-        ImGui::SetNextItemWidth(220.0f);
+        itemWidth(220.0f);
         ImGui::SliderFloat("##mousespeed", &A.mouseSpeed, 0.05f, 4.0f, "%.2f x",
                            ImGuiSliderFlags_AlwaysClamp);
         if (ImGui::IsItemDeactivatedAfterEdit()) {
             A.mouseSpeed = A.mouseSpeed < 0.05f ? 0.05f : (A.mouseSpeed > 4.0f ? 4.0f : A.mouseSpeed);
             ui.cfgDirty = true;
         }
-        ImGui::SameLine();
+        sameLineIfRoom(buttonWidth("Reset"));
         if (ImGui::SmallButton("Reset##mousespeed")) { A.mouseSpeed = 1.0f; ui.cfgDirty = true; }
         ImGui::TextDisabled("1.00 x = one host step per ST step. Lower it for a high-dpi mouse.");
         ImGui::Separator();
@@ -1418,12 +1451,13 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         if (ImGui::SmallButton("100 %")) ui.reqUiScale = 1.0f;
         theme::heading("Layout");
         std::size_t k = 0;
-        for (const Layout* l = layouts(k); k--; ++l) {
-            if (ImGui::Button((std::string(l->icon) + " " + l->label).c_str())) ui.reqLayout = l->id;
+        const Layout* first = layouts(k);
+        for (const Layout* l = first; k--; ++l) {
+            const std::string label = std::string(l->icon) + " " + l->label;
+            if (l != first) sameLineIfRoom(buttonWidth(label.c_str()));
+            if (ImGui::Button(label.c_str())) ui.reqLayout = l->id;
             theme::tooltip(l->tip);
-            ImGui::SameLine();
         }
-        ImGui::NewLine();
         theme::dimWrapped("A layout chooses the windows and puts them in place. Move them afterwards as you like: NeoST "
                           "remembers.");
         break;

@@ -22,6 +22,9 @@ l'ordre inverse. Version courante : **0.7.7**.
 - **YM2149**. Le DAC sur le port B retrouve son niveau et l’historique de son filtre
   au chargement d’un état. Le headless exporte le PSG en YM6 avec `--ym-dump`.
 
+- **Panneau Configuration étroit**. L’aide du joystick et les noms de ports
+  restent lisibles. Les commandes et boutons MIDI se répartissent sur plusieurs lignes.
+
 [Notes de version en anglais](docs/release-notes/0.7.7.md)
 
 ## 0.7.6 — Falcon au débit du fer, bibliothèque des médias, disquettes Steem STT (2026-12-13)
