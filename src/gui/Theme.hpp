@@ -22,7 +22,8 @@ struct Accent { const char* id; const char* label; };
 const Accent* accents(std::size_t& count);
 std::size_t   accentIndex(const std::string& id);      // 0 (défaut) si inconnu
 
-inline constexpr float kScaleMin = 0.75f, kScaleMax = 2.0f;
+// Renvoie le nouveau zoom au relâchement du curseur, sinon 0.
+float zoomSlider(float scale);
 
 // Repart d'un style neuf : ScaleAllSizes est cumulatif. Entre deux trames.
 void           apply(const std::string& accentId, float scale);

@@ -17,6 +17,7 @@
 // =============================================================================
 #include "io/CompDisks.hpp"
 #include "gui/AppConfig.hpp"
+#include "gui/UiScale.hpp"
 #include "gui/StKeys.hpp"
 #include "util/HostPath.hpp"
 #include "util/JoyScript.hpp"
@@ -2070,6 +2071,24 @@ static void testStKeysCountries() {
     }
     // Décodage UTF-8 des noms de touches à deux octets du latin étendu A.
     checkHex("utf8First(\"ř\") = U+0159", utf8First("\xC5\x99"), 0x159);
+}
+
+static void testInterfaceZoom() {
+    using namespace neost::appconfig;
+    checkBool("zoom initial : écran 1080p", neost::uiScale::initial(1920, 1080) == 1.0f, true);
+    checkBool("zoom initial : écran 3450 × 1491", neost::uiScale::initial(3450, 1491) == 1.4f, true);
+    checkBool("zoom initial : écran 4K", neost::uiScale::initial(3840, 2160) == 2.0f, true);
+    Config config;
+    checkBool("zoom initial : ancienne configuration sans préférence", config.uiScale == 0.0f, true);
+    parseConfigLine(config, "ui_scale=2.35");
+    std::ostringstream saved;
+    writeConfigKeys(saved, config, true);
+    std::istringstream input(saved.str());
+    Config restored;
+    for (std::string line; std::getline(input, line);) parseConfigLine(restored, line);
+    checkBool("zoom : préférence et précision gardées au redémarrage", restored.uiScale == 2.35f, true);
+    parseConfigLine(restored, "ui_scale=7");
+    checkBool("zoom : maximum 600 %", restored.uiScale == neost::uiScale::kMax, true);
 }
 
 static void testConfigParser() {
@@ -7387,6 +7406,7 @@ int main() {
     testArchiveDisks();
     testAudioRefill();
     testConfigParser();
+    testInterfaceZoom();
     testStKeysHeld();
     testStKeysCountries();
     testRamDisplay();

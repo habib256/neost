@@ -1439,15 +1439,9 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         for (const theme::Accent* a = theme::accents(n); n--; ++a)
             if (ImGui::RadioButton(a->label, cfg.uiAccent == a->id)) ui.reqUiAccent = a->id;
         theme::heading("Size of texts and buttons");
-        static float scale = 0.0f;
-        static bool  dragging = false;
-        if (!dragging) scale = cfg.uiScale * 100.0f;
-        ImGui::SetNextItemWidth(ImGui::GetFontSize() * 16.0f);
-        // Appliquée au relâchement : sinon le curseur fuit sous la souris à mesure que tout grandit.
-        ImGui::SliderFloat("##uiscale", &scale, theme::kScaleMin * 100.0f, theme::kScaleMax * 100.0f, "%.0f %%");
-        dragging = ImGui::IsItemActive();
-        if (ImGui::IsItemDeactivatedAfterEdit()) ui.reqUiScale = scale / 100.0f;
-        ImGui::SameLine();
+        ImGui::SetNextItemWidth(std::min(ImGui::GetContentRegionAvail().x, ImGui::GetFontSize() * 16.0f));
+        if (const float scale = theme::zoomSlider(cfg.uiScale); scale > 0.0f) ui.reqUiScale = scale;
+        sameLineIfRoom(buttonWidth("100 %"));
         if (ImGui::SmallButton("100 %")) ui.reqUiScale = 1.0f;
         theme::heading("Layout");
         std::size_t k = 0;
