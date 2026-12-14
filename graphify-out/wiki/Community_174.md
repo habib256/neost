@@ -30,10 +30,10 @@
 - [Community 446](Community_446.md) (4 shared connections)
 - [Community 298](Community_298.md) (3 shared connections)
 - [Community 499](Community_499.md) (2 shared connections)
-- [Community 195](Community_195.md) (2 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
 - [Community 510](Community_510.md) (2 shared connections)
 - [Community 24](Community_24.md) (2 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 

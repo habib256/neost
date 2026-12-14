@@ -1,6 +1,6 @@
 # Community 58
 
-> 33 nodes
+> 34 nodes
 
 ## Key Concepts
 
@@ -29,19 +29,19 @@
 - **protectDrive()** (6 connections) — `src/libretro/neost_libretro.cpp`
 - **stepMediaMenu()** (6 connections) — `src/libretro/neost_libretro.cpp`
 - **toggleDiskControlDrive()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 8 more nodes in this community*
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 693](Community_693.md) (35 shared connections)
-- [Community 48](Community_48.md) (27 shared connections)
-- [Community 12](Community_12.md) (9 shared connections)
+- [Community 693](Community_693.md) (36 shared connections)
+- [Community 48](Community_48.md) (29 shared connections)
+- [Community 12](Community_12.md) (8 shared connections)
 - [Community 499](Community_499.md) (7 shared connections)
+- [Community 301](Community_301.md) (6 shared connections)
 - [Community 545](Community_545.md) (6 shared connections)
 - [Community 275](Community_275.md) (6 shared connections)
-- [Community 301](Community_301.md) (5 shared connections)
 - [Community 54](Community_54.md) (3 shared connections)
-- [Community 186](Community_186.md) (2 shared connections)
+- [Community 113](Community_113.md) (2 shared connections)
 - [Community 99](Community_99.md) (2 shared connections)
 - [Community 223](Community_223.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 167 (82%)
-- INFERRED: 36 (18%)
+- EXTRACTED: 170 (82%)
+- INFERRED: 37 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

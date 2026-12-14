@@ -4,22 +4,23 @@
 
 ## Key Concepts
 
-- **HeatAccess** (7 connections) — `src/core/Cpu68k.hpp`
-- **Data** (1 connections) — `src/core/Cpu68k.hpp`
-- **Fetch** (1 connections) — `src/core/Cpu68k.hpp`
-- **Outside** (1 connections) — `src/core/Cpu68k.hpp`
+- **Checks** (5 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **failures** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `tests/ikbd_sci_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

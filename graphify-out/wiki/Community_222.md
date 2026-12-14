@@ -1,14 +1,10 @@
 # Community 222
 
-> 23 nodes
+> 15 nodes
 
 ## Key Concepts
 
 - **Steem SSE 4.2.1 (SVN r1514) contre NeoST et Hatari : MFP, interruptions, 68000, blitter** (16 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **STEEM_DIVERGENCES.md** (9 connections) — `docs/STEEM_DIVERGENCES.md`
-- **Steem SSE, second témoin** (5 connections) — `docs/STEEM_DIVERGENCES.md`
-- **mfp_cpu_blitter.md** (2 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **video.md** (2 connections) — `docs/archive/steem-4.2.1/video.md`
 - **10. Interruption parasite (vecteur `$60`)** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
 - **11. Quartz du MFP différent sur STE** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
 - **12. Départ et arrêt des timers, délai vers l'IRQ** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
@@ -23,27 +19,19 @@
 - **8. STOP qui efface S : PC empilé** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
 - **9. Bus error : 4 cycles de plus dans Steem** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
 - **Écarté : déjà tranché, ou sans apport** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **Comparer les images** (1 connections) — `docs/STEEM_DIVERGENCES.md`
-- **Corrigé dans NeoST** (1 connections) — `docs/STEEM_DIVERGENCES.md`
-- **À instruire** (1 connections) — `docs/STEEM_DIVERGENCES.md`
-- **Écarté** (1 connections) — `docs/STEEM_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (5 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
 - [Community 283](Community_283.md) (1 shared connections)
-- [Community 561](Community_561.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/STEEM_DIVERGENCES.md`
 - `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- `docs/archive/steem-4.2.1/video.md`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

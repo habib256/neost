@@ -1,6 +1,6 @@
 # Community 427
 
-> 30 nodes
+> 31 nodes
 
 ## Key Concepts
 
@@ -14,6 +14,7 @@
 - **drawRegisters()** (8 connections) — `src/gui/DebugWindows.cpp`
 - **palette** (8 connections) — `src/gui/DebugWindows.cpp`
 - **App** (8 connections)
+- **6. Côté machine NeoST** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **requestMemoryView()** (4 connections) — `src/gui/DebugWindows.cpp`
 - **drawJoyDirLed()** (3 connections) — `src/gui/DebugWindows.cpp`
 - **drawJoystickAxisBar()** (3 connections) — `src/gui/DebugWindows.cpp`
@@ -28,34 +29,34 @@
 - **follow** (1 connections) — `src/gui/DebugWindows.cpp`
 - **height** (1 connections) — `src/gui/DebugWindows.cpp`
 - **planes** (1 connections) — `src/gui/DebugWindows.cpp`
-- **stride** (1 connections) — `src/gui/DebugWindows.cpp`
-- *... and 5 more nodes in this community*
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
 - [Community 573](Community_573.md) (12 shared connections)
 - [Community 27](Community_27.md) (9 shared connections)
-- [Community 54](Community_54.md) (7 shared connections)
+- [Community 54](Community_54.md) (9 shared connections)
 - [Community 733](Community_733.md) (4 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
 - [Community 121](Community_121.md) (3 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
-- [Community 118](Community_118.md) (2 shared connections)
+- [Community 172](Community_172.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
 - [Community 245](Community_245.md) (1 shared connections)
 - [Community 141](Community_141.md) (1 shared connections)
 - [Community 221](Community_221.md) (1 shared connections)
 - [Community 24](Community_24.md) (1 shared connections)
+- [Community 614](Community_614.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - `src/core/Bus.hpp`
 - `src/gui/AppLoop.cpp`
 - `src/gui/DebugWindows.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (62%)
-- INFERRED: 36 (38%)
+- EXTRACTED: 61 (61%)
+- INFERRED: 39 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

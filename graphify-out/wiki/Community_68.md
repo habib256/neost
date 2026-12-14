@@ -1,6 +1,6 @@
 # Community 68
 
-> 82 nodes
+> 90 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,10 @@
 - **whenUnparked()** (17 connections) — `src/web/main_web.cpp`
 - **presentFrame()** (8 connections) — `src/web/main_web.cpp`
 - **deliverScreenshot()** (7 connections) — `src/web/main_web.cpp`
+- **configureMegaCpu()** (6 connections) — `src/web/main_web.cpp`
 - **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
+- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
+- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
 - **presetAt()** (6 connections) — `src/web/main_web.cpp`
 - **presetQuery()** (6 connections) — `src/web/main_web.cpp`
 - **setMouseCaptured()** (6 connections) — `src/web/main_web.cpp`
@@ -26,35 +29,33 @@
 - **Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30)** (5 connections) — `CHANGELOG.md`
 - **announceDriveA()** (4 connections) — `src/web/main_web.cpp`
 - **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
-- **neost_hard_reset()** (4 connections) — `src/web/main_web.cpp`
-- **neost_mount_disk()** (4 connections) — `src/web/main_web.cpp`
-- **neost_plug_port()** (4 connections) — `src/web/main_web.cpp`
-- *... and 57 more nodes in this community*
+- *... and 65 more nodes in this community*
 
 ## Relationships
 
-- [Community 118](Community_118.md) (9 shared connections)
-- [Community 485](Community_485.md) (9 shared connections)
-- [Community 573](Community_573.md) (9 shared connections)
 - [Community 51](Community_51.md) (6 shared connections)
 - [Community 699](Community_699.md) (6 shared connections)
-- [Community 319](Community_319.md) (4 shared connections)
+- [Community 573](Community_573.md) (6 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 118](Community_118.md) (5 shared connections)
+- [Community 117](Community_117.md) (4 shared connections)
 - [Community 223](Community_223.md) (3 shared connections)
-- [Community 79](Community_79.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 413](Community_413.md) (2 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `src/io/GemdosHd.hpp`
 - `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 240 (92%)
-- INFERRED: 20 (8%)
+- EXTRACTED: 248 (90%)
+- INFERRED: 27 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

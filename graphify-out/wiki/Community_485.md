@@ -1,39 +1,31 @@
 # Community 485
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **configureMegaCpu()** (6 connections) — `src/web/main_web.cpp`
-- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
-- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
-- **coldBoot()** (4 connections) — `src/web/main_web.cpp`
-- **.normalizeAutoStartProgram()** (3 connections) — `src/io/GemdosHd.hpp`
-- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
-- **warmBoot()** (2 connections) — `src/web/main_web.cpp`
-- **Machine** (1 connections)
+- **Port** (9 connections) — `src/io/PortDevices.hpp`
+- **CartButton** (1 connections) — `src/io/PortDevices.hpp`
+- **Count** (1 connections) — `src/io/PortDevices.hpp`
+- **Joy0** (1 connections) — `src/io/PortDevices.hpp`
+- **Joy1** (1 connections) — `src/io/PortDevices.hpp`
+- **Printer** (1 connections) — `src/io/PortDevices.hpp`
+- **Rs232** (1 connections) — `src/io/PortDevices.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (9 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/GemdosHd.hpp`
-- `src/web/main_web.cpp`
+- `src/io/PortDevices.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (71%)
-- INFERRED: 7 (29%)
+- EXTRACTED: 8 (89%)
+- INFERRED: 1 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

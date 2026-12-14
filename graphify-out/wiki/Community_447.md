@@ -1,40 +1,33 @@
 # Community 447
 
-> 12 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **DmaSound::fifoRefill()** (9 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::onFetchEvent()** (7 connections) — `src/core/DmaSound.cpp`
-- **.updateDac()** (6 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::resbReset()** (6 connections) — `src/core/DmaSound.cpp`
-- **.armFrameEnd()** (5 connections) — `src/core/DmaSound.hpp`
-- **.fifoRefill()** (5 connections) — `src/core/DmaSound.hpp`
-- **.recordEvent()** (5 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::liveCounter()** (5 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::onHbl()** (5 connections) — `src/core/DmaSound.cpp`
-- **.startNewFrame()** (3 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::fifoPull()** (3 connections) — `src/core/DmaSound.cpp`
-- **fetchWindowOpen** (2 connections) — `src/core/DmaSound.hpp`
+- **Rig** (10 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **.run()** (3 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **scheduler** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 13](Community_13.md) (12 shared connections)
-- [Community 120](Community_120.md) (7 shared connections)
-- [Community 282](Community_282.md) (4 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 733](Community_733.md) (3 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 451](Community_451.md) (2 shared connections)
+- [Community 719](Community_719.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
+- `tests/ikbd_irq_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 10 (83%)
+- INFERRED: 2 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

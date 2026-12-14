@@ -1,59 +1,57 @@
 # Community 194
 
-> 20 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **MFloat80.cpp** (11 connections) — `extern/moira/Moira/FPU/MFloat80.cpp`
-- **.fromInt()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
-- **Int** (4 connections) — `extern/moira/Moira/StrWriter.h`
-- **.toInt32()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.fromInteger()** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **.str()** (3 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **.Ims()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **.Int()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **string** (1 connections)
-- **divisor** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **quotient** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **rem** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **small** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **unit** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **sz** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **stx_absent_track_logic.cpp** (23 connections) — `tests/stx_absent_track_logic.cpp`
+- **StxImage.hpp** (16 connections) — `src/io/StxImage.hpp`
+- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
+- **testStxAbsentTrack()** (8 connections) — `tests/stx_absent_track_logic.cpp`
+- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
+- **cassert** (7 connections)
+- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
+- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **.sectorsCountView()** (4 connections) — `src/io/StxImage.hpp`
+- **formatFlux()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **hatariCompatibleExtraBlocks()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **sectorIs()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
+- **pattern()** (3 connections) — `tests/stx_absent_track_logic.cpp`
+- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **vector** (3 connections)
+- **vector** (3 connections)
+- **main()** (2 connections) — `tests/stx_absent_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **count** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_absent_track_logic.cpp`
 
 ## Relationships
 
-- [Community 63](Community_63.md) (9 shared connections)
-- [Community 98](Community_98.md) (8 shared connections)
-- [Community 145](Community_145.md) (8 shared connections)
-- [Community 202](Community_202.md) (6 shared connections)
-- [Community 74](Community_74.md) (6 shared connections)
-- [Community 109](Community_109.md) (3 shared connections)
-- [Community 112](Community_112.md) (3 shared connections)
-- [Community 2](Community_2.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 215](Community_215.md) (2 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
+- [Community 405](Community_405.md) (18 shared connections)
+- [Community 573](Community_573.md) (7 shared connections)
+- [Community 104](Community_104.md) (3 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 451](Community_451.md) (2 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.cpp`
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `extern/moira/Moira/FPU/FpuFormats.h`
-- `extern/moira/Moira/FPU/MFloat80.cpp`
-- `extern/moira/Moira/FPU/MFloat80.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/Moira/StrWriter.h`
+- `src/io/StxImage.hpp`
+- `tests/stx_absent_track_logic.cpp`
+- `tests/stx_writetrack_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 71 (95%)
-- INFERRED: 4 (5%)
+- EXTRACTED: 83 (94%)
+- INFERRED: 5 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

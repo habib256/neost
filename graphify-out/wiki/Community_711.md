@@ -1,18 +1,16 @@
 # Community 711
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **How** (5 connections) — `tests/state_lost_logic.cpp`
-- **Eat** (1 connections) — `tests/state_lost_logic.cpp`
-- **Fail** (1 connections) — `tests/state_lost_logic.cpp`
-- **Throw** (1 connections) — `tests/state_lost_logic.cpp`
+- **LogCapture** (3 connections) — `tests/state_lost_logic.cpp`
+- **.LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
+- **.~LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
@@ -20,7 +18,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -7,7 +7,7 @@
 - **run_libretro.py** (220 connections) — `tools/run_libretro.py`
 - **core()** (118 connections) — `tools/run_libretro.py`
 - **write_prg()** (77 connections) — `tools/run_libretro.py`
-- **write_floppy()** (41 connections) — `tools/run_libretro.py`
+- **write_floppy()** (45 connections) — `tools/run_libretro.py`
 - **Core** (39 connections) — `tools/libretro_frontend.py`
 - **osk_core()** (17 connections) — `tools/run_libretro.py`
 - **osk_typed()** (17 connections) — `tools/run_libretro.py`
@@ -34,7 +34,7 @@
 ## Relationships
 
 - [Community 204](Community_204.md) (28 shared connections)
-- [Community 478](Community_478.md) (18 shared connections)
+- [Community 478](Community_478.md) (19 shared connections)
 - [Community 80](Community_80.md) (15 shared connections)
 - [Community 36](Community_36.md) (13 shared connections)
 - [Community 39](Community_39.md) (11 shared connections)
@@ -56,7 +56,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 939 (95%)
+- EXTRACTED: 943 (95%)
 - INFERRED: 46 (5%)
 - AMBIGUOUS: 0 (0%)
 

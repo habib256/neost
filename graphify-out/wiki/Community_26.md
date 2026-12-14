@@ -1,9 +1,10 @@
 # Community 26
 
-> 85 nodes
+> 102 nodes
 
 ## Key Concepts
 
+- **Registers** (31 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **MoiraExceptions_cpp.h** (29 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
 - **StackFrame** (27 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **M68kException** (23 connections) — `extern/moira/Moira/MoiraTypes.h`
@@ -28,23 +29,22 @@
 - **write** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **9. CPU / cycles / ordonnanceur (cycInt.c, cycles.c, clocks_timings.c, hatari-glue.c, newcpu.c)** (6 connections) — `docs/HATARI_MAPPING.md`
 - **Moira::execTrapv()** (5 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::rethrow()** (5 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- *... and 60 more nodes in this community*
+- *... and 77 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (36 shared connections)
-- [Community 16](Community_16.md) (18 shared connections)
-- [Community 112](Community_112.md) (12 shared connections)
-- [Community 125](Community_125.md) (11 shared connections)
-- [Community 41](Community_41.md) (9 shared connections)
-- [Community 284](Community_284.md) (6 shared connections)
-- [Community 424](Community_424.md) (6 shared connections)
-- [Community 134](Community_134.md) (4 shared connections)
+- [Community 2](Community_2.md) (37 shared connections)
+- [Community 16](Community_16.md) (22 shared connections)
+- [Community 112](Community_112.md) (13 shared connections)
+- [Community 41](Community_41.md) (10 shared connections)
+- [Community 125](Community_125.md) (10 shared connections)
+- [Community 424](Community_424.md) (9 shared connections)
+- [Community 284](Community_284.md) (8 shared connections)
+- [Community 134](Community_134.md) (3 shared connections)
 - [Community 0](Community_0.md) (3 shared connections)
 - [Community 247](Community_247.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
 - [Community 32](Community_32.md) (2 shared connections)
-- [Community 391](Community_391.md) (2 shared connections)
 
 ## Source Files
 
@@ -60,8 +60,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 171 (67%)
-- INFERRED: 85 (33%)
+- EXTRACTED: 203 (70%)
+- INFERRED: 87 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

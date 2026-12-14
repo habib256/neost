@@ -1,15 +1,17 @@
 # Community 40
 
-> 46 nodes
+> 52 nodes
 
 ## Key Concepts
 
 - **NatBackend** (49 connections) — `src/net/NatBackend.hpp`
 - **NatBackend.cpp** (22 connections) — `src/net/NatBackend.cpp`
+- **Options** (6 connections) — `src/net/NatBackend.hpp`
 - **.recv()** (4 connections) — `src/net/NatBackend.hpp`
 - **App::neBackend()** (4 connections) — `src/gui/App.cpp`
 - **impl_** (4 connections) — `src/net/NatBackend.hpp`
 - **.send()** (3 connections) — `src/net/NatBackend.hpp`
+- **string** (3 connections)
 - **NatBackend::close()** (2 connections) — `src/net/NatBackend.cpp`
 - **NatBackend::isOpen()** (2 connections) — `src/net/NatBackend.cpp`
 - **NatBackend::nicReset()** (2 connections) — `src/net/NatBackend.cpp`
@@ -27,20 +29,17 @@
 - **.nicReset()** (1 connections) — `src/net/NatBackend.hpp`
 - **.poll()** (1 connections) — `src/net/NatBackend.hpp`
 - **.poll()** (1 connections) — `src/net/NatBackend.hpp`
-- **.rxFrames()** (1 connections) — `src/net/NatBackend.hpp`
-- **.rxFrames()** (1 connections) — `src/net/NatBackend.hpp`
-- *... and 21 more nodes in this community*
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 49](Community_49.md) (10 shared connections)
+- [Community 49](Community_49.md) (11 shared connections)
 - [Community 573](Community_573.md) (6 shared connections)
-- [Community 619](Community_619.md) (2 shared connections)
-- [Community 466](Community_466.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
+- [Community 262](Community_262.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 - [Community 503](Community_503.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 - [Community 142](Community_142.md) (1 shared connections)
 
 ## Source Files
@@ -51,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 74 (92%)
-- INFERRED: 6 (8%)
+- EXTRACTED: 80 (93%)
+- INFERRED: 6 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

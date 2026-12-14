@@ -40,11 +40,11 @@
 - [Community 121](Community_121.md) (6 shared connections)
 - [Community 618](Community_618.md) (5 shared connections)
 - [Community 60](Community_60.md) (3 shared connections)
-- [Community 319](Community_319.md) (3 shared connections)
+- [Community 733](Community_733.md) (3 shared connections)
 - [Community 27](Community_27.md) (3 shared connections)
-- [Community 79](Community_79.md) (3 shared connections)
-- [Community 406](Community_406.md) (2 shared connections)
-- [Community 733](Community_733.md) (2 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 
 ## Source Files
 

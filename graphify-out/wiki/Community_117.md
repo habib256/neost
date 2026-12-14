@@ -1,65 +1,66 @@
 # Community 117
 
-> 36 nodes
+> 46 nodes
 
 ## Key Concepts
 
-- **testPacing()** (21 connections) — `tests/selftest_logic.cpp`
-- **Modèle d'horloge (`Machine::runFrame`)** (18 connections) — `DEV.md`
-- **AudioPacer** (15 connections) — `src/core/Pacing.hpp`
-- **FramePacer** (13 connections) — `src/core/Pacing.hpp`
-- **Chasse aux P3 ; format d'état v67 (2026-11-12)** (8 connections) — `CHANGELOG.md`
-- **.resync()** (7 connections) — `src/core/Pacing.hpp`
-- **.runDue()** (7 connections) — `src/core/Pacing.hpp`
-- **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
-- **.due()** (6 connections) — `src/core/Pacing.hpp`
-- **frameMillis()** (6 connections) — `src/core/Pacing.hpp`
-- **.timerBPos()** (5 connections) — `src/core/Machine.hpp`
-- **.timerBLinePos()** (5 connections) — `src/core/Shifter.hpp`
-- **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
-- **.nominalSamplesForFrame()** (4 connections) — `src/core/Pacing.hpp`
-- **.setSpeed()** (4 connections) — `src/core/Pacing.hpp`
-- **cpuHzInt()** (4 connections) — `src/core/Pacing.hpp`
-- **A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)** (4 connections) — `CHANGELOG.md`
-- **.endTimeslice()** (3 connections) — `src/core/Cpu68k.hpp`
-- **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
-- **.advance()** (3 connections) — `src/core/Pacing.hpp`
-- **.maxCatchUp()** (3 connections) — `src/core/Pacing.hpp`
-- **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
-- **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
-- **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
-- **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
-- *... and 11 more nodes in this community*
+- **MachinePreset** (28 connections) — `src/core/MachinePresets.hpp`
+- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
+- **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
+- **PresetMonitor** (8 connections) — `src/core/MachinePresets.hpp`
+- **pickTosForPreset()** (8 connections) — `src/core/MachinePresets.cpp`
+- **matchMachinePreset()** (7 connections) — `src/core/MachinePresets.cpp`
+- **falconCpuIs040()** (7 connections) — `src/core/MachineType.hpp`
+- **ramOf()** (6 connections) — `src/core/MachinePresets.cpp`
+- **falconCpuName()** (6 connections) — `src/core/MachineType.hpp`
+- **.setFalconCpu()** (5 connections) — `src/core/Cpu68k.hpp`
+- **.falcon040()** (5 connections) — `src/core/Bus.hpp`
+- **.falconCpuConfig_()** (5 connections) — `src/core/Machine.hpp`
+- **atariRank()** (5 connections) — `src/core/MachinePresets.cpp`
+- **.setFalcon040()** (4 connections) — `src/core/Bus.hpp`
+- **.setFalconCpu()** (4 connections) — `src/core/Bus.hpp`
+- **presetHasFpuSocket()** (4 connections) — `src/core/MachinePresets.cpp`
+- **Cpu68k::falconCpu()** (3 connections) — `src/core/Cpu68k.cpp`
+- **findMachinePreset()** (3 connections) — `src/core/MachinePresets.cpp`
+- **machinePresets()** (3 connections) — `src/core/MachinePresets.cpp`
+- **size_t** (3 connections)
+- **2026-12-09 — Modèles en un clic, résolution de démarrage du Falcon** (3 connections) — `CHANGELOG.md`
+- **presetFalconMonitorId()** (2 connections) — `src/core/MachinePresets.cpp`
+- **string** (1 connections)
+- **vector** (1 connections)
+- **emuTosOnly** (1 connections) — `src/core/MachinePresets.hpp`
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (9 shared connections)
-- [Community 24](Community_24.md) (6 shared connections)
-- [Community 94](Community_94.md) (5 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 62](Community_62.md) (3 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
-- [Community 113](Community_113.md) (2 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 191](Community_191.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 118](Community_118.md) (14 shared connections)
+- [Community 573](Community_573.md) (7 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 68](Community_68.md) (4 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `DEV.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.cpp`
 - `src/core/Cpu68k.hpp`
 - `src/core/Machine.hpp`
-- `src/core/Pacing.hpp`
-- `src/core/Shifter.hpp`
-- `tests/selftest_logic.cpp`
+- `src/core/MachinePresets.cpp`
+- `src/core/MachinePresets.hpp`
+- `src/core/MachineType.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 61 (53%)
-- INFERRED: 54 (47%)
+- EXTRACTED: 86 (77%)
+- INFERRED: 25 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

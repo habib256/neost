@@ -1,12 +1,11 @@
 # Community 151
 
-> 46 nodes
+> 42 nodes
 
 ## Key Concepts
 
 - **parseConfigLine()** (30 connections) — `src/gui/AppConfig.cpp`
 - **string** (30 connections)
-- **parseTtRamMiB()** (14 connections) — `src/core/MachineType.hpp`
 - **writeConfigKeys()** (14 connections) — `src/gui/AppConfig.cpp`
 - **writeConfigAtomic()** (11 connections) — `src/gui/AppConfig.cpp`
 - **cfgPath()** (10 connections) — `src/gui/AppConfig.cpp`
@@ -29,35 +28,34 @@
 - **decodeRecords()** (4 connections) — `src/gui/AppConfig.cpp`
 - **formatChannelMask()** (4 connections) — `src/gui/AppConfig.cpp`
 - **isStateSetupKey()** (4 connections) — `src/gui/AppConfig.cpp`
-- *... and 21 more nodes in this community*
+- **listProfiles()** (4 connections) — `src/gui/AppConfig.cpp`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 319](Community_319.md) (31 shared connections)
-- [Community 24](Community_24.md) (20 shared connections)
+- [Community 573](Community_573.md) (31 shared connections)
+- [Community 24](Community_24.md) (18 shared connections)
+- [Community 54](Community_54.md) (9 shared connections)
 - [Community 21](Community_21.md) (9 shared connections)
-- [Community 130](Community_130.md) (9 shared connections)
-- [Community 54](Community_54.md) (8 shared connections)
-- [Community 118](Community_118.md) (6 shared connections)
-- [Community 699](Community_699.md) (4 shared connections)
+- [Community 118](Community_118.md) (7 shared connections)
+- [Community 130](Community_130.md) (7 shared connections)
 - [Community 6](Community_6.md) (2 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
+- [Community 75](Community_75.md) (1 shared connections)
+- [Community 370](Community_370.md) (1 shared connections)
+- [Community 578](Community_578.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/TT_BRINGUP.md`
-- `src/core/MachineType.hpp`
 - `src/gui/AppConfig.cpp`
 - `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 120 (63%)
-- INFERRED: 71 (37%)
+- EXTRACTED: 115 (66%)
+- INFERRED: 60 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

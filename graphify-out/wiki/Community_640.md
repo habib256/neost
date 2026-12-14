@@ -1,22 +1,22 @@
 # Community 640
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Dest** (6 connections) — `src/core/Crossbar.hpp`
-- **Dac** (1 connections) — `src/core/Crossbar.hpp`
-- **DmaRecord** (1 connections) — `src/core/Crossbar.hpp`
-- **DspRecv** (1 connections) — `src/core/Crossbar.hpp`
-- **ExtOut** (1 connections) — `src/core/Crossbar.hpp`
+- **ByteOrder** (6 connections) — `src/io/FalconIde.hpp`
+- **Ata** (1 connections) — `src/io/FalconIde.hpp`
+- **Auto** (1 connections) — `src/io/FalconIde.hpp`
+- **Cpu** (1 connections) — `src/io/FalconIde.hpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 699](Community_699.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 

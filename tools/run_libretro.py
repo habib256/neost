@@ -833,7 +833,8 @@ def case_video_doubling(module, work):
     c, media = core(module, work, {"neost_clock": "fixed", "neost_framing": "active",
                                   "neost_aspect": "square"})
     medium = media / "medium.m3u"
-    medium.write_text("#RES:med\ndiskA.st\n")
+    write_floppy(media / "Desktop.st", {})
+    medium.write_text("#RES:med\nDesktop.st\n")
     for content, source_width, doublings in (
             (None, 320, ("medium", "both")), (medium, 640, ("medium", "both"))):
         c.set_option("neost_video_double", "off")
@@ -1117,7 +1118,12 @@ def case_disk_control_initial(module, work):
 def case_disk_control_state(module, work):
     """Les états rétablissent le disque monté, le tiroir et la sélection en attente."""
     c, media = core(module, work)
-    assert c.load(media / "two.m3u")
+    # Les deux postes doivent démarrer avec la même configuration de périphériques.
+    # La disquette de bienvenue programme un démarrage automatique, même sans disque dur.
+    write_floppy(media / "Desktop.st", {})
+    playlist = media / "tray.m3u"
+    playlist.write_text("Desktop.st|Desktop\nPDATS295.msa|Data\n")
+    assert c.load(playlist)
     c.run(3)
     disk = c.disk
     first = c.save_state()
@@ -1137,7 +1143,7 @@ def case_disk_control_state(module, work):
 
     assert c.load_state(first)
     assert not disk.get_eject_state() and disk.get_image_index() == 0, f"first state: {tray()}"
-    assert disk.set_eject_state(True) and b"diskA.st" not in c.save_state()
+    assert disk.set_eject_state(True) and b"Desktop.st" not in c.save_state()
     assert c.load_state(pending)
     assert disk.get_eject_state() and disk.get_image_index() == 1, f"pending state: {tray()}"
     assert disk.set_eject_state(False) and b"PDATS295.msa" in c.save_state()
@@ -1155,7 +1161,8 @@ def case_disk_control_state(module, work):
     # Un autre poste range les disques de la même liste dans l'ordre inverse.
     # Sa copie privée du second support existe après résolution par le FDC.
     c, media = core(module, work / "peer")
-    (media / "reverse.m3u").write_text("PDATS295.msa|Data\ndiskA.st|Boot\n")
+    write_floppy(media / "Desktop.st", {})
+    (media / "reverse.m3u").write_text("PDATS295.msa|Data\nDesktop.st|Desktop\n")
     assert c.load(media / "reverse.m3u") and c.load_state(first)
     assert c.disk.get_num_images() == 2 and c.disk.get_image_index() == 1, f"peer, first state: {tray()}"
     assert c.load_state(legacy(second))
@@ -2265,7 +2272,9 @@ def case_touch_pointer(module, work):
     """Option « Touch moves the GEM pointer » : un double tap sur l'icône du lecteur A du
     bureau EmuTOS ouvre sa fenêtre (zone blanche unie au milieu de l'écran)."""
     c, media = core(module, work, {"neost_pointer": "enabled"})
-    assert c.load(media / "diskA.st")
+    disk = media / "Desktop.st"
+    write_floppy(disk, {"TEST.TXT": b"NeoST\r\n"})
+    assert c.load(disk)
     c.run(700)
     def white():
         w, h, raw = c.frame
@@ -2387,10 +2396,10 @@ def case_mouse_source_tuning(module, work):
     opts = {"neost_clock": "fixed", "neost_fast_boot": "disabled", "neost_fast_floppy": "disabled",
             "neost_deadzone": "50", "neost_mouse_accel": "1", "neost_mouse_speed": "150",
             "neost_p1_l2": "mouse_slow", "neost_p1_r2": "mouse_fast", "neost_p2_l2": "mouse_slow"}
-    c, media = core(module, work, opts)
+    c, _ = core(module, work, opts)
     mouse_device = next(dev for label, dev in c.controller_types[1] if label.startswith("Atari mouse"))
     c.set_port(1, mouse_device)
-    assert c.load(media / "diskA.st")
+    assert c.load(None)
     c.run(1200)
     ram = c.ram()
     marker = bytes.fromhex("013f 00c7")
@@ -2468,15 +2477,15 @@ def case_touch_mouse_handoff(module, work):
     # tableau Line-A dès la 3ᵉ trame émulée, avant que l'IKBD prenne la souris ; à huit
     # trames par retro_run, aucun retour à l'hôte ne tombe « avant GEM ». Les reprises
     # d'état avec un toucher, démarrage accéléré compris, sont dans libretro_fuzz.py.
-    c, media = core(module, work, {"neost_pointer": "enabled", "neost_fast_boot": "disabled"})
-    assert c.load(media / "diskA.st")
+    c, _ = core(module, work, {"neost_pointer": "enabled", "neost_fast_boot": "disabled"})
+    assert c.load(None)
     c.run(2)
     initial = c.save_state()
     assert initial
 
     def early_frame(dx, pointer):
         c.lib.retro_unload_game()
-        assert c.load(media / "diskA.st")
+        assert c.load(None)
         c.mouse[0], c.pointer = 0, None
         c.run(2)  # même géométrie publiée et même phase de sortie sonore à chaque essai
         assert c.load_state(initial)
@@ -3637,7 +3646,8 @@ def case_aspect_tv(module, work):
     c.lib.retro_unload_game()
 
     playlist = media / "medium.m3u"
-    playlist.write_text("#RES:med\ndiskA.st\n")
+    write_floppy(media / "Desktop.st", {})
+    playlist.write_text("#RES:med\nDesktop.st\n")
     c.set_option("neost_aspect", "square")
     c.set_option("neost_crt_width", "80")
     c.set_option("neost_framing", "active")
