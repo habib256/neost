@@ -1,71 +1,62 @@
 # Community 51
 
-> 123 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **PortDevices** (61 connections) — `src/io/PortDevices.hpp`
-- **testPortDevices()** (25 connections) — `tests/selftest_logic.cpp`
+- **PortDevices** (56 connections) — `src/io/PortDevices.hpp`
 - **PortDevices.cpp** (25 connections) — `src/io/PortDevices.cpp`
-- **.gpipSetLine()** (21 connections) — `src/io/Mfp.hpp`
-- **Model** (17 connections) — `src/io/CartridgeKey.hpp`
-- **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
-- **.at()** (16 connections) — `src/io/PortDevices.hpp`
-- **autoDongleSync()** (16 connections) — `src/gui/App.cpp`
-- **Device** (15 connections) — `src/io/PortDevices.hpp`
-- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
-- **.fits()** (13 connections) — `src/io/PortDevices.hpp`
-- **.plugPort()** (12 connections) — `src/core/Machine.hpp`
-- **.portsApply()** (12 connections) — `src/core/Machine.hpp`
+- **.fits()** (12 connections) — `src/io/PortDevices.hpp`
 - **.id()** (9 connections) — `src/io/PortDevices.hpp`
-- **.label()** (9 connections) — `src/io/PortDevices.hpp`
-- **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
-- **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
-- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
-- **Port** (8 connections) — `src/io/PortDevices.hpp`
 - **.defaultPort()** (8 connections) — `src/io/PortDevices.hpp`
-- **.fromId()** (8 connections) — `src/io/PortDevices.hpp`
-- **.pressButton()** (8 connections) — `src/io/PortDevices.hpp`
-- **.setPortBDac()** (8 connections) — `src/core/YM2149.hpp`
-- **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
+- **.label()** (8 connections) — `src/io/PortDevices.hpp`
 - **Device** (8 connections)
-- *... and 98 more nodes in this community*
+- **.plug()** (7 connections) — `src/io/PortDevices.hpp`
+- **.portId()** (7 connections) — `src/io/PortDevices.hpp`
+- **Port** (6 connections)
+- **Entry** (5 connections) — `src/io/PortDevices.cpp`
+- **di()** (5 connections) — `src/io/PortDevices.cpp`
+- **.joyOverlay()** (4 connections) — `src/io/PortDevices.hpp`
+- **.onJoystick()** (4 connections) — `src/io/PortDevices.hpp`
+- **PortDevices::unplugAll()** (3 connections) — `src/io/PortDevices.cpp`
+- **Dongles, 2e passe : oracle de rejeu, un périphérique par port, port cartouche abstrait (2026-08-23)** (3 connections) — `CHANGELOG.md`
+- **Ports, cartouches et clés** (3 connections) — `docs/IMPLEMENTED.md`
+- **.reset()** (2 connections) — `src/io/PortDevices.hpp`
+- **PortDevices::any()** (2 connections) — `src/io/PortDevices.cpp`
+- **PortDevices::reset()** (2 connections) — `src/io/PortDevices.cpp`
+- **.any()** (1 connections) — `src/io/PortDevices.hpp`
+- **.any()** (1 connections) — `src/io/PortDevices.hpp`
+- **.reset()** (1 connections) — `src/io/PortDevices.hpp`
+- **.unplugAll()** (1 connections) — `src/io/PortDevices.hpp`
+- **.unplugAll()** (1 connections) — `src/io/PortDevices.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 49](Community_49.md) (20 shared connections)
-- [Community 6](Community_6.md) (17 shared connections)
-- [Community 415](Community_415.md) (12 shared connections)
-- [Community 167](Community_167.md) (9 shared connections)
-- [Community 70](Community_70.md) (7 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 573](Community_573.md) (6 shared connections)
-- [Community 68](Community_68.md) (6 shared connections)
-- [Community 24](Community_24.md) (6 shared connections)
-- [Community 696](Community_696.md) (6 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
+- [Community 472](Community_472.md) (21 shared connections)
+- [Community 273](Community_273.md) (11 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 40](Community_40.md) (5 shared connections)
+- [Community 70](Community_70.md) (5 shared connections)
+- [Community 167](Community_167.md) (4 shared connections)
+- [Community 268](Community_268.md) (3 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 92](Community_92.md) (2 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/EXTENSIONS.md`
-- `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
-- `src/gui/App.cpp`
-- `src/io/CartridgeKey.hpp`
-- `src/io/DongleTable.cpp`
-- `src/io/DongleTable.hpp`
-- `src/io/Mfp.hpp`
+- `docs/IMPLEMENTED.md`
 - `src/io/PortDevices.cpp`
 - `src/io/PortDevices.hpp`
-- `src/web/main_web.cpp`
-- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 287 (76%)
-- INFERRED: 92 (24%)
+- EXTRACTED: 118 (89%)
+- INFERRED: 15 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

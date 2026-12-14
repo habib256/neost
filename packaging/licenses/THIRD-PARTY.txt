@@ -291,4 +291,6 @@ NeoST Workstation
 -----------------
 The optional installer retrieves FreeMiNT and XaAES (GPLv2), TeraDesk
 (GPLv2 or later) and fVDI (GPLv2 or later) to build the local guest disk.
-See docs/WORKSTATION.md for the pinned upstream archives and licence files.
+The Web bundle includes a separate starter disk with FreeMiNT, XaAES, TeraDesk and fVDI.
+The ocean-sources directory in the same bundle provides the corresponding sources
+and the fVDI patch. See docs/WORKSTATION.md for the pinned upstream archives.

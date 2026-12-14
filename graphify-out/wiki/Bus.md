@@ -58,7 +58,7 @@
 - .mmioWrite8() `EXTRACTED`
 - .ttRtc() `EXTRACTED`
 - Bus::peripheralReset() `EXTRACTED`
-- .falconFastRam() `EXTRACTED`
+- .dmaRead8() `EXTRACTED`
 - *…and 194 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references

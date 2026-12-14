@@ -1,9 +1,10 @@
 # Community 712
 
-> 11 nodes
+> 13 nodes
 
 ## Key Concepts
 
+- **MediaScan.cpp** (17 connections) — `src/io/MediaScan.cpp`
 - **areSiblingImages()** (10 connections) — `src/io/MediaScan.cpp`
 - **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
 - **sameGameOtherDisk()** (7 connections) — `src/io/MediaScan.cpp`
@@ -13,19 +14,23 @@
 - **lowerOf()** (4 connections) — `src/io/MediaScan.cpp`
 - **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
 - **diskIndexToken()** (3 connections) — `src/io/MediaScan.cpp`
+- **unordered_set** (3 connections)
 - **size_t** (2 connections)
 - **vector** (2 connections)
 
 ## Relationships
 
-- [Community 573](Community_573.md) (8 shared connections)
-- [Community 113](Community_113.md) (3 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
-- [Community 614](Community_614.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
+- [Community 573](Community_573.md) (7 shared connections)
+- [Community 505](Community_505.md) (4 shared connections)
+- [Community 92](Community_92.md) (2 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 632](Community_632.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 545](Community_545.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
@@ -34,8 +39,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 28 (76%)
-- INFERRED: 9 (24%)
+- EXTRACTED: 40 (82%)
+- INFERRED: 9 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

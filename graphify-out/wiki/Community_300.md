@@ -1,10 +1,11 @@
 # Community 300
 
-> 25 nodes
+> 29 nodes
 
 ## Key Concepts
 
 - **CompDiskCatalog** (33 connections) — `src/io/CompDisks.hpp`
+- **CompDiskInfo** (10 connections) — `src/io/CompDisks.hpp`
 - **FingerprintCache** (6 connections) — `src/io/CompDisks.hpp`
 - **Key** (4 connections) — `src/io/CompDisks.hpp`
 - **.size()** (4 connections) — `src/io/CompDisks.hpp`
@@ -28,16 +29,15 @@
 - **legendByPath_** (1 connections) — `src/io/CompDisks.hpp`
 - **lgdByPath_** (1 connections) — `src/io/CompDisks.hpp`
 - **teamKeys_** (1 connections) — `src/io/CompDisks.hpp`
-- **LocalIndex** (1 connections)
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 423](Community_423.md) (12 shared connections)
-- [Community 628](Community_628.md) (2 shared connections)
+- [Community 423](Community_423.md) (15 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
 - [Community 11](Community_11.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 44 (98%)
+- EXTRACTED: 52 (98%)
 - INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 

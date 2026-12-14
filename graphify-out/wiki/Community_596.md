@@ -1,28 +1,36 @@
 # Community 596
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **CustomR** (6 connections) — `src/io/Ikbd.hpp`
-- **CR_AS_COLOR** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_AS_MONO** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_NONE** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_TRANSB2** (1 connections) — `src/io/Ikbd.hpp`
+- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.acsiDmaTransfer()** (4 connections) — `src/io/Fdc.hpp`
+- **.onAcsiIrq()** (3 connections) — `src/io/Fdc.hpp`
+- **SCSI du TT** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 103](Community_103.md) (3 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (53%)
+- INFERRED: 8 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

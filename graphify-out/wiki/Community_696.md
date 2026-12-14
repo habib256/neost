@@ -1,78 +1,73 @@
 # Community 696
 
-> 94 nodes
+> 43 nodes
 
 ## Key Concepts
 
-- **main()** (259 connections) — `tests/selftest_logic.cpp`
-- **selftest_logic.cpp** (130 connections) — `tests/selftest_logic.cpp`
-- **checkBool()** (56 connections) — `tests/selftest_logic.cpp`
-- **checkStr()** (26 connections) — `tests/selftest_logic.cpp`
-- **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
-- **checkInt()** (22 connections) — `tests/selftest_logic.cpp`
-- **testFalcon040Profile()** (21 connections) — `tests/selftest_logic.cpp`
-- **Audio** (21 connections) — `docs/IMPLEMENTED.md`
-- **testMidiZones()** (17 connections) — `tests/selftest_logic.cpp`
-- **testDataCycle030()** (15 connections) — `tests/selftest_logic.cpp`
-- **testMfpTimerLiveRead()** (15 connections) — `tests/selftest_logic.cpp`
-- **testYmDacContinuity()** (13 connections) — `tests/selftest_logic.cpp`
-- **testAciaResetHoldsTx()** (12 connections) — `tests/selftest_logic.cpp`
-- **testMidiInJitter()** (12 connections) — `tests/selftest_logic.cpp`
-- **testGmSynth()** (11 connections) — `tests/selftest_logic.cpp`
-- **testYmEnvelopeRestartEdge()** (11 connections) — `tests/selftest_logic.cpp`
-- **testYmEventDomain()** (11 connections) — `tests/selftest_logic.cpp`
-- **.pushForTest()** (10 connections) — `src/audio/MidiInHost.hpp`
-- **testMfpGpipComposite()** (10 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **testDebuggerSymbols()** (10 connections) — `tests/selftest_logic.cpp`
-- **testYmFixedVolume()** (9 connections) — `tests/selftest_logic.cpp`
-- **.fixBools()** (8 connections) — `src/core/StateArchive.hpp`
-- **.serialize()** (8 connections) — `src/core/YM2149.hpp`
-- **.setCycleClock()** (8 connections) — `src/core/YM2149.hpp`
-- **testRtcSecond()** (8 connections) — `tests/selftest_logic.cpp`
-- *... and 69 more nodes in this community*
+- **machineHas68030()** (47 connections) — `src/core/MachineType.hpp`
+- **.width()** (20 connections) — `src/core/Shifter.hpp`
+- **.height()** (18 connections) — `src/core/Shifter.hpp`
+- **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
+- **.pixels()** (16 connections) — `src/core/Shifter.hpp`
+- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
+- **Machine::finalizeFrame_()** (14 connections) — `src/core/Machine.cpp`
+- **frameRect()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
+- **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
+- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
+- **machineSummary()** (10 connections) — `src/gui/MachineSummary.hpp`
+- **autoMediaPicture()** (10 connections) — `src/gui/StateSlots.cpp`
+- **writeScreenPng()** (10 connections) — `src/gui/StateSlots.cpp`
+- **frameScale()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **size_t** (10 connections)
+- **tosUnsupportedMachine()** (9 connections) — `src/core/MachineType.hpp`
+- **beginDraw()** (9 connections) — `src/gui/AppLoop.cpp`
+- **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **geometryFor()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **presentVideo()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **sendFrame()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **2. Plan mémoire figé** (8 connections) — `docs/HYPOTHESES_ST.md`
+- **tosHeaderIsEmuTos()** (7 connections) — `src/core/MachineType.hpp`
+- **aspectFor()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 24](Community_24.md) (92 shared connections)
-- [Community 405](Community_405.md) (52 shared connections)
-- [Community 28](Community_28.md) (27 shared connections)
-- [Community 556](Community_556.md) (25 shared connections)
-- [Community 573](Community_573.md) (25 shared connections)
-- [Community 451](Community_451.md) (20 shared connections)
-- [Community 27](Community_27.md) (16 shared connections)
-- [Community 151](Community_151.md) (15 shared connections)
-- [Community 85](Community_85.md) (12 shared connections)
-- [Community 13](Community_13.md) (11 shared connections)
-- [Community 195](Community_195.md) (10 shared connections)
-- [Community 757](Community_757.md) (9 shared connections)
+- [Community 573](Community_573.md) (15 shared connections)
+- [Community 186](Community_186.md) (14 shared connections)
+- [Community 415](Community_415.md) (14 shared connections)
+- [Community 614](Community_614.md) (13 shared connections)
+- [Community 187](Community_187.md) (12 shared connections)
+- [Community 556](Community_556.md) (12 shared connections)
+- [Community 10](Community_10.md) (10 shared connections)
+- [Community 48](Community_48.md) (8 shared connections)
+- [Community 14](Community_14.md) (7 shared connections)
+- [Community 54](Community_54.md) (7 shared connections)
+- [Community 268](Community_268.md) (6 shared connections)
+- [Community 223](Community_223.md) (6 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
-- `src/audio/MidiInHost.hpp`
-- `src/core/StateArchive.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/StePads.hpp`
-- `tests/ikbd_clock_rate_logic.cpp`
-- `tests/ikbd_cpu_serial_logic.cpp`
-- `tests/libretro_frontier_logic.cpp`
-- `tests/machine_mfp_tx_logic.cpp`
-- `tests/machine_midi_logic.cpp`
-- `tests/mfp_gpip_composite_logic.cpp`
-- `tests/mfp_mode_change_logic.cpp`
-- `tests/mfp_pulse_logic.cpp`
-- `tests/natfeats_logic.cpp`
-- `tests/scc_async_logic.cpp`
+- `docs/HATARI_MAPPING.md`
+- `docs/HYPOTHESES_ST.md`
+- `src/core/Bus.hpp`
+- `src/core/Machine.cpp`
+- `src/core/MachineType.hpp`
+- `src/core/Shifter.hpp`
+- `src/gui/App.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/DebugWindows.cpp`
+- `src/gui/MachineSummary.hpp`
+- `src/gui/StateSlots.cpp`
+- `src/headless/Observe.hpp`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 - `tests/selftest_logic.cpp`
-- `tests/shifter_pixels_logic.cpp`
-- `tests/ste_cmap_slot_logic.cpp`
-- `tests/tt_audio_level_logic.cpp`
-- `tests/tt_ciin_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 380 (49%)
-- INFERRED: 403 (51%)
+- EXTRACTED: 121 (41%)
+- INFERRED: 173 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

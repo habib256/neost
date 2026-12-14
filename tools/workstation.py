@@ -68,13 +68,25 @@ def full_height(driver):
     return driver.replace(original, bytes.fromhex("0242 ffff 5342 3542 0048"))
 
 
-def configure(tree, mint, fvdi, theme):
+def web_component(member):
+    # Le disque public ne distribue que le noyau, XaAES et TeraDesk.
+    system = f"mint/{VERSION}/"
+    desk = system + "sys-root/opt/GEM/teradesk/"
+    return (member == "auto/mint-816.prg"
+            or member in {system + "mintara.prg", system + "mint.cnf"}
+            or member.startswith(system + "xaaes/")
+            or (member.startswith(desk) and member[len(desk):].upper() not in {"DESKTOS.PRG", "DESK_CF.PRG"}))
+
+
+def configure(tree, mint, fvdi, theme, *, web=False):
     # Les deux archives sont épinglées et contrôlées AVANT extraction par acquire.
     system = tree / "mint" / VERSION
     _, width, height = PROFILES[theme]
     with zipfile.ZipFile(mint) as package:
         for member in package.namelist():
             if not member.startswith(("mint/", "auto/")):
+                continue
+            if web and not web_component(member):
                 continue
             if member.startswith(f"mint/{VERSION}/sys-root/opt/GEM/"):
                 app = member.split("/")[5]
@@ -87,17 +99,28 @@ def configure(tree, mint, fvdi, theme):
     for path in system.glob("mint*.prg"):
         path.unlink()
     (system / "mint040.prg").write_bytes(kernel)
-    for name in ("nfeth.xif", "aranym.xfs"):
-        shutil.copyfile(system / "aranym" / name, system / name)
-    (system / "sys-root/etc/resolv.conf").write_bytes(b"nameserver 10.0.2.3\n")
     (tree / "clipbrd").mkdir()
-    (tree / "wsboot.sh").write_bytes(BOOT.encode("ascii"))
     cnf = system / "mint.cnf"
-    gem = b"GEM=${SYSDIR}xaaes/xaloader.prg"
     data = cnf.read_bytes()
-    if data.count(gem) != 1:
-        raise ValueError("Missing FreeMiNT AES launch entry")
-    cnf.write_bytes(data.replace(gem, b"exec u:/bin/bash u:/c/wsboot.sh\r\n" + gem))
+    if web:
+        desk = system / "sys-root/opt/GEM/teradesk/DESKTOP.PRG"
+        if sha(desk) != "92bf88103fb8665212308de1880f3bec499e3cac3636a49a882935993cd365f0":
+            raise ValueError("Unexpected TeraDesk executable (expected upstream 8035b6e1)")
+        # Cette image ne lance ni shell ni pilotes supplémentaires.
+        data = b"".join(line for line in data.splitlines(keepends=True)
+                        if not line.startswith((b"exec ", b"sln ", b"setenv SHELL")))
+        gem = b"GEM=${SYSDIR}xaaes/xaloader.prg"
+        data = data.replace(gem, b"sln ${SYSDIR}sys-root/opt u:/opt\r\n" + gem)
+        cnf.write_bytes(data)
+    else:
+        for name in ("nfeth.xif", "aranym.xfs"):
+            shutil.copyfile(system / "aranym" / name, system / name)
+        (system / "sys-root/etc/resolv.conf").write_bytes(b"nameserver 10.0.2.3\n")
+        (tree / "wsboot.sh").write_bytes(BOOT.encode("ascii"))
+        gem = b"GEM=${SYSDIR}xaaes/xaloader.prg"
+        if data.count(gem) != 1:
+            raise ValueError("Missing FreeMiNT AES launch entry")
+        cnf.write_bytes(data.replace(gem, b"exec u:/bin/bash u:/c/wsboot.sh\r\n" + gem))
     with zipfile.ZipFile(fvdi) as package:
         (tree / "auto/fvdi.prg").write_bytes(package.read("fvdi/auto/fvdi.prg"))
         (tree / "gemsys").mkdir()
@@ -107,12 +130,16 @@ def configure(tree, mint, fvdi, theme):
         (tree / "fvdi.sys").write_bytes(config.replace(b"1024x768x32", f"{width}x{height}x32".encode("ascii")))
     workstation_style.apply(tree, system, width, height, theme)
     xa = system / "xaaes/xaaes.cnf"
-    with xa.open("ab") as out:
-        out.write(b"\r\ninclude c:\\wsclip.cnf\r\n")
+    if web:
+        xa.write_bytes(b"".join(line for line in xa.read_bytes().splitlines(keepends=True)
+                                if not line.startswith(b"run ")))
+    else:
+        with xa.open("ab") as out:
+            out.write(b"\r\ninclude c:\\wsclip.cnf\r\n")
     workstation_wallpaper.write(system, width, height, theme)
 
 
-def install(args):
+def install(args, *, web=False):
     from workstation_media import acquire
     destination = args.profile
     _, width, height = PROFILES[args.theme]
@@ -129,7 +156,7 @@ def install(args):
     with tempfile.TemporaryDirectory(dir=destination.parent, prefix=".neost-") as tmp:
         tree, profile = Path(tmp) / "tree", Path(tmp) / "profile"
         profile.mkdir()
-        configure(tree, mint, fvdi, args.theme)
+        configure(tree, mint, fvdi, args.theme, web=web)
         # make_hd_image trie AUTO. FVDI.PRG passe avant MINT-816.PRG.
         subprocess.run([sys.executable, ROOT / "tools/make_hd_image.py", tree,
                         profile / "workstation.img", "--size-mb", "31", "--no-driver",

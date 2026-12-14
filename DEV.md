@@ -290,12 +290,12 @@ en OU câblé), I5 FDC, I7 son DMA XSINT, bit7 moniteur.
 
 ## Builds spécialisés
 
-**WebAssembly** — nécessite l'[emsdk](https://emscripten.org/) activé. La cible
-`neost-web` écrit dans `wasm/` :
+**WebAssembly** — nécessite l'[emsdk](https://emscripten.org/) activé, Python 3 et mtools.
+La cible `neost-web` écrit dans `wasm/` et génère le disque de démarrage Ocean.
 
 ```sh
 emcmake cmake -B build-web -DCMAKE_BUILD_TYPE=Release
-cmake --build build-web -j --target neost-web   # → wasm/index.{html,js,wasm,data}
+cmake --build build-web -j --target neost-web   # → wasm/index.{html,js,wasm,data} et wasm/ocean.img.gz
 python3 -m http.server -d wasm 8000
 ```
 
@@ -303,7 +303,7 @@ python3 -m http.server -d wasm 8000
 la CI). Sans lui (défaut, build local), la page reçoit en plus les fichiers à la **racine**
 de `roms/` et de `disks/` que ses menus listent ; les sous-dossiers (`disks/st`,
 `disks/stx`, `disks/etalons`…) n'y sont pas, puisque les menus ne les verraient pas. La page hôte est `web/shell.html` ; `wasm/index.html` est l'artefact GÉNÉRÉ, pas
-la source.
+la source. Une fois les archives FreeMiNT et fVDI mises en cache, la génération d’Ocean fonctionne hors ligne.
 
 ⚠ **`wasm/` n'est PLUS dans le dépôt** (2026-08-23) : il est gitignoré. La démo en ligne
 est **construite et déployée par la CI** — le job `wasm` de `release.yml` dépose le bundle

@@ -43,7 +43,7 @@
 - [Community 495](Community_495.md) (1 shared connections)
 - [Community 415](Community_415.md) (1 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 

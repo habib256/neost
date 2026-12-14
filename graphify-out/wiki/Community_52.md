@@ -1,58 +1,56 @@
 # Community 52
 
-> 38 nodes
+> 70 nodes
 
 ## Key Concepts
 
-- **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
-- **D56** (28 connections) — `tools/run_falcon_dsp.py`
-- **main()** (20 connections) — `tools/run_falcon_dsp.py`
-- **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
-- **.label()** (12 connections) — `tools/run_falcon_dsp.py`
-- **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
-- **.jmp()** (11 connections) — `tools/run_falcon_dsp.py`
-- **.wait()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_burst()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_emit()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p1()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
-- **.alu()** (10 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p5()** (10 connections) — `tools/run_falcon_dsp.py`
-- **.to_htx()** (9 connections) — `tools/run_falcon_dsp.py`
-- **.from_hrx()** (8 connections) — `tools/run_falcon_dsp.py`
-- **.movei()** (8 connections) — `tools/run_falcon_dsp.py`
-- **.do()** (6 connections) — `tools/run_falcon_dsp.py`
-- **check_load()** (5 connections) — `tools/run_falcon_dsp.py`
-- **check_streams()** (4 connections) — `tools/run_falcon_dsp.py`
-- **.here()** (4 connections) — `tools/run_falcon_dsp.py`
-- **.movep_to()** (4 connections) — `tools/run_falcon_dsp.py`
-- *... and 13 more nodes in this community*
+- **MeasurementCases** (42 connections) — `tools/check_compare_titles.py`
+- **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
+- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
+- **read_smf()** (10 connections) — `tools/midi_compare.py`
+- **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
+- **parse()** (10 connections) — `tools/midi_simplify.py`
+- **.smf()** (9 connections) — `tools/check_compare_titles.py`
+- **build()** (9 connections) — `tools/midi_simplify.py`
+- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
+- **compare()** (8 connections) — `tools/midi_compare.py`
+- **read_log()** (7 connections) — `tools/midi_compare.py`
+- **wr_vlq()** (7 connections) — `tools/midi_compare.py`
+- **main()** (7 connections) — `tools/midi_simplify.py`
+- **.assert_sound_option_rejected()** (6 connections) — `tools/check_compare_titles.py`
+- **.test_simplifier_keeps_default_tempo_before_first_change()** (6 connections) — `tools/check_compare_titles.py`
+- **smf_track_events()** (6 connections) — `tools/midi_compare.py`
+- **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
+- **.test_simplifier_keeps_trailing_rest()** (5 connections) — `tools/check_compare_titles.py`
+- **main()** (5 connections) — `tools/midi_compare.py`
+- **rd_vlq()** (5 connections) — `tools/midi_compare.py`
+- **smf_tracks()** (5 connections) — `tools/midi_compare.py`
+- **to_smf()** (5 connections) — `tools/midi_compare.py`
+- **clamp_tempo()** (5 connections) — `tools/midi_simplify.py`
+- **short_name()** (5 connections) — `tools/midi_simplify.py`
+- **.run_manifest()** (4 connections) — `tools/check_compare_titles.py`
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
-- [Community 139](Community_139.md) (15 shared connections)
-- [Community 647](Community_647.md) (11 shared connections)
-- [Community 644](Community_644.md) (6 shared connections)
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 646](Community_646.md) (3 shared connections)
-- [Community 478](Community_478.md) (3 shared connections)
-- [Community 811](Community_811.md) (2 shared connections)
+- [Community 32](Community_32.md) (19 shared connections)
+- [Community 460](Community_460.md) (6 shared connections)
+- [Community 478](Community_478.md) (4 shared connections)
+- [Community 61](Community_61.md) (3 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
 - [Community 42](Community_42.md) (2 shared connections)
-- [Community 206](Community_206.md) (2 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
+- [Community 389](Community_389.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_dsp.py`
-- `tools/run_falcon_sound.py`
+- `tools/check_compare_titles.py`
+- `tools/midi_compare.py`
+- `tools/midi_simplify.py`
 
 ## Audit Trail
 
-- EXTRACTED: 97 (53%)
-- INFERRED: 86 (47%)
+- EXTRACTED: 172 (97%)
+- INFERRED: 6 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

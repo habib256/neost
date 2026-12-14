@@ -1,75 +1,78 @@
 # Community 319
 
-> 73 nodes
+> 83 nodes
 
 ## Key Concepts
 
 - **cstdlib** (73 connections)
+- **Shifter.cpp** (55 connections) — `src/core/Shifter.cpp`
+- **Log.hpp** (54 connections) — `src/util/Log.hpp`
+- **Cpu68k.hpp** (39 connections) — `src/core/Cpu68k.hpp`
 - **VideoGlue.cpp** (37 connections) — `src/core/VideoGlue.cpp`
+- **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **Shifter.hpp** (25 connections) — `src/core/Shifter.hpp`
 - **VideoCounter.cpp** (24 connections) — `src/core/VideoCounter.cpp`
 - **Unknowns.hpp** (24 connections) — `src/util/Unknowns.hpp`
-- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
-- **png_logic.cpp** (18 connections) — `tests/png_logic.cpp`
-- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
-- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
-- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
+- **Cpu68k.hpp** (16 connections) — `src/core/Cpu68k.hpp`
+- **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **gemdos_drive_mapping_logic.cpp** (11 connections) — `tests/gemdos_drive_mapping_logic.cpp`
 - **ShifterMixed.cpp** (11 connections) — `src/core/ShifterMixed.cpp`
-- **crossbar_diff.cpp** (10 connections) — `tools/crossbar_diff/crossbar_diff.cpp`
 - **VideoGlue.hpp** (10 connections) — `src/core/VideoGlue.hpp`
 - **ShifterInternal.hpp** (10 connections) — `src/core/ShifterInternal.hpp`
-- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
-- **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **BitmapView.hpp** (10 connections) — `src/core/BitmapView.hpp`
+- **cstdarg** (10 connections)
+- **2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur** (9 connections) — `CHANGELOG.md`
+- **glue_bare_bench.cpp** (8 connections) — `tools/glue_bare_bench.cpp`
 - **Site** (7 connections) — `src/util/Unknowns.hpp`
-- **testStructure()** (6 connections) — `tests/png_logic.cpp`
-- **registry()** (5 connections) — `src/util/Unknowns.hpp`
-- **testEdges()** (5 connections) — `tests/png_logic.cpp`
-- **testPng()** (5 connections) — `tests/png_logic.cpp`
-- **Registrar** (4 connections) — `src/util/Unknowns.hpp`
-- **Checks** (4 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **check()** (4 connections) — `tests/png_logic.cpp`
-- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
-- **sample()** (4 connections) — `tests/png_logic.cpp`
-- *... and 48 more nodes in this community*
+- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
+- **Log.cpp** (7 connections) — `src/util/Log.cpp`
+- **Tracer.hpp** (7 connections) — `src/core/Tracer.hpp`
+- **setSink()** (6 connections) — `src/util/Log.cpp`
+- **BitmapView.hpp** (6 connections) — `src/core/BitmapView.hpp`
+- *... and 58 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (43 shared connections)
-- [Community 576](Community_576.md) (24 shared connections)
-- [Community 757](Community_757.md) (19 shared connections)
-- [Community 573](Community_573.md) (17 shared connections)
-- [Community 5](Community_5.md) (9 shared connections)
-- [Community 396](Community_396.md) (5 shared connections)
-- [Community 46](Community_46.md) (5 shared connections)
-- [Community 218](Community_218.md) (4 shared connections)
-- [Community 16](Community_16.md) (4 shared connections)
-- [Community 150](Community_150.md) (3 shared connections)
-- [Community 228](Community_228.md) (3 shared connections)
-- [Community 350](Community_350.md) (3 shared connections)
+- [Community 505](Community_505.md) (44 shared connections)
+- [Community 405](Community_405.md) (42 shared connections)
+- [Community 757](Community_757.md) (32 shared connections)
+- [Community 573](Community_573.md) (29 shared connections)
+- [Community 576](Community_576.md) (21 shared connections)
+- [Community 46](Community_46.md) (15 shared connections)
+- [Community 5](Community_5.md) (14 shared connections)
+- [Community 709](Community_709.md) (13 shared connections)
+- [Community 118](Community_118.md) (9 shared connections)
+- [Community 27](Community_27.md) (8 shared connections)
+- [Community 70](Community_70.md) (6 shared connections)
+- [Community 397](Community_397.md) (6 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraCore68000.cpp`
-- `extern/moira/Moira/MoiraCore68010.cpp`
-- `extern/moira/Moira/MoiraCore68020.cpp`
-- `extern/moira/Moira/MoiraCore_cpp.h`
+- `CHANGELOG.md`
+- `src/core/BitmapView.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
 - `src/core/ShifterInternal.hpp`
 - `src/core/ShifterMixed.cpp`
+- `src/core/Tracer.cpp`
+- `src/core/Tracer.hpp`
 - `src/core/VideoCounter.cpp`
 - `src/core/VideoGlue.cpp`
 - `src/core/VideoGlue.hpp`
-- `src/libretro/PlayerOptions.cpp`
-- `src/libretro/PlayerOptions.hpp`
+- `src/util/Log.cpp`
+- `src/util/Log.hpp`
 - `src/util/Unknowns.hpp`
-- `tests/machine_timer_b_aer_logic.cpp`
-- `tests/png_logic.cpp`
-- `tools/crossbar_diff/crossbar_diff.cpp`
-- `tools/stblitter_bench.cpp`
-- `tools/stcpu_bench.cpp`
+- `tests/gemdos_directory_entries_logic.cpp`
+- `tests/gemdos_drive_mapping_logic.cpp`
+- `tools/dsp_lockstep/dsp_lockstep.cpp`
+- `tools/dsp_lockstep/snap.hpp`
+- `tools/glue_bare_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 312 (99%)
-- INFERRED: 3 (1%)
+- EXTRACTED: 489 (97%)
+- INFERRED: 13 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

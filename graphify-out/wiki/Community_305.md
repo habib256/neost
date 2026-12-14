@@ -1,18 +1,15 @@
 # Community 305
 
-> 45 nodes
+> 34 nodes
 
 ## Key Concepts
 
 - **Ppmd7.c** (23 connections) — `extern/lzma/Ppmd7.c`
 - **CPpmd7** (22 connections) — `extern/lzma/Ppmd7.h`
-- **SzDecodePpmd()** (13 connections) — `extern/lzma/7zDec.c`
 - **Ppmd7_UpdateModel()** (10 connections) — `extern/lzma/Ppmd7.c`
 - **Ppmd7_Rescale()** (9 connections) — `extern/lzma/Ppmd7.c`
 - **Ppmd7.h** (9 connections) — `extern/lzma/Ppmd7.h`
 - **Ppmd7_AllocUnitsRare()** (8 connections) — `extern/lzma/Ppmd7.c`
-- **CPpmd7_Context_** (7 connections) — `extern/lzma/Ppmd7.h`
-- **Ppmd7_Alloc()** (7 connections) — `extern/lzma/Ppmd7.c`
 - **Ppmd7_CreateSuccessors()** (7 connections) — `extern/lzma/Ppmd7.c`
 - **Ppmd7z_DecodeSymbol()** (7 connections) — `extern/lzma/Ppmd7Dec.c`
 - **Ppmd7_InsertNode()** (6 connections) — `extern/lzma/Ppmd7.c`
@@ -20,7 +17,6 @@
 - **Ppmd7_RestartModel()** (6 connections) — `extern/lzma/Ppmd7.c`
 - **SetSuccessor()** (6 connections) — `extern/lzma/Ppmd7.c`
 - **Ppmd7_AllocUnits()** (5 connections) — `extern/lzma/Ppmd7.c`
-- **Ppmd7_Free()** (5 connections) — `extern/lzma/Ppmd7.c`
 - **Ppmd7_MakeEscFreq()** (5 connections) — `extern/lzma/Ppmd7.c`
 - **Ppmd7_NextContext()** (5 connections) — `extern/lzma/Ppmd7.c`
 - **Ppmd7_SplitBlock()** (5 connections) — `extern/lzma/Ppmd7.c`
@@ -29,29 +25,30 @@
 - **Ppmd7_Update2()** (5 connections) — `extern/lzma/Ppmd7.c`
 - **Z7_NO_INLINE** (5 connections)
 - **Ppmd7Dec.c** (5 connections) — `extern/lzma/Ppmd7Dec.c`
-- *... and 20 more nodes in this community*
+- **Ppmd7_GlueFreeBlocks()** (4 connections) — `extern/lzma/Ppmd7.c`
+- **Ppmd7_Init()** (4 connections) — `extern/lzma/Ppmd7.c`
+- **Ppmd7z_RangeDec_Init()** (4 connections) — `extern/lzma/Ppmd7Dec.c`
+- **Ppmd7z_RD_Decode()** (4 connections) — `extern/lzma/Ppmd7Dec.c`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 87](Community_87.md) (5 shared connections)
-- [Community 74](Community_74.md) (3 shared connections)
+- [Community 87](Community_87.md) (10 shared connections)
 - [Community 101](Community_101.md) (3 shared connections)
-- [Community 263](Community_263.md) (2 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
+- [Community 263](Community_263.md) (1 shared connections)
+- [Community 619](Community_619.md) (1 shared connections)
 - [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zDec.c`
 - `extern/lzma/Ppmd7.c`
 - `extern/lzma/Ppmd7.h`
 - `extern/lzma/Ppmd7Dec.c`
 
 ## Audit Trail
 
-- EXTRACTED: 114 (92%)
-- INFERRED: 10 (8%)
+- EXTRACTED: 96 (92%)
+- INFERRED: 8 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

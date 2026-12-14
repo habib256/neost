@@ -1,36 +1,39 @@
 # Community 466
 
-> 9 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **RELEASES_PASSEES.md** (8 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **0.6.3.md** (2 connections) — `docs/release-notes/0.6.3.md`
-- **0.6.4.md** (2 connections) — `docs/release-notes/0.6.4.md`
-- **0.6.5.md** (2 connections) — `docs/release-notes/0.6.5.md`
-- **0.7.0.md** (2 connections) — `docs/release-notes/0.7.0.md`
-- **0.7.2.md** (2 connections) — `docs/release-notes/0.7.2.md`
-- **NeoST 0.6.3 — NetUSBee USB and built-in networking** (1 connections) — `docs/release-notes/0.6.3.md`
-- **NeoST 0.6.4** (1 connections) — `docs/release-notes/0.6.4.md`
-- **NeoST 0.6.5** (1 connections) — `docs/release-notes/0.6.5.md`
+- **run_linux.py** (15 connections) — `tools/run_linux.py`
+- **run_net()** (10 connections) — `tools/run_linux.py`
+- **run_ssh()** (8 connections) — `tools/run_linux.py`
+- **make_disk()** (7 connections) — `tools/run_linux.py`
+- **run_check()** (7 connections) — `tools/run_linux.py`
+- **run_gui()** (7 connections) — `tools/run_linux.py`
+- **pick_rom()** (6 connections) — `tools/run_linux.py`
+- **main()** (6 connections) — `tools/run_linux.py`
+- **Path** (4 connections)
+- **ssh_cmd()** (2 connections) — `tools/run_linux.py`
+- **CompletedProcess** (1 connections)
+- **root sans mot de passe (dropbear -B) : SSH_ASKPASS rend un mot de passe vide.** (1 connections) — `tools/run_linux.py`
+- **Headless, réseau : attend Dropbear, se connecte en SSH, lance uname (ou tourne…** (1 connections) — `tools/run_linux.py`
+- **linux/hd sur une image FAT16 (copie : linux/hd n'est jamais écrit), ataboot en…** (1 connections) — `tools/run_linux.py`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (4 shared connections)
-- [Community 369](Community_369.md) (1 shared connections)
+- [Community 478](Community_478.md) (9 shared connections)
+- [Community 565](Community_565.md) (5 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
+- [Community 389](Community_389.md) (3 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/RELEASES_PASSEES.md`
-- `docs/release-notes/0.6.3.md`
-- `docs/release-notes/0.6.4.md`
-- `docs/release-notes/0.6.5.md`
-- `docs/release-notes/0.7.0.md`
-- `docs/release-notes/0.7.2.md`
+- `tools/run_linux.py`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 49 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

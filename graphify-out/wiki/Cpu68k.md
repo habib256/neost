@@ -1,6 +1,6 @@
 # Cpu68k
 
-> God node · 333 connections · `src/core/Cpu68k.hpp`
+> God node · 332 connections · `src/core/Cpu68k.hpp`
 
 **Community:** [Community 27](Community_27.md)
 
@@ -66,7 +66,7 @@
 - Machine::wireCrossbar() `INFERRED`
 - .loadStateBody_() `INFERRED`
 - testFalcon040Profile() `INFERRED`
-- *…and 112 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 111 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

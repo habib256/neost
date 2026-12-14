@@ -1,64 +1,61 @@
 # Community 167
 
-> 53 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **main_android.cpp** (56 connections) — `src/android/main_android.cpp`
 - **main()** (54 connections) — `src/android/main_android.cpp`
-- **switchRom()** (16 connections) — `src/android/main_android.cpp`
-- **.frameCycles()** (14 connections) — `src/core/Machine.hpp`
-- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
+- **.plugPort()** (12 connections) — `src/core/Machine.hpp`
 - **string** (12 connections)
 - **prepareData()** (9 connections) — `src/android/main_android.cpp`
-- **produceAudioFrame()** (9 connections) — `src/web/main_web.cpp`
 - **applyOutput()** (8 connections) — `src/android/main_android.cpp`
 - **loadDongles()** (8 connections) — `src/android/main_android.cpp`
 - **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
-- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **.falconAudio()** (7 connections) — `src/core/Machine.hpp`
+- **.setFalconOutput()** (7 connections) — `src/core/Machine.hpp`
 - **currentDongles()** (7 connections) — `src/android/main_android.cpp`
 - **Machine** (7 connections)
 - **saveDongles()** (6 connections) — `src/android/main_android.cpp`
 - **.pressPortButton()** (5 connections) — `src/core/Machine.hpp`
+- **.setTtSpeaker()** (5 connections) — `src/core/Machine.hpp`
 - **copyAsset()** (5 connections) — `src/android/main_android.cpp`
 - **injectClick()** (5 connections) — `src/android/main_android.cpp`
-- **produceAudioFrame()** (5 connections) — `src/android/main_android.cpp`
 - **readAsset()** (5 connections) — `src/android/main_android.cpp`
 - **readSmallFile()** (5 connections) — `src/android/main_android.cpp`
-- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **compile()** (4 connections) — `src/android/main_android.cpp`
+- **App::soundOutputApply()** (4 connections) — `src/gui/App.cpp`
 - **saveHw()** (4 connections) — `src/android/main_android.cpp`
-- *... and 28 more nodes in this community*
+- **saveRomChoice()** (4 connections) — `src/android/main_android.cpp`
+- **cancelPendingInput()** (3 connections) — `src/android/main_android.cpp`
+- **fileSize()** (3 connections) — `src/android/main_android.cpp`
+- **importDir()** (3 connections) — `src/android/main_android.cpp`
+- **readPad()** (3 connections) — `src/android/main_android.cpp`
+- **resetSessionGlobals()** (3 connections) — `src/android/main_android.cpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (13 shared connections)
-- [Community 573](Community_573.md) (10 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 51](Community_51.md) (9 shared connections)
-- [Community 47](Community_47.md) (6 shared connections)
-- [Community 18](Community_18.md) (6 shared connections)
-- [Community 405](Community_405.md) (6 shared connections)
-- [Community 415](Community_415.md) (5 shared connections)
-- [Community 121](Community_121.md) (4 shared connections)
-- [Community 223](Community_223.md) (4 shared connections)
-- [Community 49](Community_49.md) (4 shared connections)
-- [Community 594](Community_594.md) (4 shared connections)
+- [Community 296](Community_296.md) (24 shared connections)
+- [Community 10](Community_10.md) (11 shared connections)
+- [Community 47](Community_47.md) (7 shared connections)
+- [Community 472](Community_472.md) (4 shared connections)
+- [Community 51](Community_51.md) (4 shared connections)
+- [Community 40](Community_40.md) (4 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
+- [Community 415](Community_415.md) (3 shared connections)
+- [Community 696](Community_696.md) (3 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
 
 ## Source Files
 
 - `src/android/main_android.cpp`
-- `src/core/Bus.hpp`
 - `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/libretro/neost_libretro.cpp`
-- `src/web/main_web.cpp`
+- `src/gui/App.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 147 (64%)
-- INFERRED: 84 (36%)
+- EXTRACTED: 96 (64%)
+- INFERRED: 54 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

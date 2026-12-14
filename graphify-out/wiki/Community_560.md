@@ -1,43 +1,33 @@
 # Community 560
 
-> 17 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **LineTiming** (29 connections) — `src/core/Videl.hpp`
-- **.linePixel()** (3 connections) — `src/core/Videl.hpp`
-- **clk25** (1 connections) — `src/core/Videl.hpp`
-- **cycles** (1 connections) — `src/core/Videl.hpp`
-- **deEnd** (1 connections) — `src/core/Videl.hpp`
-- **deStart** (1 connections) — `src/core/Videl.hpp`
-- **div** (1 connections) — `src/core/Videl.hpp`
-- **flags** (1 connections) — `src/core/Videl.hpp`
-- **hEnd** (1 connections) — `src/core/Videl.hpp`
-- **hStart** (1 connections) — `src/core/Videl.hpp`
-- **pixDen** (1 connections) — `src/core/Videl.hpp`
-- **pixels** (1 connections) — `src/core/Videl.hpp`
-- **pixNum** (1 connections) — `src/core/Videl.hpp`
-- **start** (1 connections) — `src/core/Videl.hpp`
-- **units** (1 connections) — `src/core/Videl.hpp`
-- **visEnd** (1 connections) — `src/core/Videl.hpp`
-- **visStart** (1 connections) — `src/core/Videl.hpp`
+- **Cursor** (11 connections) — `src/core/NfVdi.hpp`
+- **array** (2 connections)
+- **bg** (1 connections) — `src/core/NfVdi.hpp`
+- **fg** (1 connections) — `src/core/NfVdi.hpp`
+- **hotX** (1 connections) — `src/core/NfVdi.hpp`
+- **hotY** (1 connections) — `src/core/NfVdi.hpp`
+- **mask** (1 connections) — `src/core/NfVdi.hpp`
+- **shape** (1 connections) — `src/core/NfVdi.hpp`
+- **shown** (1 connections) — `src/core/NfVdi.hpp`
+- **x** (1 connections) — `src/core/NfVdi.hpp`
+- **y** (1 connections) — `src/core/NfVdi.hpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (7 shared connections)
-- [Community 193](Community_193.md) (2 shared connections)
-- [Community 162](Community_162.md) (2 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 225](Community_225.md) (1 shared connections)
+- [Community 88](Community_88.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.hpp`
+- `src/core/NfVdi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

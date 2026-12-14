@@ -714,27 +714,10 @@ async function main() {
                logo.offsetWidth === logo.offsetHeight && favicon.naturalWidth === 32;
       })()`), 'NeoST header logo and favicon load at their intended sizes');
     }
-    if (want('speedstt')) {
-      await loadPage(cdp, base, '?machine=falcon&mem=4m', { falconTrace: 10000 });
-      const speed = (percent) => cdp.ev(`(() => {
-        const select = document.getElementById('machineSpeed');
-        select.value = String(${percent});
-        select.dispatchEvent(new Event('change'));
-        return __jt.falconCount;
-      })()`);
-      const measure = async (percent) => {
-        const before = await speed(percent);
-        const start = Date.now();
-        await sleep(1800);
-        return (await cdp.ev('__jt.falconCount') - before) * 1000 / (Date.now() - start);
-      };
-      const real = await measure(100), slow = await measure(50), fast = await measure(200);
-      await speed(100);
-      console.log(`[web-jspi] machine speed: 50% ${slow.toFixed(1)}, 100% ${real.toFixed(1)}, 200% ${fast.toFixed(1)} fps`);
-      check(real > 30 && slow / real > 0.42 && slow / real < 0.59,
-            'Machine speed: dropdown halves the guest frame rate');
-      check(fast / real > 1.65 && fast / real < 2.25, 'Machine speed: dropdown doubles the guest frame rate');
-
+    if (want('stt')) {
+      await loadPage(cdp, base, '?machine=falcon&mem=4m', {});
+      check(await cdp.ev("!document.getElementById('machineSpeed') && !Module._neost_set_machine_speed"),
+            'The Web emulator runs at hardware speed');
       const size = 14 + 6268;
       const raw = Buffer.alloc(20 + size, 0x4e);
       raw.set([0x53,0x54,0x45,0x4d,1,0,0,0,1,0,1,0,1,0,20,0,0,0,0,0], 0);
@@ -1506,7 +1489,7 @@ async function main() {
         check(page[2].includes(c.mem === '14m' ? '14 MB' : '4 MB'), `${c.q}: badge names the RAM built`);
       }
     }
-    // Le disque de travail, facultatif, est généré par neost-web-ocean.
+    // Ocean utilise le disque livré par le paquet Web.
     if (only.includes('ocean')) {
       await loadPage(cdp, base, '?profile=520st', {});
       await cdp.ev(`(() => {
@@ -1526,6 +1509,7 @@ async function main() {
       if (!loaded) throw new Error('Ocean did not start from the model selector');
       const label = await cdp.ev("document.getElementById('profileSel').selectedOptions[0].textContent");
       check(label === 'NeoST Workstation 1440x900 Ocean', 'Ocean selected on boot');
+      check(await cdp.ev("!document.getElementById('oceanFile')"), 'Ocean starts without a local disk chooser');
       const started = Date.now();
       let frame = {};
       while (Date.now() - started < 420000) {
