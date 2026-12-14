@@ -103,6 +103,8 @@ def configure(tree, mint, fvdi, theme, *, web=False):
     cnf = system / "mint.cnf"
     data = cnf.read_bytes()
     if web:
+        readme = (ROOT / "packaging/web/ocean-readme.txt").read_text(encoding="ascii")
+        (tree / "README.TXT").write_bytes(readme.replace("\n", "\r\n").encode("ascii"))
         desk = system / "sys-root/opt/GEM/teradesk/DESKTOP.PRG"
         if sha(desk) != "92bf88103fb8665212308de1880f3bec499e3cac3636a49a882935993cd365f0":
             raise ValueError("Unexpected TeraDesk executable (expected upstream 8035b6e1)")

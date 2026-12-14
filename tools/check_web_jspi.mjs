@@ -1492,6 +1492,8 @@ async function main() {
     // Ocean utilise le disque livré par le paquet Web.
     if (only.includes('ocean')) {
       await loadPage(cdp, base, '?profile=520st', {});
+      const oceanRequests = "performance.getEntriesByName(new URL('ocean.img.gz', location.href).href).length";
+      check(await cdp.ev(oceanRequests) === 0, '520 ST does not fetch the Ocean disk');
       await cdp.ev(`(() => {
         session.leaving = true;
         const s = document.getElementById('profileSel');
@@ -1509,6 +1511,7 @@ async function main() {
       if (!loaded) throw new Error('Ocean did not start from the model selector');
       const label = await cdp.ev("document.getElementById('profileSel').selectedOptions[0].textContent");
       check(label === 'NeoST Workstation 1440x900 Ocean', 'Ocean selected on boot');
+      check(await cdp.ev(oceanRequests) === 1, 'Ocean fetches its disk once when selected');
       check(await cdp.ev("!document.getElementById('oceanFile')"), 'Ocean starts without a local disk chooser');
       const started = Date.now();
       let frame = {};

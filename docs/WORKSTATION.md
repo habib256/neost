@@ -51,7 +51,7 @@ cmake --build build-web --target neost-web -j4
 python3 -m http.server 8000 --bind 127.0.0.1 --directory wasm
 ```
 
-Ouvrir [Ocean](http://127.0.0.1:8000/?profile=ws-ocean) ou le choisir dans le menu. Le site et le ZIP Web livrent `ocean.img.gz`, chargé uniquement quand Ocean démarre. Le disque public contient FreeMiNT, XaAES, TeraDesk et fVDI. Le navigateur travaille sur une copie en mémoire. **Recharger la page efface les modifications.** Les services de partage de l’application native restent désactivés et le Web tourne à la cadence de la machine choisie. Les sources du disque et le correctif fVDI accompagnent le paquet dans `ocean-sources/`.
+Ouvrir [Ocean](http://127.0.0.1:8000/?profile=ws-ocean) ou le choisir dans le menu. Le site et le ZIP Web livrent `ocean.img.gz`, chargé uniquement quand Ocean démarre. Le disque public contient FreeMiNT, XaAES, TeraDesk et fVDI. Ouvrir `README.TXT` sur C: pour lire la présentation et retrouver les liens vers leurs sources. Le navigateur travaille sur une copie en mémoire. **Recharger la page efface les modifications.** Les services de partage de l’application native restent désactivés et le Web tourne à la cadence de la machine choisie. Les sources du disque et le correctif fVDI accompagnent le paquet dans `ocean-sources/`.
 
 Le banc `node tools/check_web_jspi.mjs --only ocean,profiles` vérifie le sélecteur et le fond de bureau jusqu’à la dernière ligne avec le paquet local.
 
