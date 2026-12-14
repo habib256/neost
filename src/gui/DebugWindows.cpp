@@ -525,8 +525,26 @@ void drawDebugger(App& A, Machine& machine) {
         A.dbgViewAddr = A.gotoDisasmAddr & machine.bus.addressMask() & ~1u;   // instructions aux adresses paires
     }
 
-    // Arrêt provisoire de « Run to this line » : retiré dès que la machine s'arrête, là ou ailleurs.
-    if (A.dbgPaused && A.dbgRunTo) { cpu.clearBreakpoint(A.dbgRunToAddr); A.dbgRunTo = false; }
+    static constexpr const char* registers[] = {
+        "D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7",
+        "A0", "A1", "A2", "A3", "A4", "A5", "A6", "A7"
+    };
+    static constexpr const char* comparisons[] = {"==", "!=", "<", "<=", ">", ">="};
+    static uint32_t conditionAddr = 0;
+    static int conditionReg = 0, conditionOp = 0;
+    static char conditionValue[16];
+    static bool invalidCondition = false;
+    bool openCondition = false;
+    auto editCondition = [&](uint32_t addr) {
+        Cpu68k::BreakCondition cond{0, Cpu68k::BreakCompare::Equal, 0};
+        cpu.breakpointCondition(addr, cond);
+        conditionAddr = addr;
+        conditionReg = int(cond.reg);
+        conditionOp = int(cond.op);
+        std::snprintf(conditionValue, sizeof conditionValue, "%X", cond.value);
+        invalidCondition = false;
+        openCondition = true;
+    };
 
     // --- État + transport -----------------------------------------------------
     if (A.dbgPaused) {
@@ -554,9 +572,15 @@ void drawDebugger(App& A, Machine& machine) {
             A.dbgPaused = false;
         }
         ImGui::SameLine();
-        if (ImGui::Button(ICON_FA_STEP_FORWARD " Step (1 instr)")) A.dbgStepInstr = true;
+        if (ImGui::Button("Step Into")) A.dbgStepInstr = true;
         ImGui::SameLine();
-        if (ImGui::Button(ICON_FA_STEP_FORWARD " Step (1 frame)")) A.dbgStepFrame = true;
+        if (ImGui::Button("Step Over")) A.dbgStepOver = true;
+        theme::tooltip("Run through a BSR or JSR. Other instructions step once.");
+        ImGui::SameLine();
+        if (ImGui::Button("Step Out")) A.dbgStepOut = true;
+        theme::tooltip("Continue until the current subroutine returns.");
+        ImGui::SameLine();
+        if (ImGui::Button("Step Frame")) A.dbgStepFrame = true;
     } else {
         ImGui::TextColored(theme::palette().ok, ICON_FA_PLAY " Running");
         if (ImGui::Button(ICON_FA_PAUSE " Pause")) A.dbgPaused = true;
@@ -617,6 +641,7 @@ void drawDebugger(App& A, Machine& machine) {
                 if (hasBp) cpu.clearBreakpoint(addr); else cpu.setBreakpoint(addr);
             }
             const bool over = ImGui::IsItemHovered();
+            const bool openLineMenu = ImGui::IsItemClicked(ImGuiMouseButton_Right);
             if (hasBp || over)
                 draw->AddCircleFilled(ImVec2(at.x + margin * 0.42f, at.y + ImGui::GetTextLineHeight() * 0.5f), em * 0.3f,
                                       ImGui::GetColorU32(hasBp ? theme::palette().danger : theme::palette().ledOff));
@@ -629,16 +654,17 @@ void drawDebugger(App& A, Machine& machine) {
             ImGui::Selectable(line, isPc);
             if (isPc || isView) ImGui::PopStyleColor();
             ImGui::PopFont();
+            if (openLineMenu) ImGui::OpenPopup("line");
             if (ImGui::BeginPopupContextItem("line")) {
                 if (ImGui::MenuItem("Run to this line", nullptr, false, A.dbgPaused && !isPc)) {
-                    if (!hasBp) { cpu.setBreakpoint(addr); A.dbgRunTo = true; A.dbgRunToAddr = addr; }
-                    cpu.clearBreakpointHit();
+                    cpu.runToAddress(addr);
                     if (machine.bus.dsp) machine.dsp.resumeFromBreak();
                     A.dbgPaused = false;
                 }
                 if (ImGui::MenuItem(hasBp ? "Remove the breakpoint" : "Stop here every time")) {
                     if (hasBp) cpu.clearBreakpoint(addr); else cpu.setBreakpoint(addr);
                 }
+                if (ImGui::MenuItem("Breakpoint condition...")) editCondition(addr & machine.bus.addressMask());
                 if (ImGui::MenuItem("Show in memory")) requestMemoryView(A, addr);
                 ImGui::EndPopup();
             }
@@ -711,13 +737,54 @@ void drawDebugger(App& A, Machine& machine) {
                 break;
             }
             ImGui::SameLine();
-            char dis[256]; cpu.disassemble(dis, a);
-            ImGui::Text("$%0*X%s  %s", aw, a, symLabel(a).c_str(), dis);
+            if (ImGui::SmallButton("Condition")) editCondition(a);
+            ImGui::SameLine();
+            Cpu68k::BreakCondition cond{};
+            if (cpu.breakpointCondition(a, cond))
+                ImGui::Text("$%0*X%s  if %s %s $%X", aw, a, symLabel(a).c_str(),
+                            registers[cond.reg], comparisons[int(cond.op)], cond.value);
+            else {
+                char dis[256]; cpu.disassemble(dis, a);
+                ImGui::Text("$%0*X%s  %s", aw, a, symLabel(a).c_str(), dis);
+            }
             ImGui::PopID();
         }
     }
     ImGui::EndChild();
     ImGui::Separator();
+
+    if (openCondition) ImGui::OpenPopup("Breakpoint condition");
+    if (ImGui::BeginPopupModal("Breakpoint condition", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+        ImGui::Text("Stop at $%0*X when this comparison is true.", aw, conditionAddr);
+        ImGui::SetNextItemWidth(ImGui::GetFontSize() * 5);
+        ImGui::Combo("Register", &conditionReg, registers, IM_ARRAYSIZE(registers));
+        ImGui::SetNextItemWidth(ImGui::GetFontSize() * 5);
+        ImGui::Combo("Comparison", &conditionOp, comparisons, IM_ARRAYSIZE(comparisons));
+        ImGui::SetNextItemWidth(ImGui::GetFontSize() * 10);
+        const bool apply = ImGui::InputText("Hex value (unsigned)", conditionValue, sizeof conditionValue,
+                                           ImGuiInputTextFlags_EnterReturnsTrue);
+        if (ImGui::Button("Apply") || apply) {
+            uint32_t value = 0;
+            invalidCondition = !parseBpAddr(conditionValue, value);
+            if (!invalidCondition) {
+                cpu.setBreakpointCondition(conditionAddr, {unsigned(conditionReg),
+                    Cpu68k::BreakCompare(conditionOp), value});
+                ImGui::CloseCurrentPopup();
+            }
+        }
+        ImGui::SameLine();
+        Cpu68k::BreakCondition cond{};
+        ImGui::BeginDisabled(!cpu.breakpointCondition(conditionAddr, cond));
+        if (ImGui::Button("Remove condition")) {
+            cpu.clearBreakpointCondition(conditionAddr);
+            ImGui::CloseCurrentPopup();
+        }
+        ImGui::EndDisabled();
+        ImGui::SameLine();
+        if (ImGui::Button("Cancel") || ImGui::IsKeyPressed(ImGuiKey_Escape)) ImGui::CloseCurrentPopup();
+        if (invalidCondition) ImGui::TextColored(theme::palette().danger, "Expected 1 to 8 hex digits.");
+        ImGui::EndPopup();
+    }
 
     // --- Watchpoints mémoire : un octet (toute lecture ou écriture) ou une plage
     // typée « LO-HI[:r|w|rw] » (core/WatchSpec.hpp, même saisie que --watch).

@@ -2854,6 +2854,23 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   Préparation de tous les handles avant commit, après validation des puces.
   Le contenu des fichiers hôtes reste extérieur à l'état. Échecs de sauvegarde
   remontés au GUI et au serveur, ancien slot serveur conservé.
+- **Step Over** — disponible dans le débogueur en pause et dans **Tools**.
+  Sur BSR et JSR, l’exécution s’arrête avant l’instruction de retour lorsque
+  le pointeur de pile initial est retrouvé, y compris si l’appel est récursif.
+  Les breakpoints et watchpoints restent actifs. Sur une autre instruction,
+  le bouton fait un pas normal.
+- **Step Out** — disponible dans les mêmes menus. Continue jusqu’à un
+  RTS, RTD ou RTR qui dépile au-delà de l’A7 initial sur la même pile.
+  Les retours des appels imbriqués et RTE laissent la recherche continuer.
+  Les points d’arrêt restent actifs. Un changement de pile ou un retour
+  réalisé par saut peut demander une pause manuelle.
+- **Points d’arrêt conditionnels** — ouvrir **Breakpoint condition…** dans
+  le menu contextuel du désassemblage, ou **Condition** dans la liste des
+  points d’arrêt. Choisir D0–D7 ou A0–A7, une comparaison et une valeur
+  hexadécimale. Le débogueur compare les 32 bits du registre, en non signé,
+  avant d’exécuter l’instruction. **Remove condition** rend le point d’arrêt
+  inconditionnel. **Run to this line** et **Step Over** gardent leur propre
+  arrêt provisoire, même si une condition est posée à l’adresse d’arrivée.
 - **Recherche dans Memory (hex)** — saisir des paires hexadécimales
   (`4E 75`, `6? ??`) ou décocher **Hex** pour chercher du texte exact.
   **Find** examine jusqu’à 1 Mio de positions depuis la base. **Find next**

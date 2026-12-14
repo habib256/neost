@@ -355,6 +355,20 @@ public:
     // à l'adresse pointée (le run() en cours rend la main, PC positionné dessus). À la
     // REPRISE, l'adresse courante est ignorée UNE fois (clearBreakpointHit) pour ne pas
     // re-déclencher sur place. Adresses masquées sur 24 bits (bus ST).
+    // Arme un arrêt de retour pour un appel BSR ou JSR. Sinon le GUI fait un pas normal.
+    bool beginStepOver();
+    bool beginStepOut();
+    void runToAddress(uint32_t addr);
+    void cancelStepRun();
+    enum class BreakCompare { Equal, NotEqual, Less, LessEqual, Greater, GreaterEqual };
+    struct BreakCondition {
+        unsigned reg;       // D0–D7 (0–7), A0–A7 (8–15)
+        BreakCompare op;
+        uint32_t value;     // comparaison non signée sur 32 bits
+    };
+    bool setBreakpointCondition(uint32_t addr, BreakCondition condition);
+    bool breakpointCondition(uint32_t addr, BreakCondition& out) const;
+    void clearBreakpointCondition(uint32_t addr);
     void setBreakpoint(uint32_t addr);      // ajoute (idempotent)
     void clearBreakpoint(uint32_t addr);    // retire s'il existe
     void clearAllBreakpoints();

@@ -93,8 +93,14 @@ CASES = {
                     + click("Memory (hex)>Find next"),
                     ["mark=$000000/2", "mark=$000001/2"], []),
     "debugger-margin": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 5", "key ctrl+alt+n", "wait 5",
-                        "item ##margin", "wait 2", "click left", "wait 3", "click left", "wait 3", "key ctrl+alt+p", "wait 5"],
+                        "item Debugger>Step Over", "wait 2", "item Debugger>Step Out", "wait 2", "item ##margin", "wait 2", "click left", "wait 3", "click left", "wait 3", "key ctrl+alt+p", "wait 5"],
                         [], []),
+    "debugger-condition": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 5",
+                            "item ##margin", "wait 2", "click right", "wait 3"]
+                           + click("Breakpoint condition...") + click("Breakpoint condition>Hex value (unsigned)")
+                           + ["key ctrl+a", "type 2A", "wait 3"] + click("Breakpoint condition>Apply")
+                           + ["state condition-applied"] + click("##margin") + ["key ctrl+alt+p", "wait 5"],
+                           ["state condition-applied", "bp=1"], []),
     "choose-a-pad": (palette("open joysticks") + click("Joystick>Choose a pad for port 1") + click("Joystick>Cancel")
                      + ["item Joystick>Choose a pad for port 1", "wait 2"], [], []),
     # Deux disquettes « _a » et « _b » : la suivante, puis le retour à la première.

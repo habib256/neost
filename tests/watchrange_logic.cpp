@@ -420,6 +420,150 @@ void testAddressOrSymbol() {
     check(ws::parseHex("00E00000", a) && a == 0xE00000 && !ws::parseHex("12z", a), "A3: strict hex for breakpoints");
 }
 
+void testStepOver() {
+    // JSR absolu long, touche la pile, revient devant MOVEQ #7,D0.
+    Prog jsr;
+    jsr.bytes = {0x4e,0xb9,0x00,0x01,0x00,0x0a, 0x70,0x07, 0x60,0xfe,
+                 0x70,0x02, 0x4e,0x75};
+    for (int stopInside = 0; stopInside < 3; ++stopInside) {
+        auto m = boot(jsr);
+        auto& cpu = m->cpu;
+        cpu.setBreakpoint(0x10000);
+        m->runFrame();
+        check(cpu.breakpointHit() && cpu.pc() == 0x10000, "step over: stopped at JSR");
+        if (stopInside == 0) cpu.setBreakpointCondition(0x10006, {0, Cpu68k::BreakCompare::Equal, 99});
+        if (stopInside == 1) cpu.setBreakpoint(0x1000a);
+        if (stopInside == 2) cpu.setWatchRange(0x7ffc, 0x7fff, Cpu68k::WatchWrite);
+        check(cpu.beginStepOver(), "step over: armed for JSR");
+        m->runFrame();
+        if (stopInside) {
+            check(cpu.breakpointHit() && cpu.pc() == 0x1000a
+                  && cpu.breakpointHitIsWatch() == (stopInside == 2),
+                  "step over: user breakpoint or watchpoint interrupts");
+            cpu.clearBreakpointHit();
+            m->runFrame();
+            check(!cpu.breakpointHit() && cpu.pc() == 0x10008, "step over: interrupted request is gone");
+        } else {
+            check(cpu.breakpointHit() && cpu.pc() == 0x10006 && cpu.reg(0) == 2,
+                  "step over: fall-through instruction has not run");
+            check(!cpu.beginStepOver(), "step over: MOVEQ falls back to one step");
+            m->stepInstruction();
+            check(cpu.pc() == 0x10008 && cpu.reg(0) == 7, "step over: one normal instruction");
+        }
+        check(cpu.hasBreakpoint(0x10000), "step over: user breakpoint is kept");
+    }
+
+    // Le sous-programme rejoint le même BSR. Le premier retour à $10008
+    // appartient à l'appel imbriqué, avec A7 encore inférieur à $8000.
+    Prog recursive;
+    recursive.bytes = {0x70,0x02, 0x60,0x02, 0x4e,0x71,
+                       0x61,0x02, 0x4e,0x75, 0x53,0x00, 0x66,0xf8, 0x4e,0x75};
+    auto m = boot(recursive);
+    m->cpu.setBreakpoint(0x10006);
+    m->runFrame();
+    m->cpu.clearBreakpoint(0x10006);
+    check(m->cpu.beginStepOver(), "step over: armed for BSR");
+    m->runFrame();
+    check(m->cpu.breakpointHit() && m->cpu.pc() == 0x10008 && m->cpu.reg(15) == 0x8000,
+          "step over: recursive BSR waits for the original stack");
+}
+
+void testStepOut() {
+    // JSR ; MOVEQ #7,D0 ; boucle. Le sous-programme empile A6, réserve
+    // 8 octets, appelle un second sous-programme, puis fait UNLK et RTS.
+    Prog framedCall;
+    framedCall.bytes = {
+        0x4e,0xb9,0x00,0x01,0x00,0x0a, 0x70,0x07, 0x60,0xfe,
+        0x4e,0x56,0xff,0xf8, 0x61,0x06, 0x70,0x02, 0x4e,0x5e, 0x4e,0x75,
+        0x70,0x01, 0x4e,0x75
+    };
+    for (int guard = 0; guard < 3; ++guard) {
+        auto m = boot(framedCall);
+        auto& cpu = m->cpu;
+        cpu.setBreakpoint(0x1000e);
+        m->runFrame();
+        check(cpu.breakpointHit() && cpu.pc() == 0x1000e && cpu.reg(15) == 0x7ff0,
+              "step out: stopped inside a LINK frame");
+        if (guard == 1) cpu.setBreakpoint(0x10016);
+        if (guard == 2) cpu.setWatchRange(0x7ffc, 0x7fff, Cpu68k::WatchRead);
+        check(cpu.beginStepOut(), "step out: armed with a breakpoint at the current PC");
+        m->runFrame();
+        if (guard == 1) {
+            check(cpu.breakpointHit() && !cpu.breakpointHitIsWatch() && cpu.pc() == 0x10016,
+                  "step out: inner breakpoint interrupts");
+            cpu.clearBreakpointHit();
+            m->runFrame();
+            check(!cpu.breakpointHit() && cpu.pc() == 0x10008, "step out: interrupted request is gone");
+        } else {
+            if (cpu.pc() != 0x10006 || cpu.reg(0) != 2 || cpu.reg(15) != 0x8000)
+                std::fprintf(stderr, "[step out] guard=%d hit=%d pc=%06x d0=%x sp=%x\n",
+                             guard, cpu.breakpointHit(), cpu.pc(), cpu.reg(0), cpu.reg(15));
+            check(cpu.breakpointHit() && cpu.pc() == 0x10006 && cpu.reg(0) == 2 && cpu.reg(15) == 0x8000,
+                  "step out: skips nested return and stops before caller's next instruction");
+            check(cpu.breakpointHitIsWatch() == (guard == 2),
+                  "step out: stack watchpoint on the final RTS retains priority");
+        }
+        check(cpu.hasBreakpoint(0x1000e), "step out: user breakpoint is kept");
+    }
+}
+
+void testConditionalBreakpoint() {
+    using Compare = Cpu68k::BreakCompare;
+    constexpr uint32_t loop = 0x10002;
+    // moveq #-2,d0 ; loop: addq.l #1,d0 ; bra.s loop.
+    Prog count;
+    count.bytes = {0x70,0xfe, 0x52,0x80, 0x60,0xfc};
+    struct Probe { Compare op; uint32_t value, expected; };
+    for (const Probe& p : {
+        Probe{Compare::Equal, 2, 2},
+        Probe{Compare::NotEqual, 0xfffffffeu, 0xffffffffu},
+        Probe{Compare::Less, 1, 0},
+        Probe{Compare::LessEqual, 0, 0},
+        Probe{Compare::Greater, 0xfffffffeu, 0xffffffffu},
+        Probe{Compare::GreaterEqual, 0xffffffffu, 0xffffffffu}
+    }) {
+        auto m = boot(count);
+        auto& cpu = m->cpu;
+        check(cpu.setBreakpointCondition(loop | 0xff000000u, {0, p.op, p.value}),
+              "conditional breakpoint: install on a 24-bit alias");
+        m->runFrame();
+        check(cpu.breakpointHit() && cpu.pc() == loop && cpu.reg(0) == p.expected,
+              "conditional breakpoint: first matching pass before increment");
+    }
+
+    auto m = boot(count);
+    auto& cpu = m->cpu;
+    check(cpu.setBreakpointCondition(loop, {15, Compare::Equal, 0x8000}),
+          "conditional breakpoint: A7 comparison");
+    check(!cpu.setBreakpointCondition(loop, {16, Compare::Equal, 0}),
+          "conditional breakpoint: invalid register rejected");
+    m->runFrame();
+    check(cpu.breakpointHit() && cpu.reg(0) == 0xfffffffeu, "conditional breakpoint: A7 hits");
+    cpu.clearBreakpointHit();
+    m->runFrame();
+    check(cpu.breakpointHit() && cpu.reg(0) == 0xffffffffu,
+          "conditional breakpoint: resume skips only one pass");
+    cpu.setBreakpointCondition(loop, {0, Compare::Equal, 100});
+    cpu.runToAddress(loop);
+    m->runFrame();
+    check(cpu.breakpointHit() && cpu.pc() == loop && cpu.reg(0) == 0,
+          "conditional breakpoint: Run to address uses its own stop");
+    Cpu68k::BreakCondition stored{};
+    check(cpu.breakpointCondition(loop, stored) && stored.value == 100,
+          "conditional breakpoint: temporary stop preserves condition");
+    cpu.clearBreakpointCondition(loop);
+    check(cpu.hasBreakpoint(loop) && !cpu.breakpointCondition(loop, stored),
+          "conditional breakpoint: removing condition keeps breakpoint");
+    cpu.setBreakpointCondition(loop, {0, Compare::Equal, 100});
+    cpu.clearAllBreakpoints();
+    check(!cpu.hasBreakpoint(loop) && !cpu.breakpointCondition(loop, stored),
+          "conditional breakpoint: clearing all also clears conditions");
+    cpu.setBreakpointCondition(loop, {0, Compare::Equal, 100});
+    cpu.clearBreakpoint(loop);
+    check(!cpu.hasBreakpoint(loop) && !cpu.breakpointCondition(loop, stored),
+          "conditional breakpoint: deletion clears its condition");
+}
+
 void testMemorySearch() {
     using neost::MemoryPattern;
     const auto text = MemoryPattern::parse("ABA", false);
@@ -447,6 +591,9 @@ void testMemorySearch() {
 
 int testWatchRanges() {
     g_checks = g_failures = 0;
+    testStepOver();
+    testStepOut();
+    testConditionalBreakpoint();
     testMemorySearch();
     testSpec();
     testKinds();

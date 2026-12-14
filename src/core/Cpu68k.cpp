@@ -9,6 +9,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include <algorithm>
+#include <unordered_map>
 #include "core/Cpu68k.hpp"
 #include "core/Pacing.hpp"
 #include "util/Unknowns.hpp"
@@ -127,6 +128,14 @@ struct CpuState {
     uint8_t     bpRangeKind  = 0;
     uint8_t     bpRangeAccess = 0;        // type de l'accès qui a déclenché (WatchRead/WatchWrite)
     uint32_t    bpSkipPc     = 0xFFFFFFFFu;  // adresse à ignorer UNE fois (reprise propre)
+    enum class StepRun { None, Over, Out, RunTo };
+    std::unordered_map<uint32_t, Cpu68k::BreakCondition> bpConditions;
+    StepRun     stepRun = StepRun::None;
+    bool        stepOutReturning = false;
+    uint32_t    stepOutSp = 0;
+    uint16_t    stepOutStackBank = 0;
+    uint32_t    stepOverPc = 0, stepOverSp = 0;
+    bool        stepOverSupervisor = false;
     int         cpuMul       = 1;         // 68000 8/16 MHz, 68030 32 MHz
     int64_t dfbSlowUntil = 0; // horloges équivalentes de 50 MHz, resetblock et clockholdoff
     int64_t     cpuBias      = 0;         // biais de conversion (0 tant qu'on reste à 8 MHz)
@@ -479,8 +488,11 @@ public:
     // Un SEUL test par instruction pour le Tracer et la carte de chaleur réunis
     // (CpuState::execHooks) ; tout le reste est hors ligne.
     moira::u16 executingOpcode_ = 0;
-    void willExecute(const char*, moira::Instr, moira::Mode, moira::Size, moira::u16 opcode) override {
+    void willExecute(const char*, moira::Instr instr, moira::Mode, moira::Size, moira::u16 opcode) override {
         executingOpcode_ = opcode;
+        if (g_cur->stepRun == CpuState::StepRun::Out)
+            g_cur->stepOutReturning = instr == moira::Instr::RTS
+                                  || instr == moira::Instr::RTD || instr == moira::Instr::RTR;
         if (g_cur->execHooks) announceInstruction(opcode);
     }
     void announceInstruction(moira::u16 opcode) {
@@ -596,6 +608,7 @@ public:
     // Moira encadre la construction de la trame de groupe 0 par ces deux
     // délégués. didHaltCPU peut ainsi nommer le vecteur dont la prise a échoué.
     void willExecute(moira::M68kException exc, moira::u16 vector) override {
+        g_cur->stepOutReturning = false;
         // Observation de l'hôte (--console-log) : ses lectures de pile ne sont pas des
         // accès du CPU émulé, la carte de chaleur ne les voit pas.
         if (exc == moira::M68kException::TRAP && g_cur->trapObserver) {
@@ -2219,6 +2232,7 @@ int64_t Cpu68k::traceClockNow() const {
 }
 
 void Cpu68k::reset() {
+    cancelStepRun();
     activate();   // A33 : cf. run()
     state_->moira->selectMachineModel();
     state_->dspStreamWord = 0;
@@ -2312,20 +2326,58 @@ int Cpu68k::run(int cycles) {
         // événement. Le skip-once y était consommé pour rien et le même point d'arrêt
         // retombait à chaque événement de l'ordonnanceur (1 745 arrêts en 2 trames). Le
         // point d'arrêt tombe au retour de l'exception qui réveille le CPU.
-        if (state_->moira->debugger.breakpoints.elements() != 0 && !state_->moira->isStopped()) {
+        if ((state_->stepRun != CpuState::StepRun::None || state_->moira->debugger.breakpoints.elements() != 0)
+            && !state_->moira->isStopped()) {
             const uint32_t pc = state_->moira->getPC() & state_->bus->addressMask();
             if (pc == state_->bpSkipPc) {
                 state_->bpSkipPc = 0xFFFFFFFFu;                 // laissé passer une fois
-            } else if (state_->moira->debugger.breakpoints.isSetAt(pc)) {
-                state_->bpHit = true; state_->bpAddr = pc; state_->endSlice = true; break;
+            } else {
+                // La récursion peut revenir à la même adresse avec une autre pile.
+                const bool returned = state_->stepRun == CpuState::StepRun::Over && pc == state_->stepOverPc
+                    && state_->moira->getSP() == state_->stepOverSp
+                    && state_->moira->superNow() == state_->stepOverSupervisor;
+                const bool arrived = state_->stepRun == CpuState::StepRun::RunTo && pc == state_->stepOverPc;
+                bool userHit = state_->moira->debugger.breakpoints.isSetAt(pc);
+                if (userHit && !state_->bpConditions.empty()) {
+                    BreakCondition condition;
+                    if (breakpointCondition(pc, condition)) {
+                        const uint32_t value = reg(int(condition.reg));
+                        switch (condition.op) {
+                        case BreakCompare::Equal:        userHit = value == condition.value; break;
+                        case BreakCompare::NotEqual:     userHit = value != condition.value; break;
+                        case BreakCompare::Less:         userHit = value <  condition.value; break;
+                        case BreakCompare::LessEqual:    userHit = value <= condition.value; break;
+                        case BreakCompare::Greater:      userHit = value >  condition.value; break;
+                        case BreakCompare::GreaterEqual: userHit = value >= condition.value; break;
+                        }
+                    }
+                }
+                if (returned || arrived || userHit) {
+                    cancelStepRun();
+                    state_->bpHit = true; state_->bpAddr = pc; state_->endSlice = true; break;
+                }
             }
         }
         if (state_->execHooks) state_->traceEmitted = false;   // Tracer et carte de chaleur
         ++state_->instrSeq;                                // cycles de bus du 68030 (bus030Cycle)
+        if (state_->stepRun == CpuState::StepRun::Out) state_->stepOutReturning = false;
         {
             state_->inExecute = true;
             struct ExecGuard { bool& f; ~ExecGuard() { f = false; } } execGuard{state_->inExecute};
             state_->moira->execute();                      // instruction, IRQ ou attente STOP
+        }
+        // Seul le retour de la sous-routine initiale dépile au-delà de
+        // son A7. Un watchpoint déclenché par le retour garde la priorité.
+        if (state_->stepRun == CpuState::StepRun::Out && state_->stepOutReturning
+            && !state_->moira->isHalted()
+            && (state_->moira->getSR() & 0x3000) == state_->stepOutStackBank
+            && state_->moira->getSP() > state_->stepOutSp) {
+            cancelStepRun();
+            if (!state_->bpHit) {
+                state_->bpHit = true;
+                state_->bpAddr = state_->moira->getPC() & state_->bus->addressMask();
+                state_->endSlice = true;
+            }
         }
         if (htEmit) {
             if (g_htBus030) {
@@ -2474,13 +2526,79 @@ void Cpu68k::endTimeslice() {
 }
 
 // --- Débogueur : breakpoints PC (délègue au conteneur Guards de Moira) ------------
+bool Cpu68k::beginStepOver() {
+    auto& cpu = *state_->moira;
+    if (cpu.isStopped() || cpu.isHalted()) return false;
+    const auto op = cpu.getIRD();
+    const auto instr = cpu.getInstrInfo(op).I;
+    if (instr != moira::Instr::BSR && instr != moira::Instr::JSR) return false;
+
+    const uint32_t pc = cpu.getPC();
+    activate();
+    // L'opcode déjà préchargé prime si le programme vient de réécrire ce mot.
+    cpu.dasmPatchAddr_ = pc;
+    cpu.dasmPatchWord_ = op;
+    cpu.dasmLogical_ = true;
+    const auto len = cpu.instrLength(pc);
+    cpu.dasmLogical_ = false;
+    cpu.dasmPatchAddr_ = NeostMoira::kNoDasmPatch;
+    if (len < 2) return false;
+
+    clearBreakpointHit();
+    skipBreakpointOnce();
+    state_->stepOverPc = (pc + uint32_t(len)) & state_->bus->addressMask();
+    state_->stepOverSp = cpu.getSP();
+    state_->stepOverSupervisor = cpu.superNow();
+    state_->stepRun = CpuState::StepRun::Over;
+    return true;
+}
+
+bool Cpu68k::beginStepOut() {
+    const auto& cpu = *state_->moira;
+    if (cpu.isStopped() || cpu.isHalted()) return false;
+    clearBreakpointHit();
+    skipBreakpointOnce();
+    state_->stepOutSp = cpu.getSP();
+    state_->stepOutStackBank = cpu.getSR() & 0x3000;   // S et M : USP, SSP/ISP ou MSP
+    state_->stepRun = CpuState::StepRun::Out;
+    return true;
+}
+
+void Cpu68k::runToAddress(uint32_t addr) {
+    clearBreakpointHit();
+    skipBreakpointOnce();
+    state_->stepOverPc = addr & state_->bus->addressMask();
+    state_->stepRun = CpuState::StepRun::RunTo;
+}
+
+void Cpu68k::cancelStepRun() { state_->stepRun = CpuState::StepRun::None; }
+
 void Cpu68k::setBreakpoint(uint32_t addr) {
     state_->moira->debugger.breakpoints.setAt(addr & state_->bus->addressMask());
 }
+bool Cpu68k::setBreakpointCondition(uint32_t addr, BreakCondition condition) {
+    if (condition.reg >= 16 || condition.op < BreakCompare::Equal || condition.op > BreakCompare::GreaterEqual)
+        return false;
+    const uint32_t pc = addr & state_->bus->addressMask();
+    setBreakpoint(pc);
+    state_->bpConditions.insert_or_assign(pc, condition);
+    return true;
+}
+bool Cpu68k::breakpointCondition(uint32_t addr, BreakCondition& out) const {
+    const auto it = state_->bpConditions.find(addr & state_->bus->addressMask());
+    if (it == state_->bpConditions.end()) return false;
+    out = it->second;
+    return true;
+}
+void Cpu68k::clearBreakpointCondition(uint32_t addr) {
+    state_->bpConditions.erase(addr & state_->bus->addressMask());
+}
 void Cpu68k::clearBreakpoint(uint32_t addr) {
+    clearBreakpointCondition(addr);
     state_->moira->debugger.breakpoints.removeAt(addr & state_->bus->addressMask());
 }
 void Cpu68k::clearAllBreakpoints() {
+    state_->bpConditions.clear();
     state_->moira->debugger.breakpoints.removeAll();
 }
 bool Cpu68k::hasBreakpoint(uint32_t addr) const {
@@ -2499,6 +2617,7 @@ bool     Cpu68k::breakpointHit() const       { return state_->bpHit; }
 uint32_t Cpu68k::breakpointHitAddr() const   { return state_->bpAddr; }
 bool     Cpu68k::breakpointHitIsWatch() const{ return state_->bpWatch; }
 void Cpu68k::clearBreakpointHit() {
+    cancelStepRun();
     // Skip-once UNIQUEMENT pour un breakpoint PC (le watchpoint est « break-after »,
     // le PC a déjà avancé au-delà de l'instruction fautive → rien à ignorer).
     // Et seulement si l'on est ENCORE arrêté dessus : bpAddr n'est jamais remis à zéro,
@@ -2599,8 +2718,10 @@ void Cpu68k::serialize(StateArchive& ar, bool hasDspStreamWord) {
     ar.check(mulOk, "CPU multiplier disagrees with machine");
     // Seuils NEOST_IPLFETCH : ré-dérivés de la configuration du processus courant (le
     // fichier n'a pas autorité, cf. serializeState).
-    if (ar.loading() && ar.ok())
+    if (ar.loading() && ar.ok()) {
+        cancelStepRun();
         state_->moira->applyIplFetchConfig(state_->cpuMul);
+    }
     // state_->cpuBias accompagne state_->cpuMul : rebasé à CHAQUE bascule 8/16 MHz et non nul
     // même après retour à 8 MHz — sans lui, busOfClock() rendrait des valeurs d'un
     // autre domaine que sched.now_ après load (fenêtres blitter, dispatch faux).
