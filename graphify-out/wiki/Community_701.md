@@ -1,22 +1,22 @@
 # Community 701
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
-- **Mfp** (1 connections)
-- **Rtc** (1 connections)
-- **Scheduler** (1 connections)
+- **3. MFP 68901 (timers, IACK, GPIP, USART), ACIA 6850, IKBD HD6301, boucles MIDI** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Relationships
 
-- [Community 181](Community_181.md) (1 shared connections)
-- [Community 124](Community_124.md) (1 shared connections)
+- [Community 692](Community_692.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/TtRtc.hpp`
+- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Audit Trail
 

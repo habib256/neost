@@ -21,8 +21,9 @@
 
 - [Community 764](Community_764.md) (4 shared connections)
 - [Community 573](Community_573.md) (4 shared connections)
-- [Community 54](Community_54.md) (4 shared connections)
 - [Community 741](Community_741.md) (2 shared connections)
+- [Community 167](Community_167.md) (2 shared connections)
+- [Community 751](Community_751.md) (2 shared connections)
 - [Community 37](Community_37.md) (1 shared connections)
 
 ## Source Files

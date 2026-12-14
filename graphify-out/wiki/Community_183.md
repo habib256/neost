@@ -1,60 +1,64 @@
 # Community 183
 
-> 24 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **.resetHw()** (13 connections) — `src/io/Ikbd.hpp`
-- **.catchUpCpuTx()** (12 connections) — `src/io/Ikbd.hpp`
-- **Écarts voulus — ne pas réaligner** (10 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.bootRom()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::setMcuRom()** (6 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::removeMcu()** (5 connections) — `src/io/IkbdMcu.cpp`
-- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.advanceTx()** (4 connections) — `src/io/Ikbd.hpp`
-- **.nextTxClock()** (4 connections) — `src/io/Ikbd.hpp`
-- **.scheduleCpuTx()** (4 connections) — `src/io/Ikbd.hpp`
-- **.aciaFrameBit()** (3 connections) — `src/io/Ikbd.hpp`
-- **.aciaFrameBits()** (3 connections) — `src/io/Ikbd.hpp`
-- **.mcuClock()** (3 connections) — `src/io/Ikbd.hpp`
-- **.resetMcu()** (3 connections) — `src/io/Ikbd.hpp`
-- **.sciFramingError()** (3 connections) — `src/io/Ikbd.hpp`
-- **.clockBcd()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::exitExeMode()** (3 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::isMcuRom()** (3 connections) — `src/io/IkbdMcu.cpp`
-- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.isMcuRom()** (2 connections) — `src/io/Ikbd.hpp`
-- **.readMatrix()** (2 connections) — `src/io/IkbdMcu.cpp`
-- **size_t** (2 connections)
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Machine::onHbl()** (24 connections) — `src/core/Machine.cpp`
+- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
+- **.lineStartAt_()** (9 connections) — `src/core/Machine.hpp`
+- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
+- **.geometryFor()** (8 connections) — `src/core/Shifter.hpp`
+- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlGrid()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
+- **.geometry()** (6 connections) — `src/core/Shifter.hpp`
+- **.frameTimingChanged()** (6 connections) — `src/core/Shifter.hpp`
+- **.liveLineLength()** (6 connections) — `src/core/Shifter.hpp`
+- **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
+- **Mode** (5 connections) — `src/core/Shifter.hpp`
+- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
+- **.frame()** (5 connections) — `src/core/Shifter.hpp`
+- **Shifter::geometry()** (5 connections) — `src/core/Shifter.cpp`
+- **.liveTop()** (4 connections) — `src/core/Shifter.hpp`
+- **.videlVblAt()** (4 connections) — `src/core/Shifter.hpp`
+- **Shifter::syncGlueFrame()** (3 connections) — `src/core/VideoGlue.cpp`
+- **.videlLiveLines()** (3 connections) — `src/core/Shifter.hpp`
+- **.videlStartLine()** (3 connections) — `src/core/Shifter.hpp`
+- **.retimeVidelLine_()** (2 connections) — `src/core/Machine.hpp`
+- **.liveHeight()** (2 connections) — `src/core/Shifter.hpp`
+- **Geometry** (2 connections)
+- **Geometry** (2 connections)
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 7](Community_7.md) (17 shared connections)
-- [Community 26](Community_26.md) (14 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 451](Community_451.md) (4 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
-- [Community 262](Community_262.md) (3 shared connections)
-- [Community 25](Community_25.md) (3 shared connections)
-- [Community 437](Community_437.md) (2 shared connections)
-- [Community 738](Community_738.md) (1 shared connections)
-- [Community 205](Community_205.md) (1 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
-- [Community 732](Community_732.md) (1 shared connections)
+- [Community 5](Community_5.md) (22 shared connections)
+- [Community 472](Community_472.md) (7 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 332](Community_332.md) (7 shared connections)
+- [Community 6](Community_6.md) (6 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 46](Community_46.md) (4 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 272](Community_272.md) (2 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 182](Community_182.md) (2 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/IkbdMcu.cpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (55%)
-- INFERRED: 37 (45%)
+- EXTRACTED: 79 (66%)
+- INFERRED: 40 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

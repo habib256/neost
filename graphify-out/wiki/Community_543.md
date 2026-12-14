@@ -1,6 +1,6 @@
 # Community 543
 
-> 27 nodes
+> 26 nodes
 
 ## Key Concepts
 
@@ -19,6 +19,7 @@
 - **padJustPressed()** (2 connections) — `src/gui/DebugWindows.cpp`
 - **Cpu68k** (2 connections)
 - **vector** (1 connections)
+- **GlScreen** (1 connections)
 - **addr** (1 connections) — `src/gui/DebugWindows.cpp`
 - **argb** (1 connections) — `src/gui/DebugWindows.cpp`
 - **bytes** (1 connections) — `src/gui/DebugWindows.cpp`
@@ -28,18 +29,19 @@
 - **stride** (1 connections) — `src/gui/DebugWindows.cpp`
 - **tex** (1 connections) — `src/gui/DebugWindows.cpp`
 - **valid** (1 connections) — `src/gui/DebugWindows.cpp`
-- **zoom** (1 connections) — `src/gui/DebugWindows.cpp`
-- *... and 2 more nodes in this community*
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
 - [Community 573](Community_573.md) (10 shared connections)
 - [Community 27](Community_27.md) (7 shared connections)
-- [Community 54](Community_54.md) (5 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
 - [Community 556](Community_556.md) (3 shared connections)
 - [Community 121](Community_121.md) (2 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
 - [Community 4](Community_4.md) (1 shared connections)
+- [Community 413](Community_413.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files

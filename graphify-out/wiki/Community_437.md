@@ -1,6 +1,6 @@
 # Community 437
 
-> 103 nodes
+> 102 nodes
 
 ## Key Concepts
 
@@ -13,12 +13,11 @@
 - **Rig** (12 connections) — `tests/ikbd_acia_init_logic.cpp`
 - **Rig** (12 connections) — `tests/ikbd_acia_reset_logic.cpp`
 - **Rig** (12 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **testIkbdMonitor()** (7 connections) — `tests/ikbd_monitor_logic.cpp`
-- **testIkbdResponses()** (7 connections) — `tests/ikbd_response_logic.cpp`
+- **.cmd()** (3 connections) — `tests/ikbd_pause_logic.cpp`
 - **.command()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
 - **.due()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.data()** (3 connections) — `tests/ikbd_response_logic.cpp`
-- **.data()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
 - **.at()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
 - **.send()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
 - **.at()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
@@ -29,22 +28,19 @@
 - **.advance()** (2 connections) — `tests/ikbd_response_logic.cpp`
 - **.advance()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
 - **.ready()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
-- *... and 78 more nodes in this community*
+- **.status()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- *... and 77 more nodes in this community*
 
 ## Relationships
 
-- [Community 472](Community_472.md) (27 shared connections)
-- [Community 405](Community_405.md) (13 shared connections)
-- [Community 451](Community_451.md) (11 shared connections)
-- [Community 411](Community_411.md) (4 shared connections)
-- [Community 438](Community_438.md) (2 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 183](Community_183.md) (2 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
+- [Community 472](Community_472.md) (23 shared connections)
+- [Community 7](Community_7.md) (11 shared connections)
+- [Community 451](Community_451.md) (10 shared connections)
+- [Community 405](Community_405.md) (8 shared connections)
+- [Community 24](Community_24.md) (5 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
-- [Community 738](Community_738.md) (1 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
 
 ## Source Files
 
@@ -60,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 131 (75%)
-- INFERRED: 44 (25%)
+- EXTRACTED: 119 (73%)
+- INFERRED: 45 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

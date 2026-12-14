@@ -1,21 +1,25 @@
 # Community 95
 
-> 86 nodes
+> 90 nodes
 
 ## Key Concepts
 
 - **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
 - **Source** (52 connections) — `src/core/Scheduler.hpp`
-- **.runMfpTimersTo()** (10 connections) — `src/core/Scheduler.hpp`
-- **.scanNextDue()** (9 connections) — `src/core/Scheduler.hpp`
+- **Modèle d'horloge (`Machine::runFrame`)** (14 connections) — `DEV.md`
 - **.syncTo()** (9 connections) — `src/core/Scheduler.hpp`
+- **Chasse aux P3 ; format d'état v67 (2026-11-12)** (7 connections) — `CHANGELOG.md`
+- **Instruction garée (coroutine de `runFrame`)** (6 connections) — `docs/CPU_SWAP_GATE.md`
 - **StateSources** (5 connections) — `src/core/Scheduler.hpp`
+- **.timerBPos()** (5 connections) — `src/core/Machine.hpp`
 - **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
+- **.timerBLinePos()** (5 connections) — `src/core/Shifter.hpp`
 - **function** (5 connections)
-- **.ctz64()** (4 connections) — `src/core/Scheduler.hpp`
-- **3.1 Ordonnanceur — du balayage linéaire au minimum tenu à jour** (4 connections) — `docs/PERFORMANCE.md`
+- **cpuHzInt()** (4 connections) — `src/core/Pacing.hpp`
+- **.rollFrameInInstruction_()** (3 connections) — `src/core/Machine.hpp`
 - **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
-- **Super Hang-On : le vrai coupable était `MFP_UpdateTimers` — que j'avais porté puis retiré le matin même (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
+- **.lastRunFrames()** (2 connections) — `src/core/Machine.hpp`
 - **.armedInvariant()** (2 connections) — `src/core/Scheduler.hpp`
 - **.isMfpTimer()** (2 connections) — `src/core/Scheduler.hpp`
 - **.peekNextDue()** (2 connections) — `src/core/Scheduler.hpp`
@@ -25,37 +29,37 @@
 - **liveClock_** (2 connections) — `src/core/Scheduler.hpp`
 - **rollCb_** (2 connections) — `src/core/Scheduler.hpp`
 - **SRC_COUNT** (2 connections) — `src/core/Scheduler.hpp`
-- **.Scheduler()** (1 connections) — `src/core/Scheduler.hpp`
-- **array** (1 connections)
-- **armed_** (1 connections) — `src/core/Scheduler.hpp`
-- **cb_** (1 connections) — `src/core/Scheduler.hpp`
-- *... and 61 more nodes in this community*
+- *... and 65 more nodes in this community*
 
 ## Relationships
 
-- [Community 472](Community_472.md) (20 shared connections)
-- [Community 6](Community_6.md) (11 shared connections)
+- [Community 472](Community_472.md) (23 shared connections)
+- [Community 6](Community_6.md) (12 shared connections)
 - [Community 451](Community_451.md) (6 shared connections)
-- [Community 71](Community_71.md) (6 shared connections)
-- [Community 26](Community_26.md) (4 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 349](Community_349.md) (3 shared connections)
+- [Community 163](Community_163.md) (2 shared connections)
+- [Community 183](Community_183.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 410](Community_410.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/PERFORMANCE.md`
+- `DEV.md`
+- `docs/CPU_SWAP_GATE.md`
+- `src/core/Machine.hpp`
+- `src/core/Pacing.hpp`
 - `src/core/Scheduler.hpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 133 (87%)
-- INFERRED: 20 (13%)
+- EXTRACTED: 135 (80%)
+- INFERRED: 34 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

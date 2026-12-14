@@ -1,63 +1,57 @@
 # Community 96
 
-> 54 nodes
+> 34 nodes
 
 ## Key Concepts
 
 - **Fdc.hpp** (49 connections) — `src/io/Fdc.hpp`
-- **stx_absent_track_logic.cpp** (23 connections) — `tests/stx_absent_track_logic.cpp`
-- **StxImage.hpp** (16 connections) — `src/io/StxImage.hpp`
-- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
-- **testStxAbsentTrack()** (8 connections) — `tests/stx_absent_track_logic.cpp`
-- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
 - **Bus** (4 connections) — `src/io/Fdc.hpp`
 - **Mfp** (4 connections) — `src/io/Fdc.hpp`
 - **YM2149** (4 connections) — `src/io/Fdc.hpp`
-- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
 - **.Fdc()** (4 connections) — `src/io/Fdc.hpp`
-- **formatFlux()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **hatariCompatibleExtraBlocks()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **sectorIs()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
-- **pattern()** (3 connections) — `tests/stx_absent_track_logic.cpp`
-- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **vector** (3 connections)
-- **vector** (3 connections)
-- **main()** (2 connections) — `tests/stx_absent_track_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_absent_track_logic.cpp`
 - **CMD_BIT_HEADLOAD** (1 connections) — `src/io/Fdc.cpp`
 - **CMD_BIT_MULTI** (1 connections) — `src/io/Fdc.cpp`
-- *... and 29 more nodes in this community*
+- **CMD_BIT_SPINUP** (1 connections) — `src/io/Fdc.cpp`
+- **CMD_BIT_UPDATETRACK** (1 connections) — `src/io/Fdc.cpp`
+- **CMD_BIT_VERIFY** (1 connections) — `src/io/Fdc.cpp`
+- **DMA_A0** (1 connections) — `src/io/Fdc.cpp`
+- **DMA_A1** (1 connections) — `src/io/Fdc.cpp`
+- **DMA_CSACSI** (1 connections) — `src/io/Fdc.cpp`
+- **DMA_FLOPPY** (1 connections) — `src/io/Fdc.cpp`
+- **DMA_SCREG** (1 connections) — `src/io/Fdc.cpp`
+- **DMA_WRBIT** (1 connections) — `src/io/Fdc.cpp`
+- **INT_COND_IMMEDIATE** (1 connections) — `src/io/Fdc.cpp`
+- **INT_COND_IP** (1 connections) — `src/io/Fdc.cpp`
+- **IRQ_COMPLETE** (1 connections) — `src/io/Fdc.cpp`
+- **IRQ_FORCED** (1 connections) — `src/io/Fdc.cpp`
+- **IRQ_HDC** (1 connections) — `src/io/Fdc.cpp`
+- **IRQ_INDEX** (1 connections) — `src/io/Fdc.cpp`
+- **IRQ_OTHER** (1 connections) — `src/io/Fdc.cpp`
+- **STR_BUSY** (1 connections) — `src/io/Fdc.cpp`
+- **STR_CRC** (1 connections) — `src/io/Fdc.cpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (20 shared connections)
-- [Community 757](Community_757.md) (9 shared connections)
-- [Community 643](Community_643.md) (8 shared connections)
-- [Community 573](Community_573.md) (8 shared connections)
-- [Community 12](Community_12.md) (7 shared connections)
-- [Community 104](Community_104.md) (3 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 472](Community_472.md) (2 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 734](Community_734.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
+- [Community 12](Community_12.md) (6 shared connections)
+- [Community 410](Community_410.md) (5 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 161](Community_161.md) (1 shared connections)
+- [Community 643](Community_643.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 - [Community 157](Community_157.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
-- `src/io/StxImage.hpp`
-- `tests/stx_absent_track_logic.cpp`
-- `tests/stx_writetrack_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 134 (98%)
-- INFERRED: 3 (2%)
+- EXTRACTED: 59 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

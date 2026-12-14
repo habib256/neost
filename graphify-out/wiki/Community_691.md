@@ -1,30 +1,30 @@
 # Community 691
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **UiMessage** (10 connections) — `src/gui/App.hpp`
-- **string** (2 connections)
-- **time_t** (1 connections)
-- **count** (1 connections) — `src/gui/App.hpp`
-- **frames** (1 connections) — `src/gui/App.hpp`
-- **text** (1 connections) — `src/gui/App.hpp`
-- **warning** (1 connections) — `src/gui/App.hpp`
-- **when** (1 connections) — `src/gui/App.hpp`
+- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
+- **.test_detach_keeps_short_note_playable()** (2 connections) — `tools/check_compare_titles.py`
+- **.test_detach_unison_keeps_final_release_velocity()** (2 connections) — `tools/check_compare_titles.py`
+- **is_off()** (2 connections) — `tools/midi_simplify.py`
+- **rank()** (2 connections) — `tools/midi_simplify.py`
+- **is_on()** (1 connections) — `tools/midi_simplify.py`
+- **Rend le flux de notes « monophonique par hauteur », comme le jouait un…** (1 connections) — `tools/midi_simplify.py`
 
 ## Relationships
 
-- [Community 1](Community_1.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
+- [Community 48](Community_48.md) (3 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
+- `tools/check_compare_titles.py`
+- `tools/midi_simplify.py`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

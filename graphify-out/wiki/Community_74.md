@@ -1,60 +1,52 @@
 # Community 74
 
-> 48 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **ISzAllocPtr** (33 connections) — `extern/lzma/7zTypes.h`
-- **SizeT** (19 connections) — `extern/lzma/7zTypes.h`
 - **LzmaDec.c** (19 connections) — `extern/lzma/LzmaDec.c`
-- **Lzma2Dec.c** (14 connections) — `extern/lzma/Lzma2Dec.c`
-- **Lzma2Dec_DecodeToDic()** (13 connections) — `extern/lzma/Lzma2Dec.c`
 - **CLzmaDec** (13 connections)
-- **SzDecodeLzma2()** (10 connections) — `extern/lzma/7zDec.c`
-- **Lzma2Decode()** (10 connections) — `extern/lzma/Lzma2Dec.c`
 - **LzmaDec_Allocate()** (10 connections) — `extern/lzma/LzmaDec.c`
 - **LzmaDec_AllocateProbs()** (10 connections) — `extern/lzma/LzmaDec.c`
 - **LzmaDecode()** (10 connections) — `extern/lzma/LzmaDec.c`
-- **Byte** (9 connections)
-- **Lzma2Dec_AllocateProbs()** (8 connections) — `extern/lzma/Lzma2Dec.c`
-- **Lzma2Dec_DecodeToBuf()** (8 connections) — `extern/lzma/Lzma2Dec.c`
 - **LzmaDec_AllocateProbs2()** (8 connections) — `extern/lzma/LzmaDec.c`
 - **LzmaDec_FreeProbs()** (8 connections) — `extern/lzma/LzmaDec.c`
 - **Byte** (8 connections)
 - **LzmaDec_DecodeToBuf()** (7 connections) — `extern/lzma/LzmaDec.c`
-- **CLzma2Dec** (7 connections)
-- **Lzma2Dec_Allocate()** (6 connections) — `extern/lzma/Lzma2Dec.c`
-- **Lzma2Dec_Parse()** (6 connections) — `extern/lzma/Lzma2Dec.c`
 - **LzmaDec_Init()** (6 connections) — `extern/lzma/LzmaDec.c`
 - **LzmaProps_Decode()** (6 connections) — `extern/lzma/LzmaDec.c`
-- **Lzma2Dec_Init()** (5 connections) — `extern/lzma/Lzma2Dec.c`
-- **Lzma2Dec_UpdateState()** (5 connections) — `extern/lzma/Lzma2Dec.c`
-- *... and 23 more nodes in this community*
+- **LZMA_DECODE_REAL()** (5 connections) — `extern/lzma/LzmaDec.c`
+- **LzmaDec_DecodeReal2()** (5 connections) — `extern/lzma/LzmaDec.c`
+- **LzmaDec_Free()** (5 connections) — `extern/lzma/LzmaDec.c`
+- **LzmaDec_FreeDict()** (5 connections) — `extern/lzma/LzmaDec.c`
+- **LzmaDec_InitDicAndState()** (5 connections) — `extern/lzma/LzmaDec.c`
+- **LzmaDec_TryDummy()** (4 connections) — `extern/lzma/LzmaDec.c`
+- **LzmaDec_WriteRem()** (3 connections) — `extern/lzma/LzmaDec.c`
+- **probLen()** (2 connections) — `extern/lzma/LzmaDec.c`
+- **CLzmaProps** (2 connections)
+- **ELzmaFinishMode** (2 connections)
+- **ELzmaStatus** (2 connections)
+- **ELzmaDummy** (1 connections)
+- **IF_BIT_0_CHECK** (1 connections)
 
 ## Relationships
 
-- [Community 87](Community_87.md) (18 shared connections)
-- [Community 164](Community_164.md) (16 shared connections)
-- [Community 285](Community_285.md) (9 shared connections)
-- [Community 101](Community_101.md) (6 shared connections)
-- [Community 123](Community_123.md) (5 shared connections)
-- [Community 774](Community_774.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
+- [Community 262](Community_262.md) (9 shared connections)
+- [Community 285](Community_285.md) (7 shared connections)
+- [Community 164](Community_164.md) (6 shared connections)
+- [Community 87](Community_87.md) (4 shared connections)
 - [Community 263](Community_263.md) (1 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zDec.c`
-- `extern/lzma/7zTypes.h`
-- `extern/lzma/Lzma2Dec.c`
-- `extern/lzma/Lzma2Dec.h`
 - `extern/lzma/LzmaDec.c`
-- `extern/lzma/LzmaDec.h`
 
 ## Audit Trail
 
-- EXTRACTED: 184 (95%)
-- INFERRED: 10 (5%)
+- EXTRACTED: 81 (92%)
+- INFERRED: 7 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

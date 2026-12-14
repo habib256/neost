@@ -1,10 +1,11 @@
 # Community 239
 
-> 84 nodes
+> 88 nodes
 
 ## Key Concepts
 
 - **Session** (102 connections) — `src/libretro/neost_libretro.cpp`
+- **PointerAction** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **RETROK_LAST** (2 connections) — `src/libretro/libretro.h`
 - **pair** (1 connections)
 - **unique_ptr** (1 connections)
@@ -28,23 +29,22 @@
 - **driveAudioRate** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **driveBLabel** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **driveDoubleSided** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ejected** (1 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 59 more nodes in this community*
+- *... and 63 more nodes in this community*
 
 ## Relationships
 
-- [Community 545](Community_545.md) (7 shared connections)
-- [Community 415](Community_415.md) (2 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
+- [Community 90](Community_90.md) (3 shared connections)
+- [Community 726](Community_726.md) (3 shared connections)
+- [Community 157](Community_157.md) (2 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
 - [Community 349](Community_349.md) (1 shared connections)
 - [Community 99](Community_99.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
 - [Community 564](Community_564.md) (1 shared connections)
-- [Community 242](Community_242.md) (1 shared connections)
-- [Community 157](Community_157.md) (1 shared connections)
-- [Community 726](Community_726.md) (1 shared connections)
-- [Community 761](Community_761.md) (1 shared connections)
+- [Community 690](Community_690.md) (1 shared connections)
+- [Community 545](Community_545.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 103 (100%)
+- EXTRACTED: 106 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

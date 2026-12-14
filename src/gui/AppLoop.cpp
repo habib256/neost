@@ -425,11 +425,26 @@ static void runDueFrames(App& A) {
     const bool kioskPaused = A.kiosk && A.kioskDiskMenu && A.kioskPage != KIOSK_PAGE_KEYS;
     // La borne n'a pas de fenêtre Debugger, donc aucun moyen de reprendre : une pause
     // posée au bureau puis emportée par Ctrl+Alt+F gèlerait la borne pour de bon.
+    if (A.dbgPaused) machine.cpu.cancelStepRun();
     if (A.kiosk && A.dbgPaused) {
         machine.cpu.clearBreakpointHit();   // skip-once : l'instruction du point d'arrêt passe
         if (machine.bus.dsp) machine.dsp.resumeFromBreak();
         A.dbgPaused = false;
-        A.dbgStepFrame = A.dbgStepInstr = false;
+        A.dbgStepFrame = A.dbgStepInstr = A.dbgStepOver = A.dbgStepOut = false;
+    }
+    const bool stepOut = std::exchange(A.dbgStepOut, false);
+    const bool stepOver = std::exchange(A.dbgStepOver, false);
+    if (A.dbgPaused && (stepOver || stepOut)) {
+        if (!machine.parkedInInstruction()
+            && (stepOut ? machine.cpu.beginStepOut() : machine.cpu.beginStepOver())) {
+            if (machine.bus.dsp) machine.dsp.resumeFromBreak();
+            A.dbgPaused = false;
+        } else if (stepOut) {
+            A.stateMsg = "Step Out is unavailable while the CPU is stopped, halted or held by the blitter";
+            A.stateMsgFrames = 180;
+        } else {
+            A.dbgStepInstr = true;
+        }
     }
     if (kioskPaused || A.dbgPaused) {
         emuNext = clock::now();
@@ -596,6 +611,7 @@ static void runDueFrames(App& A) {
                     // Débogueur : auto-pause, et la fenêtre qui permet de reprendre
                     // revient au premier plan — fermée, la pause était un écran figé
                     // et muet sans explication.
+                    machine.cpu.cancelStepRun();
                     A.dbgPaused = true;
                     A.showDbg = true;
                     if (machine.bus.dsp && machine.dsp.breakHit()) A.showChips = true;   // onglet DSP56001
@@ -769,6 +785,7 @@ static void beginDraw(App& A, Frame& F) {
     if (machine.nf.debugger) {
         machine.nf.debugger = false;
         if (!A.kiosk) {
+            machine.cpu.cancelStepRun();
             A.dbgPaused = true;
             A.showDbg = true;
         }
@@ -977,6 +994,8 @@ static void drawMenuBar(App& A, Frame& F) {
             panel("debugger");
             if (ImGui::MenuItem(ICON_FA_STEP_FORWARD " Step instruction", "Ctrl+Alt+N", false, A.dbgPaused))
                 A.dbgStepInstr = true;
+            if (ImGui::MenuItem("Step Over", nullptr, false, A.dbgPaused)) A.dbgStepOver = true;
+            if (ImGui::MenuItem("Step Out", nullptr, false, A.dbgPaused)) A.dbgStepOut = true;
             if (ImGui::MenuItem("Step frame", nullptr, false, A.dbgPaused)) A.dbgStepFrame = true;
             ImGui::Separator();
             for (const char* id : {"cpu", "memory", "bitmap", "chips", "heatmap"}) panel(id);

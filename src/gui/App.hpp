@@ -317,8 +317,6 @@ struct App {
     bool showRewind = false;
     int  rewindTo = -1;                    // instantané choisi sur la frise (gui/RewindWindow)
     int  joyListen = -1;                   // port qui attend un appui sur une manette (fenêtre Joysticks), -1 = aucun
-    bool dbgRunTo = false;                 // « Run to this line » : point d'arrêt provisoire à dbgRunToAddr
-    uint32_t dbgRunToAddr = 0;
     ImFont* monoFont = nullptr;            // chasse fixe : désassemblage, registres, mémoire
     bool showStates = false, showMessages = false, showWelcome = false;
     bool showPalette = false;              // palette de commandes (Ctrl+Alt+K)
@@ -393,6 +391,8 @@ struct App {
     bool showDbg      = false;             // fenêtre « Débogueur » visible
     bool dbgPaused    = false;             // émulation gelée (breakpoint atteint ou pause manuelle)
     bool dbgStepFrame = false;             // requête « avancer d'une trame » (traitée dans la boucle)
+    bool dbgStepOver = false;
+    bool dbgStepOut = false;
     bool dbgStepInstr = false;             // requête « avancer d'une instruction » (idem)
     SymbolTable symbols;                   // table de symboles (noms ↔ adresses)
 

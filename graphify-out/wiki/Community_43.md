@@ -1,13 +1,16 @@
 # Community 43
 
-> 43 nodes
+> 62 nodes
 
 ## Key Concepts
 
 - **CrtEffectStack** (51 connections) — `src/gui/CrtEffectStack.h`
+- **CrtParams** (22 connections) — `src/gui/CrtParams.h`
+- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
 - **.process()** (5 connections) — `src/gui/CrtEffectStack.h`
 - **.createTextures()** (3 connections) — `src/gui/CrtEffectStack.h`
 - **.lastError()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
 - **string** (2 connections)
 - **.initialize()** (1 connections) — `src/gui/CrtEffectStack.h`
 - **.CrtEffectStack()** (1 connections) — `src/gui/CrtEffectStack.h`
@@ -26,29 +29,27 @@
 - **params** (1 connections) — `src/gui/CrtEffectStack.h`
 - **pingPongIdx** (1 connections) — `src/gui/CrtEffectStack.h`
 - **program** (1 connections) — `src/gui/CrtEffectStack.h`
-- **ready** (1 connections) — `src/gui/CrtEffectStack.h`
-- **uBarrel** (1 connections) — `src/gui/CrtEffectStack.h`
-- **uBrightness** (1 connections) — `src/gui/CrtEffectStack.h`
-- *... and 18 more nodes in this community*
+- *... and 37 more nodes in this community*
 
 ## Relationships
 
-- [Community 321](Community_321.md) (3 shared connections)
+- [Community 186](Community_186.md) (6 shared connections)
+- [Community 751](Community_751.md) (3 shared connections)
 - [Community 150](Community_150.md) (3 shared connections)
-- [Community 186](Community_186.md) (3 shared connections)
-- [Community 725](Community_725.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
+- [Community 1](Community_1.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 151](Community_151.md) (2 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/CrtEffectStack.h`
+- `src/gui/CrtParams.h`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (90%)
-- INFERRED: 6 (10%)
+- EXTRACTED: 75 (90%)
+- INFERRED: 8 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_selection_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **count** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **Pour le TT et le Falcon, le débit mémoire est le seul juge du fer** (4 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **CENTEK, GemBench et les notes de crossbar.c** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **CoreMark de Christian Zietz, le plus facile à lancer** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **NemBench 2.1, le plus riche** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_selection_logic.cpp`
+- `docs/archive/recherche-2026-12-10/rapport.md`
 
 ## Audit Trail
 

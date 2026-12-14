@@ -4,32 +4,30 @@
 
 ## Key Concepts
 
-- **KioskMenu.hpp** (9 connections) — `src/gui/KioskMenu.hpp`
-- **KioskMenu.hpp** (9 connections) — `src/gui/KioskMenu.hpp`
-- **KioskKey** (5 connections) — `src/gui/KioskMenu.hpp`
-- **kioskMoveKey()** (4 connections) — `src/gui/KioskMenu.hpp`
-- **App** (2 connections) — `src/gui/KioskMenu.hpp`
-- **kind** (1 connections) — `src/gui/KioskMenu.hpp`
-- **label** (1 connections) — `src/gui/KioskMenu.hpp`
-- **scancode** (1 connections) — `src/gui/KioskMenu.hpp`
+- **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
+- **.claimsFpu()** (2 connections) — `src/core/Bus.hpp`
+- **3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache** (2 connections) — `TODO.md`
+- **3.1 GLUE, MMU, Shifter — vidéo et bus** (1 connections) — `TODO.md`
+- **3.2 MFP 68901** (1 connections) — `TODO.md`
+- **3.3 Blitter** (1 connections) — `TODO.md`
+- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (1 connections) — `TODO.md`
+- **3.8 TOS, GEMDOS, cartouche** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 643](Community_643.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 481](Community_481.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/KioskMenu.hpp`
+- `TODO.md`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

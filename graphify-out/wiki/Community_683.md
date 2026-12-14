@@ -1,32 +1,34 @@
 # Community 683
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
-- **w()** (4 connections) — `tools/make_overscan_lr.py`
-- **dbra()** (3 connections) — `tools/make_overscan_lr.py`
-- **lea_pc()** (3 connections) — `tools/make_overscan_lr.py`
-- **bra_s()** (2 connections) — `tools/make_overscan_lr.py`
-- **l()** (2 connections) — `tools/make_overscan_lr.py`
-- **label()** (2 connections) — `tools/make_overscan_lr.py`
-- **wsum()** (2 connections) — `tools/make_overscan_lr.py`
+- **announceDriveA()** (4 connections) — `src/web/main_web.cpp`
+- **neost_load_state()** (4 connections) — `src/web/main_web.cpp`
+- **neost_mount_disk()** (4 connections) — `src/web/main_web.cpp`
+- **neost_rewind()** (4 connections) — `src/web/main_web.cpp`
+- **stepRewind()** (4 connections) — `src/web/main_web.cpp`
+- **Retour arrière sur le web et Android (2026-11-11)** (4 connections) — `CHANGELOG.md`
+- **neost_set_rewind()** (3 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 19](Community_19.md) (4 shared connections)
-- [Community 389](Community_389.md) (1 shared connections)
+- [Community 68](Community_68.md) (10 shared connections)
+- [Community 428](Community_428.md) (2 shared connections)
+- [Community 413](Community_413.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_overscan_lr.py`
+- `CHANGELOG.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 18 (86%)
+- INFERRED: 3 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

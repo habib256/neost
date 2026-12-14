@@ -1,11 +1,12 @@
 # Community 169
 
-> 25 nodes
+> 26 nodes
 
 ## Key Concepts
 
 - **Tracer** (25 connections) — `src/core/Tracer.hpp`
 - **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
+- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
 - **.open()** (5 connections) — `src/core/Tracer.hpp`
 - **.setTracer()** (4 connections) — `src/core/Cpu68k.hpp`
 - **.close()** (3 connections) — `src/core/Tracer.hpp`
@@ -28,14 +29,16 @@
 - **logIrq_** (1 connections) — `src/core/Tracer.hpp`
 - **logRegs_** (1 connections) — `src/core/Tracer.hpp`
 - **logRegs030_** (1 connections) — `src/core/Tracer.hpp`
-- **ownsFile_** (1 connections) — `src/core/Tracer.hpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 51](Community_51.md) (6 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
+- [Community 47](Community_47.md) (6 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 - [Community 66](Community_66.md) (1 shared connections)
 
 ## Source Files
@@ -46,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 39 (83%)
-- INFERRED: 8 (17%)
+- EXTRACTED: 39 (78%)
+- INFERRED: 11 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

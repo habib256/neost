@@ -1,16 +1,14 @@
 # Community 44
 
-> 81 nodes
+> 76 nodes
 
 ## Key Concepts
 
 - **MidiOutHost** (127 connections) — `src/audio/MidiOutHost.hpp`
-- **Dest** (5 connections) — `src/audio/MidiOutHost.hpp`
 - **MidiOutHost::MidiOutHost()** (5 connections) — `src/audio/MidiOutHost.cpp`
 - **.anyOpen()** (5 connections) — `src/audio/MidiOutHost.hpp`
 - **MidiOutHost::available()** (5 connections) — `src/audio/MidiOutHost.cpp`
 - **.closeDestinations()** (3 connections) — `src/audio/MidiOutHost.hpp`
-- **string** (3 connections)
 - **.closeSynth()** (2 connections) — `src/audio/MidiOutHost.hpp`
 - **.closeVirtualPort()** (2 connections) — `src/audio/MidiOutHost.hpp`
 - **.destinationsAvailable()** (2 connections) — `src/audio/MidiOutHost.hpp`
@@ -29,17 +27,21 @@
 - **.closeVirtualPort()** (1 connections) — `src/audio/MidiOutHost.hpp`
 - **.destinations()** (1 connections) — `src/audio/MidiOutHost.hpp`
 - **.destinationsAvailable()** (1 connections) — `src/audio/MidiOutHost.hpp`
-- *... and 56 more nodes in this community*
+- **.ensurePort_()** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **.openDestinations()** (1 connections) — `src/audio/MidiOutHost.hpp`
+- *... and 51 more nodes in this community*
 
 ## Relationships
 
-- [Community 464](Community_464.md) (35 shared connections)
+- [Community 464](Community_464.md) (32 shared connections)
 - [Community 195](Community_195.md) (6 shared connections)
-- [Community 54](Community_54.md) (6 shared connections)
 - [Community 105](Community_105.md) (5 shared connections)
+- [Community 549](Community_549.md) (4 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
 - [Community 718](Community_718.md) (2 shared connections)
 - [Community 573](Community_573.md) (2 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
+- [Community 751](Community_751.md) (1 shared connections)
 - [Community 220](Community_220.md) (1 shared connections)
 
 ## Source Files
@@ -49,7 +51,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 134 (91%)
+- EXTRACTED: 129 (91%)
 - INFERRED: 13 (9%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,13 +1,12 @@
 # Community 254
 
-> 36 nodes
+> 34 nodes
 
 ## Key Concepts
 
 - **Logiciels étalons — cas limites d'émulation** (20 connections) — `docs/TEST_SOFTWARE.md`
 - **Suite headless NeoST (`tools/run_etalons.py`)** (7 connections) — `docs/TEST_SOFTWARE.md`
 - **⚠ Configuration : PAL/NTSC et couverture de la suite** (4 connections) — `docs/TEST_SOFTWARE.md`
-- **1. Shifter / synchro CPU-vidéo** (3 connections) — `docs/TEST_SOFTWARE.md`
 - **4 quater. Réseau — installer STinG (EtherNEC + NAT, modem)** (3 connections) — `docs/TEST_SOFTWARE.md`
 - **Démos Falcon et TT (2026-12-04)** (3 connections) — `docs/TEST_SOFTWARE.md`
 - **Démos ajoutées le 15 novembre 2026** (2 connections) — `docs/TEST_SOFTWARE.md`
@@ -29,14 +28,15 @@
 - **Orchestration par paliers + hook pre-push** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Ordre de débogage affichage conseillé** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Par l'EtherNEC et le NAT (chemin livré)** (1 connections) — `docs/TEST_SOFTWARE.md`
-- *... and 11 more nodes in this community*
+- **Par le modem Hayes en SLIP (banc à poser)** (1 connections) — `docs/TEST_SOFTWARE.md`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 76](Community_76.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
 
 ## Source Files
 
@@ -44,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 36 (92%)
-- INFERRED: 3 (8%)
+- EXTRACTED: 35 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

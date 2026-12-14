@@ -1,12 +1,14 @@
 # Community 556
 
-> 79 nodes
+> 84 nodes
 
 ## Key Concepts
 
+- **Bus.cpp** (135 connections) — `src/core/Bus.cpp`
 - **.read8Slow()** (29 connections) — `src/core/Bus.hpp`
 - **.normalizeAddress()** (27 connections) — `src/core/Bus.hpp`
 - **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
+- **testMmuMapping()** (26 connections) — `tests/mmu_logic.cpp`
 - **.busFault()** (23 connections) — `src/core/Bus.hpp`
 - **.peek8()** (21 connections) — `src/core/Bus.hpp`
 - **.write8Slow()** (20 connections) — `src/core/Bus.hpp`
@@ -18,6 +20,7 @@
 - **.busFaultN()** (15 connections) — `src/core/Bus.hpp`
 - **.busFaultNSlow()** (13 connections) — `src/core/Bus.hpp`
 - **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
 - **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
 - **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
 - **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
@@ -26,25 +29,22 @@
 - **DmaSound::fifoRefill()** (10 connections) — `src/core/DmaSound.cpp`
 - **drawBitmapExplorer()** (10 connections) — `src/gui/DebugWindows.cpp`
 - **.heatNoteHostRange()** (9 connections) — `src/core/Bus.hpp`
-- **.protectedBusCycle()** (9 connections) — `src/core/Bus.hpp`
-- **.cartPortSelect()** (9 connections) — `src/core/Bus.hpp`
-- **Bus::heatLocate()** (9 connections) — `src/core/Bus.cpp`
-- *... and 54 more nodes in this community*
+- *... and 59 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (54 shared connections)
-- [Community 9](Community_9.md) (31 shared connections)
-- [Community 405](Community_405.md) (27 shared connections)
-- [Community 81](Community_81.md) (11 shared connections)
-- [Community 27](Community_27.md) (10 shared connections)
-- [Community 24](Community_24.md) (9 shared connections)
-- [Community 415](Community_415.md) (9 shared connections)
-- [Community 545](Community_545.md) (7 shared connections)
-- [Community 82](Community_82.md) (7 shared connections)
-- [Community 468](Community_468.md) (7 shared connections)
-- [Community 130](Community_130.md) (6 shared connections)
-- [Community 548](Community_548.md) (5 shared connections)
+- [Community 14](Community_14.md) (85 shared connections)
+- [Community 9](Community_9.md) (30 shared connections)
+- [Community 226](Community_226.md) (22 shared connections)
+- [Community 82](Community_82.md) (18 shared connections)
+- [Community 24](Community_24.md) (14 shared connections)
+- [Community 27](Community_27.md) (14 shared connections)
+- [Community 757](Community_757.md) (13 shared connections)
+- [Community 405](Community_405.md) (11 shared connections)
+- [Community 81](Community_81.md) (8 shared connections)
+- [Community 165](Community_165.md) (7 shared connections)
+- [Community 412](Community_412.md) (7 shared connections)
+- [Community 13](Community_13.md) (7 shared connections)
 
 ## Source Files
 
@@ -57,13 +57,12 @@
 - `src/core/Bus.hpp`
 - `src/core/DmaSound.cpp`
 - `src/gui/DebugWindows.cpp`
-- `src/io/Fdc.cpp`
-- `src/io/Nova.hpp`
+- `tests/mmu_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 167 (36%)
-- INFERRED: 296 (64%)
+- EXTRACTED: 277 (45%)
+- INFERRED: 334 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---
