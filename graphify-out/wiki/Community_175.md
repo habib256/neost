@@ -1,66 +1,51 @@
 # Community 175
 
-> 36 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
-- **InputCallbacks.cpp** (21 connections) — `src/gui/InputCallbacks.cpp`
-- **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
-- **KeyboardWindow.cpp** (12 connections) — `src/gui/KeyboardWindow.cpp`
-- **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
-- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
-- **App::toggleFullscreen()** (8 connections) — `src/gui/App.cpp`
-- **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
-- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
-- **GLFWwindow** (7 connections)
-- **onKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **onMouseButton()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **hostButtonDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
-- **hostKeyDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
-- **drawArrow()** (5 connections) — `src/gui/KeyboardWindow.cpp`
-- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
-- **hostSetCursorMode()** (4 connections) — `src/gui/InputCallbacks.cpp`
-- **hostWindowFocused()** (4 connections) — `src/gui/InputCallbacks.cpp`
-- **KeyboardWindow.hpp** (4 connections) — `src/gui/KeyboardWindow.hpp`
-- **cfloat** (4 connections)
-- **mouseReachesSt()** (3 connections) — `src/gui/InputCallbacks.cpp`
-- **Machine** (3 connections)
-- *... and 11 more nodes in this community*
+- **Rig** (27 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.data()** (4 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **live** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **psg** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **sched** (1 connections) — `tests/stx_deleted_track_logic.cpp`
 
 ## Relationships
 
-- [Community 54](Community_54.md) (22 shared connections)
-- [Community 573](Community_573.md) (10 shared connections)
-- [Community 415](Community_415.md) (7 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 216](Community_216.md) (4 shared connections)
-- [Community 1](Community_1.md) (3 shared connections)
-- [Community 745](Community_745.md) (3 shared connections)
-- [Community 167](Community_167.md) (2 shared connections)
-- [Community 113](Community_113.md) (2 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
-- [Community 234](Community_234.md) (2 shared connections)
-- [Community 707](Community_707.md) (1 shared connections)
+- [Community 100](Community_100.md) (5 shared connections)
+- [Community 472](Community_472.md) (5 shared connections)
+- [Community 574](Community_574.md) (2 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/InputCallbacks.cpp`
-- `src/gui/KeyboardWindow.cpp`
-- `src/gui/KeyboardWindow.hpp`
-- `src/util/DesktopPointer.hpp`
+- `tests/stx_deleted_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 79 (54%)
-- INFERRED: 66 (46%)
+- EXTRACTED: 36 (77%)
+- INFERRED: 11 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

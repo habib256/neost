@@ -1,42 +1,36 @@
 # Community 483
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **StKeysSymbolic.cpp** (7 connections) — `src/gui/StKeysSymbolic.cpp`
-- **testStKeysCountries()** (6 connections) — `tests/selftest_logic.cpp`
-- **StKeys.cpp** (6 connections) — `src/gui/StKeys.cpp`
-- **scancodeFor()** (5 connections) — `src/gui/StKeys.cpp`
-- **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
-- **hostKeyName()** (3 connections) — `src/gui/StKeys.cpp`
-- **setCountryFromTos()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
-- **utf8First()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
-- **positionalScancode()** (2 connections) — `src/gui/StKeys.cpp`
-- **setKeyNameHook()** (2 connections) — `src/gui/StKeys.cpp`
-- **symbolicDefault()** (2 connections) — `src/gui/StKeysSymbolic.cpp`
-- **KeyNameHook** (2 connections) — `src/gui/StKeys.hpp`
-- **vector** (1 connections)
+- **VideoGeometry** (10 connections) — `src/core/Shifter.hpp`
+- **Frame** (6 connections) — `src/core/Shifter.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
+- **displayLines** (1 connections) — `src/core/Shifter.hpp`
+- **dispStartLine** (1 connections) — `src/core/Shifter.hpp`
+- **lineEndCycle** (1 connections) — `src/core/Shifter.hpp`
+- **linesPerFrame** (1 connections) — `src/core/Shifter.hpp`
+- **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
+- **geo** (1 connections) — `src/core/Shifter.hpp`
+- **mode** (1 connections) — `src/core/Shifter.hpp`
+- **startRes** (1 connections) — `src/core/Shifter.hpp`
+- **sync** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
-- [Community 745](Community_745.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 - [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StKeys.cpp`
-- `src/gui/StKeys.hpp`
-- `src/gui/StKeysSymbolic.cpp`
-- `tests/selftest_logic.cpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (79%)
-- INFERRED: 6 (21%)
+- EXTRACTED: 14 (93%)
+- INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,60 +1,59 @@
 # Community 69
 
-> 53 nodes
+> 58 nodes
 
 ## Key Concepts
 
-- **run_falcon_demos.py** (35 connections) — `tools/run_falcon_demos.py`
 - **demo_corpus.py** (22 connections) — `tools/demo_corpus.py`
-- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
-- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
+- **FetchCases** (16 connections) — `tools/check_fetch_disk.py`
+- **fetch_disk.py** (16 connections) — `tools/fetch_disk.py`
+- **workstation_media.py** (12 connections) — `tools/workstation_media.py`
+- **.fetch()** (10 connections) — `tools/check_fetch_disk.py`
+- **download()** (9 connections) — `tools/fetch_disk.py`
 - **extract()** (8 connections) — `tools/demo_corpus.py`
-- **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
 - **fetch()** (7 connections) — `tools/demo_corpus.py`
-- **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
-- **fetch_corpus()** (7 connections) — `tools/run_falcon_demos.py`
-- **run()** (7 connections) — `tools/run_falcon_demos.py`
-- **run_title()** (7 connections) — `tools/run_falcon_demos.py`
+- **acquire_one()** (6 connections) — `tools/workstation_media.py`
+- **main()** (6 connections) — `tools/fetch_disk.py`
+- **acquire()** (6 connections) — `tools/workstation_media.py`
+- **download()** (6 connections) — `tools/workstation_media.py`
+- **validate()** (6 connections) — `tools/workstation_media.py`
+- **zip_of()** (5 connections) — `tools/check_fetch_disk.py`
 - **download()** (5 connections) — `tools/demo_corpus.py`
-- **falcon_nvram_hex()** (5 connections) — `tools/run_falcon_demos.py`
-- **frame_hash()** (5 connections) — `tools/run_falcon_demos.py`
-- **main()** (5 connections) — `tools/run_falcon_demos.py`
+- **candidate_links()** (5 connections) — `tools/fetch_disk.py`
+- **find_download_links()** (5 connections) — `tools/fetch_disk.py`
+- **urllib_request** (5 connections)
+- **Archive** (4 connections) — `tools/workstation_media.py`
 - **fat12_root_files()** (4 connections) — `tools/demo_corpus.py`
 - **msa_to_st()** (4 connections) — `tools/demo_corpus.py`
-- **resolve()** (4 connections) — `tools/demo_corpus.py`
-- **unreadable()** (4 connections) — `tools/demo_corpus.py`
-- **dominant_share()** (4 connections) — `tools/run_falcon_demos.py`
-- **fread_all_program()** (4 connections) — `tools/run_falcon_demos.py`
-- **launcher_program()** (4 connections) — `tools/run_falcon_demos.py`
-- **digest()** (3 connections) — `tools/demo_corpus.py`
-- **case_desk_mode()** (3 connections) — `tools/run_falcon_demos.py`
-- **case_user_inf()** (3 connections) — `tools/run_falcon_demos.py`
-- *... and 28 more nodes in this community*
+- **is_direct_link()** (4 connections) — `tools/fetch_disk.py`
+- **Path** (4 connections)
+- **.test_existing_image_is_never_overwritten()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_member_paths_stay_in_the_destination()** (3 connections) — `tools/check_fetch_disk.py`
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 565](Community_565.md) (21 shared connections)
-- [Community 327](Community_327.md) (7 shared connections)
+- [Community 565](Community_565.md) (13 shared connections)
+- [Community 389](Community_389.md) (12 shared connections)
+- [Community 327](Community_327.md) (5 shared connections)
 - [Community 478](Community_478.md) (5 shared connections)
-- [Community 140](Community_140.md) (5 shared connections)
-- [Community 389](Community_389.md) (4 shared connections)
 - [Community 19](Community_19.md) (3 shared connections)
 - [Community 42](Community_42.md) (3 shared connections)
 - [Community 39](Community_39.md) (2 shared connections)
-- [Community 408](Community_408.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 254](Community_254.md) (1 shared connections)
 - [Community 301](Community_301.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
 
 ## Source Files
 
+- `tools/check_fetch_disk.py`
 - `tools/demo_corpus.py`
-- `tools/run_falcon_demos.py`
+- `tools/fetch_disk.py`
+- `tools/workstation_media.py`
 
 ## Audit Trail
 
-- EXTRACTED: 133 (96%)
-- INFERRED: 6 (4%)
+- EXTRACTED: 140 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

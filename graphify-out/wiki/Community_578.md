@@ -1,42 +1,38 @@
 # Community 578
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
-- **vector** (7 connections)
-- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
-- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
-- **.sttBytes()** (2 connections) — `src/io/StxImage.hpp`
-- **data** (2 connections) — `src/io/StxImage.hpp`
-- **bytes** (1 connections) — `src/io/StxImage.hpp`
-- **present** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
+- **stx_sector_dam_logic.cpp** (18 connections) — `tests/stx_sector_dam_logic.cpp`
+- **testStxSectorDam()** (9 connections) — `tests/stx_sector_dam_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **formattedTrack()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.equal()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **main()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **failures** (1 connections) — `tests/stx_sector_dam_logic.cpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 152](Community_152.md) (2 shared connections)
-- [Community 759](Community_759.md) (1 shared connections)
-- [Community 470](Community_470.md) (1 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
-- [Community 562](Community_562.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
+- [Community 405](Community_405.md) (7 shared connections)
+- [Community 158](Community_158.md) (3 shared connections)
+- [Community 643](Community_643.md) (3 shared connections)
+- [Community 472](Community_472.md) (2 shared connections)
 - [Community 24](Community_24.md) (1 shared connections)
-- [Community 539](Community_539.md) (1 shared connections)
-- [Community 233](Community_233.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `tests/stx_sector_dam_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (79%)
-- INFERRED: 5 (21%)
+- EXTRACTED: 32 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

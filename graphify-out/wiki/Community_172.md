@@ -1,6 +1,6 @@
 # Community 172
 
-> 42 nodes
+> 36 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,7 @@
 - **report()** (19 connections) — `src/core/DebugReport.cpp`
 - **Out** (18 connections) — `src/core/DebugReport.cpp`
 - **Machine** (17 connections)
-- **crossbarView()** (13 connections) — `src/core/DebugReport.cpp`
+- **videlView()** (11 connections) — `src/core/DebugReport.cpp`
 - **ideView()** (10 connections) — `src/core/DebugReport.cpp`
 - **mmuView()** (10 connections) — `src/core/DebugReport.cpp`
 - **rtcView()** (10 connections) — `src/core/DebugReport.cpp`
@@ -26,37 +26,36 @@
 - **translationLine()** (5 connections) — `src/core/DebugReport.cpp`
 - **parseHex()** (4 connections) — `src/core/DebugReport.cpp`
 - **toHex()** (4 connections) — `src/core/DebugReport.cpp`
-- **.recording()** (3 connections) — `src/core/Crossbar.hpp`
 - **falconModeText()** (3 connections) — `src/core/DebugReport.cpp`
 - **nvramChecksumOk()** (3 connections) — `src/core/DebugReport.cpp`
-- *... and 17 more nodes in this community*
+- **nvramFixChecksum()** (3 connections) — `src/core/DebugReport.cpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 133](Community_133.md) (9 shared connections)
-- [Community 167](Community_167.md) (5 shared connections)
-- [Community 85](Community_85.md) (5 shared connections)
+- [Community 54](Community_54.md) (10 shared connections)
 - [Community 27](Community_27.md) (5 shared connections)
-- [Community 54](Community_54.md) (5 shared connections)
-- [Community 573](Community_573.md) (5 shared connections)
+- [Community 133](Community_133.md) (4 shared connections)
 - [Community 179](Community_179.md) (4 shared connections)
-- [Community 357](Community_357.md) (4 shared connections)
+- [Community 167](Community_167.md) (4 shared connections)
 - [Community 64](Community_64.md) (4 shared connections)
-- [Community 136](Community_136.md) (4 shared connections)
-- [Community 415](Community_415.md) (3 shared connections)
+- [Community 415](Community_415.md) (4 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
+- [Community 170](Community_170.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
 - [Community 6](Community_6.md) (2 shared connections)
+- [Community 357](Community_357.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
 - `src/core/DebugReport.cpp`
 - `src/core/DebugReport.hpp`
 - `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 122 (73%)
-- INFERRED: 44 (27%)
+- EXTRACTED: 115 (73%)
+- INFERRED: 42 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

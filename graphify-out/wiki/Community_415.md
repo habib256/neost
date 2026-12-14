@@ -1,78 +1,78 @@
 # Community 415
 
-> 161 nodes
+> 171 nodes
 
 ## Key Concepts
 
-- **appInit()** (104 connections) — `src/gui/AppInit.cpp`
-- **App.cpp** (81 connections) — `src/gui/App.cpp`
-- **consumeMediaRequests()** (54 connections) — `src/gui/AppLoop.cpp`
+- **MachineType** (82 connections) — `src/core/MachineType.hpp`
+- **MachineType.hpp** (56 connections) — `src/core/MachineType.hpp`
+- **.reconfigure()** (54 connections) — `src/core/Machine.hpp`
 - **drawConfigWindow()** (49 connections) — `src/gui/ConfigWindow.cpp`
-- **App::applyConfig()** (43 connections) — `src/gui/App.cpp`
-- **string** (20 connections)
-- **resolveData()** (18 connections) — `src/gui/App.cpp`
-- **machineName()** (17 connections) — `src/core/MachineType.hpp`
+- **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
+- **machineIsSte()** (33 connections) — `src/core/MachineType.hpp`
+- **Machine::Machine()** (25 connections) — `src/core/Machine.cpp`
+- **TosInfo** (20 connections) — `src/core/TosChoice.hpp`
+- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
 - **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
-- **present()** (16 connections) — `src/gui/LevelsWindow.cpp`
+- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
+- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
 - **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
-- **.openWorkstationPreset()** (14 connections) — `src/gui/App.hpp`
 - **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
 - **machineHasDmaScsi()** (14 connections) — `src/core/MachineType.hpp`
-- **string** (14 connections)
-- **.resolvePath()** (13 connections) — `src/gui/App.hpp`
-- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **.loadTos()** (12 connections) — `src/core/Bus.hpp`
+- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
+- **parseTtRamMiB()** (14 connections) — `src/core/MachineType.hpp`
+- **.setClocks()** (13 connections) — `src/core/Machine.hpp`
+- **tosRunsMachine()** (12 connections) — `src/core/TosChoice.cpp`
 - **CpuCore** (11 connections) — `src/core/Cpu68k.hpp`
-- **consumeApplyRequests()** (11 connections) — `src/gui/AppLoop.cpp`
-- **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
-- **.configureWorkstation()** (10 connections) — `src/gui/App.hpp`
-- **.unmount()** (10 connections) — `src/io/FalconIde.hpp`
-- **.mountedPath()** (10 connections) — `src/io/Acsi.hpp`
-- **.mountedPath()** (10 connections) — `src/io/FalconIde.hpp`
-- *... and 136 more nodes in this community*
+- **Quartz** (11 connections) — `src/core/Pacing.hpp`
+- **.resolveQuartz()** (11 connections) — `src/core/Machine.hpp`
+- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
+- **machineHasBlitter()** (11 connections) — `src/core/MachineType.hpp`
+- **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
+- *... and 146 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (88 shared connections)
-- [Community 573](Community_573.md) (62 shared connections)
-- [Community 10](Community_10.md) (42 shared connections)
-- [Community 49](Community_49.md) (27 shared connections)
-- [Community 187](Community_187.md) (19 shared connections)
-- [Community 47](Community_47.md) (19 shared connections)
-- [Community 167](Community_167.md) (18 shared connections)
-- [Community 1](Community_1.md) (17 shared connections)
-- [Community 556](Community_556.md) (15 shared connections)
-- [Community 27](Community_27.md) (14 shared connections)
-- [Community 64](Community_64.md) (14 shared connections)
-- [Community 195](Community_195.md) (13 shared connections)
+- [Community 54](Community_54.md) (74 shared connections)
+- [Community 10](Community_10.md) (55 shared connections)
+- [Community 545](Community_545.md) (50 shared connections)
+- [Community 573](Community_573.md) (34 shared connections)
+- [Community 51](Community_51.md) (30 shared connections)
+- [Community 14](Community_14.md) (17 shared connections)
+- [Community 27](Community_27.md) (16 shared connections)
+- [Community 24](Community_24.md) (15 shared connections)
+- [Community 6](Community_6.md) (14 shared connections)
+- [Community 133](Community_133.md) (12 shared connections)
+- [Community 37](Community_37.md) (9 shared connections)
+- [Community 319](Community_319.md) (9 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/HATARI_MAPPING.md`
 - `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
+- `docs/PERFORMANCE.md`
+- `docs/TT_BRINGUP.md`
 - `src/audio/MidiOutHost.cpp`
+- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/DmaSound.cpp`
+- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
+- `src/core/MachinePresets.cpp`
 - `src/core/MachineType.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppConfig.hpp`
-- `src/gui/AppInit.cpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/ConfigWindow.cpp`
-- `src/gui/HeatMapHarness.cpp`
-- `src/gui/LevelsWindow.cpp`
-- `src/gui/MachineSummary.hpp`
-- `src/gui/NfClipboard.hpp`
-- `src/gui/NfClipboard_mac.mm`
-- `src/gui/PrinterWindow.cpp`
-- `src/headless/main_headless.cpp`
+- `src/core/Pacing.hpp`
+- `src/core/ShifterMixed.cpp`
+- `src/core/TosChoice.cpp`
+- `src/core/TosChoice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 443 (49%)
-- INFERRED: 469 (51%)
+- EXTRACTED: 463 (54%)
+- INFERRED: 388 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

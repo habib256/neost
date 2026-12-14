@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **VideoDouble** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **Both** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Medium** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Off** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Checks** (4 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **failures** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 207](Community_207.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `tests/ikbd_irq_timing_logic.cpp`
 
 ## Audit Trail
 

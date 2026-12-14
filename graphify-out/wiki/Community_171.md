@@ -1,6 +1,6 @@
 # Community 171
 
-> 30 nodes
+> 29 nodes
 
 ## Key Concepts
 
@@ -21,7 +21,6 @@
 - **stxReadOnlyCase()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **TempDir** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stxImage()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.overlayBytes()** (4 connections) — `src/io/StxImage.hpp`
 - **bareMachine()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **vector** (4 connections)
 - **2026-11-25 — Écritures des disquettes protégées dans l'état** (4 connections) — `CHANGELOG.md`
@@ -29,33 +28,33 @@
 - **.~TempDir()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **path** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **.TempDir()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- *... and 5 more nodes in this community*
+- **.equal()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 24](Community_24.md) (7 shared connections)
-- [Community 573](Community_573.md) (6 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 499](Community_499.md) (3 shared connections)
+- [Community 405](Community_405.md) (8 shared connections)
+- [Community 499](Community_499.md) (4 shared connections)
+- [Community 472](Community_472.md) (4 shared connections)
+- [Community 643](Community_643.md) (4 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
+- [Community 734](Community_734.md) (2 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
-- [Community 596](Community_596.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 - [Community 122](Community_122.md) (1 shared connections)
-- [Community 96](Community_96.md) (1 shared connections)
+- [Community 406](Community_406.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/io/StxImage.hpp`
 - `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 106 (94%)
-- INFERRED: 7 (6%)
+- EXTRACTED: 105 (95%)
+- INFERRED: 5 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

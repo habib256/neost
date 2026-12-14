@@ -1,26 +1,16 @@
 # Community 697
 
-> 30 nodes
+> 18 nodes
 
 ## Key Concepts
 
 - **Scu** (17 connections) — `src/io/Scu.hpp`
-- **DEV.md — Guide développeur NeoST** (14 connections) — `DEV.md`
-- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
-- **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
-- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
+- **1. Feuille de route du TT030 — mesures sur le fer** (6 connections) — `TODO.md`
 - **.wrScu()** (4 connections) — `src/core/Bus.hpp`
-- **.trap()** (4 connections) — `src/io/GemdosHd.hpp`
-- **Scu.hpp** (4 connections) — `src/io/Scu.hpp`
-- **Disque dur GEMDOS (`GemdosHd`)** (4 connections) — `DEV.md`
 - **.rdScu()** (3 connections) — `src/core/Bus.hpp`
 - **.read8()** (3 connections) — `src/io/Scu.hpp`
-- **.syncState()** (3 connections) — `src/io/Scu.hpp`
+- **.gatedLevel()** (2 connections) — `src/io/Scu.hpp`
 - **.write8()** (2 connections) — `src/io/Scu.hpp`
-- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **tag** (1 connections) — `src/core/Bus.hpp`
-- **valid** (1 connections) — `src/core/Bus.hpp`
-- **value** (1 connections) — `src/core/Bus.hpp`
 - **gpr1** (1 connections) — `src/io/Scu.hpp`
 - **gpr2** (1 connections) — `src/io/Scu.hpp`
 - **sysInterrupter** (1 connections) — `src/io/Scu.hpp`
@@ -29,36 +19,33 @@
 - **vmeInterrupter** (1 connections) — `src/io/Scu.hpp`
 - **vmeIntMask** (1 connections) — `src/io/Scu.hpp`
 - **vmeIntState** (1 connections) — `src/io/Scu.hpp`
-- *... and 5 more nodes in this community*
+- **Autres travaux du projet** (1 connections) — `TODO.md`
+- **Règles de tenue de ce fichier** (1 connections) — `TODO.md`
+- **Références du projet** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (8 shared connections)
-- [Community 165](Community_165.md) (3 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 153](Community_153.md) (2 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 782](Community_782.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 - [Community 172](Community_172.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `DEV.md`
-- `docs/HATARI_DIVERGENCES.md`
+- `TODO.md`
 - `src/core/Bus.hpp`
-- `src/io/GemdosHd.hpp`
 - `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (63%)
-- INFERRED: 26 (37%)
+- EXTRACTED: 23 (74%)
+- INFERRED: 8 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

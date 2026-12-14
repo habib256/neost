@@ -1,26 +1,25 @@
 # Community 778
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Ikbd::loadMcuRom()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **.setMcuRom()** (2 connections) — `src/io/Ikbd.hpp`
-- **string** (1 connections)
+- **Checks** (4 connections) — `tests/stx_written_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **count** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_written_track_logic.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (2 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
-- `src/io/IkbdMcu.cpp`
+- `tests/stx_written_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

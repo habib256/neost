@@ -1,30 +1,32 @@
 # Community 575
 
-> 7 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **utcOffset()** (7 connections) — `src/core/NfHostFs.cpp`
-- **.dateTime()** (6 connections) — `src/core/NfHostFs.cpp`
-- **hostLocalTime()** (5 connections) — `src/core/NfHostFs.cpp`
-- **time_t** (5 connections)
-- **hostUtcOffset()** (4 connections) — `src/core/NfHostFs.cpp`
-- **packDosTime()** (4 connections) — `src/core/NfHostFs.cpp`
-- **tm** (2 connections)
+- **HostReg** (11 connections) — `src/io/Dsp56001.hpp`
+- **CVR** (1 connections) — `src/io/Dsp56001.hpp`
+- **ICR** (1 connections) — `src/io/Dsp56001.hpp`
+- **ISR** (1 connections) — `src/io/Dsp56001.hpp`
+- **IVR** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXH** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXL** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXM** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXH** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXL** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXM** (1 connections) — `src/io/Dsp56001.hpp`
 
 ## Relationships
 
-- [Community 768](Community_768.md) (4 shared connections)
-- [Community 79](Community_79.md) (4 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfHostFs.cpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

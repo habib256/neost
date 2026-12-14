@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **** (4 connections) — `src/io/IpfImage.hpp`
-- **CELL_0** (1 connections) — `src/io/IpfImage.hpp`
-- **CELL_1** (1 connections) — `src/io/IpfImage.hpp`
-- **CELL_WEAK** (1 connections) — `src/io/IpfImage.hpp`
+- **Checks** (4 connections) — `tests/acsi_transfer_logic.cpp`
+- **.expect()** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **count** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_transfer_logic.cpp`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/IpfImage.hpp`
+- `tests/acsi_transfer_logic.cpp`
 
 ## Audit Trail
 

@@ -26,13 +26,12 @@
 
 - [Community 233](Community_233.md) (22 shared connections)
 - [Community 67](Community_67.md) (10 shared connections)
+- [Community 734](Community_734.md) (3 shared connections)
 - [Community 174](Community_174.md) (2 shared connections)
-- [Community 596](Community_596.md) (2 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
 - [Community 539](Community_539.md) (2 shared connections)
 - [Community 759](Community_759.md) (2 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
 - [Community 471](Community_471.md) (1 shared connections)
-- [Community 578](Community_578.md) (1 shared connections)
 
 ## Source Files
 

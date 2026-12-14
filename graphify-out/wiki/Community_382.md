@@ -1,30 +1,51 @@
 # Community 382
 
-> 8 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **DateTime** (8 connections) — `src/io/Rtc.hpp`
-- **day** (1 connections) — `src/io/Rtc.hpp`
-- **hour** (1 connections) — `src/io/Rtc.hpp`
-- **min** (1 connections) — `src/io/Rtc.hpp`
-- **month** (1 connections) — `src/io/Rtc.hpp`
-- **sec** (1 connections) — `src/io/Rtc.hpp`
-- **wday** (1 connections) — `src/io/Rtc.hpp`
-- **year** (1 connections) — `src/io/Rtc.hpp`
+- **AndroidRoms.hpp** (24 connections) — `src/android/AndroidRoms.hpp`
+- **testAndroidRoms()** (20 connections) — `tests/selftest_logic.cpp`
+- **string** (10 connections)
+- **parseAndroidHw()** (7 connections) — `src/android/AndroidRoms.hpp`
+- **parseAndroidRomChoice()** (7 connections) — `src/android/AndroidRoms.hpp`
+- **AndroidMenu::refreshDrives()** (5 connections) — `src/android/AndroidMenu.cpp`
+- **androidTrim()** (5 connections) — `src/android/AndroidRoms.hpp`
+- **androidCdExt()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **androidColorMonitor()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **androidHardDiskExt()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **androidRomIndex()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **formatAndroidHw()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **formatAndroidRomChoice()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **androidBlank()** (3 connections) — `src/android/AndroidRoms.hpp`
+- **androidIdIndex()** (3 connections) — `src/android/AndroidRoms.hpp`
+- **androidRomFirstOfFile()** (3 connections) — `src/android/AndroidRoms.hpp`
 
 ## Relationships
 
-- [Community 177](Community_177.md) (1 shared connections)
+- [Community 400](Community_400.md) (9 shared connections)
+- [Community 24](Community_24.md) (7 shared connections)
+- [Community 415](Community_415.md) (5 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 296](Community_296.md) (2 shared connections)
+- [Community 611](Community_611.md) (1 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 545](Community_545.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Rtc.hpp`
+- `src/android/AndroidMenu.cpp`
+- `src/android/AndroidRoms.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 55 (75%)
+- INFERRED: 18 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,11 +1,10 @@
 # Community 242
 
-> 28 nodes
+> 27 nodes
 
 ## Key Concepts
 
 - **DriveSoundMix** (23 connections) — `src/audio/DriveSoundMix.hpp`
-- **DriveSoundMix.cpp** (15 connections) — `src/audio/DriveSoundMix.cpp`
 - **.load()** (9 connections) — `src/audio/DriveSoundMix.hpp`
 - **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
 - **Voice** (5 connections) — `src/audio/DriveSoundMix.hpp`
@@ -29,16 +28,15 @@
 - **spinPos_** (1 connections) — `src/audio/DriveSoundMix.hpp`
 - **startup_** (1 connections) — `src/audio/DriveSoundMix.hpp`
 - **gain** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- *... and 3 more nodes in this community*
+- **pcm** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 47](Community_47.md) (7 shared connections)
-- [Community 573](Community_573.md) (4 shared connections)
+- [Community 643](Community_643.md) (8 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
 - [Community 157](Community_157.md) (2 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 51 (93%)
-- INFERRED: 4 (7%)
+- EXTRACTED: 43 (91%)
+- INFERRED: 4 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

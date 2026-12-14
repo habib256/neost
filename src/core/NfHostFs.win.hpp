@@ -156,6 +156,22 @@ NativeHandle openRelative(NativeHandle parent, const char* component, ACCESS_MAS
     return checkedWindowsHandle(h, directory);
 }
 
+NativeHandle reopenDirectory(NativeHandle parent, ACCESS_MASK access) {
+    // Réouvrir l'objet épinglé par son identifiant, sans résoudre de nom hôte.
+    BY_HANDLE_FILE_INFORMATION info{};
+    if (!GetFileInformationByHandle(parent, &info)) {
+        windowsError(GetLastError());
+        return kInvalidHandle;
+    }
+    FILE_ID_DESCRIPTOR id{};
+    id.dwSize = sizeof id;
+    id.Type = FileIdType;
+    id.FileId.QuadPart = (uint64_t(info.nFileIndexHigh) << 32) | info.nFileIndexLow;
+    return checkedWindowsHandle(OpenFileById(parent, &id, access, kShare, nullptr,
+                                             FILE_FLAG_BACKUP_SEMANTICS |
+                                             FILE_FLAG_OPEN_REPARSE_POINT), true);
+}
+
 NativeHandle hostOpenAt(NativeHandle parent, const char* component, int flags, unsigned = 0) {
     const bool directory = (flags & O_DIRECTORY) != 0;
     const bool create = (flags & (O_CREAT | O_EXCL)) == (O_CREAT | O_EXCL);
@@ -165,10 +181,14 @@ NativeHandle hostOpenAt(NativeHandle parent, const char* component, int flags, u
     if (flags & kWriteAttributes) access |= FILE_WRITE_ATTRIBUTES;
     if (create) access |= DELETE; // Pour annuler via le handle si le cookie ne peut pas être remis.
     if (std::strcmp(component, ".") == 0 && directory && !create) {
-        // La nouvelle instance a sa propre position d'énumération.
-        return checkedWindowsHandle(ReOpenFile(parent, access | SYNCHRONIZE, kShare,
-                                               FILE_FLAG_BACKUP_SEMANTICS |
-                                               FILE_FLAG_OPEN_REPARSE_POINT), true);
+        if (flags & kWriteAttributes) return reopenDirectory(parent, access | SYNCHRONIZE);
+        NativeHandle copy = kInvalidHandle;
+        if (!DuplicateHandle(GetCurrentProcess(), parent, GetCurrentProcess(), &copy,
+                             0, FALSE, DUPLICATE_SAME_ACCESS)) {
+            windowsError(GetLastError());
+            return kInvalidHandle;
+        }
+        return copy;
     }
     return openRelative(parent, component, access, create ? FILE_CREATE : FILE_OPEN,
                         directory, create ? FILE_ATTRIBUTE_NORMAL : 0);
@@ -261,7 +281,14 @@ struct HostDir {
     Entry entry;
 };
 
-HostDir* hostFdOpenDir(NativeHandle h) { return new HostDir{h, {}, 0, true, true, {}}; }
+HostDir* hostFdOpenDir(NativeHandle h) {
+    // Chaque énumération doit disposer d'un curseur propre.
+    const NativeHandle listing = reopenDirectory(h, FILE_LIST_DIRECTORY | FILE_READ_ATTRIBUTES | SYNCHRONIZE);
+    if (listing == kInvalidHandle) return nullptr;
+    auto* dir = new HostDir{listing, {}, 0, true, true, {}};
+    hostClose(h);
+    return dir;
+}
 
 void hostCloseDir(HostDir* dir) {
     hostClose(dir->handle);

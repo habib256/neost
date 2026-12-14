@@ -1,61 +1,55 @@
 # Community 262
 
-> 26 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **.firmwareEventTime()** (17 connections) — `src/io/Ikbd.hpp`
-- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::bootRom()** (10 connections) — `src/io/Ikbd.cpp`
-- **.trace()** (9 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onRxDeliver()** (9 connections) — `src/io/Ikbd.cpp`
-- **.clockSciRx()** (7 connections) — `src/io/Ikbd.hpp`
+- **IkbdMcu.cpp** (25 connections) — `src/io/IkbdMcu.cpp`
 - **.runMcu()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::onResetResponse()** (6 connections) — `src/io/Ikbd.cpp`
-- **.onLineIdle()** (5 connections) — `src/io/Ikbd.hpp`
-- **.raiseIfReady()** (5 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::sciFramingError()** (5 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::startAutoSend()** (5 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::resetMcu()** (5 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::serializeMcu()** (5 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::loadMcuRom()** (4 connections) — `src/io/IkbdMcu.cpp`
 - **Ikbd::mcuLineLow()** (4 connections) — `src/io/IkbdMcu.cpp`
 - **Ikbd::mcuMouse()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **.outputBlocked()** (4 connections) — `src/io/Ikbd.hpp`
 - **Ikbd::receiveMcu()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **.receiveMcu()** (3 connections) — `src/io/Ikbd.hpp`
-- **.sciFramingError()** (3 connections) — `src/io/Ikbd.hpp`
-- **.startAutoSend()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::lineFree()** (3 connections) — `src/io/Ikbd.cpp`
-- **kbdTraceEnabled()** (3 connections) — `src/io/Ikbd.cpp`
-- **.mcuDelivered()** (2 connections) — `src/io/Ikbd.hpp`
-- **.mcuLineLow()** (2 connections) — `src/io/Ikbd.hpp`
-- **.onResetResponse()** (2 connections) — `src/io/Ikbd.hpp`
-- *... and 1 more nodes in this community*
+- **Ikbd::Ikbd()** (3 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::armMcuDelivery()** (3 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::mcuDelivered()** (3 connections) — `src/io/IkbdMcu.cpp`
+- **.armMcuDelivery()** (2 connections) — `src/io/Ikbd.hpp`
+- **.initClockFromHostTime()** (2 connections) — `src/io/Ikbd.hpp`
+- **.setMcuRom()** (2 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::mcuClock()** (2 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::mcuMouseReady()** (2 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::rearmMcuClock()** (2 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::runMcu()** (2 connections) — `src/io/IkbdMcu.cpp`
+- **string** (1 connections)
+- **Mfp** (1 connections)
+- **StateArchive** (1 connections)
 
 ## Relationships
 
-- [Community 7](Community_7.md) (25 shared connections)
-- [Community 26](Community_26.md) (21 shared connections)
-- [Community 6](Community_6.md) (14 shared connections)
-- [Community 282](Community_282.md) (4 shared connections)
-- [Community 472](Community_472.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 411](Community_411.md) (2 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
-- [Community 332](Community_332.md) (1 shared connections)
+- [Community 7](Community_7.md) (16 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 183](Community_183.md) (3 shared connections)
+- [Community 643](Community_643.md) (2 shared connections)
 - [Community 438](Community_438.md) (1 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 205](Community_205.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
 - `src/io/Ikbd.hpp`
 - `src/io/IkbdMcu.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 74 (67%)
-- INFERRED: 37 (33%)
+- EXTRACTED: 52 (84%)
+- INFERRED: 10 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

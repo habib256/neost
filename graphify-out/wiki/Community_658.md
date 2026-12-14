@@ -1,24 +1,35 @@
 # Community 658
 
-> 2 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **EM_JS()** (2 connections) — `src/web/main_web.cpp`
-- **neost_jspi_start_loop** (1 connections)
+- **KioskMenu.hpp** (9 connections) — `src/gui/KioskMenu.hpp`
+- **KioskMenu.hpp** (9 connections) — `src/gui/KioskMenu.hpp`
+- **KioskKey** (5 connections) — `src/gui/KioskMenu.hpp`
+- **kioskMoveKey()** (4 connections) — `src/gui/KioskMenu.hpp`
+- **App** (2 connections) — `src/gui/KioskMenu.hpp`
+- **kind** (1 connections) — `src/gui/KioskMenu.hpp`
+- **label** (1 connections) — `src/gui/KioskMenu.hpp`
+- **scancode** (1 connections) — `src/gui/KioskMenu.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 643](Community_643.md) (2 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/gui/KioskMenu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (91%)
+- INFERRED: 2 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

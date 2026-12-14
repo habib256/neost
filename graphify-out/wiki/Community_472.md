@@ -1,13 +1,14 @@
 # Community 472
 
-> 140 nodes
+> 219 nodes
 
 ## Key Concepts
 
+- **.saver()** (133 connections) — `src/core/StateArchive.hpp`
+- **.loader()** (132 connections) — `src/core/StateArchive.hpp`
 - **.runTo()** (110 connections) — `src/core/Scheduler.hpp`
 - **.read8()** (72 connections) — `src/io/Mfp.hpp`
 - **.nextDue()** (59 connections) — `src/core/Scheduler.hpp`
-- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
 - **.rawCyclesUntil()** (51 connections) — `src/core/Scheduler.hpp`
 - **.serialize()** (42 connections) — `src/core/Scheduler.hpp`
 - **.now()** (38 connections) — `src/core/Scheduler.hpp`
@@ -17,7 +18,6 @@
 - **.serialize()** (21 connections) — `src/io/Mfp.hpp`
 - **.cyclesUntil()** (21 connections) — `src/core/Scheduler.hpp`
 - **testMfpAsyncBreak()** (21 connections) — `tests/mfp_async_break_logic.cpp`
-- **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (20 connections) — `CHANGELOG.md`
 - **testMfpTurnaround()** (18 connections) — `tests/mfp_turnaround_logic.cpp`
 - **testMfpRxTiming()** (17 connections) — `tests/mfp_rx_timing_logic.cpp`
 - **testMfpTx()** (17 connections) — `tests/mfp_tx_logic.cpp`
@@ -27,52 +27,52 @@
 - **testMfpRxFormat()** (16 connections) — `tests/mfp_rx_format_logic.cpp`
 - **testMfpUnderrunClear()** (16 connections) — `tests/mfp_underrun_clear_logic.cpp`
 - **testMfpUnderrun()** (16 connections) — `tests/mfp_underrun_logic.cpp`
-- **Rig** (15 connections) — `tests/ikbd_cpu_serial_logic.cpp`
 - **testMfpClock()** (15 connections) — `tests/mfp_clock_logic.cpp`
-- *... and 115 more nodes in this community*
+- **testBlitterRmw()** (14 connections) — `tests/blitter_rmw_logic.cpp`
+- *... and 194 more nodes in this community*
 
 ## Relationships
 
-- [Community 24](Community_24.md) (103 shared connections)
-- [Community 6](Community_6.md) (93 shared connections)
-- [Community 451](Community_451.md) (75 shared connections)
-- [Community 405](Community_405.md) (49 shared connections)
-- [Community 437](Community_437.md) (20 shared connections)
-- [Community 292](Community_292.md) (18 shared connections)
-- [Community 13](Community_13.md) (16 shared connections)
-- [Community 71](Community_71.md) (15 shared connections)
-- [Community 85](Community_85.md) (13 shared connections)
-- [Community 10](Community_10.md) (11 shared connections)
-- [Community 100](Community_100.md) (10 shared connections)
-- [Community 163](Community_163.md) (6 shared connections)
+- [Community 405](Community_405.md) (129 shared connections)
+- [Community 24](Community_24.md) (106 shared connections)
+- [Community 451](Community_451.md) (71 shared connections)
+- [Community 6](Community_6.md) (69 shared connections)
+- [Community 437](Community_437.md) (27 shared connections)
+- [Community 292](Community_292.md) (24 shared connections)
+- [Community 49](Community_49.md) (22 shared connections)
+- [Community 10](Community_10.md) (20 shared connections)
+- [Community 95](Community_95.md) (20 shared connections)
+- [Community 9](Community_9.md) (18 shared connections)
+- [Community 13](Community_13.md) (17 shared connections)
+- [Community 163](Community_163.md) (12 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/FALCON_BRINGUP.md`
-- `docs/PERFORMANCE.md`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/Scheduler.hpp`
+- `src/core/StateArchive.hpp`
 - `src/io/Fdc.hpp`
+- `src/io/Ikbd.hpp`
 - `src/io/Mfp.hpp`
-- `src/net/HayesModem.cpp`
+- `tests/acsi_write_destination_logic.cpp`
+- `tests/blitter_reset_instruction_logic.cpp`
 - `tests/blitter_rmw_logic.cpp`
+- `tests/cdrom_logic.cpp`
+- `tests/dmasound_microwire_byte_logic.cpp`
+- `tests/dmasound_microwire_timing_logic.cpp`
 - `tests/dmasound_mono_logic.cpp`
+- `tests/dmasound_state_bounds_logic.cpp`
+- `tests/fdc_acsi_logic.cpp`
 - `tests/fdc_media_change_logic.cpp`
 - `tests/fdc_mount_guard_logic.cpp`
 - `tests/fdc_register_logic.cpp`
 - `tests/fdc_written_marks_logic.cpp`
-- `tests/fuzz_diskimage.cpp`
-- `tests/ikbd_cpu_serial_logic.cpp`
-- `tests/ikbd_keycode_logic.cpp`
-- `tests/ikbd_response_logic.cpp`
-- `tests/ikbd_sci_framing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 285 (31%)
-- INFERRED: 639 (69%)
+- EXTRACTED: 631 (48%)
+- INFERRED: 671 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

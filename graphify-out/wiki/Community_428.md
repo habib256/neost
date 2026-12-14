@@ -1,28 +1,45 @@
 # Community 428
 
-> 6 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Rect** (8 connections) — `src/core/NfVdi.cpp`
-- **.contains()** (1 connections) — `src/core/NfVdi.cpp`
-- **bottom** (1 connections) — `src/core/NfVdi.cpp`
-- **left** (1 connections) — `src/core/NfVdi.cpp`
-- **right** (1 connections) — `src/core/NfVdi.cpp`
-- **top** (1 connections) — `src/core/NfVdi.cpp`
+- **FramingLatch** (17 connections) — `src/core/Framing.hpp`
+- **L'image : zoom adaptatif et shaders** (5 connections) — `docs/LIBRETRO.md`
+- **Zoom adaptatif : ce que libretro permet** (5 connections) — `docs/LIBRETRO.md`
+- **.updateOverscan()** (4 connections) — `src/core/Framing.hpp`
+- **.reset()** (3 connections) — `src/core/Framing.hpp`
+- **latchBot** (1 connections) — `src/core/Framing.hpp`
+- **latchTop** (1 connections) — `src/core/Framing.hpp`
+- **latchWide** (1 connections) — `src/core/Framing.hpp`
+- **openStreak** (1 connections) — `src/core/Framing.hpp`
+- **overscanLatch** (1 connections) — `src/core/Framing.hpp`
+- **Le reste du métier, à hauteur de POM2** (1 connections) — `docs/LIBRETRO.md`
+- **Shaders : ce qu'un shader slang peut savoir** (1 connections) — `docs/LIBRETRO.md`
 
 ## Relationships
 
-- [Community 58](Community_58.md) (3 shared connections)
+- [Community 186](Community_186.md) (4 shared connections)
+- [Community 545](Community_545.md) (4 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 106](Community_106.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfVdi.cpp`
+- `docs/LIBRETRO.md`
+- `src/core/Framing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (57%)
+- INFERRED: 13 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

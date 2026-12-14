@@ -1,63 +1,55 @@
 # Community 48
 
-> 33 nodes
+> 68 nodes
 
 ## Key Concepts
 
-- **adoptStateMachine()** (18 connections) — `src/libretro/neost_libretro.cpp`
-- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **checkMissingHardware()** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_unserialize()** (16 connections) — `src/libretro/neost_libretro.cpp`
-- **checkMissingMemory()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **changeCd()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **size_t** (10 connections)
-- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **undoRestartFor()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **machineHasWakeState()** (8 connections) — `src/core/MachineType.hpp`
-- **machineLabel()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **publishMemoryMap()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **restartSnapshot()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **timing()** (6 connections) — `src/core/VideoGlue.hpp`
-- **parseRam()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **2026-11-27 — Trois passes adversariales de chasse aux défauts : cinq corrigés** (6 connections) — `CHANGELOG.md`
-- **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **.voidWrites()** (3 connections) — `src/core/Bus.hpp`
-- **restoreAudioFilter()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 8 more nodes in this community*
+- **MeasurementCases** (42 connections) — `tools/check_compare_titles.py`
+- **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
+- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
+- **read_smf()** (10 connections) — `tools/midi_compare.py`
+- **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
+- **parse()** (10 connections) — `tools/midi_simplify.py`
+- **.smf()** (9 connections) — `tools/check_compare_titles.py`
+- **build()** (9 connections) — `tools/midi_simplify.py`
+- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
+- **compare()** (8 connections) — `tools/midi_compare.py`
+- **read_log()** (7 connections) — `tools/midi_compare.py`
+- **wr_vlq()** (7 connections) — `tools/midi_compare.py`
+- **main()** (7 connections) — `tools/midi_simplify.py`
+- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
+- **.assert_sound_option_rejected()** (6 connections) — `tools/check_compare_titles.py`
+- **.test_simplifier_keeps_default_tempo_before_first_change()** (6 connections) — `tools/check_compare_titles.py`
+- **smf_track_events()** (6 connections) — `tools/midi_compare.py`
+- **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
+- **.test_simplifier_keeps_trailing_rest()** (5 connections) — `tools/check_compare_titles.py`
+- **main()** (5 connections) — `tools/midi_compare.py`
+- **rd_vlq()** (5 connections) — `tools/midi_compare.py`
+- **smf_tracks()** (5 connections) — `tools/midi_compare.py`
+- **to_smf()** (5 connections) — `tools/midi_compare.py`
+- **clamp_tempo()** (5 connections) — `tools/midi_simplify.py`
+- **short_name()** (5 connections) — `tools/midi_simplify.py`
+- *... and 43 more nodes in this community*
 
 ## Relationships
 
-- [Community 545](Community_545.md) (27 shared connections)
-- [Community 614](Community_614.md) (18 shared connections)
-- [Community 245](Community_245.md) (10 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 14](Community_14.md) (7 shared connections)
-- [Community 187](Community_187.md) (6 shared connections)
-- [Community 415](Community_415.md) (6 shared connections)
-- [Community 576](Community_576.md) (5 shared connections)
-- [Community 54](Community_54.md) (5 shared connections)
-- [Community 167](Community_167.md) (5 shared connections)
-- [Community 161](Community_161.md) (4 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
+- [Community 32](Community_32.md) (17 shared connections)
+- [Community 389](Community_389.md) (9 shared connections)
+- [Community 19](Community_19.md) (7 shared connections)
+- [Community 61](Community_61.md) (3 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Bus.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/VideoGlue.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `tools/check_compare_titles.py`
+- `tools/midi_compare.py`
+- `tools/midi_simplify.py`
 
 ## Audit Trail
 
-- EXTRACTED: 113 (68%)
-- INFERRED: 53 (32%)
+- EXTRACTED: 173 (97%)
+- INFERRED: 6 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

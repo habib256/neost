@@ -25,10 +25,10 @@
 - [Community 117](Community_117.md) (6 shared connections)
 - [Community 19](Community_19.md) (4 shared connections)
 - [Community 565](Community_565.md) (4 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
+- [Community 389](Community_389.md) (3 shared connections)
 - [Community 140](Community_140.md) (2 shared connections)
 - [Community 408](Community_408.md) (2 shared connections)
-- [Community 389](Community_389.md) (2 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
 - [Community 42](Community_42.md) (1 shared connections)
 - [Community 646](Community_646.md) (1 shared connections)
 

@@ -1,6 +1,6 @@
 # Community 174
 
-> 88 nodes
+> 92 nodes
 
 ## Key Concepts
 
@@ -24,39 +24,40 @@
 - **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
 - **.updateFloppyDensity()** (12 connections) — `src/io/Fdc.hpp`
 - **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
+- **.fdcSetIrq()** (11 connections) — `src/io/Fdc.hpp`
 - **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
 - **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
 - **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
 - **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
-- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
-- *... and 63 more nodes in this community*
+- *... and 67 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (110 shared connections)
-- [Community 499](Community_499.md) (56 shared connections)
-- [Community 596](Community_596.md) (18 shared connections)
-- [Community 100](Community_100.md) (13 shared connections)
-- [Community 573](Community_573.md) (8 shared connections)
+- [Community 12](Community_12.md) (112 shared connections)
+- [Community 499](Community_499.md) (60 shared connections)
+- [Community 100](Community_100.md) (15 shared connections)
+- [Community 405](Community_405.md) (10 shared connections)
 - [Community 481](Community_481.md) (7 shared connections)
 - [Community 292](Community_292.md) (6 shared connections)
-- [Community 405](Community_405.md) (6 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
 - [Community 57](Community_57.md) (5 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 319](Community_319.md) (5 shared connections)
-- [Community 548](Community_548.md) (4 shared connections)
+- [Community 103](Community_103.md) (5 shared connections)
+- [Community 643](Community_643.md) (5 shared connections)
+- [Community 734](Community_734.md) (4 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
 
 ## Source Files
 
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- `src/core/Bus.hpp`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 417 (76%)
-- INFERRED: 132 (24%)
+- EXTRACTED: 423 (75%)
+- INFERRED: 138 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

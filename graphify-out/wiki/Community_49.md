@@ -1,75 +1,68 @@
 # Community 49
 
-> 88 nodes
+> 57 nodes
 
 ## Key Concepts
 
-- **CartridgeKey** (56 connections) — `src/io/CartridgeKey.hpp`
-- **.restartLostSession_()** (40 connections) — `src/core/Machine.hpp`
-- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
-- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
-- **testCartridgeKey()** (18 connections) — `tests/selftest_logic.cpp`
-- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
-- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
-- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
-- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
-- **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
-- **.enabled()** (12 connections) — `src/io/Ne2000.hpp`
-- **consumeUsbNatRequests()** (12 connections) — `src/gui/AppLoop.cpp`
-- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
-- **CartridgeKey.cpp** (12 connections) — `src/io/CartridgeKey.cpp`
-- **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
-- **.etherApply()** (10 connections) — `src/gui/App.hpp`
-- **.natApply()** (10 connections) — `src/gui/App.hpp`
-- **.sessionConfig()** (10 connections) — `src/core/Machine.hpp`
-- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
-- **.attach()** (9 connections) — `src/io/Isp1160.hpp`
-- **.enableEtherNec()** (9 connections) — `src/core/Machine.hpp`
-- **.netUsbeeEnabled()** (9 connections) — `src/core/Machine.hpp`
-- **.serialize()** (8 connections) — `src/io/CartridgeKey.hpp`
-- **App::hardwareOptionsApply()** (8 connections) — `src/gui/App.cpp`
-- **.setFastFdc()** (8 connections) — `src/io/Fdc.hpp`
-- *... and 63 more nodes in this community*
+- **.read8()** (43 connections) — `src/io/Scc.hpp`
+- **.write8()** (39 connections) — `src/io/Scc.hpp`
+- **testSccSerial()** (19 connections) — `tests/scc_serial_logic.cpp`
+- **testSccExtStatus()** (14 connections) — `tests/scc_ext_status_logic.cpp`
+- **.serialize()** (13 connections) — `src/io/Scc.hpp`
+- **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **Rig** (11 connections) — `tests/scc_serial_logic.cpp`
+- **ErrorModeRig** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **testSccRxErrorMode()** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **testSccBreakStatus()** (10 connections) — `tests/scc_break_status_logic.cpp`
+- **testSccEomReset()** (10 connections) — `tests/scc_eom_reset_logic.cpp`
+- **Bus::runTtSccDma()** (8 connections) — `src/core/Bus.cpp`
+- **.irqActive()** (8 connections) — `src/io/Scc.hpp`
+- **testSccStatusModes()** (7 connections) — `tests/scc_status_modes_logic.cpp`
+- **testSccSync()** (6 connections) — `tests/scc_sync_logic.cpp`
+- **scc_rx_error_mode_logic.cpp** (6 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.lockError()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.pending()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.pending()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.pop()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 415](Community_415.md) (27 shared connections)
-- [Community 51](Community_51.md) (21 shared connections)
-- [Community 10](Community_10.md) (21 shared connections)
-- [Community 54](Community_54.md) (17 shared connections)
-- [Community 292](Community_292.md) (14 shared connections)
-- [Community 24](Community_24.md) (14 shared connections)
-- [Community 40](Community_40.md) (11 shared connections)
-- [Community 47](Community_47.md) (9 shared connections)
-- [Community 573](Community_573.md) (8 shared connections)
-- [Community 45](Community_45.md) (8 shared connections)
-- [Community 556](Community_556.md) (8 shared connections)
-- [Community 89](Community_89.md) (8 shared connections)
+- [Community 472](Community_472.md) (22 shared connections)
+- [Community 405](Community_405.md) (18 shared connections)
+- [Community 290](Community_290.md) (16 shared connections)
+- [Community 85](Community_85.md) (13 shared connections)
+- [Community 113](Community_113.md) (9 shared connections)
+- [Community 24](Community_24.md) (7 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 587](Community_587.md) (4 shared connections)
+- [Community 461](Community_461.md) (4 shared connections)
+- [Community 644](Community_644.md) (3 shared connections)
+- [Community 560](Community_560.md) (3 shared connections)
+- [Community 533](Community_533.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/CartridgeKey.cpp`
-- `src/io/CartridgeKey.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Isp1160.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/Ne2000.hpp`
-- `src/net/NatBackend.cpp`
-- `src/net/NatBackend.hpp`
-- `tests/selftest_logic.cpp`
+- `src/core/Bus.cpp`
+- `src/io/Scc.hpp`
+- `tests/scc_break_status_logic.cpp`
+- `tests/scc_eom_reset_logic.cpp`
+- `tests/scc_ext_status_logic.cpp`
+- `tests/scc_rx_error_irq_logic.cpp`
+- `tests/scc_rx_error_mode_logic.cpp`
+- `tests/scc_serial_logic.cpp`
+- `tests/scc_status_modes_logic.cpp`
+- `tests/scc_sync_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 171 (43%)
-- INFERRED: 226 (57%)
+- EXTRACTED: 108 (47%)
+- INFERRED: 123 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

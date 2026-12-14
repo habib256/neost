@@ -1,18 +1,17 @@
 # Community 37
 
-> 49 nodes
+> 48 nodes
 
 ## Key Concepts
 
-- **RomsWindow.cpp** (18 connections) — `src/gui/RomsWindow.cpp`
 - **RomImage** (17 connections) — `src/core/FirmwareCatalog.hpp`
 - **FirmwareCatalog.cpp** (16 connections) — `src/core/FirmwareCatalog.cpp`
 - **drawRomsWindow()** (13 connections) — `src/gui/RomsWindow.cpp`
+- **levels_logic.cpp** (12 connections) — `tests/levels_logic.cpp`
 - **KnownTos** (8 connections) — `src/core/FirmwareCatalog.hpp`
 - **Scan** (8 connections) — `src/gui/RomsWindow.cpp`
 - **inspectRom()** (8 connections) — `src/core/FirmwareCatalog.cpp`
 - **testLevels()** (8 connections) — `tests/levels_logic.cpp`
-- **chosen()** (7 connections) — `src/gui/RomsWindow.cpp`
 - **RomVerdict** (6 connections) — `src/core/FirmwareCatalog.hpp`
 - **romLabel()** (6 connections) — `src/core/FirmwareCatalog.cpp`
 - **romMachines()** (6 connections) — `src/core/FirmwareCatalog.cpp`
@@ -29,19 +28,18 @@
 - **string** (2 connections)
 - **string** (2 connections)
 - **size_t** (1 connections)
-- *... and 24 more nodes in this community*
+- **vector** (1 connections)
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (21 shared connections)
-- [Community 187](Community_187.md) (8 shared connections)
-- [Community 415](Community_415.md) (3 shared connections)
+- [Community 573](Community_573.md) (15 shared connections)
+- [Community 415](Community_415.md) (9 shared connections)
+- [Community 643](Community_643.md) (5 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
 - [Community 54](Community_54.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
 - [Community 588](Community_588.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 97 (85%)
-- INFERRED: 17 (15%)
+- EXTRACTED: 91 (86%)
+- INFERRED: 15 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---
