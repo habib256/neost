@@ -7,7 +7,7 @@
 - **CLAUDE.md** (43 connections) — `CLAUDE.md`
 - **TODO.md** (42 connections) — `TODO.md`
 - **CHANGELOG.md** (36 connections) — `CHANGELOG.md`
-- **README.md** (22 connections) — `README.md`
+- **README.md** (23 connections) — `README.md`
 - **TEST_SOFTWARE.md** (19 connections) — `docs/TEST_SOFTWARE.md`
 - **FALCON_BRINGUP.md** (18 connections) — `docs/FALCON_BRINGUP.md`
 - **HATARI_DIVERGENCES.md** (15 connections) — `docs/HATARI_DIVERGENCES.md`
@@ -21,11 +21,11 @@
 - **FX68K_BENCH.md** (10 connections) — `docs/FX68K_BENCH.md`
 - **HARDWARE_SOURCES.md** (10 connections) — `docs/HARDWARE_SOURCES.md`
 - **NOVA.md** (10 connections) — `docs/NOVA.md`
+- **DEV.md** (9 connections) — `DEV.md`
 - **MIGRATION_MOIRA_070.md** (9 connections) — `docs/MIGRATION_MOIRA_070.md`
 - **NETUSBEE.md** (9 connections) — `docs/NETUSBEE.md`
 - **PERFORMANCE.md** (9 connections) — `docs/PERFORMANCE.md`
 - **STEEM_DIVERGENCES.md** (9 connections) — `docs/STEEM_DIVERGENCES.md`
-- **DEV.md** (8 connections) — `DEV.md`
 - **HATARI_MAPPING.md** (8 connections) — `docs/HATARI_MAPPING.md`
 - **LLE_HLE.md** (8 connections) — `docs/LLE_HLE.md`
 - **MFP_IACK_MEASUREMENT.md** (8 connections) — `docs/MFP_IACK_MEASUREMENT.md`
@@ -71,7 +71,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 288 (100%)
+- EXTRACTED: 289 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
