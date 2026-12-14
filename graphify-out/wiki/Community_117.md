@@ -1,53 +1,50 @@
 # Community 117
 
-> 55 nodes
+> 58 nodes
 
 ## Key Concepts
 
-- **** (60 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80** (39 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float_status** (37 connections) — `src/io/SoftFloatFpsp.hpp`
-- **packFloatx80()** (27 connections) — `src/io/SoftFloatFpsp.hpp`
-- **propagateFloatx80NaNOneArg()** (25 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Exp()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Frac()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Sign()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float_raise()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_etox()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_logn()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float64_to_floatx80()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_lognp1()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_sinh()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **resetPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **setPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float32_to_floatx80()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_add()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_etoxm1()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_mul()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_tan()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_acos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_asin()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_atan()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_cos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- *... and 30 more nodes in this community*
+- **.dsp_sub56()** (48 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_abs56()** (13 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_asl56()** (10 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_asr56()** (8 connections) — `src/io/Dsp56001Core.hpp`
+- **Dsp56001::Core::dsp_cmpm_a_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_b_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_x0_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_x0_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_x1_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_x1_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_y0_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_y0_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_y1_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_y1_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_div()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_norm()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_subl_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_subl_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_subr_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_subr_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_abs_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_abs_b()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_asl_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_asl_b()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_asr_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 15](Community_15.md) (15 shared connections)
-- [Community 791](Community_791.md) (3 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 233](Community_233.md) (1 shared connections)
-- [Community 644](Community_644.md) (1 shared connections)
+- [Community 33](Community_33.md) (110 shared connections)
+- [Community 31](Community_31.md) (58 shared connections)
 
 ## Source Files
 
-- `src/io/SoftFloatFpsp.hpp`
+- `src/io/Dsp56001Core.hpp`
+- `src/io/Dsp56001Ops.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 469 (97%)
-- INFERRED: 15 (3%)
+- EXTRACTED: 239 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

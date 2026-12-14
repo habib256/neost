@@ -1,25 +1,33 @@
 # Community 793
 
-> 3 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **LogCapture** (3 connections) — `tests/state_lost_logic.cpp`
-- **.LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
-- **.~LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
+- **CdRequest** (10 connections) — `src/gui/ConfigWindow.hpp`
+- **.pending()** (2 connections) — `src/gui/ConfigWindow.hpp`
+- **string** (2 connections)
+- **drive** (1 connections) — `src/gui/ConfigWindow.hpp`
+- **eject** (1 connections) — `src/gui/ConfigWindow.hpp`
+- **force** (1 connections) — `src/gui/ConfigWindow.hpp`
+- **insert** (1 connections) — `src/gui/ConfigWindow.hpp`
 
 ## Relationships
 
+- [Community 11](Community_11.md) (2 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 485](Community_485.md) (1 shared connections)
 - [Community 573](Community_573.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/state_lost_logic.cpp`
+- `src/gui/ConfigWindow.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

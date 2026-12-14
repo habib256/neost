@@ -1,52 +1,56 @@
 # Community 373
 
-> 18 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **7. IKBD / ACIA / MIDI (acia.c, ikbd.c, midi.c)** (11 connections) — `docs/HATARI_MAPPING.md`
-- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
-- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
-- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
-- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
-- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
-- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
-- **crc32Reset()** (5 connections) — `src/io/Ikbd.cpp`
-- **.chaosWrite()** (4 connections) — `src/io/Ikbd.hpp`
-- **.exitExeMode()** (4 connections) — `src/io/Ikbd.hpp`
-- **.audioSculptureWrite()** (3 connections) — `src/io/Ikbd.hpp`
-- **.dragonnelsWrite()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::armCommonBootForTest()** (3 connections) — `src/io/Ikbd.cpp`
-- **.chaosRead()** (2 connections) — `src/io/Ikbd.hpp`
-- **.checkPressedKey()** (2 connections) — `src/io/Ikbd.hpp`
-- **.transbeauce2Read()** (2 connections) — `src/io/Ikbd.hpp`
-- **size_t** (2 connections)
+- **run()** (26 connections) — `src/headless/Server.cpp`
+- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
+- **Slot** (8 connections) — `src/headless/Server.cpp`
+- **applyJoy()** (6 connections) — `src/headless/Server.cpp`
+- **arity()** (5 connections) — `src/headless/Server.cpp`
+- **string** (5 connections)
+- **words()** (4 connections) — `src/headless/Server.cpp`
+- **parseLong()** (3 connections) — `src/headless/Server.cpp`
+- **reply()** (3 connections) — `src/headless/Server.cpp`
+- **splitFirst()** (3 connections) — `src/headless/Server.cpp`
+- **vector** (3 connections)
+- **.hostJoystick()** (2 connections) — `src/io/Ikbd.hpp`
+- **Machine** (2 connections)
+- **data** (2 connections) — `src/headless/Server.cpp`
+- **size_t** (1 connections)
+- **Options** (1 connections)
+- **frame** (1 connections) — `src/headless/Server.cpp`
+- **joy0** (1 connections) — `src/headless/Server.cpp`
+- **joy1** (1 connections) — `src/headless/Server.cpp`
+- **joyKnown** (1 connections) — `src/headless/Server.cpp`
+- **used** (1 connections) — `src/headless/Server.cpp`
+- **iostream** (1 connections)
 
 ## Relationships
 
-- [Community 136](Community_136.md) (16 shared connections)
-- [Community 7](Community_7.md) (14 shared connections)
-- [Community 411](Community_411.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 481](Community_481.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 728](Community_728.md) (1 shared connections)
-- [Community 332](Community_332.md) (1 shared connections)
+- [Community 54](Community_54.md) (5 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 223](Community_223.md) (3 shared connections)
+- [Community 352](Community_352.md) (3 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 228](Community_228.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 619](Community_619.md) (1 shared connections)
+- [Community 614](Community_614.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `src/io/Ikbd.cpp`
+- `src/headless/Server.cpp`
 - `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (66%)
-- INFERRED: 21 (34%)
+- EXTRACTED: 44 (70%)
+- INFERRED: 19 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

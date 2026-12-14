@@ -1,20 +1,16 @@
 # Community 76
 
-> 31 nodes
+> 27 nodes
 
 ## Key Concepts
 
 - **Cas tranchés — diagnostics de terrain** (33 connections) — `docs/CASE_STUDIES.md`
-- **.runFrame()** (18 connections) — `src/core/Machine.hpp`
+- **.runFrame()** (13 connections) — `src/core/Machine.hpp`
 - **Démos Falcon et TT (2026-12-04)** (6 connections) — `docs/CASE_STUDIES.md`
 - **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
 - **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (4 connections) — `docs/CASE_STUDIES.md`
-- **.stepInstruction()** (3 connections) — `src/core/Machine.hpp`
-- **A34 — un seul modèle d'exécution, et les 83 verrous du cœur sont enfin classés (2026-08-28)** (3 connections) — `CHANGELOG.md`
-- **Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A (2026-12-05)** (2 connections) — `docs/CASE_STUDIES.md`
+- **.stepInstruction()** (2 connections) — `src/core/Machine.hpp`
 - **Switchblade : une VBL du TOS acquitte le READ TRACK du chargeur (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
-- **Systematic Error : le masque Microwire écrit en plein décalage (2026-11-11)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Vroom sous TOS 2.06 : la VBL désélectionne le lecteur pendant le chargement (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Autre échec : une interruption audio relance le timer arrêté** (1 connections) — `docs/CASE_STUDIES.md`
 - **Beams sur le web — flashes blancs entre les scènes (2026-12-10)** (1 connections) — `docs/CASE_STUDIES.md`
@@ -29,33 +25,36 @@
 - **Lemmings : aligner le menu sur son entrée effective (2026-11-04)** (1 connections) — `docs/CASE_STUDIES.md`
 - **Lethal Xcess STE : la bordure haute calibrée sur la gigue du MFP (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
 - **Lockup : traits au transfert DSP → 68030 (2026-12-12)** (1 connections) — `docs/CASE_STUDIES.md`
-- *... and 6 more nodes in this community*
+- **Magic Pockets STX sur STE : retour à gauche sensible à l’alignement (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Obnoxious : la démo programme son Timer D sans l'arrêter (2026-12-05, lot fin)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Premiers parcours souris : Bubble Ghost et Lemmings (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
+- **shforstv : flash après Espace en STF (2026-11-15)** (1 connections) — `docs/CASE_STUDIES.md`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (5 shared connections)
+- [Community 6](Community_6.md) (6 shared connections)
+- [Community 576](Community_576.md) (3 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
 - [Community 113](Community_113.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 125](Community_125.md) (2 shared connections)
-- [Community 696](Community_696.md) (2 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
-- [Community 59](Community_59.md) (1 shared connections)
-- [Community 247](Community_247.md) (1 shared connections)
-- [Community 289](Community_289.md) (1 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 272](Community_272.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 254](Community_254.md) (1 shared connections)
+- [Community 613](Community_613.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `docs/CASE_STUDIES.md`
 - `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (49%)
-- INFERRED: 36 (51%)
+- EXTRACTED: 33 (56%)
+- INFERRED: 26 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

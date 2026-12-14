@@ -1,11 +1,10 @@
 # Community 48
 
-> 76 nodes
+> 67 nodes
 
 ## Key Concepts
 
 - **loadContent()** (96 connections) — `src/libretro/neost_libretro.cpp`
-- **MachineType** (82 connections) — `src/core/MachineType.hpp`
 - **string** (48 connections)
 - **mountHardDisk()** (26 connections) — `src/libretro/neost_libretro.cpp`
 - **notify()** (26 connections) — `src/libretro/neost_libretro.cpp`
@@ -29,32 +28,34 @@
 - **fallbackFirmware()** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **firmwareInfo()** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **firmwarePath()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 51 more nodes in this community*
+- **selectCartridge()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 614](Community_614.md) (71 shared connections)
-- [Community 693](Community_693.md) (29 shared connections)
-- [Community 10](Community_10.md) (23 shared connections)
-- [Community 54](Community_54.md) (20 shared connections)
-- [Community 415](Community_415.md) (16 shared connections)
-- [Community 113](Community_113.md) (15 shared connections)
-- [Community 545](Community_545.md) (15 shared connections)
-- [Community 549](Community_549.md) (14 shared connections)
-- [Community 14](Community_14.md) (11 shared connections)
-- [Community 37](Community_37.md) (11 shared connections)
-- [Community 301](Community_301.md) (11 shared connections)
-- [Community 497](Community_497.md) (8 shared connections)
+- [Community 614](Community_614.md) (96 shared connections)
+- [Community 113](Community_113.md) (20 shared connections)
+- [Community 545](Community_545.md) (16 shared connections)
+- [Community 10](Community_10.md) (15 shared connections)
+- [Community 415](Community_415.md) (12 shared connections)
+- [Community 549](Community_549.md) (12 shared connections)
+- [Community 187](Community_187.md) (11 shared connections)
+- [Community 275](Community_275.md) (9 shared connections)
+- [Community 54](Community_54.md) (8 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 18](Community_18.md) (6 shared connections)
+- [Community 103](Community_103.md) (5 shared connections)
 
 ## Source Files
 
-- `src/core/MachineType.hpp`
+- `CHANGELOG.md`
+- `src/io/Fdc.hpp`
 - `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 450 (82%)
-- INFERRED: 101 (18%)
+- EXTRACTED: 377 (80%)
+- INFERRED: 95 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

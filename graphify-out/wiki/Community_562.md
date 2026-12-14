@@ -1,47 +1,47 @@
 # Community 562
 
-> 21 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **ScreenGeometry** (12 connections) — `src/core/HeatMapView.hpp`
-- **ScreenSpot** (10 connections) — `src/core/HeatMapView.hpp`
-- **testScreenSpot()** (6 connections) — `tests/heatmapview_logic.cpp`
-- **CellSpan** (5 connections) — `src/core/HeatMapView.hpp`
-- **screenCells()** (5 connections) — `src/core/HeatMapView.cpp`
-- **stScreenGeometry()** (4 connections) — `src/core/HeatMapView.cpp`
-- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
-- **end** (1 connections) — `src/core/HeatMapView.hpp`
-- **first** (1 connections) — `src/core/HeatMapView.hpp`
-- **base** (1 connections) — `src/core/HeatMapView.hpp`
-- **fetchBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **lines** (1 connections) — `src/core/HeatMapView.hpp`
-- **planes** (1 connections) — `src/core/HeatMapView.hpp`
-- **shiftPx** (1 connections) — `src/core/HeatMapView.hpp`
-- **strideBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **block** (1 connections) — `src/core/HeatMapView.hpp`
-- **line** (1 connections) — `src/core/HeatMapView.hpp`
-- **plane** (1 connections) — `src/core/HeatMapView.hpp`
-- **shown** (1 connections) — `src/core/HeatMapView.hpp`
-- **skipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
+- **.loadOverlayBytes()** (14 connections) — `src/io/StxImage.hpp`
+- **.findTrack()** (11 connections) — `src/io/StxImage.hpp`
+- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
+- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **Track** (8 connections)
+- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
+- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
+- **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
+- **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
+- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
+- **Sector** (4 connections)
+- **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
+- **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
+- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
+- **rd32be()** (2 connections) — `src/io/StxImage.cpp`
+- **unique_ptr** (1 connections)
 
 ## Relationships
 
-- [Community 65](Community_65.md) (6 shared connections)
-- [Community 82](Community_82.md) (5 shared connections)
-- [Community 745](Community_745.md) (4 shared connections)
+- [Community 233](Community_233.md) (22 shared connections)
+- [Community 67](Community_67.md) (10 shared connections)
+- [Community 499](Community_499.md) (3 shared connections)
+- [Community 174](Community_174.md) (2 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 539](Community_539.md) (2 shared connections)
+- [Community 759](Community_759.md) (2 shared connections)
+- [Community 471](Community_471.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (86%)
-- INFERRED: 5 (14%)
+- EXTRACTED: 47 (65%)
+- INFERRED: 25 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

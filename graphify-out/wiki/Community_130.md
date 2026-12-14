@@ -1,16 +1,17 @@
 # Community 130
 
-> 383 nodes
+> 385 nodes
 
 ## Key Concepts
 
-- **Changelog — NeoST** (515 connections) — `CHANGELOG.md`
+- **Changelog — NeoST** (516 connections) — `CHANGELOG.md`
 - **2026-11-25 — Libretro : archives, options en français, netplay au clavier** (3 connections) — `CHANGELOG.md`
 - **2026-11-26 — GUI et borne : disquettes en archive** (2 connections) — `CHANGELOG.md`
 - **2026-12-04 — Cache du TT après un DMA SCSI, CD-ROM dans le GUI et libretro** (2 connections) — `CHANGELOG.md`
 - **2026-12-04 — Falcon030 : le port hôte du DSP au rythme du 68030** (2 connections) — `CHANGELOG.md`
+- **2026-12-09 — Falcon030 : blitter et 68030, Beams passe le tunnel vert** (2 connections) — `CHANGELOG.md`
+- **Autostart `--auto`, EMail 1.56, chasse aux bugs (2026-10-24)** (2 connections) — `CHANGELOG.md`
 - **Headless : disquette A montée d'office, smoke des paquets (2026-11-12)** (2 connections) — `CHANGELOG.md`
-- **Images IPF (SPS/CAPS) dans les lecteurs A et B, sans libcapsimage (2026-10-22)** (2 connections) — `CHANGELOG.md`
 - **Inventaire des hypothèses ST dans le code (2026-11-10)** (2 connections) — `CHANGELOG.md`
 - **Le poll de timer MFP passe à 0 px de l'oracle — et la divergence qu'on croyait tenir n'existait plus (2026-09-02)** (2 connections) — `CHANGELOG.md`
 - **Le PSG grésillait dans Super Hang-On : un digidrum à 45 kHz décimé de 61 % (2026-09-02)** (2 connections) — `CHANGELOG.md`
@@ -28,23 +29,22 @@
 - **0.6 — le MegaSTE au banc, le studio MIDI, un paquet 100 % libre (2026-09-01)** (1 connections) — `CHANGELOG.md`
 - **0.7.0 — nouveau cœur 68000, TT030 expérimental et Falcon030 en alpha (2026-11-29)** (1 connections) — `CHANGELOG.md`
 - **0.7.1 — puces du TT030 et du Falcon030, toujours expérimentaux (2026-12-05)** (1 connections) — `CHANGELOG.md`
-- **0.7.2 — Falcon à 68040 expérimental, robustesse face aux entrées hostiles (2026-12-08)** (1 connections) — `CHANGELOG.md`
-- *... and 358 more nodes in this community*
+- *... and 360 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (9 shared connections)
-- [Community 151](Community_151.md) (5 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
+- [Community 556](Community_556.md) (7 shared connections)
+- [Community 151](Community_151.md) (6 shared connections)
+- [Community 499](Community_499.md) (6 shared connections)
+- [Community 6](Community_6.md) (6 shared connections)
+- [Community 576](Community_576.md) (5 shared connections)
 - [Community 71](Community_71.md) (5 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
 - [Community 113](Community_113.md) (4 shared connections)
 - [Community 25](Community_25.md) (4 shared connections)
-- [Community 118](Community_118.md) (4 shared connections)
 - [Community 728](Community_728.md) (4 shared connections)
-- [Community 556](Community_556.md) (4 shared connections)
-- [Community 434](Community_434.md) (4 shared connections)
-- [Community 696](Community_696.md) (3 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
+- [Community 487](Community_487.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
 
 ## Source Files
 
@@ -52,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 515 (98%)
-- INFERRED: 13 (2%)
+- EXTRACTED: 516 (97%)
+- INFERRED: 14 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

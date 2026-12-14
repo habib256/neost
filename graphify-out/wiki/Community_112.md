@@ -1,6 +1,6 @@
 # Community 112
 
-> 156 nodes
+> 151 nodes
 
 ## Key Concepts
 
@@ -29,20 +29,20 @@
 - **Moira::execMove2()** (8 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
 - **Moira::execMove3()** (8 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
 - **Moira::shift()** (8 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- *... and 131 more nodes in this community*
+- *... and 126 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (118 shared connections)
-- [Community 16](Community_16.md) (24 shared connections)
-- [Community 8](Community_8.md) (22 shared connections)
-- [Community 41](Community_41.md) (15 shared connections)
+- [Community 2](Community_2.md) (113 shared connections)
+- [Community 16](Community_16.md) (25 shared connections)
+- [Community 8](Community_8.md) (21 shared connections)
+- [Community 41](Community_41.md) (16 shared connections)
+- [Community 215](Community_215.md) (15 shared connections)
 - [Community 26](Community_26.md) (13 shared connections)
-- [Community 145](Community_145.md) (11 shared connections)
 - [Community 125](Community_125.md) (10 shared connections)
 - [Community 287](Community_287.md) (9 shared connections)
 - [Community 63](Community_63.md) (8 shared connections)
-- [Community 215](Community_215.md) (5 shared connections)
+- [Community 391](Community_391.md) (5 shared connections)
 - [Community 370](Community_370.md) (4 shared connections)
 - [Community 284](Community_284.md) (4 shared connections)
 
@@ -55,15 +55,14 @@
 - `extern/moira/Moira/MoiraDataflow_cpp.h`
 - `extern/moira/Moira/MoiraExceptions_cpp.h`
 - `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- `extern/moira/Moira/MoiraExecMMU_cpp.h`
 - `extern/moira/Moira/MoiraExec_cpp.h`
 - `extern/moira/Moira/MoiraTypes.h`
 - `src/libretro/Osk.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 379 (64%)
-- INFERRED: 217 (36%)
+- EXTRACTED: 371 (63%)
+- INFERRED: 214 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

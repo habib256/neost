@@ -1,60 +1,38 @@
 # Community 693
 
-> 35 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **applyLiveOptions()** (21 connections) — `src/libretro/neost_libretro.cpp`
-- **mountDisk()** (19 connections) — `src/libretro/neost_libretro.cpp`
-- **emptyTrayIndex()** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **setupDriveB()** (15 connections) — `src/libretro/neost_libretro.cpp`
-- **insertCompanionDisk()** (14 connections) — `src/libretro/neost_libretro.cpp`
-- **diskControlDrive()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **RETRO_CALLCONV diskReplace()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **trayIndex()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **changeCd()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **diskLabel()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **.inserted()** (10 connections) — `src/io/Fdc.hpp`
-- **mediaMenuAction()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **restoreTray()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **RETRO_CALLCONV diskSetEject()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **trayOpen()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **.driveEnabled()** (9 connections) — `src/io/Fdc.hpp`
-- **diskControlAvailable()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **skipDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **diskFits()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **mediaMenu()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **floppyBadges()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **RETRO_CALLCONV diskSetIndex()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **.setDiskHostWriteBack()** (6 connections) — `src/io/Fdc.hpp`
-- **protectDrive()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **stepMediaMenu()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 10 more nodes in this community*
+- **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **testSccRxErrorIrq()** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **scc_rx_error_irq_logic.cpp** (6 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.overflow()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.ErrorIrqRig()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **main()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **Scc** (1 connections)
+- **channel** (1 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **scc** (1 connections) — `tests/scc_rx_error_irq_logic.cpp`
 
 ## Relationships
 
-- [Community 614](Community_614.md) (42 shared connections)
-- [Community 48](Community_48.md) (29 shared connections)
-- [Community 12](Community_12.md) (8 shared connections)
-- [Community 499](Community_499.md) (7 shared connections)
-- [Community 545](Community_545.md) (6 shared connections)
-- [Community 301](Community_301.md) (4 shared connections)
-- [Community 113](Community_113.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 54](Community_54.md) (3 shared connections)
-- [Community 167](Community_167.md) (2 shared connections)
-- [Community 99](Community_99.md) (2 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
+- [Community 85](Community_85.md) (8 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `tests/scc_rx_error_irq_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 173 (80%)
-- INFERRED: 42 (20%)
+- EXTRACTED: 30 (86%)
+- INFERRED: 5 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

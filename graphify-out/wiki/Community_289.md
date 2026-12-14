@@ -1,66 +1,47 @@
 # Community 289
 
-> 36 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Refermés** (12 connections) — `docs/HATARI_DIVERGENCES.md`
 - **4. Ce qui RESTE — l'angle « précision cycle »** (8 connections) — `docs/CYCLE_ACCURACY.md`
-- **2. Vidéo (GLUE, MMU, Shifter) — `Shifter.cpp`, `VideoGlue.cpp`, `VideoCounter.cpp` ↔ `video.c`, `spec512.c`** (8 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.updateGlueRes()** (7 connections) — `src/core/Shifter.hpp`
 - **Précision cycle — modèle, acquis, restant (oracle : Hatari)** (7 connections) — `docs/CYCLE_ACCURACY.md`
-- **.recordSyncWrite()** (6 connections) — `src/core/Shifter.hpp`
-- **P2 — Datation d'événements localisée** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Prochains travaux de précision** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 - **2. Le modèle d'Hatari (l'architecture cible)** (6 connections) — `docs/CYCLE_ACCURACY.md`
-- **.renderGlueFrame()** (5 connections) — `src/core/Shifter.hpp`
-- **.syncFrameEnd_()** (5 connections) — `src/core/Machine.hpp`
-- **Closure (Sync) boote : datation des écritures freq/res par parité d'accès (2026-08-12)** (5 connections) — `CHANGELOG.md`
-- **P3 — Comportement / protocole (IRQ, registres, resets)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **.timerBPosForLine()** (4 connections) — `src/core/Shifter.hpp`
 - **3. Ce qui est ACQUIS (phases 0-6 + extensions)** (4 connections) — `docs/CYCLE_ACCURACY.md`
-- **Écarts voulus — ne pas réaligner** (4 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Geometry** (3 connections) — `tools/libretro_frontend.py`
-- **.lineStoppedOver()** (3 connections) — `src/core/Shifter.hpp`
-- **P4 — Audio (registre-exactitude et chaîne STE)** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Cycle 8 (2026-12-05) — STE, Mega STE et WS2 : la ligne stabilisée en haute résolution seule** (3 connections) — `docs/CLOSURE_CHANTIER.md`
-- **.restartVideoCounter()** (2 connections) — `src/core/Shifter.hpp`
 - **P2 — Restes vidéo « plan »** (2 connections) — `docs/CYCLE_ACCURACY.md`
 - **P3 — Précision « démos extrêmes »** (2 connections) — `docs/CYCLE_ACCURACY.md`
-- **Faux positifs** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **✗ Candidats réfutés (mémo anti-faux-positifs)** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- *... and 11 more nodes in this community*
+- **1. Pourquoi — le timing au cycle change le comportement** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **2.1 Une horloge globale, des compteurs par instruction (`cycles.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **2.2 Ordonnanceur d'événements datés (`cycInt.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **2.3 Unité interne CPU↔MFP (anti-arrondi)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **2.4 Vidéo au cycle (`video.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **2.5 MFP (`mfp.c`) et FDC (`fdc.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **5. Décisions rouvertes (2026-11-03)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **6. Méthode de validation** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **✅ Beam-sync : CLOS (2026-07-09, complété 2026-08-06) — ex-P1 de tête** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **P2 — Blitter non-hog (`blitter.c:251,395`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **P3 — Horloges & divers** (1 connections) — `docs/CYCLE_ACCURACY.md`
 
 ## Relationships
 
-- [Community 118](Community_118.md) (8 shared connections)
-- [Community 6](Community_6.md) (6 shared connections)
-- [Community 5](Community_5.md) (5 shared connections)
-- [Community 46](Community_46.md) (4 shared connections)
-- [Community 396](Community_396.md) (4 shared connections)
 - [Community 576](Community_576.md) (3 shared connections)
-- [Community 242](Community_242.md) (3 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 272](Community_272.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 696](Community_696.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 272](Community_272.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/CLOSURE_CHANTIER.md`
 - `docs/CYCLE_ACCURACY.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/core/Machine.hpp`
-- `src/core/Shifter.hpp`
 - `tools/libretro_frontend.py`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (48%)
-- INFERRED: 47 (52%)
+- EXTRACTED: 20 (77%)
+- INFERRED: 6 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,42 +1,47 @@
 # Community 539
 
-> 12 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
-- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
-- **L()** (3 connections) — `src/libretro/PlayerOptions.hpp`
-- **percent()** (3 connections) — `src/libretro/PlayerOptions.cpp`
-- **readPlayerOptions()** (3 connections) — `src/libretro/PlayerOptions.cpp`
-- **french()** (2 connections) — `src/libretro/PlayerOptions.cpp`
-- **applyStereoSeparation()** (1 connections) — `src/libretro/PlayerOptions.cpp`
-- **setFrench()** (1 connections) — `src/libretro/PlayerOptions.cpp`
-- **string** (1 connections)
-- **string** (1 connections)
-- **OptionGetter** (1 connections)
-- **OptionGetter** (1 connections) — `src/libretro/PlayerOptions.hpp`
+- **SaveSector** (17 connections) — `src/io/StxImage.hpp`
+- **vector** (7 connections)
+- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
+- **.sttBytes()** (2 connections) — `src/io/StxImage.hpp`
+- **data** (2 connections) — `src/io/StxImage.hpp`
+- **bitPos** (1 connections) — `src/io/StxImage.hpp`
+- **data** (1 connections) — `src/io/StxImage.hpp`
+- **dataMark** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **side** (1 connections) — `src/io/StxImage.hpp`
+- **track** (1 connections) — `src/io/StxImage.hpp`
+- **used** (1 connections) — `src/io/StxImage.hpp`
+- **side** (1 connections) — `src/io/StxImage.hpp`
+- **track** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 368](Community_368.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 329](Community_329.md) (2 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 614](Community_614.md) (1 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 638](Community_638.md) (1 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 562](Community_562.md) (2 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 759](Community_759.md) (1 shared connections)
+- [Community 233](Community_233.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/PlayerOptions.cpp`
-- `src/libretro/PlayerOptions.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

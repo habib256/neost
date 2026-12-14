@@ -1,78 +1,78 @@
 # Community 573
 
-> 204 nodes
+> 213 nodes
 
 ## Key Concepts
 
-- **cstdint** (203 connections)
-- **string** (193 connections)
-- **AppLoop.cpp** (124 connections) — `src/gui/AppLoop.cpp`
+- **string** (194 connections)
+- **AppLoop.cpp** (123 connections) — `src/gui/AppLoop.cpp`
 - **App.cpp** (81 connections) — `src/gui/App.cpp`
-- **AppInit.cpp** (78 connections) — `src/gui/AppInit.cpp`
+- **AppInit.cpp** (77 connections) — `src/gui/AppInit.cpp`
 - **main_headless.cpp** (72 connections) — `src/headless/main_headless.cpp`
-- **array** (66 connections)
-- **functional** (57 connections)
-- **cstddef** (52 connections)
-- **Machine.hpp** (39 connections) — `src/core/Machine.hpp`
-- **chrono** (33 connections)
-- **libretro_frontier_logic.cpp** (30 connections) — `tests/libretro_frontier_logic.cpp`
-- **MidiEndpoint.hpp** (28 connections) — `src/audio/MidiEndpoint.hpp`
+- **App.hpp** (70 connections) — `src/gui/App.hpp`
+- **MachineType.hpp** (55 connections) — `src/core/MachineType.hpp`
+- **MediaPages.cpp** (52 connections) — `src/gui/MediaPages.cpp`
+- **StateSlots.cpp** (47 connections) — `src/gui/StateSlots.cpp`
+- **cmath** (47 connections)
+- **App.hpp** (45 connections) — `src/gui/App.hpp`
+- **ConfigWindow.cpp** (41 connections) — `src/gui/ConfigWindow.cpp`
+- **DebugWindows.cpp** (36 connections) — `src/gui/DebugWindows.cpp`
+- **chrono** (34 connections)
+- **cctype** (31 connections)
+- **MidiEndpoint.hpp** (27 connections) — `src/audio/MidiEndpoint.hpp`
+- **iterator** (27 connections)
 - **hayes_modem_logic.cpp** (26 connections) — `tests/hayes_modem_logic.cpp`
+- **imgui** (26 connections)
+- **MidiRing.cpp** (25 connections) — `src/net/MidiRing.cpp`
 - **ConfigWindow.hpp** (24 connections) — `src/gui/ConfigWindow.hpp`
-- **HeatMapWindowState.hpp** (24 connections) — `src/gui/HeatMapWindowState.hpp`
 - **AppConfig.hpp** (23 connections) — `src/gui/AppConfig.hpp`
 - **StKeys.hpp** (23 connections) — `src/gui/StKeys.hpp`
+- **UiCommon.hpp** (23 connections) — `src/gui/UiCommon.hpp`
 - **MidiInHost.hpp** (22 connections) — `src/audio/MidiInHost.hpp`
-- **ConfigWindow.hpp** (19 connections) — `src/gui/ConfigWindow.hpp`
-- **Rtc.hpp** (19 connections) — `src/io/Rtc.hpp`
-- **Ikbd.hpp** (19 connections) — `src/io/Ikbd.hpp`
-- **deque** (19 connections)
-- **HeatReport.hpp** (18 connections) — `src/headless/HeatReport.hpp`
-- **GemdosHd.hpp** (18 connections) — `src/io/GemdosHd.hpp`
-- *... and 179 more nodes in this community*
+- *... and 188 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (300 shared connections)
-- [Community 319](Community_319.md) (160 shared connections)
-- [Community 54](Community_54.md) (81 shared connections)
-- [Community 757](Community_757.md) (54 shared connections)
-- [Community 37](Community_37.md) (30 shared connections)
-- [Community 196](Community_196.md) (29 shared connections)
-- [Community 696](Community_696.md) (27 shared connections)
-- [Community 268](Community_268.md) (22 shared connections)
-- [Community 47](Community_47.md) (19 shared connections)
-- [Community 49](Community_49.md) (18 shared connections)
-- [Community 424](Community_424.md) (16 shared connections)
-- [Community 93](Community_93.md) (15 shared connections)
+- [Community 405](Community_405.md) (250 shared connections)
+- [Community 757](Community_757.md) (176 shared connections)
+- [Community 54](Community_54.md) (87 shared connections)
+- [Community 415](Community_415.md) (57 shared connections)
+- [Community 70](Community_70.md) (26 shared connections)
+- [Community 696](Community_696.md) (25 shared connections)
+- [Community 223](Community_223.md) (23 shared connections)
+- [Community 1](Community_1.md) (21 shared connections)
+- [Community 4](Community_4.md) (20 shared connections)
+- [Community 150](Community_150.md) (19 shared connections)
+- [Community 196](Community_196.md) (19 shared connections)
+- [Community 319](Community_319.md) (17 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraSerialization.h`
+- `CHANGELOG.md`
+- `src/BuildInfo.hpp`
 - `src/Workstation.hpp`
+- `src/android/AndroidMenu.cpp`
+- `src/android/AndroidMenu.hpp`
 - `src/audio/Audio.hpp`
 - `src/audio/DriveSound.hpp`
-- `src/audio/DriveSoundMix.hpp`
 - `src/audio/GmSynth.hpp`
-- `src/audio/MidiAlsa.hpp`
 - `src/audio/MidiDeviceProfiles.hpp`
 - `src/audio/MidiEndpoint.hpp`
 - `src/audio/MidiInHost.hpp`
 - `src/audio/MidiMessageParser.hpp`
 - `src/audio/MidiOutHost.hpp`
-- `src/audio/MidiTimecode.hpp`
 - `src/audio/MidiZones.hpp`
 - `src/audio/Mt32Synth.hpp`
 - `src/audio/SampleRing.hpp`
-- `src/core/Blitter.hpp`
-- `src/core/Crossbar.hpp`
 - `src/core/DebugReport.hpp`
-- `src/core/EmuFiber.hpp`
+- `src/core/FirmwareCatalog.hpp`
+- `src/core/Framing.hpp`
+- `src/core/MachinePresets.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2005 (100%)
-- INFERRED: 3 (0%)
+- EXTRACTED: 1971 (100%)
+- INFERRED: 6 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,16 +1,21 @@
 # Community 225
 
-> 18 nodes
+> 23 nodes
 
 ## Key Concepts
 
 - **Falcon030** (18 connections) — `docs/FALCON_BRINGUP.md`
-- **.restoreFalconLines()** (4 connections) — `src/io/Mfp.hpp`
+- **.onHbl()** (10 connections) — `src/core/Machine.hpp`
+- **.startLine()** (10 connections) — `src/core/Videl.hpp`
+- **.verticalFlags()** (7 connections) — `src/core/Videl.hpp`
+- **.vblAtLine()** (5 connections) — `src/core/Videl.hpp`
+- **VIDEL** (5 connections) — `docs/FALCON_BRINGUP.md`
+- **Sonolumineszenz et Electric Night : la VBL du VIDEL au VBB (2026-12-09)** (4 connections) — `docs/CASE_STUDIES.md`
 - **Falcon à 68040 générique** (4 connections) — `docs/FALCON_BRINGUP.md`
+- **.linePixels()** (2 connections) — `src/core/Videl.hpp`
 - **Audio CD** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Démarrer jusqu’au bureau** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Lecteur de CD-ROM** (2 connections) — `docs/FALCON_BRINGUP.md`
-- **Sauvegardes d’état** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Ce que montre le banc (2026-12-05)** (1 connections) — `docs/FALCON_BRINGUP.md`
 - **Critères de clôture du premier jalon** (1 connections) — `docs/FALCON_BRINGUP.md`
 - **Diagnostiquer un défaut intermittent dans Lockup** (1 connections) — `docs/FALCON_BRINGUP.md`
@@ -25,27 +30,30 @@
 
 ## Relationships
 
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 112](Community_112.md) (1 shared connections)
-- [Community 193](Community_193.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
-- [Community 357](Community_357.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
+- [Community 162](Community_162.md) (4 shared connections)
+- [Community 170](Community_170.md) (4 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 576](Community_576.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 193](Community_193.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 272](Community_272.md) (1 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
+- [Community 560](Community_560.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/CASE_STUDIES.md`
 - `docs/FALCON_BRINGUP.md`
-- `src/io/Mfp.hpp`
+- `src/core/Machine.hpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (86%)
-- INFERRED: 4 (14%)
+- EXTRACTED: 33 (57%)
+- INFERRED: 25 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

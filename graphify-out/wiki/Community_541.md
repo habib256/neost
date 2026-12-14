@@ -15,8 +15,7 @@
 
 ## Relationships
 
-- [Community 58](Community_58.md) (1 shared connections)
-- [Community 470](Community_470.md) (1 shared connections)
+- [Community 58](Community_58.md) (2 shared connections)
 
 ## Source Files
 

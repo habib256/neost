@@ -10,14 +10,16 @@
 
 ## Relationships
 
-- [Community 381](Community_381.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
 - [Community 79](Community_79.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
+- [Community 381](Community_381.md) (1 shared connections)
+- [Community 800](Community_800.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
-- [Community 777](Community_777.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 363](Community_363.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 

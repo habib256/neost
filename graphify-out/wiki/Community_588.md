@@ -20,10 +20,11 @@
 ## Relationships
 
 - [Community 764](Community_764.md) (4 shared connections)
-- [Community 54](Community_54.md) (4 shared connections)
-- [Community 319](Community_319.md) (3 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
 - [Community 741](Community_741.md) (2 shared connections)
 - [Community 37](Community_37.md) (2 shared connections)
+- [Community 415](Community_415.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
 
 ## Source Files
 

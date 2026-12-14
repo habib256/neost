@@ -54,8 +54,8 @@
 - .appendMediaState_() `EXTRACTED`
 - .parkedInInstruction() `EXTRACTED`
 - .scheduleFrameEvents() `EXTRACTED`
-- .runFrame() `EXTRACTED`
 - .retargetTimerB() `EXTRACTED`
+- .saveStateWithMedia() `EXTRACTED`
 - *…and 187 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references

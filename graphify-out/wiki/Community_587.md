@@ -1,28 +1,37 @@
 # Community 587
 
-> 7 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **CPpmd7_Context_** (7 connections) — `extern/lzma/Ppmd7.h`
-- **CPpmd7_Context_Ref** (1 connections)
-- **NumStats** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Suffix** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Union2** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Union4** (1 connections) — `extern/lzma/Ppmd7.h`
-- **UInt16** (1 connections)
+- **Reader** (17 connections) — `src/io/CompDisks.cpp`
+- **.skipValue()** (8 connections) — `src/io/CompDisks.cpp`
+- **.eat()** (6 connections) — `src/io/CompDisks.cpp`
+- **.str()** (6 connections) — `src/io/CompDisks.cpp`
+- **.ws()** (6 connections) — `src/io/CompDisks.cpp`
+- **.take()** (4 connections) — `src/io/CompDisks.cpp`
+- **.peek()** (4 connections) — `src/io/CompDisks.cpp`
+- **.utf8()** (3 connections) — `src/io/CompDisks.cpp`
+- **.atEnd()** (3 connections) — `src/io/CompDisks.cpp`
+- **.isSpace()** (2 connections) — `src/io/CompDisks.cpp`
+- **.Reader()** (2 connections) — `src/io/CompDisks.cpp`
+- **.fail()** (2 connections) — `src/io/CompDisks.cpp`
+- **.digits()** (2 connections) — `src/io/CompDisks.cpp`
+- **.hex4()** (2 connections) — `src/io/CompDisks.cpp`
+- **size_t** (1 connections)
+- **i_** (1 connections) — `src/io/CompDisks.cpp`
 
 ## Relationships
 
-- [Community 305](Community_305.md) (1 shared connections)
+- [Community 423](Community_423.md) (11 shared connections)
 
 ## Source Files
 
-- `extern/lzma/Ppmd7.h`
+- `src/io/CompDisks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 40 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

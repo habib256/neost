@@ -1,64 +1,70 @@
 # Community 28
 
-> 98 nodes
+> 115 nodes
 
 ## Key Concepts
 
 - **YM2149** (109 connections) — `src/core/YM2149.hpp`
+- **.write8()** (44 connections) — `src/core/YM2149.hpp`
 - **.synthesizeFrame()** (14 connections) — `src/core/YM2149.hpp`
-- **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
+- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
+- **.ym250Hz()** (9 connections) — `src/core/YM2149.hpp`
+- **ym_c10_noise_logic.cpp** (9 connections) — `tests/ym_c10_noise_logic.cpp`
 - **.doSamples250()** (8 connections) — `src/core/YM2149.hpp`
+- **.applyAudioPath()** (8 connections) — `src/core/Machine.hpp`
+- **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
 - **function** (8 connections)
+- **MFP 68901, RTC RP5C15, YM2149 — survol** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- **.rdMfp()** (7 connections) — `src/core/Bus.hpp`
 - **.renderHost()** (7 connections) — `src/core/YM2149.hpp`
+- **.serializePortBDac()** (7 connections) — `src/core/YM2149.hpp`
+- **parallelPulse()** (7 connections) — `tests/ym_c10_noise_logic.cpp`
+- **Audit Hatari, 10ᵉ passe : le banc Super Hang-On, la chaîne son STE et sa chasse, en détail (2026-08-06/07)** (7 connections) — `CHANGELOG.md`
+- **.wrMfp()** (6 connections) — `src/core/Bus.hpp`
 - **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
+- **.nextResampleWeightedN()** (6 connections) — `src/core/YM2149.hpp`
 - **.synthBlock()** (6 connections) — `src/core/YM2149.hpp`
+- **.synthesize()** (6 connections) — `src/core/YM2149.hpp`
 - **.dacRaw()** (6 connections) — `src/core/YM2149.hpp`
-- **.ensureMargin()** (5 connections) — `src/core/YM2149.hpp`
-- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
-- **.PsgBusRig()** (5 connections) — `tests/psg_odd_write_logic.cpp`
-- **.PsgResetRig()** (5 connections) — `tests/psg_reset_logic.cpp`
-- **.setRs232LineSink()** (5 connections) — `src/core/Machine.hpp`
-- **.portALines()** (5 connections) — `src/core/YM2149.hpp`
-- **.read8()** (4 connections) — `src/core/YM2149.hpp`
-- **.setPortALineSink()** (4 connections) — `src/core/YM2149.hpp`
-- **.setPortBSink()** (4 connections) — `src/core/YM2149.hpp`
-- **.setPrinterSink()** (4 connections) — `src/core/YM2149.hpp`
-- **YM2149::tick250()** (4 connections) — `src/core/YM2149.cpp`
-- **.applyPwm250()** (3 connections) — `src/core/YM2149.hpp`
-- **.tick250()** (3 connections) — `src/core/YM2149.hpp`
-- **TtLan::lanSelected()** (3 connections) — `src/headless/TtLan.cpp`
-- **.setRegWriteHook()** (3 connections) — `src/core/YM2149.hpp`
-- **YM2149::tapApplyRegs()** (3 connections) — `src/core/YM2149.cpp`
-- *... and 73 more nodes in this community*
+- **.setHpfBypass()** (6 connections) — `src/core/YM2149.hpp`
+- **.addPsgWaitCycles()** (5 connections) — `src/core/Cpu68k.hpp`
+- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
+- *... and 90 more nodes in this community*
 
 ## Relationships
 
-- [Community 696](Community_696.md) (25 shared connections)
-- [Community 564](Community_564.md) (17 shared connections)
-- [Community 451](Community_451.md) (9 shared connections)
-- [Community 13](Community_13.md) (6 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 497](Community_497.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 181](Community_181.md) (2 shared connections)
-- [Community 165](Community_165.md) (2 shared connections)
-- [Community 196](Community_196.md) (2 shared connections)
-- [Community 264](Community_264.md) (1 shared connections)
+- [Community 696](Community_696.md) (27 shared connections)
+- [Community 150](Community_150.md) (19 shared connections)
+- [Community 451](Community_451.md) (13 shared connections)
+- [Community 405](Community_405.md) (9 shared connections)
+- [Community 13](Community_13.md) (8 shared connections)
+- [Community 556](Community_556.md) (7 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 51](Community_51.md) (3 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/MAME_DIVERGENCES.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/Machine.hpp`
 - `src/core/YM2149.cpp`
 - `src/core/YM2149.hpp`
-- `src/headless/TtLan.cpp`
+- `src/io/Mfp.hpp`
 - `tests/psg_odd_write_logic.cpp`
 - `tests/psg_reset_logic.cpp`
+- `tests/ym_c10_noise_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 156 (76%)
-- INFERRED: 49 (24%)
+- EXTRACTED: 187 (57%)
+- INFERRED: 139 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

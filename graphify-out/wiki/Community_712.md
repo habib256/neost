@@ -1,27 +1,41 @@
 # Community 712
 
-> 4 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **7. Synthèse** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **7.1 Ce qui est établi (avec source)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **7.3 Recommandation (estimation de l'auteur)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **7.4 Ce qui n'a pas pu être vérifié** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **areSiblingImages()** (10 connections) — `src/io/MediaScan.cpp`
+- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
+- **sameGameOtherDisk()** (7 connections) — `src/io/MediaScan.cpp`
+- **string** (7 connections)
+- **gameDisks()** (6 connections) — `src/io/MediaScan.cpp`
+- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
+- **lowerOf()** (4 connections) — `src/io/MediaScan.cpp`
+- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
+- **diskIndexToken()** (3 connections) — `src/io/MediaScan.cpp`
+- **size_t** (2 connections)
+- **vector** (2 connections)
 
 ## Relationships
 
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 97](Community_97.md) (1 shared connections)
+- [Community 573](Community_573.md) (8 shared connections)
+- [Community 113](Community_113.md) (3 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
+- [Community 614](Community_614.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- `src/android/AndroidMenu.cpp`
+- `src/io/MediaScan.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 28 (76%)
+- INFERRED: 9 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

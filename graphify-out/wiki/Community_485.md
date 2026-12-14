@@ -1,39 +1,42 @@
 # Community 485
 
-> 16 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **FatImage** (16 connections) — `tests/selftest_logic.cpp`
-- **.fat()** (4 connections) — `tests/selftest_logic.cpp`
-- **.folder()** (4 connections) — `tests/selftest_logic.cpp`
-- **.entry()** (3 connections) — `tests/selftest_logic.cpp`
-- **.file()** (3 connections) — `tests/selftest_logic.cpp`
-- **.catalog()** (3 connections) — `tests/selftest_logic.cpp`
-- **.pick()** (3 connections) — `tests/selftest_logic.cpp`
-- **vector** (3 connections)
-- **.FatImage()** (2 connections) — `tests/selftest_logic.cpp`
-- **.autoFolder()** (2 connections) — `tests/selftest_logic.cpp`
-- **.bootable()** (1 connections) — `tests/selftest_logic.cpp`
-- **img** (1 connections) — `tests/selftest_logic.cpp`
-- **kData** (1 connections) — `tests/selftest_logic.cpp`
-- **kRoot** (1 connections) — `tests/selftest_logic.cpp`
-- **next** (1 connections) — `tests/selftest_logic.cpp`
-- **slot** (1 connections) — `tests/selftest_logic.cpp`
+- **LibraryDrive** (15 connections) — `src/gui/MediaPages.cpp`
+- **LibraryMedia** (10 connections) — `src/gui/MediaPages.cpp`
+- **cd** (1 connections) — `src/gui/MediaPages.cpp`
+- **connect** (1 connections) — `src/gui/MediaPages.cpp`
+- **eject** (1 connections) — `src/gui/MediaPages.cpp`
+- **floppy** (1 connections) — `src/gui/MediaPages.cpp`
+- **locked** (1 connections) — `src/gui/MediaPages.cpp`
+- **media** (1 connections) — `src/gui/MediaPages.cpp`
+- **mount** (1 connections) — `src/gui/MediaPages.cpp`
+- **mounted** (1 connections) — `src/gui/MediaPages.cpp`
+- **name** (1 connections) — `src/gui/MediaPages.cpp`
+- **All** (1 connections) — `src/gui/MediaPages.cpp`
+- **Archive** (1 connections) — `src/gui/MediaPages.cpp`
+- **Cartridge** (1 connections) — `src/gui/MediaPages.cpp`
+- **Cd** (1 connections) — `src/gui/MediaPages.cpp`
+- **Floppy** (1 connections) — `src/gui/MediaPages.cpp`
+- **Gemdos** (1 connections) — `src/gui/MediaPages.cpp`
+- **HardDisk** (1 connections) — `src/gui/MediaPages.cpp`
 
 ## Relationships
 
-- [Community 696](Community_696.md) (3 shared connections)
-- [Community 246](Community_246.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 4](Community_4.md) (3 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 793](Community_793.md) (1 shared connections)
+- [Community 628](Community_628.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_logic.cpp`
+- `src/gui/MediaPages.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
+- EXTRACTED: 24 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

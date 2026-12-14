@@ -1,6 +1,6 @@
 # Community 131
 
-> 14 nodes
+> 12 nodes
 
 ## Key Concepts
 
@@ -10,11 +10,9 @@
 - **CrcCalc()** (4 connections) — `extern/lzma/7zCrc.c`
 - **CrcUpdate()** (4 connections) — `extern/lzma/7zCrc.c`
 - **UInt32** (4 connections)
-- **void()** (3 connections) — `extern/lzma/7zCrc.c`
 - **Z7_CRC_UPDATE_T1_FUNC_NAME()** (3 connections) — `extern/lzma/7zCrc.c`
 - **z7_GetFunc_CrcUpdate()** (2 connections) — `extern/lzma/7zCrc.c`
 - **arm_acle** (2 connections)
-- **CrcGenerateTable** (1 connections)
 - **Z7_CRC_UPDATE_FUNC** (1 connections)
 - **7zcrcemu** (1 connections)
 - **intrin** (1 connections)
@@ -36,8 +34,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 28 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 27 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

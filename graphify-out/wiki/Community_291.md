@@ -1,6 +1,6 @@
 # Community 291
 
-> 19 nodes
+> 18 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,6 @@
 - **NetBackendNull** (5 connections) — `src/net/NetBackend.hpp`
 - **Ne2000::poll()** (5 connections) — `src/io/Ne2000.cpp`
 - **.recv()** (3 connections) — `src/net/NetBackend.hpp`
-- **.send()** (3 connections) — `src/net/NetBackend.hpp`
 - **.poll()** (3 connections) — `src/net/NetBackend.hpp`
 - **vector** (3 connections)
 - **.recv()** (2 connections) — `src/net/NetBackend.hpp`
@@ -26,12 +25,15 @@
 
 ## Relationships
 
-- [Community 89](Community_89.md) (4 shared connections)
 - [Community 573](Community_573.md) (3 shared connections)
-- [Community 504](Community_504.md) (3 shared connections)
+- [Community 684](Community_684.md) (2 shared connections)
+- [Community 742](Community_742.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
-- [Community 59](Community_59.md) (1 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
+- [Community 89](Community_89.md) (1 shared connections)
 
 ## Source Files
 
@@ -41,8 +43,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 27 (77%)
-- INFERRED: 8 (23%)
+- EXTRACTED: 27 (82%)
+- INFERRED: 6 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

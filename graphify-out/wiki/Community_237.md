@@ -1,60 +1,62 @@
 # Community 237
 
-> 36 nodes
+> 25 nodes
 
 ## Key Concepts
 
+- **parseTtRamMiB()** (14 connections) — `src/core/MachineType.hpp`
 - **TODO — NeoST** (13 connections) — `TODO.md`
-- **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
 - **1. Feuille de route du TT030 — mesures sur le fer** (6 connections) — `TODO.md`
-- **5. 🪜 Harnais et preuve — monter chaque verdict sur l'échelle** (6 connections) — `TODO.md`
-- **7. 📦 Livraison et interface** (6 connections) — `TODO.md`
+- **10. Suites du Falcon et travaux communs** (5 connections) — `TODO.md`
 - **Ordre de reprise au 13 décembre 2026** (4 connections) — `TODO.md`
 - **4. 🕹️ Logithèque — ce qui doit tourner comme sur la machine** (3 connections) — `TODO.md`
 - **6. 🔌 Extensions — matériel réel, OFF par défaut** (3 connections) — `TODO.md`
-- **.claimsFpu()** (2 connections) — `src/core/Bus.hpp`
 - **.gatedLevel()** (2 connections) — `src/io/Scu.hpp`
-- **3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache** (2 connections) — `TODO.md`
+- **2026-12-05 — Frontends du TT et du Falcon essayés pour de vrai** (2 connections) — `CHANGELOG.md`
+- **2026-12-05 — Obnoxious tranchée, remise fiea du 68030, Audio In au banc, TT-RAM partout** (2 connections) — `CHANGELOG.md`
+- **ROM et trace** (2 connections) — `docs/TT_BRINGUP.md`
 - **8. 🧱 Dette d'architecture et de documentation** (2 connections) — `TODO.md`
 - **2. 🥅 Le filet de l'échange** (1 connections) — `TODO.md`
-- **3.1 GLUE, MMU, Shifter — vidéo et bus** (1 connections) — `TODO.md`
-- **3.2 MFP 68901** (1 connections) — `TODO.md`
-- **3.3 Blitter** (1 connections) — `TODO.md`
-- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (1 connections) — `TODO.md`
-- **3.8 TOS, GEMDOS, cartouche** (1 connections) — `TODO.md`
-- **5.1 Juges du fer à brancher — sources A ou B en main, sans permission** (1 connections) — `TODO.md`
-- **5.2 Verdicts à monter d'échelon — étalons `snapshot`, `hatari`, `rtl`** (1 connections) — `TODO.md`
-- **5.3 Sources à obtenir — matériel, pièces jointes, documents, auteurs** (1 connections) — `TODO.md`
-- **5.4 Instruments du harnais** (1 connections) — `TODO.md`
-- **5.5 Tenue des grades — dette de preuve et méthode** (1 connections) — `TODO.md`
 - **Autres travaux du projet** (1 connections) — `TODO.md`
 - **Axes retenus par l'auteur *(2026-12-12)*** (1 connections) — `TODO.md`
-- *... and 11 more nodes in this community*
+- **Bugs ouverts** (1 connections) — `TODO.md`
+- **Campagnes à mener** (1 connections) — `TODO.md`
+- **Garde-fous (à NE PAS faire)** (1 connections) — `TODO.md`
+- **Mesures à recueillir dès que le matériel est disponible** (1 connections) — `TODO.md`
+- **Règles de tenue de ce fichier** (1 connections) — `TODO.md`
+- **Références du projet** (1 connections) — `TODO.md`
+- **Réseau, stockage, ports** (1 connections) — `TODO.md`
+- **Station MIDI** (1 connections) — `TODO.md`
+- **TT030** (1 connections) — `TODO.md`
+- **À finir ou à tester après la 0.7.6** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 189](Community_189.md) (2 shared connections)
+- [Community 151](Community_151.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 - [Community 697](Community_697.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
-- [Community 728](Community_728.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 247](Community_247.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 97](Community_97.md) (1 shared connections)
+- [Community 576](Community_576.md) (1 shared connections)
+- [Community 286](Community_286.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `TODO.md`
-- `src/core/Bus.hpp`
+- `docs/TT_BRINGUP.md`
+- `src/core/MachineType.hpp`
 - `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (87%)
-- INFERRED: 6 (13%)
+- EXTRACTED: 30 (64%)
+- INFERRED: 17 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

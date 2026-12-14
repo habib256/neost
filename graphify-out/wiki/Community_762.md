@@ -1,26 +1,32 @@
 # Community 762
 
-> 3 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **.operator()()** (3 connections) — `src/core/NfHostFs.cpp`
-- **CloseDirectory** (2 connections) — `src/core/NfHostFs.cpp`
-- **HostDir** (2 connections) — `src/core/NfHostFs.cpp`
+- **ParentDirTime** (9 connections) — `src/io/GemdosHd.cpp`
+- **.ParentDirTime()** (2 connections) — `src/io/GemdosHd.cpp`
+- **.~ParentDirTime()** (1 connections) — `src/io/GemdosHd.cpp`
+- **.operator=()** (1 connections) — `src/io/GemdosHd.cpp`
+- **file_time_type** (1 connections)
+- **path** (1 connections)
+- **dir_** (1 connections) — `src/io/GemdosHd.cpp`
+- **ok_** (1 connections) — `src/io/GemdosHd.cpp`
+- **time_** (1 connections) — `src/io/GemdosHd.cpp`
 
 ## Relationships
 
-- [Community 79](Community_79.md) (2 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 487](Community_487.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfHostFs.cpp`
+- `src/io/GemdosHd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

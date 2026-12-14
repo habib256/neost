@@ -1,6 +1,6 @@
 # Community 8
 
-> 113 nodes
+> 112 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **Moira::writeM()** (4 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **isAbsMode()** (4 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **AddrSpace** (3 connections) — `extern/moira/Moira/MoiraTypes.h`
-- *... and 88 more nodes in this community*
+- *... and 87 more nodes in this community*
 
 ## Relationships
 
-- [Community 112](Community_112.md) (22 shared connections)
-- [Community 16](Community_16.md) (20 shared connections)
+- [Community 16](Community_16.md) (23 shared connections)
+- [Community 112](Community_112.md) (21 shared connections)
 - [Community 2](Community_2.md) (18 shared connections)
-- [Community 391](Community_391.md) (8 shared connections)
 - [Community 41](Community_41.md) (6 shared connections)
 - [Community 26](Community_26.md) (6 shared connections)
-- [Community 573](Community_573.md) (5 shared connections)
+- [Community 391](Community_391.md) (5 shared connections)
+- [Community 215](Community_215.md) (4 shared connections)
 - [Community 0](Community_0.md) (4 shared connections)
-- [Community 215](Community_215.md) (3 shared connections)
-- [Community 145](Community_145.md) (3 shared connections)
 - [Community 284](Community_284.md) (3 shared connections)
 - [Community 496](Community_496.md) (3 shared connections)
+- [Community 134](Community_134.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 
 ## Source Files
 
@@ -57,7 +57,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 237 (89%)
+- EXTRACTED: 235 (89%)
 - INFERRED: 28 (11%)
 - AMBIGUOUS: 0 (0%)
 

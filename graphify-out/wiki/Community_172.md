@@ -19,7 +19,6 @@
 - **nvramStore()** (8 connections) — `src/core/DebugReport.cpp`
 - **string** (8 connections)
 - **NvramImage** (8 connections) — `src/core/DebugReport.hpp`
-- **mfpView()** (6 connections) — `src/core/DebugReport.cpp`
 - **available()** (5 connections) — `src/core/DebugReport.cpp`
 - **fpuView()** (5 connections) — `src/core/DebugReport.cpp`
 - **scuView()** (5 connections) — `src/core/DebugReport.cpp`
@@ -29,33 +28,35 @@
 - **falconModeText()** (3 connections) — `src/core/DebugReport.cpp`
 - **nvramChecksumOk()** (3 connections) — `src/core/DebugReport.cpp`
 - **nvramFixChecksum()** (3 connections) — `src/core/DebugReport.cpp`
+- **onOff()** (3 connections) — `src/core/DebugReport.cpp`
 - *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (9 shared connections)
-- [Community 167](Community_167.md) (5 shared connections)
+- [Community 415](Community_415.md) (7 shared connections)
+- [Community 18](Community_18.md) (6 shared connections)
+- [Community 54](Community_54.md) (6 shared connections)
 - [Community 85](Community_85.md) (5 shared connections)
 - [Community 27](Community_27.md) (5 shared connections)
 - [Community 133](Community_133.md) (4 shared connections)
 - [Community 163](Community_163.md) (4 shared connections)
 - [Community 64](Community_64.md) (4 shared connections)
-- [Community 49](Community_49.md) (4 shared connections)
 - [Community 573](Community_573.md) (4 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 357](Community_357.md) (2 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
 - [Community 170](Community_170.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 
 ## Source Files
 
 - `src/core/DebugReport.cpp`
 - `src/core/DebugReport.hpp`
+- `src/io/FalconIde.hpp`
 - `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 115 (73%)
-- INFERRED: 42 (27%)
+- EXTRACTED: 116 (74%)
+- INFERRED: 40 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

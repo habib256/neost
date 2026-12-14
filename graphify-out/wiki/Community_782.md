@@ -11,10 +11,10 @@
 
 ## Relationships
 
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 - [Community 307](Community_307.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 - [Community 77](Community_77.md) (1 shared connections)
 - [Community 33](Community_33.md) (1 shared connections)
 - [Community 386](Community_386.md) (1 shared connections)

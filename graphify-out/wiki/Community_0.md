@@ -1,10 +1,11 @@
 # Community 0
 
-> 298 nodes
+> 303 nodes
 
 ## Key Concepts
 
 - **Instr** (459 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Av** (9 connections) — `extern/moira/Moira/StrWriter.h`
 - **Ins** (4 connections) — `extern/moira/Moira/StrWriter.h`
 - **.Ins()** (2 connections) — `extern/moira/Moira/StrWriter.h`
 - **ABCD** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
@@ -28,14 +29,13 @@
 - **ASR_LOOP** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **BCC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **BCHG** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **BCLR** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- *... and 273 more nodes in this community*
+- *... and 278 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (150 shared connections)
+- [Community 2](Community_2.md) (152 shared connections)
 - [Community 8](Community_8.md) (4 shared connections)
-- [Community 109](Community_109.md) (2 shared connections)
+- [Community 109](Community_109.md) (3 shared connections)
 - [Community 63](Community_63.md) (2 shared connections)
 - [Community 26](Community_26.md) (2 shared connections)
 - [Community 16](Community_16.md) (1 shared connections)
@@ -50,7 +50,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 462 (100%)
+- EXTRACTED: 470 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

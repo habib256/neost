@@ -1,35 +1,36 @@
 # Community 761
 
-> 7 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **neost_load_state()** (5 connections) — `src/web/main_web.cpp`
-- **announceDriveA()** (4 connections) — `src/web/main_web.cpp`
-- **neost_mount_disk()** (4 connections) — `src/web/main_web.cpp`
-- **neost_rewind()** (4 connections) — `src/web/main_web.cpp`
-- **stepRewind()** (4 connections) — `src/web/main_web.cpp`
-- **Retour arrière sur le web et Android (2026-11-11)** (4 connections) — `CHANGELOG.md`
-- **neost_set_rewind()** (3 connections) — `src/web/main_web.cpp`
+- **.serialize()** (10 connections) — `src/io/UltraSatan.hpp`
+- **Pending** (6 connections) — `src/io/UltraSatan.hpp`
+- **.setInquiryName()** (5 connections) — `src/io/UltraSatan.hpp`
+- **.writeData()** (4 connections) — `src/io/UltraSatan.hpp`
+- **string** (1 connections)
+- **StateArchive** (1 connections)
+- **Clock** (1 connections) — `src/io/UltraSatan.hpp`
+- **Name** (1 connections) — `src/io/UltraSatan.hpp`
+- **None** (1 connections) — `src/io/UltraSatan.hpp`
+- **Settings** (1 connections) — `src/io/UltraSatan.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (10 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 413](Community_413.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
+- [Community 29](Community_29.md) (4 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 268](Community_268.md) (3 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/web/main_web.cpp`
+- `src/io/UltraSatan.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (86%)
-- INFERRED: 3 (14%)
+- EXTRACTED: 13 (59%)
+- INFERRED: 9 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

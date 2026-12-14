@@ -1,12 +1,13 @@
 # Community 135
 
-> 21 nodes
+> 26 nodes
 
 ## Key Concepts
 
 - **fuzz_state.cpp** (27 connections) — `tests/fuzz_state.cpp`
 - **fuzzMedia()** (15 connections) — `tests/fuzz_state.cpp`
 - **fuzzBody()** (10 connections) — `tests/fuzz_state.cpp`
+- **Rng** (7 connections) — `tests/fuzz_state.cpp`
 - **withDriveAPath()** (7 connections) — `tests/fuzz_state.cpp`
 - **fixMediaCrc()** (6 connections) — `tests/fuzz_state.cpp`
 - **makeMachine()** (6 connections) — `tests/fuzz_state.cpp`
@@ -22,20 +23,23 @@
 - **blankSt()** (3 connections) — `tests/fuzz_state.cpp`
 - **main()** (3 connections) — `tests/fuzz_state.cpp`
 - **onlyExpected()** (3 connections) — `tests/fuzz_state.cpp`
+- **.Rng()** (1 connections) — `tests/fuzz_state.cpp`
+- **.below()** (1 connections) — `tests/fuzz_state.cpp`
+- **.next()** (1 connections) — `tests/fuzz_state.cpp`
 - **string** (1 connections)
 - **unique_ptr** (1 connections)
 - **Machine** (1 connections)
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (6 shared connections)
-- [Community 780](Community_780.md) (3 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 424](Community_424.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
+- [Community 405](Community_405.md) (7 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 187](Community_187.md) (2 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,7 +47,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 70 (97%)
+- EXTRACTED: 74 (97%)
 - INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 

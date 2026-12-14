@@ -1,28 +1,29 @@
 # Community 792
 
-> 3 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **testNfHostFs()** (3 connections) — `tests/nfhostfs_logic.cpp`
-- **main()** (2 connections) — `tests/nfhostfs_main.cpp`
-- **nfhostfs_main.cpp** (2 connections) — `tests/nfhostfs_main.cpp`
+- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
+- **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
+- **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
+- **bg** (1 connections) — `src/core/HeatMapView.cpp`
+- **bgOnly** (1 connections) — `src/core/HeatMapView.cpp`
+- **flash** (1 connections) — `src/core/HeatMapView.cpp`
+- **kind** (1 connections) — `src/core/HeatMapView.cpp`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 745](Community_745.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/nfhostfs_logic.cpp`
-- `tests/nfhostfs_main.cpp`
+- `src/core/HeatMapView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (60%)
-- INFERRED: 2 (40%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,42 +1,69 @@
 # Community 740
 
-> 8 nodes
+> 45 nodes
 
 ## Key Concepts
 
+- **.reset()** (72 connections) — `src/core/Machine.hpp`
+- **.hardReset()** (62 connections) — `src/core/Machine.hpp`
+- **bus030_logic.cpp** (21 connections) — `tests/bus030_logic.cpp`
+- **stepTimes()** (19 connections) — `tests/bus030_logic.cpp`
+- **testBus030Cycles()** (18 connections) — `tests/bus030_logic.cpp`
 - **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
-- **Bus, bus error & cartouches de diagnostic** (4 connections) — `docs/IMPLEMENTED.md`
-- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
-- **Ports, cartouches et clés** (3 connections) — `docs/IMPLEMENTED.md`
-- **.supervisor()** (2 connections) — `src/core/Cpu68k.hpp`
-- **FPU MC68881** (2 connections) — `docs/IMPLEMENTED.md`
-- **Rechargement du compteur pendant VSYNC (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
-- **Réveil STOP avec HBL préarmée (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
+- **romWith()** (17 connections) — `tests/bus030_logic.cpp`
+- **expect()** (15 connections) — `tests/bus030_logic.cpp`
+- **testFalconDspStreamResume()** (12 connections) — `tests/bus030_logic.cpp`
+- **testFalconMoveCache()** (11 connections) — `tests/bus030_logic.cpp`
+- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (11 connections) — `docs/IMPLEMENTED.md`
+- **testTtSubroutineStack()** (10 connections) — `tests/bus030_logic.cpp`
+- **.setMegaSteSpeed()** (9 connections) — `src/core/Cpu68k.hpp`
+- **testFalconDspWordRead()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFieaCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFullFormatCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconOperands()** (9 connections) — `tests/bus030_logic.cpp`
+- **testTtImmediateRegister()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalcon()** (8 connections) — `tests/bus030_logic.cpp`
+- **testFalconCacheCase()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTt()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTtCompareDisplacement()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTtMovepStRam()** (8 connections) — `tests/bus030_logic.cpp`
+- **testFalconDspWordWrite()** (7 connections) — `tests/bus030_logic.cpp`
+- **Cœur & boot** (7 connections) — `docs/IMPLEMENTED.md`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 59](Community_59.md) (2 shared connections)
-- [Community 118](Community_118.md) (2 shared connections)
-- [Community 556](Community_556.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 381](Community_381.md) (1 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 471](Community_471.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
+- [Community 10](Community_10.md) (37 shared connections)
+- [Community 27](Community_27.md) (20 shared connections)
+- [Community 6](Community_6.md) (9 shared connections)
+- [Community 247](Community_247.md) (7 shared connections)
+- [Community 415](Community_415.md) (6 shared connections)
+- [Community 696](Community_696.md) (6 shared connections)
+- [Community 556](Community_556.md) (6 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 85](Community_85.md) (5 shared connections)
+- [Community 49](Community_49.md) (5 shared connections)
+- [Community 163](Community_163.md) (5 shared connections)
+- [Community 24](Community_24.md) (5 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
 - `docs/IMPLEMENTED.md`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/NEOST_VENDOR.md`
 - `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/Machine.hpp`
+- `src/io/Scc.hpp`
+- `src/io/Scu.hpp`
+- `tests/bus030_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (75%)
-- INFERRED: 7 (25%)
+- EXTRACTED: 134 (41%)
+- INFERRED: 193 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

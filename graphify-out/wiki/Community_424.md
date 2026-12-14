@@ -1,64 +1,54 @@
 # Community 424
 
-> 41 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **iterator** (27 connections)
 - **stx_absent_track_logic.cpp** (23 connections) — `tests/stx_absent_track_logic.cpp`
-- **stx_sector_dam_logic.cpp** (18 connections) — `tests/stx_sector_dam_logic.cpp`
-- **StxImage.hpp** (16 connections) — `src/io/StxImage.hpp`
-- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
-- **testStxSectorDam()** (9 connections) — `tests/stx_sector_dam_logic.cpp`
-- **KioskMenu.hpp** (9 connections) — `src/gui/KioskMenu.hpp`
-- **KioskMenu.hpp** (9 connections) — `src/gui/KioskMenu.hpp`
 - **testStxAbsentTrack()** (8 connections) — `tests/stx_absent_track_logic.cpp`
-- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
-- **KioskKey** (5 connections) — `src/gui/KioskMenu.hpp`
-- **Checks** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
-- **shared_probe.cpp** (5 connections) — `tests/shared_probe.cpp`
+- **stkeyboard_layout_logic.cpp** (7 connections) — `tests/stkeyboard_layout_logic.cpp`
+- **makeMachine()** (5 connections) — `tests/libretro_frontier_logic.cpp`
 - **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **kioskMoveKey()** (4 connections) — `src/gui/KioskMenu.hpp`
 - **formatFlux()** (4 connections) — `tests/stx_absent_track_logic.cpp`
 - **hatariCompatibleExtraBlocks()** (4 connections) — `tests/stx_absent_track_logic.cpp`
 - **sectorIs()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
+- **LogCapture** (3 connections) — `tests/state_lost_logic.cpp`
+- **testMachineReconstruct()** (3 connections) — `tests/libretro_frontier_logic.cpp`
+- **testStKeyboardLayout()** (3 connections) — `tests/stkeyboard_layout_logic.cpp`
 - **pattern()** (3 connections) — `tests/stx_absent_track_logic.cpp`
-- **formattedTrack()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
-- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- *... and 16 more nodes in this community*
+- **vector** (3 connections)
+- **check()** (2 connections) — `tests/stkeyboard_layout_logic.cpp`
+- **main()** (2 connections) — `tests/stx_absent_track_logic.cpp`
+- **.LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
+- **.~LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **unique_ptr** (1 connections)
+- **Machine** (1 connections)
+- **count** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_absent_track_logic.cpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (28 shared connections)
-- [Community 573](Community_573.md) (16 shared connections)
-- [Community 319](Community_319.md) (10 shared connections)
-- [Community 696](Community_696.md) (4 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 24](Community_24.md) (4 shared connections)
+- [Community 405](Community_405.md) (16 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 696](Community_696.md) (3 shared connections)
 - [Community 104](Community_104.md) (3 shared connections)
-- [Community 158](Community_158.md) (3 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
-- [Community 122](Community_122.md) (2 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/KioskMenu.hpp`
-- `src/io/StxImage.hpp`
-- `tests/shared_probe.cpp`
+- `tests/libretro_frontier_logic.cpp`
+- `tests/state_lost_logic.cpp`
+- `tests/stkeyboard_layout_logic.cpp`
 - `tests/stx_absent_track_logic.cpp`
-- `tests/stx_sector_dam_logic.cpp`
-- `tests/stx_writetrack_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 155 (96%)
-- INFERRED: 6 (4%)
+- EXTRACTED: 56 (95%)
+- INFERRED: 3 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---
