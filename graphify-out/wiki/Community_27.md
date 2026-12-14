@@ -1,6 +1,6 @@
 # Community 27
 
-> 182 nodes
+> 186 nodes
 
 ## Key Concepts
 
@@ -14,6 +14,7 @@
 - **.disassemble()** (10 connections) — `src/core/Cpu68k.hpp`
 - **.rebaseQuantumAndSync()** (9 connections) — `src/core/Cpu68k.hpp`
 - **Machine::rollFrameInInstruction_()** (8 connections) — `src/core/Machine.cpp`
+- **HeatAccess** (7 connections) — `src/core/Cpu68k.hpp`
 - **.setBusSpeed()** (7 connections) — `src/core/Cpu68k.hpp`
 - **Cpu68k::raiseHbl()** (7 connections) — `src/core/Cpu68k.cpp`
 - **Cpu68k::raiseVbl()** (7 connections) — `src/core/Cpu68k.cpp`
@@ -28,22 +29,21 @@
 - **.setCore()** (5 connections) — `src/core/Cpu68k.hpp`
 - **.setHeatMap()** (5 connections) — `src/core/Cpu68k.hpp`
 - **Cpu68k::Cpu68k()** (5 connections) — `src/core/Cpu68k.cpp`
-- **Cpu68k::updateIplNow()** (5 connections) — `src/core/Cpu68k.cpp`
-- *... and 157 more nodes in this community*
+- *... and 161 more nodes in this community*
 
 ## Relationships
 
-- [Community 24](Community_24.md) (19 shared connections)
-- [Community 10](Community_10.md) (18 shared connections)
+- [Community 24](Community_24.md) (21 shared connections)
+- [Community 71](Community_71.md) (19 shared connections)
+- [Community 118](Community_118.md) (17 shared connections)
+- [Community 733](Community_733.md) (15 shared connections)
 - [Community 9](Community_9.md) (15 shared connections)
-- [Community 14](Community_14.md) (15 shared connections)
-- [Community 71](Community_71.md) (13 shared connections)
-- [Community 125](Community_125.md) (13 shared connections)
-- [Community 733](Community_733.md) (12 shared connections)
-- [Community 6](Community_6.md) (11 shared connections)
-- [Community 699](Community_699.md) (9 shared connections)
-- [Community 118](Community_118.md) (9 shared connections)
+- [Community 6](Community_6.md) (13 shared connections)
+- [Community 125](Community_125.md) (12 shared connections)
+- [Community 10](Community_10.md) (11 shared connections)
 - [Community 66](Community_66.md) (9 shared connections)
+- [Community 223](Community_223.md) (9 shared connections)
+- [Community 14](Community_14.md) (9 shared connections)
 - [Community 427](Community_427.md) (9 shared connections)
 
 ## Source Files
@@ -63,7 +63,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 397 (65%)
+- EXTRACTED: 401 (65%)
 - INFERRED: 217 (35%)
 - AMBIGUOUS: 0 (0%)
 

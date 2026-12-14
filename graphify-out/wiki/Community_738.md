@@ -15,9 +15,9 @@
 - [Community 71](Community_71.md) (1 shared connections)
 - [Community 733](Community_733.md) (1 shared connections)
 - [Community 36](Community_36.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 - [Community 289](Community_289.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
+- [Community 697](Community_697.md) (1 shared connections)
 - [Community 125](Community_125.md) (1 shared connections)
 - [Community 245](Community_245.md) (1 shared connections)
 

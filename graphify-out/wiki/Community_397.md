@@ -1,43 +1,38 @@
 # Community 397
 
-> 16 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **fetch_disk.py** (16 connections) — `tools/fetch_disk.py`
-- **download()** (9 connections) — `tools/fetch_disk.py`
-- **main()** (6 connections) — `tools/fetch_disk.py`
-- **candidate_links()** (5 connections) — `tools/fetch_disk.py`
-- **find_download_links()** (5 connections) — `tools/fetch_disk.py`
-- **is_direct_link()** (4 connections) — `tools/fetch_disk.py`
-- **image_name()** (3 connections) — `tools/fetch_disk.py`
-- **is_http()** (3 connections) — `tools/fetch_disk.py`
-- **write_new()** (3 connections) — `tools/fetch_disk.py`
-- **.test_direct_link_with_query_is_direct()** (2 connections) — `tools/check_fetch_disk.py`
-- **Lien direct : le CHEMIN de l'URL finit par une extension connue (« ?dl=1 »…** (1 connections) — `tools/fetch_disk.py`
-- **Liens de téléchargement d'une page, absolus, sans doublon, en http(s) seulement…** (1 connections) — `tools/fetch_disk.py`
-- **Analyse une page planetemu avec scrapling, renvoie les liens candidats.** (1 connections) — `tools/fetch_disk.py`
-- **Nom de fichier seul d'un membre d'archive ou d'une URL, ou None s'il ne désigne…** (1 connections) — `tools/fetch_disk.py`
-- **Écrit `data` sous `name` sans JAMAIS remplacer un fichier présent : un homonyme…** (1 connections) — `tools/fetch_disk.py`
-- **urllib_parse** (1 connections)
+- **png_logic.cpp** (18 connections) — `tests/png_logic.cpp`
+- **testStructure()** (6 connections) — `tests/png_logic.cpp`
+- **testEdges()** (5 connections) — `tests/png_logic.cpp`
+- **testPng()** (5 connections) — `tests/png_logic.cpp`
+- **check()** (4 connections) — `tests/png_logic.cpp`
+- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
+- **sample()** (4 connections) — `tests/png_logic.cpp`
+- **testDeflate()** (3 connections) — `tests/png_logic.cpp`
+- **be32()** (2 connections) — `tests/png_logic.cpp`
+- **vector** (2 connections)
+- **stb_image** (2 connections)
 
 ## Relationships
 
-- [Community 478](Community_478.md) (6 shared connections)
-- [Community 19](Community_19.md) (4 shared connections)
-- [Community 565](Community_565.md) (3 shared connections)
-- [Community 435](Community_435.md) (2 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_fetch_disk.py`
-- `tools/fetch_disk.py`
+- `tests/png_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 32 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

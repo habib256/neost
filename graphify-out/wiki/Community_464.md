@@ -1,10 +1,11 @@
 # Community 464
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
 - **HostFile.cpp** (11 connections) — `src/util/HostFile.cpp`
+- **system_error** (6 connections)
 - **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
 - **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
 - **string** (4 connections)
@@ -17,8 +18,11 @@
 
 ## Relationships
 
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 319](Community_319.md) (3 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
+- [Community 693](Community_693.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
 
 ## Source Files
 
@@ -26,7 +30,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

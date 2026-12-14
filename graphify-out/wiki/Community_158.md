@@ -1,17 +1,24 @@
 # Community 158
 
-> 23 nodes
+> 41 nodes
 
 ## Key Concepts
 
 - **Rig** (26 connections) — `tests/fdc_media_change_logic.cpp`
+- **FdcRig** (22 connections) — `tests/fuzz_diskimage.cpp`
+- **.data()** (6 connections) — `tests/fuzz_diskimage.cpp`
 - **.reg()** (6 connections) — `tests/fdc_media_change_logic.cpp`
+- **.mode()** (5 connections) — `tests/fuzz_diskimage.cpp`
 - **.read()** (5 connections) — `tests/fdc_media_change_logic.cpp`
+- **.reg()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.dma()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.cmd()** (4 connections) — `tests/fuzz_diskimage.cpp`
 - **.mode()** (4 connections) — `tests/fdc_media_change_logic.cpp`
 - **.data()** (4 connections) — `tests/fdc_media_change_logic.cpp`
 - **.armIndex()** (4 connections) — `tests/fdc_media_change_logic.cpp`
 - **.select()** (3 connections) — `tests/fdc_media_change_logic.cpp`
 - **.irq()** (3 connections) — `tests/fdc_media_change_logic.cpp`
+- **.select()** (2 connections) — `tests/fuzz_diskimage.cpp`
 - **.pending()** (2 connections) — `tests/fdc_media_change_logic.cpp`
 - **.finish()** (2 connections) — `tests/fdc_media_change_logic.cpp`
 - **.address()** (2 connections) — `tests/fdc_media_change_logic.cpp`
@@ -22,28 +29,26 @@
 - **YM2149** (1 connections)
 - **bus** (1 connections) — `tests/fdc_media_change_logic.cpp`
 - **fdc** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **live** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **pulses** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 451](Community_451.md) (5 shared connections)
-- [Community 290](Community_290.md) (5 shared connections)
+- [Community 290](Community_290.md) (9 shared connections)
+- [Community 451](Community_451.md) (8 shared connections)
+- [Community 122](Community_122.md) (3 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
 - `tests/fdc_media_change_logic.cpp`
+- `tests/fuzz_diskimage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (79%)
-- INFERRED: 9 (21%)
+- EXTRACTED: 64 (82%)
+- INFERRED: 14 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

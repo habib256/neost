@@ -1,17 +1,15 @@
 # Community 189
 
-> 51 nodes
+> 49 nodes
 
 ## Key Concepts
 
 - **main_android.cpp** (55 connections) — `src/android/main_android.cpp`
 - **AndroidRoms.hpp** (24 connections) — `src/android/AndroidRoms.hpp`
 - **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
-- **AndroidMenu.cpp** (17 connections) — `src/android/AndroidMenu.cpp`
 - **string** (10 connections)
 - **parseAndroidHw()** (7 connections) — `src/android/AndroidRoms.hpp`
 - **parseAndroidRomChoice()** (7 connections) — `src/android/AndroidRoms.hpp`
-- **imgui_internal** (6 connections)
 - **AndroidMenu::refreshDrives()** (5 connections) — `src/android/AndroidMenu.cpp`
 - **androidRamBytes()** (5 connections) — `src/android/AndroidRoms.hpp`
 - **androidTrim()** (5 connections) — `src/android/AndroidRoms.hpp`
@@ -29,22 +27,24 @@
 - **androidIdIndex()** (3 connections) — `src/android/AndroidRoms.hpp`
 - **androidRomFirstOfFile()** (3 connections) — `src/android/AndroidRoms.hpp`
 - **drawScreen()** (3 connections) — `src/android/main_android.cpp`
-- *... and 26 more nodes in this community*
+- **initGl()** (3 connections) — `src/android/main_android.cpp`
+- **positionalForSdl()** (3 connections) — `src/android/main_android.cpp`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 49](Community_49.md) (25 shared connections)
-- [Community 573](Community_573.md) (21 shared connections)
+- [Community 167](Community_167.md) (15 shared connections)
+- [Community 573](Community_573.md) (14 shared connections)
 - [Community 24](Community_24.md) (11 shared connections)
-- [Community 92](Community_92.md) (6 shared connections)
-- [Community 118](Community_118.md) (6 shared connections)
-- [Community 319](Community_319.md) (6 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
+- [Community 223](Community_223.md) (9 shared connections)
+- [Community 118](Community_118.md) (7 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 92](Community_92.md) (3 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
 - [Community 594](Community_594.md) (2 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 191](Community_191.md) (1 shared connections)
+- [Community 578](Community_578.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 - [Community 478](Community_478.md) (1 shared connections)
-- [Community 699](Community_699.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 152 (91%)
-- INFERRED: 15 (9%)
+- EXTRACTED: 133 (90%)
+- INFERRED: 15 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

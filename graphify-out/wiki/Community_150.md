@@ -1,11 +1,12 @@
 # Community 150
 
-> 28 nodes
+> 29 nodes
 
 ## Key Concepts
 
 - **CrtEffectStack.cpp** (20 connections) — `src/gui/CrtEffectStack.cpp`
 - **OpenGLShader.cpp** (17 connections) — `src/gui/OpenGLShader.cpp`
+- **GlHeaders.hpp** (11 connections) — `src/gui/GlHeaders.hpp`
 - **compileShaderProgram()** (6 connections) — `src/gui/OpenGLShader.cpp`
 - **GlslDialect** (4 connections) — `src/gui/OpenGLShader.cpp`
 - **CrtEffectStack::initialize()** (4 connections) — `src/gui/CrtEffectStack.cpp`
@@ -28,27 +29,27 @@
 - **gl3** (2 connections)
 - **CrtEffectStack::CrtEffectStack()** (1 connections) — `src/gui/CrtEffectStack.cpp`
 - **shaderRunningOnGLES()** (1 connections) — `src/gui/OpenGLShader.cpp`
-- **vector** (1 connections)
-- *... and 3 more nodes in this community*
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (8 shared connections)
-- [Community 319](Community_319.md) (4 shared connections)
+- [Community 573](Community_573.md) (14 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
 - [Community 43](Community_43.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
 - [Community 423](Community_423.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/CrtEffectStack.cpp`
+- `src/gui/GlHeaders.hpp`
 - `src/gui/OpenGLShader.cpp`
 - `src/gui/OpenGLShader.h`
 
 ## Audit Trail
 
-- EXTRACTED: 61 (97%)
+- EXTRACTED: 70 (97%)
 - INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 

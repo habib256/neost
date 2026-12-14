@@ -1,6 +1,6 @@
 # Community 28
 
-> 93 nodes
+> 89 nodes
 
 ## Key Concepts
 
@@ -13,7 +13,6 @@
 - **.nextResampleWeightedN()** (6 connections) — `src/core/YM2149.hpp`
 - **.renderHost()** (6 connections) — `src/core/YM2149.hpp`
 - **.tapRaw()** (6 connections) — `src/core/YM2149.hpp`
-- **RegEvent** (5 connections) — `src/core/YM2149.hpp`
 - **.ensureMargin()** (5 connections) — `src/core/YM2149.hpp`
 - **.synthBlock()** (5 connections) — `src/core/YM2149.hpp`
 - **.synthesize()** (5 connections) — `src/core/YM2149.hpp`
@@ -28,23 +27,24 @@
 - **portALineSink_** (3 connections) — `src/core/YM2149.hpp`
 - **Socle matériel (2026-12-04)** (3 connections) — `docs/FALCON_BRINGUP.md`
 - **.envWaves()** (2 connections) — `src/core/YM2149.hpp`
-- **.select()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- *... and 68 more nodes in this community*
+- **.select()** (2 connections) — `tests/stx_absent_track_logic.cpp`
+- **.setFalconClk2()** (2 connections) — `src/core/YM2149.hpp`
+- *... and 64 more nodes in this community*
 
 ## Relationships
 
-- [Community 319](Community_319.md) (19 shared connections)
-- [Community 24](Community_24.md) (11 shared connections)
+- [Community 319](Community_319.md) (21 shared connections)
+- [Community 24](Community_24.md) (13 shared connections)
 - [Community 87](Community_87.md) (10 shared connections)
-- [Community 20](Community_20.md) (4 shared connections)
+- [Community 287](Community_287.md) (6 shared connections)
 - [Community 159](Community_159.md) (4 shared connections)
-- [Community 264](Community_264.md) (4 shared connections)
-- [Community 287](Community_287.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 167](Community_167.md) (2 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 264](Community_264.md) (3 shared connections)
+- [Community 262](Community_262.md) (2 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 625](Community_625.md) (2 shared connections)
+- [Community 158](Community_158.md) (2 shared connections)
+- [Community 290](Community_290.md) (2 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,12 +52,12 @@
 - `docs/FALCON_BRINGUP.md`
 - `src/core/YM2149.cpp`
 - `src/core/YM2149.hpp`
-- `tests/stx_data_crc_write_logic.cpp`
+- `tests/stx_absent_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 145 (67%)
-- INFERRED: 72 (33%)
+- EXTRACTED: 142 (67%)
+- INFERRED: 71 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

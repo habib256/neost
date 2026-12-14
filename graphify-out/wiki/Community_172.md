@@ -1,6 +1,6 @@
 # Community 172
 
-> 43 nodes
+> 44 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **available()** (5 connections) — `src/core/DebugReport.cpp`
 - **fpuView()** (5 connections) — `src/core/DebugReport.cpp`
 - **scuView()** (5 connections) — `src/core/DebugReport.cpp`
-- *... and 18 more nodes in this community*
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 699](Community_699.md) (23 shared connections)
-- [Community 118](Community_118.md) (10 shared connections)
-- [Community 54](Community_54.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 573](Community_573.md) (6 shared connections)
+- [Community 699](Community_699.md) (18 shared connections)
+- [Community 118](Community_118.md) (16 shared connections)
+- [Community 54](Community_54.md) (8 shared connections)
+- [Community 48](Community_48.md) (6 shared connections)
 - [Community 179](Community_179.md) (5 shared connections)
-- [Community 24](Community_24.md) (5 shared connections)
-- [Community 48](Community_48.md) (5 shared connections)
-- [Community 85](Community_85.md) (5 shared connections)
 - [Community 27](Community_27.md) (5 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
 - [Community 133](Community_133.md) (4 shared connections)
+- [Community 49](Community_49.md) (4 shared connections)
 - [Community 301](Community_301.md) (4 shared connections)
+- [Community 223](Community_223.md) (4 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
 
 ## Source Files
 
@@ -53,12 +53,13 @@
 - `src/core/DebugReport.hpp`
 - `src/core/Machine.hpp`
 - `src/gui/App.cpp`
+- `src/gui/DebugWindows.cpp`
 - `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 130 (52%)
-- INFERRED: 121 (48%)
+- EXTRACTED: 133 (52%)
+- INFERRED: 122 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,68 +1,68 @@
 # Community 79
 
-> 38 nodes
+> 78 nodes
 
 ## Key Concepts
 
-- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
-- **InputCallbacks.cpp** (21 connections) — `src/gui/InputCallbacks.cpp`
-- **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
-- **.keyEvent()** (16 connections) — `src/core/Machine.hpp`
-- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
-- **.desktopMouseMove()** (10 connections) — `src/core/Machine.hpp`
-- **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
-- **GLFWwindow** (10 connections)
-- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
-- **.desktopMouse_()** (8 connections) — `src/core/Machine.hpp`
-- **App::toggleFullscreen()** (8 connections) — `src/gui/App.cpp`
-- **.activeWidth()** (8 connections) — `src/core/Shifter.hpp`
-- **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
-- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **.peek16()** (7 connections) — `src/core/Bus.hpp`
-- **kioskPageKeys()** (7 connections) — `src/gui/AppLoop.cpp`
-- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
-- **.desktopLineABase_()** (6 connections) — `src/core/Machine.hpp`
-- **.device()** (6 connections) — `src/io/Isp1160.hpp`
-- **finishInputs()** (6 connections) — `src/gui/AppLoop.cpp`
-- **onKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **onMouseButton()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **hostButtonDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
-- *... and 13 more nodes in this community*
+- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
+- **Cas tranchés — diagnostics de terrain** (32 connections) — `docs/CASE_STUDIES.md`
+- **Machine::stepInstruction()** (12 connections) — `src/core/Machine.cpp`
+- **Machine::runFrameBody_()** (11 connections) — `src/core/Machine.cpp`
+- **.runMfpTimersTo()** (10 connections) — `src/core/Scheduler.hpp`
+- **.scanNextDue()** (9 connections) — `src/core/Scheduler.hpp`
+- **.syncTo()** (9 connections) — `src/core/Scheduler.hpp`
+- **.addStolenCycles()** (6 connections) — `src/core/Scheduler.hpp`
+- **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
+- **3. MFP 68901 (mfp.c)** (6 connections) — `docs/HATARI_MAPPING.md`
+- **StateSources** (5 connections) — `src/core/Scheduler.hpp`
+- **.updateTimers()** (5 connections) — `src/io/Mfp.hpp`
+- **.endRun()** (5 connections) — `src/core/Scheduler.hpp`
+- **.setDispatchHooks()** (5 connections) — `src/core/Scheduler.hpp`
+- **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
+- **testTtCback()** (5 connections) — `tests/tt_ciin_logic.cpp`
+- **function** (5 connections)
+- **P1 — Timing systémique (dérives d'horloge, phase CPU↔faisceau)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.beginFrame_()** (4 connections) — `src/core/Machine.hpp`
+- **.finalizeFrame_()** (4 connections) — `src/core/Machine.hpp`
+- **.ctz64()** (4 connections) — `src/core/Scheduler.hpp`
+- **.beginRun()** (3 connections) — `src/core/Scheduler.hpp`
+- **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
+- **Super Hang-On : le vrai coupable était `MFP_UpdateTimers` — que j'avais porté puis retiré le matin même (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **3.1 Ordonnanceur — du balayage linéaire au minimum tenu à jour** (3 connections) — `docs/PERFORMANCE.md`
+- *... and 53 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (18 shared connections)
-- [Community 10](Community_10.md) (13 shared connections)
-- [Community 573](Community_573.md) (11 shared connections)
-- [Community 49](Community_49.md) (6 shared connections)
-- [Community 319](Community_319.md) (5 shared connections)
-- [Community 245](Community_245.md) (4 shared connections)
-- [Community 1](Community_1.md) (3 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
-- [Community 699](Community_699.md) (3 shared connections)
-- [Community 223](Community_223.md) (3 shared connections)
-- [Community 118](Community_118.md) (3 shared connections)
-- [Community 191](Community_191.md) (3 shared connections)
+- [Community 451](Community_451.md) (28 shared connections)
+- [Community 6](Community_6.md) (17 shared connections)
+- [Community 10](Community_10.md) (9 shared connections)
+- [Community 24](Community_24.md) (7 shared connections)
+- [Community 71](Community_71.md) (6 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 163](Community_163.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
+- `CHANGELOG.md`
+- `docs/CASE_STUDIES.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/PERFORMANCE.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/Shifter.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/InputCallbacks.cpp`
-- `src/gui/KeyboardWindow.cpp`
-- `src/io/Isp1160.hpp`
-- `src/util/DesktopPointer.hpp`
+- `src/core/Scheduler.hpp`
+- `src/io/Mfp.hpp`
+- `tests/tt_ciin_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 87 (43%)
-- INFERRED: 114 (57%)
+- EXTRACTED: 130 (67%)
+- INFERRED: 63 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

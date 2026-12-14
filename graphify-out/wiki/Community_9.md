@@ -1,6 +1,6 @@
 # Community 9
 
-> 161 nodes
+> 160 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **Rig** (27 connections) — `tests/gemdos_process_logic.cpp`
 - **testMmuMapping()** (26 connections) — `tests/mmu_logic.cpp`
 - **testStateLost()** (25 connections) — `tests/state_lost_logic.cpp`
-- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
 - **Rig** (19 connections) — `tests/gemdos_snapshot_logic.cpp`
 - **.setReg()** (19 connections) — `src/core/Cpu68k.hpp`
 - **.setSr()** (18 connections) — `src/core/Cpu68k.hpp`
@@ -29,22 +28,23 @@
 - **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
 - **.MegaSteRig()** (12 connections) — `tests/blitter_rmw_logic.cpp`
 - **testMfpMmioDecode()** (12 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- *... and 136 more nodes in this community*
+- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- *... and 135 more nodes in this community*
 
 ## Relationships
 
-- [Community 24](Community_24.md) (48 shared connections)
-- [Community 733](Community_733.md) (26 shared connections)
-- [Community 319](Community_319.md) (17 shared connections)
-- [Community 451](Community_451.md) (15 shared connections)
-- [Community 14](Community_14.md) (15 shared connections)
+- [Community 24](Community_24.md) (38 shared connections)
+- [Community 733](Community_733.md) (30 shared connections)
+- [Community 451](Community_451.md) (24 shared connections)
+- [Community 405](Community_405.md) (21 shared connections)
+- [Community 71](Community_71.md) (19 shared connections)
+- [Community 292](Community_292.md) (16 shared connections)
 - [Community 27](Community_27.md) (15 shared connections)
-- [Community 71](Community_71.md) (12 shared connections)
-- [Community 292](Community_292.md) (11 shared connections)
-- [Community 405](Community_405.md) (10 shared connections)
+- [Community 14](Community_14.md) (12 shared connections)
 - [Community 430](Community_430.md) (10 shared connections)
 - [Community 380](Community_380.md) (10 shared connections)
-- [Community 49](Community_49.md) (10 shared connections)
+- [Community 221](Community_221.md) (7 shared connections)
+- [Community 487](Community_487.md) (7 shared connections)
 
 ## Source Files
 
@@ -71,8 +71,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 267 (39%)
-- INFERRED: 417 (61%)
+- EXTRACTED: 263 (39%)
+- INFERRED: 404 (61%)
 - AMBIGUOUS: 0 (0%)
 
 ---
