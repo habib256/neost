@@ -1,37 +1,39 @@
 # Community 485
 
-> 11 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **fdc_sector_size_switch_logic.cpp** (15 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **testFdcSectorSizeSwitch()** (6 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **saveImage()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **sourceImage()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.equal()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **vector** (2 connections)
-- **path** (1 connections)
-- **count** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Rig** (17 connections) — `tests/ikbd_response_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_response_logic.cpp`
+- **.due()** (2 connections) — `tests/ikbd_response_logic.cpp`
+- **.froggies()** (2 connections) — `tests/ikbd_response_logic.cpp`
+- **initializer_list** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_response_logic.cpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (6 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
+- [Community 24](Community_24.md) (5 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 437](Community_437.md) (1 shared connections)
+- [Community 711](Community_711.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 18 (82%)
+- INFERRED: 4 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

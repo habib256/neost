@@ -1,44 +1,36 @@
 # Community 464
 
-> 18 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
-- **main()** (8 connections) — `tools/run_glue_sweep.py`
-- **probe_vroom_intro_glue.py** (8 connections) — `tools/probe_vroom_intro_glue.py`
-- **main()** (7 connections) — `tools/probe_vroom_intro_glue.py`
-- **run_neost()** (5 connections) — `tools/run_glue_sweep.py`
-- **run_rtl()** (5 connections) — `tools/run_glue_sweep.py`
-- **one()** (4 connections) — `tools/run_glue_sweep.py`
-- **writes_of()** (4 connections) — `tools/run_glue_sweep.py`
-- **as_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
-- **logical_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
-- **line_pieces()** (3 connections) — `tools/run_glue_sweep.py`
-- **compare()** (2 connections) — `tools/run_glue_sweep.py`
-- **experiments()** (2 connections) — `tools/run_glue_sweep.py`
-- **rtl_plan_line()** (2 connections) — `tools/run_glue_sweep.py`
-- **Path** (1 connections)
-- **Sonde des deux séquences horizontales de l'intro Elite : NeoST et GSTMCU. Les…** (1 connections) — `tools/probe_vroom_intro_glue.py`
-- **Écritures en coordonnées de la GLUE : ligne, cycle, résolution ?, valeur.** (1 connections) — `tools/run_glue_sweep.py`
-- **Morceaux de DE (début, fin, octets) des deux lignes qui suivent, en cycles…** (1 connections) — `tools/run_glue_sweep.py`
+- **OpenDest** (11 connections) — `src/audio/MidiOutHost.hpp`
+- **Dest** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **string** (3 connections)
+- **.destinationCount()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **size_t** (2 connections)
+- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **configIndex** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **ep** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
 
 ## Relationships
 
-- [Community 244](Community_244.md) (8 shared connections)
-- [Community 478](Community_478.md) (6 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
+- [Community 671](Community_671.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/probe_vroom_intro_glue.py`
-- `tools/run_glue_sweep.py`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 19 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

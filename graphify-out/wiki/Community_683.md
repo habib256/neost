@@ -1,26 +1,26 @@
 # Community 683
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **glowBlendOff()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **glowBlendOn()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **ImDrawList** (3 connections)
-- **ImDrawCmd** (2 connections)
+- **5. Cartouche de diagnostic Atari, RTC RP5C15, SCC Z85C30** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 692](Community_692.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapCanvas.cpp`
+- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

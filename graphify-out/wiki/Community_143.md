@@ -1,63 +1,57 @@
 # Community 143
 
-> 75 nodes
+> 32 nodes
 
 ## Key Concepts
 
 - **Fpu** (56 connections) — `src/io/Fpu.hpp`
-- **Fpu.cpp** (36 connections) — `src/io/Fpu.cpp`
-- **.command()** (17 connections) — `src/io/Fpu.hpp`
 - **Ext** (14 connections) — `src/io/Fpu.hpp`
-- **.genOp()** (14 connections) — `src/io/Fpu.hpp`
-- **.encodeFmt()** (10 connections) — `src/io/Fpu.hpp`
-- **After** (9 connections) — `src/io/Fpu.hpp`
-- **.decodeFmt()** (9 connections) — `src/io/Fpu.hpp`
-- **.setIdle()** (9 connections) — `src/io/Fpu.hpp`
-- **.completeInput()** (8 connections) — `src/io/Fpu.hpp`
-- **.sfFold()** (8 connections) — `src/io/Fpu.hpp`
-- **.write8()** (8 connections) — `src/io/Fpu.hpp`
-- **.checkException()** (7 connections) — `src/io/Fpu.hpp`
-- **.read8()** (7 connections) — `src/io/Fpu.hpp`
-- **.sfStatus()** (7 connections) — `src/io/Fpu.hpp`
-- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **.armOut()** (6 connections) — `src/io/Fpu.hpp`
-- **.reset()** (6 connections) — `src/io/Fpu.hpp`
-- **.startMoveOut()** (6 connections) — `src/io/Fpu.hpp`
-- **.armIn()** (5 connections) — `src/io/Fpu.hpp`
-- **.dToExt()** (5 connections) — `src/io/Fpu.hpp`
-- **.restoreHeader()** (5 connections) — `src/io/Fpu.hpp`
-- **.romConstant()** (5 connections) — `src/io/Fpu.hpp`
-- **.setCC()** (5 connections) — `src/io/Fpu.hpp`
-- *... and 50 more nodes in this community*
+- **.toE()** (5 connections) — `src/io/Fpu.hpp`
+- **.toF()** (4 connections) — `src/io/Fpu.hpp`
+- **.extToD()** (3 connections) — `src/io/Fpu.hpp`
+- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
+- **.trace()** (2 connections) — `src/io/Fpu.hpp`
+- **.stateValid()** (2 connections) — `src/io/Fpu.hpp`
+- **.Ext()** (1 connections) — `src/io/Fpu.hpp`
+- **BASE** (1 connections) — `src/io/Fpu.hpp`
+- **buf_** (1 connections) — `src/io/Fpu.hpp`
+- **bufIn_** (1 connections) — `src/io/Fpu.hpp`
+- **bufLen_** (1 connections) — `src/io/Fpu.hpp`
+- **bufPos_** (1 connections) — `src/io/Fpu.hpp`
+- **cmd_** (1 connections) — `src/io/Fpu.hpp`
+- **END** (1 connections) — `src/io/Fpu.hpp`
+- **excVector_** (1 connections) — `src/io/Fpu.hpp`
+- **man** (1 connections) — `src/io/Fpu.hpp`
+- **pad_** (1 connections) — `src/io/Fpu.hpp`
+- **se** (1 connections) — `src/io/Fpu.hpp`
+- **fp_** (1 connections) — `src/io/Fpu.hpp`
+- **fpcr_** (1 connections) — `src/io/Fpu.hpp`
+- **fpiar_** (1 connections) — `src/io/Fpu.hpp`
+- **fpsr_** (1 connections) — `src/io/Fpu.hpp`
+- **latch_** (1 connections) — `src/io/Fpu.hpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (6 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 15](Community_15.md) (5 shared connections)
-- [Community 79](Community_79.md) (4 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
+- [Community 153](Community_153.md) (32 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
 - [Community 697](Community_697.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
+- [Community 15](Community_15.md) (2 shared connections)
+- [Community 619](Community_619.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 621](Community_621.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `src/core/Bus.hpp`
-- `src/io/Fpu.cpp`
 - `src/io/Fpu.hpp`
-- `tests/cpu_glue_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 143 (71%)
-- INFERRED: 58 (29%)
+- EXTRACTED: 70 (90%)
+- INFERRED: 8 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

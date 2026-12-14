@@ -1,15 +1,16 @@
 # Community 225
 
-> 17 nodes
+> 18 nodes
 
 ## Key Concepts
 
 - **Falcon030** (18 connections) — `docs/FALCON_BRINGUP.md`
-- **Cycles de bus du 68030** (5 connections) — `docs/FALCON_BRINGUP.md`
+- **.restoreFalconLines()** (4 connections) — `src/io/Mfp.hpp`
 - **Falcon à 68040 générique** (4 connections) — `docs/FALCON_BRINGUP.md`
 - **Audio CD** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Démarrer jusqu’au bureau** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Lecteur de CD-ROM** (2 connections) — `docs/FALCON_BRINGUP.md`
+- **Sauvegardes d’état** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Ce que montre le banc (2026-12-05)** (1 connections) — `docs/FALCON_BRINGUP.md`
 - **Critères de clôture du premier jalon** (1 connections) — `docs/FALCON_BRINGUP.md`
 - **Diagnostiquer un défaut intermittent dans Lockup** (1 connections) — `docs/FALCON_BRINGUP.md`
@@ -24,27 +25,27 @@
 
 ## Relationships
 
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 112](Community_112.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 128](Community_128.md) (1 shared connections)
-- [Community 233](Community_233.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
+- [Community 162](Community_162.md) (1 shared connections)
 - [Community 133](Community_133.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
 - [Community 357](Community_357.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 556](Community_556.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/FALCON_BRINGUP.md`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (82%)
-- INFERRED: 5 (18%)
+- EXTRACTED: 24 (86%)
+- INFERRED: 4 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

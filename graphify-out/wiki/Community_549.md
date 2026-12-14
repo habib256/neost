@@ -1,37 +1,34 @@
 # Community 549
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **neost_load_state()** (5 connections) — `src/web/main_web.cpp`
-- **announceDriveA()** (4 connections) — `src/web/main_web.cpp`
-- **neost_mount_disk()** (4 connections) — `src/web/main_web.cpp`
-- **neost_rewind()** (4 connections) — `src/web/main_web.cpp`
-- **onKey()** (4 connections) — `src/web/main_web.cpp`
-- **stepRewind()** (4 connections) — `src/web/main_web.cpp`
-- **Retour arrière sur le web et Android (2026-11-11)** (4 connections) — `CHANGELOG.md`
-- **neost_set_rewind()** (3 connections) — `src/web/main_web.cpp`
+- **Action** (12 connections) — `src/io/FalconIde.hpp`
+- **BlockIn** (1 connections) — `src/io/FalconIde.hpp`
+- **BlockOut** (1 connections) — `src/io/FalconIde.hpp`
+- **BlockWritten** (1 connections) — `src/io/FalconIde.hpp`
+- **Complete** (1 connections) — `src/io/FalconIde.hpp`
+- **None** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketChunk** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketDone** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketExec** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketReady** (1 connections) — `src/io/FalconIde.hpp`
+- **ResetDone** (1 connections) — `src/io/FalconIde.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (11 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 413](Community_413.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
+- [Community 217](Community_217.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/web/main_web.cpp`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (88%)
-- INFERRED: 3 (12%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,39 +1,41 @@
 # Community 503
 
-> 9 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **4. Ce qui RESTE — l'angle « précision cycle »** (8 connections) — `docs/CYCLE_ACCURACY.md`
-- **.commitScanline()** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::commitLinesBeforeBeam()** (4 connections) — `src/core/VideoCounter.cpp`
-- **P1 — Registres vidéo STE : 2 restes** (2 connections) — `docs/CYCLE_ACCURACY.md`
-- **P2 — Restes vidéo « plan »** (2 connections) — `docs/CYCLE_ACCURACY.md`
-- **P3 — Précision « démos extrêmes »** (2 connections) — `docs/CYCLE_ACCURACY.md`
-- **✅ Beam-sync : CLOS (2026-07-09, complété 2026-08-06) — ex-P1 de tête** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **P2 — Blitter non-hog (`blitter.c:251,395`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **P3 — Horloges & divers** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
+- **follow()** (8 connections) — `tests/hog_rig.hpp`
+- **unpark()** (7 connections) — `tests/hog_rig.hpp`
+- **park()** (6 connections) — `tests/hog_rig.hpp`
+- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
+- **bare()** (5 connections) — `tests/hog_rig.hpp`
+- **boot()** (5 connections) — `tests/hog_rig.hpp`
+- **Machine** (5 connections)
+- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
+- **resign()** (3 connections) — `tests/hog_rig.hpp`
+- **vector** (3 connections)
+- **unique_ptr** (2 connections)
 
 ## Relationships
 
-- [Community 242](Community_242.md) (2 shared connections)
-- [Community 5](Community_5.md) (2 shared connections)
-- [Community 332](Community_332.md) (2 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 289](Community_289.md) (1 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 744](Community_744.md) (5 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/CYCLE_ACCURACY.md`
-- `src/core/Shifter.hpp`
-- `src/core/VideoCounter.cpp`
+- `tests/hog_rig.hpp`
+- `tests/state_refusal_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 28 (65%)
+- INFERRED: 15 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

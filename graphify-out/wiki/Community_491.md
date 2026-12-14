@@ -1,37 +1,39 @@
 # Community 491
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **stx_deleted_track_logic.cpp** (16 connections) — `tests/stx_deleted_track_logic.cpp`
-- **testStxDeletedTrack()** (7 connections) — `tests/stx_deleted_track_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_deleted_track_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
-- **formattedTrack()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **main()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **vector** (1 connections)
-- **count** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **failures** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **Convergence Moira ↔ WinUAE — chantier « full timing-engine » (beam-sync)** (10 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- **7. CHANTIER RESTANT (plus de deadlock, mais EL scramble en jeu)** (4 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- **⭐ ÉTAT COURANT (posé le 2026-08-27 — lire CECI avant tout le reste)** (4 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- **.cyclesIntoInstr()** (3 connections) — `src/core/Cpu68k.hpp`
+- **1. L'outil n°1 — harnais différentiel de cycles (Moira ↔ WinUAE)** (2 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- **2. Carte des divergences (source-grounded, 3 agents — file:line des DEUX côtés)** (1 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- **3. Vérités MESURÉES cette session (corrigent la mémoire)** (1 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- **4. Implémenté (RAM_SLOT+IACK DÉFAUT ON depuis 2026-06-17 ; toggle via `=0`)** (1 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- **5. ✅ CONVERGENCE INSTRUCTION — COMPLÈTE (validée par workflow 6 classes)** (1 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- **6. ✅ FONDATION CORRIGÉE — dispatch BLOC (Enchanted Land DÉBLOQUÉ)** (1 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- **8. 🎯 PLAN D'ATTAQUE COORDONNÉ (refonte beam-sync) — pour la prochaine passe** (1 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- **(archive) Sous-problèmes d'entrée d'IRQ — désormais RAFFINEMENTS, plus des blocages** (1 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (6 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
-- [Community 169](Community_169.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 272](Community_272.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_deleted_track_logic.cpp`
+- `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 12 (67%)
+- INFERRED: 6 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

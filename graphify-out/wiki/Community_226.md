@@ -1,51 +1,56 @@
 # Community 226
 
-> 25 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **r9 — Accélérateurs 68040 et 68060 du Falcon030 : étude de faisabilité** (8 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **2. TOS et ROM** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **5. Manques dans Moira (épingle `5011f37f` + patches NeoST)** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **7. Synthèse** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **1. Inventaire des cartes** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **3. Documents constructeurs et sources primaires** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **4. Ce que font les autres émulateurs** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **7.2 Scénarios — lots ordonnés (effort relatif = estimation, pas une mesure)** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **ETUDE_ACCELERATEURS_FALCON_040_060.md** (2 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **5.a Modèles** (2 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **5.b Le 68040 dans Moira, point par point** (2 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **1.1 Cartes retenues** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **1.2 Cartes écartées** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **2.1 Firmware des cartes** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **2.2 EmuTOS @ `05285e510226c5ca4258376b8aed120cd02278a4` (2026-11-27), grade [C] (source de ROM)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **2.3 FreeMiNT @ `428c9f2f` (2026-12-03), grade [C]** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **2.4 Licences des paquets Motorola, grade [B] (notice d'origine reproduite)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **3.1 Motorola (téléchargés)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **3.2 Cartes** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **4.1 Hatari @ `36a8acf0` (cœur CPU = WinUAE embarqué, `src/cpu/`)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **4.2 MAME, WinUAE, Aranym, Musashi, Moira amont (lus par `gh api`)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **5.d Tests disponibles** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **7.1 Ce qui est établi (avec source)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **7.3 Recommandation (estimation de l'auteur)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **7.4 Ce qui n'a pas pu être vérifié** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **Crossbar.hpp** (13 connections) — `src/core/Crossbar.hpp`
+- **Dsp56001.hpp** (13 connections) — `src/io/Dsp56001.hpp`
+- **Crossbar.hpp** (12 connections) — `src/core/Crossbar.hpp`
+- **Dsp56001Core.hpp** (10 connections) — `src/io/Dsp56001Core.hpp`
+- **DspSsiLink** (9 connections) — `src/io/Dsp56001.hpp`
+- **Dsp56001.hpp** (9 connections) — `src/io/Dsp56001.hpp`
+- **FalconTrace.hpp** (8 connections) — `src/core/FalconTrace.hpp`
+- **snap.hpp** (6 connections) — `tools/dsp_lockstep/snap.hpp`
+- **climits** (5 connections)
+- **StateArchive** (2 connections) — `src/core/Crossbar.hpp`
+- **StateArchive** (2 connections) — `src/io/Dsp56001.hpp`
+- **Dsp56001** (1 connections) — `tools/dsp_lockstep/snap.hpp`
+- **.~DspSsiLink()** (1 connections) — `src/io/Dsp56001.hpp`
+- **hostIrq()** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **dsp_core** (1 connections)
+- **dsp_cpu** (1 connections)
+- **opnames** (1 connections)
 
 ## Relationships
 
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 63](Community_63.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 573](Community_573.md) (16 shared connections)
+- [Community 405](Community_405.md) (15 shared connections)
+- [Community 709](Community_709.md) (15 shared connections)
+- [Community 133](Community_133.md) (5 shared connections)
+- [Community 127](Community_127.md) (5 shared connections)
+- [Community 179](Community_179.md) (3 shared connections)
+- [Community 77](Community_77.md) (3 shared connections)
+- [Community 31](Community_31.md) (2 shared connections)
+- [Community 128](Community_128.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 508](Community_508.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- `src/core/Crossbar.hpp`
+- `src/core/FalconTrace.hpp`
+- `src/io/Dsp56001.hpp`
+- `src/io/Dsp56001Core.hpp`
+- `tools/dsp_lockstep/dsp_lockstep.cpp`
+- `tools/dsp_lockstep/snap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (87%)
-- INFERRED: 4 (13%)
+- EXTRACTED: 102 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

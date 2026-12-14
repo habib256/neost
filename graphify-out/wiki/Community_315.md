@@ -1,12 +1,12 @@
 # Community 315
 
-> 35 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **watchrange_logic.cpp** (30 connections) — `tests/watchrange_logic.cpp`
-- **check()** (12 connections) — `tests/watchrange_logic.cpp`
-- **testWatchRanges()** (12 connections) — `tests/watchrange_logic.cpp`
+- **watchrange_logic.cpp** (32 connections) — `tests/watchrange_logic.cpp`
+- **check()** (13 connections) — `tests/watchrange_logic.cpp`
+- **testWatchRanges()** (13 connections) — `tests/watchrange_logic.cpp`
 - **runStops()** (11 connections) — `tests/watchrange_logic.cpp`
 - **boot()** (10 connections) — `tests/watchrange_logic.cpp`
 - **stopsAt()** (10 connections) — `tests/watchrange_logic.cpp`
@@ -28,8 +28,8 @@
 - **bootRom()** (3 connections) — `tests/watchrange_logic.cpp`
 - **loopProgram()** (3 connections) — `tests/watchrange_logic.cpp`
 - **testAddressOrSymbol()** (3 connections) — `tests/watchrange_logic.cpp`
-- **testSpec()** (3 connections) — `tests/watchrange_logic.cpp`
-- *... and 10 more nodes in this community*
+- **testMemorySearch()** (3 connections) — `tests/watchrange_logic.cpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
@@ -38,7 +38,8 @@
 - [Community 573](Community_573.md) (2 shared connections)
 - [Community 415](Community_415.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 - [Community 416](Community_416.md) (1 shared connections)
 
 ## Source Files
@@ -47,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 105 (96%)
+- EXTRACTED: 109 (96%)
 - INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 

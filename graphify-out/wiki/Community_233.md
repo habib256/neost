@@ -1,63 +1,55 @@
 # Community 233
 
-> 53 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Videl.cpp** (63 connections) — `src/core/Videl.cpp`
-- **LineMode** (14 connections) — `src/core/Videl.hpp`
-- **.renderRow()** (12 connections) — `src/core/Videl.hpp`
-- **.renderPixels()** (11 connections) — `src/core/Videl.hpp`
-- **.currentMode()** (10 connections) — `src/core/Videl.hpp`
-- **.startLine()** (10 connections) — `src/core/Videl.hpp`
-- **.borderColor()** (9 connections) — `src/core/Videl.hpp`
-- **.lineFetch()** (8 connections) — `src/core/Videl.hpp`
-- **.lineSpan()** (8 connections) — `src/core/Videl.hpp`
-- **.ramWait16()** (8 connections) — `src/core/Videl.hpp`
-- **Videl::counter()** (8 connections) — `src/core/Videl.cpp`
-- **Videl::paintBorders()** (8 connections) — `src/core/Videl.cpp`
-- **.bppOf()** (7 connections) — `src/core/Videl.hpp`
-- **.verticalFlags()** (7 connections) — `src/core/Videl.hpp`
-- **.lineIsFrame()** (7 connections) — `src/core/Videl.hpp`
-- **fill()** (7 connections) — `src/core/Videl.cpp`
-- **.lineAdvance()** (6 connections) — `src/core/Videl.hpp`
-- **.lineDisplayed()** (6 connections) — `src/core/Videl.hpp`
-- **.locate()** (6 connections) — `src/core/Videl.hpp`
-- **.pictureHorizontalSpan()** (6 connections) — `src/core/Videl.hpp`
-- **.renderAll()** (6 connections) — `src/core/Videl.hpp`
-- **Shifter::finishVidelFrame()** (6 connections) — `src/core/Shifter.cpp`
-- **beam_** (6 connections) — `src/core/Videl.hpp`
-- **.beamInDe()** (5 connections) — `src/core/Videl.hpp`
-- **.lineAddress()** (5 connections) — `src/core/Videl.hpp`
-- *... and 28 more nodes in this community*
+- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
+- **7. Bus, mémoire, bus error — `Bus.cpp` ↔ `ioMem*.c`, `cpu/memory.c`, `stMemory.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.rdMfp()** (7 connections) — `src/core/Bus.hpp`
+- **kHblOff()** (7 connections) — `src/core/Machine.cpp`
+- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.wrMfp()** (6 connections) — `src/core/Bus.hpp`
+- **.addPsgWaitCycles()** (5 connections) — `src/core/Cpu68k.hpp`
+- **Faux positifs** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **docs/HATARI_DIVERGENCES.md** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.addMfpWaitCycles()** (2 connections) — `src/core/Cpu68k.hpp`
+- **Commentaires code (signalés au passage)** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **DEV.md** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **CHANGELOG.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **docs/CYCLE_ACCURACY.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **TODO.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 162](Community_162.md) (43 shared connections)
-- [Community 170](Community_170.md) (21 shared connections)
-- [Community 303](Community_303.md) (8 shared connections)
-- [Community 193](Community_193.md) (7 shared connections)
-- [Community 319](Community_319.md) (4 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 357](Community_357.md) (2 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
+- [Community 14](Community_14.md) (9 shared connections)
+- [Community 27](Community_27.md) (6 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
+- [Community 410](Community_410.md) (1 shared connections)
+- [Community 272](Community_272.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/CASE_STUDIES.md`
-- `docs/FALCON_BRINGUP.md`
-- `src/core/Shifter.cpp`
-- `src/core/Videl.cpp`
-- `src/core/Videl.hpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 154 (71%)
-- INFERRED: 62 (29%)
+- EXTRACTED: 26 (47%)
+- INFERRED: 29 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

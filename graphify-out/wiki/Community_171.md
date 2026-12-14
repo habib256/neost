@@ -1,6 +1,6 @@
 # Community 171
 
-> 23 nodes
+> 27 nodes
 
 ## Key Concepts
 
@@ -19,26 +19,29 @@
 - **readFile()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stImage()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stxReadOnlyCase()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **TempDir** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stxImage()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **bareMachine()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **vector** (4 connections)
 - **noDiskCases()** (3 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.~TempDir()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **path** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.TempDir()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **.equal()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **unique_ptr** (1 connections)
-- **count** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (8 shared connections)
-- [Community 24](Community_24.md) (6 shared connections)
+- [Community 127](Community_127.md) (8 shared connections)
 - [Community 235](Community_235.md) (6 shared connections)
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 499](Community_499.md) (3 shared connections)
+- [Community 499](Community_499.md) (4 shared connections)
+- [Community 711](Community_711.md) (4 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
 - [Community 304](Community_304.md) (3 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 704](Community_704.md) (2 shared connections)
-- [Community 751](Community_751.md) (2 shared connections)
+- [Community 696](Community_696.md) (2 shared connections)
+- [Community 415](Community_415.md) (2 shared connections)
 - [Community 212](Community_212.md) (2 shared connections)
 - [Community 478](Community_478.md) (2 shared connections)
 - [Community 69](Community_69.md) (2 shared connections)
@@ -49,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 116 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 120 (98%)
+- INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

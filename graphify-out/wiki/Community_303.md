@@ -1,42 +1,40 @@
 # Community 303
 
-> 17 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **LineTiming** (29 connections) — `src/core/Videl.hpp`
-- **.linePixel()** (3 connections) — `src/core/Videl.hpp`
-- **clk25** (1 connections) — `src/core/Videl.hpp`
-- **cycles** (1 connections) — `src/core/Videl.hpp`
-- **deEnd** (1 connections) — `src/core/Videl.hpp`
-- **deStart** (1 connections) — `src/core/Videl.hpp`
-- **div** (1 connections) — `src/core/Videl.hpp`
-- **flags** (1 connections) — `src/core/Videl.hpp`
-- **hEnd** (1 connections) — `src/core/Videl.hpp`
-- **hStart** (1 connections) — `src/core/Videl.hpp`
-- **pixDen** (1 connections) — `src/core/Videl.hpp`
-- **pixels** (1 connections) — `src/core/Videl.hpp`
-- **pixNum** (1 connections) — `src/core/Videl.hpp`
-- **start** (1 connections) — `src/core/Videl.hpp`
-- **units** (1 connections) — `src/core/Videl.hpp`
-- **visEnd** (1 connections) — `src/core/Videl.hpp`
-- **visStart** (1 connections) — `src/core/Videl.hpp`
+- **FatImage** (16 connections) — `tests/selftest_logic.cpp`
+- **.fat()** (4 connections) — `tests/selftest_logic.cpp`
+- **.folder()** (4 connections) — `tests/selftest_logic.cpp`
+- **.entry()** (3 connections) — `tests/selftest_logic.cpp`
+- **.file()** (3 connections) — `tests/selftest_logic.cpp`
+- **.catalog()** (3 connections) — `tests/selftest_logic.cpp`
+- **.pick()** (3 connections) — `tests/selftest_logic.cpp`
+- **vector** (3 connections)
+- **.FatImage()** (2 connections) — `tests/selftest_logic.cpp`
+- **.autoFolder()** (2 connections) — `tests/selftest_logic.cpp`
+- **.bootable()** (1 connections) — `tests/selftest_logic.cpp`
+- **img** (1 connections) — `tests/selftest_logic.cpp`
+- **kData** (1 connections) — `tests/selftest_logic.cpp`
+- **kRoot** (1 connections) — `tests/selftest_logic.cpp`
+- **next** (1 connections) — `tests/selftest_logic.cpp`
+- **slot** (1 connections) — `tests/selftest_logic.cpp`
 
 ## Relationships
 
-- [Community 233](Community_233.md) (8 shared connections)
-- [Community 193](Community_193.md) (2 shared connections)
-- [Community 162](Community_162.md) (2 shared connections)
-- [Community 332](Community_332.md) (1 shared connections)
+- [Community 696](Community_696.md) (3 shared connections)
+- [Community 246](Community_246.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 27 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

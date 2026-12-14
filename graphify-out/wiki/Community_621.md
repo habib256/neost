@@ -1,30 +1,35 @@
 # Community 621
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
-- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
-- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
-- **touchRight()** (5 connections) — `src/web/main_web.cpp`
-- **neost_touch_buttons()** (4 connections) — `src/web/main_web.cpp`
-- **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
+- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **.reset()** (6 connections) — `src/io/Fpu.hpp`
+- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
+- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
+- **Machine** (2 connections)
+- **unique_ptr** (1 connections)
 
 ## Relationships
 
-- [Community 68](Community_68.md) (9 shared connections)
-- [Community 668](Community_668.md) (2 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
+- [Community 153](Community_153.md) (4 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
+- [Community 143](Community_143.md) (1 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/io/Fpu.hpp`
+- `tests/cpu_glue_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 16 (73%)
+- INFERRED: 6 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

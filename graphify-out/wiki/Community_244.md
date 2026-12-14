@@ -1,78 +1,78 @@
 # Community 244
 
-> 177 nodes
+> 129 nodes
 
 ## Key Concepts
 
-- **sys** (181 connections)
-- **pathlib** (150 connections)
 - **json** (108 connections)
-- **zipfile** (36 connections)
 - **io** (30 connections)
-- **test_timing_oracle.py** (23 connections) — `tools/test_timing_oracle.py`
-- **check_net_helpers.py** (19 connections) — `tools/check_net_helpers.py`
+- **run_all.py** (22 connections) — `tools/run_all.py`
 - **contextlib** (19 connections)
-- **check_shell_tools.py** (16 connections) — `tools/check_shell_tools.py`
+- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
+- **run_spec512_truth.py** (18 connections) — `tools/run_spec512_truth.py`
+- **rank_unknowns.py** (17 connections) — `tools/rank_unknowns.py`
 - **check_suite_result.py** (16 connections) — `tools/check_suite_result.py`
-- **fetch_disk.py** (16 connections) — `tools/fetch_disk.py`
-- **import_floppy_dats.py** (16 connections) — `tools/import_floppy_dats.py`
-- **unittest** (16 connections)
-- **check_fetch_disk.py** (15 connections) — `tools/check_fetch_disk.py`
-- **inspect_badmood.py** (15 connections) — `tools/inspect_badmood.py`
-- **make_private_archives.py** (15 connections) — `tools/make_private_archives.py`
 - **run_cyclebench.py** (15 connections) — `tools/run_cyclebench.py`
 - **run_game_replay.py** (15 connections) — `tools/run_game_replay.py`
-- **import_demozoo.py** (14 connections) — `tools/import_demozoo.py`
+- **main()** (14 connections) — `tools/run_spec512_truth.py`
 - **collections** (14 connections)
-- **check_atari_legend.py** (13 connections) — `tools/check_atari_legend.py`
-- **check_doc_claims.py** (13 connections) — `tools/check_doc_claims.py`
 - **fetch_etalons.py** (13 connections) — `tools/fetch_etalons.py`
 - **check_cyclebench.py** (12 connections) — `tools/check_cyclebench.py`
-- **check_demozoo.py** (12 connections) — `tools/check_demozoo.py`
-- *... and 152 more nodes in this community*
+- **check_floppy_dats.py** (12 connections) — `tools/check_floppy_dats.py`
+- **check_perfbench.py** (12 connections) — `tools/check_perfbench.py`
+- **unittest_mock** (12 connections)
+- **report_cases()** (11 connections) — `tools/suite_result.py`
+- **check_spec512_verdicts.py** (10 connections) — `tools/check_spec512_verdicts.py`
+- **suite_result.py** (10 connections) — `tools/suite_result.py`
+- **check_game_replays.py** (9 connections) — `tools/check_game_replays.py`
+- **check_gemdos_ab.py** (9 connections) — `tools/check_gemdos_ab.py`
+- **main()** (8 connections) — `tools/run_all.py`
+- **play()** (8 connections) — `tools/run_game_replay.py`
+- **main()** (8 connections) — `tools/run_glue_sweep.py`
+- *... and 104 more nodes in this community*
 
 ## Relationships
 
-- [Community 478](Community_478.md) (126 shared connections)
-- [Community 3](Community_3.md) (48 shared connections)
-- [Community 327](Community_327.md) (47 shared connections)
-- [Community 565](Community_565.md) (45 shared connections)
-- [Community 18](Community_18.md) (38 shared connections)
-- [Community 19](Community_19.md) (36 shared connections)
-- [Community 39](Community_39.md) (33 shared connections)
-- [Community 175](Community_175.md) (30 shared connections)
-- [Community 32](Community_32.md) (21 shared connections)
-- [Community 204](Community_204.md) (14 shared connections)
-- [Community 61](Community_61.md) (14 shared connections)
-- [Community 23](Community_23.md) (12 shared connections)
+- [Community 478](Community_478.md) (58 shared connections)
+- [Community 18](Community_18.md) (25 shared connections)
+- [Community 538](Community_538.md) (23 shared connections)
+- [Community 327](Community_327.md) (22 shared connections)
+- [Community 533](Community_533.md) (21 shared connections)
+- [Community 565](Community_565.md) (16 shared connections)
+- [Community 39](Community_39.md) (14 shared connections)
+- [Community 19](Community_19.md) (10 shared connections)
+- [Community 97](Community_97.md) (8 shared connections)
+- [Community 175](Community_175.md) (7 shared connections)
+- [Community 42](Community_42.md) (7 shared connections)
+- [Community 214](Community_214.md) (7 shared connections)
 
 ## Source Files
 
-- `linux/src/mkinitrd.py`
-- `tools/audit_citations.py`
-- `tools/check_atari_legend.py`
+- `CHANGELOG.md`
 - `tools/check_compare_titles.py`
 - `tools/check_cyclebench.py`
-- `tools/check_demozoo.py`
-- `tools/check_doc_anchors.py`
-- `tools/check_doc_claims.py`
 - `tools/check_env_locks.py`
 - `tools/check_fetch_disk.py`
 - `tools/check_floppy_dats.py`
 - `tools/check_game_replays.py`
 - `tools/check_gemdos_ab.py`
-- `tools/check_hd_image.py`
-- `tools/check_net_helpers.py`
 - `tools/check_perfbench.py`
-- `tools/check_shell_tools.py`
 - `tools/check_spec512_verdicts.py`
 - `tools/check_suite_result.py`
-- `tools/fetch_disk.py`
+- `tools/check_warum_dsp_trace.py`
+- `tools/fetch_etalons.py`
+- `tools/probe_vroom_intro_glue.py`
+- `tools/rank_unknowns.py`
+- `tools/run_all.py`
+- `tools/run_cyclebench.py`
+- `tools/run_game_replay.py`
+- `tools/run_glue_sweep.py`
+- `tools/run_spec512_truth.py`
 
 ## Audit Trail
 
-- EXTRACTED: 983 (99%)
-- INFERRED: 5 (1%)
+- EXTRACTED: 507 (98%)
+- INFERRED: 8 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

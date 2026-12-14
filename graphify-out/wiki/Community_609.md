@@ -1,37 +1,39 @@
 # Community 609
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **RELEASES_PASSEES.md** (8 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **0.6.3.md** (2 connections) — `docs/release-notes/0.6.3.md`
-- **0.6.4.md** (2 connections) — `docs/release-notes/0.6.4.md`
-- **0.6.5.md** (2 connections) — `docs/release-notes/0.6.5.md`
-- **0.7.0.md** (2 connections) — `docs/release-notes/0.7.0.md`
-- **0.7.2.md** (2 connections) — `docs/release-notes/0.7.2.md`
-- **NeoST 0.6.3 — NetUSBee USB and built-in networking** (1 connections) — `docs/release-notes/0.6.3.md`
-- **NeoST 0.6.4** (1 connections) — `docs/release-notes/0.6.4.md`
-- **NeoST 0.6.5** (1 connections) — `docs/release-notes/0.6.5.md`
+- **FdcSound** (14 connections) — `src/io/Fdc.hpp`
+- **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
+- **Index** (1 connections) — `src/io/Fdc.hpp`
+- **MotorOff** (1 connections) — `src/io/Fdc.hpp`
+- **MotorOn** (1 connections) — `src/io/Fdc.hpp`
+- **Seek** (1 connections) — `src/io/Fdc.hpp`
+- **Step** (1 connections) — `src/io/Fdc.hpp`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (4 shared connections)
-- [Community 369](Community_369.md) (1 shared connections)
+- [Community 296](Community_296.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 256](Community_256.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 96](Community_96.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 419](Community_419.md) (1 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/RELEASES_PASSEES.md`
-- `docs/release-notes/0.6.3.md`
-- `docs/release-notes/0.6.4.md`
-- `docs/release-notes/0.6.5.md`
-- `docs/release-notes/0.7.0.md`
-- `docs/release-notes/0.7.2.md`
+- `src/audio/DriveSound.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (82%)
+- INFERRED: 3 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

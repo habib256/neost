@@ -1,46 +1,53 @@
 # Community 214
 
-> 19 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Reader::SevenZip** (16 connections) — `src/util/Archive.cpp`
-- **MemInStream** (8 connections) — `src/util/Archive.cpp`
-- **LookToRead2_CreateVTable()** (3 connections) — `extern/lzma/7zStream.c`
-- **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
-- **size** (2 connections) — `src/util/Archive.cpp`
-- **Byte** (1 connections)
-- **CSzArEx** (1 connections)
-- **ISeekInStream** (1 connections)
-- **data** (1 connections) — `src/util/Archive.cpp`
-- **pos** (1 connections) — `src/util/Archive.cpp`
-- **vt** (1 connections) — `src/util/Archive.cpp`
-- **blockIndex** (1 connections) — `src/util/Archive.cpp`
-- **db** (1 connections) — `src/util/Archive.cpp`
-- **look** (1 connections) — `src/util/Archive.cpp`
-- **lookBuf** (1 connections) — `src/util/Archive.cpp`
-- **mem** (1 connections) — `src/util/Archive.cpp`
-- **outBuffer** (1 connections) — `src/util/Archive.cpp`
-- **outBufferSize** (1 connections) — `src/util/Archive.cpp`
-- **UInt32** (1 connections)
+- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
+- **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
+- **default_module()** (10 connections) — `tools/run_libretro.py`
+- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
+- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
+- **main()** (7 connections) — `tools/libretro_corpus.py`
+- **worker()** (7 connections) — `tools/libretro_sync_campaign.py`
+- **multiprocessing** (7 connections)
+- **apply()** (5 connections) — `tools/libretro_sync_campaign.py`
+- **h()** (5 connections) — `tools/libretro_sync_campaign.py`
+- **run_runahead()** (5 connections) — `tools/libretro_sync_campaign.py`
+- **make_core()** (4 connections) — `tools/libretro_sync_campaign.py`
+- **run_plain()** (4 connections) — `tools/libretro_sync_campaign.py`
+- **main()** (4 connections) — `tools/run_libretro.py`
+- **inputs()** (3 connections) — `tools/libretro_sync_campaign.py`
+- **contact_sheet()** (2 connections) — `tools/libretro_corpus.py`
+- **Campagne de compatibilité du cœur libretro sur une collection de disquettes.…** (1 connections) — `tools/libretro_corpus.py`
+- **Anticipation simulée ; rend la première trame où la RAM diffère de `ref`, ou…** (1 connections) — `tools/libretro_sync_campaign.py`
+- **Campagne de synchronisation du cœur libretro sur une collection de disquettes.…** (1 connections) — `tools/libretro_sync_campaign.py`
+- **Entrées, fonction de la trame seule : de quoi passer des écrans titres (Espace,…** (1 connections) — `tools/libretro_sync_campaign.py`
 
 ## Relationships
 
-- [Community 376](Community_376.md) (6 shared connections)
-- [Community 285](Community_285.md) (2 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
-- [Community 575](Community_575.md) (1 shared connections)
+- [Community 478](Community_478.md) (13 shared connections)
+- [Community 244](Community_244.md) (7 shared connections)
+- [Community 81](Community_81.md) (6 shared connections)
+- [Community 18](Community_18.md) (5 shared connections)
+- [Community 39](Community_39.md) (4 shared connections)
+- [Community 80](Community_80.md) (3 shared connections)
+- [Community 646](Community_646.md) (3 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 533](Community_533.md) (2 shared connections)
+- [Community 538](Community_538.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zStream.c`
-- `extern/lzma/7zTypes.h`
-- `src/util/Archive.cpp`
+- `tools/libretro_corpus.py`
+- `tools/libretro_sync_campaign.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 82 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

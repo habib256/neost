@@ -1,13 +1,11 @@
 # Community 282
 
-> 20 nodes
+> 18 nodes
 
 ## Key Concepts
 
 - **FdcRig** (16 connections) — `tests/selftest_logic.cpp`
 - **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
-- **.run()** (6 connections) — `tests/selftest_logic.cpp`
-- **.send()** (4 connections) — `tests/selftest_logic.cpp`
 - **Scheduler** (4 connections)
 - **.setMode()** (2 connections) — `tests/selftest_logic.cpp`
 - **.setDmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
@@ -27,13 +25,12 @@
 
 ## Relationships
 
-- [Community 24](Community_24.md) (6 shared connections)
-- [Community 451](Community_451.md) (3 shared connections)
+- [Community 24](Community_24.md) (5 shared connections)
 - [Community 100](Community_100.md) (3 shared connections)
 - [Community 71](Community_71.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
+- [Community 696](Community_696.md) (2 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
@@ -41,8 +38,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 32 (82%)
-- INFERRED: 7 (18%)
+- EXTRACTED: 29 (91%)
+- INFERRED: 3 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

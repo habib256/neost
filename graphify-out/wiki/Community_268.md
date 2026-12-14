@@ -1,33 +1,41 @@
 # Community 268
 
-> 10 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Échelle des références** (10 connections) — `docs/REFERENCE_LADDER.md`
-- **Les verdicts hors étalons pixel** (2 connections) — `docs/REFERENCE_LADDER.md`
-- **Ce que le modèle confirme déjà** (1 connections) — `docs/REFERENCE_LADDER.md`
-- **L'échelon `rtl`** (1 connections) — `docs/REFERENCE_LADDER.md`
-- **Les documents primaires** (1 connections) — `docs/REFERENCE_LADDER.md`
-- **Les règles d'arbitrage** (1 connections) — `docs/REFERENCE_LADDER.md`
-- **Les échelons** (1 connections) — `docs/REFERENCE_LADDER.md`
-- **Quand le RTL se trompe (2026-11-04)** (1 connections) — `docs/REFERENCE_LADDER.md`
-- **Quand une fiche lue à la lettre bloque le logiciel réel (2026-11-04)** (1 connections) — `docs/REFERENCE_LADDER.md`
-- **Sans machine réelle** (1 connections) — `docs/REFERENCE_LADDER.md`
+- **DriveSoundMix** (23 connections) — `src/audio/DriveSoundMix.hpp`
+- **Voice** (5 connections) — `src/audio/DriveSoundMix.hpp`
+- **vector** (2 connections)
+- **click_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **mixGain_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **motor_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **motorLevel_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **motorRamp_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **seek_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **spin_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **spinPos_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **startup_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **gain** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **pcm** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **pos** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **voices_** (1 connections) — `src/audio/DriveSoundMix.hpp`
 
 ## Relationships
 
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 256](Community_256.md) (8 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/REFERENCE_LADDER.md`
+- `src/audio/DriveSoundMix.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (91%)
-- INFERRED: 1 (9%)
+- EXTRACTED: 27 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

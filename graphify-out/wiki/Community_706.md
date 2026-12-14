@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.expect()** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **count** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
+- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **saved** (1 connections) — `src/core/Bus.cpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_write_destination_logic.cpp`
+- `src/core/Bus.cpp`
 
 ## Audit Trail
 

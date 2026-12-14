@@ -1,17 +1,13 @@
 # Community 16
 
-> 249 nodes
+> 192 nodes
 
 ## Key Concepts
 
 - **Moira** (216 connections) — `extern/moira/Moira/Moira.h`
-- **MoiraTypes.h** (71 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **Moira.cpp** (51 connections) — `extern/moira/Moira/Moira.cpp`
-- **CPUModel** (37 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **Moira.h** (17 connections) — `extern/moira/Moira/Moira.h`
 - **DasmStyle** (16 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **parse()** (16 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **MoiraInit_cpp.h** (16 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
 - **Moira::createJumpTable()** (15 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
 - **.setModel()** (11 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::serialize()** (10 connections) — `extern/moira/Moira/MoiraSerialize_cpp.h`
@@ -22,32 +18,37 @@
 - **Moira::execute()** (9 connections) — `extern/moira/Moira/Moira.cpp`
 - **Syntax** (8 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **.createJumpTable()** (8 connections) — `extern/moira/Moira/Moira.h`
-- **PrefetchQueue** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **.setCPModel()** (7 connections) — `extern/moira/Moira/Moira.h`
 - **MoiraConfig.h** (7 connections) — `extern/moira/Moira/MoiraConfig.h`
 - **.instrLength()** (6 connections) — `extern/moira/Moira/Moira.h`
-- **CycleBudget** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Compatibility** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **LetterCase** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
-- *... and 224 more nodes in this community*
+- **.copyState()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **.execute()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **.executeUntil()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **.peekInstrLength()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **.setDasmStyle()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **.setIplDelay()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **Patches de NeoST à vérifier à chaque import** (5 connections) — `docs/CPU_SWAP_GATE.md`
+- *... and 167 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (41 shared connections)
-- [Community 112](Community_112.md) (34 shared connections)
-- [Community 26](Community_26.md) (31 shared connections)
-- [Community 284](Community_284.md) (23 shared connections)
-- [Community 391](Community_391.md) (16 shared connections)
-- [Community 41](Community_41.md) (15 shared connections)
-- [Community 134](Community_134.md) (12 shared connections)
-- [Community 74](Community_74.md) (9 shared connections)
-- [Community 247](Community_247.md) (8 shared connections)
-- [Community 125](Community_125.md) (7 shared connections)
-- [Community 98](Community_98.md) (6 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
+- [Community 2](Community_2.md) (35 shared connections)
+- [Community 8](Community_8.md) (25 shared connections)
+- [Community 26](Community_26.md) (22 shared connections)
+- [Community 284](Community_284.md) (20 shared connections)
+- [Community 112](Community_112.md) (19 shared connections)
+- [Community 391](Community_391.md) (13 shared connections)
+- [Community 41](Community_41.md) (10 shared connections)
+- [Community 134](Community_134.md) (8 shared connections)
+- [Community 125](Community_125.md) (8 shared connections)
+- [Community 74](Community_74.md) (7 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
 
 ## Source Files
 
+- `docs/CPU_SWAP_GATE.md`
 - `extern/moira/Moira/Moira.cpp`
 - `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraConfig.h`
@@ -63,8 +64,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 547 (89%)
-- INFERRED: 70 (11%)
+- EXTRACTED: 405 (86%)
+- INFERRED: 68 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

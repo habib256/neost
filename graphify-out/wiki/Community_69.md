@@ -1,6 +1,6 @@
 # Community 69
 
-> 57 nodes
+> 56 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **demo_corpus.py** (22 connections) — `tools/demo_corpus.py`
 - **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
 - **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
-- **math** (10 connections)
 - **extract()** (8 connections) — `tools/demo_corpus.py`
 - **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
 - **fetch()** (7 connections) — `tools/demo_corpus.py`
@@ -29,22 +28,23 @@
 - **fread_all_program()** (4 connections) — `tools/run_falcon_demos.py`
 - **urllib_request** (4 connections)
 - **digest()** (3 connections) — `tools/demo_corpus.py`
-- *... and 32 more nodes in this community*
+- **case_desk_mode()** (3 connections) — `tools/run_falcon_demos.py`
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
 - [Community 478](Community_478.md) (15 shared connections)
-- [Community 244](Community_244.md) (8 shared connections)
 - [Community 327](Community_327.md) (7 shared connections)
-- [Community 18](Community_18.md) (7 shared connections)
-- [Community 3](Community_3.md) (6 shared connections)
-- [Community 206](Community_206.md) (6 shared connections)
+- [Community 58](Community_58.md) (6 shared connections)
+- [Community 18](Community_18.md) (5 shared connections)
 - [Community 565](Community_565.md) (5 shared connections)
-- [Community 39](Community_39.md) (3 shared connections)
-- [Community 212](Community_212.md) (3 shared connections)
-- [Community 58](Community_58.md) (2 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 42](Community_42.md) (3 shared connections)
+- [Community 538](Community_538.md) (3 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 206](Community_206.md) (2 shared connections)
 - [Community 171](Community_171.md) (2 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
+- [Community 97](Community_97.md) (2 shared connections)
 
 ## Source Files
 
@@ -53,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 148 (97%)
+- EXTRACTED: 140 (97%)
 - INFERRED: 5 (3%)
 - AMBIGUOUS: 0 (0%)
 

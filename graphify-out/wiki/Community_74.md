@@ -1,6 +1,6 @@
 # Community 74
 
-> 38 nodes
+> 37 nodes
 
 ## Key Concepts
 
@@ -11,6 +11,7 @@
 - **ZERO()** (14 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
 - **Moira::shift()** (8 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
 - **Moira::addsub()** (6 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::execDivLong()** (6 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
 - **Moira::bitfield()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
 - **Moira::cmp()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
 - **Moira::mulls()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
@@ -24,38 +25,38 @@
 - **Moira::muls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
 - **Moira::mulu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
 - **Moira::setMoveFlags()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setUndefinedDIVS()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
 - **Moira::setUndefinedDIVSL()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
 - **Moira::setUndefinedDIVUL()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
 - **CARRY()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
 - **MSBIT()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- *... and 13 more nodes in this community*
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
 - [Community 2](Community_2.md) (24 shared connections)
-- [Community 112](Community_112.md) (12 shared connections)
-- [Community 16](Community_16.md) (9 shared connections)
+- [Community 112](Community_112.md) (14 shared connections)
 - [Community 98](Community_98.md) (8 shared connections)
+- [Community 16](Community_16.md) (7 shared connections)
 - [Community 287](Community_287.md) (6 shared connections)
 - [Community 41](Community_41.md) (5 shared connections)
 - [Community 215](Community_215.md) (4 shared connections)
 - [Community 145](Community_145.md) (3 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
 - [Community 284](Community_284.md) (2 shared connections)
 - [Community 102](Community_102.md) (2 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
-- [Community 424](Community_424.md) (1 shared connections)
+- [Community 125](Community_125.md) (2 shared connections)
 
 ## Source Files
 
 - `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraALU_cpp.h`
+- `extern/moira/Moira/MoiraExec_cpp.h`
 - `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 142 (92%)
-- INFERRED: 13 (8%)
+- EXTRACTED: 141 (91%)
+- INFERRED: 14 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,18 +1,19 @@
 # Community 288
 
-> 21 nodes
+> 22 nodes
 
 ## Key Concepts
 
 - **UsbDevice.cpp** (23 connections) — `src/io/UsbDevice.cpp`
 - **.bulk()** (7 connections) — `src/io/UsbDevice.hpp`
-- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
 - **.report()** (5 connections) — `src/io/UsbDevice.hpp`
 - **.transfer()** (5 connections) — `src/io/UsbDevice.hpp`
+- **Result** (5 connections)
 - **.attach()** (4 connections) — `src/io/UsbDevice.hpp`
 - **.descriptor()** (4 connections) — `src/io/UsbDevice.hpp`
 - **.scsi()** (4 connections) — `src/io/UsbDevice.hpp`
 - **UsbDevice::setup()** (4 connections) — `src/io/UsbDevice.cpp`
+- **.control()** (3 connections) — `src/io/UsbDevice.hpp`
 - **le16()** (3 connections) — `src/io/UsbDevice.cpp`
 - **le32()** (3 connections) — `src/io/UsbDevice.cpp`
 - **.keyEvent()** (2 connections) — `src/io/UsbDevice.hpp`
@@ -29,12 +30,10 @@
 ## Relationships
 
 - [Community 22](Community_22.md) (11 shared connections)
-- [Community 780](Community_780.md) (3 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 262](Community_262.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 47](Community_47.md) (3 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files

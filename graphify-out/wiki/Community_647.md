@@ -1,34 +1,31 @@
 # Community 647
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **tt_ciin_logic.cpp** (6 connections) — `tests/tt_ciin_logic.cpp`
-- **testTtCback()** (5 connections) — `tests/tt_ciin_logic.cpp`
-- **testCiin()** (3 connections) — `tests/tt_ciin_logic.cpp`
-- **testTtCiin()** (3 connections) — `tests/tt_ciin_logic.cpp`
-- **2026-12-04 — Cache du TT après un DMA SCSI, CD-ROM dans le GUI et libretro** (2 connections) — `CHANGELOG.md`
+- **make_vblank_test.py** (8 connections) — `tools/make_vblank_test.py`
+- **w()** (5 connections) — `tools/make_vblank_test.py`
+- **delay()** (4 connections) — `tools/make_vblank_test.py`
+- **relative()** (4 connections) — `tools/make_vblank_test.py`
+- **bra()** (3 connections) — `tools/make_vblank_test.py`
+- **label()** (3 connections) — `tools/make_vblank_test.py`
+- **Disquette libre : retrait bas PAL et VBlank, ancrés par VBL/STOP. on :…** (1 connections) — `tools/make_vblank_test.py`
 
 ## Relationships
 
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 52](Community_52.md) (3 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 533](Community_533.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `tests/tt_ciin_logic.cpp`
+- `tools/make_vblank_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (64%)
-- INFERRED: 5 (36%)
+- EXTRACTED: 14 (82%)
+- INFERRED: 3 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

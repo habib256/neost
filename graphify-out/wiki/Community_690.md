@@ -1,25 +1,26 @@
 # Community 690
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Result** (4 connections) — `src/gui/FileDialog.hpp`
-- **Cancelled** (1 connections) — `src/gui/FileDialog.hpp`
-- **Selected** (1 connections) — `src/gui/FileDialog.hpp`
-- **Unavailable** (1 connections) — `src/gui/FileDialog.hpp`
+- **Dest** (6 connections) — `src/core/Crossbar.hpp`
+- **Dac** (1 connections) — `src/core/Crossbar.hpp`
+- **DmaRecord** (1 connections) — `src/core/Crossbar.hpp`
+- **DspRecv** (1 connections) — `src/core/Crossbar.hpp`
+- **ExtOut** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/FileDialog.hpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
