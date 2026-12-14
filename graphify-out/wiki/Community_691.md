@@ -1,10 +1,11 @@
 # Community 691
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
 - **UiMessage** (10 connections) — `src/gui/App.hpp`
+- **string** (2 connections)
 - **time_t** (1 connections)
 - **count** (1 connections) — `src/gui/App.hpp`
 - **frames** (1 connections) — `src/gui/App.hpp`
@@ -23,7 +24,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

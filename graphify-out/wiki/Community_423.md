@@ -1,55 +1,48 @@
 # Community 423
 
-> 22 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **CompDisks.cpp** (27 connections) — `src/io/CompDisks.cpp`
-- **string** (22 connections)
-- **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
-- **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
-- **.find()** (9 connections) — `src/io/CompDisks.hpp`
-- **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
-- **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
-- **.load()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadSupplement()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadFromText()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLegendIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLocalIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadFingerprints()** (5 connections) — `src/io/CompDisks.hpp`
-- **.loadLgdIndex()** (5 connections) — `src/io/CompDisks.hpp`
-- **lowerAscii()** (5 connections) — `src/io/CompDisks.cpp`
-- **normalizedStem()** (5 connections) — `src/io/CompDisks.cpp`
-- **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
-- **stemOf()** (5 connections) — `src/io/CompDisks.cpp`
-- **diskLetters()** (4 connections) — `src/io/CompDisks.cpp`
-- **normalizedSuperGauStem()** (4 connections) — `src/io/CompDisks.cpp`
-- **readText()** (4 connections) — `src/io/CompDisks.cpp`
-- **LocalIndex** (1 connections)
+- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
+- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
+- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **emscripten** (2 connections)
+- **mman** (1 connections)
+- **pthread** (1 connections)
+- **ucontext** (1 connections)
 
 ## Relationships
 
-- [Community 300](Community_300.md) (15 shared connections)
-- [Community 587](Community_587.md) (11 shared connections)
-- [Community 415](Community_415.md) (5 shared connections)
-- [Community 24](Community_24.md) (5 shared connections)
-- [Community 573](Community_573.md) (5 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
+- [Community 59](Community_59.md) (7 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 750](Community_750.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 643](Community_643.md) (2 shared connections)
+- [Community 678](Community_678.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 - [Community 319](Community_319.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
+- [Community 427](Community_427.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.cpp`
-- `src/io/CompDisks.hpp`
-- `tests/selftest_logic.cpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 90 (81%)
-- INFERRED: 21 (19%)
+- EXTRACTED: 38 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

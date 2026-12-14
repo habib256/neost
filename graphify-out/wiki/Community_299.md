@@ -1,43 +1,48 @@
 # Community 299
 
-> 17 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **LineTiming** (29 connections) — `src/core/Videl.hpp`
-- **.linePixel()** (3 connections) — `src/core/Videl.hpp`
-- **clk25** (1 connections) — `src/core/Videl.hpp`
-- **cycles** (1 connections) — `src/core/Videl.hpp`
-- **deEnd** (1 connections) — `src/core/Videl.hpp`
-- **deStart** (1 connections) — `src/core/Videl.hpp`
-- **div** (1 connections) — `src/core/Videl.hpp`
-- **flags** (1 connections) — `src/core/Videl.hpp`
-- **hEnd** (1 connections) — `src/core/Videl.hpp`
-- **hStart** (1 connections) — `src/core/Videl.hpp`
-- **pixDen** (1 connections) — `src/core/Videl.hpp`
-- **pixels** (1 connections) — `src/core/Videl.hpp`
-- **pixNum** (1 connections) — `src/core/Videl.hpp`
-- **start** (1 connections) — `src/core/Videl.hpp`
-- **units** (1 connections) — `src/core/Videl.hpp`
-- **visEnd** (1 connections) — `src/core/Videl.hpp`
-- **visStart** (1 connections) — `src/core/Videl.hpp`
+- **Rig** (23 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **live** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (7 shared connections)
-- [Community 193](Community_193.md) (2 shared connections)
-- [Community 162](Community_162.md) (2 shared connections)
-- [Community 576](Community_576.md) (1 shared connections)
-- [Community 225](Community_225.md) (1 shared connections)
+- [Community 100](Community_100.md) (5 shared connections)
+- [Community 472](Community_472.md) (3 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.hpp`
+- `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 30 (77%)
+- INFERRED: 9 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

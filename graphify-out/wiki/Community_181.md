@@ -1,43 +1,58 @@
 # Community 181
 
-> 14 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **Six relevés du fer attendent encore NeoST** (10 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
-- **.dacTable()** (9 connections) — `src/core/YM2149.hpp`
-- **Trois relevés ST/STE nouveaux départagent déjà NeoST et Hatari** (4 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
-- **rapport.md** (2 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
-- **Le son : loi de volume YM et fréquence DMA** (2 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
-- **Prochaines étapes pour NeoST, par priorité** (2 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
-- **Tableau de décision des candidats nouveaux** (2 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
-- **Ce qui manque presque partout : le binaire, la licence ou le fer** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
-- **Conclusion** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
-- **Le CPU nu plafonne au grade D** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
-- **Le hardscroll de 4 px de Paulo Simoes, relevé sur deux STF** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
-- **Les captures OSSC des bordures d'overscan** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
-- **NeoST exploite déjà neuf sources, dont deux seulement à l'échelon `hardware`** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
-- **Recherches non abouties** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **TtRtc.cpp** (27 connections) — `src/io/TtRtc.cpp`
+- **TtRtc::onEvent()** (11 connections) — `src/io/TtRtc.cpp`
+- **.schedule()** (10 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::read()** (10 connections) — `src/io/TtRtc.cpp`
+- **.ticksAt()** (6 connections) — `src/io/TtRtc.hpp`
+- **.write()** (6 connections) — `src/io/TtRtc.hpp`
+- **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
+- **charconv** (6 connections)
+- **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
+- **.updating()** (5 connections) — `src/io/TtRtc.hpp`
+- **.writeCalendar()** (5 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::powerOn()** (5 connections) — `src/io/TtRtc.cpp`
+- **.updateIrq()** (4 connections) — `src/io/TtRtc.hpp`
+- **.cycleAt()** (3 connections) — `src/io/TtRtc.hpp`
+- **.now()** (3 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::disconnect()** (3 connections) — `src/io/TtRtc.cpp`
+- **TtRtc::now()** (3 connections) — `src/io/TtRtc.cpp`
+- **.advanceCalendar()** (2 connections) — `src/io/TtRtc.hpp`
+- **.decode()** (2 connections) — `src/io/TtRtc.hpp`
+- **.encode()** (2 connections) — `src/io/TtRtc.hpp`
+- **.periodicTicks()** (2 connections) — `src/io/TtRtc.hpp`
+- **.dividerRunning()** (2 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::periodicTicks()** (2 connections) — `src/io/TtRtc.cpp`
+- **DateTime** (1 connections)
 
 ## Relationships
 
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 722](Community_722.md) (1 shared connections)
-- [Community 729](Community_729.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 742](Community_742.md) (1 shared connections)
+- [Community 124](Community_124.md) (24 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 177](Community_177.md) (5 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 701](Community_701.md) (1 shared connections)
+- [Community 185](Community_185.md) (1 shared connections)
+- [Community 300](Community_300.md) (1 shared connections)
+- [Community 363](Community_363.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/recherche-2026-12-10/rapport.md`
-- `src/core/YM2149.hpp`
+- `src/io/TtRtc.cpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (65%)
-- INFERRED: 8 (35%)
+- EXTRACTED: 72 (81%)
+- INFERRED: 17 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

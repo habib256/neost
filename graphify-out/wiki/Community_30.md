@@ -1,6 +1,6 @@
 # Community 30
 
-> 67 nodes
+> 68 nodes
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - **L()** (6 connections) — `tools/gemdos_ab/gen.py`
 - **judge()** (6 connections) — `tools/run_gemdos_clock.py`
 - **cases_main.py** (6 connections) — `tools/gemdos_ab/cases_main.py`
-- *... and 42 more nodes in this community*
+- *... and 43 more nodes in this community*
 
 ## Relationships
 
@@ -37,10 +37,10 @@
 - [Community 389](Community_389.md) (9 shared connections)
 - [Community 42](Community_42.md) (7 shared connections)
 - [Community 19](Community_19.md) (5 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
+- [Community 32](Community_32.md) (5 shared connections)
 - [Community 3](Community_3.md) (3 shared connections)
 - [Community 478](Community_478.md) (3 shared connections)
-- [Community 204](Community_204.md) (1 shared connections)
+- [Community 204](Community_204.md) (2 shared connections)
 - [Community 61](Community_61.md) (1 shared connections)
 - [Community 538](Community_538.md) (1 shared connections)
 - [Community 52](Community_52.md) (1 shared connections)
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 161 (81%)
-- INFERRED: 37 (19%)
+- EXTRACTED: 164 (82%)
+- INFERRED: 37 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,31 +1,30 @@
 # Community 702
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **ExportType** (7 connections) — `src/core/HeatMapView.hpp`
-- **ageText()** (3 connections) — `src/core/HeatMapView.cpp`
-- **string** (3 connections)
-- **Png** (1 connections) — `src/core/HeatMapView.hpp`
-- **Ppm** (1 connections) — `src/core/HeatMapView.hpp`
-- **Unknown** (1 connections) — `src/core/HeatMapView.hpp`
+- **ExtendedRig** (7 connections) — `tests/scc_extended_read_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_extended_read_logic.cpp`
+- **.read()** (3 connections) — `tests/scc_extended_read_logic.cpp`
+- **.extended()** (2 connections) — `tests/scc_extended_read_logic.cpp`
+- **.ExtendedRig()** (2 connections) — `tests/scc_extended_read_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_extended_read_logic.cpp`
 
 ## Relationships
 
-- [Community 65](Community_65.md) (2 shared connections)
-- [Community 745](Community_745.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
+- [Community 49](Community_49.md) (3 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `tests/scc_extended_read_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (91%)
-- INFERRED: 1 (9%)
+- EXTRACTED: 9 (75%)
+- INFERRED: 3 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

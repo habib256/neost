@@ -1,35 +1,34 @@
 # Community 564
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **fpu_decimal_oracle.cpp** (14 connections) — `tests/fpu_decimal_oracle.cpp`
-- **check()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **main()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **packedOutput()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **raw()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **oracleStatus()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
-- **packedInput()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
-- **flags()** (4 connections) — `tests/fpu_decimal_oracle.cpp`
-- **random64()** (2 connections) — `tests/fpu_decimal_oracle.cpp`
-- **softfloat** (1 connections)
+- **HeldKeys** (8 connections) — `src/gui/StKeys.hpp`
+- **DesktopKeyboard** (6 connections) — `src/gui/StKeys.hpp`
+- **.event()** (5 connections) — `src/gui/StKeys.hpp`
+- **.onScreen()** (2 connections) — `src/gui/StKeys.hpp`
+- **.physical()** (2 connections) — `src/gui/StKeys.hpp`
+- **.press()** (2 connections) — `src/gui/StKeys.hpp`
+- **.held()** (1 connections) — `src/gui/StKeys.hpp`
+- **.release()** (1 connections) — `src/gui/StKeys.hpp`
+- **array** (1 connections)
+- **KeyCount** (1 connections)
+- **held_** (1 connections) — `src/gui/StKeys.hpp`
 
 ## Relationships
 
-- [Community 15](Community_15.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
-- [Community 363](Community_363.md) (1 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fpu_decimal_oracle.cpp`
+- `src/gui/StKeys.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (100%)
+- EXTRACTED: 17 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

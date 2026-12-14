@@ -1,53 +1,41 @@
 # Community 359
 
-> 16 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **Labels** (10 connections) — `src/io/Ncr5380.hpp`
-- **.serializeIdentity()** (10 connections) — `src/io/Ncr5380.hpp`
-- **.serializeIdentity()** (9 connections) — `src/io/FalconIde.hpp`
-- **.imageFingerprint()** (7 connections) — `src/io/Acsi.hpp`
-- **.serializeIdentity()** (6 connections) — `src/io/TtScsi.hpp`
-- **.writeOverlay()** (3 connections) — `src/io/Acsi.hpp`
-- **.acsiImageFingerprint()** (3 connections) — `src/io/Fdc.hpp`
-- **.imageFingerprint()** (2 connections) — `src/io/FalconIde.hpp`
-- **.imageFingerprint()** (2 connections) — `src/io/Ncr5380.hpp`
-- **StateArchive** (2 connections)
-- **bounds** (1 connections) — `src/io/Ncr5380.hpp`
-- **changed** (1 connections) — `src/io/Ncr5380.hpp`
-- **media** (1 connections) — `src/io/Ncr5380.hpp`
-- **protocol** (1 connections) — `src/io/Ncr5380.hpp`
-- **size** (1 connections) — `src/io/Ncr5380.hpp`
-- **writeMode** (1 connections) — `src/io/Ncr5380.hpp`
+- **DebugView** (19 connections) — `src/io/Ncr5380.hpp`
+- **array** (2 connections)
+- **arbitration** (1 connections) — `src/io/Ncr5380.hpp`
+- **busyError** (1 connections) — `src/io/Ncr5380.hpp`
+- **cdb** (1 connections) — `src/io/Ncr5380.hpp`
+- **endOfDma** (1 connections) — `src/io/Ncr5380.hpp`
+- **icr** (1 connections) — `src/io/Ncr5380.hpp`
+- **initiatorMask** (1 connections) — `src/io/Ncr5380.hpp`
+- **input** (1 connections) — `src/io/Ncr5380.hpp`
+- **irq** (1 connections) — `src/io/Ncr5380.hpp`
+- **mode** (1 connections) — `src/io/Ncr5380.hpp`
+- **offset** (1 connections) — `src/io/Ncr5380.hpp`
+- **opcode** (1 connections) — `src/io/Ncr5380.hpp`
+- **output** (1 connections) — `src/io/Ncr5380.hpp`
+- **phase** (1 connections) — `src/io/Ncr5380.hpp`
+- **selectEnable** (1 connections) — `src/io/Ncr5380.hpp`
+- **selecting** (1 connections) — `src/io/Ncr5380.hpp`
+- **target** (1 connections) — `src/io/Ncr5380.hpp`
+- **tcr** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 292](Community_292.md) (7 shared connections)
-- [Community 548](Community_548.md) (4 shared connections)
-- [Community 103](Community_103.md) (3 shared connections)
-- [Community 64](Community_64.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 415](Community_415.md) (2 shared connections)
-- [Community 487](Community_487.md) (1 shared connections)
-- [Community 53](Community_53.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Acsi.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Fdc.hpp`
 - `src/io/Ncr5380.hpp`
-- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (59%)
-- INFERRED: 18 (41%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,18 +1,16 @@
 # Community 193
 
-> 39 nodes
+> 37 nodes
 
 ## Key Concepts
 
 - **HLine** (21 connections) — `src/core/Videl.hpp`
 - **Timing** (21 connections) — `src/core/Videl.hpp`
 - **VIDEL — `Videl.cpp` ↔ `falcon/videl.c` @ a03cd7c3 (ne pas réaligner)** (9 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.visibleWindow()** (7 connections) — `src/core/Videl.hpp`
 - **.divider()** (6 connections) — `src/core/Videl.hpp`
 - **.cyclesPerPixel()** (5 connections) — `src/core/Videl.hpp`
 - **.baseHz()** (4 connections) — `src/core/Videl.hpp`
 - **.counter()** (4 connections) — `src/core/Videl.hpp`
-- **.unitToCycle()** (4 connections) — `src/core/Videl.hpp`
 - **Videl::divider()** (4 connections) — `src/core/Videl.cpp`
 - **Videl::layout()** (4 connections) — `src/core/Videl.cpp`
 - **Layout** (1 connections)
@@ -29,20 +27,20 @@
 - **units** (1 connections) — `src/core/Videl.hpp`
 - **valid** (1 connections) — `src/core/Videl.hpp`
 - **cyclesPerLine** (1 connections) — `src/core/Videl.hpp`
-- *... and 14 more nodes in this community*
+- **dbl** (1 connections) — `src/core/Videl.hpp`
+- **displayLines** (1 connections) — `src/core/Videl.hpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 162](Community_162.md) (10 shared connections)
-- [Community 20](Community_20.md) (8 shared connections)
-- [Community 170](Community_170.md) (4 shared connections)
-- [Community 299](Community_299.md) (2 shared connections)
-- [Community 225](Community_225.md) (2 shared connections)
+- [Community 20](Community_20.md) (9 shared connections)
+- [Community 162](Community_162.md) (9 shared connections)
+- [Community 170](Community_170.md) (3 shared connections)
 - [Community 316](Community_316.md) (1 shared connections)
 - [Community 481](Community_481.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 46](Community_46.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 53 (72%)
-- INFERRED: 21 (28%)
+- EXTRACTED: 48 (73%)
+- INFERRED: 18 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

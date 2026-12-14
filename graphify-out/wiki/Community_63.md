@@ -1,6 +1,6 @@
 # Community 63
 
-> 108 nodes
+> 112 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **.readCR()** (6 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **.reset()** (6 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **.stateFrameSize()** (6 connections) — `extern/moira/Moira/FPU/FPU.h`
-- *... and 83 more nodes in this community*
+- *... and 87 more nodes in this community*
 
 ## Relationships
 
-- [Community 145](Community_145.md) (112 shared connections)
-- [Community 202](Community_202.md) (76 shared connections)
-- [Community 2](Community_2.md) (19 shared connections)
-- [Community 287](Community_287.md) (13 shared connections)
-- [Community 38](Community_38.md) (13 shared connections)
-- [Community 98](Community_98.md) (12 shared connections)
+- [Community 98](Community_98.md) (86 shared connections)
+- [Community 202](Community_202.md) (79 shared connections)
+- [Community 145](Community_145.md) (40 shared connections)
+- [Community 2](Community_2.md) (20 shared connections)
+- [Community 287](Community_287.md) (11 shared connections)
 - [Community 112](Community_112.md) (8 shared connections)
+- [Community 38](Community_38.md) (7 shared connections)
+- [Community 664](Community_664.md) (5 shared connections)
 - [Community 16](Community_16.md) (3 shared connections)
 - [Community 0](Community_0.md) (2 shared connections)
 - [Community 391](Community_391.md) (2 shared connections)
-- [Community 180](Community_180.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
+- [Community 97](Community_97.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 401 (73%)
-- INFERRED: 148 (27%)
+- EXTRACTED: 408 (73%)
+- INFERRED: 151 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

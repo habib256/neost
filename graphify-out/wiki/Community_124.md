@@ -1,50 +1,47 @@
 # Community 124
 
-> 56 nodes
+> 35 nodes
 
 ## Key Concepts
 
 - **TtRtc** (63 connections) — `src/io/TtRtc.hpp`
-- **TtRtc.cpp** (27 connections) — `src/io/TtRtc.cpp`
-- **TtRtc::onEvent()** (11 connections) — `src/io/TtRtc.cpp`
-- **.schedule()** (10 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::read()** (10 connections) — `src/io/TtRtc.cpp`
-- **.ticksAt()** (6 connections) — `src/io/TtRtc.hpp`
-- **.write()** (6 connections) — `src/io/TtRtc.hpp`
-- **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
-- **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
-- **.updating()** (5 connections) — `src/io/TtRtc.hpp`
-- **.writeCalendar()** (5 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::powerOn()** (5 connections) — `src/io/TtRtc.cpp`
-- **.updateIrq()** (4 connections) — `src/io/TtRtc.hpp`
-- **.cycleAt()** (3 connections) — `src/io/TtRtc.hpp`
+- **.serialize()** (5 connections) — `src/io/TtRtc.hpp`
 - **.loadBatteryImage()** (3 connections) — `src/io/TtRtc.hpp`
-- **.now()** (3 connections) — `src/io/TtRtc.hpp`
 - **TtRtc::batteryImage()** (3 connections) — `src/io/TtRtc.cpp`
-- **TtRtc::disconnect()** (3 connections) — `src/io/TtRtc.cpp`
-- **TtRtc::now()** (3 connections) — `src/io/TtRtc.cpp`
-- **.advanceCalendar()** (2 connections) — `src/io/TtRtc.hpp`
-- **.decode()** (2 connections) — `src/io/TtRtc.hpp`
-- **.encode()** (2 connections) — `src/io/TtRtc.hpp`
-- **.periodicTicks()** (2 connections) — `src/io/TtRtc.hpp`
-- **.dividerRunning()** (2 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::periodicTicks()** (2 connections) — `src/io/TtRtc.cpp`
-- *... and 31 more nodes in this community*
+- **.advanceCalendar()** (1 connections) — `src/io/TtRtc.hpp`
+- **.batteryImage()** (1 connections) — `src/io/TtRtc.hpp`
+- **.batteryImage()** (1 connections) — `src/io/TtRtc.hpp`
+- **.disconnect()** (1 connections) — `src/io/TtRtc.hpp`
+- **.disconnect()** (1 connections) — `src/io/TtRtc.hpp`
+- **.now()** (1 connections) — `src/io/TtRtc.hpp`
+- **.onEvent()** (1 connections) — `src/io/TtRtc.hpp`
+- **.onEvent()** (1 connections) — `src/io/TtRtc.hpp`
+- **.periodicTicks()** (1 connections) — `src/io/TtRtc.hpp`
+- **.powerOn()** (1 connections) — `src/io/TtRtc.hpp`
+- **.powerOn()** (1 connections) — `src/io/TtRtc.hpp`
+- **.read()** (1 connections) — `src/io/TtRtc.hpp`
+- **.read()** (1 connections) — `src/io/TtRtc.hpp`
+- **.updateIrq()** (1 connections) — `src/io/TtRtc.hpp`
+- **string** (1 connections)
+- **string_view** (1 connections)
+- **array** (1 connections)
+- **StateArchive** (1 connections)
+- **Rtc** (1 connections)
+- **alarms_** (1 connections) — `src/io/TtRtc.hpp`
+- **calendar_** (1 connections) — `src/io/TtRtc.hpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
-- [Community 177](Community_177.md) (3 shared connections)
-- [Community 701](Community_701.md) (2 shared connections)
+- [Community 181](Community_181.md) (24 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 701](Community_701.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 110 (86%)
-- INFERRED: 18 (14%)
+- EXTRACTED: 68 (96%)
+- INFERRED: 3 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **FloppyIndicators** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **Activity** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Off** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Status** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Checks** (4 connections) — `tests/fdc_media_change_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **count** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_media_change_logic.cpp`
 
 ## Relationships
 
-- [Community 207](Community_207.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `tests/fdc_media_change_logic.cpp`
 
 ## Audit Trail
 

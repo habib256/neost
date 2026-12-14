@@ -1,6 +1,6 @@
 # Community 352
 
-> 32 nodes
+> 29 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **ProbeSet** (11 connections) — `src/headless/Observe.hpp`
 - **ProbeSpec** (9 connections) — `src/headless/Observe.hpp`
 - **probeFields()** (8 connections) — `src/headless/Observe.hpp`
-- **screenHash()** (6 connections) — `src/headless/Observe.hpp`
 - **Machine** (6 connections)
 - **probeValue()** (5 connections) — `src/headless/Observe.hpp`
 - **read8()** (5 connections) — `src/headless/Observe.hpp`
@@ -18,8 +17,6 @@
 - **ramHash()** (4 connections) — `src/headless/Observe.hpp`
 - **string** (4 connections)
 - **parseProbeSpec()** (3 connections) — `src/headless/Observe.hpp`
-- **writePpm()** (2 connections) — `src/headless/Observe.hpp`
-- **Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)** (2 connections) — `CHANGELOG.md`
 - **vector** (1 connections)
 - **function** (1 connections)
 - **string** (1 connections)
@@ -29,28 +26,31 @@
 - **probes** (1 connections) — `src/headless/Observe.hpp`
 - **addr** (1 connections) — `src/headless/Observe.hpp`
 - **len** (1 connections) — `src/headless/Observe.hpp`
-- *... and 7 more nodes in this community*
+- **name** (1 connections) — `src/headless/Observe.hpp`
+- **destinationConflict** (1 connections) — `src/headless/Server.hpp`
+- **identityHead** (1 connections) — `src/headless/Server.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (8 shared connections)
-- [Community 223](Community_223.md) (3 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
+- [Community 643](Community_643.md) (5 shared connections)
+- [Community 223](Community_223.md) (4 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 - [Community 556](Community_556.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 647](Community_647.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
+- [Community 784](Community_784.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `src/headless/Observe.hpp`
 - `src/headless/Server.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (91%)
-- INFERRED: 6 (9%)
+- EXTRACTED: 61 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

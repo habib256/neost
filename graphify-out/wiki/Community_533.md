@@ -1,34 +1,39 @@
 # Community 533
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **HostDir** (13 connections) — `src/core/NfHostFs.win.hpp`
-- **hostReadDir()** (5 connections) — `src/core/NfHostFs.win.hpp`
-- **Entry** (3 connections) — `src/core/NfHostFs.win.hpp`
-- **hostRewindDir()** (3 connections) — `src/core/NfHostFs.win.hpp`
-- **array** (1 connections)
-- **buffer** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **cursor** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **d_name** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **fetch** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **handle** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **restart** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.BrgControlRig()** (6 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **vector** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 62](Community_62.md) (7 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
+- [Community 472](Community_472.md) (3 shared connections)
+- [Community 49](Community_49.md) (3 shared connections)
+- [Community 113](Community_113.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfHostFs.win.hpp`
+- `tests/scc_echo_brg_control_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (90%)
-- INFERRED: 2 (10%)
+- EXTRACTED: 16 (70%)
+- INFERRED: 7 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

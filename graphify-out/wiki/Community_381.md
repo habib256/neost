@@ -20,12 +20,12 @@
 
 - [Community 17](Community_17.md) (4 shared connections)
 - [Community 200](Community_200.md) (3 shared connections)
-- [Community 472](Community_472.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
 - [Community 487](Community_487.md) (2 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 - [Community 545](Community_545.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 732](Community_732.md) (1 shared connections)
 - [Community 776](Community_776.md) (1 shared connections)
 - [Community 360](Community_360.md) (1 shared connections)
 

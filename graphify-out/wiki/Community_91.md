@@ -1,6 +1,6 @@
 # Community 91
 
-> 26 nodes
+> 22 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **testTtScsiOverlay()** (9 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.reg()** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **Bytes** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.Tt()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.read()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.command()** (6 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.write()** (5 connections) — `tests/tt_scsi_overlay_logic.cpp`
@@ -17,42 +16,33 @@
 - **.save()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.load()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.in()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.setOverlayOrigin()** (4 connections) — `src/io/Ncr5380.hpp`
-- **.setWriteOverlay()** (4 connections) — `src/io/Ncr5380.hpp`
 - **readAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **writeAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **sector()** (3 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **path** (3 connections)
 - **check()** (2 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **string** (2 connections)
 - **initializer_list** (1 connections)
 - **unique_ptr** (1 connections)
 - **Machine** (1 connections)
 - **based** (1 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- *... and 1 more nodes in this community*
+- **m** (1 connections) — `tests/tt_scsi_overlay_logic.cpp`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (7 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 643](Community_643.md) (7 shared connections)
+- [Community 167](Community_167.md) (2 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
-- [Community 548](Community_548.md) (2 shared connections)
-- [Community 113](Community_113.md) (2 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ncr5380.hpp`
 - `tests/tt_scsi_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 56 (81%)
-- INFERRED: 13 (19%)
+- EXTRACTED: 52 (91%)
+- INFERRED: 5 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

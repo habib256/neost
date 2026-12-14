@@ -1,33 +1,36 @@
 # Community 590
 
-> 10 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **build()** (10 connections) — `tools/make_selftest_cart.py`
-- **make_selftest_cart.py** (5 connections) — `tools/make_selftest_cart.py`
-- **raw()** (3 connections) — `tools/make_selftest_cart.py`
-- **stritem()** (3 connections) — `tools/make_selftest_cart.py`
-- **main()** (3 connections) — `tools/make_selftest_cart.py`
-- **lbl()** (2 connections) — `tools/make_selftest_cart.py`
-- **raw32()** (2 connections) — `tools/make_selftest_cart.py`
-- **br()** (1 connections) — `tools/make_selftest_cart.py`
-- **imm_addr()** (1 connections) — `tools/make_selftest_cart.py`
-- **vec()** (1 connections) — `tools/make_selftest_cart.py`
+- **RELEASES_PASSEES.md** (8 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **0.6.3.md** (2 connections) — `docs/release-notes/0.6.3.md`
+- **0.6.4.md** (2 connections) — `docs/release-notes/0.6.4.md`
+- **0.6.5.md** (2 connections) — `docs/release-notes/0.6.5.md`
+- **0.7.0.md** (2 connections) — `docs/release-notes/0.7.0.md`
+- **0.7.2.md** (2 connections) — `docs/release-notes/0.7.2.md`
+- **NeoST 0.6.3 — NetUSBee USB and built-in networking** (1 connections) — `docs/release-notes/0.6.3.md`
+- **NeoST 0.6.4** (1 connections) — `docs/release-notes/0.6.4.md`
+- **NeoST 0.6.5** (1 connections) — `docs/release-notes/0.6.5.md`
 
 ## Relationships
 
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 389](Community_389.md) (1 shared connections)
+- [Community 232](Community_232.md) (4 shared connections)
+- [Community 369](Community_369.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_selftest_cart.py`
+- `docs/archive/RELEASES_PASSEES.md`
+- `docs/release-notes/0.6.3.md`
+- `docs/release-notes/0.6.4.md`
+- `docs/release-notes/0.6.5.md`
+- `docs/release-notes/0.7.0.md`
+- `docs/release-notes/0.7.2.md`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,6 +1,6 @@
 # Community 272
 
-> 29 nodes
+> 30 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **.recordSyncWrite()** (6 connections) — `src/core/Shifter.hpp`
 - **Cycle 5 (2026-08-12) — LE FIX : datation par parité d'`into` ; la démo VIT** (5 connections) — `docs/CLOSURE_CHANTIER.md`
 - **Cycle Timer B (2026-08-11 soir) — portage posé, activation à débugger** (5 connections) — `docs/CLOSURE_CHANTIER.md`
+- **.onTimerB()** (4 connections) — `src/core/Machine.hpp`
 - **.timerBPosForLine()** (4 connections) — `src/core/Shifter.hpp`
 - **Cycle 6 (2026-08-12) — le hachis cerné : motifs de transitoires hors répertoire** (4 connections) — `docs/CLOSURE_CHANTIER.md`
 - **Closure (Sync) boote : datation des écritures freq/res par parité d'accès (2026-08-12)** (3 connections) — `CHANGELOG.md`
@@ -28,35 +29,35 @@
 - **Cycle 9 (2026-12-12) : mesure sur la capture d'un vrai STE** (1 connections) — `docs/CLOSURE_CHANTIER.md`
 - **Cycle Timer B, suite (débogage) — état précis** (1 connections) — `docs/CLOSURE_CHANTIER.md`
 - **Diags ajoutés au Cycle 5** (1 connections) — `docs/CLOSURE_CHANTIER.md`
-- **Diags AJOUTÉS pendant l'enquête (commités ou à committer)** (1 connections) — `docs/CLOSURE_CHANTIER.md`
-- *... and 4 more nodes in this community*
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
 - [Community 5](Community_5.md) (5 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
 - [Community 332](Community_332.md) (3 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 118](Community_118.md) (1 shared connections)
 - [Community 576](Community_576.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 24](Community_24.md) (1 shared connections)
 - [Community 46](Community_46.md) (1 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
-- [Community 396](Community_396.md) (1 shared connections)
+- [Community 732](Community_732.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/CLOSURE_CHANTIER.md`
 - `docs/HATARI_DIVERGENCES.md`
+- `src/core/Machine.hpp`
 - `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (71%)
-- INFERRED: 14 (29%)
+- EXTRACTED: 36 (71%)
+- INFERRED: 15 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

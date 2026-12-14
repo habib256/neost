@@ -1,6 +1,6 @@
 # Community 157
 
-> 32 nodes
+> 31 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **.init()** (6 connections) — `src/audio/DriveSound.hpp`
 - **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
 - **.shutdown()** (4 connections) — `src/audio/DriveSound.hpp`
-- **.setEnabled()** (4 connections) — `src/audio/DriveSound.hpp`
 - **.~DriveSound()** (3 connections) — `src/audio/DriveSound.hpp`
 - **.shutdown()** (2 connections) — `src/audio/DriveSound.hpp`
 - **.setGain()** (2 connections) — `src/audio/DriveSound.hpp`
@@ -29,22 +28,23 @@
 - **mixer_** (1 connections) — `src/audio/DriveSound.hpp`
 - **motor_** (1 connections) — `src/audio/DriveSound.hpp`
 - **read_** (1 connections) — `src/audio/DriveSound.hpp`
-- *... and 7 more nodes in this community*
+- **speed_** (1 connections) — `src/audio/DriveSound.hpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (6 shared connections)
-- [Community 319](Community_319.md) (3 shared connections)
-- [Community 415](Community_415.md) (3 shared connections)
+- [Community 54](Community_54.md) (7 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
 - [Community 242](Community_242.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
 - [Community 47](Community_47.md) (2 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
 - [Community 174](Community_174.md) (1 shared connections)
 - [Community 96](Community_96.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
 - [Community 151](Community_151.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 46 (77%)
-- INFERRED: 14 (23%)
+- EXTRACTED: 46 (81%)
+- INFERRED: 11 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

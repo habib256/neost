@@ -4,23 +4,24 @@
 
 ## Key Concepts
 
-- **Domain** (10 connections) — `src/core/Crossbar.hpp`
-- **clock** (1 connections) — `src/core/Crossbar.hpp`
-- **den** (1 connections) — `src/core/Crossbar.hpp`
-- **epoch** (1 connections) — `src/core/Crossbar.hpp`
-- **n** (1 connections) — `src/core/Crossbar.hpp`
-- **num** (1 connections) — `src/core/Crossbar.hpp`
-- **slot** (1 connections) — `src/core/Crossbar.hpp`
-- **ticks** (1 connections) — `src/core/Crossbar.hpp`
-- **words** (1 connections) — `src/core/Crossbar.hpp`
+- **ScreenFit** (10 connections) — `src/gui/StScreenView.cpp`
+- **fullH** (1 connections) — `src/gui/StScreenView.cpp`
+- **fullW** (1 connections) — `src/gui/StScreenView.cpp`
+- **h** (1 connections) — `src/gui/StScreenView.cpp`
+- **u0** (1 connections) — `src/gui/StScreenView.cpp`
+- **u1** (1 connections) — `src/gui/StScreenView.cpp`
+- **v0** (1 connections) — `src/gui/StScreenView.cpp`
+- **v1** (1 connections) — `src/gui/StScreenView.cpp`
+- **w** (1 connections) — `src/gui/StScreenView.cpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 

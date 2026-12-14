@@ -27,10 +27,11 @@
 
 ## Relationships
 
-- [Community 573](Community_573.md) (3 shared connections)
 - [Community 93](Community_93.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
 - [Community 220](Community_220.md) (2 shared connections)
 - [Community 164](Community_164.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 - [Community 228](Community_228.md) (1 shared connections)
 - [Community 464](Community_464.md) (1 shared connections)
 

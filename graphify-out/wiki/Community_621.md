@@ -1,15 +1,10 @@
 # Community 621
 
-> 14 nodes
+> 9 nodes
 
 ## Key Concepts
 
 - **UiCommand** (11 connections) — `src/gui/InfoWindows.hpp`
-- **drawCommandPalette()** (7 connections) — `src/gui/HelpWindows.cpp`
-- **lower()** (4 connections) — `src/gui/HelpWindows.cpp`
-- **rank()** (4 connections) — `src/gui/HelpWindows.cpp`
-- **string** (2 connections)
-- **vector** (1 connections)
 - **function** (1 connections)
 - **string** (1 connections)
 - **checked** (1 connections) — `src/gui/InfoWindows.hpp`
@@ -21,18 +16,17 @@
 
 ## Relationships
 
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 54](Community_54.md) (3 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HelpWindows.cpp`
 - `src/gui/InfoWindows.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---
