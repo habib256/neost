@@ -1,43 +1,43 @@
 # Community 370
 
-> 17 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
-- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
-- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
-- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
-- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
-- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
-- **3. Réglages de la borne — `/etc/neost-kiosk.conf`** (2 connections) — `packaging/raspberry/README.md`
-- **Verrouillage pour une expo publique** (2 connections) — `packaging/raspberry/README.md`
-- **1. Ce que la borne enlève, et ce que ça rapporte** (1 connections) — `packaging/raspberry/README.md`
-- **2.a — Voie automatique : tout préparer sur la carte SD (recommandé)** (1 connections) — `packaging/raspberry/README.md`
-- **2.b — Voie manuelle** (1 connections) — `packaging/raspberry/README.md`
-- **5. Rattrapage — si la borne ne démarre plus** (1 connections) — `packaging/raspberry/README.md`
-- **Bluetooth (`install_kiosk.sh --bluetooth-audio`)** (1 connections) — `packaging/raspberry/README.md`
-- **Fichiers de ce dossier** (1 connections) — `packaging/raspberry/README.md`
-- **HDMI (défaut, `install_kiosk.sh` sans option)** (1 connections) — `packaging/raspberry/README.md`
-- **Le binaire compte autant que le système** (1 connections) — `packaging/raspberry/README.md`
-- **Survivre aux coupures de courant** (1 connections) — `packaging/raspberry/README.md`
+- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::isValidExtMMU()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPFlush40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
 
 ## Relationships
 
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
+- [Community 2](Community_2.md) (18 shared connections)
+- [Community 112](Community_112.md) (4 shared connections)
+- [Community 284](Community_284.md) (3 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 0](Community_0.md) (1 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
 
 ## Source Files
 
-- `packaging/raspberry/README.md`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraExecMMU_cpp.h`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (77%)
-- INFERRED: 5 (23%)
+- EXTRACTED: 35 (70%)
+- INFERRED: 15 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

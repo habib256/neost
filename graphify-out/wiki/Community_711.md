@@ -1,24 +1,26 @@
 # Community 711
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **LogCapture** (3 connections) — `tests/state_lost_logic.cpp`
-- **.LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
-- **.~LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
+- **Checks** (5 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **failures** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
 
 ## Relationships
 
+- [Community 24](Community_24.md) (1 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/state_lost_logic.cpp`
+- `tests/ikbd_sci_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

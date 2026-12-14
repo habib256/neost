@@ -1,52 +1,67 @@
 # Community 157
 
-> 17 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **Parser** (16 connections) — `src/audio/MidiMessageParser.hpp`
-- **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
-- **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (6 connections) — `CHANGELOG.md`
-- **shortMessageLength()** (4 connections) — `src/audio/MidiMessageParser.hpp`
-- **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
-- **dataBytesFor()** (3 connections) — `src/audio/MidiMessageParser.hpp`
-- **.portAvailable()** (2 connections) — `src/audio/MidiOutHost.hpp`
-- **size_t** (1 connections)
-- **vector** (1 connections)
-- **data_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **got_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **inSysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **kMaxSysex** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **needed_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **status_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **sysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **sysexTooLong_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **testFalconNvram()** (19 connections) — `tests/falcon_nvram_logic.cpp`
+- **.setDateTime()** (18 connections) — `src/io/Rtc.hpp`
+- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
+- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
+- **.setSecondCycles()** (12 connections) — `src/io/Rtc.hpp`
+- **.write8()** (11 connections) — `src/io/Rtc.hpp`
+- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
+- **.setClock()** (10 connections) — `src/io/Rtc.hpp`
+- **testRtcSecond()** (8 connections) — `tests/selftest_logic.cpp`
+- **.read8()** (7 connections) — `src/io/Rtc.hpp`
+- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
+- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
+- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
+- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
+- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
+- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
+- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_bank_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_timer_logic.cpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 62](Community_62.md) (3 shared connections)
-- [Community 44](Community_44.md) (3 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 220](Community_220.md) (3 shared connections)
-- [Community 90](Community_90.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
+- [Community 177](Community_177.md) (22 shared connections)
+- [Community 24](Community_24.md) (18 shared connections)
+- [Community 405](Community_405.md) (14 shared connections)
+- [Community 116](Community_116.md) (6 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 415](Community_415.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 124](Community_124.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiMessageParser.hpp`
-- `src/audio/MidiOutHost.hpp`
+- `src/io/Rtc.hpp`
+- `tests/falcon_nvram_logic.cpp`
+- `tests/rtc_bank_logic.cpp`
+- `tests/rtc_elapsed_differential_logic.cpp`
+- `tests/rtc_long_elapsed_logic.cpp`
+- `tests/rtc_long_phase_logic.cpp`
+- `tests/rtc_timer_logic.cpp`
+- `tests/rtc_write_only_logic.cpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (69%)
-- INFERRED: 11 (31%)
+- EXTRACTED: 68 (46%)
+- INFERRED: 79 (54%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,24 +1,26 @@
 # Community 683
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_rumble_interface** (3 connections) — `src/libretro/libretro.h`
-- **retro_set_rumble_state_t** (1 connections)
-- **set_rumble_state** (1 connections) — `src/libretro/libretro.h`
+- **glowBlendOff()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **glowBlendOn()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **ImDrawList** (3 connections)
+- **ImDrawCmd** (2 connections)
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,37 +1,45 @@
 # Community 412
 
-> 11 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **follow()** (8 connections) — `tests/hog_rig.hpp`
-- **unpark()** (7 connections) — `tests/hog_rig.hpp`
-- **park()** (6 connections) — `tests/hog_rig.hpp`
-- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
-- **bare()** (5 connections) — `tests/hog_rig.hpp`
-- **boot()** (5 connections) — `tests/hog_rig.hpp`
-- **Machine** (5 connections)
-- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
-- **resign()** (3 connections) — `tests/hog_rig.hpp`
-- **vector** (3 connections)
-- **unique_ptr** (2 connections)
+- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
+- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
+- **.data()** (3 connections) — `tests/fdc_acsi_logic.cpp`
+- **.ack()** (3 connections) — `tests/fdc_acsi_logic.cpp`
+- **.advance()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.start()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.irq()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **live** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_acsi_logic.cpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (8 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
+- [Community 100](Community_100.md) (5 shared connections)
+- [Community 451](Community_451.md) (2 shared connections)
 - [Community 24](Community_24.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/hog_rig.hpp`
-- `tests/state_refusal_logic.cpp`
+- `tests/fdc_acsi_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (58%)
-- INFERRED: 15 (42%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

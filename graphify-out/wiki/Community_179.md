@@ -1,13 +1,12 @@
 # Community 179
 
-> 64 nodes
+> 54 nodes
 
 ## Key Concepts
 
 - **Dsp56001** (74 connections) — `src/io/Dsp56001.hpp`
 - **dspTab()** (19 connections) — `src/gui/ChipWindows.cpp`
 - **dspView()** (16 connections) — `src/core/DebugReport.cpp`
-- **HostReg** (11 connections) — `src/io/Dsp56001.hpp`
 - **drawChipsWindow()** (9 connections) — `src/gui/ChipWindows.cpp`
 - **Run** (6 connections) — `src/io/Dsp56001.hpp`
 - **Space** (6 connections) — `src/io/Dsp56001.hpp`
@@ -17,6 +16,7 @@
 - **hexField()** (4 connections) — `src/gui/ChipWindows.cpp`
 - **Machine** (4 connections)
 - **.breakHitPc()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.cycles()** (3 connections) — `src/io/Dsp56001.hpp`
 - **.hasBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
 - **.runState()** (3 connections) — `src/io/Dsp56001.hpp`
 - **.setBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
@@ -27,23 +27,23 @@
 - **.breakpoints()** (2 connections) — `src/io/Dsp56001.hpp`
 - **.clearBreakpoints()** (2 connections) — `src/io/Dsp56001.hpp`
 - **.interruptVector()** (2 connections) — `src/io/Dsp56001.hpp`
+- **.powerOn()** (2 connections) — `src/io/Dsp56001.hpp`
 - **.reset()** (2 connections) — `src/io/Dsp56001.hpp`
-- **.ssiNetworkSlots()** (2 connections) — `src/io/Dsp56001.hpp`
-- *... and 39 more nodes in this community*
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
 - [Community 163](Community_163.md) (29 shared connections)
-- [Community 133](Community_133.md) (7 shared connections)
+- [Community 709](Community_709.md) (6 shared connections)
+- [Community 133](Community_133.md) (6 shared connections)
 - [Community 128](Community_128.md) (6 shared connections)
 - [Community 573](Community_573.md) (6 shared connections)
-- [Community 172](Community_172.md) (5 shared connections)
-- [Community 709](Community_709.md) (4 shared connections)
-- [Community 223](Community_223.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 262](Community_262.md) (4 shared connections)
 - [Community 77](Community_77.md) (4 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
+- [Community 172](Community_172.md) (4 shared connections)
 - [Community 127](Community_127.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
 
 ## Source Files
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 125 (78%)
-- INFERRED: 36 (22%)
+- EXTRACTED: 115 (75%)
+- INFERRED: 38 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

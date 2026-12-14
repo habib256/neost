@@ -651,3 +651,27 @@ la fin de l'image, pas celle de la capture. NeoST laissait 11 colonnes de fond, 
 retirées, et le contenu de ces colonnes concorde. Grade A rapporté. [F] Pixel absolu par rapport à la synchro : le
 composite ne le donne pas.
 
+## Cycle 10 (2026-12-14) : les lignes masquées chargent toujours le Shifter
+
+Sur 1040 STE, 1 Mio, TOS 1.62 FR et FDC normal, le logo SYNC (trame 1160), le grand
+X-DISTING (2060) et le défileur à bandes BIGSCROLL (4900) sortaient avec des plans mêlés.
+Le défaut disparaissait avec la recopie (`NEOST_SHIFTER_MODEL=0`). Hatari @ 36a8acf0 affiche
+les trois scènes avec les lettres lisibles sur la même configuration.
+
+La trace autour du défileur montre plusieurs lignes de calage avec `BLANK` et un DE actif entre
+les bandes. À la trame 4900, la ligne 80 lit par exemple 184 octets. Le compteur avançait,
+mais le modèle du Shifter ne recevait aucun mot sur ces lignes. [D-RTL] Dans
+`gstshifter.v:207-221, 263-265 @ 4a6db7cc`, `LOAD` alimente les registres et `BLANK_N`
+masque séparément les sorties RGB. Le modèle reçoit désormais les mots même sous `BLANK`.
+Les lignes sans DE et le VBlank gardent leur traitement. Le niveau RGB exact pendant le
+masquage reste une question distincte (voir le TODO, « Couleur pendant BLANK »).
+
+Sur les trois trames TOS 1.62 FR ci-dessus, l'écart avec la recopie passe de 3 393, 58 850
+et 33 756 pixels à 0, 0 et 84. Les empreintes CPU relevées toutes les 100 trames jusqu'à
+2700 restent identiques. Les empreintes machine incluent l'état sauvegardé du Shifter.
+
+La suite pixel garde le défileur sur STF WS3 et STE (`closure_bigscroll_st` et
+`closure_bigscroll_ste`), ainsi que deux trames STE où le défaut touchait les logos
+(`closure_sync_ste`, `closure_xdisting_ste`). Les quatre snapshots utilisent EmuTOS
+et le FDC normal.
+

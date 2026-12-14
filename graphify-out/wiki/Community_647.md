@@ -4,24 +4,31 @@
 
 ## Key Concepts
 
-- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
-- **mapHovered** (1 connections) — `src/gui/App.hpp`
-- **popupOpen** (1 connections) — `src/gui/App.hpp`
-- **windowFocused** (1 connections) — `src/gui/App.hpp`
-- **windowHovered** (1 connections) — `src/gui/App.hpp`
+- **tt_ciin_logic.cpp** (6 connections) — `tests/tt_ciin_logic.cpp`
+- **testTtCback()** (5 connections) — `tests/tt_ciin_logic.cpp`
+- **testCiin()** (3 connections) — `tests/tt_ciin_logic.cpp`
+- **testTtCiin()** (3 connections) — `tests/tt_ciin_logic.cpp`
+- **2026-12-04 — Cache du TT après un DMA SCSI, CD-ROM dans le GUI et libretro** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 1](Community_1.md) (1 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
+- `CHANGELOG.md`
+- `tests/tt_ciin_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (64%)
+- INFERRED: 5 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

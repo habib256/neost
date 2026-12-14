@@ -1,53 +1,42 @@
 # Community 373
 
-> 18 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **CdImage.cpp** (31 connections) — `src/io/CdImage.cpp`
-- **Symbols.cpp** (18 connections) — `src/core/Symbols.cpp`
-- **.openCue()** (10 connections) — `src/io/CdImage.hpp`
-- **string** (9 connections)
-- **.open()** (8 connections) — `src/io/CdImage.hpp`
-- **sstream** (8 connections)
-- **.close()** (4 connections) — `src/io/CdImage.hpp`
-- **.fail()** (4 connections) — `src/io/CdImage.hpp`
-- **.openIso()** (4 connections) — `src/io/CdImage.hpp`
-- **parseMsf()** (4 connections) — `src/io/CdImage.cpp`
-- **parseNum()** (4 connections) — `src/io/CdImage.cpp`
-- **words()** (4 connections) — `src/io/CdImage.cpp`
-- **lower()** (3 connections) — `src/io/CdImage.cpp`
-- **upper()** (3 connections) — `src/io/CdImage.cpp`
-- **CdImage::~CdImage()** (2 connections) — `src/io/CdImage.cpp`
-- **le16()** (2 connections) — `src/io/CdImage.cpp`
-- **le32()** (2 connections) — `src/io/CdImage.cpp`
+- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
+- **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.StopRig()** (6 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.transmit()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.status()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **main()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
 - **vector** (1 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **channel** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **output** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **scc** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_rx_stop_logic.cpp`
 
 ## Relationships
 
-- [Community 129](Community_129.md) (14 shared connections)
-- [Community 185](Community_185.md) (9 shared connections)
-- [Community 405](Community_405.md) (6 shared connections)
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 319](Community_319.md) (3 shared connections)
-- [Community 81](Community_81.md) (3 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 304](Community_304.md) (1 shared connections)
-- [Community 161](Community_161.md) (1 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
+- [Community 428](Community_428.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 187](Community_187.md) (2 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Symbols.cpp`
-- `src/io/CdImage.cpp`
-- `src/io/CdImage.hpp`
+- `tests/scc_rx_stop_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 78 (93%)
-- INFERRED: 6 (7%)
+- EXTRACTED: 23 (72%)
+- INFERRED: 9 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

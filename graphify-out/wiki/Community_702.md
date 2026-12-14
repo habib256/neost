@@ -4,10 +4,10 @@
 
 ## Key Concepts
 
-- **retro_vr_reference_space** (4 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_REFERENCE_SPACE_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_REFERENCE_SPACE_LOCAL** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_REFERENCE_SPACE_STAGE** (1 connections) — `src/libretro/libretro.h`
+- **retro_message_target** (4 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TARGET_ALL** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TARGET_LOG** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TARGET_OSD** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 

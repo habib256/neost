@@ -870,15 +870,16 @@ private:
     // Trames truquées (ShifterMixed.cpp). Le modèle garde son état d'une trame à l'autre tant qu'elles se
     // suivent ; une trame ordinaire le remet au repos.
     bool pixelModelFrame() const;
+    std::vector<int64_t> pixelInkEdges() const;
     uint8_t pixelClockPhase() const;          // 1 ou 3 : état du Shifter du STF à la mise sous tension
     int64_t renderLineStart(int sl) const;   // cycle de trame du début de la ligne, grille réelle
     void stepPixelModel(int sl, int ds, const uint8_t* words, int count, int visFirst, int width,
-                        std::vector<uint8_t>& out);
+                        const std::vector<int64_t>& inkEdges, std::vector<uint8_t>& out);
     struct PixelFeed { int64_t on = 0, off = 0; int count = 0; std::array<uint8_t, 256> bytes{}; };
     neost::ShifterPixels     pixelModel_;
     neost::ShifterPixels::In pixelIn_;
     PixelFeed                pixelFeed_, pixelNext_;
-    std::size_t              pixelRes_ = 0, pixelScroll_ = 0;
+    std::size_t              pixelRes_ = 0, pixelScroll_ = 0, pixelInk_ = 0;
     // Toutes les écritures du décalage fin, hors affichage comprises : le Shifter ne vide ses derniers mots que si
     // le décalage est non nul quand le DE retombe. scrollWrites_ ne garde que celles faites en plein DE.
     std::vector<ScrollWrite> scrollDates_;

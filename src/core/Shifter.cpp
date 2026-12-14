@@ -1140,8 +1140,14 @@ void Shifter::finishFrame() {
     // une ligne individuellement.
     const bool stoppedLine = std::any_of(lineScrollSnap_.begin(), lineScrollSnap_.end(),
         [](uint8_t m) { return (m & 0x80) != 0; });
+    // Une bascule de résolution peut changer les pixels sans toucher au DE.
+    // Le rendu ligne par ligne ne rejoue pas ces écritures en pleine ligne.
+    const bool resolutionReplay = frameMode_ == Mode::Low && vg.cyclesPerLine == 512
+        && std::any_of(glue_.syncWrites.begin(), glue_.syncWrites.end(), [this](const auto& w) {
+            return w.isRes && (w.val & 3) != (frameStartRes_ & 3);
+        }) && pixelModelFrame();
     if ((bordered() && diagnosticCapturePan()) || reframe || glue_.bordersTrick || spec512Active_ || maskedLine || shifterStopLine_ >= 0 || stoppedLine
-        || !glue_.phaseEvents.empty() || !scrollWrites_.empty() || counterSplit_
+        || !glue_.phaseEvents.empty() || !scrollWrites_.empty() || counterSplit_ || resolutionReplay
         || glue_.vblankAtLine(vg.dispStartLine + vg.displayLines - 1))
         renderGlueFrame();
 
@@ -1435,14 +1441,16 @@ void Shifter::renderGlueFrame() {
     int lineStartRes = frameStartRes_ == 3 ? 0 : frameStartRes_;
     // Trame truquée : les pixels viennent du modèle du Shifter (ShifterMixed.cpp).
     std::vector<uint8_t> modelIdx;
+    std::vector<int64_t> inkEdges;
     const bool pixelModel = ppc == 1 && g.cyclesPerLine == 512 && pixelModelFrame();
     if (pixelModel) {
-        pixelRes_ = pixelScroll_ = 0;
+        pixelRes_ = pixelScroll_ = pixelInk_ = 0;
         pixelModel_.setClockPhase(pixelClockPhase());         // invariant de début de ligne ; change avec la machine
         pixelIn_.mode = uint8_t(frameStartRes_ & 3);
-        pixelIn_.ink  = (palette[0] & 1) != 0;
+        pixelIn_.ink  = (frameStartPalette_[0] & 1) != 0;
         pixelIn_.scroll = frameStartScroll_;
         pixelFeed_.count = pixelNext_.count = 0;
+        inkEdges = pixelInkEdges();
     } else {
         pixelModel_ = neost::ShifterPixels::settled(pixelClockPhase());
     }
@@ -1851,7 +1859,9 @@ void Shifter::renderGlueFrame() {
                              : g.lineStartCycle - (preload ? 16 : 0);
             const int  extra = lineBorder ? steBorderBytes(bm)
                              : (lineScroll && linePref ? prefetchBytes(bm, frameMode_) : 0);
-            const bool fed = lineHasDE && !vblank && !lineBlank;
+            // [D-RTL] gstshifter.v:207-221, 263-265 @ 4a6db7cc : BLANK masque la sortie RGB.
+            // LOAD alimente encore le Shifter et règle la phase des plans pour la ligne suivante.
+            const bool fed = lineHasDE && !vblank;
             int count = fed ? std::min((glueLineBytes(sl) + extra) / 2, 120) : 0;
             std::array<uint8_t, 240> fetched;                          // ligne finie avant la première écriture : pas de capture
             const uint8_t* bytes = fetched.data();
@@ -1864,8 +1874,8 @@ void Shifter::renderGlueFrame() {
                     fetched[i * 2] = uint8_t(w >> 8); fetched[i * 2 + 1] = uint8_t(w);
                 }
             }
-            stepPixelModel(sl, start, bytes, count, visFirst, W, modelIdx);
-            fromModel = fed;
+            stepPixelModel(sl, start, bytes, count, visFirst, W, inkEdges, modelIdx);
+            fromModel = fed && !lineBlank;
         }
         uint32_t* dst = frame_.data() + static_cast<std::size_t>(row) * W;
         for (int x = 0; x < W; ++x) {

@@ -1,18 +1,19 @@
 # Community 396
 
-> 85 nodes
+> 84 nodes
 
 ## Key Concepts
 
-- **VideoGlue** (71 connections) — `src/core/Shifter.hpp`
+- **VideoGlue** (70 connections) — `src/core/Shifter.hpp`
 - **A32 clos : le Shifter en trois classes (2026-11-11)** (13 connections) — `CHANGELOG.md`
 - **GlueLine** (8 connections) — `src/core/Shifter.hpp`
+- **.updateGlueRes()** (7 connections) — `src/core/Shifter.hpp`
 - **VideoGlue::replayGlue()** (7 connections) — `src/core/VideoGlue.cpp`
 - **.updateGlueState()** (6 connections) — `src/core/Shifter.hpp`
 - **VideoGlue::liveGlueCatchUp()** (6 connections) — `src/core/VideoGlue.cpp`
 - **SyncWrite** (5 connections) — `src/core/Shifter.hpp`
 - **LateResolution** (5 connections) — `src/core/Shifter.hpp`
-- **Balayage GLUE — la machine de NeoST contre le modèle GSTMCU** (5 connections) — `docs/GLUE_SWEEP.md`
+- **P3 — Comportement / protocole (IRQ, registres, resets)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 - **PhaseEvent** (4 connections) — `src/core/Shifter.hpp`
 - **.liveGlueCatchUp()** (4 connections) — `src/core/Shifter.hpp`
 - **.startHBL()** (4 connections) — `src/core/Shifter.hpp`
@@ -26,37 +27,38 @@
 - **vector** (2 connections)
 - **lineGeom** (2 connections) — `src/core/Shifter.hpp`
 - **V3 est CLOS : l'attribution de ligne à la grille réelle devient le défaut — et le verrou ne faisait rien (2026-09-01)** (2 connections) — `CHANGELOG.md`
+- **Cycle 8 (2026-12-05) — STE, Mega STE et WS2 : la ligne stabilisée en haute résolution seule** (2 connections) — `docs/CLOSURE_CHANTIER.md`
 - **Comment** (2 connections) — `docs/GLUE_SWEEP.md`
-- **.liveLineDisplayed()** (1 connections) — `src/core/Shifter.hpp`
-- **benchLineStarts** (1 connections) — `src/core/Shifter.hpp`
-- *... and 60 more nodes in this community*
+- *... and 59 more nodes in this community*
 
 ## Relationships
 
-- [Community 319](Community_319.md) (5 shared connections)
-- [Community 86](Community_86.md) (5 shared connections)
+- [Community 242](Community_242.md) (7 shared connections)
 - [Community 5](Community_5.md) (4 shared connections)
-- [Community 614](Community_614.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 242](Community_242.md) (2 shared connections)
+- [Community 415](Community_415.md) (4 shared connections)
+- [Community 332](Community_332.md) (4 shared connections)
+- [Community 272](Community_272.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 625](Community_625.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 - [Community 697](Community_697.md) (1 shared connections)
-- [Community 289](Community_289.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/CLOSURE_CHANTIER.md`
 - `docs/GLUE_SWEEP.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 - `src/core/Shifter.hpp`
 - `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 97 (75%)
-- INFERRED: 33 (25%)
+- EXTRACTED: 94 (70%)
+- INFERRED: 40 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,30 +4,25 @@
 
 ## Key Concepts
 
-- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
-- **Relecture adversariale pré-release (2026-08-01)** (4 connections) — `CHANGELOG.md`
-- **ABS** (1 connections) — `src/io/Ikbd.hpp`
-- **CURSOR** (1 connections) — `src/io/Ikbd.hpp`
-- **OFF** (1 connections) — `src/io/Ikbd.hpp`
-- **REL** (1 connections) — `src/io/Ikbd.hpp`
+- **Source** (6 connections) — `src/core/HeatMap.hpp`
+- **Blitter** (1 connections) — `src/core/HeatMap.hpp`
+- **Disk** (1 connections) — `src/core/HeatMap.hpp`
+- **Host** (1 connections) — `src/core/HeatMap.hpp`
+- **None** (1 connections) — `src/core/HeatMap.hpp`
+- **Sound** (1 connections) — `src/core/HeatMap.hpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Ikbd.hpp`
+- `src/core/HeatMap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (70%)
-- INFERRED: 3 (30%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,38 +1,66 @@
 # Community 183
 
-> 6 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **Questions du 68000** (4 connections) — `TODO.md`
-- **.coreChecksum()** (3 connections) — `src/core/Cpu68k.hpp`
-- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **2026-11-30 — Moira amont : `67e7a468` → `57a7035f`** (2 connections) — `CHANGELOG.md`
-- **runtime_error** (1 connections)
+- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
+- **InputCallbacks.cpp** (21 connections) — `src/gui/InputCallbacks.cpp`
+- **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
+- **drawSideWindows()** (17 connections) — `src/gui/AppLoop.cpp`
+- **.keyEvent()** (16 connections) — `src/core/Machine.hpp`
+- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
+- **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
+- **GLFWwindow** (10 connections)
+- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
+- **App::toggleFullscreen()** (8 connections) — `src/gui/App.cpp`
+- **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
+- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **kioskPageKeys()** (7 connections) — `src/gui/AppLoop.cpp`
+- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
+- **.device()** (6 connections) — `src/io/Isp1160.hpp`
+- **finishInputs()** (6 connections) — `src/gui/AppLoop.cpp`
+- **onKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **onMouseButton()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **hostButtonDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
+- **hostKeyDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
+- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
+- **hostSetCursorMode()** (4 connections) — `src/gui/InputCallbacks.cpp`
+- **hostWindowFocused()** (4 connections) — `src/gui/InputCallbacks.cpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
+- [Community 54](Community_54.md) (21 shared connections)
+- [Community 573](Community_573.md) (16 shared connections)
+- [Community 10](Community_10.md) (9 shared connections)
+- [Community 223](Community_223.md) (6 shared connections)
+- [Community 751](Community_751.md) (4 shared connections)
+- [Community 167](Community_167.md) (4 shared connections)
+- [Community 40](Community_40.md) (4 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 1](Community_1.md) (3 shared connections)
+- [Community 745](Community_745.md) (3 shared connections)
+- [Community 216](Community_216.md) (3 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `TODO.md`
-- `extern/moira/Moira/MoiraSerialization.h`
-- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/InputCallbacks.cpp`
+- `src/gui/KeyboardWindow.cpp`
+- `src/io/Isp1160.hpp`
+- `src/util/DesktopPointer.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (62%)
-- INFERRED: 5 (38%)
+- EXTRACTED: 79 (43%)
+- INFERRED: 103 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

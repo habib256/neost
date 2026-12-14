@@ -1,39 +1,70 @@
 # Community 19
 
-> 16 nodes
+> 99 nodes
 
 ## Key Concepts
 
-- **FetchCases** (16 connections) — `tools/check_fetch_disk.py`
-- **.fetch()** (10 connections) — `tools/check_fetch_disk.py`
-- **zip_of()** (5 connections) — `tools/check_fetch_disk.py`
-- **.test_existing_image_is_never_overwritten()** (3 connections) — `tools/check_fetch_disk.py`
-- **.test_member_paths_stay_in_the_destination()** (3 connections) — `tools/check_fetch_disk.py`
-- **.test_namesakes_in_one_archive_are_both_kept()** (3 connections) — `tools/check_fetch_disk.py`
-- **.test_oversized_member_is_not_extracted()** (3 connections) — `tools/check_fetch_disk.py`
-- **.test_content_disposition_names_the_image()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_direct_image_does_not_overwrite()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_error_page_is_not_saved_as_a_disk()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_local_file_urls_are_refused()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_oversized_download_is_refused()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_page_links_keep_http_only()** (2 connections) — `tools/check_fetch_disk.py`
-- **.setUp()** (1 connections) — `tools/check_fetch_disk.py`
-- **.setUpClass()** (1 connections) — `tools/check_fetch_disk.py`
-- **.tearDownClass()** (1 connections) — `tools/check_fetch_disk.py`
+- **run_stcpu_shifter.py** (28 connections) — `tools/run_stcpu_shifter.py`
+- **P** (26 connections) — `tools/make_stcpu_rom.py`
+- **run_stcpu_lines.py** (22 connections) — `tools/run_stcpu_lines.py`
+- **run_stcpu_raster.py** (21 connections) — `tools/run_stcpu_raster.py`
+- **run_gstmcu_bench.py** (19 connections) — `tools/run_gstmcu_bench.py`
+- **run_stcpu_counter.py** (18 connections) — `tools/run_stcpu_counter.py`
+- **make_stcpu_rom.py** (17 connections) — `tools/make_stcpu_rom.py`
+- **movebi()** (16 connections) — `tools/make_stcpu_rom.py`
+- **audit_vbl_witness.py** (16 connections) — `tools/audit_vbl_witness.py`
+- **make_stcpu_raster.py** (14 connections) — `tools/make_stcpu_raster.py`
+- **run_stcpu_bench.py** (14 connections) — `tools/run_stcpu_bench.py`
+- **run_stcpu_counter_write.py** (14 connections) — `tools/run_stcpu_counter_write.py`
+- **run_vbl_entry_probe.py** (14 connections) — `tools/run_vbl_entry_probe.py`
+- **main()** (11 connections) — `tools/audit_vbl_witness.py`
+- **build_stcpu_bench.py** (11 connections) — `tools/build_stcpu_bench.py`
+- **capture()** (10 connections) — `tools/run_stcpu_shifter.py`
+- **main()** (9 connections) — `tools/run_stcpu_bench.py`
+- **main()** (9 connections) — `tools/run_stcpu_raster.py`
+- **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
+- **build()** (8 connections) — `tools/make_stcpu_raster.py`
+- **verdict()** (8 connections) — `tools/run_stcpu_lines.py`
+- **read_ppm()** (8 connections) — `tools/run_stcpu_raster.py`
+- **build()** (7 connections) — `tools/build_stcpu_bench.py`
+- **one()** (7 connections) — `tools/run_stcpu_raster.py`
+- **probe_frame()** (7 connections) — `tools/run_stcpu_raster.py`
+- *... and 74 more nodes in this community*
 
 ## Relationships
 
-- [Community 69](Community_69.md) (4 shared connections)
-- [Community 478](Community_478.md) (2 shared connections)
+- [Community 478](Community_478.md) (43 shared connections)
+- [Community 244](Community_244.md) (36 shared connections)
+- [Community 3](Community_3.md) (27 shared connections)
+- [Community 18](Community_18.md) (23 shared connections)
+- [Community 327](Community_327.md) (4 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 171](Community_171.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 474](Community_474.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_fetch_disk.py`
+- `tools/audit_vbl_witness.py`
+- `tools/build_stcpu_bench.py`
+- `tools/make_rtl_screen.py`
+- `tools/make_stcpu_raster.py`
+- `tools/make_stcpu_rom.py`
+- `tools/make_stcpu_snd.py`
+- `tools/run_gstmcu_bench.py`
+- `tools/run_stcpu_bench.py`
+- `tools/run_stcpu_counter.py`
+- `tools/run_stcpu_counter_write.py`
+- `tools/run_stcpu_lines.py`
+- `tools/run_stcpu_raster.py`
+- `tools/run_stcpu_shifter.py`
+- `tools/run_vbl_entry_probe.py`
+- `tools/test_stcpu_driver.py`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 342 (98%)
+- INFERRED: 8 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

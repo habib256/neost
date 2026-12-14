@@ -1,65 +1,68 @@
 # Community 697
 
-> 39 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **.getClock()** (30 connections) — `extern/moira/Moira/Moira.h`
+- **.sync()** (16 connections) — `src/core/Cpu68k.cpp`
 - **DEV.md — Guide développeur NeoST** (14 connections) — `DEV.md`
-- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
-- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
-- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
-- **.mmioSlotFor()** (9 connections) — `src/core/Bus.hpp`
-- **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
+- **.syncElapsed()** (11 connections) — `src/core/Cpu68k.cpp`
+- **.runFrame()** (9 connections) — `src/core/Machine.hpp`
+- **.setClock()** (9 connections) — `src/core/Crossbar.hpp`
+- **.bus030Wait()** (9 connections) — `src/core/Cpu68k.cpp`
+- **.alignRamBus()** (8 connections) — `src/core/Cpu68k.cpp`
+- **.selectMachineModel()** (8 connections) — `src/core/Cpu68k.cpp`
+- **.willInterrupt()** (8 connections) — `src/core/Cpu68k.cpp`
 - **Architecture** (8 connections) — `DEV.md`
-- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
-- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
-- **.write()** (7 connections) — `src/io/TtScsi.hpp`
-- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
-- **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
-- **.read()** (6 connections) — `src/io/TtScsi.hpp`
-- **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
-- **.wrShifter()** (5 connections) — `src/core/Bus.hpp`
-- **Bus::mmioTableSize()** (5 connections) — `src/core/Bus.cpp`
-- **A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28)** (5 connections) — `CHANGELOG.md`
-- **Bus::Bus()** (4 connections) — `src/core/Bus.cpp`
-- **.mbit()** (4 connections) — `src/core/Bus.hpp`
-- **.mmioChipAt()** (4 connections) — `src/core/Bus.hpp`
-- **ttBitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
-- **size_t** (4 connections)
-- **Bus** (4 connections)
-- **.ttVideoPalette()** (3 connections) — `src/core/Bus.hpp`
-- *... and 14 more nodes in this community*
+- **falconCpuIs040()** (7 connections) — `src/core/MachineType.hpp`
+- **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
+- **.falcon040()** (5 connections) — `src/core/Bus.hpp`
+- **.falconCpuConfig_()** (5 connections) — `src/core/Machine.hpp`
+- **.dfbBridgeWait()** (5 connections) — `src/core/Cpu68k.cpp`
+- **.syncWithBlitter()** (5 connections) — `src/core/Cpu68k.cpp`
+- **.trap()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.falconBusControl()** (4 connections) — `src/core/Bus.hpp`
+- **.bus030Clocks()** (4 connections) — `src/core/Cpu68k.cpp`
+- **.dfbMotherboardClocks()** (4 connections) — `src/core/Cpu68k.cpp`
+- **Disque dur GEMDOS (`GemdosHd`)** (4 connections) — `DEV.md`
+- **.beginFrame_()** (3 connections) — `src/core/Machine.hpp`
+- **Blitter::accessCycles()** (3 connections) — `src/core/Blitter.cpp`
+- **.runBlitter()** (3 connections) — `src/core/Cpu68k.cpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (18 shared connections)
-- [Community 733](Community_733.md) (15 shared connections)
-- [Community 27](Community_27.md) (5 shared connections)
-- [Community 127](Community_127.md) (4 shared connections)
-- [Community 24](Community_24.md) (4 shared connections)
-- [Community 699](Community_699.md) (4 shared connections)
-- [Community 124](Community_124.md) (3 shared connections)
-- [Community 242](Community_242.md) (3 shared connections)
-- [Community 5](Community_5.md) (3 shared connections)
-- [Community 118](Community_118.md) (3 shared connections)
-- [Community 357](Community_357.md) (3 shared connections)
-- [Community 91](Community_91.md) (2 shared connections)
+- [Community 125](Community_125.md) (27 shared connections)
+- [Community 27](Community_27.md) (11 shared connections)
+- [Community 14](Community_14.md) (9 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 415](Community_415.md) (5 shared connections)
+- [Community 41](Community_41.md) (4 shared connections)
+- [Community 79](Community_79.md) (3 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `DEV.md`
-- `src/core/BitmapView.cpp`
-- `src/core/Bus.cpp`
+- `extern/moira/Moira/Moira.h`
+- `src/core/Blitter.cpp`
 - `src/core/Bus.hpp`
-- `src/core/MmuGlue.hpp`
-- `src/io/TtScsi.hpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Crossbar.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (52%)
-- INFERRED: 70 (48%)
+- EXTRACTED: 73 (45%)
+- INFERRED: 91 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

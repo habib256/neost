@@ -1,56 +1,61 @@
 # Community 20
 
-> 17 nodes
+> 67 nodes
 
 ## Key Concepts
 
-- **mixEmulatedFrame()** (21 connections) — `src/core/AudioMix.cpp`
-- **Cartographie Hatari ↔ NeoST — audit de correspondance** (13 connections) — `docs/HATARI_MAPPING.md`
-- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (8 connections) — `docs/HATARI_MAPPING.md`
-- **.applyHpfStereo()** (7 connections) — `src/core/DmaSound.hpp`
-- **.onHbl()** (6 connections) — `src/core/Machine.hpp`
-- **5. PSG / YM2149 (psg.c, sound.c)** (6 connections) — `docs/HATARI_MAPPING.md`
-- **6. Son DMA STE / Microwire / LMC1992 (dmaSnd.c)** (6 connections) — `docs/HATARI_MAPPING.md`
-- **.clearEvents()** (4 connections) — `src/core/DmaSound.hpp`
-- **.clearEvents()** (4 connections) — `src/core/YM2149.hpp`
-- **.serialize()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.onHbl()** (2 connections) — `src/core/DmaSound.hpp`
-- **Page Sound : mixeur par source + choix MT-32 / CM-32L (2026-08-21)** (2 connections) — `CHANGELOG.md`
-- **DmaSound** (1 connections)
-- **YM2149** (1 connections)
-- **IKBD — cadence commune et monitoring (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
-- **IKBD — PAUSE et octet SCI engagé (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
-- **Suites de cet audit** (1 connections) — `docs/HATARI_MAPPING.md`
+- **Fdc::updateReadTrack()** (17 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateWriteTrack()** (17 connections) — `src/io/Fdc.cpp`
+- **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
+- **.readTrackStx()** (14 connections) — `src/io/Fdc.hpp`
+- **.writeSectorST()** (14 connections) — `src/io/Fdc.hpp`
+- **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
+- **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
+- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
+- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
+- **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
+- **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
+- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
+- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
+- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
+- **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
+- **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
+- **.readSectorST()** (9 connections) — `src/io/Fdc.hpp`
+- **.bufferSize()** (9 connections) — `src/io/Fdc.hpp`
+- **.nextSectorIDStx()** (8 connections) — `src/io/Fdc.hpp`
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 120](Community_120.md) (4 shared connections)
-- [Community 13](Community_13.md) (4 shared connections)
-- [Community 133](Community_133.md) (4 shared connections)
-- [Community 287](Community_287.md) (3 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 28](Community_28.md) (3 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 264](Community_264.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 62](Community_62.md) (2 shared connections)
-- [Community 223](Community_223.md) (2 shared connections)
+- [Community 12](Community_12.md) (72 shared connections)
+- [Community 499](Community_499.md) (57 shared connections)
+- [Community 100](Community_100.md) (4 shared connections)
+- [Community 619](Community_619.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 298](Community_298.md) (2 shared connections)
+- [Community 57](Community_57.md) (2 shared connections)
+- [Community 96](Community_96.md) (1 shared connections)
+- [Community 424](Community_424.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
+- [Community 159](Community_159.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_MAPPING.md`
-- `src/core/AudioMix.cpp`
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/GemdosHd.hpp`
+- `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (45%)
-- INFERRED: 39 (55%)
+- EXTRACTED: 242 (74%)
+- INFERRED: 86 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

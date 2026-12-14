@@ -1,39 +1,45 @@
 # Community 410
 
-> 16 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **ppm_flicker.py** (8 connections) — `tools/ppm_flicker.py`
-- **flicker()** (7 connections) — `tools/ppm_flicker.py`
-- **PpmCases** (6 connections) — `tools/check_shell_tools.py`
-- **ppm()** (4 connections) — `tools/check_shell_tools.py`
-- **.frames()** (4 connections) — `tools/check_shell_tools.py`
-- **.test_missing_frames_and_sizes()** (4 connections) — `tools/check_shell_tools.py`
-- **.test_small_change_is_flicker()** (4 connections) — `tools/check_shell_tools.py`
-- **.test_exit_codes()** (3 connections) — `tools/check_shell_tools.py`
-- **changed_pixels()** (3 connections) — `tools/ppm_flicker.py`
-- **read_ppm()** (3 connections) — `tools/ppm_flicker.py`
-- **main()** (2 connections) — `tools/ppm_flicker.py`
-- **.setUp()** (1 connections) — `tools/check_shell_tools.py`
-- **(largeur, hauteur, octets RVB) d'un PPM binaire 8 bits, ou ValueError.** (1 connections) — `tools/ppm_flicker.py`
-- **Compte les pixels qui changent entre captures PPM consécutives (flicker). Usage…** (1 connections) — `tools/ppm_flicker.py`
-- **Nombre de pixels différents, ou None si les deux images n'ont pas la même…** (1 connections) — `tools/ppm_flicker.py`
-- **(paires comparées, [(trame avant, trame après, pixels)]) sur les trames…** (1 connections) — `tools/ppm_flicker.py`
+- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
 
 ## Relationships
 
-- [Community 478](Community_478.md) (5 shared connections)
+- [Community 100](Community_100.md) (5 shared connections)
+- [Community 451](Community_451.md) (2 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_shell_tools.py`
-- `tools/ppm_flicker.py`
+- `tests/acsi_write_destination_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

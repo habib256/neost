@@ -27,12 +27,13 @@
 ## Relationships
 
 - [Community 67](Community_67.md) (4 shared connections)
-- [Community 12](Community_12.md) (3 shared connections)
 - [Community 174](Community_174.md) (3 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
 - [Community 152](Community_152.md) (2 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 - [Community 273](Community_273.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 194](Community_194.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 424](Community_424.md) (1 shared connections)
 - [Community 24](Community_24.md) (1 shared connections)
 - [Community 510](Community_510.md) (1 shared connections)
 - [Community 353](Community_353.md) (1 shared connections)

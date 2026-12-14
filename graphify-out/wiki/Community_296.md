@@ -1,52 +1,63 @@
 # Community 296
 
-> 17 nodes
+> 60 nodes
 
 ## Key Concepts
 
-- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onRxDeliver()** (9 connections) — `src/io/Ikbd.cpp`
-- **.bootRom()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
-- **.onLineIdle()** (5 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::removeMcu()** (5 connections) — `src/io/IkbdMcu.cpp`
-- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.outputBlocked()** (4 connections) — `src/io/Ikbd.hpp`
-- **.mcuClock()** (3 connections) — `src/io/Ikbd.hpp`
-- **.clockBcd()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::exitExeMode()** (3 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::lineFree()** (3 connections) — `src/io/Ikbd.cpp`
-- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.mcuDelivered()** (2 connections) — `src/io/Ikbd.hpp`
-- **.onRxDeliver()** (2 connections) — `src/io/Ikbd.hpp`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **DriveSound** (30 connections) — `src/audio/DriveSound.hpp`
+- **DriveSoundMix** (23 connections) — `src/audio/DriveSoundMix.hpp`
+- **DriveSoundMix.cpp** (15 connections) — `src/audio/DriveSoundMix.cpp`
+- **FdcSound** (14 connections) — `src/io/Fdc.hpp`
+- **.load()** (10 connections) — `src/audio/DriveSoundMix.hpp`
+- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
+- **.init()** (6 connections) — `src/audio/DriveSound.hpp`
+- **Voice** (5 connections) — `src/audio/DriveSoundMix.hpp`
+- **.render()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.onEvent()** (5 connections) — `src/audio/DriveSoundMix.hpp`
+- **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
+- **.mix()** (4 connections) — `src/audio/DriveSoundMix.hpp`
+- **.setMotor()** (4 connections) — `src/audio/DriveSoundMix.hpp`
+- **.shutdown()** (3 connections) — `src/audio/DriveSound.hpp`
+- **.shutdown()** (3 connections) — `src/audio/DriveSound.hpp`
+- **.~DriveSound()** (3 connections) — `src/audio/DriveSound.hpp`
+- **joinLoop()** (3 connections) — `src/audio/DriveSoundMix.cpp`
+- **shapeClip()** (3 connections) — `src/audio/DriveSoundMix.cpp`
+- **vector** (3 connections)
+- **.reset()** (2 connections) — `src/audio/DriveSoundMix.hpp`
+- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
+- **.loaded()** (2 connections) — `src/audio/DriveSoundMix.hpp`
+- **DriveSoundMix::reset()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- **le16()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- **le32()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [Community 7](Community_7.md) (13 shared connections)
-- [Community 32](Community_32.md) (8 shared connections)
-- [Community 153](Community_153.md) (6 shared connections)
-- [Community 6](Community_6.md) (6 shared connections)
-- [Community 71](Community_71.md) (3 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
-- [Community 264](Community_264.md) (1 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 481](Community_481.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
+- [Community 573](Community_573.md) (12 shared connections)
+- [Community 223](Community_223.md) (4 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 415](Community_415.md) (2 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 96](Community_96.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/IkbdMcu.cpp`
+- `src/audio/DriveSound.cpp`
+- `src/audio/DriveSound.hpp`
+- `src/audio/DriveSoundMix.cpp`
+- `src/audio/DriveSoundMix.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (67%)
-- INFERRED: 20 (33%)
+- EXTRACTED: 97 (84%)
+- INFERRED: 18 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

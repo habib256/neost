@@ -1,78 +1,78 @@
 # Community 24
 
-> 161 nodes
+> 263 nodes
 
 ## Key Concepts
 
 - **main()** (252 connections) — `tests/selftest_logic.cpp`
-- **selftest_logic.cpp** (127 connections) — `tests/selftest_logic.cpp`
-- **testTosImageLoad()** (64 connections) — `tests/selftest_logic.cpp`
+- **.saver()** (130 connections) — `src/core/StateArchive.hpp`
+- **.loader()** (129 connections) — `src/core/StateArchive.hpp`
+- **.runTo()** (110 connections) — `src/core/Scheduler.hpp`
+- **.read8()** (71 connections) — `src/io/Mfp.hpp`
+- **.nextDue()** (59 connections) — `src/core/Scheduler.hpp`
 - **checkBool()** (53 connections) — `tests/selftest_logic.cpp`
-- **.run()** (31 connections) — `src/core/Cpu68k.hpp`
+- **.rawCyclesUntil()** (51 connections) — `src/core/Scheduler.hpp`
+- **.serialize()** (41 connections) — `src/core/Scheduler.hpp`
+- **.now()** (37 connections) — `src/core/Scheduler.hpp`
 - **checkStr()** (26 connections) — `tests/selftest_logic.cpp`
+- **.setScheduler()** (24 connections) — `src/io/Mfp.hpp`
 - **Disquette (FDC WD1772 + DMA)** (23 connections) — `docs/IMPLEMENTED.md`
+- **testMfpGpipLines()** (22 connections) — `tests/mfp_gpip_lines_logic.cpp`
 - **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
 - **checkInt()** (22 connections) — `tests/selftest_logic.cpp`
-- **.saveState()** (21 connections) — `src/core/Machine.hpp`
-- **testFalcon040Profile()** (21 connections) — `tests/selftest_logic.cpp`
-- **testPacing()** (21 connections) — `tests/selftest_logic.cpp`
+- **.cyclesUntil()** (21 connections) — `src/core/Scheduler.hpp`
+- **testMfpAsyncBreak()** (21 connections) — `tests/mfp_async_break_logic.cpp`
+- **.serialize()** (20 connections) — `src/io/Mfp.hpp`
+- **testDmaSoundMono()** (20 connections) — `tests/dmasound_mono_logic.cpp`
 - **testAndroidRoms()** (20 connections) — `tests/selftest_logic.cpp`
-- **.loadState()** (19 connections) — `src/core/Machine.hpp`
-- **.setDateTime()** (18 connections) — `src/io/Rtc.hpp`
-- **testCartridgeKey()** (18 connections) — `tests/selftest_logic.cpp`
-- **Modèle d'horloge (`Machine::runFrame`)** (18 connections) — `DEV.md`
-- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
+- **testMfpTurnaround()** (18 connections) — `tests/mfp_turnaround_logic.cpp`
+- **testMfpRxTiming()** (17 connections) — `tests/mfp_rx_timing_logic.cpp`
+- **testMfpTx()** (17 connections) — `tests/mfp_tx_logic.cpp`
 - **testMidiZones()** (17 connections) — `tests/selftest_logic.cpp`
-- **Frontend & outillage** (17 connections) — `docs/IMPLEMENTED.md`
-- **.read32()** (15 connections) — `src/core/Bus.hpp`
-- **testDataCycle030()** (15 connections) — `tests/selftest_logic.cpp`
-- **testDataCycleNested030()** (15 connections) — `tests/selftest_logic.cpp`
-- **testMfpTimerLiveRead()** (15 connections) — `tests/selftest_logic.cpp`
-- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- *... and 136 more nodes in this community*
+- *... and 238 more nodes in this community*
 
 ## Relationships
 
-- [Community 451](Community_451.md) (129 shared connections)
-- [Community 405](Community_405.md) (54 shared connections)
-- [Community 9](Community_9.md) (38 shared connections)
-- [Community 10](Community_10.md) (33 shared connections)
-- [Community 573](Community_573.md) (27 shared connections)
-- [Community 118](Community_118.md) (25 shared connections)
-- [Community 177](Community_177.md) (22 shared connections)
-- [Community 27](Community_27.md) (21 shared connections)
-- [Community 6](Community_6.md) (21 shared connections)
-- [Community 127](Community_127.md) (20 shared connections)
-- [Community 292](Community_292.md) (18 shared connections)
-- [Community 151](Community_151.md) (18 shared connections)
+- [Community 405](Community_405.md) (154 shared connections)
+- [Community 451](Community_451.md) (86 shared connections)
+- [Community 6](Community_6.md) (71 shared connections)
+- [Community 573](Community_573.md) (53 shared connections)
+- [Community 9](Community_9.md) (42 shared connections)
+- [Community 428](Community_428.md) (38 shared connections)
+- [Community 292](Community_292.md) (36 shared connections)
+- [Community 437](Community_437.md) (27 shared connections)
+- [Community 95](Community_95.md) (26 shared connections)
+- [Community 10](Community_10.md) (18 shared connections)
+- [Community 157](Community_157.md) (18 shared connections)
+- [Community 79](Community_79.md) (16 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `DEV.md`
 - `docs/IMPLEMENTED.md`
+- `docs/PERFORMANCE.md`
 - `src/audio/MidiInHost.hpp`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/Pacing.hpp`
-- `src/core/Shifter.hpp`
+- `src/core/Scheduler.hpp`
+- `src/core/StateArchive.hpp`
 - `src/core/YM2149.hpp`
-- `src/io/CartridgeKey.hpp`
-- `src/io/Rtc.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Mfp.hpp`
+- `tests/acsi_write_destination_logic.cpp`
+- `tests/blitter_reset_instruction_logic.cpp`
+- `tests/blitter_reset_retention_logic.cpp`
 - `tests/blitter_rmw_logic.cpp`
-- `tests/blitter_share_gap_logic.cpp`
-- `tests/ikbd_clock_rate_logic.cpp`
-- `tests/ikbd_cpu_serial_logic.cpp`
-- `tests/libretro_frontier_logic.cpp`
-- `tests/machine_mfp_tx_logic.cpp`
-- `tests/machine_midi_logic.cpp`
+- `tests/cdrom_logic.cpp`
+- `tests/dmasound_microwire_byte_logic.cpp`
+- `tests/dmasound_microwire_timing_logic.cpp`
+- `tests/dmasound_mono_logic.cpp`
+- `tests/dmasound_state_bounds_logic.cpp`
+- `tests/falcon_ide_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 512 (44%)
-- INFERRED: 658 (56%)
+- EXTRACTED: 830 (49%)
+- INFERRED: 876 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

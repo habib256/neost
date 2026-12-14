@@ -1,29 +1,37 @@
 # Community 611
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **.resume()** (5 connections) — `src/core/EmuFiber.hpp`
-- **.switchToFiber()** (3 connections) — `src/core/EmuFiber.hpp`
-- **EmuFiber::abort()** (2 connections) — `src/core/EmuFiber.cpp`
-- **function** (1 connections)
+- **testMfpGpipComposite()** (10 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **.setMfp()** (5 connections) — `src/core/DmaSound.hpp`
+- **.setHasDmaSound()** (4 connections) — `src/io/Mfp.hpp`
+- **mfp_gpip_composite_logic.cpp** (4 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **main()** (2 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **Mfp** (1 connections)
 
 ## Relationships
 
-- [Community 187](Community_187.md) (2 shared connections)
-- [Community 59](Community_59.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `src/core/DmaSound.hpp`
+- `src/io/Mfp.hpp`
+- `tests/mfp_gpip_composite_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (62%)
-- INFERRED: 3 (38%)
+- EXTRACTED: 9 (45%)
+- INFERRED: 11 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

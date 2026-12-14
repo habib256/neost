@@ -1,78 +1,76 @@
 # Community 223
 
-> 127 nodes
+> 92 nodes
 
 ## Key Concepts
 
-- **main()** (54 connections) — `src/android/main_android.cpp`
+- **StateSlots.cpp** (46 connections) — `src/gui/StateSlots.cpp`
 - **runDueFrames()** (44 connections) — `src/gui/AppLoop.cpp`
 - **run()** (26 connections) — `src/headless/Server.cpp`
-- **drawMenuBar()** (25 connections) — `src/gui/AppLoop.cpp`
 - **.width()** (21 connections) — `src/core/Shifter.hpp`
+- **appShutdown()** (21 connections) — `src/gui/AppLoop.cpp`
 - **.onFrame()** (20 connections) — `src/core/Rewind.hpp`
 - **.height()** (19 connections) — `src/core/Shifter.hpp`
+- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
 - **.pixels()** (17 connections) — `src/core/Shifter.hpp`
-- **paletteCommands()** (16 connections) — `src/gui/AppLoop.cpp`
+- **.colorMonitor()** (16 connections) — `src/io/Mfp.hpp`
 - **toggleRecording()** (16 connections) — `src/gui/AppLoop.cpp`
 - **App** (16 connections)
 - **handleQuickState()** (15 connections) — `src/gui/AppLoop.cpp`
 - **string** (15 connections)
-- **Machine::finalizeFrame_()** (14 connections) — `src/core/Machine.cpp`
 - **loadQuickState()** (13 connections) — `src/gui/AppLoop.cpp`
 - **noteStateSaved()** (12 connections) — `src/gui/StateSlots.cpp`
-- **Panels.cpp** (12 connections) — `src/gui/Panels.cpp`
-- **Panel** (11 connections) — `src/gui/Panels.hpp`
 - **saveQuickState()** (11 connections) — `src/gui/AppLoop.cpp`
 - **stateSlotPath()** (11 connections) — `src/gui/StateSlots.cpp`
-- **centerOnce()** (11 connections) — `src/gui/UiCommon.cpp`
 - **.recording()** (10 connections) — `src/gui/VideoRecorder.hpp`
-- **showPanel()** (10 connections) — `src/gui/Panels.cpp`
 - **autoMediaPicture()** (10 connections) — `src/gui/StateSlots.cpp`
 - **writeScreenPng()** (10 connections) — `src/gui/StateSlots.cpp`
-- *... and 102 more nodes in this community*
+- **Card** (9 connections) — `src/gui/StateSlots.cpp`
+- **Slot** (8 connections) — `src/headless/Server.cpp`
+- **.lastStateError()** (8 connections) — `src/core/Machine.hpp`
+- **beginDraw()** (8 connections) — `src/gui/AppLoop.cpp`
+- *... and 67 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (58 shared connections)
-- [Community 573](Community_573.md) (51 shared connections)
-- [Community 47](Community_47.md) (26 shared connections)
-- [Community 118](Community_118.md) (20 shared connections)
-- [Community 10](Community_10.md) (17 shared connections)
-- [Community 693](Community_693.md) (10 shared connections)
-- [Community 27](Community_27.md) (9 shared connections)
-- [Community 189](Community_189.md) (9 shared connections)
-- [Community 167](Community_167.md) (9 shared connections)
+- [Community 54](Community_54.md) (36 shared connections)
+- [Community 573](Community_573.md) (27 shared connections)
+- [Community 10](Community_10.md) (18 shared connections)
+- [Community 47](Community_47.md) (12 shared connections)
+- [Community 751](Community_751.md) (11 shared connections)
+- [Community 415](Community_415.md) (9 shared connections)
+- [Community 141](Community_141.md) (8 shared connections)
 - [Community 245](Community_245.md) (8 shared connections)
-- [Community 24](Community_24.md) (7 shared connections)
-- [Community 699](Community_699.md) (7 shared connections)
+- [Community 614](Community_614.md) (8 shared connections)
+- [Community 183](Community_183.md) (6 shared connections)
+- [Community 352](Community_352.md) (6 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
 
 ## Source Files
 
-- `src/android/main_android.cpp`
 - `src/audio/Audio.hpp`
 - `src/audio/DriveSound.hpp`
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiOutHost.cpp`
 - `src/core/Bus.hpp`
-- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/Rewind.hpp`
 - `src/core/Shifter.hpp`
 - `src/gui/App.hpp`
 - `src/gui/AppLoop.cpp`
-- `src/gui/HelpWindows.cpp`
-- `src/gui/Panels.cpp`
-- `src/gui/Panels.hpp`
 - `src/gui/StateSlots.cpp`
-- `src/gui/UiCommon.cpp`
 - `src/gui/VideoRecorder.hpp`
-- `src/gui/WelcomeWindow.cpp`
 - `src/headless/Observe.hpp`
+- `src/headless/Server.cpp`
+- `src/io/Dsp56001.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ikbd.hpp`
+- `src/io/Mfp.hpp`
+- `src/main.cpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 295 (51%)
-- INFERRED: 279 (49%)
+- EXTRACTED: 235 (52%)
+- INFERRED: 216 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

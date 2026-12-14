@@ -1,61 +1,59 @@
 # Community 68
 
-> 90 nodes
+> 37 nodes
 
 ## Key Concepts
 
 - **main_web.cpp** (107 connections) — `src/web/main_web.cpp`
 - **EMSCRIPTEN_KEEPALIVE** (56 connections)
-- **whenUnparked()** (17 connections) — `src/web/main_web.cpp`
-- **presentFrame()** (8 connections) — `src/web/main_web.cpp`
-- **deliverScreenshot()** (7 connections) — `src/web/main_web.cpp`
-- **configureMegaCpu()** (6 connections) — `src/web/main_web.cpp`
-- **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
-- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
-- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
 - **presetAt()** (6 connections) — `src/web/main_web.cpp`
 - **presetQuery()** (6 connections) — `src/web/main_web.cpp`
-- **setMouseCaptured()** (6 connections) — `src/web/main_web.cpp`
-- **neost_load_state()** (5 connections) — `src/web/main_web.cpp`
-- **neost_load_tos()** (5 connections) — `src/web/main_web.cpp`
 - **neost_preset_current()** (5 connections) — `src/web/main_web.cpp`
-- **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
-- **neost_web_parked_frame()** (5 connections) — `src/web/main_web.cpp`
-- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
-- **runDueFrames()** (5 connections) — `src/web/main_web.cpp`
-- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
-- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
-- **touchRight()** (5 connections) — `src/web/main_web.cpp`
-- **Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30)** (5 connections) — `CHANGELOG.md`
-- **announceDriveA()** (4 connections) — `src/web/main_web.cpp`
-- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
-- *... and 65 more nodes in this community*
+- **neost_preset_query()** (4 connections) — `src/web/main_web.cpp`
+- **neost_boot_rom()** (3 connections) — `src/web/main_web.cpp`
+- **neost_cart_key_label()** (3 connections) — `src/web/main_web.cpp`
+- **neost_get_dongles()** (3 connections) — `src/web/main_web.cpp`
+- **neost_get_port_device()** (3 connections) — `src/web/main_web.cpp`
+- **neost_preset_id()** (3 connections) — `src/web/main_web.cpp`
+- **neost_preset_label()** (3 connections) — `src/web/main_web.cpp`
+- **neost_preset_note()** (3 connections) — `src/web/main_web.cpp`
+- **neost_screenshot()** (3 connections) — `src/web/main_web.cpp`
+- **neost_set_volume()** (3 connections) — `src/web/main_web.cpp`
+- **neost_audio_close()** (2 connections) — `src/web/main_web.cpp`
+- **neost_audio_open()** (2 connections) — `src/web/main_web.cpp`
+- **neost_audio_set_queued()** (2 connections) — `src/web/main_web.cpp`
+- **neost_eject_cd()** (2 connections) — `src/web/main_web.cpp`
+- **neost_gemdos_atari_path()** (2 connections) — `src/web/main_web.cpp`
+- **neost_get_cart_key()** (2 connections) — `src/web/main_web.cpp`
+- **neost_get_volume()** (2 connections) — `src/web/main_web.cpp`
+- **neost_key_event()** (2 connections) — `src/web/main_web.cpp`
+- **neost_mount_disk_b()** (2 connections) — `src/web/main_web.cpp`
+- **neost_port_device_count()** (2 connections) — `src/web/main_web.cpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 51](Community_51.md) (6 shared connections)
-- [Community 699](Community_699.md) (6 shared connections)
-- [Community 573](Community_573.md) (6 shared connections)
-- [Community 405](Community_405.md) (6 shared connections)
-- [Community 118](Community_118.md) (5 shared connections)
-- [Community 117](Community_117.md) (4 shared connections)
-- [Community 223](Community_223.md) (3 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
-- [Community 54](Community_54.md) (3 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 452](Community_452.md) (20 shared connections)
+- [Community 668](Community_668.md) (17 shared connections)
+- [Community 549](Community_549.md) (11 shared connections)
+- [Community 621](Community_621.md) (9 shared connections)
+- [Community 592](Community_592.md) (9 shared connections)
+- [Community 573](Community_573.md) (8 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 413](Community_413.md) (5 shared connections)
+- [Community 51](Community_51.md) (4 shared connections)
+- [Community 117](Community_117.md) (3 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
+- [Community 415](Community_415.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/GemdosHd.hpp`
 - `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 248 (90%)
-- INFERRED: 27 (10%)
+- EXTRACTED: 175 (96%)
+- INFERRED: 7 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

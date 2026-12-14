@@ -460,6 +460,34 @@ Blue Period contre Hatari `f0736b24`, `Fopen A:\EMUDESK.INF` sans démarrage con
 `Fopen C:\EMUDESK.INF` puis `Pexec C:\BLUE_PRD.PRG`. Cela corrige le protocole
 de comparaison ; aucune modification de l'émulation matérielle n'en découle.
 
+### Rejouer The Overscan Demos sur ST et STE
+
+Choisir **The Overscan Demos - 2004 (ST-STE 1MB).st**, PAL, 1 Mo, puis
+Espace aux trames 1000 et 3000 (8 trames par appui). Les étalons
+`overscan_2004_st` et `overscan_2004_ste` capturent le menu et ses deux
+défileurs à 4000 sous EmuTOS français 192 et 256 Ko respectivement.
+Sous TOS 1.02 FR et 1.62 FR, les cinq comparaisons entre machines de
+3500 à 4500 par pas de 250 ne diffèrent qu’en colonnes 408 et 409.
+Sous EmuTOS, la même limite vaut pour chacune des 181 images de 3910 à 4090.
+
+Les deux éditions se distinguent par leur CRC32 dans `data/compdisks/Fingerprints.tsv`.
+Sur STE, à la trame 4000, ligne 35, `NEOST_SYNC_TRACE=1` donne pour
+l’impulsion haute résolution les cycles 4 et 12 avec l’image de 1990
+(`5cf01694`), 0 et 12 avec celle de 2004 (`c623d105`). La première
+laisse la bordure gauche fermée, la seconde l’ouvre. Le compteur avance
+alors de 230 octets au lieu de 204. Le banc [GLUE](GLUE_SWEEP.md)
+confirme la limite du cycle 4 sur le modèle STE [D]. L’étalon
+`overscan_demos` conserve le parcours ST avec le disque de 1990.
+
+L’étalon ST retrouve l’image Hatari 3993 avec la règle du bord droit
+de 1990. Sur STE, on garde un snapshot. Aucune des 181 images Hatari
+des trames 3910 à 4090 ne correspond exactement à la capture NeoST.
+À 3995, le menu est brouillé dans Hatari. Sur cette séquence, dans
+le bandeau inférieur (x 0–407, y 210–272 du cadre 416 × 276), la part
+de pixels différents de la première image reste sous 5,3 % dans NeoST.
+Elle dépasse 50 % sur 12 images dans Hatari. La comparaison porte
+sur la stabilité du bandeau, la fidélité reste à vérifier sur STE réel.
+
 ## Démos Falcon et TT (2026-12-04)
 
 Corpus réuni pour le critère de l'auteur : « le TT et le Falcon lancent sans erreurs des

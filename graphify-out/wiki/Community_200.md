@@ -1,52 +1,61 @@
 # Community 200
 
-> 32 nodes
+> 61 nodes
 
 ## Key Concepts
 
-- **Dev** (25 connections) — `src/io/Acsi.hpp`
-- **DiskBase** (5 connections) — `src/io/Acsi.hpp`
-- **Performance** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **.rememberBases()** (4 connections) — `src/io/Acsi.hpp`
-- **vector** (4 connections)
-- **BasePtr** (4 connections)
-- **Overlay** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **string** (2 connections)
-- **map** (1 connections)
-- **base** (1 connections) — `src/io/Acsi.hpp`
-- **blockSize** (1 connections) — `src/io/Acsi.hpp`
-- **enabled** (1 connections) — `src/io/Acsi.hpp`
-- **fix** (1 connections) — `src/io/Acsi.hpp`
-- **fp** (1 connections) — `src/io/Acsi.hpp`
-- **hdSize** (1 connections) — `src/io/Acsi.hpp`
-- **lastBlockAddr** (1 connections) — `src/io/Acsi.hpp`
-- **lastError** (1 connections) — `src/io/Acsi.hpp`
-- **mountBase** (1 connections) — `src/io/Acsi.hpp`
-- **origin** (1 connections) — `src/io/Acsi.hpp`
-- **overlay** (1 connections) — `src/io/Acsi.hpp`
-- **overlayWriteBack** (1 connections) — `src/io/Acsi.hpp`
-- **path** (1 connections) — `src/io/Acsi.hpp`
-- **readOnly** (1 connections) — `src/io/Acsi.hpp`
-- **scsiVersion** (1 connections) — `src/io/Acsi.hpp`
-- **setLastBlockAddr** (1 connections) — `src/io/Acsi.hpp`
-- *... and 7 more nodes in this community*
+- **GemdosHd.cpp** (109 connections) — `src/io/GemdosHd.cpp`
+- **.checkArea()** (19 connections) — `src/io/GemdosHd.hpp`
+- **ProcPaths** (11 connections) — `src/io/GemdosHd.hpp`
+- **.readLong()** (11 connections) — `src/io/GemdosHd.hpp`
+- **.ensureEntry()** (10 connections) — `src/io/GemdosHd.hpp`
+- **.chainEntry()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.currentBasepage()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.procEntry()** (7 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::reapDead()** (7 connections) — `src/io/GemdosHd.cpp`
+- **ForcedHandle** (6 connections) — `src/io/GemdosHd.hpp`
+- **.effectiveState()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.freezeChildren()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.readByte()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.setCurrentPath()** (6 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::currentDrive()** (6 connections) — `src/io/GemdosHd.cpp`
+- **.backingHandle()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.currentPath()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
+- *... and 36 more nodes in this community*
 
 ## Relationships
 
-- [Community 103](Community_103.md) (8 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 699](Community_699.md) (1 shared connections)
+- [Community 17](Community_17.md) (48 shared connections)
+- [Community 487](Community_487.md) (30 shared connections)
+- [Community 9](Community_9.md) (13 shared connections)
+- [Community 573](Community_573.md) (8 shared connections)
+- [Community 381](Community_381.md) (5 shared connections)
+- [Community 705](Community_705.md) (5 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 191](Community_191.md) (2 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Acsi.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `src/core/Bus.hpp`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 186 (79%)
+- INFERRED: 50 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

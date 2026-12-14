@@ -1,78 +1,78 @@
 # Community 451
 
-> 279 nodes
+> 76 nodes
 
 ## Key Concepts
 
-- **.saver()** (130 connections) — `src/core/StateArchive.hpp`
-- **.loader()** (129 connections) — `src/core/StateArchive.hpp`
-- **.runTo()** (110 connections) — `src/core/Scheduler.hpp`
 - **.setCallback()** (101 connections) — `src/core/Scheduler.hpp`
-- **.read8()** (71 connections) — `src/io/Mfp.hpp`
+- **.write8()** (74 connections) — `src/io/Mfp.hpp`
 - **.setLiveClock()** (67 connections) — `src/core/Scheduler.hpp`
-- **.nextDue()** (59 connections) — `src/core/Scheduler.hpp`
-- **.rawCyclesUntil()** (51 connections) — `src/core/Scheduler.hpp`
-- **.serialize()** (41 connections) — `src/core/Scheduler.hpp`
-- **.now()** (37 connections) — `src/core/Scheduler.hpp`
+- **.reset()** (41 connections) — `src/io/Fdc.hpp`
+- **.reset()** (37 connections) — `src/core/YM2149.hpp`
+- **.setScheduler()** (28 connections) — `src/io/Fdc.hpp`
 - **.write8()** (26 connections) — `src/io/Ikbd.hpp`
-- **.write8()** (25 connections) — `src/core/DmaSound.hpp`
-- **.setScheduler()** (24 connections) — `src/io/Mfp.hpp`
-- **testMfpGpipLines()** (22 connections) — `tests/mfp_gpip_lines_logic.cpp`
-- **.cyclesUntil()** (21 connections) — `src/core/Scheduler.hpp`
-- **testMfpAsyncBreak()** (21 connections) — `tests/mfp_async_break_logic.cpp`
-- **.serialize()** (20 connections) — `src/io/Mfp.hpp`
-- **testDmaSoundMono()** (20 connections) — `tests/dmasound_mono_logic.cpp`
-- **testSccSerial()** (19 connections) — `tests/scc_serial_logic.cpp`
+- **.setPortASink()** (26 connections) — `src/core/YM2149.hpp`
+- **.setHostWriteBack()** (23 connections) — `src/io/Fdc.hpp`
 - **.setScheduler()** (18 connections) — `src/io/Ikbd.hpp`
-- **testMfpTurnaround()** (18 connections) — `tests/mfp_turnaround_logic.cpp`
-- **testMfpRxTiming()** (17 connections) — `tests/mfp_rx_timing_logic.cpp`
-- **testMfpTx()** (17 connections) — `tests/mfp_tx_logic.cpp`
-- **testSccAutoEcho()** (17 connections) — `tests/scc_auto_echo_logic.cpp`
-- **.receiveByte()** (16 connections) — `src/io/Mfp.hpp`
-- *... and 254 more nodes in this community*
+- **testFdcTiming()** (18 connections) — `tests/fdc_timing_logic.cpp`
+- **.setSoundSink()** (17 connections) — `src/io/Fdc.hpp`
+- **.Rig()** (14 connections) — `tests/blitter_rmw_logic.cpp`
+- **Bus::peripheralReset()** (14 connections) — `src/core/Bus.cpp`
+- **.FdcRig()** (12 connections) — `tests/fuzz_diskimage.cpp`
+- **.Rig()** (12 connections) — `tests/fdc_live_media_logic.cpp`
+- **.Rig()** (12 connections) — `tests/fdc_media_change_logic.cpp`
+- **.Rig()** (12 connections) — `tests/fdc_selection_logic.cpp`
+- **.Rig()** (12 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.Rig()** (12 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **.Rig()** (12 connections) — `tests/stx_written_track_logic.cpp`
+- **.Rig()** (12 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.Rig()** (12 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.Rig()** (12 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.Rig()** (12 connections) — `tests/stx_read_address_crc_logic.cpp`
+- *... and 51 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (153 shared connections)
-- [Community 24](Community_24.md) (129 shared connections)
-- [Community 6](Community_6.md) (92 shared connections)
-- [Community 87](Community_87.md) (75 shared connections)
-- [Community 292](Community_292.md) (44 shared connections)
-- [Community 428](Community_428.md) (38 shared connections)
-- [Community 437](Community_437.md) (33 shared connections)
-- [Community 85](Community_85.md) (31 shared connections)
-- [Community 79](Community_79.md) (28 shared connections)
-- [Community 9](Community_9.md) (24 shared connections)
-- [Community 7](Community_7.md) (22 shared connections)
-- [Community 290](Community_290.md) (20 shared connections)
+- [Community 24](Community_24.md) (86 shared connections)
+- [Community 6](Community_6.md) (59 shared connections)
+- [Community 12](Community_12.md) (34 shared connections)
+- [Community 7](Community_7.md) (30 shared connections)
+- [Community 95](Community_95.md) (9 shared connections)
+- [Community 437](Community_437.md) (9 shared connections)
+- [Community 100](Community_100.md) (8 shared connections)
+- [Community 405](Community_405.md) (8 shared connections)
+- [Community 79](Community_79.md) (6 shared connections)
+- [Community 415](Community_415.md) (6 shared connections)
+- [Community 71](Community_71.md) (6 shared connections)
+- [Community 13](Community_13.md) (5 shared connections)
 
 ## Source Files
 
-- `docs/CASE_STUDIES.md`
+- `src/core/Bus.cpp`
 - `src/core/DmaSound.hpp`
 - `src/core/Scheduler.hpp`
-- `src/core/StateArchive.hpp`
+- `src/core/YM2149.hpp`
 - `src/io/Fdc.hpp`
 - `src/io/Ikbd.hpp`
 - `src/io/Mfp.hpp`
-- `src/io/Scc.hpp`
 - `tests/acsi_transfer_logic.cpp`
 - `tests/acsi_write_destination_logic.cpp`
-- `tests/blitter_reset_instruction_logic.cpp`
 - `tests/blitter_rmw_logic.cpp`
-- `tests/blitter_share_gap_logic.cpp`
 - `tests/cdrom_logic.cpp`
 - `tests/dmasound_microwire_byte_logic.cpp`
 - `tests/dmasound_microwire_timing_logic.cpp`
 - `tests/dmasound_mono_logic.cpp`
-- `tests/dmasound_state_bounds_logic.cpp`
 - `tests/falcon_ide_logic.cpp`
 - `tests/fdc_acsi_logic.cpp`
+- `tests/fdc_force_interrupt_logic.cpp`
+- `tests/fdc_live_media_logic.cpp`
+- `tests/fdc_media_change_logic.cpp`
+- `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 687 (42%)
-- INFERRED: 943 (58%)
+- EXTRACTED: 105 (15%)
+- INFERRED: 578 (85%)
 - AMBIGUOUS: 0 (0%)
 
 ---

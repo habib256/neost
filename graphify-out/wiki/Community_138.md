@@ -1,6 +1,6 @@
 # Community 138
 
-> 31 nodes
+> 29 nodes
 
 ## Key Concepts
 
@@ -10,9 +10,7 @@
 - **.restart()** (4 connections) — `src/core/FalconTrace.hpp`
 - **Lane** (3 connections) — `src/core/FalconTrace.hpp`
 - **.setTrace()** (2 connections) — `src/core/Crossbar.hpp`
-- **.begin()** (2 connections) — `src/core/FalconTrace.hpp`
 - **.configure()** (2 connections) — `src/core/FalconTrace.hpp`
-- **.finish()** (2 connections) — `src/core/FalconTrace.hpp`
 - **Channels** (2 connections) — `src/core/FalconTrace.hpp`
 - **array** (1 connections)
 - **Dma** (1 connections) — `src/core/FalconTrace.hpp`
@@ -29,16 +27,17 @@
 - **DspTransmit** (1 connections) — `src/core/FalconTrace.hpp`
 - **Framebuffer** (1 connections) — `src/core/FalconTrace.hpp`
 - **RegisterWrite** (1 connections) — `src/core/FalconTrace.hpp`
-- *... and 6 more nodes in this community*
+- **count** (1 connections) — `src/core/FalconTrace.hpp`
+- **hash** (1 connections) — `src/core/FalconTrace.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
 - [Community 133](Community_133.md) (4 shared connections)
 - [Community 14](Community_14.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
 - [Community 127](Community_127.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 39 (91%)
-- INFERRED: 4 (9%)
+- EXTRACTED: 39 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

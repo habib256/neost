@@ -1,6 +1,6 @@
 # Community 349
 
-> 57 nodes
+> 51 nodes
 
 ## Key Concepts
 
@@ -11,7 +11,6 @@
 - **Lzma2Dec.c** (14 connections) — `extern/lzma/Lzma2Dec.c`
 - **Lzma2Dec_DecodeToDic()** (13 connections) — `extern/lzma/Lzma2Dec.c`
 - **CLzmaDec** (13 connections)
-- **SzDecodeLzma()** (11 connections) — `extern/lzma/7zDec.c`
 - **SzDecodeLzma2()** (10 connections) — `extern/lzma/7zDec.c`
 - **Lzma2Decode()** (10 connections) — `extern/lzma/Lzma2Dec.c`
 - **LzmaDec_Allocate()** (10 connections) — `extern/lzma/LzmaDec.c`
@@ -29,15 +28,19 @@
 - **LzmaProps_Decode()** (6 connections) — `extern/lzma/LzmaDec.c`
 - **Lzma2Dec_Init()** (5 connections) — `extern/lzma/Lzma2Dec.c`
 - **Lzma2Dec_UpdateState()** (5 connections) — `extern/lzma/Lzma2Dec.c`
-- *... and 32 more nodes in this community*
+- **LzmaDec_UpdateWithUncompressed()** (5 connections) — `extern/lzma/Lzma2Dec.c`
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 164](Community_164.md) (20 shared connections)
-- [Community 243](Community_243.md) (17 shared connections)
+- [Community 243](Community_243.md) (20 shared connections)
+- [Community 164](Community_164.md) (14 shared connections)
 - [Community 285](Community_285.md) (13 shared connections)
-- [Community 101](Community_101.md) (11 shared connections)
+- [Community 101](Community_101.md) (5 shared connections)
 - [Community 305](Community_305.md) (5 shared connections)
+- [Community 575](Community_575.md) (4 shared connections)
+- [Community 466](Community_466.md) (4 shared connections)
+- [Community 543](Community_543.md) (2 shared connections)
 - [Community 573](Community_573.md) (2 shared connections)
 - [Community 263](Community_263.md) (1 shared connections)
 - [Community 123](Community_123.md) (1 shared connections)
@@ -51,14 +54,12 @@
 - `extern/lzma/Delta.c`
 - `extern/lzma/Delta.h`
 - `extern/lzma/Lzma2Dec.c`
-- `extern/lzma/Lzma2Dec.h`
 - `extern/lzma/LzmaDec.c`
-- `extern/lzma/LzmaDec.h`
 
 ## Audit Trail
 
-- EXTRACTED: 217 (96%)
-- INFERRED: 10 (4%)
+- EXTRACTED: 205 (95%)
+- INFERRED: 10 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

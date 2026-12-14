@@ -46,3 +46,9 @@ Reset après l'intro, flèches pour choisir un écran, Help pour le lancer. Plei
 La référence de non-régression ne valide pas le rendu matériel.
 Ika : motifs busdisplay et texte corrects depuis le 2026-11-15 ; phase à confirmer sur un vrai ST.
 Consulter docs/TEST_SOFTWARE.md et tools/etalons.json pour les scènes couvertes.
+
+The Overscan Demos - 2004 (ST-STE 1MB).st — édition du 25 juillet 2004.
+Source : https://www.planetemu.net/en/rom/atari-st-demos-st/overscan-demos-the-2004-07-25-dias-carlos-simoes-paulo-pt-en-st-ste
+SHA-256 du ZIP : 14758c3eb29ffae436f6a8580e334254715e85a0384447e65b1d2351e9d4bbe5
+SHA-256 du ST extrait sans modification : 7179525f85b78c0f588a76b1f2855327619ca1988159f73724b56fa4a1eaaf79
+CRC32 c623d105 (TOSEC). L’autre image, CRC32 5cf01694, reste celle du test ST de 1990.
