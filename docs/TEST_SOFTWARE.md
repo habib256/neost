@@ -488,6 +488,25 @@ de pixels différents de la première image reste sous 5,3 % dans NeoST.
 Elle dépasse 50 % sur 12 images dans Hatari. La comparaison porte
 sur la stabilité du bandeau, la fidélité reste à vérifier sur STE réel.
 
+## Compatibilité des démos sur STF et STE
+
+Pour qualifier un écart, relever l’édition de la démo, la scène, le modèle, le
+TOS, la RAM et la fréquence vidéo. Sur STF, relever aussi l’état de réveil du
+GLUE et, s’il est connu, celui du Shifter. Les états de réveil du GLUE décrits
+pour le STF changent le moment où une écriture ouvre la bordure. Le STE a
+d’autres seuils. Voir la [synthèse technique ST STE Scanlines](https://temlib.org/AtariForumWiki/index.php/ST_STE_Scanlines),
+la [présentation de Troed](https://blog.troed.se/posts/overscan-and-sync-scrolling/)
+et le [banc GLUE sur le modèle STE, grade D](GLUE_SWEEP.md).
+
+| Production | Compatibilité documentée et verdict NeoST |
+|---|---|
+| **The Overscan Demos** | L’édition d’origine ciblait le STF. En 2004, Paulo Simoes a adapté les effets plein écran pour le STE tout en gardant la compatibilité STF. Les deux éditions ont des CRC distincts, indiqués dans la recette ci-dessus. L’édition 2004 passe les étalons du menu et du défilement sur les deux machines. Les écrans Spectrum 512 restent à parcourir. [Annonce de juillet 2004](https://dev.atarilegend.com/news?page=65), [fiche Atarimania de l’édition 2004](https://www.atarimania.com/games/atari-st-demos-overscan-demos-04-25901). |
+| **Just Musix 2** | Production répertoriée pour STE par Pouët. Le disque 1 passe le parcours `just_musix_ste`. Sur le ST de base testé, il écrit dans le registre du Blitter à `$FF8A20`, suivi d’un arrêt CPU. Hatari reproduit l’arrêt sous TOS 1.02 UK. Ce résultat porte sur un ST sans Blitter. [Catalogue de Dead Hackers Society](https://www.pouet.net/groups.php?which=227), [trace NeoST](FX68K_BENCH.md#démonstrations-ste-démarrées-sur-st--pc-empilé-sur-berr). |
+| **Omega Demo** | L’effet Full Overscan présente déjà des défauts sur la capture PAL d’un vrai ST publiée par DHS [A]. Le défileur d’origine donne lui-même des conseils de réchauffement et de remise sous tension. Dans NeoST, la bordure gauche s’ouvre en WS2 du STF, avec deux états du Shifter couverts par `omega_ws2` et `omega_ws2_filmed`. Le rendu rogné observé sur STE reste un résultat d’émulation [D]. [Capture DHS](https://vdb.dhs.nu/omega-omegademo.mp4), [historique de l’effet](https://aldabase.com/2016/01/15/full-overscan-by-omega/). |
+| **The LoSTE Screens** | SYNC a repris deux anciens écrans de SoWatt et de Swedish New Year Demo 2 pour les adapter au STE. Le logo centré seulement en WS2, décrit dans la documentation technique, concerne l’ancien écran « neige TV » de TCB. Le rendu différent de `NEWYEAR2` sur ST reste à expliquer [F]. Il faut comparer la même édition et la même scène sur matériel. [Historique de SYNC](https://demozoo.org/groups/2256/), [ST STE Scanlines](https://temlib.org/AtariForumWiki/index.php/ST_STE_Scanlines). |
+| **Closure** | SYNC cible les deux familles. Le brouillage des logos SYNC et X-DISTING et du BIGSCROLL sur STE était une régression NeoST du rejeu du Shifter. Les étalons couvrent les deux logos sur STE et BIGSCROLL sur ST et STE. [Fiche de la production](https://demozoo.org/productions/151601/), [diagnostic et recettes](CLOSURE_CHANTIER.md). |
+| **Ika I Compofylla** | L’auteur explique comment l’effet affiche les valeurs présentes sur le bus CPU. Sur la scène tardive comparée, NeoST montre un motif et Hatari un fond uni [D]. L’étalon actuel garde le rendu NeoST. Une capture de cette séquence sur le même modèle, avec le même exécutable, permettrait de trancher [F]. [Explication de tIn et images sur matériel](https://beyondbrown.d-bug.me/post/anatomy/), [étude du bus CPU](CASE_STUDIES.md#ika--affichage-du-bus-cpu). |
+
 ## Démos Falcon et TT (2026-12-04)
 
 Corpus réuni pour le critère de l'auteur : « le TT et le Falcon lancent sans erreurs des
