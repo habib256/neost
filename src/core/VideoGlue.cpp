@@ -1605,22 +1605,24 @@ bool Shifter::glueSelfTest() {
         chk("820A ext sync read", read8(0xFF820A), 0xFF);
         write8(0xFF820A, 0x02);
         chk("820A pal read", read8(0xFF820A), 0xFE);
-        reset(); sync = 2; beginFrame();
-
-        fc = 100 * cpl + 100;
-        write8(0xFF8265, 4); fc += 16; write8(0xFF8264, 0);
-        chk("336 change delayed", steBorderFlag_, false);
-        chk("336 pending", newSteBorderFlag_, true);
-        const auto pending = save();
-        reset(); load(pending);
-        vc_.setLineForTest(37); commitAnchor_ = 63; endVideoLine();
-        chk("336 restore pending", steBorderFlag_, true);
-        chk("336 metadata without RAM", lineScrollSnap_[100], 0x40);
-        chk("336 no RAM snapshot", lineSnapLen_[100], 0);
-        const uint32_t base = vc_.lineBase;
-        endVideoLine();
-        chk("336 committed stride", vc_.lineBase - base, 168);
-        chk("336 metadata next line", lineScrollSnap_[101], 0x60);
+        for (const bool pal : {false, true}) {
+            reset(); sync = pal ? 2 : 0; beginFrame();
+            const Geometry geo = geometry();
+            fc = 100 * geo.cyclesPerLine + 100;
+            write8(0xFF8265, 4); fc += 16; write8(0xFF8264, 0);
+            chk("336 change delayed", steBorderFlag_, false);
+            chk("336 pending", newSteBorderFlag_, true);
+            const auto pending = save();
+            reset(); load(pending);
+            vc_.setLineForTest(100 - geo.dispStartLine); commitAnchor_ = geo.dispStartLine; endVideoLine();
+            chk("336 restore pending", steBorderFlag_, true);
+            chk("336 metadata before latch", lineScrollSnap_[100], 0x40);
+            chk("336 RAM snapshot before latch", lineSnapLen_[100], pal ? 168 : 0);
+            const uint32_t base = vc_.lineBase;
+            endVideoLine();
+            chk("336 committed stride", vc_.lineBase - base, 168);
+            chk("336 metadata next line", lineScrollSnap_[101], 0x60);
+        }
         reset();
         chk("336 reset", steBorderFlag_, false);
         beamClock_ = oldBeam; setLiveFrameClock(oldLive);

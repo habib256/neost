@@ -51,7 +51,9 @@ HOLD = {f"hscroll{v}": (0xFF8265, v) for v in (1, 4, 7, 8, 15)}
 HOLD.update({f"lineoff{v}": (0xFF820F, v) for v in (4, 40, 80, 255)})
 
 
-def build(kind: str, width: int, date: int) -> bytes:
+def build(kind: str, width: int, date: int, *,
+          late_ink: int | None = None, palette_target: int | None = None,
+          late_ram_target: int | None = None) -> bytes:
     """kind : forme de KINDS, counter ou palette. width : cycles entre le début des deux écritures, 8 au moins. date : cycles
     après une date fixe de la ligne."""
     assert width >= 8 and width % 4 == 0
@@ -90,6 +92,12 @@ def build(kind: str, width: int, date: int) -> bytes:
     p.label("frame")
     p.w(0x4E72, 0x2300)                        # stop : VBL
     p.w(0x46FC, 0x2700)
+    if late_ink is not None:
+        p.w(0x33FC, PALETTE[0] & ~1).l(0xFF8240)  # même encre au début de chaque trame
+    if palette_target is not None:
+        p.w(0x33FC, PALETTE[0]).l(palette_target)  # même accès CPU, vers la palette ou la RAM
+    if late_ram_target is not None:
+        p.w(0x33FC, screen_words()[0]).l(SCREEN)  # restaure le premier mot avant le passage du faisceau
     # Calage sans gigue sur le premier mot lu : 2 cycles par unité de décalage, le compteur avance de
     # 2 tous les 4 cycles, donc « lsl » rattrape exactement l'écart. Méthode classique des démos.
     p.label("sync")
@@ -122,6 +130,11 @@ def build(kind: str, width: int, date: int) -> bytes:
         p.w(0x33FC, 0x0F00).l(0xFF8240)        # move.w #$F00,$FF8240.l
         p.w(*([NOP] * ((width - 8) // 4)))
         p.w(0x33FC, PALETTE[0]).l(0xFF8240)    # puis la couleur d'origine
+    if late_ink is not None:
+        p.w(*([NOP] * (20 * LINE // 4)))
+        p.w(0x33FC, (PALETTE[0] & ~1) | late_ink).l(0xFF8240)
+    if late_ram_target is not None:
+        p.w(0x33FC, screen_words()[0] ^ 0xFFFF).l(late_ram_target)
     p.w(0x4EF9).addr("frame")                  # jmp frame.l
     p.label("vbl")
     p.w(0x4E73)

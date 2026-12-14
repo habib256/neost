@@ -85,10 +85,25 @@ bool Shifter::pixelModelFrame() const {
     return mode != 2;
 }
 
+// [D-RTL] gstshifter.v:166-173,221-224 et shifter_video.v:62 @ 4a6db7cc : le bit 0 de
+// $FF8240 alimente le dernier registre à décalage en haute résolution dès le latch palette.
+// [F] Date à la période près : fin du créneau palette, origine 192 du banc, à vérifier sur la broche CS.
+std::vector<int64_t> Shifter::pixelInkEdges() const {
+    std::vector<int64_t> edges;
+    bool ink = (frameStartPalette_[0] & 1) != 0;
+    for (const auto& write : colorWrites_) {
+        const bool next = (write.colour & 1) != 0;
+        if (write.index != 0 || next == ink) continue;
+        edges.push_back(192 + 4 * busSlot(int64_t(write.frameCycle) + 2));
+        ink = next;
+    }
+    return edges;
+}
+
 // Fait avancer le modèle sur la scanline `sl`. `out` reçoit, pour chaque colonne du buffer, les indices des deux
 // demi-pixels (égaux en basse résolution). `words` vient de la capture de la ligne.
 void Shifter::stepPixelModel(int sl, int ds, const uint8_t* words, int count, int visFirst, int width,
-                             std::vector<uint8_t>& out) {
+                             const std::vector<int64_t>& inkEdges, std::vector<uint8_t>& out) {
     const int64_t line = 4 * renderLineStart(sl), next = 4 * renderLineStart(sl + 1);
     if (count > 0) {
         pixelNext_ = { line + 208 + 4 * ds, line + 208 + 4 * ds + 16 * count, count, {} };
@@ -102,6 +117,10 @@ void Shifter::stepPixelModel(int sl, int ds, const uint8_t* words, int count, in
                                                               // où tombent ceux d'une ligne ordinaire
     const auto resAt = [&](std::size_t i) { return resBase + 4 * busSlot(glue_.syncWrites[i].frameCycle); };
     for (int64_t t = line; t < next; ++t) {
+        while (pixelInk_ < inkEdges.size() && inkEdges[pixelInk_] <= t) {
+            pixelIn_.ink = !pixelIn_.ink;
+            ++pixelInk_;
+        }
         while (pixelRes_ < glue_.syncWrites.size() && resAt(pixelRes_) <= t) {
             if (glue_.syncWrites[pixelRes_].isRes) pixelIn_.mode = glue_.syncWrites[pixelRes_].val & 3;
             ++pixelRes_;
@@ -128,7 +147,8 @@ void Shifter::stepPixelModel(int sl, int ds, const uint8_t* words, int count, in
                 || (f.count > 0 && s >= 0 && s < int64_t(f.count) * 16 + 4 && ((s & 15) == 0 || (s & 15) == 4));
         };
         const bool quiet = (t & 3) == (late ? 2 : 0) && t + 3 < next && pixelModel_.canStepLow4(pixelIn_)
-            && (pixelRes_ >= glue_.syncWrites.size() || resAt(pixelRes_) > t + 3) && !(late && changesAt(t + 2));
+            && (pixelRes_ >= glue_.syncWrites.size() || resAt(pixelRes_) > t + 3)
+            && (pixelInk_ >= inkEdges.size() || inkEdges[pixelInk_] > t + 3) && !(late && changesAt(t + 2));
         if (quiet) {                                   // rien avant quatre périodes : un pixel de basse résolution
             pixelModel_.stepLow4(pixelIn_);
             const int64_t x = t - (line + 304 - (late ? 2 : 0) + 4 * visFirst);

@@ -74,6 +74,54 @@ def read_ppm(path: Path):
     return int(parts[1]), int(parts[2]), data[pos:]
 
 
+def probe_frame(name: str, **options) -> bytes:
+    work = OUT / "causality"
+    work.mkdir(parents=True, exist_ok=True)
+    rom, ppm = work / f"{name}.img", work / f"{name}.ppm"
+    rom.write_bytes(raster.build("hi", 16, 80, **options))
+    subprocess.run([str(HEADLESS), str(rom), "--machine", "ste", "--mem", "1m",
+                    "--no-disk", "--frames", str(FRAMES), "--screenshot", str(ppm)],
+                   check=True, capture_output=True, timeout=300, cwd=ROOT)
+    w, h, pixels = read_ppm(ppm)
+    if (w, h) != (416, 285):
+        raise ValueError(f"{name} : géométrie inattendue ({w}×{h})")
+    return pixels
+
+
+def check_palette_ink() -> bool:
+    # Même impulsion haute résolution dans les deux ROM. Seule la couleur 0 écrite
+    # vingt lignes après varie. La ligne de l'impulsion doit rester identique.
+    a = probe_frame("ink0", late_ink=0)
+    b = probe_frame("ink1", late_ink=1)
+    # L'impulsion apparaît à la ligne 48 du tampon ; l'écriture tardive à la ligne 68.
+    split = 68 * 416 * 3
+    if a[:split] != b[:split] or a[split:] == b[split:]:
+        print("BANC ENCRE : l'écriture tardive touche des pixels antérieurs ou n'a aucun effet")
+        return False
+    print("BANC ENCRE OK : l'écriture tardive ne change que les pixels suivants")
+    return True
+
+
+def check_resolution_replay() -> bool:
+    # Une réécriture de la palette à l'identique ne peut changer ni la couleur
+    # ni la prise en compte d'une impulsion haute résolution.
+    if probe_frame("ram", palette_target=0x1000) != probe_frame("palette", palette_target=0xFF8240):
+        print("BANC RÉSOLUTION : une réécriture de palette à l'identique change l'image")
+        return False
+    print("BANC RÉSOLUTION OK : même image avec ou sans réécriture de palette")
+    return True
+
+
+def check_late_screen_write() -> bool:
+    # La ligne ordinaire a déjà été rendue quand le CPU change son premier mot.
+    # Le rejeu déclenché par l'impulsion doit conserver cette ligne.
+    if probe_frame("late_ram", late_ram_target=0x1000) != probe_frame("late_screen", late_ram_target=raster.SCREEN):
+        print("BANC RAM VIDÉO : une écriture tardive change une ligne déjà balayée")
+        return False
+    print("BANC RAM VIDÉO OK : la ligne déjà balayée garde ses pixels")
+    return True
+
+
 def one(sc) -> dict:
     kind, width, date = sc
     work = OUT / f"{kind}_{width}_{date}"
@@ -123,6 +171,10 @@ def main() -> int:
     ap.add_argument("--step", type=int, default=8)
     ap.add_argument("--jobs", type=int, default=8)
     a = ap.parse_args()
+    if (a.kind, a.width, a.step) == ("f60", 8, 8):
+        checks = [check_palette_ink(), check_resolution_replay(), check_late_screen_write()]
+        if not all(checks):
+            return 1
     if not shutil.which("verilator"):
         print("SKIP — banc au pixel : verilator absent")
         return 77

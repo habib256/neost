@@ -74,44 +74,47 @@ void Shifter::endVideoLine() {
     const int bpl = glueLineBytes(sl);
     // Capture les octets que le shifter vient de lire sur CETTE ligne (échantillon
     // daté au faisceau, cf. lineSnap_) : bpl + marge d'arrondi au groupe de 16 px
-    // du décodage fenêtré (+ avance scroll STE). Consommé par renderGlueFrame —
-    // donc capturé si la trame est candidate au rendu glue : écritures freq/res
-    // (glue_.syncWrites) OU palette touchée (spec512Active_, seuil 1 = toute écriture
-    // palette re-rend la trame ; sans capture, renderGlueFrame relirait la RAM de
-    // FIN de trame et ré-introduirait l'artefact « sprite en course avec le
-    // faisceau » sur tout moteur single-buffer qui pose une couleur au VBL). Les
-    // lignes AVANT la 1ʳᵉ écriture palette restent en repli RAM — acceptable.
-    // Zéro coût sur une trame qui ne touche ni sync/res ni palette.
+    // du décodage fenêtré (+ avance scroll STE). En basse résolution PAL sur ST/STE,
+    // une bascule tardive peut faire rejouer toute la trame par le modèle du Shifter.
+    // Capturer aussi les lignes précédentes : la RAM peut changer après leur balayage.
     // DEBUG (NEOST_NO_SNAP=1) : neutralise la capture par-ligne → renderGlueFrame
     // retombe sur la relecture RAM de fin de trame. Discrimine « instant de capture
     // faux » vs « autre cause » quand un moteur redessine en course avec le faisceau.
     static const bool noSnap = envFlag("NEOST_NO_SNAP", false);
-    if (!noSnap && (!glue_.syncWrites.empty() || spec512Active_ || shifterStopLine_ >= 0 || !scrollWrites_.empty() || counterWritten_) && bpl > 0 &&
+    const bool modelCapture = frameMode_ == Mode::Low && (frameSync_ & 2) != 0
+        && (machineIsSte(bus_.machine) || machineHasWakeState(bus_.machine));
+    if (!noSnap && (modelCapture || !glue_.syncWrites.empty() || spec512Active_ || shifterStopLine_ >= 0 || !scrollWrites_.empty() || counterWritten_) && bpl > 0 &&
         sl >= 0 && sl < static_cast<int>(lineSnapLen_.size())) {
         int n = bpl + scrollCounterAdvance(sl) + 8;
         if (n > kLineSnapBytes - kSnapLead) n = kLineSnapBytes - kSnapLead;
         uint8_t* snap = lineSnap_.data() + static_cast<std::size_t>(sl) * kLineSnapBytes;
         // kSnapLead octets de garde AVANT la base de ligne (offsets sources
         // négatifs du scroll hard, cf. déclaration kSnapLead) puis la ligne.
-        const int64_t frameStart = bus_.cpu && liveFrameClock_
-            ? bus_.cpu->busClockNow() - liveFrameClock_() : 0;
-        const int64_t lineStart = sl <= glue_.liveLine && lineLenAttrEnv()
-            ? glue_.lineStart[sl] : int64_t(sl) * geometry().cyclesPerLine;
-        int fetchStart = geometry().lineStartCycle;
-        if (glue_.lines[sl].displayStartCycle >= 0)
-            fetchStart = glue_.lines[sl].displayStartCycle - glue::timing(bus_.machine, wakestate()).inc;
-        if (hwScrollCount && hwScrollPrefetch) fetchStart -= 16;
-        // [D] GSTMCU mcucontrol.v:190-195 @ 4a6db7cc (MiSTery a00deb5b) :
-        // le premier front montant LOAD est à DE+6 cycles, puis tous les 4 cycles.
-        // Relevé par tools/probe_video_load.py. [F] phase sur silicium ST
-        // à mesurer ; le RTL configuré ST/STE et l'exemple de tIn fournissent le témoin.
-        // La date ne sert qu'hors RAM (Bus::videoRead16At : la RAM se relit au commit) ;
-        // le compteur vc.load_phase_st y est posé, là où décaler la date change le mot.
-        for (int i = 0; i < n + kSnapLead; i += 2) {
-            const uint16_t word = bus_.videoRead16At(
-                (vc_.lineBase - kSnapLead + i + static_cast<uint32_t>(vc_.spliceDelta(i - kSnapLead))) & kVideoAddrMask,
-                frameStart + lineStart + fetchStart + 6 + (i - kSnapLead) * 2);
-            snap[i] = uint8_t(word >> 8); snap[i + 1] = uint8_t(word);
+        const uint32_t start = (vc_.lineBase - kSnapLead) & kVideoAddrMask;
+        const uint32_t end = start + n + kSnapLead;
+        if (vc_.spliceCount == 0 && end <= kVideoAddrMask + 1 && end <= bus_.mmuFastLimitNow()) {
+            std::memcpy(snap, bus_.ram.data() + start, n + kSnapLead);
+        } else {
+            const int64_t frameStart = bus_.cpu && liveFrameClock_
+                ? bus_.cpu->busClockNow() - liveFrameClock_() : 0;
+            const int64_t lineStart = sl <= glue_.liveLine && lineLenAttrEnv()
+                ? glue_.lineStart[sl] : int64_t(sl) * geometry().cyclesPerLine;
+            int fetchStart = geometry().lineStartCycle;
+            if (glue_.lines[sl].displayStartCycle >= 0)
+                fetchStart = glue_.lines[sl].displayStartCycle - glue::timing(bus_.machine, wakestate()).inc;
+            if (hwScrollCount && hwScrollPrefetch) fetchStart -= 16;
+            // [D] GSTMCU mcucontrol.v:190-195 @ 4a6db7cc (MiSTery a00deb5b) :
+            // le premier front montant LOAD est à DE+6 cycles, puis tous les 4 cycles.
+            // Relevé par tools/probe_video_load.py. [F] phase sur silicium ST
+            // à mesurer ; le RTL configuré ST/STE et l'exemple de tIn fournissent le témoin.
+            // La date ne sert qu'hors RAM (Bus::videoRead16At : la RAM se relit au commit) ;
+            // le compteur vc.load_phase_st y est posé, là où décaler la date change le mot.
+            for (int i = 0; i < n + kSnapLead; i += 2) {
+                const uint16_t word = bus_.videoRead16At(
+                    (start + i + static_cast<uint32_t>(vc_.spliceDelta(i - kSnapLead))) & kVideoAddrMask,
+                    frameStart + lineStart + fetchStart + 6 + (i - kSnapLead) * 2);
+                snap[i] = uint8_t(word >> 8); snap[i + 1] = uint8_t(word);
+            }
         }
         lineSnapLen_[sl] = static_cast<uint16_t>(n);
     }

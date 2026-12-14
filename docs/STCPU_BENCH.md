@@ -58,6 +58,28 @@ Le mécanisme existait, en essai (`NEOST_PIN_ARM`), écarté le 2026-07-02 parce
 
 **Haute résolution hors verdict.** Après une impulsion, le Shifter du modèle (bloc « moyen ») garde une phase de 8 pixels. Le GLUE et le compteur n'y sont pour rien, et `GLUE_SWEEP.md` les compare sans passer par le pixel.
 
+**Contrôles de causalité (2026-12-14).** Deux ROM affichent le même motif et passent en haute
+résolution à la ligne 73. Changer le bit 0 de `$FF8240` vingt lignes après l'impulsion changeait
+quatre pixels déjà balayés, car le modèle relisait l'encre de fin de trame. Il initialise maintenant
+l'encre avec la palette de début de trame et rejoue les écritures à leur date. [D-RTL]
+`gstshifter.v:166-173,221-224` et `shifter_video.v:62 @ 4a6db7cc`. [F] Le sous-cycle de latch
+palette reste à mesurer sur CS. La sonde exige l'égalité des pixels précédant l'écriture et un
+changement visible après.
+
+Une deuxième paire de ROM effectue le même accès CPU vers la RAM ou vers `$FF8240`, où la
+valeur est déjà présente. Auparavant, la réécriture déclenchait le rejeu de la trame et changeait
+vingt pixels près de l'impulsion. Les bascules de résolution compatibles avec le modèle
+déclenchent maintenant elles-mêmes le rejeu, même sans bordure déplacée. Les deux images sont
+identiques.
+
+Une dernière paire change le premier mot de l'écran après le passage du faisceau, ou effectue la
+même écriture dans une autre zone de RAM. Le rejeu déclenché par l'impulsion relisait en fin de trame
+la première ligne ordinaire, déjà rendue avant la capture des mots, et modifiait seize pixels.
+En basse résolution PAL sur ST/STE, les mots sont désormais capturés dès les premières lignes.
+La RAM contiguë passe par une copie directe ; les autres adresses et les changements en pleine
+ligne gardent les lectures datées. Les trois sondes comparent des exécutions de NeoST et gardent
+les invariants de causalité.
+
 **D'autres écritures, hors verdict** (`--kind`, 64 dates chacune) :
 
 | Écriture | Dates identiques | Ce que fait le modèle, et pas NeoST |
