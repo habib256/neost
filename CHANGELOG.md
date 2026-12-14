@@ -1,10 +1,28 @@
 # Changelog — NeoST
 
 (c) 2026 VERHILLE Arnaud. **La chronologie** : releases, puis les chantiers datés dans
-l'ordre inverse. Version courante : **0.7.6**.
+l'ordre inverse. Version courante : **0.7.7**.
 
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
+
+## 0.7.7 — NeoST Workstation et audio STE (2026-12-14)
+
+- **NeoST Workstation** installe FreeMiNT, XaAES et TeraDesk sur un disque personnel.
+  Le sélecteur redémarre la machine dans la fenêtre courante avec Ocean en 1440 × 900
+  ou Graphite en 1920 × 1080, en 32 bits. Ocean fonctionne aussi dans le navigateur
+  sur un disque temporaire.
+- **Échanges avec l’hôte** via NatFeats. Le presse-papiers texte, les dossiers HostFS
+  et l’Ethernet virtuel s’activent à la demande. HostFS démarre en lecture seule.
+- **Nova ET4000AX** sur TT et Mega STE. Les bancs couvrent 1024 × 768 et les modes
+  HiColor RGB555 et RGB565. Les états v100 conservent les verrous VGA.
+- **Audio STE et Mega STE**. Le front de Timer A suit le câblage XSINT, avec le retard
+  du 74LS164 à la montée. Les extraits retenus à 12,5 et 25 kHz et la cartouche de
+  synthèse à 50 kHz vérifient la continuité de la sortie.
+- **YM2149**. Le DAC sur le port B retrouve son niveau et l’historique de son filtre
+  au chargement d’un état. Le headless exporte le PSG en YM6 avec `--ym-dump`.
+
+[Notes de version en anglais](docs/release-notes/0.7.7.md)
 
 ## 0.7.6 — Falcon au débit du fer, bibliothèque des médias, disquettes Steem STT (2026-12-13)
 
