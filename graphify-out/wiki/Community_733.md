@@ -1,24 +1,25 @@
 # Community 733
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_vr_frame_state** (3 connections) — `src/libretro/libretro.h`
-- **eyes** (1 connections) — `src/libretro/libretro.h`
-- **flags** (1 connections) — `src/libretro/libretro.h`
+- **KioskKey** (5 connections) — `src/gui/KioskMenu.hpp`
+- **kind** (1 connections) — `src/gui/KioskMenu.hpp`
+- **label** (1 connections) — `src/gui/KioskMenu.hpp`
+- **scancode** (1 connections) — `src/gui/KioskMenu.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/gui/KioskMenu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

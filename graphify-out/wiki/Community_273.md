@@ -1,45 +1,44 @@
 # Community 273
 
-> 20 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_transfer_logic.cpp`
-- **.data()** (3 connections) — `tests/acsi_transfer_logic.cpp`
-- **.ack()** (3 connections) — `tests/acsi_transfer_logic.cpp`
-- **.advance()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.start()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.irq()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.address()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **fdc** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **live** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **mfp** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **psg** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **sched** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **fallbackFirmware()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **firmwarePath()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_init()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **systemNeostDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **size** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **tosAvailableFor()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **buildOptions()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **registerDiskControl()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_environment_t** (1 connections)
+- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 100](Community_100.md) (5 shared connections)
-- [Community 451](Community_451.md) (2 shared connections)
-- [Community 472](Community_472.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 545](Community_545.md) (17 shared connections)
+- [Community 655](Community_655.md) (15 shared connections)
+- [Community 187](Community_187.md) (4 shared connections)
+- [Community 262](Community_262.md) (3 shared connections)
+- [Community 690](Community_690.md) (3 shared connections)
+- [Community 726](Community_726.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_transfer_logic.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 67 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

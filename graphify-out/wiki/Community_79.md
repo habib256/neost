@@ -1,6 +1,6 @@
 # Community 79
 
-> 71 nodes
+> 72 nodes
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - **NativeHandle** (10 connections) — `src/core/NfHostFs.cpp`
 - **.init()** (9 connections) — `src/core/NfHostFs.cpp`
 - **.mount()** (9 connections) — `src/core/NfHostFs.hpp`
-- *... and 46 more nodes in this community*
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
@@ -40,21 +40,22 @@
 - [Community 2](Community_2.md) (5 shared connections)
 - [Community 537](Community_537.md) (5 shared connections)
 - [Community 573](Community_573.md) (5 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 643](Community_643.md) (3 shared connections)
+- [Community 196](Community_196.md) (4 shared connections)
+- [Community 200](Community_200.md) (3 shared connections)
 - [Community 182](Community_182.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 200](Community_200.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 
 ## Source Files
 
+- `src/core/NatFeats.cpp`
 - `src/core/NfHostFs.cpp`
 - `src/core/NfHostFs.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 320 (91%)
-- INFERRED: 30 (9%)
+- EXTRACTED: 323 (92%)
+- INFERRED: 30 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

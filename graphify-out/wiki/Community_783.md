@@ -1,26 +1,29 @@
 # Community 783
 
-> 2 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **.yield()** (2 connections) — `src/core/EmuFiber.hpp`
-- **Blit HOG long sur le web et Android (2026-11-12)** (2 connections) — `CHANGELOG.md`
+- **.out()** (7 connections) — `src/net/HayesModem.hpp`
+- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
+- **toSt_** (2 connections) — `src/net/HayesModem.hpp`
 
 ## Relationships
 
-- [Community 59](Community_59.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 264](Community_264.md) (4 shared connections)
+- [Community 56](Community_56.md) (2 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/EmuFiber.hpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 6 (60%)
+- INFERRED: 4 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

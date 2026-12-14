@@ -1,59 +1,69 @@
 # Community 140
 
-> 65 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **write_prg()** (77 connections) — `tools/run_libretro.py`
-- **write_hard_disk()** (17 connections) — `tools/run_libretro.py`
-- **emutos512_core()** (11 connections) — `tools/run_libretro.py`
-- **hd_writer_prg()** (11 connections) — `tools/run_libretro.py`
-- **case_cdrom_iso()** (8 connections) — `tools/run_libretro.py`
-- **case_falcon_ide()** (8 connections) — `tools/run_libretro.py`
-- **case_hard_disk_runahead()** (7 connections) — `tools/run_libretro.py`
-- **case_hard_disk_state()** (7 connections) — `tools/run_libretro.py`
-- **case_falcon_ide_order()** (6 connections) — `tools/run_libretro.py`
-- **case_hard_disk_restart_runahead()** (6 connections) — `tools/run_libretro.py`
-- **case_hard_disk_standalone()** (6 connections) — `tools/run_libretro.py`
-- **case_hard_disks_write_back()** (6 connections) — `tools/run_libretro.py`
-- **case_scsi_targets()** (6 connections) — `tools/run_libretro.py`
-- **case_zip_hard_disk_state()** (6 connections) — `tools/run_libretro.py`
-- **bconout_midi()** (5 connections) — `tools/run_libretro.py`
-- **case_autorun()** (5 connections) — `tools/run_libretro.py`
-- **case_hard_disk()** (5 connections) — `tools/run_libretro.py`
-- **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_hidden()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_loopback()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_out()** (5 connections) — `tools/run_libretro.py`
-- **case_netplay_keyboard()** (5 connections) — `tools/run_libretro.py`
-- **case_restart_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_blitter_megast_fallback()** (4 connections) — `tools/run_libretro.py`
-- **case_midi_in()** (4 connections) — `tools/run_libretro.py`
-- *... and 40 more nodes in this community*
+- **.writeAcsi()** (18 connections) — `src/io/Fdc.hpp`
+- **Fdc::acsiDmaTransfer()** (17 connections) — `src/io/Fdc.cpp`
+- **4. FDC / DMA disque / ACSI (fdc.c, floppy.c, floppies/*, hdc.c)** (13 connections) — `docs/HATARI_MAPPING.md`
+- **.fdcSetIrq()** (11 connections) — `src/io/Fdc.hpp`
+- **.stealBusCycles()** (10 connections) — `src/core/Bus.hpp`
+- **.billDmaCycles()** (10 connections) — `src/io/Fdc.hpp`
+- **dmaAddressMask()** (10 connections) — `src/io/Fdc.cpp`
+- **.dmaFixtureTransfer()** (8 connections) — `src/io/Fdc.hpp`
+- **Fdc::fifoPull()** (7 connections) — `src/io/Fdc.cpp`
+- **Le palier P1 de l'audit est soldé : A16-A24, neuf corrections en une passe (2026-08-27)** (7 connections) — `CHANGELOG.md`
+- **.writeDmaAddressByte()** (6 connections) — `src/io/Fdc.hpp`
+- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.acsiDmaTransfer()** (4 connections) — `src/io/Fdc.hpp`
+- **.clearHdcIrq()** (4 connections) — `src/io/Fdc.hpp`
+- **size_t** (4 connections)
+- **Bus prêté à un DMA, BR/BG (2026-11-11)** (4 connections) — `docs/FX68K_BENCH.md`
+- **.noteFifoFlush()** (3 connections) — `src/io/Fdc.hpp`
+- **.onAcsiIrq()** (3 connections) — `src/io/Fdc.hpp`
+- **.updateReadAddress()** (3 connections) — `src/io/Fdc.hpp`
+- **.writeTrackBuffer()** (3 connections) — `src/io/Fdc.hpp`
+- **.onVbl()** (3 connections) — `src/core/Machine.hpp`
+- **.dmaError()** (3 connections) — `src/io/Acsi.hpp`
+- **.markDmaRangeError()** (3 connections) — `src/io/Acsi.hpp`
+- **Fdc::onAcsiIrq()** (3 connections) — `src/io/Fdc.cpp`
+- **dmaMaskAddressHigh()** (3 connections) — `src/io/Fdc.cpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (58 shared connections)
-- [Community 408](Community_408.md) (10 shared connections)
-- [Community 114](Community_114.md) (9 shared connections)
-- [Community 565](Community_565.md) (9 shared connections)
-- [Community 42](Community_42.md) (6 shared connections)
-- [Community 353](Community_353.md) (5 shared connections)
-- [Community 212](Community_212.md) (4 shared connections)
-- [Community 143](Community_143.md) (4 shared connections)
-- [Community 204](Community_204.md) (2 shared connections)
-- [Community 61](Community_61.md) (2 shared connections)
-- [Community 462](Community_462.md) (2 shared connections)
-- [Community 176](Community_176.md) (2 shared connections)
+- [Community 12](Community_12.md) (17 shared connections)
+- [Community 499](Community_499.md) (13 shared connections)
+- [Community 103](Community_103.md) (13 shared connections)
+- [Community 14](Community_14.md) (11 shared connections)
+- [Community 100](Community_100.md) (9 shared connections)
+- [Community 174](Community_174.md) (8 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 548](Community_548.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 562](Community_562.md) (2 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `CHANGELOG.md`
+- `docs/FX68K_BENCH.md`
+- `docs/HATARI_AUTOMATION.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 203 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 63 (44%)
+- INFERRED: 80 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

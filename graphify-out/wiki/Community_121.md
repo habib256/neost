@@ -1,6 +1,6 @@
 # Community 121
 
-> 64 nodes
+> 67 nodes
 
 ## Key Concepts
 
@@ -13,8 +13,8 @@
 - **statusLine()** (17 connections) — `src/gui/HeatMapWindow.cpp`
 - **App** (14 connections)
 - **heatOpenCell()** (12 connections) — `src/gui/HeatMapWindow.cpp`
+- **composeSet()** (10 connections) — `src/gui/HeatMapCanvas.cpp`
 - **gotoText()** (10 connections) — `src/gui/HeatMapWindow.cpp`
-- **.nameFor()** (9 connections) — `src/core/Symbols.hpp`
 - **exportMap()** (9 connections) — `src/gui/HeatMapWindow.cpp`
 - **freezeNow()** (9 connections) — `src/gui/HeatMapWindow.cpp`
 - **heatSetWatch()** (9 connections) — `src/gui/HeatMapWindow.cpp`
@@ -29,22 +29,22 @@
 - **heatWatchKind()** (7 connections) — `src/gui/HeatMapWindow.cpp`
 - **navigate()** (7 connections) — `src/gui/HeatMapWindow.cpp`
 - **HeatWindow** (7 connections)
-- *... and 39 more nodes in this community*
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 221](Community_221.md) (21 shared connections)
-- [Community 643](Community_643.md) (15 shared connections)
-- [Community 27](Community_27.md) (9 shared connections)
-- [Community 185](Community_185.md) (7 shared connections)
-- [Community 54](Community_54.md) (7 shared connections)
-- [Community 745](Community_745.md) (6 shared connections)
-- [Community 573](Community_573.md) (5 shared connections)
-- [Community 545](Community_545.md) (4 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
-- [Community 146](Community_146.md) (3 shared connections)
-- [Community 36](Community_36.md) (3 shared connections)
-- [Community 412](Community_412.md) (3 shared connections)
+- [Community 573](Community_573.md) (22 shared connections)
+- [Community 221](Community_221.md) (22 shared connections)
+- [Community 27](Community_27.md) (8 shared connections)
+- [Community 54](Community_54.md) (8 shared connections)
+- [Community 185](Community_185.md) (5 shared connections)
+- [Community 18](Community_18.md) (5 shared connections)
+- [Community 359](Community_359.md) (5 shared connections)
+- [Community 296](Community_296.md) (4 shared connections)
+- [Community 745](Community_745.md) (3 shared connections)
+- [Community 216](Community_216.md) (3 shared connections)
+- [Community 804](Community_804.md) (2 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 221 (74%)
-- INFERRED: 78 (26%)
+- EXTRACTED: 227 (76%)
+- INFERRED: 73 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,63 +1,67 @@
 # Community 96
 
-> 54 nodes
+> 75 nodes
 
 ## Key Concepts
 
-- **Fdc.hpp** (49 connections) — `src/io/Fdc.hpp`
-- **stx_absent_track_logic.cpp** (23 connections) — `tests/stx_absent_track_logic.cpp`
-- **StxImage.hpp** (16 connections) — `src/io/StxImage.hpp`
-- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
-- **testStxAbsentTrack()** (8 connections) — `tests/stx_absent_track_logic.cpp`
-- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
+- **Fdc.hpp** (50 connections) — `src/io/Fdc.hpp`
+- **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **GemdosHd.hpp** (18 connections) — `src/io/GemdosHd.hpp`
+- **map** (17 connections)
+- **GemdosHd.hpp** (14 connections) — `src/io/GemdosHd.hpp`
+- **ctime** (14 connections)
+- **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **MidiAlsa.hpp** (12 connections) — `src/audio/MidiAlsa.hpp`
+- **GemdosContent.hpp** (12 connections) — `src/io/GemdosContent.hpp`
+- **gemdos_drive_mapping_logic.cpp** (11 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **Port** (7 connections) — `src/audio/MidiAlsa.hpp`
+- **enumerate()** (6 connections) — `src/audio/MidiAlsa.hpp`
+- **snap.hpp** (6 connections) — `tools/dsp_lockstep/snap.hpp`
 - **Bus** (4 connections) — `src/io/Fdc.hpp`
 - **Mfp** (4 connections) — `src/io/Fdc.hpp`
 - **YM2149** (4 connections) — `src/io/Fdc.hpp`
-- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Checks** (4 connections) — `tests/gemdos_drive_mapping_logic.cpp`
 - **.Fdc()** (4 connections) — `src/io/Fdc.hpp`
-- **formatFlux()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **hatariCompatibleExtraBlocks()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **sectorIs()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
-- **pattern()** (3 connections) — `tests/stx_absent_track_logic.cpp`
-- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **vector** (3 connections)
-- **vector** (3 connections)
-- **main()** (2 connections) — `tests/stx_absent_track_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **CMD_BIT_HEADLOAD** (1 connections) — `src/io/Fdc.cpp`
-- **CMD_BIT_MULTI** (1 connections) — `src/io/Fdc.cpp`
-- *... and 29 more nodes in this community*
+- **endpoints()** (4 connections) — `src/audio/MidiAlsa.hpp`
+- **testGemdosDirectoryEntries()** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Bus** (3 connections) — `src/io/GemdosHd.hpp`
+- **Cpu68k** (3 connections) — `src/io/GemdosHd.hpp`
+- **cardLongname()** (3 connections) — `src/audio/MidiAlsa.hpp`
+- **testGemdosDriveMapping()** (3 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (20 shared connections)
-- [Community 757](Community_757.md) (9 shared connections)
-- [Community 643](Community_643.md) (8 shared connections)
-- [Community 573](Community_573.md) (8 shared connections)
-- [Community 12](Community_12.md) (7 shared connections)
-- [Community 104](Community_104.md) (3 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 472](Community_472.md) (2 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 734](Community_734.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
-- [Community 157](Community_157.md) (1 shared connections)
+- [Community 573](Community_573.md) (36 shared connections)
+- [Community 405](Community_405.md) (26 shared connections)
+- [Community 709](Community_709.md) (13 shared connections)
+- [Community 12](Community_12.md) (6 shared connections)
+- [Community 17](Community_17.md) (4 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
+- [Community 319](Community_319.md) (4 shared connections)
+- [Community 93](Community_93.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 114](Community_114.md) (2 shared connections)
+- [Community 200](Community_200.md) (2 shared connections)
 
 ## Source Files
 
+- `src/audio/MidiAlsa.hpp`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
-- `src/io/StxImage.hpp`
-- `tests/stx_absent_track_logic.cpp`
-- `tests/stx_writetrack_test.cpp`
+- `src/io/GemdosContent.hpp`
+- `src/io/GemdosHd.hpp`
+- `tests/gemdos_directory_entries_logic.cpp`
+- `tests/gemdos_drive_mapping_logic.cpp`
+- `tools/dsp_lockstep/dsp_lockstep.cpp`
+- `tools/dsp_lockstep/snap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 134 (98%)
-- INFERRED: 3 (2%)
+- EXTRACTED: 215 (99%)
+- INFERRED: 3 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

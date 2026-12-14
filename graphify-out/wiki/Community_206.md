@@ -1,58 +1,53 @@
 # Community 206
 
-> 25 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
-- **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
-- **libretro_netplay.py** (14 connections) — `tools/libretro_netplay.py`
-- **default_module()** (10 connections) — `tools/run_libretro.py`
-- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
-- **main()** (8 connections) — `tools/libretro_netplay.py`
-- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
-- **main()** (7 connections) — `tools/libretro_corpus.py`
-- **worker()** (7 connections) — `tools/libretro_sync_campaign.py`
-- **multiprocessing** (7 connections)
-- **play()** (5 connections) — `tools/libretro_netplay.py`
-- **apply()** (5 connections) — `tools/libretro_sync_campaign.py`
-- **h()** (5 connections) — `tools/libretro_sync_campaign.py`
-- **run_runahead()** (5 connections) — `tools/libretro_sync_campaign.py`
-- **make_core()** (4 connections) — `tools/libretro_sync_campaign.py`
-- **run_plain()** (4 connections) — `tools/libretro_sync_campaign.py`
-- **inputs()** (3 connections) — `tools/libretro_netplay.py`
-- **inputs()** (3 connections) — `tools/libretro_sync_campaign.py`
-- **contact_sheet()** (2 connections) — `tools/libretro_corpus.py`
-- **Campagne de compatibilité du cœur libretro sur une collection de disquettes.…** (1 connections) — `tools/libretro_corpus.py`
-- **Banc netplay du cœur libretro : deux joueurs, deux processus, mêmes entrées.…** (1 connections) — `tools/libretro_netplay.py`
-- **Script d'entrées, fonction de la seule trame : joystick, souris, clic.** (1 connections) — `tools/libretro_netplay.py`
-- **Anticipation simulée ; rend la première trame où la RAM diffère de `ref`, ou…** (1 connections) — `tools/libretro_sync_campaign.py`
-- **Campagne de synchronisation du cœur libretro sur une collection de disquettes.…** (1 connections) — `tools/libretro_sync_campaign.py`
-- **Entrées, fonction de la trame seule : de quoi passer des écrans titres (Espace,…** (1 connections) — `tools/libretro_sync_campaign.py`
+- **Registers** (19 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **StatusRegister** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Restart** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::disassembleSR()** (2 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
+- **caar** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **cacr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **dfc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **ipl** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **isp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **msp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **pc0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **prev_pc0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **sfc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **sr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **usp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **vbr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **entrySsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **entryUsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **fault** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **framePC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **frameSp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **frameSr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **pre** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 389](Community_389.md) (15 shared connections)
-- [Community 565](Community_565.md) (10 shared connections)
-- [Community 478](Community_478.md) (7 shared connections)
-- [Community 32](Community_32.md) (6 shared connections)
-- [Community 114](Community_114.md) (6 shared connections)
-- [Community 646](Community_646.md) (6 shared connections)
-- [Community 327](Community_327.md) (4 shared connections)
-- [Community 39](Community_39.md) (4 shared connections)
-- [Community 80](Community_80.md) (1 shared connections)
+- [Community 2](Community_2.md) (4 shared connections)
+- [Community 8](Community_8.md) (3 shared connections)
+- [Community 284](Community_284.md) (2 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 782](Community_782.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_corpus.py`
-- `tools/libretro_netplay.py`
-- `tools/libretro_sync_campaign.py`
-- `tools/run_libretro.py`
+- `extern/moira/Moira/MoiraDasm_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 102 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 47 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

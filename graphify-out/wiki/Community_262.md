@@ -1,55 +1,55 @@
 # Community 262
 
-> 21 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **IkbdMcu.cpp** (25 connections) — `src/io/IkbdMcu.cpp`
-- **.runMcu()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::resetMcu()** (5 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::serializeMcu()** (5 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::loadMcuRom()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::mcuLineLow()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::mcuMouse()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::receiveMcu()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::Ikbd()** (3 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::armMcuDelivery()** (3 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::mcuDelivered()** (3 connections) — `src/io/IkbdMcu.cpp`
-- **.armMcuDelivery()** (2 connections) — `src/io/Ikbd.hpp`
-- **.initClockFromHostTime()** (2 connections) — `src/io/Ikbd.hpp`
-- **.setMcuRom()** (2 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::mcuClock()** (2 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::mcuMouseReady()** (2 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::rearmMcuClock()** (2 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::runMcu()** (2 connections) — `src/io/IkbdMcu.cpp`
-- **string** (1 connections)
-- **Mfp** (1 connections)
-- **StateArchive** (1 connections)
+- **adoptStateMachine()** (18 connections) — `src/libretro/neost_libretro.cpp`
+- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_unserialize()** (16 connections) — `src/libretro/neost_libretro.cpp`
+- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **size_t** (10 connections)
+- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **parseRam()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **restoreAudioFilter()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ramForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **restarts** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **rom** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **tosOverride** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **triedTos** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **valid** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (16 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 26](Community_26.md) (4 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 183](Community_183.md) (3 shared connections)
-- [Community 643](Community_643.md) (2 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 205](Community_205.md) (1 shared connections)
+- [Community 655](Community_655.md) (16 shared connections)
+- [Community 545](Community_545.md) (14 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 187](Community_187.md) (6 shared connections)
+- [Community 273](Community_273.md) (3 shared connections)
+- [Community 694](Community_694.md) (3 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 296](Community_296.md) (2 shared connections)
+- [Community 726](Community_726.md) (2 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
-- `src/io/IkbdMcu.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (84%)
-- INFERRED: 10 (16%)
+- EXTRACTED: 69 (78%)
+- INFERRED: 20 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

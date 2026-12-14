@@ -1,60 +1,62 @@
 # Community 183
 
-> 24 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **.resetHw()** (13 connections) — `src/io/Ikbd.hpp`
-- **.catchUpCpuTx()** (12 connections) — `src/io/Ikbd.hpp`
-- **Écarts voulus — ne pas réaligner** (10 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.bootRom()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::setMcuRom()** (6 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::removeMcu()** (5 connections) — `src/io/IkbdMcu.cpp`
-- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.advanceTx()** (4 connections) — `src/io/Ikbd.hpp`
-- **.nextTxClock()** (4 connections) — `src/io/Ikbd.hpp`
-- **.scheduleCpuTx()** (4 connections) — `src/io/Ikbd.hpp`
-- **.aciaFrameBit()** (3 connections) — `src/io/Ikbd.hpp`
-- **.aciaFrameBits()** (3 connections) — `src/io/Ikbd.hpp`
-- **.mcuClock()** (3 connections) — `src/io/Ikbd.hpp`
-- **.resetMcu()** (3 connections) — `src/io/Ikbd.hpp`
-- **.sciFramingError()** (3 connections) — `src/io/Ikbd.hpp`
-- **.clockBcd()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::exitExeMode()** (3 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::isMcuRom()** (3 connections) — `src/io/IkbdMcu.cpp`
-- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.isMcuRom()** (2 connections) — `src/io/Ikbd.hpp`
-- **.readMatrix()** (2 connections) — `src/io/IkbdMcu.cpp`
-- **size_t** (2 connections)
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **CartridgeKey** (56 connections) — `src/io/CartridgeKey.hpp`
+- **testCartridgeKey()** (18 connections) — `tests/selftest_logic.cpp`
+- **CartridgeKey.cpp** (12 connections) — `src/io/CartridgeKey.cpp`
+- **.cartRead()** (7 connections) — `src/io/CartridgeKey.hpp`
+- **.setModel()** (7 connections) — `src/io/CartridgeKey.hpp`
+- **.replay()** (6 connections) — `src/io/CartridgeKey.hpp`
+- **.rom4Listen()** (6 connections) — `src/io/CartridgeKey.hpp`
+- **.udsCycle()** (6 connections) — `src/io/CartridgeKey.hpp`
+- **.clockN()** (5 connections) — `src/io/CartridgeKey.hpp`
+- **.clock2()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.clock3()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.rom3Read()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.setLog()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.ster()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.wantsUds()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **FILE** (3 connections)
+- **Dongles, 2e passe : oracle de rejeu, un périphérique par port, port cartouche abstrait (2026-08-23)** (3 connections) — `CHANGELOG.md`
+- **.outputByte()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **.reset()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **.reset()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **.armed()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **CartridgeKey::outputByte()** (2 connections) — `src/io/CartridgeKey.cpp`
+- **CartridgeKey::reset()** (2 connections) — `src/io/CartridgeKey.cpp`
+- **.rom4Read()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **.state()** (2 connections) — `src/io/CartridgeKey.hpp`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 7](Community_7.md) (17 shared connections)
-- [Community 26](Community_26.md) (14 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 451](Community_451.md) (4 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
-- [Community 262](Community_262.md) (3 shared connections)
-- [Community 25](Community_25.md) (3 shared connections)
-- [Community 437](Community_437.md) (2 shared connections)
-- [Community 738](Community_738.md) (1 shared connections)
-- [Community 205](Community_205.md) (1 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
-- [Community 732](Community_732.md) (1 shared connections)
+- [Community 51](Community_51.md) (6 shared connections)
+- [Community 40](Community_40.md) (5 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
+- [Community 187](Community_187.md) (3 shared connections)
+- [Community 296](Community_296.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 472](Community_472.md) (2 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/IkbdMcu.cpp`
+- `CHANGELOG.md`
+- `src/io/CartridgeKey.cpp`
+- `src/io/CartridgeKey.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (55%)
-- INFERRED: 37 (45%)
+- EXTRACTED: 74 (69%)
+- INFERRED: 34 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,26 +1,30 @@
 # Community 678
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **EM_JS()** (4 connections) — `src/core/EmuFiber.cpp`
-- **Module** (1 connections)
-- **neost_jspi_park** (1 connections)
-- **neost_jspi_release** (1 connections)
+- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
+- **delay()** (4 connections) — `tools/make_blankline_test.py`
+- **relative()** (4 connections) — `tools/make_blankline_test.py`
+- **label()** (3 connections) — `tools/make_blankline_test.py`
+- **w()** (3 connections) — `tools/make_blankline_test.py`
+- **Path** (1 connections)
 
 ## Relationships
 
-- [Community 423](Community_423.md) (1 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
+- `tools/make_blankline_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

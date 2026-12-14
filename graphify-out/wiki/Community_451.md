@@ -1,78 +1,69 @@
 # Community 451
 
-> 93 nodes
+> 54 nodes
 
 ## Key Concepts
 
-- **.setCallback()** (101 connections) — `src/core/Scheduler.hpp`
-- **.write8()** (74 connections) — `src/io/Mfp.hpp`
-- **.setLiveClock()** (67 connections) — `src/core/Scheduler.hpp`
-- **.reset()** (41 connections) — `src/io/Fdc.hpp`
-- **.reset()** (40 connections) — `src/core/YM2149.hpp`
-- **.setScheduler()** (28 connections) — `src/io/Fdc.hpp`
 - **.write8()** (26 connections) — `src/io/Ikbd.hpp`
-- **.setPortASink()** (26 connections) — `src/core/YM2149.hpp`
-- **.setHostWriteBack()** (23 connections) — `src/io/Fdc.hpp`
 - **.setScheduler()** (18 connections) — `src/io/Ikbd.hpp`
-- **testFdcTiming()** (18 connections) — `tests/fdc_timing_logic.cpp`
-- **.setSoundSink()** (17 connections) — `src/io/Fdc.hpp`
 - **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **Bus::peripheralReset()** (15 connections) — `src/core/Bus.cpp`
-- **.FdcRig()** (12 connections) — `tests/fuzz_diskimage.cpp`
-- **.Rig()** (12 connections) — `tests/fdc_live_media_logic.cpp`
-- **.Rig()** (12 connections) — `tests/fdc_media_change_logic.cpp`
-- **.Rig()** (12 connections) — `tests/fdc_selection_logic.cpp`
-- **.Rig()** (12 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.Rig()** (12 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **.Rig()** (12 connections) — `tests/stx_written_track_logic.cpp`
-- **.Rig()** (12 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.Rig()** (12 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.Rig()** (12 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.Rig()** (12 connections) — `tests/stx_read_address_crc_logic.cpp`
-- *... and 68 more nodes in this community*
+- **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
+- **Rig** (12 connections) — `tests/ikbd_autosend_logic.cpp`
+- **.onVbl()** (10 connections) — `src/io/Ikbd.hpp`
+- **.Rig()** (7 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **.Rig()** (7 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.Rig()** (7 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.Rig()** (7 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.Rig()** (7 connections) — `tests/ikbd_response_logic.cpp`
+- **.Rig()** (7 connections) — `tests/ikbd_keycode_logic.cpp`
+- **.Rig()** (6 connections) — `tests/ikbd_autosend_logic.cpp`
+- **.Rig()** (6 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.Rig()** (6 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.setClock()** (6 connections) — `src/io/Ikbd.hpp`
+- **.IkbdRig()** (5 connections) — `tests/selftest_logic.cpp`
+- **.due()** (3 connections) — `tests/ikbd_autosend_logic.cpp`
+- **.rearmMcuClock()** (2 connections) — `src/io/Ikbd.hpp`
+- **.advance()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.cr()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.send()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.monitorDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.rxDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 472](Community_472.md) (71 shared connections)
-- [Community 6](Community_6.md) (63 shared connections)
-- [Community 12](Community_12.md) (33 shared connections)
-- [Community 7](Community_7.md) (22 shared connections)
-- [Community 24](Community_24.md) (18 shared connections)
-- [Community 28](Community_28.md) (13 shared connections)
-- [Community 437](Community_437.md) (11 shared connections)
-- [Community 405](Community_405.md) (10 shared connections)
-- [Community 100](Community_100.md) (9 shared connections)
-- [Community 13](Community_13.md) (7 shared connections)
-- [Community 95](Community_95.md) (6 shared connections)
-- [Community 136](Community_136.md) (5 shared connections)
+- [Community 670](Community_670.md) (19 shared connections)
+- [Community 7](Community_7.md) (16 shared connections)
+- [Community 437](Community_437.md) (9 shared connections)
+- [Community 49](Community_49.md) (7 shared connections)
+- [Community 472](Community_472.md) (4 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 438](Community_438.md) (3 shared connections)
+- [Community 212](Community_212.md) (2 shared connections)
+- [Community 474](Community_474.md) (2 shared connections)
+- [Community 189](Community_189.md) (2 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
-- `src/core/Scheduler.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/Fdc.hpp`
 - `src/io/Ikbd.hpp`
-- `src/io/Mfp.hpp`
-- `tests/acsi_transfer_logic.cpp`
-- `tests/acsi_write_destination_logic.cpp`
-- `tests/blitter_share_gap_logic.cpp`
-- `tests/cdrom_logic.cpp`
-- `tests/dmasound_microwire_byte_logic.cpp`
-- `tests/dmasound_microwire_timing_logic.cpp`
-- `tests/falcon_ide_logic.cpp`
-- `tests/fdc_acsi_logic.cpp`
-- `tests/fdc_force_interrupt_logic.cpp`
-- `tests/fdc_live_media_logic.cpp`
-- `tests/fdc_media_change_logic.cpp`
-- `tests/fdc_mount_guard_logic.cpp`
-- `tests/fdc_register_logic.cpp`
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `tests/ikbd_autosend_logic.cpp`
+- `tests/ikbd_cpu_serial_logic.cpp`
+- `tests/ikbd_keycode_logic.cpp`
+- `tests/ikbd_monitor_logic.cpp`
+- `tests/ikbd_mouse_monitor_logic.cpp`
+- `tests/ikbd_output_capacity_logic.cpp`
+- `tests/ikbd_response_logic.cpp`
+- `tests/ikbd_sci_framing_logic.cpp`
+- `tests/ikbd_sci_reset_logic.cpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 123 (18%)
-- INFERRED: 571 (82%)
+- EXTRACTED: 62 (42%)
+- INFERRED: 87 (58%)
 - AMBIGUOUS: 0 (0%)
 
 ---

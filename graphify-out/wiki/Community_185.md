@@ -1,11 +1,12 @@
 # Community 185
 
-> 26 nodes
+> 27 nodes
 
 ## Key Concepts
 
 - **SymbolTable** (23 connections) — `src/core/Symbols.hpp`
 - **Symbols.cpp** (18 connections) — `src/core/Symbols.cpp`
+- **.nameFor()** (9 connections) — `src/core/Symbols.hpp`
 - **.load()** (8 connections) — `src/core/Symbols.hpp`
 - **.lookup()** (8 connections) — `src/core/Symbols.hpp`
 - **.loadTosProgram()** (7 connections) — `src/core/Symbols.hpp`
@@ -28,22 +29,21 @@
 - **addressMask_** (1 connections) — `src/core/Symbols.hpp`
 - **byName_** (1 connections) — `src/core/Symbols.hpp`
 - **addr** (1 connections) — `src/core/Symbols.hpp`
-- **name** (1 connections) — `src/core/Symbols.hpp`
-- *... and 1 more nodes in this community*
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 121](Community_121.md) (7 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 51](Community_51.md) (3 shared connections)
-- [Community 643](Community_643.md) (3 shared connections)
+- [Community 573](Community_573.md) (7 shared connections)
+- [Community 121](Community_121.md) (5 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 47](Community_47.md) (3 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
 - [Community 221](Community_221.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
-- [Community 181](Community_181.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 58 (81%)
-- INFERRED: 14 (19%)
+- EXTRACTED: 58 (75%)
+- INFERRED: 19 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

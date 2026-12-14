@@ -1,35 +1,38 @@
 # Community 550
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **.start()** (2 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **.due()** (2 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **Bus** (1 connections)
-- **DmaSound** (1 connections)
-- **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **live** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **scheduler** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **sound** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **DateTime** (2 connections)
+- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **Rtc** (1 connections)
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
+- [Community 177](Community_177.md) (4 shared connections)
+- [Community 161](Community_161.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 169](Community_169.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/dmasound_microwire_timing_logic.cpp`
+- `tests/rtc_long_elapsed_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 17 (65%)
+- INFERRED: 9 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---
