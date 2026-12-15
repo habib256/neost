@@ -2066,13 +2066,24 @@
       if (hdSync.busy) { setTimeout(hdForget, 100); return; }
       try { localStorage.removeItem('neost.hdAuto'); } catch (e) {}
       var IDBFS = idbfs();
-      IDBFS.getDB(HD_KEEP_MOUNT, function (err, db) {
-        if (err) { console.warn('[web] Cannot erase the kept drives:', err); return; }
-        var tx = db.transaction([IDBFS.DB_STORE_NAME], 'readwrite');
-        tx.objectStore(IDBFS.DB_STORE_NAME).clear();
-        tx.oncomplete = function () { hdSync.stamp = null; hdKeepInfo('Erased from this browser.'); };
-        tx.onerror = function () { console.warn('[web] Cannot erase the kept drives:', tx.error); };
-      });
+      // Magasin d'IDBFS : DB_STORE_NAME jusqu'à Emscripten 6.x, constante interne
+      // IDBFS_DB_STORE_NAME = 'FILE_DATA' en 7.0.0 (libidbfs.js), absente à l'exécution.
+      var store = IDBFS.DB_STORE_NAME || 'FILE_DATA';
+      function failed(err) {
+        console.warn('[web] Cannot erase the kept drives:', err);
+        hdKeepInfo('Could not erase them from this browser: clear this site\'s data in the browser settings.');
+      }
+      try {
+        IDBFS.getDB(HD_KEEP_MOUNT, function (err, db) {
+          if (err) { failed(err); return; }
+          try {
+            var tx = db.transaction([store], 'readwrite');
+            tx.objectStore(store).clear();
+            tx.oncomplete = function () { hdSync.stamp = null; hdKeepInfo('Erased from this browser.'); };
+            tx.onerror = function () { failed(tx.error); };
+          } catch (e) { failed(e); }
+        });
+      } catch (e) { failed(e); }
     }
     function hdSaveAutostart(value) {
       if (!hdKeepActive()) return;
