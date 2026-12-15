@@ -1,64 +1,71 @@
 # Community 127
 
-> 41 nodes
+> 43 nodes
 
 ## Key Concepts
 
+- **Moira.cpp** (51 connections) — `extern/moira/Moira/Moira.cpp`
 - **iterator** (27 connections)
-- **stx_absent_track_logic.cpp** (23 connections) — `tests/stx_absent_track_logic.cpp`
-- **stx_sector_dam_logic.cpp** (18 connections) — `tests/stx_sector_dam_logic.cpp`
-- **StxImage.hpp** (16 connections) — `src/io/StxImage.hpp`
+- **stx_read_address_crc_logic.cpp** (21 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
+- **Moira.h** (17 connections) — `extern/moira/Moira/Moira.h`
+- **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
+- **MoiraSerialization.h** (13 connections) — `extern/moira/Moira/MoiraSerialization.h`
 - **KioskMenu.hpp** (10 connections) — `src/gui/KioskMenu.hpp`
-- **testStxSectorDam()** (9 connections) — `tests/stx_sector_dam_logic.cpp`
-- **testStxAbsentTrack()** (8 connections) — `tests/stx_absent_track_logic.cpp`
 - **KioskMenu.hpp** (8 connections) — `src/gui/KioskMenu.hpp`
+- **testStxReadAddressCrc()** (7 connections) — `tests/stx_read_address_crc_logic.cpp`
 - **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
+- **MoiraConfig.h** (7 connections) — `extern/moira/Moira/MoiraConfig.h`
+- **cassert** (7 connections)
+- **writeImage()** (6 connections) — `tests/stx_read_address_crc_logic.cpp`
 - **KioskKey** (5 connections) — `src/gui/KioskMenu.hpp`
-- **Checks** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_read_address_crc_logic.cpp`
 - **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
-- **shared_probe.cpp** (5 connections) — `tests/shared_probe.cpp`
-- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **MoiraMacros.h** (5 connections) — `extern/moira/Moira/MoiraMacros.h`
+- **stdexcept** (5 connections)
 - **kioskMoveKey()** (4 connections) — `src/gui/KioskMenu.hpp`
-- **formatFlux()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **hatariCompatibleExtraBlocks()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **sectorIs()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
-- **pattern()** (3 connections) — `tests/stx_absent_track_logic.cpp`
-- **formattedTrack()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
-- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- *... and 16 more nodes in this community*
+- **idBytes()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **put16()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **put32()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **readAddress()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (19 shared connections)
-- [Community 750](Community_750.md) (11 shared connections)
-- [Community 757](Community_757.md) (11 shared connections)
-- [Community 319](Community_319.md) (7 shared connections)
-- [Community 723](Community_723.md) (7 shared connections)
-- [Community 24](Community_24.md) (4 shared connections)
-- [Community 230](Community_230.md) (4 shared connections)
-- [Community 104](Community_104.md) (3 shared connections)
-- [Community 158](Community_158.md) (3 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 122](Community_122.md) (2 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
+- [Community 16](Community_16.md) (24 shared connections)
+- [Community 757](Community_757.md) (19 shared connections)
+- [Community 134](Community_134.md) (16 shared connections)
+- [Community 405](Community_405.md) (16 shared connections)
+- [Community 723](Community_723.md) (16 shared connections)
+- [Community 8](Community_8.md) (9 shared connections)
+- [Community 391](Community_391.md) (6 shared connections)
+- [Community 287](Community_287.md) (6 shared connections)
+- [Community 112](Community_112.md) (5 shared connections)
+- [Community 319](Community_319.md) (5 shared connections)
+- [Community 87](Community_87.md) (4 shared connections)
+- [Community 41](Community_41.md) (4 shared connections)
 
 ## Source Files
 
+- `extern/moira/Moira/Moira.cpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraConfig.h`
+- `extern/moira/Moira/MoiraCore68000.cpp`
+- `extern/moira/Moira/MoiraCore68010.cpp`
+- `extern/moira/Moira/MoiraCore68020.cpp`
+- `extern/moira/Moira/MoiraCore_cpp.h`
+- `extern/moira/Moira/MoiraDebugger.h`
+- `extern/moira/Moira/MoiraMacros.h`
+- `extern/moira/Moira/MoiraSerialization.h`
 - `src/gui/KioskMenu.hpp`
-- `src/io/StxImage.hpp`
-- `tests/shared_probe.cpp`
-- `tests/stx_absent_track_logic.cpp`
-- `tests/stx_sector_dam_logic.cpp`
+- `tests/stx_read_address_crc_logic.cpp`
 - `tests/stx_writetrack_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 155 (96%)
-- INFERRED: 6 (4%)
+- EXTRACTED: 233 (98%)
+- INFERRED: 5 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

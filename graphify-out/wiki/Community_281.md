@@ -1,50 +1,60 @@
 # Community 281
 
-> 18 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **Ne2000.cpp** (34 connections) — `src/io/Ne2000.cpp`
-- **.readReg()** (7 connections) — `src/io/Ne2000.hpp`
-- **.writeReg()** (7 connections) — `src/io/Ne2000.hpp`
-- **.page3Write()** (4 connections) — `src/io/Ne2000.hpp`
-- **.cartRead()** (3 connections) — `src/io/Ne2000.hpp`
-- **.loadConfig()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page0Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page0Write()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page1Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page1Write()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page2Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page3Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::powerUpConfig()** (3 connections) — `src/io/Ne2000.cpp`
-- **.remoteDmaReadByte()** (2 connections) — `src/io/Ne2000.hpp`
-- **.transmit()** (2 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::advanceRemoteDma()** (2 connections) — `src/io/Ne2000.cpp`
-- **Ne2000::loadConfig()** (2 connections) — `src/io/Ne2000.cpp`
-- **Ne2000::loadProm()** (2 connections) — `src/io/Ne2000.cpp`
+- **run()** (26 connections) — `src/headless/Server.cpp`
+- **Slot** (8 connections) — `src/headless/Server.cpp`
+- **.setStePadInput()** (6 connections) — `src/core/Bus.hpp`
+- **.setJoysticks()** (6 connections) — `src/core/Machine.hpp`
+- **applyJoy()** (6 connections) — `src/headless/Server.cpp`
+- **arity()** (5 connections) — `src/headless/Server.cpp`
+- **string** (5 connections)
+- **.setStePads()** (4 connections) — `src/core/Machine.hpp`
+- **words()** (4 connections) — `src/headless/Server.cpp`
+- **parseLong()** (3 connections) — `src/headless/Server.cpp`
+- **reply()** (3 connections) — `src/headless/Server.cpp`
+- **splitFirst()** (3 connections) — `src/headless/Server.cpp`
+- **vector** (3 connections)
+- **.setStePadButtons()** (2 connections) — `src/core/Bus.hpp`
+- **.hostJoystick()** (2 connections) — `src/io/Ikbd.hpp`
+- **Machine** (2 connections)
+- **data** (2 connections) — `src/headless/Server.cpp`
+- **size_t** (1 connections)
+- **Options** (1 connections)
+- **frame** (1 connections) — `src/headless/Server.cpp`
+- **joy0** (1 connections) — `src/headless/Server.cpp`
+- **joy1** (1 connections) — `src/headless/Server.cpp`
+- **joyKnown** (1 connections) — `src/headless/Server.cpp`
+- **used** (1 connections) — `src/headless/Server.cpp`
 
 ## Relationships
 
-- [Community 89](Community_89.md) (17 shared connections)
-- [Community 497](Community_497.md) (9 shared connections)
-- [Community 319](Community_319.md) (3 shared connections)
-- [Community 613](Community_613.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
-- [Community 750](Community_750.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 352](Community_352.md) (9 shared connections)
+- [Community 541](Community_541.md) (7 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 186](Community_186.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 381](Community_381.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ne2000.cpp`
-- `src/io/Ne2000.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/headless/Server.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (81%)
-- INFERRED: 12 (19%)
+- EXTRACTED: 38 (57%)
+- INFERRED: 29 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

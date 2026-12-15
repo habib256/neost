@@ -1,68 +1,68 @@
 # Community 319
 
-> 117 nodes
+> 200 nodes
 
 ## Key Concepts
 
-- **algorithm** (168 connections)
+- **Bus.cpp** (135 connections) — `src/core/Bus.cpp`
+- **cstring** (119 connections)
+- **Pacing.hpp** (78 connections) — `src/core/Pacing.hpp`
 - **cstdlib** (73 connections)
-- **Shifter.cpp** (55 connections) — `src/core/Shifter.cpp`
+- **StateArchive.hpp** (70 connections) — `src/core/StateArchive.hpp`
+- **functional** (57 connections)
 - **Log.hpp** (54 connections) — `src/util/Log.hpp`
-- **Cpu68k.hpp** (37 connections) — `src/core/Cpu68k.hpp`
 - **VideoGlue.cpp** (37 connections) — `src/core/VideoGlue.cpp`
-- **Blitter.cpp** (31 connections) — `src/core/Blitter.cpp`
+- **Ikbd.hpp** (32 connections) — `src/io/Ikbd.hpp`
 - **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
-- **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 - **Isp1160.cpp** (24 connections) — `src/io/Isp1160.cpp`
 - **Shifter.hpp** (24 connections) — `src/core/Shifter.hpp`
 - **VideoCounter.cpp** (24 connections) — `src/core/VideoCounter.cpp`
 - **Unknowns.hpp** (24 connections) — `src/util/Unknowns.hpp`
 - **UltraSatan.cpp** (21 connections) — `src/io/UltraSatan.cpp`
-- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
+- **Ikbd.hpp** (20 connections) — `src/io/Ikbd.hpp`
+- **DmaSound.hpp** (19 connections) — `src/core/DmaSound.hpp`
+- **state_lost_logic.cpp** (18 connections) — `tests/state_lost_logic.cpp`
 - **Audio.cpp** (17 connections) — `src/audio/Audio.cpp`
+- **Audio.hpp** (16 connections) — `src/audio/Audio.hpp`
+- **Rtc.hpp** (16 connections) — `src/io/Rtc.hpp`
 - **YM2149.hpp** (16 connections) — `src/core/YM2149.hpp`
-- **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
-- **ShifterMixed.cpp** (11 connections) — `src/core/ShifterMixed.cpp`
-- **VideoGlue.hpp** (10 connections) — `src/core/VideoGlue.hpp`
-- **DriveSound.cpp** (10 connections) — `src/audio/DriveSound.cpp`
-- **ShifterInternal.hpp** (10 connections) — `src/core/ShifterInternal.hpp`
-- **cstdarg** (10 connections)
-- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
-- *... and 92 more nodes in this community*
+- **Shifter.hpp** (14 connections) — `src/core/Shifter.hpp`
+- **fuzz_devices.cpp** (14 connections) — `tests/fuzz_devices.cpp`
+- **Blitter.hpp** (14 connections) — `src/core/Blitter.hpp`
+- *... and 175 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (78 shared connections)
-- [Community 757](Community_757.md) (49 shared connections)
-- [Community 723](Community_723.md) (43 shared connections)
-- [Community 750](Community_750.md) (41 shared connections)
-- [Community 46](Community_46.md) (27 shared connections)
-- [Community 5](Community_5.md) (23 shared connections)
-- [Community 28](Community_28.md) (21 shared connections)
-- [Community 71](Community_71.md) (16 shared connections)
-- [Community 275](Community_275.md) (14 shared connections)
+- [Community 405](Community_405.md) (138 shared connections)
+- [Community 757](Community_757.md) (123 shared connections)
+- [Community 723](Community_723.md) (104 shared connections)
+- [Community 14](Community_14.md) (62 shared connections)
+- [Community 175](Community_175.md) (38 shared connections)
+- [Community 230](Community_230.md) (20 shared connections)
+- [Community 28](Community_28.md) (20 shared connections)
+- [Community 803](Community_803.md) (15 shared connections)
+- [Community 292](Community_292.md) (14 shared connections)
+- [Community 45](Community_45.md) (13 shared connections)
 - [Community 29](Community_29.md) (13 shared connections)
-- [Community 803](Community_803.md) (12 shared connections)
-- [Community 45](Community_45.md) (12 shared connections)
+- [Community 94](Community_94.md) (12 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraCore68000.cpp`
-- `extern/moira/Moira/MoiraCore68010.cpp`
-- `extern/moira/Moira/MoiraCore68020.cpp`
-- `extern/moira/Moira/MoiraCore_cpp.h`
+- `CHANGELOG.md`
 - `src/audio/Audio.cpp`
-- `src/audio/DriveSound.cpp`
-- `src/core/Blitter.cpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Framing.cpp`
-- `src/core/Shifter.cpp`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
+- `src/core/AudioMix.cpp`
+- `src/core/AudioMix.hpp`
+- `src/core/Blitter.hpp`
+- `src/core/Bus.cpp`
+- `src/core/DmaSound.hpp`
+- `src/core/Pacing.hpp`
 - `src/core/Shifter.hpp`
 - `src/core/ShifterInternal.hpp`
 - `src/core/ShifterMixed.cpp`
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
+- `src/core/ShifterPixels.hpp`
+- `src/core/StateArchive.hpp`
 - `src/core/VideoCounter.cpp`
 - `src/core/VideoGlue.cpp`
 - `src/core/VideoGlue.hpp`
@@ -71,8 +71,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 810 (99%)
-- INFERRED: 6 (1%)
+- EXTRACTED: 1261 (99%)
+- INFERRED: 7 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

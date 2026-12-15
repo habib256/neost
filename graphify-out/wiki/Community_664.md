@@ -1,31 +1,33 @@
 # Community 664
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Labels** (10 connections) — `src/io/Ncr5380.hpp`
-- **bounds** (1 connections) — `src/io/Ncr5380.hpp`
-- **changed** (1 connections) — `src/io/Ncr5380.hpp`
-- **media** (1 connections) — `src/io/Ncr5380.hpp`
-- **protocol** (1 connections) — `src/io/Ncr5380.hpp`
-- **size** (1 connections) — `src/io/Ncr5380.hpp`
-- **writeMode** (1 connections) — `src/io/Ncr5380.hpp`
+- **PriorityRig** (9 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.write()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.acknowledge()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.pop()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.PriorityRig()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_ack_priority_logic.cpp`
 
 ## Relationships
 
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
+- [Community 175](Community_175.md) (4 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ncr5380.hpp`
+- `tests/scc_ack_priority_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

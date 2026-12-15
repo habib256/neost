@@ -1,37 +1,55 @@
 # Community 369
 
-> 14 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Dossiers des releases passées (archive)** (8 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Le JOUR J 0.6.1 — dossier de la release précédente (préparé le 2026-09-01)** (6 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Ce que la 0.6.1 emporte, déjà dans `main`** (2 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Le JOUR J 0.6.2 — dossier préparé le 2026-10-20** (2 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Dossier 0.6.3 — préparé le 2026-11-10** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Dossier 0.6.4 — 2026-11-11** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Dossier 0.6.5 — 2026-11-13** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Dossier 0.7.0 — 2026-11-29** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Dossier 0.7.2 — 2026-12-08** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **✅ Fait le 2026-09-02 — le dernier blocage est soldé** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Le numéro : `0.6.1`** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Les trois pas qu'on saute, dans l'ordre** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Notes de release, EN ANGLAIS, prêtes à coller** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Notes de release, EN ANGLAIS, prêtes à coller** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **.start()** (8 connections) — `src/audio/Audio.hpp`
+- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
+- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
+- **Borne Raspberry Pi : démarrage direct + latence audio réglable (2026-08-02)** (3 connections) — `CHANGELOG.md`
+- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
+- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
+- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
+- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
+- **.clear()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.reset()** (2 connections) — `src/core/Pacing.hpp`
+- **3. Réglages de la borne — `/etc/neost-kiosk.conf`** (2 connections) — `packaging/raspberry/README.md`
+- **Bluetooth (`install_kiosk.sh --bluetooth-audio`)** (2 connections) — `packaging/raspberry/README.md`
+- **Verrouillage pour une expo publique** (2 connections) — `packaging/raspberry/README.md`
+- **1. Ce que la borne enlève, et ce que ça rapporte** (1 connections) — `packaging/raspberry/README.md`
+- **2.a — Voie automatique : tout préparer sur la carte SD (recommandé)** (1 connections) — `packaging/raspberry/README.md`
+- **2.b — Voie manuelle** (1 connections) — `packaging/raspberry/README.md`
+- **5. Rattrapage — si la borne ne démarre plus** (1 connections) — `packaging/raspberry/README.md`
+- **Fichiers de ce dossier** (1 connections) — `packaging/raspberry/README.md`
+- **HDMI (défaut, `install_kiosk.sh` sans option)** (1 connections) — `packaging/raspberry/README.md`
+- **Le binaire compte autant que le système** (1 connections) — `packaging/raspberry/README.md`
+- **Survivre aux coupures de courant** (1 connections) — `packaging/raspberry/README.md`
 
 ## Relationships
 
+- [Community 541](Community_541.md) (6 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 436](Community_436.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 510](Community_510.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 - [Community 151](Community_151.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/RELEASES_PASSEES.md`
+- `CHANGELOG.md`
+- `packaging/raspberry/README.md`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 22 (65%)
+- INFERRED: 12 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

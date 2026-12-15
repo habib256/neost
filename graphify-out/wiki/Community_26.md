@@ -1,11 +1,12 @@
 # Community 26
 
-> 91 nodes
+> 85 nodes
 
 ## Key Concepts
 
 - **MoiraDataflow_cpp.h** (73 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **.getFC()** (15 connections) — `extern/moira/Moira/Moira.h`
+- **.addrMask()** (14 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::readInstr()** (12 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **.dsack()** (12 connections) — `src/core/Cpu68k.cpp`
 - **Moira::readBus()** (11 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
@@ -17,9 +18,8 @@
 - **Moira::makeFrame()** (8 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **.didReachWatchpoint()** (8 connections) — `src/core/Cpu68k.cpp`
 - **.setFC()** (7 connections) — `extern/moira/Moira/Moira.h`
-- **MoiraInterface.h** (7 connections) — `extern/moira/Moira/MoiraInterface.h`
+- **Moira::write()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **didAccessBus()** (6 connections) — `extern/moira/Moira/MoiraInterface.h`
-- **isPrgMode()** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **Mode** (6 connections)
 - **Ce que NeoST attend du cœur** (6 connections) — `docs/CPU_SWAP_GATE.md`
 - **Watchpoints sur adresses normalisées, flux d'instructions strict (2026-11-30, chasse)** (6 connections) — `extern/moira/NEOST_VENDOR.md`
@@ -29,22 +29,22 @@
 - **Moira::readAcrossPages()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::writeAcrossPages()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::writeLongSplit()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- *... and 66 more nodes in this community*
+- *... and 60 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (54 shared connections)
+- [Community 2](Community_2.md) (52 shared connections)
 - [Community 112](Community_112.md) (16 shared connections)
-- [Community 41](Community_41.md) (14 shared connections)
-- [Community 16](Community_16.md) (8 shared connections)
+- [Community 16](Community_16.md) (14 shared connections)
+- [Community 41](Community_41.md) (11 shared connections)
 - [Community 125](Community_125.md) (8 shared connections)
-- [Community 284](Community_284.md) (8 shared connections)
-- [Community 8](Community_8.md) (7 shared connections)
-- [Community 391](Community_391.md) (6 shared connections)
-- [Community 136](Community_136.md) (4 shared connections)
+- [Community 8](Community_8.md) (6 shared connections)
+- [Community 391](Community_391.md) (5 shared connections)
+- [Community 136](Community_136.md) (5 shared connections)
 - [Community 134](Community_134.md) (3 shared connections)
-- [Community 215](Community_215.md) (3 shared connections)
-- [Community 97](Community_97.md) (2 shared connections)
+- [Community 287](Community_287.md) (2 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
 
 ## Source Files
 
@@ -60,8 +60,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 178 (63%)
-- INFERRED: 105 (37%)
+- EXTRACTED: 169 (62%)
+- INFERRED: 104 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

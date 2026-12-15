@@ -4,23 +4,28 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **count** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **VideoRecorder::run()** (9 connections) — `src/gui/VideoRecorder.cpp`
+- **.audio()** (6 connections) — `src/util/AviWriter.hpp`
+- **.isOpen()** (3 connections) — `src/util/AviWriter.hpp`
+- **.bytes()** (2 connections) — `src/util/AviWriter.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 325](Community_325.md) (5 shared connections)
+- [Community 658](Community_658.md) (3 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 748](Community_748.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_media_change_logic.cpp`
+- `src/gui/VideoRecorder.cpp`
+- `src/util/AviWriter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (50%)
+- INFERRED: 8 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

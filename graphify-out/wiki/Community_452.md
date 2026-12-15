@@ -1,46 +1,42 @@
 # Community 452
 
-> 15 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **DriveSoundMix.cpp** (15 connections) — `src/audio/DriveSoundMix.cpp`
-- **.load()** (9 connections) — `src/audio/DriveSoundMix.hpp`
-- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
-- **.render()** (5 connections) — `src/audio/DriveSound.hpp`
-- **.onEvent()** (5 connections) — `src/audio/DriveSoundMix.hpp`
-- **.mix()** (4 connections) — `src/audio/DriveSoundMix.hpp`
-- **.setMotor()** (4 connections) — `src/audio/DriveSoundMix.hpp`
-- **joinLoop()** (3 connections) — `src/audio/DriveSoundMix.cpp`
-- **shapeClip()** (3 connections) — `src/audio/DriveSoundMix.cpp`
-- **vector** (3 connections)
-- **.loaded()** (2 connections) — `src/audio/DriveSoundMix.hpp`
-- **DriveSoundMix::reset()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **le16()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **le32()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **string** (2 connections)
+- **state_diff()** (14 connections) — `tools/run_libretro.py`
+- **case_state_audio_phase()** (5 connections) — `tools/run_libretro.py`
+- **case_state_input_edges()** (5 connections) — `tools/run_libretro.py`
+- **case_state_touch_replay()** (5 connections) — `tools/run_libretro.py`
+- **case_state_line_a_lookup()** (4 connections) — `tools/run_libretro.py`
+- **case_state_save_dir_form()** (4 connections) — `tools/run_libretro.py`
+- **state_tail()** (3 connections) — `tools/run_libretro.py`
+- **next_blocks()** (1 connections) — `tools/run_libretro.py`
+- **press()** (1 connections) — `tools/run_libretro.py`
+- **replay()** (1 connections) — `tools/run_libretro.py`
+- **Dossier des sauvegardes sous une forme non normale (« …/saves/. » ici ; sous…** (1 connections) — `tools/run_libretro.py`
+- **Un toucher avant une reprise d'état ne change pas la trame rejouée : le…** (1 connections) — `tools/run_libretro.py`
+- **Le tableau Line-A du bureau se cherche dans la RAM à chaque appel : une copie…** (1 connections) — `tools/run_libretro.py`
+- **Tiroir et fraction d'échantillon portés en fin d'état.** (1 connections) — `tools/run_libretro.py`
+- **Ce qui diffère entre deux états : la machine (NSTM) ou la fin du tampon.** (1 connections) — `tools/run_libretro.py`
+- **La fraction d'échantillon au moment de la sauvegarde survit au retour arrière.** (1 connections) — `tools/run_libretro.py`
+- **Les entrées passent au ST par leurs fronts : un état porte ceux que…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 442](Community_442.md) (7 shared connections)
-- [Community 47](Community_47.md) (4 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 350](Community_350.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 658](Community_658.md) (1 shared connections)
-- [Community 750](Community_750.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
+- [Community 646](Community_646.md) (12 shared connections)
+- [Community 157](Community_157.md) (3 shared connections)
+- [Community 80](Community_80.md) (2 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.hpp`
-- `src/audio/DriveSoundMix.cpp`
-- `src/audio/DriveSoundMix.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (77%)
-- INFERRED: 10 (23%)
+- EXTRACTED: 34 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 246
 
-> 41 nodes
+> 40 nodes
 
 ## Key Concepts
 
@@ -21,7 +21,6 @@
 - **.catalog()** (3 connections) — `tests/selftest_logic.cpp`
 - **.pick()** (3 connections) — `tests/selftest_logic.cpp`
 - **parseEntry()** (3 connections) — `src/io/FloppyCatalog.cpp`
-- **vector** (3 connections)
 - **.FatImage()** (2 connections) — `tests/selftest_logic.cpp`
 - **.autoFolder()** (2 connections) — `tests/selftest_logic.cpp`
 - **le16()** (2 connections) — `src/io/FloppyCatalog.cpp`
@@ -29,16 +28,16 @@
 - **SectorReader** (2 connections) — `src/io/FloppyCatalog.hpp`
 - **2026-11-25 — Libretro : campagne de compatibilité, autorun et machine automatique revus** (2 connections) — `CHANGELOG.md`
 - **.bootable()** (1 connections) — `tests/selftest_logic.cpp`
-- *... and 16 more nodes in this community*
+- **pair** (1 connections)
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 723](Community_723.md) (4 shared connections)
-- [Community 24](Community_24.md) (4 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 175](Community_175.md) (4 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
@@ -50,7 +49,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 72 (97%)
+- EXTRACTED: 70 (97%)
 - INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 

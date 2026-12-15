@@ -1,54 +1,67 @@
 # Community 236
 
-> 34 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **.checkArea()** (19 connections) — `src/io/GemdosHd.hpp`
-- **ProcPaths** (11 connections) — `src/io/GemdosHd.hpp`
-- **.readLong()** (11 connections) — `src/io/GemdosHd.hpp`
-- **.ensureEntry()** (10 connections) — `src/io/GemdosHd.hpp`
-- **.chainEntry()** (8 connections) — `src/io/GemdosHd.hpp`
-- **.currentBasepage()** (8 connections) — `src/io/GemdosHd.hpp`
-- **.procEntry()** (7 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::reapDead()** (7 connections) — `src/io/GemdosHd.cpp`
-- **ForcedHandle** (6 connections) — `src/io/GemdosHd.hpp`
-- **.effectiveState()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.freezeChildren()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.readByte()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.setCurrentPath()** (6 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::currentDrive()** (6 connections) — `src/io/GemdosHd.cpp`
-- **.backingHandle()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.currentPath()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::currentBasepage()** (4 connections) — `src/io/GemdosHd.cpp`
-- **.getValidFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
-- *... and 9 more nodes in this community*
+- **TtScsi** (41 connections) — `src/io/TtScsi.hpp`
+- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
+- **.mount()** (11 connections) — `src/io/TtScsi.hpp`
+- **.changeScsiCdRom()** (8 connections) — `src/core/Machine.hpp`
+- **.write()** (7 connections) — `src/io/TtScsi.hpp`
+- **.Tt()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.read()** (6 connections) — `src/io/TtScsi.hpp`
+- **.unmount()** (6 connections) — `src/io/TtScsi.hpp`
+- **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
+- **.reset()** (5 connections) — `src/io/TtScsi.hpp`
+- **.resetDmac()** (4 connections) — `src/io/TtScsi.hpp`
+- **.resetDmac()** (4 connections) — `src/io/TtScsi.hpp`
+- **.setOverlayOrigin()** (4 connections) — `src/io/Ncr5380.hpp`
+- **.setWriteOverlay()** (4 connections) — `src/io/Ncr5380.hpp`
+- **Bus** (4 connections)
+- **.resetTtSccDma()** (3 connections) — `src/core/Bus.hpp`
+- **.dmaControlReg()** (2 connections) — `src/io/TtScsi.hpp`
+- **.dmaCount()** (2 connections) — `src/io/TtScsi.hpp`
+- **.dmaPointer()** (2 connections) — `src/io/TtScsi.hpp`
+- **TtScsi::resetDmac()** (2 connections) — `src/io/TtScsi.cpp`
+- **string** (2 connections)
+- **2026-12-04 — Falcon030 : SCSI 5380 par le DMA ST ; TT : MC68881 au choix** (2 connections) — `CHANGELOG.md`
+- **array** (1 connections)
+- **string** (1 connections)
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 200](Community_200.md) (30 shared connections)
-- [Community 17](Community_17.md) (27 shared connections)
-- [Community 9](Community_9.md) (5 shared connections)
-- [Community 557](Community_557.md) (3 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 541](Community_541.md) (13 shared connections)
+- [Community 548](Community_548.md) (9 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 723](Community_723.md) (4 shared connections)
+- [Community 91](Community_91.md) (4 shared connections)
+- [Community 172](Community_172.md) (4 shared connections)
+- [Community 175](Community_175.md) (3 shared connections)
+- [Community 230](Community_230.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 70](Community_70.md) (2 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `CHANGELOG.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/DebugReport.cpp`
+- `src/core/Machine.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/io/TtScsi.cpp`
+- `src/io/TtScsi.hpp`
+- `tests/tt_scsi_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 79 (65%)
-- INFERRED: 43 (35%)
+- EXTRACTED: 59 (50%)
+- INFERRED: 59 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

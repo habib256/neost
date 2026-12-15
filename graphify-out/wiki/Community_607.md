@@ -1,45 +1,35 @@
 # Community 607
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **main()** (19 connections) — `tests/hayes_modem_logic.cpp`
-- **.setConnectorForTest()** (4 connections) — `src/net/HayesModem.hpp`
-- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
-- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
-- **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
-- **.connected()** (2 connections) — `src/net/HayesModem.hpp`
-- **.dataMode()** (2 connections) — `src/net/HayesModem.hpp`
-- **.ringing()** (2 connections) — `src/net/HayesModem.hpp`
-- **expect()** (2 connections) — `tests/hayes_modem_logic.cpp`
-- **Connector** (1 connections)
+- **Rig** (12 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **.at()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **.status()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **.response()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **k** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **m** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **s** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
 
 ## Relationships
 
-- [Community 56](Community_56.md) (5 shared connections)
-- [Community 290](Community_290.md) (4 shared connections)
-- [Community 196](Community_196.md) (4 shared connections)
-- [Community 467](Community_467.md) (2 shared connections)
-- [Community 175](Community_175.md) (2 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
+- [Community 230](Community_230.md) (3 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
-- `tests/hayes_modem_logic.cpp`
+- `tests/ikbd_acia_format_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (53%)
-- INFERRED: 15 (47%)
+- EXTRACTED: 12 (80%)
+- INFERRED: 3 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

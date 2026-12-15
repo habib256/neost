@@ -1,34 +1,40 @@
 # Community 633
 
-> 10 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
-- **.write()** (2 connections) — `tests/psg_reset_logic.cpp`
-- **vector** (1 connections)
-- **Bus** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/psg_reset_logic.cpp`
-- **portACalls** (1 connections) — `tests/psg_reset_logic.cpp`
-- **portBCalls** (1 connections) — `tests/psg_reset_logic.cpp`
-- **printed** (1 connections) — `tests/psg_reset_logic.cpp`
-- **psg** (1 connections) — `tests/psg_reset_logic.cpp`
+- **testMediaState()** (21 connections) — `tests/libretro_frontier_logic.cpp`
+- **writeFile()** (5 connections) — `tests/libretro_frontier_logic.cpp`
+- **.isStateWithMedia()** (4 connections) — `src/core/Machine.hpp`
+- **readFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
+- **.setInterval()** (3 connections) — `src/core/Rewind.hpp`
+- **.setPictures()** (3 connections) — `src/core/Rewind.hpp`
+- **makeImage()** (3 connections) — `tests/libretro_frontier_logic.cpp`
+- **vector** (3 connections)
+- **string** (2 connections)
 
 ## Relationships
 
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 47](Community_47.md) (7 shared connections)
+- [Community 434](Community_434.md) (5 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
+- [Community 442](Community_442.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
 - [Community 451](Community_451.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 294](Community_294.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/psg_reset_logic.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Rewind.hpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 20 (54%)
+- INFERRED: 17 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

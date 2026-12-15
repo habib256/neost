@@ -1,39 +1,37 @@
 # Community 658
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **FdcSound** (14 connections) — `src/io/Fdc.hpp`
-- **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
-- **Index** (1 connections) — `src/io/Fdc.hpp`
-- **MotorOff** (1 connections) — `src/io/Fdc.hpp`
-- **MotorOn** (1 connections) — `src/io/Fdc.hpp`
-- **Seek** (1 connections) — `src/io/Fdc.hpp`
-- **Step** (1 connections) — `src/io/Fdc.hpp`
+- **AviWriter.cpp** (12 connections) — `src/util/AviWriter.cpp`
+- **.put()** (8 connections) — `src/util/AviWriter.hpp`
+- **.u32()** (6 connections) — `src/util/AviWriter.hpp`
+- **.chunk()** (5 connections) — `src/util/AviWriter.hpp`
+- **.video()** (5 connections) — `src/util/AviWriter.hpp`
+- **AviWriter::close()** (5 connections) — `src/util/AviWriter.cpp`
+- **AviWriter::header()** (5 connections) — `src/util/AviWriter.cpp`
+- **.u16()** (4 connections) — `src/util/AviWriter.hpp`
+- **size_t** (4 connections)
 
 ## Relationships
 
-- [Community 350](Community_350.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 96](Community_96.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 325](Community_325.md) (9 shared connections)
+- [Community 771](Community_771.md) (3 shared connections)
+- [Community 748](Community_748.md) (1 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
 - [Community 319](Community_319.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.hpp`
-- `src/io/Fdc.hpp`
+- `src/util/AviWriter.cpp`
+- `src/util/AviWriter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (82%)
-- INFERRED: 3 (18%)
+- EXTRACTED: 29 (83%)
+- INFERRED: 6 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

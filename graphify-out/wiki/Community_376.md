@@ -1,6 +1,6 @@
 # Community 376
 
-> 45 nodes
+> 46 nodes
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - **decodePng()** (3 connections) — `src/util/Archive.cpp`
 - **is7z()** (3 connections) — `src/util/Archive.cpp`
 - **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
-- *... and 20 more nodes in this community*
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
@@ -39,12 +39,12 @@
 - [Community 122](Community_122.md) (2 shared connections)
 - [Community 285](Community_285.md) (2 shared connections)
 - [Community 319](Community_319.md) (2 shared connections)
-- [Community 750](Community_750.md) (2 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
 - [Community 377](Community_377.md) (2 shared connections)
 - [Community 499](Community_499.md) (2 shared connections)
 - [Community 381](Community_381.md) (1 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
+- [Community 123](Community_123.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,7 +56,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 108 (84%)
+- EXTRACTED: 109 (84%)
 - INFERRED: 20 (16%)
 - AMBIGUOUS: 0 (0%)
 

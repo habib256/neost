@@ -1,10 +1,11 @@
 # Community 424
 
-> 14 nodes
+> 21 nodes
 
 ## Key Concepts
 
 - **Rig** (16 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **Rig** (9 connections) — `tests/mfp_internal_loopback_logic.cpp`
 - **.edge()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
 - **.deadline()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
 - **.selectStart()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
@@ -12,29 +13,37 @@
 - **.count()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
 - **.cycle()** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
 - **unique_ptr** (1 connections)
+- **vector** (1 connections)
 - **Geometry** (1 connections)
 - **Machine** (1 connections)
 - **frameStart** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
 - **geometry** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
 - **live** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
 - **machine** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **mfp** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **scheduler** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **sent** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
 
 ## Relationships
 
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 230](Community_230.md) (3 shared connections)
+- [Community 175](Community_175.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 - [Community 5](Community_5.md) (1 shared connections)
 
 ## Source Files
 
 - `tests/machine_timer_b_aer_logic.cpp`
+- `tests/mfp_internal_loopback_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (76%)
-- INFERRED: 5 (24%)
+- EXTRACTED: 25 (83%)
+- INFERRED: 5 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

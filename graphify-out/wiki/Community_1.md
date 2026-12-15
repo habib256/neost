@@ -1,13 +1,13 @@
 # Community 1
 
-> 289 nodes
+> 278 nodes
 
 ## Key Concepts
 
 - **App** (353 connections) — `src/gui/App.hpp`
-- **UiMessage** (11 connections) — `src/gui/App.hpp`
-- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
-- **string** (2 connections)
+- **.applyConfig()** (2 connections) — `src/gui/App.hpp`
+- **.applyPeripherals()** (2 connections) — `src/gui/App.hpp`
+- **.soundOutputApply()** (2 connections) — `src/gui/App.hpp`
 - **.applyConfig()** (1 connections) — `src/gui/App.hpp`
 - **.applyPeripherals()** (1 connections) — `src/gui/App.hpp`
 - **.cdRomApply()** (1 connections) — `src/gui/App.hpp`
@@ -29,22 +29,22 @@
 - **.midiOutApply()** (1 connections) — `src/gui/App.hpp`
 - **.midiOutApply()** (1 connections) — `src/gui/App.hpp`
 - **.midiRingApply()** (1 connections) — `src/gui/App.hpp`
-- *... and 264 more nodes in this community*
+- *... and 253 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (29 shared connections)
-- [Community 757](Community_757.md) (20 shared connections)
-- [Community 40](Community_40.md) (7 shared connections)
-- [Community 47](Community_47.md) (3 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
+- [Community 541](Community_541.md) (40 shared connections)
+- [Community 757](Community_757.md) (18 shared connections)
+- [Community 644](Community_644.md) (2 shared connections)
 - [Community 43](Community_43.md) (2 shared connections)
-- [Community 176](Community_176.md) (2 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
 - [Community 21](Community_21.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
 - [Community 49](Community_49.md) (1 shared connections)
 - [Community 394](Community_394.md) (1 shared connections)
 - [Community 234](Community_234.md) (1 shared connections)
+- [Community 185](Community_185.md) (1 shared connections)
+- [Community 360](Community_360.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 355 (97%)
-- INFERRED: 12 (3%)
+- EXTRACTED: 342 (96%)
+- INFERRED: 14 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,25 +1,23 @@
 # Community 785
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **count** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **failures** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **retro_set_audio_sample()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_audio_sample_t** (1 connections)
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_data_crc_write_logic.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

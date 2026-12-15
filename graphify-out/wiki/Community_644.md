@@ -1,24 +1,27 @@
 # Community 644
 
-> 5 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
-- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
-- **Machine** (2 connections)
-- **unique_ptr** (1 connections)
+- **UiMessage** (11 connections) — `src/gui/App.hpp`
+- **string** (2 connections)
+- **time_t** (1 connections)
+- **time_t** (1 connections)
+- **count** (1 connections) — `src/gui/App.hpp`
+- **frames** (1 connections) — `src/gui/App.hpp`
+- **text** (1 connections) — `src/gui/App.hpp`
+- **warning** (1 connections) — `src/gui/App.hpp`
+- **when** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 750](Community_750.md) (3 shared connections)
-- [Community 153](Community_153.md) (2 shared connections)
-- [Community 474](Community_474.md) (1 shared connections)
+- [Community 1](Community_1.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/cpu_glue_logic.cpp`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 

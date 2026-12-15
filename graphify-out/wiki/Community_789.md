@@ -1,27 +1,25 @@
 # Community 789
 
-> 3 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **Ikbd::Ikbd()** (3 connections) — `src/io/IkbdMcu.cpp`
-- **.initClockFromHostTime()** (2 connections) — `src/io/Ikbd.hpp`
-- **Mfp** (1 connections)
+- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
+- **StateArchive** (1 connections)
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 106](Community_106.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
-- `src/io/IkbdMcu.cpp`
+- `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (75%)
-- INFERRED: 1 (25%)
+- EXTRACTED: 2 (67%)
+- INFERRED: 1 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

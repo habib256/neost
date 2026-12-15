@@ -1,6 +1,6 @@
 # Community 232
 
-> 52 nodes
+> 53 nodes
 
 ## Key Concepts
 
@@ -18,6 +18,7 @@
 - **CASE_STUDIES.md** (11 connections) — `docs/CASE_STUDIES.md`
 - **CYCLE_ACCURACY.md** (11 connections) — `docs/CYCLE_ACCURACY.md`
 - **EXTENSIONS.md** (11 connections) — `docs/EXTENSIONS.md`
+- **STEEM_DIVERGENCES.md** (11 connections) — `docs/STEEM_DIVERGENCES.md`
 - **FX68K_BENCH.md** (10 connections) — `docs/FX68K_BENCH.md`
 - **HARDWARE_SOURCES.md** (10 connections) — `docs/HARDWARE_SOURCES.md`
 - **NOVA.md** (10 connections) — `docs/NOVA.md`
@@ -28,23 +29,22 @@
 - **HATARI_MAPPING.md** (8 connections) — `docs/HATARI_MAPPING.md`
 - **LLE_HLE.md** (8 connections) — `docs/LLE_HLE.md`
 - **MFP_IACK_MEASUREMENT.md** (8 connections) — `docs/MFP_IACK_MEASUREMENT.md`
-- **CPU_SWAP_GATE.md** (7 connections) — `docs/CPU_SWAP_GATE.md`
-- *... and 27 more nodes in this community*
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
 - [Community 594](Community_594.md) (6 shared connections)
-- [Community 38](Community_38.md) (5 shared connections)
-- [Community 283](Community_283.md) (5 shared connections)
+- [Community 38](Community_38.md) (4 shared connections)
+- [Community 76](Community_76.md) (4 shared connections)
 - [Community 788](Community_788.md) (2 shared connections)
-- [Community 237](Community_237.md) (2 shared connections)
-- [Community 268](Community_268.md) (2 shared connections)
-- [Community 436](Community_436.md) (2 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 400](Community_400.md) (1 shared connections)
 - [Community 502](Community_502.md) (1 shared connections)
 - [Community 765](Community_765.md) (1 shared connections)
 - [Community 567](Community_567.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
 
 ## Source Files
 
@@ -71,7 +71,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 285 (100%)
+- EXTRACTED: 291 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

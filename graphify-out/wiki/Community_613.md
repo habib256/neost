@@ -4,34 +4,38 @@
 
 ## Key Concepts
 
-- **.Ne2000()** (5 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::powerCycle()** (5 connections) — `src/io/Ne2000.cpp`
-- **.loadProm()** (4 connections) — `src/io/Ne2000.hpp`
-- **.nicReset()** (4 connections) — `src/net/NetBackend.hpp`
-- **.powerUpConfig()** (3 connections) — `src/io/Ne2000.hpp`
-- **.setMac()** (3 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::reset()** (3 connections) — `src/io/Ne2000.cpp`
-- **.loadProm()** (2 connections) — `src/io/Ne2000.hpp`
-- **.powerUpConfig()** (2 connections) — `src/io/Ne2000.hpp`
-- **.reset()** (2 connections) — `src/io/Ne2000.hpp`
+- **CpuCore** (10 connections) — `src/core/Cpu68k.hpp`
+- **.parseCore()** (9 connections) — `src/core/Cpu68k.hpp`
+- **.coreName()** (6 connections) — `src/core/Cpu68k.hpp`
+- **.setCore()** (5 connections) — `src/core/Cpu68k.hpp`
+- **Cpu68k::Cpu68k()** (5 connections) — `src/core/Cpu68k.cpp`
+- **Le CPU (Moira, cycle-exact)** (5 connections) — `DEV.md`
+- **.initCore()** (3 connections) — `src/core/Cpu68k.hpp`
+- **Bus** (2 connections)
+- **string** (1 connections)
+- **Moira** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 89](Community_89.md) (9 shared connections)
-- [Community 281](Community_281.md) (3 shared connections)
-- [Community 504](Community_504.md) (2 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
+- [Community 27](Community_27.md) (12 shared connections)
+- [Community 541](Community_541.md) (7 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ne2000.cpp`
-- `src/io/Ne2000.hpp`
-- `src/net/NetBackend.hpp`
+- `DEV.md`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (83%)
-- INFERRED: 4 (17%)
+- EXTRACTED: 28 (76%)
+- INFERRED: 9 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

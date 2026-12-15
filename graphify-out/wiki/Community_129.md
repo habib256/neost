@@ -1,6 +1,6 @@
 # Community 129
 
-> 74 nodes
+> 79 nodes
 
 ## Key Concepts
 
@@ -12,12 +12,16 @@
 - **string** (9 connections)
 - **.open()** (8 connections) — `src/io/CdImage.hpp`
 - **.readRaw()** (7 connections) — `src/io/CdImage.hpp`
+- **.putQ()** (7 connections) — `src/io/CdRom.hpp`
 - **File** (6 connections) — `src/io/CdImage.hpp`
 - **Session** (6 connections) — `src/io/CdImage.hpp`
-- **.buildStreamBlock()** (6 connections) — `src/io/CdRom.hpp`
+- **.lbaToMsf()** (6 connections) — `src/io/CdImage.hpp`
 - **string** (6 connections)
 - **Mode** (5 connections) — `src/io/CdImage.hpp`
+- **.indexAt()** (5 connections) — `src/io/CdImage.hpp`
+- **.lengthToMsf()** (5 connections) — `src/io/CdImage.hpp`
 - **.readUser()** (5 connections) — `src/io/CdImage.hpp`
+- **.trackByNumber()** (5 connections) — `src/io/CdImage.hpp`
 - **.path()** (5 connections) — `src/io/CdImage.hpp`
 - **.sessions()** (5 connections) — `src/io/CdImage.hpp`
 - **.path()** (5 connections) — `src/io/CdRom.hpp`
@@ -25,26 +29,21 @@
 - **.fail()** (4 connections) — `src/io/CdImage.hpp`
 - **.openIso()** (4 connections) — `src/io/CdImage.hpp`
 - **.readFile()** (4 connections) — `src/io/CdImage.hpp`
-- **.swap()** (4 connections) — `src/io/CdImage.hpp`
-- **parseMsf()** (4 connections) — `src/io/CdImage.cpp`
-- **parseNum()** (4 connections) — `src/io/CdImage.cpp`
-- **words()** (4 connections) — `src/io/CdImage.cpp`
-- *... and 49 more nodes in this community*
+- *... and 54 more nodes in this community*
 
 ## Relationships
 
-- [Community 53](Community_53.md) (35 shared connections)
-- [Community 64](Community_64.md) (4 shared connections)
-- [Community 750](Community_750.md) (3 shared connections)
+- [Community 53](Community_53.md) (38 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 548](Community_548.md) (3 shared connections)
 - [Community 723](Community_723.md) (2 shared connections)
-- [Community 548](Community_548.md) (2 shared connections)
 - [Community 319](Community_319.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
 - [Community 333](Community_333.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
 - [Community 4](Community_4.md) (1 shared connections)
 - [Community 545](Community_545.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 185](Community_185.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 140 (80%)
-- INFERRED: 35 (20%)
+- EXTRACTED: 150 (80%)
+- INFERRED: 37 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

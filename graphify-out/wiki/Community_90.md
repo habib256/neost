@@ -1,41 +1,52 @@
 # Community 90
 
-> 17 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **File** (20 connections) — `src/io/GemdosContent.hpp`
-- **deque** (1 connections)
-- **vector** (1 connections)
-- **unordered_set** (1 connections)
-- **File** (1 connections)
-- **anyDirty** (1 connections) — `src/io/GemdosContent.hpp`
-- **blocks** (1 connections) — `src/io/GemdosContent.hpp`
-- **dirty** (1 connections) — `src/io/GemdosContent.hpp`
-- **known** (1 connections) — `src/io/GemdosContent.hpp`
-- **last** (1 connections) — `src/io/GemdosContent.hpp`
-- **meta** (1 connections) — `src/io/GemdosContent.hpp`
-- **noticed** (1 connections) — `src/io/GemdosContent.hpp`
-- **order** (1 connections) — `src/io/GemdosContent.hpp`
-- **seen** (1 connections) — `src/io/GemdosContent.hpp`
-- **size** (1 connections) — `src/io/GemdosContent.hpp`
-- **sum** (1 connections) — `src/io/GemdosContent.hpp`
-- **used** (1 connections) — `src/io/GemdosContent.hpp`
+- **Registers** (19 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **StatusRegister** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Restart** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::disassembleSR()** (2 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
+- **caar** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **cacr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **dfc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **ipl** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **isp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **msp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **pc0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **prev_pc0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **sfc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **sr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **usp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **vbr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **entrySsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **entryUsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **fault** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **framePC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **frameSp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **frameSr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **pre** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 392](Community_392.md) (2 shared connections)
-- [Community 585](Community_585.md) (1 shared connections)
-- [Community 333](Community_333.md) (1 shared connections)
+- [Community 16](Community_16.md) (4 shared connections)
+- [Community 2](Community_2.md) (4 shared connections)
+- [Community 8](Community_8.md) (3 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `extern/moira/Moira/MoiraDasm_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 47 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -23,27 +23,27 @@
 - **TtRtc::batteryImage()** (3 connections) — `src/io/TtRtc.cpp`
 - **TtRtc::disconnect()** (3 connections) — `src/io/TtRtc.cpp`
 - **TtRtc::now()** (3 connections) — `src/io/TtRtc.cpp`
+- **TtRtc::updateIrq()** (3 connections) — `src/io/TtRtc.cpp`
 - **.advanceCalendar()** (2 connections) — `src/io/TtRtc.hpp`
 - **.decode()** (2 connections) — `src/io/TtRtc.hpp`
 - **.encode()** (2 connections) — `src/io/TtRtc.hpp`
 - **.periodicTicks()** (2 connections) — `src/io/TtRtc.hpp`
 - **.dividerRunning()** (2 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::periodicTicks()** (2 connections) — `src/io/TtRtc.cpp`
 - *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (7 shared connections)
-- [Community 177](Community_177.md) (6 shared connections)
-- [Community 723](Community_723.md) (5 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 7](Community_7.md) (5 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 175](Community_175.md) (3 shared connections)
+- [Community 177](Community_177.md) (3 shared connections)
+- [Community 723](Community_723.md) (3 shared connections)
 - [Community 743](Community_743.md) (2 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
 - [Community 541](Community_541.md) (1 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
 - [Community 731](Community_731.md) (1 shared connections)
 
 ## Source Files

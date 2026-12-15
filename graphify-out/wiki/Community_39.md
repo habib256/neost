@@ -1,64 +1,61 @@
 # Community 39
 
-> 99 nodes
+> 72 nodes
 
 ## Key Concepts
 
 - **libretro_bench.py** (37 connections) — `tools/libretro_bench.py`
-- **time** (27 connections)
-- **run_perfbench.py** (22 connections) — `tools/run_perfbench.py`
-- **bench_badmood.py** (19 connections) — `tools/bench_badmood.py`
 - **libretro_game_bench.py** (19 connections) — `tools/libretro_game_bench.py`
 - **Bench** (17 connections) — `tools/libretro_bench.py`
 - **worker()** (17 connections) — `tools/libretro_bench.py`
-- **main()** (13 connections) — `tools/bench_badmood.py`
-- **run_closure_intro_guard.py** (13 connections) — `tools/run_closure_intro_guard.py`
+- **libretro_frontend.py** (17 connections) — `tools/libretro_frontend.py`
 - **light_core_class()** (12 connections) — `tools/libretro_bench.py`
 - **ctypes** (11 connections)
 - **.states()** (10 connections) — `tools/libretro_bench.py`
 - **start_race()** (10 connections) — `tools/libretro_game_bench.py`
-- **host_info()** (10 connections) — `tools/run_perfbench.py`
-- **sandbox()** (9 connections) — `tools/libretro_bench.py`
-- **main()** (9 connections) — `tools/run_closure_intro_guard.py`
 - **statistics** (9 connections)
 - **main()** (8 connections) — `tools/libretro_bench.py`
 - **.run()** (7 connections) — `tools/libretro_bench.py`
-- **run()** (7 connections) — `tools/run_perfbench.py`
-- **platform** (7 connections)
 - **SystemInfo** (6 connections) — `tools/libretro_frontend.py`
-- **launcher()** (6 connections) — `tools/bench_badmood.py`
-- **prepare_hatari()** (6 connections) — `tools/bench_badmood.py`
 - **.wait_drive_quiet()** (6 connections) — `tools/libretro_bench.py`
-- *... and 74 more nodes in this community*
+- **run_pass()** (6 connections) — `tools/libretro_bench.py`
+- **timed()** (6 connections) — `tools/libretro_bench.py`
+- **main()** (6 connections) — `tools/libretro_game_bench.py`
+- **.frames()** (5 connections) — `tools/libretro_bench.py`
+- **.put()** (5 connections) — `tools/libretro_bench.py`
+- **.serialize()** (5 connections) — `tools/libretro_bench.py`
+- **.wait_title()** (5 connections) — `tools/libretro_bench.py`
+- **host_label()** (5 connections) — `tools/libretro_bench.py`
+- **markdown()** (5 connections) — `tools/libretro_bench.py`
+- **module_sizes()** (5 connections) — `tools/libretro_bench.py`
+- **rss_now()** (5 connections) — `tools/libretro_bench.py`
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
-- [Community 38](Community_38.md) (46 shared connections)
-- [Community 565](Community_565.md) (12 shared connections)
-- [Community 113](Community_113.md) (11 shared connections)
-- [Community 244](Community_244.md) (11 shared connections)
-- [Community 553](Community_553.md) (7 shared connections)
-- [Community 3](Community_3.md) (5 shared connections)
-- [Community 485](Community_485.md) (5 shared connections)
-- [Community 301](Community_301.md) (4 shared connections)
-- [Community 503](Community_503.md) (4 shared connections)
-- [Community 114](Community_114.md) (2 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 192](Community_192.md) (2 shared connections)
+- [Community 565](Community_565.md) (13 shared connections)
+- [Community 245](Community_245.md) (11 shared connections)
+- [Community 19](Community_19.md) (11 shared connections)
+- [Community 114](Community_114.md) (6 shared connections)
+- [Community 113](Community_113.md) (4 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 252](Community_252.md) (2 shared connections)
+- [Community 301](Community_301.md) (2 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 80](Community_80.md) (2 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Community 763](Community_763.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/bench_badmood.py`
 - `tools/libretro_bench.py`
 - `tools/libretro_frontend.py`
 - `tools/libretro_game_bench.py`
-- `tools/run_closure_intro_guard.py`
-- `tools/run_perfbench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 309 (96%)
-- INFERRED: 12 (4%)
+- EXTRACTED: 188 (95%)
+- INFERRED: 10 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,25 +1,24 @@
 # Community 774
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_selection_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **count** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **toHost()** (3 connections) — `src/core/NfCharset.hpp`
+- **string** (1 connections)
+- **string_view** (1 connections)
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_selection_logic.cpp`
+- `src/core/NfCharset.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

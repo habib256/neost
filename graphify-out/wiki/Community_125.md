@@ -1,6 +1,6 @@
 # Community 125
 
-> 93 nodes
+> 90 nodes
 
 ## Key Concepts
 
@@ -16,7 +16,6 @@
 - **.latchDb()** (12 connections) — `src/core/Cpu68k.cpp`
 - **.read8()** (12 connections) — `src/core/Cpu68k.cpp`
 - **.write16()** (12 connections) — `src/core/Cpu68k.cpp`
-- **.serializeState()** (11 connections) — `src/core/Cpu68k.cpp`
 - **.syncElapsed()** (11 connections) — `src/core/Cpu68k.cpp`
 - **.write8()** (11 connections) — `src/core/Cpu68k.cpp`
 - **.write32Card040()** (10 connections) — `src/core/Cpu68k.cpp`
@@ -29,22 +28,23 @@
 - **.alignRamBus()** (8 connections) — `src/core/Cpu68k.cpp`
 - **.busDiag()** (8 connections) — `src/core/Cpu68k.cpp`
 - **.card040Cycle()** (8 connections) — `src/core/Cpu68k.cpp`
-- *... and 68 more nodes in this community*
+- **.dspHostDone()** (8 connections) — `src/core/Cpu68k.cpp`
+- *... and 65 more nodes in this community*
 
 ## Relationships
 
 - [Community 2](Community_2.md) (49 shared connections)
-- [Community 27](Community_27.md) (15 shared connections)
-- [Community 284](Community_284.md) (10 shared connections)
+- [Community 16](Community_16.md) (18 shared connections)
+- [Community 27](Community_27.md) (14 shared connections)
+- [Community 14](Community_14.md) (10 shared connections)
 - [Community 292](Community_292.md) (9 shared connections)
 - [Community 112](Community_112.md) (9 shared connections)
 - [Community 26](Community_26.md) (8 shared connections)
-- [Community 16](Community_16.md) (8 shared connections)
 - [Community 41](Community_41.md) (7 shared connections)
-- [Community 557](Community_557.md) (6 shared connections)
+- [Community 76](Community_76.md) (3 shared connections)
+- [Community 175](Community_175.md) (3 shared connections)
 - [Community 66](Community_66.md) (2 shared connections)
-- [Community 133](Community_133.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 406](Community_406.md) (2 shared connections)
 
 ## Source Files
 
@@ -54,12 +54,11 @@
 - `extern/moira/Moira/Moira.h`
 - `src/core/Cpu68k.cpp`
 - `src/core/Crossbar.hpp`
-- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 316 (77%)
-- INFERRED: 95 (23%)
+- EXTRACTED: 311 (77%)
+- INFERRED: 93 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

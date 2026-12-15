@@ -1,38 +1,43 @@
 # Community 533
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **ResetRig** (11 connections) — `tests/scc_channel_reset_logic.cpp`
-- **testSccChannelReset()** (7 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.control()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.configure()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.resetChannel()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.ResetRig()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.pending()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.pop()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
-- **main()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_channel_reset_logic.cpp`
+- **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
+- **.atcLines()** (5 connections) — `src/core/Cpu68k.hpp`
+- **5. Manques dans Moira (épingle `5011f37f` + patches NeoST)** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **5.c Ce que NeoST a dû patcher pour le 68030 et ce qui serait à refaire** (4 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **5.a Modèles** (2 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **5.b Le 68040 dans Moira, point par point** (2 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **busError** (1 connections) — `src/core/Cpu68k.hpp`
+- **ci** (1 connections) — `src/core/Cpu68k.hpp`
+- **fc** (1 connections) — `src/core/Cpu68k.hpp`
+- **logical** (1 connections) — `src/core/Cpu68k.hpp`
+- **modified** (1 connections) — `src/core/Cpu68k.hpp`
+- **physical** (1 connections) — `src/core/Cpu68k.hpp`
+- **wp** (1 connections) — `src/core/Cpu68k.hpp`
+- **5.d Tests disponibles** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 175](Community_175.md) (3 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
+- [Community 63](Community_63.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
+- [Community 180](Community_180.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 97](Community_97.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_channel_reset_logic.cpp`
+- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (86%)
-- INFERRED: 4 (14%)
+- EXTRACTED: 16 (73%)
+- INFERRED: 6 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

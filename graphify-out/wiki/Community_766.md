@@ -4,22 +4,23 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **.equal()** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **count** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **failures** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **glowBlendOff()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **glowBlendOn()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **ImDrawList** (3 connections)
+- **ImDrawCmd** (2 connections)
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/dmasound_microwire_timing_logic.cpp`
+- `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

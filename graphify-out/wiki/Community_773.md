@@ -4,10 +4,10 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_register_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_register_logic.cpp`
-- **count** (1 connections) — `tests/fdc_register_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_register_logic.cpp`
+- **Checks** (4 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.equal()** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **count** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **failures** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
 
 ## Relationships
 
@@ -15,7 +15,7 @@
 
 ## Source Files
 
-- `tests/fdc_register_logic.cpp`
+- `tests/machine_timer_b_aer_logic.cpp`
 
 ## Audit Trail
 

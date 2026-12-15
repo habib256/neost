@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_transfer_logic.cpp`
-- **.expect()** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **count** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **Event** (4 connections) — `src/audio/GmSynth.hpp`
+- **cycle** (1 connections) — `src/audio/GmSynth.hpp`
+- **len** (1 connections) — `src/audio/GmSynth.hpp`
+- **msg** (1 connections) — `src/audio/GmSynth.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_transfer_logic.cpp`
+- `src/audio/GmSynth.hpp`
 
 ## Audit Trail
 

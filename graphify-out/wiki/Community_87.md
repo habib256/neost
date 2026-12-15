@@ -1,60 +1,61 @@
 # Community 87
 
-> 47 nodes
+> 80 nodes
 
 ## Key Concepts
 
-- **Ikbd.cpp** (90 connections) — `src/io/Ikbd.cpp`
-- **.catchUpCpuTx()** (12 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
-- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
-- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
-- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
-- **.clockSciRx()** (7 connections) — `src/io/Ikbd.hpp`
-- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
-- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
-- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
-- **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
-- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
-- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
-- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
-- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
-- **.ocfTick()** (5 connections) — `src/io/Ikbd.hpp`
-- **.sendAutoInput()** (5 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
-- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
-- **crc32Reset()** (5 connections) — `src/io/Ikbd.cpp`
-- **.advanceTx()** (4 connections) — `src/io/Ikbd.hpp`
-- **.chaosWrite()** (4 connections) — `src/io/Ikbd.hpp`
-- **.exitExeMode()** (4 connections) — `src/io/Ikbd.hpp`
-- **.keycodeTenths()** (4 connections) — `src/io/Ikbd.hpp`
-- **.nextTxClock()** (4 connections) — `src/io/Ikbd.hpp`
-- *... and 22 more nodes in this community*
+- **MMU040** (44 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **MMU** (18 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **MMU040.cpp** (17 connections) — `extern/moira/Moira/MMU/MMU040.cpp`
+- **Atc040Entry** (12 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.translate()** (11 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.atcFind()** (9 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **MMU.h** (9 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **MMU040.h** (8 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **MMUModel** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **.translateSlow()** (7 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.peek()** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **.translate()** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **.peek()** (6 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.testTT()** (6 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **TTResult** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.atcInsert()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.test()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.pageMask()** (5 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **.atcAccess()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.atcSet()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.pageMask()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.atcFlushPage()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.reset()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.walk()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.isEnabled()** (4 connections) — `extern/moira/Moira/MMU/MMU.h`
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
-- [Community 7](Community_7.md) (42 shared connections)
-- [Community 298](Community_298.md) (26 shared connections)
-- [Community 6](Community_6.md) (18 shared connections)
-- [Community 360](Community_360.md) (16 shared connections)
-- [Community 451](Community_451.md) (7 shared connections)
-- [Community 319](Community_319.md) (5 shared connections)
-- [Community 411](Community_411.md) (4 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 447](Community_447.md) (3 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
+- [Community 2](Community_2.md) (23 shared connections)
+- [Community 16](Community_16.md) (15 shared connections)
+- [Community 284](Community_284.md) (9 shared connections)
+- [Community 127](Community_127.md) (4 shared connections)
+- [Community 63](Community_63.md) (1 shared connections)
+- [Community 549](Community_549.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `extern/moira/Moira/FPU/FPU.h`
+- `extern/moira/Moira/MMU/MMU.h`
+- `extern/moira/Moira/MMU/MMU030.h`
+- `extern/moira/Moira/MMU/MMU040.cpp`
+- `extern/moira/Moira/MMU/MMU040.h`
+- `extern/moira/Moira/Moira.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 161 (76%)
-- INFERRED: 51 (24%)
+- EXTRACTED: 167 (90%)
+- INFERRED: 18 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

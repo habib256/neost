@@ -4,28 +4,27 @@
 
 ## Key Concepts
 
-- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
-- **cart** (1 connections) — `src/core/Machine.hpp`
-- **colorMonitor** (1 connections) — `src/core/Machine.hpp`
-- **falconBattery** (1 connections) — `src/core/Machine.hpp`
-- **falconMonitor** (1 connections) — `src/core/Machine.hpp`
-- **fpu** (1 connections) — `src/core/Machine.hpp`
-- **fpu68881** (1 connections) — `src/core/Machine.hpp`
-- **ttBattery** (1 connections) — `src/core/Machine.hpp`
+- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Bus** (1 connections)
+- **Cpu68k** (1 connections)
+- **GemdosHd** (1 connections)
+- **bus** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **cpu** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **gemdos** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **intercepted** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
 
 ## Relationships
 
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
+- `tests/gemdos_directory_entries_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

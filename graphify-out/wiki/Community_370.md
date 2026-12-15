@@ -1,48 +1,50 @@
 # Community 370
 
-> 22 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **faune3d.py** (30 connections) — `neostmegademo/faune3d.py`
-- **compile_animal()** (7 connections) — `neostmegademo/faune3d.py`
-- **oriente()** (6 connections) — `neostmegademo/faune3d.py`
-- **sens()** (6 connections) — `neostmegademo/faune3d.py`
-- **donnees()** (5 connections) — `neostmegademo/faune3d.py`
-- **dot()** (5 connections) — `neostmegademo/faune3d.py`
-- **sub()** (5 connections) — `neostmegademo/faune3d.py`
-- **sources()** (4 connections) — `neostmegademo/faune3d.py`
-- **unit()** (4 connections) — `neostmegademo/faune3d.py`
-- **construit()** (3 connections) — `neostmegademo/faune3d.py`
-- **cross()** (3 connections) — `neostmegademo/faune3d.py`
-- **os2()** (3 connections) — `neostmegademo/faune3d.py`
-- **proche()** (3 connections) — `neostmegademo/faune3d.py`
-- **octet()** (2 connections) — `neostmegademo/faune3d.py`
-- **add()** (1 connections) — `neostmegademo/faune3d.py`
-- **directions()** (1 connections) — `neostmegademo/faune3d.py`
-- **Aigle, cheval et papillon en volumes pleins. Seize poses par cycle. Repère du…** (1 connections) — `neostmegademo/faune3d.py`
-- **Ordonner les sommets et noter la normale sortante d'une pose.** (1 connections) — `neostmegademo/faune3d.py`
-- **Permutation pour chaque face, choisie une fois pour toutes les poses.** (1 connections) — `neostmegademo/faune3d.py`
-- **Bloc lu par prepare() dans faune.h : uniquement des octets.** (1 connections) — `neostmegademo/faune3d.py`
-- **Palettes et dégradés au format de l'assembleur.** (1 connections) — `neostmegademo/faune3d.py`
-- **Articulation intermédiaire de deux os de a vers c.** (1 connections) — `neostmegademo/faune3d.py`
+- **LineTiming** (29 connections) — `src/core/Videl.hpp`
+- **.startLine()** (10 connections) — `src/core/Videl.hpp`
+- **.verticalFlags()** (7 connections) — `src/core/Videl.hpp`
+- **VIDEL** (5 connections) — `docs/FALCON_BRINGUP.md`
+- **.linePixel()** (3 connections) — `src/core/Videl.hpp`
+- **.linePixels()** (2 connections) — `src/core/Videl.hpp`
+- **clk25** (1 connections) — `src/core/Videl.hpp`
+- **cycles** (1 connections) — `src/core/Videl.hpp`
+- **deEnd** (1 connections) — `src/core/Videl.hpp`
+- **deStart** (1 connections) — `src/core/Videl.hpp`
+- **div** (1 connections) — `src/core/Videl.hpp`
+- **flags** (1 connections) — `src/core/Videl.hpp`
+- **hEnd** (1 connections) — `src/core/Videl.hpp`
+- **hStart** (1 connections) — `src/core/Videl.hpp`
+- **pixDen** (1 connections) — `src/core/Videl.hpp`
+- **pixels** (1 connections) — `src/core/Videl.hpp`
+- **pixNum** (1 connections) — `src/core/Videl.hpp`
+- **start** (1 connections) — `src/core/Videl.hpp`
+- **units** (1 connections) — `src/core/Videl.hpp`
+- **visEnd** (1 connections) — `src/core/Videl.hpp`
+- **visStart** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 332](Community_332.md) (7 shared connections)
-- [Community 560](Community_560.md) (7 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
+- [Community 162](Community_162.md) (11 shared connections)
+- [Community 82](Community_82.md) (5 shared connections)
+- [Community 167](Community_167.md) (4 shared connections)
+- [Community 170](Community_170.md) (4 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 225](Community_225.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
 
 ## Source Files
 
-- `neostmegademo/faune3d.py`
+- `docs/FALCON_BRINGUP.md`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 34 (69%)
+- INFERRED: 15 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,39 +1,39 @@
 # Community 486
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Quartz** (11 connections) — `src/core/Pacing.hpp`
-- **QuartzInfo** (7 connections) — `src/core/Pacing.hpp`
-- **quartzInfo()** (4 connections) — `src/core/Pacing.hpp`
-- **parseQuartz()** (3 connections) — `src/core/Pacing.hpp`
-- **setQuartzGlobal()** (3 connections) — `src/core/Pacing.hpp`
-- **quartz()** (2 connections) — `src/core/Pacing.hpp`
-- **Pal** (1 connections) — `src/core/Pacing.hpp`
-- **Q32042** (1 connections) — `src/core/Pacing.hpp`
-- **Q32216** (1 connections) — `src/core/Pacing.hpp`
-- **busHz** (1 connections) — `src/core/Pacing.hpp`
-- **cpuHz** (1 connections) — `src/core/Pacing.hpp`
-- **label** (1 connections) — `src/core/Pacing.hpp`
-- **mclkHz** (1 connections) — `src/core/Pacing.hpp`
-- **name** (1 connections) — `src/core/Pacing.hpp`
+- **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **testSccRxErrorIrq()** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **scc_rx_error_irq_logic.cpp** (6 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.pending()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.vector()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.overflow()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.ErrorIrqRig()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **main()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **Scc** (1 connections)
+- **channel** (1 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **scc** (1 connections) — `tests/scc_rx_error_irq_logic.cpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (6 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 474](Community_474.md) (1 shared connections)
+- [Community 175](Community_175.md) (10 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Pacing.hpp`
+- `tests/scc_rx_error_irq_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (77%)
+- INFERRED: 9 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

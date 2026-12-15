@@ -1,42 +1,45 @@
 # Community 592
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **.bootRom()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::removeMcu()** (5 connections) — `src/io/IkbdMcu.cpp`
-- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.mcuClock()** (3 connections) — `src/io/Ikbd.hpp`
-- **.clockBcd()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::exitExeMode()** (3 connections) — `src/io/Ikbd.cpp`
-- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **limits** (10 connections)
+- **rtc_long_phase_logic.cpp** (9 connections) — `tests/rtc_long_phase_logic.cpp`
+- **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **testRtcLongPhase()** (6 connections) — `tests/rtc_long_phase_logic.cpp`
+- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_long_phase_logic.cpp`
+- **rtcAddress()** (2 connections) — `tests/rtc_long_phase_logic.cpp`
+- **Rtc** (1 connections)
+- **clock** (1 connections) — `tests/rtc_long_phase_logic.cpp`
+- **rtc** (1 connections) — `tests/rtc_long_phase_logic.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (5 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 268](Community_268.md) (1 shared connections)
-- [Community 360](Community_360.md) (1 shared connections)
+- [Community 175](Community_175.md) (6 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 695](Community_695.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 53](Community_53.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 288](Community_288.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/IkbdMcu.cpp`
+- `tests/rtc_long_elapsed_logic.cpp`
+- `tests/rtc_long_phase_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (68%)
-- INFERRED: 8 (32%)
+- EXTRACTED: 33 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

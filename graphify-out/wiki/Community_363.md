@@ -4,48 +4,44 @@
 
 ## Key Concepts
 
-- **artwork.py** (14 connections) — `neostmegademo/artwork.py`
-- **showgen.py** (14 connections) — `neostmegademo/showgen.py`
-- **construct()** (9 connections) — `neostmegademo/artwork.py`
-- **worlds.py** (7 connections) — `neostmegademo/worlds.py`
-- **rgb()** (6 connections) — `neostmegademo/artwork.py`
-- **lake()** (6 connections) — `neostmegademo/worlds.py`
-- **glyph()** (5 connections) — `neostmegademo/lettering.py`
-- **convert()** (4 connections) — `neostmegademo/artwork.py`
-- **mini()** (4 connections) — `neostmegademo/artwork.py`
-- **vortex()** (4 connections) — `neostmegademo/worlds.py`
-- **lettering.py** (4 connections) — `neostmegademo/lettering.py`
-- **mark()** (3 connections) — `neostmegademo/artwork.py`
-- **letter()** (3 connections) — `neostmegademo/showgen.py`
-- **label()** (2 connections) — `neostmegademo/showgen.py`
-- **planar()** (1 connections) — `neostmegademo/artwork.py`
-- **string()** (1 connections) — `neostmegademo/showgen.py`
-- **point()** (1 connections) — `neostmegademo/worlds.py`
-- **rect()** (1 connections) — `neostmegademo/worlds.py`
-- **Encodage de l'illustration et des six faces dans la palette ST commune.** (1 connections) — `neostmegademo/artwork.py`
-- **Alphabet du bandeau, sept lignes de six pixels décalées pour la chasse italique.** (1 connections) — `neostmegademo/lettering.py`
-- **Graphismes du spectacle. Les couleurs 1, 2 et 4 suivent les rasters.** (1 connections) — `neostmegademo/showgen.py`
-- **Pixels indexés des reliefs du lac et des parois du vortex.** (1 connections) — `neostmegademo/worlds.py`
+- **Rig** (23 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **live** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
 
 ## Relationships
 
-- [Community 327](Community_327.md) (4 shared connections)
-- [Community 478](Community_478.md) (3 shared connections)
-- [Community 552](Community_552.md) (2 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
+- [Community 293](Community_293.md) (5 shared connections)
+- [Community 230](Community_230.md) (4 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `neostmegademo/artwork.py`
-- `neostmegademo/lettering.py`
-- `neostmegademo/showgen.py`
-- `neostmegademo/worlds.py`
+- `tests/fdc_track_id_location_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 50 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 30 (77%)
+- INFERRED: 9 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

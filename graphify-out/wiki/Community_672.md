@@ -1,27 +1,30 @@
 # Community 672
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Relevés du port sur le commit de code `ea55549d`** (6 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Doubles fautes déjà présentes dans les deux cœurs** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Débit sur le poste macOS arm64** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Parcours Pacemaker sur STE** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Retours d'exception dans la collection** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Verdict du comparatif avec le parent** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Panel** (11 connections) — `src/gui/Panels.hpp`
+- **App** (1 connections) — `src/gui/Panels.hpp`
+- **group** (1 connections) — `src/gui/Panels.hpp`
+- **icon** (1 connections) — `src/gui/Panels.hpp`
+- **id** (1 connections) — `src/gui/Panels.hpp`
+- **label** (1 connections) — `src/gui/Panels.hpp`
+- **tip** (1 connections) — `src/gui/Panels.hpp`
+- **window** (1 connections) — `src/gui/Panels.hpp`
 
 ## Relationships
 
-- [Community 671](Community_671.md) (1 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/MIGRATION_MOIRA_070.md`
+- `src/gui/Panels.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.equal()** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **count** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **failed** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **** (4 connections) — `src/io/IpfImage.hpp`
+- **CELL_0** (1 connections) — `src/io/IpfImage.hpp`
+- **CELL_1** (1 connections) — `src/io/IpfImage.hpp`
+- **CELL_WEAK** (1 connections) — `src/io/IpfImage.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_monitor_logic.cpp`
+- `src/io/IpfImage.hpp`
 
 ## Audit Trail
 

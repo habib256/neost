@@ -1,6 +1,6 @@
 # Community 415
 
-> 15 nodes
+> 14 nodes
 
 ## Key Concepts
 
@@ -11,7 +11,6 @@
 - **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
 - **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlush40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
 - **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
 - **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
 - **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
@@ -22,10 +21,10 @@
 
 ## Relationships
 
-- [Community 2](Community_2.md) (18 shared connections)
+- [Community 2](Community_2.md) (17 shared connections)
 - [Community 112](Community_112.md) (4 shared connections)
-- [Community 284](Community_284.md) (3 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
+- [Community 16](Community_16.md) (3 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
 - [Community 0](Community_0.md) (1 shared connections)
 
 ## Source Files
@@ -35,8 +34,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 34 (77%)
-- INFERRED: 10 (23%)
+- EXTRACTED: 33 (79%)
+- INFERRED: 9 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

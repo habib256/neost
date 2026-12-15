@@ -1,10 +1,12 @@
 # Community 165
 
-> 27 nodes
+> 48 nodes
 
 ## Key Concepts
 
 - **.reset()** (70 connections) — `src/core/Machine.hpp`
+- **.hardReset()** (60 connections) — `src/core/Machine.hpp`
+- **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
 - **bus030_logic.cpp** (21 connections) — `tests/bus030_logic.cpp`
 - **stepTimes()** (19 connections) — `tests/bus030_logic.cpp`
 - **testBus030Cycles()** (18 connections) — `tests/bus030_logic.cpp`
@@ -23,41 +25,43 @@
 - **testTt()** (8 connections) — `tests/bus030_logic.cpp`
 - **testTtCompareDisplacement()** (8 connections) — `tests/bus030_logic.cpp`
 - **testTtMovepStRam()** (8 connections) — `tests/bus030_logic.cpp`
+- **.resetNova()** (7 connections) — `src/core/Bus.hpp`
 - **testFalconDspWordWrite()** (7 connections) — `tests/bus030_logic.cpp`
-- **.setSpeakerGate()** (3 connections) — `src/core/Crossbar.hpp`
-- **2026-12-10 — MOVE du 68030 au tableau du manuel, port du DSP recalé** (3 connections) — `CHANGELOG.md`
-- **MC68030, comparaisons et appels de sous-programmes (2026-12-11)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **vector** (2 connections)
-- **2026-12-04 — Cycles de bus du 68030 sur le Falcon et le TT** (2 connections) — `CHANGELOG.md`
-- *... and 2 more nodes in this community*
+- **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
+- **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (20 shared connections)
-- [Community 24](Community_24.md) (13 shared connections)
+- [Community 10](Community_10.md) (30 shared connections)
+- [Community 175](Community_175.md) (21 shared connections)
+- [Community 541](Community_541.md) (13 shared connections)
+- [Community 14](Community_14.md) (11 shared connections)
+- [Community 230](Community_230.md) (10 shared connections)
 - [Community 27](Community_27.md) (8 shared connections)
+- [Community 7](Community_7.md) (7 shared connections)
 - [Community 136](Community_136.md) (7 shared connections)
-- [Community 541](Community_541.md) (6 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 9](Community_9.md) (5 shared connections)
-- [Community 230](Community_230.md) (5 shared connections)
-- [Community 133](Community_133.md) (3 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 451](Community_451.md) (2 shared connections)
-- [Community 163](Community_163.md) (2 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 133](Community_133.md) (4 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 163](Community_163.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
 - `extern/moira/NEOST_VENDOR.md`
+- `src/core/Bus.hpp`
 - `src/core/Crossbar.hpp`
 - `src/core/Machine.hpp`
+- `src/core/PsgAdcTap.hpp`
+- `src/io/Scu.hpp`
 - `tests/bus030_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 92 (45%)
-- INFERRED: 111 (55%)
+- EXTRACTED: 125 (41%)
+- INFERRED: 179 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

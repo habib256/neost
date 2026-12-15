@@ -1,57 +1,54 @@
 # Community 360
 
-> 23 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **.firmwareEventTime()** (17 connections) — `src/io/Ikbd.hpp`
-- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::bootRom()** (10 connections) — `src/io/Ikbd.cpp`
-- **.trace()** (9 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onRxDeliver()** (9 connections) — `src/io/Ikbd.cpp`
-- **.runMcu()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::onResetResponse()** (6 connections) — `src/io/Ikbd.cpp`
-- **.onLineIdle()** (5 connections) — `src/io/Ikbd.hpp`
-- **.raiseIfReady()** (5 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::sciFramingError()** (5 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::startAutoSend()** (5 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::mcuLineLow()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::mcuMouse()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **.outputBlocked()** (4 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::receiveMcu()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **.receiveMcu()** (3 connections) — `src/io/Ikbd.hpp`
-- **.startAutoSend()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::lineFree()** (3 connections) — `src/io/Ikbd.cpp`
-- **kbdTraceEnabled()** (3 connections) — `src/io/Ikbd.cpp`
-- **.mcuDelivered()** (2 connections) — `src/io/Ikbd.hpp`
-- **.onResetResponse()** (2 connections) — `src/io/Ikbd.hpp`
-- **.onRxDeliver()** (2 connections) — `src/io/Ikbd.hpp`
+- **Model** (17 connections) — `src/io/CartridgeKey.hpp`
+- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
+- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
+- **ki()** (5 connections) — `src/io/DongleTable.cpp`
+- **cartKeyId()** (4 connections) — `src/io/DongleTable.cpp`
+- **cartKeyLabel()** (4 connections) — `src/io/DongleTable.cpp`
+- **Device** (2 connections)
+- **size_t** (1 connections)
+- **string** (1 connections)
+- **Auto** (1 connections) — `src/io/CartridgeKey.hpp`
+- **Cubase2** (1 connections) — `src/io/CartridgeKey.hpp`
+- **Cubase3** (1 connections) — `src/io/CartridgeKey.hpp`
+- **None** (1 connections) — `src/io/CartridgeKey.hpp`
+- **Notator** (1 connections) — `src/io/CartridgeKey.hpp`
+- **cart** (1 connections) — `src/io/DongleTable.hpp`
+- **dev** (1 connections) — `src/io/DongleTable.hpp`
+- **key** (1 connections) — `src/io/DongleTable.hpp`
+- **pattern** (1 connections) — `src/io/DongleTable.hpp`
+- **port** (1 connections) — `src/io/DongleTable.hpp`
+- **dev** (1 connections) — `src/io/DongleTable.hpp`
+- **key** (1 connections) — `src/io/DongleTable.hpp`
+- **Port** (1 connections)
 
 ## Relationships
 
-- [Community 7](Community_7.md) (22 shared connections)
-- [Community 87](Community_87.md) (16 shared connections)
-- [Community 6](Community_6.md) (14 shared connections)
-- [Community 298](Community_298.md) (8 shared connections)
-- [Community 230](Community_230.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 411](Community_411.md) (2 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
+- [Community 552](Community_552.md) (7 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 183](Community_183.md) (2 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 762](Community_762.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/IkbdMcu.cpp`
+- `src/io/CartridgeKey.hpp`
+- `src/io/DongleTable.cpp`
+- `src/io/DongleTable.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 70 (69%)
-- INFERRED: 32 (31%)
+- EXTRACTED: 42 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

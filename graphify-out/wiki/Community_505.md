@@ -1,6 +1,6 @@
 # Community 505
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
 - **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
 - **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
-- **.setFalconWiring()** (4 connections) — `src/io/Mfp.hpp`
 - **.onFalconScsiEvent()** (3 connections) — `src/io/Fdc.hpp`
 - **.setPclkHz()** (3 connections) — `src/io/Scc.hpp`
 - **3.4 Son — YM2149, DMA STE, Microwire** (3 connections) — `TODO.md`
@@ -20,18 +19,18 @@
 
 ## Relationships
 
-- [Community 12](Community_12.md) (5 shared connections)
-- [Community 499](Community_499.md) (4 shared connections)
+- [Community 52](Community_52.md) (6 shared connections)
+- [Community 12](Community_12.md) (4 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 - [Community 85](Community_85.md) (1 shared connections)
 - [Community 474](Community_474.md) (1 shared connections)
 - [Community 179](Community_179.md) (1 shared connections)
 - [Community 64](Community_64.md) (1 shared connections)
 - [Community 167](Community_167.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
 
 ## Source Files
 
@@ -39,13 +38,12 @@
 - `docs/HATARI_DIVERGENCES.md`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
-- `src/io/Mfp.hpp`
 - `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (58%)
-- INFERRED: 18 (42%)
+- EXTRACTED: 24 (60%)
+- INFERRED: 16 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

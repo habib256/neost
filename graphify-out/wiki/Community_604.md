@@ -1,35 +1,35 @@
 # Community 604
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **time_t** (8 connections)
-- **utcOffset()** (7 connections) — `src/core/NfHostFs.cpp`
-- **.dateTime()** (6 connections) — `src/core/NfHostFs.cpp`
-- **hostLocalTime()** (5 connections) — `src/core/NfHostFs.cpp`
-- **hostUtcOffset()** (4 connections) — `src/core/NfHostFs.cpp`
-- **packDosTime()** (4 connections) — `src/core/NfHostFs.cpp`
-- **tm** (4 connections)
-- **hostLocalTime()** (3 connections) — `src/core/NfHostFs.win.hpp`
-- **hostUtcOffset()** (3 connections) — `src/core/NfHostFs.win.hpp`
+- **YmDump** (11 connections) — `src/headless/YmDump.hpp`
+- **.YmDump()** (2 connections) — `src/headless/YmDump.hpp`
+- **.save()** (2 connections) — `src/headless/YmDump.hpp`
+- **YM2149** (2 connections)
+- **array** (1 connections)
+- **vector** (1 connections)
+- **changed_** (1 connections) — `src/headless/YmDump.hpp`
+- **clock_** (1 connections) — `src/headless/YmDump.hpp`
+- **frames_** (1 connections) — `src/headless/YmDump.hpp`
+- **rate_** (1 connections) — `src/headless/YmDump.hpp`
+- **writes_** (1 connections) — `src/headless/YmDump.hpp`
 
 ## Relationships
 
-- [Community 79](Community_79.md) (8 shared connections)
-- [Community 62](Community_62.md) (2 shared connections)
-- [Community 655](Community_655.md) (1 shared connections)
-- [Community 201](Community_201.md) (1 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfHostFs.cpp`
-- `src/core/NfHostFs.win.hpp`
+- `src/headless/YmDump.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (93%)
+- INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

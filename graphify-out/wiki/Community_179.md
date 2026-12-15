@@ -1,6 +1,6 @@
 # Community 179
 
-> 64 nodes
+> 67 nodes
 
 ## Key Concepts
 
@@ -25,25 +25,25 @@
 - **.hasBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
 - **.setBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
 - **.setHreqListener()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.setResetLine()** (3 connections) — `src/io/Dsp56001.hpp`
 - **.warnings()** (3 connections) — `src/io/Dsp56001.hpp`
 - **viewLabel()** (3 connections) — `src/gui/ChipWindows.cpp`
 - **DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.breakHitPc()** (2 connections) — `src/io/Dsp56001.hpp`
-- *... and 39 more nodes in this community*
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
 - [Community 163](Community_163.md) (32 shared connections)
-- [Community 133](Community_133.md) (9 shared connections)
-- [Community 77](Community_77.md) (7 shared connections)
+- [Community 133](Community_133.md) (8 shared connections)
+- [Community 77](Community_77.md) (8 shared connections)
 - [Community 757](Community_757.md) (6 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 541](Community_541.md) (5 shared connections)
 - [Community 275](Community_275.md) (4 shared connections)
 - [Community 128](Community_128.md) (4 shared connections)
 - [Community 172](Community_172.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 750](Community_750.md) (2 shared connections)
-- [Community 176](Community_176.md) (2 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 - [Community 579](Community_579.md) (1 shared connections)
 
 ## Source Files
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 122 (72%)
-- INFERRED: 47 (28%)
+- EXTRACTED: 123 (71%)
+- INFERRED: 50 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

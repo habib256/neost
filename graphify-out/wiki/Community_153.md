@@ -1,6 +1,6 @@
 # Community 153
 
-> 70 nodes
+> 76 nodes
 
 ## Key Concepts
 
@@ -19,6 +19,7 @@
 - **.read8()** (7 connections) — `src/io/Fpu.hpp`
 - **.sfStatus()** (7 connections) — `src/io/Fpu.hpp`
 - **.write8()** (7 connections) — `src/io/Fpu.hpp`
+- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
 - **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
 - **.armOut()** (6 connections) — `src/io/Fpu.hpp`
 - **.reset()** (6 connections) — `src/io/Fpu.hpp`
@@ -28,26 +29,26 @@
 - **.restoreHeader()** (5 connections) — `src/io/Fpu.hpp`
 - **.romConstant()** (5 connections) — `src/io/Fpu.hpp`
 - **.setCC()** (5 connections) — `src/io/Fpu.hpp`
-- **.toE()** (5 connections) — `src/io/Fpu.hpp`
-- *... and 45 more nodes in this community*
+- *... and 51 more nodes in this community*
 
 ## Relationships
 
-- [Community 48](Community_48.md) (3 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 319](Community_319.md) (4 shared connections)
 - [Community 15](Community_15.md) (3 shared connections)
 - [Community 723](Community_723.md) (2 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 644](Community_644.md) (2 shared connections)
-- [Community 750](Community_750.md) (2 shared connections)
+- [Community 165](Community_165.md) (2 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 751](Community_751.md) (1 shared connections)
+- [Community 474](Community_474.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/HATARI_MAPPING.md`
 - `src/core/Bus.hpp`
 - `src/io/Fpu.cpp`
@@ -56,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 132 (70%)
-- INFERRED: 57 (30%)
+- EXTRACTED: 143 (71%)
+- INFERRED: 59 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

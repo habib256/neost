@@ -1,78 +1,44 @@
 # Community 451
 
-> 85 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **.setCallback()** (101 connections) — `src/core/Scheduler.hpp`
-- **.write8()** (74 connections) — `src/io/Mfp.hpp`
-- **.setLiveClock()** (67 connections) — `src/core/Scheduler.hpp`
-- **.reset()** (41 connections) — `src/io/Fdc.hpp`
-- **.reset()** (40 connections) — `src/core/YM2149.hpp`
-- **.setScheduler()** (28 connections) — `src/io/Fdc.hpp`
-- **.write8()** (26 connections) — `src/io/Ikbd.hpp`
-- **.setPortASink()** (26 connections) — `src/core/YM2149.hpp`
-- **.setHostWriteBack()** (23 connections) — `src/io/Fdc.hpp`
-- **.setScheduler()** (18 connections) — `src/io/Ikbd.hpp`
-- **testFdcTiming()** (18 connections) — `tests/fdc_timing_logic.cpp`
-- **.setSoundSink()** (17 connections) — `src/io/Fdc.hpp`
-- **.Rig()** (14 connections) — `tests/blitter_rmw_logic.cpp`
-- **.MegaSteRig()** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **.FdcRig()** (12 connections) — `tests/fuzz_diskimage.cpp`
-- **.Rig()** (12 connections) — `tests/fdc_live_media_logic.cpp`
-- **.Rig()** (12 connections) — `tests/fdc_media_change_logic.cpp`
-- **.Rig()** (12 connections) — `tests/fdc_selection_logic.cpp`
-- **.Rig()** (12 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.Rig()** (12 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **.Rig()** (12 connections) — `tests/stx_written_track_logic.cpp`
-- **.Rig()** (12 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.Rig()** (12 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.Rig()** (12 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.Rig()** (12 connections) — `tests/stx_read_address_crc_logic.cpp`
-- *... and 60 more nodes in this community*
+- **drawRewindWindow()** (12 connections) — `src/gui/RewindWindow.cpp`
+- **Snap** (10 connections) — `src/core/Rewind.hpp`
+- **.picture()** (4 connections) — `src/core/Rewind.hpp`
+- **pictureTexture()** (4 connections) — `src/gui/RewindWindow.cpp`
+- **vector** (2 connections)
+- **shared_ptr** (1 connections)
+- **vector** (1 connections)
+- **MediaCopy** (1 connections)
+- **MediaCopy** (1 connections)
+- **at** (1 connections) — `src/core/Rewind.hpp`
+- **disk** (1 connections) — `src/core/Rewind.hpp`
+- **picture** (1 connections) — `src/core/Rewind.hpp`
+- **state** (1 connections) — `src/core/Rewind.hpp`
+- **stxWrites** (1 connections) — `src/core/Rewind.hpp`
+- **App** (1 connections)
+- **ConfigUi** (1 connections)
+- **ImTextureID** (1 connections)
 
 ## Relationships
 
-- [Community 230](Community_230.md) (75 shared connections)
-- [Community 6](Community_6.md) (64 shared connections)
-- [Community 12](Community_12.md) (36 shared connections)
-- [Community 24](Community_24.md) (23 shared connections)
-- [Community 7](Community_7.md) (21 shared connections)
-- [Community 28](Community_28.md) (11 shared connections)
-- [Community 447](Community_447.md) (10 shared connections)
-- [Community 87](Community_87.md) (7 shared connections)
-- [Community 71](Community_71.md) (7 shared connections)
-- [Community 13](Community_13.md) (7 shared connections)
-- [Community 169](Community_169.md) (7 shared connections)
-- [Community 85](Community_85.md) (7 shared connections)
+- [Community 47](Community_47.md) (5 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
+- [Community 611](Community_611.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Scheduler.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Ikbd.hpp`
-- `src/io/Mfp.hpp`
-- `tests/acsi_transfer_logic.cpp`
-- `tests/acsi_write_destination_logic.cpp`
-- `tests/blitter_rmw_logic.cpp`
-- `tests/blitter_share_gap_logic.cpp`
-- `tests/cdrom_logic.cpp`
-- `tests/dmasound_microwire_byte_logic.cpp`
-- `tests/dmasound_microwire_timing_logic.cpp`
-- `tests/falcon_ide_logic.cpp`
-- `tests/fdc_acsi_logic.cpp`
-- `tests/fdc_force_interrupt_logic.cpp`
-- `tests/fdc_live_media_logic.cpp`
-- `tests/fdc_media_change_logic.cpp`
-- `tests/fdc_mount_guard_logic.cpp`
+- `src/core/Rewind.hpp`
+- `src/gui/RewindWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 118 (17%)
-- INFERRED: 583 (83%)
+- EXTRACTED: 20 (71%)
+- INFERRED: 8 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

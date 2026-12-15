@@ -1,78 +1,78 @@
 # Community 723
 
-> 144 nodes
+> 271 nodes
 
 ## Key Concepts
 
-- **cstdint** (201 connections)
+- **algorithm** (168 connections)
 - **Bus.hpp** (107 connections) — `src/core/Bus.hpp`
-- **array** (69 connections)
-- **functional** (57 connections)
+- **Mfp.hpp** (105 connections) — `src/io/Mfp.hpp`
+- **filesystem** (94 connections)
+- **Scheduler.hpp** (66 connections) — `src/core/Scheduler.hpp`
 - **Bus.hpp** (50 connections) — `src/core/Bus.hpp`
-- **cstddef** (49 connections)
-- **NatFeats.cpp** (28 connections) — `src/core/NatFeats.cpp`
-- **HeatMapWindowState.hpp** (23 connections) — `src/gui/HeatMapWindowState.hpp`
+- **Fdc.hpp** (46 connections) — `src/io/Fdc.hpp`
+- **YM2149.hpp** (45 connections) — `src/core/YM2149.hpp`
+- **Cpu68k.hpp** (37 connections) — `src/core/Cpu68k.hpp`
+- **ipf_image_logic.cpp** (28 connections) — `tests/ipf_image_logic.cpp`
+- **IkbdMcu.cpp** (25 connections) — `src/io/IkbdMcu.cpp`
+- **stx_absent_track_logic.cpp** (23 connections) — `tests/stx_absent_track_logic.cpp`
 - **Acsi.hpp** (20 connections) — `src/io/Acsi.hpp`
-- **Ikbd.hpp** (20 connections) — `src/io/Ikbd.hpp`
-- **HeatReport.hpp** (18 connections) — `src/headless/HeatReport.hpp`
-- **Osk.hpp** (18 connections) — `src/libretro/Osk.hpp`
-- **InputMap.hpp** (17 connections) — `src/libretro/InputMap.hpp`
-- **Audio.hpp** (16 connections) — `src/audio/Audio.hpp`
-- **Rtc.hpp** (16 connections) — `src/io/Rtc.hpp`
-- **string_view** (16 connections)
-- **Shifter.hpp** (14 connections) — `src/core/Shifter.hpp`
-- **Crossbar.hpp** (14 connections) — `src/core/Crossbar.hpp`
-- **FalconIde.hpp** (14 connections) — `src/io/FalconIde.hpp`
-- **FalconIde.hpp** (14 connections) — `src/io/FalconIde.hpp`
-- **CdRom.hpp** (13 connections) — `src/io/CdRom.hpp`
-- **MidiAcia.hpp** (13 connections) — `src/io/MidiAcia.hpp`
-- **HostFile.hpp** (13 connections) — `src/util/HostFile.hpp`
-- **IpfImage.hpp** (13 connections) — `src/io/IpfImage.hpp`
-- **TtScsi.cpp** (12 connections) — `src/io/TtScsi.cpp`
-- *... and 119 more nodes in this community*
+- **stx_sector_dam_logic.cpp** (18 connections) — `tests/stx_sector_dam_logic.cpp`
+- **fdc_timing_logic.cpp** (17 connections) — `tests/fdc_timing_logic.cpp`
+- **fdc_written_marks_logic.cpp** (16 connections) — `tests/fdc_written_marks_logic.cpp`
+- **stx_deleted_track_logic.cpp** (16 connections) — `tests/stx_deleted_track_logic.cpp`
+- **stx_sector_rewrite_logic.cpp** (16 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **acsi_write_destination_logic.cpp** (15 connections) — `tests/acsi_write_destination_logic.cpp`
+- **fdc_sector_size_switch_logic.cpp** (15 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **stx_data_crc_write_logic.cpp** (15 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **fdc_force_interrupt_logic.cpp** (14 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **fdc_acsi_logic.cpp** (14 connections) — `tests/fdc_acsi_logic.cpp`
+- **acsi_transfer_logic.cpp** (14 connections) — `tests/acsi_transfer_logic.cpp`
+- **fdc_track_id_location_logic.cpp** (14 connections) — `tests/fdc_track_id_location_logic.cpp`
+- *... and 246 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (154 shared connections)
-- [Community 757](Community_757.md) (143 shared connections)
-- [Community 750](Community_750.md) (74 shared connections)
-- [Community 319](Community_319.md) (43 shared connections)
-- [Community 14](Community_14.md) (19 shared connections)
-- [Community 24](Community_24.md) (12 shared connections)
-- [Community 504](Community_504.md) (12 shared connections)
-- [Community 557](Community_557.md) (11 shared connections)
-- [Community 70](Community_70.md) (10 shared connections)
-- [Community 94](Community_94.md) (9 shared connections)
-- [Community 196](Community_196.md) (8 shared connections)
-- [Community 545](Community_545.md) (8 shared connections)
+- [Community 405](Community_405.md) (155 shared connections)
+- [Community 757](Community_757.md) (108 shared connections)
+- [Community 319](Community_319.md) (104 shared connections)
+- [Community 175](Community_175.md) (44 shared connections)
+- [Community 230](Community_230.md) (30 shared connections)
+- [Community 14](Community_14.md) (28 shared connections)
+- [Community 7](Community_7.md) (18 shared connections)
+- [Community 127](Community_127.md) (16 shared connections)
+- [Community 103](Community_103.md) (15 shared connections)
+- [Community 78](Community_78.md) (12 shared connections)
+- [Community 52](Community_52.md) (10 shared connections)
+- [Community 27](Community_27.md) (8 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.hpp`
-- `src/audio/SampleRing.hpp`
-- `src/core/BitmapView.hpp`
-- `src/core/Blitter.hpp`
 - `src/core/Bus.hpp`
 - `src/core/CartDevice.hpp`
-- `src/core/Crossbar.hpp`
-- `src/core/DebugReport.hpp`
-- `src/core/FalconTrace.hpp`
-- `src/core/HeatMap.hpp`
-- `src/core/HeatSession.hpp`
-- `src/core/MemorySearch.hpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/MmuGlue.hpp`
-- `src/core/NatFeats.cpp`
-- `src/core/NfCharset.hpp`
-- `src/core/NfHostFs.hpp`
-- `src/core/NfVdi.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/ShifterPixels.hpp`
-- `src/core/Videl.hpp`
+- `src/core/PsgAdcTap.hpp`
+- `src/core/Scheduler.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Fpu.hpp`
+- `src/io/Ikbd.hpp`
+- `src/io/IkbdMcu.cpp`
+- `src/io/Mfp.hpp`
+- `src/io/Scu.hpp`
+- `src/io/StePads.hpp`
+- `src/io/TtScsi.cpp`
+- `src/io/WrittenTrack.hpp`
+- `tests/acsi_capacity_limit_logic.cpp`
+- `tests/acsi_large_bounds_logic.cpp`
+- `tests/acsi_transfer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1117 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 1263 (98%)
+- INFERRED: 23 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

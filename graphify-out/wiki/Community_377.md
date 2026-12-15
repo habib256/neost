@@ -1,6 +1,6 @@
 # Community 377
 
-> 21 nodes
+> 20 nodes
 
 ## Key Concepts
 
@@ -21,25 +21,24 @@
 - **testDeflate()** (3 connections) — `tests/png_logic.cpp`
 - **be32()** (2 connections) — `tests/png_logic.cpp`
 - **vector** (2 connections)
-- **stb_image** (2 connections)
 - **size_t** (1 connections)
 - **string** (1 connections)
 - **vector** (1 connections)
 
 ## Relationships
 
-- [Community 750](Community_750.md) (6 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 723](Community_723.md) (4 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
+- [Community 757](Community_757.md) (8 shared connections)
+- [Community 405](Community_405.md) (7 shared connections)
+- [Community 175](Community_175.md) (3 shared connections)
 - [Community 166](Community_166.md) (3 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
 - [Community 376](Community_376.md) (2 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
 - [Community 304](Community_304.md) (1 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 - [Community 235](Community_235.md) (1 shared connections)
-- [Community 122](Community_122.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 70 (97%)
+- EXTRACTED: 69 (97%)
 - INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 

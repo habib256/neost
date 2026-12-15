@@ -1,61 +1,73 @@
 # Community 76
 
-> 33 nodes
+> 89 nodes
 
 ## Key Concepts
 
 - **Cas tranchés — diagnostics de terrain** (33 connections) — `docs/CASE_STUDIES.md`
+- **.write8()** (25 connections) — `src/core/DmaSound.hpp`
+- **Divergences NeoST ↔ Hatari — inventaire par sous-système** (21 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.runFrame()** (17 connections) — `src/core/Machine.hpp`
-- **Démos Falcon et TT (2026-12-04)** (6 connections) — `docs/CASE_STUDIES.md`
-- **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
-- **Sonolumineszenz et Electric Night : la VBL du VIDEL au VBB (2026-12-09)** (4 connections) — `docs/CASE_STUDIES.md`
-- **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (4 connections) — `docs/CASE_STUDIES.md`
-- **.stepInstruction()** (3 connections) — `src/core/Machine.hpp`
-- **A34 — un seul modèle d'exécution, et les 83 verrous du cœur sont enfin classés (2026-08-28)** (3 connections) — `CHANGELOG.md`
-- **Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **Cubase Lite « figé » au chargement d'un morceau : le câble MIDI de bouclage (2026-08-21)** (2 connections) — `docs/CASE_STUDIES.md`
-- **Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A (2026-12-05)** (2 connections) — `docs/CASE_STUDIES.md`
-- **Switchblade : une VBL du TOS acquitte le READ TRACK du chargeur (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
-- **Systematic Error : le masque Microwire écrit en plein décalage (2026-11-11)** (2 connections) — `docs/CASE_STUDIES.md`
-- **Vroom sous TOS 2.06 : la VBL désélectionne le lecteur pendant le chargement (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
-- **Autre échec : une interruption audio relance le timer arrêté** (1 connections) — `docs/CASE_STUDIES.md`
-- **Beams sur le web — flashes blancs entre les scènes (2026-12-10)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Conseils de compatibilité affichés dans Floppies** (1 connections) — `docs/CASE_STUDIES.md`
-- **Contre-épreuve des phases audio** (1 connections) — `docs/CASE_STUDIES.md`
-- **Croisement des deux images et des deux TOS (2026-11-05)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Cubase Lite sur le web avec EmuTOS** (1 connections) — `docs/CASE_STUDIES.md`
-- **Elite sous TOS 2.06 : intro qualifiée et course rejouée (2026-11-05)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Ika : affichage du bus CPU** (1 connections) — `docs/CASE_STUDIES.md`
-- **Infinite Live : comparaison temporelle du scroll** (1 connections) — `docs/CASE_STUDIES.md`
-- **Le réflexe qui tranche le plus de cas : la RAM (puis la ROM)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Lemmings : aligner le menu sur son entrée effective (2026-11-04)** (1 connections) — `docs/CASE_STUDIES.md`
-- *... and 8 more nodes in this community*
+- **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Cartographie Hatari ↔ NeoST — audit de correspondance** (13 connections) — `docs/HATARI_MAPPING.md`
+- **Refermés** (12 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
+- **.onHbl()** (9 connections) — `src/core/Machine.hpp`
+- **.writeShifterRes()** (8 connections) — `src/core/Shifter.hpp`
+- **played()** (8 connections) — `tests/tt_dmasound_clock_logic.cpp`
+- **.applyHpfStereo()** (7 connections) — `src/core/DmaSound.hpp`
+- **.armFrameEnd()** (7 connections) — `src/core/DmaSound.hpp`
+- **.updateDac()** (7 connections) — `src/core/DmaSound.hpp`
+- **.updateGlueRes()** (7 connections) — `src/core/Shifter.hpp`
+- **DmaSound::onFetchEvent()** (7 connections) — `src/core/DmaSound.cpp`
+- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.peripheralReset()** (6 connections) — `src/core/Bus.hpp`
+- **.fifoRefill()** (6 connections) — `src/core/DmaSound.hpp`
+- **DmaSound::resbReset()** (6 connections) — `src/core/DmaSound.cpp`
+- **P2 — Datation d'événements localisée** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Prochains travaux de précision** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **5. PSG / YM2149 (psg.c, sound.c)** (6 connections) — `docs/HATARI_MAPPING.md`
+- *... and 64 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 125](Community_125.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
+- [Community 13](Community_13.md) (16 shared connections)
+- [Community 230](Community_230.md) (15 shared connections)
+- [Community 10](Community_10.md) (15 shared connections)
+- [Community 7](Community_7.md) (14 shared connections)
+- [Community 14](Community_14.md) (11 shared connections)
+- [Community 6](Community_6.md) (10 shared connections)
+- [Community 193](Community_193.md) (10 shared connections)
+- [Community 175](Community_175.md) (8 shared connections)
+- [Community 28](Community_28.md) (6 shared connections)
+- [Community 319](Community_319.md) (5 shared connections)
+- [Community 455](Community_455.md) (5 shared connections)
+- [Community 396](Community_396.md) (5 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/CASE_STUDIES.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.cpp`
+- `src/core/DmaSound.hpp`
 - `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/Scu.hpp`
+- `tests/tt_dmasound_clock_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (47%)
-- INFERRED: 39 (53%)
+- EXTRACTED: 146 (47%)
+- INFERRED: 164 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

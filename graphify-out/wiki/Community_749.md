@@ -1,26 +1,29 @@
 # Community 749
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Result** (4 connections) — `src/gui/FileDialog.hpp`
-- **Cancelled** (1 connections) — `src/gui/FileDialog.hpp`
-- **Selected** (1 connections) — `src/gui/FileDialog.hpp`
-- **Unavailable** (1 connections) — `src/gui/FileDialog.hpp`
+- **ExtendedRig** (7 connections) — `tests/scc_extended_read_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_extended_read_logic.cpp`
+- **.extended()** (2 connections) — `tests/scc_extended_read_logic.cpp`
+- **.ExtendedRig()** (2 connections) — `tests/scc_extended_read_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_extended_read_logic.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/FileDialog.hpp`
+- `tests/scc_extended_read_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

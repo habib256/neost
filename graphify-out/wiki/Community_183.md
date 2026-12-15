@@ -1,65 +1,63 @@
 # Community 183
 
-> 77 nodes
+> 47 nodes
 
 ## Key Concepts
 
 - **CartridgeKey** (56 connections) — `src/io/CartridgeKey.hpp`
-- **main()** (54 connections) — `src/android/main_android.cpp`
+- **testCartridgeKey()** (18 connections) — `tests/selftest_logic.cpp`
 - **CartridgeKey.cpp** (12 connections) — `src/io/CartridgeKey.cpp`
-- **string** (12 connections)
-- **.plugPort()** (11 connections) — `src/core/Machine.hpp`
-- **consumeDongleRequests()** (11 connections) — `src/gui/AppLoop.cpp`
 - **Les extensions, une par une** (10 connections) — `docs/EXTENSIONS.md`
-- **prepareData()** (9 connections) — `src/android/main_android.cpp`
-- **applyOutput()** (8 connections) — `src/android/main_android.cpp`
-- **loadDongles()** (8 connections) — `src/android/main_android.cpp`
-- **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
 - **.cartRead()** (7 connections) — `src/io/CartridgeKey.hpp`
 - **.setModel()** (7 connections) — `src/io/CartridgeKey.hpp`
-- **.setFalconOutput()** (7 connections) — `src/core/Machine.hpp`
-- **currentDongles()** (7 connections) — `src/android/main_android.cpp`
-- **Machine** (7 connections)
 - **.replay()** (6 connections) — `src/io/CartridgeKey.hpp`
 - **.rom4Listen()** (6 connections) — `src/io/CartridgeKey.hpp`
 - **.udsCycle()** (6 connections) — `src/io/CartridgeKey.hpp`
-- **saveDongles()** (6 connections) — `src/android/main_android.cpp`
 - **.clockN()** (5 connections) — `src/io/CartridgeKey.hpp`
-- **.pressPortButton()** (5 connections) — `src/core/Machine.hpp`
-- **.setTtSpeaker()** (5 connections) — `src/core/Machine.hpp`
-- **copyAsset()** (5 connections) — `src/android/main_android.cpp`
-- **injectClick()** (5 connections) — `src/android/main_android.cpp`
-- *... and 52 more nodes in this community*
+- **.clock2()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.clock3()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.rom3Read()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.setLog()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.state()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.ster()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.wantsUds()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **FILE** (3 connections)
+- **Dongles, 2e passe : oracle de rejeu, un périphérique par port, port cartouche abstrait (2026-08-23)** (3 connections) — `CHANGELOG.md`
+- **Clé Steinberg — dongle Cubase sur le port cartouche (`--dongle`, GUI Dongles)** (3 connections) — `docs/EXTENSIONS.md`
+- **.outputByte()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **.reset()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **.reset()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **.armed()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **CartridgeKey::outputByte()** (2 connections) — `src/io/CartridgeKey.cpp`
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 70](Community_70.md) (24 shared connections)
-- [Community 541](Community_541.md) (21 shared connections)
-- [Community 51](Community_51.md) (17 shared connections)
-- [Community 24](Community_24.md) (12 shared connections)
-- [Community 40](Community_40.md) (9 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 54](Community_54.md) (6 shared connections)
-- [Community 47](Community_47.md) (6 shared connections)
-- [Community 223](Community_223.md) (4 shared connections)
-- [Community 723](Community_723.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 541](Community_541.md) (9 shared connections)
+- [Community 175](Community_175.md) (6 shared connections)
+- [Community 51](Community_51.md) (4 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 70](Community_70.md) (2 shared connections)
+- [Community 360](Community_360.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 762](Community_762.md) (1 shared connections)
+- [Community 552](Community_552.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/EXTENSIONS.md`
-- `src/android/main_android.cpp`
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/gui/AppLoop.cpp`
 - `src/io/CartridgeKey.cpp`
 - `src/io/CartridgeKey.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 179 (67%)
-- INFERRED: 88 (33%)
+- EXTRACTED: 86 (69%)
+- INFERRED: 38 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

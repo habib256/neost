@@ -1,9 +1,10 @@
 # Community 52
 
-> 71 nodes
+> 86 nodes
 
 ## Key Concepts
 
+- **Fdc.cpp** (164 connections) — `src/io/Fdc.cpp`
 - **Fdc::updateReadTrack()** (17 connections) — `src/io/Fdc.cpp`
 - **Fdc::updateWriteTrack()** (17 connections) — `src/io/Fdc.cpp`
 - **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
@@ -15,36 +16,35 @@
 - **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
 - **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
 - **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
+- **.executeCommand()** (13 connections) — `src/io/Fdc.hpp`
 - **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
 - **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
 - **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
 - **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
+- **.updateFloppyDensity()** (12 connections) — `src/io/Fdc.hpp`
 - **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
+- **.fdcSetIrq()** (11 connections) — `src/io/Fdc.hpp`
 - **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
+- **.touchMedia()** (11 connections) — `src/io/Fdc.hpp`
 - **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
 - **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
 - **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
-- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
-- **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
-- **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
-- **.readSectorST()** (9 connections) — `src/io/Fdc.hpp`
-- **.bufferSize()** (9 connections) — `src/io/Fdc.hpp`
-- *... and 46 more nodes in this community*
+- *... and 61 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (81 shared connections)
-- [Community 499](Community_499.md) (60 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 57](Community_57.md) (2 shared connections)
-- [Community 169](Community_169.md) (2 shared connections)
-- [Community 412](Community_412.md) (2 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
-- [Community 619](Community_619.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 658](Community_658.md) (1 shared connections)
+- [Community 12](Community_12.md) (117 shared connections)
+- [Community 499](Community_499.md) (58 shared connections)
+- [Community 293](Community_293.md) (13 shared connections)
+- [Community 241](Community_241.md) (13 shared connections)
+- [Community 723](Community_723.md) (10 shared connections)
+- [Community 57](Community_57.md) (9 shared connections)
+- [Community 14](Community_14.md) (8 shared connections)
+- [Community 505](Community_505.md) (6 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 319](Community_319.md) (6 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 248 (71%)
-- INFERRED: 99 (29%)
+- EXTRACTED: 411 (76%)
+- INFERRED: 129 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---
