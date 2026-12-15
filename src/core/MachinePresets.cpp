@@ -8,9 +8,8 @@
 //  [B] TT030 Field Service Manual § 2.2.4 : ST-RAM de 2, 4 ou 10 Mo (repris de
 //      web/shell.html). TT-RAM de 16 Mo : [E] carte Atari de 4 ou 16 Mo, idem.
 //  [B] Falcon030 Service Guide C303062-001 § 1.0-1.1 : 1, 4 ou 14 Mo (idem).
-//  [E] Moniteur : SC1224 couleur pour les ST/STE, moniteur couleur VGA pour le TT et le
-//      Falcon030 (le plus répandu des deux qu'accepte le Falcon ; RGB et TV restent dans
-//      la page Screen).
+//  Choix du profil NeoST. SC1224 couleur pour les ST/STE et VGA pour
+//  le TT et le Falcon030. Les autres sorties restent dans la page Screen.
 //  Coprocesseurs, tels que livrés :
 //  [B] TT030 Field Service Manual rév. B § 2.2.2 : MC68882 de série (docs/TT_BRINGUP.md).
 //  [B] Atari Falcon030 Service Guide C303062-001 § 1.0-1.1 : FPU optionnelle, support PLCC
@@ -22,9 +21,8 @@
 //      d'extension (forum AtariAge t=192508), que NeoST n'émule pas.
 //  [B] M68040 User's Manual : FPU intégrée au 68040.
 //  Résolution de démarrage du Falcon sur VGA : 640 × 480 en 16 couleurs, mot $001A
-//  ([C] EmuTOS desk/deskrez.c:60-81 @ 05285e51, VIDEL_80COL|VIDEL_4BPP, plus VGA). [E] Le
-//  mode natif du moniteur VGA, choisi par l'auteur le 2026-12-09 ; la NVRAM d'usine ($0082,
-//  ST basse) reste ce que TOS 4 pose après un reset de NVRAM.
+//  ([C] EmuTOS desk/deskrez.c:60-81 @ 05285e51, VIDEL_80COL|VIDEL_4BPP, plus VGA). Le profil
+//  choisit ce mode pour le confort de lecture, indépendamment de la NVRAM d'usine.
 //  [F] Falcon030 à 68040 : 68040 générique à 32 MHz, 14 Mo + 64 Mo de RAM rapide, ce
 //      qu'ataboot sonde sur ce profil (linux/README.md) ; ce n'est PAS un modèle de
 //      l'Afterburner040 (docs/FALCON_BRINGUP.md). Seul EmuTOS 512 Ko le démarre : un

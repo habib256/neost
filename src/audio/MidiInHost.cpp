@@ -80,8 +80,8 @@ void MidiInHost::enqueue(const uint8_t* msg, int len) {
     // premier — reset de la machine, programme lancé après, octet perdu sur overrun —
     // ne comprend plus AUCUN message : un clavier qui relâche en Note On vélocité 0
     // n'en change jamais, il restait sourd pour de bon (800 octets, zéro statut, 2026-12-03).
-    // [E] Le rappel est l'usage des émetteurs MIDI ; seuils choisis : un octet de plus
-    // tous les seize messages (2 % du débit), et un statut entier après un silence.
+    // Politique de récupération de NeoST. Réinsérer le statut après seize
+    // omissions ou après un silence pour permettre au récepteur de reprendre.
     const bool voice = head >= 0x80 && head < 0xF0;
     const int64_t nowMs = std::chrono::duration_cast<std::chrono::milliseconds>(
         std::chrono::steady_clock::now().time_since_epoch()).count();

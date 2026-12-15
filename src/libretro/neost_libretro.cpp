@@ -3707,7 +3707,8 @@ bool bootPhase(Machine& m) {
 
 // Témoins des lecteurs (GET_LED_INTERFACE) : 0 = A, 1 = B, allumé quand le moteur tourne
 // et que le lecteur est sélectionné (port A du PSG, bits 1 et 2, actifs bas).
-// [E] Sur le fer, la diode du lecteur suit sa sélection : affirmé sans schéma relu.
+// [F] Ce témoin approxime l'activité. À vérifier sur ST avec une disquette,
+// puis à vide, en comparant la diode aux lignes MOTOR et SELECT.
 void updateDriveLeds(Machine& m) {
     if (!g_led) return;
     const uint8_t pa = m.psg.regs_[14];

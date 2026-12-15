@@ -1412,8 +1412,10 @@ void Machine::beginFrame_() {
         // 1000 (horloge ≡ 2 mod 4) → image brouillée ; à 999 ou 1001 (≡ 0) → intacte, comme
         // un démarrage direct en STE et comme Hatari. On arrondit à la grille SUIVANTE :
         // la trame commence au plus 3 cycles plus tard, jamais dans le passé.
-        // [E] Le MMU du ST découpe la RAM en créneaux de 4 cycles partagés entre le CPU et
-        // la vidéo : les deux restent en phase sur le matériel, quel que soit le reset.
+        // [D] Hatari src/m68000.c:1422-1429 @ 36a8acf0 décrit le partage CPU/vidéo
+        // par groupes de quatre cycles du GSTMCU à 8 MHz.
+        // [F] Même grille après chaque reset du ST. À mesurer sur STF en
+        // relevant la phase de /AS et de LOAD par rapport au reset.
         const int64_t now = sched.now();
         frameStart_ = now + ((4 - (now & 3)) & 3);
         frameStartInit_ = true;

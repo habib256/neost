@@ -1165,7 +1165,8 @@ std::vector<NamedRange> namedRanges(const Bus& bus) {
     stRam(0x400, 0x5FF, "SYSVAR", "TOS system variables");
     // [D] Hatari src/cpu/memory.c:671-684 @ 36a8acf0 — les $800 premiers octets ne
     //     répondent qu'en superviseur (bus error en mode utilisateur), comme
-    //     Bus::busFault le modélise. [E] Ce que le TOS range en $600-$7FF : non attribué.
+    //     Bus::busFault le modélise. La carte indique ici les droits
+    // d'accès sans attribuer ces octets à une structure du TOS.
     stRam(0x600, 0x7FF, "SUPER", "Supervisor-only RAM");
     stRam(0x800, 0xFFFFFFFFu, "RAM", "User RAM");
     if (bus.wide32() && !bus.ttRam.empty()) {

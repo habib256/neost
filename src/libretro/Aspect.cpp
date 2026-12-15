@@ -37,11 +37,10 @@ float stAspect(const AspectInput& in, AspectMode mode) {
     }
     // Horloge des pixels du tampon : basse résolution 8 MHz, moyenne 16 MHz (tampon de
     // 640 de large). Le tampon de NeoST garde un point par pixel de la résolution
-    // (src/core/Shifter.hpp, width()). [E] Basse résolution : 4 plans, un mot de chaque
-    // plan pour 16 pixels toutes les 16 périodes de 8 MHz, soit un pixel par cycle du
-    // 68000 (320 pixels en 40 µs sur une ligne de 64 µs) ; moyenne, le double. Affirmé ici
-    // d'après le modèle du Shifter, sans fiche relue. Tranché par : la documentation
-    // Atari du Shifter (horloge pixel) ou une capture du signal vidéo.
+    // (src/core/Shifter.hpp, width()). [D-RTL] MiSTery gstmcu/hdl/gstshifter.v:190-195,252-255
+    // et shifter_video.v:56-66 @ 4a6db7cc. Le diviseur autorise un pixel tous les
+    // quatre coups de clk32 en basse résolution, tous les deux en moyenne.
+    // L'indice de palette a respectivement quatre et deux bits.
     const double pixelHz = in.cpuHz * (in.bufferW > 480 ? 2.0 : 1.0);
     const bool ntsc = mode == AspectMode::TvNtsc || (mode == AspectMode::Tv && in.sixtyHz);
     return float(double(in.rectW) * tvPixelAspect(pixelHz, ntsc) * in.crtWidth / double(in.rectH));

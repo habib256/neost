@@ -174,3 +174,17 @@ Le projet n'a pas d'accès à un vrai ST. Le sommet atteignable passe donc, dans
    2026-11-04 (`tools/run_stblitter_bench.py`, [`STBLITTER_BENCH.md`](STBLITTER_BENCH.md)).
 
 Ce qui exige vraiment une machine reste inscrit comme tel au `TODO.md`, statut « ⏸ matériel ».
+
+## Recensement des grades
+
+`python3 tools/grade_census.py --json tests/out/grade-census.json` donne les effectifs par
+fichier, par composant (d’après le nom du fichier) et l’écart global au tag de référence.
+`--details` affiche les lignes à relire. Le périmètre couvre les commentaires de
+`src/` et `extern/moira/Moira/` en C++ et Objective-C++. [D-RTL] est compté en D.
+
+Le contrôle rapide signale toute citation D nouvelle ou modifiée sans révision reconnue
+après le marqueur (par exemple `@ f0736b24`). Il accepte les lacunes historiques identifiées
+par fichier et début de citation, même après déplacement des lignes. Les hypothèses F sans
+indication de mesure sont à relire manuellement. Un comptage textuel ne vérifie ni la
+source ni le niveau de preuve. Pour changer la référence après revue, utiliser
+`python3 tools/grade_census.py --baseline-tag 0.7.7` avec le tag souhaité.

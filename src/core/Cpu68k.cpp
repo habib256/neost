@@ -440,8 +440,7 @@ public:
         // insensible au bit 0 de $FF8007 (cf. setBusSpeed). [D] Hatari
         // src/ioMemTabFalcon.c:122-133 @ 36a8acf0 ne change la fréquence qu'en 68030.
         // [F] Fréquence d'une carte « générique » : aucune ; 16 MHz garde le rapport du
-        // Falcon. Tranché par : rien, c'est un choix de profil (les cartes réelles, AB040
-        // à 32/64 MHz [E], ne sont pas modélisées).
+        // Falcon. Tranché par : rien, c'est un choix de profil indépendant des cartes réelles.
         if (g_cur->bus->falconDfb1()) mul = kDfbClock;
         if (cpu040) mul = g_cur->falcon040Mul;
         if (mul != g_cur->cpuMul) {
