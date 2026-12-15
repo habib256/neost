@@ -4,28 +4,28 @@
 
 ## Key Concepts
 
-- **ikbd_irq_timing_logic.cpp** (7 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **Checks** (4 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **testIkbdIrqTiming()** (3 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **main()** (2 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **.equal()** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **count** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **failures** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **boot_failure_floppy()** (6 connections) — `tools/run_libretro.py`
+- **case_tos_fallback_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_netplay_join_after_tos_fallback()** (4 connections) — `tools/run_libretro.py`
+- **play()** (1 connections) — `tools/run_libretro.py`
+- **Disquette qui devait démarrer seule (\\AUTO) et laisse la machine au bureau.** (1 connections) — `tools/run_libretro.py`
+- **Repli de TOS sous anticipation, entre deux ROM de même version (EmuTOS FR et…** (1 connections) — `tools/run_libretro.py`
+- **Invité qui rejoint après le repli de TOS de l'hôte : même version, autre ROM —…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
-- [Community 587](Community_587.md) (1 shared connections)
+- [Community 646](Community_646.md) (5 shared connections)
+- [Community 65](Community_65.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_irq_timing_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,46 +1,48 @@
 # Community 124
 
-> 37 nodes
+> 57 nodes
 
 ## Key Concepts
 
 - **TtRtc** (63 connections) — `src/io/TtRtc.hpp`
-- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
+- **TtRtc.cpp** (27 connections) — `src/io/TtRtc.cpp`
+- **TtRtc::onEvent()** (11 connections) — `src/io/TtRtc.cpp`
+- **.schedule()** (10 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::read()** (10 connections) — `src/io/TtRtc.cpp`
+- **.ticksAt()** (6 connections) — `src/io/TtRtc.hpp`
+- **.write()** (6 connections) — `src/io/TtRtc.hpp`
+- **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
+- **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
+- **.updating()** (5 connections) — `src/io/TtRtc.hpp`
+- **.writeCalendar()** (5 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::powerOn()** (5 connections) — `src/io/TtRtc.cpp`
+- **.updateIrq()** (4 connections) — `src/io/TtRtc.hpp`
+- **.cycleAt()** (3 connections) — `src/io/TtRtc.hpp`
 - **.loadBatteryImage()** (3 connections) — `src/io/TtRtc.hpp`
+- **.now()** (3 connections) — `src/io/TtRtc.hpp`
 - **TtRtc::batteryImage()** (3 connections) — `src/io/TtRtc.cpp`
-- **.advanceCalendar()** (1 connections) — `src/io/TtRtc.hpp`
-- **.batteryImage()** (1 connections) — `src/io/TtRtc.hpp`
-- **.batteryImage()** (1 connections) — `src/io/TtRtc.hpp`
-- **.disconnect()** (1 connections) — `src/io/TtRtc.hpp`
-- **.disconnect()** (1 connections) — `src/io/TtRtc.hpp`
-- **.now()** (1 connections) — `src/io/TtRtc.hpp`
-- **.onEvent()** (1 connections) — `src/io/TtRtc.hpp`
-- **.onEvent()** (1 connections) — `src/io/TtRtc.hpp`
-- **.periodicTicks()** (1 connections) — `src/io/TtRtc.hpp`
-- **.powerOn()** (1 connections) — `src/io/TtRtc.hpp`
-- **.powerOn()** (1 connections) — `src/io/TtRtc.hpp`
-- **.read()** (1 connections) — `src/io/TtRtc.hpp`
-- **.read()** (1 connections) — `src/io/TtRtc.hpp`
-- **.updateIrq()** (1 connections) — `src/io/TtRtc.hpp`
-- **string** (1 connections)
-- **string_view** (1 connections)
-- **array** (1 connections)
-- **Mfp** (1 connections)
-- **Rtc** (1 connections)
-- **Scheduler** (1 connections)
-- **Rtc** (1 connections)
-- *... and 12 more nodes in this community*
+- **TtRtc::disconnect()** (3 connections) — `src/io/TtRtc.cpp`
+- **TtRtc::now()** (3 connections) — `src/io/TtRtc.cpp`
+- **.advanceCalendar()** (2 connections) — `src/io/TtRtc.hpp`
+- **.decode()** (2 connections) — `src/io/TtRtc.hpp`
+- **.encode()** (2 connections) — `src/io/TtRtc.hpp`
+- **.periodicTicks()** (2 connections) — `src/io/TtRtc.hpp`
+- **.dividerRunning()** (2 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::periodicTicks()** (2 connections) — `src/io/TtRtc.cpp`
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 381](Community_381.md) (24 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 405](Community_405.md) (7 shared connections)
+- [Community 193](Community_193.md) (7 shared connections)
+- [Community 177](Community_177.md) (6 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 822](Community_822.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
 - [Community 172](Community_172.md) (1 shared connections)
-- [Community 815](Community_815.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 185](Community_185.md) (1 shared connections)
+- [Community 731](Community_731.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 70 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 110 (85%)
+- INFERRED: 19 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

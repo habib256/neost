@@ -1,78 +1,61 @@
 # Community 236
 
-> 81 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **consumeMediaRequests()** (54 connections) — `src/gui/AppLoop.cpp`
-- **.machineType()** (53 connections) — `src/core/Machine.hpp`
-- **TtScsi** (41 connections) — `src/io/TtScsi.hpp`
-- **drawStatusBar()** (24 connections) — `src/gui/AppLoop.cpp`
-- **switchRom()** (16 connections) — `src/android/main_android.cpp`
-- **present()** (16 connections) — `src/gui/LevelsWindow.cpp`
-- **.resolvePath()** (14 connections) — `src/gui/App.hpp`
-- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
-- **consumeStorageRequests()** (12 connections) — `src/gui/AppLoop.cpp`
-- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
-- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
-- **.mount()** (11 connections) — `src/io/TtScsi.hpp`
-- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
-- **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
-- **.configureWorkstation()** (10 connections) — `src/gui/App.hpp`
-- **.mountedPath()** (10 connections) — `src/io/Acsi.hpp`
-- **.mountedPath()** (10 connections) — `src/io/FalconIde.hpp`
-- **floppyProfileAffected()** (10 connections) — `src/gui/MediaPages.cpp`
-- **App::usatanApply()** (9 connections) — `src/gui/App.cpp`
-- **.cdRom()** (9 connections) — `src/io/FalconIde.hpp`
-- **.cdRomId()** (9 connections) — `src/io/Ncr5380.hpp`
-- **.setOverlayOrigin()** (8 connections) — `src/io/Acsi.hpp`
-- **App::leaveWorkstationPreset()** (8 connections) — `src/gui/App.cpp`
-- **.unmountAcsi()** (8 connections) — `src/io/Fdc.hpp`
-- *... and 56 more nodes in this community*
+- **.at()** (16 connections) — `src/io/PortDevices.hpp`
+- **.portsApply()** (12 connections) — `src/core/Machine.hpp`
+- **.sessionConfig()** (10 connections) — `src/core/Machine.hpp`
+- **Port** (8 connections) — `src/io/PortDevices.hpp`
+- **.setPortBDac()** (8 connections) — `src/core/YM2149.hpp`
+- **Périphériques des ports — un par port : clés joystick / série, DAC Pro Sound, boutons (`--plug`, GUI Dongles)** (8 connections) — `docs/EXTENSIONS.md`
+- **.installGpipHook()** (7 connections) — `src/core/Machine.hpp`
+- **.setGpipReadHook()** (6 connections) — `src/io/Mfp.hpp`
+- **.setRs232Dcd()** (5 connections) — `src/io/Mfp.hpp`
+- **.hasButton()** (4 connections) — `src/io/PortDevices.hpp`
+- **.hasSerial()** (4 connections) — `src/io/PortDevices.hpp`
+- **.usesPortBDac()** (4 connections) — `src/io/PortDevices.hpp`
+- **.fastFdc()** (3 connections) — `src/io/Fdc.hpp`
+- **.buttonPressed()** (3 connections) — `src/io/PortDevices.hpp`
+- **Page « Dongles » et adaptateurs de port : `PortDongle` (2026-08-23)** (3 connections) — `CHANGELOG.md`
+- **CartButton** (1 connections) — `src/io/PortDevices.hpp`
+- **Count** (1 connections) — `src/io/PortDevices.hpp`
+- **Joy0** (1 connections) — `src/io/PortDevices.hpp`
+- **Joy1** (1 connections) — `src/io/PortDevices.hpp`
+- **Printer** (1 connections) — `src/io/PortDevices.hpp`
+- **Rs232** (1 connections) — `src/io/PortDevices.hpp`
+- **Inventaire des dongles ST connus (recherche 2026-08-23) et pourquoi le reste n'est pas émulé** (1 connections) — `docs/EXTENSIONS.md`
 
 ## Relationships
 
-- [Community 474](Community_474.md) (39 shared connections)
-- [Community 10](Community_10.md) (33 shared connections)
-- [Community 541](Community_541.md) (32 shared connections)
-- [Community 20](Community_20.md) (20 shared connections)
-- [Community 548](Community_548.md) (16 shared connections)
-- [Community 64](Community_64.md) (16 shared connections)
-- [Community 103](Community_103.md) (15 shared connections)
-- [Community 173](Community_173.md) (15 shared connections)
-- [Community 757](Community_757.md) (14 shared connections)
-- [Community 70](Community_70.md) (13 shared connections)
-- [Community 12](Community_12.md) (13 shared connections)
-- [Community 172](Community_172.md) (12 shared connections)
+- [Community 51](Community_51.md) (18 shared connections)
+- [Community 541](Community_541.md) (8 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 383](Community_383.md) (2 shared connections)
+- [Community 674](Community_674.md) (2 shared connections)
+- [Community 574](Community_574.md) (2 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/android/main_android.cpp`
-- `src/core/DebugReport.cpp`
-- `src/core/Machine.cpp`
+- `docs/EXTENSIONS.md`
 - `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/DebugWindows.cpp`
-- `src/gui/LevelsWindow.cpp`
-- `src/gui/MediaPages.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/Acsi.hpp`
-- `src/io/CdRom.hpp`
-- `src/io/FalconIde.hpp`
+- `src/core/YM2149.hpp`
 - `src/io/Fdc.hpp`
-- `src/io/GemdosHd.hpp`
-- `src/io/Ncr5380.hpp`
-- `src/io/TtScsi.cpp`
-- `src/io/TtScsi.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/PortDevices.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 167 (35%)
-- INFERRED: 304 (65%)
+- EXTRACTED: 35 (43%)
+- INFERRED: 47 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

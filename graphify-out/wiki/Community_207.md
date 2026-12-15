@@ -1,24 +1,20 @@
 # Community 207
 
-> 29 nodes
+> 27 nodes
 
 ## Key Concepts
 
 - **RuntimeOptions** (19 connections) — `src/libretro/neost_libretro.cpp`
-- **Framing** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **FloppyIndicators** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **Performance** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **VideoDouble** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **Overlay** (3 connections) — `src/libretro/neost_libretro.cpp`
 - **driveSound** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **driveVolume** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **fastFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **Activity** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **Off** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **Status** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Active** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Adaptive** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Crop240** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Crop270** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Full** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **haltResetRepeat** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **haltResetSeconds** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **highPass** (1 connections) — `src/libretro/neost_libretro.cpp`
@@ -29,13 +25,18 @@
 - **mouseHostGain** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **mousePadGain** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **mouseStick** (1 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 4 more nodes in this community*
+- **overscanMargin** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Details** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Off** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Both** (1 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 191](Community_191.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 786](Community_786.md) (1 shared connections)
 - [Community 48](Community_48.md) (1 shared connections)
+- [Community 191](Community_191.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 30 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 30 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

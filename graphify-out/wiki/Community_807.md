@@ -1,25 +1,28 @@
 # Community 807
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/ikbd_response_logic.cpp`
-- **.equal()** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **count** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **failures** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
+- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
+- **Machine** (2 connections)
+- **unique_ptr** (1 connections)
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 633](Community_633.md) (3 shared connections)
+- [Community 153](Community_153.md) (2 shared connections)
+- [Community 736](Community_736.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_response_logic.cpp`
+- `tests/cpu_glue_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

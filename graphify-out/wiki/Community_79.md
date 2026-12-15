@@ -1,61 +1,60 @@
 # Community 79
 
-> 38 nodes
+> 73 nodes
 
 ## Key Concepts
 
 - **NfHostFs.cpp** (71 connections) — `src/core/NfHostFs.cpp`
+- **state_** (43 connections) — `src/core/NfHostFs.hpp`
+- **.device()** (27 connections) — `src/core/NfHostFs.cpp`
+- **.xfs()** (24 connections) — `src/core/NfHostFs.cpp`
 - **.move()** (22 connections) — `src/core/NfHostFs.cpp`
+- **.list()** (21 connections) — `src/core/NfHostFs.cpp`
 - **.mutation()** (21 connections) — `src/core/NfHostFs.cpp`
+- **.ctrl()** (18 connections) — `src/core/NfHostFs.cpp`
+- **NfArgs** (16 connections)
 - **string** (15 connections)
 - **.openFile()** (13 connections) — `src/core/NfHostFs.cpp`
+- **.statPath()** (13 connections) — `src/core/NfHostFs.cpp`
 - **Fd** (12 connections) — `src/core/NfHostFs.cpp`
 - **.findChild()** (11 connections) — `src/core/NfHostFs.cpp`
+- **.timestamps()** (11 connections) — `src/core/NfHostFs.cpp`
+- **.writeCookie()** (11 connections) — `src/core/NfHostFs.cpp`
+- **hostError()** (11 connections) — `src/core/NfHostFs.cpp`
+- **writeMem()** (11 connections) — `src/core/NfHostFs.cpp`
 - **.childPath()** (10 connections) — `src/core/NfHostFs.cpp`
+- **.call()** (10 connections) — `src/core/NfHostFs.hpp`
+- **.writeStat()** (10 connections) — `src/core/NfHostFs.cpp`
+- **readMem()** (10 connections) — `src/core/NfHostFs.cpp`
 - **NativeHandle** (10 connections) — `src/core/NfHostFs.cpp`
+- **.init()** (9 connections) — `src/core/NfHostFs.cpp`
 - **.mount()** (9 connections) — `src/core/NfHostFs.hpp`
-- **.openDirectory()** (8 connections) — `src/core/NfHostFs.cpp`
-- **.parentOf()** (8 connections) — `src/core/NfHostFs.cpp`
-- **toAtari()** (8 connections) — `src/core/NfHostFs.cpp`
-- **component()** (7 connections) — `src/core/NfHostFs.cpp`
-- **.detach()** (6 connections) — `src/core/NfHostFs.cpp`
-- **hostOpenAt()** (6 connections) — `src/core/NfHostFs.cpp`
-- **hostRollbackCreate()** (6 connections) — `src/core/NfHostFs.cpp`
-- **string_view** (6 connections)
-- **HostStat** (6 connections) — `src/core/NfHostFs.cpp`
-- **toHost()** (5 connections) — `src/core/NatFeats.cpp`
-- **subtree()** (5 connections) — `src/core/NfHostFs.cpp`
-- **visible()** (5 connections) — `src/core/NfHostFs.cpp`
-- **string_view** (5 connections)
-- **.Fd()** (4 connections) — `src/core/NfHostFs.cpp`
-- **hostAfterAppend()** (4 connections) — `src/core/NfHostFs.cpp`
-- *... and 13 more nodes in this community*
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
-- [Community 383](Community_383.md) (53 shared connections)
-- [Community 62](Community_62.md) (15 shared connections)
-- [Community 655](Community_655.md) (12 shared connections)
-- [Community 405](Community_405.md) (9 shared connections)
-- [Community 757](Community_757.md) (6 shared connections)
-- [Community 256](Community_256.md) (5 shared connections)
-- [Community 504](Community_504.md) (4 shared connections)
-- [Community 678](Community_678.md) (4 shared connections)
-- [Community 537](Community_537.md) (3 shared connections)
-- [Community 2](Community_2.md) (2 shared connections)
+- [Community 62](Community_62.md) (28 shared connections)
+- [Community 256](Community_256.md) (11 shared connections)
+- [Community 201](Community_201.md) (9 shared connections)
+- [Community 504](Community_504.md) (7 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 2](Community_2.md) (5 shared connections)
+- [Community 537](Community_537.md) (5 shared connections)
+- [Community 633](Community_633.md) (5 shared connections)
+- [Community 483](Community_483.md) (3 shared connections)
+- [Community 655](Community_655.md) (2 shared connections)
 - [Community 200](Community_200.md) (2 shared connections)
-- [Community 233](Community_233.md) (1 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/NatFeats.cpp`
 - `src/core/NfHostFs.cpp`
 - `src/core/NfHostFs.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 200 (93%)
-- INFERRED: 16 (7%)
+- EXTRACTED: 326 (92%)
+- INFERRED: 30 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

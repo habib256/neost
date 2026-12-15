@@ -1,6 +1,6 @@
 # Community 546
 
-> 14 nodes
+> 16 nodes
 
 ## Key Concepts
 
@@ -14,6 +14,8 @@
 - **.utf8()** (3 connections) — `src/io/CompDisks.cpp`
 - **.atEnd()** (3 connections) — `src/io/CompDisks.cpp`
 - **.isSpace()** (2 connections) — `src/io/CompDisks.cpp`
+- **.Reader()** (2 connections) — `src/io/CompDisks.cpp`
+- **.fail()** (2 connections) — `src/io/CompDisks.cpp`
 - **.digits()** (2 connections) — `src/io/CompDisks.cpp`
 - **.hex4()** (2 connections) — `src/io/CompDisks.cpp`
 - **size_t** (1 connections)
@@ -21,9 +23,7 @@
 
 ## Relationships
 
-- [Community 212](Community_212.md) (9 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 300](Community_300.md) (1 shared connections)
+- [Community 212](Community_212.md) (11 shared connections)
 
 ## Source Files
 
@@ -31,7 +31,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 38 (100%)
+- EXTRACTED: 40 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,6 +1,6 @@
 # Community 350
 
-> 31 nodes
+> 32 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **.init()** (6 connections) — `src/audio/DriveSound.hpp`
 - **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
 - **.shutdown()** (4 connections) — `src/audio/DriveSound.hpp`
+- **sockShutdown()** (4 connections) — `src/net/Socket.cpp`
 - **.~DriveSound()** (3 connections) — `src/audio/DriveSound.hpp`
 - **.shutdown()** (2 connections) — `src/audio/DriveSound.hpp`
 - **.setGain()** (2 connections) — `src/audio/DriveSound.hpp`
@@ -28,33 +29,34 @@
 - **mixer_** (1 connections) — `src/audio/DriveSound.hpp`
 - **motor_** (1 connections) — `src/audio/DriveSound.hpp`
 - **read_** (1 connections) — `src/audio/DriveSound.hpp`
-- **speed_** (1 connections) — `src/audio/DriveSound.hpp`
-- *... and 6 more nodes in this community*
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 442](Community_442.md) (4 shared connections)
-- [Community 541](Community_541.md) (4 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 173](Community_173.md) (3 shared connections)
+- [Community 541](Community_541.md) (7 shared connections)
+- [Community 150](Community_150.md) (3 shared connections)
+- [Community 442](Community_442.md) (2 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
+- [Community 381](Community_381.md) (2 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
 - [Community 52](Community_52.md) (1 shared connections)
 - [Community 96](Community_96.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 - [Community 151](Community_151.md) (1 shared connections)
 - [Community 13](Community_13.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
 
 ## Source Files
 
 - `src/audio/DriveSound.cpp`
 - `src/audio/DriveSound.hpp`
 - `src/io/Fdc.hpp`
+- `src/net/Socket.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (81%)
-- INFERRED: 11 (19%)
+- EXTRACTED: 48 (80%)
+- INFERRED: 12 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,25 +1,29 @@
 # Community 790
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **.equal()** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **count** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **BitmapView.hpp** (8 connections) — `src/core/BitmapView.hpp`
+- **BitmapView.hpp** (8 connections) — `src/core/BitmapView.hpp`
+- **Bus** (2 connections) — `src/core/BitmapView.hpp`
+- **Shifter** (2 connections) — `src/core/BitmapView.hpp`
+- **Videl** (2 connections) — `src/core/BitmapView.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 357](Community_357.md) (3 shared connections)
+- [Community 574](Community_574.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_large_bounds_logic.cpp`
+- `src/core/BitmapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

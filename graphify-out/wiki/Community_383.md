@@ -1,56 +1,49 @@
 # Community 383
 
-> 24 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **.device()** (27 connections) — `src/core/NfHostFs.cpp`
-- **.xfs()** (24 connections) — `src/core/NfHostFs.cpp`
-- **.list()** (21 connections) — `src/core/NfHostFs.cpp`
-- **.ctrl()** (18 connections) — `src/core/NfHostFs.cpp`
-- **NfArgs** (16 connections)
-- **.statPath()** (13 connections) — `src/core/NfHostFs.cpp`
-- **.timestamps()** (11 connections) — `src/core/NfHostFs.cpp`
-- **.writeCookie()** (11 connections) — `src/core/NfHostFs.cpp`
-- **hostError()** (11 connections) — `src/core/NfHostFs.cpp`
-- **writeMem()** (11 connections) — `src/core/NfHostFs.cpp`
-- **.call()** (10 connections) — `src/core/NfHostFs.hpp`
-- **.writeStat()** (10 connections) — `src/core/NfHostFs.cpp`
-- **readMem()** (10 connections) — `src/core/NfHostFs.cpp`
-- **.init()** (9 connections) — `src/core/NfHostFs.cpp`
-- **.editable()** (9 connections) — `src/core/NfHostFs.cpp`
-- **readName()** (9 connections) — `src/core/NfHostFs.cpp`
-- **writeName()** (8 connections) — `src/core/NfHostFs.cpp`
-- **.truncate()** (7 connections) — `src/core/NfHostFs.cpp`
-- **get()** (7 connections) — `src/core/NfHostFs.cpp`
-- **put()** (7 connections) — `src/core/NfHostFs.cpp`
-- **writeLong()** (7 connections) — `src/core/NfHostFs.cpp`
-- **cookie** (5 connections) — `src/core/NfHostFs.cpp`
-- **.releaseCookie()** (4 connections) — `src/core/NfHostFs.cpp`
-- **clamp32()** (4 connections) — `src/core/NfHostFs.cpp`
+- **string** (12 connections)
+- **.plugPort()** (11 connections) — `src/core/Machine.hpp`
+- **prepareData()** (9 connections) — `src/android/main_android.cpp`
+- **loadDongles()** (8 connections) — `src/android/main_android.cpp`
+- **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
+- **currentDongles()** (7 connections) — `src/android/main_android.cpp`
+- **Machine** (7 connections)
+- **saveDongles()** (6 connections) — `src/android/main_android.cpp`
+- **copyAsset()** (5 connections) — `src/android/main_android.cpp`
+- **readAsset()** (5 connections) — `src/android/main_android.cpp`
+- **readSmallFile()** (5 connections) — `src/android/main_android.cpp`
+- **saveHw()** (4 connections) — `src/android/main_android.cpp`
+- **saveRomChoice()** (4 connections) — `src/android/main_android.cpp`
+- **fileSize()** (3 connections) — `src/android/main_android.cpp`
+- **importDir()** (3 connections) — `src/android/main_android.cpp`
+- **fnv1a()** (2 connections) — `src/android/main_android.cpp`
+- **vector** (2 connections)
+- **Port** (1 connections)
+- **Device** (1 connections)
 
 ## Relationships
 
-- [Community 79](Community_79.md) (53 shared connections)
-- [Community 655](Community_655.md) (12 shared connections)
-- [Community 62](Community_62.md) (12 shared connections)
-- [Community 256](Community_256.md) (4 shared connections)
-- [Community 678](Community_678.md) (4 shared connections)
-- [Community 2](Community_2.md) (3 shared connections)
-- [Community 504](Community_504.md) (3 shared connections)
-- [Community 607](Community_607.md) (2 shared connections)
-- [Community 537](Community_537.md) (1 shared connections)
-- [Community 398](Community_398.md) (1 shared connections)
+- [Community 541](Community_541.md) (16 shared connections)
+- [Community 70](Community_70.md) (13 shared connections)
+- [Community 51](Community_51.md) (4 shared connections)
+- [Community 236](Community_236.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
+- [Community 820](Community_820.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfHostFs.cpp`
-- `src/core/NfHostFs.hpp`
+- `src/android/main_android.cpp`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 164 (90%)
-- INFERRED: 18 (10%)
+- EXTRACTED: 61 (86%)
+- INFERRED: 10 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

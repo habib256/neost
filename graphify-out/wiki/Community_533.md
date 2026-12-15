@@ -1,42 +1,41 @@
 # Community 533
 
-> 16 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Timing** (21 connections) — `src/core/Videl.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/Videl.hpp`
-- **dbl** (1 connections) — `src/core/Videl.hpp`
-- **displayLines** (1 connections) — `src/core/Videl.hpp`
-- **dispStartLine** (1 connections) — `src/core/Videl.hpp`
-- **fieldHz** (1 connections) — `src/core/Videl.hpp`
-- **halfLines** (1 connections) — `src/core/Videl.hpp`
-- **interlace** (1 connections) — `src/core/Videl.hpp`
-- **lineEndCycle** (1 connections) — `src/core/Videl.hpp`
-- **lineHz** (1 connections) — `src/core/Videl.hpp`
-- **linesPerFrame** (1 connections) — `src/core/Videl.hpp`
-- **lineStartCycle** (1 connections) — `src/core/Videl.hpp`
-- **unitCycles** (1 connections) — `src/core/Videl.hpp`
-- **unitsPerLine** (1 connections) — `src/core/Videl.hpp`
-- **valid** (1 connections) — `src/core/Videl.hpp`
-- **Timing** (1 connections)
+- **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
+- **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
+- **neost_web_parked_frame()** (5 connections) — `src/web/main_web.cpp`
+- **runDueFrames()** (5 connections) — `src/web/main_web.cpp`
+- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
+- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
+- **touchRight()** (5 connections) — `src/web/main_web.cpp`
+- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
+- **neost_touch_buttons()** (4 connections) — `src/web/main_web.cpp`
+- **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
+- **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
+- **produceAudioFrame()** (4 connections) — `src/web/main_web.cpp`
+- **neost_web_park_due()** (3 connections) — `src/web/main_web.cpp`
+- **pollHostInput()** (3 connections) — `src/web/main_web.cpp`
+- **mainLoop()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 167](Community_167.md) (2 shared connections)
-- [Community 316](Community_316.md) (1 shared connections)
-- [Community 170](Community_170.md) (1 shared connections)
-- [Community 162](Community_162.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
+- [Community 68](Community_68.md) (21 shared connections)
+- [Community 668](Community_668.md) (2 shared connections)
+- [Community 497](Community_497.md) (1 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
+- [Community 474](Community_474.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (90%)
-- INFERRED: 2 (10%)
+- EXTRACTED: 43 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

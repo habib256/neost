@@ -1,58 +1,61 @@
 # Community 162
 
-> 48 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **Videl.cpp** (63 connections) — `src/core/Videl.cpp`
-- **LineMode** (14 connections) — `src/core/Videl.hpp`
-- **.renderRow()** (12 connections) — `src/core/Videl.hpp`
-- **.renderPixels()** (11 connections) — `src/core/Videl.hpp`
-- **.currentMode()** (10 connections) — `src/core/Videl.hpp`
-- **.borderColor()** (9 connections) — `src/core/Videl.hpp`
-- **.lineFetch()** (8 connections) — `src/core/Videl.hpp`
-- **.lineSpan()** (8 connections) — `src/core/Videl.hpp`
-- **.ramWait16()** (8 connections) — `src/core/Videl.hpp`
-- **Videl::counter()** (8 connections) — `src/core/Videl.cpp`
-- **Videl::paintBorders()** (8 connections) — `src/core/Videl.cpp`
-- **.bppOf()** (7 connections) — `src/core/Videl.hpp`
-- **.lineIsFrame()** (7 connections) — `src/core/Videl.hpp`
-- **fill()** (7 connections) — `src/core/Videl.cpp`
-- **.lineAdvance()** (6 connections) — `src/core/Videl.hpp`
-- **.lineDisplayed()** (6 connections) — `src/core/Videl.hpp`
-- **.locate()** (6 connections) — `src/core/Videl.hpp`
-- **.pictureHorizontalSpan()** (6 connections) — `src/core/Videl.hpp`
-- **.renderAll()** (6 connections) — `src/core/Videl.hpp`
-- **beam_** (6 connections) — `src/core/Videl.hpp`
-- **.beamInDe()** (5 connections) — `src/core/Videl.hpp`
-- **.lineAddress()** (5 connections) — `src/core/Videl.hpp`
-- **.lineBordersAsFrame()** (5 connections) — `src/core/Videl.hpp`
-- **.paintBorderSpan()** (5 connections) — `src/core/Videl.hpp`
-- **Videl::logBorder()** (5 connections) — `src/core/Videl.cpp`
-- *... and 23 more nodes in this community*
+- **testPacing()** (21 connections) — `tests/selftest_logic.cpp`
+- **AudioPacer** (15 connections) — `src/core/Pacing.hpp`
+- **FramePacer** (13 connections) — `src/core/Pacing.hpp`
+- **.resync()** (7 connections) — `src/core/Pacing.hpp`
+- **.runDue()** (7 connections) — `src/core/Pacing.hpp`
+- **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
+- **.due()** (6 connections) — `src/core/Pacing.hpp`
+- **frameMillis()** (6 connections) — `src/core/Pacing.hpp`
+- **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
+- **.nominalSamplesForFrame()** (4 connections) — `src/core/Pacing.hpp`
+- **.setSpeed()** (4 connections) — `src/core/Pacing.hpp`
+- **A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)** (4 connections) — `CHANGELOG.md`
+- **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
+- **.fps()** (3 connections) — `src/core/Pacing.hpp`
+- **.advance()** (3 connections) — `src/core/Pacing.hpp`
+- **.maxCatchUp()** (3 connections) — `src/core/Pacing.hpp`
+- **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
+- **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
+- **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
+- **.nextDueMs()** (2 connections) — `src/core/Pacing.hpp`
+- **guestAudioRate()** (2 connections) — `src/core/Pacing.hpp`
+- **validMachineSpeed()** (2 connections) — `src/core/Pacing.hpp`
+- **Restes de la chasse : fiches, horloge GEMDOS, STX, Android ; format d'état v65 (2026-11-12)** (2 connections) — `CHANGELOG.md`
+- **.carry()** (1 connections) — `src/core/Pacing.hpp`
+- **kMaxAdjust** (1 connections) — `src/core/Pacing.hpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 82](Community_82.md) (37 shared connections)
-- [Community 170](Community_170.md) (18 shared connections)
-- [Community 167](Community_167.md) (17 shared connections)
-- [Community 578](Community_578.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 357](Community_357.md) (2 shared connections)
-- [Community 723](Community_723.md) (1 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
-- [Community 533](Community_533.md) (1 shared connections)
+- [Community 483](Community_483.md) (7 shared connections)
+- [Community 59](Community_59.md) (5 shared connections)
+- [Community 711](Community_711.md) (4 shared connections)
+- [Community 574](Community_574.md) (4 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 423](Community_423.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 736](Community_736.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.cpp`
-- `src/core/Videl.hpp`
+- `CHANGELOG.md`
+- `src/core/Pacing.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 148 (77%)
-- INFERRED: 45 (23%)
+- EXTRACTED: 54 (65%)
+- INFERRED: 29 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,48 +1,42 @@
 # Community 435
 
-> 22 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **faune3d.py** (30 connections) — `neostmegademo/faune3d.py`
-- **compile_animal()** (8 connections) — `neostmegademo/faune3d.py`
-- **oriente()** (6 connections) — `neostmegademo/faune3d.py`
-- **sens()** (6 connections) — `neostmegademo/faune3d.py`
-- **donnees()** (5 connections) — `neostmegademo/faune3d.py`
-- **dot()** (5 connections) — `neostmegademo/faune3d.py`
-- **sub()** (5 connections) — `neostmegademo/faune3d.py`
-- **sources()** (4 connections) — `neostmegademo/faune3d.py`
-- **unit()** (4 connections) — `neostmegademo/faune3d.py`
-- **construit()** (3 connections) — `neostmegademo/faune3d.py`
-- **cross()** (3 connections) — `neostmegademo/faune3d.py`
-- **octet()** (3 connections) — `neostmegademo/faune3d.py`
-- **os2()** (3 connections) — `neostmegademo/faune3d.py`
-- **proche()** (3 connections) — `neostmegademo/faune3d.py`
-- **add()** (1 connections) — `neostmegademo/faune3d.py`
-- **directions()** (1 connections) — `neostmegademo/faune3d.py`
-- **Aigle, cheval et papillon en volumes pleins. Seize poses par cycle. Repère du…** (1 connections) — `neostmegademo/faune3d.py`
-- **Ordonner les sommets et noter la normale sortante d'une pose.** (1 connections) — `neostmegademo/faune3d.py`
-- **Permutation pour chaque face, choisie une fois pour toutes les poses.** (1 connections) — `neostmegademo/faune3d.py`
-- **Bloc lu par prepare() dans faune.h : uniquement des octets.** (1 connections) — `neostmegademo/faune3d.py`
-- **Palettes et dégradés au format de l'assembleur.** (1 connections) — `neostmegademo/faune3d.py`
-- **Articulation intermédiaire de deux os de a vers c.** (1 connections) — `neostmegademo/faune3d.py`
+- **SoftFloatDecimal.hpp** (20 connections) — `src/io/SoftFloatDecimal.hpp`
+- **toDecimalRaw()** (18 connections) — `src/io/SoftFloatDecimal.hpp`
+- **fromDecimalRaw()** (13 connections) — `src/io/SoftFloatDecimal.hpp`
+- **Status** (11 connections)
+- **div128by128()** (9 connections) — `src/io/SoftFloatDecimal.hpp`
+- **mul128by128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
+- **tentoint128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
+- **mul128by128round()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
+- **toPacked()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
+- **fromDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
+- **fromPacked()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
+- **toDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
+- **float128toint64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
+- **round128to64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
+- **mul128To256()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
+- **setRoundingMode()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
+- **mul128By64To192()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
+- **tentointdec()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
 
 ## Relationships
 
-- [Community 332](Community_332.md) (7 shared connections)
-- [Community 596](Community_596.md) (7 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
+- [Community 15](Community_15.md) (34 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 704](Community_704.md) (1 shared connections)
 
 ## Source Files
 
-- `neostmegademo/faune3d.py`
+- `src/io/SoftFloatDecimal.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 56 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 59 (71%)
+- INFERRED: 24 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

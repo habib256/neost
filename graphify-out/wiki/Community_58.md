@@ -1,6 +1,6 @@
 # Community 58
 
-> 54 nodes
+> 58 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,8 @@
 - **NfArgs** (17 connections)
 - **.put()** (10 connections) — `src/core/NfVdi.cpp`
 - **read()** (10 connections) — `src/core/NfVdi.cpp`
-- **Rect** (8 connections) — `src/core/NfVdi.cpp`
+- **Transfer** (8 connections) — `src/core/NfVdi.cpp`
+- **.serialize()** (8 connections) — `src/core/NfVdi.hpp`
 - **.get()** (8 connections) — `src/core/NfVdi.cpp`
 - **decode()** (8 connections) — `src/core/NfVdi.cpp`
 - **getSurface()** (8 connections) — `src/core/NfVdi.cpp`
@@ -27,21 +28,20 @@
 - **workstation()** (6 connections) — `src/core/NfVdi.cpp`
 - **.mouse()** (5 connections) — `src/core/NfVdi.hpp`
 - **writeValue()** (5 connections) — `src/core/NfVdi.cpp`
-- **.row()** (4 connections) — `src/core/NfVdi.cpp`
-- **.planeWord()** (4 connections) — `src/core/NfVdi.cpp`
-- *... and 29 more nodes in this community*
+- **.setResolution()** (4 connections) — `src/core/NfVdi.hpp`
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 88](Community_88.md) (11 shared connections)
+- [Community 88](Community_88.md) (10 shared connections)
 - [Community 405](Community_405.md) (5 shared connections)
-- [Community 504](Community_504.md) (3 shared connections)
+- [Community 504](Community_504.md) (4 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 782](Community_782.md) (3 shared connections)
 - [Community 359](Community_359.md) (3 shared connections)
-- [Community 704](Community_704.md) (2 shared connections)
-- [Community 723](Community_723.md) (1 shared connections)
+- [Community 564](Community_564.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
 - [Community 159](Community_159.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 155 (95%)
-- INFERRED: 8 (5%)
+- EXTRACTED: 158 (92%)
+- INFERRED: 13 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

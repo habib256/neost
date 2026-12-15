@@ -1,27 +1,34 @@
 # Community 707
 
-> 5 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **4. Disquette : WD1772 + DMA, captures de préservation, mesures de timing** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Rig** (11 connections) — `tests/selftest_scc.cpp`
+- **.wr()** (3 connections) — `tests/selftest_scc.cpp`
+- **.rr()** (3 connections) — `tests/selftest_scc.cpp`
+- **.command()** (2 connections) — `tests/selftest_scc.cpp`
+- **.arm()** (2 connections) — `tests/selftest_scc.cpp`
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **events** (1 connections) — `tests/selftest_scc.cpp`
+- **scc** (1 connections) — `tests/selftest_scc.cpp`
+- **sched** (1 connections) — `tests/selftest_scc.cpp`
 
 ## Relationships
 
-- [Community 692](Community_692.md) (1 shared connections)
+- [Community 175](Community_175.md) (4 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
+- [Community 173](Community_173.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- `tests/selftest_scc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (75%)
+- INFERRED: 4 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

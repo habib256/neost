@@ -1,52 +1,50 @@
 # Community 505
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (11 connections) — `docs/HATARI_DIVERGENCES.md`
-- **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Fdc::falconScsiDma()** (8 connections) — `src/io/Fdc.cpp`
-- **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
-- **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
-- **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
-- **.setFalconWiring()** (4 connections) — `src/io/Mfp.hpp`
-- **.onFalconScsiEvent()** (3 connections) — `src/io/Fdc.hpp`
-- **.setPclkHz()** (3 connections) — `src/io/Scc.hpp`
-- **3.4 Son — YM2149, DMA STE, Microwire** (3 connections) — `TODO.md`
-- **SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner)** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Falcon à 68040 générique — `Cpu68k.cpp`, `Bus.hpp` ↔ `tos.c`, `cpu/memory.c`, `ioMemTabFalcon.c` @ `36a8acf0`** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **AvTracker** (17 connections) — `src/core/Pacing.hpp`
+- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (11 connections) — `docs/IMPLEMENTED.md`
+- **Av** (6 connections) — `src/core/Pacing.hpp`
+- **.onFrame()** (3 connections) — `src/core/Pacing.hpp`
+- **.same()** (3 connections) — `src/core/Pacing.hpp`
+- **.readAnalog()** (2 connections) — `src/io/StePads.hpp`
+- **.announced()** (2 connections) — `src/core/Pacing.hpp`
+- **.reset()** (1 connections) — `src/core/Pacing.hpp`
+- **armed_** (1 connections) — `src/core/Pacing.hpp`
+- **frameCycles** (1 connections) — `src/core/Pacing.hpp`
+- **height** (1 connections) — `src/core/Pacing.hpp`
+- **width** (1 connections) — `src/core/Pacing.hpp`
+- **candidate_** (1 connections) — `src/core/Pacing.hpp`
+- **kStable** (1 connections) — `src/core/Pacing.hpp`
+- **streak_** (1 connections) — `src/core/Pacing.hpp`
 
 ## Relationships
 
-- [Community 52](Community_52.md) (8 shared connections)
-- [Community 12](Community_12.md) (5 shared connections)
-- [Community 474](Community_474.md) (3 shared connections)
-- [Community 548](Community_548.md) (2 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
-- [Community 193](Community_193.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 179](Community_179.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
-- [Community 268](Community_268.md) (1 shared connections)
+- [Community 59](Community_59.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
+- [Community 106](Community_106.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
+- [Community 812](Community_812.md) (1 shared connections)
+- [Community 162](Community_162.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/Scc.hpp`
+- `docs/IMPLEMENTED.md`
+- `src/core/Pacing.hpp`
+- `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (58%)
-- INFERRED: 21 (42%)
+- EXTRACTED: 21 (60%)
+- INFERRED: 14 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

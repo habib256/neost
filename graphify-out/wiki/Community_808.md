@@ -4,25 +4,25 @@
 
 ## Key Concepts
 
-- **makeMachine()** (5 connections) — `tests/libretro_frontier_logic.cpp`
-- **testMachineReconstruct()** (3 connections) — `tests/libretro_frontier_logic.cpp`
-- **unique_ptr** (1 connections)
-- **Machine** (1 connections)
+- **Audio::Audio()** (4 connections) — `src/audio/Audio.cpp`
+- **.stop()** (2 connections) — `src/audio/Audio.hpp`
+- **DmaSound** (1 connections)
+- **YM2149** (1 connections)
 
 ## Relationships
 
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/libretro_frontier_logic.cpp`
+- `src/audio/Audio.cpp`
+- `src/audio/Audio.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 4 (80%)
+- INFERRED: 1 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,40 +4,41 @@
 
 ## Key Concepts
 
-- **run_bus030_bench.py** (20 connections) — `tools/run_bus030_bench.py`
-- **main()** (7 connections) — `tools/run_bus030_bench.py`
-- **bus030_prg()** (5 connections) — `tools/run_bus030_bench.py`
-- **entracte_prg()** (5 connections) — `tools/run_bus030_bench.py`
-- **prg()** (4 connections) — `tools/run_bus030_bench.py`
-- **w()** (4 connections) — `tools/run_bus030_bench.py`
-- **dsp_width_cases()** (3 connections) — `tools/run_bus030_bench.py`
-- **falcon_nvram_hex()** (3 connections) — `tools/run_bus030_bench.py`
-- **run()** (3 connections) — `tools/run_bus030_bench.py`
-- **machines()** (2 connections) — `tools/run_bus030_bench.py`
-- **run_hatari_widths()** (2 connections) — `tools/run_bus030_bench.py`
-- **En-tête GEMDOS $601A ; drapeaux 7 (chargement, Malloc et pile en TT-RAM) si…** (1 connections) — `tools/run_bus030_bench.py`
-- **Copie la routine sur une adresse multiple de 16 (comme $1F400), vide les…** (1 connections) — `tools/run_bus030_bench.py`
-- **Banc des cycles de bus du 68030 (Falcon, TT) : boucles chronométrées par la…** (1 connections) — `tools/run_bus030_bench.py`
-- **NVRAM d'usine de NeoST, mode de démarrage `boot_mode` (cf. run_falcon_demos.py).** (1 connections) — `tools/run_bus030_bench.py`
+- **whenUnparked()** (17 connections) — `src/web/main_web.cpp`
+- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
+- **Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30)** (5 connections) — `CHANGELOG.md`
+- **neost_hard_reset()** (4 connections) — `src/web/main_web.cpp`
+- **neost_reset()** (4 connections) — `src/web/main_web.cpp`
+- **neost_eject_hd()** (3 connections) — `src/web/main_web.cpp`
+- **neost_insert_cd()** (3 connections) — `src/web/main_web.cpp`
+- **neost_mount_hd()** (3 connections) — `src/web/main_web.cpp`
+- **neost_plug_port()** (3 connections) — `src/web/main_web.cpp`
+- **neost_press_port_button()** (3 connections) — `src/web/main_web.cpp`
+- **neost_set_cart_key()** (3 connections) — `src/web/main_web.cpp`
+- **neost_set_dongles()** (3 connections) — `src/web/main_web.cpp`
+- **neost_set_joy_deadzone()** (3 connections) — `src/web/main_web.cpp`
+- **neost_set_mono()** (3 connections) — `src/web/main_web.cpp`
+- **function** (2 connections)
 
 ## Relationships
 
-- [Community 565](Community_565.md) (4 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
-- [Community 301](Community_301.md) (1 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
-- [Community 485](Community_485.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 68](Community_68.md) (24 shared connections)
+- [Community 730](Community_730.md) (2 shared connections)
+- [Community 756](Community_756.md) (2 shared connections)
+- [Community 533](Community_533.md) (1 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_bus030_bench.py`
+- `CHANGELOG.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 43 (90%)
+- INFERRED: 5 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

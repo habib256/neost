@@ -1,32 +1,28 @@
 # Community 782
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **hd6301_logic.cpp** (7 connections) — `tests/hd6301_logic.cpp`
-- **Hd6301.hpp** (7 connections) — `src/io/Hd6301.hpp`
-- **testHd6301()** (3 connections) — `tests/hd6301_logic.cpp`
-- **check()** (2 connections) — `tests/hd6301_logic.cpp`
+- **Rect** (8 connections) — `src/core/NfVdi.cpp`
+- **.contains()** (1 connections) — `src/core/NfVdi.cpp`
+- **bottom** (1 connections) — `src/core/NfVdi.cpp`
+- **left** (1 connections) — `src/core/NfVdi.cpp`
+- **right** (1 connections) — `src/core/NfVdi.cpp`
+- **top** (1 connections) — `src/core/NfVdi.cpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
-- [Community 266](Community_266.md) (1 shared connections)
-- [Community 111](Community_111.md) (1 shared connections)
-- [Community 691](Community_691.md) (1 shared connections)
+- [Community 58](Community_58.md) (3 shared connections)
 
 ## Source Files
 
-- `src/io/Hd6301.hpp`
-- `tests/hd6301_logic.cpp`
+- `src/core/NfVdi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

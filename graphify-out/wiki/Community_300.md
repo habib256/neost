@@ -1,13 +1,11 @@
 # Community 300
 
-> 31 nodes
+> 29 nodes
 
 ## Key Concepts
 
 - **CompDiskCatalog** (33 connections) — `src/io/CompDisks.hpp`
 - **CompDiskInfo** (10 connections) — `src/io/CompDisks.hpp`
-- **.find()** (9 connections) — `src/io/CompDisks.hpp`
-- **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
 - **FingerprintCache** (6 connections) — `src/io/CompDisks.hpp`
 - **Key** (4 connections) — `src/io/CompDisks.hpp`
 - **.size()** (4 connections) — `src/io/CompDisks.hpp`
@@ -29,19 +27,18 @@
 - **letters** (1 connections) — `src/io/CompDisks.hpp`
 - **number** (1 connections) — `src/io/CompDisks.hpp`
 - **legendByPath_** (1 connections) — `src/io/CompDisks.hpp`
-- *... and 6 more nodes in this community*
+- **lgdByPath_** (1 connections) — `src/io/CompDisks.hpp`
+- **teamKeys_** (1 connections) — `src/io/CompDisks.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 212](Community_212.md) (14 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 574](Community_574.md) (2 shared connections)
+- [Community 212](Community_212.md) (15 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
 - [Community 11](Community_11.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 - [Community 298](Community_298.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 546](Community_546.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 58 (91%)
-- INFERRED: 6 (9%)
+- EXTRACTED: 52 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

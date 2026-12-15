@@ -1,28 +1,29 @@
 # Community 767
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
-- **_flopwr_twice_prg()** (3 connections) — `tools/run_libretro.py`
-- **until()** (1 connections) — `tools/run_libretro.py`
-- **Flopwr de `first` (piste 79, face 1, secteur 9) du lecteur `dev`, « ONE! » à…** (1 connections) — `tools/run_libretro.py`
-- **Écritures jetées puis gardées en cours de partie, en A puis en B : la copie…** (1 connections) — `tools/run_libretro.py`
+- **ComposeStats** (8 connections) — `src/core/HeatMapView.hpp`
+- **missingDetail** (1 connections) — `src/core/HeatMapView.hpp`
+- **pagesSkipped** (1 connections) — `src/core/HeatMapView.hpp`
+- **pageVisits** (1 connections) — `src/core/HeatMapView.hpp`
+- **rowsComposed** (1 connections) — `src/core/HeatMapView.hpp`
+- **stampCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **valueCells** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (3 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

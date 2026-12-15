@@ -1,58 +1,51 @@
 # Community 381
 
-> 24 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **TtRtc.cpp** (27 connections) — `src/io/TtRtc.cpp`
-- **TtRtc::onEvent()** (11 connections) — `src/io/TtRtc.cpp`
-- **.schedule()** (10 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::read()** (10 connections) — `src/io/TtRtc.cpp`
-- **.ticksAt()** (6 connections) — `src/io/TtRtc.hpp`
-- **.write()** (6 connections) — `src/io/TtRtc.hpp`
-- **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
-- **charconv** (6 connections)
-- **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
-- **.updating()** (5 connections) — `src/io/TtRtc.hpp`
-- **.writeCalendar()** (5 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::powerOn()** (5 connections) — `src/io/TtRtc.cpp`
-- **.updateIrq()** (4 connections) — `src/io/TtRtc.hpp`
-- **.cycleAt()** (3 connections) — `src/io/TtRtc.hpp`
-- **.now()** (3 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::disconnect()** (3 connections) — `src/io/TtRtc.cpp`
-- **TtRtc::now()** (3 connections) — `src/io/TtRtc.cpp`
-- **.advanceCalendar()** (2 connections) — `src/io/TtRtc.hpp`
-- **.decode()** (2 connections) — `src/io/TtRtc.hpp`
-- **.encode()** (2 connections) — `src/io/TtRtc.hpp`
-- **.periodicTicks()** (2 connections) — `src/io/TtRtc.hpp`
-- **.dividerRunning()** (2 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::periodicTicks()** (2 connections) — `src/io/TtRtc.cpp`
-- **DateTime** (1 connections)
+- **SocketHandle** (18 connections) — `src/net/Socket.hpp`
+- **tcpConnect()** (8 connections) — `src/net/Socket.cpp`
+- **tcpListen()** (8 connections) — `src/net/Socket.cpp`
+- **Listener** (7 connections) — `tests/hayes_modem_logic.cpp`
+- **socketValid()** (7 connections) — `src/net/Socket.hpp`
+- **sockAcceptPending()** (5 connections) — `src/net/Socket.cpp`
+- **sockClose()** (5 connections) — `src/net/Socket.cpp`
+- **.accept()** (4 connections) — `tests/hayes_modem_logic.cpp`
+- **setBlocking()** (4 connections) — `src/net/Socket.cpp`
+- **FujiNet retiré : NeoST n'émule plus que du matériel qui a existé (2026-08-22)** (4 connections) — `CHANGELOG.md`
+- **netInitOnce()** (3 connections) — `src/net/Socket.cpp`
+- **sockHasData()** (3 connections) — `src/net/Socket.cpp`
+- **sockRecv()** (3 connections) — `src/net/Socket.cpp`
+- **sockSend()** (3 connections) — `src/net/Socket.cpp`
+- **.open()** (2 connections) — `tests/hayes_modem_logic.cpp`
+- **string** (2 connections)
+- **.~Listener()** (1 connections) — `tests/hayes_modem_logic.cpp`
+- **fd** (1 connections) — `tests/hayes_modem_logic.cpp`
+- **port** (1 connections) — `tests/hayes_modem_logic.cpp`
 
 ## Relationships
 
-- [Community 124](Community_124.md) (24 shared connections)
-- [Community 193](Community_193.md) (5 shared connections)
-- [Community 177](Community_177.md) (5 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 731](Community_731.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 815](Community_815.md) (1 shared connections)
-- [Community 185](Community_185.md) (1 shared connections)
-- [Community 436](Community_436.md) (1 shared connections)
-- [Community 294](Community_294.md) (1 shared connections)
+- [Community 196](Community_196.md) (13 shared connections)
+- [Community 369](Community_369.md) (2 shared connections)
+- [Community 350](Community_350.md) (2 shared connections)
+- [Community 56](Community_56.md) (2 shared connections)
+- [Community 756](Community_756.md) (1 shared connections)
+- [Community 608](Community_608.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/TtRtc.cpp`
-- `src/io/TtRtc.hpp`
+- `CHANGELOG.md`
+- `src/net/Socket.cpp`
+- `src/net/Socket.hpp`
+- `tests/hayes_modem_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 72 (81%)
-- INFERRED: 17 (19%)
+- EXTRACTED: 45 (80%)
+- INFERRED: 11 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

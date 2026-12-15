@@ -1,33 +1,42 @@
 # Community 579
 
-> 11 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **HostReg** (11 connections) — `src/io/Dsp56001.hpp`
-- **CVR** (1 connections) — `src/io/Dsp56001.hpp`
-- **ICR** (1 connections) — `src/io/Dsp56001.hpp`
-- **ISR** (1 connections) — `src/io/Dsp56001.hpp`
-- **IVR** (1 connections) — `src/io/Dsp56001.hpp`
-- **RXH** (1 connections) — `src/io/Dsp56001.hpp`
-- **RXL** (1 connections) — `src/io/Dsp56001.hpp`
-- **RXM** (1 connections) — `src/io/Dsp56001.hpp`
-- **TXH** (1 connections) — `src/io/Dsp56001.hpp`
-- **TXL** (1 connections) — `src/io/Dsp56001.hpp`
-- **TXM** (1 connections) — `src/io/Dsp56001.hpp`
+- **Rig** (15 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.load()** (6 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.save()** (5 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.responseDue()** (3 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.at()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.send()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **vector** (2 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **k** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **m** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **s** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
 
 ## Relationships
 
-- [Community 179](Community_179.md) (1 shared connections)
+- [Community 230](Community_230.md) (4 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.hpp`
+- `tests/ikbd_cpu_serial_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 19 (68%)
+- INFERRED: 9 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,36 +1,40 @@
 # Community 678
 
-> 9 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **time_t** (8 connections)
-- **utcOffset()** (7 connections) — `src/core/NfHostFs.cpp`
-- **.dateTime()** (6 connections) — `src/core/NfHostFs.cpp`
-- **hostLocalTime()** (5 connections) — `src/core/NfHostFs.cpp`
-- **hostUtcOffset()** (4 connections) — `src/core/NfHostFs.cpp`
-- **packDosTime()** (4 connections) — `src/core/NfHostFs.cpp`
-- **tm** (4 connections)
-- **hostLocalTime()** (3 connections) — `src/core/NfHostFs.win.hpp`
-- **hostUtcOffset()** (3 connections) — `src/core/NfHostFs.win.hpp`
+- **.serialize()** (16 connections) — `src/core/DmaSound.hpp`
+- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
+- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
+- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
+- **vector** (2 connections)
+- **StateArchive** (1 connections)
+- **Bus** (1 connections)
+- **DmaSound** (1 connections)
+- **Scheduler** (1 connections)
+- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
 
 ## Relationships
 
-- [Community 383](Community_383.md) (4 shared connections)
-- [Community 79](Community_79.md) (4 shared connections)
-- [Community 62](Community_62.md) (2 shared connections)
-- [Community 655](Community_655.md) (1 shared connections)
-- [Community 201](Community_201.md) (1 shared connections)
+- [Community 71](Community_71.md) (6 shared connections)
+- [Community 292](Community_292.md) (5 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 193](Community_193.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfHostFs.cpp`
-- `src/core/NfHostFs.win.hpp`
+- `src/core/DmaSound.hpp`
+- `tests/dmasound_mono_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (62%)
+- INFERRED: 12 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

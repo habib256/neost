@@ -1,10 +1,11 @@
 # Community 411
 
-> 15 nodes
+> 16 nodes
 
 ## Key Concepts
 
 - **Rig** (16 connections) — `tests/ikbd_keycode_logic.cpp`
+- **.runTo()** (4 connections) — `tests/ikbd_keycode_logic.cpp`
 - **.command()** (3 connections) — `tests/ikbd_keycode_logic.cpp`
 - **.count()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
 - **.first()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
@@ -22,10 +23,12 @@
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
 - [Community 230](Community_230.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 733](Community_733.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
 
 ## Source Files
 
@@ -33,8 +36,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 17 (81%)
+- INFERRED: 4 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,62 +1,64 @@
 # Community 186
 
-> 24 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **CrtParams** (22 connections) — `src/gui/CrtParams.h`
-- **Frontend & outillage** (17 connections) — `docs/IMPLEMENTED.md`
-- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
-- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
-- **.bordersOpen()** (3 connections) — `src/core/Shifter.hpp`
-- **Le zoom auto cadrait Enchanted Land sur 416 px de large pour une image de 320 (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
+- **drawSideWindows()** (17 connections) — `src/gui/AppLoop.cpp`
+- **drawJoystickWindow()** (11 connections) — `src/gui/DebugWindows.cpp`
+- **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
+- **drawCpuState()** (9 connections) — `src/gui/DebugWindows.cpp`
+- **drawRegisters()** (8 connections) — `src/gui/DebugWindows.cpp`
+- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **printerApply()** (8 connections) — `src/gui/PrinterWindow.cpp`
+- **palette** (8 connections) — `src/gui/DebugWindows.cpp`
+- **App** (8 connections)
+- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
+- **.pagePrinter()** (4 connections) — `src/core/Machine.hpp`
+- **requestMemoryView()** (4 connections) — `src/gui/DebugWindows.cpp`
+- **printerPagesDefaultDir()** (4 connections) — `src/gui/PrinterWindow.cpp`
+- **drawJoyDirLed()** (3 connections) — `src/gui/DebugWindows.cpp`
+- **drawJoystickAxisBar()** (3 connections) — `src/gui/DebugWindows.cpp`
+- **drawStick()** (3 connections) — `src/gui/DebugWindows.cpp`
+- **Machine** (3 connections)
+- **App** (3 connections)
+- **padJustPressed()** (2 connections) — `src/gui/DebugWindows.cpp`
+- **isArrow()** (2 connections) — `src/gui/KeyboardWindow.cpp`
+- **Cpu68k** (2 connections)
+- **Machine** (2 connections)
 - **string** (1 connections)
-- **barrel** (1 connections) — `src/gui/CrtParams.h`
-- **brightness** (1 connections) — `src/gui/CrtParams.h`
-- **centerLighting** (1 connections) — `src/gui/CrtParams.h`
-- **contrast** (1 connections) — `src/gui/CrtParams.h`
-- **hue** (1 connections) — `src/gui/CrtParams.h`
-- **luminanceGain** (1 connections) — `src/gui/CrtParams.h`
-- **persistence** (1 connections) — `src/gui/CrtParams.h`
-- **phosphorGamma** (1 connections) — `src/gui/CrtParams.h`
-- **saturation** (1 connections) — `src/gui/CrtParams.h`
-- **scanlines** (1 connections) — `src/gui/CrtParams.h`
-- **Aperture** (1 connections) — `src/gui/CrtParams.h`
-- **Dot** (1 connections) — `src/gui/CrtParams.h`
-- **Off** (1 connections) — `src/gui/CrtParams.h`
-- **Triad** (1 connections) — `src/gui/CrtParams.h`
-- **shadowMaskStrength** (1 connections) — `src/gui/CrtParams.h`
-- **sharpness** (1 connections) — `src/gui/CrtParams.h`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 43](Community_43.md) (5 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
-- [Community 183](Community_183.md) (2 shared connections)
-- [Community 574](Community_574.md) (2 shared connections)
-- [Community 151](Community_151.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 173](Community_173.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
+- [Community 541](Community_541.md) (14 shared connections)
+- [Community 757](Community_757.md) (12 shared connections)
+- [Community 27](Community_27.md) (7 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 614](Community_614.md) (5 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 121](Community_121.md) (3 shared connections)
+- [Community 115](Community_115.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
-- `src/core/Shifter.hpp`
-- `src/gui/CrtEffectStack.h`
-- `src/gui/CrtParams.h`
-- `src/gui/CrtUi.cpp`
+- `src/core/Machine.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/DebugWindows.cpp`
+- `src/gui/InputCallbacks.cpp`
+- `src/gui/KeyboardWindow.cpp`
+- `src/gui/PrinterWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (61%)
-- INFERRED: 20 (39%)
+- EXTRACTED: 67 (67%)
+- INFERRED: 33 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

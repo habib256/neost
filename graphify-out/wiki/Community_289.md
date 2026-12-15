@@ -1,64 +1,52 @@
 # Community 289
 
-> 31 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Machine::onHbl()** (24 connections) — `src/core/Machine.cpp`
-- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
-- **.lineStartAt_()** (9 connections) — `src/core/Machine.hpp`
-- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
-- **.geometryFor()** (8 connections) — `src/core/Shifter.hpp`
-- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
-- **.videlGrid()** (8 connections) — `src/core/Shifter.hpp`
-- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
-- **.geometry()** (6 connections) — `src/core/Shifter.hpp`
-- **.frameTimingChanged()** (6 connections) — `src/core/Shifter.hpp`
-- **.liveLineLength()** (6 connections) — `src/core/Shifter.hpp`
-- **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
-- **Mode** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
-- **.frame()** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::geometry()** (5 connections) — `src/core/Shifter.cpp`
-- **.liveTop()** (4 connections) — `src/core/Shifter.hpp`
-- **.videlVblAt()** (4 connections) — `src/core/Shifter.hpp`
-- **Shifter::syncGlueFrame()** (3 connections) — `src/core/VideoGlue.cpp`
-- **.videlLiveLines()** (3 connections) — `src/core/Shifter.hpp`
-- **.videlStartLine()** (3 connections) — `src/core/Shifter.hpp`
-- **.retimeVidelLine_()** (2 connections) — `src/core/Machine.hpp`
-- **.liveHeight()** (2 connections) — `src/core/Shifter.hpp`
-- **Geometry** (2 connections)
-- **Geometry** (2 connections)
-- *... and 6 more nodes in this community*
+- **SdlcRig** (16 connections) — `tests/tt_sdlc_logic.cpp`
+- **.SdlcRig()** (7 connections) — `tests/tt_sdlc_logic.cpp`
+- **.event()** (7 connections) — `tests/tt_sdlc_logic.cpp`
+- **.cmd()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **.send()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **.drain()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **function** (5 connections)
+- **.rr()** (4 connections) — `tests/tt_sdlc_logic.cpp`
+- **.setSdlcSink()** (4 connections) — `src/io/Scc.hpp`
+- **.setTtClock()** (4 connections) — `src/io/Scc.hpp`
+- **.wr()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **.tx()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **.pop()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **vector** (3 connections)
+- **.setDmaRequestSink()** (2 connections) — `src/io/Scc.hpp`
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **scc** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **sched** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **wire** (1 connections) — `tests/tt_sdlc_logic.cpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (22 shared connections)
-- [Community 193](Community_193.md) (11 shared connections)
-- [Community 803](Community_803.md) (9 shared connections)
-- [Community 10](Community_10.md) (8 shared connections)
-- [Community 578](Community_578.md) (5 shared connections)
-- [Community 46](Community_46.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 272](Community_272.md) (2 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
-- [Community 474](Community_474.md) (2 shared connections)
-- [Community 723](Community_723.md) (2 shared connections)
+- [Community 85](Community_85.md) (5 shared connections)
+- [Community 175](Community_175.md) (4 shared connections)
+- [Community 173](Community_173.md) (2 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 474](Community_474.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/VideoCounter.cpp`
-- `src/core/VideoGlue.cpp`
+- `src/io/Scc.hpp`
+- `tests/tt_sdlc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 79 (66%)
-- INFERRED: 40 (34%)
+- EXTRACTED: 36 (72%)
+- INFERRED: 14 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

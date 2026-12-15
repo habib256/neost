@@ -1,25 +1,34 @@
 # Community 776
 
-> 3 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Accent** (3 connections) — `src/gui/Theme.hpp`
-- **id** (1 connections) — `src/gui/Theme.hpp`
-- **label** (1 connections) — `src/gui/Theme.hpp`
+- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
+- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
+- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
+- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
+- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **vector** (3 connections)
 
 ## Relationships
 
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 483](Community_483.md) (2 shared connections)
+- [Community 633](Community_633.md) (2 shared connections)
+- [Community 619](Community_619.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/Theme.hpp`
+- `tests/stx_writetrack_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 23 (92%)
+- INFERRED: 2 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

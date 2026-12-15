@@ -1,50 +1,53 @@
 # Community 187
 
-> 58 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **.dsp_sub56()** (48 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_abs56()** (13 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_asl56()** (10 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_asr56()** (8 connections) — `src/io/Dsp56001Core.hpp`
-- **Dsp56001::Core::dsp_cmpm_a_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_b_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_x0_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_x0_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_x1_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_x1_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_y0_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_y0_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_y1_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_y1_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_div()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_norm()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_subl_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_subl_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_subr_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_subr_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_abs_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_abs_b()** (4 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_asl_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_asl_b()** (4 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_asr_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
-- *... and 33 more nodes in this community*
+- **Mt32Synth.cpp** (21 connections) — `src/audio/Mt32Synth.cpp`
+- **NeostReport** (8 connections) — `src/audio/Mt32Synth.cpp`
+- **.open()** (7 connections) — `src/audio/Mt32Synth.hpp`
+- **loadRom()** (5 connections) — `src/audio/Mt32Synth.cpp`
+- **freeRom()** (4 connections) — `src/audio/Mt32Synth.cpp`
+- **.parse()** (3 connections) — `src/audio/Mt32Synth.hpp`
+- **.render()** (3 connections) — `src/audio/Mt32Synth.hpp`
+- **Mt32Synth::close()** (3 connections) — `src/audio/Mt32Synth.cpp`
+- **report()** (3 connections) — `src/audio/Mt32Synth.cpp`
+- **.printDebug()** (2 connections) — `src/audio/Mt32Synth.cpp`
+- **Mt32Synth::clearEvents()** (2 connections) — `src/audio/Mt32Synth.cpp`
+- **Mt32Synth::panic()** (2 connections) — `src/audio/Mt32Synth.cpp`
+- **dataBytesFor()** (2 connections) — `src/audio/Mt32Synth.cpp`
+- **string** (2 connections)
+- **ROMImage** (2 connections)
+- **.showLCDMessage()** (1 connections) — `src/audio/Mt32Synth.cpp`
+- **Mt32Synth::Mt32Synth()** (1 connections) — `src/audio/Mt32Synth.cpp`
+- **path** (1 connections)
+- **ReportHandler** (1 connections)
+- **va_list** (1 connections)
+- **foreignSysexSeen_** (1 connections) — `src/audio/Mt32Synth.cpp`
+- **last_** (1 connections) — `src/audio/Mt32Synth.cpp`
+- **repeats_** (1 connections) — `src/audio/Mt32Synth.cpp`
+- **mt32emu** (1 connections)
 
 ## Relationships
 
-- [Community 33](Community_33.md) (110 shared connections)
-- [Community 31](Community_31.md) (58 shared connections)
+- [Community 195](Community_195.md) (8 shared connections)
+- [Community 483](Community_483.md) (2 shared connections)
+- [Community 633](Community_633.md) (2 shared connections)
+- [Community 711](Community_711.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001Core.hpp`
-- `src/io/Dsp56001Ops.cpp`
+- `src/audio/Mt32Synth.cpp`
+- `src/audio/Mt32Synth.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 239 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 45 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

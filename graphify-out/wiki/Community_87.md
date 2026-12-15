@@ -1,71 +1,74 @@
 # Community 87
 
-> 79 nodes
+> 42 nodes
 
 ## Key Concepts
 
-- **.read8Slow()** (29 connections) — `src/core/Bus.hpp`
-- **.normalizeAddress()** (27 connections) — `src/core/Bus.hpp`
-- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
-- **.busFault()** (23 connections) — `src/core/Bus.hpp`
-- **.peek8()** (21 connections) — `src/core/Bus.hpp`
-- **.write8Slow()** (20 connections) — `src/core/Bus.hpp`
-- **.wide32()** (20 connections) — `src/core/Bus.hpp`
-- **.peekMapped8()** (17 connections) — `src/core/Bus.hpp`
-- **.dmaWrite8()** (16 connections) — `src/core/Bus.hpp`
-- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
-- **.busFaultN()** (15 connections) — `src/core/Bus.hpp`
-- **.busFaultNSlow()** (13 connections) — `src/core/Bus.hpp`
-- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
-- **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
-- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
-- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
-- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
-- **.addressMask()** (10 connections) — `src/core/Bus.hpp`
-- **DmaSound::fifoRefill()** (10 connections) — `src/core/DmaSound.cpp`
-- **drawBitmapExplorer()** (10 connections) — `src/gui/DebugWindows.cpp`
-- **.heatNoteHostRange()** (9 connections) — `src/core/Bus.hpp`
-- **.protectedBusCycle()** (9 connections) — `src/core/Bus.hpp`
-- **.cartPortSelect()** (9 connections) — `src/core/Bus.hpp`
-- **Bus::heatLocate()** (9 connections) — `src/core/Bus.cpp`
-- *... and 54 more nodes in this community*
+- **parseTtRamMiB()** (14 connections) — `src/core/MachineType.hpp`
+- **Vidéo (Shifter)** (14 connections) — `docs/IMPLEMENTED.md`
+- **Refermés** (12 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
+- **7. Bus, mémoire, bus error — `Bus.cpp` ↔ `ioMem*.c`, `cpu/memory.c`, `stMemory.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.writeShifterRes()** (8 connections) — `src/core/Shifter.hpp`
+- **MFP 68901, RTC RP5C15, YM2149 — survol** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- **.rdMfp()** (7 connections) — `src/core/Bus.hpp`
+- **.setTtRingIndicator()** (7 connections) — `src/core/Machine.hpp`
+- **.updateGlueRes()** (7 connections) — `src/core/Shifter.hpp`
+- **.activeHeight()** (7 connections) — `src/core/Shifter.hpp`
+- **kHblOff()** (7 connections) — `src/core/Machine.cpp`
+- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.wrMfp()** (6 connections) — `src/core/Bus.hpp`
+- **Prochains travaux de précision** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.addPsgWaitCycles()** (5 connections) — `src/core/Cpu68k.hpp`
+- **.syncFrameEnd_()** (5 connections) — `src/core/Machine.hpp`
+- **6. Côté machine NeoST** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **P3 — Comportement / protocole (IRQ, registres, resets)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.rdPsg()** (4 connections) — `src/core/Bus.hpp`
+- **.read8()** (4 connections) — `src/core/YM2149.hpp`
+- **3. Ce qui est ACQUIS (phases 0-6 + extensions)** (4 connections) — `docs/CYCLE_ACCURACY.md`
+- **Faux positifs** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Geometry** (3 connections) — `tools/libretro_frontend.py`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (55 shared connections)
-- [Community 9](Community_9.md) (33 shared connections)
-- [Community 405](Community_405.md) (28 shared connections)
-- [Community 474](Community_474.md) (16 shared connections)
-- [Community 27](Community_27.md) (12 shared connections)
-- [Community 81](Community_81.md) (11 shared connections)
-- [Community 574](Community_574.md) (10 shared connections)
-- [Community 18](Community_18.md) (7 shared connections)
-- [Community 130](Community_130.md) (6 shared connections)
-- [Community 723](Community_723.md) (5 shared connections)
-- [Community 548](Community_548.md) (5 shared connections)
-- [Community 48](Community_48.md) (5 shared connections)
+- [Community 14](Community_14.md) (12 shared connections)
+- [Community 27](Community_27.md) (9 shared connections)
+- [Community 71](Community_71.md) (8 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
+- [Community 193](Community_193.md) (7 shared connections)
+- [Community 396](Community_396.md) (5 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 28](Community_28.md) (4 shared connections)
+- [Community 5](Community_5.md) (4 shared connections)
+- [Community 803](Community_803.md) (4 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
+- [Community 165](Community_165.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/CYCLE_ACCURACY.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `docs/HYPOTHESES_ST.md`
 - `docs/IMPLEMENTED.md`
 - `docs/MAME_DIVERGENCES.md`
-- `docs/PERFORMANCE.md`
-- `src/core/Bus.cpp`
+- `docs/TT_BRINGUP.md`
+- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/DmaSound.cpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 - `src/core/Shifter.hpp`
-- `src/gui/DebugWindows.cpp`
-- `src/io/Nova.hpp`
+- `src/core/YM2149.hpp`
+- `tools/libretro_frontend.py`
 
 ## Audit Trail
 
-- EXTRACTED: 167 (35%)
-- INFERRED: 304 (65%)
+- EXTRACTED: 59 (38%)
+- INFERRED: 97 (62%)
 - AMBIGUOUS: 0 (0%)
 
 ---

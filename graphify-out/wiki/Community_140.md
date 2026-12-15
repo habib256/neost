@@ -1,62 +1,62 @@
 # Community 140
 
-> 40 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **heatCanvas()** (27 connections) — `src/gui/HeatMapCanvas.cpp`
-- **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
-- **CellRef** (17 connections) — `src/core/HeatMapView.hpp`
-- **Segment** (11 connections) — `src/core/HeatMapView.hpp`
-- **composeSet()** (10 connections) — `src/gui/HeatMapCanvas.cpp`
-- **.epoch()** (8 connections) — `src/core/HeatMap.hpp`
-- **.valid()** (8 connections) — `src/core/HeatMapView.hpp`
-- **stepCell()** (8 connections) — `src/core/HeatMapView.cpp`
-- **heatJump()** (8 connections) — `src/gui/HeatMapCanvas.cpp`
-- **HeatWindow** (7 connections)
-- **relocateCell()** (6 connections) — `src/core/HeatMapView.cpp`
-- **spanCells()** (6 connections) — `src/core/HeatMapView.cpp`
-- **heatHere()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
-- **heatZoomTo()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
-- **labelBox()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
-- **segmentOf()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
-- **heatFreeTextures()** (4 connections) — `src/gui/HeatMapCanvas.cpp`
-- **heatGoSpot()** (4 connections) — `src/gui/HeatMapCanvas.cpp`
-- **.contains()** (3 connections) — `src/core/HeatMapView.hpp`
-- **glowBlendOff()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **glowBlendOn()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **uploadTexture()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **ImDrawList** (3 connections)
-- **ImDrawCmd** (2 connections)
-- **HeatMap** (2 connections)
-- *... and 15 more nodes in this community*
+- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
+- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
+- **.write8()** (11 connections) — `src/io/Rtc.hpp`
+- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
+- **.setClock()** (10 connections) — `src/io/Rtc.hpp`
+- **.read8()** (7 connections) — `src/io/Rtc.hpp`
+- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
+- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
+- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
+- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
+- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
+- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
+- **.rdRtc()** (3 connections) — `src/core/Bus.hpp`
+- **.wrRtc()** (3 connections) — `src/core/Bus.hpp`
+- **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
+- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_bank_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_timer_logic.cpp`
+- **address()** (2 connections) — `tests/rtc_write_only_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_write_only_logic.cpp`
+- **function** (2 connections)
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 121](Community_121.md) (18 shared connections)
-- [Community 745](Community_745.md) (11 shared connections)
-- [Community 18](Community_18.md) (10 shared connections)
-- [Community 757](Community_757.md) (6 shared connections)
-- [Community 36](Community_36.md) (3 shared connections)
-- [Community 185](Community_185.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 397](Community_397.md) (2 shared connections)
-- [Community 221](Community_221.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
-- [Community 699](Community_699.md) (1 shared connections)
+- [Community 177](Community_177.md) (19 shared connections)
+- [Community 592](Community_592.md) (8 shared connections)
+- [Community 405](Community_405.md) (7 shared connections)
+- [Community 574](Community_574.md) (6 shared connections)
+- [Community 9](Community_9.md) (6 shared connections)
+- [Community 483](Community_483.md) (6 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 697](Community_697.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMap.hpp`
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `src/gui/HeatMapCanvas.cpp`
+- `src/core/Bus.hpp`
+- `src/io/Rtc.hpp`
+- `tests/rtc_bank_logic.cpp`
+- `tests/rtc_elapsed_differential_logic.cpp`
+- `tests/rtc_long_phase_logic.cpp`
+- `tests/rtc_timer_logic.cpp`
+- `tests/rtc_write_only_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 96 (70%)
-- INFERRED: 41 (30%)
+- EXTRACTED: 60 (56%)
+- INFERRED: 47 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

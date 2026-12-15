@@ -1,18 +1,12 @@
 # Community 461
 
-> 15 nodes
+> 9 nodes
 
 ## Key Concepts
 
 - **Rig** (10 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **mfp_rx_overrun_logic.cpp** (6 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **testMfpRxOverrun()** (5 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **Checks** (4 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **.deliver()** (6 connections) — `tests/mfp_rx_overrun_logic.cpp`
 - **.clearPending()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **main()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **.equal()** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **count** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **failures** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
 - **Mfp** (1 connections)
 - **Scheduler** (1 connections)
 - **live** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
@@ -22,10 +16,11 @@
 
 ## Relationships
 
-- [Community 592](Community_592.md) (3 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
+- [Community 230](Community_230.md) (4 shared connections)
+- [Community 772](Community_772.md) (1 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
@@ -33,8 +28,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 21 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 10 (62%)
+- INFERRED: 6 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

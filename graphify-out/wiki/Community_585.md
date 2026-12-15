@@ -1,39 +1,40 @@
 # Community 585
 
-> 11 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **inspect()** (16 connections) — `neostmegademo/check.py`
-- **shot()** (4 connections) — `neostmegademo/check.py`
-- **read()** (3 connections) — `neostmegademo/check.py`
-- **texture()** (3 connections) — `neostmegademo/check.py`
-- **accroche()** (2 connections) — `neostmegademo/check.py`
-- **label()** (2 connections) — `neostmegademo/check.py`
-- **ruban()** (2 connections) — `neostmegademo/check.py`
-- **Effets CRT : version GLSL choisie à l'exécution (débloque le Raspberry Pi) (2026-08-07)** (2 connections) — `CHANGELOG.md`
-- **erreur()** (1 connections) — `neostmegademo/check.py`
-- **mask()** (1 connections) — `neostmegademo/check.py`
-- **signature()** (1 connections) — `neostmegademo/check.py`
+- **ErrorModeRig** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **testSccRxErrorMode()** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **scc_rx_error_mode_logic.cpp** (6 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.lockError()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.pending()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.pop()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.resetError()** (3 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.ErrorModeRig()** (2 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **main()** (2 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **Scc** (1 connections)
+- **channel** (1 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **scc** (1 connections) — `tests/scc_rx_error_mode_logic.cpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (3 shared connections)
-- [Community 478](Community_478.md) (2 shared connections)
-- [Community 462](Community_462.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 596](Community_596.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 175](Community_175.md) (7 shared connections)
+- [Community 483](Community_483.md) (3 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 574](Community_574.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `neostmegademo/check.py`
+- `tests/scc_rx_error_mode_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 28 (76%)
+- INFERRED: 9 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

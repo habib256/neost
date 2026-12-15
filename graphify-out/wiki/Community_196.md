@@ -1,6 +1,6 @@
 # Community 196
 
-> 56 nodes
+> 42 nodes
 
 ## Key Concepts
 
@@ -8,59 +8,60 @@
 - **hayes_modem_logic.cpp** (26 connections) — `tests/hayes_modem_logic.cpp`
 - **MidiRing.cpp** (25 connections) — `src/net/MidiRing.cpp`
 - **TtLan** (18 connections) — `src/headless/TtLan.hpp`
-- **SocketHandle** (18 connections) — `src/net/Socket.hpp`
-- **midi_ring_logic.cpp** (17 connections) — `tests/midi_ring_logic.cpp`
 - **TtLan.cpp** (14 connections) — `src/headless/TtLan.cpp`
 - **Socket.hpp** (14 connections) — `src/net/Socket.hpp`
+- **HayesModem.hpp** (13 connections) — `src/net/HayesModem.hpp`
+- **HayesModem.hpp** (13 connections) — `src/net/HayesModem.hpp`
+- **MidiRing.hpp** (10 connections) — `src/net/MidiRing.hpp`
+- **limits** (10 connections)
 - **fcntl** (9 connections)
-- **tcpConnect()** (8 connections) — `src/net/Socket.cpp`
-- **tcpListen()** (8 connections) — `src/net/Socket.cpp`
 - **TtLan.hpp** (8 connections) — `src/headless/TtLan.hpp`
-- **Listener** (7 connections) — `tests/hayes_modem_logic.cpp`
-- **socketValid()** (7 connections) — `src/net/Socket.hpp`
 - **.open()** (6 connections) — `src/headless/TtLan.hpp`
 - **TtLan.hpp** (6 connections) — `src/headless/TtLan.hpp`
 - **winsock2** (6 connections)
 - **Scc** (5 connections) — `src/headless/TtLan.hpp`
 - **YM2149** (5 connections) — `src/headless/TtLan.hpp`
 - **.send()** (5 connections) — `src/headless/TtLan.hpp`
-- **sockAcceptPending()** (5 connections) — `src/net/Socket.cpp`
-- **sockClose()** (5 connections) — `src/net/Socket.cpp`
+- **.portALines()** (5 connections) — `src/core/YM2149.hpp`
 - **inet** (5 connections)
 - **ws2tcpip** (5 connections)
-- **.accept()** (4 connections) — `tests/hayes_modem_logic.cpp`
-- *... and 31 more nodes in this community*
+- **TtLan::poll()** (4 connections) — `src/headless/TtLan.cpp`
+- **.lanSelected()** (3 connections) — `src/headless/TtLan.hpp`
+- **.TtLan()** (3 connections) — `src/headless/TtLan.hpp`
+- **.TtLan()** (3 connections) — `src/headless/TtLan.hpp`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (31 shared connections)
-- [Community 405](Community_405.md) (22 shared connections)
-- [Community 176](Community_176.md) (13 shared connections)
-- [Community 155](Community_155.md) (5 shared connections)
-- [Community 23](Community_23.md) (5 shared connections)
+- [Community 633](Community_633.md) (19 shared connections)
+- [Community 405](Community_405.md) (17 shared connections)
+- [Community 483](Community_483.md) (16 shared connections)
+- [Community 757](Community_757.md) (16 shared connections)
+- [Community 381](Community_381.md) (13 shared connections)
+- [Community 176](Community_176.md) (9 shared connections)
 - [Community 56](Community_56.md) (5 shared connections)
-- [Community 369](Community_369.md) (3 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 474](Community_474.md) (2 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
+- [Community 155](Community_155.md) (4 shared connections)
+- [Community 23](Community_23.md) (4 shared connections)
+- [Community 290](Community_290.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 227](Community_227.md) (2 shared connections)
-- [Community 723](Community_723.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
+- `src/core/YM2149.hpp`
 - `src/headless/TtLan.cpp`
 - `src/headless/TtLan.hpp`
+- `src/net/HayesModem.hpp`
 - `src/net/MidiRing.cpp`
+- `src/net/MidiRing.hpp`
 - `src/net/Socket.cpp`
 - `src/net/Socket.hpp`
 - `tests/hayes_modem_logic.cpp`
-- `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 198 (92%)
-- INFERRED: 18 (8%)
+- EXTRACTED: 193 (95%)
+- INFERRED: 10 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

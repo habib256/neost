@@ -1,10 +1,11 @@
 # Community 1
 
-> 275 nodes
+> 276 nodes
 
 ## Key Concepts
 
 - **App** (353 connections) — `src/gui/App.hpp`
+- **.soundOutputApply()** (2 connections) — `src/gui/App.hpp`
 - **.applyConfig()** (1 connections) — `src/gui/App.hpp`
 - **.applyPeripherals()** (1 connections) — `src/gui/App.hpp`
 - **.cdRomApply()** (1 connections) — `src/gui/App.hpp`
@@ -28,23 +29,22 @@
 - **.midiRingApply()** (1 connections) — `src/gui/App.hpp`
 - **.midiRingApply()** (1 connections) — `src/gui/App.hpp`
 - **.neBackend()** (1 connections) — `src/gui/App.hpp`
-- **.neBackend()** (1 connections) — `src/gui/App.hpp`
-- *... and 250 more nodes in this community*
+- *... and 251 more nodes in this community*
 
 ## Relationships
 
+- [Community 541](Community_541.md) (28 shared connections)
 - [Community 757](Community_757.md) (19 shared connections)
-- [Community 173](Community_173.md) (14 shared connections)
-- [Community 541](Community_541.md) (8 shared connections)
-- [Community 236](Community_236.md) (6 shared connections)
-- [Community 474](Community_474.md) (3 shared connections)
-- [Community 281](Community_281.md) (3 shared connections)
+- [Community 290](Community_290.md) (5 shared connections)
 - [Community 644](Community_644.md) (2 shared connections)
-- [Community 70](Community_70.md) (2 shared connections)
+- [Community 43](Community_43.md) (2 shared connections)
+- [Community 820](Community_820.md) (2 shared connections)
 - [Community 195](Community_195.md) (2 shared connections)
 - [Community 220](Community_220.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 - [Community 21](Community_21.md) (1 shared connections)
 - [Community 141](Community_141.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 341 (97%)
+- EXTRACTED: 342 (97%)
 - INFERRED: 12 (3%)
 - AMBIGUOUS: 0 (0%)
 

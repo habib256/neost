@@ -1,57 +1,67 @@
 # Community 136
 
-> 29 nodes
+> 78 nodes
 
 ## Key Concepts
 
 - **Moira — copie vendorisée (fork NeoST)** (42 connections) — `extern/moira/NEOST_VENDOR.md`
-- **MC68030 : BRA et remise du cache de données sur le calcul d'adresse (2026-12-04)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **MC68030 : numéro du transfert d'opérande pour l'hôte (2026-12-05)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **MC68030, immédiats vers registre de données (2026-12-11)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
-- **MC68030 : MOVE et MOVEA au tableau du 68030 (2026-12-10)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
-- **MC68030, recouvrement interne de MOVE.W (2026-12-10)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
-- **MC68030, registres de traduction transparente avec TC.E à zéro** (2 connections) — `extern/moira/NEOST_VENDOR.md`
-- **MC68030 : remise du cache de données selon la forme fiea (2026-12-05, lot fin)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
-- **MC68030, transferts MOVEP (2026-12-11)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
-- **MC68030 : écriture partielle et write allocation (2026-11-28)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Patch local : instruction illégale délégable (`illegalOpcodeHook`) (2026-10-01)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
-- **ANDI/ORI/EORI #,SR/#,CCR et MOVE to CCR : double rechargement (2026-10-20)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Bornes bus et trace d'instruction (2026-10-19)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Contenu conservé** (1 connections) — `extern/moira/NEOST_VENDOR.md`
-- **DIVS : valeurs absolues sans comportement indéfini (2026-10-20)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
-- **DIVU/DIVS : cycles internes avant le préfetch (2026-10-20)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
-- **En-têtes standard explicites (2026-11-09)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
-- **MC68030 : défaut de prefetch, adresse de l'étage B et cible d'un changement de flot (2026-12-04)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
-- **MC68030 : défaut à la cible de JSR, BSR, RTD et du gestionnaire d'exception ; étage B (2026-12-05)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
-- **MC68030 : images des étages lues sans effet de bord (2026-12-05, lot fin)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
-- **~~MC68040 : écriture fautive terminée, pas relancée~~ et ~~MMU : accès à cheval sur deux pages~~ (2026-12-09)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Ordre des accès, d'après le banc fx68k (2026-11-03)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Patch local : diagnostic d'exception (`NEOST_EXC_DIAG`)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Patch local : hooks d'IACK (`iackSyncBefore` / `iackSyncAfter`)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Patch local : STOP+8 — retenue d'IRQ de 4 cycles après STOP (2026-10-22)** (1 connections) — `extern/moira/NEOST_VENDOR.md`
-- *... and 4 more nodes in this community*
+- **DataCycle** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **.instrStreamRead()** (10 connections) — `extern/moira/Moira/Moira.h`
+- **ByteReader** (9 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **ByteWriter** (8 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.watchAccessRead()** (8 connections) — `extern/moira/Moira/Moira.h`
+- **Import pour la 0.7.0** (8 connections) — `extern/moira/NEOST_VENDOR.md`
+- **WriteBacks** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Ce que NeoST attend du cœur** (6 connections) — `docs/CPU_SWAP_GATE.md`
+- **Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`** (6 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Watchpoints sur adresses normalisées, flux d'instructions strict (2026-11-30, chasse)** (6 connections) — `extern/moira/NEOST_VENDOR.md`
+- **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.coreChecksum()** (5 connections) — `src/core/Cpu68k.hpp`
+- **.halt()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **Patches de NeoST à vérifier à chaque import** (5 connections) — `docs/CPU_SWAP_GATE.md`
+- **9. 🔁 Validation du port et questions du 68000** (5 connections) — `TODO.md`
+- **.ByteReader()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.data()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.size()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **size_t** (4 connections)
+- **La porte** (4 connections) — `docs/CPU_SWAP_GATE.md`
+- **Questions du 68000** (4 connections) — `TODO.md`
+- **.checkForIrq()** (3 connections) — `extern/moira/Moira/Moira.h`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.heatFetching()** (3 connections) — `src/core/Cpu68k.cpp`
+- *... and 53 more nodes in this community*
 
 ## Relationships
 
-- [Community 165](Community_165.md) (8 shared connections)
-- [Community 16](Community_16.md) (5 shared connections)
-- [Community 391](Community_391.md) (4 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 134](Community_134.md) (2 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 217](Community_217.md) (1 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
+- [Community 16](Community_16.md) (11 shared connections)
+- [Community 284](Community_284.md) (7 shared connections)
+- [Community 165](Community_165.md) (7 shared connections)
+- [Community 26](Community_26.md) (6 shared connections)
+- [Community 134](Community_134.md) (5 shared connections)
+- [Community 391](Community_391.md) (5 shared connections)
+- [Community 125](Community_125.md) (4 shared connections)
+- [Community 483](Community_483.md) (3 shared connections)
+- [Community 287](Community_287.md) (3 shared connections)
+- [Community 217](Community_217.md) (3 shared connections)
+- [Community 2](Community_2.md) (2 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `TODO.md`
+- `docs/CPU_SWAP_GATE.md`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraSerialization.h`
+- `extern/moira/Moira/MoiraTypes.h`
 - `extern/moira/NEOST_VENDOR.md`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (78%)
-- INFERRED: 12 (22%)
+- EXTRACTED: 115 (68%)
+- INFERRED: 53 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

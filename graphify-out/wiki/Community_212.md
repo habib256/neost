@@ -1,12 +1,16 @@
 # Community 212
 
-> 20 nodes
+> 22 nodes
 
 ## Key Concepts
 
+- **CompDisks.cpp** (27 connections) — `src/io/CompDisks.cpp`
 - **string** (22 connections)
 - **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
+- **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
+- **.find()** (9 connections) — `src/io/CompDisks.hpp`
 - **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
+- **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
 - **.load()** (7 connections) — `src/io/CompDisks.hpp`
 - **.loadSupplement()** (7 connections) — `src/io/CompDisks.hpp`
 - **.loadFromText()** (6 connections) — `src/io/CompDisks.hpp`
@@ -21,27 +25,31 @@
 - **diskLetters()** (4 connections) — `src/io/CompDisks.cpp`
 - **normalizedSuperGauStem()** (4 connections) — `src/io/CompDisks.cpp`
 - **readText()** (4 connections) — `src/io/CompDisks.cpp`
-- **.Reader()** (2 connections) — `src/io/CompDisks.cpp`
-- **.fail()** (2 connections) — `src/io/CompDisks.cpp`
 - **LocalIndex** (1 connections)
 
 ## Relationships
 
-- [Community 757](Community_757.md) (16 shared connections)
-- [Community 300](Community_300.md) (14 shared connections)
-- [Community 546](Community_546.md) (9 shared connections)
-- [Community 173](Community_173.md) (5 shared connections)
+- [Community 300](Community_300.md) (15 shared connections)
+- [Community 546](Community_546.md) (11 shared connections)
+- [Community 541](Community_541.md) (6 shared connections)
 - [Community 574](Community_574.md) (5 shared connections)
+- [Community 633](Community_633.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 185](Community_185.md) (1 shared connections)
+- [Community 820](Community_820.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/CompDisks.cpp`
 - `src/io/CompDisks.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 71 (82%)
-- INFERRED: 16 (18%)
+- EXTRACTED: 90 (81%)
+- INFERRED: 21 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

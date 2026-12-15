@@ -1,6 +1,6 @@
 # Community 65
 
-> 69 nodes
+> 65 nodes
 
 ## Key Concepts
 
@@ -19,32 +19,32 @@
 - **case_hard_disks_write_back()** (6 connections) — `tools/run_libretro.py`
 - **case_scsi_targets()** (6 connections) — `tools/run_libretro.py`
 - **case_zip_hard_disk_state()** (6 connections) — `tools/run_libretro.py`
-- **bconout_midi()** (5 connections) — `tools/run_libretro.py`
 - **case_hard_disk()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_hidden()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_loopback()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_out()** (5 connections) — `tools/run_libretro.py`
 - **case_netplay_keyboard()** (5 connections) — `tools/run_libretro.py`
 - **case_restart_runahead()** (5 connections) — `tools/run_libretro.py`
 - **case_blitter_megast_fallback()** (4 connections) — `tools/run_libretro.py`
 - **case_blitter_ste()** (4 connections) — `tools/run_libretro.py`
 - **case_fast_floppy_idle()** (4 connections) — `tools/run_libretro.py`
-- *... and 44 more nodes in this community*
+- **case_midi_in()** (4 connections) — `tools/run_libretro.py`
+- **case_needs_ste()** (4 connections) — `tools/run_libretro.py`
+- **case_probe_kept()** (4 connections) — `tools/run_libretro.py`
+- **case_probe_restored()** (4 connections) — `tools/run_libretro.py`
+- *... and 40 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (60 shared connections)
-- [Community 114](Community_114.md) (13 shared connections)
+- [Community 646](Community_646.md) (57 shared connections)
 - [Community 113](Community_113.md) (9 shared connections)
+- [Community 114](Community_114.md) (9 shared connections)
 - [Community 228](Community_228.md) (6 shared connections)
 - [Community 244](Community_244.md) (6 shared connections)
-- [Community 565](Community_565.md) (5 shared connections)
+- [Community 248](Community_248.md) (5 shared connections)
 - [Community 197](Community_197.md) (4 shared connections)
+- [Community 565](Community_565.md) (3 shared connections)
 - [Community 157](Community_157.md) (2 shared connections)
 - [Community 204](Community_204.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
 - [Community 462](Community_462.md) (2 shared connections)
-- [Community 182](Community_182.md) (2 shared connections)
-- [Community 252](Community_252.md) (2 shared connections)
 
 ## Source Files
 
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 209 (100%)
+- EXTRACTED: 201 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

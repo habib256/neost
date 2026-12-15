@@ -1,26 +1,36 @@
 # Community 730
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/selftest_scc.cpp`
-- **.equal()** (1 connections) — `tests/selftest_scc.cpp`
-- **failed** (1 connections) — `tests/selftest_scc.cpp`
-- **passed** (1 connections) — `tests/selftest_scc.cpp`
+- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
+- **neost_set_autostart()** (5 connections) — `src/web/main_web.cpp`
+- **coldBoot()** (4 connections) — `src/web/main_web.cpp`
+- **configureMegaCpu()** (4 connections) — `src/web/main_web.cpp`
+- **neost_load_tos()** (4 connections) — `src/web/main_web.cpp`
+- **Machine** (3 connections)
+- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
+- **warmBoot()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 68](Community_68.md) (10 shared connections)
+- [Community 497](Community_497.md) (2 shared connections)
+- [Community 165](Community_165.md) (2 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_scc.cpp`
+- `CHANGELOG.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 19 (79%)
+- INFERRED: 5 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

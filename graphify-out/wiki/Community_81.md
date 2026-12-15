@@ -1,17 +1,19 @@
 # Community 81
 
-> 30 nodes
+> 33 nodes
 
 ## Key Concepts
 
 - **Nova** (28 connections) — `src/io/Nova.hpp`
 - **Nova.cpp** (20 connections) — `src/io/Nova.cpp`
 - **.render()** (10 connections) — `src/io/Nova.hpp`
+- **.serialize()** (9 connections) — `src/io/Nova.hpp`
 - **.planarAccess()** (6 connections) — `src/io/Nova.hpp`
 - **.readMemory()** (6 connections) — `src/io/Nova.hpp`
 - **.memoryOffset()** (5 connections) — `src/io/Nova.hpp`
 - **.readPlanes()** (5 connections) — `src/io/Nova.hpp`
 - **.writeMemory()** (5 connections) — `src/io/Nova.hpp`
+- **.serializeNova()** (5 connections) — `src/core/Bus.hpp`
 - **.readPort()** (4 connections) — `src/io/Nova.hpp`
 - **.setEnabled()** (4 connections) — `src/io/Nova.hpp`
 - **.writePort()** (4 connections) — `src/io/Nova.hpp`
@@ -27,30 +29,28 @@
 - **expand5()** (2 connections) — `src/io/Nova.cpp`
 - **expand6()** (2 connections) — `src/io/Nova.cpp`
 - **.packed()** (1 connections) — `src/io/Nova.hpp`
-- **.planarAccess()** (1 connections) — `src/io/Nova.hpp`
-- **array** (1 connections)
-- *... and 5 more nodes in this community*
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 87](Community_87.md) (11 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 723](Community_723.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
+- [Community 14](Community_14.md) (13 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 292](Community_292.md) (5 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
 - [Community 364](Community_364.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 474](Community_474.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
+- `src/core/Bus.hpp`
 - `src/io/Nova.cpp`
 - `src/io/Nova.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (70%)
-- INFERRED: 24 (30%)
+- EXTRACTED: 58 (65%)
+- INFERRED: 31 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

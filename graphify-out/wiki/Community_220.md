@@ -1,6 +1,6 @@
 # Community 220
 
-> 80 nodes
+> 79 nodes
 
 ## Key Concepts
 
@@ -22,29 +22,29 @@
 - **App::midiLearnUids()** (4 connections) — `src/gui/App.cpp`
 - **.dropped()** (4 connections) — `src/audio/MidiInHost.hpp`
 - **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
-- **MidiInHost::openEndpoints()** (4 connections) — `src/audio/MidiInHost.cpp`
 - **MidiInHost::openNames()** (4 connections) — `src/audio/MidiInHost.cpp`
 - **MidiInHost::readerLoop()** (4 connections) — `src/audio/MidiInHost.cpp`
 - **size_t** (4 connections)
 - **Device** (4 connections)
 - **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (4 connections) — `CHANGELOG.md`
 - **.enqueue()** (3 connections) — `src/audio/MidiInHost.hpp`
-- *... and 55 more nodes in this community*
+- **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
+- *... and 54 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (9 shared connections)
 - [Community 86](Community_86.md) (8 shared connections)
-- [Community 541](Community_541.md) (7 shared connections)
-- [Community 574](Community_574.md) (6 shared connections)
-- [Community 474](Community_474.md) (6 shared connections)
-- [Community 44](Community_44.md) (5 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
+- [Community 541](Community_541.md) (8 shared connections)
+- [Community 574](Community_574.md) (8 shared connections)
+- [Community 757](Community_757.md) (7 shared connections)
+- [Community 290](Community_290.md) (5 shared connections)
+- [Community 93](Community_93.md) (4 shared connections)
+- [Community 663](Community_663.md) (4 shared connections)
+- [Community 633](Community_633.md) (3 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
 - [Community 1](Community_1.md) (2 shared connections)
-- [Community 93](Community_93.md) (2 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
 - [Community 560](Community_560.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,7 +56,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 150 (80%)
+- EXTRACTED: 149 (80%)
 - INFERRED: 38 (20%)
 - AMBIGUOUS: 0 (0%)
 

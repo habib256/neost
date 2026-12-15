@@ -1,10 +1,11 @@
 # Community 689
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
 - **Rig** (12 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.at()** (3 connections) — `tests/ikbd_sci_reset_logic.cpp`
 - **.bootDue()** (2 connections) — `tests/ikbd_sci_reset_logic.cpp`
 - **Ikbd** (1 connections)
 - **Mfp** (1 connections)
@@ -16,9 +17,11 @@
 
 ## Relationships
 
-- [Community 592](Community_592.md) (3 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
 
 ## Source Files
 
@@ -26,8 +29,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 12 (80%)
+- INFERRED: 3 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

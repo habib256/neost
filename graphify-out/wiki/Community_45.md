@@ -1,55 +1,60 @@
 # Community 45
 
-> 64 nodes
+> 74 nodes
 
 ## Key Concepts
 
 - **Isp1160** (83 connections) — `src/io/Isp1160.hpp`
+- **fuzzUsb()** (10 connections) — `tests/fuzz_devices.cpp`
+- **.cartRead()** (7 connections) — `src/io/Isp1160.hpp`
 - **Isp1160::dataPortRead()** (6 connections) — `src/io/Isp1160.cpp`
 - **.dataPortWrite()** (5 connections) — `src/io/Isp1160.hpp`
 - **.finishFifo()** (4 connections) — `src/io/Isp1160.hpp`
+- **.keyEvent()** (4 connections) — `src/io/Isp1160.hpp`
+- **.mouseEvent()** (4 connections) — `src/io/Isp1160.hpp`
 - **.trace()** (4 connections) — `src/io/Isp1160.hpp`
 - **.writeReg()** (4 connections) — `src/io/Isp1160.hpp`
 - **Isp1160::poll()** (4 connections) — `src/io/Isp1160.cpp`
+- **.setClock()** (4 connections) — `src/io/Isp1160.hpp`
 - **.portPower()** (3 connections) — `src/io/Isp1160.hpp`
 - **.readReg()** (3 connections) — `src/io/Isp1160.hpp`
 - **.softReset()** (3 connections) — `src/io/Isp1160.hpp`
+- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
 - **.is32()** (3 connections) — `src/io/Isp1160.hpp`
 - **Isp1160::reset()** (3 connections) — `src/io/Isp1160.cpp`
 - **Isp1160::sync()** (3 connections) — `src/io/Isp1160.cpp`
+- **main()** (3 connections) — `tests/fuzz_devices.cpp`
+- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
 - **.poll()** (2 connections) — `src/io/Isp1160.hpp`
 - **.updateIrq()** (2 connections) — `src/io/Isp1160.hpp`
 - **.irqAsserted()** (2 connections) — `src/io/Isp1160.hpp`
 - **Isp1160::softReset()** (2 connections) — `src/io/Isp1160.cpp`
-- **Isp1160::updateIrq()** (2 connections) — `src/io/Isp1160.cpp`
-- **.reset()** (1 connections) — `src/io/Isp1160.hpp`
-- **vector** (1 connections)
-- **atl_** (1 connections) — `src/io/Isp1160.hpp`
-- **atlbuflen_** (1 connections) — `src/io/Isp1160.hpp`
-- **atlPending_** (1 connections) — `src/io/Isp1160.hpp`
-- **atlRd_** (1 connections) — `src/io/Isp1160.hpp`
-- **atlWr_** (1 connections) — `src/io/Isp1160.hpp`
-- *... and 39 more nodes in this community*
+- *... and 49 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (13 shared connections)
-- [Community 120](Community_120.md) (10 shared connections)
-- [Community 292](Community_292.md) (6 shared connections)
-- [Community 281](Community_281.md) (2 shared connections)
+- [Community 405](Community_405.md) (16 shared connections)
+- [Community 290](Community_290.md) (9 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
+- [Community 633](Community_633.md) (2 shared connections)
+- [Community 53](Community_53.md) (2 shared connections)
 - [Community 22](Community_22.md) (1 shared connections)
 - [Community 378](Community_378.md) (1 shared connections)
-- [Community 289](Community_289.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/Isp1160.cpp`
 - `src/io/Isp1160.hpp`
+- `tests/fuzz_devices.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 98 (90%)
-- INFERRED: 11 (10%)
+- EXTRACTED: 108 (82%)
+- INFERRED: 24 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

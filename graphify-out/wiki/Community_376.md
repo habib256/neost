@@ -1,6 +1,6 @@
 # Community 376
 
-> 41 nodes
+> 45 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **extractZip()** (10 connections) — `src/util/Archive.cpp`
 - **gunzip()** (10 connections) — `src/util/Archive.cpp`
 - **listZip()** (9 connections) — `src/util/Archive.cpp`
+- **Débogage headless (l'outil n°1)** (9 connections) — `DEV.md`
 - **MemInStream** (8 connections) — `src/util/Archive.cpp`
 - **string** (8 connections)
 - **fail()** (7 connections) — `src/util/Archive.cpp`
@@ -28,26 +29,26 @@
 - **decodePng()** (3 connections) — `src/util/Archive.cpp`
 - **is7z()** (3 connections) — `src/util/Archive.cpp`
 - **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
-- **size** (2 connections) — `src/util/Archive.cpp`
-- *... and 16 more nodes in this community*
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
 - [Community 235](Community_235.md) (7 shared connections)
 - [Community 164](Community_164.md) (6 shared connections)
 - [Community 166](Community_166.md) (4 shared connections)
-- [Community 499](Community_499.md) (3 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 285](Community_285.md) (2 shared connections)
 - [Community 122](Community_122.md) (2 shared connections)
+- [Community 285](Community_285.md) (2 shared connections)
 - [Community 405](Community_405.md) (2 shared connections)
+- [Community 633](Community_633.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 - [Community 377](Community_377.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 723](Community_723.md) (1 shared connections)
-- [Community 74](Community_74.md) (1 shared connections)
+- [Community 499](Community_499.md) (2 shared connections)
+- [Community 474](Community_474.md) (1 shared connections)
+- [Community 123](Community_123.md) (1 shared connections)
 
 ## Source Files
 
+- `DEV.md`
 - `extern/lzma/7zStream.c`
 - `extern/lzma/7zTypes.h`
 - `src/util/Archive.cpp`
@@ -55,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 106 (88%)
-- INFERRED: 14 (12%)
+- EXTRACTED: 108 (84%)
+- INFERRED: 20 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

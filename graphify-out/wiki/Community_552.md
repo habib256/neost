@@ -1,51 +1,48 @@
 # Community 552
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **.read8()** (16 connections) — `src/core/Shifter.hpp`
-- **.videoCounter()** (9 connections) — `src/core/Shifter.hpp`
-- **envFlag()** (7 connections) — `src/core/ShifterInternal.hpp`
-- **A32 — le Shifter perd 1 586 lignes, le GLUE vidéo retrouve son nom (2026-08-28)** (7 connections) — `CHANGELOG.md`
-- **Bug hunt multi-agents (2026-07-29)** (7 connections) — `CHANGELOG.md`
-- **Shifter::lineLenEnv()** (4 connections) — `src/core/Shifter.cpp`
-- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
-- **.rdShifter()** (3 connections) — `src/core/Bus.hpp`
-- **.syncCpuBus()** (3 connections) — `src/core/Shifter.hpp`
-- **A32 : l'état du compteur vidéo n'est plus écrit que par ses méthodes (2026-11-11)** (3 connections) — `CHANGELOG.md`
-- **Passe de cohérence doc ↔ code, 3ᵉ tour (2026-08-19)** (2 connections) — `CHANGELOG.md`
-- **Rechargement du compteur pendant VSYNC (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
-- **Réveil STOP avec HBL préarmée (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
+- **MediaScan.cpp** (20 connections) — `src/io/MediaScan.cpp`
+- **areSiblingImages()** (10 connections) — `src/io/MediaScan.cpp`
+- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
+- **string** (8 connections)
+- **sameGameOtherDisk()** (7 connections) — `src/io/MediaScan.cpp`
+- **gameDisks()** (6 connections) — `src/io/MediaScan.cpp`
+- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
+- **groupLibraryDisks()** (5 connections) — `src/io/MediaScan.cpp`
+- **lowerOf()** (5 connections) — `src/io/MediaScan.cpp`
+- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
+- **diskIndexToken()** (3 connections) — `src/io/MediaScan.cpp`
+- **size_t** (3 connections)
+- **vector** (3 connections)
+- **regex** (1 connections)
 
 ## Relationships
 
-- [Community 5](Community_5.md) (4 shared connections)
-- [Community 474](Community_474.md) (4 shared connections)
-- [Community 803](Community_803.md) (4 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
-- [Community 723](Community_723.md) (3 shared connections)
-- [Community 118](Community_118.md) (3 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 193](Community_193.md) (2 shared connections)
-- [Community 272](Community_272.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 633](Community_633.md) (4 shared connections)
+- [Community 92](Community_92.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 732](Community_732.md) (1 shared connections)
+- [Community 474](Community_474.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 759](Community_759.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 736](Community_736.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
-- `src/core/Bus.hpp`
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/ShifterInternal.hpp`
+- `src/android/AndroidMenu.cpp`
+- `src/io/MediaScan.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (36%)
-- INFERRED: 34 (64%)
+- EXTRACTED: 45 (83%)
+- INFERRED: 9 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

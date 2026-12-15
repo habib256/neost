@@ -40,10 +40,10 @@
 - [Community 98](Community_98.md) (4 shared connections)
 - [Community 741](Community_741.md) (2 shared connections)
 - [Community 215](Community_215.md) (1 shared connections)
-- [Community 203](Community_203.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
 - [Community 2](Community_2.md) (1 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
 
 ## Source Files
 

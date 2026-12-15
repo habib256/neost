@@ -1,28 +1,26 @@
 # Community 819
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.onVbl()** (4 connections) — `src/core/Machine.hpp`
-- **Fidélité matérielle, suite : Mediach en VBL réels et reset PSG (2026-10-19)** (2 connections) — `CHANGELOG.md`
+- **Entry** (5 connections) — `src/io/PortDevices.cpp`
+- **id** (1 connections) — `src/io/PortDevices.cpp`
+- **label** (1 connections) — `src/io/PortDevices.cpp`
+- **port** (1 connections) — `src/io/PortDevices.cpp`
 
 ## Relationships
 
-- [Community 193](Community_193.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Machine.hpp`
+- `src/io/PortDevices.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (60%)
-- INFERRED: 2 (40%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

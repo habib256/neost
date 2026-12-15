@@ -1,36 +1,33 @@
 # Community 719
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
-- **.setFalconCpu()** (5 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::falconCpu()** (3 connections) — `src/core/Cpu68k.cpp`
-- **Dfb1** (1 connections) — `src/core/MachineType.hpp`
-- **Mc68030** (1 connections) — `src/core/MachineType.hpp`
-- **Mc68040** (1 connections) — `src/core/MachineType.hpp`
-- **Mc68LC040** (1 connections) — `src/core/MachineType.hpp`
+- **.serializeState()** (11 connections) — `src/core/Cpu68k.cpp`
+- **.serializeFpu()** (7 connections) — `src/core/Cpu68k.cpp`
+- **.serialize030()** (6 connections) — `src/core/Cpu68k.cpp`
+- **.serialize040()** (6 connections) — `src/core/Cpu68k.cpp`
+- **StateArchive** (6 connections)
+- **.serializeRegisters()** (5 connections) — `src/core/Cpu68k.cpp`
+- **.irqDeliverable()** (2 connections) — `src/core/Cpu68k.cpp`
+- **.is040()** (2 connections) — `src/core/Cpu68k.cpp`
+- **Registers** (1 connections)
 
 ## Relationships
 
-- [Community 474](Community_474.md) (6 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
-- [Community 273](Community_273.md) (1 shared connections)
+- [Community 125](Community_125.md) (9 shared connections)
+- [Community 292](Community_292.md) (8 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/MachineType.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 23 (72%)
+- INFERRED: 9 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---
