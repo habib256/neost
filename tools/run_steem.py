@@ -116,8 +116,8 @@ def dismiss_dialogs(stop):
     user32 = C.windll.user32
     pid = os.getpid()
     PROC = C.WINFUNCTYPE(W.BOOL, W.HWND, W.LPARAM)
-    WM_COMMAND, IDOK = 0x0111, 1
-    seen = set()
+    WM_COMMAND, WM_CLOSE, BM_CLICK, IDOK = 0x0111, 0x0010, 0x00F5, 1
+    seen = {}
 
     def text(hwnd, size=512):
         buf = C.create_unicode_buffer(size)
@@ -137,14 +137,30 @@ def dismiss_dialogs(stop):
             return True
         user32.EnumWindows(PROC(top), 0)
         for hwnd in found:
-            lines = []
-            user32.EnumChildWindows(hwnd, PROC(lambda h, _: lines.append(text(h)) or True), 0)
+            lines, buttons = [], []
+
+            def child(h, _):
+                lines.append(text(h))
+                cls = C.create_unicode_buffer(32)
+                user32.GetClassNameW(h, cls, 32)
+                if cls.value == "Button":
+                    buttons.append(h)
+                return True
+            user32.EnumChildWindows(hwnd, PROC(child), 0)
             key = (hwnd, text(hwnd))
-            if key not in seen:
-                seen.add(key)
+            tries = seen.get(key, 0)
+            if not tries:
                 body = " / ".join(x.replace("\n", " ") for x in lines if x and x != "OK")
                 print(f"Steem dialog dismissed: {text(hwnd)!r}: {body}", flush=True)
-            user32.PostMessageW(hwnd, WM_COMMAND, IDOK, 0)
+            seen[key] = tries + 1
+            # Une MessageBox MB_OK ne donne pas forcément l'identifiant IDOK à son bouton :
+            # cliquer le bouton, puis lui envoyer sa commande, puis fermer la fenêtre.
+            for button in buttons:
+                user32.PostMessageW(button, BM_CLICK, 0, 0)
+                user32.PostMessageW(hwnd, WM_COMMAND, user32.GetDlgCtrlID(button), button)
+            if tries >= 2:
+                user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                user32.PostMessageW(hwnd, WM_COMMAND, IDOK, 0)
 
     def loop():
         while not stop.is_set():
