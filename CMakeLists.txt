@@ -911,7 +911,10 @@ if(EMSCRIPTEN)
     # Blue Period (Paradox, STE 2 Mo) retirée le 2026-11-25 à la demande du mainteneur.
     # Les noms sources ont des espaces, que « SHELL:--preload-file » découperait : copie
     # au configure sous un nom simple, embarquée depuis le dossier de build.
+    # NeoST Megademo (2026-12-16) : la démo du projet, sources dans neostmegademo/. Jouée en
+    # entier sous EmuTOS 192 Ko FR, boucle comprise. Recopier la disquette après chaque version.
     set(NEOST_WEB_CATALOG_DEMOS
+        "NeoST Megademo - NeoST (ST 1MB).st|neost_megademo.st"
         "Suretrip 49 percent - Checkpoint (ST 1MB).msa|suretrip49.msa"
         "The Overscan Demos - Paulo Simoes (ST 1MB).st|overscan_demos.st"
         "Ika I Compofylla - Newline (ST 1MB).st|ika_compofylla.st"

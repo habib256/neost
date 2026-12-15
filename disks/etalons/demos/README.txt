@@ -43,6 +43,11 @@ Omega Demo (Omega, 1988 ; plein écran : The Flying Egg), ajoutée le 2026-12-13
 no-fragments.atari.org MSA/O/OMEGA/OMEGA.MSA d7a6303b37e4839785a19535fefa54b34b901b602566cf52864587525bf831e4.
 Reset après l'intro, flèches pour choisir un écran, Help pour le lancer. Plein écran : état de réveil 2 seulement.
 
+NeoST Megademo (2026), ajoutée le 2026-12-16 : construite par neostmegademo/build.sh, sources et crédits au
+même endroit. 1d5b69649e386c0c6e0e0213a1b71da35f981b993871302c02390eaf6e751c38.
+Dix minutes vingt, puis boucle ; Espace revient au bureau. Elle lit ses images sur des pistes fixes :
+garder l'image entière, ne pas recopier les fichiers.
+
 La référence de non-régression ne valide pas le rendu matériel.
 Ika : motifs busdisplay et texte corrects depuis le 2026-11-15 ; phase à confirmer sur un vrai ST.
 Consulter docs/TEST_SOFTWARE.md et tools/etalons.json pour les scènes couvertes.

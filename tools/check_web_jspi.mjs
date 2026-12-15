@@ -1443,7 +1443,7 @@ async function main() {
       // Doom : titre BadMooD vers 20 s, page de commande vers 45 s, relevé dans la page le 2026-12-15).
       // Démos Falcon (champ hd, 2026-12-10) : archive téléchargée, C: monté par un démarrage
       // à froid, bureau d'EmuTOS 512 Ko puis programme (autostart) : bien plus long.
-      const wait = { doom: 25, suretrip: 35, sono: 60, lockup: 90, electric: 60 };
+      const wait = { megademo: 35, doom: 25, suretrip: 35, sono: 60, lockup: 90, electric: 60 };
       for (const d of demos) {
         const mon = d.monitor ? `&monitor=${d.monitor}` : '';
         await loadPage(cdp, base, `?machine=${d.machine}&mem=${d.mem}${mon}&demo=${d.id}`, {});

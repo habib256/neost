@@ -42,6 +42,12 @@ python3 faune3d.py && python3 apercu.py 1000 2000 50 /tmp/horse.png 5
 
 Measure the real picture rate of every part with `python3 cadence.py`. Add `OPTIONS=-DPAS=1` to `sh show.sh` to render at fixed dates, which makes two builds comparable pixel by pixel. pack.py refuses a program above 944,800 bytes in memory, the largest size tested with TOS 2.06 and EmuTOS on a 1 MB machine.
 
+The web page offers this demo from its own copy. After a new build, refresh it:
+
+```sh
+cp 'out/NeoST Megademo.st' '../disks/etalons/demos/NeoST Megademo - NeoST (ST 1MB).st'
+```
+
 Run `./verify.sh ..` with the parent NeoST headless build and local tos104uk.img and tos162uk.img. Allow at least 1.5 GiB free for temporary screenshots and sound. This refreshes the contact sheets in tests/. The separate six-second road measurement is recorded in the historical log.
 
 ## Source map
