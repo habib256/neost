@@ -7,8 +7,12 @@ timing est rapporté, pas bloquant : Steem est de grade D comme NeoST, l'écart 
 point à instruire (docs/STEEM_DIVERGENCES.md). `--hatari` compare localement la mire de
 timing à Hatari (extern/hatari), troisième témoin."""
 import argparse
+import faulthandler
 from itertools import groupby
 import os
+import sys
+import threading
+import time
 from pathlib import Path
 import shutil
 import subprocess
@@ -66,7 +70,65 @@ def hatari(machine, work, output, mire="timing"):
         raise RuntimeError("Hatari produced no screenshot")
 
 
+def windows_report():
+    """Fenêtres du processus (titre, classe et textes des contrôles) : une boîte de dialogue
+    modale ouverte par le cœur bloque l'appel natif sans rien écrire sur la sortie."""
+    if sys.platform != "win32":
+        return
+    import ctypes as C
+    from ctypes import wintypes as W
+    user32 = C.windll.user32
+    pid = os.getpid()
+    PROC = C.WINFUNCTYPE(W.BOOL, W.HWND, W.LPARAM)
+
+    def text(hwnd):
+        buf = C.create_unicode_buffer(512)
+        user32.GetWindowTextW(hwnd, buf, 512)
+        cls = C.create_unicode_buffer(128)
+        user32.GetClassNameW(hwnd, cls, 128)
+        return cls.value, buf.value
+
+    def child(hwnd, _):
+        print("    child", text(hwnd), flush=True)
+        return True
+
+    def top(hwnd, _):
+        owner = W.DWORD()
+        user32.GetWindowThreadProcessId(hwnd, C.byref(owner))
+        if owner.value == pid:
+            print("  window", text(hwnd), "visible" if user32.IsWindowVisible(hwnd) else "hidden", flush=True)
+            user32.EnumChildWindows(hwnd, PROC(child), 0)
+        return True
+    print("Windows of this process:", flush=True)
+    user32.EnumWindows(PROC(top), 0)
+
+
+def watchdog(seconds, step):
+    """Au-delà de `seconds`, dire où le processus est bloqué puis quitter en échec.
+    ctypes relâche le GIL pendant l'appel natif : ce fil s'exécute quand même."""
+    def fire():
+        print(f"Steem: no progress after {seconds} s, last step: {step[0]}", flush=True)
+        try:
+            windows_report()
+        finally:
+            faulthandler.dump_traceback(all_threads=True)
+            sys.stdout.flush()
+            os._exit(3)
+    timer = threading.Timer(seconds, fire)
+    timer.daemon = True
+    timer.start()
+    return timer
+
+
 def steem(machine, work, output, folder, mire="bars"):
+    step = ["start"]
+    t0 = time.monotonic()
+
+    def at(name):
+        step[0] = name
+        print(f"Steem [{time.monotonic() - t0:6.1f} s] {name}", flush=True)
+    dog = watchdog(int(os.environ.get("NEOST_STEEM_WATCHDOG", "240")), step)
+    print("Steem folder:", sorted(str(p.relative_to(folder)) for p in folder.rglob("*")), flush=True)
     system = work / "system"
     shutil.copytree(folder / "system", system)
     saves = work / "saves"
@@ -75,18 +137,28 @@ def steem(machine, work, output, folder, mire="bars"):
     options = dict(sse_screen_type="Colour", sse_screen_frequency="50", sse_st_ram="1MB",
                    sse_st_type="STF" if machine == "st" else "STE", sse_st_os="Emu",
                    sse_osd="Off", sse_drivesound="Off")
+    at(f"loading {module.name} (retro_init)")
     core = Core(module, system, saves, options)
+    at("retro_get_system_info")
     info = core.info()
     print(info.name, info.version, options, flush=True)
+    at(f"retro_load_game {mire}")
     if b"steem" not in info.name.lower() or not core.load(probe(work, mire)):
         raise RuntimeError("Steem did not load the test disk")
     try:
-        core.run(1200)
+        for done in range(0, 1200, 100):
+            at(f"retro_run frames {done}-{done + 99}")
+            core.run(100)
         if not core.frame:
             raise RuntimeError("No video from Steem")
+        at(f"frame {core.frame[0]}x{core.frame[1]}")
         core.write_ppm(output)
     finally:
+        at("retro_deinit")
         core.close()
+        dog.cancel()
+        for line in core.messages[-10:]:
+            print("Steem message:", line, flush=True)
 
 
 def signature(path):

@@ -40,7 +40,7 @@ jobs:
   compare:
     needs: neo
     runs-on: windows-2022
-    timeout-minutes: 10
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -56,6 +56,9 @@ jobs:
           path: frames
       - name: Steem SSE 4.2.1 R2
         shell: pwsh
+        # Chaque appel au cœur a son chien de garde (run_steem.py, 240 s) : en cas de
+        # blocage, le journal dit l'étape, les fenêtres ouvertes et la pile Python.
+        timeout-minutes: 12
         run: |
           python -m pip install Pillow
           curl.exe -fL --retry 3 'https://downloads.sourceforge.net/project/steemsse/Steem%20SSE%204.2/v4.2.1/libretro_steemsse_421R2.7z' -o core.7z
