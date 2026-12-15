@@ -688,6 +688,38 @@ Ce relevé porte sur NeoST.
   --mouse-at 3800 '2RRRRRRRRRRRR' --frames 4500 --shot-every 900 /tmp/fraktal-
 ```
 
+## Pilote FAT32 de TOS (2026-12-15)
+
+[`agranlund/tos-fat32`](https://github.com/agranlund/tos-fat32) (Anders Granlund, GPL v2 ou
+ultérieure, FatFs de ChaN) : `FAT32.PRG` en AUTO rend les partitions FAT32 lisibles sous TOS
+monotâche. Épingle `1d06006b`, `fat32.prg` SHA-256
+`f454d1892678b7e6c12fba78fad94e08a804ad0c0bb7bcb7c884e94020978445`, téléchargé par le banc,
+jamais versionné.
+
+`python3 tools/run_fat32.py` (palier `full`, ≈ 40 s ; 77 sans mtools ni pilote ;
+`--configs` pour un sous-ensemble). Disque à table MBR, en ordre disque comme une carte
+formatée sur PC : C: FAT16 (type $04, AUTO), D: FAT32 (type $0C, 40 Mo, 80 627 grappes d'un
+secteur). Le programme `FAT32TST.PRG`, forgé par le banc, fait 15 appels GEMDOS sur D:
+(Fopen et Fread d'un fichier posé par l'hôte, Dcreate, Fcreate, Fwrite, Fsfirst, Frename,
+Fdelete, 128 Ko écrits, Dfree, Pexec d'un programme posé sur D:). Il écrit son compte rendu
+dans `C:\RESULT.TXT`, sans NatFeats ni lecteur `--gemdos` : il tournerait tel quel sur la
+machine. L'hôte relit ce fichier et D: par mtools, puis contrôle le volume par `fsck_msdos`
+ou `fsck.fat`.
+
+| Bus, machine (EmuTOS) | Témoin sans pilote | Avec `FAT32.PRG` |
+|---|---|---|
+| ACSI, ST 192 Ko (68000, trame courte) | étape 1, −33 | 15 étapes, relecture identique, volume propre |
+| ACSI, TT 512 Ko (68030, `_longframe`) | étape 1, −33 | idem |
+| SCSI, TT 512 Ko | étape 1, −33 | idem |
+| IDE, Falcon 512 Ko (MBR inversé vu du 68030) | étape 1, −33 | idem |
+| SCSI, Falcon 512 Ko | étape 1, −33 | idem |
+
+Le pilote parcourt la table AHDI de `$516` et lit par `Rwabs` physique. Le banc exerce donc
+les trois pilotes de bus d'EmuTOS en accès physique, l'inversion d'octets de l'IDE du Falcon,
+et les trappes GEMDOS et BIOS détournées dans les deux formats de trame. Le programme
+d'essai doit faire `Mshrink` : sans lui, il garde toute la mémoire et le `Pexec` rend
+ENSMEM (−39), comme sur la machine.
+
 ## TT et Falcon — systèmes et pilotes réels
 
 **Linux/m68k**, lui, est versionné (GPL) : [`linux/`](../linux/README.md), lancé par

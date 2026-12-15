@@ -8,6 +8,11 @@ l'ordre inverse. Version courante : **0.7.8**.
 
 ## 0.7.8 — En préparation
 
+- Banc `fat32` (palier `full`) : le pilote FAT32 de TOS d'Anders Granlund
+  (`agranlund/tos-fat32`, téléchargé à l'épingle) monte une partition FAT32 sous EmuTOS, sur
+  ACSI (ST, TT), SCSI (TT, Falcon) et IDE (Falcon, disque formaté sur PC). Un programme forgé
+  y fait 15 opérations GEMDOS et écrit son compte rendu sur C:, sans NatFeats ; l'hôte relit
+  le volume par mtools et fsck. Sans le pilote, le même disque échoue à la première étape.
 - Page web : C:, D: et le programme lancé au boot sont gardés dans le navigateur (IndexedDB) et
   reviennent à la visite suivante. La case « Keep C:/D: in this browser » les efface sur un poste
   partagé. Un lien de cours dont l'archive remplit un lecteur gardé demande quelle copie garder.

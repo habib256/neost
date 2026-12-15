@@ -349,6 +349,11 @@ FULL = FAST + [
      [sys.executable, str(TOOLS / "run_falcon_ide.py")]),
     ("falcon-scsi", "Falcon030 SCSI 5380 par le DMA ST : sonde 68030, secteur racine TOS 4.04, C: sous EmuTOS 512k",
      [sys.executable, str(TOOLS / "run_falcon_scsi.py")]),
+    # Pilote FAT32 de TOS (agranlund/tos-fat32, GPL, téléchargé à l'épingle) sous EmuTOS :
+    # Rwabs physique, table AHDI de $516, trappes à trame courte (ST) et longue (TT, Falcon).
+    # mtools ou pilote absents → SKIP recensé (77).
+    ("fat32", "Pilote FAT32 de TOS sous EmuTOS : ACSI (ST, TT), SCSI (TT, Falcon), IDE (Falcon), relu par mtools et fsck",
+     [sys.executable, str(TOOLS / "run_fat32.py")]),
     ("cdrom", "CD-ROM : ATAPI de l'IDE du Falcon, cible SCSI du TT et du Falcon (ISO 9660 parcourue par le 68030)",
      [sys.executable, str(TOOLS / "run_cdrom.py")]),
     ("falcon-state", "Falcon030 états : empreintes après reprise = exécution continue (DSP, son DMA, IDE, SCSI, VIDEL)",

@@ -668,6 +668,13 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
 
 ### Réseau, stockage, ports
 
+- **Pilote FAT32 : étendre le banc** · P3 ◐ — `tools/run_fat32.py` passe sur ACSI (ST, TT),
+  SCSI (TT, Falcon) et IDE (Falcon), table MBR, volume de 40 Mo (cf.
+  `docs/TEST_SOFTWARE.md` § Pilote FAT32). Restent : la table Atari avec une partition
+  `F32`, et une partition au-delà du secteur 2^21, pour les commandes ACSI étendues
+  `READ(10)` et `WRITE(10)` ; ce dernier cas demande une image creuse si `Acsi` ne charge
+  pas l'image entière en mémoire.
+
 - **Imprimante FX-80 : ce qui reste** · P3 ◐ — `io/EscpPrinter` rend le texte et les images
   ESC/P 9 aiguilles (cf. `docs/IMPLEMENTED.md`). Restent : la police de la ROM de l'FX-80 à la
   place de la matrice 5 × 7 générique ([F] ; tranché par un dump de la ROM de caractères) ;

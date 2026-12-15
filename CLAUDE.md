@@ -41,7 +41,7 @@ Avant d’instrumenter : le cas est-il déjà tranché ([études de cas](docs/CA
 | Son YM, DMA, Microwire | `core/YM2149`, `DmaSound`, `AudioMix` | [IMPLEMENTED](docs/IMPLEMENTED.md) | `compare_sound`, `run_hwtst_loop` |
 | Clavier, souris, vrai 6301 | `io/Ikbd*`, `io/Hd6301` | [LLE ou HLE](docs/LLE_HLE.md) | `neost-selftest`, `run_game_replay` |
 | Disquette, protections | `io/Fdc`, `StxImage`, `IpfImage` | [IMPLEMENTED](docs/IMPLEMENTED.md) | étapes `stx-test`, `fuzz-disk` |
-| Disques durs, GEMDOS, CD | `io/GemdosHd`, `Acsi`, `Ncr5380`, `CdRom` | [DEV § GEMDOS](DEV.md#disque-dur-gemdos-gemdoshd) | `run_gemdos_ab`, `run_cdrom` |
+| Disques durs, GEMDOS, CD | `io/GemdosHd`, `Acsi`, `Ncr5380`, `CdRom` | [DEV § GEMDOS](DEV.md#disque-dur-gemdos-gemdoshd) | `run_gemdos_ab`, `run_cdrom`, `run_fat32` |
 | Mega STE : 16 MHz, cache | `core/Cpu68k`, `Blitter` | [Mega STE](docs/HATARI_MEGASTE_AUDIT.md) | `run_megaste_*` |
 | TT030 | `io/Tt*`, `Scc`, `Scu.hpp` | [TT030](docs/TT_BRINGUP.md), [héritages du ST](docs/HYPOTHESES_ST.md) | `run_tt_*` |
 | Falcon030 : VIDEL, DSP, crossbar | `core/Videl`, `Crossbar`, `io/Dsp56001*` | [Falcon030](docs/FALCON_BRINGUP.md), [héritages du ST](docs/HYPOTHESES_ST.md) | `run_falcon_*` |

@@ -140,7 +140,8 @@ jobs:
           bash .github/apt-main-mirror.sh
           sudo apt-get update -o Acquire::Retries=3
           sudo apt-get install -y --no-install-recommends \
-            cmake g++ libglfw3-dev libgl1-mesa-dev python3-pil ffmpeg
+            cmake g++ libglfw3-dev libgl1-mesa-dev python3-pil ffmpeg mtools dosfstools
+          # mtools et dosfstools (fsck.fat) : banc fat32, sinon SAUTÉ.
           # ⚠ ffmpeg est REQUIS, pas optionnel : compare_screenshot.py s'en sert pour
           # décoder les références PNG (tous les étalons ref_kind=hatari). Sans lui le
           # job échoue en « vacuité NON VÉRIFIABLE … illisible » sur 9 étalons, alors
