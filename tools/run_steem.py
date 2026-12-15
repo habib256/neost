@@ -207,6 +207,13 @@ def steem(machine, work, output, folder, mire="bars"):
     options = dict(sse_screen_type="Colour", sse_screen_frequency="50", sse_st_ram="1MB",
                    sse_st_type="STF" if machine == "st" else "STE", sse_st_os="Emu",
                    sse_osd="Off", sse_drivesound="Off")
+    if sys.platform == "win32":
+        # RetroArch initialise COM avant de charger un cœur ; Steem le suppose et crée son
+        # objet DirectSound par CoCreateInstance, qui échouait ici (« SOUND: CoCreateInstance
+        # error », puis lecture d'un pointeur nul). Appartement monothread, comme une fenêtre.
+        import ctypes as C
+        hr = C.windll.ole32.CoInitializeEx(None, 0x2)
+        print(f"Steem: CoInitializeEx -> {hr & 0xFFFFFFFF:#010x}", flush=True)
     at(f"loading {module.name} (retro_init)")
     core = Core(module, system, saves, options)
     at("retro_get_system_info")
