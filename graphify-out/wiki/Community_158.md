@@ -34,10 +34,9 @@
 
 - [Community 100](Community_100.md) (5 shared connections)
 - [Community 472](Community_472.md) (5 shared connections)
-- [Community 410](Community_410.md) (2 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
+- [Community 578](Community_578.md) (3 shared connections)
+- [Community 670](Community_670.md) (1 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 

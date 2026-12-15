@@ -8,6 +8,7 @@
 #include "util/Log.hpp"
 #include "util/MouseScale.hpp"   // bornes partagées avec le curseur
 #include "gui/AppConfig.hpp"
+#include "gui/UiScale.hpp"
 
 #include <iterator>
 #include <cctype>
@@ -503,7 +504,7 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("diskb=", 0)  == 0) c.diskb   = line.substr(6);
     else if (line.rfind("ui_welcome=", 0) == 0) c.uiWelcomeAlways = configInt(line.substr(11)) != 0;
     else if (line.rfind("ui_accent=", 0) == 0) c.uiAccent = line.substr(10);
-    else if (line.rfind("ui_scale=", 0) == 0) c.uiScale = std::clamp(configFloat(line.substr(9), 1.0f), 0.75f, 2.0f);
+    else if (line.rfind("ui_scale=", 0) == 0) c.uiScale = std::clamp(configFloat(line.substr(9), 1.0f), uiScale::kMin, uiScale::kMax);
     else if (line.rfind("dock=", 0) == 0) c.dock = (line.substr(5) == "1");
     else if (line.rfind("autozoom=", 0) == 0) c.autoZoom = (line.substr(9) == "1");
     else if (line.rfind("mousespeed=", 0) == 0) c.mouseSpeed = mouseSpeedOf(line.substr(11));
@@ -672,9 +673,9 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
           << "\nshowFloppy=" << (w.showFloppy ? 1 : 0)
           << "\nuiVersion=" << w.uiVersion
           << "\nui_welcome=" << (w.uiWelcomeAlways ? 1 : 0)
-          << "\nui_accent=" << oneLine(w.uiAccent)
-          << "\nui_scale=" << w.uiScale
-          << "\ndock=" << (w.dock ? 1 : 0) << "\n";
+          << "\nui_accent=" << oneLine(w.uiAccent);
+        if (w.uiScale > 0.0f) f << "\nui_scale=" << w.uiScale;
+        f << "\ndock=" << (w.dock ? 1 : 0) << "\n";
     }
     f << "mousespeed=" << w.mouseSpeed << "\n";
     f << "mouse_click_capture=" << (w.clickCapture ? 1 : 0) << "\n";

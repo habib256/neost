@@ -4,8 +4,8 @@
 
 ## Key Concepts
 
-- **6. Inventaire de synthèse** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Cited Findings** (2 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **4. Disquette : WD1772 + DMA, captures de préservation, mesures de timing** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 - **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 - **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 - **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
@@ -13,7 +13,6 @@
 ## Relationships
 
 - [Community 692](Community_692.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
@@ -21,8 +20,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

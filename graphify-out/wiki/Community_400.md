@@ -1,38 +1,43 @@
 # Community 400
 
-> 16 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Reader** (17 connections) — `src/io/CompDisks.cpp`
-- **.skipValue()** (8 connections) — `src/io/CompDisks.cpp`
-- **.eat()** (6 connections) — `src/io/CompDisks.cpp`
-- **.str()** (6 connections) — `src/io/CompDisks.cpp`
-- **.ws()** (6 connections) — `src/io/CompDisks.cpp`
-- **.take()** (4 connections) — `src/io/CompDisks.cpp`
-- **.peek()** (4 connections) — `src/io/CompDisks.cpp`
-- **.utf8()** (3 connections) — `src/io/CompDisks.cpp`
-- **.atEnd()** (3 connections) — `src/io/CompDisks.cpp`
-- **.isSpace()** (2 connections) — `src/io/CompDisks.cpp`
-- **.Reader()** (2 connections) — `src/io/CompDisks.cpp`
-- **.fail()** (2 connections) — `src/io/CompDisks.cpp`
-- **.digits()** (2 connections) — `src/io/CompDisks.cpp`
-- **.hex4()** (2 connections) — `src/io/CompDisks.cpp`
-- **size_t** (1 connections)
-- **i_** (1 connections) — `src/io/CompDisks.cpp`
+- **Six relevés du fer attendent encore NeoST** (10 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **.dacTable()** (9 connections) — `src/core/YM2149.hpp`
+- **Trois relevés ST/STE nouveaux départagent déjà NeoST et Hatari** (4 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **rapport.md** (2 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Le son : loi de volume YM et fréquence DMA** (2 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Prochaines étapes pour NeoST, par priorité** (2 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Tableau de décision des candidats nouveaux** (2 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Ce qui manque presque partout : le binaire, la licence ou le fer** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Conclusion** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Le CPU nu plafonne au grade D** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Le hardscroll de 4 px de Paulo Simoes, relevé sur deux STF** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Les captures OSSC des bordures d'overscan** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **NeoST exploite déjà neuf sources, dont deux seulement à l'échelon `hardware`** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Recherches non abouties** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
 
 ## Relationships
 
-- [Community 281](Community_281.md) (11 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 701](Community_701.md) (1 shared connections)
+- [Community 724](Community_724.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 742](Community_742.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.cpp`
+- `docs/archive/recherche-2026-12-10/rapport.md`
+- `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 15 (65%)
+- INFERRED: 8 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

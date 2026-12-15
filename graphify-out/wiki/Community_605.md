@@ -13,7 +13,7 @@
 
 ## Relationships
 
-- [Community 643](Community_643.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)

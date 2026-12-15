@@ -1,30 +1,26 @@
 # Community 736
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **FloppyActivity** (10 connections) — `src/io/Fdc.hpp`
-- **Idle** (1 connections) — `src/io/Fdc.hpp`
-- **Motor** (1 connections) — `src/io/Fdc.hpp`
-- **Read** (1 connections) — `src/io/Fdc.hpp`
-- **Write** (1 connections) — `src/io/Fdc.hpp`
+- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
+- **Mfp** (1 connections)
+- **Rtc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 499](Community_499.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
-- [Community 690](Community_690.md) (1 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.hpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (78%)
-- INFERRED: 2 (22%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

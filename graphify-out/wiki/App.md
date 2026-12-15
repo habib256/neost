@@ -1,6 +1,6 @@
 # App
 
-> God node · 333 connections · `src/gui/App.hpp`
+> God node · 334 connections · `src/gui/App.hpp`
 
 **Community:** [Community 1](Community_1.md)
 
@@ -32,7 +32,7 @@
 - gameSet `EXTRACTED`
 - gameSetIndex `EXTRACTED`
 - arrowPresses `EXTRACTED`
-- *…and 210 more `defines` connection(s) not listed (lowest-degree first to go)*
+- *…and 211 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
 - App::applyConfig() `EXTRACTED`

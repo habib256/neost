@@ -1,31 +1,30 @@
 # Community 596
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
-- **kindColor()** (4 connections) — `src/core/HeatMapView.cpp`
-- **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
-- **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
-- **Rgb** (1 connections)
-- **bg** (1 connections) — `src/core/HeatMapView.cpp`
-- **bgOnly** (1 connections) — `src/core/HeatMapView.cpp`
-- **flash** (1 connections) — `src/core/HeatMapView.cpp`
-- **kind** (1 connections) — `src/core/HeatMapView.cpp`
+- **HeatDockState** (9 connections) — `src/gui/HeatMapWindowState.hpp`
+- **.operator==()** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **docked** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **h** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **node** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **w** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **x** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **y** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 
 ## Relationships
 
-- [Community 745](Community_745.md) (3 shared connections)
-- [Community 412](Community_412.md) (1 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
+- `src/gui/HeatMapWindowState.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

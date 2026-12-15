@@ -1,14 +1,14 @@
 # Community 315
 
-> 39 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **watchrange_logic.cpp** (35 connections) — `tests/watchrange_logic.cpp`
-- **check()** (16 connections) — `tests/watchrange_logic.cpp`
-- **testWatchRanges()** (16 connections) — `tests/watchrange_logic.cpp`
-- **boot()** (13 connections) — `tests/watchrange_logic.cpp`
+- **watchrange_logic.cpp** (32 connections) — `tests/watchrange_logic.cpp`
+- **check()** (13 connections) — `tests/watchrange_logic.cpp`
+- **testWatchRanges()** (13 connections) — `tests/watchrange_logic.cpp`
 - **runStops()** (11 connections) — `tests/watchrange_logic.cpp`
+- **boot()** (10 connections) — `tests/watchrange_logic.cpp`
 - **stopsAt()** (10 connections) — `tests/watchrange_logic.cpp`
 - **Prog** (9 connections) — `tests/watchrange_logic.cpp`
 - **withRange()** (9 connections) — `tests/watchrange_logic.cpp`
@@ -23,25 +23,23 @@
 - **testWrapRefused()** (6 connections) — `tests/watchrange_logic.cpp`
 - **vector** (6 connections)
 - **testBounds()** (5 connections) — `tests/watchrange_logic.cpp`
-- **testConditionalBreakpoint()** (5 connections) — `tests/watchrange_logic.cpp`
-- **testStepOut()** (5 connections) — `tests/watchrange_logic.cpp`
-- **testStepOver()** (5 connections) — `tests/watchrange_logic.cpp`
 - **timedFrames()** (5 connections) — `tests/watchrange_logic.cpp`
 - **testCost()** (4 connections) — `tests/watchrange_logic.cpp`
-- **pc** (4 connections) — `tests/watchrange_logic.cpp`
-- *... and 14 more nodes in this community*
+- **bootRom()** (3 connections) — `tests/watchrange_logic.cpp`
+- **loopProgram()** (3 connections) — `tests/watchrange_logic.cpp`
+- **testAddressOrSymbol()** (3 connections) — `tests/watchrange_logic.cpp`
+- **testMemorySearch()** (3 connections) — `tests/watchrange_logic.cpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
-- [Community 643](Community_643.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 - [Community 24](Community_24.md) (1 shared connections)
-- [Community 410](Community_410.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
 - [Community 416](Community_416.md) (1 shared connections)
 
 ## Source Files
@@ -50,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 124 (97%)
-- INFERRED: 4 (3%)
+- EXTRACTED: 109 (96%)
+- INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

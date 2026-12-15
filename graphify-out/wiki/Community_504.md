@@ -1,6 +1,6 @@
 # Community 504
 
-> 58 nodes
+> 57 nodes
 
 ## Key Concepts
 
@@ -14,7 +14,6 @@
 - **.afterLoad()** (6 connections) — `src/core/NatFeats.hpp`
 - **copyText()** (6 connections) — `src/core/NatFeats.cpp`
 - **readString()** (5 connections) — `src/core/NatFeats.cpp`
-- **toHost()** (5 connections) — `src/core/NatFeats.cpp`
 - **string** (5 connections)
 - **NfArgs** (5 connections)
 - **Clip** (4 connections) — `src/core/NatFeats.hpp`
@@ -29,22 +28,23 @@
 - **NfHostFs** (2 connections) — `src/core/NatFeats.hpp`
 - **NfVdi** (2 connections) — `src/core/NatFeats.hpp`
 - **.irq()** (2 connections) — `src/core/NatFeats.hpp`
-- *... and 33 more nodes in this community*
+- **.operator[]()** (2 connections) — `src/core/NfArgs.hpp`
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (12 shared connections)
+- [Community 319](Community_319.md) (11 shared connections)
 - [Community 79](Community_79.md) (7 shared connections)
-- [Community 643](Community_643.md) (6 shared connections)
-- [Community 58](Community_58.md) (4 shared connections)
+- [Community 573](Community_573.md) (6 shared connections)
+- [Community 58](Community_58.md) (3 shared connections)
 - [Community 291](Community_291.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
+- [Community 88](Community_88.md) (2 shared connections)
+- [Community 187](Community_187.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 90 (72%)
-- INFERRED: 35 (28%)
+- EXTRACTED: 89 (73%)
+- INFERRED: 33 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

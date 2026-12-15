@@ -4,41 +4,37 @@
 
 ## Key Concepts
 
-- **whenUnparked()** (17 connections) — `src/web/main_web.cpp`
-- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
-- **Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30)** (5 connections) — `CHANGELOG.md`
-- **neost_hard_reset()** (4 connections) — `src/web/main_web.cpp`
-- **neost_reset()** (4 connections) — `src/web/main_web.cpp`
-- **neost_eject_hd()** (3 connections) — `src/web/main_web.cpp`
-- **neost_insert_cd()** (3 connections) — `src/web/main_web.cpp`
-- **neost_mount_hd()** (3 connections) — `src/web/main_web.cpp`
-- **neost_plug_port()** (3 connections) — `src/web/main_web.cpp`
-- **neost_press_port_button()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_cart_key()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_dongles()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_joy_deadzone()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_mono()** (3 connections) — `src/web/main_web.cpp`
-- **function** (2 connections)
+- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
+- **androidRamBytes()** (5 connections) — `src/android/AndroidRoms.hpp`
+- **androidTtRamBytes()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **size_t** (2 connections)
+- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
+- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconOutput** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttFastRam** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttHd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttMem** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttOutput** (1 connections) — `src/android/AndroidRoms.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (24 shared connections)
-- [Community 632](Community_632.md) (2 shared connections)
-- [Community 683](Community_683.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 95](Community_95.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
+- [Community 423](Community_423.md) (7 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/web/main_web.cpp`
+- `src/android/AndroidRoms.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (90%)
-- INFERRED: 5 (10%)
+- EXTRACTED: 24 (92%)
+- INFERRED: 2 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

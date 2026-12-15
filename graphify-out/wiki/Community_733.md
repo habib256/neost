@@ -4,22 +4,22 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **.equal()** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **count** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **KioskKey** (5 connections) — `src/gui/KioskMenu.hpp`
+- **kind** (1 connections) — `src/gui/KioskMenu.hpp`
+- **label** (1 connections) — `src/gui/KioskMenu.hpp`
+- **scancode** (1 connections) — `src/gui/KioskMenu.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/acsi_capacity_limit_logic.cpp`
+- `src/gui/KioskMenu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

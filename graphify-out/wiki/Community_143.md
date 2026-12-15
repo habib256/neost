@@ -1,51 +1,55 @@
 # Community 143
 
-> 41 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **osk_core()** (17 connections) — `tools/run_libretro.py`
-- **osk_typed()** (17 connections) — `tools/run_libretro.py`
-- **osk_parts()** (10 connections) — `tools/run_libretro.py`
-- **play()** (10 connections) — `tools/run_libretro.py`
-- **case_osk_runahead()** (8 connections) — `tools/run_libretro.py`
-- **osk_script()** (7 connections) — `tools/run_libretro.py`
-- **case_osk_help_release()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_one_shot()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_state()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_timing()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_type()** (6 connections) — `tools/run_libretro.py`
-- **case_state_callback_key()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_closed_image()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_help_pause()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_media_menu()** (5 connections) — `tools/run_libretro.py`
-- **case_keyboard_shared_make()** (4 connections) — `tools/run_libretro.py`
-- **case_osk_layout()** (4 connections) — `tools/run_libretro.py`
-- **show_and_type()** (4 connections) — `tools/run_libretro.py`
-- **case_osk_pointer()** (4 connections) — `tools/run_libretro.py`
-- **case_mouse_held_across_reset()** (3 connections) — `tools/run_libretro.py`
-- **after()** (2 connections) — `tools/run_libretro.py`
-- **block()** (2 connections) — `tools/run_libretro.py`
-- **hold()** (2 connections) — `tools/run_libretro.py`
-- **Un bouton et la touche hôte qui se recouvrent ne tapent qu'un seul caractère.** (1 connections) — `tools/run_libretro.py`
-- **Caractères rangés par le programme témoin (la plus longue des copies en RAM).** (1 connections) — `tools/run_libretro.py`
-- *... and 16 more nodes in this community*
+- **.checkArea()** (19 connections) — `src/io/GemdosHd.hpp`
+- **ProcPaths** (11 connections) — `src/io/GemdosHd.hpp`
+- **.readLong()** (11 connections) — `src/io/GemdosHd.hpp`
+- **.ensureEntry()** (10 connections) — `src/io/GemdosHd.hpp`
+- **.chainEntry()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.currentBasepage()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.procEntry()** (7 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::reapDead()** (7 connections) — `src/io/GemdosHd.cpp`
+- **ForcedHandle** (6 connections) — `src/io/GemdosHd.hpp`
+- **.effectiveState()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.freezeChildren()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.readByte()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.setCurrentPath()** (6 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::currentDrive()** (6 connections) — `src/io/GemdosHd.cpp`
+- **.backingHandle()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.currentPath()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::currentBasepage()** (4 connections) — `src/io/GemdosHd.cpp`
+- **.getValidFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (22 shared connections)
-- [Community 176](Community_176.md) (6 shared connections)
-- [Community 579](Community_579.md) (3 shared connections)
-- [Community 140](Community_140.md) (2 shared connections)
+- [Community 200](Community_200.md) (29 shared connections)
+- [Community 17](Community_17.md) (27 shared connections)
+- [Community 9](Community_9.md) (5 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
+- [Community 381](Community_381.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 98 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 79 (65%)
+- INFERRED: 43 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

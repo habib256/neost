@@ -1,78 +1,65 @@
 # Community 19
 
-> 229 nodes
+> 81 nodes
 
 ## Key Concepts
 
-- **struct** (234 connections)
-- **.code()** (75 connections) — `tools/run_falcon_dsp.py`
-- **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
-- **D56** (28 connections) — `tools/run_falcon_dsp.py`
-- **main()** (20 connections) — `tools/run_falcon_dsp.py`
-- **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
-- **.label()** (12 connections) — `tools/run_falcon_dsp.py`
-- **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
-- **.jmp()** (11 connections) — `tools/run_falcon_dsp.py`
-- **.wait()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_burst()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_emit()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p1()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
-- **.alu()** (10 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p5()** (10 connections) — `tools/run_falcon_dsp.py`
-- **make_cycle_bench.py** (10 connections) — `tools/make_cycle_bench.py`
-- **make_floppy.py** (10 connections) — `tools/make_floppy.py`
-- **.to_htx()** (9 connections) — `tools/run_falcon_dsp.py`
-- **appimage_ls.py** (9 connections) — `tools/appimage_ls.py`
-- **fix_short_reloc.py** (9 connections) — `tools/fix_short_reloc.py`
-- **make_freqswitch_test.py** (9 connections) — `tools/make_freqswitch_test.py`
-- *... and 204 more nodes in this community*
+- **run_stcpu_shifter.py** (28 connections) — `tools/run_stcpu_shifter.py`
+- **P** (26 connections) — `tools/make_stcpu_rom.py`
+- **run_stcpu_lines.py** (22 connections) — `tools/run_stcpu_lines.py`
+- **run_stcpu_raster.py** (21 connections) — `tools/run_stcpu_raster.py`
+- **run_stcpu_counter.py** (18 connections) — `tools/run_stcpu_counter.py`
+- **make_stcpu_rom.py** (17 connections) — `tools/make_stcpu_rom.py`
+- **movebi()** (16 connections) — `tools/make_stcpu_rom.py`
+- **audit_vbl_witness.py** (16 connections) — `tools/audit_vbl_witness.py`
+- **run_stcpu_bench.py** (14 connections) — `tools/run_stcpu_bench.py`
+- **run_stcpu_counter_write.py** (14 connections) — `tools/run_stcpu_counter_write.py`
+- **run_vbl_entry_probe.py** (14 connections) — `tools/run_vbl_entry_probe.py`
+- **main()** (11 connections) — `tools/audit_vbl_witness.py`
+- **build_stcpu_bench.py** (11 connections) — `tools/build_stcpu_bench.py`
+- **capture()** (10 connections) — `tools/run_stcpu_shifter.py`
+- **main()** (9 connections) — `tools/run_stcpu_bench.py`
+- **main()** (9 connections) — `tools/run_stcpu_raster.py`
+- **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
+- **verdict()** (8 connections) — `tools/run_stcpu_lines.py`
+- **read_ppm()** (8 connections) — `tools/run_stcpu_raster.py`
+- **build()** (7 connections) — `tools/build_stcpu_bench.py`
+- **one()** (7 connections) — `tools/run_stcpu_raster.py`
+- **probe_frame()** (7 connections) — `tools/run_stcpu_raster.py`
+- **make_stcpu_snd.py** (7 connections) — `tools/make_stcpu_snd.py`
+- **check_dma_sound()** (6 connections) — `tools/run_stcpu_bench.py`
+- **measure()** (6 connections) — `tools/run_stcpu_counter.py`
+- *... and 56 more nodes in this community*
 
 ## Relationships
 
-- [Community 389](Community_389.md) (45 shared connections)
-- [Community 139](Community_139.md) (25 shared connections)
-- [Community 32](Community_32.md) (19 shared connections)
-- [Community 42](Community_42.md) (17 shared connections)
-- [Community 3](Community_3.md) (17 shared connections)
-- [Community 204](Community_204.md) (14 shared connections)
-- [Community 565](Community_565.md) (10 shared connections)
-- [Community 206](Community_206.md) (10 shared connections)
-- [Community 108](Community_108.md) (7 shared connections)
-- [Community 61](Community_61.md) (7 shared connections)
-- [Community 23](Community_23.md) (6 shared connections)
-- [Community 327](Community_327.md) (6 shared connections)
+- [Community 565](Community_565.md) (49 shared connections)
+- [Community 3](Community_3.md) (24 shared connections)
+- [Community 32](Community_32.md) (22 shared connections)
+- [Community 478](Community_478.md) (16 shared connections)
+- [Community 244](Community_244.md) (8 shared connections)
+- [Community 42](Community_42.md) (8 shared connections)
+- [Community 327](Community_327.md) (4 shared connections)
 
 ## Source Files
 
-- `tools/appimage_ls.py`
-- `tools/check_icon_glyphs.py`
-- `tools/check_net_helpers.py`
-- `tools/fix_short_reloc.py`
-- `tools/make_blankline_test.py`
-- `tools/make_blitter_test.py`
-- `tools/make_cycle_bench.py`
-- `tools/make_digidrum_test.py`
-- `tools/make_dmasnd_poll_test.py`
-- `tools/make_dmasnd_test.py`
-- `tools/make_doublerez_test.py`
-- `tools/make_floppy.py`
-- `tools/make_freqswitch_test.py`
-- `tools/make_mfp_poll_test.py`
-- `tools/make_overscan_lr.py`
-- `tools/make_overscan_test.py`
-- `tools/make_poll_entry_test.py`
-- `tools/make_poll_test.py`
-- `tools/make_respulse_test.py`
-- `tools/make_rtl_screen.py`
+- `tools/audit_vbl_witness.py`
+- `tools/build_stcpu_bench.py`
+- `tools/make_stcpu_rom.py`
+- `tools/make_stcpu_snd.py`
+- `tools/run_stcpu_bench.py`
+- `tools/run_stcpu_counter.py`
+- `tools/run_stcpu_counter_write.py`
+- `tools/run_stcpu_lines.py`
+- `tools/run_stcpu_raster.py`
+- `tools/run_stcpu_shifter.py`
+- `tools/run_vbl_entry_probe.py`
+- `tools/test_stcpu_driver.py`
 
 ## Audit Trail
 
-- EXTRACTED: 588 (80%)
-- INFERRED: 150 (20%)
+- EXTRACTED: 293 (97%)
+- INFERRED: 8 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

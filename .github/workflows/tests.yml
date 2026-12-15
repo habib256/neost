@@ -331,6 +331,11 @@ jobs:
           cmp /tmp/gui.ppm /tmp/cli.ppm
           echo "GUI == headless (bit-exact)"
 
+      - name: Zoom de l’interface sur les grands écrans
+        run: |
+          xvfb-run -a -s '-screen 0 3450x1491x24' python3 tools/run_gui_windows.py ./build/neost --interface-zoom 140
+          xvfb-run -a -s '-screen 0 3840x2160x24' python3 tools/run_gui_windows.py ./build/neost --interface-zoom 200
+
       - name: Capture en artefact en cas d'échec
         if: failure()
         uses: actions/upload-artifact@v4

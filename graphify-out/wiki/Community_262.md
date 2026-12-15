@@ -1,55 +1,55 @@
 # Community 262
 
-> 23 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **SizeT** (19 connections) — `extern/lzma/7zTypes.h`
-- **Lzma2Dec.c** (14 connections) — `extern/lzma/Lzma2Dec.c`
-- **Lzma2Dec_DecodeToDic()** (13 connections) — `extern/lzma/Lzma2Dec.c`
-- **Lzma2Decode()** (10 connections) — `extern/lzma/Lzma2Dec.c`
-- **Byte** (9 connections)
-- **Lzma2Dec_AllocateProbs()** (8 connections) — `extern/lzma/Lzma2Dec.c`
-- **Lzma2Dec_DecodeToBuf()** (8 connections) — `extern/lzma/Lzma2Dec.c`
-- **CLzma2Dec** (7 connections)
-- **Lzma2Dec_Allocate()** (6 connections) — `extern/lzma/Lzma2Dec.c`
-- **Lzma2Dec_Parse()** (6 connections) — `extern/lzma/Lzma2Dec.c`
-- **Lzma2Dec_Init()** (5 connections) — `extern/lzma/Lzma2Dec.c`
-- **Lzma2Dec_UpdateState()** (5 connections) — `extern/lzma/Lzma2Dec.c`
-- **LzmaDec_UpdateWithUncompressed()** (5 connections) — `extern/lzma/Lzma2Dec.c`
-- **Delta.c** (5 connections) — `extern/lzma/Delta.c`
-- **Delta_Decode()** (3 connections) — `extern/lzma/Delta.c`
-- **Delta_Encode()** (3 connections) — `extern/lzma/Delta.c`
-- **Lzma2Dec_GetOldProps()** (3 connections) — `extern/lzma/Lzma2Dec.c`
-- **Byte** (3 connections)
-- **Delta.h** (3 connections) — `extern/lzma/Delta.h`
-- **ELzmaFinishMode** (3 connections)
-- **ELzmaStatus** (3 connections)
-- **Delta_Init()** (2 connections) — `extern/lzma/Delta.c`
-- **CLzmaDec** (1 connections)
+- **adoptStateMachine()** (18 connections) — `src/libretro/neost_libretro.cpp`
+- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_unserialize()** (16 connections) — `src/libretro/neost_libretro.cpp`
+- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **size_t** (10 connections)
+- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **parseRam()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **restoreAudioFilter()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ramForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **restarts** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **rom** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **tosOverride** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **triedTos** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **valid** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 74](Community_74.md) (9 shared connections)
-- [Community 87](Community_87.md) (9 shared connections)
-- [Community 164](Community_164.md) (8 shared connections)
-- [Community 101](Community_101.md) (4 shared connections)
-- [Community 285](Community_285.md) (3 shared connections)
-- [Community 305](Community_305.md) (1 shared connections)
-- [Community 123](Community_123.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 655](Community_655.md) (16 shared connections)
+- [Community 545](Community_545.md) (14 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 187](Community_187.md) (6 shared connections)
+- [Community 273](Community_273.md) (3 shared connections)
+- [Community 694](Community_694.md) (3 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 296](Community_296.md) (2 shared connections)
+- [Community 726](Community_726.md) (2 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zTypes.h`
-- `extern/lzma/Delta.c`
-- `extern/lzma/Delta.h`
-- `extern/lzma/Lzma2Dec.c`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 83 (92%)
-- INFERRED: 7 (8%)
+- EXTRACTED: 69 (78%)
+- INFERRED: 20 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

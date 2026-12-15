@@ -1,11 +1,11 @@
 # Community 79
 
-> 79 nodes
+> 72 nodes
 
 ## Key Concepts
 
 - **NfHostFs.cpp** (71 connections) — `src/core/NfHostFs.cpp`
-- **state_** (43 connections) — `src/core/NfHostFs.hpp`
+- **state_** (42 connections) — `src/core/NfHostFs.hpp`
 - **.device()** (27 connections) — `src/core/NfHostFs.cpp`
 - **.xfs()** (24 connections) — `src/core/NfHostFs.cpp`
 - **.move()** (22 connections) — `src/core/NfHostFs.cpp`
@@ -29,7 +29,7 @@
 - **NativeHandle** (10 connections) — `src/core/NfHostFs.cpp`
 - **.init()** (9 connections) — `src/core/NfHostFs.cpp`
 - **.mount()** (9 connections) — `src/core/NfHostFs.hpp`
-- *... and 54 more nodes in this community*
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
@@ -39,21 +39,22 @@
 - [Community 504](Community_504.md) (7 shared connections)
 - [Community 2](Community_2.md) (5 shared connections)
 - [Community 537](Community_537.md) (5 shared connections)
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 196](Community_196.md) (4 shared connections)
 - [Community 200](Community_200.md) (3 shared connections)
-- [Community 643](Community_643.md) (2 shared connections)
+- [Community 182](Community_182.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
-- [Community 779](Community_779.md) (2 shared connections)
 
 ## Source Files
 
+- `src/core/NatFeats.cpp`
 - `src/core/NfHostFs.cpp`
 - `src/core/NfHostFs.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 327 (92%)
+- EXTRACTED: 323 (92%)
 - INFERRED: 30 (8%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,49 +1,34 @@
 # Community 248
 
-> 24 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
-- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
-- **Blitter** (2 connections)
-- **Bus** (2 connections)
-- **Cpu68k** (2 connections)
-- **Scheduler** (2 connections)
-- **Mfp** (1 connections)
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeBeforeService** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **HeldKeys** (8 connections) — `src/gui/StKeys.hpp`
+- **DesktopKeyboard** (6 connections) — `src/gui/StKeys.hpp`
+- **.event()** (5 connections) — `src/gui/StKeys.hpp`
+- **.onScreen()** (2 connections) — `src/gui/StKeys.hpp`
+- **.physical()** (2 connections) — `src/gui/StKeys.hpp`
+- **.press()** (2 connections) — `src/gui/StKeys.hpp`
+- **.held()** (1 connections) — `src/gui/StKeys.hpp`
+- **.release()** (1 connections) — `src/gui/StKeys.hpp`
+- **array** (1 connections)
+- **KeyCount** (1 connections)
+- **held_** (1 connections) — `src/gui/StKeys.hpp`
 
 ## Relationships
 
-- [Community 472](Community_472.md) (4 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_rmw_logic.cpp`
+- `src/gui/StKeys.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
+- EXTRACTED: 17 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,6 +1,6 @@
 # Community 170
 
-> 37 nodes
+> 41 nodes
 
 ## Key Concepts
 
@@ -23,28 +23,28 @@
 - **check()** (11 connections) — `tests/videl_logic.cpp`
 - **testRegisters()** (11 connections) — `tests/videl_logic.cpp`
 - **w16()** (11 connections) — `tests/videl_logic.cpp`
+- **.read8()** (10 connections) — `src/core/Videl.hpp`
+- **.serialize()** (10 connections) — `src/core/Videl.hpp`
 - **.pictureWidth()** (10 connections) — `src/core/Videl.hpp`
 - **checkMode()** (10 connections) — `tests/videl_logic.cpp`
 - **testFraming()** (10 connections) — `tests/videl_logic.cpp`
 - **w8()** (9 connections) — `tests/videl_logic.cpp`
-- **.setMonitor()** (8 connections) — `src/core/Videl.hpp`
-- **Shifter::beginVidelFrame()** (7 connections) — `src/core/Shifter.cpp`
-- *... and 12 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 162](Community_162.md) (22 shared connections)
-- [Community 20](Community_20.md) (18 shared connections)
-- [Community 24](Community_24.md) (10 shared connections)
+- [Community 162](Community_162.md) (27 shared connections)
+- [Community 20](Community_20.md) (21 shared connections)
 - [Community 303](Community_303.md) (8 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 193](Community_193.md) (4 shared connections)
-- [Community 282](Community_282.md) (4 shared connections)
+- [Community 472](Community_472.md) (8 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 193](Community_193.md) (3 shared connections)
+- [Community 357](Community_357.md) (3 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
 - [Community 14](Community_14.md) (3 shared connections)
 - [Community 597](Community_597.md) (3 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 316](Community_316.md) (2 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 138 (55%)
-- INFERRED: 112 (45%)
+- EXTRACTED: 144 (54%)
+- INFERRED: 121 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

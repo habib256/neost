@@ -1,37 +1,45 @@
 # Community 587
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **DateTime** (2 connections)
-- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **Rtc** (1 connections)
+- **main()** (19 connections) — `tests/hayes_modem_logic.cpp`
+- **.setConnectorForTest()** (4 connections) — `src/net/HayesModem.hpp`
+- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
+- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
+- **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
+- **.connected()** (2 connections) — `src/net/HayesModem.hpp`
+- **.dataMode()** (2 connections) — `src/net/HayesModem.hpp`
+- **.ringing()** (2 connections) — `src/net/HayesModem.hpp`
+- **expect()** (2 connections) — `tests/hayes_modem_logic.cpp`
+- **Connector** (1 connections)
 
 ## Relationships
 
-- [Community 177](Community_177.md) (4 shared connections)
-- [Community 182](Community_182.md) (4 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 56](Community_56.md) (5 shared connections)
+- [Community 264](Community_264.md) (4 shared connections)
+- [Community 196](Community_196.md) (4 shared connections)
+- [Community 226](Community_226.md) (2 shared connections)
+- [Community 442](Community_442.md) (2 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 227](Community_227.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 670](Community_670.md) (1 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/rtc_long_elapsed_logic.cpp`
+- `src/io/Scc.hpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
+- `tests/hayes_modem_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (65%)
-- INFERRED: 9 (35%)
+- EXTRACTED: 17 (53%)
+- INFERRED: 15 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,30 +1,27 @@
 # Community 691
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
-- **.test_detach_keeps_short_note_playable()** (2 connections) — `tools/check_compare_titles.py`
-- **.test_detach_unison_keeps_final_release_velocity()** (2 connections) — `tools/check_compare_titles.py`
-- **is_off()** (2 connections) — `tools/midi_simplify.py`
-- **rank()** (2 connections) — `tools/midi_simplify.py`
-- **is_on()** (1 connections) — `tools/midi_simplify.py`
-- **Rend le flux de notes « monophonique par hauteur », comme le jouait un…** (1 connections) — `tools/midi_simplify.py`
+- **retro_exec_mem_alloc** (6 connections) — `src/libretro/libretro.h`
+- **mode** (1 connections) — `src/libretro/libretro.h`
+- **rw** (1 connections) — `src/libretro/libretro.h`
+- **rx** (1 connections) — `src/libretro/libretro.h`
+- **size** (1 connections) — `src/libretro/libretro.h`
+- **version** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 48](Community_48.md) (3 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/midi_simplify.py`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

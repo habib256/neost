@@ -1,43 +1,43 @@
 # Community 392
 
-> 18 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **LibraryDrive** (15 connections) — `src/gui/MediaPages.cpp`
-- **LibraryMedia** (10 connections) — `src/gui/MediaPages.cpp`
-- **cd** (1 connections) — `src/gui/MediaPages.cpp`
-- **connect** (1 connections) — `src/gui/MediaPages.cpp`
-- **eject** (1 connections) — `src/gui/MediaPages.cpp`
-- **floppy** (1 connections) — `src/gui/MediaPages.cpp`
-- **locked** (1 connections) — `src/gui/MediaPages.cpp`
-- **media** (1 connections) — `src/gui/MediaPages.cpp`
-- **mount** (1 connections) — `src/gui/MediaPages.cpp`
-- **mounted** (1 connections) — `src/gui/MediaPages.cpp`
-- **name** (1 connections) — `src/gui/MediaPages.cpp`
-- **All** (1 connections) — `src/gui/MediaPages.cpp`
-- **Archive** (1 connections) — `src/gui/MediaPages.cpp`
-- **Cartridge** (1 connections) — `src/gui/MediaPages.cpp`
-- **Cd** (1 connections) — `src/gui/MediaPages.cpp`
-- **Floppy** (1 connections) — `src/gui/MediaPages.cpp`
-- **Gemdos** (1 connections) — `src/gui/MediaPages.cpp`
-- **HardDisk** (1 connections) — `src/gui/MediaPages.cpp`
+- **GemdosContent** (26 connections) — `src/io/GemdosContent.hpp`
+- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
+- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
+- **string** (3 connections)
+- **.bytesRead()** (2 connections) — `src/io/GemdosContent.hpp`
+- **.replacedAll()** (1 connections) — `src/io/GemdosContent.hpp`
+- **.GuestEdit()** (1 connections) — `src/io/GemdosContent.hpp`
+- **.operator=()** (1 connections) — `src/io/GemdosContent.hpp`
+- **map** (1 connections)
+- **size_t** (1 connections)
+- **clock_** (1 connections) — `src/io/GemdosContent.hpp`
+- **files_** (1 connections) — `src/io/GemdosContent.hpp`
+- **path_** (1 connections) — `src/io/GemdosContent.hpp`
+- **kMaxContents** (1 connections) — `src/io/GemdosContent.hpp`
+- **kMaxFiles** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 793](Community_793.md) (1 shared connections)
-- [Community 462](Community_462.md) (1 shared connections)
+- [Community 333](Community_333.md) (10 shared connections)
+- [Community 90](Community_90.md) (2 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 585](Community_585.md) (1 shared connections)
+- [Community 96](Community_96.md) (1 shared connections)
+- [Community 705](Community_705.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/MediaPages.cpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 31 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

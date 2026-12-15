@@ -1,29 +1,29 @@
 # Community 740
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **free_program()** (7 connections) — `tools/run_libretro.py`
-- **bars_program()** (3 connections) — `tools/run_libretro.py`
-- **Dossier BARS_L/ et archive BARS_L.ZIP : programme, données et texte, comme un…** (1 connections) — `tools/run_libretro.py`
-- **Programme GEMDOS libre de `size` octets : seize couleurs en barres verticales,…** (1 connections) — `tools/run_libretro.py`
+- **assemble()** (7 connections) — `tools/run_falcon_dsp.py`
+- **emit()** (3 connections) — `tools/run_falcon_dsp.py`
+- **pcrel()** (3 connections) — `tools/run_falcon_dsp.py`
+- **xbios()** (2 connections) — `tools/run_falcon_dsp.py`
+- **Texte du PRG (mots 68000), adresses PC-relatives résolues ici.** (1 connections) — `tools/run_falcon_dsp.py`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 140](Community_140.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
+- [Community 117](Community_117.md) (2 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tools/run_falcon_dsp.py`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

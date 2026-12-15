@@ -1,42 +1,41 @@
 # Community 611
 
-> 10 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
-- **vector** (7 connections)
-- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
-- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
-- **.sttBytes()** (2 connections) — `src/io/StxImage.hpp`
-- **data** (2 connections) — `src/io/StxImage.hpp`
-- **bytes** (1 connections) — `src/io/StxImage.hpp`
-- **present** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
+- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
+- **follow()** (8 connections) — `tests/hog_rig.hpp`
+- **unpark()** (7 connections) — `tests/hog_rig.hpp`
+- **park()** (6 connections) — `tests/hog_rig.hpp`
+- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
+- **bare()** (5 connections) — `tests/hog_rig.hpp`
+- **boot()** (5 connections) — `tests/hog_rig.hpp`
+- **Machine** (5 connections)
+- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
+- **resign()** (3 connections) — `tests/hog_rig.hpp`
+- **vector** (3 connections)
+- **unique_ptr** (2 connections)
 
 ## Relationships
 
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 152](Community_152.md) (2 shared connections)
-- [Community 759](Community_759.md) (1 shared connections)
-- [Community 470](Community_470.md) (1 shared connections)
-- [Community 690](Community_690.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
-- [Community 562](Community_562.md) (1 shared connections)
-- [Community 287](Community_287.md) (1 shared connections)
+- [Community 777](Community_777.md) (5 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
 - [Community 24](Community_24.md) (1 shared connections)
-- [Community 539](Community_539.md) (1 shared connections)
-- [Community 233](Community_233.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `tests/hog_rig.hpp`
+- `tests/state_refusal_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (79%)
-- INFERRED: 5 (21%)
+- EXTRACTED: 28 (65%)
+- INFERRED: 15 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

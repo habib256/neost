@@ -1,25 +1,32 @@
 # Community 744
 
-> 4 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **case_touch_mouse_handoff()** (5 connections) — `tools/run_libretro.py`
-- **early_frame()** (1 connections) — `tools/run_libretro.py`
-- **left_down()** (1 connections) — `tools/run_libretro.py`
-- **La souris relative reste disponible avant GEM et reprend le bouton au…** (1 connections) — `tools/run_libretro.py`
+- **HostFile.cpp** (11 connections) — `src/util/HostFile.cpp`
+- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
+- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
+- **string** (4 connections)
+- **probeWritableDirectory()** (3 connections) — `src/util/HostFile.cpp`
+- **ownerWritable()** (2 connections) — `src/util/HostFile.cpp`
+- **sameFile()** (2 connections) — `src/util/HostFile.cpp`
+- **size_t** (1 connections)
+- **error_code** (1 connections)
+- **path** (1 connections)
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/util/HostFile.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 20 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

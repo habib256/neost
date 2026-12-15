@@ -1,31 +1,34 @@
 # Community 642
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Domain** (10 connections) — `src/core/Crossbar.hpp`
-- **clock** (1 connections) — `src/core/Crossbar.hpp`
-- **den** (1 connections) — `src/core/Crossbar.hpp`
-- **epoch** (1 connections) — `src/core/Crossbar.hpp`
-- **n** (1 connections) — `src/core/Crossbar.hpp`
-- **num** (1 connections) — `src/core/Crossbar.hpp`
-- **slot** (1 connections) — `src/core/Crossbar.hpp`
-- **ticks** (1 connections) — `src/core/Crossbar.hpp`
-- **words** (1 connections) — `src/core/Crossbar.hpp`
+- **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
+- **.write()** (2 connections) — `tests/psg_reset_logic.cpp`
+- **vector** (1 connections)
+- **Bus** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/psg_reset_logic.cpp`
+- **portACalls** (1 connections) — `tests/psg_reset_logic.cpp`
+- **portBCalls** (1 connections) — `tests/psg_reset_logic.cpp`
+- **printed** (1 connections) — `tests/psg_reset_logic.cpp`
+- **psg** (1 connections) — `tests/psg_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `tests/psg_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

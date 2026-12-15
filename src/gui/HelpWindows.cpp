@@ -31,6 +31,7 @@ void drawShortcutsWindow(App& A) {
         {"Screen and mouse", "Click", "on the Atari's screen: give it the mouse"},
         {"Screen and mouse", "Middle click", "take the mouse back, or give it to the Atari"},
         {"Screen and mouse", "Ctrl+Alt+G", "the same, without a middle button"},
+        {"Screen and mouse", "Ctrl+Alt+0", "reset the interface zoom to 100%"},
         {"Keyboard", "F11", "play with the arrows and the right Alt key as a joystick"},
         {"Keyboard", "F1 to F10", "go to the Atari"},
         {"Kiosk", "Ctrl+Alt+F", "enter or leave kiosk mode"},

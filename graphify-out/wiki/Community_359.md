@@ -1,41 +1,46 @@
 # Community 359
 
-> 19 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **DebugView** (19 connections) — `src/io/Ncr5380.hpp`
-- **array** (2 connections)
-- **arbitration** (1 connections) — `src/io/Ncr5380.hpp`
-- **busyError** (1 connections) — `src/io/Ncr5380.hpp`
-- **cdb** (1 connections) — `src/io/Ncr5380.hpp`
-- **endOfDma** (1 connections) — `src/io/Ncr5380.hpp`
-- **icr** (1 connections) — `src/io/Ncr5380.hpp`
-- **initiatorMask** (1 connections) — `src/io/Ncr5380.hpp`
-- **input** (1 connections) — `src/io/Ncr5380.hpp`
-- **irq** (1 connections) — `src/io/Ncr5380.hpp`
-- **mode** (1 connections) — `src/io/Ncr5380.hpp`
-- **offset** (1 connections) — `src/io/Ncr5380.hpp`
-- **opcode** (1 connections) — `src/io/Ncr5380.hpp`
-- **output** (1 connections) — `src/io/Ncr5380.hpp`
-- **phase** (1 connections) — `src/io/Ncr5380.hpp`
-- **selectEnable** (1 connections) — `src/io/Ncr5380.hpp`
-- **selecting** (1 connections) — `src/io/Ncr5380.hpp`
-- **target** (1 connections) — `src/io/Ncr5380.hpp`
-- **tcr** (1 connections) — `src/io/Ncr5380.hpp`
+- **CellRef** (18 connections) — `src/core/HeatMapView.hpp`
+- **CellRange** (14 connections) — `src/core/HeatMapView.hpp`
+- **RangeSummary** (8 connections) — `src/core/HeatMapView.hpp`
+- **summarizeRange()** (8 connections) — `src/core/HeatMapView.cpp`
+- **spanCells()** (6 connections) — `src/core/HeatMapView.cpp`
+- **.cells()** (3 connections) — `src/core/HeatMapView.hpp`
+- **hi** (1 connections) — `src/core/HeatMapView.hpp`
+- **lo** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **valid** (1 connections) — `src/core/HeatMapView.hpp`
+- **cell** (1 connections) — `src/core/HeatMapView.hpp`
+- **column** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **anyTouched** (1 connections) — `src/core/HeatMapView.hpp`
+- **cells** (1 connections) — `src/core/HeatMapView.hpp`
+- **counts** (1 connections) — `src/core/HeatMapView.hpp`
+- **touched** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 548](Community_548.md) (2 shared connections)
+- [Community 18](Community_18.md) (9 shared connections)
+- [Community 745](Community_745.md) (7 shared connections)
+- [Community 573](Community_573.md) (6 shared connections)
+- [Community 121](Community_121.md) (5 shared connections)
+- [Community 60](Community_60.md) (3 shared connections)
+- [Community 221](Community_221.md) (3 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ncr5380.hpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 43 (84%)
+- INFERRED: 8 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

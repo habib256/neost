@@ -1,34 +1,30 @@
 # Community 564
 
-> 11 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **HeldKeys** (8 connections) — `src/gui/StKeys.hpp`
-- **DesktopKeyboard** (6 connections) — `src/gui/StKeys.hpp`
-- **.event()** (5 connections) — `src/gui/StKeys.hpp`
-- **.onScreen()** (2 connections) — `src/gui/StKeys.hpp`
-- **.physical()** (2 connections) — `src/gui/StKeys.hpp`
-- **.press()** (2 connections) — `src/gui/StKeys.hpp`
-- **.held()** (1 connections) — `src/gui/StKeys.hpp`
-- **.release()** (1 connections) — `src/gui/StKeys.hpp`
-- **array** (1 connections)
-- **KeyCount** (1 connections)
-- **held_** (1 connections) — `src/gui/StKeys.hpp`
+- **Item** (9 connections) — `src/gui/VideoRecorder.hpp`
+- **vector** (1 connections)
+- **frames** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **h** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **pcm** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **px** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **sx** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **sy** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **w** (1 connections) — `src/gui/VideoRecorder.hpp`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StKeys.hpp`
+- `src/gui/VideoRecorder.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

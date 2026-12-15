@@ -1,11 +1,10 @@
 # Community 225
 
-> 17 nodes
+> 16 nodes
 
 ## Key Concepts
 
 - **Falcon030** (18 connections) — `docs/FALCON_BRINGUP.md`
-- **Cycles de bus du 68030** (5 connections) — `docs/FALCON_BRINGUP.md`
 - **Falcon à 68040 générique** (4 connections) — `docs/FALCON_BRINGUP.md`
 - **Audio CD** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Démarrer jusqu’au bureau** (2 connections) — `docs/FALCON_BRINGUP.md`
@@ -24,14 +23,11 @@
 
 ## Relationships
 
-- [Community 167](Community_167.md) (1 shared connections)
-- [Community 112](Community_112.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 128](Community_128.md) (1 shared connections)
-- [Community 282](Community_282.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 - [Community 133](Community_133.md) (1 shared connections)
 - [Community 472](Community_472.md) (1 shared connections)
 - [Community 357](Community_357.md) (1 shared connections)
@@ -43,8 +39,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 23 (82%)
-- INFERRED: 5 (18%)
+- EXTRACTED: 23 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

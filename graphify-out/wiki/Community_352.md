@@ -1,17 +1,15 @@
 # Community 352
 
-> 41 nodes
+> 37 nodes
 
 ## Key Concepts
 
 - **Observe.hpp** (20 connections) — `src/headless/Observe.hpp`
-- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
 - **JoyScript.hpp** (16 connections) — `src/util/JoyScript.hpp`
 - **Options** (11 connections) — `src/headless/Server.hpp`
 - **ProbeSet** (11 connections) — `src/headless/Observe.hpp`
 - **ProbeSpec** (9 connections) — `src/headless/Observe.hpp`
 - **probeFields()** (8 connections) — `src/headless/Observe.hpp`
-- **Server.hpp** (7 connections) — `src/headless/Server.hpp`
 - **parse()** (6 connections) — `src/util/JoyScript.hpp`
 - **Machine** (6 connections)
 - **probeValue()** (5 connections) — `src/headless/Observe.hpp`
@@ -22,39 +20,37 @@
 - **ramHash()** (4 connections) — `src/headless/Observe.hpp`
 - **string** (4 connections)
 - **parseProbeSpec()** (3 connections) — `src/headless/Observe.hpp`
-- **csignal** (3 connections)
 - **bitFor()** (2 connections) — `src/util/JoyScript.hpp`
 - **hexDigit()** (2 connections) — `src/util/JoyScript.hpp`
 - **isBlank()** (2 connections) — `src/util/JoyScript.hpp`
 - **string** (2 connections)
 - **vector** (1 connections)
 - **function** (1 connections)
-- *... and 16 more nodes in this community*
+- **string** (1 connections)
+- **vector** (1 connections)
+- **hashRam** (1 connections) — `src/headless/Observe.hpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (11 shared connections)
-- [Community 381](Community_381.md) (9 shared connections)
-- [Community 405](Community_405.md) (8 shared connections)
-- [Community 47](Community_47.md) (3 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
+- [Community 573](Community_573.md) (12 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 186](Community_186.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 24](Community_24.md) (2 shared connections)
-- [Community 643](Community_643.md) (2 shared connections)
-- [Community 228](Community_228.md) (2 shared connections)
-- [Community 556](Community_556.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 - [Community 784](Community_784.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
 - `src/headless/Observe.hpp`
-- `src/headless/Server.cpp`
 - `src/headless/Server.hpp`
 - `src/util/JoyScript.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 106 (97%)
+- EXTRACTED: 83 (97%)
 - INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 

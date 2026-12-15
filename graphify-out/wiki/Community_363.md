@@ -1,45 +1,51 @@
 # Community 363
 
-> 20 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
-- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
-- **.data()** (3 connections) — `tests/fdc_acsi_logic.cpp`
-- **.ack()** (3 connections) — `tests/fdc_acsi_logic.cpp`
-- **.advance()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.start()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.irq()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **live** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **AudioMix.hpp** (17 connections) — `src/core/AudioMix.hpp`
+- **Audio.hpp** (15 connections) — `src/audio/Audio.hpp`
+- **Audio.hpp** (12 connections) — `src/audio/Audio.hpp`
+- **SampleRing.hpp** (10 connections) — `src/audio/SampleRing.hpp`
+- **AudioMix.hpp** (10 connections) — `src/core/AudioMix.hpp`
+- **FrameMixBuffers** (8 connections) — `src/core/AudioMix.hpp`
+- **GmSynth** (4 connections) — `src/audio/Audio.hpp`
+- **Mt32Synth** (4 connections) — `src/audio/Audio.hpp`
+- **Crossbar** (3 connections) — `src/core/AudioMix.hpp`
+- **DmaSound** (3 connections) — `src/audio/Audio.hpp`
+- **YM2149** (3 connections) — `src/audio/Audio.hpp`
+- **DmaSound** (2 connections) — `src/core/AudioMix.hpp`
+- **YM2149** (2 connections) — `src/core/AudioMix.hpp`
+- **vector** (1 connections)
+- **st** (1 connections) — `src/core/AudioMix.hpp`
+- **ym** (1 connections) — `src/core/AudioMix.hpp`
 
 ## Relationships
 
-- [Community 100](Community_100.md) (5 shared connections)
-- [Community 451](Community_451.md) (2 shared connections)
-- [Community 472](Community_472.md) (2 shared connections)
-- [Community 410](Community_410.md) (1 shared connections)
+- [Community 573](Community_573.md) (15 shared connections)
+- [Community 405](Community_405.md) (13 shared connections)
+- [Community 94](Community_94.md) (12 shared connections)
+- [Community 296](Community_296.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 299](Community_299.md) (1 shared connections)
+- [Community 655](Community_655.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_acsi_logic.cpp`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
+- `src/core/AudioMix.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 73 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

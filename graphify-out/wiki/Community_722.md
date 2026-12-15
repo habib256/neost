@@ -1,28 +1,45 @@
 # Community 722
 
-> 5 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
-- **_flopwr_twice_prg()** (3 connections) — `tools/run_libretro.py`
-- **until()** (1 connections) — `tools/run_libretro.py`
-- **Flopwr de `first` (piste 79, face 1, secteur 9) du lecteur `dev`, « ONE! » à…** (1 connections) — `tools/run_libretro.py`
-- **Écritures jetées puis gardées en cours de partie, en A puis en B : la copie…** (1 connections) — `tools/run_libretro.py`
+- **.setIdle()** (9 connections) — `src/io/Fpu.hpp`
+- **.read8()** (7 connections) — `src/io/Fpu.hpp`
+- **.write8()** (7 connections) — `src/io/Fpu.hpp`
+- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **.armOut()** (6 connections) — `src/io/Fpu.hpp`
+- **.reset()** (6 connections) — `src/io/Fpu.hpp`
+- **.restoreHeader()** (5 connections) — `src/io/Fpu.hpp`
+- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
+- **.rdFpu()** (3 connections) — `src/core/Bus.hpp`
+- **.wrFpu()** (3 connections) — `src/core/Bus.hpp`
+- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
+- **Machine** (2 connections)
+- **unique_ptr** (1 connections)
 
 ## Relationships
 
-- [Community 646](Community_646.md) (4 shared connections)
-- [Community 140](Community_140.md) (1 shared connections)
+- [Community 153](Community_153.md) (13 shared connections)
+- [Community 245](Community_245.md) (6 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 696](Community_696.md) (2 shared connections)
+- [Community 187](Community_187.md) (2 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/Bus.hpp`
+- `src/io/Fpu.hpp`
+- `tests/cpu_glue_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 32 (62%)
+- INFERRED: 20 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

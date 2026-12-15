@@ -1,29 +1,28 @@
 # Community 674
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **DateTime** (8 connections) — `src/io/Rtc.hpp`
-- **day** (1 connections) — `src/io/Rtc.hpp`
-- **hour** (1 connections) — `src/io/Rtc.hpp`
-- **min** (1 connections) — `src/io/Rtc.hpp`
-- **month** (1 connections) — `src/io/Rtc.hpp`
-- **sec** (1 connections) — `src/io/Rtc.hpp`
-- **wday** (1 connections) — `src/io/Rtc.hpp`
-- **year** (1 connections) — `src/io/Rtc.hpp`
+- **Phase** (7 connections) — `src/io/FalconIde.hpp`
+- **Busy** (1 connections) — `src/io/FalconIde.hpp`
+- **DataIn** (1 connections) — `src/io/FalconIde.hpp`
+- **DataOut** (1 connections) — `src/io/FalconIde.hpp`
+- **Idle** (1 connections) — `src/io/FalconIde.hpp`
+- **Packet** (1 connections) — `src/io/FalconIde.hpp`
 
 ## Relationships
 
-- [Community 177](Community_177.md) (1 shared connections)
+- [Community 217](Community_217.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Rtc.hpp`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

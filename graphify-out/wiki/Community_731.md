@@ -1,25 +1,26 @@
 # Community 731
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **retro_device_power** (4 connections) — `src/libretro/libretro.h`
-- **percent** (1 connections) — `src/libretro/libretro.h`
-- **seconds** (1 connections) — `src/libretro/libretro.h`
-- **state** (1 connections) — `src/libretro/libretro.h`
+- **Dest** (6 connections) — `src/core/Crossbar.hpp`
+- **Dac** (1 connections) — `src/core/Crossbar.hpp`
+- **DmaRecord** (1 connections) — `src/core/Crossbar.hpp`
+- **DspRecv** (1 connections) — `src/core/Crossbar.hpp`
+- **ExtOut** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

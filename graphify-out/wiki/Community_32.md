@@ -1,76 +1,71 @@
 # Community 32
 
-> 139 nodes
+> 172 nodes
 
 ## Key Concepts
 
-- **shutil** (130 connections)
+- **argparse** (204 connections)
+- **MeasurementCases** (42 connections) — `tools/check_compare_titles.py`
 - **compare_titles.py** (35 connections) — `tools/compare_titles.py`
-- **run_stcpu_shifter.py** (28 connections) — `tools/run_stcpu_shifter.py`
+- **run_ste_dma_audio.py** (28 connections) — `tools/run_ste_dma_audio.py`
 - **compare_sound.py** (27 connections) — `tools/compare_sound.py`
-- **P** (26 connections) — `tools/make_stcpu_rom.py`
-- **run_stcpu_lines.py** (22 connections) — `tools/run_stcpu_lines.py`
-- **run_stcpu_raster.py** (21 connections) — `tools/run_stcpu_raster.py`
 - **title_cmd.py** (21 connections) — `tools/title_cmd.py`
-- **run_gstmcu_bench.py** (19 connections) — `tools/run_gstmcu_bench.py`
-- **run_stcpu_counter.py** (18 connections) — `tools/run_stcpu_counter.py`
-- **make_stcpu_rom.py** (17 connections) — `tools/make_stcpu_rom.py`
-- **movebi()** (16 connections) — `tools/make_stcpu_rom.py`
+- **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
+- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
 - **concurrent_futures** (16 connections)
-- **make_stcpu_raster.py** (14 connections) — `tools/make_stcpu_raster.py`
-- **run_stcpu_bench.py** (14 connections) — `tools/run_stcpu_bench.py`
-- **run_stcpu_counter_write.py** (14 connections) — `tools/run_stcpu_counter_write.py`
+- **compare()** (13 connections) — `tools/compare_sound.py`
 - **main()** (12 connections) — `tools/check_compare_titles.py`
+- **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
 - **build_parser()** (11 connections) — `tools/title_cmd.py`
 - **one()** (11 connections) — `tools/compare_titles.py`
-- **build_stcpu_bench.py** (11 connections) — `tools/build_stcpu_bench.py`
+- **main()** (11 connections) — `tools/drive_oracle.py`
+- **test_replay()** (11 connections) — `tools/run_ste_dma_audio.py`
 - **hatari_shots()** (10 connections) — `tools/compare_titles.py`
 - **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
-- **capture()** (10 connections) — `tools/run_stcpu_shifter.py`
+- **read_smf()** (10 connections) — `tools/midi_compare.py`
+- **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
+- **parse()** (10 connections) — `tools/midi_simplify.py`
 - **neost_cmd()** (10 connections) — `tools/title_cmd.py`
+- **drive_oracle.py** (10 connections) — `tools/drive_oracle.py`
+- **.smf()** (9 connections) — `tools/check_compare_titles.py`
 - **main()** (9 connections) — `tools/compare_titles.py`
-- *... and 114 more nodes in this community*
+- *... and 147 more nodes in this community*
 
 ## Relationships
 
-- [Community 565](Community_565.md) (64 shared connections)
-- [Community 206](Community_206.md) (46 shared connections)
-- [Community 389](Community_389.md) (45 shared connections)
-- [Community 244](Community_244.md) (21 shared connections)
-- [Community 19](Community_19.md) (19 shared connections)
-- [Community 42](Community_42.md) (16 shared connections)
-- [Community 478](Community_478.md) (16 shared connections)
-- [Community 39](Community_39.md) (12 shared connections)
-- [Community 377](Community_377.md) (9 shared connections)
-- [Community 268](Community_268.md) (6 shared connections)
-- [Community 69](Community_69.md) (5 shared connections)
-- [Community 30](Community_30.md) (4 shared connections)
+- [Community 565](Community_565.md) (107 shared connections)
+- [Community 244](Community_244.md) (31 shared connections)
+- [Community 478](Community_478.md) (30 shared connections)
+- [Community 327](Community_327.md) (25 shared connections)
+- [Community 19](Community_19.md) (22 shared connections)
+- [Community 42](Community_42.md) (20 shared connections)
+- [Community 61](Community_61.md) (12 shared connections)
+- [Community 3](Community_3.md) (12 shared connections)
+- [Community 204](Community_204.md) (11 shared connections)
+- [Community 30](Community_30.md) (9 shared connections)
+- [Community 181](Community_181.md) (7 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
 
 ## Source Files
 
 - `docs/CASE_STUDIES.md`
-- `tools/build_stcpu_bench.py`
 - `tools/check_compare_titles.py`
+- `tools/check_warum_dsp_trace.py`
+- `tools/classify_selftests.py`
 - `tools/compare_sound.py`
 - `tools/compare_titles.py`
-- `tools/make_rtl_screen.py`
-- `tools/make_stcpu_raster.py`
-- `tools/make_stcpu_rom.py`
-- `tools/make_stcpu_snd.py`
-- `tools/run_gstmcu_bench.py`
-- `tools/run_stcpu_bench.py`
-- `tools/run_stcpu_counter.py`
-- `tools/run_stcpu_counter_write.py`
-- `tools/run_stcpu_lines.py`
-- `tools/run_stcpu_raster.py`
-- `tools/run_stcpu_shifter.py`
-- `tools/test_stcpu_driver.py`
+- `tools/drive_oracle.py`
+- `tools/midi_compare.py`
+- `tools/midi_simplify.py`
+- `tools/probe_video_load.py`
+- `tools/run_ste_dma_audio.py`
 - `tools/title_cmd.py`
+- `tools/trace_tos206_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 595 (97%)
-- INFERRED: 18 (3%)
+- EXTRACTED: 679 (98%)
+- INFERRED: 17 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 26
 
-> 84 nodes
+> 75 nodes
 
 ## Key Concepts
 
@@ -29,27 +29,26 @@
 - **Moira::readAcrossPages()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::writeAcrossPages()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::writeLongSplit()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- *... and 59 more nodes in this community*
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (52 shared connections)
-- [Community 112](Community_112.md) (15 shared connections)
-- [Community 41](Community_41.md) (11 shared connections)
-- [Community 16](Community_16.md) (9 shared connections)
+- [Community 2](Community_2.md) (48 shared connections)
+- [Community 41](Community_41.md) (15 shared connections)
+- [Community 16](Community_16.md) (10 shared connections)
 - [Community 125](Community_125.md) (8 shared connections)
+- [Community 112](Community_112.md) (7 shared connections)
+- [Community 113](Community_113.md) (7 shared connections)
 - [Community 8](Community_8.md) (6 shared connections)
 - [Community 284](Community_284.md) (6 shared connections)
 - [Community 391](Community_391.md) (5 shared connections)
 - [Community 247](Community_247.md) (5 shared connections)
 - [Community 134](Community_134.md) (3 shared connections)
-- [Community 215](Community_215.md) (2 shared connections)
-- [Community 97](Community_97.md) (2 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
 
 ## Source Files
 
 - `docs/CPU_SWAP_GATE.md`
-- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraALU_cpp.h`
 - `extern/moira/Moira/MoiraDataflow_cpp.h`
@@ -60,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 169 (63%)
-- INFERRED: 101 (37%)
+- EXTRACTED: 159 (62%)
+- INFERRED: 99 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

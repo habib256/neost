@@ -1,33 +1,29 @@
 # Community 684
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **presetAt()** (6 connections) — `src/web/main_web.cpp`
-- **presetQuery()** (6 connections) — `src/web/main_web.cpp`
-- **neost_preset_query()** (4 connections) — `src/web/main_web.cpp`
-- **MachinePreset** (4 connections)
-- **neost_preset_id()** (3 connections) — `src/web/main_web.cpp`
-- **neost_preset_label()** (3 connections) — `src/web/main_web.cpp`
-- **neost_preset_note()** (3 connections) — `src/web/main_web.cpp`
+- **DacSample** (5 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::pendingDac()** (4 connections) — `src/core/Crossbar.cpp`
+- **vector** (1 connections)
+- **date** (1 connections) — `src/core/Crossbar.hpp`
+- **left** (1 connections) — `src/core/Crossbar.hpp`
+- **right** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (10 shared connections)
-- [Community 167](Community_167.md) (2 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
-- [Community 751](Community_751.md) (1 shared connections)
+- [Community 133](Community_133.md) (3 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/core/Crossbar.cpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

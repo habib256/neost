@@ -14,11 +14,11 @@
 
 ## Relationships
 
-- [Community 701](Community_701.md) (1 shared connections)
-- [Community 700](Community_700.md) (1 shared connections)
-- [Community 702](Community_702.md) (1 shared connections)
 - [Community 706](Community_706.md) (1 shared connections)
+- [Community 701](Community_701.md) (1 shared connections)
 - [Community 707](Community_707.md) (1 shared connections)
+- [Community 718](Community_718.md) (1 shared connections)
+- [Community 724](Community_724.md) (1 shared connections)
 
 ## Source Files
 

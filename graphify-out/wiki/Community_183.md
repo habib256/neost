@@ -1,64 +1,62 @@
 # Community 183
 
-> 31 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **Machine::onHbl()** (24 connections) — `src/core/Machine.cpp`
-- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
-- **.lineStartAt_()** (9 connections) — `src/core/Machine.hpp`
-- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
-- **.geometryFor()** (8 connections) — `src/core/Shifter.hpp`
-- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
-- **.videlGrid()** (8 connections) — `src/core/Shifter.hpp`
-- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
-- **.geometry()** (6 connections) — `src/core/Shifter.hpp`
-- **.frameTimingChanged()** (6 connections) — `src/core/Shifter.hpp`
-- **.liveLineLength()** (6 connections) — `src/core/Shifter.hpp`
-- **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
-- **Mode** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
-- **.frame()** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::geometry()** (5 connections) — `src/core/Shifter.cpp`
-- **.liveTop()** (4 connections) — `src/core/Shifter.hpp`
-- **.videlVblAt()** (4 connections) — `src/core/Shifter.hpp`
-- **Shifter::syncGlueFrame()** (3 connections) — `src/core/VideoGlue.cpp`
-- **.videlLiveLines()** (3 connections) — `src/core/Shifter.hpp`
-- **.videlStartLine()** (3 connections) — `src/core/Shifter.hpp`
-- **.retimeVidelLine_()** (2 connections) — `src/core/Machine.hpp`
-- **.liveHeight()** (2 connections) — `src/core/Shifter.hpp`
-- **Geometry** (2 connections)
-- **Geometry** (2 connections)
-- *... and 6 more nodes in this community*
+- **CartridgeKey** (56 connections) — `src/io/CartridgeKey.hpp`
+- **testCartridgeKey()** (18 connections) — `tests/selftest_logic.cpp`
+- **CartridgeKey.cpp** (12 connections) — `src/io/CartridgeKey.cpp`
+- **.cartRead()** (7 connections) — `src/io/CartridgeKey.hpp`
+- **.setModel()** (7 connections) — `src/io/CartridgeKey.hpp`
+- **.replay()** (6 connections) — `src/io/CartridgeKey.hpp`
+- **.rom4Listen()** (6 connections) — `src/io/CartridgeKey.hpp`
+- **.udsCycle()** (6 connections) — `src/io/CartridgeKey.hpp`
+- **.clockN()** (5 connections) — `src/io/CartridgeKey.hpp`
+- **.clock2()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.clock3()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.rom3Read()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.setLog()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.ster()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.wantsUds()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **FILE** (3 connections)
+- **Dongles, 2e passe : oracle de rejeu, un périphérique par port, port cartouche abstrait (2026-08-23)** (3 connections) — `CHANGELOG.md`
+- **.outputByte()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **.reset()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **.reset()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **.armed()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **CartridgeKey::outputByte()** (2 connections) — `src/io/CartridgeKey.cpp`
+- **CartridgeKey::reset()** (2 connections) — `src/io/CartridgeKey.cpp`
+- **.rom4Read()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **.state()** (2 connections) — `src/io/CartridgeKey.hpp`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (22 shared connections)
-- [Community 472](Community_472.md) (7 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 332](Community_332.md) (7 shared connections)
-- [Community 6](Community_6.md) (6 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 46](Community_46.md) (4 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 272](Community_272.md) (2 shared connections)
-- [Community 245](Community_245.md) (2 shared connections)
-- [Community 182](Community_182.md) (2 shared connections)
-- [Community 95](Community_95.md) (2 shared connections)
+- [Community 51](Community_51.md) (6 shared connections)
+- [Community 40](Community_40.md) (5 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
+- [Community 187](Community_187.md) (3 shared connections)
+- [Community 296](Community_296.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 472](Community_472.md) (2 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/VideoCounter.cpp`
-- `src/core/VideoGlue.cpp`
+- `CHANGELOG.md`
+- `src/io/CartridgeKey.cpp`
+- `src/io/CartridgeKey.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 79 (66%)
-- INFERRED: 40 (34%)
+- EXTRACTED: 74 (69%)
+- INFERRED: 34 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

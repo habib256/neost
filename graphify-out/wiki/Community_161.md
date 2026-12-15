@@ -1,63 +1,61 @@
 # Community 161
 
-> 27 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **GemdosHd.hpp** (18 connections) — `src/io/GemdosHd.hpp`
-- **MediaScan.cpp** (17 connections) — `src/io/MediaScan.cpp`
-- **map** (17 connections)
-- **GemdosHd.hpp** (14 connections) — `src/io/GemdosHd.hpp`
-- **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **GemdosContent.hpp** (12 connections) — `src/io/GemdosContent.hpp`
-- **areSiblingImages()** (10 connections) — `src/io/MediaScan.cpp`
-- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
-- **sameGameOtherDisk()** (7 connections) — `src/io/MediaScan.cpp`
-- **string** (7 connections)
-- **gameDisks()** (6 connections) — `src/io/MediaScan.cpp`
-- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
-- **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **lowerOf()** (4 connections) — `src/io/MediaScan.cpp`
-- **testGemdosDirectoryEntries()** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Bus** (3 connections) — `src/io/GemdosHd.hpp`
-- **Cpu68k** (3 connections) — `src/io/GemdosHd.hpp`
-- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
-- **diskIndexToken()** (3 connections) — `src/io/MediaScan.cpp`
-- **unordered_set** (3 connections)
-- **StateArchive** (2 connections) — `src/io/GemdosHd.hpp`
-- **main()** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **size_t** (2 connections)
-- **vector** (2 connections)
-- **count** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- *... and 2 more nodes in this community*
+- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
+- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
+- **.write8()** (11 connections) — `src/io/Rtc.hpp`
+- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
+- **.setClock()** (10 connections) — `src/io/Rtc.hpp`
+- **.read8()** (7 connections) — `src/io/Rtc.hpp`
+- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
+- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
+- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
+- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
+- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
+- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
+- **.rdRtc()** (3 connections) — `src/core/Bus.hpp`
+- **.wrRtc()** (3 connections) — `src/core/Bus.hpp`
+- **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
+- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_bank_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_timer_logic.cpp`
+- **address()** (2 connections) — `tests/rtc_write_only_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_write_only_logic.cpp`
+- **function** (2 connections)
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (17 shared connections)
-- [Community 405](Community_405.md) (12 shared connections)
-- [Community 757](Community_757.md) (8 shared connections)
-- [Community 410](Community_410.md) (5 shared connections)
-- [Community 643](Community_643.md) (5 shared connections)
-- [Community 17](Community_17.md) (4 shared connections)
-- [Community 92](Community_92.md) (2 shared connections)
-- [Community 690](Community_690.md) (2 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 333](Community_333.md) (2 shared connections)
-- [Community 226](Community_226.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
+- [Community 177](Community_177.md) (19 shared connections)
+- [Community 405](Community_405.md) (11 shared connections)
+- [Community 472](Community_472.md) (8 shared connections)
+- [Community 24](Community_24.md) (6 shared connections)
+- [Community 169](Community_169.md) (5 shared connections)
+- [Community 292](Community_292.md) (5 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.cpp`
-- `src/io/GemdosContent.hpp`
-- `src/io/GemdosHd.hpp`
-- `src/io/MediaScan.cpp`
-- `tests/gemdos_directory_entries_logic.cpp`
+- `src/core/Bus.hpp`
+- `src/io/Rtc.hpp`
+- `tests/rtc_bank_logic.cpp`
+- `tests/rtc_elapsed_differential_logic.cpp`
+- `tests/rtc_long_phase_logic.cpp`
+- `tests/rtc_timer_logic.cpp`
+- `tests/rtc_write_only_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 112 (92%)
-- INFERRED: 10 (8%)
+- EXTRACTED: 60 (56%)
+- INFERRED: 47 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

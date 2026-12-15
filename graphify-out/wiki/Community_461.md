@@ -1,58 +1,44 @@
 # Community 461
 
-> 24 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **SdlcRig** (16 connections) — `tests/tt_sdlc_logic.cpp`
-- **.SdlcRig()** (7 connections) — `tests/tt_sdlc_logic.cpp`
-- **.event()** (7 connections) — `tests/tt_sdlc_logic.cpp`
-- **.open()** (6 connections) — `src/headless/TtLan.hpp`
-- **.cmd()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.send()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.drain()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **function** (5 connections)
-- **.rr()** (4 connections) — `tests/tt_sdlc_logic.cpp`
-- **.setSdlcSink()** (4 connections) — `src/io/Scc.hpp`
-- **.setTtClock()** (4 connections) — `src/io/Scc.hpp`
-- **.wr()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **.tx()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **.pop()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **endpoint()** (3 connections) — `src/headless/TtLan.cpp`
-- **vector** (3 connections)
-- **.setDmaRequestSink()** (2 connections) — `src/io/Scc.hpp`
-- **sockaddr_in** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **scc** (1 connections) — `tests/tt_sdlc_logic.cpp`
-- **sched** (1 connections) — `tests/tt_sdlc_logic.cpp`
-- **wire** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onRxDeliver()** (9 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
+- **.onLineIdle()** (5 connections) — `src/io/Ikbd.hpp`
+- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.outputBlocked()** (4 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::lineFree()** (3 connections) — `src/io/Ikbd.cpp`
+- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.mcuDelivered()** (2 connections) — `src/io/Ikbd.hpp`
+- **.onRxDeliver()** (2 connections) — `src/io/Ikbd.hpp`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 49](Community_49.md) (6 shared connections)
-- [Community 85](Community_85.md) (5 shared connections)
-- [Community 196](Community_196.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 472](Community_472.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 49](Community_49.md) (12 shared connections)
+- [Community 7](Community_7.md) (8 shared connections)
+- [Community 290](Community_290.md) (3 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 437](Community_437.md) (1 shared connections)
+- [Community 272](Community_272.md) (1 shared connections)
+- [Community 481](Community_481.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 
 ## Source Files
 
-- `src/headless/TtLan.cpp`
-- `src/headless/TtLan.hpp`
-- `src/io/Scc.hpp`
-- `tests/tt_sdlc_logic.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (72%)
-- INFERRED: 16 (28%)
+- EXTRACTED: 28 (64%)
+- INFERRED: 16 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

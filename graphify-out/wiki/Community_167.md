@@ -1,78 +1,73 @@
 # Community 167
 
-> 148 nodes
+> 64 nodes
 
 ## Key Concepts
 
-- **appInit()** (104 connections) — `src/gui/AppInit.cpp`
-- **consumeMediaRequests()** (54 connections) — `src/gui/AppLoop.cpp`
-- **.machineType()** (52 connections) — `src/core/Machine.hpp`
-- **App::applyConfig()** (43 connections) — `src/gui/App.cpp`
-- **TtScsi** (41 connections) — `src/io/TtScsi.hpp`
-- **applyRequests()** (21 connections) — `src/gui/AppLoop.cpp`
+- **App.cpp** (81 connections) — `src/gui/App.cpp`
 - **string** (20 connections)
 - **resolveData()** (18 connections) — `src/gui/App.cpp`
-- **machineName()** (17 connections) — `src/core/MachineType.hpp`
-- **.colorMonitor()** (16 connections) — `src/io/Mfp.hpp`
-- **switchRom()** (16 connections) — `src/android/main_android.cpp`
-- **present()** (16 connections) — `src/gui/LevelsWindow.cpp`
-- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
 - **.openWorkstationPreset()** (14 connections) — `src/gui/App.hpp`
-- **.falconNvram()** (14 connections) — `src/core/Bus.hpp`
-- **string** (14 connections)
 - **.resolvePath()** (13 connections) — `src/gui/App.hpp`
-- **.eject()** (13 connections) — `src/io/Fdc.hpp`
-- **.setClocks()** (13 connections) — `src/core/Machine.hpp`
 - **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
-- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
-- **consumeStorageRequests()** (12 connections) — `src/gui/AppLoop.cpp`
-- **Quartz** (11 connections) — `src/core/Pacing.hpp`
-- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
-- *... and 123 more nodes in this community*
+- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
+- **consumeApplyRequests()** (11 connections) — `src/gui/AppLoop.cpp`
+- **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
+- **.configureWorkstation()** (10 connections) — `src/gui/App.hpp`
+- **.unmount()** (10 connections) — `src/io/FalconIde.hpp`
+- **romLoadable()** (10 connections) — `src/gui/App.cpp`
+- **parseCommandLine()** (10 connections) — `src/gui/AppInit.cpp`
+- **prepareWorkstation()** (10 connections) — `src/gui/AppInit.cpp`
+- **App::falconIdeApply()** (9 connections) — `src/gui/App.cpp`
+- **App::usatanApply()** (9 connections) — `src/gui/App.cpp`
+- **App::leaveWorkstationPreset()** (8 connections) — `src/gui/App.cpp`
+- **.unmountAcsi()** (8 connections) — `src/io/Fdc.hpp`
+- **fileExists()** (8 connections) — `src/gui/App.cpp`
+- **romUnloadableReason()** (8 connections) — `src/gui/App.cpp`
+- **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
+- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
+- **.cdAudioRouteNamed()** (7 connections) — `src/core/Machine.hpp`
+- **.persistedDomains()** (6 connections) — `src/gui/App.hpp`
+- **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
+- *... and 39 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (72 shared connections)
-- [Community 54](Community_54.md) (55 shared connections)
-- [Community 573](Community_573.md) (40 shared connections)
-- [Community 47](Community_47.md) (33 shared connections)
-- [Community 117](Community_117.md) (27 shared connections)
-- [Community 751](Community_751.md) (25 shared connections)
-- [Community 40](Community_40.md) (20 shared connections)
-- [Community 64](Community_64.md) (19 shared connections)
-- [Community 172](Community_172.md) (17 shared connections)
+- [Community 54](Community_54.md) (62 shared connections)
+- [Community 573](Community_573.md) (32 shared connections)
+- [Community 187](Community_187.md) (21 shared connections)
 - [Community 1](Community_1.md) (15 shared connections)
-- [Community 103](Community_103.md) (13 shared connections)
-- [Community 226](Community_226.md) (12 shared connections)
+- [Community 10](Community_10.md) (14 shared connections)
+- [Community 40](Community_40.md) (12 shared connections)
+- [Community 64](Community_64.md) (8 shared connections)
+- [Community 51](Community_51.md) (7 shared connections)
+- [Community 103](Community_103.md) (6 shared connections)
+- [Community 47](Community_47.md) (6 shared connections)
+- [Community 195](Community_195.md) (5 shared connections)
+- [Community 150](Community_150.md) (4 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/Workstation.hpp`
-- `src/android/main_android.cpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/DebugReport.cpp`
-- `src/core/Machine.cpp`
+- `src/audio/MidiInHost.hpp`
 - `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/Pacing.hpp`
 - `src/gui/App.cpp`
 - `src/gui/App.hpp`
 - `src/gui/AppConfig.hpp`
 - `src/gui/AppInit.cpp`
 - `src/gui/AppLoop.cpp`
 - `src/gui/HeatMapHarness.cpp`
-- `src/gui/LevelsWindow.cpp`
-- `src/gui/MediaPages.cpp`
-- `src/gui/PrinterWindow.cpp`
+- `src/gui/KeyboardWindow.hpp`
 - `src/headless/main_headless.cpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ikbd.hpp`
+- `src/net/HayesModem.cpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 360 (40%)
-- INFERRED: 546 (60%)
+- EXTRACTED: 210 (62%)
+- INFERRED: 131 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

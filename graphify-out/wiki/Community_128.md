@@ -34,23 +34,23 @@
 ## Relationships
 
 - [Community 163](Community_163.md) (37 shared connections)
-- [Community 133](Community_133.md) (11 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
+- [Community 133](Community_133.md) (9 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
 - [Community 405](Community_405.md) (5 shared connections)
 - [Community 179](Community_179.md) (4 shared connections)
 - [Community 709](Community_709.md) (3 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
+- [Community 472](Community_472.md) (3 shared connections)
 - [Community 77](Community_77.md) (2 shared connections)
+- [Community 187](Community_187.md) (2 shared connections)
 - [Community 9](Community_9.md) (2 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
-- [Community 410](Community_410.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/FALCON_BRINGUP.md`
 - `docs/PERFORMANCE.md`
-- `src/core/Crossbar.hpp`
 - `src/core/Machine.hpp`
 - `src/io/Dsp56001.hpp`
 - `tests/crossbar_logic.cpp`
@@ -58,8 +58,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 139 (58%)
-- INFERRED: 101 (42%)
+- EXTRACTED: 138 (58%)
+- INFERRED: 100 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

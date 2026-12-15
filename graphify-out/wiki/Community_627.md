@@ -1,34 +1,43 @@
 # Community 627
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
-- **.write()** (2 connections) — `tests/psg_reset_logic.cpp`
-- **vector** (1 connections)
-- **Bus** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/psg_reset_logic.cpp`
-- **portACalls** (1 connections) — `tests/psg_reset_logic.cpp`
-- **portBCalls** (1 connections) — `tests/psg_reset_logic.cpp`
-- **printed** (1 connections) — `tests/psg_reset_logic.cpp`
-- **psg** (1 connections) — `tests/psg_reset_logic.cpp`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
+- **.setTtGpipLine()** (8 connections) — `src/io/Mfp.hpp`
+- **.write()** (7 connections) — `src/io/TtScsi.hpp`
+- **.read()** (6 connections) — `src/io/TtScsi.hpp`
+- **Bus::syncTtSccDmaIrq()** (4 connections) — `src/core/Bus.cpp`
+- **Bus** (4 connections)
+- **TtRtc::updateIrq()** (3 connections) — `src/io/TtRtc.cpp`
 
 ## Relationships
 
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 296](Community_296.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 91](Community_91.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 670](Community_670.md) (1 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/psg_reset_logic.cpp`
+- `src/core/Bus.cpp`
+- `src/io/Mfp.hpp`
+- `src/io/TtRtc.cpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 16 (46%)
+- INFERRED: 19 (54%)
 - AMBIGUOUS: 0 (0%)
 
 ---

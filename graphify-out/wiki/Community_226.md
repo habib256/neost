@@ -1,67 +1,44 @@
 # Community 226
 
-> 30 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **machineHas68030()** (47 connections) — `src/core/MachineType.hpp`
-- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
-- **.loadTos()** (12 connections) — `src/core/Bus.hpp`
-- **cpuFastLimit()** (11 connections) — `src/core/Bus.hpp`
-- **machineHasBlitter()** (11 connections) — `src/core/MachineType.hpp`
-- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
-- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
-- **machineSummary()** (10 connections) — `src/gui/MachineSummary.hpp`
-- **size_t** (10 connections)
-- **tosUnsupportedMachine()** (9 connections) — `src/core/MachineType.hpp`
-- **Types de machine & mémoire** (9 connections) — `docs/IMPLEMENTED.md`
-- **2. Plan mémoire figé** (8 connections) — `docs/HYPOTHESES_ST.md`
-- **tosHeaderIsEmuTos()** (7 connections) — `src/core/MachineType.hpp`
-- **.loadCart()** (6 connections) — `src/core/Bus.hpp`
-- **tosHeaderVersion()** (6 connections) — `src/core/MachineType.hpp`
-- **.wrFdc()** (5 connections) — `src/core/Bus.hpp`
-- **Bus::buildIoFault()** (5 connections) — `src/core/Bus.cpp`
-- **.rdFdc()** (4 connections) — `src/core/Bus.hpp`
-- **.mmuConfNow()** (4 connections) — `src/core/Bus.hpp`
-- **mmuFastLimit_** (4 connections) — `src/core/Bus.hpp`
-- **tosImageBase()** (4 connections) — `src/core/MachineType.hpp`
-- **1. Bus & mémoire (ioMem.c, cpu/memory.c, stMemory.c)** (4 connections) — `docs/HATARI_MAPPING.md`
-- **string** (3 connections)
-- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
-- **.seedResetVectors()** (2 connections) — `src/core/Bus.hpp`
-- *... and 5 more nodes in this community*
+- **SccModemPort** (14 connections) — `src/net/HayesModem.cpp`
+- **makeSccModemPort()** (8 connections) — `src/net/HayesModem.cpp`
+- **.setRi()** (4 connections) — `src/net/HayesModem.cpp`
+- **.SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
+- **.~SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
+- **.dtr()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::dropIncoming()** (3 connections) — `src/net/HayesModem.cpp`
+- **.dtrAsserted()** (3 connections) — `src/io/Scc.hpp`
+- **function** (3 connections)
+- **Scc** (3 connections)
+- **ring_** (3 connections) — `src/net/HayesModem.cpp`
+- **unique_ptr** (2 connections)
+- **ch_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 556](Community_556.md) (22 shared connections)
-- [Community 167](Community_167.md) (12 shared connections)
-- [Community 14](Community_14.md) (10 shared connections)
-- [Community 751](Community_751.md) (10 shared connections)
-- [Community 117](Community_117.md) (9 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 573](Community_573.md) (9 shared connections)
-- [Community 415](Community_415.md) (5 shared connections)
-- [Community 24](Community_24.md) (4 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 125](Community_125.md) (3 shared connections)
+- [Community 264](Community_264.md) (7 shared connections)
+- [Community 510](Community_510.md) (2 shared connections)
+- [Community 587](Community_587.md) (2 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
+- [Community 167](Community_167.md) (2 shared connections)
+- [Community 783](Community_783.md) (1 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/HYPOTHESES_ST.md`
-- `docs/IMPLEMENTED.md`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/MachineType.hpp`
-- `src/gui/App.cpp`
-- `src/gui/MachineSummary.hpp`
+- `src/io/Scc.hpp`
+- `src/net/HayesModem.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 68 (37%)
-- INFERRED: 114 (63%)
+- EXTRACTED: 30 (83%)
+- INFERRED: 6 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

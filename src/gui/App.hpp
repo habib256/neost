@@ -323,6 +323,7 @@ struct App {
     const char* panelFocus = nullptr;      // fenêtre à amener devant (gui/Panels), et essais restants
     int         panelFocusTries = 0;
     const char* dockLayout = "play";       // disposition semée par applyDockLayout
+    bool uiZoomResetReq = false;           // Ctrl+Alt+0, même si les menus débordent
     bool themeDirty = false;               // accent ou taille changés : reposés entre deux trames
     bool showBitmap = false;               // explorateur de bitmaps (RAM en plans ST)
     bool showChips = false;                // fenêtre Chips : vues des puces (cf. ChipWindows.cpp)

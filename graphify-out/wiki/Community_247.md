@@ -1,6 +1,6 @@
 # Community 247
 
-> 69 nodes
+> 70 nodes
 
 ## Key Concepts
 
@@ -13,7 +13,6 @@
 - **Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`** (6 connections) — `extern/moira/NEOST_VENDOR.md`
 - **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
 - **.halt()** (5 connections) — `extern/moira/Moira/Moira.h`
-- **9. 🔁 Validation du port et questions du 68000** (5 connections) — `TODO.md`
 - **.coreChecksum()** (4 connections) — `src/core/Cpu68k.hpp`
 - **.ByteReader()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
 - **.data()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
@@ -29,17 +28,18 @@
 - **MC68030 : trame de bus error autoportante et bit RM (2026-11-30)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
 - **Mise à jour amont du 2026-12-09 : `6fe85982` → `8668f3d8`** (3 connections) — `extern/moira/NEOST_VENDOR.md`
 - **Patch local : STOP niveau-sensible (2026-07-03)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- *... and 44 more nodes in this community*
+- **.consumed()** (2 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
 - [Community 16](Community_16.md) (8 shared connections)
-- [Community 10](Community_10.md) (8 shared connections)
+- [Community 136](Community_136.md) (7 shared connections)
 - [Community 284](Community_284.md) (6 shared connections)
 - [Community 391](Community_391.md) (5 shared connections)
 - [Community 26](Community_26.md) (5 shared connections)
-- [Community 287](Community_287.md) (3 shared connections)
-- [Community 215](Community_215.md) (3 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
 - [Community 217](Community_217.md) (3 shared connections)
 - [Community 2](Community_2.md) (2 shared connections)
 - [Community 8](Community_8.md) (2 shared connections)
@@ -58,8 +58,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 103 (75%)
-- INFERRED: 35 (25%)
+- EXTRACTED: 101 (74%)
+- INFERRED: 35 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

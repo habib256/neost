@@ -1,72 +1,71 @@
 # Community 244
 
-> 140 nodes
+> 125 nodes
 
 ## Key Concepts
 
 - **json** (110 connections)
-- **run_etalons.py** (35 connections) — `tools/run_etalons.py`
+- **cpu_swap_gate.py** (29 connections) — `tools/cpu_swap_gate.py`
+- **time** (25 connections)
+- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
 - **run_all.py** (22 connections) — `tools/run_all.py`
+- **run_perfbench.py** (22 connections) — `tools/run_perfbench.py`
+- **bench_badmood.py** (19 connections) — `tools/bench_badmood.py`
 - **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
-- **run_spec512_truth.py** (18 connections) — `tools/run_spec512_truth.py`
-- **rank_unknowns.py** (17 connections) — `tools/rank_unknowns.py`
-- **sensitivity_unknown.py** (16 connections) — `tools/sensitivity_unknown.py`
-- **main()** (15 connections) — `tools/run_etalons.py`
-- **run_cyclebench.py** (15 connections) — `tools/run_cyclebench.py`
-- **run_one()** (14 connections) — `tools/run_etalons.py`
-- **main()** (14 connections) — `tools/run_spec512_truth.py`
-- **collections** (14 connections)
-- **check_doc_claims.py** (13 connections) — `tools/check_doc_claims.py`
-- **report_cases()** (11 connections) — `tools/suite_result.py`
-- **run_timed()** (10 connections) — `tools/run_etalons.py`
-- **suite_result.py** (10 connections) — `tools/suite_result.py`
+- **bench_badmood_dfb1.py** (15 connections) — `tools/bench_badmood_dfb1.py`
+- **make_ref_traces.py** (14 connections) — `tools/make_ref_traces.py`
+- **main()** (13 connections) — `tools/bench_badmood.py`
+- **main()** (11 connections) — `tools/cpu_swap_gate.py`
+- **host_info()** (10 connections) — `tools/run_perfbench.py`
+- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
+- **capture()** (9 connections) — `tools/make_ref_traces.py`
+- **measure()** (8 connections) — `tools/bench_badmood_dfb1.py`
+- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
 - **main()** (8 connections) — `tools/run_all.py`
-- **oracle_scan_pick()** (8 connections) — `tools/run_etalons.py`
 - **main()** (8 connections) — `tools/run_glue_sweep.py`
 - **probe_vroom_intro_glue.py** (8 connections) — `tools/probe_vroom_intro_glue.py`
-- **.check_cases()** (7 connections) — `tools/check_suite_result.py`
+- **Scenario** (7 connections) — `tools/cpu_swap_gate.py`
+- **scenarios()** (7 connections) — `tools/cpu_swap_gate.py`
+- **worker()** (7 connections) — `tools/libretro_sync_campaign.py`
 - **main()** (7 connections) — `tools/probe_vroom_intro_glue.py`
-- **run_one()** (7 connections) — `tools/rank_unknowns.py`
-- **measure()** (7 connections) — `tools/run_cyclebench.py`
-- **Path** (7 connections)
-- *... and 115 more nodes in this community*
+- **run()** (7 connections) — `tools/run_perfbench.py`
+- *... and 100 more nodes in this community*
 
 ## Relationships
 
-- [Community 389](Community_389.md) (47 shared connections)
-- [Community 565](Community_565.md) (47 shared connections)
-- [Community 206](Community_206.md) (44 shared connections)
-- [Community 32](Community_32.md) (21 shared connections)
-- [Community 39](Community_39.md) (12 shared connections)
-- [Community 327](Community_327.md) (10 shared connections)
-- [Community 42](Community_42.md) (5 shared connections)
-- [Community 268](Community_268.md) (5 shared connections)
-- [Community 19](Community_19.md) (4 shared connections)
-- [Community 301](Community_301.md) (4 shared connections)
-- [Community 107](Community_107.md) (2 shared connections)
-- [Community 364](Community_364.md) (2 shared connections)
+- [Community 565](Community_565.md) (89 shared connections)
+- [Community 32](Community_32.md) (31 shared connections)
+- [Community 327](Community_327.md) (21 shared connections)
+- [Community 478](Community_478.md) (20 shared connections)
+- [Community 42](Community_42.md) (13 shared connections)
+- [Community 181](Community_181.md) (10 shared connections)
+- [Community 39](Community_39.md) (9 shared connections)
+- [Community 646](Community_646.md) (9 shared connections)
+- [Community 3](Community_3.md) (8 shared connections)
+- [Community 19](Community_19.md) (8 shared connections)
+- [Community 228](Community_228.md) (5 shared connections)
+- [Community 107](Community_107.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `tools/check_doc_claims.py`
+- `tools/bench_badmood.py`
+- `tools/bench_badmood_dfb1.py`
 - `tools/check_env_locks.py`
 - `tools/check_suite_result.py`
-- `tools/check_warum_dsp_trace.py`
+- `tools/cpu_swap_gate.py`
+- `tools/libretro_sync_campaign.py`
+- `tools/make_ref_traces.py`
 - `tools/probe_vroom_intro_glue.py`
-- `tools/rank_unknowns.py`
 - `tools/run_all.py`
-- `tools/run_cyclebench.py`
-- `tools/run_etalons.py`
 - `tools/run_glue_sweep.py`
-- `tools/run_spec512_truth.py`
-- `tools/sensitivity_unknown.py`
+- `tools/run_perfbench.py`
 - `tools/suite_result.py`
 
 ## Audit Trail
 
-- EXTRACTED: 472 (98%)
-- INFERRED: 9 (2%)
+- EXTRACTED: 467 (97%)
+- INFERRED: 15 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

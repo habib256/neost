@@ -1,29 +1,27 @@
 # Community 712
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **best_shift()** (5 connections) — `tools/compare_sound.py`
-- **correlation()** (3 connections) — `tools/compare_sound.py`
-- **.test_audio_constant_fractional_envelope()** (2 connections) — `tools/check_compare_titles.py`
-- **.test_audio_tied_periodic_shifts()** (2 connections) — `tools/check_compare_titles.py`
-- **Meilleure corrélation de a et b, b décalé d'au plus window_s secondes.** (1 connections) — `tools/compare_sound.py`
+- **JoystickMode** (6 connections) — `src/io/Ikbd.hpp`
+- **JOY_AUTO** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_FIRE** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_KEYCODE** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_MONITOR** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_OFF** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 377](Community_377.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/compare_sound.py`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

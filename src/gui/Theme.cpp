@@ -1,5 +1,6 @@
 // Theme — voir Theme.hpp.
 #include "gui/Theme.hpp"
+#include "gui/UiScale.hpp"
 
 #include <algorithm>
 #include <cstdarg>
@@ -49,10 +50,23 @@ std::size_t accentIndex(const std::string& id) {
 }
 const Palette& palette() { return g_palette; }
 
+float zoomSlider(float scale) {
+    constexpr char label[] = "##uiscale";
+    const ImGuiID id = ImGui::GetID(label);
+    ImGuiStorage* storage = ImGui::GetStateStorage();
+    int percent = storage->GetInt(id);
+    if (percent == 0) percent = int(std::lround(scale * 100.0f));
+    ImGui::SliderInt(label, &percent, int(neost::uiScale::kMin * 100),
+                     int(neost::uiScale::kMax * 100), "%d %%", ImGuiSliderFlags_AlwaysClamp);
+    // Changer le style pendant le glissement déplacerait le curseur sous la souris.
+    storage->SetInt(id, ImGui::IsItemActive() ? percent : 0);
+    return ImGui::IsItemDeactivatedAfterEdit() ? percent / 100.0f : 0.0f;
+}
+
 void apply(const std::string& accentId, float scale) {
     const Spec& spec = kSpecs[accentIndex(accentId)];
     g_palette = make(spec);
-    g_scale   = std::clamp(scale, kScaleMin, kScaleMax);
+    g_scale   = std::clamp(scale, neost::uiScale::kMin, neost::uiScale::kMax);
     const ImVec4 base = hex(spec.base), light = hex(spec.light), dark = hex(spec.dark);
 
     ImGuiStyle s;

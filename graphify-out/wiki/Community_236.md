@@ -1,6 +1,6 @@
 # Community 236
 
-> 17 nodes
+> 18 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **App** (6 connections)
 - **keepOffStScreen()** (4 connections) — `src/gui/DockLayout.cpp`
 - **WinSettings_WriteAll()** (4 connections) — `src/gui/DockLayout.cpp`
+- **DockLayout.hpp** (4 connections) — `src/gui/DockLayout.hpp`
 - **ImGuiSettingsHandler** (4 connections)
 - **ImGuiContext** (4 connections)
 - **applyDockLayout()** (3 connections) — `src/gui/DockLayout.cpp`
@@ -24,12 +25,13 @@
 
 ## Relationships
 
-- [Community 573](Community_573.md) (6 shared connections)
-- [Community 54](Community_54.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
+- [Community 54](Community_54.md) (6 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
 - [Community 745](Community_745.md) (1 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 173](Community_173.md) (1 shared connections)
 - [Community 167](Community_167.md) (1 shared connections)
-- [Community 751](Community_751.md) (1 shared connections)
 
 ## Source Files
 
@@ -38,8 +40,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 37 (86%)
-- INFERRED: 6 (14%)
+- EXTRACTED: 40 (87%)
+- INFERRED: 6 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

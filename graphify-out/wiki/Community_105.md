@@ -1,11 +1,10 @@
 # Community 105
 
-> 55 nodes
+> 46 nodes
 
 ## Key Concepts
 
 - **Generator** (38 connections) — `src/audio/MidiTimecode.hpp`
-- **Timecode** (9 connections) — `src/audio/MidiTimecode.hpp`
 - **.advance()** (9 connections) — `src/audio/MidiTimecode.hpp`
 - **.realtime()** (8 connections) — `src/audio/MidiTimecode.hpp`
 - **.anchor()** (7 connections) — `src/audio/MidiOutHost.hpp`
@@ -17,8 +16,6 @@
 - **.whenFor_()** (4 connections) — `src/audio/MidiOutHost.hpp`
 - **.setRate()** (4 connections) — `src/audio/MidiTimecode.hpp`
 - **fromFrames()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **fullFrame()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **quarterFrameData()** (4 connections) — `src/audio/MidiTimecode.hpp`
 - **realFps()** (4 connections) — `src/audio/MidiTimecode.hpp`
 - **.clockSeconds()** (3 connections) — `src/audio/MidiTimecode.hpp`
 - **.freewheel()** (3 connections) — `src/audio/MidiTimecode.hpp`
@@ -29,16 +26,19 @@
 - **.slack()** (3 connections) — `src/audio/MidiTimecode.hpp`
 - **.songAt()** (3 connections) — `src/audio/MidiTimecode.hpp`
 - **.songTimeForClock()** (3 connections) — `src/audio/MidiTimecode.hpp`
-- *... and 30 more nodes in this community*
+- **validRate()** (2 connections) — `src/audio/MidiTimecode.hpp`
+- **time_point** (2 connections)
+- **.Generator()** (1 connections) — `src/audio/MidiTimecode.hpp`
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (8 shared connections)
 - [Community 44](Community_44.md) (5 shared connections)
-- [Community 464](Community_464.md) (4 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 52](Community_52.md) (4 shared connections)
+- [Community 560](Community_560.md) (3 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
 - [Community 195](Community_195.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 92 (89%)
-- INFERRED: 11 (11%)
+- EXTRACTED: 79 (88%)
+- INFERRED: 11 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

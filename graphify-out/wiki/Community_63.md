@@ -1,6 +1,6 @@
 # Community 63
 
-> 117 nodes
+> 108 nodes
 
 ## Key Concepts
 
@@ -27,24 +27,24 @@
 - **.fscal()** (8 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **.fsgldiv()** (8 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **remainder()** (8 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **.fromLongDouble()** (7 connections) — `extern/moira/Moira/FPU/MFloat80.h`
 - **.signExp()** (7 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- *... and 92 more nodes in this community*
+- **divide()** (7 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- *... and 83 more nodes in this community*
 
 ## Relationships
 
-- [Community 145](Community_145.md) (101 shared connections)
+- [Community 145](Community_145.md) (100 shared connections)
 - [Community 202](Community_202.md) (85 shared connections)
-- [Community 2](Community_2.md) (22 shared connections)
-- [Community 98](Community_98.md) (18 shared connections)
-- [Community 38](Community_38.md) (15 shared connections)
-- [Community 215](Community_215.md) (13 shared connections)
+- [Community 98](Community_98.md) (31 shared connections)
+- [Community 2](Community_2.md) (18 shared connections)
+- [Community 287](Community_287.md) (10 shared connections)
 - [Community 112](Community_112.md) (8 shared connections)
-- [Community 287](Community_287.md) (4 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 284](Community_284.md) (2 shared connections)
+- [Community 360](Community_360.md) (7 shared connections)
+- [Community 354](Community_354.md) (5 shared connections)
+- [Community 16](Community_16.md) (3 shared connections)
+- [Community 391](Community_391.md) (3 shared connections)
 - [Community 0](Community_0.md) (2 shared connections)
-- [Community 391](Community_391.md) (2 shared connections)
+- [Community 97](Community_97.md) (1 shared connections)
 
 ## Source Files
 
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 426 (71%)
-- INFERRED: 174 (29%)
+- EXTRACTED: 414 (71%)
+- INFERRED: 166 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

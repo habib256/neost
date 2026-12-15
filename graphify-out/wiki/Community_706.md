@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **5. Cartouche de diagnostic Atari, RTC RP5C15, SCC Z85C30** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **3. MFP 68901 (timers, IACK, GPIP, USART), ACIA 6850, IKBD HD6301, boucles MIDI** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 - **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 - **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 - **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`

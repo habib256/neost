@@ -1,6 +1,6 @@
 # Community 133
 
-> 179 nodes
+> 183 nodes
 
 ## Key Concepts
 
@@ -29,26 +29,27 @@
 - **.recordWord()** (7 connections) — `src/core/Crossbar.hpp`
 - **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
 - **.ssiTransmit()** (7 connections) — `src/io/Dsp56001.hpp`
-- *... and 154 more nodes in this community*
+- *... and 158 more nodes in this community*
 
 ## Relationships
 
-- [Community 128](Community_128.md) (11 shared connections)
-- [Community 179](Community_179.md) (9 shared connections)
+- [Community 14](Community_14.md) (10 shared connections)
+- [Community 128](Community_128.md) (9 shared connections)
+- [Community 165](Community_165.md) (7 shared connections)
 - [Community 292](Community_292.md) (7 shared connections)
-- [Community 14](Community_14.md) (7 shared connections)
-- [Community 757](Community_757.md) (6 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 47](Community_47.md) (5 shared connections)
+- [Community 179](Community_179.md) (6 shared connections)
+- [Community 187](Community_187.md) (5 shared connections)
 - [Community 163](Community_163.md) (5 shared connections)
 - [Community 13](Community_13.md) (4 shared connections)
 - [Community 138](Community_138.md) (4 shared connections)
-- [Community 28](Community_28.md) (4 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
 - [Community 218](Community_218.md) (4 shared connections)
+- [Community 172](Community_172.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `TODO.md`
 - `docs/FALCON_BRINGUP.md`
 - `src/core/Bus.hpp`
 - `src/core/Crossbar.cpp`
@@ -59,8 +60,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 301 (62%)
-- INFERRED: 183 (38%)
+- EXTRACTED: 305 (62%)
+- INFERRED: 188 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---
