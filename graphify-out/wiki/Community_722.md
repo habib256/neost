@@ -1,36 +1,28 @@
 # Community 722
 
-> 7 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
-- **printerApply()** (8 connections) — `src/gui/PrinterWindow.cpp`
-- **.pagePrinter()** (4 connections) — `src/core/Machine.hpp`
-- **printerPagesDefaultDir()** (4 connections) — `src/gui/PrinterWindow.cpp`
-- **App** (3 connections)
-- **Machine** (2 connections)
-- **string** (1 connections)
+- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
+- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 115](Community_115.md) (1 shared connections)
-- [Community 495](Community_495.md) (1 shared connections)
-- [Community 226](Community_226.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
+- [Community 70](Community_70.md) (2 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 617](Community_617.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/gui/PrinterWindow.cpp`
+- `src/net/MidiRing.cpp`
+- `src/net/MidiRing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (64%)
-- INFERRED: 8 (36%)
+- EXTRACTED: 4 (67%)
+- INFERRED: 2 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

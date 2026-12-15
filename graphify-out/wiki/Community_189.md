@@ -1,47 +1,38 @@
 # Community 189
 
-> 30 nodes
+> 20 nodes
 
 ## Key Concepts
 
 - **FdcRig** (16 connections) — `tests/selftest_logic.cpp`
-- **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
 - **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
-- **.drain()** (5 connections) — `tests/selftest_logic.cpp`
 - **.send()** (4 connections) — `tests/selftest_logic.cpp`
 - **Scheduler** (4 connections)
-- **.settle()** (3 connections) — `tests/selftest_logic.cpp`
-- **Bus** (3 connections)
-- **.poke16()** (2 connections) — `tests/selftest_logic.cpp`
-- **.peek16()** (2 connections) — `tests/selftest_logic.cpp`
 - **.setMode()** (2 connections) — `tests/selftest_logic.cpp`
 - **.setDmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
 - **.dmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
 - **Mfp** (2 connections)
 - **initializer_list** (1 connections)
-- **blit** (1 connections) — `tests/selftest_logic.cpp`
-- **bus** (1 connections) — `tests/selftest_logic.cpp`
-- **sched** (1 connections) — `tests/selftest_logic.cpp`
-- **Blitter** (1 connections)
 - **Fdc** (1 connections)
 - **Ikbd** (1 connections)
 - **YM2149** (1 connections)
 - **bus** (1 connections) — `tests/selftest_logic.cpp`
 - **fdc** (1 connections) — `tests/selftest_logic.cpp`
 - **mfp** (1 connections) — `tests/selftest_logic.cpp`
-- *... and 5 more nodes in this community*
+- **psg** (1 connections) — `tests/selftest_logic.cpp`
+- **sched** (1 connections) — `tests/selftest_logic.cpp`
+- **ikbd** (1 connections) — `tests/selftest_logic.cpp`
+- **mfp** (1 connections) — `tests/selftest_logic.cpp`
+- **sched** (1 connections) — `tests/selftest_logic.cpp`
 
 ## Relationships
 
-- [Community 472](Community_472.md) (6 shared connections)
-- [Community 28](Community_28.md) (3 shared connections)
+- [Community 230](Community_230.md) (4 shared connections)
 - [Community 451](Community_451.md) (3 shared connections)
 - [Community 100](Community_100.md) (3 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
 - [Community 9](Community_9.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 246](Community_246.md) (1 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +40,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 43 (80%)
-- INFERRED: 11 (20%)
+- EXTRACTED: 31 (89%)
+- INFERRED: 4 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

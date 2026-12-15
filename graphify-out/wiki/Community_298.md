@@ -1,51 +1,51 @@
 # Community 298
 
-> 25 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Rig** (28 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **live** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **psg** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **sched** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **FileDialog.cpp** (15 connections) — `src/gui/FileDialog.cpp`
+- **openNative()** (7 connections) — `src/gui/FileDialog.cpp`
+- **windows** (7 connections)
+- **FileDialog.hpp** (6 connections) — `src/gui/FileDialog.hpp`
+- **Result** (4 connections) — `src/gui/FileDialog.hpp`
+- **open()** (4 connections) — `src/gui/FileDialog.cpp`
+- **string** (4 connections)
+- **findOnPath()** (3 connections) — `src/gui/FileDialog.cpp`
+- **patterns()** (3 connections) — `src/gui/FileDialog.cpp`
+- **Result** (2 connections)
+- **FileDialog_mac.mm** (2 connections) — `src/gui/FileDialog_mac.mm`
+- **Cancelled** (1 connections) — `src/gui/FileDialog.hpp`
+- **Selected** (1 connections) — `src/gui/FileDialog.hpp`
+- **Unavailable** (1 connections) — `src/gui/FileDialog.hpp`
+- **cocoa** (1 connections)
+- **commdlg** (1 connections)
 
 ## Relationships
 
-- [Community 100](Community_100.md) (5 shared connections)
-- [Community 472](Community_472.md) (5 shared connections)
-- [Community 34](Community_34.md) (3 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 750](Community_750.md) (5 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 751](Community_751.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
+- [Community 263](Community_263.md) (1 shared connections)
+- [Community 126](Community_126.md) (1 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_raw_track_wrap_logic.cpp`
+- `src/gui/FileDialog.cpp`
+- `src/gui/FileDialog.hpp`
+- `src/gui/FileDialog_mac.mm`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 39 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

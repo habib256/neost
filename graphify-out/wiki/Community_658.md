@@ -1,35 +1,29 @@
 # Community 658
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **GlueProbe** (7 connections) — `src/core/Shifter.hpp`
-- **.glueLineBytes()** (7 connections) — `src/core/Shifter.hpp`
-- **Shifter::glueBenchLine()** (4 connections) — `src/core/VideoGlue.cpp`
-- **.lineBytes()** (2 connections) — `src/core/Shifter.hpp`
-- **bytes** (1 connections) — `src/core/Shifter.hpp`
-- **end** (1 connections) — `src/core/Shifter.hpp`
-- **lineStart** (1 connections) — `src/core/Shifter.hpp`
-- **mask** (1 connections) — `src/core/Shifter.hpp`
-- **start** (1 connections) — `src/core/Shifter.hpp`
+- **Fault** (7 connections) — `src/core/Cpu68k.hpp`
+- **Cpu68k::lastFault()** (3 connections) — `src/core/Cpu68k.cpp`
+- **addr** (1 connections) — `src/core/Cpu68k.hpp`
+- **pc** (1 connections) — `src/core/Cpu68k.hpp`
+- **valid** (1 connections) — `src/core/Cpu68k.hpp`
+- **vector** (1 connections) — `src/core/Cpu68k.hpp`
+- **write** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (4 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 803](Community_803.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
-- `src/core/VideoGlue.cpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

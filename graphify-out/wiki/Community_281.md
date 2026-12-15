@@ -1,54 +1,50 @@
 # Community 281
 
-> 27 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Touch** (18 connections) — `src/android/main_android.cpp`
-- **handleTouch()** (9 connections) — `src/android/main_android.cpp`
-- **Finger** (6 connections) — `src/android/main_android.cpp`
-- **injectClick()** (5 connections) — `src/android/main_android.cpp`
-- **2026-11-18 — Web : commandes tactiles et plein écran sur iPhone** (4 connections) — `CHANGELOG.md`
-- **.slotOf()** (3 connections) — `src/android/main_android.cpp`
-- **SDL_FingerID** (3 connections)
-- **.freeSlot()** (2 connections) — `src/android/main_android.cpp`
-- **.promote()** (2 connections) — `src/android/main_android.cpp`
-- **Chasse round 3 : trois axes rendent ZÉRO, et la lentille de régression démolit deux de mes correctifs (2026-09-01)** (2 connections) — `CHANGELOG.md`
-- **SDL_Event** (1 connections)
-- **Uint64** (1 connections)
-- **active** (1 connections) — `src/android/main_android.cpp`
-- **count** (1 connections) — `src/android/main_android.cpp`
-- **f** (1 connections) — `src/android/main_android.cpp`
-- **id** (1 connections) — `src/android/main_android.cpp`
-- **used** (1 connections) — `src/android/main_android.cpp`
-- **x** (1 connections) — `src/android/main_android.cpp`
-- **y** (1 connections) — `src/android/main_android.cpp`
-- **kMax** (1 connections) — `src/android/main_android.cpp`
-- **mover** (1 connections) — `src/android/main_android.cpp`
-- **moverOk** (1 connections) — `src/android/main_android.cpp`
-- **peak** (1 connections) — `src/android/main_android.cpp`
-- **remX** (1 connections) — `src/android/main_android.cpp`
-- **remY** (1 connections) — `src/android/main_android.cpp`
-- *... and 2 more nodes in this community*
+- **Ne2000.cpp** (34 connections) — `src/io/Ne2000.cpp`
+- **.readReg()** (7 connections) — `src/io/Ne2000.hpp`
+- **.writeReg()** (7 connections) — `src/io/Ne2000.hpp`
+- **.page3Write()** (4 connections) — `src/io/Ne2000.hpp`
+- **.cartRead()** (3 connections) — `src/io/Ne2000.hpp`
+- **.loadConfig()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page0Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page0Write()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page1Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page1Write()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page2Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page3Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::powerUpConfig()** (3 connections) — `src/io/Ne2000.cpp`
+- **.remoteDmaReadByte()** (2 connections) — `src/io/Ne2000.hpp`
+- **.transmit()** (2 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::advanceRemoteDma()** (2 connections) — `src/io/Ne2000.cpp`
+- **Ne2000::loadConfig()** (2 connections) — `src/io/Ne2000.cpp`
+- **Ne2000::loadProm()** (2 connections) — `src/io/Ne2000.cpp`
 
 ## Relationships
 
-- [Community 296](Community_296.md) (3 shared connections)
-- [Community 186](Community_186.md) (2 shared connections)
-- [Community 226](Community_226.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
-- [Community 446](Community_446.md) (1 shared connections)
+- [Community 89](Community_89.md) (17 shared connections)
+- [Community 497](Community_497.md) (9 shared connections)
+- [Community 613](Community_613.md) (3 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 750](Community_750.md) (2 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/main_android.cpp`
+- `src/io/Ne2000.cpp`
+- `src/io/Ne2000.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (88%)
-- INFERRED: 5 (12%)
+- EXTRACTED: 52 (81%)
+- INFERRED: 12 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

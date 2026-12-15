@@ -1,33 +1,32 @@
 # Community 571
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Action** (12 connections) — `src/io/FalconIde.hpp`
-- **BlockIn** (1 connections) — `src/io/FalconIde.hpp`
-- **BlockOut** (1 connections) — `src/io/FalconIde.hpp`
-- **BlockWritten** (1 connections) — `src/io/FalconIde.hpp`
-- **Complete** (1 connections) — `src/io/FalconIde.hpp`
-- **None** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketChunk** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketDone** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketExec** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketReady** (1 connections) — `src/io/FalconIde.hpp`
-- **ResetDone** (1 connections) — `src/io/FalconIde.hpp`
+- **HeatExecState** (11 connections) — `src/core/Cpu68k.cpp`
+- **epoch** (1 connections) — `src/core/Cpu68k.cpp`
+- **kLenSlots** (1 connections) — `src/core/Cpu68k.cpp`
+- **len** (1 connections) — `src/core/Cpu68k.cpp`
+- **pc** (1 connections) — `src/core/Cpu68k.cpp`
+- **pending** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotExt** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotLen** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotOp** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotPc** (1 connections) — `src/core/Cpu68k.cpp`
 
 ## Relationships
 
-- [Community 217](Community_217.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FalconIde.hpp`
+- `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

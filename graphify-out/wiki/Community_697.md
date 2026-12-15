@@ -1,28 +1,29 @@
 # Community 697
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **MediaAction** (6 connections) — `src/libretro/Osk.hpp`
-- **Next** (1 connections) — `src/libretro/Osk.hpp`
-- **Previous** (1 connections) — `src/libretro/Osk.hpp`
-- **ToggleDrive** (1 connections) — `src/libretro/Osk.hpp`
-- **ToggleTray** (1 connections) — `src/libretro/Osk.hpp`
+- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
+- **HeatMap** (2 connections)
+- **Machine** (1 connections)
+- **Options** (1 connections)
 
 ## Relationships
 
-- [Community 545](Community_545.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 750](Community_750.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 745](Community_745.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/Osk.hpp`
+- `src/headless/HeatReport.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (71%)
+- INFERRED: 2 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

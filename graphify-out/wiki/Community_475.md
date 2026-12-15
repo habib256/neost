@@ -4,36 +4,40 @@
 
 ## Key Concepts
 
-- **vector** (12 connections)
-- **.replaceSttTrack()** (10 connections) — `src/io/StxImage.hpp`
-- **.writeSttSector()** (10 connections) — `src/io/StxImage.hpp`
-- **SttField** (7 connections) — `src/io/StxImage.cpp`
-- **.writeSttTrack()** (7 connections) — `src/io/StxImage.hpp`
-- **.isStt()** (6 connections) — `src/io/StxImage.hpp`
-- **sttRecord()** (6 connections) — `src/io/StxImage.cpp`
-- **sttDataField()** (5 connections) — `src/io/StxImage.cpp`
-- **sttTrackFromTable()** (5 connections) — `src/io/StxImage.cpp`
-- **put16le()** (4 connections) — `src/io/StxImage.cpp`
-- **put32le()** (3 connections) — `src/io/StxImage.cpp`
-- **array** (1 connections)
-- **id** (1 connections) — `src/io/StxImage.cpp`
+- **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
+- **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
+- **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
+- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
+- **put()** (8 connections) — `tests/gemdos_content_logic.cpp`
+- **path** (8 connections)
+- **.load()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **.save()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **eq()** (5 connections) — `tests/gemdos_content_logic.cpp`
+- **get()** (4 connections) — `tests/gemdos_content_logic.cpp`
+- **Bytes** (3 connections) — `tests/gemdos_content_logic.cpp`
 
 ## Relationships
 
-- [Community 412](Community_412.md) (15 shared connections)
-- [Community 174](Community_174.md) (7 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 583](Community_583.md) (1 shared connections)
+- [Community 430](Community_430.md) (20 shared connections)
+- [Community 750](Community_750.md) (10 shared connections)
+- [Community 333](Community_333.md) (4 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 392](Community_392.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `tests/gemdos_content_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (87%)
-- INFERRED: 7 (13%)
+- EXTRACTED: 64 (88%)
+- INFERRED: 9 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,52 +1,44 @@
 # Community 382
 
-> 24 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
-- **MmuReg** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::isValidExtMMU()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlush40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPTest40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **CRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **MMUSR** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **SRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TC** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TT0** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TT1** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **Mode** (1 connections)
+- **libretro_frontend.py** (17 connections) — `tools/libretro_frontend.py`
+- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
+- **read_controller_info()** (4 connections) — `tools/libretro_frontend.py`
+- **read_option_defs()** (4 connections) — `tools/libretro_frontend.py`
+- **._env()** (3 connections) — `tools/libretro_frontend.py`
+- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
+- **DiskControlExt** (1 connections) — `tools/libretro_frontend.py`
+- **Timing** (1 connections) — `tools/libretro_frontend.py`
+- **Variable** (1 connections) — `tools/libretro_frontend.py`
+- **midi_flush()** (1 connections) — `tools/libretro_frontend.py`
+- **midi_read()** (1 connections) — `tools/libretro_frontend.py`
+- **midi_write()** (1 connections) — `tools/libretro_frontend.py`
+- **Frontend libretro minimal, sans fenêtre, pour éprouver neost_libretro. Charge…** (1 connections) — `tools/libretro_frontend.py`
+- **retro_core_options_v2 → {clé: [valeurs]} (retro_core_option_v2_definition : six…** (1 connections) — `tools/libretro_frontend.py`
+- **retro_controller_info[] (terminé par types NULL) → {port: [(libellé, id)]}.** (1 connections) — `tools/libretro_frontend.py`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (19 shared connections)
-- [Community 112](Community_112.md) (4 shared connections)
-- [Community 284](Community_284.md) (3 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 0](Community_0.md) (1 shared connections)
+- [Community 39](Community_39.md) (5 shared connections)
+- [Community 113](Community_113.md) (3 shared connections)
+- [Community 282](Community_282.md) (1 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
+- [Community 289](Community_289.md) (1 shared connections)
+- [Community 80](Community_80.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MMU/MMU030.h`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- `tools/libretro_frontend.py`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (73%)
-- INFERRED: 16 (27%)
+- EXTRACTED: 26 (90%)
+- INFERRED: 3 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

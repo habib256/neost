@@ -1,10 +1,9 @@
 # Community 468
 
-> 23 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **testSession()** (16 connections) — `tests/heatmapview_logic.cpp`
 - **Session** (15 connections) — `src/core/HeatSession.hpp`
 - **.frame()** (11 connections) — `src/core/HeatSession.hpp`
 - **.attachHeatMap()** (8 connections) — `src/core/Machine.hpp`
@@ -30,28 +29,22 @@
 
 ## Relationships
 
-- [Community 18](Community_18.md) (12 shared connections)
-- [Community 750](Community_750.md) (3 shared connections)
+- [Community 18](Community_18.md) (10 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
 - [Community 221](Community_221.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
-- [Community 803](Community_803.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/HeatMap.hpp`
 - `src/core/HeatSession.hpp`
 - `src/core/Machine.hpp`
-- `tests/heatmapview_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (57%)
-- INFERRED: 25 (43%)
+- EXTRACTED: 30 (65%)
+- INFERRED: 16 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

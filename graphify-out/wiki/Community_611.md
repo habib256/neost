@@ -1,37 +1,32 @@
 # Community 611
 
-> 11 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **png_logic.cpp** (18 connections) — `tests/png_logic.cpp`
-- **testStructure()** (6 connections) — `tests/png_logic.cpp`
-- **testEdges()** (5 connections) — `tests/png_logic.cpp`
-- **testPng()** (5 connections) — `tests/png_logic.cpp`
-- **check()** (4 connections) — `tests/png_logic.cpp`
-- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
-- **sample()** (4 connections) — `tests/png_logic.cpp`
-- **testDeflate()** (3 connections) — `tests/png_logic.cpp`
-- **be32()** (2 connections) — `tests/png_logic.cpp`
-- **vector** (2 connections)
-- **stb_image** (2 connections)
+- **UiCommand** (11 connections) — `src/gui/InfoWindows.hpp`
+- **function** (1 connections)
+- **string** (1 connections)
+- **checked** (1 connections) — `src/gui/InfoWindows.hpp`
+- **enabled** (1 connections) — `src/gui/InfoWindows.hpp`
+- **group** (1 connections) — `src/gui/InfoWindows.hpp`
+- **keys** (1 connections) — `src/gui/InfoWindows.hpp`
+- **label** (1 connections) — `src/gui/InfoWindows.hpp`
+- **run** (1 connections) — `src/gui/InfoWindows.hpp`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (6 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
-- [Community 750](Community_750.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/png_logic.cpp`
+- `src/gui/InfoWindows.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,11 +1,13 @@
 # Community 504
 
-> 56 nodes
+> 64 nodes
 
 ## Key Concepts
 
 - **NatFeats** (43 connections) — `src/core/NatFeats.hpp`
+- **NatFeats.cpp** (28 connections) — `src/core/NatFeats.cpp`
 - **NfArgs** (15 connections) — `src/core/NfArgs.hpp`
+- **NatFeats.hpp** (14 connections) — `src/core/NatFeats.hpp`
 - **.dispatch()** (11 connections) — `src/core/NatFeats.hpp`
 - **.clipboard()** (9 connections) — `src/core/NatFeats.hpp`
 - **.ethernet()** (9 connections) — `src/core/NatFeats.hpp`
@@ -19,32 +21,30 @@
 - **NfArgs** (5 connections)
 - **Clip** (4 connections) — `src/core/NatFeats.hpp`
 - **.reset()** (4 connections) — `src/core/NfHostFs.hpp`
+- **.nicReset()** (4 connections) — `src/net/NetBackend.hpp`
+- **.enableVdi()** (3 connections) — `src/core/NatFeats.hpp`
 - **.invoke()** (3 connections) — `src/core/NatFeats.hpp`
+- **NatFeats::NatFeats()** (3 connections) — `src/core/NatFeats.cpp`
 - **toGuest()** (3 connections) — `src/core/NatFeats.cpp`
 - **speed** (3 connections) — `src/core/NatFeats.hpp`
 - **Bus** (2 connections) — `src/core/NatFeats.hpp`
 - **Cpu68k** (2 connections) — `src/core/NatFeats.hpp`
-- **NfHostFs** (2 connections) — `src/core/NatFeats.hpp`
-- **NfVdi** (2 connections) — `src/core/NatFeats.hpp`
-- **.irq()** (2 connections) — `src/core/NatFeats.hpp`
-- **.operator[]()** (2 connections) — `src/core/NfArgs.hpp`
-- **getText** (2 connections) — `src/core/NatFeats.hpp`
-- *... and 31 more nodes in this community*
+- *... and 39 more nodes in this community*
 
 ## Relationships
 
-- [Community 750](Community_750.md) (17 shared connections)
 - [Community 79](Community_79.md) (7 shared connections)
-- [Community 58](Community_58.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 291](Community_291.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 89](Community_89.md) (2 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 470](Community_470.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 750](Community_750.md) (5 shared connections)
+- [Community 291](Community_291.md) (4 shared connections)
+- [Community 58](Community_58.md) (3 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 88](Community_88.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 165](Community_165.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 
 ## Source Files
 
@@ -52,11 +52,12 @@
 - `src/core/NatFeats.hpp`
 - `src/core/NfArgs.hpp`
 - `src/core/NfHostFs.hpp`
+- `src/net/NetBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 88 (73%)
-- INFERRED: 33 (27%)
+- EXTRACTED: 116 (77%)
+- INFERRED: 35 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

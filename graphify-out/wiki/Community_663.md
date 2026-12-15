@@ -1,31 +1,28 @@
 # Community 663
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **ScreenFit** (10 connections) — `src/gui/StScreenView.cpp`
-- **fullH** (1 connections) — `src/gui/StScreenView.cpp`
-- **fullW** (1 connections) — `src/gui/StScreenView.cpp`
-- **h** (1 connections) — `src/gui/StScreenView.cpp`
-- **u0** (1 connections) — `src/gui/StScreenView.cpp`
-- **u1** (1 connections) — `src/gui/StScreenView.cpp`
-- **v0** (1 connections) — `src/gui/StScreenView.cpp`
-- **v1** (1 connections) — `src/gui/StScreenView.cpp`
-- **w** (1 connections) — `src/gui/StScreenView.cpp`
+- **Stats** (7 connections) — `src/net/MidiRing.hpp`
+- **accepted** (1 connections) — `src/net/MidiRing.hpp`
+- **duplicate** (1 connections) — `src/net/MidiRing.hpp`
+- **foreign** (1 connections) — `src/net/MidiRing.hpp`
+- **lost** (1 connections) — `src/net/MidiRing.hpp`
+- **malformed** (1 connections) — `src/net/MidiRing.hpp`
+- **overflow** (1 connections) — `src/net/MidiRing.hpp`
 
 ## Relationships
 
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StScreenView.cpp`
+- `src/net/MidiRing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

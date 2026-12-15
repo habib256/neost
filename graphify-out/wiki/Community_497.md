@@ -4,31 +4,34 @@
 
 ## Key Concepts
 
-- **ArchState** (13 connections) — `src/core/Cpu68k.hpp`
-- **a** (1 connections) — `src/core/Cpu68k.hpp`
-- **busClock** (1 connections) — `src/core/Cpu68k.hpp`
-- **d** (1 connections) — `src/core/Cpu68k.hpp`
-- **halted** (1 connections) — `src/core/Cpu68k.hpp`
-- **irc** (1 connections) — `src/core/Cpu68k.hpp`
-- **ird** (1 connections) — `src/core/Cpu68k.hpp`
-- **pc0** (1 connections) — `src/core/Cpu68k.hpp`
-- **sr** (1 connections) — `src/core/Cpu68k.hpp`
-- **ssp** (1 connections) — `src/core/Cpu68k.hpp`
-- **stopped** (1 connections) — `src/core/Cpu68k.hpp`
-- **usp** (1 connections) — `src/core/Cpu68k.hpp`
+- **.deliverFrame()** (8 connections) — `src/io/Ne2000.hpp`
+- **.setIsr()** (7 connections) — `src/io/Ne2000.hpp`
+- **.remoteDmaWriteByte()** (6 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::transmit()** (6 connections) — `src/io/Ne2000.cpp`
+- **Ne2000::remoteDmaReadByte()** (5 connections) — `src/io/Ne2000.cpp`
+- **.localDmaOff()** (4 connections) — `src/io/Ne2000.hpp`
+- **.advanceRemoteDma()** (3 connections) — `src/io/Ne2000.hpp`
+- **.multicastHit()** (3 connections) — `src/io/Ne2000.hpp`
+- **.trace()** (3 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::countMissed()** (3 connections) — `src/io/Ne2000.cpp`
+- **.poweredDown()** (3 connections) — `src/io/Ne2000.hpp`
+- **.countMissed()** (2 connections) — `src/io/Ne2000.hpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 89](Community_89.md) (12 shared connections)
+- [Community 281](Community_281.md) (9 shared connections)
+- [Community 291](Community_291.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `src/io/Ne2000.cpp`
+- `src/io/Ne2000.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 28 (74%)
+- INFERRED: 10 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

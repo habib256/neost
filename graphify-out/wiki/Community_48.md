@@ -1,66 +1,69 @@
 # Community 48
 
-> 71 nodes
+> 47 nodes
 
 ## Key Concepts
 
-- **Asm** (41 connections) — `tools/make_usatan_test.py`
-- **build_floppy()** (19 connections) — `tools/make_usatan_test.py`
-- **make_usatan_test.py** (19 connections) — `tools/make_usatan_test.py`
-- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
-- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
-- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
-- **make_netusbee_test.py** (11 connections) — `tools/make_netusbee_test.py`
-- **run_netusbee_boot.py** (11 connections) — `tools/run_netusbee_boot.py`
-- **main()** (10 connections) — `tools/check_server_media.py`
-- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
-- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
-- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
-- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
-- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
-- **.w()** (8 connections) — `tools/make_usatan_test.py`
-- **main()** (8 connections) — `tools/run_netusbee_boot.py`
-- **build()** (7 connections) — `tools/make_netusbee_test.py`
-- **build()** (7 connections) — `tools/make_usatan_hd.py`
-- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
-- **.l32()** (6 connections) — `tools/make_usatan_test.py`
-- **Session** (5 connections) — `tools/check_server_media.py`
-- **cartridge()** (5 connections) — `tools/make_mfp_iack_probe.py`
-- **prg()** (5 connections) — `tools/make_mfp_iack_probe.py`
-- **build_prg()** (5 connections) — `tools/make_net_test.py`
-- **write_fs()** (5 connections) — `tools/make_usatan_test.py`
-- *... and 46 more nodes in this community*
+- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **DEV.md — Guide développeur NeoST** (16 connections) — `DEV.md`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
+- **.mmioSlotFor()** (9 connections) — `src/core/Bus.hpp`
+- **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
+- **Architecture** (8 connections) — `DEV.md`
+- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
+- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
+- **.write()** (7 connections) — `src/io/TtScsi.hpp`
+- **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
+- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
+- **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
+- **.read()** (6 connections) — `src/io/TtScsi.hpp`
+- **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
+- **Bus::mmioTableSize()** (5 connections) — `src/core/Bus.cpp`
+- **A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28)** (5 connections) — `CHANGELOG.md`
+- **Le CPU (Moira, cycle-exact)** (5 connections) — `DEV.md`
+- **.updateIpl()** (4 connections) — `src/core/Cpu68k.hpp`
+- **.trap()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.disassemble()** (4 connections) — `extern/moira/Moira/Moira.h`
+- **Bus::Bus()** (4 connections) — `src/core/Bus.cpp`
+- **.mbit()** (4 connections) — `src/core/Bus.hpp`
+- **.mmioChipAt()** (4 connections) — `src/core/Bus.hpp`
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 565](Community_565.md) (21 shared connections)
-- [Community 3](Community_3.md) (20 shared connections)
-- [Community 204](Community_204.md) (7 shared connections)
-- [Community 154](Community_154.md) (6 shared connections)
-- [Community 244](Community_244.md) (5 shared connections)
-- [Community 327](Community_327.md) (4 shared connections)
-- [Community 30](Community_30.md) (3 shared connections)
-- [Community 252](Community_252.md) (3 shared connections)
-- [Community 38](Community_38.md) (3 shared connections)
-- [Community 282](Community_282.md) (2 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 14](Community_14.md) (17 shared connections)
+- [Community 405](Community_405.md) (9 shared connections)
+- [Community 27](Community_27.md) (8 shared connections)
+- [Community 49](Community_49.md) (7 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 124](Community_124.md) (3 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 803](Community_803.md) (3 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
+- [Community 172](Community_172.md) (3 shared connections)
+- [Community 357](Community_357.md) (3 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/check_server_media.py`
-- `tools/make_gemdos_irq_test.py`
-- `tools/make_mfp_iack_probe.py`
-- `tools/make_net_test.py`
-- `tools/make_netusbee_test.py`
-- `tools/make_reloc_probe.py`
-- `tools/make_usatan_hd.py`
-- `tools/make_usatan_test.py`
-- `tools/run_netusbee_boot.py`
+- `CHANGELOG.md`
+- `DEV.md`
+- `extern/moira/Moira/Moira.h`
+- `src/core/BitmapView.cpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/MmuGlue.hpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/TtRtc.hpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 216 (95%)
-- INFERRED: 11 (5%)
+- EXTRACTED: 80 (48%)
+- INFERRED: 88 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

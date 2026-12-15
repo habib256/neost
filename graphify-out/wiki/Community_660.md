@@ -1,31 +1,30 @@
 # Community 660
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **UiMessage** (11 connections) — `src/gui/App.hpp`
-- **string** (2 connections)
-- **time_t** (1 connections)
-- **time_t** (1 connections)
-- **count** (1 connections) — `src/gui/App.hpp`
-- **frames** (1 connections) — `src/gui/App.hpp`
-- **text** (1 connections) — `src/gui/App.hpp`
-- **warning** (1 connections) — `src/gui/App.hpp`
-- **when** (1 connections) — `src/gui/App.hpp`
+- **Level** (12 connections) — `src/core/EmulationLevels.hpp`
+- **levelIsLow()** (2 connections) — `src/core/EmulationLevels.hpp`
+- **H1** (1 connections) — `src/core/EmulationLevels.hpp`
+- **H2** (1 connections) — `src/core/EmulationLevels.hpp`
+- **L0** (1 connections) — `src/core/EmulationLevels.hpp`
+- **L1** (1 connections) — `src/core/EmulationLevels.hpp`
+- **L2** (1 connections) — `src/core/EmulationLevels.hpp`
 
 ## Relationships
 
-- [Community 1](Community_1.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
+- [Community 588](Community_588.md) (4 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 642](Community_642.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
+- `src/core/EmulationLevels.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

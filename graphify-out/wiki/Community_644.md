@@ -1,34 +1,33 @@
 # Community 644
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **SystemVariable** (7 connections) — `src/core/HeatMapView.hpp`
-- **systemVariables()** (5 connections) — `src/core/HeatMapView.cpp`
-- **testSystemVariables()** (5 connections) — `tests/heatmapview_logic.cpp`
-- **systemVariableAt()** (4 connections) — `src/core/HeatMapView.cpp`
-- **addr** (1 connections) — `src/core/HeatMapView.hpp`
-- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **name** (1 connections) — `src/core/HeatMapView.hpp`
-- **what** (1 connections) — `src/core/HeatMapView.hpp`
+- **NfClipboard.hpp** (8 connections) — `src/gui/NfClipboard.hpp`
+- **connectNfClipboard()** (4 connections) — `src/gui/NfClipboard.hpp`
+- **GLFWwindow** (2 connections) — `src/gui/NfClipboard.hpp`
+- **NfClipboard_mac.mm** (2 connections) — `src/gui/NfClipboard_mac.mm`
+- **appkit** (2 connections)
+- **NSPasteboard** (1 connections) — `src/gui/NfClipboard.hpp`
+- **NatFeats** (1 connections)
 
 ## Relationships
 
-- [Community 745](Community_745.md) (3 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 750](Community_750.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `src/gui/NfClipboard.hpp`
+- `src/gui/NfClipboard_mac.mm`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

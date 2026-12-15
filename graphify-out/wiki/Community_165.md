@@ -1,11 +1,11 @@
 # Community 165
 
-> 59 nodes
+> 31 nodes
 
 ## Key Concepts
 
 - **.reset()** (70 connections) — `src/core/Machine.hpp`
-- **Moira — copie vendorisée (fork NeoST)** (42 connections) — `extern/moira/NEOST_VENDOR.md`
+- **.hardReset()** (60 connections) — `src/core/Machine.hpp`
 - **bus030_logic.cpp** (21 connections) — `tests/bus030_logic.cpp`
 - **stepTimes()** (19 connections) — `tests/bus030_logic.cpp`
 - **testBus030Cycles()** (18 connections) — `tests/bus030_logic.cpp`
@@ -24,34 +24,34 @@
 - **testTt()** (8 connections) — `tests/bus030_logic.cpp`
 - **testTtCompareDisplacement()** (8 connections) — `tests/bus030_logic.cpp`
 - **testTtMovepStRam()** (8 connections) — `tests/bus030_logic.cpp`
+- **.resetNova()** (7 connections) — `src/core/Bus.hpp`
 - **testFalconDspWordWrite()** (7 connections) — `tests/bus030_logic.cpp`
 - **Refermés** (5 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.reset()** (4 connections) — `src/io/Scu.hpp`
-- **.setSpeakerGate()** (3 connections) — `src/core/Crossbar.hpp`
 - **2026-12-10 — MOVE du 68030 au tableau du manuel, port du DSP recalé** (3 connections) — `CHANGELOG.md`
-- *... and 34 more nodes in this community*
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (17 shared connections)
-- [Community 28](Community_28.md) (12 shared connections)
-- [Community 27](Community_27.md) (8 shared connections)
-- [Community 7](Community_7.md) (6 shared connections)
-- [Community 472](Community_472.md) (5 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 26](Community_26.md) (4 shared connections)
-- [Community 391](Community_391.md) (4 shared connections)
-- [Community 16](Community_16.md) (4 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
-- [Community 133](Community_133.md) (2 shared connections)
+- [Community 10](Community_10.md) (31 shared connections)
+- [Community 24](Community_24.md) (12 shared connections)
+- [Community 27](Community_27.md) (10 shared connections)
+- [Community 136](Community_136.md) (8 shared connections)
+- [Community 6](Community_6.md) (6 shared connections)
+- [Community 451](Community_451.md) (5 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 9](Community_9.md) (5 shared connections)
+- [Community 133](Community_133.md) (4 shared connections)
+- [Community 163](Community_163.md) (4 shared connections)
+- [Community 230](Community_230.md) (4 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/HATARI_DIVERGENCES.md`
 - `extern/moira/NEOST_VENDOR.md`
-- `src/core/Crossbar.hpp`
+- `src/core/Bus.hpp`
 - `src/core/Machine.hpp`
 - `src/io/Scc.hpp`
 - `src/io/Scu.hpp`
@@ -59,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 136 (53%)
-- INFERRED: 120 (47%)
+- EXTRACTED: 101 (37%)
+- INFERRED: 170 (63%)
 - AMBIGUOUS: 0 (0%)
 
 ---

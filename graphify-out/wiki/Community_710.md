@@ -1,33 +1,28 @@
 # Community 710
 
-> 8 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **Scan** (8 connections) — `src/gui/RomsWindow.cpp`
-- **rescan()** (4 connections) — `src/gui/RomsWindow.cpp`
-- **string** (2 connections)
-- **vector** (1 connections)
-- **dir** (1 connections) — `src/gui/RomsWindow.cpp`
-- **done** (1 connections) — `src/gui/RomsWindow.cpp`
-- **keyboard** (1 connections) — `src/gui/RomsWindow.cpp`
-- **roms** (1 connections) — `src/gui/RomsWindow.cpp`
+- **.onVbl()** (4 connections) — `src/core/Machine.hpp`
+- **Fidélité matérielle, suite : Mediach en VBL réels et reset PSG (2026-10-19)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 461](Community_461.md) (1 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/RomsWindow.cpp`
+- `CHANGELOG.md`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 3 (60%)
+- INFERRED: 2 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

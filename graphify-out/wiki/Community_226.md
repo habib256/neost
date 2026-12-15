@@ -1,73 +1,69 @@
 # Community 226
 
-> 98 nodes
+> 56 nodes
 
 ## Key Concepts
 
-- **App** (55 connections)
-- **saveConfig()** (41 connections) — `src/gui/App.cpp`
-- **appLoop()** (35 connections) — `src/gui/AppLoop.cpp`
-- **.mountedPath()** (26 connections) — `src/io/Fdc.hpp`
 - **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
-- **runKioskMenu()** (20 connections) — `src/gui/AppLoop.cpp`
+- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
 - **InputCallbacks.cpp** (20 connections) — `src/gui/InputCallbacks.cpp`
 - **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
-- **drawSideWindows()** (17 connections) — `src/gui/AppLoop.cpp`
-- **KioskNav** (16 connections) — `src/gui/AppLoop.cpp`
+- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
 - **.keyEvent()** (16 connections) — `src/core/Machine.hpp`
+- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
+- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
 - **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
+- **.enabled()** (12 connections) — `src/io/Ne2000.hpp`
+- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
+- **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
+- **.etherApply()** (10 connections) — `src/gui/App.hpp`
 - **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
-- **pollMidiDevices()** (10 connections) — `src/gui/AppLoop.cpp`
-- **kioskScanDisks()** (10 connections) — `src/gui/KioskMenu.cpp`
-- **archiveCacheRoot()** (9 connections) — `src/gui/App.cpp`
+- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
+- **.enableEtherNec()** (9 connections) — `src/core/Machine.hpp`
+- **.netUsbeeEnabled()** (9 connections) — `src/core/Machine.hpp`
 - **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
-- **handleDrops()** (9 connections) — `src/gui/AppLoop.cpp`
-- **kioskPageList()** (9 connections) — `src/gui/AppLoop.cpp`
-- **kioskPageRomDirs()** (9 connections) — `src/gui/AppLoop.cpp`
-- **joyResolveRoles()** (9 connections) — `src/gui/JoyMap.cpp`
 - **App::toggleFullscreen()** (8 connections) — `src/gui/App.cpp`
-- **handleNextDisk()** (8 connections) — `src/gui/AppLoop.cpp`
-- **kioskPageBrowse()** (8 connections) — `src/gui/AppLoop.cpp`
+- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
+- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
+- **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
 - **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- *... and 73 more nodes in this community*
+- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **.disableNetUsbee()** (7 connections) — `src/core/Machine.hpp`
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (49 shared connections)
-- [Community 54](Community_54.md) (27 shared connections)
-- [Community 141](Community_141.md) (26 shared connections)
-- [Community 541](Community_541.md) (22 shared connections)
-- [Community 212](Community_212.md) (8 shared connections)
-- [Community 186](Community_186.md) (7 shared connections)
-- [Community 24](Community_24.md) (6 shared connections)
-- [Community 545](Community_545.md) (6 shared connections)
-- [Community 151](Community_151.md) (6 shared connections)
-- [Community 1](Community_1.md) (5 shared connections)
-- [Community 7](Community_7.md) (5 shared connections)
-- [Community 4](Community_4.md) (5 shared connections)
+- [Community 54](Community_54.md) (28 shared connections)
+- [Community 10](Community_10.md) (22 shared connections)
+- [Community 573](Community_573.md) (18 shared connections)
+- [Community 541](Community_541.md) (9 shared connections)
+- [Community 89](Community_89.md) (8 shared connections)
+- [Community 296](Community_296.md) (7 shared connections)
+- [Community 45](Community_45.md) (7 shared connections)
+- [Community 1](Community_1.md) (6 shared connections)
+- [Community 51](Community_51.md) (6 shared connections)
+- [Community 120](Community_120.md) (5 shared connections)
+- [Community 212](Community_212.md) (5 shared connections)
+- [Community 183](Community_183.md) (5 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `src/core/Bus.hpp`
 - `src/core/Machine.hpp`
 - `src/gui/App.cpp`
 - `src/gui/App.hpp`
 - `src/gui/AppLoop.cpp`
 - `src/gui/InputCallbacks.cpp`
-- `src/gui/JoyMap.cpp`
 - `src/gui/KeyboardWindow.cpp`
-- `src/gui/KioskMenu.cpp`
-- `src/gui/NavRepeat.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Ikbd.hpp`
+- `src/headless/main_headless.cpp`
+- `src/io/CartridgeKey.hpp`
 - `src/io/Isp1160.hpp`
+- `src/io/Ne2000.hpp`
+- `src/util/DesktopPointer.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 258 (55%)
-- INFERRED: 214 (45%)
+- EXTRACTED: 119 (39%)
+- INFERRED: 187 (61%)
 - AMBIGUOUS: 0 (0%)
 
 ---

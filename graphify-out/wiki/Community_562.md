@@ -1,36 +1,36 @@
 # Community 562
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
-- **run_auto()** (8 connections) — `tools/run_hatari_suite.py`
-- **headless_failed()** (6 connections) — `tools/run_hatari_suite.py`
-- **run_case()** (6 connections) — `tools/run_hatari_suite.py`
-- **run_console_case()** (6 connections) — `tools/run_hatari_suite.py`
-- **run_serial_case()** (6 connections) — `tools/run_hatari_suite.py`
-- **main()** (4 connections) — `tools/run_hatari_suite.py`
-- **expected_lines()** (3 connections) — `tools/run_hatari_suite.py`
-- **CompletedProcess** (2 connections)
-- **Path** (2 connections)
-- **Le headless a-t-il échoué ? Son code de sortie était ignoré : une capture…** (1 connections) — `tools/run_hatari_suite.py`
-- **serial/ : le programme émet sur son port, l'octet qui sort doit égaler…** (1 connections) — `tools/run_hatari_suite.py`
+- **Rig** (12 connections) — `tests/ikbd_acia_reset_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_acia_reset_logic.cpp`
+- **.status()** (2 connections) — `tests/ikbd_acia_reset_logic.cpp`
+- **.data()** (2 connections) — `tests/ikbd_acia_reset_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_acia_reset_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_acia_reset_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_acia_reset_logic.cpp`
+- **scheduler** (1 connections) — `tests/ikbd_acia_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 565](Community_565.md) (6 shared connections)
-- [Community 38](Community_38.md) (4 shared connections)
-- [Community 282](Community_282.md) (2 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_hatari_suite.py`
+- `tests/ikbd_acia_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (80%)
+- INFERRED: 3 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

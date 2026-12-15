@@ -1,60 +1,63 @@
 # Community 296
 
-> 40 nodes
+> 79 nodes
 
 ## Key Concepts
 
 - **main_android.cpp** (56 connections) — `src/android/main_android.cpp`
-- **AudioMix.hpp** (13 connections) — `src/core/AudioMix.hpp`
-- **AudioMix.hpp** (13 connections) — `src/core/AudioMix.hpp`
+- **main()** (54 connections) — `src/android/main_android.cpp`
+- **Touch** (18 connections) — `src/android/main_android.cpp`
+- **switchRom()** (16 connections) — `src/android/main_android.cpp`
 - **string** (12 connections)
+- **.plugPort()** (11 connections) — `src/core/Machine.hpp`
+- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
+- **.cdRomId()** (9 connections) — `src/io/Ncr5380.hpp`
+- **handleTouch()** (9 connections) — `src/android/main_android.cpp`
 - **prepareData()** (9 connections) — `src/android/main_android.cpp`
-- **FrameMixBuffers** (8 connections) — `src/core/AudioMix.hpp`
+- **applyOutput()** (8 connections) — `src/android/main_android.cpp`
 - **loadDongles()** (8 connections) — `src/android/main_android.cpp`
 - **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
+- **.setFalconOutput()** (7 connections) — `src/core/Machine.hpp`
+- **currentDongles()** (7 connections) — `src/android/main_android.cpp`
+- **Machine** (7 connections)
+- **Finger** (6 connections) — `src/android/main_android.cpp`
 - **saveDongles()** (6 connections) — `src/android/main_android.cpp`
+- **.pressPortButton()** (5 connections) — `src/core/Machine.hpp`
+- **.setTtSpeaker()** (5 connections) — `src/core/Machine.hpp`
 - **copyAsset()** (5 connections) — `src/android/main_android.cpp`
+- **injectClick()** (5 connections) — `src/android/main_android.cpp`
+- **produceAudioFrame()** (5 connections) — `src/android/main_android.cpp`
 - **readAsset()** (5 connections) — `src/android/main_android.cpp`
 - **readSmallFile()** (5 connections) — `src/android/main_android.cpp`
-- **compile()** (4 connections) — `src/android/main_android.cpp`
-- **saveHw()** (4 connections) — `src/android/main_android.cpp`
-- **saveRomChoice()** (4 connections) — `src/android/main_android.cpp`
-- **stScancodeForSdl()** (4 connections) — `src/android/main_android.cpp`
-- **Crossbar** (3 connections) — `src/core/AudioMix.hpp`
-- **drawScreen()** (3 connections) — `src/android/main_android.cpp`
-- **fileSize()** (3 connections) — `src/android/main_android.cpp`
-- **importDir()** (3 connections) — `src/android/main_android.cpp`
-- **initGl()** (3 connections) — `src/android/main_android.cpp`
-- **positionalForSdl()** (3 connections) — `src/android/main_android.cpp`
-- **DmaSound** (2 connections) — `src/core/AudioMix.hpp`
-- **YM2149** (2 connections) — `src/core/AudioMix.hpp`
-- **audioCallback()** (2 connections) — `src/android/main_android.cpp`
-- *... and 15 more nodes in this community*
+- *... and 54 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (17 shared connections)
-- [Community 186](Community_186.md) (16 shared connections)
-- [Community 405](Community_405.md) (8 shared connections)
-- [Community 496](Community_496.md) (6 shared connections)
-- [Community 750](Community_750.md) (5 shared connections)
-- [Community 94](Community_94.md) (4 shared connections)
-- [Community 51](Community_51.md) (4 shared connections)
-- [Community 281](Community_281.md) (3 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
+- [Community 10](Community_10.md) (12 shared connections)
+- [Community 172](Community_172.md) (9 shared connections)
+- [Community 573](Community_573.md) (8 shared connections)
+- [Community 226](Community_226.md) (7 shared connections)
+- [Community 51](Community_51.md) (6 shared connections)
+- [Community 541](Community_541.md) (6 shared connections)
+- [Community 47](Community_47.md) (6 shared connections)
+- [Community 54](Community_54.md) (5 shared connections)
+- [Community 410](Community_410.md) (4 shared connections)
+- [Community 360](Community_360.md) (4 shared connections)
+- [Community 750](Community_750.md) (4 shared connections)
+- [Community 496](Community_496.md) (3 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/android/main_android.cpp`
-- `src/core/AudioMix.hpp`
+- `src/core/Machine.hpp`
+- `src/gui/App.cpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 136 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 170 (67%)
+- INFERRED: 84 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

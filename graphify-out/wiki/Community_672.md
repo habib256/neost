@@ -1,32 +1,32 @@
 # Community 672
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **ParentDirTime** (9 connections) — `src/io/GemdosHd.cpp`
-- **.ParentDirTime()** (2 connections) — `src/io/GemdosHd.cpp`
-- **.~ParentDirTime()** (1 connections) — `src/io/GemdosHd.cpp`
-- **.operator=()** (1 connections) — `src/io/GemdosHd.cpp`
-- **file_time_type** (1 connections)
-- **path** (1 connections)
-- **dir_** (1 connections) — `src/io/GemdosHd.cpp`
-- **ok_** (1 connections) — `src/io/GemdosHd.cpp`
-- **time_** (1 connections) — `src/io/GemdosHd.cpp`
+- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
+- **hashImageBytes()** (7 connections) — `src/util/ImageKey.hpp`
+- **imageKey()** (5 connections) — `src/util/ImageKey.hpp`
+- **imageNameHash()** (5 connections) — `src/util/ImageKey.hpp`
+- **path** (2 connections)
+- **string** (2 connections)
+- **size_t** (1 connections)
 
 ## Relationships
 
-- [Community 200](Community_200.md) (1 shared connections)
-- [Community 751](Community_751.md) (1 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 750](Community_750.md) (4 shared connections)
+- [Community 235](Community_235.md) (4 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.cpp`
+- `src/util/ImageKey.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (54%)
+- INFERRED: 11 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

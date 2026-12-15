@@ -1,10 +1,10 @@
 # Community 161
 
-> 33 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **steps** (7 connections) — `.github/workflows/steem.yml`
+- **steps** (8 connections) — `.github/workflows/steem.yml`
 - **compare** (6 connections) — `.github/workflows/steem.yml`
 - **with** (6 connections) — `.github/workflows/steem.yml`
 - **steem.yml** (5 connections) — `.github/workflows/steem.yml`
@@ -29,11 +29,11 @@
 - **contents** (1 connections) — `.github/workflows/steem.yml`
 - **branches** (1 connections) — `.github/workflows/steem.yml`
 - **paths** (1 connections) — `.github/workflows/steem.yml`
-- *... and 8 more nodes in this community*
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 561](Community_561.md) (1 shared connections)
+- [Community 283](Community_283.md) (1 shared connections)
 
 ## Source Files
 
@@ -41,7 +41,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 36 (100%)
+- EXTRACTED: 37 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

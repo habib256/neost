@@ -1,6 +1,6 @@
 # Community 128
 
-> 43 nodes
+> 38 nodes
 
 ## Key Concepts
 
@@ -21,45 +21,43 @@
 - **movepImm()** (9 connections) — `tests/crossbar_logic.cpp`
 - **testDspLink()** (9 connections) — `tests/crossbar_logic.cpp`
 - **testSsiDisabledSlot()** (9 connections) — `tests/crossbar_logic.cpp`
-- **measureMips()** (9 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 - **DSP56001 dans la machine** (9 connections) — `docs/FALCON_BRINGUP.md`
 - **loadCopyProgram()** (8 connections) — `tests/crossbar_logic.cpp`
 - **movepReg()** (8 connections) — `tests/crossbar_logic.cpp`
 - **testRates()** (8 connections) — `tests/crossbar_logic.cpp`
-- **testSerialize()** (7 connections) — `tests/crossbar_logic.cpp`
-- **Démos Falcon et TT (2026-12-04)** (6 connections) — `docs/CASE_STUDIES.md`
 - **checkNear()** (5 connections) — `tests/crossbar_logic.cpp`
-- *... and 18 more nodes in this community*
+- **jclrPp()** (5 connections) — `tests/crossbar_logic.cpp`
+- **Fresh** (4 connections) — `tests/dsp56001_logic.cpp`
+- **testEvenBytes()** (4 connections) — `tests/crossbar_logic.cpp`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 163](Community_163.md) (39 shared connections)
-- [Community 133](Community_133.md) (7 shared connections)
-- [Community 405](Community_405.md) (6 shared connections)
+- [Community 163](Community_163.md) (34 shared connections)
+- [Community 133](Community_133.md) (6 shared connections)
+- [Community 604](Community_604.md) (5 shared connections)
 - [Community 10](Community_10.md) (5 shared connections)
-- [Community 77](Community_77.md) (4 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
 - [Community 179](Community_179.md) (4 shared connections)
-- [Community 472](Community_472.md) (4 shared connections)
-- [Community 750](Community_750.md) (4 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 275](Community_275.md) (2 shared connections)
+- [Community 275](Community_275.md) (3 shared connections)
+- [Community 496](Community_496.md) (3 shared connections)
+- [Community 750](Community_750.md) (3 shared connections)
+- [Community 77](Community_77.md) (2 shared connections)
 - [Community 9](Community_9.md) (2 shared connections)
-- [Community 496](Community_496.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/CASE_STUDIES.md`
 - `docs/FALCON_BRINGUP.md`
 - `src/io/Dsp56001.hpp`
 - `tests/crossbar_logic.cpp`
 - `tests/dsp56001_logic.cpp`
-- `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 137 (59%)
-- INFERRED: 96 (41%)
+- EXTRACTED: 129 (59%)
+- INFERRED: 88 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

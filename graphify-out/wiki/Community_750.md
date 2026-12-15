@@ -1,78 +1,78 @@
 # Community 750
 
-> 148 nodes
+> 152 nodes
 
 ## Key Concepts
 
+- **string** (190 connections)
 - **cstring** (119 connections)
 - **Machine.hpp** (101 connections) — `src/core/Machine.hpp`
 - **filesystem** (94 connections)
+- **main_headless.cpp** (72 connections) — `src/headless/main_headless.cpp`
 - **memory** (70 connections)
 - **fstream** (59 connections)
-- **Cpu68k.hpp** (37 connections) — `src/core/Cpu68k.hpp`
+- **Log.hpp** (54 connections) — `src/util/Log.hpp`
+- **StateSlots.cpp** (47 connections) — `src/gui/StateSlots.cpp`
 - **chrono** (34 connections)
-- **NatFeats.cpp** (28 connections) — `src/core/NatFeats.cpp`
-- **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
-- **HeatMapWindowState.hpp** (23 connections) — `src/gui/HeatMapWindowState.hpp`
-- **GemdosContent.cpp** (21 connections) — `src/io/GemdosContent.cpp`
+- **ArchiveDisks.cpp** (30 connections) — `src/util/ArchiveDisks.cpp`
+- **libretro_frontier_logic.cpp** (30 connections) — `tests/libretro_frontier_logic.cpp`
+- **iterator** (27 connections)
+- **gemdos_content_logic.cpp** (24 connections) — `tests/gemdos_content_logic.cpp`
+- **media_ui_logic.cpp** (20 connections) — `tests/media_ui_logic.cpp`
+- **Crc32.hpp** (19 connections) — `src/util/Crc32.hpp`
+- **HeatReport.hpp** (18 connections) — `src/headless/HeatReport.hpp`
 - **cdrom_logic.cpp** (18 connections) — `tests/cdrom_logic.cpp`
 - **tt_scsi_overlay_logic.cpp** (18 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
 - **state_lost_logic.cpp** (18 connections) — `tests/state_lost_logic.cpp`
 - **falcon_ide_logic.cpp** (17 connections) — `tests/falcon_ide_logic.cpp`
+- **Archive.hpp** (17 connections) — `src/util/Archive.hpp`
 - **unistd** (17 connections)
-- **stat** (15 connections)
-- **nfhostfs_logic.cpp** (14 connections) — `tests/nfhostfs_logic.cpp`
-- **NatFeats.hpp** (14 connections) — `src/core/NatFeats.hpp`
-- **fuzz_devices.cpp** (14 connections) — `tests/fuzz_devices.cpp`
-- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
-- **falcon_scsi_logic.cpp** (13 connections) — `tests/falcon_scsi_logic.cpp`
-- **ImageKey.hpp** (13 connections) — `src/util/ImageKey.hpp`
-- **gemdos_dta_reuse_logic.cpp** (12 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- *... and 123 more nodes in this community*
+- **gemdos_process_logic.cpp** (16 connections) — `tests/gemdos_process_logic.cpp`
+- *... and 127 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (177 shared connections)
-- [Community 573](Community_573.md) (176 shared connections)
-- [Community 472](Community_472.md) (20 shared connections)
-- [Community 504](Community_504.md) (17 shared connections)
-- [Community 121](Community_121.md) (15 shared connections)
-- [Community 275](Community_275.md) (15 shared connections)
-- [Community 103](Community_103.md) (11 shared connections)
-- [Community 96](Community_96.md) (10 shared connections)
-- [Community 196](Community_196.md) (10 shared connections)
-- [Community 352](Community_352.md) (9 shared connections)
-- [Community 392](Community_392.md) (9 shared connections)
-- [Community 9](Community_9.md) (8 shared connections)
+- [Community 405](Community_405.md) (183 shared connections)
+- [Community 757](Community_757.md) (159 shared connections)
+- [Community 573](Community_573.md) (147 shared connections)
+- [Community 319](Community_319.md) (36 shared connections)
+- [Community 24](Community_24.md) (27 shared connections)
+- [Community 196](Community_196.md) (20 shared connections)
+- [Community 235](Community_235.md) (19 shared connections)
+- [Community 223](Community_223.md) (19 shared connections)
+- [Community 59](Community_59.md) (18 shared connections)
+- [Community 176](Community_176.md) (16 shared connections)
+- [Community 545](Community_545.md) (16 shared connections)
+- [Community 472](Community_472.md) (11 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
-- `src/core/HeatMap.hpp`
-- `src/core/HeatSession.hpp`
+- `src/audio/DriveSound.cpp`
+- `src/audio/DriveSound.hpp`
+- `src/audio/DriveSoundMix.hpp`
+- `src/core/EmuFiber.hpp`
 - `src/core/Machine.hpp`
-- `src/core/NatFeats.cpp`
-- `src/core/NatFeats.hpp`
-- `src/core/NfArgs.hpp`
 - `src/core/NfHostFs.hpp`
-- `src/core/NfVdi.hpp`
+- `src/core/Rewind.hpp`
 - `src/core/TosChoice.cpp`
-- `src/gui/HeatMapCanvas.cpp`
-- `src/gui/HeatMapWindowState.hpp`
-- `src/gui/NfClipboard.hpp`
-- `src/gui/NfClipboard_mac.mm`
+- `src/core/Tracer.hpp`
+- `src/gui/MachineSummary.hpp`
+- `src/gui/StateSlots.cpp`
+- `src/headless/HeatReport.hpp`
+- `src/headless/Server.cpp`
+- `src/headless/Server.hpp`
+- `src/headless/main_headless.cpp`
 - `src/io/Dsp56001.hpp`
 - `src/io/Dsp56001Core.hpp`
 - `src/io/Dsp56001Disasm.cpp`
-- `src/io/GemdosContent.cpp`
-- `src/util/HostFile.cpp`
-- `src/util/ImageKey.hpp`
+- `src/net/HayesModem.hpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1041 (99%)
-- INFERRED: 8 (1%)
+- EXTRACTED: 1458 (99%)
+- INFERRED: 11 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

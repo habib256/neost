@@ -1,34 +1,28 @@
 # Community 689
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Checksummer** (6 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **Moira::checksum()** (4 connections) — `extern/moira/Moira/Moira.cpp`
-- **archiveBits()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **checkArchiveType()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.checksum()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **value** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.advance()** (5 connections) — `src/io/Hd6301.hpp`
+- **.ioRead()** (4 connections) — `src/io/Hd6301.hpp`
+- **.run()** (3 connections) — `src/io/Hd6301.hpp`
+- **.frc()** (3 connections) — `src/io/Hd6301.hpp`
+- **.startTx()** (2 connections) — `src/io/Hd6301.hpp`
 
 ## Relationships
 
-- [Community 98](Community_98.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
+- [Community 111](Community_111.md) (5 shared connections)
+- [Community 402](Community_402.md) (4 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.cpp`
-- `extern/moira/Moira/MoiraSerialization.h`
+- `src/io/Hd6301.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (90%)
-- INFERRED: 2 (10%)
+- EXTRACTED: 8 (62%)
+- INFERRED: 5 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

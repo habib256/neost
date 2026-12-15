@@ -1,13 +1,11 @@
 # Community 223
 
-> 38 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **.colorMonitor()** (17 connections) — `src/io/Mfp.hpp`
 - **App** (16 connections)
 - **string** (15 connections)
-- **noteStateSaved()** (12 connections) — `src/gui/StateSlots.cpp`
 - **stateSlotPath()** (11 connections) — `src/gui/StateSlots.cpp`
 - **Card** (9 connections) — `src/gui/StateSlots.cpp`
 - **mediaPicturePath()** (8 connections) — `src/gui/StateSlots.cpp`
@@ -29,32 +27,26 @@
 - **safeName()** (4 connections) — `src/gui/StateSlots.cpp`
 - **GLuint** (3 connections)
 - **path** (2 connections)
-- *... and 13 more nodes in this community*
+- **time_t** (1 connections)
+- **h** (1 connections) — `src/gui/StateSlots.cpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (20 shared connections)
-- [Community 141](Community_141.md) (9 shared connections)
-- [Community 186](Community_186.md) (6 shared connections)
-- [Community 212](Community_212.md) (5 shared connections)
-- [Community 4](Community_4.md) (4 shared connections)
-- [Community 226](Community_226.md) (3 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
+- [Community 750](Community_750.md) (19 shared connections)
+- [Community 54](Community_54.md) (13 shared connections)
+- [Community 360](Community_360.md) (5 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/StateSlots.cpp`
-- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 98 (74%)
-- INFERRED: 34 (26%)
+- EXTRACTED: 95 (88%)
+- INFERRED: 13 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

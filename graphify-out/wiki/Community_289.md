@@ -1,20 +1,18 @@
 # Community 289
 
-> 24 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **Vidéo (Shifter)** (14 connections) — `docs/IMPLEMENTED.md`
 - **4. Ce qui RESTE — l'angle « précision cycle »** (8 connections) — `docs/CYCLE_ACCURACY.md`
 - **Précision cycle — modèle, acquis, restant (oracle : Hatari)** (7 connections) — `docs/CYCLE_ACCURACY.md`
 - **2. Le modèle d'Hatari (l'architecture cible)** (6 connections) — `docs/CYCLE_ACCURACY.md`
 - **.commitScanline()** (5 connections) — `src/core/Shifter.hpp`
+- **.syncFrameEnd_()** (5 connections) — `src/core/Machine.hpp`
 - **Shifter::commitLinesBeforeBeam()** (4 connections) — `src/core/VideoCounter.cpp`
 - **3. Ce qui est ACQUIS (phases 0-6 + extensions)** (4 connections) — `docs/CYCLE_ACCURACY.md`
 - **Geometry** (3 connections) — `tools/libretro_frontend.py`
 - **P1 — Registres vidéo STE : 2 restes** (3 connections) — `docs/CYCLE_ACCURACY.md`
-- **.glueSelfTest()** (2 connections) — `src/core/Shifter.hpp`
-- **.syncCpuBus()** (2 connections) — `src/core/Shifter.hpp`
 - **P2 — Restes vidéo « plan »** (2 connections) — `docs/CYCLE_ACCURACY.md`
 - **P3 — Précision « démos extrêmes »** (2 connections) — `docs/CYCLE_ACCURACY.md`
 - **1. Pourquoi — le timing au cycle change le comportement** (1 connections) — `docs/CYCLE_ACCURACY.md`
@@ -31,31 +29,31 @@
 
 ## Relationships
 
-- [Community 5](Community_5.md) (4 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 272](Community_272.md) (2 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 193](Community_193.md) (1 shared connections)
-- [Community 474](Community_474.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 186](Community_186.md) (2 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 803](Community_803.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 382](Community_382.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
+- [Community 272](Community_272.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/CYCLE_ACCURACY.md`
-- `docs/IMPLEMENTED.md`
+- `src/core/Machine.hpp`
 - `src/core/Shifter.hpp`
 - `src/core/VideoCounter.cpp`
 - `tools/libretro_frontend.py`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (59%)
-- INFERRED: 20 (41%)
+- EXTRACTED: 28 (72%)
+- INFERRED: 11 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

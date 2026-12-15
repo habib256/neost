@@ -1,6 +1,6 @@
 # Community 397
 
-> 88 nodes
+> 97 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,9 @@
 - **ScreenSpot** (9 connections) — `src/core/HeatMapView.hpp`
 - **AxisLabel** (8 connections) — `src/core/HeatMapView.hpp`
 - **ComposeStats** (8 connections) — `src/core/HeatMapView.hpp`
+- **SystemVariable** (7 connections) — `src/core/HeatMapView.hpp`
 - **MapKey** (7 connections) — `src/core/HeatMapView.hpp`
+- **PageSpan** (6 connections) — `src/core/HeatMapView.hpp`
 - **ExportType** (6 connections) — `src/core/HeatMapView.hpp`
 - **screenCells()** (5 connections) — `src/core/HeatMapView.cpp`
 - **Rgb** (4 connections) — `src/core/HeatMapView.hpp`
@@ -27,24 +29,21 @@
 - **focus** (1 connections) — `src/core/HeatMapView.hpp`
 - **moved** (1 connections) — `src/core/HeatMapView.hpp`
 - **row** (1 connections) — `src/core/HeatMapView.hpp`
-- **seg** (1 connections) — `src/core/HeatMapView.hpp`
-- **tick** (1 connections) — `src/core/HeatMapView.hpp`
-- *... and 63 more nodes in this community*
+- *... and 72 more nodes in this community*
 
 ## Relationships
 
+- [Community 745](Community_745.md) (18 shared connections)
 - [Community 18](Community_18.md) (15 shared connections)
-- [Community 745](Community_745.md) (14 shared connections)
-- [Community 36](Community_36.md) (7 shared connections)
-- [Community 573](Community_573.md) (5 shared connections)
+- [Community 36](Community_36.md) (6 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 699](Community_699.md) (4 shared connections)
 - [Community 221](Community_221.md) (3 shared connections)
-- [Community 359](Community_359.md) (3 shared connections)
 - [Community 750](Community_750.md) (2 shared connections)
-- [Community 169](Community_169.md) (2 shared connections)
 - [Community 146](Community_146.md) (2 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
 - [Community 60](Community_60.md) (1 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 699](Community_699.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 142 (97%)
+- EXTRACTED: 153 (97%)
 - INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 

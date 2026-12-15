@@ -1,6 +1,6 @@
 # Community 576
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
@@ -10,20 +10,21 @@
 - **coldBoot()** (4 connections) — `src/web/main_web.cpp`
 - **configureMegaCpu()** (4 connections) — `src/web/main_web.cpp`
 - **neost_load_tos()** (4 connections) — `src/web/main_web.cpp`
+- **Machine** (3 connections)
 - **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
 - **warmBoot()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (9 shared connections)
+- [Community 68](Community_68.md) (10 shared connections)
 - [Community 363](Community_363.md) (2 shared connections)
-- [Community 470](Community_470.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 551](Community_551.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 - [Community 49](Community_49.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 751](Community_751.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
 - [Community 799](Community_799.md) (1 shared connections)
 
 ## Source Files
@@ -34,8 +35,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 18 (67%)
-- INFERRED: 9 (33%)
+- EXTRACTED: 20 (69%)
+- INFERRED: 9 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

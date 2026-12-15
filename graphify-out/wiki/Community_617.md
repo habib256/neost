@@ -1,37 +1,42 @@
 # Community 617
 
-> 11 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **stx_deleted_track_logic.cpp** (16 connections) — `tests/stx_deleted_track_logic.cpp`
-- **testStxDeletedTrack()** (7 connections) — `tests/stx_deleted_track_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_deleted_track_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
-- **formattedTrack()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **main()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **main()** (12 connections) — `tests/midi_ring_logic.cpp`
+- **hostileChecks()** (8 connections) — `tests/midi_ring_logic.cpp`
+- **.encode()** (6 connections) — `src/net/MidiRing.hpp`
+- **.tryPop()** (6 connections) — `src/net/MidiRing.hpp`
+- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
+- **.poll()** (5 connections) — `src/net/MidiRing.hpp`
+- **.open()** (4 connections) — `src/net/MidiRing.hpp`
+- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
 - **vector** (1 connections)
-- **count** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **failures** (1 connections) — `tests/stx_deleted_track_logic.cpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (7 shared connections)
-- [Community 472](Community_472.md) (3 shared connections)
-- [Community 264](Community_264.md) (2 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 750](Community_750.md) (1 shared connections)
+- [Community 70](Community_70.md) (7 shared connections)
+- [Community 176](Community_176.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 647](Community_647.md) (3 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
+- [Community 722](Community_722.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_deleted_track_logic.cpp`
+- `src/net/MidiRing.cpp`
+- `src/net/MidiRing.hpp`
+- `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 16 (43%)
+- INFERRED: 21 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

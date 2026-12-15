@@ -1,10 +1,21 @@
 # Community 543
 
-> 13 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **BitmapExplorerState** (14 connections) — `src/gui/DebugWindows.cpp`
+- **drawJoystickWindow()** (11 connections) — `src/gui/DebugWindows.cpp`
+- **drawCpuState()** (9 connections) — `src/gui/DebugWindows.cpp`
+- **drawRegisters()** (8 connections) — `src/gui/DebugWindows.cpp`
+- **palette** (8 connections) — `src/gui/DebugWindows.cpp`
+- **App** (8 connections)
+- **requestMemoryView()** (4 connections) — `src/gui/DebugWindows.cpp`
+- **drawJoyDirLed()** (3 connections) — `src/gui/DebugWindows.cpp`
+- **drawJoystickAxisBar()** (3 connections) — `src/gui/DebugWindows.cpp`
+- **drawStick()** (3 connections) — `src/gui/DebugWindows.cpp`
+- **padJustPressed()** (2 connections) — `src/gui/DebugWindows.cpp`
+- **Cpu68k** (2 connections)
 - **vector** (1 connections)
 - **GlScreen** (1 connections)
 - **addr** (1 connections) — `src/gui/DebugWindows.cpp`
@@ -17,10 +28,18 @@
 - **tex** (1 connections) — `src/gui/DebugWindows.cpp`
 - **valid** (1 connections) — `src/gui/DebugWindows.cpp`
 - **zoom** (1 connections) — `src/gui/DebugWindows.cpp`
+- **GLFWwindow** (1 connections)
 
 ## Relationships
 
-- [Community 416](Community_416.md) (2 shared connections)
+- [Community 573](Community_573.md) (9 shared connections)
+- [Community 27](Community_27.md) (6 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
+- [Community 360](Community_360.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
@@ -28,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 48 (84%)
+- INFERRED: 9 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---
