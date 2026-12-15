@@ -8,6 +8,9 @@ l'ordre inverse. Version courante : **0.7.8**.
 
 ## 0.7.8 — En préparation
 
+- CI : un job que GitHub n'a attribué à aucun runner (manque de runners macOS arm64) est
+  relancé seul, deux fois au plus, par `.github/workflows/rerun-runners.yml`. Une vraie
+  casse n'est jamais relancée.
 - Banc `fat32` (palier `full`) : le pilote FAT32 de TOS d'Anders Granlund
   (`agranlund/tos-fat32`, téléchargé à l'épingle) monte une partition FAT32 sous EmuTOS, sur
   ACSI (ST, TT), SCSI (TT, Falcon) et IDE (Falcon, disque formaté sur PC). Un programme forgé

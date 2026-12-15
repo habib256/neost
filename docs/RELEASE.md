@@ -64,7 +64,9 @@ le reste est ci-dessous.
    Le run doit porter sur le commit qu'on tague et conclure `success` (un run
    `cancelled` a été chassé par un push suivant : regarder le suivant). Un rouge de
    paquet se corrige avant le tag, car c'est le même workflow qui publiera : un aléa de
-   runner se relance (`gh run rerun <id> --failed`), une casse se corrige. Rappel
+   runner se relance (`gh run rerun <id> --failed`), une casse se corrige. Un job resté
+   sans runner (« not acquired by Runner ») est relancé seul par `rerun-runners.yml`,
+   deux fois au plus, cinq minutes après l'échec ; tout autre échec attend la main. Rappel
    automatique : le job `release-watch` de `tests.yml` annote chaque push de `main`
    (avertissement + résumé du run, sans échec) quand le dernier run conclu de
    `release.yml` sur `main` est rouge.
