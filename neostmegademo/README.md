@@ -4,13 +4,12 @@ The working version runs for ten minutes and twenty seconds. [PLAN.md](PLAN.md) 
 
 - [Current production and timeline](VERSION-10MIN.md)
 - [Scope and limitations](BILAN.md)
-- [Original credits](ORIGINAL.md)
 - [ST captures](tests/NeoST-Megademo-ST.png) and [STE captures](tests/NeoST-Megademo-STE.png)
 - [Previous test results](tests/verification.txt)
 
 ## Build from this directory
 
-Use Python 3 with Pillow, a native C compiler (`cc`), liblz4, mtools, m68k-elf GCC and binutils, and vasm with Motorola syntax. The reference build used Pillow 13.0.0, GCC 16.2.0 and vasm 1.9d. The lettering generator reads Arial Black from the macOS supplemental fonts directory. The font and Atari ROMs are external dependencies. Keep export/c64_charset_converted.pi3 when cleaning generated files.
+Use Python 3 with Pillow, a native C compiler (`cc`), liblz4, mtools, m68k-elf GCC and binutils, and vasm with Motorola syntax. The reference build used Pillow 13.0.0, GCC 16.2.0 and vasm 1.9d. The lettering generator reads Arial Black from the macOS supplemental fonts directory. The font and Atari ROMs are external dependencies.
 
 The local workspace has an ignored copy of the assembler in .local/. On another machine use VASM to select an installed executable or build the same revision separately.
 
@@ -26,7 +25,7 @@ export VASM="$PWD/.local/vasm/vasmm68k_mot"
 shasum -a 256 -c tests/SHA256SUMS
 ```
 
-The program checksum identifies the current version. Generated files in out/ and export/ are disposable except for the source font. The floppy includes fixed disk locations for the gallery. Use the complete image and mount a copy.
+The program checksum identifies the current version. Generated files in out/ and export/ are disposable. The floppy includes fixed disk locations for the gallery. Use the complete image and mount a copy.
 
 ```sh
 work=$(mktemp -d)
@@ -65,6 +64,6 @@ Run `./verify.sh ..` with the parent NeoST headless build and local tos104uk.img
 | Images and disk layout | gallery.py, show.sh, pack.py, unpack.s |
 | Build and regression tests | build.sh, compile.sh, verify.sh, check.py |
 
-Keep this project separate from emulator code. Check the original project's redistribution terms and the photograph attribution in VERSION-10MIN.md before publishing.
+Keep this project separate from emulator code. Keep the photograph attribution in VERSION-10MIN.md.
 
 bestiaire.py holds the former dotted silhouettes. It is kept as a reference and is no longer part of the build.

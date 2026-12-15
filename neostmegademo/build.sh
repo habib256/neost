@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
-mkdir -p out
+mkdir -p out export
 if [ -z "${VASM:-}" ] && [ -x .local/vasmm68k_mot ]; then
     export VASM="$PWD/.local/vasmm68k_mot"
 fi

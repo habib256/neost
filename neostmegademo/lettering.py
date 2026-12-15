@@ -15,3 +15,14 @@ def glyph(c,j,fallback):
     if j==7:return 0
     if c in raw:return int(raw[c][2*j:2*j+2],16)<<(1+(j>=3))
     return fallback(c,j)
+
+# Même dessin sans pente, pour les titres agrandis. Ponctuation sur huit lignes.
+signes={
+' ':'0000000000000000','.':'0000000000181800','\'':'1818300000000000',',':'0000000000181830',
+':':'0018180018180000','?':'3c660c1818001800','(':'0c18303030180c00',')':'30180c0c0c183000',
+'&':'386c38766ccc7600','"':'6666240000000000','=':'00007e007e000000',';':'0018180018183000',
+'#':'24247e247e242400','%':'62640818264600'+'00','$':'183e603c067c1800','@':'3c666e6e603e0000',
+'<':'0c18306030180c00','>':'30180c060c183000','_':'0000000000007e00'}
+def droite(c,j):
+    if c in raw:return int(raw[c][2*j:2*j+2],16)<<1 if j<7 else 0
+    return int(signes.get(c,signes[' '])[2*j:2*j+2],16)

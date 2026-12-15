@@ -12,20 +12,6 @@ screen=[[0]*320 for _ in range(200)]
 for _ in range(160):
     x=rng.randrange(45)
     screen[rng.randrange(180)][rng.choice([x,319-x])]=rng.choice((4,5,6,7))
-font=Path('export/c64_charset_converted.pi3').read_bytes()
-def side(text,x,y,color):
-    for n,ch in enumerate(text):
-        i=ord(ch)-32
-        for j in range(8):
-            bits=font[i//16*128+i%16+j*16]
-            for k in range(8):
-                if not bits&(128>>k):
-                    screen[y+j][x+8*n+k]=color
-side("VIBE",8,80,1)
-side("CODE",8,92,7)
-side("II",16,104,1)
-side("CUBE",280,86,7)
-side("3D",288,98,1)
 for x in (4,276):
     for y in (73,118):
         screen[y][x:x+40]=[2]*40
