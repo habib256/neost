@@ -60,7 +60,10 @@ dans AUTO sur une disquette temporaire. Aucune ROM Atari nécessaire.
 Le verdict porte sur les 16 couleurs et le pas du motif. Le blanc est normalisé avant comparaison
 (tolérance de 8 sur 255 par composante). Le banc rejette une mire absente, tronquée ou incohérente
 entre les lignes retenues. Il ne juge ni les bordures, ni la date du premier dessin.
-Les captures sont conservées en cas d’écart. Premier passage Windows à confirmer.
+Les captures sont conservées en cas d’écart. Premier passage Windows, 2026-12-15 : sans
+périphérique audio, `retro_init` ouvre une boîte « Steem Engine DirectSound Error » et attend un
+clic (run 49524982465). `run_steem.py` la ferme et l’inscrit au journal ; un chien de garde de
+240 s dit l’étape bloquée et les fenêtres ouvertes.
 
 ### Mire de timing
 

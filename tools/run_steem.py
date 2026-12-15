@@ -103,6 +103,58 @@ def windows_report():
     user32.EnumWindows(PROC(top), 0)
 
 
+def dismiss_dialogs(stop):
+    """Ferme (OK) les boîtes de dialogue du processus et les inscrit au journal. Sur les
+    machines Windows de GitHub, sans périphérique audio, retro_init de Steem ouvre
+    « Steem Engine DirectSound Error / SOUND: CoCreateInstance error » et attend un clic
+    (relevé le 2026-12-15, run 49524982465). Steem poursuit sans son : la comparaison n'en
+    a pas besoin."""
+    if sys.platform != "win32":
+        return None
+    import ctypes as C
+    from ctypes import wintypes as W
+    user32 = C.windll.user32
+    pid = os.getpid()
+    PROC = C.WINFUNCTYPE(W.BOOL, W.HWND, W.LPARAM)
+    WM_COMMAND, IDOK = 0x0111, 1
+    seen = set()
+
+    def text(hwnd, size=512):
+        buf = C.create_unicode_buffer(size)
+        user32.GetWindowTextW(hwnd, buf, size)
+        return buf.value
+
+    def scan():
+        found = []
+
+        def top(hwnd, _):
+            owner = W.DWORD()
+            user32.GetWindowThreadProcessId(hwnd, C.byref(owner))
+            cls = C.create_unicode_buffer(64)
+            user32.GetClassNameW(hwnd, cls, 64)
+            if owner.value == pid and cls.value == "#32770" and user32.IsWindowVisible(hwnd):
+                found.append(hwnd)
+            return True
+        user32.EnumWindows(PROC(top), 0)
+        for hwnd in found:
+            lines = []
+            user32.EnumChildWindows(hwnd, PROC(lambda h, _: lines.append(text(h)) or True), 0)
+            key = (hwnd, text(hwnd))
+            if key not in seen:
+                seen.add(key)
+                body = " / ".join(x.replace("\n", " ") for x in lines if x and x != "OK")
+                print(f"Steem dialog dismissed: {text(hwnd)!r}: {body}", flush=True)
+            user32.PostMessageW(hwnd, WM_COMMAND, IDOK, 0)
+
+    def loop():
+        while not stop.is_set():
+            scan()
+            stop.wait(0.5)
+    thread = threading.Thread(target=loop, daemon=True)
+    thread.start()
+    return thread
+
+
 def watchdog(seconds, step):
     """Au-delà de `seconds`, dire où le processus est bloqué puis quitter en échec.
     ctypes relâche le GIL pendant l'appel natif : ce fil s'exécute quand même."""
@@ -128,6 +180,8 @@ def steem(machine, work, output, folder, mire="bars"):
         step[0] = name
         print(f"Steem [{time.monotonic() - t0:6.1f} s] {name}", flush=True)
     dog = watchdog(int(os.environ.get("NEOST_STEEM_WATCHDOG", "240")), step)
+    stop_dialogs = threading.Event()
+    dismiss_dialogs(stop_dialogs)
     print("Steem folder:", sorted(str(p.relative_to(folder)) for p in folder.rglob("*")), flush=True)
     system = work / "system"
     shutil.copytree(folder / "system", system)
@@ -157,6 +211,7 @@ def steem(machine, work, output, folder, mire="bars"):
         at("retro_deinit")
         core.close()
         dog.cancel()
+        stop_dialogs.set()
         for line in core.messages[-10:]:
             print("Steem message:", line, flush=True)
 
