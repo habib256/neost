@@ -1,0 +1,71 @@
+name: Steem SSE
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/steem.yml'
+      - 'tools/run_steem.py'
+      - 'tools/steem_timing.py'
+      - 'tools/libretro_frontend.py'
+      - 'tools/run_libretro.py'
+      - 'tools/make_usatan_test.py'
+      - 'src/core/**'
+      - 'src/io/**'
+      - 'extern/moira/**'
+
+permissions:
+  contents: read
+
+jobs:
+  neo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python3 -m pip install Pillow
+          cmake -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --target neost-headless -j"$(nproc)"
+          python3 tools/run_steem.py st frames
+          python3 tools/run_steem.py ste frames
+      - uses: actions/upload-artifact@v4
+        with:
+          name: neo-bars
+          path: frames/neost-*.ppm
+          if-no-files-found: error
+  compare:
+    needs: neo
+    runs-on: windows-2022
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [st, ste]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: neo-bars
+          path: frames
+      - name: Steem SSE 4.2.1 R2
+        shell: pwsh
+        run: |
+          python -m pip install Pillow
+          curl.exe -fL --retry 3 'https://downloads.sourceforge.net/project/steemsse/Steem%20SSE%204.2/v4.2.1/libretro_steemsse_421R2.7z' -o core.7z
+          if ((Get-FileHash core.7z).Hash -ne 'a17be1c38f0c7a5a1550b92f83098e54ca5b286e2089035fbbe4c88f3caab6db') {
+            throw 'Unexpected Steem archive'
+          }
+          7z x core.7z
+          python tools/run_steem.py ${{ matrix.model }} frames --steem libretro_steemsse
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: comparison-${{ matrix.model }}
+          path: frames/*.ppm

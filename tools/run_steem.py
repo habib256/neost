@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Second témoin vidéo, Steem SSE 4.2.1 R2. Mires libres communes, un cœur par processus.
+
+Deux mires : les barres de couleur (palette, verdict bloquant) et la mire de timing
+(tools/steem_timing.py : dates du Timer B et de la HBL lues dans l'image). Un écart de
+timing est rapporté, pas bloquant : Steem est de grade D comme NeoST, l'écart devient un
+point à instruire (docs/STEEM_DIVERGENCES.md). `--hatari` compare localement la mire de
+timing à Hatari (extern/hatari), troisième témoin."""
+import argparse
+from itertools import groupby
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+from PIL import Image
+from libretro_frontend import Core
+from make_usatan_test import build_floppy
+from run_libretro import bars_program, write_prg
+import steem_timing
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def probe(work, mire="bars"):
+    program = work / f"{mire.upper()}.PRG"
+    if mire == "bars":
+        write_prg(program, bars_program(1024))
+    else:
+        steem_timing.write_prg(program, steem_timing.timing_program())
+    disk = work / f"{mire}.st"
+    disk.write_bytes(build_floppy(program.read_bytes(), mire.upper()))
+    return disk
+
+
+def rom_for(machine):
+    return ROOT / "roms" / ("etos192uk.img" if machine == "st" else "etos256uk.img")
+
+
+def neost(machine, work, output, mire="bars"):
+    subprocess.run([ROOT / "build/neost-headless", rom_for(machine), "--machine", machine, "--mem", "1m",
+                    "--disk", probe(work, mire), "--frames", "1200", "--screenshot", output],
+                   cwd=work, timeout=120, check=True)
+
+
+HATARI = ROOT / "extern/hatari/build/src/hatari"
+
+
+def hatari(machine, work, output, mire="timing"):
+    """Capture d'Hatari à la VBL 1200 (débogueur, comme tools/compare_titles.py)."""
+    disk = probe(work, mire)
+    shot = work / f"hatari-{machine}.ini"
+    shot.write_text(f"screenshot {output}\n")
+    start = work / "start.ini"
+    start.write_text(f"b VBL = 1200 :once :trace :file {shot}\n")
+    env = dict(os.environ, SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy")
+    subprocess.run([HATARI, "--machine", machine, "--tos", rom_for(machine), "--monitor", "rgb",
+                    "--memsize", "1024", "--cpu-exact", "on", "--compatible", "on", "--patch-tos", "off",
+                    "--fast-boot", "off", "--fastfdc", "off", "--disk-a", disk, "--sound", "off",
+                    "--fast-forward", "on", "--confirm-quit", "off", "--statusbar", "off",
+                    "--drive-led", "off", "--frameskips", "0", "--alert-level", "fatal",
+                    "--borders", "on", "--run-vbls", "1205", "--parse", start],
+                   cwd=work, env=env, timeout=300, check=True, capture_output=True)
+    if not Path(output).exists():
+        raise RuntimeError("Hatari produced no screenshot")
+
+
+def steem(machine, work, output, folder, mire="bars"):
+    system = work / "system"
+    shutil.copytree(folder / "system", system)
+    saves = work / "saves"
+    saves.mkdir()
+    module = folder / "cores/Steem64_libretro.dll"
+    options = dict(sse_screen_type="Colour", sse_screen_frequency="50", sse_st_ram="1MB",
+                   sse_st_type="STF" if machine == "st" else "STE", sse_st_os="Emu",
+                   sse_osd="Off", sse_drivesound="Off")
+    core = Core(module, system, saves, options)
+    info = core.info()
+    print(info.name, info.version, options, flush=True)
+    if b"steem" not in info.name.lower() or not core.load(probe(work, mire)):
+        raise RuntimeError("Steem did not load the test disk")
+    try:
+        core.run(1200)
+        if not core.frame:
+            raise RuntimeError("No video from Steem")
+        core.write_ppm(output)
+    finally:
+        core.close()
+
+
+def signature(path):
+    # La mire répète 16 barres de 16 pixels. Le recadrage et le doublement
+    # de pixels de l'hôte ne doivent pas changer le verdict sur la palette.
+    with Image.open(path) as source:
+        im = source.convert("RGB")
+    rows = []
+    # 320 px par ligne, motif de 256 px : seule une ligne sur quatre
+    # commence sur le noir. Chaque zone doit contenir au moins une période.
+    for y in range(im.height // 3, 2 * im.height // 3):
+        pixels = [im.getpixel((x, y)) for x in range(im.width)]
+        runs = [(rgb, len(list(group))) for rgb, group in groupby(pixels)]
+        # Les 15 barres non noires doivent se suivre à pas constant.
+        for start in range(1, len(runs)-14):
+            band = runs[start:start+15]
+            step = band[0][1]
+            if step not in (16, 32, 48, 64) or any(n != step for _, n in band):
+                continue
+            if runs[start-1][0] != (0, 0, 0) or runs[start-1][1] < step:
+                continue
+            if len({c for c, _ in band} | {(0, 0, 0)}) != 16:
+                continue
+            rows.append(tuple(c for c, _ in band))
+            break
+    if len(rows) < im.height // 24:
+        raise ValueError(f"{path}: missing bars")
+    if len(set(rows)) != 1:
+        raise ValueError(f"{path}: inconsistent scanlines")
+    # Aligner les niveaux de blanc (238 ou 255 suivant la conversion).
+    white = max(max(rgb) for rgb in rows[0])
+    if white < 220:
+        raise ValueError(f"{path}: insufficient contrast")
+    return tuple(tuple(round(v * 255 / white) for v in rgb) for rgb in rows[0])
+
+
+def compare(left, right):
+    a, b = signature(left), signature(right)
+    # Tolérance du comparateur sur les composantes normalisées sur 255.
+    delta = max(abs(x-y) for p, q in zip(a, b) for x, y in zip(p, q))
+    print(f"{left.name} vs {right.name}: max RGB delta = {delta}")
+    if delta > 8:
+        raise ValueError(f"Different palettes: {a} versus {b}")
+
+
+def report_timing(machine, witness, left, right):
+    """Écarts de la mire de timing : affichés, ajoutés au résumé du job GitHub."""
+    gaps = steem_timing.compare(left, right)
+    verdict = "same dates" if not gaps else "; ".join(gaps)
+    print(f"timing {machine}, NeoST vs {witness}: {verdict}")
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        a, b = steem_timing.signature(left), steem_timing.signature(right)
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write(f"### Timing probe, {machine.upper()}: NeoST vs {witness}\n\n"
+                    "| Interrupt | NeoST | " + witness + " |\n|---|---|---|\n")
+            for zone in ("timer_b", "hbl"):
+                f.write(f"| {zone} | {a[zone]} | {b[zone]} |\n")
+            f.write(f"\n{verdict}\n\n")
+    return gaps
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("machine", choices=("st", "ste"))
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--steem", type=Path, help="Extracted libretro_steemsse folder")
+    parser.add_argument("--hatari", action="store_true",
+                        help="Compare the timing probe with Hatari (extern/hatari) instead of Steem")
+    args = parser.parse_args()
+    out = args.output.resolve()
+    out.mkdir(exist_ok=True, parents=True)
+    first = out / f"neost-{args.machine}.ppm"
+    second = out / f"steem-{args.machine}.ppm"
+    timing = out / f"neost-timing-{args.machine}.ppm"
+    with tempfile.TemporaryDirectory() as tmp:
+        if args.steem:
+            steem(args.machine, Path(tmp), second, args.steem.resolve())
+            compare(first, second)
+            # La mire de timing ne bloque pas : l'écart est un point à instruire.
+            with tempfile.TemporaryDirectory() as tmp2:
+                other = out / f"steem-timing-{args.machine}.ppm"
+                steem(args.machine, Path(tmp2), other, args.steem.resolve(), "timing")
+                report_timing(args.machine, "Steem SSE", timing, other)
+        elif args.hatari:
+            other = out / f"hatari-timing-{args.machine}.png"
+            hatari(args.machine, Path(tmp), other)
+            report_timing(args.machine, "Hatari", timing, other)
+        else:
+            neost(args.machine, Path(tmp), first)
+            print(args.machine, signature(first))
+            with tempfile.TemporaryDirectory() as tmp2:
+                neost(args.machine, Path(tmp2), timing, "timing")
+            print(args.machine, "timing", steem_timing.signature(timing))
+
+
+if __name__ == "__main__":
+    main()

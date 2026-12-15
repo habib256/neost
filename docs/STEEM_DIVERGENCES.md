@@ -27,7 +27,7 @@ Constats d'agents, vérifiés dans les deux codes seulement quand c'est dit. Ord
 
 | Sujet | Steem | NeoST et Hatari | Ce qui trancherait |
 |---|---|---|---|
-| Timer B : TBI vue par l'horloge du MFP | 5ᵉ front du quartz (`mfp.cpp:758`), MiSTery aussi | date fixe, DE + 24 | [B] MC68901 (4 tCLK au moins) ; gigue relevée sur une machine |
+| Timer B : TBI vue par l'horloge du MFP | 5ᵉ front du quartz (`mfp.cpp:758`), MiSTery aussi | date fixe, DE + 24 ; mire de timing : 153 px en ST et STE, Hatari @ 36a8acf0 identique (2026-12-15) | [B] MC68901 (4 tCLK au moins) ; gigue relevée sur une machine ; date de Steem au premier passage du workflow |
 | VBL en monochrome | levée avec la HBL (`glue.cpp:2182`), RTL aussi | 64 ou 68 cycles plus tard | banc GSTMCU en 71 Hz, puis mesure |
 | Phase du Shifter d'une trame à l'autre | gardée (`glue.cpp:1325`), RTL aussi | gardée sur STE (2026-12-12) et sur ST (2026-12-13) | réglé : Omega Demo filmée sur un ST ; reste le Shifter arrêté |
 | Haute résolution tenue 16 cycles sur STF, de 0 à 16 | deux mots perdus | sort du modèle du Shifter (2026-12-13) | capture de *Death of the Left Border* |
@@ -48,5 +48,37 @@ Constats d'agents, vérifiés dans les deux codes seulement quand c'est dit. Ord
 
 ## Comparer les images
 
-Le cœur libretro de Steem dépend de Windows et de DirectX (« TODO: Linux core », `libretro-core.cpp`). Son DLL
-officiel peut tourner sur un runner Windows de la CI, piloté par `tools/libretro_frontend.py`. Non essayé.
+Le cœur libretro de Steem dépend de Windows et de DirectX (« TODO: Linux core », `libretro-core.cpp`). Le workflow
+[Steem SSE](../.github/workflows/steem.yml) produit les mires NeoST sous Linux, puis les compare sous
+Windows avec le [module officiel 4.2.1 R2](https://sourceforge.net/projects/steemsse/files/Steem%20SSE%204.2/v4.2.1/).
+Le SHA-256 de l’archive est contrôlé avant extraction. Chaque modèle a son propre processus.
+Le module utilise son EmuTOS intégré, NeoST celui du dépôt. Les deux lancent le même programme libre
+dans AUTO sur une disquette temporaire. Aucune ROM Atari nécessaire.
+
+`python3 tools/run_steem.py st frames` produit le témoin NeoST. Sous Windows, ajouter
+`--steem chemin/libretro_steemsse` pour comparer, puis répéter avec `ste`.
+Le verdict porte sur les 16 couleurs et le pas du motif. Le blanc est normalisé avant comparaison
+(tolérance de 8 sur 255 par composante). Le banc rejette une mire absente, tronquée ou incohérente
+entre les lignes retenues. Il ne juge ni les bordures, ni la date du premier dessin.
+Les captures sont conservées en cas d’écart. Premier passage Windows à confirmer.
+
+### Mire de timing
+
+[`tools/steem_timing.py`](../tools/steem_timing.py) date deux interruptions dans l'image. Le programme marque le
+premier et le dernier pixel de chaque ligne d'affichage, puis bascule la couleur 0 à chaque ligne. Sur les lignes
+0 à 99, la bascule vient du Timer B en comptage d'événements (rouge) ; sur les lignes suivantes, de la HBL (vert).
+Chaque gestionnaire attend un nombre fixe de cycles : l'écriture tombe au milieu de la ligne suivante, à l'abri
+du recadrage. Un pixel de basse résolution dure un cycle : la position, depuis le repère gauche et remise à
+l'échelle par le repère droit, est une date en cycles à une constante près. Le processeur attend dans `STOP` ;
+la gigue de l'horloge E reste, et le verdict porte sur l'ensemble des dates vues (une date vue moins de trois
+fois, ligne de passage d'une zone à l'autre, est écartée).
+
+| Mire, 2026-12-15 | Timer B | HBL |
+|---|---|---|
+| NeoST (ST et STE, EmuTOS 1 Mo) | 153 | 157, 161, 165 |
+| Hatari @ 36a8acf0, `--cpu-exact --compatible` | 153 | 157, 161, 165 |
+| Steem SSE 4.2.1 R2 | premier passage du workflow | idem |
+
+Grade [D] : trois émulateurs d'accord ne prouvent que leur accord. Un écart de Steem n'échoue pas le
+workflow : il s'inscrit dans son résumé et devient un point à instruire ci-dessus.
+`python3 tools/run_steem.py st frames --hatari` refait la comparaison avec Hatari en local.
