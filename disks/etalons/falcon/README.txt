@@ -39,8 +39,10 @@ Doom shareware 1.9 dans BadMooD 2.01 — profil DFB1 à 50 MHz, VGA, EmuTOS
 Falcon à froid. EmuTOS lance C:\BADMOOD.TOS, qui affiche son illustration
 d’origine. Échap ouvre le menu de Doom shareware.
 Le disque contient le DOOM1.WAD original et sa notice, le moteur DFB1 adapté,
-les ressources de titre et de musique de BadMooD extraites de BM102U.WAD, les
-tables de couleur et le cache de Hangar. Les pistes MIDI préconverties (NKT
+les ressources de titre, d’intermission (INT1 à INT9 en 320 et 384, fin de niveau) et de
+musique de BadMooD extraites de BM102U.WAD, les
+tables de couleur et le cache de Hangar (dossier BMC/0202E329 : le nom suit
+les lumps des deux WAD, voir BMC_HASH dans l’outil). Les pistes MIDI préconverties (NKT
 et BNK) du titre et du premier épisode viennent du cache de BM201_base.zip.
 Le port MIDI du Falcon envoie la musique au synthé General MIDI du lecteur
 web. Pour réutiliser le cache des textures, exporter C: après le lancement

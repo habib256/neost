@@ -8,17 +8,31 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
+# Dossier du cache BMC : « WAD pattern hash » affiché par BadMooD au démarrage. Il suit les
+# lumps des deux WAD (algorithme non relu) : 0202B492 avec les seuls titres, 0202F4BB avec
+# les fonds d'intermission en 320, 384 et 416, 0202E329 en 320 et 384 (relevés dans NeoST le
+# 2026-12-15). Un nom faux arrête le moteur sur « no BMC cache available ». Changer la liste
+# des lumps oblige à relever le nouveau hash. Le contenu (textures de DOOM1.WAD) reste valable.
+BMC_HASH = '0202E329'
+
 MUSIC_TRACKS = [f'E1M{i}' for i in range(1, 10)] + ['WIB', 'INTRO', 'VICTOR', 'READ_M', 'GLOAD']
 
 
 def shareware_resources(base):
-    """Extrait les titres, les instruments et les partitions Falcon du premier épisode."""
+    """Extrait les titres, les fonds d'intermission, les instruments et les partitions Falcon
+    du premier épisode."""
     data = base.read('BM102U.WAD')
     count, directory = struct.unpack_from('<II', data, 4)
     resources = {}
     instruments = False
     tracks = {f'Z_{track}'.encode() for track in MUSIC_TRACKS}
     titles = {b'TITLE320', b'TITLE384', b'TITLE416'}
+    # Fonds de l'écran de fin de niveau : le moteur les cherche dans ce PWAD, pas dans
+    # DOOM1.WAD. Sans eux, rien n'efface la dernière vue du jeu et la bande du bas garde
+    # l'illustration du titre (fin de E1M1 dans la page web, 2026-12-15). Largeurs
+    # relevées dans NeoST avec DEFAULT.CFG : 320 en VGA (la démo web), 384 en RGB et en TV.
+    # 416 n'est choisie qu'avec vga_highres_art 1, que DEFAULT.CFG laisse à 0 : omise.
+    titles |= {f'INT{n}_{width}'.encode() for n in range(1, 10) for width in (320, 384)}
     for offset, size, name in struct.iter_unpack('<II8s', data[directory:directory + 16 * count]):
         name = name.rstrip(b'\0')
         if name == b'^S_INST':
@@ -79,21 +93,21 @@ def make_disk(base, accel, wad, notice, output, drive_export=None):
         files[name.upper()] = base.read(name)
     # Le moteur construit ses ressources à la demande dans ces répertoires.
     for name in ('FLT/', 'SPR/', 'TEX/', 'MUS/', 'VALID.TAG'):
-        files['BMC/0202B492/' + name] = b''
+        files[f'BMC/{BMC_HASH}/' + name] = b''
     # Le lecteur MIDI ouvre directement les pistes NKT de BadMooD et leurs banques
     # BNK dans le cache. Reprendre celles de BM201_base pour ce titre et cet épisode.
     for track in MUSIC_TRACKS:
         for extension in ('BNK', 'NKT'):
             name = f'MUS/D_{track}.{extension}'
-            files['BMC/0202B492/' + name] = base.read('BMC/02029157/' + name)
+            files[f'BMC/{BMC_HASH}/' + name] = base.read('BMC/02029157/' + name)
     if drive_export:
         with ZipFile(drive_export) as drive:
             if drive.read('C/DOOM1.WAD') != wad or drive.read('C/BADMOOD.TOS') != program:
                 raise ValueError('Le cache doit provenir de cette installation shareware')
             for name in drive.namelist():
-                match = re.fullmatch(r'C/BMC/(?:02029169|0202B492)/((?:TEX|SPR|FLT)/[A-Za-z0-9_]{1,8}\.BM[TF])', name)
+                match = re.fullmatch(r'C/BMC/(?:02029169|0202B492|0202F4BB|0202E329)/((?:TEX|SPR|FLT)/[A-Za-z0-9_]{1,8}\.BM[TF])', name)
                 if match:
-                    files['BMC/0202B492/' + match[1]] = drive.read(name)
+                    files[f'BMC/{BMC_HASH}/' + match[1]] = drive.read(name)
     with ZipFile(output, 'w') as archive:
         for name, data in sorted(files.items()):
             archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
