@@ -744,20 +744,30 @@
                    on: false, failed: false, restored: [] };
     try { hdKeep.on = hdKeep.usable && localStorage.getItem('neost.hdKeep') !== '0'; }
     catch (e) { hdKeep.on = hdKeep.usable; }
+    // IDBFS exporté par le module (EXPORTED_RUNTIME_METHODS) ; FS.filesystems avant
+    // Emscripten 6.0.13, qui l'a retiré : la CI en 7.0.0 ne gardait rien, sans erreur visible.
+    function idbfs() { return Module.IDBFS || (Module.FS.filesystems && Module.FS.filesystems.IDBFS); }
     if (hdKeep.usable) (Module.preRun = Module.preRun || []).push(function () {
       var FS = Module.FS;
       try {
+        if (!idbfs()) throw new Error('IDBFS not linked');
         FS.mkdir(HD_KEEP_MOUNT);
-        FS.mount(FS.filesystems.IDBFS, {}, HD_KEEP_MOUNT);
+        FS.mount(idbfs(), {}, HD_KEEP_MOUNT);
       } catch (err) {
+        // /keep/hd reste un dossier de la page : les lecteurs marchent, sans être gardés.
         console.warn('[web] IDBFS unavailable:', err);
-        hdKeep.usable = hdKeep.on = false;
+        hdKeep.failed = true;
+        hdKeepUnavailable();
         return;
       }
       if (!hdKeep.on) return;
       Module.addRunDependency('hdkeep');
       FS.syncfs(true, function (err) {
-        if (err) { console.warn('[web] Cannot read the drives kept in this browser:', err); hdKeep.failed = true; }
+        if (err) {
+          console.warn('[web] Cannot read the drives kept in this browser:', err);
+          hdKeep.failed = true;
+          hdKeepUnavailable();
+        }
         else {
           hdKeep.restored = hdLetters().filter(function (l) { return fsHasFiles(hdPath(l)); });
           hdSync.stamp = hdSignature();
@@ -2024,6 +2034,10 @@
     function hdKeepActive() { return hdKeep.usable && hdKeep.on && !hdKeep.failed; }
     function hdKeepSaved() { return hdKeepActive() && !hdSync.busy && hdSignature() === hdSync.stamp; }
     function hdKeepInfo(text) { document.getElementById('hdKeepInfo').textContent = text; }
+    function hdKeepUnavailable() {
+      document.getElementById('hdKeep').disabled = true;
+      hdKeepInfo('This browser cannot keep them (storage unavailable): use ⤓ Download C:/D:.');
+    }
     // Écrit les changements dans la base. Une seule écriture à la fois : une demande
     // faite pendant l'écriture en relance une à la fin.
     function hdSave(force) {
@@ -2051,7 +2065,7 @@
     function hdForget() {
       if (hdSync.busy) { setTimeout(hdForget, 100); return; }
       try { localStorage.removeItem('neost.hdAuto'); } catch (e) {}
-      var IDBFS = Module.FS.filesystems.IDBFS;
+      var IDBFS = idbfs();
       IDBFS.getDB(HD_KEEP_MOUNT, function (err, db) {
         if (err) { console.warn('[web] Cannot erase the kept drives:', err); return; }
         var tx = db.transaction([IDBFS.DB_STORE_NAME], 'readwrite');

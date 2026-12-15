@@ -1109,8 +1109,12 @@ async function main() {
         while (!(value = await cdp.ev(expr)) && Date.now() < end) await sleep(100);
         return value;
       };
-      check(await cdp.ev("HD_ROOT === '/keep/hd' && !document.getElementById('hdKeepRow').hidden && document.getElementById('hdKeep').checked"),
-            'Kept drives: IDBFS root, option shown and ticked by default');
+      const mounted = await cdp.ev("[HD_ROOT, hdKeep.usable, hdKeep.failed, !!idbfs(), " +
+        "Module.FS.lookupPath('/keep').node.mount.type === idbfs(), document.getElementById('hdKeepInfo').textContent]");
+      console.log(`[web-jspi] hdkeep: mount ${JSON.stringify(mounted)}`);
+      check(JSON.stringify(mounted.slice(0, 5)) === JSON.stringify(['/keep/hd', true, false, true, true]) &&
+            await cdp.ev("!document.getElementById('hdKeepRow').hidden && document.getElementById('hdKeep').checked"),
+            'Kept drives: IndexedDB mounted on /keep, option shown and ticked by default');
       await cdp.ev(String.raw`(() => {
         const auto = document.getElementById('hdAuto');
         auto.value = 'C:\\TOOLS\\WRITE.PRG'; auto.dispatchEvent(new Event('change'));
