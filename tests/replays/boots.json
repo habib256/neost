@@ -1,0 +1,148 @@
+{
+  "replays": [
+    {
+      "id": "onslaught_boot_st",
+      "disk": "disks/stx/onslaught.stx",
+      "machine": "st",
+      "rom": "roms/tos104uk.img",
+      "mem": 1,
+      "frames": [
+        300,
+        600,
+        900,
+        1200
+      ],
+      "max_diff": 0,
+      "scene_hashes": {
+        "300": "c65ff1b2b455ce0100280188f716196f6b7167717c498857b95f580306f37ed3",
+        "1200": "21726d704ca9f682705463555ec6c1a2af4cf8b0442340a9325e6c3564897921"
+      }
+    },
+    {
+      "id": "onslaught_boot_ste",
+      "disk": "disks/stx/onslaught.stx",
+      "machine": "ste",
+      "rom": "roms/tos162uk.img",
+      "mem": 1,
+      "frames": [
+        300,
+        600,
+        900,
+        1200
+      ],
+      "max_diff": 0,
+      "scene_hashes": {
+        "300": "d88218a80e65a4a19b8fd70f3d500018af2ebb9223eab9a2926a1739acf39ce8",
+        "1200": "21726d704ca9f682705463555ec6c1a2af4cf8b0442340a9325e6c3564897921"
+      }
+    },
+    {
+      "id": "rainbow_islands_boot_st",
+      "disk": "disks/stx/rainbow_islands_ocean_software_a.STX",
+      "machine": "st",
+      "rom": "roms/tos104uk.img",
+      "mem": 1,
+      "frames": [
+        300,
+        600,
+        900,
+        1200
+      ],
+      "max_diff": 0,
+      "scene_hashes": {
+        "300": "e558de48afad8557d9ebc89b35d1e07e92ba4673d9d2497cbc90344eae9f02a4",
+        "1200": "d9aed70b9016f82c4003a089d2732b3468caa9ac45aa911f77ee4add8a294c05"
+      }
+    },
+    {
+      "id": "rainbow_islands_boot_ste",
+      "disk": "disks/stx/rainbow_islands_ocean_software_a.STX",
+      "machine": "ste",
+      "rom": "roms/tos162uk.img",
+      "mem": 1,
+      "frames": [
+        300,
+        600,
+        900,
+        1200
+      ],
+      "max_diff": 0,
+      "scene_hashes": {
+        "300": "e558de48afad8557d9ebc89b35d1e07e92ba4673d9d2497cbc90344eae9f02a4",
+        "1200": "d9aed70b9016f82c4003a089d2732b3468caa9ac45aa911f77ee4add8a294c05"
+      }
+    },
+    {
+      "id": "super_hang_on_boot_st",
+      "disk": "disks/st/Super Hang-On (1988)(Sega).st",
+      "machine": "st",
+      "rom": "roms/tos104uk.img",
+      "mem": 1,
+      "frames": [
+        300,
+        600,
+        900,
+        1200
+      ],
+      "max_diff": 0,
+      "scene_hashes": {
+        "300": "4589355d98743c35870cda85caf29faa59799ff479d1e50e66ad887cb3429714",
+        "1200": "1e974c0e7a63fcc327cc2b52ce6d08cc9b40015692ab4d42eb0fea947bfb054d"
+      }
+    },
+    {
+      "id": "super_hang_on_boot_ste",
+      "disk": "disks/st/Super Hang-On (1988)(Sega).st",
+      "machine": "ste",
+      "rom": "roms/tos162uk.img",
+      "mem": 1,
+      "frames": [
+        300,
+        600,
+        900,
+        1200
+      ],
+      "max_diff": 0,
+      "scene_hashes": {
+        "300": "4589355d98743c35870cda85caf29faa59799ff479d1e50e66ad887cb3429714",
+        "1200": "1e974c0e7a63fcc327cc2b52ce6d08cc9b40015692ab4d42eb0fea947bfb054d"
+      }
+    },
+    {
+      "id": "super_off_road_boot_st",
+      "disk": "disks/stx/SuperOffRoad[2Hot2Handle]-D1.stx",
+      "machine": "st",
+      "rom": "roms/tos104uk.img",
+      "mem": 1,
+      "frames": [
+        300,
+        600,
+        900,
+        1200
+      ],
+      "max_diff": 0,
+      "scene_hashes": {
+        "300": "c65ff1b2b455ce0100280188f716196f6b7167717c498857b95f580306f37ed3",
+        "1200": "eee7ebd47b4754f98c0c7e7d8f99850193bbe8fa0000af1084547e3d7d08c827"
+      }
+    },
+    {
+      "id": "super_off_road_boot_ste",
+      "disk": "disks/stx/SuperOffRoad[2Hot2Handle]-D1.stx",
+      "machine": "ste",
+      "rom": "roms/tos162uk.img",
+      "mem": 1,
+      "frames": [
+        300,
+        600,
+        900,
+        1200
+      ],
+      "max_diff": 0,
+      "scene_hashes": {
+        "300": "d88218a80e65a4a19b8fd70f3d500018af2ebb9223eab9a2926a1739acf39ce8",
+        "1200": "eee7ebd47b4754f98c0c7e7d8f99850193bbe8fa0000af1084547e3d7d08c827"
+      }
+    }
+  ]
+}

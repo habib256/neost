@@ -13,6 +13,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import run_game_replay as replay
+from suite_result import parse_counts
 
 
 def main() -> int:
@@ -60,6 +61,19 @@ def main() -> int:
             actual = [call.args[0]["id"] for call in play.call_args_list]
             if code != 0 or actual != ids or text not in output.getvalue():
                 print(f"FAIL replay selection: {actual}, {output.getvalue()}")
+                return 1
+        # Une couverture partielle doit remonter au palier. Le diagnostic ne
+        # gonfle pas le nombre de parties que le banc aurait pu exécuter.
+        absent = dict(normal, id="absent", disk_b="absent.st")
+        for cases, rc, counts in [([normal, absent, diagnostic], 0, (1, 1)), ([absent], 77, (0, 1))]:
+            (root / "tests/replays/replays.json").write_text(json.dumps({"replays": cases}))
+            output = io.StringIO()
+            with patch.object(replay, "ROOT", root), patch.object(sys, "argv", ["run_game_replay.py"]), \
+                    patch.object(replay, "play", return_value=(0, [])), contextlib.redirect_stdout(output):
+                code = replay.main()
+            reports = [parse_counts(line) for line in output.getvalue().splitlines() if line.startswith("NEOST_RESULT ")]
+            if code != rc or reports != [counts]:
+                print(f"FAIL replay counts: {code}, {reports}")
                 return 1
         with patch.object(replay, "ROOT", root), patch.object(sys, "argv", ["run_game_replay.py", "--only", "typo"]), \
                 contextlib.redirect_stderr(io.StringIO()):

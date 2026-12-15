@@ -29,6 +29,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from suite_result import report_cases
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -147,7 +149,7 @@ def main() -> int:
         unknown = selected - ids
         if unknown:
             ap.error(f'Unknown replay IDs: {", ".join(sorted(unknown))}')
-    ran = failed = diagnostics = snapshots = 0
+    omitted = ran = failed = diagnostics = snapshots = 0
     for r in replays:
         if selected and r["id"] not in selected:
             continue
@@ -160,6 +162,7 @@ def main() -> int:
         paths.extend(disk for _, disk in r.get("swaps", []))
         missing = [path for path in dict.fromkeys(paths) if not (ROOT / path).is_file()]
         if missing:
+            omitted += 1
             print(f'SKIP {r["id"]}: missing media: {", ".join(missing)}')
             continue
         with tempfile.TemporaryDirectory() as tmp:
@@ -168,6 +171,7 @@ def main() -> int:
             except subprocess.TimeoutExpired as exc:
                 code, notes = 1, [f"Replay timed out after {exc.timeout} s"]
         if code == 77:
+            omitted += 1
             print(f'SKIP {r["id"]} : {notes[0]}')
             continue
         ran += 1
@@ -176,6 +180,7 @@ def main() -> int:
         failed += code != 0
         verdict = "DIAG" if r.get("diagnostic") else "SNAP" if r.get("ref_kind") == "snapshot" else "OK  "
         print(f'{verdict if code == 0 else "FAIL"} {r["id"]} {"; ".join(notes)}')
+    report_cases(ran, omitted)
     if not ran:
         return 77
     native = f", {snapshots} snapshot" if snapshots else ""

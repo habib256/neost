@@ -547,3 +547,25 @@ ne contient aucun programme de test.
 | t=45254 **p=484606** | 2025-08-21 | `FalconBLiTTER.zip` : `BLT_HO_C.TOS`, `BLT_NH.TOS`, `BLT_NH_C.TOS`, **avec le source** | **Traces d'analyseur logique d'un Falcon réel** (redpixel, p=484654), sur des liens OneDrive publics (liste ci-dessous). ijor, p=484666 : « Blitter bus cycles take 5 clock cycles » sur Falcon. Capture `Logic_BLiTTER_HOG_Cache.png` en p=484661 |
 | t=40138 **p=412763** (ijor) | 2021-02-17 | « Blitter version test » : compte les mots d'une passe non-HOG | **0040 ou 003F selon le fondeur**, une vingtaine de machines réelles. 003F : blitters SGS-Thomson C101643-011 (czietz : 1040STfm datecode 9018 ; 1040STE datecode 8942), Mega STe, Mega ST 1. 0040 : National MM9092V, IST, la plupart des STE. Hatari rend 003F ; MiST et MiSTer 0040. Textes dans `atari-forum_t40138*_posts.txt` |
 | t=46862 **p=506829** (Darren Birks) | 2026-12-06 | `BLITBUG.PRG` : niveau de GPIP3 (fin de blit) avant, pendant et après un blit | **Ligne inversée sur les STE et Mega STE à GSTMCU+blitter intégré C302183-001** (DaveHarrison, czietz p=506923 sur Mega STE, neanderthal p=507017). Normale sur blitter externe. Cyprian (p=506896) : sans objet sur Falcon, où GPIP3 sert au DSP. Fil de décembre 2026, [A] tiers, **nouveau pour NeoST** |
+
+## Dossier de mesure Falcon et STE
+
+Récupérer [DSPBench 3.0b](https://www.leonik.net/dml/sec_nemb.py) chez son auteur.
+La commande suivante crée un dossier local neuf, vérifie l’archive, extrait le programme
+et produit les deux disquettes STE, leurs empreintes et les feuilles de relevés vierges.
+
+```sh
+python3 tools/prepare_measurements.py /chemin/dspb300b.zip tests/out/terrain
+```
+
+- **Falcon030 de série à 16 MHz** — copier DSPBENCH.TOS, conserver la sortie de chaque
+  passage et remplir FALCON.csv, cache D actif puis inactif. Consigner CACR, mode vidéo,
+  TOS, carte, date et opérateur. Associer aux débits la trace synchronisée de l’accès
+  ST-RAM, des deux octets et de l’acquittement du port. [Protocole](PERFORMANCE.md#flux-séquentiel-de-mots-vers-le-dsp).
+- **STE PAL** — suivre les [deux acquisitions](#refaire-les-deux-acquisitions-sur-ste).
+  Pour STE.csv, noter les abscisses brutes dans la même prise et la largeur de ST-LOW.
+  Chaque distance en pixels ST vaut `(x_ST_LOW - x_green) × 320 / ST_LOW_width_px`.
+  Conserver le champ vertical entier et indiquer si le retour au noir est visible.
+
+Les exécutions dans NeoST restent séparées des mesures physiques. Les valeurs de vitesse
+du banc émulé ne doivent pas remplir les cases du relevé de terrain.

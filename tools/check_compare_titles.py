@@ -26,6 +26,9 @@ import midi_compare
 import midi_simplify
 import run_etalons
 import run_game_replay
+import run_disk_campaign as campaign
+import run_video_sequences as video
+import run_steem
 
 
 class MeasurementCases(unittest.TestCase):
@@ -33,6 +36,63 @@ class MeasurementCases(unittest.TestCase):
         work = TemporaryDirectory()
         self.addCleanup(work.cleanup)
         self.work = Path(work.name)
+
+    def test_campaign_duplicate_contents_and_indices(self):
+        for name, value in [("A.st", b"a"), ("B.msa", b"a"), ("C-D2.st", b"b"),
+                            ("D (Disk 2 of 2).ST", b"c"), ("E 2.stx", b"d")]:
+            (self.work / name).write_bytes(value)
+        self.assertEqual([p.name for p, _ in campaign.discover([self.work])], ["A.st", "E 2.stx"])
+
+    def test_campaign_distinguishes_alerts_and_missing_runs(self):
+        frame = dict(key="sample", diff=6, neost_rgb_sha256="same")
+        Image.new("RGB", (20, 20)).save(self.work / "sample_n.png")
+        row = dict(frames={str(i): frame for i in range(4)}, crash_frames=[3])
+        self.assertEqual(campaign.classify(row, self.work), [
+            "TOS crash marker", "Static samples", "Dark final screen", "Image difference > 5%"])
+        frame.update(neost_rgb_sha256=campaign.DESKTOP["st"])
+        self.assertIn("GEM desktop", campaign.classify(dict(row, machine="st"), self.work))
+        self.assertNotIn("GEM desktop", campaign.classify(dict(row, machine="ste"), self.work))
+        self.assertEqual(campaign.classify(dict(error="timeout", neost_halted=True, hatari_halted=True),
+                                           self.work), ["NeoST CPU halted", "Hatari CPU halted", "Incomplete"])
+
+    def test_campaign_reference_is_machine_and_rom_specific(self):
+        old = dict(machine="ste", disk="a", sha256="d", rom="R", media_sha256={"roms/R": "h"},
+                   frames={"300": dict(neost_rgb_sha256="v")}, alerts=[])
+        self.assertFalse(campaign.regressions([old], [old]))
+        for changes in (dict(machine="st"), dict(media_sha256={"roms/R": "x"}), dict(frames={}),
+                        dict(frames={"300": dict(neost_rgb_sha256="x")}), dict(alerts=["TOS crash marker"])):
+            self.assertTrue(campaign.regressions([dict(old, **changes)], [old]))
+
+    def test_video_detects_single_bad_frame_and_missing_frame(self):
+        def sample(x, color):
+            im = Image.new("RGB", (32, 32))
+            im.putpixel((x, 15), color)
+            return video.signature(im)
+        original = sample(10, (255, 0, 0))
+        scene = dict(disk="A", rom="R", size=[32, 32], frames={"1": original, "2": original})
+        for change, fields in [(sample(11, (255, 0, 0)), "rgb"), (sample(0, (255, 0, 0)), "borders+rgb"),
+                               (sample(10, (0, 255, 0)), "palette+rgb"),
+                               (sample(10, (0, 0, 0)), "dark+palette+rgb")]:
+            altered = dict(scene, frames={"1": original, "2": change})
+            self.assertEqual(list(video.differences(scene, altered)), ["2/"+fields])
+        self.assertTrue(list(video.differences(scene, dict(scene, frames={"1": original}))))
+
+    def test_steem_rejects_wrong_palette_and_blank(self):
+        a, b = self.work / "a.ppm", self.work / "b.ppm"
+        im = Image.new("RGB", (256, 96))
+        im.save(b)
+        with self.assertRaises(ValueError):
+            run_steem.signature(b)
+        for i in range(1, 16):
+            im.paste((17*i, 0, 0), (16*i, 0, 16*i+16, 96))
+        im.save(a)
+        im.resize((512, 192), Image.Resampling.NEAREST).save(b)
+        with redirect_stdout(io.StringIO()):
+            run_steem.compare(a, b)
+            im.paste((0, 255, 0), (16, 0, 32, 96))
+            im.save(b)
+            with self.assertRaises(ValueError):
+                run_steem.compare(a, b)
 
     def test_completely_different_frame_still_matches_a_vbl(self):
         args = SimpleNamespace(offset=0, window=0, step=1)
@@ -61,6 +121,7 @@ class MeasurementCases(unittest.TestCase):
         manifest.write_text(json.dumps({"replays": entries}))
         argv = ["run_game_replay.py", "--manifest", str(manifest), *args]
         with patch.object(run_game_replay, "ROOT", self.work), patch.object(run_game_replay.sys, "argv", argv), \
+                patch.object(run_game_replay, "report_cases"), \
                 patch.object(run_game_replay, "play", **play_options) as play:
             return run_game_replay.main(), play.call_count
 

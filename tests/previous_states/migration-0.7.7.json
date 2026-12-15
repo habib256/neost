@@ -1,0 +1,106 @@
+{
+  "0.7.5-falcon.state.gz": [
+    [
+      "5c01c80173388f35",
+      "3c41d77d39acbb41",
+      "286ba127d7069d06"
+    ],
+    "0d6f19112fbce7fab0794d629c9714738a564fdfebb809650f00af25e0fe2e3c",
+    [
+      "fc34ca86ea56343b",
+      "9caf7e75403456b9",
+      "cb9129253aa88f3c"
+    ]
+  ],
+  "0.7.5-st.state.gz": [
+    [
+      "0a8aca2983aa0ceb",
+      "69a165cdb8c1ddde",
+      "d6611561d44dd9d0"
+    ],
+    "afabbf236dad07f10f219df3f00021da373d1878c32ebefa59ca32cac7df420a",
+    [
+      "3bc1aed06f81e3db",
+      "eef12816853e1a32",
+      "f94afdff29d1585c"
+    ]
+  ],
+  "0.7.5-ste.state.gz": [
+    [
+      "d44992dcec4b0c95",
+      "15539bbd57d3d59c",
+      "94f7585969edaf42"
+    ],
+    "e457137098bd2acfb8f12d73923b1c68aa3594744e322495fac5d3f46a85afca",
+    [
+      "a374233f342c55a1",
+      "80d0d794fefe2d31",
+      "3d18d73aaf631556"
+    ]
+  ],
+  "0.7.5-tt.state.gz": [
+    [
+      "a152034aca18008b",
+      "2bc5e24009eed638",
+      "a5ffd687cfa11fbb"
+    ],
+    "b574de568ac3dafe6b46e43839f2e02117c9dd0dd37bd278abc41509e3cb7fc0",
+    [
+      "b1985328f604a503",
+      "33479ddd2616ddcb",
+      "27115140e7d011e8"
+    ]
+  ],
+  "0.7.6-falcon.state.gz": [
+    [
+      "b0217ef5fd8cf1eb",
+      "3c9f98d30e3b1d90",
+      "620c01645871a29c"
+    ],
+    "0d6f19112fbce7fab0794d629c9714738a564fdfebb809650f00af25e0fe2e3c",
+    [
+      "77a26da428b7efa4",
+      "28418bb0ee195ff2",
+      "6f4668e0ce5b412d"
+    ]
+  ],
+  "0.7.6-st.state.gz": [
+    [
+      "0a8aca2983aa0ceb",
+      "69a165cdb8c1ddde",
+      "d6611561d44dd9d0"
+    ],
+    "afabbf236dad07f10f219df3f00021da373d1878c32ebefa59ca32cac7df420a",
+    [
+      "c2932ecf17e7113f",
+      "e8356c51874c3152",
+      "21232195cb18d4f8"
+    ]
+  ],
+  "0.7.6-ste.state.gz": [
+    [
+      "d44992dcec4b0c95",
+      "15539bbd57d3d59c",
+      "94f7585969edaf42"
+    ],
+    "e457137098bd2acfb8f12d73923b1c68aa3594744e322495fac5d3f46a85afca",
+    [
+      "cadec5d2d4ac3d32",
+      "542c805740f1825e",
+      "fbb4a535bfec0095"
+    ]
+  ],
+  "0.7.6-tt.state.gz": [
+    [
+      "3e856673aee093e4",
+      "40656b34a97ebb36",
+      "6167e7676374c008"
+    ],
+    "b574de568ac3dafe6b46e43839f2e02117c9dd0dd37bd278abc41509e3cb7fc0",
+    [
+      "ef84c28a5b9bc3f0",
+      "c0c352618fcb6e61",
+      "9a0a7319646a0529"
+    ]
+  ]
+}

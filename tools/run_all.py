@@ -57,6 +57,8 @@ def selftest_ids() -> str:
 
 # Étapes par palier : (identifiant de rejeu, libellé, [argv]). Exécutées dans l'ordre ; tout code ≠ 0 = échec.
 FAST = [
+    ("grade-census", "Grades A à F et révisions des citations D",
+     [sys.executable, str(TOOLS / "grade_census.py")]),
     # Logique PURE, sans machine ni ROM (chemins hôte, parseurs, formats) : le seul
     # palier qui exerce la sémantique de chemins WINDOWS depuis un Mac ou une CI
     # Linux. Sans lui, l'issue #37 restait invisible partout où on développe.
@@ -308,6 +310,16 @@ def gui_available() -> str | None:
         return "pas d'affichage (DISPLAY/WAYLAND_DISPLAY absents — xvfb-run pour forcer)"
     return None
 FULL = FAST + [
+    ("video-sequences", "Vidéo ST et STE, trames consécutives et bordures",
+     [sys.executable, str(TOOLS / "run_video_sequences.py")]),
+    ("ikbd-menus", "HD6301 — menus à la souris et au joystick (ROM et disquettes privées)",
+     [sys.executable, str(TOOLS / "run_ikbd_menus.py")]),
+    ("previous-states", "Reprise des sauvegardes EmuTOS des versions publiées",
+     [sys.executable, str(TOOLS / "run_previous_states.py")]),
+    ("game-boots", "Démarrages ST et STE contre Hatari et contrôles visuels de référence",
+     [sys.executable, str(TOOLS / "run_game_replay.py"), "--manifest", str(ROOT / "tests/replays/boots.json")]),
+    ("game-replays", "Parties enregistrées contre Hatari (médias privés facultatifs)",
+     [sys.executable, str(TOOLS / "run_game_replay.py")]),
     *[(f"tt-boot-{case}", f"TT030 TOS 3.06 ({case}, mémoire et bureau GEM)",
        [sys.executable, str(TOOLS / "run_tt_boot.py"), case])
       for case in ("uk", "de", "medium", "low", "high", "hd")],
@@ -647,6 +659,7 @@ def run_tier(steps, skipped=(), *, tier="fast", selected=None) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Orchestrateur des tests NeoST par paliers")
     ap.add_argument("--tier", choices=("fast", "full"), default="fast")
+    ap.add_argument("--headless", action="store_true", help="ne lancer aucun processus graphique")
     actions = ap.add_mutually_exclusive_group()
     actions.add_argument("--step", metavar="ID", help="rejoue une étape du palier avec ses prérequis")
     actions.add_argument("--install-hook", action="store_true", help="installe le hook git pre-push")
@@ -670,7 +683,7 @@ def main() -> int:
         gui_steps = [step for step in gui_steps if step[0] in wanted]
     skipped = []
     if gui_steps:
-        reason = gui_available()
+        reason = "mode --headless" if args.headless else gui_available()
         if reason is None:
             steps += gui_steps
         else:

@@ -1,0 +1,1820 @@
+{
+ "closure_ws2": {
+  "disk": "220fcea0c9430d34a9c7b2b541246001fc7a204ad4aba7a75370a44bd31b359e",
+  "rom": "9fe2fc9c4458818bd0d401fc7a5ad5d487c83a5d5501d75f7737fbb84b9a7692",
+  "size": [
+   416,
+   285
+  ],
+  "frames": {
+   "5009": {
+    "rgb": "847d74b5d5670467caef826d11a0956c10c023216679f1a37d0654581caf4ef6",
+    "palette": "9ebf2ccb1ba2b40d",
+    "borders": "a421e93bf26bd00d",
+    "dark": false
+   },
+   "5010": {
+    "rgb": "66d510abaf3aca50fd5082d7b9d194be278724e839dd5a5f655f800c6a6ca25c",
+    "palette": "6cb454ec11078b0a",
+    "borders": "a5f7438ce3ff0fb1",
+    "dark": false
+   },
+   "5011": {
+    "rgb": "66d510abaf3aca50fd5082d7b9d194be278724e839dd5a5f655f800c6a6ca25c",
+    "palette": "6cb454ec11078b0a",
+    "borders": "a5f7438ce3ff0fb1",
+    "dark": false
+   },
+   "5012": {
+    "rgb": "66d510abaf3aca50fd5082d7b9d194be278724e839dd5a5f655f800c6a6ca25c",
+    "palette": "6cb454ec11078b0a",
+    "borders": "a5f7438ce3ff0fb1",
+    "dark": false
+   },
+   "5013": {
+    "rgb": "66d510abaf3aca50fd5082d7b9d194be278724e839dd5a5f655f800c6a6ca25c",
+    "palette": "6cb454ec11078b0a",
+    "borders": "a5f7438ce3ff0fb1",
+    "dark": false
+   },
+   "5014": {
+    "rgb": "091d7b149beeb42fa628a8931904c8e4c21cdd2b80b778c21d310cb71eca6f99",
+    "palette": "2e284d9e779f619c",
+    "borders": "26385f6a0b8b6fbe",
+    "dark": false
+   },
+   "5015": {
+    "rgb": "091d7b149beeb42fa628a8931904c8e4c21cdd2b80b778c21d310cb71eca6f99",
+    "palette": "2e284d9e779f619c",
+    "borders": "26385f6a0b8b6fbe",
+    "dark": false
+   },
+   "5016": {
+    "rgb": "091d7b149beeb42fa628a8931904c8e4c21cdd2b80b778c21d310cb71eca6f99",
+    "palette": "2e284d9e779f619c",
+    "borders": "26385f6a0b8b6fbe",
+    "dark": false
+   },
+   "5017": {
+    "rgb": "091d7b149beeb42fa628a8931904c8e4c21cdd2b80b778c21d310cb71eca6f99",
+    "palette": "2e284d9e779f619c",
+    "borders": "26385f6a0b8b6fbe",
+    "dark": false
+   },
+   "5018": {
+    "rgb": "08fbc74a073d193fa51b25f3ea5a9e03d7849610e5cc16469336220cd05ea709",
+    "palette": "62a2028254d713bc",
+    "borders": "629bad6e263f7a01",
+    "dark": false
+   },
+   "5019": {
+    "rgb": "08fbc74a073d193fa51b25f3ea5a9e03d7849610e5cc16469336220cd05ea709",
+    "palette": "62a2028254d713bc",
+    "borders": "629bad6e263f7a01",
+    "dark": false
+   },
+   "5020": {
+    "rgb": "08fbc74a073d193fa51b25f3ea5a9e03d7849610e5cc16469336220cd05ea709",
+    "palette": "62a2028254d713bc",
+    "borders": "629bad6e263f7a01",
+    "dark": false
+   },
+   "5021": {
+    "rgb": "08fbc74a073d193fa51b25f3ea5a9e03d7849610e5cc16469336220cd05ea709",
+    "palette": "62a2028254d713bc",
+    "borders": "629bad6e263f7a01",
+    "dark": false
+   },
+   "5022": {
+    "rgb": "d3a275fb0ef1a58172fbb915650712e6dcf275b1b7d25a6c08ea795b977465c3",
+    "palette": "b2d7d34c0351bbce",
+    "borders": "1bf2d2dfac48fd93",
+    "dark": false
+   },
+   "5023": {
+    "rgb": "d3a275fb0ef1a58172fbb915650712e6dcf275b1b7d25a6c08ea795b977465c3",
+    "palette": "b2d7d34c0351bbce",
+    "borders": "1bf2d2dfac48fd93",
+    "dark": false
+   },
+   "5024": {
+    "rgb": "d3a275fb0ef1a58172fbb915650712e6dcf275b1b7d25a6c08ea795b977465c3",
+    "palette": "b2d7d34c0351bbce",
+    "borders": "1bf2d2dfac48fd93",
+    "dark": false
+   },
+   "5025": {
+    "rgb": "d3a275fb0ef1a58172fbb915650712e6dcf275b1b7d25a6c08ea795b977465c3",
+    "palette": "b2d7d34c0351bbce",
+    "borders": "1bf2d2dfac48fd93",
+    "dark": false
+   },
+   "5026": {
+    "rgb": "c49d6e2091fc5cbce175e150155cc4699d027686020428c0d3410395a00af308",
+    "palette": "cbc14199045eb8ea",
+    "borders": "27f7bb4c1d77f924",
+    "dark": false
+   },
+   "5027": {
+    "rgb": "c49d6e2091fc5cbce175e150155cc4699d027686020428c0d3410395a00af308",
+    "palette": "cbc14199045eb8ea",
+    "borders": "27f7bb4c1d77f924",
+    "dark": false
+   },
+   "5028": {
+    "rgb": "c49d6e2091fc5cbce175e150155cc4699d027686020428c0d3410395a00af308",
+    "palette": "cbc14199045eb8ea",
+    "borders": "27f7bb4c1d77f924",
+    "dark": false
+   },
+   "5029": {
+    "rgb": "c49d6e2091fc5cbce175e150155cc4699d027686020428c0d3410395a00af308",
+    "palette": "cbc14199045eb8ea",
+    "borders": "27f7bb4c1d77f924",
+    "dark": false
+   },
+   "5030": {
+    "rgb": "058a51844b6dbe5f2fcef7d339e3dbb4f3c4a5fc884e170016d19a121a1d113a",
+    "palette": "748278955c61d696",
+    "borders": "385c313d9b1164e7",
+    "dark": false
+   },
+   "5031": {
+    "rgb": "058a51844b6dbe5f2fcef7d339e3dbb4f3c4a5fc884e170016d19a121a1d113a",
+    "palette": "748278955c61d696",
+    "borders": "385c313d9b1164e7",
+    "dark": false
+   },
+   "5032": {
+    "rgb": "058a51844b6dbe5f2fcef7d339e3dbb4f3c4a5fc884e170016d19a121a1d113a",
+    "palette": "748278955c61d696",
+    "borders": "385c313d9b1164e7",
+    "dark": false
+   },
+   "5033": {
+    "rgb": "058a51844b6dbe5f2fcef7d339e3dbb4f3c4a5fc884e170016d19a121a1d113a",
+    "palette": "748278955c61d696",
+    "borders": "385c313d9b1164e7",
+    "dark": false
+   },
+   "5034": {
+    "rgb": "b801fb4b28c682496694b2060c7daacdc87592eeb842dfafddce473d3eb15224",
+    "palette": "0f0b977318744977",
+    "borders": "48d81bf525a2c5d2",
+    "dark": false
+   },
+   "5035": {
+    "rgb": "b801fb4b28c682496694b2060c7daacdc87592eeb842dfafddce473d3eb15224",
+    "palette": "0f0b977318744977",
+    "borders": "48d81bf525a2c5d2",
+    "dark": false
+   },
+   "5036": {
+    "rgb": "b801fb4b28c682496694b2060c7daacdc87592eeb842dfafddce473d3eb15224",
+    "palette": "0f0b977318744977",
+    "borders": "48d81bf525a2c5d2",
+    "dark": false
+   },
+   "5037": {
+    "rgb": "b801fb4b28c682496694b2060c7daacdc87592eeb842dfafddce473d3eb15224",
+    "palette": "0f0b977318744977",
+    "borders": "48d81bf525a2c5d2",
+    "dark": false
+   },
+   "5038": {
+    "rgb": "97740f47f24f635763d4589137814b50b2daf73e885e236e8bc6a6978f27bdee",
+    "palette": "fd33111c6277b230",
+    "borders": "9a15eeb680f707aa",
+    "dark": false
+   },
+   "5039": {
+    "rgb": "97740f47f24f635763d4589137814b50b2daf73e885e236e8bc6a6978f27bdee",
+    "palette": "fd33111c6277b230",
+    "borders": "9a15eeb680f707aa",
+    "dark": false
+   },
+   "5040": {
+    "rgb": "97740f47f24f635763d4589137814b50b2daf73e885e236e8bc6a6978f27bdee",
+    "palette": "fd33111c6277b230",
+    "borders": "9a15eeb680f707aa",
+    "dark": false
+   }
+  }
+ },
+ "closure_bigscroll_st": {
+  "disk": "220fcea0c9430d34a9c7b2b541246001fc7a204ad4aba7a75370a44bd31b359e",
+  "rom": "9fe2fc9c4458818bd0d401fc7a5ad5d487c83a5d5501d75f7737fbb84b9a7692",
+  "size": [
+   416,
+   285
+  ],
+  "frames": {
+   "5009": {
+    "rgb": "aa2d9ca64c4c19267b043240fa13e908cfa4816b6cd63743dec24e212d975a8f",
+    "palette": "9ebf2ccb1ba2b40d",
+    "borders": "92b94a647cbc8e84",
+    "dark": false
+   },
+   "5010": {
+    "rgb": "08628783bfb4188de831b03ce977e1fc103e5f24a3f1128570343fbd68b68913",
+    "palette": "6cb454ec11078b0a",
+    "borders": "0df6ffcc7d417c54",
+    "dark": false
+   },
+   "5011": {
+    "rgb": "08628783bfb4188de831b03ce977e1fc103e5f24a3f1128570343fbd68b68913",
+    "palette": "6cb454ec11078b0a",
+    "borders": "0df6ffcc7d417c54",
+    "dark": false
+   },
+   "5012": {
+    "rgb": "08628783bfb4188de831b03ce977e1fc103e5f24a3f1128570343fbd68b68913",
+    "palette": "6cb454ec11078b0a",
+    "borders": "0df6ffcc7d417c54",
+    "dark": false
+   },
+   "5013": {
+    "rgb": "08628783bfb4188de831b03ce977e1fc103e5f24a3f1128570343fbd68b68913",
+    "palette": "6cb454ec11078b0a",
+    "borders": "0df6ffcc7d417c54",
+    "dark": false
+   },
+   "5014": {
+    "rgb": "3cc66e0c2848990f63e4345c3b58ef5cd76390ba8f7ce5be2ee973082eef423f",
+    "palette": "2e284d9e779f619c",
+    "borders": "ab388d54eaeba613",
+    "dark": false
+   },
+   "5015": {
+    "rgb": "3cc66e0c2848990f63e4345c3b58ef5cd76390ba8f7ce5be2ee973082eef423f",
+    "palette": "2e284d9e779f619c",
+    "borders": "ab388d54eaeba613",
+    "dark": false
+   },
+   "5016": {
+    "rgb": "3cc66e0c2848990f63e4345c3b58ef5cd76390ba8f7ce5be2ee973082eef423f",
+    "palette": "2e284d9e779f619c",
+    "borders": "ab388d54eaeba613",
+    "dark": false
+   },
+   "5017": {
+    "rgb": "3cc66e0c2848990f63e4345c3b58ef5cd76390ba8f7ce5be2ee973082eef423f",
+    "palette": "2e284d9e779f619c",
+    "borders": "ab388d54eaeba613",
+    "dark": false
+   },
+   "5018": {
+    "rgb": "b7d27ea0eb9f5b4431349e7d763d08d1db1d4482ea54877e1b284c775ca215d6",
+    "palette": "62a2028254d713bc",
+    "borders": "f070dc74ca2c267d",
+    "dark": false
+   },
+   "5019": {
+    "rgb": "b7d27ea0eb9f5b4431349e7d763d08d1db1d4482ea54877e1b284c775ca215d6",
+    "palette": "62a2028254d713bc",
+    "borders": "f070dc74ca2c267d",
+    "dark": false
+   },
+   "5020": {
+    "rgb": "b7d27ea0eb9f5b4431349e7d763d08d1db1d4482ea54877e1b284c775ca215d6",
+    "palette": "62a2028254d713bc",
+    "borders": "f070dc74ca2c267d",
+    "dark": false
+   },
+   "5021": {
+    "rgb": "b7d27ea0eb9f5b4431349e7d763d08d1db1d4482ea54877e1b284c775ca215d6",
+    "palette": "62a2028254d713bc",
+    "borders": "f070dc74ca2c267d",
+    "dark": false
+   },
+   "5022": {
+    "rgb": "82d3161479ac5484779535854c6452a848be73943b5b2d8a682191768e72d3f9",
+    "palette": "b2d7d34c0351bbce",
+    "borders": "d9495285f56f89de",
+    "dark": false
+   },
+   "5023": {
+    "rgb": "82d3161479ac5484779535854c6452a848be73943b5b2d8a682191768e72d3f9",
+    "palette": "b2d7d34c0351bbce",
+    "borders": "d9495285f56f89de",
+    "dark": false
+   },
+   "5024": {
+    "rgb": "82d3161479ac5484779535854c6452a848be73943b5b2d8a682191768e72d3f9",
+    "palette": "b2d7d34c0351bbce",
+    "borders": "d9495285f56f89de",
+    "dark": false
+   },
+   "5025": {
+    "rgb": "82d3161479ac5484779535854c6452a848be73943b5b2d8a682191768e72d3f9",
+    "palette": "b2d7d34c0351bbce",
+    "borders": "d9495285f56f89de",
+    "dark": false
+   },
+   "5026": {
+    "rgb": "db4b8de35b1dd5ca69e7e7985a1b7e5750497a7d306e63ec6f8c3421e956de0b",
+    "palette": "cbc14199045eb8ea",
+    "borders": "c315b2635112d676",
+    "dark": false
+   },
+   "5027": {
+    "rgb": "db4b8de35b1dd5ca69e7e7985a1b7e5750497a7d306e63ec6f8c3421e956de0b",
+    "palette": "cbc14199045eb8ea",
+    "borders": "c315b2635112d676",
+    "dark": false
+   },
+   "5028": {
+    "rgb": "db4b8de35b1dd5ca69e7e7985a1b7e5750497a7d306e63ec6f8c3421e956de0b",
+    "palette": "cbc14199045eb8ea",
+    "borders": "c315b2635112d676",
+    "dark": false
+   },
+   "5029": {
+    "rgb": "db4b8de35b1dd5ca69e7e7985a1b7e5750497a7d306e63ec6f8c3421e956de0b",
+    "palette": "cbc14199045eb8ea",
+    "borders": "c315b2635112d676",
+    "dark": false
+   },
+   "5030": {
+    "rgb": "556615975c8816368d5c0275e2afcc4d4387363ec5a3e2f665ec4b2d6829e89e",
+    "palette": "748278955c61d696",
+    "borders": "b23a789fe300f6e4",
+    "dark": false
+   },
+   "5031": {
+    "rgb": "556615975c8816368d5c0275e2afcc4d4387363ec5a3e2f665ec4b2d6829e89e",
+    "palette": "748278955c61d696",
+    "borders": "b23a789fe300f6e4",
+    "dark": false
+   },
+   "5032": {
+    "rgb": "556615975c8816368d5c0275e2afcc4d4387363ec5a3e2f665ec4b2d6829e89e",
+    "palette": "748278955c61d696",
+    "borders": "b23a789fe300f6e4",
+    "dark": false
+   },
+   "5033": {
+    "rgb": "556615975c8816368d5c0275e2afcc4d4387363ec5a3e2f665ec4b2d6829e89e",
+    "palette": "748278955c61d696",
+    "borders": "b23a789fe300f6e4",
+    "dark": false
+   },
+   "5034": {
+    "rgb": "b3d6daef50be2f0f686cff7922675a7e55192b45e0c7c4dc819940aeb5044c3a",
+    "palette": "0f0b977318744977",
+    "borders": "4528418518985082",
+    "dark": false
+   },
+   "5035": {
+    "rgb": "b3d6daef50be2f0f686cff7922675a7e55192b45e0c7c4dc819940aeb5044c3a",
+    "palette": "0f0b977318744977",
+    "borders": "4528418518985082",
+    "dark": false
+   },
+   "5036": {
+    "rgb": "b3d6daef50be2f0f686cff7922675a7e55192b45e0c7c4dc819940aeb5044c3a",
+    "palette": "0f0b977318744977",
+    "borders": "4528418518985082",
+    "dark": false
+   },
+   "5037": {
+    "rgb": "b3d6daef50be2f0f686cff7922675a7e55192b45e0c7c4dc819940aeb5044c3a",
+    "palette": "0f0b977318744977",
+    "borders": "4528418518985082",
+    "dark": false
+   },
+   "5038": {
+    "rgb": "04fe76514d5f4f52856b5fa65eaebefe050ef09e209ba2dc7df18f28054ff8a6",
+    "palette": "fd33111c6277b230",
+    "borders": "17df5613bf27df85",
+    "dark": false
+   },
+   "5039": {
+    "rgb": "04fe76514d5f4f52856b5fa65eaebefe050ef09e209ba2dc7df18f28054ff8a6",
+    "palette": "fd33111c6277b230",
+    "borders": "17df5613bf27df85",
+    "dark": false
+   },
+   "5040": {
+    "rgb": "04fe76514d5f4f52856b5fa65eaebefe050ef09e209ba2dc7df18f28054ff8a6",
+    "palette": "fd33111c6277b230",
+    "borders": "17df5613bf27df85",
+    "dark": false
+   }
+  }
+ },
+ "closure_bigscroll_ste": {
+  "disk": "220fcea0c9430d34a9c7b2b541246001fc7a204ad4aba7a75370a44bd31b359e",
+  "rom": "8a4c114ec850821260ac10d36fa9f62c7937053f8ebad84bc605cde229f3c3f5",
+  "size": [
+   416,
+   285
+  ],
+  "frames": {
+   "5009": {
+    "rgb": "113fe5677ec0ebefe84874297d91ca871a8282173d44b0c934f2f5be4a384611",
+    "palette": "10d53adaa93ed3b7",
+    "borders": "a3f1418fbfec0930",
+    "dark": false
+   },
+   "5010": {
+    "rgb": "113fe5677ec0ebefe84874297d91ca871a8282173d44b0c934f2f5be4a384611",
+    "palette": "10d53adaa93ed3b7",
+    "borders": "a3f1418fbfec0930",
+    "dark": false
+   },
+   "5011": {
+    "rgb": "8aba0ffdce0df7ac8670988e369e0ff72143c1a9f48089dc1b7b6c5312a77694",
+    "palette": "3c1f149ea2b142bd",
+    "borders": "f97dd4166e13270d",
+    "dark": false
+   },
+   "5012": {
+    "rgb": "8aba0ffdce0df7ac8670988e369e0ff72143c1a9f48089dc1b7b6c5312a77694",
+    "palette": "3c1f149ea2b142bd",
+    "borders": "f97dd4166e13270d",
+    "dark": false
+   },
+   "5013": {
+    "rgb": "8aba0ffdce0df7ac8670988e369e0ff72143c1a9f48089dc1b7b6c5312a77694",
+    "palette": "3c1f149ea2b142bd",
+    "borders": "f97dd4166e13270d",
+    "dark": false
+   },
+   "5014": {
+    "rgb": "8aba0ffdce0df7ac8670988e369e0ff72143c1a9f48089dc1b7b6c5312a77694",
+    "palette": "3c1f149ea2b142bd",
+    "borders": "f97dd4166e13270d",
+    "dark": false
+   },
+   "5015": {
+    "rgb": "15255dcb5b211201b38b5f35f1569c4c310c0cae46eeb45226526641147ab5e2",
+    "palette": "24f93cea9beb5c9e",
+    "borders": "4c80b8bf41ca824d",
+    "dark": false
+   },
+   "5016": {
+    "rgb": "15255dcb5b211201b38b5f35f1569c4c310c0cae46eeb45226526641147ab5e2",
+    "palette": "24f93cea9beb5c9e",
+    "borders": "4c80b8bf41ca824d",
+    "dark": false
+   },
+   "5017": {
+    "rgb": "15255dcb5b211201b38b5f35f1569c4c310c0cae46eeb45226526641147ab5e2",
+    "palette": "24f93cea9beb5c9e",
+    "borders": "4c80b8bf41ca824d",
+    "dark": false
+   },
+   "5018": {
+    "rgb": "15255dcb5b211201b38b5f35f1569c4c310c0cae46eeb45226526641147ab5e2",
+    "palette": "24f93cea9beb5c9e",
+    "borders": "4c80b8bf41ca824d",
+    "dark": false
+   },
+   "5019": {
+    "rgb": "7a2ffa88c6f05f7a8bac526a24b247ef2591f7d3950b39e0d704bf966c1052f8",
+    "palette": "3560c94ffdf7bde6",
+    "borders": "c45ca3c025e88926",
+    "dark": false
+   },
+   "5020": {
+    "rgb": "7a2ffa88c6f05f7a8bac526a24b247ef2591f7d3950b39e0d704bf966c1052f8",
+    "palette": "3560c94ffdf7bde6",
+    "borders": "c45ca3c025e88926",
+    "dark": false
+   },
+   "5021": {
+    "rgb": "7a2ffa88c6f05f7a8bac526a24b247ef2591f7d3950b39e0d704bf966c1052f8",
+    "palette": "3560c94ffdf7bde6",
+    "borders": "c45ca3c025e88926",
+    "dark": false
+   },
+   "5022": {
+    "rgb": "7a2ffa88c6f05f7a8bac526a24b247ef2591f7d3950b39e0d704bf966c1052f8",
+    "palette": "3560c94ffdf7bde6",
+    "borders": "c45ca3c025e88926",
+    "dark": false
+   },
+   "5023": {
+    "rgb": "27df720739650b2874928e6c7b8f9acbcf044310742a9c738a88ecbb61fef161",
+    "palette": "1875b82ac5135dd3",
+    "borders": "9d9e1baf2f4d36c9",
+    "dark": false
+   },
+   "5024": {
+    "rgb": "27df720739650b2874928e6c7b8f9acbcf044310742a9c738a88ecbb61fef161",
+    "palette": "1875b82ac5135dd3",
+    "borders": "9d9e1baf2f4d36c9",
+    "dark": false
+   },
+   "5025": {
+    "rgb": "27df720739650b2874928e6c7b8f9acbcf044310742a9c738a88ecbb61fef161",
+    "palette": "1875b82ac5135dd3",
+    "borders": "9d9e1baf2f4d36c9",
+    "dark": false
+   },
+   "5026": {
+    "rgb": "27df720739650b2874928e6c7b8f9acbcf044310742a9c738a88ecbb61fef161",
+    "palette": "1875b82ac5135dd3",
+    "borders": "9d9e1baf2f4d36c9",
+    "dark": false
+   },
+   "5027": {
+    "rgb": "ee074f4b06bb87ead6e770fab70b4784153c53a9ad9561878ff3732eddf333a4",
+    "palette": "6cb454ec11078b0a",
+    "borders": "f4726c0f4383db3e",
+    "dark": false
+   },
+   "5028": {
+    "rgb": "ee074f4b06bb87ead6e770fab70b4784153c53a9ad9561878ff3732eddf333a4",
+    "palette": "6cb454ec11078b0a",
+    "borders": "f4726c0f4383db3e",
+    "dark": false
+   },
+   "5029": {
+    "rgb": "ee074f4b06bb87ead6e770fab70b4784153c53a9ad9561878ff3732eddf333a4",
+    "palette": "6cb454ec11078b0a",
+    "borders": "f4726c0f4383db3e",
+    "dark": false
+   },
+   "5030": {
+    "rgb": "ee074f4b06bb87ead6e770fab70b4784153c53a9ad9561878ff3732eddf333a4",
+    "palette": "6cb454ec11078b0a",
+    "borders": "f4726c0f4383db3e",
+    "dark": false
+   },
+   "5031": {
+    "rgb": "ee074f4b06bb87ead6e770fab70b4784153c53a9ad9561878ff3732eddf333a4",
+    "palette": "6cb454ec11078b0a",
+    "borders": "f4726c0f4383db3e",
+    "dark": false
+   },
+   "5032": {
+    "rgb": "ee074f4b06bb87ead6e770fab70b4784153c53a9ad9561878ff3732eddf333a4",
+    "palette": "6cb454ec11078b0a",
+    "borders": "f4726c0f4383db3e",
+    "dark": false
+   },
+   "5033": {
+    "rgb": "d3bcdac714eaade77c437663021277f5e46ff4947bea3646207c05fb7f088d1b",
+    "palette": "5fa5a42287c237bc",
+    "borders": "6a605f596cc86128",
+    "dark": false
+   },
+   "5034": {
+    "rgb": "26be11c0d317176dbdb1dad48acff89736446c492df3c5f02742ceaaf39c43ed",
+    "palette": "95fe18f95f73d1f2",
+    "borders": "5d86a17884c45161",
+    "dark": false
+   },
+   "5035": {
+    "rgb": "00a8b6a61922c18e70c94e2fa4077b9b12838eeff3d6f73e4da6324db51890e3",
+    "palette": "65fd723656ba5bb8",
+    "borders": "c5b7991af82861d1",
+    "dark": false
+   },
+   "5036": {
+    "rgb": "927569dad36dc12570569b5b2f704f2047d818f6d96bc0e8625c5d634a46f595",
+    "palette": "65fd723656ba5bb8",
+    "borders": "f7998066fab320f0",
+    "dark": false
+   },
+   "5037": {
+    "rgb": "dcdca4745eff7416a089592f2cec9ad7bdbf1c56a57eb114c5c8d28a842b6c48",
+    "palette": "65fd723656ba5bb8",
+    "borders": "183c29178d18d68a",
+    "dark": false
+   },
+   "5038": {
+    "rgb": "7632dbb6b2c14c4c7ecfd055897604a1c5ace66d12eb39d901ed36f34eaab8ee",
+    "palette": "65fd723656ba5bb8",
+    "borders": "8b394e48980d7530",
+    "dark": false
+   },
+   "5039": {
+    "rgb": "ac4e0e730813f318b14fa90bc966f3a30ccf87ea3aa050313714f9544266b10a",
+    "palette": "65fd723656ba5bb8",
+    "borders": "f77600bcd13b4cd6",
+    "dark": false
+   },
+   "5040": {
+    "rgb": "df242e966178406daea4547631a65ea8c6bc5514375d5f061ad8a13165059151",
+    "palette": "65fd723656ba5bb8",
+    "borders": "514b44d3dc240316",
+    "dark": false
+   }
+  }
+ },
+ "overscan_demos": {
+  "disk": "15dcce51236aeb0eedbeb33e05f263bc4318cc4b0de61a3d8dbaa334eb089e7d",
+  "rom": "ee16750d11299b3e5cf747e6f3c8f9f923aa8ee52c57cc1632d98241500b55f5",
+  "size": [
+   416,
+   285
+  ],
+  "frames": {
+   "3969": {
+    "rgb": "4c4bf4cd218049cec29fca3a0222501e0ffeb8c3114178396012792bdaefec92",
+    "palette": "77c62bb1d0470710",
+    "borders": "2bf1689650849d2d",
+    "dark": false
+   },
+   "3970": {
+    "rgb": "3befdf0cbb3f4a7c657d0a02c75f74f5b73a5f2458b921f3107e41ad348c4dc4",
+    "palette": "77c62bb1d0470710",
+    "borders": "53708aff383b955f",
+    "dark": false
+   },
+   "3971": {
+    "rgb": "6230d8668a62b97080fa60f6cb40b5839eb35ffb33d30ed1782057020d40e964",
+    "palette": "fc3161b02e916999",
+    "borders": "3ab55bade2456f71",
+    "dark": false
+   },
+   "3972": {
+    "rgb": "54168c4aa29f5195653511c433e7c0ab6c9309d072b7833bcf03e8a20fc8bd70",
+    "palette": "fc3161b02e916999",
+    "borders": "bfc23bde7557882b",
+    "dark": false
+   },
+   "3973": {
+    "rgb": "f7a14383156e2a98342b1325c466edb85b1e97001c0e6a5fddade03cdd7eb8d1",
+    "palette": "799469f1c886b9a4",
+    "borders": "1a3d6903c29e7d26",
+    "dark": false
+   },
+   "3974": {
+    "rgb": "5df2dc6bf130019ee11ac9c2f14f5c7eb0dac1c446f9c061b913704444f20802",
+    "palette": "799469f1c886b9a4",
+    "borders": "78a5443426152205",
+    "dark": false
+   },
+   "3975": {
+    "rgb": "2ed7da9959426ae4c97ccb07616136099e632c3060ce7b16b7d0ec71e3e7d7e5",
+    "palette": "d10b31ebf2d15b78",
+    "borders": "a58a2c39fc28922f",
+    "dark": false
+   },
+   "3976": {
+    "rgb": "1d8aa5edc5512217dfaf64f6fb8c4cd11781a6bcd31073c01b459a6d62d26741",
+    "palette": "d10b31ebf2d15b78",
+    "borders": "d9a844ef9c6bfd26",
+    "dark": false
+   },
+   "3977": {
+    "rgb": "e9cb01c2cf01163bc93263e84d4174fd69ae101c4ad87c744dd850f3e37d6fd7",
+    "palette": "f04315556bd5903d",
+    "borders": "012db06eca6b12fa",
+    "dark": false
+   },
+   "3978": {
+    "rgb": "2e8904eb3fc106cdb619a06a9fc7be299dc74ab2db3209fe65ceaae7ec181572",
+    "palette": "a3f1bee6076d71c0",
+    "borders": "b80e55ce0fe35050",
+    "dark": false
+   },
+   "3979": {
+    "rgb": "fe761c1e3303667c42f9d6a10a31edc7e8d9d0aa2ab880f4f9bcd500bff70af6",
+    "palette": "92728acbc59d7319",
+    "borders": "6fb6dfd036c46589",
+    "dark": false
+   },
+   "3980": {
+    "rgb": "c2eeea0796c3513417bad305a272b241d28e30989e97c439f126fcd48f2fb037",
+    "palette": "e9eb98f8f8f928a8",
+    "borders": "164027c08e56d0ab",
+    "dark": false
+   },
+   "3981": {
+    "rgb": "31290ef07889287f4ac5a1203fd6dd0cad15ce694e4ddb5b50c4d4a420933d3a",
+    "palette": "5db4480b9af710fb",
+    "borders": "be521d4b2414cbb8",
+    "dark": false
+   },
+   "3982": {
+    "rgb": "516b37c6a49b4b9b86b94c02b2162c22673171fcbdb75c5cc39b864bf103293f",
+    "palette": "5db4480b9af710fb",
+    "borders": "88dc5f7a74ceac43",
+    "dark": false
+   },
+   "3983": {
+    "rgb": "e7de5f80f100e99eed0061e61fb99bf130843a7ad91876fcb5f3881fa0dbcc33",
+    "palette": "62acdf8dbf33f008",
+    "borders": "02e787f06f55431d",
+    "dark": false
+   },
+   "3984": {
+    "rgb": "cd649faedc17c3ad894ceb40fd5fc4d4fdaae2991e1a2766d6175efbbef768ab",
+    "palette": "4d3e59459022e7e6",
+    "borders": "b9faa512e2d7ae82",
+    "dark": false
+   },
+   "3985": {
+    "rgb": "8654a2c1151314a9180f15fd3ef929b974cd83c998de03b8d8ab7ea2b321270f",
+    "palette": "279f3bf938b0e106",
+    "borders": "91df9f1b2a039de1",
+    "dark": false
+   },
+   "3986": {
+    "rgb": "47206c0275444913d709757a67a4ad6892ab7d60ec5dce986e5a3b6eabf0b890",
+    "palette": "279f3bf938b0e106",
+    "borders": "3fb127b92357adf4",
+    "dark": false
+   },
+   "3987": {
+    "rgb": "451a17d395c80d3d693818fa8eb99b738c270d18a75d3314082972c76ebca572",
+    "palette": "1755ac153efe97b6",
+    "borders": "8eaf57816a6a8ebc",
+    "dark": false
+   },
+   "3988": {
+    "rgb": "c0ca9abba1fca8cf7cf35f4bf8c0381a6d723ea8eba604d77c6f9d4204019607",
+    "palette": "1755ac153efe97b6",
+    "borders": "9ea4814e1b05e1e6",
+    "dark": false
+   },
+   "3989": {
+    "rgb": "e186229c003d941846135efa9ef98e9d9f6ed293808c54b39bde8fe93d2cf430",
+    "palette": "b646e292204e5f76",
+    "borders": "030bc9bc9cdcf6f9",
+    "dark": false
+   },
+   "3990": {
+    "rgb": "93ddf63773da12ae6f5c5150d3d48badad738b5f93f5b9b1451bc8f7046de005",
+    "palette": "b646e292204e5f76",
+    "borders": "424191be568cca83",
+    "dark": false
+   },
+   "3991": {
+    "rgb": "b9e12ace6ceb9a37db368ffe1390a3ced46e4be2197cccaa3728e958ffe569c6",
+    "palette": "ee0e749ee6898530",
+    "borders": "cbd0418428e3b8b9",
+    "dark": false
+   },
+   "3992": {
+    "rgb": "fed4018b41f3ec0aade4d37d71ad93426e4556dd33b0e6e7a2297118cbb1efe0",
+    "palette": "ee0e749ee6898530",
+    "borders": "b8d08dd8ebb55b02",
+    "dark": false
+   },
+   "3993": {
+    "rgb": "28bf80e7dee1c945c5a0048c4c7901a87cdd76aadd377efafc743f3d9662bd44",
+    "palette": "ac4a2d201a21d948",
+    "borders": "2489c9900b146e48",
+    "dark": false
+   },
+   "3994": {
+    "rgb": "6f853f50f5d528037dcfe6e783a76a23dfe5e385933273ffb0610d50b763ff22",
+    "palette": "ac4a2d201a21d948",
+    "borders": "f5133b9cb79d00db",
+    "dark": false
+   },
+   "3995": {
+    "rgb": "e3df376ef003e20794fb9c144c8c771c574eea149b93df896486fad1a44fc051",
+    "palette": "e1d2b319ca2cf5ba",
+    "borders": "1828c966b8f61a83",
+    "dark": false
+   },
+   "3996": {
+    "rgb": "02c9738e5dfd8cc48bfd55fe2c7e1b56311bbc22a5d7ef2e884cd68138bd6f78",
+    "palette": "e1d2b319ca2cf5ba",
+    "borders": "0bb560ad88c7c1cd",
+    "dark": false
+   },
+   "3997": {
+    "rgb": "97e63b0ac1652669f0b5dc75815705ada6859812a085c602148457001a41a326",
+    "palette": "2ba89c7f701e9d1f",
+    "borders": "10288661bdebb498",
+    "dark": false
+   },
+   "3998": {
+    "rgb": "60ff6bddffb9526fa87fb582288762872b32982f6a61f959bcf1f418e1d4b5ad",
+    "palette": "2ba89c7f701e9d1f",
+    "borders": "d8d431806b2ebb1a",
+    "dark": false
+   },
+   "3999": {
+    "rgb": "4997fe6a5d066e0887c0050fe4292314f1cf58a3f10f844cad13353d080cf9aa",
+    "palette": "9af70cf424a554b4",
+    "borders": "546c33e70389b769",
+    "dark": false
+   },
+   "4000": {
+    "rgb": "02349c2428e7a727a32341864735f6f89e20cb6e42a9963fcd6fc33248e251f2",
+    "palette": "9af70cf424a554b4",
+    "borders": "acd5e72a0fccd807",
+    "dark": false
+   }
+  }
+ },
+ "overscan_2004_ste": {
+  "disk": "7179525f85b78c0f588a76b1f2855327619ca1988159f73724b56fa4a1eaaf79",
+  "rom": "8a4c114ec850821260ac10d36fa9f62c7937053f8ebad84bc605cde229f3c3f5",
+  "size": [
+   416,
+   285
+  ],
+  "frames": {
+   "3969": {
+    "rgb": "3fe083d08f0599dad4636f683f355b1e924c0e594c4723f740e499d2b99ca95b",
+    "palette": "77c62bb1d0470710",
+    "borders": "c82f1c8ca6332832",
+    "dark": false
+   },
+   "3970": {
+    "rgb": "3695e21eac9b35aa389741549668b7086cead22388dc7b3801c2b5511c721947",
+    "palette": "fc3161b02e916999",
+    "borders": "f8f5e487dede1fbe",
+    "dark": false
+   },
+   "3971": {
+    "rgb": "f64cf8393e803302b319a2adac63f648c59e718b2ecf23c87cc9cfaf0dc8c439",
+    "palette": "fc3161b02e916999",
+    "borders": "411c1a73a171bd32",
+    "dark": false
+   },
+   "3972": {
+    "rgb": "c9880fa352f19e2e8dceb4840690d6dbfb40cee9ccc7c1fa7cf8f01b80a0df51",
+    "palette": "799469f1c886b9a4",
+    "borders": "40acd144cb8625ab",
+    "dark": false
+   },
+   "3973": {
+    "rgb": "7eeb8bbcc271828cd429fd99a5bf9c20a3007be5872e9e7e3f3d3192c3130be5",
+    "palette": "799469f1c886b9a4",
+    "borders": "0e36617273599980",
+    "dark": false
+   },
+   "3974": {
+    "rgb": "9e11fddbe1b237b11a08c22c245bd30ea23f8bcd841d34e75fba1597a5ac33d1",
+    "palette": "d10b31ebf2d15b78",
+    "borders": "59f5b2defc837167",
+    "dark": false
+   },
+   "3975": {
+    "rgb": "7db93d401af565cb7c43e2d9e460d908c6a7cc4ded4654a01299b3ef16607748",
+    "palette": "d10b31ebf2d15b78",
+    "borders": "01a38e8da63abaaa",
+    "dark": false
+   },
+   "3976": {
+    "rgb": "a522b72084451ac460d34b01987ecc2f25e312564548dd5cab26feb67e5eb675",
+    "palette": "f04315556bd5903d",
+    "borders": "d867e19f80fdda14",
+    "dark": false
+   },
+   "3977": {
+    "rgb": "7c50a34b11cfe731f58bced6b33de8134e7656386bbd7f5b9e217c2781e57496",
+    "palette": "a3f1bee6076d71c0",
+    "borders": "cb102590cb4a5576",
+    "dark": false
+   },
+   "3978": {
+    "rgb": "2d4e12b2d1c360e534c486ae3f42c2217caf24f4b742a1b59adf30083742496b",
+    "palette": "92728acbc59d7319",
+    "borders": "f7194aa2bba7b743",
+    "dark": false
+   },
+   "3979": {
+    "rgb": "755208d6e8c8cabefbdc96e3f038066a53ae44fb0ff097b71c6fcdcf743859a0",
+    "palette": "e9eb98f8f8f928a8",
+    "borders": "dcccfd32f05b2d21",
+    "dark": false
+   },
+   "3980": {
+    "rgb": "4cca0049e85904315e70d23240d8d6471b05f4ac49187cc1775b88b7c658a62a",
+    "palette": "5db4480b9af710fb",
+    "borders": "e7e99db6a12e5438",
+    "dark": false
+   },
+   "3981": {
+    "rgb": "9c8e5cfef0a36c2f57189eb2e9912b66a0cc83ce3e6f491b53d5200f3559cc57",
+    "palette": "5db4480b9af710fb",
+    "borders": "346652e1eb5a21c6",
+    "dark": false
+   },
+   "3982": {
+    "rgb": "92c5c2064d3f0d9c47e24990585cd8a5ac15fc8854b20301af163ebe06a945b8",
+    "palette": "62acdf8dbf33f008",
+    "borders": "3f8a911154306df8",
+    "dark": false
+   },
+   "3983": {
+    "rgb": "680a30defd55ac88e420dde7a9b6ff9475b853010fc1b9dfe5e8726c8f449375",
+    "palette": "4d3e59459022e7e6",
+    "borders": "15f60ef0451982b6",
+    "dark": false
+   },
+   "3984": {
+    "rgb": "de1e84e22ed0d3ca1974ce448eac894bcdb961d448b613edcbeef3e03eeb3b51",
+    "palette": "279f3bf938b0e106",
+    "borders": "749c987d3039b6a6",
+    "dark": false
+   },
+   "3985": {
+    "rgb": "e1b00b028af3c9cab66f8828210d11b79eea8f4eef26953e6f72bb900cfed987",
+    "palette": "279f3bf938b0e106",
+    "borders": "de2d8321fbdd33a4",
+    "dark": false
+   },
+   "3986": {
+    "rgb": "57719fc7aaea038951cfdeb2db8fc1d0af2fa15a31db68e255882774e1732872",
+    "palette": "1755ac153efe97b6",
+    "borders": "d66ace0917750af7",
+    "dark": false
+   },
+   "3987": {
+    "rgb": "546feca6ada95d4cab78ad848cd66ba57ba31bd462c44917b9a02b893484c9df",
+    "palette": "1755ac153efe97b6",
+    "borders": "f34ab35ceaa8e235",
+    "dark": false
+   },
+   "3988": {
+    "rgb": "b45cbf650ff4bdb470cb3d34842e8f4de82c4aea8771bfc36c2853728ed7079b",
+    "palette": "b646e292204e5f76",
+    "borders": "a322f38f785ccdb3",
+    "dark": false
+   },
+   "3989": {
+    "rgb": "e7e59fba2121c3b61a827417475dd8c39b7b33247245db9d0430316891d2d3d2",
+    "palette": "b646e292204e5f76",
+    "borders": "221b2d40b9422054",
+    "dark": false
+   },
+   "3990": {
+    "rgb": "d6b4860372495fbd518fd1e1f6c63cd504dc908f15ea174215f479cc3b072750",
+    "palette": "ee0e749ee6898530",
+    "borders": "92aa49f093aa1f50",
+    "dark": false
+   },
+   "3991": {
+    "rgb": "f470dc4c26eb20ca65e2c2a5a727c69909cdc41108c3b62a9a93a6412e017803",
+    "palette": "ee0e749ee6898530",
+    "borders": "69358941761e5221",
+    "dark": false
+   },
+   "3992": {
+    "rgb": "2a4565f73a44df2a45cb08e9b268de87bc6facf56b74f20364e8047f482afa4c",
+    "palette": "ac4a2d201a21d948",
+    "borders": "a2fdf08c24d86fb5",
+    "dark": false
+   },
+   "3993": {
+    "rgb": "2e8189982f792712ff84c44c7fd9b4bee34affc4acb03149aa89ac6028213d0a",
+    "palette": "ac4a2d201a21d948",
+    "borders": "3407a306abacfa2b",
+    "dark": false
+   },
+   "3994": {
+    "rgb": "5d08c07cadf497e9333d3a279d74a30b2a3ccbb47ae10becf5cb1a28fc2daae3",
+    "palette": "e1d2b319ca2cf5ba",
+    "borders": "0a11a2d2642becce",
+    "dark": false
+   },
+   "3995": {
+    "rgb": "5aaa9a666b80cfa7e5f96967da1ab2d763cd71a36d91cc281f06905103a14037",
+    "palette": "e1d2b319ca2cf5ba",
+    "borders": "e50064ccc7476d11",
+    "dark": false
+   },
+   "3996": {
+    "rgb": "72630b6103453a9cb31f3dacd669db3ac2bf9d5d58ce85ab39ac65a1ced072ad",
+    "palette": "2ba89c7f701e9d1f",
+    "borders": "24393df5bcaa6a1b",
+    "dark": false
+   },
+   "3997": {
+    "rgb": "a3cd29f09d74c9889e457f4d1a4fe2993b9540f1ab0ac5d940320dbf7a0dc355",
+    "palette": "2ba89c7f701e9d1f",
+    "borders": "16355f3917d54b76",
+    "dark": false
+   },
+   "3998": {
+    "rgb": "837bfe4671e08bb9678fc5368cdcd5dde31355000bcbf458442a1aa29301d46c",
+    "palette": "9af70cf424a554b4",
+    "borders": "361beba75cd64448",
+    "dark": false
+   },
+   "3999": {
+    "rgb": "8f4b66ff9e84f3559df6345acefd93dade33847c90230e72019057707dfef201",
+    "palette": "9af70cf424a554b4",
+    "borders": "64a3e96956152ba8",
+    "dark": false
+   },
+   "4000": {
+    "rgb": "dff7d9dd3a900261c511cacf690b61c4626512a6652c8f485ee5e041a4a46d4d",
+    "palette": "f227808c1601d796",
+    "borders": "1f20b520062ef13d",
+    "dark": false
+   }
+  }
+ },
+ "vibecoding_ste": {
+  "disk": "74ba011369ffbe7c4a7e6d8e0c7e12b1b71d78d5adbc06e92d029eefb27e0a8b",
+  "rom": "7f8148b382c75aa4877324dac0efa030c213f5e7de07217d3f840abb4c60c8f4",
+  "size": [
+   416,
+   285
+  ],
+  "frames": {
+   "8969": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8970": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8971": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8972": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8973": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8974": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8975": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8976": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8977": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8978": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8979": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8980": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8981": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8982": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8983": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8984": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8985": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8986": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8987": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8988": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8989": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8990": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8991": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8992": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8993": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8994": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8995": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8996": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8997": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8998": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "8999": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   },
+   "9000": {
+    "rgb": "8db80522dfa6488496bdd6eaf0fd8bcb4149157aca605fcda2d74d0ba27807e3",
+    "palette": "dcae4fadff0e8561",
+    "borders": "30e5f5877349927b",
+    "dark": false
+   }
+  }
+ },
+ "pacemaker": {
+  "disk": "42e54a81273a43391ee2f2804143c5477fbbee269ce7e1ff061c85b2d800a10f",
+  "rom": "7f8148b382c75aa4877324dac0efa030c213f5e7de07217d3f840abb4c60c8f4",
+  "size": [
+   416,
+   285
+  ],
+  "frames": {
+   "5969": {
+    "rgb": "f9d7fad990d92b9f1bf4abf3e1e0fe771cd52e221249a1d6b3d82a546e1a09bc",
+    "palette": "7b6f9c8fb482388f",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5970": {
+    "rgb": "38f123c4308815e781723a678fdb3e2242ada3db9f8dce9b55dbab23a9fa4df8",
+    "palette": "7b6f9c8fb482388f",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5971": {
+    "rgb": "2a121989399438e1f4d9903edcdec494948d4bbac8fecfb5597bdb7b3272491f",
+    "palette": "7b6f9c8fb482388f",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5972": {
+    "rgb": "adb396219a2313aeb18e6859269fdf798f4267e49f11641c9d2f098857e28c2e",
+    "palette": "7b6f9c8fb482388f",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5973": {
+    "rgb": "1070c6c288c54099d613e7c08bffcb1b9a034fd565ef95540a1adb64ab4efd0f",
+    "palette": "7b6f9c8fb482388f",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5974": {
+    "rgb": "1d4a88439987132167a360f2d6c6c1cbf053bb507e405807bde8cad0cafee195",
+    "palette": "7b6f9c8fb482388f",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5975": {
+    "rgb": "42c0ca9fe7c76de55753f5b9cd84d6e2b474cc293537e43578689adc2e422a4a",
+    "palette": "7b6f9c8fb482388f",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5976": {
+    "rgb": "848545b59c6d2459e1202959d7fb4bbf56c507d5450c9684b8ea870ebfaac326",
+    "palette": "1ebdb0b9b7a9f3a4",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5977": {
+    "rgb": "15cf0cb083c9527f1ad21a1dd24c7d39509b1de09c0bc2e75b0ca72ebf9dfa4b",
+    "palette": "7b6f9c8fb482388f",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5978": {
+    "rgb": "d30ecddc4b53f3399f4eb59a2eb5b18dbe8f163dfb67cf832a7cccd239ca8849",
+    "palette": "1ebdb0b9b7a9f3a4",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5979": {
+    "rgb": "c71ab238e4702efd279536604aedd4e66ed18a1f5d5eb5cdadafe8bd1e267d85",
+    "palette": "1ebdb0b9b7a9f3a4",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5980": {
+    "rgb": "99f997ccbc83df67622c3a1cefe987a80d1f6fc108a04c40642b39f82290193e",
+    "palette": "1ebdb0b9b7a9f3a4",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5981": {
+    "rgb": "b544349b5b57373c3201cbbd8cee0711dbad76c9b039a3995294e012fa4cb41b",
+    "palette": "1ebdb0b9b7a9f3a4",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5982": {
+    "rgb": "648131f8d1412f31907a1f6675f7d8b57a2447ef6dce120a920d473308213bc5",
+    "palette": "1ebdb0b9b7a9f3a4",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5983": {
+    "rgb": "30ef5f5bc5f732a44f5e677f3f314050a8e56b35c01164afb316d70a5b38ff70",
+    "palette": "1ebdb0b9b7a9f3a4",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5984": {
+    "rgb": "5da37a2fd6d400dfa935bec68274669c7fce9460b9f11528e24d1052dd569aa3",
+    "palette": "1ebdb0b9b7a9f3a4",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5985": {
+    "rgb": "b655c658acfa21cdd77836ebf53f7f9f0ea831252d433b337a53ce0f7da74486",
+    "palette": "1ebdb0b9b7a9f3a4",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5986": {
+    "rgb": "b2f932c5794797ee050f7052844fac3ef4f191e307e37376e89ba98baad99777",
+    "palette": "1ebdb0b9b7a9f3a4",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5987": {
+    "rgb": "422a3e50d42b7c3e7cc7e6368c887fc3670721a74baca9cba2d6a2be1a47b8d5",
+    "palette": "1ebdb0b9b7a9f3a4",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5988": {
+    "rgb": "c7135e585f775f3015eafb6e6cd55ea804f36a985be8b4806c9b0711d05fc161",
+    "palette": "1ebdb0b9b7a9f3a4",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5989": {
+    "rgb": "78b203a05c107092520cfdc32b56dac2c855fc4bc7d57d1ca96497095f600e63",
+    "palette": "1ebdb0b9b7a9f3a4",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5990": {
+    "rgb": "b0ffad01b7fd06a56c43447e2ce4dd82cd65f5c35292212620cd3e755ed47f02",
+    "palette": "1ebdb0b9b7a9f3a4",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5991": {
+    "rgb": "8d590a527bdffb4982fb347a8d4153c1bbd892e3a4dbb0a271634e7316d54c89",
+    "palette": "1ebdb0b9b7a9f3a4",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5992": {
+    "rgb": "1f0f487cd2bbbb274eddc5511c29e8c2487a9842f9f841a5a119c77733f02b62",
+    "palette": "1ebdb0b9b7a9f3a4",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5993": {
+    "rgb": "6815fef00f0abbb79e27a3ffe117c7ef16ea56e7049ea47a5caeea18a27d051e",
+    "palette": "1ebdb0b9b7a9f3a4",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5994": {
+    "rgb": "d5f8fa8056a88a3350e36622ae751a51943a63fb7d7a8130ded92c69738e0635",
+    "palette": "1ebdb0b9b7a9f3a4",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5995": {
+    "rgb": "9c872840cb5d15f5510ee873c7d3107d34a9154aa92fbb858a624cdf8e1615ea",
+    "palette": "1ebdb0b9b7a9f3a4",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5996": {
+    "rgb": "094dc9397b3c49c463886eed0916d8a0af8d25531ab281331626fd12a30d1f5a",
+    "palette": "1ebdb0b9b7a9f3a4",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5997": {
+    "rgb": "6a15beb790b72548ced15f4cea1e8b0d9d339ad638eb00d1c6e368a2a144b4b2",
+    "palette": "1ebdb0b9b7a9f3a4",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5998": {
+    "rgb": "898b46d1d0422bce67a30fbc06fe3dd5ce6ea91009e801b0369c295e66b6e997",
+    "palette": "1ebdb0b9b7a9f3a4",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "5999": {
+    "rgb": "745823c9dc56ed3079bbdf20bc44098fb4ff478c9d3ff3d7d2313342620cc5a2",
+    "palette": "1ebdb0b9b7a9f3a4",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   },
+   "6000": {
+    "rgb": "b43a08da31a146ddd60bff78e37152cc5cf65da7f7100e3f52d9980c2a4531dc",
+    "palette": "1ebdb0b9b7a9f3a4",
+    "borders": "fbeb7a544778e72b",
+    "dark": false
+   }
+  }
+ },
+ "froggies": {
+  "disk": "844d80165e1f060620c93e085404ec7023cd54252a8cb39d5bae30d4925eb220",
+  "rom": "8260203d402859a16e4e9d56b7ccd8f0632adf82d52760ff68f1c8e00a49670a",
+  "size": [
+   416,
+   285
+  ],
+  "frames": {
+   "2001": {
+    "rgb": "2734ce18f689f69e9de8836e3016d7f1055d9ffb07298480d1e23f68118b3106",
+    "palette": "b646eda5b680eb62",
+    "borders": "43a47abdccc6da6f",
+    "dark": false
+   },
+   "2002": {
+    "rgb": "79814ebd965f17bed1572c72c2f40ed627936b6d7bdaa1803bd9d0443f78fa75",
+    "palette": "b646eda5b680eb62",
+    "borders": "3d7ba0fb74100745",
+    "dark": false
+   },
+   "2003": {
+    "rgb": "3628d7b8f4f98af573422a6594a79943cda1f7126d2b0a0cd6424c150a29926f",
+    "palette": "b646eda5b680eb62",
+    "borders": "964f710f26e50c7b",
+    "dark": false
+   },
+   "2004": {
+    "rgb": "56aaeea2a8c3133908aa3b808afc25fd526ae0ade6f7b6b7e111484012b94cd5",
+    "palette": "b646eda5b680eb62",
+    "borders": "bbc0c8a5ef567695",
+    "dark": false
+   },
+   "2005": {
+    "rgb": "f1541613e123a5faa14aa964c72e45936bac6492fbf01021e3d965cc6665c592",
+    "palette": "b646eda5b680eb62",
+    "borders": "19dfc53946b3aec0",
+    "dark": false
+   },
+   "2006": {
+    "rgb": "79cddff1182e73b9ae9089f0859025886a1cc15369fe76e622205b548f024756",
+    "palette": "b646eda5b680eb62",
+    "borders": "42a40231a38fe794",
+    "dark": false
+   },
+   "2007": {
+    "rgb": "bbecbe7d096c703f6e5e7db699aeba0b868e6a5a7becb4b9a812c35a84ad201b",
+    "palette": "b646eda5b680eb62",
+    "borders": "a0dbabc08d14bd33",
+    "dark": false
+   },
+   "2008": {
+    "rgb": "6118ad08a265713124b802516834779853a8c9e070bcc03d4a223631df69cead",
+    "palette": "b646eda5b680eb62",
+    "borders": "c3cf216c1a8df689",
+    "dark": false
+   },
+   "2009": {
+    "rgb": "bd255b678de86ebb662a2d6bbb2c1ecd0a7151b01bfc22ae7eb6d6013dbcbdbf",
+    "palette": "b646eda5b680eb62",
+    "borders": "b30d38a1fa94e8ad",
+    "dark": false
+   },
+   "2010": {
+    "rgb": "c6e02f638f7e1d9f636f014ee2c1ac76074a0b0a2a83629596884ec3504c3d97",
+    "palette": "b646eda5b680eb62",
+    "borders": "88f12c8f0d268e44",
+    "dark": false
+   },
+   "2011": {
+    "rgb": "8ff02e296e73e8c17af0266b54bb4805d5e9810c0638843b9949e2543b715048",
+    "palette": "b646eda5b680eb62",
+    "borders": "047179b8bdbd36fd",
+    "dark": false
+   },
+   "2012": {
+    "rgb": "3e0763beef6cad766ef2d424290ff722a7e1ebf43b906714a3ee4d22648a8c41",
+    "palette": "b646eda5b680eb62",
+    "borders": "054b22c393c76a64",
+    "dark": false
+   },
+   "2013": {
+    "rgb": "38d7a34edbcb8d7206f5599d9a3d9d6784b22a9864a051070532b73156147c58",
+    "palette": "b646eda5b680eb62",
+    "borders": "4e04b7ccceada97a",
+    "dark": false
+   },
+   "2014": {
+    "rgb": "38ddc7c86c56007ad0310553c75bedb74145cb97afc0a6d56c95036167c6eeb2",
+    "palette": "b646eda5b680eb62",
+    "borders": "c2a121079a440cc9",
+    "dark": false
+   },
+   "2015": {
+    "rgb": "63d4d9e01febe2094dc05d08bf034ff48e550cf67456e521065b0de8d6371378",
+    "palette": "b646eda5b680eb62",
+    "borders": "1f5a100bd1514be0",
+    "dark": false
+   },
+   "2016": {
+    "rgb": "d2429ae716298c6ed5dfe0cb477c52731ac9c39022b505c71285ccf3cd83eb55",
+    "palette": "b646eda5b680eb62",
+    "borders": "e90ef16ae5962f5b",
+    "dark": false
+   },
+   "2017": {
+    "rgb": "63b78f9525fec5c798ef04d51947e413aaae802a2ec3c25142b5139ebee1d66a",
+    "palette": "b646eda5b680eb62",
+    "borders": "e32f254923fbf171",
+    "dark": false
+   },
+   "2018": {
+    "rgb": "8ddfb125482a854ce314634ebcbbd9907120be6a15c7175cc1d902d72cedce46",
+    "palette": "b646eda5b680eb62",
+    "borders": "f05e4e444acd48b2",
+    "dark": false
+   },
+   "2019": {
+    "rgb": "bc82177e5948d7b484a5b7b82a9e6f4547c3123c04bd3af26a038f66604a0c82",
+    "palette": "b646eda5b680eb62",
+    "borders": "887a9d9115b55de3",
+    "dark": false
+   },
+   "2020": {
+    "rgb": "67572b28a911dc496528b3efbb6de35935138dd6d10b49bb48f697f544945433",
+    "palette": "b646eda5b680eb62",
+    "borders": "ca0b99bb0f1f0813",
+    "dark": false
+   },
+   "2021": {
+    "rgb": "c1409a0e46e4721d0bdf499b33eaf75f76d29f2067656a8237350e1be1749a55",
+    "palette": "b646eda5b680eb62",
+    "borders": "3e524621a4750af1",
+    "dark": false
+   },
+   "2022": {
+    "rgb": "d2c57121c7c6424416e79fdb187aa677793ad1d6a12ae232699918fc76848f56",
+    "palette": "b646eda5b680eb62",
+    "borders": "d9e4f623b8b4caf5",
+    "dark": false
+   },
+   "2023": {
+    "rgb": "edb4d41eb2ee1d8150c0f69cbe2ade3cf5a5fa7b0950b9c97d8e3f5b12a6fee7",
+    "palette": "b646eda5b680eb62",
+    "borders": "107e0ae6a5f7c044",
+    "dark": false
+   },
+   "2024": {
+    "rgb": "c9bebc6f9954cf7ad7474af876d80be708f629801cd31fd387c56b56947f24e6",
+    "palette": "b646eda5b680eb62",
+    "borders": "8a4c7756bf4a4d5d",
+    "dark": false
+   },
+   "2025": {
+    "rgb": "2b42a77ca79c813654bfef9f3bce601d76931b67a9cd8ea4c7bdc4a403434946",
+    "palette": "b646eda5b680eb62",
+    "borders": "d52698cb0adc763b",
+    "dark": false
+   },
+   "2026": {
+    "rgb": "5e875a7688d68f514f448a99029e58ed67dda04cfd9e5eb7d7353b7b4a93b9fb",
+    "palette": "b646eda5b680eb62",
+    "borders": "6dba69b32803ee36",
+    "dark": false
+   },
+   "2027": {
+    "rgb": "97979ea56a428a15b691ca343cd9f5c10e2aef7ea396f5321e9648f3227175b3",
+    "palette": "b646eda5b680eb62",
+    "borders": "d8088a7c48523dd5",
+    "dark": false
+   },
+   "2028": {
+    "rgb": "d8dd6e0df6dbf0a76f73e9f86ff62ef1269de85d8b6616da5135a6f838c4a01d",
+    "palette": "b646eda5b680eb62",
+    "borders": "f2110151831bc0ea",
+    "dark": false
+   },
+   "2029": {
+    "rgb": "457c0d0eaa6eca6aac68c6190b256ec03363ffc178e8a1e0dff56fcd862a0ec4",
+    "palette": "b646eda5b680eb62",
+    "borders": "955416577d9a1cb6",
+    "dark": false
+   },
+   "2030": {
+    "rgb": "8982902ee8b0642c1ba0ea63116dc0154a89c11a5a734a77c50a4c9350f541a8",
+    "palette": "b646eda5b680eb62",
+    "borders": "827a56730bc0081b",
+    "dark": false
+   },
+   "2031": {
+    "rgb": "c4d289f3f308ff43ea767e208e254817cc212d1a8288ae2d412c5e4eec9e8a9b",
+    "palette": "b646eda5b680eb62",
+    "borders": "729daf876011f7df",
+    "dark": false
+   },
+   "2032": {
+    "rgb": "ee3f796bc328dea23449d33ae54d510d632c7dcd8f74239367d0268e8724bc1b",
+    "palette": "b646eda5b680eb62",
+    "borders": "fcabc69af19ff204",
+    "dark": false
+   }
+  }
+ },
+ "transbeauce2": {
+  "disk": "4e4e9817868a6025f8b5b454904ba45b7753810bfbea8fd6eae2fef78c24f2db",
+  "rom": "8260203d402859a16e4e9d56b7ccd8f0632adf82d52760ff68f1c8e00a49670a",
+  "size": [
+   416,
+   285
+  ],
+  "frames": {
+   "6401": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6402": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6403": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6404": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6405": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6406": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6407": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6408": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6409": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6410": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6411": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6412": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6413": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6414": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6415": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6416": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6417": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6418": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6419": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6420": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6421": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6422": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6423": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6424": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6425": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6426": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6427": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6428": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6429": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6430": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6431": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   },
+   "6432": {
+    "rgb": "858a22272f800f0e901626a17e43ccb7da773ab7344de9d38017b8276b4246fa",
+    "palette": "a9308dbeaf07f881",
+    "borders": "5b3cac94f51c3495",
+    "dark": false
+   }
+  }
+ }
+}

@@ -125,6 +125,11 @@ def read_neost_frames(prefix: Path, frames) -> dict[int, Image.Image]:
 def neost_frames(disk: Path, args, work: Path) -> dict[int, Image.Image]:
     prefix = work / "n_"
     cmd = neost_cmd(disk, args, work, prefix)
+    if getattr(args, "watch_crash", False):
+        # Comme le contrôle de mémoire libretro, relever la page de plantage
+        # du TOS. Le programme peut la réutiliser, donc simple indice.
+        for f in args.frames:
+            cmd += ["--dump-at", str(f), "380", "80", str(work / f"crash-{f}.bin")]
     done = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, errors="replace", timeout=1200)
     (work / "neost.log").write_text(done.stdout + done.stderr)
     done.check_returncode()
@@ -279,6 +284,14 @@ def one(disk: Path, args, out: Path) -> dict:
             fingerprints = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
             res["media_sha256"] = fingerprints
             shots = neost_frames(disk, args, work)
+            if getattr(args, "watch_crash", False):
+                res["crash_frames"] = []
+                for frame in args.frames:
+                    record = (work / f"crash-{frame}.bin").read_bytes()
+                    if len(record) != 80:
+                        raise ValueError("Incomplete crash page")
+                    if record.startswith(bytes.fromhex("12345678")):
+                        res["crash_frames"].append(frame)
             shots_h = hatari_shots(disk, args, work)
             if not any(shots_h.iterdir()):
                 raise RuntimeError("Hatari n'a produit aucune capture")
