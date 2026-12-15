@@ -1,50 +1,48 @@
 # Community 435
 
-> 19 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **SdlcRig** (16 connections) — `tests/tt_sdlc_logic.cpp`
-- **.SdlcRig()** (7 connections) — `tests/tt_sdlc_logic.cpp`
-- **.open()** (6 connections) — `src/headless/TtLan.hpp`
-- **.cmd()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.send()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.drain()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **function** (5 connections)
-- **.rr()** (4 connections) — `tests/tt_sdlc_logic.cpp`
-- **.setSdlcSink()** (4 connections) — `src/io/Scc.hpp`
-- **.setTtClock()** (4 connections) — `src/io/Scc.hpp`
-- **.wr()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **.tx()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **.pop()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **vector** (3 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **scc** (1 connections) — `tests/tt_sdlc_logic.cpp`
-- **sched** (1 connections) — `tests/tt_sdlc_logic.cpp`
-- **wire** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **faune3d.py** (30 connections) — `neostmegademo/faune3d.py`
+- **compile_animal()** (8 connections) — `neostmegademo/faune3d.py`
+- **oriente()** (6 connections) — `neostmegademo/faune3d.py`
+- **sens()** (6 connections) — `neostmegademo/faune3d.py`
+- **donnees()** (5 connections) — `neostmegademo/faune3d.py`
+- **dot()** (5 connections) — `neostmegademo/faune3d.py`
+- **sub()** (5 connections) — `neostmegademo/faune3d.py`
+- **sources()** (4 connections) — `neostmegademo/faune3d.py`
+- **unit()** (4 connections) — `neostmegademo/faune3d.py`
+- **construit()** (3 connections) — `neostmegademo/faune3d.py`
+- **cross()** (3 connections) — `neostmegademo/faune3d.py`
+- **octet()** (3 connections) — `neostmegademo/faune3d.py`
+- **os2()** (3 connections) — `neostmegademo/faune3d.py`
+- **proche()** (3 connections) — `neostmegademo/faune3d.py`
+- **add()** (1 connections) — `neostmegademo/faune3d.py`
+- **directions()** (1 connections) — `neostmegademo/faune3d.py`
+- **Aigle, cheval et papillon en volumes pleins. Seize poses par cycle. Repère du…** (1 connections) — `neostmegademo/faune3d.py`
+- **Ordonner les sommets et noter la normale sortante d'une pose.** (1 connections) — `neostmegademo/faune3d.py`
+- **Permutation pour chaque face, choisie une fois pour toutes les poses.** (1 connections) — `neostmegademo/faune3d.py`
+- **Bloc lu par prepare() dans faune.h : uniquement des octets.** (1 connections) — `neostmegademo/faune3d.py`
+- **Palettes et dégradés au format de l'assembleur.** (1 connections) — `neostmegademo/faune3d.py`
+- **Articulation intermédiaire de deux os de a vers c.** (1 connections) — `neostmegademo/faune3d.py`
 
 ## Relationships
 
-- [Community 175](Community_175.md) (6 shared connections)
-- [Community 85](Community_85.md) (5 shared connections)
-- [Community 196](Community_196.md) (4 shared connections)
-- [Community 7](Community_7.md) (3 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 332](Community_332.md) (7 shared connections)
+- [Community 596](Community_596.md) (7 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
 
 ## Source Files
 
-- `src/headless/TtLan.hpp`
-- `src/io/Scc.hpp`
-- `tests/tt_sdlc_logic.cpp`
+- `neostmegademo/faune3d.py`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (74%)
-- INFERRED: 13 (26%)
+- EXTRACTED: 56 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

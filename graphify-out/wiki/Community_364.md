@@ -1,49 +1,46 @@
 # Community 364
 
-> 24 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
-- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
-- **Blitter** (2 connections)
-- **Bus** (2 connections)
-- **Cpu68k** (2 connections)
-- **Scheduler** (2 connections)
-- **Mfp** (1 connections)
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeBeforeService** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **Registers** (25 connections) — `src/io/Nova.hpp`
+- **array** (1 connections)
+- **attr** (1 connections) — `src/io/Nova.hpp`
+- **attrData** (1 connections) — `src/io/Nova.hpp`
+- **attrIndex** (1 connections) — `src/io/Nova.hpp`
+- **crtc** (1 connections) — `src/io/Nova.hpp`
+- **crtcIndex** (1 connections) — `src/io/Nova.hpp`
+- **dacCommand** (1 connections) — `src/io/Nova.hpp`
+- **dacMaskReads** (1 connections) — `src/io/Nova.hpp`
+- **dacRead** (1 connections) — `src/io/Nova.hpp`
+- **dacReading** (1 connections) — `src/io/Nova.hpp`
+- **dacWrite** (1 connections) — `src/io/Nova.hpp`
+- **feature** (1 connections) — `src/io/Nova.hpp`
+- **gdc** (1 connections) — `src/io/Nova.hpp`
+- **gdcIndex** (1 connections) — `src/io/Nova.hpp`
+- **key** (1 connections) — `src/io/Nova.hpp`
+- **latches** (1 connections) — `src/io/Nova.hpp`
+- **misc** (1 connections) — `src/io/Nova.hpp`
+- **modeControl** (1 connections) — `src/io/Nova.hpp`
+- **palette** (1 connections) — `src/io/Nova.hpp`
+- **pelMask** (1 connections) — `src/io/Nova.hpp`
+- **segment** (1 connections) — `src/io/Nova.hpp`
+- **seq** (1 connections) — `src/io/Nova.hpp`
+- **seqIndex** (1 connections) — `src/io/Nova.hpp`
+- **subsystem** (1 connections) — `src/io/Nova.hpp`
 
 ## Relationships
 
-- [Community 230](Community_230.md) (3 shared connections)
-- [Community 723](Community_723.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_rmw_logic.cpp`
+- `src/io/Nova.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,41 +1,65 @@
 # Community 733
 
-> 8 nodes
+> 93 nodes
 
 ## Key Concepts
 
-- **stat** (8 connections) — `src/core/NfHostFs.cpp`
+- **Ikbd.cpp** (90 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
+- **.firmwareEventTime()** (17 connections) — `src/io/Ikbd.hpp`
+- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
+- **.receiveSerialByte()** (14 connections) — `src/io/Ikbd.hpp`
+- **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
+- **7. IKBD / ACIA / MIDI (acia.c, ikbd.c, midi.c)** (11 connections) — `docs/HATARI_MAPPING.md`
+- **Ikbd::bootRom()** (10 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
+- **.mouseEvent()** (9 connections) — `src/io/Ikbd.hpp`
+- **.pushRxDelayed()** (9 connections) — `src/io/Ikbd.hpp`
+- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
+- **.trace()** (9 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onRxDeliver()** (9 connections) — `src/io/Ikbd.cpp`
+- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
+- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
+- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
 - **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
-- **Relecture adversariale pré-release (2026-08-01)** (5 connections) — `CHANGELOG.md`
-- **Fidélité matérielle, suite : recherches de dossiers GEMDOS et erreurs DTA (2026-10-19)** (2 connections) — `CHANGELOG.md`
-- **ABS** (1 connections) — `src/io/Ikbd.hpp`
-- **CURSOR** (1 connections) — `src/io/Ikbd.hpp`
-- **OFF** (1 connections) — `src/io/Ikbd.hpp`
-- **REL** (1 connections) — `src/io/Ikbd.hpp`
+- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
+- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
+- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
+- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
+- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
+- **.readJoystickState()** (6 connections) — `src/io/Ikbd.hpp`
+- *... and 68 more nodes in this community*
 
 ## Relationships
 
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 7](Community_7.md) (89 shared connections)
+- [Community 193](Community_193.md) (29 shared connections)
+- [Community 447](Community_447.md) (7 shared connections)
+- [Community 25](Community_25.md) (5 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 592](Community_592.md) (4 shared connections)
+- [Community 438](Community_438.md) (4 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 230](Community_230.md) (3 shared connections)
+- [Community 150](Community_150.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 772](Community_772.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/NfHostFs.cpp`
+- `docs/HATARI_MAPPING.md`
+- `src/core/DmaSound.hpp`
+- `src/io/Ikbd.cpp`
 - `src/io/Ikbd.hpp`
+- `tests/ikbd_monitor_logic.cpp`
+- `tests/ikbd_pause_logic.cpp`
+- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (47%)
-- INFERRED: 10 (53%)
+- EXTRACTED: 255 (71%)
+- INFERRED: 105 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

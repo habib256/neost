@@ -1,31 +1,31 @@
 # Community 683
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **cd** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **mountedPath** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **noFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **path** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **readOnly** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **unpacked** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **QuartzInfo** (7 connections) — `src/core/Pacing.hpp`
+- **quartzInfo()** (4 connections) — `src/core/Pacing.hpp`
+- **parseQuartz()** (3 connections) — `src/core/Pacing.hpp`
+- **setQuartzGlobal()** (3 connections) — `src/core/Pacing.hpp`
+- **busHz** (1 connections) — `src/core/Pacing.hpp`
+- **cpuHz** (1 connections) — `src/core/Pacing.hpp`
+- **label** (1 connections) — `src/core/Pacing.hpp`
+- **mclkHz** (1 connections) — `src/core/Pacing.hpp`
+- **name** (1 connections) — `src/core/Pacing.hpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (8 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 474](Community_474.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

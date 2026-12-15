@@ -1,44 +1,50 @@
 # Community 451
 
-> 17 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **drawRewindWindow()** (12 connections) — `src/gui/RewindWindow.cpp`
-- **Snap** (10 connections) — `src/core/Rewind.hpp`
-- **.picture()** (4 connections) — `src/core/Rewind.hpp`
-- **pictureTexture()** (4 connections) — `src/gui/RewindWindow.cpp`
-- **vector** (2 connections)
-- **shared_ptr** (1 connections)
-- **vector** (1 connections)
-- **MediaCopy** (1 connections)
-- **MediaCopy** (1 connections)
-- **at** (1 connections) — `src/core/Rewind.hpp`
-- **disk** (1 connections) — `src/core/Rewind.hpp`
-- **picture** (1 connections) — `src/core/Rewind.hpp`
-- **state** (1 connections) — `src/core/Rewind.hpp`
-- **stxWrites** (1 connections) — `src/core/Rewind.hpp`
-- **App** (1 connections)
-- **ConfigUi** (1 connections)
-- **ImTextureID** (1 connections)
+- **.closeFileHandle()** (11 connections) — `src/io/GemdosHd.hpp`
+- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
+- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
+- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
+- **.replaceForcedTarget()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.unforceFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
+- **time_t** (3 connections)
+- **.closeInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.forgetInfHandles()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
+- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
+- **errno2gemdos()** (2 connections) — `src/io/GemdosHd.cpp`
+- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 47](Community_47.md) (5 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 633](Community_633.md) (1 shared connections)
-- [Community 611](Community_611.md) (1 shared connections)
+- [Community 17](Community_17.md) (12 shared connections)
+- [Community 200](Community_200.md) (10 shared connections)
+- [Community 233](Community_233.md) (3 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 268](Community_268.md) (1 shared connections)
+- [Community 173](Community_173.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Rewind.hpp`
-- `src/gui/RewindWindow.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (71%)
-- INFERRED: 8 (29%)
+- EXTRACTED: 35 (71%)
+- INFERRED: 14 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

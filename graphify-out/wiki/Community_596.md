@@ -1,32 +1,37 @@
 # Community 596
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
-- **kindColor()** (4 connections) — `src/core/HeatMapView.cpp`
-- **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
-- **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
-- **Rgb** (1 connections)
-- **bg** (1 connections) — `src/core/HeatMapView.cpp`
-- **bgOnly** (1 connections) — `src/core/HeatMapView.cpp`
-- **flash** (1 connections) — `src/core/HeatMapView.cpp`
-- **kind** (1 connections) — `src/core/HeatMapView.cpp`
+- **lerp()** (9 connections) — `neostmegademo/faune3d.py`
+- **ciels()** (8 connections) — `neostmegademo/faune3d.py`
+- **solide()** (6 connections) — `neostmegademo/faune3d.py`
+- **sabot()** (5 connections) — `neostmegademo/faune3d.py`
+- **douce()** (4 connections) — `neostmegademo/faune3d.py`
+- **sommet()** (4 connections) — `neostmegademo/faune3d.py`
+- **forme()** (3 connections) — `neostmegademo/faune3d.py`
+- **degrade()** (2 connections) — `neostmegademo/faune3d.py`
+- **Cube de 3 x 3 cases par face, déformé d'une figure à la suivante.** (1 connections) — `neostmegademo/faune3d.py`
+- **Dégradés de la couleur zéro : 4 tableaux, 8 niveaux, 30 bandes et 2 mots.** (1 connections) — `neostmegademo/faune3d.py`
+- **Position du sabot relative à la hanche, angle du paturon, appui.** (1 connections) — `neostmegademo/faune3d.py`
 
 ## Relationships
 
-- [Community 745](Community_745.md) (3 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 332](Community_332.md) (8 shared connections)
+- [Community 435](Community_435.md) (7 shared connections)
+- [Community 585](Community_585.md) (1 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
+- `neostmegademo/faune3d.py`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

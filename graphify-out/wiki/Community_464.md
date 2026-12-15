@@ -1,44 +1,41 @@
 # Community 464
 
-> 15 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
-- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
-- **neost_set_autostart()** (5 connections) — `src/web/main_web.cpp`
-- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
-- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
-- **coldBoot()** (4 connections) — `src/web/main_web.cpp`
-- **configureMegaCpu()** (4 connections) — `src/web/main_web.cpp`
-- **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
-- **neost_web_park_due()** (3 connections) — `src/web/main_web.cpp`
-- **pollHostInput()** (3 connections) — `src/web/main_web.cpp`
-- **Machine** (3 connections)
-- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
-- **mainLoop()** (2 connections) — `src/web/main_web.cpp`
-- **warmBoot()** (2 connections) — `src/web/main_web.cpp`
-- **function** (2 connections)
+- **DebugView** (19 connections) — `src/io/Ncr5380.hpp`
+- **array** (2 connections)
+- **arbitration** (1 connections) — `src/io/Ncr5380.hpp`
+- **busyError** (1 connections) — `src/io/Ncr5380.hpp`
+- **cdb** (1 connections) — `src/io/Ncr5380.hpp`
+- **endOfDma** (1 connections) — `src/io/Ncr5380.hpp`
+- **icr** (1 connections) — `src/io/Ncr5380.hpp`
+- **initiatorMask** (1 connections) — `src/io/Ncr5380.hpp`
+- **input** (1 connections) — `src/io/Ncr5380.hpp`
+- **irq** (1 connections) — `src/io/Ncr5380.hpp`
+- **mode** (1 connections) — `src/io/Ncr5380.hpp`
+- **offset** (1 connections) — `src/io/Ncr5380.hpp`
+- **opcode** (1 connections) — `src/io/Ncr5380.hpp`
+- **output** (1 connections) — `src/io/Ncr5380.hpp`
+- **phase** (1 connections) — `src/io/Ncr5380.hpp`
+- **selectEnable** (1 connections) — `src/io/Ncr5380.hpp`
+- **selecting** (1 connections) — `src/io/Ncr5380.hpp`
+- **target** (1 connections) — `src/io/Ncr5380.hpp`
+- **tcr** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (20 shared connections)
-- [Community 663](Community_663.md) (2 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 668](Community_668.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/web/main_web.cpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (88%)
-- INFERRED: 5 (12%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

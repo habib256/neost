@@ -1,29 +1,33 @@
 # Community 697
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Fault** (7 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::lastFault()** (3 connections) — `src/core/Cpu68k.cpp`
-- **addr** (1 connections) — `src/core/Cpu68k.hpp`
-- **pc** (1 connections) — `src/core/Cpu68k.hpp`
-- **valid** (1 connections) — `src/core/Cpu68k.hpp`
-- **vector** (1 connections) — `src/core/Cpu68k.hpp`
-- **write** (1 connections) — `src/core/Cpu68k.hpp`
+- **7zBuf.c** (5 connections) — `extern/lzma/7zBuf.c`
+- **7zBuf.h** (4 connections) — `extern/lzma/7zBuf.h`
+- **Buf_Create()** (3 connections) — `extern/lzma/7zBuf.c`
+- **Buf_Free()** (3 connections) — `extern/lzma/7zBuf.c`
+- **CBuf** (3 connections)
+- **Buf_Init()** (2 connections) — `extern/lzma/7zBuf.c`
+- **typedef()** (2 connections) — `extern/lzma/7zBuf.h`
+- **EXTERN_C_BEGIN** (1 connections)
 
 ## Relationships
 
-- [Community 27](Community_27.md) (3 shared connections)
+- [Community 74](Community_74.md) (2 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 285](Community_285.md) (1 shared connections)
+- [Community 164](Community_164.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
+- `extern/lzma/7zBuf.c`
+- `extern/lzma/7zBuf.h`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

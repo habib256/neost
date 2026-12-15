@@ -1,28 +1,30 @@
 # Community 763
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
-- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
-- **midi_flush()** (1 connections) — `tools/libretro_frontend.py`
-- **midi_read()** (1 connections) — `tools/libretro_frontend.py`
-- **midi_write()** (1 connections) — `tools/libretro_frontend.py`
+- **Checks** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **count** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **failures** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
 
 ## Relationships
 
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 72](Community_72.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_frontend.py`
+- `tests/stx_sector_rewrite_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (50%)
-- INFERRED: 3 (50%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

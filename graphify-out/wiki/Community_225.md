@@ -1,16 +1,14 @@
 # Community 225
 
-> 18 nodes
+> 16 nodes
 
 ## Key Concepts
 
 - **Falcon030** (18 connections) — `docs/FALCON_BRINGUP.md`
-- **Cycles de bus du 68030** (5 connections) — `docs/FALCON_BRINGUP.md`
 - **Falcon à 68040 générique** (4 connections) — `docs/FALCON_BRINGUP.md`
 - **Audio CD** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Démarrer jusqu’au bureau** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Lecteur de CD-ROM** (2 connections) — `docs/FALCON_BRINGUP.md`
-- **Sauvegardes d’état** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Ce que montre le banc (2026-12-05)** (1 connections) — `docs/FALCON_BRINGUP.md`
 - **Critères de clôture du premier jalon** (1 connections) — `docs/FALCON_BRINGUP.md`
 - **Diagnostiquer un défaut intermittent dans Lockup** (1 connections) — `docs/FALCON_BRINGUP.md`
@@ -25,18 +23,15 @@
 
 ## Relationships
 
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 112](Community_112.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
+- [Community 236](Community_236.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 128](Community_128.md) (1 shared connections)
-- [Community 370](Community_370.md) (1 shared connections)
+- [Community 768](Community_768.md) (1 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
 - [Community 133](Community_133.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 - [Community 357](Community_357.md) (1 shared connections)
-- [Community 480](Community_480.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 674](Community_674.md) (1 shared connections)
 
 ## Source Files
 
@@ -44,8 +39,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 23 (79%)
-- INFERRED: 6 (21%)
+- EXTRACTED: 23 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

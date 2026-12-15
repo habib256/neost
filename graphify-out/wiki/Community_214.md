@@ -1,60 +1,60 @@
 # Community 214
 
-> 34 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **applyLiveOptions()** (21 connections) — `src/libretro/neost_libretro.cpp`
-- **mountDisk()** (19 connections) — `src/libretro/neost_libretro.cpp`
-- **emptyTrayIndex()** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **setupDriveB()** (15 connections) — `src/libretro/neost_libretro.cpp`
-- **insertCompanionDisk()** (14 connections) — `src/libretro/neost_libretro.cpp`
-- **diskControlDrive()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **RETRO_CALLCONV diskReplace()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **trayIndex()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **changeCd()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **diskLabel()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **.inserted()** (10 connections) — `src/io/Fdc.hpp`
-- **mediaMenuAction()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **restoreTray()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **RETRO_CALLCONV diskSetEject()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **trayOpen()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **.driveEnabled()** (9 connections) — `src/io/Fdc.hpp`
-- **diskControlAvailable()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **skipDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **diskFits()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **mediaMenu()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **floppyBadges()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **RETRO_CALLCONV diskSetIndex()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **.setDiskHostWriteBack()** (6 connections) — `src/io/Fdc.hpp`
-- **protectDrive()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **stepMediaMenu()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 9 more nodes in this community*
+- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
+- **.syncTo()** (9 connections) — `src/core/Scheduler.hpp`
+- **StateSources** (5 connections) — `src/core/Scheduler.hpp`
+- **.setDispatchHooks()** (5 connections) — `src/core/Scheduler.hpp`
+- **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
+- **function** (5 connections)
+- **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
+- **.armedInvariant()** (2 connections) — `src/core/Scheduler.hpp`
+- **.isMfpTimer()** (2 connections) — `src/core/Scheduler.hpp`
+- **.peekNextDue()** (2 connections) — `src/core/Scheduler.hpp`
+- **.setEndSlice()** (2 connections) — `src/core/Scheduler.hpp`
+- **Callback** (2 connections)
+- **endSlice_** (2 connections) — `src/core/Scheduler.hpp`
+- **liveClock_** (2 connections) — `src/core/Scheduler.hpp`
+- **rollCb_** (2 connections) — `src/core/Scheduler.hpp`
+- **SRC_COUNT** (2 connections) — `src/core/Scheduler.hpp`
+- **A42 soldé : l'élection de l'IRQ MFP voit enfin tout le lot de dispatch (2026-09-03)** (2 connections) — `CHANGELOG.md`
+- **.Scheduler()** (1 connections) — `src/core/Scheduler.hpp`
+- **array** (1 connections)
+- **armed_** (1 connections) — `src/core/Scheduler.hpp`
+- **cb_** (1 connections) — `src/core/Scheduler.hpp`
+- **dispatchBegin_** (1 connections) — `src/core/Scheduler.hpp`
+- **dispatchDepth_** (1 connections) — `src/core/Scheduler.hpp`
+- **dispatchEnd_** (1 connections) — `src/core/Scheduler.hpp`
+- **due_** (1 connections) — `src/core/Scheduler.hpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (61 shared connections)
-- [Community 12](Community_12.md) (8 shared connections)
-- [Community 381](Community_381.md) (6 shared connections)
-- [Community 560](Community_560.md) (6 shared connections)
-- [Community 545](Community_545.md) (6 shared connections)
-- [Community 499](Community_499.md) (6 shared connections)
-- [Community 541](Community_541.md) (5 shared connections)
-- [Community 49](Community_49.md) (4 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 236](Community_236.md) (2 shared connections)
-- [Community 99](Community_99.md) (2 shared connections)
-- [Community 281](Community_281.md) (1 shared connections)
+- [Community 592](Community_592.md) (14 shared connections)
+- [Community 193](Community_193.md) (8 shared connections)
+- [Community 230](Community_230.md) (5 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 574](Community_574.md) (2 shared connections)
+- [Community 163](Community_163.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `CHANGELOG.md`
+- `src/core/Scheduler.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 171 (81%)
-- INFERRED: 41 (19%)
+- EXTRACTED: 73 (86%)
+- INFERRED: 12 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

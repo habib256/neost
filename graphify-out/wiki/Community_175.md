@@ -1,78 +1,70 @@
 # Community 175
 
-> 299 nodes
+> 179 nodes
 
 ## Key Concepts
 
-- **main()** (260 connections) — `tests/selftest_logic.cpp`
-- **.saver()** (133 connections) — `src/core/StateArchive.hpp`
-- **.loader()** (132 connections) — `src/core/StateArchive.hpp`
-- **selftest_logic.cpp** (129 connections) — `tests/selftest_logic.cpp`
-- **testTosImageLoad()** (64 connections) — `tests/selftest_logic.cpp`
-- **checkBool()** (57 connections) — `tests/selftest_logic.cpp`
-- **.write8()** (48 connections) — `src/core/Bus.hpp`
 - **.read8()** (43 connections) — `src/io/Scc.hpp`
-- **.read8()** (40 connections) — `src/core/Bus.hpp`
 - **.write8()** (39 connections) — `src/io/Scc.hpp`
-- **.run()** (35 connections) — `src/core/Cpu68k.hpp`
-- **.read16()** (30 connections) — `src/core/Bus.hpp`
-- **checkStr()** (26 connections) — `tests/selftest_logic.cpp`
-- **.saveState()** (22 connections) — `src/core/Machine.hpp`
-- **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
-- **checkInt()** (22 connections) — `tests/selftest_logic.cpp`
-- **Disquette (FDC WD1772 + DMA)** (22 connections) — `docs/IMPLEMENTED.md`
-- **testFalcon040Profile()** (21 connections) — `tests/selftest_logic.cpp`
-- **testAndroidRoms()** (20 connections) — `tests/selftest_logic.cpp`
-- **Audio** (20 connections) — `docs/IMPLEMENTED.md`
-- **testFalconNvram()** (19 connections) — `tests/falcon_nvram_logic.cpp`
-- **testNova()** (19 connections) — `tests/nova_logic.cpp`
-- **testSccSerial()** (19 connections) — `tests/scc_serial_logic.cpp`
-- **.read32()** (18 connections) — `src/core/Bus.hpp`
-- **.setDateTime()** (18 connections) — `src/io/Rtc.hpp`
-- *... and 274 more nodes in this community*
+- **SdlcRig** (16 connections) — `tests/tt_sdlc_logic.cpp`
+- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
+- **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **testSccRxErrorIrq()** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **Rig** (11 connections) — `tests/scc_serial_logic.cpp`
+- **ErrorModeRig** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **ResetRig** (11 connections) — `tests/scc_channel_reset_logic.cpp`
+- **Rig** (11 connections) — `tests/selftest_scc.cpp`
+- **testSccRxErrorMode()** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **InterruptRig** (10 connections) — `tests/scc_mie_ius_logic.cpp`
+- **FirstResetRig** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **PriorityRig** (9 connections) — `tests/scc_ack_priority_logic.cpp`
+- **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **testSccFirstErrorReset()** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
+- **testSccEchoBrgConfig()** (8 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **testSccMieIus()** (8 connections) — `tests/scc_mie_ius_logic.cpp`
+- **ExtendedRig** (7 connections) — `tests/scc_extended_read_logic.cpp`
+- **testSccChannelReset()** (7 connections) — `tests/scc_channel_reset_logic.cpp`
+- *... and 154 more nodes in this community*
 
 ## Relationships
 
-- [Community 230](Community_230.md) (143 shared connections)
-- [Community 405](Community_405.md) (134 shared connections)
-- [Community 14](Community_14.md) (65 shared connections)
-- [Community 541](Community_541.md) (46 shared connections)
-- [Community 9](Community_9.md) (45 shared connections)
-- [Community 723](Community_723.md) (44 shared connections)
-- [Community 292](Community_292.md) (42 shared connections)
-- [Community 319](Community_319.md) (38 shared connections)
-- [Community 10](Community_10.md) (38 shared connections)
-- [Community 85](Community_85.md) (30 shared connections)
-- [Community 757](Community_757.md) (26 shared connections)
-- [Community 28](Community_28.md) (24 shared connections)
+- [Community 592](Community_592.md) (38 shared connections)
+- [Community 405](Community_405.md) (36 shared connections)
+- [Community 85](Community_85.md) (25 shared connections)
+- [Community 574](Community_574.md) (11 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 56](Community_56.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/CYCLE_ACCURACY.md`
-- `docs/IMPLEMENTED.md`
-- `src/android/AndroidRoms.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Machine.hpp`
-- `src/core/StateArchive.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/Rtc.hpp`
 - `src/io/Scc.hpp`
-- `src/io/TtRtc.cpp`
-- `tests/acia_odd_byte_logic.cpp`
-- `tests/acsi_write_destination_logic.cpp`
-- `tests/blitter_reset_instruction_logic.cpp`
-- `tests/blitter_rmw_logic.cpp`
-- `tests/bus_mmio_mirror_logic.cpp`
-- `tests/cdrom_logic.cpp`
-- `tests/crossbar_logic.cpp`
-- `tests/dmasound_microwire_byte_logic.cpp`
-- `tests/dmasound_microwire_timing_logic.cpp`
+- `tests/scc_ack_priority_logic.cpp`
+- `tests/scc_channel_reset_logic.cpp`
+- `tests/scc_echo_brg_config_logic.cpp`
+- `tests/scc_echo_brg_control_logic.cpp`
+- `tests/scc_echo_tx_clock_logic.cpp`
+- `tests/scc_extended_read_logic.cpp`
+- `tests/scc_first_error_reset_logic.cpp`
+- `tests/scc_mie_ius_logic.cpp`
+- `tests/scc_rx_error_irq_logic.cpp`
+- `tests/scc_rx_error_mode_logic.cpp`
+- `tests/scc_rx_stop_logic.cpp`
+- `tests/scc_serial_logic.cpp`
+- `tests/scc_status_modes_logic.cpp`
+- `tests/scc_sync_logic.cpp`
+- `tests/selftest_scc.cpp`
+- `tests/tt_sdlc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 993 (51%)
-- INFERRED: 942 (49%)
+- EXTRACTED: 309 (76%)
+- INFERRED: 99 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

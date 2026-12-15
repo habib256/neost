@@ -1,14 +1,23 @@
 # Community 96
 
-> 34 nodes
+> 45 nodes
 
 ## Key Concepts
 
 - **Fdc.hpp** (50 connections) — `src/io/Fdc.hpp`
+- **fdc_written_marks_logic.cpp** (16 connections) — `tests/fdc_written_marks_logic.cpp`
+- **WrittenTrack.hpp** (10 connections) — `src/io/WrittenTrack.hpp`
+- **testFdcWrittenMarks()** (6 connections) — `tests/fdc_written_marks_logic.cpp`
 - **Bus** (4 connections) — `src/io/Fdc.hpp`
 - **Mfp** (4 connections) — `src/io/Fdc.hpp`
 - **YM2149** (4 connections) — `src/io/Fdc.hpp`
+- **Checks** (4 connections) — `tests/fdc_written_marks_logic.cpp`
 - **.Fdc()** (4 connections) — `src/io/Fdc.hpp`
+- **crc16()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
+- **field()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
+- **main()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
+- **vector** (2 connections)
+- **.equal()** (1 connections) — `tests/fdc_written_marks_logic.cpp`
 - **CMD_BIT_HEADLOAD** (1 connections) — `src/io/Fdc.cpp`
 - **CMD_BIT_MULTI** (1 connections) — `src/io/Fdc.cpp`
 - **CMD_BIT_SPINUP** (1 connections) — `src/io/Fdc.cpp`
@@ -20,37 +29,34 @@
 - **DMA_FLOPPY** (1 connections) — `src/io/Fdc.cpp`
 - **DMA_SCREG** (1 connections) — `src/io/Fdc.cpp`
 - **DMA_WRBIT** (1 connections) — `src/io/Fdc.cpp`
-- **INT_COND_IMMEDIATE** (1 connections) — `src/io/Fdc.cpp`
-- **INT_COND_IP** (1 connections) — `src/io/Fdc.cpp`
-- **IRQ_COMPLETE** (1 connections) — `src/io/Fdc.cpp`
-- **IRQ_FORCED** (1 connections) — `src/io/Fdc.cpp`
-- **IRQ_HDC** (1 connections) — `src/io/Fdc.cpp`
-- **IRQ_INDEX** (1 connections) — `src/io/Fdc.cpp`
-- **IRQ_OTHER** (1 connections) — `src/io/Fdc.cpp`
-- **STR_BUSY** (1 connections) — `src/io/Fdc.cpp`
-- **STR_CRC** (1 connections) — `src/io/Fdc.cpp`
-- *... and 9 more nodes in this community*
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
+- [Community 405](Community_405.md) (19 shared connections)
+- [Community 757](Community_757.md) (7 shared connections)
 - [Community 12](Community_12.md) (6 shared connections)
-- [Community 723](Community_723.md) (6 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
+- [Community 52](Community_52.md) (3 shared connections)
+- [Community 574](Community_574.md) (2 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
 - [Community 350](Community_350.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 632](Community_632.md) (1 shared connections)
+- [Community 171](Community_171.md) (1 shared connections)
+- [Community 487](Community_487.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
+- `src/io/WrittenTrack.hpp`
+- `tests/fdc_written_marks_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 93 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,42 +1,45 @@
 # Community 408
 
-> 18 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **SoftFloatDecimal.hpp** (20 connections) — `src/io/SoftFloatDecimal.hpp`
-- **toDecimalRaw()** (18 connections) — `src/io/SoftFloatDecimal.hpp`
-- **fromDecimalRaw()** (13 connections) — `src/io/SoftFloatDecimal.hpp`
-- **Status** (11 connections)
-- **div128by128()** (9 connections) — `src/io/SoftFloatDecimal.hpp`
-- **mul128by128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
-- **tentoint128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
-- **mul128by128round()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
-- **toPacked()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
-- **fromDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
-- **fromPacked()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
-- **toDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
-- **float128toint64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
-- **round128to64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
-- **mul128To256()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
-- **setRoundingMode()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
-- **mul128By64To192()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
-- **tentointdec()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
+- **env** (6 connections) — `.github/workflows/rerun-runners.yml`
+- **rerun** (5 connections) — `.github/workflows/rerun-runners.yml`
+- **rerun-runners.yml** (4 connections) — `.github/workflows/rerun-runners.yml`
+- **steps** (4 connections) — `.github/workflows/rerun-runners.yml`
+- **workflow_run** (3 connections) — `.github/workflows/rerun-runners.yml`
+- **permissions** (3 connections) — `.github/workflows/rerun-runners.yml`
+- **jobs** (2 connections) — `.github/workflows/rerun-runners.yml`
+- **on** (2 connections) — `.github/workflows/rerun-runners.yml`
+- **ATTEMPT** (1 connections) — `.github/workflows/rerun-runners.yml`
+- **GH_REPO** (1 connections) — `.github/workflows/rerun-runners.yml`
+- **GH_TOKEN** (1 connections) — `.github/workflows/rerun-runners.yml`
+- **NAME** (1 connections) — `.github/workflows/rerun-runners.yml`
+- **RUN_ID** (1 connections) — `.github/workflows/rerun-runners.yml`
+- **name** (1 connections) — `.github/workflows/rerun-runners.yml`
+- **actions** (1 connections) — `.github/workflows/rerun-runners.yml`
+- **checks** (1 connections) — `.github/workflows/rerun-runners.yml`
+- **if** (1 connections) — `.github/workflows/rerun-runners.yml`
+- **runs-on** (1 connections) — `.github/workflows/rerun-runners.yml`
+- **timeout-minutes** (1 connections) — `.github/workflows/rerun-runners.yml`
+- **name** (1 connections) — `.github/workflows/rerun-runners.yml`
+- **run** (1 connections) — `.github/workflows/rerun-runners.yml`
+- **types** (1 connections) — `.github/workflows/rerun-runners.yml`
+- **workflows** (1 connections) — `.github/workflows/rerun-runners.yml`
 
 ## Relationships
 
-- [Community 15](Community_15.md) (34 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 580](Community_580.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `src/io/SoftFloatDecimal.hpp`
+- `.github/workflows/rerun-runners.yml`
 
 ## Audit Trail
 
-- EXTRACTED: 59 (71%)
-- INFERRED: 24 (29%)
+- EXTRACTED: 22 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

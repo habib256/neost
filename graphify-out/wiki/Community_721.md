@@ -1,24 +1,30 @@
 # Community 721
 
-> 2 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Dsp56001::Core::dsp_update_rn_bitreverse()** (3 connections) — `src/io/Dsp56001Ops.cpp`
-- **reverse16()** (2 connections) — `src/io/Dsp56001Ops.cpp`
+- **DebugWindows.hpp** (10 connections) — `src/gui/DebugWindows.hpp`
+- **DebugWindows.hpp** (8 connections) — `src/gui/DebugWindows.hpp`
+- **App** (2 connections) — `src/gui/DebugWindows.hpp`
+- **Bus** (2 connections) — `src/gui/DebugWindows.hpp`
+- **Cpu68k** (2 connections) — `src/gui/DebugWindows.hpp`
+- **GLFWwindow** (2 connections) — `src/gui/DebugWindows.hpp`
+- **Machine** (2 connections) — `src/gui/DebugWindows.hpp`
 
 ## Relationships
 
-- [Community 33](Community_33.md) (2 shared connections)
-- [Community 31](Community_31.md) (1 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001Ops.cpp`
+- `src/gui/DebugWindows.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 18 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

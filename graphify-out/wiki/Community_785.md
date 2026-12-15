@@ -1,23 +1,25 @@
 # Community 785
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_set_audio_sample()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_audio_sample_t** (1 connections)
+- **retro_vr_eye** (4 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_EYE_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_EYE_LEFT** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_EYE_RIGHT** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

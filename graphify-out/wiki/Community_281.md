@@ -1,60 +1,68 @@
 # Community 281
 
-> 24 nodes
+> 58 nodes
 
 ## Key Concepts
 
 - **run()** (26 connections) — `src/headless/Server.cpp`
+- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
+- **InputCallbacks.cpp** (20 connections) — `src/gui/InputCallbacks.cpp`
+- **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
+- **drawSideWindows()** (17 connections) — `src/gui/AppLoop.cpp`
+- **.keyEvent()** (16 connections) — `src/core/Machine.hpp`
+- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
+- **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
+- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
 - **Slot** (8 connections) — `src/headless/Server.cpp`
-- **.setStePadInput()** (6 connections) — `src/core/Bus.hpp`
-- **.setJoysticks()** (6 connections) — `src/core/Machine.hpp`
+- **App::toggleFullscreen()** (8 connections) — `src/gui/App.cpp`
+- **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
+- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **kioskPageKeys()** (7 connections) — `src/gui/AppLoop.cpp`
+- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
+- **GLFWwindow** (7 connections)
+- **.device()** (6 connections) — `src/io/Isp1160.hpp`
+- **finishInputs()** (6 connections) — `src/gui/AppLoop.cpp`
+- **onKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **onMouseButton()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
 - **applyJoy()** (6 connections) — `src/headless/Server.cpp`
-- **arity()** (5 connections) — `src/headless/Server.cpp`
-- **string** (5 connections)
-- **.setStePads()** (4 connections) — `src/core/Machine.hpp`
-- **words()** (4 connections) — `src/headless/Server.cpp`
-- **parseLong()** (3 connections) — `src/headless/Server.cpp`
-- **reply()** (3 connections) — `src/headless/Server.cpp`
-- **splitFirst()** (3 connections) — `src/headless/Server.cpp`
-- **vector** (3 connections)
-- **.setStePadButtons()** (2 connections) — `src/core/Bus.hpp`
-- **.hostJoystick()** (2 connections) — `src/io/Ikbd.hpp`
-- **Machine** (2 connections)
-- **data** (2 connections) — `src/headless/Server.cpp`
-- **size_t** (1 connections)
-- **Options** (1 connections)
-- **frame** (1 connections) — `src/headless/Server.cpp`
-- **joy0** (1 connections) — `src/headless/Server.cpp`
-- **joy1** (1 connections) — `src/headless/Server.cpp`
-- **joyKnown** (1 connections) — `src/headless/Server.cpp`
-- **used** (1 connections) — `src/headless/Server.cpp`
+- **hostButtonDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
+- **hostKeyDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 352](Community_352.md) (9 shared connections)
-- [Community 541](Community_541.md) (7 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 7](Community_7.md) (3 shared connections)
-- [Community 186](Community_186.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 381](Community_381.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
+- [Community 541](Community_541.md) (26 shared connections)
+- [Community 757](Community_757.md) (25 shared connections)
+- [Community 10](Community_10.md) (9 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 49](Community_49.md) (5 shared connections)
+- [Community 173](Community_173.md) (5 shared connections)
+- [Community 574](Community_574.md) (4 shared connections)
+- [Community 474](Community_474.md) (4 shared connections)
+- [Community 70](Community_70.md) (4 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 1](Community_1.md) (3 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
 - `src/core/Machine.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/InputCallbacks.cpp`
+- `src/gui/KeyboardWindow.cpp`
 - `src/headless/Server.cpp`
 - `src/io/Ikbd.hpp`
+- `src/io/Isp1160.hpp`
+- `src/util/DesktopPointer.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (57%)
-- INFERRED: 29 (43%)
+- EXTRACTED: 114 (48%)
+- INFERRED: 122 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

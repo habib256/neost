@@ -1,50 +1,67 @@
 # Community 48
 
-> 15 nodes
+> 37 nodes
 
 ## Key Concepts
 
+- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
 - **DEV.md — Guide développeur NeoST** (16 connections) — `DEV.md`
-- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (9 connections) — `docs/HATARI_MAPPING.md`
-- **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
-- **.trap()** (4 connections) — `src/io/GemdosHd.hpp`
-- **Disque dur GEMDOS (`GemdosHd`)** (4 connections) — `DEV.md`
-- **.serialize()** (3 connections) — `src/io/GemdosHd.hpp`
-- **Ajouter / modifier un composant** (1 connections) — `DEV.md`
-- **Bisect** (1 connections) — `DEV.md`
-- **Builds spécialisés** (1 connections) — `DEV.md`
-- **Campagnes locales ST et STE** (1 connections) — `DEV.md`
-- **Chaîne d'interruption (subtile)** (1 connections) — `DEV.md`
-- **Pièges matériels (vérifiés en debug)** (1 connections) — `DEV.md`
-- **Tester sans interrompre le bureau** (1 connections) — `DEV.md`
-- **IKBD — cadence commune et monitoring (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
-- **IKBD — PAUSE et octet SCI engagé (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
+- **.mmioSlotFor()** (9 connections) — `src/core/Bus.hpp`
+- **Architecture** (8 connections) — `DEV.md`
+- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
+- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
+- **Cœur & boot** (7 connections) — `docs/IMPLEMENTED.md`
+- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
+- **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
+- **Bus::mmioTableSize()** (5 connections) — `src/core/Bus.cpp`
+- **A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28)** (5 connections) — `CHANGELOG.md`
+- **Le CPU (Moira, cycle-exact)** (5 connections) — `DEV.md`
+- **.updateIpl()** (4 connections) — `src/core/Cpu68k.hpp`
+- **.disassemble()** (4 connections) — `extern/moira/Moira/Moira.h`
+- **.mbit()** (4 connections) — `src/core/Bus.hpp`
+- **.mmioChipAt()** (4 connections) — `src/core/Bus.hpp`
+- **size_t** (4 connections)
+- **L'élection de l'exception MFP : la règle chronologique existait mais ne pouvait jamais s'appliquer (2026-09-02)** (4 connections) — `CHANGELOG.md`
+- **.endTimeslice()** (3 connections) — `src/core/Cpu68k.hpp`
+- **Le Bus** (3 connections) — `DEV.md`
+- **.read8()** (2 connections) — `src/core/MmuGlue.hpp`
+- **.write8()** (2 connections) — `src/core/MmuGlue.hpp`
+- **.select()** (2 connections) — `src/io/TtRtc.hpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 17](Community_17.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 613](Community_613.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
-- [Community 745](Community_745.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 394](Community_394.md) (1 shared connections)
+- [Community 14](Community_14.md) (15 shared connections)
+- [Community 27](Community_27.md) (8 shared connections)
+- [Community 405](Community_405.md) (7 shared connections)
+- [Community 87](Community_87.md) (5 shared connections)
+- [Community 474](Community_474.md) (5 shared connections)
+- [Community 574](Community_574.md) (4 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 236](Community_236.md) (2 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
+- [Community 193](Community_193.md) (2 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `DEV.md`
-- `docs/HATARI_MAPPING.md`
-- `src/io/GemdosHd.hpp`
+- `docs/IMPLEMENTED.md`
+- `extern/moira/Moira/Moira.h`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/MmuGlue.hpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (63%)
-- INFERRED: 14 (37%)
+- EXTRACTED: 62 (50%)
+- INFERRED: 63 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

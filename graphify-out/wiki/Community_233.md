@@ -1,46 +1,64 @@
 # Community 233
 
-> 19 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **ColumnImage** (20 connections) — `src/core/HeatMapView.hpp`
-- **HeatCell** (9 connections) — `src/core/HeatMapView.hpp`
-- **glowBounds()** (3 connections) — `src/core/HeatMapView.cpp`
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **column** (1 connections) — `src/core/HeatMapView.hpp`
-- **dirty0** (1 connections) — `src/core/HeatMapView.hpp`
-- **dirty1** (1 connections) — `src/core/HeatMapView.hpp`
-- **h** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooledX** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooledY** (1 connections) — `src/core/HeatMapView.hpp`
-- **px** (1 connections) — `src/core/HeatMapView.hpp`
-- **w** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
-- **x1** (1 connections) — `src/core/HeatMapView.hpp`
-- **y0** (1 connections) — `src/core/HeatMapView.hpp`
-- **y1** (1 connections) — `src/core/HeatMapView.hpp`
-- **bg** (1 connections) — `src/core/HeatMapView.hpp`
-- **flags** (1 connections) — `src/core/HeatMapView.hpp`
-- **k** (1 connections) — `src/core/HeatMapView.hpp`
+- **string** (29 connections)
+- **.atariNames()** (10 connections) — `src/io/GemdosHd.hpp`
+- **determineMaxPartitions()** (9 connections) — `src/io/GemdosHd.cpp`
+- **.matchHostDirEntry()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
+- **.setExtraAttr()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.extraAttrOf()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.fileName2HardDriveID()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.findDriveNumber()** (5 connections) — `src/io/GemdosHd.hpp`
+- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
+- **Refermés** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.renameHostEntry()** (4 connections) — `src/io/GemdosHd.hpp`
+- **convertAttribute()** (4 connections) — `src/io/GemdosHd.cpp`
+- **dirExists()** (4 connections) — `src/io/GemdosHd.cpp`
+- **fsfirst_match()** (4 connections) — `src/io/GemdosHd.cpp`
+- **hostAttrWrite()** (4 connections) — `src/io/GemdosHd.cpp`
+- **hostDriveFolderExists()** (4 connections) — `src/io/GemdosHd.cpp`
+- **closedir** (4 connections) — `src/libretro/libretro.h`
+- **opendir** (4 connections) — `src/libretro/libretro.h`
+- **readdir** (4 connections) — `src/libretro/libretro.h`
+- **.addRemainingPath()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.isDriveEmulated()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.markDeleted()** (3 connections) — `src/io/GemdosHd.hpp`
+- **clip_to_83()** (3 connections) — `src/io/GemdosHd.cpp`
+- **host2atari()** (3 connections) — `src/io/GemdosHd.cpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 745](Community_745.md) (4 shared connections)
-- [Community 18](Community_18.md) (4 shared connections)
-- [Community 397](Community_397.md) (2 shared connections)
-- [Community 699](Community_699.md) (1 shared connections)
-- [Community 146](Community_146.md) (1 shared connections)
+- [Community 200](Community_200.md) (28 shared connections)
+- [Community 17](Community_17.md) (12 shared connections)
+- [Community 705](Community_705.md) (6 shared connections)
+- [Community 451](Community_451.md) (3 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 211](Community_211.md) (3 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 772](Community_772.md) (2 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
+- [Community 684](Community_684.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 84 (74%)
+- INFERRED: 30 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

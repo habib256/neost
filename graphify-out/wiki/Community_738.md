@@ -1,27 +1,30 @@
 # Community 738
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Rect** (8 connections) — `src/core/NfVdi.cpp`
-- **.contains()** (1 connections) — `src/core/NfVdi.cpp`
-- **bottom** (1 connections) — `src/core/NfVdi.cpp`
-- **left** (1 connections) — `src/core/NfVdi.cpp`
-- **right** (1 connections) — `src/core/NfVdi.cpp`
-- **top** (1 connections) — `src/core/NfVdi.cpp`
+- **Rig** (9 connections) — `tests/mfp_pulse_logic.cpp`
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **expiredA** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **expiredB** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **mfp** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **sched** (1 connections) — `tests/mfp_pulse_logic.cpp`
 
 ## Relationships
 
-- [Community 58](Community_58.md) (3 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfVdi.cpp`
+- `tests/mfp_pulse_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

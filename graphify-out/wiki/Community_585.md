@@ -1,36 +1,39 @@
 # Community 585
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
-- **run_auto()** (8 connections) — `tools/run_hatari_suite.py`
-- **headless_failed()** (6 connections) — `tools/run_hatari_suite.py`
-- **run_case()** (6 connections) — `tools/run_hatari_suite.py`
-- **run_console_case()** (6 connections) — `tools/run_hatari_suite.py`
-- **run_serial_case()** (6 connections) — `tools/run_hatari_suite.py`
-- **main()** (4 connections) — `tools/run_hatari_suite.py`
-- **expected_lines()** (3 connections) — `tools/run_hatari_suite.py`
-- **CompletedProcess** (2 connections)
-- **Path** (2 connections)
-- **Le headless a-t-il échoué ? Son code de sortie était ignoré : une capture…** (1 connections) — `tools/run_hatari_suite.py`
-- **serial/ : le programme émet sur son port, l'octet qui sort doit égaler…** (1 connections) — `tools/run_hatari_suite.py`
+- **inspect()** (16 connections) — `neostmegademo/check.py`
+- **shot()** (4 connections) — `neostmegademo/check.py`
+- **read()** (3 connections) — `neostmegademo/check.py`
+- **texture()** (3 connections) — `neostmegademo/check.py`
+- **accroche()** (2 connections) — `neostmegademo/check.py`
+- **label()** (2 connections) — `neostmegademo/check.py`
+- **ruban()** (2 connections) — `neostmegademo/check.py`
+- **Effets CRT : version GLSL choisie à l'exécution (débloque le Raspberry Pi) (2026-08-07)** (2 connections) — `CHANGELOG.md`
+- **erreur()** (1 connections) — `neostmegademo/check.py`
+- **mask()** (1 connections) — `neostmegademo/check.py`
+- **signature()** (1 connections) — `neostmegademo/check.py`
 
 ## Relationships
 
-- [Community 565](Community_565.md) (6 shared connections)
-- [Community 19](Community_19.md) (4 shared connections)
-- [Community 485](Community_485.md) (2 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 478](Community_478.md) (2 shared connections)
+- [Community 462](Community_462.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 596](Community_596.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_hatari_suite.py`
+- `CHANGELOG.md`
+- `neostmegademo/check.py`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (91%)
+- INFERRED: 2 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

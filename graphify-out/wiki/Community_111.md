@@ -1,11 +1,10 @@
 # Community 111
 
-> 45 nodes
+> 44 nodes
 
 ## Key Concepts
 
 - **Hd6301** (78 connections) — `src/io/Hd6301.hpp`
-- **C** (2 connections) — `src/io/Hd6301.hpp`
 - **Z** (2 connections) — `src/io/Hd6301.hpp`
 - **.reset()** (1 connections) — `src/io/Hd6301.hpp`
 - **.step()** (1 connections) — `src/io/Hd6301.hpp`
@@ -29,15 +28,15 @@
 - **frcLow_** (1 connections) — `src/io/Hd6301.hpp`
 - **H** (1 connections) — `src/io/Hd6301.hpp`
 - **halted_** (1 connections) — `src/io/Hd6301.hpp`
-- *... and 20 more nodes in this community*
+- **I** (1 connections) — `src/io/Hd6301.hpp`
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 402](Community_402.md) (19 shared connections)
-- [Community 477](Community_477.md) (5 shared connections)
-- [Community 691](Community_691.md) (5 shared connections)
+- [Community 402](Community_402.md) (15 shared connections)
+- [Community 691](Community_691.md) (14 shared connections)
 - [Community 582](Community_582.md) (2 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 782](Community_782.md) (1 shared connections)
 - [Community 205](Community_205.md) (1 shared connections)
 - [Community 266](Community_266.md) (1 shared connections)
 - [Community 275](Community_275.md) (1 shared connections)
@@ -49,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 78 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 78 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

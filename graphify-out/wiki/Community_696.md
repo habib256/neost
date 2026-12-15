@@ -1,28 +1,34 @@
 # Community 696
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **CPpmd7_Context_** (7 connections) — `extern/lzma/Ppmd7.h`
-- **CPpmd7_Context_Ref** (1 connections)
-- **NumStats** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Suffix** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Union2** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Union4** (1 connections) — `extern/lzma/Ppmd7.h`
-- **UInt16** (1 connections)
+- **grade_census.py** (15 connections) — `tools/grade_census.py`
+- **main()** (7 connections) — `tools/grade_census.py`
+- **census()** (4 connections) — `tools/grade_census.py`
+- **annotations()** (3 connections) — `tools/grade_census.py`
+- **sources()** (3 connections) — `tools/grade_census.py`
+- **comments()** (2 connections) — `tools/grade_census.py`
+- **component()** (2 connections) — `tools/grade_census.py`
+- **totals()** (2 connections) — `tools/grade_census.py`
+- **Inventaire des marqueurs de preuve dans les commentaires C++ et Objective-C++.** (1 connections) — `tools/grade_census.py`
 
 ## Relationships
 
-- [Community 305](Community_305.md) (1 shared connections)
+- [Community 565](Community_565.md) (4 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 301](Community_301.md) (2 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 485](Community_485.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/Ppmd7.h`
+- `tools/grade_census.py`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

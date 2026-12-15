@@ -1,12 +1,11 @@
 # Community 481
 
-> 16 nodes
+> 15 nodes
 
 ## Key Concepts
 
 - **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
 - **androidRamBytes()** (5 connections) — `src/android/AndroidRoms.hpp`
-- **androidColorMonitor()** (4 connections) — `src/android/AndroidRoms.hpp`
 - **androidTtRamBytes()** (4 connections) — `src/android/AndroidRoms.hpp`
 - **size_t** (2 connections)
 - **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
@@ -24,9 +23,9 @@
 ## Relationships
 
 - [Community 423](Community_423.md) (7 shared connections)
-- [Community 175](Community_175.md) (3 shared connections)
-- [Community 474](Community_474.md) (2 shared connections)
+- [Community 574](Community_574.md) (2 shared connections)
 - [Community 92](Community_92.md) (1 shared connections)
+- [Community 474](Community_474.md) (1 shared connections)
 
 ## Source Files
 
@@ -34,8 +33,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 26 (90%)
-- INFERRED: 3 (10%)
+- EXTRACTED: 24 (92%)
+- INFERRED: 2 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

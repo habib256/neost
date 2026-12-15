@@ -1,36 +1,40 @@
 # Community 564
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **GlScreen** (12 connections) — `src/gui/StScreenView.hpp`
-- **.blitTexFullscreen()** (5 connections) — `src/gui/StScreenView.hpp`
-- **.drawFullscreen()** (2 connections) — `src/gui/StScreenView.hpp`
-- **.init()** (2 connections) — `src/gui/StScreenView.hpp`
-- **.update()** (2 connections) — `src/gui/StScreenView.hpp`
-- **GLuint** (2 connections)
-- **h** (1 connections) — `src/gui/StScreenView.hpp`
-- **sx** (1 connections) — `src/gui/StScreenView.hpp`
-- **sy** (1 connections) — `src/gui/StScreenView.hpp`
-- **tex** (1 connections) — `src/gui/StScreenView.hpp`
-- **w** (1 connections) — `src/gui/StScreenView.hpp`
+- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
+- **follow()** (8 connections) — `tests/hog_rig.hpp`
+- **unpark()** (7 connections) — `tests/hog_rig.hpp`
+- **park()** (6 connections) — `tests/hog_rig.hpp`
+- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
+- **bare()** (5 connections) — `tests/hog_rig.hpp`
+- **boot()** (5 connections) — `tests/hog_rig.hpp`
+- **Machine** (5 connections)
+- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
+- **resign()** (3 connections) — `tests/hog_rig.hpp`
+- **vector** (3 connections)
+- **unique_ptr** (2 connections)
 
 ## Relationships
 
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 574](Community_574.md) (2 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
-- [Community 186](Community_186.md) (2 shared connections)
-- [Community 745](Community_745.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StScreenView.hpp`
+- `tests/hog_rig.hpp`
+- `tests/state_refusal_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (83%)
-- INFERRED: 3 (17%)
+- EXTRACTED: 28 (65%)
+- INFERRED: 15 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

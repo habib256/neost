@@ -1,29 +1,35 @@
 # Community 678
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Phase** (8 connections) — `src/io/Ncr5380.hpp`
-- **Command** (1 connections) — `src/io/Ncr5380.hpp`
-- **DataIn** (1 connections) — `src/io/Ncr5380.hpp`
-- **DataOut** (1 connections) — `src/io/Ncr5380.hpp`
-- **Free** (1 connections) — `src/io/Ncr5380.hpp`
-- **MessageIn** (1 connections) — `src/io/Ncr5380.hpp`
-- **MessageOut** (1 connections) — `src/io/Ncr5380.hpp`
-- **Status** (1 connections) — `src/io/Ncr5380.hpp`
+- **time_t** (8 connections)
+- **utcOffset()** (7 connections) — `src/core/NfHostFs.cpp`
+- **.dateTime()** (6 connections) — `src/core/NfHostFs.cpp`
+- **hostLocalTime()** (5 connections) — `src/core/NfHostFs.cpp`
+- **hostUtcOffset()** (4 connections) — `src/core/NfHostFs.cpp`
+- **packDosTime()** (4 connections) — `src/core/NfHostFs.cpp`
+- **tm** (4 connections)
+- **hostLocalTime()** (3 connections) — `src/core/NfHostFs.win.hpp`
+- **hostUtcOffset()** (3 connections) — `src/core/NfHostFs.win.hpp`
 
 ## Relationships
 
-- [Community 548](Community_548.md) (1 shared connections)
+- [Community 383](Community_383.md) (4 shared connections)
+- [Community 79](Community_79.md) (4 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
+- [Community 655](Community_655.md) (1 shared connections)
+- [Community 201](Community_201.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ncr5380.hpp`
+- `src/core/NfHostFs.cpp`
+- `src/core/NfHostFs.win.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 28 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

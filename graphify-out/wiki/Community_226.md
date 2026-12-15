@@ -1,10 +1,10 @@
 # Community 226
 
-> 29 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **Moteur et musique** (6 connections) — `neostmegademo/VERSION-10MIN.md`
+- **Moteur et musique** (7 connections) — `neostmegademo/VERSION-10MIN.md`
 - **NeoST Megademo** (6 connections) — `neostmegademo/VERSION-10MIN.md`
 - **NeoST Megademo — Inside the Atari** (5 connections) — `neostmegademo/PLAN.md`
 - **neostmegademo/README.md** (5 connections) — `neostmegademo/README.md`
@@ -28,8 +28,8 @@
 - **Caldeira** (1 connections) — `neostmegademo/VERSION-10MIN.md`
 - **Construction et vérification** (1 connections) — `neostmegademo/VERSION-10MIN.md`
 - **Corniche et fontes** (1 connections) — `neostmegademo/VERSION-10MIN.md`
-- **Hommages** (1 connections) — `neostmegademo/VERSION-10MIN.md`
-- *... and 4 more nodes in this community*
+- **Fluidité** (1 connections) — `neostmegademo/VERSION-10MIN.md`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
@@ -45,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 29 (100%)
+- EXTRACTED: 30 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

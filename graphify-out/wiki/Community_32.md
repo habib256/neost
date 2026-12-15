@@ -1,52 +1,72 @@
 # Community 32
 
-> 55 nodes
+> 116 nodes
 
 ## Key Concepts
 
-- **** (60 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80** (39 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float_status** (37 connections) — `src/io/SoftFloatFpsp.hpp`
-- **packFloatx80()** (27 connections) — `src/io/SoftFloatFpsp.hpp`
-- **propagateFloatx80NaNOneArg()** (25 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Exp()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Frac()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Sign()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float_raise()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_etox()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_logn()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float64_to_floatx80()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_lognp1()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_sinh()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **resetPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **setPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float32_to_floatx80()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_add()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_etoxm1()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_mul()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_tan()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_acos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_asin()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_atan()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_cos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- *... and 30 more nodes in this community*
+- **json** (119 connections)
+- **run_ste_dma_audio.py** (28 connections) — `tools/run_ste_dma_audio.py`
+- **run_all.py** (22 connections) — `tools/run_all.py`
+- **run_disk_campaign.py** (22 connections) — `tools/run_disk_campaign.py`
+- **report_cases()** (21 connections) — `tools/suite_result.py`
+- **run_game_replay.py** (18 connections) — `tools/run_game_replay.py`
+- **run_spec512_truth.py** (18 connections) — `tools/run_spec512_truth.py`
+- **run_selftests.py** (16 connections) — `tools/run_selftests.py`
+- **suite_result.py** (16 connections) — `tools/suite_result.py`
+- **main()** (14 connections) — `tools/run_spec512_truth.py`
+- **make_ref_traces.py** (14 connections) — `tools/make_ref_traces.py`
+- **check_doc_claims.py** (13 connections) — `tools/check_doc_claims.py`
+- **test_replay()** (11 connections) — `tools/run_ste_dma_audio.py`
+- **run_ikbd_menus.py** (11 connections) — `tools/run_ikbd_menus.py`
+- **capture()** (9 connections) — `tools/make_ref_traces.py`
+- **test_cartridge()** (9 connections) — `tools/run_ste_dma_audio.py`
+- **main()** (8 connections) — `tools/run_all.py`
+- **main()** (8 connections) — `tools/run_disk_campaign.py`
+- **main()** (8 connections) — `tools/run_game_replay.py`
+- **play()** (8 connections) — `tools/run_game_replay.py`
+- **compare_argv()** (7 connections) — `tools/run_game_replay.py`
+- **play_snapshot()** (7 connections) — `tools/run_game_replay.py`
+- **run_one()** (7 connections) — `tools/run_selftests.py`
+- **Fat** (6 connections) — `tools/run_spec512_truth.py`
+- **main()** (6 connections) — `tools/make_ref_traces.py`
+- *... and 91 more nodes in this community*
 
 ## Relationships
 
-- [Community 15](Community_15.md) (16 shared connections)
-- [Community 791](Community_791.md) (3 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 580](Community_580.md) (1 shared connections)
+- [Community 565](Community_565.md) (80 shared connections)
+- [Community 301](Community_301.md) (53 shared connections)
+- [Community 327](Community_327.md) (20 shared connections)
+- [Community 39](Community_39.md) (12 shared connections)
+- [Community 181](Community_181.md) (11 shared connections)
+- [Community 485](Community_485.md) (10 shared connections)
+- [Community 19](Community_19.md) (9 shared connections)
+- [Community 3](Community_3.md) (6 shared connections)
+- [Community 42](Community_42.md) (5 shared connections)
+- [Community 244](Community_244.md) (4 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 204](Community_204.md) (4 shared connections)
 
 ## Source Files
 
-- `src/io/SoftFloatFpsp.hpp`
+- `CHANGELOG.md`
+- `tools/check_compare_titles.py`
+- `tools/check_doc_claims.py`
+- `tools/check_env_locks.py`
+- `tools/check_suite_result.py`
+- `tools/make_ref_traces.py`
+- `tools/run_all.py`
+- `tools/run_disk_campaign.py`
+- `tools/run_game_replay.py`
+- `tools/run_ikbd_menus.py`
+- `tools/run_selftests.py`
+- `tools/run_spec512_truth.py`
+- `tools/run_ste_dma_audio.py`
+- `tools/suite_result.py`
 
 ## Audit Trail
 
-- EXTRACTED: 469 (97%)
-- INFERRED: 15 (3%)
+- EXTRACTED: 461 (98%)
+- INFERRED: 11 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

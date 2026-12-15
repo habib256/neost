@@ -4,32 +4,31 @@
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **.at()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **.status()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **.response()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **k** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **m** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **s** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **HostDir** (13 connections) — `src/core/NfHostFs.win.hpp`
+- **hostReadDir()** (5 connections) — `src/core/NfHostFs.win.hpp`
+- **Entry** (3 connections) — `src/core/NfHostFs.win.hpp`
+- **hostRewindDir()** (3 connections) — `src/core/NfHostFs.win.hpp`
+- **array** (1 connections)
+- **buffer** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **cursor** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **d_name** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **fetch** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **handle** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **restart** (1 connections) — `src/core/NfHostFs.win.hpp`
 
 ## Relationships
 
-- [Community 230](Community_230.md) (3 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 62](Community_62.md) (7 shared connections)
+- [Community 383](Community_383.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_acia_format_logic.cpp`
+- `src/core/NfHostFs.win.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (80%)
-- INFERRED: 3 (20%)
+- EXTRACTED: 18 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

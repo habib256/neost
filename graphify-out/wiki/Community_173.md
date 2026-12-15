@@ -1,61 +1,78 @@
 # Community 173
 
-> 26 nodes
+> 75 nodes
 
 ## Key Concepts
 
-- **ImGuiProbe.cpp** (15 connections) — `src/gui/ImGuiProbe.cpp`
-- **cstdarg** (10 connections)
-- **Log.cpp** (7 connections) — `src/util/Log.cpp`
-- **ImGuiProbe.hpp** (6 connections) — `src/gui/ImGuiProbe.hpp`
-- **ImGuiTestEngineHook_ItemAdd()** (5 connections) — `src/gui/ImGuiProbe.cpp`
-- **ImGuiContext** (5 connections)
-- **find()** (4 connections) — `src/gui/ImGuiProbe.cpp`
-- **ImGuiTestEngineHook_ItemInfo()** (4 connections) — `src/gui/ImGuiProbe.cpp`
-- **ImGuiTestEngine_FindItemDebugLabel()** (3 connections) — `src/gui/ImGuiProbe.cpp`
-- **items()** (3 connections) — `src/gui/ImGuiProbe.cpp`
-- **onNewFrame()** (3 connections) — `src/gui/ImGuiProbe.cpp`
-- **visibleLabel()** (3 connections) — `src/gui/ImGuiProbe.cpp`
-- **err()** (3 connections) — `src/util/Log.cpp`
-- **verr()** (3 connections) — `src/util/Log.cpp`
-- **ImGuiID** (3 connections)
-- **ImGuiTestEngineHook_Log()** (2 connections) — `src/gui/ImGuiProbe.cpp`
-- **string** (2 connections)
-- **Item** (2 connections)
-- **install()** (1 connections) — `src/gui/ImGuiProbe.cpp`
-- **installed()** (1 connections) — `src/gui/ImGuiProbe.cpp`
-- **vector** (1 connections)
-- **ImGuiContextHook** (1 connections)
-- **ImGuiItemStatusFlags** (1 connections)
-- **ImGuiLastItemData** (1 connections)
-- **ImRect** (1 connections)
-- *... and 1 more nodes in this community*
+- **appInit()** (104 connections) — `src/gui/AppInit.cpp`
+- **consumeProfileRequests()** (31 connections) — `src/gui/AppLoop.cpp`
+- **string** (20 connections)
+- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
+- **resolveData()** (18 connections) — `src/gui/App.cpp`
+- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
+- **.openWorkstationPreset()** (14 connections) — `src/gui/App.hpp`
+- **consumeUsbNatRequests()** (12 connections) — `src/gui/AppLoop.cpp`
+- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
+- **consumeMixMidiRequests()** (11 connections) — `src/gui/AppLoop.cpp`
+- **.etherApply()** (10 connections) — `src/gui/App.hpp`
+- **.natApply()** (10 connections) — `src/gui/App.hpp`
+- **parseCommandLine()** (10 connections) — `src/gui/AppInit.cpp`
+- **prepareWorkstation()** (10 connections) — `src/gui/AppInit.cpp`
+- **.netUsbeeEnabled()** (9 connections) — `src/core/Machine.hpp`
+- **archiveCacheRoot()** (9 connections) — `src/gui/App.cpp`
+- **consumeSessionRequests()** (9 connections) — `src/gui/AppLoop.cpp`
+- **joyResolveRoles()** (9 connections) — `src/gui/JoyMap.cpp`
+- **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
+- **.setLoopback()** (8 connections) — `src/io/MidiAcia.hpp`
+- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
+- **fileExists()** (8 connections) — `src/gui/App.cpp`
+- **.open()** (7 connections) — `src/net/NatBackend.hpp`
+- **.disableNetUsbee()** (7 connections) — `src/core/Machine.hpp`
+- **archiveDisks()** (7 connections) — `src/gui/App.cpp`
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 319](Community_319.md) (3 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
-- [Community 216](Community_216.md) (1 shared connections)
-- [Community 445](Community_445.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 270](Community_270.md) (1 shared connections)
-- [Community 77](Community_77.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 541](Community_541.md) (54 shared connections)
+- [Community 474](Community_474.md) (37 shared connections)
+- [Community 757](Community_757.md) (31 shared connections)
+- [Community 236](Community_236.md) (15 shared connections)
+- [Community 1](Community_1.md) (14 shared connections)
+- [Community 94](Community_94.md) (13 shared connections)
+- [Community 40](Community_40.md) (10 shared connections)
+- [Community 151](Community_151.md) (9 shared connections)
+- [Community 292](Community_292.md) (8 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
+- [Community 89](Community_89.md) (7 shared connections)
+- [Community 51](Community_51.md) (6 shared connections)
 
 ## Source Files
 
-- `src/gui/ImGuiProbe.cpp`
-- `src/gui/ImGuiProbe.hpp`
-- `src/util/Log.cpp`
+- `CHANGELOG.md`
+- `docs/CASE_STUDIES.md`
+- `src/audio/Audio.hpp`
+- `src/audio/DriveSound.hpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/audio/MidiTimecode.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/core/Rewind.hpp`
+- `src/core/YM2149.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppConfig.hpp`
+- `src/gui/AppInit.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/HeatMapHarness.cpp`
+- `src/gui/JoyMap.cpp`
+- `src/headless/main_headless.cpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/MidiAcia.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 180 (41%)
+- INFERRED: 264 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

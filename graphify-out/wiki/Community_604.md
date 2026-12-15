@@ -1,10 +1,12 @@
 # Community 604
 
-> 11 nodes
+> 13 nodes
 
 ## Key Concepts
 
 - **YmDump** (11 connections) — `src/headless/YmDump.hpp`
+- **.capture()** (5 connections) — `src/headless/YmDump.hpp`
+- **.shapeWrites()** (2 connections) — `src/core/YM2149.hpp`
 - **.YmDump()** (2 connections) — `src/headless/YmDump.hpp`
 - **.save()** (2 connections) — `src/headless/YmDump.hpp`
 - **YM2149** (2 connections)
@@ -19,17 +21,18 @@
 ## Relationships
 
 - [Community 28](Community_28.md) (2 shared connections)
+- [Community 474](Community_474.md) (2 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
+- `src/core/YM2149.hpp`
 - `src/headless/YmDump.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

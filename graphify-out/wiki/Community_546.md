@@ -1,37 +1,38 @@
 # Community 546
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **arcade()** (10 connections) — `neostmegademo/caldera.c`
-- **final()** (9 connections) — `neostmegademo/caldera.c`
-- **caldera.c** (9 connections) — `neostmegademo/caldera.c`
-- **salve()** (8 connections) — `neostmegademo/caldera.c`
-- **I** (8 connections)
-- **choc()** (7 connections) — `neostmegademo/caldera.c`
-- **pilote()** (6 connections) — `neostmegademo/caldera.c`
-- **U** (5 connections)
-- **amiral()** (4 connections) — `neostmegademo/caldera.c`
-- **init()** (4 connections) — `neostmegademo/caldera.c`
-- **objet()** (4 connections) — `neostmegademo/caldera.c`
-- **patrouille()** (4 connections) — `neostmegademo/caldera.c`
-- **Pos** (4 connections)
+- **Reader** (17 connections) — `src/io/CompDisks.cpp`
+- **.skipValue()** (8 connections) — `src/io/CompDisks.cpp`
+- **.eat()** (6 connections) — `src/io/CompDisks.cpp`
+- **.str()** (6 connections) — `src/io/CompDisks.cpp`
+- **.ws()** (6 connections) — `src/io/CompDisks.cpp`
+- **.take()** (4 connections) — `src/io/CompDisks.cpp`
+- **.peek()** (4 connections) — `src/io/CompDisks.cpp`
+- **.utf8()** (3 connections) — `src/io/CompDisks.cpp`
+- **.atEnd()** (3 connections) — `src/io/CompDisks.cpp`
+- **.isSpace()** (2 connections) — `src/io/CompDisks.cpp`
+- **.digits()** (2 connections) — `src/io/CompDisks.cpp`
+- **.hex4()** (2 connections) — `src/io/CompDisks.cpp`
+- **size_t** (1 connections)
+- **i_** (1 connections) — `src/io/CompDisks.cpp`
 
 ## Relationships
 
-- [Community 391](Community_391.md) (6 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 282](Community_282.md) (2 shared connections)
+- [Community 212](Community_212.md) (9 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 300](Community_300.md) (1 shared connections)
 
 ## Source Files
 
-- `neostmegademo/caldera.c`
+- `src/io/CompDisks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 38 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

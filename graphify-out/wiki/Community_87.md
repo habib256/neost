@@ -1,61 +1,71 @@
 # Community 87
 
-> 80 nodes
+> 79 nodes
 
 ## Key Concepts
 
-- **MMU040** (44 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **MMU** (18 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **MMU040.cpp** (17 connections) — `extern/moira/Moira/MMU/MMU040.cpp`
-- **Atc040Entry** (12 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.translate()** (11 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcFind()** (9 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **MMU.h** (9 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **MMU040.h** (8 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **MMUModel** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.translateSlow()** (7 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.peek()** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.translate()** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.peek()** (6 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.testTT()** (6 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **TTResult** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcInsert()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.test()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.pageMask()** (5 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.atcAccess()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcSet()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.pageMask()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcFlushPage()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.reset()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.walk()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.isEnabled()** (4 connections) — `extern/moira/Moira/MMU/MMU.h`
-- *... and 55 more nodes in this community*
+- **.read8Slow()** (29 connections) — `src/core/Bus.hpp`
+- **.normalizeAddress()** (27 connections) — `src/core/Bus.hpp`
+- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
+- **.busFault()** (23 connections) — `src/core/Bus.hpp`
+- **.peek8()** (21 connections) — `src/core/Bus.hpp`
+- **.write8Slow()** (20 connections) — `src/core/Bus.hpp`
+- **.wide32()** (20 connections) — `src/core/Bus.hpp`
+- **.peekMapped8()** (17 connections) — `src/core/Bus.hpp`
+- **.dmaWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
+- **.busFaultN()** (15 connections) — `src/core/Bus.hpp`
+- **.busFaultNSlow()** (13 connections) — `src/core/Bus.hpp`
+- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
+- **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
+- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
+- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
+- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
+- **.addressMask()** (10 connections) — `src/core/Bus.hpp`
+- **DmaSound::fifoRefill()** (10 connections) — `src/core/DmaSound.cpp`
+- **drawBitmapExplorer()** (10 connections) — `src/gui/DebugWindows.cpp`
+- **.heatNoteHostRange()** (9 connections) — `src/core/Bus.hpp`
+- **.protectedBusCycle()** (9 connections) — `src/core/Bus.hpp`
+- **.cartPortSelect()** (9 connections) — `src/core/Bus.hpp`
+- **Bus::heatLocate()** (9 connections) — `src/core/Bus.cpp`
+- *... and 54 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (23 shared connections)
-- [Community 16](Community_16.md) (15 shared connections)
-- [Community 284](Community_284.md) (9 shared connections)
-- [Community 127](Community_127.md) (4 shared connections)
-- [Community 63](Community_63.md) (1 shared connections)
-- [Community 549](Community_549.md) (1 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 14](Community_14.md) (55 shared connections)
+- [Community 9](Community_9.md) (33 shared connections)
+- [Community 405](Community_405.md) (28 shared connections)
+- [Community 474](Community_474.md) (16 shared connections)
+- [Community 27](Community_27.md) (12 shared connections)
+- [Community 81](Community_81.md) (11 shared connections)
+- [Community 574](Community_574.md) (10 shared connections)
+- [Community 18](Community_18.md) (7 shared connections)
+- [Community 130](Community_130.md) (6 shared connections)
+- [Community 723](Community_723.md) (5 shared connections)
+- [Community 548](Community_548.md) (5 shared connections)
+- [Community 48](Community_48.md) (5 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
-- `extern/moira/Moira/MMU/MMU.h`
-- `extern/moira/Moira/MMU/MMU030.h`
-- `extern/moira/Moira/MMU/MMU040.cpp`
-- `extern/moira/Moira/MMU/MMU040.h`
-- `extern/moira/Moira/Moira.cpp`
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
+- `docs/MAME_DIVERGENCES.md`
+- `docs/PERFORMANCE.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/DmaSound.cpp`
+- `src/core/Shifter.hpp`
+- `src/gui/DebugWindows.cpp`
+- `src/io/Nova.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 167 (90%)
-- INFERRED: 18 (10%)
+- EXTRACTED: 167 (35%)
+- INFERRED: 304 (65%)
 - AMBIGUOUS: 0 (0%)
 
 ---

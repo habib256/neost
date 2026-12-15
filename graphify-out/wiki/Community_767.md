@@ -1,25 +1,28 @@
 # Community 767
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Event** (4 connections) — `src/audio/GmSynth.hpp`
-- **cycle** (1 connections) — `src/audio/GmSynth.hpp`
-- **len** (1 connections) — `src/audio/GmSynth.hpp`
-- **msg** (1 connections) — `src/audio/GmSynth.hpp`
+- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
+- **_flopwr_twice_prg()** (3 connections) — `tools/run_libretro.py`
+- **until()** (1 connections) — `tools/run_libretro.py`
+- **Flopwr de `first` (piste 79, face 1, secteur 9) du lecteur `dev`, « ONE! » à…** (1 connections) — `tools/run_libretro.py`
+- **Écritures jetées puis gardées en cours de partie, en A puis en B : la copie…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 646](Community_646.md) (3 shared connections)
+- [Community 65](Community_65.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/GmSynth.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

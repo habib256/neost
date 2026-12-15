@@ -1,12 +1,11 @@
 # Community 252
 
-> 78 nodes
+> 75 nodes
 
 ## Key Concepts
 
 - **run_steem.py** (35 connections) — `tools/run_steem.py`
 - **run_fat32.py** (25 connections) — `tools/run_fat32.py`
-- **steem()** (15 connections) — `tools/run_steem.py`
 - **steem_timing.py** (14 connections) — `tools/steem_timing.py`
 - **Asm** (12 connections) — `tools/steem_timing.py`
 - **main()** (11 connections) — `tools/run_fat32.py`
@@ -29,35 +28,35 @@
 - **run()** (4 connections) — `tools/run_fat32.py`
 - **skip()** (4 connections) — `tools/run_fat32.py`
 - **compare()** (4 connections) — `tools/run_steem.py`
-- *... and 53 more nodes in this community*
+- **signature()** (4 connections) — `tools/run_steem.py`
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [Community 19](Community_19.md) (16 shared connections)
-- [Community 565](Community_565.md) (12 shared connections)
-- [Community 3](Community_3.md) (9 shared connections)
-- [Community 113](Community_113.md) (7 shared connections)
-- [Community 245](Community_245.md) (5 shared connections)
-- [Community 23](Community_23.md) (4 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
+- [Community 565](Community_565.md) (18 shared connections)
+- [Community 301](Community_301.md) (9 shared connections)
+- [Community 3](Community_3.md) (8 shared connections)
+- [Community 113](Community_113.md) (8 shared connections)
+- [Community 244](Community_244.md) (3 shared connections)
+- [Community 23](Community_23.md) (3 shared connections)
+- [Community 100](Community_100.md) (3 shared connections)
 - [Community 327](Community_327.md) (2 shared connections)
-- [Community 114](Community_114.md) (2 shared connections)
 - [Community 65](Community_65.md) (2 shared connections)
-- [Community 478](Community_478.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
 - [Community 42](Community_42.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/check_compare_titles.py`
-- `tools/libretro_frontend.py`
 - `tools/run_fat32.py`
 - `tools/run_steem.py`
 - `tools/steem_timing.py`
 
 ## Audit Trail
 
-- EXTRACTED: 191 (95%)
-- INFERRED: 11 (5%)
+- EXTRACTED: 184 (97%)
+- INFERRED: 6 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

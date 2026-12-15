@@ -1,13 +1,11 @@
 # Community 67
 
-> 38 nodes
+> 36 nodes
 
 ## Key Concepts
 
 - **StxImage** (74 connections) — `src/io/StxImage.hpp`
 - **.copyBaseTo()** (4 connections) — `src/io/StxImage.hpp`
-- **.overlayBytes()** (4 connections) — `src/io/StxImage.hpp`
-- **2026-11-25 — Écritures des disquettes protégées dans l'état** (4 connections) — `CHANGELOG.md`
 - **.adoptCompanion()** (2 connections) — `src/io/StxImage.hpp`
 - **.parseStt()** (2 connections) — `src/io/StxImage.hpp`
 - **Positionnement : un cœur ST qui n'est pas Hatari** (2 connections) — `docs/LIBRETRO.md`
@@ -29,7 +27,9 @@
 - **FLAG_LOST_DATA** (1 connections) — `src/io/StxImage.hpp`
 - **FLAG_RECORD_TYPE** (1 connections) — `src/io/StxImage.hpp`
 - **FLAG_RNF** (1 connections) — `src/io/StxImage.hpp`
-- *... and 13 more nodes in this community*
+- **FLAG_VARIABLE_TIME** (1 connections) — `src/io/StxImage.hpp`
+- **hostCompanion_** (1 connections) — `src/io/StxImage.hpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
@@ -37,25 +37,24 @@
 - [Community 412](Community_412.md) (10 shared connections)
 - [Community 583](Community_583.md) (6 shared connections)
 - [Community 619](Community_619.md) (4 shared connections)
-- [Community 175](Community_175.md) (3 shared connections)
-- [Community 49](Community_49.md) (3 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 574](Community_574.md) (2 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 - [Community 57](Community_57.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 723](Community_723.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
 - [Community 575](Community_575.md) (1 shared connections)
 - [Community 303](Community_303.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `docs/LIBRETRO.md`
 - `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 73 (85%)
-- INFERRED: 13 (15%)
+- EXTRACTED: 72 (90%)
+- INFERRED: 8 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

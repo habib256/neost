@@ -1,9 +1,10 @@
 # Community 244
 
-> 58 nodes
+> 59 nodes
 
 ## Key Concepts
 
+- **os** (112 connections)
 - **make_hd_image.py** (26 connections) — `tools/make_hd_image.py`
 - **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
 - **run_falcon_ide.py** (23 connections) — `tools/run_falcon_ide.py`
@@ -28,23 +29,22 @@
 - **read_fat16_file()** (5 connections) — `tools/make_hd_image.py`
 - **probed()** (5 connections) — `tools/run_falcon_ide.py`
 - **judge()** (5 connections) — `tools/run_falcon_state.py`
-- **main()** (5 connections) — `tools/run_falcon_state.py`
-- *... and 33 more nodes in this community*
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [Community 19](Community_19.md) (25 shared connections)
-- [Community 565](Community_565.md) (23 shared connections)
-- [Community 3](Community_3.md) (11 shared connections)
-- [Community 245](Community_245.md) (10 shared connections)
-- [Community 204](Community_204.md) (9 shared connections)
+- [Community 565](Community_565.md) (50 shared connections)
+- [Community 301](Community_301.md) (21 shared connections)
+- [Community 3](Community_3.md) (15 shared connections)
+- [Community 204](Community_204.md) (14 shared connections)
+- [Community 39](Community_39.md) (10 shared connections)
+- [Community 61](Community_61.md) (8 shared connections)
+- [Community 19](Community_19.md) (8 shared connections)
+- [Community 30](Community_30.md) (7 shared connections)
+- [Community 38](Community_38.md) (7 shared connections)
 - [Community 65](Community_65.md) (6 shared connections)
-- [Community 318](Community_318.md) (3 shared connections)
-- [Community 646](Community_646.md) (3 shared connections)
-- [Community 327](Community_327.md) (3 shared connections)
-- [Community 485](Community_485.md) (2 shared connections)
-- [Community 117](Community_117.md) (2 shared connections)
-- [Community 114](Community_114.md) (2 shared connections)
+- [Community 100](Community_100.md) (5 shared connections)
+- [Community 646](Community_646.md) (4 shared connections)
 
 ## Source Files
 
@@ -56,7 +56,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 210 (100%)
+- EXTRACTED: 314 (100%)
 - INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 

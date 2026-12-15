@@ -1,12 +1,11 @@
 # Community 262
 
-> 20 nodes
+> 19 nodes
 
 ## Key Concepts
 
 - **EventRig** (13 connections) — `tests/fdc_timing_logic.cpp`
 - **CpuRig** (13 connections) — `tests/fdc_timing_logic.cpp`
-- **.CpuRig()** (4 connections) — `tests/fdc_timing_logic.cpp`
 - **Bus** (2 connections)
 - **Fdc** (2 connections)
 - **Mfp** (2 connections)
@@ -27,11 +26,10 @@
 
 ## Relationships
 
-- [Community 723](Community_723.md) (2 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 - [Community 474](Community_474.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
@@ -39,8 +37,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 27 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 26 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---
