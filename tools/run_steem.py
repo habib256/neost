@@ -230,6 +230,13 @@ def steem(machine, work, output, folder, mire="bars"):
             raise RuntimeError("No video from Steem")
         at(f"frame {core.frame[0]}x{core.frame[1]}")
         core.write_ppm(output)
+        if mire == "timing":
+            # Interruptions servies, lues dans la RAM du cœur : disent pourquoi une image
+            # resterait sans bascule (Timer B ou HBL jamais servis).
+            if core.lib.retro_get_memory_data(2) and core.lib.retro_get_memory_size(2):
+                print("Steem timing counters:", steem_timing.counters(core.ram()), flush=True)
+            else:
+                print("Steem timing counters: system RAM not exposed by the core", flush=True)
     finally:
         at("retro_deinit")
         core.close()
