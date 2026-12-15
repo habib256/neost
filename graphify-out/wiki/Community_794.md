@@ -1,24 +1,29 @@
 # Community 794
 
-> 2 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **EM_JS()** (2 connections) — `src/web/main_web.cpp`
-- **neost_jspi_start_loop** (1 connections)
+- **.out()** (7 connections) — `src/net/HayesModem.hpp`
+- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
+- **toSt_** (2 connections) — `src/net/HayesModem.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 290](Community_290.md) (4 shared connections)
+- [Community 56](Community_56.md) (2 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (60%)
+- INFERRED: 4 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

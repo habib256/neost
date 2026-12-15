@@ -1,30 +1,29 @@
 # Community 734
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **boot_failure_floppy()** (6 connections) — `tools/run_libretro.py`
-- **case_tos_fallback_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_netplay_join_after_tos_fallback()** (4 connections) — `tools/run_libretro.py`
-- **play()** (1 connections) — `tools/run_libretro.py`
-- **Disquette qui devait démarrer seule (\\AUTO) et laisse la machine au bureau.** (1 connections) — `tools/run_libretro.py`
-- **Repli de TOS sous anticipation, entre deux ROM de même version (EmuTOS FR et…** (1 connections) — `tools/run_libretro.py`
-- **Invité qui rejoint après le repli de TOS de l'hôte : même version, autre ROM —…** (1 connections) — `tools/run_libretro.py`
+- **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
+- **.sel()** (4 connections) — `src/io/StePads.hpp`
+- **.readDirections()** (3 connections) — `src/io/StePads.hpp`
+- **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
+- **.stickData()** (2 connections) — `src/io/StePads.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (6 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
+- [Community 106](Community_106.md) (5 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (82%)
+- INFERRED: 2 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

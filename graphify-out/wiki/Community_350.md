@@ -4,50 +4,52 @@
 
 ## Key Concepts
 
-- **Fpu** (55 connections) — `src/io/Fpu.hpp`
-- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
-- **.trace()** (2 connections) — `src/io/Fpu.hpp`
-- **.stateValid()** (2 connections) — `src/io/Fpu.hpp`
-- **BASE** (1 connections) — `src/io/Fpu.hpp`
-- **buf_** (1 connections) — `src/io/Fpu.hpp`
-- **bufIn_** (1 connections) — `src/io/Fpu.hpp`
-- **bufLen_** (1 connections) — `src/io/Fpu.hpp`
-- **bufPos_** (1 connections) — `src/io/Fpu.hpp`
-- **cmd_** (1 connections) — `src/io/Fpu.hpp`
-- **END** (1 connections) — `src/io/Fpu.hpp`
-- **excVector_** (1 connections) — `src/io/Fpu.hpp`
-- **fp_** (1 connections) — `src/io/Fpu.hpp`
-- **fpcr_** (1 connections) — `src/io/Fpu.hpp`
-- **fpiar_** (1 connections) — `src/io/Fpu.hpp`
-- **fpsr_** (1 connections) — `src/io/Fpu.hpp`
-- **latch_** (1 connections) — `src/io/Fpu.hpp`
-- **pad0_** (1 connections) — `src/io/Fpu.hpp`
-- **pad1_** (1 connections) — `src/io/Fpu.hpp`
-- **pad2_** (1 connections) — `src/io/Fpu.hpp`
-- **pad3_** (1 connections) — `src/io/Fpu.hpp`
-- **present** (1 connections) — `src/io/Fpu.hpp`
-- **response_** (1 connections) — `src/io/Fpu.hpp`
-- **traceCount_** (1 connections) — `src/io/Fpu.hpp`
+- **DriveSound** (30 connections) — `src/audio/DriveSound.hpp`
+- **.init()** (6 connections) — `src/audio/DriveSound.hpp`
+- **.shutdown()** (4 connections) — `src/audio/DriveSound.hpp`
+- **.~DriveSound()** (3 connections) — `src/audio/DriveSound.hpp`
+- **.shutdown()** (2 connections) — `src/audio/DriveSound.hpp`
+- **.setGain()** (2 connections) — `src/audio/DriveSound.hpp`
+- **.setMotor()** (2 connections) — `src/audio/DriveSound.hpp`
+- **.setSpeed()** (2 connections) — `src/audio/DriveSound.hpp`
+- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
+- **.DriveSound()** (1 connections) — `src/audio/DriveSound.hpp`
+- **.operator=()** (1 connections) — `src/audio/DriveSound.hpp`
+- **string** (1 connections)
+- **array** (1 connections)
+- **atomic** (1 connections)
+- **device_** (1 connections) — `src/audio/DriveSound.hpp`
+- **enabled_** (1 connections) — `src/audio/DriveSound.hpp`
+- **events_** (1 connections) — `src/audio/DriveSound.hpp`
+- **gain_** (1 connections) — `src/audio/DriveSound.hpp`
+- **kEventCapacity** (1 connections) — `src/audio/DriveSound.hpp`
+- **mixer_** (1 connections) — `src/audio/DriveSound.hpp`
+- **motor_** (1 connections) — `src/audio/DriveSound.hpp`
+- **read_** (1 connections) — `src/audio/DriveSound.hpp`
+- **speed_** (1 connections) — `src/audio/DriveSound.hpp`
+- **write_** (1 connections) — `src/audio/DriveSound.hpp`
 
 ## Relationships
 
-- [Community 153](Community_153.md) (23 shared connections)
-- [Community 658](Community_658.md) (3 shared connections)
-- [Community 604](Community_604.md) (2 shared connections)
-- [Community 644](Community_644.md) (2 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
-- [Community 723](Community_723.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 141](Community_141.md) (3 shared connections)
+- [Community 658](Community_658.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `src/audio/DriveSound.cpp`
+- `src/audio/DriveSound.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 53 (91%)
-- INFERRED: 5 (9%)
+- EXTRACTED: 34 (81%)
+- INFERRED: 8 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

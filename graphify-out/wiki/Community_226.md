@@ -1,67 +1,52 @@
 # Community 226
 
-> 38 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
-- **InputCallbacks.cpp** (20 connections) — `src/gui/InputCallbacks.cpp`
-- **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
-- **KeyboardWindow.cpp** (12 connections) — `src/gui/KeyboardWindow.cpp`
-- **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
-- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
-- **App::toggleFullscreen()** (8 connections) — `src/gui/App.cpp`
-- **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
-- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
-- **GLFWwindow** (7 connections)
-- **.device()** (6 connections) — `src/io/Isp1160.hpp`
-- **onKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **onMouseButton()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **hostButtonDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
-- **hostKeyDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
-- **drawArrow()** (5 connections) — `src/gui/KeyboardWindow.cpp`
-- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
-- **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
-- **hostSetCursorMode()** (4 connections) — `src/gui/InputCallbacks.cpp`
-- **hostWindowFocused()** (4 connections) — `src/gui/InputCallbacks.cpp`
-- **KeyboardWindow.hpp** (4 connections) — `src/gui/KeyboardWindow.hpp`
-- **cfloat** (4 connections)
-- *... and 13 more nodes in this community*
+- **Moteur et musique** (6 connections) — `neostmegademo/VERSION-10MIN.md`
+- **NeoST Megademo** (6 connections) — `neostmegademo/VERSION-10MIN.md`
+- **NeoST Megademo — Inside the Atari** (5 connections) — `neostmegademo/PLAN.md`
+- **neostmegademo/README.md** (5 connections) — `neostmegademo/README.md`
+- **NeoST Megademo — bilan des demandes** (4 connections) — `neostmegademo/BILAN.md`
+- **PLAN.md** (3 connections) — `neostmegademo/PLAN.md`
+- **NeoST Megademo** (3 connections) — `neostmegademo/README.md`
+- **VERSION-10MIN.md** (3 connections) — `neostmegademo/VERSION-10MIN.md`
+- **BILAN.md** (2 connections) — `neostmegademo/BILAN.md`
+- **ORIGINAL.md** (2 connections) — `neostmegademo/ORIGINAL.md`
+- **Choix conservés** (1 connections) — `neostmegademo/BILAN.md`
+- **Limites** (1 connections) — `neostmegademo/BILAN.md`
+- **Version dix minutes** (1 connections) — `neostmegademo/BILAN.md`
+- **Sommarhack-2025** (1 connections) — `neostmegademo/ORIGINAL.md`
+- **Histoire et montage** (1 connections) — `neostmegademo/PLAN.md`
+- **Ordre de reprise et critères de sortie** (1 connections) — `neostmegademo/PLAN.md`
+- **Priorité 1 — Une carte mère crédible** (1 connections) — `neostmegademo/PLAN.md`
+- **Priorité 2 — Animaux en véritable 3D animée** (1 connections) — `neostmegademo/PLAN.md`
+- **Build from this directory** (1 connections) — `neostmegademo/README.md`
+- **Source map** (1 connections) — `neostmegademo/README.md`
+- **Animaux** (1 connections) — `neostmegademo/VERSION-10MIN.md`
+- **Caldeira** (1 connections) — `neostmegademo/VERSION-10MIN.md`
+- **Construction et vérification** (1 connections) — `neostmegademo/VERSION-10MIN.md`
+- **Corniche et fontes** (1 connections) — `neostmegademo/VERSION-10MIN.md`
+- **Hommages** (1 connections) — `neostmegademo/VERSION-10MIN.md`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (21 shared connections)
-- [Community 541](Community_541.md) (6 shared connections)
-- [Community 32](Community_32.md) (5 shared connections)
-- [Community 750](Community_750.md) (5 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 216](Community_216.md) (4 shared connections)
-- [Community 1](Community_1.md) (3 shared connections)
-- [Community 212](Community_212.md) (3 shared connections)
-- [Community 183](Community_183.md) (3 shared connections)
-- [Community 745](Community_745.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 296](Community_296.md) (2 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/InputCallbacks.cpp`
-- `src/gui/KeyboardWindow.cpp`
-- `src/gui/KeyboardWindow.hpp`
-- `src/io/Isp1160.hpp`
-- `src/util/DesktopPointer.hpp`
+- `neostmegademo/BILAN.md`
+- `neostmegademo/ORIGINAL.md`
+- `neostmegademo/PLAN.md`
+- `neostmegademo/README.md`
+- `neostmegademo/VERSION-10MIN.md`
 
 ## Audit Trail
 
-- EXTRACTED: 81 (53%)
-- INFERRED: 71 (47%)
+- EXTRACTED: 29 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

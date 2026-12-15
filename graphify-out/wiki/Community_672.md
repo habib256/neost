@@ -1,46 +1,28 @@
 # Community 672
 
-> 15 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **ImageKey.hpp** (13 connections) — `src/util/ImageKey.hpp`
-- **privateCopy()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
-- **neostSaveDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **resolveForeignDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **insideSaveDir()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **hashImageBytes()** (7 connections) — `src/util/ImageKey.hpp`
-- **provisionSaveFloppy()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **writeSaveFloppy()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **imageKey()** (5 connections) — `src/util/ImageKey.hpp`
-- **imageNameHash()** (5 connections) — `src/util/ImageKey.hpp`
-- **2026-11-30 — libretro : reprise d'état sous Windows** (3 connections) — `CHANGELOG.md`
-- **path** (2 connections)
-- **string** (2 connections)
-- **size_t** (1 connections)
+- **Relevés du port sur le commit de code `ea55549d`** (6 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Doubles fautes déjà présentes dans les deux cœurs** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Débit sur le poste macOS arm64** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Parcours Pacemaker sur STE** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Retours d'exception dans la collection** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Verdict du comparatif avec le parent** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (16 shared connections)
-- [Community 545](Community_545.md) (7 shared connections)
-- [Community 214](Community_214.md) (6 shared connections)
-- [Community 235](Community_235.md) (5 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 750](Community_750.md) (3 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 671](Community_671.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/libretro/neost_libretro.cpp`
-- `src/util/ImageKey.hpp`
+- `docs/MIGRATION_MOIRA_070.md`
 
 ## Audit Trail
 
-- EXTRACTED: 56 (81%)
-- INFERRED: 13 (19%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

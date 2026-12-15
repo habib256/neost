@@ -4,24 +4,26 @@
 
 ## Key Concepts
 
-- **Entry** (5 connections) — `src/util/AviWriter.hpp`
-- **flags** (1 connections) — `src/util/AviWriter.hpp`
-- **id** (1 connections) — `src/util/AviWriter.hpp`
-- **offset** (1 connections) — `src/util/AviWriter.hpp`
-- **size** (1 connections) — `src/util/AviWriter.hpp`
+- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
+- **ABS** (1 connections) — `src/io/Ikbd.hpp`
+- **CURSOR** (1 connections) — `src/io/Ikbd.hpp`
+- **OFF** (1 connections) — `src/io/Ikbd.hpp`
+- **REL** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 325](Community_325.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 799](Community_799.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/AviWriter.hpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (86%)
+- INFERRED: 1 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

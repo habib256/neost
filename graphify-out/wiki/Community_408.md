@@ -1,47 +1,42 @@
 # Community 408
 
-> 19 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **SampleRing** (17 connections) — `src/audio/SampleRing.hpp`
-- **.render()** (7 connections) — `src/audio/Audio.hpp`
-- **StereoClock** (6 connections) — `src/audio/SampleRing.hpp`
-- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.pullAdaptiveStereo()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.pull()** (3 connections) — `src/audio/SampleRing.hpp`
-- **.push()** (3 connections) — `src/audio/SampleRing.hpp`
-- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
-- **atomic** (1 connections)
-- **vector** (1 connections)
-- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
-- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
-- **r_** (1 connections) — `src/audio/SampleRing.hpp`
-- **gain** (1 connections) — `src/audio/SampleRing.hpp`
-- **phase** (1 connections) — `src/audio/SampleRing.hpp`
-- **speed** (1 connections) — `src/audio/SampleRing.hpp`
-- **w_** (1 connections) — `src/audio/SampleRing.hpp`
+- **SoftFloatDecimal.hpp** (20 connections) — `src/io/SoftFloatDecimal.hpp`
+- **toDecimalRaw()** (18 connections) — `src/io/SoftFloatDecimal.hpp`
+- **fromDecimalRaw()** (13 connections) — `src/io/SoftFloatDecimal.hpp`
+- **Status** (11 connections)
+- **div128by128()** (9 connections) — `src/io/SoftFloatDecimal.hpp`
+- **mul128by128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
+- **tentoint128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
+- **mul128by128round()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
+- **toPacked()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
+- **fromDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
+- **fromPacked()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
+- **toDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
+- **float128toint64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
+- **round128to64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
+- **mul128To256()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
+- **setRoundingMode()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
+- **mul128By64To192()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
+- **tentointdec()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
 
 ## Relationships
 
-- [Community 94](Community_94.md) (4 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 195](Community_195.md) (2 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 15](Community_15.md) (34 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 580](Community_580.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.hpp`
-- `src/audio/SampleRing.hpp`
+- `src/io/SoftFloatDecimal.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (71%)
-- INFERRED: 10 (29%)
+- EXTRACTED: 59 (71%)
+- INFERRED: 24 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

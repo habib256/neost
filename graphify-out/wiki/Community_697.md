@@ -1,36 +1,31 @@
 # Community 697
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **15. E/S : imprimante, joypads, joysticks — `Machine.cpp`, `StePads.hpp`, `JoystickInput.hpp` ↔ `psg.c`, `printer.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.parallelPortRead()** (4 connections) — `src/core/Machine.hpp`
-- **.setParallelJoysticks()** (4 connections) — `src/core/Machine.hpp`
-- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
+- **retro_load_game_special()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **data** (1 connections) — `src/libretro/libretro.h`
+- **meta** (1 connections) — `src/libretro/libretro.h`
+- **path** (1 connections) — `src/libretro/libretro.h`
+- **size** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
-- [Community 268](Community_268.md) (1 shared connections)
-- [Community 106](Community_106.md) (1 shared connections)
+- [Community 545](Community_545.md) (2 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/core/Machine.hpp`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (60%)
-- INFERRED: 6 (40%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

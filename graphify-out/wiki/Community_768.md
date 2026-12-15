@@ -1,24 +1,25 @@
 # Community 768
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_vfs_interface_info** (3 connections) — `src/libretro/libretro.h`
-- **iface** (1 connections) — `src/libretro/libretro.h`
-- **required_interface_version** (1 connections) — `src/libretro/libretro.h`
+- **Checks** (4 connections) — `tests/fdc_acsi_logic.cpp`
+- **.expect()** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **count** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_acsi_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/fdc_acsi_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

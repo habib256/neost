@@ -1,63 +1,78 @@
 # Community 10
 
-> 138 nodes
+> 256 nodes
 
 ## Key Concepts
 
 - **Machine** (347 connections) — `src/core/Machine.hpp`
-- **Machine::syncDsp()** (9 connections) — `src/core/Machine.cpp`
-- **.breakHit()** (6 connections) — `src/io/Dsp56001.hpp`
-- **.dspCycleAt()** (6 connections) — `src/core/Machine.hpp`
-- **Machine::applyDspReset()** (6 connections) — `src/core/Machine.cpp`
-- **.debugBreakHit()** (5 connections) — `src/core/Machine.hpp`
-- **Machine::powerOnDsp()** (5 connections) — `src/core/Machine.cpp`
-- **.setRs232LineSink()** (5 connections) — `src/core/Machine.hpp`
-- **Rattrapage du DSP : ce qui coûtait, ce qui a été allégé (2026-12-10)** (5 connections) — `docs/PERFORMANCE.md`
-- **.applyDspReset()** (4 connections) — `src/core/Machine.hpp`
-- **.armDspSlice()** (4 connections) — `src/core/Machine.hpp`
-- **.setPortALineSink()** (4 connections) — `src/core/YM2149.hpp`
-- **vector** (4 connections)
-- **.setResetLine()** (3 connections) — `src/io/Dsp56001.hpp`
-- **.closePrinterFile()** (3 connections) — `src/core/Machine.hpp`
-- **.~Machine()** (3 connections) — `src/core/Machine.hpp`
-- **.powerOn()** (2 connections) — `src/io/Dsp56001.hpp`
-- **.installSchedulerCallbacks()** (2 connections) — `src/core/Machine.hpp`
-- **.onRender()** (2 connections) — `src/core/Machine.hpp`
-- **.onTbiEdge()** (2 connections) — `src/core/Machine.hpp`
-- **.romFingerprint()** (2 connections) — `src/core/Machine.hpp`
-- **.wireCrossbar()** (2 connections) — `src/core/Machine.hpp`
-- **.setFalconAudioIn()** (2 connections) — `src/core/Machine.hpp`
-- **.setFalconMic()** (2 connections) — `src/core/Machine.hpp`
-- **function** (2 connections)
-- *... and 113 more nodes in this community*
+- **Machine.cpp** (110 connections) — `src/core/Machine.cpp`
+- **.reconfigure()** (52 connections) — `src/core/Machine.hpp`
+- **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
+- **Machine::Machine()** (25 connections) — `src/core/Machine.cpp`
+- **.stateMatchesSession_()** (24 connections) — `src/core/Machine.hpp`
+- **Machine::wireCrossbar()** (23 connections) — `src/core/Machine.cpp`
+- **.loadStateWithMedia()** (21 connections) — `src/core/Machine.hpp`
+- **.scheduleFrameEvents()** (19 connections) — `src/core/Machine.hpp`
+- **.retargetTimerB()** (18 connections) — `src/core/Machine.hpp`
+- **size_t** (16 connections)
+- **.setClocks()** (13 connections) — `src/core/Machine.hpp`
+- **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
+- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
+- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
+- **stateCrc32()** (11 connections) — `src/core/Machine.cpp`
+- **.desktopMouseMove()** (10 connections) — `src/core/Machine.hpp`
+- **.setPrinterFile()** (10 connections) — `src/core/Machine.hpp`
+- **.stateWithMediaConfig()** (10 connections) — `src/core/Machine.hpp`
+- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
+- **Machine::runFrame()** (10 connections) — `src/core/Machine.cpp`
+- **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
+- **.armTbiEdge()** (9 connections) — `src/core/Machine.hpp`
+- **.lineStartAt_()** (9 connections) — `src/core/Machine.hpp`
+- **.onTbiPulseMode()** (9 connections) — `src/core/Machine.hpp`
+- *... and 231 more nodes in this community*
 
 ## Relationships
 
-- [Community 32](Community_32.md) (43 shared connections)
-- [Community 175](Community_175.md) (23 shared connections)
-- [Community 212](Community_212.md) (21 shared connections)
-- [Community 541](Community_541.md) (17 shared connections)
-- [Community 165](Community_165.md) (17 shared connections)
-- [Community 183](Community_183.md) (11 shared connections)
-- [Community 59](Community_59.md) (8 shared connections)
-- [Community 230](Community_230.md) (8 shared connections)
-- [Community 24](Community_24.md) (7 shared connections)
-- [Community 370](Community_370.md) (6 shared connections)
-- [Community 54](Community_54.md) (6 shared connections)
-- [Community 27](Community_27.md) (6 shared connections)
+- [Community 541](Community_541.md) (66 shared connections)
+- [Community 6](Community_6.md) (55 shared connections)
+- [Community 292](Community_292.md) (28 shared connections)
+- [Community 24](Community_24.md) (28 shared connections)
+- [Community 27](Community_27.md) (26 shared connections)
+- [Community 474](Community_474.md) (24 shared connections)
+- [Community 165](Community_165.md) (20 shared connections)
+- [Community 803](Community_803.md) (18 shared connections)
+- [Community 230](Community_230.md) (17 shared connections)
+- [Community 5](Community_5.md) (12 shared connections)
+- [Community 47](Community_47.md) (11 shared connections)
+- [Community 381](Community_381.md) (10 shared connections)
 
 ## Source Files
 
-- `docs/PERFORMANCE.md`
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/TT_BRINGUP.md`
+- `src/core/Blitter.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
+- `src/core/FalconTrace.hpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/Shifter.hpp`
 - `src/core/YM2149.hpp`
+- `src/gui/PrinterWindow.cpp`
+- `src/headless/TtLan.cpp`
+- `src/io/CdRom.hpp`
 - `src/io/Dsp56001.hpp`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 327 (80%)
-- INFERRED: 80 (20%)
+- EXTRACTED: 609 (58%)
+- INFERRED: 433 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

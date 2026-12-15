@@ -1,47 +1,35 @@
 # Community 604
 
-> 10 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
-- **.fixBools()** (8 connections) — `src/core/StateArchive.hpp`
-- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
-- **.fixSerializedBools()** (4 connections) — `src/io/Fpu.hpp`
-- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
-- **tag** (1 connections) — `src/core/Bus.hpp`
-- **valid** (1 connections) — `src/core/Bus.hpp`
-- **value** (1 connections) — `src/core/Bus.hpp`
-- **StateArchive** (1 connections)
-- **StateArchive** (1 connections)
+- **time_t** (8 connections)
+- **utcOffset()** (7 connections) — `src/core/NfHostFs.cpp`
+- **.dateTime()** (6 connections) — `src/core/NfHostFs.cpp`
+- **hostLocalTime()** (5 connections) — `src/core/NfHostFs.cpp`
+- **hostUtcOffset()** (4 connections) — `src/core/NfHostFs.cpp`
+- **packDosTime()** (4 connections) — `src/core/NfHostFs.cpp`
+- **tm** (4 connections)
+- **hostLocalTime()** (3 connections) — `src/core/NfHostFs.win.hpp`
+- **hostUtcOffset()** (3 connections) — `src/core/NfHostFs.win.hpp`
 
 ## Relationships
 
-- [Community 350](Community_350.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 106](Community_106.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 242](Community_242.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 258](Community_258.md) (1 shared connections)
-- [Community 782](Community_782.md) (1 shared connections)
+- [Community 79](Community_79.md) (8 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
+- [Community 655](Community_655.md) (1 shared connections)
+- [Community 201](Community_201.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Bus.hpp`
-- `src/core/StateArchive.hpp`
-- `src/io/Fpu.hpp`
-- `src/io/StePads.hpp`
+- `src/core/NfHostFs.cpp`
+- `src/core/NfHostFs.win.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (37%)
-- INFERRED: 17 (63%)
+- EXTRACTED: 28 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

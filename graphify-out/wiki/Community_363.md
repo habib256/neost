@@ -1,43 +1,51 @@
 # Community 363
 
-> 14 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **whenUnparked()** (17 connections) — `src/web/main_web.cpp`
-- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
-- **Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30)** (5 connections) — `CHANGELOG.md`
-- **announceDriveA()** (4 connections) — `src/web/main_web.cpp`
-- **neost_hard_reset()** (4 connections) — `src/web/main_web.cpp`
-- **neost_load_state()** (4 connections) — `src/web/main_web.cpp`
-- **neost_mount_disk()** (4 connections) — `src/web/main_web.cpp`
-- **neost_reset()** (4 connections) — `src/web/main_web.cpp`
-- **neost_insert_cd()** (3 connections) — `src/web/main_web.cpp`
-- **neost_press_port_button()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_cart_key()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_dongles()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_joy_deadzone()** (3 connections) — `src/web/main_web.cpp`
-- **function** (2 connections)
+- **artwork.py** (14 connections) — `neostmegademo/artwork.py`
+- **showgen.py** (14 connections) — `neostmegademo/showgen.py`
+- **construct()** (9 connections) — `neostmegademo/artwork.py`
+- **worlds.py** (7 connections) — `neostmegademo/worlds.py`
+- **rgb()** (6 connections) — `neostmegademo/artwork.py`
+- **lake()** (6 connections) — `neostmegademo/worlds.py`
+- **glyph()** (5 connections) — `neostmegademo/lettering.py`
+- **convert()** (4 connections) — `neostmegademo/artwork.py`
+- **mini()** (4 connections) — `neostmegademo/artwork.py`
+- **vortex()** (4 connections) — `neostmegademo/worlds.py`
+- **lettering.py** (4 connections) — `neostmegademo/lettering.py`
+- **mark()** (3 connections) — `neostmegademo/artwork.py`
+- **letter()** (3 connections) — `neostmegademo/showgen.py`
+- **label()** (2 connections) — `neostmegademo/showgen.py`
+- **planar()** (1 connections) — `neostmegademo/artwork.py`
+- **string()** (1 connections) — `neostmegademo/showgen.py`
+- **point()** (1 connections) — `neostmegademo/worlds.py`
+- **rect()** (1 connections) — `neostmegademo/worlds.py`
+- **Encodage de l'illustration et des six faces dans la palette ST commune.** (1 connections) — `neostmegademo/artwork.py`
+- **Alphabet du bandeau, sept lignes de six pixels décalées pour la chasse italique.** (1 connections) — `neostmegademo/lettering.py`
+- **Graphismes du spectacle. Les couleurs 1, 2 et 4 suivent les rasters.** (1 connections) — `neostmegademo/showgen.py`
+- **Pixels indexés des reliefs du lac et des parois du vortex.** (1 connections) — `neostmegademo/worlds.py`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (25 shared connections)
-- [Community 576](Community_576.md) (2 shared connections)
-- [Community 413](Community_413.md) (1 shared connections)
-- [Community 446](Community_446.md) (1 shared connections)
-- [Community 370](Community_370.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 327](Community_327.md) (4 shared connections)
+- [Community 478](Community_478.md) (3 shared connections)
+- [Community 552](Community_552.md) (2 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/web/main_web.cpp`
+- `neostmegademo/artwork.py`
+- `neostmegademo/lettering.py`
+- `neostmegademo/showgen.py`
+- `neostmegademo/worlds.py`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (90%)
-- INFERRED: 5 (10%)
+- EXTRACTED: 50 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,34 +1,30 @@
 # Community 671
 
-> 9 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **grade_census.py** (15 connections) — `tools/grade_census.py`
-- **main()** (7 connections) — `tools/grade_census.py`
-- **census()** (4 connections) — `tools/grade_census.py`
-- **annotations()** (3 connections) — `tools/grade_census.py`
-- **sources()** (3 connections) — `tools/grade_census.py`
-- **comments()** (2 connections) — `tools/grade_census.py`
-- **component()** (2 connections) — `tools/grade_census.py`
-- **totals()** (2 connections) — `tools/grade_census.py`
-- **Inventaire des marqueurs de preuve dans les commentaires C++ et Objective-C++.** (1 connections) — `tools/grade_census.py`
+- **NeoST 0.7.0 — migration du cœur 68000** (7 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Actualisation du pin au 28 novembre 2026** (2 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Contrats et témoins** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Ordre de livraison** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Recette d'acceptation** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Source et périmètre** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
 
 ## Relationships
 
-- [Community 38](Community_38.md) (4 shared connections)
-- [Community 565](Community_565.md) (4 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 485](Community_485.md) (1 shared connections)
+- [Community 217](Community_217.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 672](Community_672.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/grade_census.py`
+- `docs/MIGRATION_MOIRA_070.md`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 7 (88%)
+- INFERRED: 1 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

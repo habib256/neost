@@ -1,31 +1,25 @@
 # Community 741
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **HeatMapWindow.hpp** (8 connections) — `src/gui/HeatMapWindow.hpp`
-- **HeatMapWindow.hpp** (5 connections) — `src/gui/HeatMapWindow.hpp`
-- **HeatWindowDeleter** (4 connections) — `src/gui/HeatMapWindow.hpp`
-- **App** (2 connections) — `src/gui/HeatMapWindow.hpp`
-- **HeatWindow** (2 connections) — `src/gui/HeatMapWindow.hpp`
-- **Machine** (2 connections) — `src/gui/HeatMapWindow.hpp`
+- **Base** (5 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **E** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **TEN** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **TWO** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 
 ## Relationships
 
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 216](Community_216.md) (1 shared connections)
-- [Community 226](Community_226.md) (1 shared connections)
+- [Community 202](Community_202.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapWindow.hpp`
+- `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -4,25 +4,27 @@
 
 ## Key Concepts
 
-- **MediaAction** (6 connections) — `src/libretro/Osk.hpp`
-- **Next** (1 connections) — `src/libretro/Osk.hpp`
-- **Previous** (1 connections) — `src/libretro/Osk.hpp`
-- **ToggleDrive** (1 connections) — `src/libretro/Osk.hpp`
-- **ToggleTray** (1 connections) — `src/libretro/Osk.hpp`
+- **FloppyActivity** (10 connections) — `src/io/Fdc.hpp`
+- **Idle** (1 connections) — `src/io/Fdc.hpp`
+- **Motor** (1 connections) — `src/io/Fdc.hpp`
+- **Read** (1 connections) — `src/io/Fdc.hpp`
+- **Write** (1 connections) — `src/io/Fdc.hpp`
 
 ## Relationships
 
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 381](Community_381.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/Osk.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 7 (78%)
+- INFERRED: 2 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

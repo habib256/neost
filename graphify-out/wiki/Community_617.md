@@ -1,41 +1,37 @@
 # Community 617
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **main()** (12 connections) — `tests/midi_ring_logic.cpp`
-- **hostileChecks()** (8 connections) — `tests/midi_ring_logic.cpp`
-- **.encode()** (6 connections) — `src/net/MidiRing.hpp`
-- **.tryPop()** (6 connections) — `src/net/MidiRing.hpp`
-- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
-- **.poll()** (5 connections) — `src/net/MidiRing.hpp`
-- **.open()** (4 connections) — `src/net/MidiRing.hpp`
-- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
-- **vector** (1 connections)
+- **MoiraSerialization.h** (13 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **archiveBits()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **checkArchiveType()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **runtime_error** (1 connections)
 
 ## Relationships
 
-- [Community 70](Community_70.md) (8 shared connections)
-- [Community 176](Community_176.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 647](Community_647.md) (3 shared connections)
-- [Community 196](Community_196.md) (2 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 284](Community_284.md) (4 shared connections)
+- [Community 16](Community_16.md) (3 shared connections)
+- [Community 215](Community_215.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.cpp`
-- `src/net/MidiRing.hpp`
-- `tests/midi_ring_logic.cpp`
+- `extern/moira/Moira/MoiraSerialization.h`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (43%)
-- INFERRED: 21 (57%)
+- EXTRACTED: 24 (92%)
+- INFERRED: 2 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

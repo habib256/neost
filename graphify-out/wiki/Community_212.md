@@ -1,78 +1,67 @@
 # Community 212
 
-> 158 nodes
+> 49 nodes
 
 ## Key Concepts
 
-- **MachineType** (83 connections) — `src/core/MachineType.hpp`
-- **MachineType.hpp** (53 connections) — `src/core/MachineType.hpp`
-- **.reconfigure()** (52 connections) — `src/core/Machine.hpp`
 - **drawConfigWindow()** (49 connections) — `src/gui/ConfigWindow.cpp`
-- **machineHas68030()** (47 connections) — `src/core/MachineType.hpp`
-- **machineIsSte()** (33 connections) — `src/core/MachineType.hpp`
-- **Machine::Machine()** (25 connections) — `src/core/Machine.cpp`
-- **drawStatusBar()** (24 connections) — `src/gui/AppLoop.cpp`
-- **TosInfo** (20 connections) — `src/core/TosChoice.hpp`
 - **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
-- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
-- **.setTtRamSize()** (16 connections) — `src/core/Machine.hpp`
-- **present()** (16 connections) — `src/gui/LevelsWindow.cpp`
 - **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
 - **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
-- **.falconFastRam()** (14 connections) — `src/core/Bus.hpp`
-- **machineHasDmaScsi()** (14 connections) — `src/core/MachineType.hpp`
-- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
-- **.adjustMachineForTos()** (13 connections) — `src/core/Machine.hpp`
 - **.loadTos()** (12 connections) — `src/core/Bus.hpp`
-- **tosRunsMachine()** (12 connections) — `src/core/TosChoice.cpp`
-- **.resolveQuartz()** (11 connections) — `src/core/Machine.hpp`
-- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
-- **machineHasBlitter()** (11 connections) — `src/core/MachineType.hpp`
-- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
-- *... and 133 more nodes in this community*
+- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
+- **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
+- **machineSummary()** (10 connections) — `src/gui/MachineSummary.hpp`
+- **size_t** (10 connections)
+- **machineHasScc()** (9 connections) — `src/core/MachineType.hpp`
+- **tosUnsupportedMachine()** (9 connections) — `src/core/MachineType.hpp`
+- **scanRoms()** (9 connections) — `src/gui/ConfigWindow.cpp`
+- **machineLabel()** (8 connections) — `src/gui/ConfigWindow.cpp`
+- **pickMachineForRom()** (8 connections) — `src/gui/ConfigWindow.cpp`
+- **string** (8 connections)
+- **2. Plan mémoire figé** (8 connections) — `docs/HYPOTHESES_ST.md`
+- **tosHeaderIsEmuTos()** (7 connections) — `src/core/MachineType.hpp`
+- **falconBootRezUi()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **machineForcedByTos()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **.loadCart()** (6 connections) — `src/core/Bus.hpp`
+- **tosHeaderVersion()** (6 connections) — `src/core/MachineType.hpp`
+- **drawDiskLibraryWindow()** (6 connections) — `src/gui/ConfigWindow.cpp`
+- **pickRomForMachine()** (6 connections) — `src/gui/ConfigWindow.cpp`
+- **tosPaths()** (6 connections) — `src/gui/ConfigWindow.cpp`
+- **string** (6 connections)
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (64 shared connections)
-- [Community 14](Community_14.md) (50 shared connections)
-- [Community 20](Community_20.md) (27 shared connections)
-- [Community 757](Community_757.md) (26 shared connections)
-- [Community 24](Community_24.md) (26 shared connections)
-- [Community 54](Community_54.md) (24 shared connections)
-- [Community 27](Community_27.md) (22 shared connections)
-- [Community 10](Community_10.md) (21 shared connections)
-- [Community 32](Community_32.md) (21 shared connections)
-- [Community 176](Community_176.md) (15 shared connections)
-- [Community 172](Community_172.md) (13 shared connections)
-- [Community 183](Community_183.md) (13 shared connections)
+- [Community 541](Community_541.md) (28 shared connections)
+- [Community 757](Community_757.md) (28 shared connections)
+- [Community 557](Community_557.md) (12 shared connections)
+- [Community 474](Community_474.md) (9 shared connections)
+- [Community 14](Community_14.md) (8 shared connections)
+- [Community 24](Community_24.md) (8 shared connections)
+- [Community 37](Community_37.md) (8 shared connections)
+- [Community 4](Community_4.md) (7 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 51](Community_51.md) (6 shared connections)
+- [Community 47](Community_47.md) (5 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/HATARI_MAPPING.md`
 - `docs/HYPOTHESES_ST.md`
-- `docs/IMPLEMENTED.md`
 - `src/audio/MidiOutHost.cpp`
-- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/MachinePresets.cpp`
 - `src/core/MachineType.hpp`
-- `src/core/TosChoice.cpp`
-- `src/core/TosChoice.hpp`
-- `src/core/YM2149.hpp`
-- `src/gui/AppLoop.cpp`
 - `src/gui/ConfigWindow.cpp`
-- `src/gui/LevelsWindow.cpp`
 - `src/gui/MachineSummary.hpp`
-- `src/gui/RomsWindow.cpp`
+- `src/gui/MediaPages.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 441 (49%)
-- INFERRED: 467 (51%)
+- EXTRACTED: 124 (49%)
+- INFERRED: 130 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -6,8 +6,8 @@
 
 - **hatari_stubs.c** (15 connections) — `tools/dsp_lockstep/hatari_stubs.c`
 - **prelude.h** (6 connections) — `tools/crossbar_diff/prelude.h`
+- **stdio** (5 connections)
 - **stdint** (4 connections)
-- **stdio** (4 connections)
 - **stdbool** (3 connections)
 - **dsp56k_disasm()** (2 connections) — `tools/dsp_lockstep/hatari_stubs.c`
 - **dsp56k_disasm_reg_compare()** (2 connections) — `tools/dsp_lockstep/hatari_stubs.c`
@@ -26,12 +26,12 @@
 
 ## Relationships
 
+- [Community 101](Community_101.md) (2 shared connections)
 - [Community 83](Community_83.md) (2 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 - [Community 164](Community_164.md) (1 shared connections)
-- [Community 74](Community_74.md) (1 shared connections)
 - [Community 247](Community_247.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
@@ -40,7 +40,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 28 (100%)
+- EXTRACTED: 29 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

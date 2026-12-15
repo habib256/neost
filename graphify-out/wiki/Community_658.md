@@ -1,33 +1,39 @@
 # Community 658
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **After** (9 connections) — `src/io/Fpu.hpp`
-- **.armIn()** (5 connections) — `src/io/Fpu.hpp`
-- **.restoreHeader()** (5 connections) — `src/io/Fpu.hpp`
-- **CtrlIn** (1 connections) — `src/io/Fpu.hpp`
-- **GenOp** (1 connections) — `src/io/Fpu.hpp`
-- **MovemIn** (1 connections) — `src/io/Fpu.hpp`
-- **MoveOutDone** (1 connections) — `src/io/Fpu.hpp`
-- **None** (1 connections) — `src/io/Fpu.hpp`
-- **RestoreIn** (1 connections) — `src/io/Fpu.hpp`
+- **FdcSound** (14 connections) — `src/io/Fdc.hpp`
+- **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
+- **Index** (1 connections) — `src/io/Fdc.hpp`
+- **MotorOff** (1 connections) — `src/io/Fdc.hpp`
+- **MotorOn** (1 connections) — `src/io/Fdc.hpp`
+- **Seek** (1 connections) — `src/io/Fdc.hpp`
+- **Step** (1 connections) — `src/io/Fdc.hpp`
 
 ## Relationships
 
-- [Community 153](Community_153.md) (5 shared connections)
-- [Community 350](Community_350.md) (3 shared connections)
-- [Community 644](Community_644.md) (1 shared connections)
+- [Community 350](Community_350.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 96](Community_96.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `src/audio/DriveSound.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (76%)
-- INFERRED: 4 (24%)
+- EXTRACTED: 14 (82%)
+- INFERRED: 3 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

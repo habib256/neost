@@ -4,41 +4,43 @@
 
 ## Key Concepts
 
-- **Rig** (17 connections) — `tests/ikbd_response_logic.cpp`
-- **testIkbdResponses()** (7 connections) — `tests/ikbd_response_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
-- **.data()** (3 connections) — `tests/ikbd_response_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.ready()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.due()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.froggies()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **main()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **DockLayout.cpp** (18 connections) — `src/gui/DockLayout.cpp`
+- **renderDockSpace()** (6 connections) — `src/gui/DockLayout.cpp`
+- **App** (6 connections)
+- **keepOffStScreen()** (4 connections) — `src/gui/DockLayout.cpp`
+- **WinSettings_WriteAll()** (4 connections) — `src/gui/DockLayout.cpp`
+- **ImGuiSettingsHandler** (4 connections)
+- **ImGuiContext** (4 connections)
+- **applyDockLayout()** (3 connections) — `src/gui/DockLayout.cpp`
+- **registerWindowSettings()** (3 connections) — `src/gui/DockLayout.cpp`
+- **rememberFrontTabs()** (3 connections) — `src/gui/DockLayout.cpp`
+- **restoreFrontTabs()** (3 connections) — `src/gui/DockLayout.cpp`
+- **WinSettings_ApplyAll()** (3 connections) — `src/gui/DockLayout.cpp`
+- **WinSettings_ReadLine()** (3 connections) — `src/gui/DockLayout.cpp`
+- **WinSettings_ReadOpen()** (3 connections) — `src/gui/DockLayout.cpp`
+- **App** (2 connections) — `src/gui/DockLayout.hpp`
+- **DockLayout.hpp** (2 connections) — `src/gui/DockLayout.hpp`
+- **ImGuiTextBuffer** (1 connections)
 
 ## Relationships
 
-- [Community 230](Community_230.md) (5 shared connections)
-- [Community 7](Community_7.md) (5 shared connections)
-- [Community 750](Community_750.md) (3 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 745](Community_745.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 750](Community_750.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_response_logic.cpp`
+- `src/gui/DockLayout.cpp`
+- `src/gui/DockLayout.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (78%)
-- INFERRED: 7 (22%)
+- EXTRACTED: 37 (86%)
+- INFERRED: 6 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

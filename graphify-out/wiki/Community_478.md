@@ -1,57 +1,66 @@
 # Community 478
 
-> 23 nodes
+> 46 nodes
 
 ## Key Concepts
 
-- **run_stblitter_bench.py** (16 connections) — `tools/run_stblitter_bench.py`
-- **random** (12 connections)
-- **main()** (11 connections) — `tools/run_stblitter_bench.py`
+- **random** (17 connections)
+- **pil** (15 connections)
+- **check.py** (12 connections) — `neostmegademo/check.py`
+- **workstation_wallpaper.py** (12 connections) — `tools/workstation_wallpaper.py`
+- **caldera.py** (11 connections) — `neostmegademo/caldera.py`
+- **apercu.py** (9 connections) — `neostmegademo/apercu.py`
+- **forge.py** (9 connections) — `neostmegademo/forge.py`
 - **Server** (8 connections) — `tools/drive_explore.py`
 - **main()** (8 connections) — `tools/drive_explore.py`
+- **landscape()** (7 connections) — `tools/workstation_wallpaper.py`
 - **drive_explore.py** (7 connections) — `tools/drive_explore.py`
+- **relative_path()** (5 connections) — `tools/workstation_wallpaper.py`
+- **layout()** (5 connections) — `neostmegademo/forge.py`
 - **build()** (5 connections) — `tools/make_blitter_programs.py`
+- **write()** (5 connections) — `tools/workstation_wallpaper.py`
+- **build()** (4 connections) — `neostmegademo/forge.py`
+- **glyph()** (4 connections) — `neostmegademo/forge.py`
 - **.cmd()** (4 connections) — `tools/drive_explore.py`
-- **build_rtl()** (4 connections) — `tools/run_stblitter_bench.py`
 - **.fields()** (3 connections) — `tools/drive_explore.py`
-- **compare()** (3 connections) — `tools/run_stblitter_bench.py`
-- **parse()** (3 connections) — `tools/run_stblitter_bench.py`
+- **mix()** (3 connections) — `tools/workstation_wallpaper.py`
+- **palette()** (3 connections) — `tools/workstation_wallpaper.py`
+- **mirror()** (2 connections) — `neostmegademo/caldera.py`
+- **split()** (2 connections) — `neostmegademo/caldera.py`
+- **strips()** (2 connections) — `neostmegademo/forge.py`
 - **.close()** (2 connections) — `tools/drive_explore.py`
-- **.tail()** (2 connections) — `tools/drive_explore.py`
-- **signature()** (2 connections) — `tools/run_stblitter_bench.py`
-- **skip()** (2 connections) — `tools/run_stblitter_bench.py`
-- **key_of()** (1 connections) — `tools/drive_explore.py`
-- **score_of()** (1 connections) — `tools/drive_explore.py`
-- **.__init__()** (1 connections) — `tools/drive_explore.py`
-- **Path** (1 connections)
-- **Le serveur NeoST au bout d'un tuyau : une commande, une réponse.** (1 connections) — `tools/drive_explore.py`
-- **Réponse « frame=… screen=… ram=… nom=0x… » → dictionnaire.** (1 connections) — `tools/drive_explore.py`
-- **Les accès identiques dans l'ordre, puis les intervalles depuis l'accès…** (1 connections) — `tools/run_stblitter_bench.py`
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 38](Community_38.md) (8 shared connections)
-- [Community 565](Community_565.md) (7 shared connections)
+- [Community 38](Community_38.md) (15 shared connections)
+- [Community 327](Community_327.md) (6 shared connections)
 - [Community 3](Community_3.md) (5 shared connections)
-- [Community 73](Community_73.md) (4 shared connections)
-- [Community 244](Community_244.md) (3 shared connections)
-- [Community 750](Community_750.md) (3 shared connections)
-- [Community 107](Community_107.md) (1 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 80](Community_80.md) (1 shared connections)
-- [Community 282](Community_282.md) (1 shared connections)
+- [Community 503](Community_503.md) (4 shared connections)
+- [Community 552](Community_552.md) (3 shared connections)
+- [Community 73](Community_73.md) (3 shared connections)
+- [Community 363](Community_363.md) (3 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
+- [Community 560](Community_560.md) (2 shared connections)
+- [Community 723](Community_723.md) (2 shared connections)
+- [Community 252](Community_252.md) (2 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
 
 ## Source Files
 
+- `neostmegademo/apercu.py`
+- `neostmegademo/caldera.py`
+- `neostmegademo/check.py`
+- `neostmegademo/forge.py`
+- `neostmegademo/verify.sh`
 - `tools/drive_explore.py`
 - `tools/make_blitter_programs.py`
-- `tools/run_stblitter_bench.py`
+- `tools/workstation_wallpaper.py`
 
 ## Audit Trail
 
-- EXTRACTED: 67 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 122 (97%)
+- INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

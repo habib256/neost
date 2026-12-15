@@ -1,6 +1,6 @@
 # Community 58
 
-> 59 nodes
+> 55 nodes
 
 ## Key Concepts
 
@@ -23,26 +23,27 @@
 - **readPoints()** (7 connections) — `src/core/NfVdi.cpp`
 - **readValue()** (7 connections) — `src/core/NfVdi.cpp`
 - **transfer()** (7 connections) — `src/core/NfVdi.cpp`
-- **.pixels()** (6 connections) — `src/core/NfVdi.hpp`
 - **readMoves()** (6 connections) — `src/core/NfVdi.cpp`
 - **workstation()** (6 connections) — `src/core/NfVdi.cpp`
-- **Point** (5 connections) — `src/core/NfVdi.cpp`
 - **.mouse()** (5 connections) — `src/core/NfVdi.hpp`
 - **writeValue()** (5 connections) — `src/core/NfVdi.cpp`
-- *... and 34 more nodes in this community*
+- **.setResolution()** (4 connections) — `src/core/NfVdi.hpp`
+- **.row()** (4 connections) — `src/core/NfVdi.cpp`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 88](Community_88.md) (10 shared connections)
-- [Community 504](Community_504.md) (4 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
+- [Community 88](Community_88.md) (9 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 504](Community_504.md) (3 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
 - [Community 704](Community_704.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
 - [Community 750](Community_750.md) (2 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 621](Community_621.md) (1 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
 - [Community 159](Community_159.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 158 (92%)
-- INFERRED: 13 (8%)
+- EXTRACTED: 155 (93%)
+- INFERRED: 11 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

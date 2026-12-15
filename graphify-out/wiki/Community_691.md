@@ -1,32 +1,30 @@
 # Community 691
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **WrittenTrack.cpp** (7 connections) — `src/io/WrittenTrack.cpp`
-- **decode()** (6 connections) — `src/io/WrittenTrack.cpp`
-- **parseReadback()** (5 connections) — `src/io/WrittenTrack.cpp`
-- **readback()** (5 connections) — `src/io/WrittenTrack.cpp`
-- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
-- **vector** (4 connections)
-- **Sector** (4 connections)
-- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
+- **.write()** (5 connections) — `src/io/Hd6301.hpp`
+- **.push()** (5 connections) — `src/io/Hd6301.hpp`
+- **.push16()** (4 connections) — `src/io/Hd6301.hpp`
+- **.ioWrite()** (3 connections) — `src/io/Hd6301.hpp`
+- **Hd6301::stackAll()** (3 connections) — `src/io/Hd6301.cpp`
+- **.write16()** (3 connections) — `src/io/Hd6301.hpp`
 
 ## Relationships
 
-- [Community 561](Community_561.md) (1 shared connections)
-- [Community 750](Community_750.md) (1 shared connections)
-- [Community 96](Community_96.md) (1 shared connections)
+- [Community 402](Community_402.md) (6 shared connections)
+- [Community 111](Community_111.md) (5 shared connections)
 
 ## Source Files
 
-- `src/io/WrittenTrack.cpp`
+- `src/io/Hd6301.cpp`
+- `src/io/Hd6301.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 11 (65%)
+- INFERRED: 6 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

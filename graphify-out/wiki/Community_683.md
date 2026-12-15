@@ -1,35 +1,29 @@
 # Community 683
 
-> 10 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **NavRepeat** (6 connections) — `src/gui/NavRepeat.hpp`
-- **NavRepeat.hpp** (6 connections) — `src/gui/NavRepeat.hpp`
-- **MenuInputGate** (3 connections) — `src/gui/NavRepeat.hpp`
-- **.filter()** (3 connections) — `src/gui/NavRepeat.hpp`
-- **.tick()** (3 connections) — `src/gui/NavRepeat.hpp`
-- **blocked_** (1 connections) — `src/gui/NavRepeat.hpp`
-- **kFirstDelayMs** (1 connections) — `src/gui/NavRepeat.hpp`
-- **kRepeatMs** (1 connections) — `src/gui/NavRepeat.hpp`
-- **next_** (1 connections) — `src/gui/NavRepeat.hpp`
-- **previous_** (1 connections) — `src/gui/NavRepeat.hpp`
+- **Phase** (7 connections) — `src/io/FalconIde.hpp`
+- **Busy** (1 connections) — `src/io/FalconIde.hpp`
+- **DataIn** (1 connections) — `src/io/FalconIde.hpp`
+- **DataOut** (1 connections) — `src/io/FalconIde.hpp`
+- **Idle** (1 connections) — `src/io/FalconIde.hpp`
+- **Packet** (1 connections) — `src/io/FalconIde.hpp`
 
 ## Relationships
 
-- [Community 54](Community_54.md) (3 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 217](Community_217.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/NavRepeat.hpp`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (76%)
-- INFERRED: 4 (24%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

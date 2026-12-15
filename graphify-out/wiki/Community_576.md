@@ -1,42 +1,39 @@
 # Community 576
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Disque dur GEMDOS (émulation HD façon Hatari)** (7 connections) — `docs/IMPLEMENTED.md`
-- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
-- **neost_set_autostart()** (5 connections) — `src/web/main_web.cpp`
-- **coldBoot()** (4 connections) — `src/web/main_web.cpp`
-- **configureMegaCpu()** (4 connections) — `src/web/main_web.cpp`
-- **neost_load_tos()** (4 connections) — `src/web/main_web.cpp`
-- **Machine** (3 connections)
-- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
-- **warmBoot()** (2 connections) — `src/web/main_web.cpp`
+- **stx_sector_rewrite_logic.cpp** (16 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **testStxSectorRewrite()** (7 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **formattedTrack()** (3 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **main()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **failures** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (10 shared connections)
-- [Community 363](Community_363.md) (2 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 471](Community_471.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
+- [Community 72](Community_72.md) (2 shared connections)
 - [Community 24](Community_24.md) (1 shared connections)
-- [Community 568](Community_568.md) (1 shared connections)
-- [Community 799](Community_799.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 750](Community_750.md) (1 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
-- `src/web/main_web.cpp`
+- `tests/stx_sector_rewrite_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (69%)
-- INFERRED: 9 (31%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

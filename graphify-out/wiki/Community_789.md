@@ -1,26 +1,27 @@
 # Community 789
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **** (4 connections) — `src/io/IpfImage.hpp`
-- **CELL_0** (1 connections) — `src/io/IpfImage.hpp`
-- **CELL_1** (1 connections) — `src/io/IpfImage.hpp`
-- **CELL_WEAK** (1 connections) — `src/io/IpfImage.hpp`
+- **Ikbd::Ikbd()** (3 connections) — `src/io/IkbdMcu.cpp`
+- **.initClockFromHostTime()** (2 connections) — `src/io/Ikbd.hpp`
+- **Mfp** (1 connections)
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/IpfImage.hpp`
+- `src/io/Ikbd.hpp`
+- `src/io/IkbdMcu.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 3 (75%)
+- INFERRED: 1 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

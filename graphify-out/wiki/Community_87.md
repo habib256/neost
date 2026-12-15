@@ -1,61 +1,60 @@
 # Community 87
 
-> 33 nodes
+> 47 nodes
 
 ## Key Concepts
 
-- **testPacing()** (21 connections) — `tests/selftest_logic.cpp`
-- **AudioPacer** (15 connections) — `src/core/Pacing.hpp`
-- **FramePacer** (13 connections) — `src/core/Pacing.hpp`
-- **.resync()** (7 connections) — `src/core/Pacing.hpp`
-- **.runDue()** (7 connections) — `src/core/Pacing.hpp`
-- **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
-- **Chasse aux P3 ; format d'état v67 (2026-11-12)** (7 connections) — `CHANGELOG.md`
-- **.due()** (6 connections) — `src/core/Pacing.hpp`
-- **frameMillis()** (6 connections) — `src/core/Pacing.hpp`
-- **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
-- **.nominalSamplesForFrame()** (4 connections) — `src/core/Pacing.hpp`
-- **.setSpeed()** (4 connections) — `src/core/Pacing.hpp`
-- **cpuHzInt()** (4 connections) — `src/core/Pacing.hpp`
-- **A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)** (4 connections) — `CHANGELOG.md`
-- **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
-- **.advance()** (3 connections) — `src/core/Pacing.hpp`
-- **.maxCatchUp()** (3 connections) — `src/core/Pacing.hpp`
-- **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
-- **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
-- **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
-- **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
-- **.nextDueMs()** (2 connections) — `src/core/Pacing.hpp`
-- **guestAudioRate()** (2 connections) — `src/core/Pacing.hpp`
-- **validMachineSpeed()** (2 connections) — `src/core/Pacing.hpp`
-- **Restes de la chasse : fiches, horloge GEMDOS, STX, Android ; format d'état v65 (2026-11-12)** (2 connections) — `CHANGELOG.md`
-- *... and 8 more nodes in this community*
+- **Ikbd.cpp** (90 connections) — `src/io/Ikbd.cpp`
+- **.catchUpCpuTx()** (12 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
+- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
+- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
+- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
+- **.clockSciRx()** (7 connections) — `src/io/Ikbd.hpp`
+- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
+- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
+- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
+- **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
+- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
+- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
+- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
+- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
+- **.ocfTick()** (5 connections) — `src/io/Ikbd.hpp`
+- **.sendAutoInput()** (5 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
+- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
+- **crc32Reset()** (5 connections) — `src/io/Ikbd.cpp`
+- **.advanceTx()** (4 connections) — `src/io/Ikbd.hpp`
+- **.chaosWrite()** (4 connections) — `src/io/Ikbd.hpp`
+- **.exitExeMode()** (4 connections) — `src/io/Ikbd.hpp`
+- **.keycodeTenths()** (4 connections) — `src/io/Ikbd.hpp`
+- **.nextTxClock()** (4 connections) — `src/io/Ikbd.hpp`
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (9 shared connections)
-- [Community 24](Community_24.md) (5 shared connections)
-- [Community 195](Community_195.md) (3 shared connections)
-- [Community 370](Community_370.md) (3 shared connections)
-- [Community 408](Community_408.md) (3 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 296](Community_296.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 551](Community_551.md) (1 shared connections)
+- [Community 7](Community_7.md) (42 shared connections)
+- [Community 298](Community_298.md) (26 shared connections)
+- [Community 6](Community_6.md) (18 shared connections)
+- [Community 360](Community_360.md) (16 shared connections)
+- [Community 451](Community_451.md) (7 shared connections)
+- [Community 319](Community_319.md) (5 shared connections)
+- [Community 411](Community_411.md) (4 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 447](Community_447.md) (3 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Pacing.hpp`
-- `tests/selftest_logic.cpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 56 (62%)
-- INFERRED: 35 (38%)
+- EXTRACTED: 161 (76%)
+- INFERRED: 51 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

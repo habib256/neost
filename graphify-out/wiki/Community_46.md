@@ -1,12 +1,13 @@
 # Community 46
 
-> 63 nodes
+> 70 nodes
 
 ## Key Concepts
 
-- **Shifter.cpp** (55 connections) — `src/core/Shifter.cpp`
+- **machineIsSte()** (33 connections) — `src/core/MachineType.hpp`
 - **Shifter::glueSelfTest()** (28 connections) — `src/core/VideoGlue.cpp`
 - **Shifter::renderGlueFrame()** (21 connections) — `src/core/Shifter.cpp`
+- **Shifter::endVideoLine()** (18 connections) — `src/core/VideoCounter.cpp`
 - **.renderLine()** (15 connections) — `src/core/Shifter.hpp`
 - **Shifter::finishFrame()** (13 connections) — `src/core/Shifter.cpp`
 - **.resizeFor()** (11 connections) — `src/core/Shifter.hpp`
@@ -18,47 +19,49 @@
 - **Shifter::spec512SelfTest()** (9 connections) — `src/core/Shifter.cpp`
 - **.syncGlueFrame()** (8 connections) — `src/core/Shifter.hpp`
 - **.bordered()** (8 connections) — `src/core/Shifter.hpp`
-- **.finishFrame()** (7 connections) — `src/core/Shifter.hpp`
+- **GlueProbe** (7 connections) — `src/core/Shifter.hpp`
+- **.glueLineBytes()** (7 connections) — `src/core/Shifter.hpp`
 - **Shifter::glueBenchReplay()** (7 connections) — `src/core/VideoGlue.cpp`
 - **.rasterWidth()** (7 connections) — `src/core/Shifter.hpp`
 - **Shifter::renderFrame()** (7 connections) — `src/core/Shifter.cpp`
 - **2. Le profil de départ (boot TOS 1.62, 300 trames)** (7 connections) — `docs/PERFORMANCE.md`
 - **.prefetchBytes()** (6 connections) — `src/core/Shifter.hpp`
-- **.renderTtLine()** (6 connections) — `src/core/Shifter.hpp`
-- **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
 - **.commitAnchor()** (5 connections) — `src/core/Shifter.hpp`
 - **.endVideoLine()** (5 connections) — `src/core/Shifter.hpp`
 - **.resetGlue()** (5 connections) — `src/core/Shifter.hpp`
-- *... and 38 more nodes in this community*
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
 - [Community 5](Community_5.md) (48 shared connections)
-- [Community 803](Community_803.md) (23 shared connections)
-- [Community 118](Community_118.md) (13 shared connections)
-- [Community 14](Community_14.md) (7 shared connections)
-- [Community 292](Community_292.md) (7 shared connections)
-- [Community 578](Community_578.md) (6 shared connections)
-- [Community 272](Community_272.md) (5 shared connections)
-- [Community 750](Community_750.md) (5 shared connections)
+- [Community 319](Community_319.md) (27 shared connections)
+- [Community 803](Community_803.md) (16 shared connections)
+- [Community 118](Community_118.md) (9 shared connections)
+- [Community 557](Community_557.md) (7 shared connections)
+- [Community 182](Community_182.md) (7 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 9](Community_9.md) (6 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 474](Community_474.md) (5 shared connections)
 - [Community 186](Community_186.md) (4 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 212](Community_212.md) (3 shared connections)
-- [Community 357](Community_357.md) (3 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
 
 ## Source Files
 
-- `docs/LIBRETRO.md`
 - `docs/PERFORMANCE.md`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.cpp`
+- `src/core/MachineType.hpp`
 - `src/core/Shifter.cpp`
 - `src/core/Shifter.hpp`
+- `src/core/ShifterMixed.cpp`
 - `src/core/VideoCounter.cpp`
 - `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 210 (78%)
-- INFERRED: 60 (22%)
+- EXTRACTED: 189 (68%)
+- INFERRED: 89 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

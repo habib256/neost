@@ -1,12 +1,13 @@
 # Community 756
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_get_proc_address_interface** (3 connections) — `src/libretro/libretro.h`
-- **retro_get_proc_address_t** (1 connections)
-- **get_proc_address** (1 connections) — `src/libretro/libretro.h`
+- **retro_system_content_info_override** (4 connections) — `src/libretro/libretro.h`
+- **extensions** (1 connections) — `src/libretro/libretro.h`
+- **need_fullpath** (1 connections) — `src/libretro/libretro.h`
+- **persistent_data** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
@@ -18,7 +19,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

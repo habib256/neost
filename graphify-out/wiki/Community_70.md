@@ -1,55 +1,63 @@
 # Community 70
 
-> 28 nodes
+> 47 nodes
 
 ## Key Concepts
 
-- **MidiRing** (43 connections) — `src/net/MidiRing.hpp`
-- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
-- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
-- **.close()** (1 connections) — `src/net/MidiRing.hpp`
-- **.close()** (1 connections) — `src/net/MidiRing.hpp`
-- **.ok()** (1 connections) — `src/net/MidiRing.hpp`
-- **deque** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
-- **fd_** (1 connections) — `src/net/MidiRing.hpp`
-- **haveOldSession_** (1 connections) — `src/net/MidiRing.hpp`
-- **haveSrc_** (1 connections) — `src/net/MidiRing.hpp`
-- **jitter_** (1 connections) — `src/net/MidiRing.hpp`
-- **kDefaultListen** (1 connections) — `src/net/MidiRing.hpp`
-- **kHeader** (1 connections) — `src/net/MidiRing.hpp`
-- **kMaxPayload** (1 connections) — `src/net/MidiRing.hpp`
-- **kRelatchMs** (1 connections) — `src/net/MidiRing.hpp`
-- **lastRxMs_** (1 connections) — `src/net/MidiRing.hpp`
-- **lastSeq_** (1 connections) — `src/net/MidiRing.hpp`
-- **oldSession_** (1 connections) — `src/net/MidiRing.hpp`
-- **peerAddr_** (1 connections) — `src/net/MidiRing.hpp`
-- **peerAddrLen_** (1 connections) — `src/net/MidiRing.hpp`
-- **src_** (1 connections) — `src/net/MidiRing.hpp`
-- **srcSession_** (1 connections) — `src/net/MidiRing.hpp`
-- **tx_** (1 connections) — `src/net/MidiRing.hpp`
-- *... and 3 more nodes in this community*
+- **main_android.cpp** (56 connections) — `src/android/main_android.cpp`
+- **StKeys.hpp** (23 connections) — `src/gui/StKeys.hpp`
+- **FalconAudio** (15 connections) — `src/core/AudioMix.hpp`
+- **AudioMix.hpp** (13 connections) — `src/core/AudioMix.hpp`
+- **AudioMix.hpp** (13 connections) — `src/core/AudioMix.hpp`
+- **FrameMixBuffers** (8 connections) — `src/core/AudioMix.hpp`
+- **StKeysSymbolic.cpp** (7 connections) — `src/gui/StKeysSymbolic.cpp`
+- **StKeys.cpp** (6 connections) — `src/gui/StKeys.cpp`
+- **scancodeFor()** (5 connections) — `src/gui/StKeys.cpp`
+- **compile()** (4 connections) — `src/android/main_android.cpp`
+- **stScancodeForSdl()** (4 connections) — `src/android/main_android.cpp`
+- **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
+- **Crossbar** (3 connections) — `src/core/AudioMix.hpp`
+- **drawScreen()** (3 connections) — `src/android/main_android.cpp`
+- **initGl()** (3 connections) — `src/android/main_android.cpp`
+- **positionalForSdl()** (3 connections) — `src/android/main_android.cpp`
+- **hostKeyName()** (3 connections) — `src/gui/StKeys.cpp`
+- **setCountryFromTos()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
+- **utf8First()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
+- **DmaSound** (2 connections) — `src/core/AudioMix.hpp`
+- **YM2149** (2 connections) — `src/core/AudioMix.hpp`
+- **audioCallback()** (2 connections) — `src/android/main_android.cpp`
+- **displaySize()** (2 connections) — `src/android/main_android.cpp`
+- **positionalScancode()** (2 connections) — `src/gui/StKeys.cpp`
+- **setKeyNameHook()** (2 connections) — `src/gui/StKeys.cpp`
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 617](Community_617.md) (8 shared connections)
-- [Community 195](Community_195.md) (3 shared connections)
-- [Community 196](Community_196.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 647](Community_647.md) (2 shared connections)
-- [Community 663](Community_663.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 183](Community_183.md) (24 shared connections)
+- [Community 757](Community_757.md) (11 shared connections)
+- [Community 723](Community_723.md) (10 shared connections)
+- [Community 405](Community_405.md) (9 shared connections)
+- [Community 750](Community_750.md) (6 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
+- [Community 319](Community_319.md) (4 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 248](Community_248.md) (3 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 381](Community_381.md) (2 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.cpp`
-- `src/net/MidiRing.hpp`
+- `src/android/main_android.cpp`
+- `src/core/AudioMix.hpp`
+- `src/gui/StKeys.cpp`
+- `src/gui/StKeys.hpp`
+- `src/gui/StKeysSymbolic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (85%)
-- INFERRED: 7 (15%)
+- EXTRACTED: 149 (96%)
+- INFERRED: 6 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

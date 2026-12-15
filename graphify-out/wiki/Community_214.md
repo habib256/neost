@@ -1,6 +1,6 @@
 # Community 214
 
-> 35 nodes
+> 39 nodes
 
 ## Key Concepts
 
@@ -27,33 +27,34 @@
 - **readRuntimeOptions()** (8 connections) — `src/libretro/neost_libretro.cpp`
 - **floppyBadges()** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **RETRO_CALLCONV diskSetIndex()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **MediaAction** (6 connections) — `src/libretro/Osk.hpp`
 - **.setDiskHostWriteBack()** (6 connections) — `src/io/Fdc.hpp`
-- **protectDrive()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 10 more nodes in this community*
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 545](Community_545.md) (38 shared connections)
-- [Community 20](Community_20.md) (30 shared connections)
+- [Community 545](Community_545.md) (44 shared connections)
+- [Community 20](Community_20.md) (36 shared connections)
 - [Community 12](Community_12.md) (9 shared connections)
 - [Community 499](Community_499.md) (7 shared connections)
-- [Community 381](Community_381.md) (6 shared connections)
-- [Community 672](Community_672.md) (6 shared connections)
-- [Community 474](Community_474.md) (5 shared connections)
-- [Community 541](Community_541.md) (4 shared connections)
-- [Community 49](Community_49.md) (3 shared connections)
+- [Community 381](Community_381.md) (5 shared connections)
+- [Community 541](Community_541.md) (5 shared connections)
 - [Community 54](Community_54.md) (3 shared connections)
-- [Community 383](Community_383.md) (2 shared connections)
 - [Community 99](Community_99.md) (2 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 732](Community_732.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/Fdc.hpp`
+- `src/libretro/Osk.hpp`
 - `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 177 (81%)
+- EXTRACTED: 179 (81%)
 - INFERRED: 41 (19%)
 - AMBIGUOUS: 0 (0%)
 

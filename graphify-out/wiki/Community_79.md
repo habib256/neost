@@ -1,23 +1,15 @@
 # Community 79
 
-> 73 nodes
+> 33 nodes
 
 ## Key Concepts
 
 - **NfHostFs.cpp** (71 connections) — `src/core/NfHostFs.cpp`
-- **state_** (43 connections) — `src/core/NfHostFs.hpp`
 - **.device()** (27 connections) — `src/core/NfHostFs.cpp`
 - **.xfs()** (24 connections) — `src/core/NfHostFs.cpp`
-- **.move()** (22 connections) — `src/core/NfHostFs.cpp`
 - **.list()** (21 connections) — `src/core/NfHostFs.cpp`
-- **.mutation()** (21 connections) — `src/core/NfHostFs.cpp`
 - **.ctrl()** (18 connections) — `src/core/NfHostFs.cpp`
 - **NfArgs** (16 connections)
-- **string** (15 connections)
-- **.openFile()** (13 connections) — `src/core/NfHostFs.cpp`
-- **.statPath()** (13 connections) — `src/core/NfHostFs.cpp`
-- **Fd** (12 connections) — `src/core/NfHostFs.cpp`
-- **.findChild()** (11 connections) — `src/core/NfHostFs.cpp`
 - **.timestamps()** (11 connections) — `src/core/NfHostFs.cpp`
 - **.writeCookie()** (11 connections) — `src/core/NfHostFs.cpp`
 - **hostError()** (11 connections) — `src/core/NfHostFs.cpp`
@@ -26,25 +18,33 @@
 - **.call()** (10 connections) — `src/core/NfHostFs.hpp`
 - **.writeStat()** (10 connections) — `src/core/NfHostFs.cpp`
 - **readMem()** (10 connections) — `src/core/NfHostFs.cpp`
-- **NativeHandle** (10 connections) — `src/core/NfHostFs.cpp`
 - **.init()** (9 connections) — `src/core/NfHostFs.cpp`
-- **.mount()** (9 connections) — `src/core/NfHostFs.hpp`
-- *... and 48 more nodes in this community*
+- **.editable()** (9 connections) — `src/core/NfHostFs.cpp`
+- **readName()** (9 connections) — `src/core/NfHostFs.cpp`
+- **writeName()** (8 connections) — `src/core/NfHostFs.cpp`
+- **.truncate()** (7 connections) — `src/core/NfHostFs.cpp`
+- **get()** (7 connections) — `src/core/NfHostFs.cpp`
+- **put()** (7 connections) — `src/core/NfHostFs.cpp`
+- **writeLong()** (7 connections) — `src/core/NfHostFs.cpp`
+- **cookie** (5 connections) — `src/core/NfHostFs.cpp`
+- **.releaseCookie()** (4 connections) — `src/core/NfHostFs.cpp`
+- **clamp32()** (4 connections) — `src/core/NfHostFs.cpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 62](Community_62.md) (28 shared connections)
-- [Community 256](Community_256.md) (11 shared connections)
-- [Community 201](Community_201.md) (9 shared connections)
-- [Community 504](Community_504.md) (7 shared connections)
-- [Community 757](Community_757.md) (7 shared connections)
-- [Community 2](Community_2.md) (5 shared connections)
-- [Community 537](Community_537.md) (5 shared connections)
-- [Community 200](Community_200.md) (3 shared connections)
-- [Community 750](Community_750.md) (3 shared connections)
-- [Community 196](Community_196.md) (3 shared connections)
-- [Community 655](Community_655.md) (2 shared connections)
-- [Community 791](Community_791.md) (2 shared connections)
+- [Community 241](Community_241.md) (54 shared connections)
+- [Community 62](Community_62.md) (14 shared connections)
+- [Community 655](Community_655.md) (13 shared connections)
+- [Community 604](Community_604.md) (8 shared connections)
+- [Community 256](Community_256.md) (6 shared connections)
+- [Community 504](Community_504.md) (5 shared connections)
+- [Community 723](Community_723.md) (5 shared connections)
+- [Community 2](Community_2.md) (4 shared connections)
+- [Community 750](Community_750.md) (4 shared connections)
+- [Community 537](Community_537.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 200](Community_200.md) (2 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 326 (92%)
-- INFERRED: 30 (8%)
+- EXTRACTED: 223 (93%)
+- INFERRED: 18 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

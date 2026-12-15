@@ -1,35 +1,31 @@
 # Community 664
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **AviWriter.cpp** (12 connections) — `src/util/AviWriter.cpp`
-- **.put()** (8 connections) — `src/util/AviWriter.hpp`
-- **.u32()** (6 connections) — `src/util/AviWriter.hpp`
-- **.chunk()** (5 connections) — `src/util/AviWriter.hpp`
-- **.video()** (5 connections) — `src/util/AviWriter.hpp`
-- **AviWriter::close()** (5 connections) — `src/util/AviWriter.cpp`
-- **AviWriter::header()** (5 connections) — `src/util/AviWriter.cpp`
-- **.u16()** (4 connections) — `src/util/AviWriter.hpp`
-- **size_t** (4 connections)
+- **Labels** (10 connections) — `src/io/Ncr5380.hpp`
+- **bounds** (1 connections) — `src/io/Ncr5380.hpp`
+- **changed** (1 connections) — `src/io/Ncr5380.hpp`
+- **media** (1 connections) — `src/io/Ncr5380.hpp`
+- **protocol** (1 connections) — `src/io/Ncr5380.hpp`
+- **size** (1 connections) — `src/io/Ncr5380.hpp`
+- **writeMode** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 325](Community_325.md) (12 shared connections)
-- [Community 750](Community_750.md) (2 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/AviWriter.cpp`
-- `src/util/AviWriter.hpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (83%)
-- INFERRED: 6 (17%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

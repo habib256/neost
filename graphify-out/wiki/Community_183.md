@@ -1,72 +1,65 @@
 # Community 183
 
-> 74 nodes
+> 77 nodes
 
 ## Key Concepts
 
 - **CartridgeKey** (56 connections) — `src/io/CartridgeKey.hpp`
-- **.restartLostSession_()** (40 connections) — `src/core/Machine.hpp`
-- **.stateMatchesSession_()** (24 connections) — `src/core/Machine.hpp`
-- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
-- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
-- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
-- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
-- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
-- **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
-- **.enabled()** (12 connections) — `src/io/Ne2000.hpp`
-- **consumeUsbNatRequests()** (12 connections) — `src/gui/AppLoop.cpp`
-- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
+- **main()** (54 connections) — `src/android/main_android.cpp`
 - **CartridgeKey.cpp** (12 connections) — `src/io/CartridgeKey.cpp`
-- **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
-- **.etherApply()** (10 connections) — `src/gui/App.hpp`
-- **.natApply()** (10 connections) — `src/gui/App.hpp`
-- **.sessionConfig()** (10 connections) — `src/core/Machine.hpp`
-- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
-- **.attach()** (9 connections) — `src/io/Isp1160.hpp`
-- **.enableEtherNec()** (9 connections) — `src/core/Machine.hpp`
-- **.netUsbeeEnabled()** (9 connections) — `src/core/Machine.hpp`
-- **App::hardwareOptionsApply()** (8 connections) — `src/gui/App.cpp`
-- **.setFastFdc()** (8 connections) — `src/io/Fdc.hpp`
-- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
-- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
-- *... and 49 more nodes in this community*
+- **string** (12 connections)
+- **.plugPort()** (11 connections) — `src/core/Machine.hpp`
+- **consumeDongleRequests()** (11 connections) — `src/gui/AppLoop.cpp`
+- **Les extensions, une par une** (10 connections) — `docs/EXTENSIONS.md`
+- **prepareData()** (9 connections) — `src/android/main_android.cpp`
+- **applyOutput()** (8 connections) — `src/android/main_android.cpp`
+- **loadDongles()** (8 connections) — `src/android/main_android.cpp`
+- **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
+- **.cartRead()** (7 connections) — `src/io/CartridgeKey.hpp`
+- **.setModel()** (7 connections) — `src/io/CartridgeKey.hpp`
+- **.setFalconOutput()** (7 connections) — `src/core/Machine.hpp`
+- **currentDongles()** (7 connections) — `src/android/main_android.cpp`
+- **Machine** (7 connections)
+- **.replay()** (6 connections) — `src/io/CartridgeKey.hpp`
+- **.rom4Listen()** (6 connections) — `src/io/CartridgeKey.hpp`
+- **.udsCycle()** (6 connections) — `src/io/CartridgeKey.hpp`
+- **saveDongles()** (6 connections) — `src/android/main_android.cpp`
+- **.clockN()** (5 connections) — `src/io/CartridgeKey.hpp`
+- **.pressPortButton()** (5 connections) — `src/core/Machine.hpp`
+- **.setTtSpeaker()** (5 connections) — `src/core/Machine.hpp`
+- **copyAsset()** (5 connections) — `src/android/main_android.cpp`
+- **injectClick()** (5 connections) — `src/android/main_android.cpp`
+- *... and 52 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (24 shared connections)
-- [Community 51](Community_51.md) (18 shared connections)
-- [Community 24](Community_24.md) (17 shared connections)
-- [Community 54](Community_54.md) (14 shared connections)
-- [Community 292](Community_292.md) (13 shared connections)
-- [Community 212](Community_212.md) (13 shared connections)
-- [Community 10](Community_10.md) (11 shared connections)
-- [Community 32](Community_32.md) (10 shared connections)
-- [Community 757](Community_757.md) (8 shared connections)
-- [Community 40](Community_40.md) (8 shared connections)
-- [Community 1](Community_1.md) (7 shared connections)
-- [Community 45](Community_45.md) (7 shared connections)
+- [Community 70](Community_70.md) (24 shared connections)
+- [Community 541](Community_541.md) (21 shared connections)
+- [Community 51](Community_51.md) (17 shared connections)
+- [Community 24](Community_24.md) (12 shared connections)
+- [Community 40](Community_40.md) (9 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 54](Community_54.md) (6 shared connections)
+- [Community 47](Community_47.md) (6 shared connections)
+- [Community 223](Community_223.md) (4 shared connections)
+- [Community 723](Community_723.md) (3 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
+- `docs/EXTENSIONS.md`
+- `src/android/main_android.cpp`
 - `src/core/Machine.hpp`
 - `src/gui/App.cpp`
-- `src/gui/App.hpp`
 - `src/gui/AppLoop.cpp`
-- `src/headless/main_headless.cpp`
 - `src/io/CartridgeKey.cpp`
 - `src/io/CartridgeKey.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Isp1160.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/Ne2000.hpp`
-- `src/io/UsbDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 155 (40%)
-- INFERRED: 230 (60%)
+- EXTRACTED: 179 (67%)
+- INFERRED: 88 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

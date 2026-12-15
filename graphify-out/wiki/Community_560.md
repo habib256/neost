@@ -1,41 +1,36 @@
 # Community 560
 
-> 14 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/ikbd_acia_init_logic.cpp`
-- **ikbd_acia_init_logic.cpp** (6 connections) — `tests/ikbd_acia_init_logic.cpp`
-- **testIkbdAciaInit()** (5 connections) — `tests/ikbd_acia_init_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
-- **.ready()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
-- **.data()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
-- **main()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_acia_init_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_acia_init_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_acia_init_logic.cpp`
-- **scheduler** (1 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **lerp()** (9 connections) — `neostmegademo/faune3d.py`
+- **ciels()** (8 connections) — `neostmegademo/faune3d.py`
+- **solide()** (6 connections) — `neostmegademo/faune3d.py`
+- **sabot()** (5 connections) — `neostmegademo/faune3d.py`
+- **douce()** (4 connections) — `neostmegademo/faune3d.py`
+- **sommet()** (4 connections) — `neostmegademo/faune3d.py`
+- **forme()** (3 connections) — `neostmegademo/faune3d.py`
+- **degrade()** (2 connections) — `neostmegademo/faune3d.py`
+- **Cube de 3 x 3 cases par face, déformé d'une figure à la suivante.** (1 connections) — `neostmegademo/faune3d.py`
+- **Dégradés de la couleur zéro : 4 tableaux, 8 niveaux, 30 bandes et 2 mots.** (1 connections) — `neostmegademo/faune3d.py`
+- **Position du sabot relative à la hanche, angle du paturon, appui.** (1 connections) — `neostmegademo/faune3d.py`
 
 ## Relationships
 
-- [Community 230](Community_230.md) (3 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 750](Community_750.md) (1 shared connections)
+- [Community 332](Community_332.md) (8 shared connections)
+- [Community 370](Community_370.md) (7 shared connections)
+- [Community 478](Community_478.md) (2 shared connections)
+- [Community 552](Community_552.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_acia_init_logic.cpp`
+- `neostmegademo/faune3d.py`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (83%)
-- INFERRED: 4 (17%)
+- EXTRACTED: 30 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

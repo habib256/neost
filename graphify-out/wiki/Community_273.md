@@ -1,11 +1,10 @@
 # Community 273
 
-> 24 nodes
+> 23 nodes
 
 ## Key Concepts
 
 - **MachinePreset** (19 connections) — `src/core/MachinePresets.hpp`
-- **MachinePresets.hpp** (11 connections) — `src/core/MachinePresets.hpp`
 - **PresetMonitor** (8 connections) — `src/core/MachinePresets.hpp`
 - **isWorkstationPreset()** (3 connections) — `src/core/MachinePresets.hpp`
 - **presetFalconMonitorId()** (2 connections) — `src/core/MachinePresets.cpp`
@@ -31,10 +30,10 @@
 
 ## Relationships
 
-- [Community 212](Community_212.md) (6 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 474](Community_474.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,7 +42,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 36 (97%)
+- EXTRACTED: 28 (97%)
 - INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 

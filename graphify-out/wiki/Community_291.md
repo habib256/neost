@@ -26,10 +26,12 @@
 
 ## Relationships
 
-- [Community 504](Community_504.md) (4 shared connections)
 - [Community 757](Community_757.md) (3 shared connections)
+- [Community 504](Community_504.md) (2 shared connections)
 - [Community 497](Community_497.md) (2 shared connections)
-- [Community 59](Community_59.md) (1 shared connections)
+- [Community 613](Community_613.md) (1 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
 - [Community 281](Community_281.md) (1 shared connections)
 - [Community 89](Community_89.md) (1 shared connections)

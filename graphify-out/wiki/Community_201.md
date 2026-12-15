@@ -1,19 +1,10 @@
 # Community 201
 
-> 23 nodes
+> 14 nodes
 
 ## Key Concepts
 
 - **HostStat** (20 connections) — `src/core/NfHostFs.win.hpp`
-- **time_t** (8 connections)
-- **utcOffset()** (7 connections) — `src/core/NfHostFs.cpp`
-- **.dateTime()** (6 connections) — `src/core/NfHostFs.cpp`
-- **hostLocalTime()** (5 connections) — `src/core/NfHostFs.cpp`
-- **hostUtcOffset()** (4 connections) — `src/core/NfHostFs.cpp`
-- **packDosTime()** (4 connections) — `src/core/NfHostFs.cpp`
-- **tm** (4 connections)
-- **hostLocalTime()** (3 connections) — `src/core/NfHostFs.win.hpp`
-- **hostUtcOffset()** (3 connections) — `src/core/NfHostFs.win.hpp`
 - **st_atim** (1 connections) — `src/core/NfHostFs.win.hpp`
 - **st_atime** (1 connections) — `src/core/NfHostFs.win.hpp`
 - **st_blksize** (1 connections) — `src/core/NfHostFs.win.hpp`
@@ -30,18 +21,18 @@
 
 ## Relationships
 
-- [Community 79](Community_79.md) (9 shared connections)
-- [Community 62](Community_62.md) (7 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
+- [Community 62](Community_62.md) (4 shared connections)
+- [Community 702](Community_702.md) (1 shared connections)
+- [Community 604](Community_604.md) (1 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfHostFs.cpp`
 - `src/core/NfHostFs.win.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (100%)
+- EXTRACTED: 20 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

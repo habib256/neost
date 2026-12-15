@@ -1,6 +1,6 @@
 # Community 467
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **.setRi()** (4 connections) — `src/net/HayesModem.cpp`
 - **.SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
 - **.~SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
 - **.dtr()** (3 connections) — `src/net/HayesModem.cpp`
 - **HayesModem::dropIncoming()** (3 connections) — `src/net/HayesModem.cpp`
 - **.dtrAsserted()** (3 connections) — `src/io/Scc.hpp`
@@ -21,14 +20,16 @@
 
 ## Relationships
 
-- [Community 290](Community_290.md) (8 shared connections)
-- [Community 85](Community_85.md) (3 shared connections)
+- [Community 290](Community_290.md) (7 shared connections)
 - [Community 510](Community_510.md) (2 shared connections)
 - [Community 607](Community_607.md) (2 shared connections)
-- [Community 176](Community_176.md) (2 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
+- [Community 794](Community_794.md) (1 shared connections)
 - [Community 56](Community_56.md) (1 shared connections)
 - [Community 172](Community_172.md) (1 shared connections)
 - [Community 541](Community_541.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
@@ -37,8 +38,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 31 (82%)
-- INFERRED: 7 (18%)
+- EXTRACTED: 30 (83%)
+- INFERRED: 6 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

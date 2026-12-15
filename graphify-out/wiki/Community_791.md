@@ -4,23 +4,22 @@
 
 ## Key Concepts
 
-- **.operator()()** (3 connections) — `src/core/NfHostFs.cpp`
-- **CloseDirectory** (2 connections) — `src/core/NfHostFs.cpp`
-- **HostDir** (2 connections) — `src/core/NfHostFs.cpp`
+- **PrecSave** (5 connections) — `src/io/SoftFloatFpsp.hpp`
+- **mode** (1 connections) — `src/io/SoftFloatFpsp.hpp`
+- **prec** (1 connections) — `src/io/SoftFloatFpsp.hpp`
 
 ## Relationships
 
-- [Community 79](Community_79.md) (2 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/NfHostFs.cpp`
+- `src/io/SoftFloatFpsp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

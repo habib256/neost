@@ -1,29 +1,26 @@
 # Community 739
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **StateSlots.hpp** (6 connections) — `src/gui/StateSlots.hpp`
-- **StateSlots.hpp** (5 connections) — `src/gui/StateSlots.hpp`
-- **App** (2 connections) — `src/gui/StateSlots.hpp`
-- **ConfigUi** (2 connections) — `src/gui/StateSlots.hpp`
+- **retro_execution_phase** (5 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_REPLAY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_RETAINED** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_SPECULATIVE** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_UNKNOWN** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 750](Community_750.md) (2 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StateSlots.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

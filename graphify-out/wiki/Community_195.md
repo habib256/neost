@@ -1,6 +1,6 @@
 # Community 195
 
-> 132 nodes
+> 130 nodes
 
 ## Key Concepts
 
@@ -16,9 +16,7 @@
 - **NeostReport** (8 connections) — `src/audio/Mt32Synth.cpp`
 - **.open()** (7 connections) — `src/audio/Mt32Synth.hpp`
 - **.open()** (6 connections) — `src/audio/GmSynth.hpp`
-- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
 - **.isOpen()** (6 connections) — `src/audio/GmSynth.hpp`
-- **Mt32Synth.hpp** (6 connections) — `src/audio/Mt32Synth.hpp`
 - **Event** (5 connections) — `src/audio/Mt32Synth.hpp`
 - **.byteAt()** (5 connections) — `src/audio/GmSynth.hpp`
 - **.render()** (5 connections) — `src/audio/GmSynth.hpp`
@@ -29,22 +27,24 @@
 - **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
 - **loadRom()** (5 connections) — `src/audio/Mt32Synth.cpp`
 - **Event** (4 connections) — `src/audio/GmSynth.hpp`
-- *... and 107 more nodes in this community*
+- **.apply()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.soundFont()** (4 connections) — `src/audio/GmSynth.hpp`
+- *... and 105 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (15 shared connections)
-- [Community 541](Community_541.md) (10 shared connections)
-- [Community 24](Community_24.md) (9 shared connections)
-- [Community 757](Community_757.md) (8 shared connections)
-- [Community 750](Community_750.md) (7 shared connections)
+- [Community 541](Community_541.md) (13 shared connections)
+- [Community 24](Community_24.md) (10 shared connections)
+- [Community 94](Community_94.md) (10 shared connections)
+- [Community 757](Community_757.md) (7 shared connections)
 - [Community 44](Community_44.md) (6 shared connections)
-- [Community 94](Community_94.md) (5 shared connections)
-- [Community 220](Community_220.md) (4 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
+- [Community 47](Community_47.md) (5 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 319](Community_319.md) (4 shared connections)
+- [Community 176](Community_176.md) (4 shared connections)
 - [Community 13](Community_13.md) (3 shared connections)
-- [Community 70](Community_70.md) (3 shared connections)
-- [Community 176](Community_176.md) (3 shared connections)
+- [Community 141](Community_141.md) (3 shared connections)
 
 ## Source Files
 
@@ -61,12 +61,11 @@
 - `src/gui/App.cpp`
 - `src/gui/AppLoop.cpp`
 - `src/net/HayesModem.hpp`
-- `src/net/MidiRing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 201 (70%)
-- INFERRED: 88 (30%)
+- EXTRACTED: 195 (70%)
+- INFERRED: 85 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

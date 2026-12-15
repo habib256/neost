@@ -1,33 +1,42 @@
 # Community 592
 
-> 11 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Asm** (10 connections) — `tools/steem_timing.py`
-- **.w()** (4 connections) — `tools/steem_timing.py`
-- **.pcrel()** (3 connections) — `tools/steem_timing.py`
-- **.short()** (3 connections) — `tools/steem_timing.py`
-- **.dbra()** (2 connections) — `tools/steem_timing.py`
-- **.finish()** (1 connections) — `tools/steem_timing.py`
-- **.__init__()** (1 connections) — `tools/steem_timing.py`
-- **.label()** (1 connections) — `tools/steem_timing.py`
-- **Assembleur minimal : mots, étiquettes, déplacements relatifs au PC (8 et 16…** (1 connections) — `tools/steem_timing.py`
-- **Instruction suivie d'un déplacement d16(PC) calculé depuis le mot d'extension.** (1 connections) — `tools/steem_timing.py`
-- **Branchement court Bcc.s : déplacement depuis l'adresse qui suit l'opcode.** (1 connections) — `tools/steem_timing.py`
+- **.bootRom()** (7 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::removeMcu()** (5 connections) — `src/io/IkbdMcu.cpp`
+- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.mcuClock()** (3 connections) — `src/io/Ikbd.hpp`
+- **.clockBcd()** (3 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::exitExeMode()** (3 connections) — `src/io/Ikbd.cpp`
+- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 252](Community_252.md) (2 shared connections)
+- [Community 7](Community_7.md) (5 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 268](Community_268.md) (1 shared connections)
+- [Community 360](Community_360.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/steem_timing.py`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
+- `src/io/IkbdMcu.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (68%)
+- INFERRED: 8 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

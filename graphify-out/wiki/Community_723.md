@@ -1,76 +1,78 @@
 # Community 723
 
-> 96 nodes
+> 144 nodes
 
 ## Key Concepts
 
+- **cstdint** (201 connections)
 - **Bus.hpp** (107 connections) — `src/core/Bus.hpp`
+- **array** (69 connections)
+- **functional** (57 connections)
 - **Bus.hpp** (50 connections) — `src/core/Bus.hpp`
-- **YM2149.hpp** (45 connections) — `src/core/YM2149.hpp`
-- **fdc_written_marks_logic.cpp** (16 connections) — `tests/fdc_written_marks_logic.cpp`
-- **stx_data_crc_write_logic.cpp** (15 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **fdc_track_id_location_logic.cpp** (14 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **fdc_register_logic.cpp** (13 connections) — `tests/fdc_register_logic.cpp`
-- **stx_written_track_logic.cpp** (13 connections) — `tests/stx_written_track_logic.cpp`
-- **fdc_live_media_logic.cpp** (13 connections) — `tests/fdc_live_media_logic.cpp`
-- **fdc_selection_logic.cpp** (13 connections) — `tests/fdc_selection_logic.cpp`
-- **mmio_fidelity_logic.cpp** (10 connections) — `tests/mmio_fidelity_logic.cpp`
-- **psg_odd_write_logic.cpp** (8 connections) — `tests/psg_odd_write_logic.cpp`
-- **psg_reset_logic.cpp** (8 connections) — `tests/psg_reset_logic.cpp`
-- **Fpu.hpp** (8 connections) — `src/io/Fpu.hpp`
-- **FalconIdePort** (7 connections) — `src/core/Bus.hpp`
-- **CartDevice.hpp** (7 connections) — `src/core/CartDevice.hpp`
-- **testFdcTrackIdLocation()** (6 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **testFdcWrittenMarks()** (6 connections) — `tests/fdc_written_marks_logic.cpp`
-- **testPsgOddWrite()** (6 connections) — `tests/psg_odd_write_logic.cpp`
-- **StePads.hpp** (6 connections) — `src/io/StePads.hpp`
-- **MmuGlue.hpp** (6 connections) — `src/core/MmuGlue.hpp`
-- **testPsgReset()** (5 connections) — `tests/psg_reset_logic.cpp`
-- **writeStx()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **bus_mmio_mirror_logic.cpp** (5 connections) — `tests/bus_mmio_mirror_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_register_logic.cpp`
-- *... and 71 more nodes in this community*
+- **cstddef** (49 connections)
+- **NatFeats.cpp** (28 connections) — `src/core/NatFeats.cpp`
+- **HeatMapWindowState.hpp** (23 connections) — `src/gui/HeatMapWindowState.hpp`
+- **Acsi.hpp** (20 connections) — `src/io/Acsi.hpp`
+- **Ikbd.hpp** (20 connections) — `src/io/Ikbd.hpp`
+- **HeatReport.hpp** (18 connections) — `src/headless/HeatReport.hpp`
+- **Osk.hpp** (18 connections) — `src/libretro/Osk.hpp`
+- **InputMap.hpp** (17 connections) — `src/libretro/InputMap.hpp`
+- **Audio.hpp** (16 connections) — `src/audio/Audio.hpp`
+- **Rtc.hpp** (16 connections) — `src/io/Rtc.hpp`
+- **string_view** (16 connections)
+- **Shifter.hpp** (14 connections) — `src/core/Shifter.hpp`
+- **Crossbar.hpp** (14 connections) — `src/core/Crossbar.hpp`
+- **FalconIde.hpp** (14 connections) — `src/io/FalconIde.hpp`
+- **FalconIde.hpp** (14 connections) — `src/io/FalconIde.hpp`
+- **CdRom.hpp** (13 connections) — `src/io/CdRom.hpp`
+- **MidiAcia.hpp** (13 connections) — `src/io/MidiAcia.hpp`
+- **HostFile.hpp** (13 connections) — `src/util/HostFile.hpp`
+- **IpfImage.hpp** (13 connections) — `src/io/IpfImage.hpp`
+- **TtScsi.cpp** (12 connections) — `src/io/TtScsi.cpp`
+- *... and 119 more nodes in this community*
 
 ## Relationships
 
-- [Community 750](Community_750.md) (48 shared connections)
-- [Community 757](Community_757.md) (38 shared connections)
-- [Community 405](Community_405.md) (36 shared connections)
-- [Community 14](Community_14.md) (28 shared connections)
-- [Community 472](Community_472.md) (13 shared connections)
-- [Community 9](Community_9.md) (11 shared connections)
-- [Community 24](Community_24.md) (11 shared connections)
-- [Community 96](Community_96.md) (11 shared connections)
-- [Community 52](Community_52.md) (4 shared connections)
-- [Community 127](Community_127.md) (4 shared connections)
-- [Community 230](Community_230.md) (3 shared connections)
-- [Community 196](Community_196.md) (3 shared connections)
+- [Community 405](Community_405.md) (154 shared connections)
+- [Community 757](Community_757.md) (143 shared connections)
+- [Community 750](Community_750.md) (74 shared connections)
+- [Community 319](Community_319.md) (43 shared connections)
+- [Community 14](Community_14.md) (19 shared connections)
+- [Community 24](Community_24.md) (12 shared connections)
+- [Community 504](Community_504.md) (12 shared connections)
+- [Community 557](Community_557.md) (11 shared connections)
+- [Community 70](Community_70.md) (10 shared connections)
+- [Community 94](Community_94.md) (9 shared connections)
+- [Community 196](Community_196.md) (8 shared connections)
+- [Community 545](Community_545.md) (8 shared connections)
 
 ## Source Files
 
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
+- `src/core/BitmapView.hpp`
+- `src/core/Blitter.hpp`
 - `src/core/Bus.hpp`
 - `src/core/CartDevice.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/DebugReport.hpp`
+- `src/core/FalconTrace.hpp`
+- `src/core/HeatMap.hpp`
+- `src/core/HeatSession.hpp`
+- `src/core/MemorySearch.hpp`
 - `src/core/MmuGlue.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/Fpu.hpp`
-- `src/io/Scu.hpp`
-- `src/io/StePads.hpp`
-- `tests/bus_mmio_mirror_logic.cpp`
-- `tests/fdc_live_media_logic.cpp`
-- `tests/fdc_register_logic.cpp`
-- `tests/fdc_selection_logic.cpp`
-- `tests/fdc_track_id_location_logic.cpp`
-- `tests/fdc_written_marks_logic.cpp`
-- `tests/mmio_fidelity_logic.cpp`
-- `tests/psg_odd_write_logic.cpp`
-- `tests/psg_reset_logic.cpp`
-- `tests/stx_data_crc_write_logic.cpp`
-- `tests/stx_written_track_logic.cpp`
+- `src/core/NatFeats.cpp`
+- `src/core/NfCharset.hpp`
+- `src/core/NfHostFs.hpp`
+- `src/core/NfVdi.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/ShifterPixels.hpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 398 (97%)
-- INFERRED: 13 (3%)
+- EXTRACTED: 1117 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

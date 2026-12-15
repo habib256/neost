@@ -1,40 +1,48 @@
 # Community 332
 
-> 15 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **Modele** (12 connections) — `neostmegademo/faune3d.py`
+- **cheval()** (12 connections) — `neostmegademo/faune3d.py`
+- **papillon()** (10 connections) — `neostmegademo/faune3d.py`
+- **aigle()** (9 connections) — `neostmegademo/faune3d.py`
+- **.face()** (8 connections) — `neostmegademo/faune3d.py`
+- **.fuseau()** (8 connections) — `neostmegademo/faune3d.py`
+- **gemme()** (6 connections) — `neostmegademo/faune3d.py`
+- **.point()** (6 connections) — `neostmegademo/faune3d.py`
+- **.pastille()** (5 connections) — `neostmegademo/faune3d.py`
+- **angle()** (4 connections) — `neostmegademo/faune3d.py`
+- **corps()** (3 connections) — `neostmegademo/faune3d.py`
+- **aile()** (3 connections) — `neostmegademo/faune3d.py`
+- **aile()** (2 connections) — `neostmegademo/faune3d.py`
+- **anneau()** (2 connections) — `neostmegademo/faune3d.py`
+- **cou()** (2 connections) — `neostmegademo/faune3d.py`
+- **voilure()** (2 connections) — `neostmegademo/faune3d.py`
+- **anneau()** (1 connections) — `neostmegademo/faune3d.py`
+- **.__init__()** (1 connections) — `neostmegademo/faune3d.py`
+- **anneau()** (1 connections) — `neostmegademo/faune3d.py`
+- **Sommets d'une pose. La topologie doit être identique à chaque pose.** (1 connections) — `neostmegademo/faune3d.py`
+- **Satellite de huit faces, élancé à la pose 0 et aplati à mi-cycle.** (1 connections) — `neostmegademo/faune3d.py`
+- **dehors : vecteur sortant, ou None pour garder l'ordre donné.** (1 connections) — `neostmegademo/faune3d.py`
+- **Point de quatre pixels, visible si le triangle du cadre l'est.** (1 connections) — `neostmegademo/faune3d.py`
+- **Volume tendu entre des anneaux (x,y,z,rayon vertical,rayon latéral). L'axe…** (1 connections) — `neostmegademo/faune3d.py`
 
 ## Relationships
 
-- [Community 85](Community_85.md) (5 shared connections)
-- [Community 472](Community_472.md) (3 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 560](Community_560.md) (8 shared connections)
+- [Community 370](Community_370.md) (7 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_tx_clock_logic.cpp`
+- `neostmegademo/faune3d.py`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (86%)
-- INFERRED: 4 (14%)
+- EXTRACTED: 43 (73%)
+- INFERRED: 16 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

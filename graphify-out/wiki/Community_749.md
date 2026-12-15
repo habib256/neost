@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Precomp** (4 connections) — `src/util/HostPath.cpp`
-- **base** (1 connections) — `src/util/HostPath.cpp`
-- **comb** (1 connections) — `src/util/HostPath.cpp`
-- **pre** (1 connections) — `src/util/HostPath.cpp`
+- **Result** (4 connections) — `src/gui/FileDialog.hpp`
+- **Cancelled** (1 connections) — `src/gui/FileDialog.hpp`
+- **Selected** (1 connections) — `src/gui/FileDialog.hpp`
+- **Unavailable** (1 connections) — `src/gui/FileDialog.hpp`
 
 ## Relationships
 
-- [Community 75](Community_75.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/HostPath.cpp`
+- `src/gui/FileDialog.hpp`
 
 ## Audit Trail
 

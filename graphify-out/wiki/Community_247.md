@@ -1,6 +1,6 @@
 # Community 247
 
-> 28 nodes
+> 23 nodes
 
 ## Key Concepts
 
@@ -17,9 +17,7 @@
 - **Lzma2Dec_Init()** (5 connections) — `extern/lzma/Lzma2Dec.c`
 - **Lzma2Dec_UpdateState()** (5 connections) — `extern/lzma/Lzma2Dec.c`
 - **LzmaDec_UpdateWithUncompressed()** (5 connections) — `extern/lzma/Lzma2Dec.c`
-- **Lzma2Dec.h** (5 connections) — `extern/lzma/Lzma2Dec.h`
 - **Delta.c** (5 connections) — `extern/lzma/Delta.c`
-- **LzmaDec.h** (4 connections) — `extern/lzma/LzmaDec.h`
 - **Delta_Decode()** (3 connections) — `extern/lzma/Delta.c`
 - **Delta_Encode()** (3 connections) — `extern/lzma/Delta.c`
 - **Lzma2Dec_GetOldProps()** (3 connections) — `extern/lzma/Lzma2Dec.c`
@@ -28,15 +26,15 @@
 - **ELzmaFinishMode** (3 connections)
 - **ELzmaStatus** (3 connections)
 - **Delta_Init()** (2 connections) — `extern/lzma/Delta.c`
-- **typedef()** (2 connections) — `extern/lzma/Lzma2Dec.h`
-- *... and 3 more nodes in this community*
+- **CLzmaDec** (1 connections)
 
 ## Relationships
 
-- [Community 74](Community_74.md) (13 shared connections)
-- [Community 164](Community_164.md) (9 shared connections)
+- [Community 74](Community_74.md) (9 shared connections)
 - [Community 419](Community_419.md) (9 shared connections)
+- [Community 164](Community_164.md) (8 shared connections)
 - [Community 101](Community_101.md) (4 shared connections)
+- [Community 285](Community_285.md) (3 shared connections)
 - [Community 305](Community_305.md) (1 shared connections)
 - [Community 123](Community_123.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
@@ -47,13 +45,11 @@
 - `extern/lzma/Delta.c`
 - `extern/lzma/Delta.h`
 - `extern/lzma/Lzma2Dec.c`
-- `extern/lzma/Lzma2Dec.h`
-- `extern/lzma/LzmaDec.h`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (93%)
-- INFERRED: 7 (7%)
+- EXTRACTED: 83 (92%)
+- INFERRED: 7 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

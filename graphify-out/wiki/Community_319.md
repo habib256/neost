@@ -1,65 +1,78 @@
 # Community 319
 
-> 35 nodes
+> 117 nodes
 
 ## Key Concepts
 
+- **algorithm** (168 connections)
+- **cstdlib** (73 connections)
+- **Shifter.cpp** (55 connections) — `src/core/Shifter.cpp`
+- **Log.hpp** (54 connections) — `src/util/Log.hpp`
+- **Cpu68k.hpp** (37 connections) — `src/core/Cpu68k.hpp`
+- **VideoGlue.cpp** (37 connections) — `src/core/VideoGlue.cpp`
+- **Blitter.cpp** (31 connections) — `src/core/Blitter.cpp`
+- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
+- **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **Isp1160.cpp** (24 connections) — `src/io/Isp1160.cpp`
+- **Shifter.hpp** (24 connections) — `src/core/Shifter.hpp`
+- **VideoCounter.cpp** (24 connections) — `src/core/VideoCounter.cpp`
 - **Unknowns.hpp** (24 connections) — `src/util/Unknowns.hpp`
+- **UltraSatan.cpp** (21 connections) — `src/io/UltraSatan.cpp`
+- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
 - **Audio.cpp** (17 connections) — `src/audio/Audio.cpp`
 - **YM2149.hpp** (16 connections) — `src/core/YM2149.hpp`
-- **AudioMix.hpp** (13 connections) — `src/core/AudioMix.hpp`
-- **AudioMix.hpp** (13 connections) — `src/core/AudioMix.hpp`
+- **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
+- **ShifterMixed.cpp** (11 connections) — `src/core/ShifterMixed.cpp`
+- **VideoGlue.hpp** (10 connections) — `src/core/VideoGlue.hpp`
 - **DriveSound.cpp** (10 connections) — `src/audio/DriveSound.cpp`
-- **FrameMixBuffers** (8 connections) — `src/core/AudioMix.hpp`
-- **Site** (7 connections) — `src/util/Unknowns.hpp`
-- **registry()** (5 connections) — `src/util/Unknowns.hpp`
-- **Registrar** (4 connections) — `src/util/Unknowns.hpp`
-- **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
-- **Crossbar** (3 connections) — `src/core/AudioMix.hpp`
-- **dataCallback()** (3 connections) — `src/audio/Audio.cpp`
-- **writeReport()** (3 connections) — `src/util/Unknowns.hpp`
-- **DmaSound** (2 connections) — `src/core/AudioMix.hpp`
-- **YM2149** (2 connections) — `src/core/AudioMix.hpp`
-- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
-- **.Registrar()** (2 connections) — `src/util/Unknowns.hpp`
-- **repoPath()** (2 connections) — `src/util/Unknowns.hpp`
-- **miniaudio** (2 connections)
-- **vector** (1 connections)
-- **vector** (1 connections)
-- **ma_device** (1 connections)
-- **ma_uint32** (1 connections)
-- **st** (1 connections) — `src/core/AudioMix.hpp`
-- *... and 10 more nodes in this community*
+- **ShifterInternal.hpp** (10 connections) — `src/core/ShifterInternal.hpp`
+- **cstdarg** (10 connections)
+- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
+- *... and 92 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (16 shared connections)
-- [Community 750](Community_750.md) (11 shared connections)
-- [Community 94](Community_94.md) (7 shared connections)
-- [Community 47](Community_47.md) (4 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 472](Community_472.md) (4 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 150](Community_150.md) (2 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 96](Community_96.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 405](Community_405.md) (78 shared connections)
+- [Community 757](Community_757.md) (49 shared connections)
+- [Community 723](Community_723.md) (43 shared connections)
+- [Community 750](Community_750.md) (41 shared connections)
+- [Community 46](Community_46.md) (27 shared connections)
+- [Community 5](Community_5.md) (23 shared connections)
+- [Community 28](Community_28.md) (21 shared connections)
+- [Community 71](Community_71.md) (16 shared connections)
+- [Community 275](Community_275.md) (14 shared connections)
+- [Community 29](Community_29.md) (13 shared connections)
+- [Community 803](Community_803.md) (12 shared connections)
+- [Community 45](Community_45.md) (12 shared connections)
 
 ## Source Files
 
+- `extern/moira/Moira/MoiraCore68000.cpp`
+- `extern/moira/Moira/MoiraCore68010.cpp`
+- `extern/moira/Moira/MoiraCore68020.cpp`
+- `extern/moira/Moira/MoiraCore_cpp.h`
 - `src/audio/Audio.cpp`
 - `src/audio/DriveSound.cpp`
-- `src/audio/DriveSound.hpp`
-- `src/core/AudioMix.hpp`
+- `src/core/Blitter.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Framing.cpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/ShifterInternal.hpp`
+- `src/core/ShifterMixed.cpp`
+- `src/core/Tracer.cpp`
+- `src/core/Tracer.hpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
+- `src/core/VideoGlue.hpp`
 - `src/core/YM2149.cpp`
 - `src/core/YM2149.hpp`
-- `src/util/Unknowns.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 114 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 810 (99%)
+- INFERRED: 6 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

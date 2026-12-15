@@ -1,66 +1,71 @@
 # Community 176
 
-> 44 nodes
+> 99 nodes
 
 ## Key Concepts
 
 - **main()** (101 connections) — `src/headless/main_headless.cpp`
+- **MidiRing** (43 connections) — `src/net/MidiRing.hpp`
 - **Tracer** (25 connections) — `src/core/Tracer.hpp`
-- **Workstation** (10 connections) — `src/Workstation.hpp`
-- **.configure()** (9 connections) — `src/Workstation.hpp`
-- **.setNovaEnabled()** (8 connections) — `src/core/Bus.hpp`
+- **main()** (12 connections) — `tests/midi_ring_logic.cpp`
+- **YmDump** (11 connections) — `src/headless/YmDump.hpp`
+- **hostileChecks()** (8 connections) — `tests/midi_ring_logic.cpp`
+- **Stats** (7 connections) — `src/net/MidiRing.hpp`
+- **.ingest()** (7 connections) — `src/net/MidiRing.hpp`
+- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
 - **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
-- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
-- **makeMfpModemPort()** (6 connections) — `src/net/HayesModem.cpp`
+- **falconCpuIs040()** (7 connections) — `src/core/MachineType.hpp`
+- **.encode()** (6 connections) — `src/net/MidiRing.hpp`
+- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
+- **.tryPop()** (6 connections) — `src/net/MidiRing.hpp`
+- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
+- **.poll()** (5 connections) — `src/net/MidiRing.hpp`
 - **.open()** (5 connections) — `src/core/Tracer.hpp`
+- **App::midiRingApply()** (5 connections) — `src/gui/App.cpp`
+- **.falcon040()** (5 connections) — `src/core/Bus.hpp`
+- **.falconCpuConfig_()** (5 connections) — `src/core/Machine.hpp`
+- **.capture()** (5 connections) — `src/headless/YmDump.hpp`
 - **argInt()** (5 connections) — `src/headless/main_headless.cpp`
+- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
+- **.open()** (4 connections) — `src/net/MidiRing.hpp`
 - **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
-- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
-- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
-- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
-- **.close()** (3 connections) — `src/core/Tracer.hpp`
-- **.~Tracer()** (3 connections) — `src/core/Tracer.hpp`
-- **argFrame()** (3 connections) — `src/headless/main_headless.cpp`
-- **.close()** (2 connections) — `src/core/Tracer.hpp`
-- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
-- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
-- **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
-- **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
-- *... and 19 more nodes in this community*
+- *... and 74 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (15 shared connections)
-- [Community 212](Community_212.md) (15 shared connections)
-- [Community 541](Community_541.md) (8 shared connections)
-- [Community 51](Community_51.md) (7 shared connections)
-- [Community 183](Community_183.md) (6 shared connections)
-- [Community 47](Community_47.md) (6 shared connections)
+- [Community 541](Community_541.md) (14 shared connections)
+- [Community 196](Community_196.md) (11 shared connections)
+- [Community 750](Community_750.md) (10 shared connections)
+- [Community 51](Community_51.md) (8 shared connections)
+- [Community 47](Community_47.md) (7 shared connections)
+- [Community 319](Community_319.md) (6 shared connections)
+- [Community 40](Community_40.md) (6 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
 - [Community 220](Community_220.md) (5 shared connections)
-- [Community 290](Community_290.md) (5 shared connections)
 - [Community 163](Community_163.md) (5 shared connections)
-- [Community 617](Community_617.md) (4 shared connections)
-- [Community 185](Community_185.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
 
 ## Source Files
 
-- `src/Workstation.hpp`
 - `src/audio/MidiInHost.hpp`
 - `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 - `src/core/Tracer.cpp`
 - `src/core/Tracer.hpp`
+- `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
+- `src/headless/YmDump.hpp`
 - `src/headless/main_headless.cpp`
-- `src/net/HayesModem.cpp`
+- `src/net/MidiRing.cpp`
+- `src/net/MidiRing.hpp`
+- `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 101 (55%)
-- INFERRED: 83 (45%)
+- EXTRACTED: 173 (62%)
+- INFERRED: 108 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

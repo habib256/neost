@@ -1,39 +1,36 @@
 # Community 487
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **YmDump** (11 connections) — `src/headless/YmDump.hpp`
-- **.capture()** (5 connections) — `src/headless/YmDump.hpp`
-- **.shapeWrites()** (2 connections) — `src/core/YM2149.hpp`
-- **.YmDump()** (2 connections) — `src/headless/YmDump.hpp`
-- **.save()** (2 connections) — `src/headless/YmDump.hpp`
-- **YM2149** (2 connections)
-- **array** (1 connections)
+- **Sector** (14 connections) — `src/io/WrittenTrack.hpp`
 - **vector** (1 connections)
-- **changed_** (1 connections) — `src/headless/YmDump.hpp`
-- **clock_** (1 connections) — `src/headless/YmDump.hpp`
-- **frames_** (1 connections) — `src/headless/YmDump.hpp`
-- **rate_** (1 connections) — `src/headless/YmDump.hpp`
-- **writes_** (1 connections) — `src/headless/YmDump.hpp`
+- **data** (1 connections) — `src/io/WrittenTrack.hpp`
+- **dataCrcOk** (1 connections) — `src/io/WrittenTrack.hpp`
+- **dataPos** (1 connections) — `src/io/WrittenTrack.hpp`
+- **deleted** (1 connections) — `src/io/WrittenTrack.hpp`
+- **hasData** (1 connections) — `src/io/WrittenTrack.hpp`
+- **hd** (1 connections) — `src/io/WrittenTrack.hpp`
+- **idCrc** (1 connections) — `src/io/WrittenTrack.hpp`
+- **idCrcOk** (1 connections) — `src/io/WrittenTrack.hpp`
+- **idPos** (1 connections) — `src/io/WrittenTrack.hpp`
+- **sr** (1 connections) — `src/io/WrittenTrack.hpp`
+- **sz** (1 connections) — `src/io/WrittenTrack.hpp`
+- **tr** (1 connections) — `src/io/WrittenTrack.hpp`
 
 ## Relationships
 
-- [Community 176](Community_176.md) (2 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/YM2149.hpp`
-- `src/headless/YmDump.hpp`
+- `src/io/WrittenTrack.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 14 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

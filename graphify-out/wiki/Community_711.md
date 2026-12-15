@@ -14,11 +14,10 @@
 
 ## Relationships
 
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 179](Community_179.md) (1 shared connections)
-- [Community 543](Community_543.md) (1 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 723](Community_723.md) (2 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 

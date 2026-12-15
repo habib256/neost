@@ -1,30 +1,32 @@
 # Community 653
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Item** (9 connections) — `src/gui/VideoRecorder.hpp`
-- **vector** (1 connections)
-- **frames** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **h** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **pcm** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **px** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **sx** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **sy** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **w** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **apercu.c** (9 connections) — `neostmegademo/apercu.c`
+- **etoile()** (5 connections) — `neostmegademo/apercu.c`
+- **point()** (5 connections) — `neostmegademo/apercu.c`
+- **trait()** (4 connections) — `neostmegademo/apercu.c`
+- **I** (4 connections)
+- **U** (3 connections)
+- **fois()** (2 connections) — `neostmegademo/apercu.c`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (1 shared connections)
+- [Community 282](Community_282.md) (2 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
+- [Community 123](Community_123.md) (1 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/VideoRecorder.hpp`
+- `neostmegademo/apercu.c`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 19 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

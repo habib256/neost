@@ -1,6 +1,6 @@
 # Community 538
 
-> 12 nodes
+> 10 nodes
 
 ## Key Concepts
 
@@ -11,18 +11,16 @@
 - **crc32Bytewise()** (4 connections) — `src/util/Crc32.cpp`
 - **tables()** (4 connections) — `src/util/Crc32.cpp`
 - **xPow8n()** (4 connections) — `src/util/Crc32.cpp`
-- **Tables** (3 connections) — `src/util/Crc32.cpp`
 - **hwRun()** (3 connections) — `src/util/Crc32.cpp`
 - **multModP()** (3 connections) — `src/util/Crc32.cpp`
 - **crc32Hardware()** (1 connections) — `src/util/Crc32.cpp`
-- **t** (1 connections) — `src/util/Crc32.cpp`
 
 ## Relationships
 
+- [Community 242](Community_242.md) (2 shared connections)
+- [Community 750](Community_750.md) (2 shared connections)
 - [Community 362](Community_362.md) (1 shared connections)
 - [Community 131](Community_131.md) (1 shared connections)
-- [Community 750](Community_750.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
 
 ## Source Files
 
@@ -30,7 +28,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 27 (96%)
+- EXTRACTED: 26 (96%)
 - INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 

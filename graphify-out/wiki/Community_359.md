@@ -1,40 +1,50 @@
 # Community 359
 
-> 12 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **CellRange** (13 connections) — `src/core/HeatMapView.hpp`
-- **summarizeRange()** (8 connections) — `src/core/HeatMapView.cpp`
-- **RangeSummary** (7 connections) — `src/core/HeatMapView.hpp`
-- **.cells()** (3 connections) — `src/core/HeatMapView.hpp`
-- **hi** (1 connections) — `src/core/HeatMapView.hpp`
-- **lo** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **valid** (1 connections) — `src/core/HeatMapView.hpp`
-- **anyTouched** (1 connections) — `src/core/HeatMapView.hpp`
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **counts** (1 connections) — `src/core/HeatMapView.hpp`
-- **touched** (1 connections) — `src/core/HeatMapView.hpp`
+- **Point** (11 connections) — `src/core/NfVdi.cpp`
+- **cube.c** (9 connections) — `neostmegademo/cube.c`
+- **bille()** (7 connections) — `neostmegademo/cube.c`
+- **cube()** (7 connections) — `neostmegademo/cube.c`
+- **physique()** (7 connections) — `neostmegademo/cube.c`
+- **fil()** (7 connections) — `neostmegademo/ligne.h`
+- **I** (7 connections)
+- **projection()** (6 connections) — `neostmegademo/cube.c`
+- **quotient()** (6 connections) — `neostmegademo/cube.c`
+- **dot()** (5 connections) — `neostmegademo/cube.c`
+- **produit()** (5 connections) — `neostmegademo/cube.c`
+- **sprite()** (5 connections) — `neostmegademo/sprite.h`
+- **L** (3 connections)
+- **ligne.h** (3 connections) — `neostmegademo/ligne.h`
+- **sprite.h** (3 connections) — `neostmegademo/sprite.h`
+- **Bille** (2 connections)
+- **U** (2 connections)
+- **I** (1 connections)
+- **U** (1 connections)
+- **I** (1 connections)
+- **U** (1 connections)
+- **x** (1 connections) — `src/core/NfVdi.cpp`
+- **y** (1 connections) — `src/core/NfVdi.cpp`
 
 ## Relationships
 
-- [Community 745](Community_745.md) (5 shared connections)
-- [Community 60](Community_60.md) (2 shared connections)
-- [Community 397](Community_397.md) (2 shared connections)
-- [Community 221](Community_221.md) (2 shared connections)
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
+- [Community 242](Community_242.md) (5 shared connections)
+- [Community 58](Community_58.md) (3 shared connections)
+- [Community 282](Community_282.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `neostmegademo/cube.c`
+- `neostmegademo/ligne.h`
+- `neostmegademo/sprite.h`
+- `src/core/NfVdi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (81%)
-- INFERRED: 5 (19%)
+- EXTRACTED: 51 (91%)
+- INFERRED: 5 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

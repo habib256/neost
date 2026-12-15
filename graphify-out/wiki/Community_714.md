@@ -1,33 +1,27 @@
 # Community 714
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **run_case()** (6 connections) — `tools/run_libretro.py`
-- **asan_env()** (5 connections) — `tools/run_libretro.py`
-- **asan_python()** (5 connections) — `tools/run_libretro.py`
-- **main()** (4 connections) — `tools/run_libretro.py`
-- **_worker()** (2 connections) — `tools/run_libretro.py`
-- **L'interpréteur à lancer sous ASan (module bâti avec -fsanitize=address). Sous…** (1 connections) — `tools/run_libretro.py`
-- **L'environnement d'un enfant sous ASan : runtime du compilateur injecté au…** (1 connections) — `tools/run_libretro.py`
+- **retro_audio_sample_multi_callback** (5 connections) — `src/libretro/libretro.h`
+- **retro_audio_sample_batch_multi_float_t** (1 connections)
+- **retro_audio_sample_batch_multi_int16_t** (1 connections)
+- **batch_float** (1 connections) — `src/libretro/libretro.h`
+- **batch_int16** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (5 shared connections)
-- [Community 113](Community_113.md) (2 shared connections)
-- [Community 80](Community_80.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 301](Community_301.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,61 +1,57 @@
 # Community 360
 
-> 31 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **run()** (26 connections) — `src/headless/Server.cpp`
-- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
-- **Options** (11 connections) — `src/headless/Server.hpp`
-- **Slot** (8 connections) — `src/headless/Server.cpp`
-- **applyJoy()** (6 connections) — `src/headless/Server.cpp`
-- **arity()** (5 connections) — `src/headless/Server.cpp`
-- **string** (5 connections)
-- **words()** (4 connections) — `src/headless/Server.cpp`
-- **parseLong()** (3 connections) — `src/headless/Server.cpp`
-- **reply()** (3 connections) — `src/headless/Server.cpp`
-- **splitFirst()** (3 connections) — `src/headless/Server.cpp`
-- **vector** (3 connections)
-- **.hostJoystick()** (2 connections) — `src/io/Ikbd.hpp`
-- **Machine** (2 connections)
-- **data** (2 connections) — `src/headless/Server.cpp`
-- **size_t** (1 connections)
-- **function** (1 connections)
-- **string** (1 connections)
-- **Options** (1 connections)
-- **destinationConflict** (1 connections) — `src/headless/Server.hpp`
-- **identityHead** (1 connections) — `src/headless/Server.hpp`
-- **identityTail** (1 connections) — `src/headless/Server.hpp`
-- **mountFloppy** (1 connections) — `src/headless/Server.hpp`
-- **probes** (1 connections) — `src/headless/Server.hpp`
-- **slots** (1 connections) — `src/headless/Server.hpp`
-- *... and 6 more nodes in this community*
+- **.firmwareEventTime()** (17 connections) — `src/io/Ikbd.hpp`
+- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::bootRom()** (10 connections) — `src/io/Ikbd.cpp`
+- **.trace()** (9 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onRxDeliver()** (9 connections) — `src/io/Ikbd.cpp`
+- **.runMcu()** (7 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::onResetResponse()** (6 connections) — `src/io/Ikbd.cpp`
+- **.onLineIdle()** (5 connections) — `src/io/Ikbd.hpp`
+- **.raiseIfReady()** (5 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::sciFramingError()** (5 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::startAutoSend()** (5 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::mcuLineLow()** (4 connections) — `src/io/IkbdMcu.cpp`
+- **Ikbd::mcuMouse()** (4 connections) — `src/io/IkbdMcu.cpp`
+- **.outputBlocked()** (4 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::receiveMcu()** (4 connections) — `src/io/IkbdMcu.cpp`
+- **.receiveMcu()** (3 connections) — `src/io/Ikbd.hpp`
+- **.startAutoSend()** (3 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::lineFree()** (3 connections) — `src/io/Ikbd.cpp`
+- **kbdTraceEnabled()** (3 connections) — `src/io/Ikbd.cpp`
+- **.mcuDelivered()** (2 connections) — `src/io/Ikbd.hpp`
+- **.onResetResponse()** (2 connections) — `src/io/Ikbd.hpp`
+- **.onRxDeliver()** (2 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 54](Community_54.md) (4 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
-- [Community 223](Community_223.md) (3 shared connections)
-- [Community 352](Community_352.md) (2 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 196](Community_196.md) (2 shared connections)
-- [Community 750](Community_750.md) (2 shared connections)
-- [Community 226](Community_226.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
+- [Community 7](Community_7.md) (22 shared connections)
+- [Community 87](Community_87.md) (16 shared connections)
+- [Community 6](Community_6.md) (14 shared connections)
+- [Community 298](Community_298.md) (8 shared connections)
+- [Community 230](Community_230.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 411](Community_411.md) (2 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
 
 ## Source Files
 
-- `src/headless/Server.cpp`
-- `src/headless/Server.hpp`
+- `src/io/Ikbd.cpp`
 - `src/io/Ikbd.hpp`
+- `src/io/IkbdMcu.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (74%)
-- INFERRED: 19 (26%)
+- EXTRACTED: 70 (69%)
+- INFERRED: 32 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---
