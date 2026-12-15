@@ -76,7 +76,14 @@ covered by the GPL — each remains the work and the property of its authors:
 | `nocooper.msa`        | No Cooper           | 1984               | 1989 |
 | `closure.msa`         | Closure             | Sync               |      |
 
-The web page (WebAssembly build) also offers six more, all checked under EmuTOS in the
+The web page (WebAssembly build) also offers its own `neost_megademo.st` (NeoST Megademo,
+2026, sources in `neostmegademo/`). It grew out of *VibeCoding* by Defence Force
+(Sommarhack 2025): the system save and restore code and the character set come from that
+project, whose credits are in `neostmegademo/ORIGINAL.md`. One illustration adapts the
+photograph *Atari 1040STf* by Bill Bertram, 2006, CC BY 2.5
+(https://commons.wikimedia.org/wiki/File:Atari_1040STf.jpg).
+
+The web page also offers six more productions, all checked under EmuTOS in the
 configuration the page gives them:
 
 | File                  | Production          | Authors            | Year |

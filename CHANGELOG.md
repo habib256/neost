@@ -8,6 +8,8 @@ l'ordre inverse. Version courante : **0.7.8**.
 
 ## 0.7.8 — En préparation
 
+- NeoST Megademo : démo ST et STE de dix minutes vingt, sources dans `neostmegademo/`. Elle
+  ouvre le menu « Games and demos » de la page web, en ST 1 Mo sous EmuTOS 192 Ko FR.
 - CI : un job que GitHub n'a attribué à aucun runner (manque de runners macOS arm64) est
   relancé seul, deux fois au plus, par `.github/workflows/rerun-runners.yml`. Une vraie
   casse n'est jamais relancée.
