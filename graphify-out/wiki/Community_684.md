@@ -1,27 +1,33 @@
 # Community 684
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **case_mouse_source_tuning()** (5 connections) — `tools/run_libretro.py`
-- **move()** (3 connections) — `tools/run_libretro.py`
-- **cursor()** (2 connections) — `tools/run_libretro.py`
-- **Mesure le mouvement reçu par GEM sur les deux manettes et la souris hôte.** (1 connections) — `tools/run_libretro.py`
+- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
+- **cart** (1 connections) — `src/core/Machine.hpp`
+- **colorMonitor** (1 connections) — `src/core/Machine.hpp`
+- **falconBattery** (1 connections) — `src/core/Machine.hpp`
+- **falconMonitor** (1 connections) — `src/core/Machine.hpp`
+- **fpu** (1 connections) — `src/core/Machine.hpp`
+- **fpu68881** (1 connections) — `src/core/Machine.hpp`
+- **ttBattery** (1 connections) — `src/core/Machine.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
-- [Community 73](Community_73.md) (1 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

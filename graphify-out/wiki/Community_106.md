@@ -1,13 +1,12 @@
 # Community 106
 
-> 52 nodes
+> 50 nodes
 
 ## Key Concepts
 
 - **StePads** (56 connections) — `src/io/StePads.hpp`
 - **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
 - **.sel()** (4 connections) — `src/io/StePads.hpp`
-- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
 - **.readDirections()** (3 connections) — `src/io/StePads.hpp`
 - **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
 - **.readAnalog()** (2 connections) — `src/io/StePads.hpp`
@@ -21,7 +20,6 @@
 - **.setMegaSte()** (1 connections) — `src/io/StePads.hpp`
 - **.writeSelectByte()** (1 connections) — `src/io/StePads.hpp`
 - **.writeSelectWord()** (1 connections) — `src/io/StePads.hpp`
-- **StateArchive** (1 connections)
 - **analog_** (1 connections) — `src/io/StePads.hpp`
 - **ANALOG_MAX** (1 connections) — `src/io/StePads.hpp`
 - **ANALOG_MID** (1 connections) — `src/io/StePads.hpp`
@@ -29,18 +27,19 @@
 - **DOWN** (1 connections) — `src/io/StePads.hpp`
 - **FIRE** (1 connections) — `src/io/StePads.hpp`
 - **hasAnalog_** (1 connections) — `src/io/StePads.hpp`
-- *... and 27 more nodes in this community*
+- **JAG_0** (1 connections) — `src/io/StePads.hpp`
+- **JAG_1** (1 connections) — `src/io/StePads.hpp`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 604](Community_604.md) (2 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
 - [Community 230](Community_230.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
-- [Community 782](Community_782.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
+- [Community 697](Community_697.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 57 (88%)
-- INFERRED: 8 (12%)
+- EXTRACTED: 56 (89%)
+- INFERRED: 7 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

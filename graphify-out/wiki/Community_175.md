@@ -1,49 +1,78 @@
 # Community 175
 
-> 19 nodes
+> 109 nodes
 
 ## Key Concepts
 
+- **.liveNow()** (102 connections) — `src/core/Scheduler.hpp`
+- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
+- **.rawCyclesUntil()** (51 connections) — `src/core/Scheduler.hpp`
+- **.cancel()** (50 connections) — `src/core/Scheduler.hpp`
+- **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
+- **Machine::wireCrossbar()** (23 connections) — `src/core/Machine.cpp`
+- **.scheduleFrameEvents()** (19 connections) — `src/core/Machine.hpp`
+- **.retargetTimerB()** (18 connections) — `src/core/Machine.hpp`
 - **SdlcRig** (16 connections) — `tests/tt_sdlc_logic.cpp`
-- **.SdlcRig()** (7 connections) — `tests/tt_sdlc_logic.cpp`
-- **.cmd()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.send()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.drain()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **function** (5 connections)
-- **.rr()** (4 connections) — `tests/tt_sdlc_logic.cpp`
-- **.setSdlcSink()** (4 connections) — `src/io/Scc.hpp`
-- **.setTtClock()** (4 connections) — `src/io/Scc.hpp`
-- **.wr()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **.tx()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **.pop()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **vector** (3 connections)
-- **.setDmaRequestSink()** (2 connections) — `src/io/Scc.hpp`
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **scc** (1 connections) — `tests/tt_sdlc_logic.cpp`
-- **sched** (1 connections) — `tests/tt_sdlc_logic.cpp`
-- **wire** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **Audit Hatari, 5ᵉ passe : statuts remis en phase, chantiers Super Hang-On et Rick Dangerous (2026-07-07, complétée le 2026-07-08)** (15 connections) — `CHANGELOG.md`
+- **.setXsint()** (14 connections) — `src/core/DmaSound.hpp`
+- **Rig** (12 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **Ikbd::bootRom()** (10 connections) — `src/io/Ikbd.cpp`
+- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
+- **.reset()** (9 connections) — `src/core/DmaSound.hpp`
+- **.armTbiEdge()** (9 connections) — `src/core/Machine.hpp`
+- **.onHbl()** (9 connections) — `src/core/Machine.hpp`
+- **.onTbiPulseMode()** (9 connections) — `src/core/Machine.hpp`
+- **Machine::onTbiEdge()** (9 connections) — `src/core/Machine.cpp`
+- **Machine::armDspSlice()** (8 connections) — `src/core/Machine.cpp`
+- **.tbiLevelAt()** (7 connections) — `src/core/Machine.hpp`
+- **.timerBEdgeCycle()** (7 connections) — `src/core/Machine.hpp`
+- **.Rig()** (7 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.event()** (7 connections) — `tests/tt_sdlc_logic.cpp`
+- **Ikbd::stopJoystickSampling()** (7 connections) — `src/io/Ikbd.cpp`
+- *... and 84 more nodes in this community*
 
 ## Relationships
 
-- [Community 442](Community_442.md) (5 shared connections)
-- [Community 85](Community_85.md) (5 shared connections)
-- [Community 230](Community_230.md) (3 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
+- [Community 6](Community_6.md) (54 shared connections)
+- [Community 7](Community_7.md) (46 shared connections)
+- [Community 230](Community_230.md) (40 shared connections)
+- [Community 13](Community_13.md) (24 shared connections)
+- [Community 10](Community_10.md) (23 shared connections)
+- [Community 85](Community_85.md) (21 shared connections)
+- [Community 451](Community_451.md) (16 shared connections)
+- [Community 32](Community_32.md) (16 shared connections)
+- [Community 803](Community_803.md) (13 shared connections)
+- [Community 24](Community_24.md) (10 shared connections)
+- [Community 71](Community_71.md) (9 shared connections)
+- [Community 27](Community_27.md) (9 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `tests/tt_sdlc_logic.cpp`
+- `CHANGELOG.md`
+- `docs/CASE_STUDIES.md`
+- `docs/CYCLE_ACCURACY.md`
+- `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/DmaSound.cpp`
+- `src/core/DmaSound.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Scheduler.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/FalconIde.cpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
+- `src/io/IkbdMcu.cpp`
+- `src/io/Mfp.cpp`
+- `src/io/Mfp.hpp`
+- `tests/ikbd_acia_format_logic.cpp`
+- `tests/machine_timer_b_aer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 221 (38%)
+- INFERRED: 356 (62%)
 - AMBIGUOUS: 0 (0%)
 
 ---

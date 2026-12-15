@@ -1,26 +1,33 @@
 # Community 714
 
-> 2 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **App::neBackend()** (4 connections) — `src/gui/App.cpp`
-- **NetBackend** (1 connections)
+- **run_case()** (6 connections) — `tools/run_libretro.py`
+- **asan_env()** (5 connections) — `tools/run_libretro.py`
+- **asan_python()** (5 connections) — `tools/run_libretro.py`
+- **main()** (4 connections) — `tools/run_libretro.py`
+- **_worker()** (2 connections) — `tools/run_libretro.py`
+- **L'interpréteur à lancer sous ASan (module bâti avec -fsanitize=address). Sous…** (1 connections) — `tools/run_libretro.py`
+- **L'environnement d'un enfant sous ASan : runtime du compilateur injecté au…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
+- [Community 646](Community_646.md) (5 shared connections)
+- [Community 113](Community_113.md) (2 shared connections)
+- [Community 80](Community_80.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
+- [Community 301](Community_301.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (75%)
-- INFERRED: 1 (25%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

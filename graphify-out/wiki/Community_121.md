@@ -1,6 +1,6 @@
 # Community 121
 
-> 69 nodes
+> 74 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **drawHeatMapWindow()** (28 connections) — `src/gui/HeatMapWindow.cpp`
 - **heatCanvas()** (27 connections) — `src/gui/HeatMapCanvas.cpp`
 - **inspector()** (24 connections) — `src/gui/HeatMapWindow.cpp`
+- **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
 - **toolbar()** (19 connections) — `src/gui/HeatMapWindow.cpp`
 - **HeatWindow** (18 connections)
 - **statusLine()** (17 connections) — `src/gui/HeatMapWindow.cpp`
@@ -22,43 +23,40 @@
 - **unfreeze()** (9 connections) — `src/gui/HeatMapWindow.cpp`
 - **string** (9 connections)
 - **Machine** (9 connections)
-- **.epoch()** (8 connections) — `src/core/HeatMap.hpp`
 - **heatJump()** (8 connections) — `src/gui/HeatMapCanvas.cpp`
 - **heatMapWindowSync()** (8 connections) — `src/gui/HeatMapWindow.cpp`
 - **keyboard()** (8 connections) — `src/gui/HeatMapWindow.cpp`
 - **heatRegionName()** (7 connections) — `src/gui/HeatMapCanvas.cpp`
 - **clearMap()** (7 connections) — `src/gui/HeatMapWindow.cpp`
 - **heatWatchKind()** (7 connections) — `src/gui/HeatMapWindow.cpp`
-- *... and 44 more nodes in this community*
+- *... and 49 more nodes in this community*
 
 ## Relationships
 
-- [Community 221](Community_221.md) (23 shared connections)
-- [Community 573](Community_573.md) (17 shared connections)
+- [Community 221](Community_221.md) (21 shared connections)
+- [Community 750](Community_750.md) (17 shared connections)
 - [Community 745](Community_745.md) (7 shared connections)
 - [Community 27](Community_27.md) (7 shared connections)
 - [Community 185](Community_185.md) (6 shared connections)
-- [Community 750](Community_750.md) (6 shared connections)
-- [Community 18](Community_18.md) (5 shared connections)
-- [Community 216](Community_216.md) (4 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 54](Community_54.md) (5 shared connections)
+- [Community 486](Community_486.md) (4 shared connections)
 - [Community 172](Community_172.md) (3 shared connections)
-- [Community 54](Community_54.md) (3 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
+- [Community 216](Community_216.md) (3 shared connections)
+- [Community 543](Community_543.md) (3 shared connections)
 - [Community 741](Community_741.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMap.hpp`
 - `src/core/Machine.hpp`
-- `src/gui/DebugWindows.cpp`
 - `src/gui/HeatMapCanvas.cpp`
 - `src/gui/HeatMapWindow.cpp`
 - `src/gui/HeatMapWindow.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 228 (73%)
-- INFERRED: 85 (27%)
+- EXTRACTED: 245 (75%)
+- INFERRED: 80 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

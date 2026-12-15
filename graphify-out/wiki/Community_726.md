@@ -4,11 +4,11 @@
 
 ## Key Concepts
 
-- **retro_audio_sample_multi_callback** (5 connections) — `src/libretro/libretro.h`
-- **retro_audio_sample_batch_multi_float_t** (1 connections)
-- **retro_audio_sample_batch_multi_int16_t** (1 connections)
-- **batch_float** (1 connections) — `src/libretro/libretro.h`
-- **batch_int16** (1 connections) — `src/libretro/libretro.h`
+- **retro_audio_callback** (5 connections) — `src/libretro/libretro.h`
+- **retro_audio_callback_t** (1 connections)
+- **retro_audio_set_state_callback_t** (1 connections)
+- **callback** (1 connections) — `src/libretro/libretro.h`
+- **set_state** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 

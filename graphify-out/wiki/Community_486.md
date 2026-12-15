@@ -1,38 +1,39 @@
 # Community 486
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **IoBlock** (6 connections) — `src/core/Bus.hpp`
-- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
-- **MmioRange** (5 connections) — `src/core/Bus.hpp`
-- **Bus::machineIoBlocks()** (4 connections) — `src/core/Bus.cpp`
-- **vector** (3 connections)
-- **hi** (1 connections) — `src/core/Bus.hpp`
-- **lo** (1 connections) — `src/core/Bus.hpp`
-- **longName** (1 connections) — `src/core/Bus.hpp`
-- **name** (1 connections) — `src/core/Bus.hpp`
-- **hi** (1 connections) — `src/core/Bus.hpp`
-- **lo** (1 connections) — `src/core/Bus.hpp`
-- **name** (1 connections) — `src/core/Bus.hpp`
+- **MemoryMap** (20 connections) — `src/core/HeatMapView.hpp`
+- **RegionSpan** (10 connections) — `src/core/HeatMapView.hpp`
+- **.operator[]()** (2 connections) — `src/core/HeatMapView.hpp`
+- **addressDigits** (1 connections) — `src/core/HeatMapView.hpp`
+- **falconFastRam** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **base** (1 connections) — `src/core/HeatMapView.hpp`
+- **base2** (1 connections) — `src/core/HeatMapView.hpp`
+- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **data** (1 connections) — `src/core/HeatMapView.hpp`
+- **dataBytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **half** (1 connections) — `src/core/HeatMapView.hpp`
+- **window** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
+- [Community 18](Community_18.md) (5 shared connections)
+- [Community 121](Community_121.md) (4 shared connections)
+- [Community 745](Community_745.md) (3 shared connections)
+- [Community 397](Community_397.md) (2 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
+- [Community 699](Community_699.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
+- EXTRACTED: 29 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

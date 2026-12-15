@@ -1,6 +1,6 @@
 # Community 124
 
-> 65 nodes
+> 56 nodes
 
 ## Key Concepts
 
@@ -9,12 +9,10 @@
 - **TtRtc::onEvent()** (11 connections) — `src/io/TtRtc.cpp`
 - **.schedule()** (10 connections) — `src/io/TtRtc.hpp`
 - **TtRtc::read()** (10 connections) — `src/io/TtRtc.cpp`
-- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
 - **.ticksAt()** (6 connections) — `src/io/TtRtc.hpp`
 - **.write()** (6 connections) — `src/io/TtRtc.hpp`
 - **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
 - **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
-- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
 - **.updating()** (5 connections) — `src/io/TtRtc.hpp`
 - **.writeCalendar()** (5 connections) — `src/io/TtRtc.hpp`
 - **TtRtc::powerOn()** (5 connections) — `src/io/TtRtc.cpp`
@@ -29,31 +27,34 @@
 - **.decode()** (2 connections) — `src/io/TtRtc.hpp`
 - **.encode()** (2 connections) — `src/io/TtRtc.hpp`
 - **.periodicTicks()** (2 connections) — `src/io/TtRtc.hpp`
-- *... and 40 more nodes in this community*
+- **.dividerRunning()** (2 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::periodicTicks()** (2 connections) — `src/io/TtRtc.cpp`
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (7 shared connections)
-- [Community 757](Community_757.md) (6 shared connections)
-- [Community 177](Community_177.md) (6 shared connections)
-- [Community 48](Community_48.md) (3 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 175](Community_175.md) (3 shared connections)
+- [Community 177](Community_177.md) (3 shared connections)
+- [Community 782](Community_782.md) (2 shared connections)
+- [Community 743](Community_743.md) (2 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 116](Community_116.md) (2 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
 - [Community 405](Community_405.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
 - [Community 172](Community_172.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 750](Community_750.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Mc146818.hpp`
 - `src/io/TtRtc.cpp`
 - `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 120 (87%)
-- INFERRED: 18 (13%)
+- EXTRACTED: 110 (86%)
+- INFERRED: 18 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,47 +1,54 @@
 # Community 236
 
-> 17 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **DockLayout.cpp** (18 connections) — `src/gui/DockLayout.cpp`
-- **renderDockSpace()** (6 connections) — `src/gui/DockLayout.cpp`
-- **App** (6 connections)
-- **keepOffStScreen()** (4 connections) — `src/gui/DockLayout.cpp`
-- **WinSettings_WriteAll()** (4 connections) — `src/gui/DockLayout.cpp`
-- **ImGuiSettingsHandler** (4 connections)
-- **ImGuiContext** (4 connections)
-- **applyDockLayout()** (3 connections) — `src/gui/DockLayout.cpp`
-- **registerWindowSettings()** (3 connections) — `src/gui/DockLayout.cpp`
-- **rememberFrontTabs()** (3 connections) — `src/gui/DockLayout.cpp`
-- **restoreFrontTabs()** (3 connections) — `src/gui/DockLayout.cpp`
-- **WinSettings_ApplyAll()** (3 connections) — `src/gui/DockLayout.cpp`
-- **WinSettings_ReadLine()** (3 connections) — `src/gui/DockLayout.cpp`
-- **WinSettings_ReadOpen()** (3 connections) — `src/gui/DockLayout.cpp`
-- **App** (2 connections) — `src/gui/DockLayout.hpp`
-- **DockLayout.hpp** (2 connections) — `src/gui/DockLayout.hpp`
-- **ImGuiTextBuffer** (1 connections)
+- **.checkArea()** (19 connections) — `src/io/GemdosHd.hpp`
+- **ProcPaths** (11 connections) — `src/io/GemdosHd.hpp`
+- **.readLong()** (11 connections) — `src/io/GemdosHd.hpp`
+- **.ensureEntry()** (10 connections) — `src/io/GemdosHd.hpp`
+- **.chainEntry()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.currentBasepage()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.procEntry()** (7 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::reapDead()** (7 connections) — `src/io/GemdosHd.cpp`
+- **ForcedHandle** (6 connections) — `src/io/GemdosHd.hpp`
+- **.effectiveState()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.freezeChildren()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.readByte()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.setCurrentPath()** (6 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::currentDrive()** (6 connections) — `src/io/GemdosHd.cpp`
+- **.backingHandle()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.currentPath()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::currentBasepage()** (4 connections) — `src/io/GemdosHd.cpp`
+- **.getValidFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (5 shared connections)
-- [Community 54](Community_54.md) (3 shared connections)
-- [Community 745](Community_745.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 226](Community_226.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 750](Community_750.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 200](Community_200.md) (29 shared connections)
+- [Community 17](Community_17.md) (27 shared connections)
+- [Community 9](Community_9.md) (6 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
+- [Community 568](Community_568.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/DockLayout.cpp`
-- `src/gui/DockLayout.hpp`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (86%)
-- INFERRED: 6 (14%)
+- EXTRACTED: 79 (65%)
+- INFERRED: 43 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

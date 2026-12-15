@@ -1,34 +1,32 @@
 # Community 645
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **announceDriveA()** (4 connections) — `src/web/main_web.cpp`
-- **neost_load_state()** (4 connections) — `src/web/main_web.cpp`
-- **neost_mount_disk()** (4 connections) — `src/web/main_web.cpp`
-- **neost_rewind()** (4 connections) — `src/web/main_web.cpp`
-- **stepRewind()** (4 connections) — `src/web/main_web.cpp`
-- **Retour arrière sur le web et Android (2026-11-11)** (4 connections) — `CHANGELOG.md`
-- **neost_set_rewind()** (3 connections) — `src/web/main_web.cpp`
+- **ScreenFit** (10 connections) — `src/gui/StScreenView.cpp`
+- **fullH** (1 connections) — `src/gui/StScreenView.cpp`
+- **fullW** (1 connections) — `src/gui/StScreenView.cpp`
+- **h** (1 connections) — `src/gui/StScreenView.cpp`
+- **u0** (1 connections) — `src/gui/StScreenView.cpp`
+- **u1** (1 connections) — `src/gui/StScreenView.cpp`
+- **v0** (1 connections) — `src/gui/StScreenView.cpp`
+- **v1** (1 connections) — `src/gui/StScreenView.cpp`
+- **w** (1 connections) — `src/gui/StScreenView.cpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (10 shared connections)
-- [Community 363](Community_363.md) (2 shared connections)
-- [Community 413](Community_413.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
+- [Community 750](Community_750.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/web/main_web.cpp`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (86%)
-- INFERRED: 3 (14%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

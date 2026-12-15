@@ -4,32 +4,30 @@
 
 ## Key Concepts
 
-- **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
-- **.frame()** (4 connections) — `src/net/NatBackend.cpp`
-- **impl_** (4 connections) — `src/net/NatBackend.hpp`
-- **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
-- **.qname()** (3 connections) — `src/net/NatBackend.cpp`
-- **string** (3 connections)
-- **.rd16()** (2 connections) — `src/net/NatBackend.cpp`
-- **map** (1 connections)
-- **time_point** (1 connections)
-- **trace** (1 connections) — `src/net/NatBackend.cpp`
-- **asked** (1 connections) — `src/net/NatBackend.cpp`
-- **on** (1 connections) — `src/net/NatBackend.cpp`
+- **ArchState** (13 connections) — `src/core/Cpu68k.hpp`
+- **a** (1 connections) — `src/core/Cpu68k.hpp`
+- **busClock** (1 connections) — `src/core/Cpu68k.hpp`
+- **d** (1 connections) — `src/core/Cpu68k.hpp`
+- **halted** (1 connections) — `src/core/Cpu68k.hpp`
+- **irc** (1 connections) — `src/core/Cpu68k.hpp`
+- **ird** (1 connections) — `src/core/Cpu68k.hpp`
+- **pc0** (1 connections) — `src/core/Cpu68k.hpp`
+- **sr** (1 connections) — `src/core/Cpu68k.hpp`
+- **ssp** (1 connections) — `src/core/Cpu68k.hpp`
+- **stopped** (1 connections) — `src/core/Cpu68k.hpp`
+- **usp** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 349](Community_349.md) (3 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.cpp`
-- `src/net/NatBackend.hpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

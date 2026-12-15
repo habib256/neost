@@ -1,27 +1,35 @@
 # Community 664
 
-> 5 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Kind** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **FINITE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **INF** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **NaN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **AviWriter.cpp** (12 connections) — `src/util/AviWriter.cpp`
+- **.put()** (8 connections) — `src/util/AviWriter.hpp`
+- **.u32()** (6 connections) — `src/util/AviWriter.hpp`
+- **.chunk()** (5 connections) — `src/util/AviWriter.hpp`
+- **.video()** (5 connections) — `src/util/AviWriter.hpp`
+- **AviWriter::close()** (5 connections) — `src/util/AviWriter.cpp`
+- **AviWriter::header()** (5 connections) — `src/util/AviWriter.cpp`
+- **.u16()** (4 connections) — `src/util/AviWriter.hpp`
+- **size_t** (4 connections)
 
 ## Relationships
 
-- [Community 98](Community_98.md) (1 shared connections)
+- [Community 325](Community_325.md) (12 shared connections)
+- [Community 750](Community_750.md) (2 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FpuEnv.cpp`
+- `src/util/AviWriter.cpp`
+- `src/util/AviWriter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 29 (83%)
+- INFERRED: 6 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

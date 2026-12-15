@@ -1,74 +1,57 @@
 # Community 478
 
-> 101 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **argparse** (214 connections)
-- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
-- **run_tt_serial.py** (17 connections) — `tools/run_tt_serial.py`
-- **collections** (17 connections)
 - **run_stblitter_bench.py** (16 connections) — `tools/run_stblitter_bench.py`
-- **grade_census.py** (15 connections) — `tools/grade_census.py`
-- **run_cyclebench.py** (15 connections) — `tools/run_cyclebench.py`
-- **run_tt_lan.py** (15 connections) — `tools/run_tt_lan.py`
-- **run_tt_probes.py** (15 connections) — `tools/run_tt_probes.py`
 - **random** (12 connections)
 - **main()** (11 connections) — `tools/run_stblitter_bench.py`
-- **build()** (10 connections) — `tools/make_selftest_cart.py`
-- **modem_check()** (10 connections) — `tools/run_tt_serial.py`
-- **make_tt_ram_probe.py** (9 connections) — `tools/make_tt_ram_probe.py`
 - **Server** (8 connections) — `tools/drive_explore.py`
 - **main()** (8 connections) — `tools/drive_explore.py`
-- **main()** (8 connections) — `tools/run_glue_sweep.py`
-- **main()** (8 connections) — `tools/run_tt_lan.py`
-- **check()** (8 connections) — `tools/run_tt_probes.py`
-- **write_boot_rom()** (8 connections) — `tools/run_tt_probes.py`
-- **probe_vroom_intro_glue.py** (8 connections) — `tools/probe_vroom_intro_glue.py`
-- **run_fullscreen_tabs.py** (8 connections) — `tools/run_fullscreen_tabs.py`
-- **main()** (7 connections) — `tools/grade_census.py`
-- **main()** (7 connections) — `tools/probe_vroom_intro_glue.py`
-- **measure()** (7 connections) — `tools/run_cyclebench.py`
-- *... and 76 more nodes in this community*
+- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
+- **build()** (5 connections) — `tools/make_blitter_programs.py`
+- **.cmd()** (4 connections) — `tools/drive_explore.py`
+- **build_rtl()** (4 connections) — `tools/run_stblitter_bench.py`
+- **.fields()** (3 connections) — `tools/drive_explore.py`
+- **compare()** (3 connections) — `tools/run_stblitter_bench.py`
+- **parse()** (3 connections) — `tools/run_stblitter_bench.py`
+- **.close()** (2 connections) — `tools/drive_explore.py`
+- **.tail()** (2 connections) — `tools/drive_explore.py`
+- **signature()** (2 connections) — `tools/run_stblitter_bench.py`
+- **skip()** (2 connections) — `tools/run_stblitter_bench.py`
+- **key_of()** (1 connections) — `tools/drive_explore.py`
+- **score_of()** (1 connections) — `tools/drive_explore.py`
+- **.__init__()** (1 connections) — `tools/drive_explore.py`
+- **Path** (1 connections)
+- **Le serveur NeoST au bout d'un tuyau : une commande, une réponse.** (1 connections) — `tools/drive_explore.py`
+- **Réponse « frame=… screen=… ram=… nom=0x… » → dictionnaire.** (1 connections) — `tools/drive_explore.py`
+- **Les accès identiques dans l'ordre, puis les intervalles depuis l'accès…** (1 connections) — `tools/run_stblitter_bench.py`
 
 ## Relationships
 
-- [Community 38](Community_38.md) (53 shared connections)
-- [Community 565](Community_565.md) (50 shared connections)
-- [Community 282](Community_282.md) (38 shared connections)
-- [Community 204](Community_204.md) (23 shared connections)
-- [Community 244](Community_244.md) (18 shared connections)
-- [Community 19](Community_19.md) (18 shared connections)
-- [Community 485](Community_485.md) (16 shared connections)
-- [Community 327](Community_327.md) (15 shared connections)
-- [Community 39](Community_39.md) (11 shared connections)
-- [Community 61](Community_61.md) (10 shared connections)
-- [Community 3](Community_3.md) (9 shared connections)
-- [Community 154](Community_154.md) (9 shared connections)
+- [Community 38](Community_38.md) (8 shared connections)
+- [Community 565](Community_565.md) (7 shared connections)
+- [Community 3](Community_3.md) (5 shared connections)
+- [Community 73](Community_73.md) (4 shared connections)
+- [Community 244](Community_244.md) (3 shared connections)
+- [Community 750](Community_750.md) (3 shared connections)
+- [Community 107](Community_107.md) (1 shared connections)
+- [Community 545](Community_545.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 80](Community_80.md) (1 shared connections)
+- [Community 282](Community_282.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_warum_dsp_trace.py`
-- `tools/classify_selftests.py`
 - `tools/drive_explore.py`
-- `tools/grade_census.py`
 - `tools/make_blitter_programs.py`
-- `tools/make_selftest_cart.py`
-- `tools/make_tt_ram_probe.py`
-- `tools/probe_video_load.py`
-- `tools/probe_vroom_intro_glue.py`
-- `tools/run_cyclebench.py`
-- `tools/run_fullscreen_tabs.py`
-- `tools/run_glue_sweep.py`
 - `tools/run_stblitter_bench.py`
-- `tools/run_tt_lan.py`
-- `tools/run_tt_probes.py`
-- `tools/run_tt_serial.py`
 
 ## Audit Trail
 
-- EXTRACTED: 500 (99%)
-- INFERRED: 5 (1%)
+- EXTRACTED: 67 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

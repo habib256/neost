@@ -1,29 +1,24 @@
 # Community 756
 
-> 8 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **CustomW** (8 connections) — `src/io/Ikbd.hpp`
-- **CW_AS** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_BOOT** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_DRAGONNELS** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_FROGGIES** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_IGNORE** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_NONE** (1 connections) — `src/io/Ikbd.hpp`
+- **retro_get_proc_address_interface** (3 connections) — `src/libretro/libretro.h`
+- **retro_get_proc_address_t** (1 connections)
+- **get_proc_address** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

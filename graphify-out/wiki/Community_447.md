@@ -1,15 +1,20 @@
 # Community 447
 
-> 14 nodes
+> 19 nodes
 
 ## Key Concepts
 
 - **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
+- **testIkbdMonitor()** (7 connections) — `tests/ikbd_monitor_logic.cpp`
 - **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.data()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
 - **.advance()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
 - **.ready()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
 - **.monitorDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
 - **.rxDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.warm()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **main()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **period()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
 - **initializer_list** (1 connections)
 - **Ikbd** (1 connections)
 - **Mfp** (1 connections)
@@ -21,12 +26,12 @@
 
 ## Relationships
 
+- [Community 750](Community_750.md) (4 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 230](Community_230.md) (3 shared connections)
 - [Community 451](Community_451.md) (2 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
@@ -34,8 +39,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 17 (77%)
-- INFERRED: 5 (23%)
+- EXTRACTED: 25 (76%)
+- INFERRED: 8 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

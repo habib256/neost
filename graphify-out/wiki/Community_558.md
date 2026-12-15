@@ -1,37 +1,38 @@
 # Community 558
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **.at()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **.status()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **.response()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **k** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **m** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **s** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
+- **main()** (6 connections) — `tools/run_server_equiv.py`
+- **EmulatorFailed** (5 connections) — `tools/run_server_equiv.py`
+- **run_bin()** (5 connections) — `tools/run_server_equiv.py`
+- **run_cli()** (5 connections) — `tools/run_server_equiv.py`
+- **run_server()** (4 connections) — `tools/run_server_equiv.py`
+- **check()** (2 connections) — `tools/run_server_equiv.py`
+- **md5()** (2 connections) — `tools/run_server_equiv.py`
+- **Exception** (1 connections)
+- **Session serveur : rend la liste des réponses.** (1 connections) — `tools/run_server_equiv.py`
+- **Le binaire est sorti ≠ 0 : le message du binaire DOIT remonter, sinon le…** (1 connections) — `tools/run_server_equiv.py`
+- **Boucle --frames : la référence.** (1 connections) — `tools/run_server_equiv.py`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 244](Community_244.md) (1 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_acia_format_logic.cpp`
+- `tools/run_server_equiv.py`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (80%)
-- INFERRED: 3 (20%)
+- EXTRACTED: 27 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

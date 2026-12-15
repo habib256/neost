@@ -1,33 +1,44 @@
 # Community 607
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **FpuFrameType** (9 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **.stateFrameSize()** (6 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **.computeFormatWord()** (5 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **.typeOfFrame()** (5 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **BUSY** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **IDLE** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **NULL_FRAME** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **UNIMP** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **main()** (19 connections) — `tests/hayes_modem_logic.cpp`
+- **.setConnectorForTest()** (4 connections) — `src/net/HayesModem.hpp`
+- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
+- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
+- **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
+- **.connected()** (2 connections) — `src/net/HayesModem.hpp`
+- **.dataMode()** (2 connections) — `src/net/HayesModem.hpp`
+- **.ringing()** (2 connections) — `src/net/HayesModem.hpp`
+- **expect()** (2 connections) — `tests/hayes_modem_logic.cpp`
+- **Connector** (1 connections)
 
 ## Relationships
 
-- [Community 63](Community_63.md) (6 shared connections)
-- [Community 2](Community_2.md) (3 shared connections)
-- [Community 287](Community_287.md) (1 shared connections)
+- [Community 56](Community_56.md) (5 shared connections)
+- [Community 290](Community_290.md) (4 shared connections)
+- [Community 196](Community_196.md) (4 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
+- [Community 467](Community_467.md) (2 shared connections)
+- [Community 227](Community_227.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
+- `src/io/Scc.hpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
+- `tests/hayes_modem_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (90%)
-- INFERRED: 2 (10%)
+- EXTRACTED: 17 (53%)
+- INFERRED: 15 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

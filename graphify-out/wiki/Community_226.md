@@ -1,50 +1,50 @@
 # Community 226
 
-> 56 nodes
+> 38 nodes
 
 ## Key Concepts
 
 - **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
-- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
 - **InputCallbacks.cpp** (20 connections) — `src/gui/InputCallbacks.cpp`
 - **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
-- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
-- **.keyEvent()** (16 connections) — `src/core/Machine.hpp`
-- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
-- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
-- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
-- **.enabled()** (12 connections) — `src/io/Ne2000.hpp`
-- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
-- **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
-- **.etherApply()** (10 connections) — `src/gui/App.hpp`
+- **KeyboardWindow.cpp** (12 connections) — `src/gui/KeyboardWindow.cpp`
 - **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
-- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
-- **.enableEtherNec()** (9 connections) — `src/core/Machine.hpp`
-- **.netUsbeeEnabled()** (9 connections) — `src/core/Machine.hpp`
 - **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
 - **App::toggleFullscreen()** (8 connections) — `src/gui/App.cpp`
-- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
-- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
 - **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
 - **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
 - **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **.disableNetUsbee()** (7 connections) — `src/core/Machine.hpp`
-- *... and 31 more nodes in this community*
+- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
+- **GLFWwindow** (7 connections)
+- **.device()** (6 connections) — `src/io/Isp1160.hpp`
+- **onKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **onMouseButton()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **hostButtonDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
+- **hostKeyDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
+- **drawArrow()** (5 connections) — `src/gui/KeyboardWindow.cpp`
+- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
+- **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
+- **hostSetCursorMode()** (4 connections) — `src/gui/InputCallbacks.cpp`
+- **hostWindowFocused()** (4 connections) — `src/gui/InputCallbacks.cpp`
+- **KeyboardWindow.hpp** (4 connections) — `src/gui/KeyboardWindow.hpp`
+- **cfloat** (4 connections)
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (28 shared connections)
-- [Community 10](Community_10.md) (22 shared connections)
-- [Community 573](Community_573.md) (18 shared connections)
-- [Community 541](Community_541.md) (9 shared connections)
-- [Community 89](Community_89.md) (8 shared connections)
-- [Community 296](Community_296.md) (7 shared connections)
-- [Community 45](Community_45.md) (7 shared connections)
-- [Community 1](Community_1.md) (6 shared connections)
-- [Community 51](Community_51.md) (6 shared connections)
-- [Community 120](Community_120.md) (5 shared connections)
-- [Community 212](Community_212.md) (5 shared connections)
-- [Community 183](Community_183.md) (5 shared connections)
+- [Community 54](Community_54.md) (21 shared connections)
+- [Community 541](Community_541.md) (6 shared connections)
+- [Community 32](Community_32.md) (5 shared connections)
+- [Community 750](Community_750.md) (5 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 216](Community_216.md) (4 shared connections)
+- [Community 1](Community_1.md) (3 shared connections)
+- [Community 212](Community_212.md) (3 shared connections)
+- [Community 183](Community_183.md) (3 shared connections)
+- [Community 745](Community_745.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 296](Community_296.md) (2 shared connections)
 
 ## Source Files
 
@@ -54,16 +54,14 @@
 - `src/gui/AppLoop.cpp`
 - `src/gui/InputCallbacks.cpp`
 - `src/gui/KeyboardWindow.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/CartridgeKey.hpp`
+- `src/gui/KeyboardWindow.hpp`
 - `src/io/Isp1160.hpp`
-- `src/io/Ne2000.hpp`
 - `src/util/DesktopPointer.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 119 (39%)
-- INFERRED: 187 (61%)
+- EXTRACTED: 81 (53%)
+- INFERRED: 71 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

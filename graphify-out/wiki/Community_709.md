@@ -1,25 +1,28 @@
 # Community 709
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **.equal()** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **count** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **DeviceProfile** (6 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **profileFor()** (3 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **string** (1 connections)
+- **channels** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **detail** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **label** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **match** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/acsi_capacity_limit_logic.cpp`
+- `src/audio/MidiDeviceProfiles.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

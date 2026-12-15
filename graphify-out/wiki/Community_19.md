@@ -1,72 +1,66 @@
 # Community 19
 
-> 92 nodes
+> 71 nodes
 
 ## Key Concepts
 
-- **run_stcpu_shifter.py** (28 connections) — `tools/run_stcpu_shifter.py`
-- **P** (26 connections) — `tools/make_stcpu_rom.py`
-- **run_stcpu_lines.py** (22 connections) — `tools/run_stcpu_lines.py`
-- **run_stcpu_raster.py** (21 connections) — `tools/run_stcpu_raster.py`
-- **run_stcpu_counter.py** (18 connections) — `tools/run_stcpu_counter.py`
-- **make_stcpu_rom.py** (17 connections) — `tools/make_stcpu_rom.py`
-- **concurrent_futures** (17 connections)
-- **movebi()** (16 connections) — `tools/make_stcpu_rom.py`
-- **audit_vbl_witness.py** (16 connections) — `tools/audit_vbl_witness.py`
-- **make_stcpu_raster.py** (14 connections) — `tools/make_stcpu_raster.py`
-- **run_stcpu_bench.py** (14 connections) — `tools/run_stcpu_bench.py`
-- **run_stcpu_counter_write.py** (14 connections) — `tools/run_stcpu_counter_write.py`
-- **run_vbl_entry_probe.py** (14 connections) — `tools/run_vbl_entry_probe.py`
-- **main()** (11 connections) — `tools/audit_vbl_witness.py`
-- **build_stcpu_bench.py** (11 connections) — `tools/build_stcpu_bench.py`
-- **capture()** (10 connections) — `tools/run_stcpu_shifter.py`
-- **main()** (9 connections) — `tools/run_stcpu_bench.py`
-- **main()** (9 connections) — `tools/run_stcpu_raster.py`
-- **test_stcpu_driver.py** (9 connections) — `tools/test_stcpu_driver.py`
-- **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
-- **build()** (8 connections) — `tools/make_stcpu_raster.py`
-- **verdict()** (8 connections) — `tools/run_stcpu_lines.py`
-- **read_ppm()** (8 connections) — `tools/run_stcpu_raster.py`
-- **run_wsdetect.py** (8 connections) — `tools/run_wsdetect.py`
-- **build()** (7 connections) — `tools/build_stcpu_bench.py`
-- *... and 67 more nodes in this community*
+- **Asm** (41 connections) — `tools/make_usatan_test.py`
+- **build_floppy()** (19 connections) — `tools/make_usatan_test.py`
+- **make_usatan_test.py** (19 connections) — `tools/make_usatan_test.py`
+- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
+- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
+- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
+- **make_netusbee_test.py** (11 connections) — `tools/make_netusbee_test.py`
+- **run_netusbee_boot.py** (11 connections) — `tools/run_netusbee_boot.py`
+- **main()** (10 connections) — `tools/check_server_media.py`
+- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
+- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
+- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
+- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
+- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
+- **.w()** (8 connections) — `tools/make_usatan_test.py`
+- **main()** (8 connections) — `tools/run_netusbee_boot.py`
+- **build()** (7 connections) — `tools/make_netusbee_test.py`
+- **build()** (7 connections) — `tools/make_usatan_hd.py`
+- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
+- **.l32()** (6 connections) — `tools/make_usatan_test.py`
+- **Session** (5 connections) — `tools/check_server_media.py`
+- **cartridge()** (5 connections) — `tools/make_mfp_iack_probe.py`
+- **prg()** (5 connections) — `tools/make_mfp_iack_probe.py`
+- **build_prg()** (5 connections) — `tools/make_net_test.py`
+- **write_fs()** (5 connections) — `tools/make_usatan_test.py`
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [Community 565](Community_565.md) (35 shared connections)
-- [Community 38](Community_38.md) (30 shared connections)
-- [Community 282](Community_282.md) (20 shared connections)
-- [Community 478](Community_478.md) (18 shared connections)
-- [Community 3](Community_3.md) (18 shared connections)
-- [Community 244](Community_244.md) (9 shared connections)
-- [Community 485](Community_485.md) (6 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
+- [Community 3](Community_3.md) (22 shared connections)
+- [Community 565](Community_565.md) (17 shared connections)
+- [Community 38](Community_38.md) (11 shared connections)
+- [Community 244](Community_244.md) (5 shared connections)
+- [Community 23](Community_23.md) (4 shared connections)
+- [Community 327](Community_327.md) (4 shared connections)
+- [Community 30](Community_30.md) (3 shared connections)
+- [Community 204](Community_204.md) (3 shared connections)
+- [Community 252](Community_252.md) (3 shared connections)
+- [Community 282](Community_282.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/audit_vbl_witness.py`
-- `tools/build_stcpu_bench.py`
-- `tools/make_rtl_screen.py`
-- `tools/make_stcpu_raster.py`
-- `tools/make_stcpu_rom.py`
-- `tools/make_stcpu_snd.py`
-- `tools/run_stcpu_bench.py`
-- `tools/run_stcpu_counter.py`
-- `tools/run_stcpu_counter_write.py`
-- `tools/run_stcpu_lines.py`
-- `tools/run_stcpu_raster.py`
-- `tools/run_stcpu_shifter.py`
-- `tools/run_vbl_entry_probe.py`
-- `tools/run_wsdetect.py`
-- `tools/test_stcpu_driver.py`
+- `tools/check_server_media.py`
+- `tools/make_gemdos_irq_test.py`
+- `tools/make_mfp_iack_probe.py`
+- `tools/make_net_test.py`
+- `tools/make_netusbee_test.py`
+- `tools/make_reloc_probe.py`
+- `tools/make_usatan_hd.py`
+- `tools/make_usatan_test.py`
+- `tools/run_netusbee_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 334 (97%)
-- INFERRED: 9 (3%)
+- EXTRACTED: 216 (95%)
+- INFERRED: 11 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

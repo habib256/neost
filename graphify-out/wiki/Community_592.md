@@ -1,34 +1,33 @@
 # Community 592
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **PriorityRig** (9 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.write()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.acknowledge()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.pop()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.PriorityRig()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_ack_priority_logic.cpp`
+- **Asm** (10 connections) — `tools/steem_timing.py`
+- **.w()** (4 connections) — `tools/steem_timing.py`
+- **.pcrel()** (3 connections) — `tools/steem_timing.py`
+- **.short()** (3 connections) — `tools/steem_timing.py`
+- **.dbra()** (2 connections) — `tools/steem_timing.py`
+- **.finish()** (1 connections) — `tools/steem_timing.py`
+- **.__init__()** (1 connections) — `tools/steem_timing.py`
+- **.label()** (1 connections) — `tools/steem_timing.py`
+- **Assembleur minimal : mots, étiquettes, déplacements relatifs au PC (8 et 16…** (1 connections) — `tools/steem_timing.py`
+- **Instruction suivie d'un déplacement d16(PC) calculé depuis le mot d'extension.** (1 connections) — `tools/steem_timing.py`
+- **Branchement court Bcc.s : déplacement depuis l'adresse qui suit l'opcode.** (1 connections) — `tools/steem_timing.py`
 
 ## Relationships
 
-- [Community 442](Community_442.md) (3 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
+- [Community 252](Community_252.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/scc_ack_priority_logic.cpp`
+- `tools/steem_timing.py`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 15 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

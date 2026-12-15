@@ -1,10 +1,17 @@
 # Community 211
 
-> 72 nodes
+> 79 nodes
 
 ## Key Concepts
 
 - **retro_vfs_interface** (75 connections) — `src/libretro/libretro.h`
+- **determineMaxPartitions()** (9 connections) — `src/io/GemdosHd.cpp`
+- **.matchHostDirEntry()** (8 connections) — `src/io/GemdosHd.hpp`
+- **dirExists()** (4 connections) — `src/io/GemdosHd.cpp`
+- **closedir** (4 connections) — `src/libretro/libretro.h`
+- **opendir** (4 connections) — `src/libretro/libretro.h`
+- **readdir** (4 connections) — `src/libretro/libretro.h`
+- **Sur macOS, un fichier accentué du lecteur GEMDOS était introuvable (2026-09-02)** (3 connections) — `CHANGELOG.md`
 - **retro_vfs_close_t** (1 connections)
 - **retro_vfs_closedir_t** (1 connections)
 - **retro_vfs_copy_begin_t** (1 connections)
@@ -22,28 +29,31 @@
 - **retro_vfs_open_t** (1 connections)
 - **retro_vfs_opendir_t** (1 connections)
 - **retro_vfs_read_at_t** (1 connections)
-- **retro_vfs_read_t** (1 connections)
-- **retro_vfs_readdir_t** (1 connections)
-- **retro_vfs_remove_t** (1 connections)
-- **retro_vfs_rename_t** (1 connections)
-- **retro_vfs_seek_t** (1 connections)
-- **retro_vfs_set_mtime_t** (1 connections)
-- **retro_vfs_set_readonly_t** (1 connections)
-- *... and 47 more nodes in this community*
+- *... and 54 more nodes in this community*
 
 ## Relationships
 
-- [Community 751](Community_751.md) (3 shared connections)
+- [Community 200](Community_200.md) (10 shared connections)
 - [Community 83](Community_83.md) (1 shared connections)
+- [Community 568](Community_568.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 705](Community_705.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 75](Community_75.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 - `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 87 (87%)
+- INFERRED: 13 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

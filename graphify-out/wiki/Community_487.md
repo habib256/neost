@@ -1,39 +1,39 @@
 # Community 487
 
-> 10 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Prochains travaux de précision** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **P3 — Comportement / protocole (IRQ, registres, resets)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Audit de cartographie Hatari ↔ NeoST — tables du 2026-07-08 (archive)** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Commentaires code (signalés au passage)** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **DEV.md** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **✗ Candidats réfutés (mémo anti-faux-positifs)** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **CHANGELOG.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **docs/CYCLE_ACCURACY.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **TODO.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **YmDump** (11 connections) — `src/headless/YmDump.hpp`
+- **.capture()** (5 connections) — `src/headless/YmDump.hpp`
+- **.shapeWrites()** (2 connections) — `src/core/YM2149.hpp`
+- **.YmDump()** (2 connections) — `src/headless/YmDump.hpp`
+- **.save()** (2 connections) — `src/headless/YmDump.hpp`
+- **YM2149** (2 connections)
+- **array** (1 connections)
+- **vector** (1 connections)
+- **changed_** (1 connections) — `src/headless/YmDump.hpp`
+- **clock_** (1 connections) — `src/headless/YmDump.hpp`
+- **frames_** (1 connections) — `src/headless/YmDump.hpp`
+- **rate_** (1 connections) — `src/headless/YmDump.hpp`
+- **writes_** (1 connections) — `src/headless/YmDump.hpp`
 
 ## Relationships
 
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 272](Community_272.md) (2 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 176](Community_176.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/YM2149.hpp`
+- `src/headless/YmDump.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (70%)
-- INFERRED: 6 (30%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

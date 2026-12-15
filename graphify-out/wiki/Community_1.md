@@ -1,15 +1,14 @@
 # Community 1
 
-> 292 nodes
+> 291 nodes
 
 ## Key Concepts
 
 - **App** (353 connections) — `src/gui/App.hpp`
 - **UiMessage** (11 connections) — `src/gui/App.hpp`
-- **App::hardwareOptionsApply()** (8 connections) — `src/gui/App.cpp`
 - **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
-- **.setFpu68881()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.soundOutputApply()** (2 connections) — `src/gui/App.hpp`
+- **App::keyboardApply()** (4 connections) — `src/gui/App.cpp`
+- **.hasMcu()** (3 connections) — `src/io/Ikbd.hpp`
 - **string** (2 connections)
 - **.applyConfig()** (1 connections) — `src/gui/App.hpp`
 - **.applyPeripherals()** (1 connections) — `src/gui/App.hpp`
@@ -29,33 +28,34 @@
 - **.midiInApply()** (1 connections) — `src/gui/App.hpp`
 - **.midiLearnUids()** (1 connections) — `src/gui/App.hpp`
 - **.midiLearnUids()** (1 connections) — `src/gui/App.hpp`
-- *... and 267 more nodes in this community*
+- **.midiOutApply()** (1 connections) — `src/gui/App.hpp`
+- *... and 266 more nodes in this community*
 
 ## Relationships
 
 - [Community 757](Community_757.md) (20 shared connections)
-- [Community 541](Community_541.md) (15 shared connections)
-- [Community 54](Community_54.md) (12 shared connections)
-- [Community 226](Community_226.md) (6 shared connections)
-- [Community 51](Community_51.md) (3 shared connections)
+- [Community 541](Community_541.md) (20 shared connections)
+- [Community 54](Community_54.md) (9 shared connections)
+- [Community 183](Community_183.md) (7 shared connections)
+- [Community 226](Community_226.md) (3 shared connections)
 - [Community 43](Community_43.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 220](Community_220.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
 - [Community 21](Community_21.md) (1 shared connections)
 - [Community 141](Community_141.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
 - `src/gui/App.cpp`
 - `src/gui/App.hpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 359 (95%)
-- INFERRED: 19 (5%)
+- EXTRACTED: 357 (96%)
+- INFERRED: 15 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

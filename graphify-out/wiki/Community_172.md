@@ -1,6 +1,6 @@
 # Community 172
 
-> 62 nodes
+> 60 nodes
 
 ## Key Concepts
 
@@ -27,24 +27,24 @@
 - **nvramStore()** (8 connections) — `src/core/DebugReport.cpp`
 - **string** (8 connections)
 - **NvramImage** (8 connections) — `src/core/DebugReport.hpp`
-- **Machine::cdAudioPlaying()** (6 connections) — `src/core/Machine.cpp`
 - **.unmount()** (6 connections) — `src/io/TtScsi.hpp`
-- *... and 37 more nodes in this community*
+- **mfpView()** (6 connections) — `src/core/DebugReport.cpp`
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (22 shared connections)
-- [Community 10](Community_10.md) (15 shared connections)
-- [Community 296](Community_296.md) (9 shared connections)
+- [Community 541](Community_541.md) (19 shared connections)
+- [Community 212](Community_212.md) (13 shared connections)
 - [Community 54](Community_54.md) (9 shared connections)
-- [Community 474](Community_474.md) (7 shared connections)
-- [Community 20](Community_20.md) (6 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
+- [Community 296](Community_296.md) (8 shared connections)
+- [Community 20](Community_20.md) (8 shared connections)
+- [Community 32](Community_32.md) (7 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 782](Community_782.md) (6 shared connections)
+- [Community 85](Community_85.md) (6 shared connections)
 - [Community 179](Community_179.md) (5 shared connections)
-- [Community 212](Community_212.md) (5 shared connections)
+- [Community 24](Community_24.md) (5 shared connections)
 - [Community 27](Community_27.md) (5 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
 
 ## Source Files
 
@@ -52,17 +52,15 @@
 - `src/core/Bus.hpp`
 - `src/core/DebugReport.cpp`
 - `src/core/DebugReport.hpp`
-- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/gui/App.cpp`
 - `src/io/Scc.hpp`
-- `src/io/TtScsi.cpp`
 - `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 167 (53%)
-- INFERRED: 150 (47%)
+- EXTRACTED: 164 (53%)
+- INFERRED: 147 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

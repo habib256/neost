@@ -1,10 +1,12 @@
 # Community 70
 
-> 26 nodes
+> 28 nodes
 
 ## Key Concepts
 
 - **MidiRing** (43 connections) — `src/net/MidiRing.hpp`
+- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
+- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
 - **.close()** (1 connections) — `src/net/MidiRing.hpp`
 - **.close()** (1 connections) — `src/net/MidiRing.hpp`
 - **.ok()** (1 connections) — `src/net/MidiRing.hpp`
@@ -27,30 +29,27 @@
 - **src_** (1 connections) — `src/net/MidiRing.hpp`
 - **srcSession_** (1 connections) — `src/net/MidiRing.hpp`
 - **tx_** (1 connections) — `src/net/MidiRing.hpp`
-- **txSeq_** (1 connections) — `src/net/MidiRing.hpp`
-- **txSession_** (1 connections) — `src/net/MidiRing.hpp`
-- *... and 1 more nodes in this community*
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 617](Community_617.md) (7 shared connections)
+- [Community 617](Community_617.md) (8 shared connections)
+- [Community 195](Community_195.md) (3 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
-- [Community 722](Community_722.md) (2 shared connections)
 - [Community 647](Community_647.md) (2 shared connections)
 - [Community 663](Community_663.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
 
 ## Source Files
 
+- `src/net/MidiRing.cpp`
 - `src/net/MidiRing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (88%)
-- INFERRED: 5 (12%)
+- EXTRACTED: 40 (85%)
+- INFERRED: 7 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

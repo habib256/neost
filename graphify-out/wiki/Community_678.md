@@ -1,39 +1,37 @@
 # Community 678
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (10 connections) — `docs/IMPLEMENTED.md`
-- **9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.syncState()** (3 connections) — `src/io/Scu.hpp`
-- **.processIack()** (2 connections) — `src/io/Scc.hpp`
-- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
+- **printerApply()** (8 connections) — `src/gui/PrinterWindow.cpp`
+- **.pagePrinter()** (4 connections) — `src/core/Machine.hpp`
+- **printerPagesDefaultDir()** (4 connections) — `src/gui/PrinterWindow.cpp`
+- **.printerPagesDir()** (3 connections) — `src/core/Machine.hpp`
+- **App** (3 connections)
+- **Machine** (2 connections)
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 85](Community_85.md) (3 shared connections)
-- [Community 165](Community_165.md) (3 shared connections)
-- [Community 782](Community_782.md) (1 shared connections)
-- [Community 268](Community_268.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 750](Community_750.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 115](Community_115.md) (1 shared connections)
+- [Community 495](Community_495.md) (1 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `src/io/Scc.hpp`
-- `src/io/Scu.hpp`
+- `src/core/Machine.hpp`
+- `src/gui/PrinterWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (44%)
-- INFERRED: 10 (56%)
+- EXTRACTED: 16 (67%)
+- INFERRED: 8 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

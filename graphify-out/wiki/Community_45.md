@@ -1,6 +1,6 @@
 # Community 45
 
-> 51 nodes
+> 52 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **.setClock()** (4 connections) — `src/io/Isp1160.hpp`
 - **Isp1160::sync()** (3 connections) — `src/io/Isp1160.cpp`
 - **.poll()** (2 connections) — `src/io/Isp1160.hpp`
+- **.irqAsserted()** (2 connections) — `src/io/Isp1160.hpp`
 - **function** (2 connections)
 - **.reset()** (1 connections) — `src/io/Isp1160.hpp`
 - **vector** (1 connections)
@@ -28,19 +29,19 @@
 - **dmacfg_** (1 connections) — `src/io/Isp1160.hpp`
 - **fifoRemaining_** (1 connections) — `src/io/Isp1160.hpp`
 - **fmintvl_** (1 connections) — `src/io/Isp1160.hpp`
-- **fmnum_** (1 connections) — `src/io/Isp1160.hpp`
-- *... and 26 more nodes in this community*
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 120](Community_120.md) (23 shared connections)
-- [Community 226](Community_226.md) (7 shared connections)
+- [Community 120](Community_120.md) (22 shared connections)
+- [Community 183](Community_183.md) (7 shared connections)
 - [Community 22](Community_22.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 750](Community_750.md) (1 shared connections)
 - [Community 378](Community_378.md) (1 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 206](Community_206.md) (1 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
+- [Community 803](Community_803.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 81 (92%)
-- INFERRED: 7 (8%)
+- EXTRACTED: 81 (91%)
+- INFERRED: 8 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

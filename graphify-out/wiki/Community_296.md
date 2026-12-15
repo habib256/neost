@@ -1,6 +1,6 @@
 # Community 296
 
-> 79 nodes
+> 75 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **Touch** (18 connections) — `src/android/main_android.cpp`
 - **switchRom()** (16 connections) — `src/android/main_android.cpp`
 - **string** (12 connections)
-- **.plugPort()** (11 connections) — `src/core/Machine.hpp`
 - **applyDrives()** (11 connections) — `src/android/main_android.cpp`
 - **.cdRomId()** (9 connections) — `src/io/Ncr5380.hpp`
 - **handleTouch()** (9 connections) — `src/android/main_android.cpp`
@@ -22,29 +21,30 @@
 - **Machine** (7 connections)
 - **Finger** (6 connections) — `src/android/main_android.cpp`
 - **saveDongles()** (6 connections) — `src/android/main_android.cpp`
-- **.pressPortButton()** (5 connections) — `src/core/Machine.hpp`
 - **.setTtSpeaker()** (5 connections) — `src/core/Machine.hpp`
 - **copyAsset()** (5 connections) — `src/android/main_android.cpp`
 - **injectClick()** (5 connections) — `src/android/main_android.cpp`
 - **produceAudioFrame()** (5 connections) — `src/android/main_android.cpp`
 - **readAsset()** (5 connections) — `src/android/main_android.cpp`
 - **readSmallFile()** (5 connections) — `src/android/main_android.cpp`
-- *... and 54 more nodes in this community*
+- **App::soundOutputApply()** (4 connections) — `src/gui/App.cpp`
+- **compile()** (4 connections) — `src/android/main_android.cpp`
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (12 shared connections)
-- [Community 172](Community_172.md) (9 shared connections)
-- [Community 573](Community_573.md) (8 shared connections)
-- [Community 226](Community_226.md) (7 shared connections)
-- [Community 51](Community_51.md) (6 shared connections)
-- [Community 541](Community_541.md) (6 shared connections)
-- [Community 47](Community_47.md) (6 shared connections)
-- [Community 54](Community_54.md) (5 shared connections)
-- [Community 410](Community_410.md) (4 shared connections)
-- [Community 360](Community_360.md) (4 shared connections)
-- [Community 750](Community_750.md) (4 shared connections)
-- [Community 496](Community_496.md) (3 shared connections)
+- [Community 541](Community_541.md) (10 shared connections)
+- [Community 51](Community_51.md) (9 shared connections)
+- [Community 172](Community_172.md) (8 shared connections)
+- [Community 757](Community_757.md) (8 shared connections)
+- [Community 54](Community_54.md) (6 shared connections)
+- [Community 183](Community_183.md) (5 shared connections)
+- [Community 47](Community_47.md) (5 shared connections)
+- [Community 750](Community_750.md) (5 shared connections)
+- [Community 212](Community_212.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 223](Community_223.md) (3 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 170 (67%)
-- INFERRED: 84 (33%)
+- EXTRACTED: 165 (68%)
+- INFERRED: 76 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

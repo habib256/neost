@@ -1,52 +1,44 @@
 # Community 410
 
-> 14 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **testPortDevices()** (25 connections) — `tests/selftest_logic.cpp`
-- **.at()** (16 connections) — `src/io/PortDevices.hpp`
-- **.portsApply()** (12 connections) — `src/core/Machine.hpp`
-- **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
-- **Périphériques des ports — un par port : clés joystick / série, DAC Pro Sound, boutons (`--plug`, GUI Dongles)** (8 connections) — `docs/EXTENSIONS.md`
-- **.installGpipHook()** (7 connections) — `src/core/Machine.hpp`
-- **.setGpipReadHook()** (6 connections) — `src/io/Mfp.hpp`
-- **.gpipRead()** (4 connections) — `src/io/PortDevices.hpp`
-- **.hasButton()** (4 connections) — `src/io/PortDevices.hpp`
-- **.hasSerial()** (4 connections) — `src/io/PortDevices.hpp`
-- **.usesPortBDac()** (4 connections) — `src/io/PortDevices.hpp`
-- **.buttonPressed()** (3 connections) — `src/io/PortDevices.hpp`
-- **Page « Dongles » et adaptateurs de port : `PortDongle` (2026-08-23)** (3 connections) — `CHANGELOG.md`
-- **Inventaire des dongles ST connus (recherche 2026-08-23) et pourquoi le reste n'est pas émulé** (1 connections) — `docs/EXTENSIONS.md`
+- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
+- **main()** (8 connections) — `tools/run_glue_sweep.py`
+- **probe_vroom_intro_glue.py** (8 connections) — `tools/probe_vroom_intro_glue.py`
+- **main()** (7 connections) — `tools/probe_vroom_intro_glue.py`
+- **run_neost()** (5 connections) — `tools/run_glue_sweep.py`
+- **run_rtl()** (5 connections) — `tools/run_glue_sweep.py`
+- **one()** (4 connections) — `tools/run_glue_sweep.py`
+- **writes_of()** (4 connections) — `tools/run_glue_sweep.py`
+- **as_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
+- **logical_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
+- **line_pieces()** (3 connections) — `tools/run_glue_sweep.py`
+- **compare()** (2 connections) — `tools/run_glue_sweep.py`
+- **experiments()** (2 connections) — `tools/run_glue_sweep.py`
+- **rtl_plan_line()** (2 connections) — `tools/run_glue_sweep.py`
+- **Path** (1 connections)
+- **Sonde des deux séquences horizontales de l'intro Elite : NeoST et GSTMCU. Les…** (1 connections) — `tools/probe_vroom_intro_glue.py`
+- **Écritures en coordonnées de la GLUE : ligne, cycle, résolution ?, valeur.** (1 connections) — `tools/run_glue_sweep.py`
+- **Morceaux de DE (début, fin, octets) des deux lignes qui suivent, en cycles…** (1 connections) — `tools/run_glue_sweep.py`
 
 ## Relationships
 
-- [Community 51](Community_51.md) (19 shared connections)
-- [Community 24](Community_24.md) (7 shared connections)
-- [Community 247](Community_247.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 296](Community_296.md) (4 shared connections)
-- [Community 230](Community_230.md) (3 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 212](Community_212.md) (3 shared connections)
-- [Community 472](Community_472.md) (2 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 565](Community_565.md) (8 shared connections)
+- [Community 38](Community_38.md) (6 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 244](Community_244.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/EXTENSIONS.md`
-- `src/core/Machine.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/PortDevices.hpp`
-- `tests/selftest_logic.cpp`
+- `tools/probe_vroom_intro_glue.py`
+- `tools/run_glue_sweep.py`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (38%)
-- INFERRED: 55 (62%)
+- EXTRACTED: 47 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

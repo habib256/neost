@@ -1,70 +1,67 @@
 # Community 49
 
-> 72 nodes
+> 48 nodes
 
 ## Key Concepts
 
-- **.read8Slow()** (29 connections) — `src/core/Bus.hpp`
-- **.normalizeAddress()** (27 connections) — `src/core/Bus.hpp`
-- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
-- **.busFault()** (23 connections) — `src/core/Bus.hpp`
-- **.peek8()** (21 connections) — `src/core/Bus.hpp`
-- **.write8Slow()** (20 connections) — `src/core/Bus.hpp`
-- **.wide32()** (20 connections) — `src/core/Bus.hpp`
-- **.peekMapped8()** (17 connections) — `src/core/Bus.hpp`
-- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
-- **.busFaultN()** (15 connections) — `src/core/Bus.hpp`
-- **.busFaultNSlow()** (13 connections) — `src/core/Bus.hpp`
-- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
-- **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
-- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
-- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
-- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
-- **.addressMask()** (10 connections) — `src/core/Bus.hpp`
-- **drawBitmapExplorer()** (10 connections) — `src/gui/DebugWindows.cpp`
-- **.heatNoteHostRange()** (9 connections) — `src/core/Bus.hpp`
-- **.protectedBusCycle()** (9 connections) — `src/core/Bus.hpp`
-- **.cartPortSelect()** (9 connections) — `src/core/Bus.hpp`
-- **Bus::heatLocate()** (9 connections) — `src/core/Bus.cpp`
-- **.novaEnabled()** (9 connections) — `src/core/Bus.hpp`
-- **.novaIoSelect()** (9 connections) — `src/core/Bus.hpp`
-- *... and 47 more nodes in this community*
+- **La carte, point par point** (23 connections) — `docs/LIBRETRO.md`
+- **Où en est le cœur** (16 connections) — `docs/LIBRETRO.md`
+- **retro_serialize()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **Face à hatariB (2026-12-03)** (10 connections) — `docs/LIBRETRO.md`
+- **Règles de l'adaptateur** (10 connections) — `docs/LIBRETRO.md`
+- **.setWriteOverlay()** (9 connections) — `src/io/Acsi.hpp`
+- **.armAudioClocks()** (9 connections) — `src/core/Machine.hpp`
+- **retro_load_game()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_serialize_size()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **Libretro — carte de la frontière** (9 connections) — `docs/LIBRETRO.md`
+- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
+- **Comparaison des cœurs libretro** (7 connections) — `docs/LIBRETRO.md`
+- **Mesures : coût d'un état face à une trame** (7 connections) — `docs/LIBRETRO.md`
+- **.setMediaPathResolver()** (6 connections) — `src/io/Fdc.hpp`
+- **2026-11-27 — Trois passes adversariales de chasse aux défauts : cinq corrigés** (6 connections) — `CHANGELOG.md`
+- **.floppyCommandActive()** (4 connections) — `src/io/Fdc.hpp`
+- **put32le()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_unload_game()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **reset** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **Principe** (4 connections) — `docs/LIBRETRO.md`
+- **.freezeHostClocks()** (3 connections) — `src/core/Machine.hpp`
+- **.voidWrites()** (3 connections) — `src/core/Bus.hpp`
+- **.setAcsiWriteOverlay()** (3 connections) — `src/io/Fdc.hpp`
+- **audioRateOption()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **writeAudioFilter()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (48 shared connections)
-- [Community 9](Community_9.md) (29 shared connections)
-- [Community 405](Community_405.md) (26 shared connections)
-- [Community 27](Community_27.md) (12 shared connections)
-- [Community 81](Community_81.md) (11 shared connections)
-- [Community 24](Community_24.md) (8 shared connections)
-- [Community 360](Community_360.md) (7 shared connections)
-- [Community 140](Community_140.md) (7 shared connections)
-- [Community 18](Community_18.md) (7 shared connections)
-- [Community 48](Community_48.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 130](Community_130.md) (6 shared connections)
+- [Community 545](Community_545.md) (12 shared connections)
+- [Community 381](Community_381.md) (10 shared connections)
+- [Community 20](Community_20.md) (9 shared connections)
+- [Community 32](Community_32.md) (6 shared connections)
+- [Community 12](Community_12.md) (4 shared connections)
+- [Community 186](Community_186.md) (4 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 103](Community_103.md) (3 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
+- [Community 474](Community_474.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HYPOTHESES_ST.md`
-- `docs/IMPLEMENTED.md`
-- `docs/MAME_DIVERGENCES.md`
-- `docs/PERFORMANCE.md`
-- `src/core/Bus.cpp`
+- `docs/LIBRETRO.md`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Shifter.hpp`
-- `src/gui/DebugWindows.cpp`
-- `src/io/Nova.hpp`
+- `src/core/Machine.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 150 (35%)
-- INFERRED: 283 (65%)
+- EXTRACTED: 74 (46%)
+- INFERRED: 86 (54%)
 - AMBIGUOUS: 0 (0%)
 
 ---

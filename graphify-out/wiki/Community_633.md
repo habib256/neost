@@ -1,35 +1,34 @@
 # Community 633
 
-> 8 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **main()** (8 connections) — `tests/nat_backend_test.cpp`
-- **nat_backend_test.cpp** (6 connections) — `tests/nat_backend_test.cpp`
-- **.recv()** (4 connections) — `src/net/NatBackend.hpp`
-- **.send()** (3 connections) — `src/net/NatBackend.hpp`
-- **check()** (2 connections) — `tests/nat_backend_test.cpp`
+- **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
+- **.write()** (2 connections) — `tests/psg_reset_logic.cpp`
 - **vector** (1 connections)
-- **natpacket** (1 connections)
-- **socketcompat** (1 connections)
+- **Bus** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/psg_reset_logic.cpp`
+- **portACalls** (1 connections) — `tests/psg_reset_logic.cpp`
+- **portBCalls** (1 connections) — `tests/psg_reset_logic.cpp`
+- **printed** (1 connections) — `tests/psg_reset_logic.cpp`
+- **psg** (1 connections) — `tests/psg_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 349](Community_349.md) (4 shared connections)
-- [Community 40](Community_40.md) (3 shared connections)
-- [Community 671](Community_671.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 750](Community_750.md) (1 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.hpp`
-- `tests/nat_backend_test.cpp`
+- `tests/psg_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (72%)
-- INFERRED: 5 (28%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

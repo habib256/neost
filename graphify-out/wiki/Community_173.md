@@ -1,61 +1,59 @@
 # Community 173
 
-> 26 nodes
+> 37 nodes
 
 ## Key Concepts
 
+- **DockLayout.cpp** (18 connections) — `src/gui/DockLayout.cpp`
 - **ImGuiProbe.cpp** (15 connections) — `src/gui/ImGuiProbe.cpp`
-- **cstdarg** (10 connections)
-- **Log.cpp** (7 connections) — `src/util/Log.cpp`
+- **renderDockSpace()** (6 connections) — `src/gui/DockLayout.cpp`
 - **ImGuiProbe.hpp** (6 connections) — `src/gui/ImGuiProbe.hpp`
+- **App** (6 connections)
+- **imgui_internal** (6 connections)
 - **ImGuiTestEngineHook_ItemAdd()** (5 connections) — `src/gui/ImGuiProbe.cpp`
 - **ImGuiContext** (5 connections)
+- **keepOffStScreen()** (4 connections) — `src/gui/DockLayout.cpp`
+- **WinSettings_WriteAll()** (4 connections) — `src/gui/DockLayout.cpp`
 - **find()** (4 connections) — `src/gui/ImGuiProbe.cpp`
 - **ImGuiTestEngineHook_ItemInfo()** (4 connections) — `src/gui/ImGuiProbe.cpp`
+- **ImGuiSettingsHandler** (4 connections)
+- **ImGuiContext** (4 connections)
+- **applyDockLayout()** (3 connections) — `src/gui/DockLayout.cpp`
+- **registerWindowSettings()** (3 connections) — `src/gui/DockLayout.cpp`
+- **rememberFrontTabs()** (3 connections) — `src/gui/DockLayout.cpp`
+- **restoreFrontTabs()** (3 connections) — `src/gui/DockLayout.cpp`
+- **WinSettings_ApplyAll()** (3 connections) — `src/gui/DockLayout.cpp`
+- **WinSettings_ReadLine()** (3 connections) — `src/gui/DockLayout.cpp`
+- **WinSettings_ReadOpen()** (3 connections) — `src/gui/DockLayout.cpp`
 - **ImGuiTestEngine_FindItemDebugLabel()** (3 connections) — `src/gui/ImGuiProbe.cpp`
 - **items()** (3 connections) — `src/gui/ImGuiProbe.cpp`
 - **onNewFrame()** (3 connections) — `src/gui/ImGuiProbe.cpp`
 - **visibleLabel()** (3 connections) — `src/gui/ImGuiProbe.cpp`
-- **err()** (3 connections) — `src/util/Log.cpp`
-- **verr()** (3 connections) — `src/util/Log.cpp`
-- **ImGuiID** (3 connections)
-- **ImGuiTestEngineHook_Log()** (2 connections) — `src/gui/ImGuiProbe.cpp`
-- **string** (2 connections)
-- **Item** (2 connections)
-- **install()** (1 connections) — `src/gui/ImGuiProbe.cpp`
-- **installed()** (1 connections) — `src/gui/ImGuiProbe.cpp`
-- **vector** (1 connections)
-- **ImGuiContextHook** (1 connections)
-- **ImGuiItemStatusFlags** (1 connections)
-- **ImGuiLastItemData** (1 connections)
-- **ImRect** (1 connections)
-- *... and 1 more nodes in this community*
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 750](Community_750.md) (4 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 216](Community_216.md) (1 shared connections)
+- [Community 750](Community_750.md) (8 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 150](Community_150.md) (2 shared connections)
+- [Community 216](Community_216.md) (2 shared connections)
+- [Community 745](Community_745.md) (1 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
 - [Community 445](Community_445.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 270](Community_270.md) (1 shared connections)
-- [Community 77](Community_77.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
+- `src/gui/DockLayout.cpp`
 - `src/gui/ImGuiProbe.cpp`
 - `src/gui/ImGuiProbe.hpp`
-- `src/util/Log.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 77 (93%)
+- INFERRED: 6 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

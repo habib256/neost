@@ -1,11 +1,10 @@
 # Community 111
 
-> 45 nodes
+> 44 nodes
 
 ## Key Concepts
 
 - **Hd6301** (78 connections) — `src/io/Hd6301.hpp`
-- **C** (2 connections) — `src/io/Hd6301.hpp`
 - **.reset()** (1 connections) — `src/io/Hd6301.hpp`
 - **.step()** (1 connections) — `src/io/Hd6301.hpp`
 - **.asleepOnLine()** (1 connections) — `src/io/Hd6301.hpp`
@@ -29,13 +28,13 @@
 - **H** (1 connections) — `src/io/Hd6301.hpp`
 - **halted_** (1 connections) — `src/io/Hd6301.hpp`
 - **I** (1 connections) — `src/io/Hd6301.hpp`
-- *... and 20 more nodes in this community*
+- **icr_** (1 connections) — `src/io/Hd6301.hpp`
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 402](Community_402.md) (19 shared connections)
-- [Community 689](Community_689.md) (5 shared connections)
-- [Community 477](Community_477.md) (5 shared connections)
+- [Community 402](Community_402.md) (15 shared connections)
+- [Community 477](Community_477.md) (14 shared connections)
 - [Community 582](Community_582.md) (2 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 - [Community 205](Community_205.md) (1 shared connections)
@@ -48,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 78 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 78 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

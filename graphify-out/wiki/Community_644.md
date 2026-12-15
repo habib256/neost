@@ -1,33 +1,40 @@
 # Community 644
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **NfClipboard.hpp** (8 connections) — `src/gui/NfClipboard.hpp`
-- **connectNfClipboard()** (4 connections) — `src/gui/NfClipboard.hpp`
-- **GLFWwindow** (2 connections) — `src/gui/NfClipboard.hpp`
-- **NfClipboard_mac.mm** (2 connections) — `src/gui/NfClipboard_mac.mm`
-- **appkit** (2 connections)
-- **NSPasteboard** (1 connections) — `src/gui/NfClipboard.hpp`
-- **NatFeats** (1 connections)
+- **.write8()** (7 connections) — `src/io/Fpu.hpp`
+- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **.reset()** (6 connections) — `src/io/Fpu.hpp`
+- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
+- **.wrFpu()** (3 connections) — `src/core/Bus.hpp`
+- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
+- **Machine** (2 connections)
+- **unique_ptr** (1 connections)
 
 ## Relationships
 
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 750](Community_750.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 504](Community_504.md) (1 shared connections)
+- [Community 153](Community_153.md) (6 shared connections)
+- [Community 750](Community_750.md) (4 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 350](Community_350.md) (2 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
+- [Community 658](Community_658.md) (1 shared connections)
+- [Community 212](Community_212.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/NfClipboard.hpp`
-- `src/gui/NfClipboard_mac.mm`
+- `src/core/Bus.hpp`
+- `src/io/Fpu.hpp`
+- `tests/cpu_glue_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 20 (67%)
+- INFERRED: 10 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

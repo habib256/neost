@@ -1,11 +1,13 @@
 # Community 78
 
-> 25 nodes
+> 34 nodes
 
 ## Key Concepts
 
+- **ipf_image_logic.cpp** (28 connections) — `tests/ipf_image_logic.cpp`
 - **testIpfImage()** (12 connections) — `tests/ipf_image_logic.cpp`
 - **Stream** (11 connections) — `tests/ipf_image_logic.cpp`
+- **Kind** (10 connections) — `tests/ipf_image_logic.cpp`
 - **buildCtr()** (8 connections) — `tests/ipf_image_logic.cpp`
 - **vector** (8 connections)
 - **be32()** (7 connections) — `tests/ipf_image_logic.cpp`
@@ -27,17 +29,20 @@
 - **size_t** (1 connections)
 - **count** (1 connections) — `tests/ipf_image_logic.cpp`
 - **failures** (1 connections) — `tests/ipf_image_logic.cpp`
-- **cells** (1 connections) — `tests/ipf_image_logic.cpp`
-- **d** (1 connections) — `tests/ipf_image_logic.cpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (12 shared connections)
+- [Community 750](Community_750.md) (5 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
 - [Community 426](Community_426.md) (2 shared connections)
-- [Community 760](Community_760.md) (2 shared connections)
-- [Community 472](Community_472.md) (2 shared connections)
-- [Community 203](Community_203.md) (1 shared connections)
+- [Community 203](Community_203.md) (2 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
+- [Community 723](Community_723.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 - [Community 24](Community_24.md) (1 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
+- [Community 96](Community_96.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 62 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 85 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

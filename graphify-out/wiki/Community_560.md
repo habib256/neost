@@ -1,13 +1,16 @@
 # Community 560
 
-> 11 nodes
+> 14 nodes
 
 ## Key Concepts
 
 - **Rig** (12 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **ikbd_acia_init_logic.cpp** (6 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **testIkbdAciaInit()** (5 connections) — `tests/ikbd_acia_init_logic.cpp`
 - **.advance()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
 - **.ready()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
 - **.data()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **main()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
 - **Ikbd** (1 connections)
 - **Mfp** (1 connections)
 - **Scheduler** (1 connections)
@@ -18,10 +21,12 @@
 
 ## Relationships
 
+- [Community 230](Community_230.md) (3 shared connections)
 - [Community 7](Community_7.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 - [Community 451](Community_451.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 750](Community_750.md) (1 shared connections)
 
 ## Source Files
 
@@ -29,8 +34,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 12 (80%)
-- INFERRED: 3 (20%)
+- EXTRACTED: 20 (83%)
+- INFERRED: 4 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,44 +1,46 @@
 # Community 382
 
-> 15 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **libretro_frontend.py** (17 connections) — `tools/libretro_frontend.py`
-- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
-- **read_controller_info()** (4 connections) — `tools/libretro_frontend.py`
-- **read_option_defs()** (4 connections) — `tools/libretro_frontend.py`
-- **._env()** (3 connections) — `tools/libretro_frontend.py`
-- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
-- **DiskControlExt** (1 connections) — `tools/libretro_frontend.py`
-- **Timing** (1 connections) — `tools/libretro_frontend.py`
-- **Variable** (1 connections) — `tools/libretro_frontend.py`
-- **midi_flush()** (1 connections) — `tools/libretro_frontend.py`
-- **midi_read()** (1 connections) — `tools/libretro_frontend.py`
-- **midi_write()** (1 connections) — `tools/libretro_frontend.py`
-- **Frontend libretro minimal, sans fenêtre, pour éprouver neost_libretro. Charge…** (1 connections) — `tools/libretro_frontend.py`
-- **retro_core_options_v2 → {clé: [valeurs]} (retro_core_option_v2_definition : six…** (1 connections) — `tools/libretro_frontend.py`
-- **retro_controller_info[] (terminé par types NULL) → {port: [(libellé, id)]}.** (1 connections) — `tools/libretro_frontend.py`
+- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
+- **.prepare()** (4 connections) — `tests/acsi_transfer_logic.cpp`
+- **.data()** (3 connections) — `tests/acsi_transfer_logic.cpp`
+- **.ack()** (3 connections) — `tests/acsi_transfer_logic.cpp`
+- **.advance()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **.start()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **.irq()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **.address()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **fdc** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **live** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **mfp** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **psg** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **sched** (1 connections) — `tests/acsi_transfer_logic.cpp`
 
 ## Relationships
 
-- [Community 39](Community_39.md) (5 shared connections)
-- [Community 113](Community_113.md) (3 shared connections)
-- [Community 282](Community_282.md) (1 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
-- [Community 252](Community_252.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
-- [Community 289](Community_289.md) (1 shared connections)
-- [Community 80](Community_80.md) (1 shared connections)
+- [Community 264](Community_264.md) (3 shared connections)
+- [Community 451](Community_451.md) (2 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
+- [Community 140](Community_140.md) (2 shared connections)
+- [Community 750](Community_750.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_frontend.py`
+- `tests/acsi_transfer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (90%)
-- INFERRED: 3 (10%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,78 +1,78 @@
 # Community 472
 
-> 149 nodes
+> 83 nodes
 
 ## Key Concepts
 
-- **.saver()** (133 connections) — `src/core/StateArchive.hpp`
-- **.loader()** (132 connections) — `src/core/StateArchive.hpp`
-- **.serialize()** (42 connections) — `src/core/Scheduler.hpp`
-- **.cyclesUntil()** (21 connections) — `src/core/Scheduler.hpp`
-- **testIkbdTxControl()** (13 connections) — `tests/ikbd_tx_control_logic.cpp`
-- **testMidiBreak()** (12 connections) — `tests/midi_break_logic.cpp`
-- **testMidiTxControl()** (12 connections) — `tests/midi_tx_control_logic.cpp`
-- **testSccRxErrorIrq()** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **testMidiTxPhase()** (11 connections) — `tests/midi_tx_phase_logic.cpp`
-- **testMidiTxReclock()** (11 connections) — `tests/midi_tx_reclock_logic.cpp`
-- **testCdRom()** (10 connections) — `tests/cdrom_logic.cpp`
-- **testMidiRxPhase()** (10 connections) — `tests/midi_rx_phase_logic.cpp`
-- **testMidiSerial()** (10 connections) — `tests/midi_serial_logic.cpp`
-- **testMidiTxFormat()** (10 connections) — `tests/midi_tx_format_logic.cpp`
-- **testIkbdTxPhase()** (9 connections) — `tests/ikbd_tx_phase_logic.cpp`
-- **testSccFirstErrorReset()** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **testStxAbsentTrack()** (8 connections) — `tests/stx_absent_track_logic.cpp`
-- **Oracle** (7 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **testAcsiWriteDestination()** (7 connections) — `tests/acsi_write_destination_logic.cpp`
-- **testFalconIde()** (7 connections) — `tests/falcon_ide_logic.cpp`
-- **testIkbdMonitor()** (7 connections) — `tests/ikbd_monitor_logic.cpp`
-- **testIkbdResponses()** (7 connections) — `tests/ikbd_response_logic.cpp`
-- **compareSci()** (7 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **testMfpStateForgery()** (7 connections) — `tests/mfp_state_forgery_logic.cpp`
-- *... and 124 more nodes in this community*
+- **vector** (285 connections)
+- **Scc.hpp** (48 connections) — `src/io/Scc.hpp`
+- **android_menu_preview.cpp** (10 connections) — `tests/android_menu_preview.cpp`
+- **AndroidMenu.hpp** (9 connections) — `src/android/AndroidMenu.hpp`
+- **NfVdi.hpp** (9 connections) — `src/core/NfVdi.hpp`
+- **testSccChannelReset()** (7 connections) — `tests/scc_channel_reset_logic.cpp`
+- **hd6301_logic.cpp** (7 connections) — `tests/hd6301_logic.cpp`
+- **tt_sdlc_logic.cpp** (7 connections) — `tests/tt_sdlc_logic.cpp`
+- **testSccAckPriority()** (6 connections) — `tests/scc_ack_priority_logic.cpp`
+- **scc_serial_logic.cpp** (6 connections) — `tests/scc_serial_logic.cpp`
+- **scc_extended_read_logic.cpp** (6 connections) — `tests/scc_extended_read_logic.cpp`
+- **scc_echo_brg_control_logic.cpp** (6 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **scc_echo_brg_config_logic.cpp** (6 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scc_echo_tx_clock_logic.cpp** (6 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **scc_ack_priority_logic.cpp** (6 connections) — `tests/scc_ack_priority_logic.cpp`
+- **scc_channel_reset_logic.cpp** (6 connections) — `tests/scc_channel_reset_logic.cpp`
+- **scc_rx_error_irq_logic.cpp** (6 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **scc_rx_stop_logic.cpp** (6 connections) — `tests/scc_rx_stop_logic.cpp`
+- **scc_first_error_reset_logic.cpp** (6 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **testSccBreak()** (5 connections) — `tests/scc_break_logic.cpp`
+- **testSccBrgClock()** (5 connections) — `tests/scc_brg_clock_logic.cpp`
+- **testSccClock()** (5 connections) — `tests/scc_clock_logic.cpp`
+- **testSccEchoReceive()** (5 connections) — `tests/scc_echo_receive_logic.cpp`
+- **testSccExtendedRead()** (5 connections) — `tests/scc_extended_read_logic.cpp`
+- **testSccLocalLoopback()** (5 connections) — `tests/scc_local_loopback_logic.cpp`
+- *... and 58 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (107 shared connections)
-- [Community 24](Community_24.md) (70 shared connections)
-- [Community 230](Community_230.md) (66 shared connections)
-- [Community 442](Community_442.md) (25 shared connections)
-- [Community 292](Community_292.md) (24 shared connections)
-- [Community 451](Community_451.md) (18 shared connections)
-- [Community 6](Community_6.md) (15 shared connections)
-- [Community 9](Community_9.md) (12 shared connections)
-- [Community 750](Community_750.md) (11 shared connections)
-- [Community 163](Community_163.md) (8 shared connections)
-- [Community 177](Community_177.md) (8 shared connections)
-- [Community 170](Community_170.md) (8 shared connections)
+- [Community 750](Community_750.md) (90 shared connections)
+- [Community 757](Community_757.md) (73 shared connections)
+- [Community 85](Community_85.md) (36 shared connections)
+- [Community 405](Community_405.md) (34 shared connections)
+- [Community 230](Community_230.md) (31 shared connections)
+- [Community 24](Community_24.md) (17 shared connections)
+- [Community 723](Community_723.md) (13 shared connections)
+- [Community 196](Community_196.md) (6 shared connections)
+- [Community 319](Community_319.md) (4 shared connections)
+- [Community 37](Community_37.md) (4 shared connections)
+- [Community 96](Community_96.md) (4 shared connections)
+- [Community 533](Community_533.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_MAPPING.md`
-- `src/core/Scheduler.hpp`
-- `src/core/StateArchive.hpp`
-- `tests/acsi_write_destination_logic.cpp`
-- `tests/blitter_reset_instruction_logic.cpp`
-- `tests/cdrom_logic.cpp`
-- `tests/dmasound_microwire_byte_logic.cpp`
-- `tests/dmasound_microwire_timing_logic.cpp`
-- `tests/dmasound_state_bounds_logic.cpp`
-- `tests/falcon_ide_logic.cpp`
-- `tests/fdc_acsi_logic.cpp`
-- `tests/fdc_media_change_logic.cpp`
-- `tests/gemdos_dta_reuse_logic.cpp`
-- `tests/gemdos_snapshot_logic.cpp`
-- `tests/ikbd_acia_format_logic.cpp`
-- `tests/ikbd_acia_init_logic.cpp`
-- `tests/ikbd_acia_reset_logic.cpp`
-- `tests/ikbd_autosend_logic.cpp`
-- `tests/ikbd_cpu_serial_logic.cpp`
+- `src/android/AndroidMenu.hpp`
+- `src/core/NfVdi.hpp`
+- `src/io/Scc.hpp`
+- `tests/android_menu_preview.cpp`
+- `tests/hd6301_logic.cpp`
+- `tests/scc_ack_priority_logic.cpp`
+- `tests/scc_auto_echo_logic.cpp`
+- `tests/scc_auto_enables_logic.cpp`
+- `tests/scc_break_logic.cpp`
+- `tests/scc_break_status_logic.cpp`
+- `tests/scc_brg_clock_logic.cpp`
+- `tests/scc_channel_reset_logic.cpp`
+- `tests/scc_clock_logic.cpp`
+- `tests/scc_echo_brg_config_logic.cpp`
+- `tests/scc_echo_brg_control_logic.cpp`
+- `tests/scc_echo_receive_logic.cpp`
+- `tests/scc_echo_tx_clock_logic.cpp`
+- `tests/scc_eom_reset_logic.cpp`
+- `tests/scc_ext_status_logic.cpp`
+- `tests/scc_extended_read_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 501 (73%)
-- INFERRED: 183 (27%)
+- EXTRACTED: 525 (97%)
+- INFERRED: 14 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

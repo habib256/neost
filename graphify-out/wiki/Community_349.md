@@ -1,50 +1,59 @@
 # Community 349
 
-> 15 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **NatBackend.cpp** (22 connections) — `src/net/NatBackend.cpp`
-- **.natApply()** (10 connections) — `src/gui/App.hpp`
-- **.open()** (7 connections) — `src/net/NatBackend.hpp`
-- **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
-- **NatBackend::available()** (6 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::close()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::isOpen()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::nicReset()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::poll()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::rxFrames()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::txFrames()** (2 connections) — `src/net/NatBackend.cpp`
-- **natallowlist** (2 connections)
-- **NatBackend::NatBackend()** (1 connections) — `src/net/NatBackend.cpp`
-- **Options** (1 connections)
-- **builtinnatbackend** (1 connections)
+- **media_ui_logic.cpp** (20 connections) — `tests/media_ui_logic.cpp`
+- **testAvi()** (10 connections) — `tests/media_ui_logic.cpp`
+- **SettingsIndex.hpp** (9 connections) — `src/gui/SettingsIndex.hpp`
+- **MediaTitle** (6 connections) — `src/util/MediaTitle.hpp`
+- **testMediaUi()** (6 connections) — `tests/media_ui_logic.cpp`
+- **SettingEntry** (5 connections) — `src/gui/SettingsIndex.hpp`
+- **check()** (5 connections) — `tests/media_ui_logic.cpp`
+- **MediaTitle.hpp** (5 connections) — `src/util/MediaTitle.hpp`
+- **settingMatches()** (4 connections) — `src/gui/SettingsIndex.hpp`
+- **mediaTitle()** (4 connections) — `src/util/MediaTitle.hpp`
+- **le32()** (4 connections) — `tests/media_ui_logic.cpp`
+- **tag()** (4 connections) — `tests/media_ui_logic.cpp`
+- **testSettings()** (4 connections) — `tests/media_ui_logic.cpp`
+- **testTitles()** (4 connections) — `tests/media_ui_logic.cpp`
+- **testGameDisks()** (3 connections) — `tests/media_ui_logic.cpp`
+- **.frames()** (2 connections) — `src/util/AviWriter.hpp`
+- **string** (2 connections)
+- **size_t** (2 connections)
+- **vector** (2 connections)
+- **page** (2 connections) — `src/gui/SettingsIndex.hpp`
+- **label** (1 connections) — `src/gui/SettingsIndex.hpp`
+- **words** (1 connections) — `src/gui/SettingsIndex.hpp`
+- **rest** (1 connections) — `src/util/MediaTitle.hpp`
+- **title** (1 connections) — `src/util/MediaTitle.hpp`
 
 ## Relationships
 
-- [Community 40](Community_40.md) (10 shared connections)
-- [Community 226](Community_226.md) (4 shared connections)
-- [Community 633](Community_633.md) (4 shared connections)
-- [Community 505](Community_505.md) (3 shared connections)
-- [Community 750](Community_750.md) (3 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 56](Community_56.md) (2 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 671](Community_671.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
+- [Community 757](Community_757.md) (8 shared connections)
+- [Community 750](Community_750.md) (6 shared connections)
+- [Community 325](Community_325.md) (4 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
 - [Community 212](Community_212.md) (1 shared connections)
+- [Community 664](Community_664.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
-- `src/net/NatBackend.cpp`
-- `src/net/NatBackend.hpp`
+- `src/gui/SettingsIndex.hpp`
+- `src/util/AviWriter.hpp`
+- `src/util/MediaTitle.hpp`
+- `tests/media_ui_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (83%)
-- INFERRED: 9 (17%)
+- EXTRACTED: 57 (85%)
+- INFERRED: 10 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

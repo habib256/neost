@@ -1,36 +1,40 @@
 # Community 436
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Sector** (14 connections) — `src/io/WrittenTrack.hpp`
-- **vector** (1 connections)
-- **data** (1 connections) — `src/io/WrittenTrack.hpp`
-- **dataCrcOk** (1 connections) — `src/io/WrittenTrack.hpp`
-- **dataPos** (1 connections) — `src/io/WrittenTrack.hpp`
-- **deleted** (1 connections) — `src/io/WrittenTrack.hpp`
-- **hasData** (1 connections) — `src/io/WrittenTrack.hpp`
-- **hd** (1 connections) — `src/io/WrittenTrack.hpp`
-- **idCrc** (1 connections) — `src/io/WrittenTrack.hpp`
-- **idCrcOk** (1 connections) — `src/io/WrittenTrack.hpp`
-- **idPos** (1 connections) — `src/io/WrittenTrack.hpp`
-- **sr** (1 connections) — `src/io/WrittenTrack.hpp`
-- **sz** (1 connections) — `src/io/WrittenTrack.hpp`
-- **tr** (1 connections) — `src/io/WrittenTrack.hpp`
+- **ScreenGeometry** (11 connections) — `src/core/HeatMapView.hpp`
+- **ScreenSpot** (9 connections) — `src/core/HeatMapView.hpp`
+- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
+- **base** (1 connections) — `src/core/HeatMapView.hpp`
+- **fetchBytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **lines** (1 connections) — `src/core/HeatMapView.hpp`
+- **planes** (1 connections) — `src/core/HeatMapView.hpp`
+- **shiftPx** (1 connections) — `src/core/HeatMapView.hpp`
+- **strideBytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **block** (1 connections) — `src/core/HeatMapView.hpp`
+- **line** (1 connections) — `src/core/HeatMapView.hpp`
+- **plane** (1 connections) — `src/core/HeatMapView.hpp`
+- **shown** (1 connections) — `src/core/HeatMapView.hpp`
+- **skipped** (1 connections) — `src/core/HeatMapView.hpp`
+- **x0** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 397](Community_397.md) (2 shared connections)
+- [Community 745](Community_745.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/WrittenTrack.hpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

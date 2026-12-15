@@ -1,27 +1,28 @@
 # Community 696
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Discipline de release — NeoST** (6 connections) — `docs/RELEASE.md`
-- **Ce que la machine vérifie déjà** (1 connections) — `docs/RELEASE.md`
-- **Ce qui BLOQUE encore une release publique** (1 connections) — `docs/RELEASE.md`
-- **Dossiers des versions passées** (1 connections) — `docs/RELEASE.md`
-- **La procédure** (1 connections) — `docs/RELEASE.md`
-- **Pourquoi ce fichier** (1 connections) — `docs/RELEASE.md`
+- **CPpmd7_Context_** (7 connections) — `extern/lzma/Ppmd7.h`
+- **CPpmd7_Context_Ref** (1 connections)
+- **NumStats** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Suffix** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Union2** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Union4** (1 connections) — `extern/lzma/Ppmd7.h`
+- **UInt16** (1 connections)
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 305](Community_305.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/RELEASE.md`
+- `extern/lzma/Ppmd7.h`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
