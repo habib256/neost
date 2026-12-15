@@ -1,44 +1,59 @@
 # Community 65
 
-> 18 nodes
+> 56 nodes
 
 ## Key Concepts
 
-- **ScreenGeometry** (12 connections) — `src/core/HeatMapView.hpp`
-- **ScreenSpot** (10 connections) — `src/core/HeatMapView.hpp`
-- **testScreenSpot()** (6 connections) — `tests/heatmapview_logic.cpp`
-- **screenCells()** (5 connections) — `src/core/HeatMapView.cpp`
-- **stScreenGeometry()** (4 connections) — `src/core/HeatMapView.cpp`
-- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
-- **base** (1 connections) — `src/core/HeatMapView.hpp`
-- **fetchBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **lines** (1 connections) — `src/core/HeatMapView.hpp`
-- **planes** (1 connections) — `src/core/HeatMapView.hpp`
-- **shiftPx** (1 connections) — `src/core/HeatMapView.hpp`
-- **strideBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **block** (1 connections) — `src/core/HeatMapView.hpp`
-- **line** (1 connections) — `src/core/HeatMapView.hpp`
-- **plane** (1 connections) — `src/core/HeatMapView.hpp`
-- **shown** (1 connections) — `src/core/HeatMapView.hpp`
-- **skipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
+- **write_prg()** (77 connections) — `tools/run_libretro.py`
+- **write_hard_disk()** (17 connections) — `tools/run_libretro.py`
+- **emutos512_core()** (11 connections) — `tools/run_libretro.py`
+- **hd_writer_prg()** (11 connections) — `tools/run_libretro.py`
+- **case_hard_disk_old_state()** (9 connections) — `tools/run_libretro.py`
+- **case_cdrom_iso()** (8 connections) — `tools/run_libretro.py`
+- **case_falcon_ide()** (8 connections) — `tools/run_libretro.py`
+- **case_hard_disk_runahead()** (7 connections) — `tools/run_libretro.py`
+- **case_hard_disk_state()** (7 connections) — `tools/run_libretro.py`
+- **case_falcon_ide_order()** (6 connections) — `tools/run_libretro.py`
+- **case_hard_disk_restart_runahead()** (6 connections) — `tools/run_libretro.py`
+- **case_hard_disk_standalone()** (6 connections) — `tools/run_libretro.py`
+- **case_hard_disks_write_back()** (6 connections) — `tools/run_libretro.py`
+- **case_scsi_targets()** (6 connections) — `tools/run_libretro.py`
+- **case_zip_hard_disk_state()** (6 connections) — `tools/run_libretro.py`
+- **bconout_midi()** (5 connections) — `tools/run_libretro.py`
+- **case_hard_disk()** (5 connections) — `tools/run_libretro.py`
+- **case_midi_hidden()** (5 connections) — `tools/run_libretro.py`
+- **case_midi_loopback()** (5 connections) — `tools/run_libretro.py`
+- **case_midi_out()** (5 connections) — `tools/run_libretro.py`
+- **case_netplay_keyboard()** (5 connections) — `tools/run_libretro.py`
+- **case_restart_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_av_query_after_frequency_change()** (4 connections) — `tools/run_libretro.py`
+- **drvmap()** (4 connections) — `tools/run_libretro.py`
+- **case_tt_ram_option()** (3 connections) — `tools/run_libretro.py`
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (5 shared connections)
-- [Community 18](Community_18.md) (5 shared connections)
-- [Community 745](Community_745.md) (4 shared connections)
+- [Community 646](Community_646.md) (53 shared connections)
+- [Community 114](Community_114.md) (14 shared connections)
+- [Community 113](Community_113.md) (8 shared connections)
+- [Community 228](Community_228.md) (6 shared connections)
+- [Community 42](Community_42.md) (6 shared connections)
+- [Community 301](Community_301.md) (4 shared connections)
+- [Community 38](Community_38.md) (3 shared connections)
+- [Community 80](Community_80.md) (2 shared connections)
+- [Community 157](Community_157.md) (2 shared connections)
+- [Community 204](Community_204.md) (2 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
+- [Community 462](Community_462.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (85%)
-- INFERRED: 5 (15%)
+- EXTRACTED: 189 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

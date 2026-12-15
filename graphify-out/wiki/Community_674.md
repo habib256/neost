@@ -1,28 +1,25 @@
 # Community 674
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Phase** (7 connections) — `src/io/FalconIde.hpp`
-- **Busy** (1 connections) — `src/io/FalconIde.hpp`
-- **DataIn** (1 connections) — `src/io/FalconIde.hpp`
-- **DataOut** (1 connections) — `src/io/FalconIde.hpp`
-- **Idle** (1 connections) — `src/io/FalconIde.hpp`
-- **Packet** (1 connections) — `src/io/FalconIde.hpp`
+- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
+- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **saved** (1 connections) — `src/core/Bus.cpp`
 
 ## Relationships
 
-- [Community 217](Community_217.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FalconIde.hpp`
+- `src/core/Bus.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

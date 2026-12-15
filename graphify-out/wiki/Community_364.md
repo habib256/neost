@@ -1,45 +1,46 @@
 # Community 364
 
-> 15 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Rig** (17 connections) — `tests/ikbd_response_logic.cpp`
-- **testIkbdResponses()** (7 connections) — `tests/ikbd_response_logic.cpp`
-- **.data()** (3 connections) — `tests/ikbd_response_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.ready()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.due()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.froggies()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **main()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
+- **main()** (8 connections) — `tools/run_glue_sweep.py`
+- **probe_vroom_intro_glue.py** (8 connections) — `tools/probe_vroom_intro_glue.py`
+- **main()** (7 connections) — `tools/probe_vroom_intro_glue.py`
+- **run_neost()** (5 connections) — `tools/run_glue_sweep.py`
+- **run_rtl()** (5 connections) — `tools/run_glue_sweep.py`
+- **one()** (4 connections) — `tools/run_glue_sweep.py`
+- **writes_of()** (4 connections) — `tools/run_glue_sweep.py`
+- **as_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
+- **logical_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
+- **line_pieces()** (3 connections) — `tools/run_glue_sweep.py`
+- **compare()** (2 connections) — `tools/run_glue_sweep.py`
+- **experiments()** (2 connections) — `tools/run_glue_sweep.py`
+- **rtl_plan_line()** (2 connections) — `tools/run_glue_sweep.py`
+- **Path** (1 connections)
+- **Sonde des deux séquences horizontales de l'intro Elite : NeoST et GSTMCU. Les…** (1 connections) — `tools/probe_vroom_intro_glue.py`
+- **Écritures en coordonnées de la GLUE : ligne, cycle, résolution ?, valeur.** (1 connections) — `tools/run_glue_sweep.py`
+- **Morceaux de DE (début, fin, octets) des deux lignes qui suivent, en cycles…** (1 connections) — `tools/run_glue_sweep.py`
 
 ## Relationships
 
-- [Community 472](Community_472.md) (5 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 437](Community_437.md) (2 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 565](Community_565.md) (8 shared connections)
+- [Community 48](Community_48.md) (4 shared connections)
+- [Community 478](Community_478.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_response_logic.cpp`
+- `tools/probe_vroom_intro_glue.py`
+- `tools/run_glue_sweep.py`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (80%)
-- INFERRED: 6 (20%)
+- EXTRACTED: 47 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

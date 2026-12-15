@@ -1,31 +1,28 @@
 # Community 647
 
-> 9 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
-- **vector** (1 connections)
-- **Bus** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **portA** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **portB** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **printed** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **psg** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **Options** (6 connections) — `src/net/NatBackend.hpp`
+- **string** (3 connections)
+- **allowDomains** (1 connections) — `src/net/NatBackend.hpp`
+- **allowHostLoopback** (1 connections) — `src/net/NatBackend.hpp`
+- **forwards** (1 connections) — `src/net/NatBackend.hpp`
+- **restricted** (1 connections) — `src/net/NatBackend.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/psg_odd_write_logic.cpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

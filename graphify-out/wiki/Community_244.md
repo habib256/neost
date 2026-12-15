@@ -1,71 +1,62 @@
 # Community 244
 
-> 125 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **json** (110 connections)
-- **cpu_swap_gate.py** (29 connections) — `tools/cpu_swap_gate.py`
+- **libretro_bench.py** (37 connections) — `tools/libretro_bench.py`
 - **time** (25 connections)
-- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
-- **run_all.py** (22 connections) — `tools/run_all.py`
 - **run_perfbench.py** (22 connections) — `tools/run_perfbench.py`
 - **bench_badmood.py** (19 connections) — `tools/bench_badmood.py`
-- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
-- **bench_badmood_dfb1.py** (15 connections) — `tools/bench_badmood_dfb1.py`
-- **make_ref_traces.py** (14 connections) — `tools/make_ref_traces.py`
 - **main()** (13 connections) — `tools/bench_badmood.py`
-- **main()** (11 connections) — `tools/cpu_swap_gate.py`
+- **run_closure_intro_guard.py** (13 connections) — `tools/run_closure_intro_guard.py`
 - **host_info()** (10 connections) — `tools/run_perfbench.py`
-- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
-- **capture()** (9 connections) — `tools/make_ref_traces.py`
-- **measure()** (8 connections) — `tools/bench_badmood_dfb1.py`
-- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
-- **main()** (8 connections) — `tools/run_all.py`
-- **main()** (8 connections) — `tools/run_glue_sweep.py`
-- **probe_vroom_intro_glue.py** (8 connections) — `tools/probe_vroom_intro_glue.py`
-- **Scenario** (7 connections) — `tools/cpu_swap_gate.py`
-- **scenarios()** (7 connections) — `tools/cpu_swap_gate.py`
-- **worker()** (7 connections) — `tools/libretro_sync_campaign.py`
-- **main()** (7 connections) — `tools/probe_vroom_intro_glue.py`
+- **main()** (9 connections) — `tools/run_closure_intro_guard.py`
+- **statistics** (9 connections)
+- **main()** (8 connections) — `tools/libretro_bench.py`
 - **run()** (7 connections) — `tools/run_perfbench.py`
-- *... and 100 more nodes in this community*
+- **platform** (7 connections)
+- **prepare_hatari()** (6 connections) — `tools/bench_badmood.py`
+- **run_pass()** (6 connections) — `tools/libretro_bench.py`
+- **budget()** (6 connections) — `tools/run_perfbench.py`
+- **_cpu_name()** (6 connections) — `tools/run_perfbench.py`
+- **measure_load()** (6 connections) — `tools/run_perfbench.py`
+- **host_label()** (5 connections) — `tools/libretro_bench.py`
+- **markdown()** (5 connections) — `tools/libretro_bench.py`
+- **module_sizes()** (5 connections) — `tools/libretro_bench.py`
+- **rss_now()** (5 connections) — `tools/libretro_bench.py`
+- **features()** (5 connections) — `tools/run_closure_intro_guard.py`
+- **execute()** (4 connections) — `tools/bench_badmood.py`
+- **aggregate()** (4 connections) — `tools/libretro_bench.py`
+- **scalar()** (4 connections) — `tools/libretro_bench.py`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 565](Community_565.md) (89 shared connections)
-- [Community 32](Community_32.md) (31 shared connections)
-- [Community 327](Community_327.md) (21 shared connections)
-- [Community 478](Community_478.md) (20 shared connections)
-- [Community 42](Community_42.md) (13 shared connections)
-- [Community 181](Community_181.md) (10 shared connections)
-- [Community 39](Community_39.md) (9 shared connections)
-- [Community 646](Community_646.md) (9 shared connections)
-- [Community 3](Community_3.md) (8 shared connections)
-- [Community 19](Community_19.md) (8 shared connections)
-- [Community 228](Community_228.md) (5 shared connections)
-- [Community 107](Community_107.md) (4 shared connections)
+- [Community 565](Community_565.md) (26 shared connections)
+- [Community 38](Community_38.md) (16 shared connections)
+- [Community 39](Community_39.md) (15 shared connections)
+- [Community 42](Community_42.md) (11 shared connections)
+- [Community 48](Community_48.md) (9 shared connections)
+- [Community 282](Community_282.md) (7 shared connections)
+- [Community 485](Community_485.md) (5 shared connections)
+- [Community 478](Community_478.md) (4 shared connections)
+- [Community 23](Community_23.md) (4 shared connections)
+- [Community 192](Community_192.md) (2 shared connections)
+- [Community 113](Community_113.md) (2 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `tools/bench_badmood.py`
-- `tools/bench_badmood_dfb1.py`
-- `tools/check_env_locks.py`
-- `tools/check_suite_result.py`
-- `tools/cpu_swap_gate.py`
-- `tools/libretro_sync_campaign.py`
-- `tools/make_ref_traces.py`
-- `tools/probe_vroom_intro_glue.py`
-- `tools/run_all.py`
-- `tools/run_glue_sweep.py`
+- `tools/libretro_bench.py`
+- `tools/run_closure_intro_guard.py`
 - `tools/run_perfbench.py`
-- `tools/suite_result.py`
 
 ## Audit Trail
 
-- EXTRACTED: 467 (97%)
-- INFERRED: 15 (3%)
+- EXTRACTED: 201 (99%)
+- INFERRED: 3 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

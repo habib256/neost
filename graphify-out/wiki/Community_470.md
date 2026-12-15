@@ -1,43 +1,43 @@
 # Community 470
 
-> 20 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Sector** (22 connections) — `src/io/StxImage.hpp`
-- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
-- **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
-- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
-- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
-- **idCrc** (1 connections) — `src/io/StxImage.hpp`
-- **idHead** (1 connections) — `src/io/StxImage.hpp`
-- **idSector** (1 connections) — `src/io/StxImage.hpp`
-- **idSize** (1 connections) — `src/io/StxImage.hpp`
-- **idTrack** (1 connections) — `src/io/StxImage.hpp`
-- **pData** (1 connections) — `src/io/StxImage.hpp`
-- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
-- **pTiming** (1 connections) — `src/io/StxImage.hpp`
-- **readTime** (1 connections) — `src/io/StxImage.hpp`
-- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
-- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
-- **sttDataLength** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
+- **testHostFrontend()** (12 connections) — `tests/host_frontend_logic.cpp`
+- **KeyGate** (8 connections) — `src/gui/StKeys.hpp`
+- **MenuInputGate** (3 connections) — `src/gui/NavRepeat.hpp`
+- **.filter()** (3 connections) — `src/gui/NavRepeat.hpp`
+- **.release()** (3 connections) — `src/gui/StKeys.hpp`
+- **.hold()** (2 connections) — `src/gui/StKeys.hpp`
+- **.keep()** (2 connections) — `src/gui/StKeys.hpp`
+- **pair** (1 connections)
+- **vector** (1 connections)
+- **blocked_** (1 connections) — `src/gui/NavRepeat.hpp`
+- **holding_** (1 connections) — `src/gui/StKeys.hpp`
+- **kept_** (1 connections) — `src/gui/StKeys.hpp`
 
 ## Relationships
 
-- [Community 152](Community_152.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 93](Community_93.md) (3 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `src/gui/NavRepeat.hpp`
+- `src/gui/StKeys.hpp`
+- `tests/host_frontend_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (52%)
+- INFERRED: 12 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

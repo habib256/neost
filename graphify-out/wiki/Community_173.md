@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - **ImGuiProbe.cpp** (15 connections) — `src/gui/ImGuiProbe.cpp`
-- **imgui_internal** (6 connections)
+- **ImGuiProbe.hpp** (6 connections) — `src/gui/ImGuiProbe.hpp`
 - **ImGuiTestEngineHook_ItemAdd()** (5 connections) — `src/gui/ImGuiProbe.cpp`
 - **ImGuiContext** (5 connections)
 - **find()** (4 connections) — `src/gui/ImGuiProbe.cpp`
@@ -28,16 +28,17 @@
 
 ## Relationships
 
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 236](Community_236.md) (1 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 750](Community_750.md) (1 shared connections)
 - [Community 216](Community_216.md) (1 shared connections)
+- [Community 445](Community_445.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/ImGuiProbe.cpp`
+- `src/gui/ImGuiProbe.hpp`
 
 ## Audit Trail
 

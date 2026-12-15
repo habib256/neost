@@ -1,31 +1,35 @@
 # Community 613
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **ParentDirTime** (9 connections) — `src/io/GemdosHd.cpp`
-- **.ParentDirTime()** (2 connections) — `src/io/GemdosHd.cpp`
-- **.~ParentDirTime()** (1 connections) — `src/io/GemdosHd.cpp`
-- **.operator=()** (1 connections) — `src/io/GemdosHd.cpp`
-- **file_time_type** (1 connections)
-- **path** (1 connections)
-- **dir_** (1 connections) — `src/io/GemdosHd.cpp`
-- **ok_** (1 connections) — `src/io/GemdosHd.cpp`
-- **time_** (1 connections) — `src/io/GemdosHd.cpp`
+- **main()** (8 connections) — `tests/nat_backend_test.cpp`
+- **nat_backend_test.cpp** (6 connections) — `tests/nat_backend_test.cpp`
+- **.recv()** (4 connections) — `src/net/NatBackend.hpp`
+- **.send()** (3 connections) — `src/net/NatBackend.hpp`
+- **check()** (2 connections) — `tests/nat_backend_test.cpp`
+- **vector** (1 connections)
+- **natpacket** (1 connections)
+- **socketcompat** (1 connections)
 
 ## Relationships
 
-- [Community 200](Community_200.md) (2 shared connections)
+- [Community 40](Community_40.md) (3 shared connections)
+- [Community 174](Community_174.md) (3 shared connections)
+- [Community 461](Community_461.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 750](Community_750.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.cpp`
+- `src/net/NatBackend.hpp`
+- `tests/nat_backend_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (72%)
+- INFERRED: 5 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

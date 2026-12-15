@@ -1,28 +1,31 @@
 # Community 571
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Oracle** (7 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **.bit()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **.raw()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **left** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **state** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **value** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **ScreenFit** (10 connections) — `src/gui/StScreenView.cpp`
+- **fullH** (1 connections) — `src/gui/StScreenView.cpp`
+- **fullW** (1 connections) — `src/gui/StScreenView.cpp`
+- **h** (1 connections) — `src/gui/StScreenView.cpp`
+- **u0** (1 connections) — `src/gui/StScreenView.cpp`
+- **u1** (1 connections) — `src/gui/StScreenView.cpp`
+- **v0** (1 connections) — `src/gui/StScreenView.cpp`
+- **v1** (1 connections) — `src/gui/StScreenView.cpp`
+- **w** (1 connections) — `src/gui/StScreenView.cpp`
 
 ## Relationships
 
-- [Community 472](Community_472.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_sci_reset_logic.cpp`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

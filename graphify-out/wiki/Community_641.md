@@ -1,31 +1,32 @@
 # Community 641
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **DebugWindows.hpp** (11 connections) — `src/gui/DebugWindows.hpp`
-- **DebugWindows.hpp** (7 connections) — `src/gui/DebugWindows.hpp`
-- **App** (2 connections) — `src/gui/DebugWindows.hpp`
-- **Bus** (2 connections) — `src/gui/DebugWindows.hpp`
-- **Cpu68k** (2 connections) — `src/gui/DebugWindows.hpp`
-- **GLFWwindow** (2 connections) — `src/gui/DebugWindows.hpp`
-- **Machine** (2 connections) — `src/gui/DebugWindows.hpp`
+- **make_respulse_test.py** (9 connections) — `tools/make_respulse_test.py`
+- **w()** (4 connections) — `tools/make_respulse_test.py`
+- **dbra()** (3 connections) — `tools/make_respulse_test.py`
+- **lea_pc()** (3 connections) — `tools/make_respulse_test.py`
+- **bra_s()** (2 connections) — `tools/make_respulse_test.py`
+- **l()** (2 connections) — `tools/make_respulse_test.py`
+- **label()** (2 connections) — `tools/make_respulse_test.py`
+- **wsum()** (2 connections) — `tools/make_respulse_test.py`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (6 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 460](Community_460.md) (4 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/DebugWindows.hpp`
+- `tools/make_respulse_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

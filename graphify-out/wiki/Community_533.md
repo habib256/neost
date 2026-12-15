@@ -4,33 +4,32 @@
 
 ## Key Concepts
 
-- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
-- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
-- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
-- **.chaosWrite()** (4 connections) — `src/io/Ikbd.hpp`
-- **.exitExeMode()** (4 connections) — `src/io/Ikbd.hpp`
-- **.audioSculptureWrite()** (3 connections) — `src/io/Ikbd.hpp`
-- **.dragonnelsWrite()** (3 connections) — `src/io/Ikbd.hpp`
-- **.chaosRead()** (2 connections) — `src/io/Ikbd.hpp`
-- **.checkPressedKey()** (2 connections) — `src/io/Ikbd.hpp`
-- **.transbeauce2Read()** (2 connections) — `src/io/Ikbd.hpp`
+- **ResetRig** (11 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.control()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.configure()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.resetChannel()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.ResetRig()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.pending()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.pop()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_channel_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (11 shared connections)
-- [Community 49](Community_49.md) (9 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
+- [Community 442](Community_442.md) (3 shared connections)
+- [Community 472](Community_472.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `tests/scc_channel_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (66%)
-- INFERRED: 11 (34%)
+- EXTRACTED: 20 (87%)
+- INFERRED: 3 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

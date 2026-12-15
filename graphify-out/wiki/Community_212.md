@@ -1,61 +1,53 @@
 # Community 212
 
-> 24 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **.receiveSerialByte()** (14 connections) — `src/io/Ikbd.hpp`
-- **Rig** (13 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.cmdLength()** (5 connections) — `src/io/Ikbd.hpp`
-- **.cmd()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.due()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.dispatchCommand()** (2 connections) — `src/io/Ikbd.hpp`
-- **.advance()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.data()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.commandLengthForTest()** (2 connections) — `src/io/Ikbd.hpp`
-- **initializer_list** (1 connections)
-- **initializer_list** (1 connections)
-- **initializer_list** (1 connections)
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **ComposeParams** (22 connections) — `src/core/HeatMapView.hpp`
+- **LevelTable** (16 connections) — `src/core/HeatMapView.hpp`
+- **Layout** (11 connections) — `src/core/HeatMapView.hpp`
+- **vector** (9 connections)
+- **Axis** (8 connections) — `src/core/HeatMapView.hpp`
+- **.rebuilds()** (2 connections) — `src/core/HeatMapView.hpp`
+- **.trail()** (2 connections) — `src/core/HeatMapView.hpp`
+- **bounds** (1 connections) — `src/core/HeatMapView.hpp`
+- **pooled** (1 connections) — `src/core/HeatMapView.hpp`
+- **s0** (1 connections) — `src/core/HeatMapView.hpp`
+- **s1** (1 connections) — `src/core/HeatMapView.hpp`
+- **changed** (1 connections) — `src/core/HeatMapView.hpp`
+- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
+- **heat** (1 connections) — `src/core/HeatMapView.hpp`
+- **layout** (1 connections) — `src/core/HeatMapView.hpp`
+- **levels** (1 connections) — `src/core/HeatMapView.hpp`
+- **map** (1 connections) — `src/core/HeatMapView.hpp`
+- **maxCount** (1 connections) — `src/core/HeatMapView.hpp`
+- **now** (1 connections) — `src/core/HeatMapView.hpp`
+- **show** (1 connections) — `src/core/HeatMapView.hpp`
+- **t** (1 connections) — `src/core/HeatMapView.hpp`
+- **viewH** (1 connections) — `src/core/HeatMapView.hpp`
+- **viewW** (1 connections) — `src/core/HeatMapView.hpp`
+- **HeatMap** (1 connections)
+- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 49](Community_49.md) (4 shared connections)
-- [Community 7](Community_7.md) (4 shared connections)
-- [Community 451](Community_451.md) (2 shared connections)
-- [Community 290](Community_290.md) (2 shared connections)
-- [Community 437](Community_437.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 533](Community_533.md) (1 shared connections)
-- [Community 411](Community_411.md) (1 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 364](Community_364.md) (1 shared connections)
+- [Community 18](Community_18.md) (11 shared connections)
+- [Community 370](Community_370.md) (10 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 745](Community_745.md) (1 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
+- [Community 383](Community_383.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
-- `tests/ikbd_monitor_logic.cpp`
-- `tests/ikbd_mouse_monitor_logic.cpp`
-- `tests/ikbd_output_capacity_logic.cpp`
-- `tests/ikbd_response_logic.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (68%)
-- INFERRED: 14 (32%)
+- EXTRACTED: 60 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,61 +1,52 @@
 # Community 290
 
-> 36 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **IkbdMcu.cpp** (25 connections) — `src/io/IkbdMcu.cpp`
-- **.firmwareEventTime()** (17 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::bootRom()** (10 connections) — `src/io/Ikbd.cpp`
-- **.trace()** (9 connections) — `src/io/Ikbd.hpp`
-- **.setJoystick()** (8 connections) — `src/io/Ikbd.hpp`
-- **.runMcu()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onMcuSlice()** (7 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::onResetResponse()** (6 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::setMcuRom()** (6 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::sciFramingError()** (5 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::startAutoSend()** (5 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::loadMcuRom()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::mcuLineLow()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::mcuMouse()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::receiveMcu()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **.receiveMcu()** (3 connections) — `src/io/Ikbd.hpp`
-- **.resetMcu()** (3 connections) — `src/io/Ikbd.hpp`
-- **.startAutoSend()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::Ikbd()** (3 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::armMcuDelivery()** (3 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::isMcuRom()** (3 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::mcuDelivered()** (3 connections) — `src/io/IkbdMcu.cpp`
-- **kbdTraceEnabled()** (3 connections) — `src/io/Ikbd.cpp`
-- **.armMcuDelivery()** (2 connections) — `src/io/Ikbd.hpp`
-- **.initClockFromHostTime()** (2 connections) — `src/io/Ikbd.hpp`
-- *... and 11 more nodes in this community*
+- **TtLan** (18 connections) — `src/headless/TtLan.hpp`
+- **TtLan.cpp** (14 connections) — `src/headless/TtLan.cpp`
+- **TtLan.hpp** (8 connections) — `src/headless/TtLan.hpp`
+- **.open()** (6 connections) — `src/headless/TtLan.hpp`
+- **TtLan.hpp** (6 connections) — `src/headless/TtLan.hpp`
+- **Scc** (5 connections) — `src/headless/TtLan.hpp`
+- **YM2149** (5 connections) — `src/headless/TtLan.hpp`
+- **.send()** (5 connections) — `src/headless/TtLan.hpp`
+- **TtLan::poll()** (4 connections) — `src/headless/TtLan.cpp`
+- **.lanSelected()** (3 connections) — `src/headless/TtLan.hpp`
+- **.TtLan()** (3 connections) — `src/headless/TtLan.hpp`
+- **.TtLan()** (3 connections) — `src/headless/TtLan.hpp`
+- **endpoint()** (3 connections) — `src/headless/TtLan.cpp`
+- **.lanSelected()** (1 connections) — `src/headless/TtLan.hpp`
+- **.poll()** (1 connections) — `src/headless/TtLan.hpp`
+- **.poll()** (1 connections) — `src/headless/TtLan.hpp`
+- **.operator=()** (1 connections) — `src/headless/TtLan.hpp`
+- **TtLan::~TtLan()** (1 connections) — `src/headless/TtLan.cpp`
+- **vector** (1 connections)
+- **sockaddr_in** (1 connections)
+- **socket_** (1 connections) — `src/headless/TtLan.hpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (30 shared connections)
-- [Community 49](Community_49.md) (17 shared connections)
-- [Community 6](Community_6.md) (16 shared connections)
-- [Community 461](Community_461.md) (3 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 212](Community_212.md) (2 shared connections)
+- [Community 196](Community_196.md) (6 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
-- [Community 205](Community_205.md) (2 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
+- [Community 174](Community_174.md) (2 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 155](Community_155.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/IkbdMcu.cpp`
+- `src/headless/TtLan.cpp`
+- `src/headless/TtLan.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 97 (77%)
-- INFERRED: 29 (23%)
+- EXTRACTED: 50 (89%)
+- INFERRED: 6 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

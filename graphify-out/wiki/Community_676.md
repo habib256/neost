@@ -1,30 +1,29 @@
 # Community 676
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.write()** (5 connections) — `src/io/Hd6301.hpp`
-- **.push()** (5 connections) — `src/io/Hd6301.hpp`
-- **.push16()** (4 connections) — `src/io/Hd6301.hpp`
-- **.ioWrite()** (3 connections) — `src/io/Hd6301.hpp`
-- **Hd6301::stackAll()** (3 connections) — `src/io/Hd6301.cpp`
-- **.write16()** (3 connections) — `src/io/Hd6301.hpp`
+- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
+- **HeatMap** (2 connections)
+- **Machine** (1 connections)
+- **Options** (1 connections)
 
 ## Relationships
 
-- [Community 402](Community_402.md) (6 shared connections)
-- [Community 111](Community_111.md) (5 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 745](Community_745.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Hd6301.cpp`
-- `src/io/Hd6301.hpp`
+- `src/headless/HeatReport.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (65%)
-- INFERRED: 6 (35%)
+- EXTRACTED: 5 (71%)
+- INFERRED: 2 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

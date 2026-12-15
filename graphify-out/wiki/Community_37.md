@@ -1,64 +1,72 @@
 # Community 37
 
-> 58 nodes
+> 88 nodes
 
 ## Key Concepts
 
-- **Crc32.hpp** (19 connections) — `src/util/Crc32.hpp`
+- **MachineType.hpp** (53 connections) — `src/core/MachineType.hpp`
+- **cstddef** (52 connections)
+- **MachinePreset** (20 connections) — `src/core/MachinePresets.hpp`
 - **RomImage** (17 connections) — `src/core/FirmwareCatalog.hpp`
 - **FirmwareCatalog.cpp** (16 connections) — `src/core/FirmwareCatalog.cpp`
-- **drawRomsWindow()** (13 connections) — `src/gui/RomsWindow.cpp`
-- **archive_total_logic.cpp** (13 connections) — `tests/archive_total_logic.cpp`
+- **TosChoice.hpp** (15 connections) — `src/core/TosChoice.hpp`
+- **MachinePresets.hpp** (14 connections) — `src/core/MachinePresets.hpp`
+- **FirmwareCatalog.hpp** (12 connections) — `src/core/FirmwareCatalog.hpp`
 - **levels_logic.cpp** (12 connections) — `tests/levels_logic.cpp`
+- **MachinePresets.hpp** (10 connections) — `src/core/MachinePresets.hpp`
+- **MidiZones.hpp** (10 connections) — `src/audio/MidiZones.hpp`
+- **PortDevices.hpp** (10 connections) — `src/io/PortDevices.hpp`
+- **PresetMonitor** (9 connections) — `src/core/MachinePresets.hpp`
 - **KnownTos** (8 connections) — `src/core/FirmwareCatalog.hpp`
 - **Scan** (8 connections) — `src/gui/RomsWindow.cpp`
 - **inspectRom()** (8 connections) — `src/core/FirmwareCatalog.cpp`
-- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
 - **testLevels()** (8 connections) — `tests/levels_logic.cpp`
+- **EmulationLevels.hpp** (8 connections) — `src/core/EmulationLevels.hpp`
+- **BitmapView.hpp** (8 connections) — `src/core/BitmapView.hpp`
+- **BitmapView.hpp** (8 connections) — `src/core/BitmapView.hpp`
+- **PortDevices.hpp** (8 connections) — `src/io/PortDevices.hpp`
+- **hd6301_logic.cpp** (7 connections) — `tests/hd6301_logic.cpp`
+- **Hd6301.hpp** (7 connections) — `src/io/Hd6301.hpp`
 - **RomVerdict** (6 connections) — `src/core/FirmwareCatalog.hpp`
 - **romLabel()** (6 connections) — `src/core/FirmwareCatalog.cpp`
-- **romMachines()** (6 connections) — `src/core/FirmwareCatalog.cpp`
-- **scanRoms()** (6 connections) — `src/core/FirmwareCatalog.cpp`
-- **expectedTosSize()** (5 connections) — `src/core/FirmwareCatalog.cpp`
-- **string** (5 connections)
-- **rescan()** (4 connections) — `src/gui/RomsWindow.cpp`
-- **verdictChip()** (4 connections) — `src/gui/RomsWindow.cpp`
-- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
-- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
-- **write()** (4 connections) — `tests/levels_logic.cpp`
-- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
-- **lower()** (3 connections) — `src/core/FirmwareCatalog.cpp`
-- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
-- *... and 33 more nodes in this community*
+- *... and 63 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (26 shared connections)
-- [Community 187](Community_187.md) (7 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 362](Community_362.md) (2 shared connections)
-- [Community 588](Community_588.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
+- [Community 573](Community_573.md) (31 shared connections)
+- [Community 187](Community_187.md) (29 shared connections)
+- [Community 750](Community_750.md) (23 shared connections)
+- [Community 757](Community_757.md) (23 shared connections)
+- [Community 405](Community_405.md) (13 shared connections)
+- [Community 24](Community_24.md) (6 shared connections)
+- [Community 196](Community_196.md) (6 shared connections)
+- [Community 136](Community_136.md) (5 shared connections)
+- [Community 319](Community_319.md) (4 shared connections)
+- [Community 545](Community_545.md) (4 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
+- [Community 86](Community_86.md) (4 shared connections)
 
 ## Source Files
 
+- `src/audio/MidiZones.hpp`
+- `src/core/BitmapView.hpp`
+- `src/core/EmulationLevels.hpp`
 - `src/core/FirmwareCatalog.cpp`
 - `src/core/FirmwareCatalog.hpp`
+- `src/core/MachinePresets.cpp`
+- `src/core/MachinePresets.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/TosChoice.hpp`
 - `src/gui/RomsWindow.cpp`
-- `src/util/Crc32.hpp`
-- `tests/archive_total_logic.cpp`
+- `src/io/Hd6301.hpp`
+- `src/io/PortDevices.hpp`
+- `tests/hd6301_logic.cpp`
 - `tests/levels_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 130 (89%)
-- INFERRED: 16 (11%)
+- EXTRACTED: 307 (96%)
+- INFERRED: 13 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

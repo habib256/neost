@@ -4,29 +4,30 @@
 
 ## Key Concepts
 
-- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
-- **w()** (4 connections) — `tools/make_poll_entry_test.py`
-- **dbra()** (3 connections) — `tools/make_poll_entry_test.py`
-- **lea_pc()** (3 connections) — `tools/make_poll_entry_test.py`
-- **bra_s()** (2 connections) — `tools/make_poll_entry_test.py`
-- **l()** (2 connections) — `tools/make_poll_entry_test.py`
-- **label()** (2 connections) — `tools/make_poll_entry_test.py`
-- **wsum()** (2 connections) — `tools/make_poll_entry_test.py`
+- **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
+- **.claimsFpu()** (2 connections) — `src/core/Bus.hpp`
+- **3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache** (2 connections) — `TODO.md`
+- **3.1 GLUE, MMU, Shifter — vidéo et bus** (1 connections) — `TODO.md`
+- **3.2 MFP 68901** (1 connections) — `TODO.md`
+- **3.3 Blitter** (1 connections) — `TODO.md`
+- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (1 connections) — `TODO.md`
+- **3.8 TOS, GEMDOS, cartouche** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 481](Community_481.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_poll_entry_test.py`
+- `TODO.md`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

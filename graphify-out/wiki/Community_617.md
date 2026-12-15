@@ -1,28 +1,30 @@
 # Community 617
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **DeviceProfile** (6 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **profileFor()** (3 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **string** (1 connections)
-- **channels** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **detail** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **label** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **match** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **UiMessage** (9 connections) — `src/gui/App.hpp`
+- **string** (2 connections)
+- **time_t** (1 connections)
+- **count** (1 connections) — `src/gui/App.hpp`
+- **frames** (1 connections) — `src/gui/App.hpp`
+- **text** (1 connections) — `src/gui/App.hpp`
+- **warning** (1 connections) — `src/gui/App.hpp`
+- **when** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (2 shared connections)
+- [Community 1](Community_1.md) (2 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiDeviceProfiles.hpp`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

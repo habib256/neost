@@ -4,32 +4,32 @@
 
 ## Key Concepts
 
-- **DriveSoundMix.cpp** (15 connections) — `src/audio/DriveSoundMix.cpp`
-- **.load()** (9 connections) — `src/audio/DriveSoundMix.hpp`
-- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
-- **joinLoop()** (3 connections) — `src/audio/DriveSoundMix.cpp`
-- **shapeClip()** (3 connections) — `src/audio/DriveSoundMix.cpp`
-- **vector** (3 connections)
-- **.loaded()** (2 connections) — `src/audio/DriveSoundMix.hpp`
-- **le16()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **le32()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **string** (2 connections)
+- **Rig** (11 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **.start()** (2 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **.due()** (2 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **Bus** (1 connections)
+- **DmaSound** (1 connections)
+- **Scheduler** (1 connections)
+- **bus** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **live** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **scheduler** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **sound** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 157](Community_157.md) (8 shared connections)
-- [Community 573](Community_573.md) (5 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSoundMix.cpp`
-- `src/audio/DriveSoundMix.hpp`
+- `tests/dmasound_microwire_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (87%)
-- INFERRED: 4 (13%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

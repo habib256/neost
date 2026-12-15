@@ -1,47 +1,46 @@
 # Community 299
 
-> 19 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **SampleRing** (17 connections) — `src/audio/SampleRing.hpp`
-- **.render()** (7 connections) — `src/audio/Audio.hpp`
-- **StereoClock** (6 connections) — `src/audio/SampleRing.hpp`
-- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.pullAdaptiveStereo()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.pull()** (3 connections) — `src/audio/SampleRing.hpp`
-- **.push()** (3 connections) — `src/audio/SampleRing.hpp`
-- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
-- **atomic** (1 connections)
-- **vector** (1 connections)
-- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
-- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
-- **r_** (1 connections) — `src/audio/SampleRing.hpp`
-- **gain** (1 connections) — `src/audio/SampleRing.hpp`
-- **phase** (1 connections) — `src/audio/SampleRing.hpp`
-- **speed** (1 connections) — `src/audio/SampleRing.hpp`
-- **w_** (1 connections) — `src/audio/SampleRing.hpp`
+- **Rig** (22 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.reg()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.command()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.data()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.finish()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.select()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **live** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **psg** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **sched** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
 
 ## Relationships
 
-- [Community 94](Community_94.md) (4 shared connections)
-- [Community 349](Community_349.md) (3 shared connections)
-- [Community 195](Community_195.md) (2 shared connections)
-- [Community 363](Community_363.md) (1 shared connections)
+- [Community 100](Community_100.md) (5 shared connections)
+- [Community 472](Community_472.md) (4 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.hpp`
-- `src/audio/SampleRing.hpp`
+- `tests/stx_data_crc_write_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (71%)
-- INFERRED: 10 (29%)
+- EXTRACTED: 29 (76%)
+- INFERRED: 9 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

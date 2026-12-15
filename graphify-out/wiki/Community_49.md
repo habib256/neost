@@ -1,63 +1,71 @@
 # Community 49
 
-> 78 nodes
+> 75 nodes
 
 ## Key Concepts
 
-- **Ikbd.cpp** (90 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
-- **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
-- **.resetHw()** (13 connections) — `src/io/Ikbd.hpp`
-- **.catchUpCpuTx()** (12 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
-- **7. IKBD / ACIA / MIDI (acia.c, ikbd.c, midi.c)** (11 connections) — `docs/HATARI_MAPPING.md`
-- **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
-- **Écarts voulus — ne pas réaligner** (10 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.mouseEvent()** (9 connections) — `src/io/Ikbd.hpp`
-- **.pushRxDelayed()** (9 connections) — `src/io/Ikbd.hpp`
-- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
-- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
-- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
-- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
-- **.bootRom()** (7 connections) — `src/io/Ikbd.hpp`
-- **.clockSciRx()** (7 connections) — `src/io/Ikbd.hpp`
-- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
-- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
-- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onAutoSend()** (7 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
-- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
-- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
-- **.readJoystickState()** (6 connections) — `src/io/Ikbd.hpp`
-- *... and 53 more nodes in this community*
+- **.read8Slow()** (29 connections) — `src/core/Bus.hpp`
+- **.normalizeAddress()** (27 connections) — `src/core/Bus.hpp`
+- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
+- **.busFault()** (23 connections) — `src/core/Bus.hpp`
+- **.peek8()** (21 connections) — `src/core/Bus.hpp`
+- **.write8Slow()** (20 connections) — `src/core/Bus.hpp`
+- **.wide32()** (20 connections) — `src/core/Bus.hpp`
+- **.peekMapped8()** (17 connections) — `src/core/Bus.hpp`
+- **.dmaWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
+- **.busFaultN()** (15 connections) — `src/core/Bus.hpp`
+- **.busFaultNSlow()** (13 connections) — `src/core/Bus.hpp`
+- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
+- **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
+- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
+- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
+- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
+- **.addressMask()** (10 connections) — `src/core/Bus.hpp`
+- **DmaSound::fifoRefill()** (10 connections) — `src/core/DmaSound.cpp`
+- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
+- **drawBitmapExplorer()** (10 connections) — `src/gui/DebugWindows.cpp`
+- **.heatNoteHostRange()** (9 connections) — `src/core/Bus.hpp`
+- **.protectedBusCycle()** (9 connections) — `src/core/Bus.hpp`
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [Community 7](Community_7.md) (66 shared connections)
-- [Community 6](Community_6.md) (23 shared connections)
-- [Community 290](Community_290.md) (17 shared connections)
-- [Community 461](Community_461.md) (12 shared connections)
-- [Community 533](Community_533.md) (9 shared connections)
-- [Community 451](Community_451.md) (7 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 212](Community_212.md) (4 shared connections)
-- [Community 25](Community_25.md) (4 shared connections)
-- [Community 437](Community_437.md) (3 shared connections)
-- [Community 438](Community_438.md) (3 shared connections)
-- [Community 187](Community_187.md) (2 shared connections)
+- [Community 14](Community_14.md) (59 shared connections)
+- [Community 9](Community_9.md) (31 shared connections)
+- [Community 405](Community_405.md) (28 shared connections)
+- [Community 187](Community_187.md) (14 shared connections)
+- [Community 27](Community_27.md) (11 shared connections)
+- [Community 81](Community_81.md) (11 shared connections)
+- [Community 24](Community_24.md) (9 shared connections)
+- [Community 18](Community_18.md) (7 shared connections)
+- [Community 136](Community_136.md) (7 shared connections)
+- [Community 13](Community_13.md) (7 shared connections)
+- [Community 130](Community_130.md) (6 shared connections)
+- [Community 140](Community_140.md) (5 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/Mfp.hpp`
+- `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
+- `docs/MAME_DIVERGENCES.md`
+- `docs/PERFORMANCE.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.cpp`
+- `src/core/MachineType.hpp`
+- `src/core/Shifter.hpp`
+- `src/gui/DebugWindows.cpp`
+- `src/io/Nova.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 227 (68%)
-- INFERRED: 109 (32%)
+- EXTRACTED: 161 (34%)
+- INFERRED: 307 (66%)
 - AMBIGUOUS: 0 (0%)
 
 ---

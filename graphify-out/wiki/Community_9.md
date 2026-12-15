@@ -10,6 +10,7 @@
 - **.read8()** (40 connections) — `src/core/Bus.hpp`
 - **.read16()** (30 connections) — `src/core/Bus.hpp`
 - **Rig** (27 connections) — `tests/gemdos_process_logic.cpp`
+- **testMmuMapping()** (26 connections) — `tests/mmu_logic.cpp`
 - **Rig** (19 connections) — `tests/gemdos_snapshot_logic.cpp`
 - **.setReg()** (19 connections) — `src/core/Cpu68k.hpp`
 - **testNova()** (19 connections) — `tests/nova_logic.cpp`
@@ -26,25 +27,24 @@
 - **.MegaSteRig()** (12 connections) — `tests/blitter_rmw_logic.cpp`
 - **testMfpMmioDecode()** (12 connections) — `tests/mfp_mmio_decode_logic.cpp`
 - **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **cpuFastLimit()** (11 connections) — `src/core/Bus.hpp`
 - **testBusMmioMirror()** (11 connections) — `tests/bus_mmio_mirror_logic.cpp`
 - **.ioAccessWidth()** (10 connections) — `src/core/Bus.hpp`
 - *... and 107 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (44 shared connections)
-- [Community 24](Community_24.md) (34 shared connections)
+- [Community 24](Community_24.md) (39 shared connections)
+- [Community 49](Community_49.md) (31 shared connections)
+- [Community 472](Community_472.md) (20 shared connections)
+- [Community 14](Community_14.md) (18 shared connections)
 - [Community 27](Community_27.md) (16 shared connections)
-- [Community 472](Community_472.md) (14 shared connections)
 - [Community 405](Community_405.md) (13 shared connections)
-- [Community 71](Community_71.md) (10 shared connections)
 - [Community 430](Community_430.md) (10 shared connections)
 - [Community 380](Community_380.md) (10 shared connections)
-- [Community 187](Community_187.md) (8 shared connections)
-- [Community 221](Community_221.md) (8 shared connections)
-- [Community 163](Community_163.md) (7 shared connections)
-- [Community 17](Community_17.md) (6 shared connections)
+- [Community 750](Community_750.md) (9 shared connections)
+- [Community 71](Community_71.md) (9 shared connections)
+- [Community 292](Community_292.md) (9 shared connections)
+- [Community 136](Community_136.md) (7 shared connections)
 
 ## Source Files
 
@@ -71,8 +71,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 223 (37%)
-- INFERRED: 381 (63%)
+- EXTRACTED: 221 (36%)
+- INFERRED: 394 (64%)
 - AMBIGUOUS: 0 (0%)
 
 ---

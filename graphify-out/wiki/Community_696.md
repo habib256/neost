@@ -1,11 +1,10 @@
 # Community 696
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
 - **After** (9 connections) — `src/io/Fpu.hpp`
-- **.armIn()** (5 connections) — `src/io/Fpu.hpp`
 - **CtrlIn** (1 connections) — `src/io/Fpu.hpp`
 - **GenOp** (1 connections) — `src/io/Fpu.hpp`
 - **MovemIn** (1 connections) — `src/io/Fpu.hpp`
@@ -15,9 +14,8 @@
 
 ## Relationships
 
-- [Community 245](Community_245.md) (2 shared connections)
-- [Community 722](Community_722.md) (2 shared connections)
 - [Community 153](Community_153.md) (2 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 
 ## Source Files
 
@@ -25,8 +23,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

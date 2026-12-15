@@ -1,17 +1,15 @@
 # Community 327
 
-> 132 nodes
+> 111 nodes
 
 ## Key Concepts
 
-- **hashlib** (83 connections)
 - **run_timing_oracle.py** (33 connections) — `tools/run_timing_oracle.py`
 - **timing_extended.py** (23 connections) — `tools/timing_extended.py`
 - **trace_diff.py** (18 connections) — `tools/trace_diff.py`
 - **run_megaste_blitter_checks.py** (17 connections) — `tools/run_megaste_blitter_checks.py`
 - **TimingComparison** (16 connections) — `tools/test_timing_oracle.py`
 - **run_megaste_bus_oracle.py** (16 connections) — `tools/run_megaste_bus_oracle.py`
-- **make_private_archives.py** (15 connections) — `tools/make_private_archives.py`
 - **math** (13 connections)
 - **parse()** (12 connections) — `tools/trace_diff.py`
 - **analyze_megaste_blitter_gap.py** (12 connections) — `tools/analyze_megaste_blitter_gap.py`
@@ -23,35 +21,34 @@
 - **main()** (10 connections) — `tools/run_megaste_blitter_checks.py`
 - **capture()** (10 connections) — `tools/run_timing_oracle.py`
 - **parse_hatari()** (10 connections) — `tools/trace_diff.py`
-- **audit_tos_patches.py** (10 connections) — `tools/audit_tos_patches.py`
 - **compare()** (9 connections) — `tools/run_timing_oracle.py`
 - **main()** (9 connections) — `tools/trace_diff.py`
 - **report_periods()** (9 connections) — `tools/trace_diff.py`
-- **make_badmood_shareware.py** (9 connections) — `tools/make_badmood_shareware.py`
 - **main()** (8 connections) — `tools/analyze_megaste_blitter_gap.py`
-- *... and 107 more nodes in this community*
+- **identity()** (8 connections) — `tools/run_timing_oracle.py`
+- **.check()** (8 connections) — `tools/test_timing_oracle.py`
+- **main()** (7 connections) — `tools/run_megaste_bus_oracle.py`
+- **main()** (7 connections) — `tools/run_timing_oracle.py`
+- *... and 86 more nodes in this community*
 
 ## Relationships
 
-- [Community 565](Community_565.md) (58 shared connections)
-- [Community 32](Community_32.md) (25 shared connections)
+- [Community 565](Community_565.md) (34 shared connections)
 - [Community 204](Community_204.md) (24 shared connections)
-- [Community 244](Community_244.md) (21 shared connections)
-- [Community 478](Community_478.md) (21 shared connections)
-- [Community 3](Community_3.md) (14 shared connections)
-- [Community 228](Community_228.md) (9 shared connections)
-- [Community 42](Community_42.md) (7 shared connections)
-- [Community 19](Community_19.md) (4 shared connections)
-- [Community 282](Community_282.md) (4 shared connections)
-- [Community 61](Community_61.md) (4 shared connections)
+- [Community 48](Community_48.md) (14 shared connections)
+- [Community 485](Community_485.md) (7 shared connections)
+- [Community 282](Community_282.md) (7 shared connections)
+- [Community 3](Community_3.md) (6 shared connections)
+- [Community 42](Community_42.md) (6 shared connections)
+- [Community 38](Community_38.md) (5 shared connections)
 - [Community 23](Community_23.md) (2 shared connections)
+- [Community 228](Community_228.md) (2 shared connections)
+- [Community 255](Community_255.md) (1 shared connections)
+- [Community 301](Community_301.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/analyze_megaste_blitter_gap.py`
-- `tools/audit_tos_patches.py`
-- `tools/make_badmood_shareware.py`
-- `tools/make_private_archives.py`
 - `tools/make_timing_probe.py`
 - `tools/run_megaste_blitter_checks.py`
 - `tools/run_megaste_bus_oracle.py`
@@ -62,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 446 (100%)
-- INFERRED: 2 (0%)
+- EXTRACTED: 316 (99%)
+- INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

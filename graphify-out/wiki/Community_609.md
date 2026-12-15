@@ -4,33 +4,39 @@
 
 ## Key Concepts
 
-- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
-- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
-- **.sectorsCountView()** (4 connections) — `src/io/StxImage.hpp`
-- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
-- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **vector** (3 connections)
+- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
+- **Bus, bus error & cartouches de diagnostic** (4 connections) — `docs/IMPLEMENTED.md`
+- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
+- **Ports, cartouches et clés** (3 connections) — `docs/IMPLEMENTED.md`
+- **.supervisor()** (2 connections) — `src/core/Cpu68k.hpp`
+- **FPU MC68881** (2 connections) — `docs/IMPLEMENTED.md`
+- **Rechargement du compteur pendant VSYNC (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
+- **Réveil STOP avec HBL préarmée (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (6 shared connections)
-- [Community 152](Community_152.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 576](Community_576.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 471](Community_471.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
-- `tests/stx_writetrack_test.cpp`
+- `docs/IMPLEMENTED.md`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (86%)
-- INFERRED: 4 (14%)
+- EXTRACTED: 21 (75%)
+- INFERRED: 7 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

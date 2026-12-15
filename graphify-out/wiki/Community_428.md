@@ -1,40 +1,43 @@
 # Community 428
 
-> 15 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
-- **androidRamBytes()** (5 connections) — `src/android/AndroidRoms.hpp`
-- **androidTtRamBytes()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **size_t** (2 connections)
-- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
-- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconOutput** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttFastRam** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttHd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttMem** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttOutput** (1 connections) — `src/android/AndroidRoms.hpp`
+- **LibraryEntry** (17 connections) — `src/gui/MediaPages.cpp`
+- **CompDiskInfo** (10 connections) — `src/io/CompDisks.hpp`
+- **optional** (1 connections)
+- **compatibility** (1 connections) — `src/gui/MediaPages.cpp`
+- **compilation** (1 connections) — `src/gui/MediaPages.cpp`
+- **key** (1 connections) — `src/gui/MediaPages.cpp`
+- **media** (1 connections) — `src/gui/MediaPages.cpp`
+- **mountedAlias** (1 connections) — `src/gui/MediaPages.cpp`
+- **rel** (1 connections) — `src/gui/MediaPages.cpp`
+- **title** (1 connections) — `src/gui/MediaPages.cpp`
+- **titleKey** (1 connections) — `src/gui/MediaPages.cpp`
+- **games** (1 connections) — `src/io/CompDisks.hpp`
+- **name** (1 connections) — `src/io/CompDisks.hpp`
+- **team** (1 connections) — `src/io/CompDisks.hpp`
 
 ## Relationships
 
-- [Community 423](Community_423.md) (7 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
+- [Community 281](Community_281.md) (3 shared connections)
+- [Community 4](Community_4.md) (3 shared connections)
+- [Community 300](Community_300.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 363](Community_363.md) (1 shared connections)
+- [Community 273](Community_273.md) (1 shared connections)
+- [Community 268](Community_268.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidRoms.hpp`
+- `src/gui/MediaPages.cpp`
+- `src/io/CompDisks.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (92%)
-- INFERRED: 2 (8%)
+- EXTRACTED: 26 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

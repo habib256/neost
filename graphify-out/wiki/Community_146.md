@@ -1,24 +1,18 @@
 # Community 146
 
-> 45 nodes
+> 39 nodes
 
 ## Key Concepts
 
 - **HeatColumnCache** (22 connections) — `src/gui/HeatMapWindowState.hpp`
 - **HeatViewKey** (18 connections) — `src/gui/HeatMapWindowState.hpp`
-- **ComposeScratch** (16 connections) — `src/core/HeatMapView.hpp`
+- **composeSet()** (10 connections) — `src/gui/HeatMapCanvas.cpp`
+- **uploadTexture()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
 - **vector** (2 connections)
+- **HeatMap** (2 connections)
 - **.operator==()** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **acc** (1 connections) — `src/core/HeatMapView.hpp`
-- **lumaRows** (1 connections) — `src/core/HeatMapView.hpp`
-- **need** (1 connections) — `src/core/HeatMapView.hpp`
-- **rowY** (1 connections) — `src/core/HeatMapView.hpp`
-- **tx** (1 connections) — `src/core/HeatMapView.hpp`
-- **vacc** (1 connections) — `src/core/HeatMapView.hpp`
-- **xt** (1 connections) — `src/core/HeatMapView.hpp`
-- **xt0** (1 connections) — `src/core/HeatMapView.hpp`
-- **yt** (1 connections) — `src/core/HeatMapView.hpp`
-- **yt0** (1 connections) — `src/core/HeatMapView.hpp`
+- **vector** (1 connections)
+- **GLuint** (1 connections)
 - **gh** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **glowH** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **glowPx** (1 connections) — `src/gui/HeatMapWindowState.hpp`
@@ -29,26 +23,35 @@
 - **img** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **key** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **scratch** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- *... and 20 more nodes in this community*
+- **tex** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **texH** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **texW** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **valid** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **cumulative** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **epoch** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (5 shared connections)
+- [Community 121](Community_121.md) (3 shared connections)
+- [Community 750](Community_750.md) (2 shared connections)
 - [Community 60](Community_60.md) (2 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 745](Community_745.md) (1 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
 - [Community 383](Community_383.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 370](Community_370.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 745](Community_745.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/gui/HeatMapCanvas.cpp`
 - `src/gui/HeatMapWindowState.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 51 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

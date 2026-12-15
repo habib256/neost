@@ -1,38 +1,41 @@
 # Community 427
 
-> 15 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
-- **condition_variable** (1 connections)
-- **mutex** (1 connections)
-- **size_t** (1 connections)
-- **pthread_t** (1 connections)
-- **cv** (1 connections) — `src/core/EmuFiber.cpp`
-- **fiber** (1 connections) — `src/core/EmuFiber.cpp`
-- **fiberTurn** (1 connections) — `src/core/EmuFiber.cpp`
-- **host** (1 connections) — `src/core/EmuFiber.cpp`
-- **m** (1 connections) — `src/core/EmuFiber.cpp`
-- **map** (1 connections) — `src/core/EmuFiber.cpp`
-- **mapBytes** (1 connections) — `src/core/EmuFiber.cpp`
-- **quit** (1 connections) — `src/core/EmuFiber.cpp`
-- **thread** (1 connections) — `src/core/EmuFiber.cpp`
-- **ucontext_t** (1 connections)
+- **tt_mmu030_logic.cpp** (12 connections) — `tests/tt_mmu030_logic.cpp`
+- **Prog** (8 connections) — `tests/tt_mmu030_logic.cpp`
+- **testTtMmu030()** (5 connections) — `tests/tt_mmu030_logic.cpp`
+- **image()** (4 connections) — `tests/tt_mmu030_logic.cpp`
+- **targetImage()** (4 connections) — `tests/tt_mmu030_logic.cpp`
+- **.put()** (3 connections) — `tests/tt_mmu030_logic.cpp`
+- **.store()** (3 connections) — `tests/tt_mmu030_logic.cpp`
+- **testTtMmu030Targets()** (3 connections) — `tests/tt_mmu030_logic.cpp`
+- **vector** (3 connections)
+- **.putLong()** (2 connections) — `tests/tt_mmu030_logic.cpp`
+- **initializer_list** (2 connections)
+- **Relevé d’amorçage** (2 connections) — `docs/TT_BRINGUP.md`
+- **.pc()** (1 connections) — `tests/tt_mmu030_logic.cpp`
+- **w** (1 connections) — `tests/tt_mmu030_logic.cpp`
 
 ## Relationships
 
-- [Community 59](Community_59.md) (2 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 750](Community_750.md) (2 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 286](Community_286.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `docs/TT_BRINGUP.md`
+- `tests/tt_mmu030_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 29 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

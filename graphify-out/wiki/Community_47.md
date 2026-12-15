@@ -1,66 +1,67 @@
 # Community 47
 
-> 79 nodes
+> 124 nodes
 
 ## Key Concepts
 
-- **main()** (101 connections) — `src/headless/main_headless.cpp`
 - **Rewind** (47 connections) — `src/core/Rewind.hpp`
+- **DriveSound** (30 connections) — `src/audio/DriveSound.hpp`
+- **DriveSoundMix** (23 connections) — `src/audio/DriveSoundMix.hpp`
 - **testMediaState()** (21 connections) — `tests/libretro_frontier_logic.cpp`
-- **.onFrame()** (20 connections) — `src/core/Rewind.hpp`
-- **.parkedInInstruction()** (19 connections) — `src/core/Machine.hpp`
 - **.blocker()** (17 connections) — `src/core/Rewind.hpp`
+- **DriveSoundMix.cpp** (15 connections) — `src/audio/DriveSoundMix.cpp`
 - **Rewind.cpp** (15 connections) — `src/core/Rewind.cpp`
+- **FdcSound** (14 connections) — `src/io/Fdc.hpp`
 - **.restore()** (14 connections) — `src/core/Rewind.hpp`
 - **.stepBack()** (12 connections) — `src/core/Rewind.hpp`
 - **drawRewindWindow()** (12 connections) — `src/gui/RewindWindow.cpp`
 - **Snap** (10 connections) — `src/core/Rewind.hpp`
 - **.stepTo()** (9 connections) — `src/core/Rewind.hpp`
-- **.count()** (9 connections) — `src/core/Rewind.hpp`
-- **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
-- **.setFrameFiber()** (6 connections) — `src/core/Machine.hpp`
+- **.load()** (9 connections) — `src/audio/DriveSoundMix.hpp`
+- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
+- **.init()** (6 connections) — `src/audio/DriveSound.hpp`
 - **.setBudget()** (6 connections) — `src/core/Rewind.hpp`
 - **Machine** (6 connections)
+- **Voice** (5 connections) — `src/audio/DriveSoundMix.hpp`
+- **.render()** (5 connections) — `src/audio/DriveSound.hpp`
 - **.dropIrreversible()** (5 connections) — `src/core/Rewind.hpp`
+- **.onEvent()** (5 connections) — `src/audio/DriveSoundMix.hpp`
 - **.enabled()** (5 connections) — `src/core/Rewind.hpp`
 - **.secondsAgo()** (5 connections) — `src/core/Rewind.hpp`
-- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
 - **writeFile()** (5 connections) — `tests/libretro_frontier_logic.cpp`
-- **EmuFiber::supported()** (4 connections) — `src/core/EmuFiber.cpp`
-- **.stxWrites()** (4 connections) — `src/io/Fdc.hpp`
-- **Rewind::bytes()** (4 connections) — `src/core/Rewind.cpp`
-- *... and 54 more nodes in this community*
+- *... and 99 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (22 shared connections)
-- [Community 54](Community_54.md) (21 shared connections)
-- [Community 187](Community_187.md) (17 shared connections)
-- [Community 10](Community_10.md) (17 shared connections)
-- [Community 296](Community_296.md) (9 shared connections)
-- [Community 40](Community_40.md) (8 shared connections)
-- [Community 51](Community_51.md) (7 shared connections)
-- [Community 167](Community_167.md) (6 shared connections)
-- [Community 176](Community_176.md) (6 shared connections)
-- [Community 499](Community_499.md) (5 shared connections)
-- [Community 163](Community_163.md) (5 shared connections)
-- [Community 195](Community_195.md) (4 shared connections)
+- [Community 54](Community_54.md) (25 shared connections)
+- [Community 750](Community_750.md) (18 shared connections)
+- [Community 223](Community_223.md) (7 shared connections)
+- [Community 573](Community_573.md) (7 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 174](Community_174.md) (5 shared connections)
+- [Community 296](Community_296.md) (5 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/Machine.hpp`
+- `src/audio/DriveSound.cpp`
+- `src/audio/DriveSound.hpp`
+- `src/audio/DriveSoundMix.cpp`
+- `src/audio/DriveSoundMix.hpp`
 - `src/core/Rewind.cpp`
 - `src/core/Rewind.hpp`
 - `src/gui/RewindWindow.cpp`
-- `src/headless/main_headless.cpp`
 - `src/io/Fdc.hpp`
 - `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 172 (52%)
-- INFERRED: 158 (48%)
+- EXTRACTED: 208 (72%)
+- INFERRED: 80 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

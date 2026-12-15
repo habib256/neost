@@ -4,41 +4,40 @@
 
 ## Key Concepts
 
-- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onRxDeliver()** (9 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
-- **.onLineIdle()** (5 connections) — `src/io/Ikbd.hpp`
-- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.outputBlocked()** (4 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::lineFree()** (3 connections) — `src/io/Ikbd.cpp`
-- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.mcuDelivered()** (2 connections) — `src/io/Ikbd.hpp`
-- **.onRxDeliver()** (2 connections) — `src/io/Ikbd.hpp`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **NatBackend.cpp** (22 connections) — `src/net/NatBackend.cpp`
+- **impl_** (4 connections) — `src/net/NatBackend.hpp`
+- **NatBackend::close()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::isOpen()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::nicReset()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::poll()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::rxFrames()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::txFrames()** (2 connections) — `src/net/NatBackend.cpp`
+- **natallowlist** (2 connections)
+- **NatBackend::NatBackend()** (1 connections) — `src/net/NatBackend.cpp`
+- **trace** (1 connections) — `src/net/NatBackend.cpp`
+- **builtinnatbackend** (1 connections)
 
 ## Relationships
 
-- [Community 49](Community_49.md) (12 shared connections)
-- [Community 7](Community_7.md) (8 shared connections)
-- [Community 290](Community_290.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
-- [Community 272](Community_272.md) (1 shared connections)
-- [Community 481](Community_481.md) (1 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
+- [Community 40](Community_40.md) (7 shared connections)
+- [Community 750](Community_750.md) (3 shared connections)
+- [Community 505](Community_505.md) (3 shared connections)
+- [Community 174](Community_174.md) (2 shared connections)
+- [Community 613](Community_613.md) (2 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `src/net/NatBackend.cpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (64%)
-- INFERRED: 16 (36%)
+- EXTRACTED: 32 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,31 +1,35 @@
 # Community 531
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Rig** (9 connections) — `tests/dmasound_microwire_byte_logic.cpp`
-- **Bus** (1 connections)
-- **DmaSound** (1 connections)
+- **Rig** (12 connections) — `tests/ikbd_autosend_logic.cpp`
+- **.due()** (3 connections) — `tests/ikbd_autosend_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
 - **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/dmasound_microwire_byte_logic.cpp`
-- **live** (1 connections) — `tests/dmasound_microwire_byte_logic.cpp`
-- **scheduler** (1 connections) — `tests/dmasound_microwire_byte_logic.cpp`
-- **sound** (1 connections) — `tests/dmasound_microwire_byte_logic.cpp`
+- **Source** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_autosend_logic.cpp`
 
 ## Relationships
 
+- [Community 472](Community_472.md) (3 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 670](Community_670.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/dmasound_microwire_byte_logic.cpp`
+- `tests/ikbd_autosend_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (87%)
+- INFERRED: 2 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

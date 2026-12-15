@@ -1,6 +1,6 @@
 # Community 122
 
-> 35 nodes
+> 36 nodes
 
 ## Key Concepts
 
@@ -16,6 +16,7 @@
 - **seedCorpus()** (6 connections) — `tests/fuzz_diskimage.cpp`
 - **seedZip()** (6 connections) — `tests/fuzz_diskimage.cpp`
 - **writeBytes()** (6 connections) — `tests/fuzz_diskimage.cpp`
+- **DiskImageCodec.hpp** (6 connections) — `src/io/DiskImageCodec.hpp`
 - **deflateStored()** (5 connections) — `tests/fuzz_diskimage.cpp`
 - **formatStream()** (5 connections) — `tests/fuzz_diskimage.cpp`
 - **put16()** (5 connections) — `tests/fuzz_diskimage.cpp`
@@ -28,32 +29,32 @@
 - **readBytes()** (4 connections) — `tests/fuzz_diskimage.cpp`
 - **string** (4 connections)
 - **fuzzArchive()** (3 connections) — `tests/fuzz_diskimage.cpp`
-- **fuzzIpf()** (3 connections) — `tests/fuzz_diskimage.cpp`
-- *... and 10 more nodes in this community*
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (11 shared connections)
-- [Community 405](Community_405.md) (8 shared connections)
+- [Community 405](Community_405.md) (9 shared connections)
+- [Community 750](Community_750.md) (5 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
 - [Community 332](Community_332.md) (3 shared connections)
-- [Community 499](Community_499.md) (2 shared connections)
+- [Community 499](Community_499.md) (3 shared connections)
 - [Community 376](Community_376.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
 - [Community 166](Community_166.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 96](Community_96.md) (1 shared connections)
+- [Community 611](Community_611.md) (1 shared connections)
 - [Community 171](Community_171.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 610](Community_610.md) (1 shared connections)
-- [Community 426](Community_426.md) (1 shared connections)
 
 ## Source Files
 
+- `src/io/DiskImageCodec.hpp`
 - `src/io/IpfImage.hpp`
 - `tests/fuzz_diskimage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 119 (97%)
+- EXTRACTED: 124 (97%)
 - INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 

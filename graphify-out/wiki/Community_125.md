@@ -1,6 +1,6 @@
 # Community 125
 
-> 93 nodes
+> 91 nodes
 
 ## Key Concepts
 
@@ -29,28 +29,26 @@
 - **.alignRamBus()** (8 connections) — `src/core/Cpu68k.cpp`
 - **.busDiag()** (8 connections) — `src/core/Cpu68k.cpp`
 - **.card040Cycle()** (8 connections) — `src/core/Cpu68k.cpp`
-- *... and 68 more nodes in this community*
+- *... and 66 more nodes in this community*
 
 ## Relationships
 
 - [Community 2](Community_2.md) (50 shared connections)
-- [Community 27](Community_27.md) (18 shared connections)
-- [Community 292](Community_292.md) (10 shared connections)
-- [Community 284](Community_284.md) (10 shared connections)
+- [Community 27](Community_27.md) (19 shared connections)
+- [Community 284](Community_284.md) (11 shared connections)
+- [Community 112](Community_112.md) (10 shared connections)
 - [Community 41](Community_41.md) (9 shared connections)
-- [Community 26](Community_26.md) (8 shared connections)
+- [Community 292](Community_292.md) (9 shared connections)
 - [Community 16](Community_16.md) (8 shared connections)
-- [Community 112](Community_112.md) (8 shared connections)
-- [Community 187](Community_187.md) (7 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 66](Community_66.md) (2 shared connections)
-- [Community 133](Community_133.md) (2 shared connections)
+- [Community 26](Community_26.md) (6 shared connections)
+- [Community 247](Community_247.md) (4 shared connections)
+- [Community 136](Community_136.md) (4 shared connections)
+- [Community 49](Community_49.md) (3 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
 - `docs/PERFORMANCE.md`
-- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - `extern/moira/Moira/Moira.cpp`
 - `extern/moira/Moira/Moira.h`
 - `src/core/Cpu68k.cpp`
@@ -59,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 317 (75%)
-- INFERRED: 104 (25%)
+- EXTRACTED: 316 (76%)
+- INFERRED: 99 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

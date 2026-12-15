@@ -1,64 +1,66 @@
 # Community 481
 
-> 32 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **Divergences NeoST ↔ Hatari — inventaire par sous-système** (21 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Fdc::onFdcEvent()** (17 connections) — `src/io/Fdc.cpp`
+- **.nowCyc()** (15 connections) — `src/io/Fdc.hpp`
+- **.executeCommand()** (13 connections) — `src/io/Fdc.hpp`
+- **Refermés** (12 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.fdcSetIrq()** (11 connections) — `src/io/Fdc.hpp`
 - **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (11 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.resetFalconIo()** (10 connections) — `src/core/Bus.hpp`
+- **.setIntrqLine()** (10 connections) — `src/io/Fdc.hpp`
 - **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Fdc::falconScsiDma()** (8 connections) — `src/io/Fdc.cpp`
 - **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
 - **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
 - **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
-- **10. RTC RP5C15 (Mega ST, Mega STE) — `Rtc.cpp` ↔ `rtc.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **11. FPU MC68881 (Mega STE) — `Fpu.cpp`, `SoftFloatX80.hpp`, `SoftFloatFpsp.hpp`, `SoftFloatDecimal.hpp` ↔ `fpp.c`, `softfloat/`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **14. TOS et configuration — `Machine.cpp` ↔ `tos.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.busToFdcCycles()** (5 connections) — `src/io/Fdc.hpp`
+- **.falconScsiDmaReady()** (5 connections) — `src/io/Fdc.hpp`
+- **.indexCheckUpdate()** (5 connections) — `src/io/Fdc.hpp`
+- **Fdc::indexCurrentPosBytes()** (5 connections) — `src/io/Fdc.cpp`
 - **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
+- **.applyFastFdc()** (4 connections) — `src/io/Fdc.hpp`
+- **Fdc::indexCurrentPosCycles()** (4 connections) — `src/io/Fdc.cpp`
 - **.setFalconWiring()** (4 connections) — `src/io/Mfp.hpp`
+- **.sectorsCountView()** (4 connections) — `src/io/StxImage.hpp`
+- **.fdcClearIrq()** (3 connections) — `src/io/Fdc.hpp`
 - **.onFalconScsiEvent()** (3 connections) — `src/io/Fdc.hpp`
-- **.setPclkHz()** (3 connections) — `src/io/Scc.hpp`
-- **Annexe — où sont passées les anciennes sections** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner)** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Bilan par sous-système** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Falcon à 68040 générique — `Cpu68k.cpp`, `Bus.hpp` ↔ `tos.c`, `cpu/memory.c`, `ioMemTabFalcon.c` @ `36a8acf0`** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Lockup et les interruptions rapides du DSP56001** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Mode d'emploi** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Refermés** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- *... and 7 more nodes in this community*
+- **.updateWriteSectors()** (3 connections) — `src/io/Fdc.hpp`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (5 shared connections)
-- [Community 187](Community_187.md) (4 shared connections)
-- [Community 499](Community_499.md) (3 shared connections)
-- [Community 100](Community_100.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 558](Community_558.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 15](Community_15.md) (1 shared connections)
+- [Community 12](Community_12.md) (39 shared connections)
+- [Community 499](Community_499.md) (20 shared connections)
+- [Community 100](Community_100.md) (9 shared connections)
+- [Community 140](Community_140.md) (6 shared connections)
+- [Community 136](Community_136.md) (5 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 7](Community_7.md) (4 shared connections)
+- [Community 472](Community_472.md) (3 shared connections)
+- [Community 116](Community_116.md) (2 shared connections)
+- [Community 162](Community_162.md) (2 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
 
 ## Source Files
 
 - `TODO.md`
 - `docs/HATARI_DIVERGENCES.md`
+- `src/core/Bus.hpp`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
 - `src/io/Mfp.hpp`
 - `src/io/Scc.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 58 (73%)
-- INFERRED: 21 (27%)
+- EXTRACTED: 98 (58%)
+- INFERRED: 71 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

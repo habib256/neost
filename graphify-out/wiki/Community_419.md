@@ -1,50 +1,42 @@
 # Community 419
 
-> 24 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **MachinePreset** (20 connections) — `src/core/MachinePresets.hpp`
-- **MachinePresets.hpp** (10 connections) — `src/core/MachinePresets.hpp`
-- **PresetMonitor** (9 connections) — `src/core/MachinePresets.hpp`
-- **isWorkstationPreset()** (4 connections) — `src/core/MachinePresets.hpp`
-- **presetFalconMonitorId()** (2 connections) — `src/core/MachinePresets.cpp`
-- **emuTosOnly** (1 connections) — `src/core/MachinePresets.hpp`
-- **falconBootMode** (1 connections) — `src/core/MachinePresets.hpp`
-- **falconCpu** (1 connections) — `src/core/MachinePresets.hpp`
-- **falconMhz** (1 connections) — `src/core/MachinePresets.hpp`
-- **fastRamMiB** (1 connections) — `src/core/MachinePresets.hpp`
-- **fpu** (1 connections) — `src/core/MachinePresets.hpp`
-- **fpuModel** (1 connections) — `src/core/MachinePresets.hpp`
-- **id** (1 connections) — `src/core/MachinePresets.hpp`
-- **label** (1 connections) — `src/core/MachinePresets.hpp`
-- **machine** (1 connections) — `src/core/MachinePresets.hpp`
-- **mem** (1 connections) — `src/core/MachinePresets.hpp`
-- **monitor** (1 connections) — `src/core/MachinePresets.hpp`
-- **note** (1 connections) — `src/core/MachinePresets.hpp`
-- **workstationDir** (1 connections) — `src/core/MachinePresets.hpp`
-- **Color** (1 connections) — `src/core/MachinePresets.hpp`
-- **Mono** (1 connections) — `src/core/MachinePresets.hpp`
-- **Rgb** (1 connections) — `src/core/MachinePresets.hpp`
-- **Tv** (1 connections) — `src/core/MachinePresets.hpp`
-- **Vga** (1 connections) — `src/core/MachinePresets.hpp`
+- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
+- **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.StopRig()** (6 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.transmit()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.status()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **main()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
+- **vector** (1 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **channel** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **output** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **scc** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_rx_stop_logic.cpp`
 
 ## Relationships
 
-- [Community 187](Community_187.md) (6 shared connections)
-- [Community 573](Community_573.md) (6 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
+- [Community 442](Community_442.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 472](Community_472.md) (3 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/MachinePresets.cpp`
-- `src/core/MachinePresets.hpp`
+- `tests/scc_rx_stop_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 23 (72%)
+- INFERRED: 9 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

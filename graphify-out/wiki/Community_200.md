@@ -1,6 +1,6 @@
 # Community 200
 
-> 63 nodes
+> 61 nodes
 
 ## Key Concepts
 
@@ -8,9 +8,7 @@
 - **string** (29 connections)
 - **.closeFileHandle()** (11 connections) — `src/io/GemdosHd.hpp`
 - **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
-- **.peek16()** (7 connections) — `src/core/Bus.hpp`
 - **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
 - **.setExtraAttr()** (6 connections) — `src/io/GemdosHd.hpp`
 - **makeAbsoluteName()** (6 connections) — `src/io/GemdosHd.cpp`
 - **physicalCanon()** (6 connections) — `src/io/GemdosHd.cpp`
@@ -29,22 +27,24 @@
 - **.addRemainingPath()** (3 connections) — `src/io/GemdosHd.hpp`
 - **.clearInternalDTA()** (3 connections) — `src/io/GemdosHd.hpp`
 - **.isDriveEmulated()** (3 connections) — `src/io/GemdosHd.hpp`
-- *... and 38 more nodes in this community*
+- **.markDeleted()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.replaceForcedTarget()** (3 connections) — `src/io/GemdosHd.hpp`
+- *... and 36 more nodes in this community*
 
 ## Relationships
 
-- [Community 17](Community_17.md) (35 shared connections)
+- [Community 17](Community_17.md) (34 shared connections)
 - [Community 143](Community_143.md) (29 shared connections)
 - [Community 487](Community_487.md) (14 shared connections)
 - [Community 705](Community_705.md) (9 shared connections)
-- [Community 573](Community_573.md) (7 shared connections)
 - [Community 9](Community_9.md) (6 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
+- [Community 381](Community_381.md) (5 shared connections)
+- [Community 750](Community_750.md) (5 shared connections)
+- [Community 196](Community_196.md) (4 shared connections)
 - [Community 27](Community_27.md) (3 shared connections)
-- [Community 196](Community_196.md) (3 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
 - [Community 79](Community_79.md) (3 shared connections)
-- [Community 381](Community_381.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 202 (84%)
-- INFERRED: 39 (16%)
+- EXTRACTED: 199 (86%)
+- INFERRED: 32 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

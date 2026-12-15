@@ -1,27 +1,26 @@
 # Community 686
 
-> 5 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **Layout** (6 connections) — `src/gui/Panels.hpp`
-- **icon** (1 connections) — `src/gui/Panels.hpp`
-- **id** (1 connections) — `src/gui/Panels.hpp`
-- **label** (1 connections) — `src/gui/Panels.hpp`
-- **tip** (1 connections) — `src/gui/Panels.hpp`
+- **App::neBackend()** (4 connections) — `src/gui/App.cpp`
+- **NetBackend** (1 connections)
 
 ## Relationships
 
-- [Community 573](Community_573.md) (2 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/Panels.hpp`
+- `src/gui/App.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 3 (75%)
+- INFERRED: 1 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---
