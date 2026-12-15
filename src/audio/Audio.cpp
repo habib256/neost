@@ -212,7 +212,7 @@ void Audio::produceFrame(int64_t frameCycles, int64_t frameEndCycle, int speed) 
     }
 }
 
-bool Audio::start(bool falcon) {
+bool Audio::start(bool falcon, bool silent) {
     if (device_) return true;
     auto* dev = new ma_device();
     ma_device_config cfg = ma_device_config_init(ma_device_type_playback);
@@ -222,7 +222,12 @@ bool Audio::start(bool falcon) {
     cfg.dataCallback      = dataCallback;
     cfg.pUserData         = this;            // le callback reçoit l'instance Audio
 
-    if (ma_device_init(nullptr, &cfg, dev) != MA_SUCCESS) {
+    // Le périphérique nul continue de drainer les échantillons et préserve
+    // le mix de la capture vidéo, sans ouvrir la sortie du bureau.
+    const ma_backend sink = ma_backend_null;
+    const auto init = silent ? ma_device_init_ex(&sink, 1, nullptr, &cfg, dev)
+                             : ma_device_init(nullptr, &cfg, dev);
+    if (init != MA_SUCCESS) {
         std::fprintf(stderr, "[Audio] ma_device_init failed\n");
         delete dev;
         return false;

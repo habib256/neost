@@ -21,6 +21,7 @@
 #include <future>
 #include <memory>
 #include <optional>
+#include <unordered_set>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -375,11 +376,30 @@ std::vector<LibraryEntry> scanLibrary(const LibraryDirs& dirs, const std::string
 
 }  // namespace
 
+// La cadence vient de l'en-tête. Le nom du fichier peut être quelconque.
+std::optional<GameSetup> gameSetup(const std::string& path) {
+    neost::TosInfo t;
+    if (!neost::romprobe::looksLikeTosRom(path) || !neost::readTosInfo(path, t)) return {};
+    const bool st = t.emuTos ? t.size == 192 * 1024 : t.ver == 0x0104;
+    const bool large = !t.emuTos && t.ver == 0x0206;
+    if (!st && !large && !(t.emuTos ? t.size == 256 * 1024 : t.ver == 0x0162)) return {};
+    const auto model = st ? MachineType::St : MachineType::Ste;
+    if (!neost::tosRunsMachine(t, model) || !romLoadable(path, model)) return {};
+    std::string label = st ? "ST / 1 MB" : large ? "STE / 4 MB" : "STE / 1 MB";
+    label += t.ntsc ? " / NTSC / " : " / PAL / ";
+    label += t.emuTos ? "EmuTOS" : st ? "TOS 1.04" : large ? "TOS 2.06" : "TOS 1.62";
+    return GameSetup{model, large ? "4m" : "1m", label};
+}
+
 void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, std::string_view status) {
     using Media = LibraryMedia;
     const auto& disksDir = ui.disksDir;
     const auto* catalog = ui.compDisks;
     const auto drives = libraryDrives(ui);
+    static std::string helpDisk, rememberRom;
+    static std::vector<std::pair<std::string, std::string>> choices;
+    bool help = false;
+    auto assist = [&](const std::string& disk) { helpDisk = disk; help = true; };
 
     if (ImGui::CollapsingHeader("Mounted media", ImGuiTreeNodeFlags_DefaultOpen)) {
         bool any = false;
@@ -421,7 +441,11 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
     struct Result {
         std::size_t index;
         std::string games;
+        std::size_t count = 1;
+        bool child = false;
     };
+    static std::unordered_set<std::string> expanded;
+    static bool regroup = false;
     static std::vector<Entry> cache;
     static std::vector<Result> results;
     static LibraryDirs scanDirs;
@@ -499,7 +523,7 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
     std::string_view term(search);
     const auto first = term.find_first_not_of(" \t");
     const bool searching = first != std::string_view::npos;
-    if (refreshed || orderChanged || searchChanged || filterChanged || favorites != ui.cfg->libraryFavorites ||
+    if (std::exchange(regroup, false) || refreshed || orderChanged || searchChanged || filterChanged || favorites != ui.cfg->libraryFavorites ||
         recent != ui.cfg->libraryRecent) {
         favorites = ui.cfg->libraryFavorites;
         recent = ui.cfg->libraryRecent;
@@ -521,6 +545,23 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
                            && floppySearchKey(info->team).find(query) == std::string::npos)) continue;
             }
             results.push_back({i, std::move(games)});
+        }
+        if (!collection && !searching) {
+            std::vector<std::string> paths;
+            for (const auto& r : results) {
+                const auto& e = cache[r.index];
+                paths.push_back(!e.compilation && (e.media == Media::Floppy || e.media == Media::Archive)
+                                    ? e.path : std::string());
+            }
+            std::vector<Result> rows;
+            for (const auto& group : neost::groupLibraryDisks(paths)) {
+                const auto firstDisk = group.front();
+                rows.push_back({results[firstDisk].index, {}, group.size()});
+                if (group.size() > 1 && expanded.count(paths[firstDisk]))
+                    for (auto i : group)
+                        if (i != firstDisk) rows.push_back({results[i].index, {}, 1, true});
+            }
+            results.swap(rows);
         }
         if (collection == 2) {
             std::sort(results.begin(), results.end(), [&](const Result& a, const Result& b) {
@@ -572,7 +613,7 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
         };
         auto launch = [&] {
             if (!quickMount) return;
-            if (hasAdvice) {
+            if (hasAdvice && !ui.cfg->libraryBootRom.count(en.path)) {
                 showAdvice();
                 return;
             }
@@ -592,6 +633,18 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
         ImGui::PushID(en.path.c_str());
         ImGui::TableNextRow();
         ImGui::TableNextColumn();
+        if (result.count > 1) {
+            const bool open = expanded.count(en.path) != 0;
+            const auto button = std::string(open ? "- " : "+ ") + std::to_string(result.count) + " disks";
+            if (ImGui::Button(button.c_str())) {
+                if (open) expanded.erase(en.path);
+                else expanded.insert(en.path);
+                regroup = true;
+            }
+            ImGui::SameLine();
+        } else if (result.child) {
+            ImGui::SetCursorPosX(ImGui::GetCursorPosX() + ImGui::GetFrameHeight());
+        }
         // Keep the ID independent of the filename, which can contain ImGui label tokens.
         const ImVec2 rowStart = ImGui::GetCursorScreenPos();
         if (ImGui::Selectable("##Name", en.path == selected, ImGuiSelectableFlags_AllowDoubleClick,
@@ -622,6 +675,7 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
                 }
                 ImGui::PopID();
             }
+            if (physical == Media::Floppy && ImGui::MenuItem("This game won't start")) assist(en.path);
             if (hasAdvice && ImGui::MenuItem("Compatibility")) showAdvice();
             if (ImGui::MenuItem(favorite ? "Remove from favorites" : "Add to favorites"))
                 ui.reqToggleLibraryFavorite = en.path;
@@ -737,6 +791,7 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
             if (floppy) {
                 if (button("Start")) ui.reqStartFloppy = detail->path;
                 theme::tooltip("Insert in drive A and restart");
+                if (button("This game won't start")) assist(detail->path);
                 if (button("Insert in A")) { ui.reqMountA = detail->path; ui.reqLibraryFloppyOnly = detail->media == Media::Archive; }
                 if (button("Insert in B")) { ui.reqMountB = detail->path; ui.reqLibraryFloppyOnly = detail->media == Media::Archive; }
                 ImGui::BeginDisabled(!inA);
@@ -750,6 +805,65 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
     if (!status.empty()) {
         ImGui::TextUnformatted(status.data(), status.data() + status.size());
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%.*s", static_cast<int>(status.size()), status.data());
+    }
+    if (help) {
+        choices.clear();
+        rememberRom.clear();
+        const bool current = libraryMountMatches(drives.front(), helpDisk)
+            || (!drives.front().mounted.empty() && A.diskSource == helpDisk);
+        if (current && !A.harnessRun && !A.workstationLock && A.hwValid && ui.machine->mfp.colorMonitor()) {
+            const auto rom = A.resolvePath(A.hwRom);
+            auto setup = gameSetup(rom);
+            if (setup && ui.machine->machineType() == setup->machine && A.hwMem == setup->mem)
+                rememberRom = rom;
+        }
+        std::error_code ec;
+        for (fs::directory_iterator it(ui.romsDir, ec), end; !ec && it != end; it.increment(ec)) {
+            if (!it->is_regular_file(ec)) continue;
+            const auto path = it->path().string();
+            if (auto setup = gameSetup(path))
+                choices.emplace_back(setup->label + " / " + it->path().filename().string(), path);
+        }
+        std::sort(choices.begin(), choices.end());
+        ImGui::OpenPopup("This game won't start");
+    }
+    if (ImGui::BeginPopupModal("This game won't start", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+        ImGui::PushTextWrapPos(std::min(ImGui::GetFontSize() * 38, ImGui::GetIO().DisplaySize.x * 0.9f));
+        ImGui::TextUnformatted(fs::path(helpDisk).filename().string().c_str());
+        ImGui::TextUnformatted("Try a color setup. Restarting changes the active settings and loses unsaved progress.");
+        ImGui::TextUnformatted("If it works, return here and remember the setup for this disk.");
+        ImGui::PopTextWrapPos();
+        const bool inB = libraryMountMatches(drives[1], helpDisk);
+        if (inB) ImGui::TextDisabled("Eject this disk from drive B first.");
+        if (choices.empty()) ImGui::TextDisabled("No compatible TOS or EmuTOS found in the ROMs folder.");
+        ImGui::BeginDisabled(inB);
+        if (ImGui::BeginChild("##setups", ImVec2(0, ImGui::GetTextLineHeightWithSpacing() * 8))) {
+            for (const auto& [label, path] : choices) {
+                if (ImGui::Selectable(label.c_str())) {
+                    ui.reqMountA = helpDisk;
+                    ui.reqTryRom = path;
+                    ui.reqBootLibraryFloppy = true;
+                    ui.reqLibraryFloppyOnly = true;
+                    ImGui::CloseCurrentPopup();
+                }
+            }
+        }
+        ImGui::EndChild();
+        ImGui::EndDisabled();
+        const auto saved = ui.cfg->libraryBootRom.find(helpDisk);
+        if (saved != ui.cfg->libraryBootRom.end()) {
+            ImGui::Text("Saved: %s", fs::path(saved->second).filename().string().c_str());
+            if (ImGui::Button("Forget setup")) ui.reqForgetDisk = helpDisk;
+        }
+        if (!rememberRom.empty()) {
+            if (ImGui::Button("Remember current setup")) {
+                ui.reqRememberDisk = helpDisk;
+                ImGui::CloseCurrentPopup();
+            }
+            ImGui::SameLine();
+        }
+        if (ImGui::Button("Close")) ImGui::CloseCurrentPopup();
+        ImGui::EndPopup();
     }
     if (openProfile) ImGui::OpenPopup("Floppy compatibility");
     if (ImGui::BeginPopupModal("Floppy compatibility", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {

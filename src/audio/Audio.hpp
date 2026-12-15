@@ -26,7 +26,7 @@ public:
     explicit Audio(YM2149& psg, DmaSound* dma = nullptr);
     ~Audio();
 
-    bool start(bool falcon);   // ouvre et démarre le périphérique
+    bool start(bool falcon, bool silent = false);   // ouvre et démarre le périphérique
     void stop();
     bool ok() const { return started_; }
     // Fréquence RÉELLEMENT négociée avec le périphérique (cf. rate_) : elle peut

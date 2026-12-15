@@ -40,6 +40,9 @@ bool sameGameOtherDisk(const std::string& a, const std::string& b);
 // Une archive se groupe avec des archives (« Jeu (Disk 1 of 2).zip »).
 std::vector<std::string> gameDisks(const std::string& path, std::size_t& index);
 
+// Bibliothèque déjà triée. Un chemin vide reste seul. Aucun parcours du disque hôte.
+std::vector<std::vector<std::size_t>> groupLibraryDisks(const std::vector<std::string>& paths);
+
 // Images montables (.st/.msa/.dim/.stx/.ipf) trouvées récursivement dans `dirs`
 // (dédupliquées), triées par proximité au chemin `mounted` (vide = alphabétique).
 // `archiveCache` non vide : les archives (.zip, .7z, .st.gz) sont listées aussi, par

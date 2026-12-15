@@ -15,6 +15,8 @@
 #include <chrono>
 #include <filesystem>
 #include <unordered_set>
+#include <unordered_map>
+#include <regex>
 
 namespace fs = std::filesystem;
 
@@ -71,6 +73,50 @@ bool sameGameOtherDisk(const std::string& a, const std::string& b) {
         return s.substr(lo, hi - lo);
     };
     return diskIndexToken(token(a)) && diskIndexToken(token(b));
+}
+
+std::vector<std::vector<std::size_t>> groupLibraryDisks(const std::vector<std::string>& paths) {
+    // Conserver le dossier, le format et les mentions d'édition. Un numéro
+    // isolé peut être une suite du jeu. N'accepter que les indices explicites.
+    static const std::regex marker(R"((?:[^a-z0-9](?:disk|disc|side|face|d)[ _-]*)(0?[1-9]|[a-h])(?=$|[^a-z0-9])|_([a-h])$)");
+    std::unordered_map<std::string, std::size_t> first;
+    std::vector<std::vector<std::size_t>> groups;
+    std::vector<int> rank(paths.size());
+    for (std::size_t i = 0; i < paths.size(); ++i) {
+        const fs::path file(paths[i]);
+        std::string stem = lowerOf(file.stem().string());
+        std::smatch m;
+        if (!stem.empty() && std::regex_search(stem, m, marker) && m.position() > 0) {
+            const int part = m[1].matched ? 1 : 2;
+            const char c = m.str(part).back();
+            const bool letter = c >= 'a';
+            rank[i] = letter ? c - 'a' + 1 : c - '0';
+            stem.replace(m.position(part), m.length(part), letter ? "@letter" : "@number");
+            const auto key = file.parent_path().string() + "/" + stem + lowerOf(file.extension().string());
+            const auto slot = first.emplace(key, groups.size());
+            if (!slot.second) {
+                groups[slot.first->second].push_back(i);
+                continue;
+            }
+        }
+        groups.push_back({i});
+    }
+    std::vector<std::vector<std::size_t>> out;
+    for (auto& g : groups) {
+        if (g.size() > 1) {
+            std::stable_sort(g.begin(), g.end(), [&](auto a, auto b) { return rank[a] < rank[b]; });
+            // Un lot incomplet ou ambigu ne doit masquer aucune entrée.
+            bool complete = true;
+            for (std::size_t i = 0; i < g.size(); ++i)
+                if (rank[g[i]] != int(i + 1)) complete = false;
+            if (!complete) {
+                for (auto i : g) out.push_back({i});
+                continue;
+            }
+        }
+        out.push_back(std::move(g));
+    }
+    return out;
 }
 
 std::vector<std::string> gameDisks(const std::string& path, std::size_t& index) {

@@ -87,6 +87,12 @@ void testGameDisks() {
     put("fuzcd078.msa");
     put("Vroom (1991)[cr Elite].st");
     const std::string a = put("maupiti_a.st"), c = put("Maupiti_c.st");
+    const auto groups = neost::groupLibraryDisks({two, b, one, c, a, menu, "fuzcd078.msa", "Game 1.st",
+        "Game 2.st", "other/Maupiti_a.st", "Maupiti_b.zip", "", "Hero-D1.st", "Hero-D3.st",
+        "Epic (Disk 1 of 2)[a].st", "Epic (Disk 2 of 2)[b].st", "X-D2.st", "X-D1.st"});
+    check(groups.size() == 14 && groups[0] == std::vector<std::size_t>{2, 0} &&
+          groups[1] == std::vector<std::size_t>{4, 1, 3} && groups.back() == std::vector<std::size_t>{17, 16},
+          "library groups only explicit, contiguous disk sets of the same edition");
     std::size_t at = 9;
     auto set = neost::gameDisks(two, at);
     check(set.size() == 2 && at == 1 && set[0] == one && set[1] == two, "two disks of a game, in order, from the second");

@@ -2991,6 +2991,7 @@ static void consumeStartRequest(App& A, Frame& F) {
     }
     if (!ui.reqStartFloppy.empty()) {
         const FloppyCompatibility* known = ui.reqStartPreset.empty() ? findFloppyCompatibility(ui.reqStartFloppy) : nullptr;
+        ui.explicitStartPreset = !ui.reqStartPreset.empty();
         F.reqMount = ui.reqStartFloppy;
         F.reqEject = false;
         ui.reqBootLibraryFloppy = true;
@@ -3150,6 +3151,29 @@ static void consumeMediaRequests(App& A, Frame& F) {
         recent.insert(recent.begin(), key);
         if (recent.size() > Config::kLibraryRecentLimit) recent.resize(Config::kLibraryRecentLimit);
     };
+    auto& library = *F.cfgUi;
+    auto keep = std::exchange(library.reqRememberDisk, {});
+    auto forget = std::exchange(library.reqForgetDisk, {});
+    auto trial = std::exchange(library.reqTryRom, {});
+    const bool explicitPreset = std::exchange(library.explicitStartPreset, false);
+    if (trackLibrary && (!keep.empty() || !forget.empty())) {
+        if (!forget.empty()) cfg.libraryBootRom.erase(forget);
+        if (!keep.empty() && A.hwValid) cfg.libraryBootRom[keep] = A.resolvePath(A.hwRom);
+        saveConfig(A, exeDir, cfg, &machine);
+    }
+    std::optional<GameSetup> setup;
+    if (trackLibrary && bootFloppy && !explicitPreset && !reqMount.empty()) {
+        auto saved = cfg.libraryBootRom.find(reqMount);
+        if (trial.empty() && saved != cfg.libraryBootRom.end()) trial = saved->second;
+        if (!trial.empty()) {
+            setup = gameSetup(trial);
+            if (!setup) {
+                A.stateMsg = "Setup ROM unavailable. Choose another setup in the Disk Library.";
+                A.stateMsgFrames = 300;
+                reqMount.clear();
+            }
+        }
+    }
     const FloppyCompatibility* profile = nullptr;
     std::string profileRom;
     std::string profileDisk;
@@ -3239,7 +3263,15 @@ static void consumeMediaRequests(App& A, Frame& F) {
                 cfg.disk = reqMount;
                 A.diskSource = floppyA;
                 remember(floppyA);
-                if (bootFloppy) reqHardReset = F.userHardReset = true;
+                if (setup) {
+                    cfg.machine = machineName(setup->machine);
+                    cfg.rom = trial;
+                    cfg.mem = setup->mem;
+                    cfg.quartz = "auto";
+                    cfg.mono = false;
+                    F.reqRebuild = true;
+                    A.cfgUiResync = true;
+                } else if (bootFloppy) reqHardReset = F.userHardReset = true;
                 if (profile) {
                     if (profile->testedMachine) cfg.machine = machineName(*profile->testedMachine);
                     if (!profileRom.empty()) cfg.rom = profileRom;

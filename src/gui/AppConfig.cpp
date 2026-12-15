@@ -10,6 +10,7 @@
 #include "gui/AppConfig.hpp"
 #include "gui/UiScale.hpp"
 
+#include <iomanip>
 #include <iterator>
 #include <cctype>
 #include <cmath>
@@ -233,7 +234,7 @@ static bool isPathKey(const std::string& line) {
         return true;
     static const char* const keys[] = {
         "rom=", "disk=", "diskb=", "cart=", "gemdos=", "acsi=", "scsi=", "ide=", "ide2=", "gm_soundfont=",
-        "ide_cd=", "ide2_cd=", "scsi_cd=", "library_favorite=", "library_recent=",
+        "ide_cd=", "ide2_cd=", "scsi_cd=", "library_favorite=", "library_recent=", "library_boot=",
         "mt32_roms=", "usb1=", "usb2=", "sd2=", "kiosk_romdir=" };
     for (const char* k : keys)
         if (line.rfind(k, 0) == 0) return true;
@@ -268,6 +269,12 @@ void parseConfigLine(Config& c, std::string line) {
     if      (line.rfind("rom=", 0)  == 0) c.rom  = line.substr(4);
     else if (line.rfind("disk=", 0) == 0) c.disk = line.substr(5);
     else if (line.rfind("cart=", 0) == 0) c.cart = line.substr(5);
+    else if (line.rfind("library_boot=", 0) == 0) {
+        std::istringstream input(line.substr(13));
+        std::string disk, rom;
+        if (input >> std::quoted(disk) >> std::quoted(rom) && !disk.empty() && !rom.empty())
+            c.libraryBootRom[disk] = rom;
+    }
     else if (line.rfind("library_favorite=", 0) == 0 && line.size() > 17)
         c.libraryFavorites.push_back(line.substr(17));
     else if (line.rfind("library_recent=", 0) == 0 && line.size() > 15
@@ -656,6 +663,8 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
     }
     f << "\n";
     if (full) {
+        for (const auto& [disk, rom] : w.libraryBootRom)
+            f << "library_boot=" << std::quoted(oneLine(disk)) << ' ' << std::quoted(oneLine(rom)) << "\n";
         for (const auto& path : w.libraryFavorites) f << "library_favorite=" << oneLine(path) << "\n";
         for (const auto& path : w.libraryRecent) f << "library_recent=" << oneLine(path) << "\n";
         f << "showHex=" << (w.showHex ? 1 : 0)
@@ -881,7 +890,7 @@ bool loadProfileInto(const std::string& dir, const std::string& name, Config& c)
     while (std::getline(f, line)) {
         trimConfigLine(line);
         if (line.rfind("library_favorite=", 0) == 0 || line.rfind("library_recent=", 0) == 0 ||
-            line.rfind("workstation_", 0) == 0) continue;
+            line.rfind("library_boot=", 0) == 0 || line.rfind("workstation_", 0) == 0) continue;
         // Les clés MIDI historiques sont répétables dans le fichier, mais le
         // premier appareil d'un profil inaugure une nouvelle liste.
         if (line.rfind("midi_in_devices=", 0) == 0) inputDeclared = true;

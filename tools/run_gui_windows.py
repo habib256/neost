@@ -112,6 +112,11 @@ CASES = {
     "library-detail": (["key ctrl+alt+o", "wait 60"] + palette("close configuration")
                        + ["item Disk Library>##DiskLibrarySearch", "wait 2", "click left", "wait 2", "type cuddly_demos", "wait 4",
                           "item ##Name", "wait 2", "click left", "wait 4", "item Insert in B", "wait 2"], ["[open]"], []),
+    "game-setup": (["key ctrl+alt+o", "wait 60"] + palette("close configuration")
+                   + click("Disk Library>##DiskLibrarySearch") + ["type opened_a", "wait 6"]
+                   + click("Disk Library>##Name") + click("This game won't start")
+                   + click("STE / 1 MB / PAL / EmuTOS / etos256uk.img") + ["wait 20"],
+                   ["[open]", "etos256uk.img", "live reconfigure"], []),
     "mounted-media-lock": (["key ctrl+alt+o", "wait 60"] + palette("close configuration")
                            + click(OPEN_PADLOCK) + click("Disk Library>Boot A:")
                            + click(CLOSED_PADLOCK) + ["item " + OPEN_PADLOCK, "wait 2"]
@@ -122,7 +127,7 @@ CASES = {
 }
 # Trames émulées, en temps réel : les parcours longs d'abord nommés, 420 pour les autres.
 FRAMES = {"rewind-timeline": 700, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
-          "record-video": 520, "mounted-media-lock": 520,
+          "record-video": 520, "game-setup": 650, "mounted-media-lock": 520,
           # Le rendu logiciel sous Xvfb peut présenter moins de trames que l’Atari en 4K.
           "interface-zoom": 1200}
 WORKERS = 4
@@ -146,11 +151,14 @@ def run(gui, name, commands, expected, forbidden):
             copy = cwd / Path(gui).name
             shutil.copy2(Path(gui).resolve(), copy)
             args[:2] = [str(copy), str(ROOT / ROM)]
-        if name == "mounted-media-lock":
+        if name in ("mounted-media-lock", "game-setup"):
             # La bibliothèque doit indexer les copies inscriptibles du banc.
             cwd = disk_dir
             disk_dir /= "disks"
             disk_dir.mkdir()
+            if name == "game-setup":
+                (cwd / "roms").mkdir()
+                shutil.copy(ROOT / "roms" / "etos256uk.img", cwd / "roms")
             args[:2] = [str(Path(gui).resolve()), str(ROOT / ROM)]
         disk = disk_dir / "opened_a.msa"             # une copie : l'émulateur écrit dans l'image montée
         shutil.copy(ROOT / "disks" / "etalons" / "cuddly_demos.msa", disk)
@@ -165,6 +173,8 @@ def run(gui, name, commands, expected, forbidden):
         states = sorted(p.name for p in Path(tmp).glob("neost-harness/states/*"))
     log = done.stderr + done.stdout
     errors = [l for l in log.splitlines() if "FAILED" in l and not any(e in l for e in EXPECTED_FAILED)]
+    if "[harness] offscreen rendering, virtual audio" not in log:
+        errors.append("le harnais n'a pas activé le rendu hors écran")
     if done.returncode:
         errors.append(f"code {done.returncode}")
     if "journey-end" not in log.replace("script: state journey-end", ""):

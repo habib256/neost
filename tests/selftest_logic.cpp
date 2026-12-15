@@ -5561,12 +5561,18 @@ static void testConfigWriteCreatesDir() {
     };
     const fs::path oldTemp = target.string() + ".tmp";
     fs::create_directory(oldTemp);
+    w.libraryBootRom["C:\\Mes jeux\\a \"b\".st"] = "D:\\TOS UK.img";
     w.disk = "nouvelle.st";
     checkBool("un temporaire homonyme ne bloque pas la sauvegarde",
               writeConfigAtomic(target.string(), w, true, false, err), true);
     checkBool("le dossier homonyme reste en place", fs::is_directory(oldTemp), true);
     checkBool("le nouveau réglage a été écrit", content(target).find("disk=nouvelle.st") != std::string::npos, true);
 
+    Config restoredLibrary;
+    std::ifstream savedLibrary(target);
+    for (std::string line; std::getline(savedLibrary, line);) parseConfigLine(restoredLibrary, line);
+    checkBool("bibliothèque : chemin et ROM avec espaces et guillemets",
+              restoredLibrary.libraryBootRom == w.libraryBootRom, true);
     const auto probeName = base / ".neost-write-test";
     std::ofstream(probeName) << "témoin";
     checkBool("le dossier de configuration est inscriptible", neost::cfgpath::systemProbe().dirWritable(base.string()), true);

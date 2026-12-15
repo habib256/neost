@@ -96,6 +96,8 @@ struct ConfigUi {
     // Requêtes sortantes (toutes consommées puis remises à zéro par l'appelant).
     std::string reqMountA, reqMountB, reqMountCart, reqMountGemdos, reqMountAcsi, reqMountScsi;
     std::string reqToggleLibraryFavorite;
+    std::string reqTryRom, reqRememberDisk, reqForgetDisk;
+    bool explicitStartPreset = false;
     bool reqBootLibraryFloppy = false;
     bool reqLibraryFloppyOnly = false;
     // Accueil et « ouvrir et démarrer » : image à insérer en A puis redémarrage, modèle (MachinePreset::id) et ROM.

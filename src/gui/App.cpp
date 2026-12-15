@@ -1213,6 +1213,7 @@ void App::applyConfig() {
 // on capturerait true et la sortie vers le bureau avalerait les flèches + Alt droit
 // droit du ST sans rien afficher. La branche GUI→KIOSK le rafraîchit ensuite.
 void App::toggleFullscreen() {
+    if (offscreen) return;
     if (kiosk) { switchKioskMode(false); return; }
     if (!fullscreen) {
         GLFWmonitor* mon = glfwGetPrimaryMonitor();

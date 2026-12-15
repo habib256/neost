@@ -23,6 +23,13 @@
 struct ConfigUi;
 class Machine;
 
+struct GameSetup {
+    MachineType machine;
+    const char* mem;
+    std::string label;
+};
+std::optional<GameSetup> gameSetup(const std::string& path);
+
 struct FloppyCompatibility {
     const char* filename;
     std::size_t size;

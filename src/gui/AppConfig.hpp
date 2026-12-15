@@ -19,6 +19,7 @@
 // =============================================================================
 #pragma once
 
+#include <map>
 #include <array>
 #include <cstdint>
 
@@ -45,6 +46,7 @@ namespace neost::appconfig {
 // clavier des jeux — Cuddly, Captain Blood…) ; F11/menu l'activent à la session.
 struct Config { std::string rom; std::string disk; std::string diskb; std::string cart; bool mono = false;
                 std::vector<std::string> libraryFavorites, libraryRecent;
+                std::map<std::string, std::string> libraryBootRom;  // image → ROM validée par le joueur
                 static constexpr std::size_t kLibraryRecentLimit = 24;
                 std::string gemdos;   // HD GEMDOS : dossier hôte monté en C: (vide = off)
                 // Préférences locales. Le chemin HostFS suggère un dossier dans l'interface.

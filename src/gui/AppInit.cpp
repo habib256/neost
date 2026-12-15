@@ -184,7 +184,7 @@ static int parseCommandLine(Workstation& ws, App& A, int argc, char** argv,
                 "  --hostfs-write        allow HostFS writes for this session (requires --hostfs DIR)\n"
                 "  --nf-ethernet         virtual Ethernet with built-in NAT (nfeth driver)\n"
                 "  --nf-clipboard        share desktop text clipboard with guest (read and write)\n"
-                "  --run-frames N        quit after N emulated frames (harness use)\n"
+                "  --run-frames N        quit after N frames (hidden with --no-config or --heat-at)\n"
                 "  --printer-fx80        plug the Epson FX-80 printer and open its window; printed\n"
                 "                        sheets are saved as PNG in the printouts folder\n"
                 "  --printer-model M     same, with another Epson: fx80, rx80, jx80, lx800, ex800,\n"
@@ -680,7 +680,18 @@ int appInit(App& A, int argc, char** argv) {
     A.dbgJoy   = std::getenv("NEOST_DEBUG_JOY")   != nullptr;
 
     glfwSetErrorCallback(onGlfwError);
+    // Aucun passage par une fenêtre visible, même avant le premier rendu.
+    // Les parcours de menus gardent le vrai contexte GL et les entrées synthétiques.
+    A.offscreen = !A.kiosk && A.runFrames > 0 && (A.noConfig || !A.heatAt.empty());
+#if defined(__APPLE__) && defined(GLFW_COCOA_MENUBAR)
+    if (A.offscreen) glfwInitHint(GLFW_COCOA_MENUBAR, GLFW_FALSE);
+#endif
     if (!glfwInit()) return 1;
+    if (A.offscreen) {
+        glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE);
+        glfwWindowHint(GLFW_FOCUSED, GLFW_FALSE);
+        std::fprintf(stderr, "[harness] offscreen rendering, virtual audio\n");
+    }
 
     // Pas de hint de profil → contexte legacy compatible (GL 2.1, immediate mode).
     // Fenêtre hôte large : elle héberge la fenêtre ImGui "Atari ST Screen" + le debug.
@@ -748,7 +759,7 @@ int appInit(App& A, int argc, char** argv) {
     // écran lent fait malgré tout manquer une échéance, la boucle de rattrapage
     // exécute plusieurs trames avant la présentation suivante, donc le temps émulé
     // et la production audio restent à 50/60/71 Hz.
-    glfwSwapInterval(1);
+    glfwSwapInterval(A.offscreen ? 0 : 1);
 
     // Abaisse la machine si le TOS ne la supporte pas (TOS <= 1.04 → ST), comme Hatari.
     const MachineType machType0 = Machine::adjustMachineForTos(parseMachine(cfg.machine), tosPath);
@@ -983,7 +994,7 @@ int appInit(App& A, int argc, char** argv) {
     audio.setGm(&gm);                    // synthé GM intégré (TSF) mixé dans la sortie
     audio.setMixGains(cfg.mixYm, cfg.mixDma, cfg.mixMt32, cfg.mixGm);   // mixeur (page Sound)
     audio.setLatencyMs(uint32_t(cfg.audioLatencyMs < 0 ? 0 : cfg.audioLatencyMs));  // AVANT start (borné dans Audio)
-    audio.start(machine.machineType() == MachineType::Falcon);
+    audio.start(machine.machineType() == MachineType::Falcon, A.offscreen);
     // Le synthé MIDI suit la fréquence négociée par le périphérique de la machine.
     if (audio.ok() && audio.rate() != audioRate) {
         std::fprintf(stderr, "[Audio] device negotiated %u Hz (not %u) — realigning MIDI synths\n",
@@ -1053,6 +1064,7 @@ int appInit(App& A, int argc, char** argv) {
 
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
+    if (A.offscreen) ImGui::GetIO().ConfigFlags |= ImGuiConfigFlags_NoMouseCursorChange;
     // Harnais (--run-frames) : ni lire ni écrire imgui.ini — le run ne dépend pas de
     // la disposition de fenêtres du poste et n'y laisse rien (même règle que le gel
     // de saveConfig). IniFilename=nullptr coupe le chargement ET l'auto-save d'ImGui.
