@@ -299,6 +299,14 @@ def report_timing(machine, witness, left, right):
     return gaps
 
 
+def steem_capture(machine, folder, output, mire):
+    """Une capture Steem dans un processus neuf : le module ne se recharge pas dans le même
+    processus (second retro_init : « access violation writing 0x0 », run 49540266078)."""
+    subprocess.run([sys.executable, str(Path(__file__).resolve()), machine, str(output.parent),
+                    "--steem", str(folder), "--capture", mire, "--capture-to", str(output)],
+                   check=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("machine", choices=("st", "ste"))
@@ -306,21 +314,26 @@ def main():
     parser.add_argument("--steem", type=Path, help="Extracted libretro_steemsse folder")
     parser.add_argument("--hatari", action="store_true",
                         help="Compare the timing probe with Hatari (extern/hatari) instead of Steem")
+    parser.add_argument("--capture", choices=("bars", "timing"), help=argparse.SUPPRESS)
+    parser.add_argument("--capture-to", type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
     out = args.output.resolve()
     out.mkdir(exist_ok=True, parents=True)
     first = out / f"neost-{args.machine}.ppm"
     second = out / f"steem-{args.machine}.ppm"
     timing = out / f"neost-timing-{args.machine}.ppm"
-    with tempfile.TemporaryDirectory() as tmp:
-        if args.steem:
-            steem(args.machine, Path(tmp), second, args.steem.resolve())
+    # Steem garde TRACE.txt ouvert jusqu'à la fin du processus : nettoyage best effort.
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        if args.steem and args.capture:
+            steem(args.machine, Path(tmp), args.capture_to, args.steem.resolve(), args.capture)
+        elif args.steem:
+            folder = args.steem.resolve()
+            steem_capture(args.machine, folder, second, "bars")
             compare(first, second)
             # La mire de timing ne bloque pas : l'écart est un point à instruire.
-            with tempfile.TemporaryDirectory() as tmp2:
-                other = out / f"steem-timing-{args.machine}.ppm"
-                steem(args.machine, Path(tmp2), other, args.steem.resolve(), "timing")
-                report_timing(args.machine, "Steem SSE", timing, other)
+            other = out / f"steem-timing-{args.machine}.ppm"
+            steem_capture(args.machine, folder, other, "timing")
+            report_timing(args.machine, "Steem SSE", timing, other)
         elif args.hatari:
             other = out / f"hatari-timing-{args.machine}.png"
             hatari(args.machine, Path(tmp), other)
