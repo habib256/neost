@@ -1,6 +1,6 @@
 <div align="center">
 
-# NeoST 0.7.7 — Atari ST, STE, TT030 and Falcon030 Emulator
+# NeoST 0.7.8 — Atari ST, STE, TT030 and Falcon030 Emulator
 
 [![Try NeoST in your browser](https://img.shields.io/badge/Try%20NeoST%20in%20your%20browser-Play%20now-blue?style=for-the-badge)](https://habib256.github.io/neost/)
 [![Download NeoST](https://img.shields.io/badge/Download-NeoST-2ea44f?style=for-the-badge)](https://github.com/habib256/neost/releases/latest)
@@ -23,7 +23,7 @@ macOS · Windows · Linux · Raspberry Pi · Android · WebAssembly · libretro 
 [Bundled disks](#bundled-disks) · [Controls](#using-it) · [Build it](#build-it) ·
 [Documentation](#documentation)**
 
-> **0.7.7** (14 December 2026): [What's new](docs/release-notes/0.7.7.md) ·
+> Latest release **0.7.7** (14 December 2026): [What's new](docs/release-notes/0.7.7.md) ·
 > [Downloads and checksums](https://github.com/habib256/neost/releases/latest) ·
 > [`CHANGELOG.md`](CHANGELOG.md)
 
@@ -281,12 +281,22 @@ screen has the focus.
 
 **Disk Library.** Open it from the toolbar or the File menu. Search by file name,
 game title, compilation or team, and filter by medium, favorites or recent mounts.
+In the full list, select **+ 2 disks** (or the matching disk count) to expand a
+numbered set. The first disk stays on top. Search, favorites and recent mounts
+show each disk separately.
 Choose **Boot** to insert a floppy in A and restart, or right-click it to insert
 in A or B during a session. The library shows compatibility advice for known
 editions. It also lists cartridge images in `carts/`, hard disk images and GEMDOS
 folders or ZIPs in `hd/`, and `.iso` or `.cue` images in `hd/` and `disks/`.
 On a Falcon or TT, select **Insert** to use an existing CD-ROM drive or attach one
 to a free target. Right-click a CD to choose the target.
+
+If a game fails to boot, select the floppy and choose **This game won't start**.
+Choose a PAL or NTSC setup from your installed ROMs. Each trial restarts the
+machine in color and changes the active settings. Save your progress first.
+Once the game works, reopen the assistant and choose **Remember current setup**.
+The next boot of this disk uses that ROM, model and memory size. **Forget setup**
+removes the association.
 
 In **Mounted media**, the padlock beside each floppy's eject button toggles the
 write protection seen by the Atari. A floppy mounted read-only stays locked.
@@ -346,9 +356,11 @@ real warnings. `neost --verbose` (or `NEOST_VERBOSE=1`) gives the full log.
 **Hard disks (C:, D:).** The **Hard disk (GEMDOS)** box turns folders of your computer
 into ST drives: **Folder as C:…** and **Folder as D:…** copy a folder into the page,
 **Empty D:** gives a blank work drive, **Start at boot** names a program the desktop
-launches (`C:\DEVPAC\DEVPAC.PRG`). Nothing is uploaded: the files live in the page only.
-**⤓ Download C:/D: (.zip)** saves them with everything the ST wrote, and **Load .zip…**
-brings that archive back. On the TT030 and Falcon030, the page also mounts a hard disk
+launches (`C:\DEVPAC\DEVPAC.PRG`). Nothing is uploaded. With **Keep C:/D: in this
+browser** ticked (the default), the drives and the boot program are saved in the browser's
+storage (IndexedDB) and come back at the next visit; untick it on a shared computer, which
+also erases them. **⤓ Download C:/D: (.zip)** saves them as a file of your own, with
+everything the ST wrote, and **Load .zip…** brings that archive back. On the TT030 and Falcon030, the page also mounts a hard disk
 image and a CD image.
 
 Drop a ZIP on the screen to insert its first floppy image in A:, or hold **Shift** to
@@ -371,8 +383,10 @@ index.html?machine=st&mem=1m&mono=1&hd=course.zip&boot=C:\DEVPAC\DEVPAC.PRG
 archive made of `C/`, `D/`… folders fills those drives; any other archive becomes C:; a
 single top folder around them (`Course/C/…`) is dropped. `boot=` sets the program explicitly.
 Omit it to use ZIP program detection, or pass it empty to open the desktop. `mono=1`
-selects the monochrome monitor. Students save their D: with
-**⤓ Download C:/D:** and load it back with **Load .zip…** at the next session.
+selects the monochrome monitor. The browser keeps the students' drives between visits;
+when the course archive fills a drive the browser kept, the page asks whether to keep
+the student's copy or take the archive's. **⤓ Download C:/D:** still makes a copy to
+hand in or move to another computer.
 
 </details>
 

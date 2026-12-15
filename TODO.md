@@ -2,19 +2,17 @@
 
 (c) 2026 VERHILLE Arnaud. **Ce qui reste à faire — uniquement l'OUVERT.**
 
-## Ordre de reprise au 13 décembre 2026
+## Ordre de reprise au 15 décembre 2026
 
-### À finir ou à tester après la 0.7.6
+### À finir ou à tester pour la 0.7.8
 
 Ce qui a été livré sans essai complet, et ce qui attend. Rien ici n'est établi tant que la colonne « Ce qui manque » n'est
 pas faite.
 
-| Sujet | Prio | État au 2026-12-13 | Ce qui manque |
+| Sujet | Prio | État au 2026-12-15 | Ce qui manque |
 | --- | --- | --- | --- |
-| **Vrai processeur du clavier** (`--ikbd-rom`) | P1 | Trois démos jugées à la main ; 73 étalons sur 80 identiques, les sept autres décalés de quelques trames par la vraie latence | Un banc automatique, à partir de *Froggies*, *Transbeauce 2* et *Dragonnels* (dans `neost_test_media.zip`) : menu atteint, souris et joystick pris en compte. Puis une partie à la main, pour la sensation de la souris |
+| **Vrai processeur du clavier** (`--ikbd-rom`) | P1 | Trois parcours automatisés au palier `full` | Jouer à la main pour juger la sensation de la souris |
 | **Vrai clavier ailleurs que sur le bureau** | P2 | GUI et headless seulement | Décider pour le web, libretro et Android |
-| **États de la version précédente** | P1 | Relus à la main avec le paquet 0.7.5 ; un champ mal gardé les refusait tous la veille de la sortie | Un test du palier `full` : trois états 0.7.5 compressés (ST, STE, Falcon), relus et comparés |
-| **Parties enregistrées** (`run_game_replay.py`) | P1 | 29 sur 29, mais aucun palier ne les lance : 14 empreintes étaient périmées depuis le passage à 285 lignes | Les joindre au palier `full` quand les médias sont là |
 | **Nouvelle interface** | P1 | Dix-neuf parcours pilotés (`run_gui_windows.py`), sur macOS seulement | Un passage à la main sous Windows et Linux, en 100 %, 150 % et 200 % ; voir « Interface : vers la 1.0 » (§ 7) |
 | **Megademo Paradox « 20 ans du STE »** | P2 | Intro et menu justes ; s'arrête à la demande de disquette | La suite avec `--disk-at` ; sa vidéo de vrai STE manque au serveur de DHS |
 | **Snork** (basse et moyenne résolution mêlées) | P2 | Juste jusqu'au menu | Les écrans du menu : aucun n'a été ouvert |
@@ -44,9 +42,9 @@ Dans cet ordre. Les critères et dépendances de chaque chantier figurent dans s
 
 | # | Axe | Pourquoi | Premier chantier | Items |
 | --- | --- | --- | --- | --- |
-| 1 | **Preuve croisée à plusieurs émulateurs** | Hatari est le seul témoin automatique ; Steem SSE est un code indépendant. | Comparer le code et le comportement de Steem SSE 4.2.1 ; puis recenser les grades au palier `fast`. | § 5.1 « Steem SSE, second témoin » · § 5.4 « Recensement des grades du code » |
+| 1 | **Preuve croisée à plusieurs émulateurs** | Steem SSE apporte un témoin indépendant de Hatari. | Valider le premier passage Windows, puis étendre les mires. | § 5.1 « Steem SSE, second témoin » |
 | 2 | **Station de travail : TT, Mega STE, FreeMiNT** | GEM en 1024 × 768 × 32 via fVDI et en 16 ou 256 couleurs sur Nova. | Qualifier le redessin et le changement de mode sous XaAES. | § 6 « Cartes graphiques VME » |
-| 3 | **Accès sans installation : web et libretro** | Un onglet fermé par erreur perd le travail sur C: et D:. | Garder `/hd` dans le navigateur ; puis RetroArch sur des appareils. | § 7 « Web : le travail des étudiants survit au rechargement » · « Le module dans un vrai RetroArch » |
+| 3 | **Accès sans installation : web et libretro** | C: et D: survivent au rechargement depuis le 2026-12-15 ; les disquettes déposées, non. | Les disquettes déposées dans le navigateur ; puis RetroArch sur des appareils. | § 7 « Web : les disquettes déposées survivent au rechargement » · « Le module dans un vrai RetroArch » |
 
 Propositions encore ouvertes, hors de ces axes : démos du Falcon comme juges (§ 10, attend une capture), kit de
 mesure pour les possesseurs (§ 5.3), horloge vidéo externe du Falcon (§ 10).
@@ -514,8 +512,11 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
 - **Documents ASIC complémentaires** · P2 ◐ · [D → B] — l'archive `ASICs-new.zip` est extraite en entier. Restent à analyser les dessins DWG, les notes de `4081GATE.DOC` et le TA-4021 de 1986. Pour la largeur du signal en répétition STE, relever SINT et les entrées MFP sur une carte identifiée ; le mémo de conception d'avril 1988 spécifie 480 ns au pad. → `docs/CYCLE_ACCURACY.md`
 - **Bride BLANK du ST** · P2 ◐ · [F → B] — Suivre les diodes CR1–CR3 sur le schéma C070231 et sa transcription KiCad. Identifier les conditions où le circuit coupe la sortie RGB avant de modifier le rendu.
 - **Steem SSE, second témoin** · P2 ◐ · [— → D] — code de la 4.2.1 lu le 2026-12-12, cinq corrections faites,
-  douze points à instruire : [`docs/STEEM_DIVERGENCES.md`](docs/STEEM_DIVERGENCES.md). Reste à comparer les images, par son
-  DLL libretro officiel sur un runner Windows de la CI.
+  douze points à instruire : [`docs/STEEM_DIVERGENCES.md`](docs/STEEM_DIVERGENCES.md). Deux mires : barres de couleur
+  et timing (Timer B, HBL ; `tools/steem_timing.py`, NeoST = Hatari @ 36a8acf0 le 2026-12-15). Le workflow
+  `.github/workflows/steem.yml` n'est pas encore poussé : son premier passage Windows donnera les dates de Steem.
+  Ensuite : une mire par point à instruire qui se lit dans l'image (VBL en monochrome, `$FF8265`, base vidéo
+  écrite en ligne 0).
 - **Faire disparaître les rustines** · P2 ⭘ — [`docs/RUSTINES.md`](docs/RUSTINES.md) recense celles d'Hatari et de Steem par
   titre. Deux familles héritées dans `src/io/Ikbd.cpp` : le paquet joystick immédiat après `$14`, et cinq programmes 6301
   reconnus par empreinte. La seconde disparaît quand NeoST exécute la ROM du clavier (`--ikbd-rom`).
@@ -637,12 +638,9 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
   the-st (122 identifiants stables) : un identifiant par document épinglé dans
   `setup_silicon_refs.sh`, et la liste des documents cités dans le code ou les docs mais jamais
   épinglés ni lus. Contrôle possible au palier fast, comme les ancres.
-- **Recensement des grades du code au palier fast** · P2 ⭘ *(proposé)* — aucun outil ne compte
-  les crochets de grade : relevé à la main le 2026-12-10 (`src/` et `extern/moira/Moira`) :
-  [A] 26, [B] 1 325, [C] 171, [D] 1 064, [E] 40, [F] 410. Écrire `tools/grade_census.py` : compte par
-  fichier et par puce, liste des [F] sans « Tranché par » et des citations [D] sans révision (règles
-  de `CLAUDE.md`), tendance d'une version à l'autre ; échouer au palier fast si une citation [D]
-  perd sa révision. Le tableau des cinq chantiers (en tête) et le kit de mesure s'en serviraient.
+- **Sources manquantes** · P2 ◐ — [33 annotations E restantes](docs/AUDIT_E_078.md), dont sept dans Videl.cpp. Commencer par les relevés HDB/HDE et la polarité mono sur Falcon.
+- **Citations à vérifier** · P2 ◐ — Relire les [D] et [F] signalés par `python3 tools/grade_census.py --details`.
+  La recherche textuelle peut manquer une référence qui précède le marqueur ou une mesure formulée autrement.
 
 > **Les références se bâtissent** : `extern/hatari`, `extern/fx68k`, `extern/mistery`,
 > `extern/mame` (les seuls fichiers cités) et `extern/datasheets` sont gitignorés, absents d'une machine fraîche. `tools/setup_hatari.sh` et
@@ -755,10 +753,11 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   borne les montent depuis le 2026-11-26 (`util/ArchiveDisks`) ; la page web et l'APK n'en
   montent pas encore. Le web extrairait dans son FS (ou IDBFS, item suivant) ; Android
   passerait `archiveCacheRoot` à `scanDiskImages` comme la borne.
-- **Web : le travail des étudiants survit au rechargement** · P2 ⭘ *(proposé)* — C:/D: et
-  les disquettes déposées vivent dans le FS de la page ; l'export `.zip` et la garde de
-  départ protègent, mais un onglet fermé par erreur perd la séance. Garder `/hd` dans
-  IndexedDB (IDBFS) entre deux visites, avec un bouton pour l'effacer (poste partagé).
+- **Web : les disquettes déposées survivent au rechargement** · P2 ⭘ *(proposé)* — C: et D:
+  sont gardés dans IndexedDB depuis le 2026-12-15 (`/keep`, IDBFS). Les disquettes de
+  `/uploads` et ce que le ST y écrit vivent encore dans la page seule : même mécanique, avec
+  la case « Keep » et sa base à effacer. Essai à la main restant pour C:/D: : Safari et
+  Firefox (le banc `hdkeep` tourne sous Chrome), quota plein, navigation privée.
 - **Retour du cours d'assembleur (issue #45)** · P2 ⏸ retour — Devpac 3 et MonST sous
   EmuTOS en C:/D: dans la page publique : ni testés par nous (logiciels commerciaux), ni
   confirmés par l'enseignant. Ne pas en faire une réussite avant son retour. Le 2026-11-24 :
@@ -814,7 +813,7 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   réglages de départ, clic pour la souris, disquette suivante. Restent,
   dans l'ordre d'utilité pour qui découvre NeoST :
   1. **Essai par quelqu'un qui ne connaît pas NeoST**, dix minutes sans aide : le seul juge de cette liste.
-  2. **« Ce jeu ne démarre pas »** : un bouton qui essaie 1 Mo, un autre modèle, un autre TOS, et garde ce qui marche.
+  2. **Assistant de démarrage** : valider la mémorisation puis le redémarrage depuis une archive sur Windows et Linux.
   3. **Deux niveaux d'interface** : par défaut jouer, disquettes, états et réglages courants ; puces et débogueur à part.
   4. **Web et Android** : démarrent encore sur EmuTOS US à 60 Hz ; leur donner les réglages de départ du bureau.
   5. **Sélecteur de fichiers** : jamais ouvert sous Windows ni sous Linux (zenity, kdialog).

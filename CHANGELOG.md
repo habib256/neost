@@ -1,10 +1,47 @@
 # Changelog — NeoST
 
 (c) 2026 VERHILLE Arnaud. **La chronologie** : releases, puis les chantiers datés dans
-l'ordre inverse. Version courante : **0.7.7**.
+l'ordre inverse. Version courante : **0.7.8**.
 
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
+
+## 0.7.8 — En préparation
+
+- Page web : C:, D: et le programme lancé au boot sont gardés dans le navigateur (IndexedDB) et
+  reviennent à la visite suivante. La case « Keep C:/D: in this browser » les efface sur un poste
+  partagé. Un lien de cours dont l'archive remplit un lecteur gardé demande quelle copie garder.
+  Le banc `check_web_jspi.mjs --only hdkeep` le vérifie sous Chrome.
+- Steem SSE, second témoin : une mire de timing date le Timer B et la HBL dans l'image
+  (`tools/steem_timing.py`). NeoST et Hatari @ 36a8acf0 donnent les mêmes dates en ST et STE ;
+  le workflow Steem ajoute celles de Steem à son résumé, sans échouer sur un écart.
+- Doom shareware (BadMooD) : l'écran de fin de niveau gardait la dernière vue du jeu et, en
+  bas, un reste de l'illustration du titre. BadMooD dessine ce fond avec ses images `INTn_320`
+  (VGA) et `INTn_384` (RGB, TV), que l'archive n'extrayait pas de `BM102U.WAD`.
+  `make_badmood_shareware.py` les ajoute ; le cache BMC change de nom avec elles (`0202E329`).
+  Défaut de l'archive, pas de l'émulation. L'archive passe de 4,8 à 6,6 Mo.
+- Banc web, démos sur disque dur : la capture attend le programme lancé par GEMDOS. Doom
+  n'avait que 3 s, avant même l'autostart (5,5 s) : son contrôle échouait depuis son ajout. La
+  démo elle-même tournait ; la capture tombe désormais sur le titre de BadMooD. Le workflow
+  Artefacts lance désormais `hdkeep`, `hdui`, `gemdos` et `demos` sur le bundle livré.
+- La bibliothèque regroupe les disquettes identifiées d'une même édition. Le bouton
+  du lot déplie les autres disquettes, chacune avec ses propres actions.
+- La campagne locale de démarrage compare les captures ST et STE avec Hatari.
+  Huit démarrages de quatre jeux rejoignent le palier complet, avec des images repères.
+- Neuf séquences vidéo surveillent chacune 32 trames de suite, bordures comprises.
+  Les références sont des empreintes de NeoST. Voir [le banc](DEV.md#campagnes-locales-st-et-ste).
+- L'[audit des 41 annotations E](docs/AUDIT_E_078.md) en laisse 33 à documenter.
+
+- Le palier `full` rejoue les parties disponibles contre Hatari. Il distingue les parcours
+  exécutés des médias manquants et laisse les diagnostics hors du verdict.
+- Dans la bibliothèque, « This game won't start » propose des configurations ST et STE selon les
+  ROM disponibles. Le joueur peut mémoriser le choix pour la disquette ou l’oublier.
+- Douze sauvegardes EmuTOS des versions 0.7.5 à 0.7.7 couvrent le ST, le STE, le TT et le Falcon.
+  Trois parcours vérifient les menus avec la ROM privée du HD6301.
+- Les parcours de menus bornés se font hors écran avec une sortie audio virtuelle.
+  `run_all.py --headless` exclut tout lancement de l’interface.
+- Le palier rapide recense les grades et vérifie les révisions des nouvelles citations D.
+  Le banc Steem SSE compare une mire ST et STE dans un workflow Windows distinct.
 
 ## 0.7.7 — NeoST Workstation et audio STE (2026-12-14)
 

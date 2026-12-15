@@ -920,3 +920,60 @@ ACSI/IDE (lecteurs dès C:), pas d'autostart INF ni de conversion de charset.
 - **Différences de modèle** (`IoMem_FixVoidAccess*`) : le ST (Ricoh) faute là où le Mega ST
   (IMP) est « void » (`$FF8002-$FF800D`) — un des signaux qu'EmuTOS lit pour distinguer les
   machines. Le STE expose le son DMA (`$FF8900`) et le joypad (`$FF9200`) ; le ST non.
+
+## Tester sans interrompre le bureau
+
+`python3 tools/run_all.py --tier fast --headless` exclut les étapes graphiques et signale
+leur omission. Même option pour `full`. Les étapes `game-replays`, `previous-states`
+et `ikbd-menus` du palier complet fonctionnent sans interface. La dernière compare deux
+captures de menu par démo avec les empreintes NeoST inspectées, avant et après stimulation
+du clavier HD6301, de la souris ou du joystick. La ROM du clavier, TOS 1.02 FR et les
+disquettes restent privés. Les parcours absents figurent au bilan.
+
+Pour tester les menus, préférer le serveur X virtuel de la CI. Avec `--run-frames N`
+positif et `--heat-at` ou `--no-config`, hors borne, GLFW crée une fenêtre invisible
+sans focus et miniaudio utilise un périphérique nul. Le rendu garde un contexte OpenGL
+et demande encore un serveur graphique. Avec un binaire plus ancien, le même script
+peut ouvrir une fenêtre sur le bureau.
+
+## Campagnes locales ST et STE
+
+Utiliser un dossier de sortie neuf sous `tests/out/`. Les captures et les rapports
+contiennent des images privées et des chemins locaux. Ne pas les diffuser.
+
+```sh
+python3 tools/run_disk_campaign.py tests/out/boots-1 disks/stx disks/st disks/LGD --limit 140 --jobs 3
+python3 tools/run_disk_campaign.py tests/out/boots-2 disks/stx disks/st disks/LGD --limit 140 --jobs 3 --baseline tests/out/boots-1/results.json
+python3 tools/run_all.py --headless --tier full --step game-boots
+python3 tools/run_all.py --headless --tier full --step video-sequences
+```
+
+Le premier outil parcourt les dossiers dans l'ordre donné, dédoublonne par SHA-256 et
+écarte les noms reconnus comme disquettes suivantes. Les compilations comptent pour une
+image disque. Chaque image est montée sur copie, sur ST avec TOS 1.04 UK et sur STE avec
+TOS 1.62 UK, 1 Mio chacun. Pillow et Hatari local sont nécessaires. Quatre captures sont
+prises à 300, 600, 900 et 1 200 trames. `--period` change l'intervalle. La recherche
+Hatari couvre ±6 VBL par pas de deux. Dans `index.html`, chaque paire montre NeoST à
+gauche et Hatari à droite. Filtrer par titre, machine ou alerte.
+
+Les trois dernières images identiques, un dernier écran uniforme ou sombre, le marqueur
+de plantage du TOS en $380 et les écarts supérieurs à 5 % demandent une relecture.
+Un menu peut attendre une entrée, et le programme peut employer cette zone de RAM.
+Même un accord parfait peut montrer le bureau GEM. Le rapport reconnaît deux
+images exactes de ce bureau avec les TOS du banc, sans couvrir les autres dispositions. Le code de sortie signale une
+comparaison incomplète, un arrêt CPU de NeoST ou une régression possible par rapport à
+`--baseline` (cas disparu, autre ROM, trames différentes ou alerte nouvelle).
+Le palier `game-boots` rejoue séparément les huit cas de `tests/replays/boots.json`
+avec accord Hatari exact aux quatre dates et empreintes NeoST sur deux images inspectées.
+
+Le palier `video-sequences` compare le tampon RGB complet aux empreintes de
+`tests/video_sequences.json`. Les empreintes de palette, de bordures et l'indicateur
+d'écran sombre aident à diagnostiquer une différence. Un changement de plan ou un
+décalage peut changer le RGB sans changer la palette. Ces contrôles détectent une
+régression par rapport à NeoST, sans donner de verdict matériel.
+
+Pour examiner une scène, lancer par exemple
+`python3 tools/run_video_sequences.py --only closure_ws2 --out tests/out/ws2`.
+Pour constituer une référence candidate, employer `--record tests/out/candidate.json`
+avec `--out tests/out/candidate`. Le fichier doit être neuf et toutes les scènes
+disponibles. Examiner les images et justifier chaque mise à jour des références.
