@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Second témoin vidéo, Steem SSE 4.2.1 R2. Mires libres communes, un cœur par processus.
 
-Deux mires : les barres de couleur (palette, verdict bloquant) et la mire de timing
-(tools/steem_timing.py : dates du Timer B et de la HBL lues dans l'image). Un écart de
-timing est rapporté, pas bloquant : Steem est de grade D comme NeoST, l'écart devient un
-point à instruire (docs/STEEM_DIVERGENCES.md). `--hatari` compare localement la mire de
-timing à Hatari (extern/hatari), troisième témoin."""
+Steem juge la mire des barres de couleur (palette, verdict bloquant). La mire de timing
+(tools/steem_timing.py : dates du Timer B et de la HBL lues dans l'image) se compare à
+Hatari seulement (`--hatari`, extern/hatari) : sous Steem, elle ne montre aucune bascule et
+le module n'expose pas sa RAM (docs/STEEM_DIVERGENCES.md § Mire de timing)."""
 import argparse
 import faulthandler
 from itertools import groupby
@@ -230,13 +229,6 @@ def steem(machine, work, output, folder, mire="bars"):
             raise RuntimeError("No video from Steem")
         at(f"frame {core.frame[0]}x{core.frame[1]}")
         core.write_ppm(output)
-        if mire == "timing":
-            # Interruptions servies, lues dans la RAM du cœur : disent pourquoi une image
-            # resterait sans bascule (Timer B ou HBL jamais servis).
-            if core.lib.retro_get_memory_data(2) and core.lib.retro_get_memory_size(2):
-                print("Steem timing counters:", steem_timing.counters(core.ram()), flush=True)
-            else:
-                print("Steem timing counters: system RAM not exposed by the core", flush=True)
     finally:
         at("retro_deinit")
         core.close()
@@ -337,10 +329,6 @@ def main():
             folder = args.steem.resolve()
             steem_capture(args.machine, folder, second, "bars")
             compare(first, second)
-            # La mire de timing ne bloque pas : l'écart est un point à instruire.
-            other = out / f"steem-timing-{args.machine}.ppm"
-            steem_capture(args.machine, folder, other, "timing")
-            report_timing(args.machine, "Steem SSE", timing, other)
         elif args.hatari:
             other = out / f"hatari-timing-{args.machine}.png"
             hatari(args.machine, Path(tmp), other)

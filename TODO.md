@@ -4,28 +4,6 @@
 
 ## Ordre de reprise au 15 décembre 2026
 
-### Reprise interrompue le 2026-12-15 (CI et Steem)
-
-État : `main` poussé jusqu'à `90dae832b`. Tests vert. Artefacts rouge sur un seul contrôle web
-(« unticking erases them »), corrigé en local. Quatre commits locaux, non poussés :
-`b25472c73` (COM avant Steem), `5c713e97e` (effacement IDBFS en Emscripten 7.0.0),
-`b3cb23f0d` (une capture Steem par processus), `3f0587d26` (compteurs de la mire de timing).
-Ils sont aussi sur la branche distante temporaire `tmp-steem-com`, à supprimer après la reprise.
-
-1. Lire le run Steem 49542098956 (branche `tmp-steem-com`) : la ligne
-   `Steem timing counters` dit si Steem sert les VBL, Timer B et HBL de la mire. Le run
-   49541160961 montrait les repères, mais aucune bascule de couleur. Barres : écart RGB 0 en ST et STE.
-   Lu le 2026-12-15 : le run 49542098956 dit `system RAM not exposed by the core` en ST et STE, et
-   toujours 0 ligne avec bascule. Le cœur Steem libretro n'expose pas sa RAM : lire les compteurs autrement.
-2. Corriger la mire ou le banc selon ces compteurs, sans toucher à l'émulation.
-   Vérifier localement : `python3 tools/run_steem.py st DIR` puis `--hatari`.
-3. Pousser les commits locaux sur `main`, puis vérifier Tests, Artefacts et Steem SSE. Aucun tag.
-4. Supprimer `tmp-steem-com` : `git push origin --delete tmp-steem-com`.
-5. Reporter les dates de Steem dans `docs/STEEM_DIVERGENCES.md` (§ Mire de timing et ligne Timer B).
-
-Leçons : Emscripten 7.0.0 a retiré `FS.filesystems` et `IDBFS.DB_STORE_NAME`. Steem SSE
-libretro exige un COM initialisé et un seul chargement par processus.
-
 ### À finir ou à tester pour la 0.7.8
 
 Ce qui a été livré sans essai complet, et ce qui attend. Rien ici n'est établi tant que la colonne « Ce qui manque » n'est
@@ -536,8 +514,8 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
 - **Steem SSE, second témoin** · P2 ◐ · [— → D] — code de la 4.2.1 lu le 2026-12-12, cinq corrections faites,
   douze points à instruire : [`docs/STEEM_DIVERGENCES.md`](docs/STEEM_DIVERGENCES.md). Deux mires : barres de couleur
   et timing (Timer B, HBL ; `tools/steem_timing.py`, NeoST = Hatari @ 36a8acf0 le 2026-12-15). Le workflow
-  `.github/workflows/steem.yml` n'est pas encore poussé : son premier passage Windows donnera les dates de Steem.
-  Ensuite : une mire par point à instruire qui se lit dans l'image (VBL en monochrome, `$FF8265`, base vidéo
+  `.github/workflows/steem.yml` juge les barres (écart RGB 0 en ST et STE). La mire de timing en est retirée :
+  sous Steem, aucune bascule et pas de RAM exposée (§ Mire de timing du document). Ensuite : une mire par point à instruire qui se lit dans l'image (VBL en monochrome, `$FF8265`, base vidéo
   écrite en ligne 0).
 - **Faire disparaître les rustines** · P2 ⭘ — [`docs/RUSTINES.md`](docs/RUSTINES.md) recense celles d'Hatari et de Steem par
   titre. Deux familles héritées dans `src/io/Ikbd.cpp` : le paquet joystick immédiat après `$14`, et cinq programmes 6301

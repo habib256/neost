@@ -31,11 +31,6 @@ from PIL import Image
 TIMER_B_LINES = 100        # lignes servies par le Timer B, avant le passage à la HBL
 TIMER_B_DELAY = 20         # itérations de DBRA avant l'écriture (≈ 220 cycles) : gestionnaire < 512 cycles
 HBL_DELAY = 10             # idem pour la HBL (≈ 120 cycles)
-# Compteurs d'interruptions servies, derrière une signature : lus dans la RAM du cœur
-# (retro_get_memory_data) quand l'image ne montre aucune bascule. Incrémentés APRÈS
-# l'écriture de la couleur : les dates mesurées ne bougent pas.
-MAGIC = b"NEOSTTIM"
-VBL_COUNT, TB_COUNT, HBL_COUNT = 12, 16, 20            # déplacements depuis vars (a5)
 
 
 class Asm:
@@ -129,7 +124,6 @@ def timing_program():
     a.w(0x11FC, 0x0001, 0xFA21)                        # move.b #1,TBDR
     a.w(0x11FC, 0x0008, 0xFA1B)                        # move.b #8,TBCR
     a.w(0x08F8, 0x0000, 0xFA07)                        # bset #0,IERA
-    a.w(0x52AD, VBL_COUNT)                             # addq.l #1,VBL_COUNT(a5)
     a.w(0x4E73)                                        # rte
     # Timer B : attente fixe, bascule du rouge ; après TIMER_B_LINES lignes, place à la HBL.
     a.label("tb")
@@ -137,7 +131,6 @@ def timing_program():
     a.label("tbwait")
     a.dbra(0, "tbwait")
     a.w(0x0A78, 0x0700, 0x8240)                        # eor.w #$700,$FFFF8240.w
-    a.w(0x52AD, TB_COUNT)                              # addq.l #1,TB_COUNT(a5), après l'écriture
     a.w(0x526D, 0x0002)                                # addq.w #1,2(a5)
     a.w(0x0C6D, TIMER_B_LINES, 0x0002)                 # cmpi.w #n,2(a5)
     a.short(0x6600, "tbout")                           # bne.s tbout
@@ -156,32 +149,12 @@ def timing_program():
     a.label("hblwait")
     a.dbra(0, "hblwait")
     a.w(0x0A78, 0x0070, 0x8240)                        # eor.w #$070,$FFFF8240.w
-    a.w(0x52AD, HBL_COUNT)                             # addq.l #1,HBL_COUNT(a5), après l'écriture
     a.w(0x301F)                                        # move.w (sp)+,d0
     a.label("hblout")
     a.w(0x4E73)                                        # rte
     a.label("vars")
-    a.w(0, 0)                                          # mode, lignes du Timer B
-    a.w(*struct.unpack(">4H", MAGIC))                  # signature, pour retrouver les compteurs
-    a.w(0, 0, 0, 0, 0, 0)                              # VBL, Timer B, HBL servies (longs)
+    a.w(0, 0)
     return a.finish()
-
-
-def counters(ram):
-    """Compteurs du programme dans une image de la RAM (gros-boutiste), ou None.
-
-    La signature apparaît aussi dans les copies du fichier (tampons du TOS) : garder
-    l'occurrence dont les compteurs bougent, sinon la dernière."""
-    ram = bytes(ram)
-    found, at = [], ram.find(MAGIC)
-    while at >= 0:
-        vbl, tb, hbl = struct.unpack_from(">III", ram, at + len(MAGIC))
-        found.append({"address": at, "vbl": vbl, "timer_b": tb, "hbl": hbl})
-        at = ram.find(MAGIC, at + 1)
-    if not found:
-        return None
-    live = [f for f in found if f["vbl"] or f["timer_b"] or f["hbl"]]
-    return dict((live or found)[-1], copies=len(found))
 
 
 def write_prg(path, words):

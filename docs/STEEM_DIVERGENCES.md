@@ -80,8 +80,14 @@ fois, ligne de passage d'une zone à l'autre, est écartée).
 |---|---|---|
 | NeoST (ST et STE, EmuTOS 1 Mo) | 153 | 157, 161, 165 |
 | Hatari @ 36a8acf0, `--cpu-exact --compatible` | 153 | 157, 161, 165 |
-| Steem SSE 4.2.1 R2 | premier passage du workflow | idem |
+| Steem SSE 4.2.1 R2 | non mesurable : aucune bascule dans l'image | idem |
 
-Grade [D] : trois émulateurs d'accord ne prouvent que leur accord. Un écart de Steem n'échoue pas le
-workflow : il s'inscrit dans son résumé et devient un point à instruire ci-dessus.
+Grade [D] : deux émulateurs d'accord ne prouvent que leur accord.
 `python3 tools/run_steem.py st frames --hatari` refait la comparaison avec Hatari en local.
+
+Sous Steem, la mire montre ses repères mais aucune bascule, en ST comme en STE (runs 49541160961,
+49542098956 et 49598299804, 2026-12-15). Le module n'expose pas sa RAM par `retro_get_memory_data` :
+les compteurs d'interruptions servies du programme restent illisibles. La mire de timing est donc
+retirée du workflow Steem le 2026-12-15 ; seules les barres de couleur y sont jugées. [F] Cause
+inconnue, Timer B et HBL non servis ou couleur non rafraîchie dans la ligne : une capture dans
+RetroArch, hors workflow, la trancherait.

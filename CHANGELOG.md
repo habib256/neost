@@ -13,8 +13,9 @@ l'ordre inverse. Version courante : **0.7.8**.
   partagé. Un lien de cours dont l'archive remplit un lecteur gardé demande quelle copie garder.
   Le banc `check_web_jspi.mjs --only hdkeep` le vérifie sous Chrome.
 - Steem SSE, second témoin : une mire de timing date le Timer B et la HBL dans l'image
-  (`tools/steem_timing.py`). NeoST et Hatari @ 36a8acf0 donnent les mêmes dates en ST et STE ;
-  le workflow Steem ajoute celles de Steem à son résumé, sans échouer sur un écart.
+  (`tools/steem_timing.py`). NeoST et Hatari @ 36a8acf0 donnent les mêmes dates en ST et STE.
+  Sous Steem, la mire ne montre aucune bascule et le module n'expose pas sa RAM : le workflow
+  Steem ne juge que les barres de couleur, identiques en ST et STE.
 - Doom shareware (BadMooD) : l'écran de fin de niveau gardait la dernière vue du jeu et, en
   bas, un reste de l'illustration du titre. BadMooD dessine ce fond avec ses images `INTn_320`
   (VGA) et `INTn_384` (RGB, TV), que l'archive n'extrayait pas de `BM102U.WAD`.
