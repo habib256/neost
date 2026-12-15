@@ -4,33 +4,36 @@
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/midi_irq_timing_logic.cpp`
-- **.due()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
-- **.run()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
-- **Mfp** (1 connections)
-- **MidiAcia** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **live** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **mfp** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **midi** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **scheduler** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **sourceAvailable** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **stx_absent_track_logic.cpp** (23 connections) — `tests/stx_absent_track_logic.cpp`
+- **testStxAbsentTrack()** (8 connections) — `tests/stx_absent_track_logic.cpp`
+- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **formatFlux()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **hatariCompatibleExtraBlocks()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **sectorIs()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **pattern()** (3 connections) — `tests/stx_absent_track_logic.cpp`
+- **vector** (3 connections)
+- **main()** (2 connections) — `tests/stx_absent_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **count** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_absent_track_logic.cpp`
 
 ## Relationships
 
+- [Community 405](Community_405.md) (8 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 104](Community_104.md) (3 shared connections)
 - [Community 472](Community_472.md) (3 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 750](Community_750.md) (3 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/midi_irq_timing_logic.cpp`
+- `tests/stx_absent_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (81%)
-- INFERRED: 3 (19%)
+- EXTRACTED: 39 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

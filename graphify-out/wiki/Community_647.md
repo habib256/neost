@@ -1,24 +1,24 @@
 # Community 647
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Options** (6 connections) — `src/net/NatBackend.hpp`
-- **string** (3 connections)
-- **allowDomains** (1 connections) — `src/net/NatBackend.hpp`
-- **allowHostLoopback** (1 connections) — `src/net/NatBackend.hpp`
-- **forwards** (1 connections) — `src/net/NatBackend.hpp`
-- **restricted** (1 connections) — `src/net/NatBackend.hpp`
+- **DeviceProfile** (6 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **profileFor()** (3 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **string** (1 connections)
+- **channels** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **detail** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **label** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **match** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
 
 ## Relationships
 
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.hpp`
+- `src/audio/MidiDeviceProfiles.hpp`
 
 ## Audit Trail
 

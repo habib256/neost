@@ -1,30 +1,41 @@
 # Community 583
 
-> 6 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **NavRepeat** (6 connections) — `src/gui/NavRepeat.hpp`
-- **.tick()** (3 connections) — `src/gui/NavRepeat.hpp`
-- **kFirstDelayMs** (1 connections) — `src/gui/NavRepeat.hpp`
-- **kRepeatMs** (1 connections) — `src/gui/NavRepeat.hpp`
-- **next_** (1 connections) — `src/gui/NavRepeat.hpp`
-- **previous_** (1 connections) — `src/gui/NavRepeat.hpp`
+- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
+- **vector** (7 connections)
+- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
+- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
+- **.sttBytes()** (2 connections) — `src/io/StxImage.hpp`
+- **data** (2 connections) — `src/io/StxImage.hpp`
+- **bytes** (1 connections) — `src/io/StxImage.hpp`
+- **present** (1 connections) — `src/io/StxImage.hpp`
+- **side** (1 connections) — `src/io/StxImage.hpp`
+- **track** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 412](Community_412.md) (2 shared connections)
+- [Community 152](Community_152.md) (2 shared connections)
+- [Community 303](Community_303.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 575](Community_575.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/NavRepeat.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (75%)
-- INFERRED: 2 (25%)
+- EXTRACTED: 19 (79%)
+- INFERRED: 5 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

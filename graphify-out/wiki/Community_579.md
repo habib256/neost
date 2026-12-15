@@ -1,35 +1,33 @@
 # Community 579
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **AviWriter.cpp** (12 connections) — `src/util/AviWriter.cpp`
-- **.put()** (8 connections) — `src/util/AviWriter.hpp`
-- **.u32()** (6 connections) — `src/util/AviWriter.hpp`
-- **.chunk()** (5 connections) — `src/util/AviWriter.hpp`
-- **.video()** (5 connections) — `src/util/AviWriter.hpp`
-- **AviWriter::close()** (5 connections) — `src/util/AviWriter.cpp`
-- **AviWriter::header()** (5 connections) — `src/util/AviWriter.cpp`
-- **.u16()** (4 connections) — `src/util/AviWriter.hpp`
-- **size_t** (4 connections)
+- **HostReg** (11 connections) — `src/io/Dsp56001.hpp`
+- **CVR** (1 connections) — `src/io/Dsp56001.hpp`
+- **ICR** (1 connections) — `src/io/Dsp56001.hpp`
+- **ISR** (1 connections) — `src/io/Dsp56001.hpp`
+- **IVR** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXH** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXL** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXM** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXH** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXL** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXM** (1 connections) — `src/io/Dsp56001.hpp`
 
 ## Relationships
 
-- [Community 325](Community_325.md) (12 shared connections)
-- [Community 268](Community_268.md) (2 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/AviWriter.cpp`
-- `src/util/AviWriter.hpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (83%)
-- INFERRED: 6 (17%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

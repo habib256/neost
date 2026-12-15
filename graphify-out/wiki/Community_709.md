@@ -1,43 +1,29 @@
 # Community 709
 
-> 14 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **.core()** (11 connections) — `src/io/Dsp56001.hpp`
-- **dsp_lockstep_neost.cpp** (8 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **Mem** (7 connections) — `tools/dsp_lockstep/snap.hpp`
-- **neostRead()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **neostReadMem()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **neostWrite()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **neostWriteMem()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **Dsp56001** (5 connections)
-- **neostBootRomPending()** (4 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **hatariReadMem()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **Core** (2 connections)
-- **Snap** (2 connections)
-- **ramext** (1 connections) — `tools/dsp_lockstep/snap.hpp`
-- **ramint** (1 connections) — `tools/dsp_lockstep/snap.hpp`
+- **Oracle** (7 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.bit()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.raw()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **left** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **state** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **value** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 275](Community_275.md) (7 shared connections)
-- [Community 319](Community_319.md) (4 shared connections)
-- [Community 163](Community_163.md) (4 shared connections)
-- [Community 179](Community_179.md) (2 shared connections)
-- [Community 750](Community_750.md) (1 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.hpp`
-- `tools/dsp_lockstep/dsp_lockstep.cpp`
-- `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- `tools/dsp_lockstep/snap.hpp`
+- `tests/ikbd_sci_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (66%)
-- INFERRED: 14 (34%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

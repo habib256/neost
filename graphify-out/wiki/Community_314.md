@@ -1,46 +1,51 @@
 # Community 314
 
-> 20 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **EventRig** (13 connections) — `tests/fdc_timing_logic.cpp`
-- **CpuRig** (13 connections) — `tests/fdc_timing_logic.cpp`
-- **.CpuRig()** (4 connections) — `tests/fdc_timing_logic.cpp`
-- **Bus** (2 connections)
-- **Fdc** (2 connections)
-- **Mfp** (2 connections)
-- **YM2149** (2 connections)
-- **Cpu68k** (1 connections)
+- **Rig** (26 connections) — `tests/stx_written_track_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_written_track_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_written_track_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_written_track_logic.cpp`
+- **.data()** (4 connections) — `tests/stx_written_track_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_written_track_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_written_track_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_written_track_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_written_track_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_written_track_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_written_track_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_written_track_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_written_track_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
 - **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **cpu** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **bus** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **live** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_timing_logic.cpp`
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **live** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **psg** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **sched** (1 connections) — `tests/stx_written_track_logic.cpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 472](Community_472.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 100](Community_100.md) (5 shared connections)
+- [Community 472](Community_472.md) (5 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_timing_logic.cpp`
+- `tests/stx_written_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 35 (76%)
+- INFERRED: 11 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,22 +4,23 @@
 
 ## Key Concepts
 
-- **retro_vfs_interface_info** (3 connections) — `src/libretro/libretro.h`
-- **iface** (1 connections) — `src/libretro/libretro.h`
-- **required_interface_version** (1 connections) — `src/libretro/libretro.h`
+- **.operator()()** (3 connections) — `src/core/NfHostFs.cpp`
+- **CloseDirectory** (2 connections) — `src/core/NfHostFs.cpp`
+- **HostDir** (2 connections) — `src/core/NfHostFs.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/NfHostFs.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 4 (80%)
+- INFERRED: 1 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,36 +1,41 @@
 # Community 446
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Device** (15 connections) — `src/io/PortDevices.hpp`
-- **Bat2** (1 connections) — `src/io/PortDevices.hpp`
-- **Count** (1 connections) — `src/io/PortDevices.hpp`
-- **Cricket** (1 connections) — `src/io/PortDevices.hpp`
-- **JeanneDArc** (1 connections) — `src/io/PortDevices.hpp`
-- **LeaderBoard** (1 connections) — `src/io/PortDevices.hpp`
-- **Multiface** (1 connections) — `src/io/PortDevices.hpp`
-- **MusicMaster** (1 connections) — `src/io/PortDevices.hpp`
-- **None** (1 connections) — `src/io/PortDevices.hpp`
-- **ProSound** (1 connections) — `src/io/PortDevices.hpp`
-- **Rugby** (1 connections) — `src/io/PortDevices.hpp`
-- **Soccer** (1 connections) — `src/io/PortDevices.hpp`
-- **TenthFrame** (1 connections) — `src/io/PortDevices.hpp`
-- **Urc** (1 connections) — `src/io/PortDevices.hpp`
+- **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
+- **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
+- **neost_web_parked_frame()** (5 connections) — `src/web/main_web.cpp`
+- **runDueFrames()** (5 connections) — `src/web/main_web.cpp`
+- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
+- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
+- **touchRight()** (5 connections) — `src/web/main_web.cpp`
+- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
+- **neost_touch_buttons()** (4 connections) — `src/web/main_web.cpp`
+- **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
+- **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
+- **produceAudioFrame()** (4 connections) — `src/web/main_web.cpp`
+- **neost_web_park_due()** (3 connections) — `src/web/main_web.cpp`
+- **pollHostInput()** (3 connections) — `src/web/main_web.cpp`
+- **mainLoop()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 51](Community_51.md) (2 shared connections)
+- [Community 68](Community_68.md) (21 shared connections)
+- [Community 668](Community_668.md) (2 shared connections)
+- [Community 363](Community_363.md) (1 shared connections)
+- [Community 281](Community_281.md) (1 shared connections)
+- [Community 474](Community_474.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/PortDevices.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 43 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

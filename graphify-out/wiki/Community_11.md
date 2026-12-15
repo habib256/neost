@@ -1,11 +1,10 @@
 # Community 11
 
-> 148 nodes
+> 152 nodes
 
 ## Key Concepts
 
-- **ConfigUi** (156 connections) — `src/gui/ConfigWindow.hpp`
-- **Machine** (2 connections) — `src/gui/ConfigWindow.hpp`
+- **ConfigUi** (162 connections) — `src/gui/ConfigWindow.hpp`
 - **array** (1 connections)
 - **vector** (1 connections)
 - **cartsDir** (1 connections) — `src/gui/ConfigWindow.hpp`
@@ -18,6 +17,7 @@
 - **disksDir** (1 connections) — `src/gui/ConfigWindow.hpp`
 - **driveSound** (1 connections) — `src/gui/ConfigWindow.hpp`
 - **driveSoundAvail** (1 connections) — `src/gui/ConfigWindow.hpp`
+- **explicitStartPreset** (1 connections) — `src/gui/ConfigWindow.hpp`
 - **gemdosDir** (1 connections) — `src/gui/ConfigWindow.hpp`
 - **gmStatus** (1 connections) — `src/gui/ConfigWindow.hpp`
 - **hdDir** (1 connections) — `src/gui/ConfigWindow.hpp`
@@ -29,14 +29,14 @@
 - **midiLateBytes** (1 connections) — `src/gui/ConfigWindow.hpp`
 - **midiNetEdit** (1 connections) — `src/gui/ConfigWindow.hpp`
 - **midiNetInit** (1 connections) — `src/gui/ConfigWindow.hpp`
-- *... and 123 more nodes in this community*
+- *... and 127 more nodes in this community*
 
 ## Relationships
 
+- [Community 573](Community_573.md) (3 shared connections)
 - [Community 793](Community_793.md) (2 shared connections)
 - [Community 93](Community_93.md) (2 shared connections)
 - [Community 394](Community_394.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
 - [Community 300](Community_300.md) (1 shared connections)
 - [Community 21](Community_21.md) (1 shared connections)
 
@@ -46,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 157 (100%)
+- EXTRACTED: 162 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

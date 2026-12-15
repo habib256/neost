@@ -1,43 +1,60 @@
 # Community 360
 
-> 16 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **Scope** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **Precision** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.setPrecision()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.precision()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.serialize()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.serialize()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **.Scope()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.operator=()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **restoreFlags** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **savedFlags** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **savedLimits** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **savedMode** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **savedPrecision** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **DOUBLE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **EXTENDED** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **SINGLE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **run()** (26 connections) — `src/headless/Server.cpp`
+- **Slot** (8 connections) — `src/headless/Server.cpp`
+- **.setStePadInput()** (6 connections) — `src/core/Bus.hpp`
+- **.setJoysticks()** (6 connections) — `src/core/Machine.hpp`
+- **applyJoy()** (6 connections) — `src/headless/Server.cpp`
+- **arity()** (5 connections) — `src/headless/Server.cpp`
+- **string** (5 connections)
+- **.setStePads()** (4 connections) — `src/core/Machine.hpp`
+- **words()** (4 connections) — `src/headless/Server.cpp`
+- **parseLong()** (3 connections) — `src/headless/Server.cpp`
+- **reply()** (3 connections) — `src/headless/Server.cpp`
+- **splitFirst()** (3 connections) — `src/headless/Server.cpp`
+- **vector** (3 connections)
+- **.setStePadButtons()** (2 connections) — `src/core/Bus.hpp`
+- **.hostJoystick()** (2 connections) — `src/io/Ikbd.hpp`
+- **Machine** (2 connections)
+- **data** (2 connections) — `src/headless/Server.cpp`
+- **size_t** (1 connections)
+- **Options** (1 connections)
+- **frame** (1 connections) — `src/headless/Server.cpp`
+- **joy0** (1 connections) — `src/headless/Server.cpp`
+- **joy1** (1 connections) — `src/headless/Server.cpp`
+- **joyKnown** (1 connections) — `src/headless/Server.cpp`
+- **used** (1 connections) — `src/headless/Server.cpp`
 
 ## Relationships
 
-- [Community 63](Community_63.md) (7 shared connections)
-- [Community 145](Community_145.md) (5 shared connections)
-- [Community 98](Community_98.md) (3 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 287](Community_287.md) (1 shared connections)
+- [Community 352](Community_352.md) (9 shared connections)
+- [Community 186](Community_186.md) (4 shared connections)
+- [Community 226](Community_226.md) (4 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 545](Community_545.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 233](Community_233.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
-- `extern/moira/Moira/FPU/FpuEnv.h`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/headless/Server.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (81%)
-- INFERRED: 6 (19%)
+- EXTRACTED: 38 (57%)
+- INFERRED: 29 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

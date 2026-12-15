@@ -4,24 +4,26 @@
 
 ## Key Concepts
 
-- **retro_exec_mem_alloc** (6 connections) — `src/libretro/libretro.h`
-- **mode** (1 connections) — `src/libretro/libretro.h`
-- **rw** (1 connections) — `src/libretro/libretro.h`
-- **rx** (1 connections) — `src/libretro/libretro.h`
-- **size** (1 connections) — `src/libretro/libretro.h`
-- **version** (1 connections) — `src/libretro/libretro.h`
+- **FrameGeometry** (10 connections) — `src/core/Shifter.hpp`
+- **ah** (1 connections) — `src/core/Shifter.hpp`
+- **h** (1 connections) — `src/core/Shifter.hpp`
+- **w** (1 connections) — `src/core/Shifter.hpp`
+- **x** (1 connections) — `src/core/Shifter.hpp`
+- **y** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

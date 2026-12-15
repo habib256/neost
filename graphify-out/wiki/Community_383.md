@@ -1,46 +1,42 @@
 # Community 383
 
-> 19 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **ColumnImage** (21 connections) — `src/core/HeatMapView.hpp`
-- **HeatCell** (10 connections) — `src/core/HeatMapView.hpp`
-- **glowBounds()** (3 connections) — `src/core/HeatMapView.cpp`
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **column** (1 connections) — `src/core/HeatMapView.hpp`
-- **dirty0** (1 connections) — `src/core/HeatMapView.hpp`
-- **dirty1** (1 connections) — `src/core/HeatMapView.hpp`
-- **h** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooledX** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooledY** (1 connections) — `src/core/HeatMapView.hpp`
-- **px** (1 connections) — `src/core/HeatMapView.hpp`
-- **w** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
-- **x1** (1 connections) — `src/core/HeatMapView.hpp`
-- **y0** (1 connections) — `src/core/HeatMapView.hpp`
-- **y1** (1 connections) — `src/core/HeatMapView.hpp`
-- **bg** (1 connections) — `src/core/HeatMapView.hpp`
-- **flags** (1 connections) — `src/core/HeatMapView.hpp`
-- **k** (1 connections) — `src/core/HeatMapView.hpp`
+- **firmwarePath()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_init()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **systemNeostDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **size** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **unsignedOption()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **buildOptions()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **registerDiskControl()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_environment_t** (1 connections)
+- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 745](Community_745.md) (4 shared connections)
-- [Community 18](Community_18.md) (4 shared connections)
-- [Community 370](Community_370.md) (4 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
-- [Community 146](Community_146.md) (1 shared connections)
+- [Community 20](Community_20.md) (15 shared connections)
+- [Community 545](Community_545.md) (13 shared connections)
+- [Community 474](Community_474.md) (5 shared connections)
+- [Community 464](Community_464.md) (3 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 61 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

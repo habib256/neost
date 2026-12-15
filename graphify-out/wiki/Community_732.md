@@ -1,27 +1,30 @@
 # Community 732
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Source** (6 connections) — `src/core/Crossbar.hpp`
-- **Adc** (1 connections) — `src/core/Crossbar.hpp`
-- **DmaPlay** (1 connections) — `src/core/Crossbar.hpp`
-- **DspXmit** (1 connections) — `src/core/Crossbar.hpp`
-- **ExtIn** (1 connections) — `src/core/Crossbar.hpp`
+- **writeStx()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **testStxDataCrcWrite()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **crc16()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **main()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **initializer_list** (1 connections)
+- **path** (1 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `tests/stx_data_crc_write_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (91%)
+- INFERRED: 1 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

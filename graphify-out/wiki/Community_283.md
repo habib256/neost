@@ -1,14 +1,10 @@
 # Community 283
 
-> 24 nodes
+> 16 nodes
 
 ## Key Concepts
 
 - **Steem SSE 4.2.1 (SVN r1514) face à NeoST et Hatari 36a8acf0 — vidéo** (16 connections) — `docs/archive/steem-4.2.1/video.md`
-- **STEEM_DIVERGENCES.md** (9 connections) — `docs/STEEM_DIVERGENCES.md`
-- **Steem SSE, second témoin** (5 connections) — `docs/STEEM_DIVERGENCES.md`
-- **mfp_cpu_blitter.md** (2 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **video.md** (2 connections) — `docs/archive/steem-4.2.1/video.md`
 - **10. Haute résolution tenue jusqu'au cycle 16 (STF) : deux mots perdus, pas trois** (1 connections) — `docs/archive/steem-4.2.1/video.md`
 - **11. Même effet avec prefetch STE et R0 à 12** (1 connections) — `docs/archive/steem-4.2.1/video.md`
 - **12. Accords Steem-NeoST contre Hatari (écarts voulus renforcés, rien à changer)** (1 connections) — `docs/archive/steem-4.2.1/video.md`
@@ -24,26 +20,18 @@
 - **7. LINEWID perdu si l'écriture du compteur recouvre la fin de DE** (1 connections) — `docs/archive/steem-4.2.1/video.md`
 - **8. Base vidéo écrite entre le début de trame et la VBL (cycles 0 à 64/68)** (1 connections) — `docs/archive/steem-4.2.1/video.md`
 - **9. VBL en monochrome : 64/68 cycles trop tard chez NeoST et Hatari** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **Comparer les images** (1 connections) — `docs/STEEM_DIVERGENCES.md`
-- **Corrigé dans NeoST** (1 connections) — `docs/STEEM_DIVERGENCES.md`
-- **À instruire** (1 connections) — `docs/STEEM_DIVERGENCES.md`
-- **Écarté** (1 connections) — `docs/STEEM_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (5 shared connections)
-- [Community 222](Community_222.md) (1 shared connections)
 - [Community 561](Community_561.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/STEEM_DIVERGENCES.md`
-- `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
 - `docs/archive/steem-4.2.1/video.md`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,42 +1,59 @@
 # Community 419
 
-> 15 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
-- **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.StopRig()** (6 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.transmit()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.status()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **main()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
-- **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **channel** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **output** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **scc** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **7zDec.c** (21 connections) — `extern/lzma/7zDec.c`
+- **SzFolder_Decode2()** (14 connections) — `extern/lzma/7zDec.c`
+- **SzDecodePpmd()** (13 connections) — `extern/lzma/7zDec.c`
+- **SzAr_DecodeFolder()** (11 connections) — `extern/lzma/7zDec.c`
+- **SzDecodeLzma()** (11 connections) — `extern/lzma/7zDec.c`
+- **Bcj2.h** (9 connections) — `extern/lzma/Bcj2.h`
+- **UInt64** (9 connections) — `extern/lzma/7zTypes.h`
+- **Ppmd7_Alloc()** (7 connections) — `extern/lzma/Ppmd7.c`
+- **Byte** (7 connections)
+- **SzDecodeCopy()** (6 connections) — `extern/lzma/7zDec.c`
+- **ILookInStreamPtr** (6 connections)
+- **IS_MAIN_METHOD()** (5 connections) — `extern/lzma/7zDec.c`
+- **IS_SUPPORTED_CODER()** (5 connections) — `extern/lzma/7zDec.c`
+- **Ppmd7_Free()** (5 connections) — `extern/lzma/Ppmd7.c`
+- **CheckSupportedFolder()** (4 connections) — `extern/lzma/7zDec.c`
+- **Bcj2.c** (4 connections) — `extern/lzma/Bcj2.c`
+- **ReadByte()** (3 connections) — `extern/lzma/7zDec.c`
+- **Bcj2Dec_Init()** (3 connections) — `extern/lzma/Bcj2.c`
+- **CSzFolder** (2 connections)
+- **UInt32** (2 connections)
+- **CBcj2Dec** (2 connections) — `extern/lzma/Bcj2.h`
+- **UInt32** (2 connections)
+- **CSzCoderInfo** (1 connections)
+- **CSzAr** (1 connections)
+- **CBcj2Enc** (1 connections) — `extern/lzma/Bcj2.h`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 442](Community_442.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 472](Community_472.md) (3 shared connections)
-- [Community 175](Community_175.md) (2 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 74](Community_74.md) (18 shared connections)
+- [Community 164](Community_164.md) (11 shared connections)
+- [Community 305](Community_305.md) (10 shared connections)
+- [Community 101](Community_101.md) (6 shared connections)
+- [Community 263](Community_263.md) (3 shared connections)
+- [Community 285](Community_285.md) (2 shared connections)
+- [Community 131](Community_131.md) (2 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_rx_stop_logic.cpp`
+- `extern/lzma/7zDec.c`
+- `extern/lzma/7zTypes.h`
+- `extern/lzma/Bcj2.c`
+- `extern/lzma/Bcj2.h`
+- `extern/lzma/Ppmd7.c`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (72%)
-- INFERRED: 9 (28%)
+- EXTRACTED: 93 (88%)
+- INFERRED: 13 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

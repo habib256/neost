@@ -18,7 +18,7 @@
 - [Community 529](Community_529.md) (2 shared connections)
 - [Community 616](Community_616.md) (1 shared connections)
 - [Community 482](Community_482.md) (1 shared connections)
-- [Community 750](Community_750.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 

@@ -1,32 +1,29 @@
 # Community 759
 
-> 3 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **.runFrame()** (7 connections) — `src/core/Machine.hpp`
-- **A34 — un seul modèle d'exécution, et les 83 verrous du cœur sont enfin classés (2026-08-28)** (3 connections) — `CHANGELOG.md`
-- **Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
+- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
+- **string** (3 connections)
+- **.GuestEdit()** (1 connections) — `src/io/GemdosContent.hpp`
+- **.operator=()** (1 connections) — `src/io/GemdosContent.hpp`
+- **path_** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 186](Community_186.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 181](Community_181.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
+- [Community 392](Community_392.md) (3 shared connections)
+- [Community 90](Community_90.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Machine.hpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (27%)
-- INFERRED: 8 (73%)
+- EXTRACTED: 8 (89%)
+- INFERRED: 1 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

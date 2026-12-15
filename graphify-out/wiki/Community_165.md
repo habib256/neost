@@ -1,69 +1,66 @@
 # Community 165
 
-> 39 nodes
+> 59 nodes
 
 ## Key Concepts
 
-- **Machine::wireCrossbar()** (23 connections) — `src/core/Machine.cpp`
-- **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
-- **.runTo()** (13 connections) — `src/core/Crossbar.hpp`
-- **Machine::syncDsp()** (9 connections) — `src/core/Machine.cpp`
-- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.notifyNext()** (7 connections) — `src/core/Crossbar.hpp`
-- **8. Sonolumineszenz dans le GUI d'un MacBook Air (2026-12-10)** (7 connections) — `docs/PERFORMANCE.md`
-- **.setUnitsPerSecond()** (6 connections) — `src/core/Crossbar.hpp`
-- **.breakHit()** (6 connections) — `src/io/Dsp56001.hpp`
-- **.dspCycleAt()** (6 connections) — `src/core/Machine.hpp`
-- **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
-- **.attachSsi()** (5 connections) — `src/io/Dsp56001.hpp`
-- **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **Rattrapage du DSP : ce qui coûtait, ce qui a été allégé (2026-12-10)** (5 connections) — `docs/PERFORMANCE.md`
-- **.nextEvent()** (4 connections) — `src/core/Crossbar.hpp`
-- **.setExternalClockHz()** (4 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::notifyNext()** (4 connections) — `src/core/Crossbar.cpp`
-- **.setSndintLevel()** (4 connections) — `src/io/Mfp.hpp`
-- **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
-- **.adcSamplesPsg()** (3 connections) — `src/core/Crossbar.hpp`
-- **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
-- **.setRegWriteHook()** (3 connections) — `src/core/YM2149.hpp`
-- **Interpréteur du DSP et compilation guidée par profil (2026-12-10)** (3 connections) — `docs/PERFORMANCE.md`
-- **.run()** (2 connections) — `tests/crossbar_logic.cpp`
-- *... and 14 more nodes in this community*
+- **.reset()** (70 connections) — `src/core/Machine.hpp`
+- **Moira — copie vendorisée (fork NeoST)** (42 connections) — `extern/moira/NEOST_VENDOR.md`
+- **bus030_logic.cpp** (21 connections) — `tests/bus030_logic.cpp`
+- **stepTimes()** (19 connections) — `tests/bus030_logic.cpp`
+- **testBus030Cycles()** (18 connections) — `tests/bus030_logic.cpp`
+- **romWith()** (17 connections) — `tests/bus030_logic.cpp`
+- **expect()** (15 connections) — `tests/bus030_logic.cpp`
+- **testFalconDspStreamResume()** (12 connections) — `tests/bus030_logic.cpp`
+- **testFalconMoveCache()** (11 connections) — `tests/bus030_logic.cpp`
+- **testTtSubroutineStack()** (10 connections) — `tests/bus030_logic.cpp`
+- **testFalconDspWordRead()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFieaCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFullFormatCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconOperands()** (9 connections) — `tests/bus030_logic.cpp`
+- **testTtImmediateRegister()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalcon()** (8 connections) — `tests/bus030_logic.cpp`
+- **testFalconCacheCase()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTt()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTtCompareDisplacement()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTtMovepStRam()** (8 connections) — `tests/bus030_logic.cpp`
+- **testFalconDspWordWrite()** (7 connections) — `tests/bus030_logic.cpp`
+- **Refermés** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.reset()** (4 connections) — `src/io/Scu.hpp`
+- **.setSpeakerGate()** (3 connections) — `src/core/Crossbar.hpp`
+- **2026-12-10 — MOVE du 68030 au tableau du manuel, port du DSP recalé** (3 connections) — `CHANGELOG.md`
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [Community 133](Community_133.md) (19 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 6](Community_6.md) (7 shared connections)
-- [Community 128](Community_128.md) (6 shared connections)
-- [Community 49](Community_49.md) (3 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
-- [Community 179](Community_179.md) (3 shared connections)
+- [Community 10](Community_10.md) (17 shared connections)
+- [Community 28](Community_28.md) (12 shared connections)
+- [Community 27](Community_27.md) (8 shared connections)
+- [Community 7](Community_7.md) (6 shared connections)
+- [Community 472](Community_472.md) (5 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
+- [Community 391](Community_391.md) (4 shared connections)
+- [Community 16](Community_16.md) (4 shared connections)
 - [Community 24](Community_24.md) (3 shared connections)
-- [Community 28](Community_28.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 163](Community_163.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/PERFORMANCE.md`
-- `src/core/Crossbar.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `extern/moira/NEOST_VENDOR.md`
 - `src/core/Crossbar.hpp`
-- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/PsgAdcTap.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/Dsp56001.hpp`
-- `src/io/Mfp.hpp`
-- `tests/crossbar_logic.cpp`
+- `src/io/Scc.hpp`
+- `src/io/Scu.hpp`
+- `tests/bus030_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 66 (50%)
-- INFERRED: 65 (50%)
+- EXTRACTED: 136 (53%)
+- INFERRED: 120 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

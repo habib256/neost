@@ -1,53 +1,68 @@
 # Community 212
 
-> 35 nodes
+> 48 nodes
 
 ## Key Concepts
 
-- **ComposeParams** (22 connections) — `src/core/HeatMapView.hpp`
-- **LevelTable** (16 connections) — `src/core/HeatMapView.hpp`
-- **Layout** (11 connections) — `src/core/HeatMapView.hpp`
-- **vector** (9 connections)
-- **Axis** (8 connections) — `src/core/HeatMapView.hpp`
-- **.rebuilds()** (2 connections) — `src/core/HeatMapView.hpp`
-- **.trail()** (2 connections) — `src/core/HeatMapView.hpp`
-- **bounds** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooled** (1 connections) — `src/core/HeatMapView.hpp`
-- **s0** (1 connections) — `src/core/HeatMapView.hpp`
-- **s1** (1 connections) — `src/core/HeatMapView.hpp`
-- **changed** (1 connections) — `src/core/HeatMapView.hpp`
-- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
-- **heat** (1 connections) — `src/core/HeatMapView.hpp`
-- **layout** (1 connections) — `src/core/HeatMapView.hpp`
-- **levels** (1 connections) — `src/core/HeatMapView.hpp`
-- **map** (1 connections) — `src/core/HeatMapView.hpp`
-- **maxCount** (1 connections) — `src/core/HeatMapView.hpp`
-- **now** (1 connections) — `src/core/HeatMapView.hpp`
-- **show** (1 connections) — `src/core/HeatMapView.hpp`
-- **t** (1 connections) — `src/core/HeatMapView.hpp`
-- **viewH** (1 connections) — `src/core/HeatMapView.hpp`
-- **viewW** (1 connections) — `src/core/HeatMapView.hpp`
-- **HeatMap** (1 connections)
-- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
-- *... and 10 more nodes in this community*
+- **drawConfigWindow()** (49 connections) — `src/gui/ConfigWindow.cpp`
+- **drawDesktopChrome()** (33 connections) — `src/gui/AppLoop.cpp`
+- **UiCommand** (11 connections) — `src/gui/InfoWindows.hpp`
+- **centerOnce()** (11 connections) — `src/gui/UiCommon.cpp`
+- **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
+- **scanRoms()** (9 connections) — `src/gui/ConfigWindow.cpp`
+- **machineLabel()** (8 connections) — `src/gui/ConfigWindow.cpp`
+- **pickMachineForRom()** (8 connections) — `src/gui/ConfigWindow.cpp`
+- **string** (8 connections)
+- **falconBootRezUi()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **machineForcedByTos()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **drawCommandPalette()** (7 connections) — `src/gui/HelpWindows.cpp`
+- **drawDiskLibraryWindow()** (6 connections) — `src/gui/ConfigWindow.cpp`
+- **pickRomForMachine()** (6 connections) — `src/gui/ConfigWindow.cpp`
+- **tosPaths()** (6 connections) — `src/gui/ConfigWindow.cpp`
+- **drawWelcomeWindow()** (6 connections) — `src/gui/WelcomeWindow.cpp`
+- **ConfigUi** (6 connections)
+- **pickRomForPreset()** (5 connections) — `src/gui/ConfigWindow.cpp`
+- **sameRom()** (5 connections) — `src/gui/ConfigWindow.cpp`
+- **drawAboutWindow()** (5 connections) — `src/gui/HelpWindows.cpp`
+- **MidiOutHost::portAvailable()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **seedPendingHardware()** (4 connections) — `src/gui/ConfigWindow.cpp`
+- **drawShortcutsWindow()** (4 connections) — `src/gui/HelpWindows.cpp`
+- **drawThanksWindow()** (4 connections) — `src/gui/HelpWindows.cpp`
+- **lower()** (4 connections) — `src/gui/HelpWindows.cpp`
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 18](Community_18.md) (11 shared connections)
-- [Community 370](Community_370.md) (10 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 745](Community_745.md) (1 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
-- [Community 383](Community_383.md) (1 shared connections)
+- [Community 573](Community_573.md) (26 shared connections)
+- [Community 141](Community_141.md) (14 shared connections)
+- [Community 226](Community_226.md) (8 shared connections)
+- [Community 541](Community_541.md) (7 shared connections)
+- [Community 51](Community_51.md) (6 shared connections)
+- [Community 4](Community_4.md) (6 shared connections)
+- [Community 474](Community_474.md) (5 shared connections)
+- [Community 54](Community_54.md) (5 shared connections)
+- [Community 223](Community_223.md) (5 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
+- [Community 350](Community_350.md) (4 shared connections)
+- [Community 187](Community_187.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/audio/MidiInHost.cpp`
+- `src/audio/MidiOutHost.cpp`
+- `src/core/MachineType.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/ConfigWindow.cpp`
+- `src/gui/HelpWindows.cpp`
+- `src/gui/InfoWindows.hpp`
+- `src/gui/MessagesWindow.cpp`
+- `src/gui/UiCommon.cpp`
+- `src/gui/WelcomeWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 118 (59%)
+- INFERRED: 83 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

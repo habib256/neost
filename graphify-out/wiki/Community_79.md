@@ -1,6 +1,6 @@
 # Community 79
 
-> 72 nodes
+> 73 nodes
 
 ## Key Concepts
 
@@ -17,34 +17,34 @@
 - **.openFile()** (13 connections) — `src/core/NfHostFs.cpp`
 - **.statPath()** (13 connections) — `src/core/NfHostFs.cpp`
 - **Fd** (12 connections) — `src/core/NfHostFs.cpp`
+- **.findChild()** (11 connections) — `src/core/NfHostFs.cpp`
 - **.timestamps()** (11 connections) — `src/core/NfHostFs.cpp`
 - **.writeCookie()** (11 connections) — `src/core/NfHostFs.cpp`
 - **hostError()** (11 connections) — `src/core/NfHostFs.cpp`
 - **writeMem()** (11 connections) — `src/core/NfHostFs.cpp`
 - **.childPath()** (10 connections) — `src/core/NfHostFs.cpp`
-- **.findChild()** (10 connections) — `src/core/NfHostFs.cpp`
 - **.call()** (10 connections) — `src/core/NfHostFs.hpp`
 - **.writeStat()** (10 connections) — `src/core/NfHostFs.cpp`
 - **readMem()** (10 connections) — `src/core/NfHostFs.cpp`
 - **NativeHandle** (10 connections) — `src/core/NfHostFs.cpp`
 - **.init()** (9 connections) — `src/core/NfHostFs.cpp`
 - **.mount()** (9 connections) — `src/core/NfHostFs.hpp`
-- *... and 47 more nodes in this community*
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
 - [Community 62](Community_62.md) (28 shared connections)
 - [Community 256](Community_256.md) (11 shared connections)
 - [Community 201](Community_201.md) (9 shared connections)
-- [Community 537](Community_537.md) (7 shared connections)
 - [Community 504](Community_504.md) (7 shared connections)
+- [Community 573](Community_573.md) (7 shared connections)
 - [Community 2](Community_2.md) (5 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 200](Community_200.md) (3 shared connections)
-- [Community 196](Community_196.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 774](Community_774.md) (2 shared connections)
+- [Community 537](Community_537.md) (5 shared connections)
+- [Community 750](Community_750.md) (5 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 655](Community_655.md) (2 shared connections)
+- [Community 200](Community_200.md) (2 shared connections)
+- [Community 791](Community_791.md) (2 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 321 (91%)
-- INFERRED: 30 (9%)
+- EXTRACTED: 326 (92%)
+- INFERRED: 30 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,69 +1,55 @@
 # Community 169
 
-> 41 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **.geometry()** (25 connections) — `src/core/Shifter.hpp`
-- **Machine::onHbl()** (24 connections) — `src/core/Machine.cpp`
-- **.read8()** (16 connections) — `src/core/Shifter.hpp`
-- **lineLenAttrEnv()** (14 connections) — `src/core/ShifterInternal.hpp`
-- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
-- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
-- **.lineStartAt_()** (9 connections) — `src/core/Machine.hpp`
-- **.videoCounter()** (9 connections) — `src/core/Shifter.hpp`
-- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
-- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
-- **.videlGrid()** (8 connections) — `src/core/Shifter.hpp`
-- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
-- **kHblOff()** (7 connections) — `src/core/Machine.cpp`
-- **envFlag()** (7 connections) — `src/core/ShifterInternal.hpp`
-- **A32 — le Shifter perd 1 586 lignes, le GLUE vidéo retrouve son nom (2026-08-28)** (7 connections) — `CHANGELOG.md`
-- **Bug hunt multi-agents (2026-07-29)** (7 connections) — `CHANGELOG.md`
-- **.geometry()** (6 connections) — `src/core/Shifter.hpp`
-- **.frameTimingChanged()** (6 connections) — `src/core/Shifter.hpp`
-- **.liveLineLength()** (6 connections) — `src/core/Shifter.hpp`
-- **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
-- **Shifter::timerBFrameCycleForLine()** (6 connections) — `src/core/VideoGlue.cpp`
-- **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
-- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
-- **.frame()** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::lineLenEnv()** (4 connections) — `src/core/Shifter.cpp`
-- *... and 16 more nodes in this community*
+- **ColumnImage** (20 connections) — `src/core/HeatMapView.hpp`
+- **HeatCell** (9 connections) — `src/core/HeatMapView.hpp`
+- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
+- **testPalette()** (7 connections) — `tests/heatmapview_logic.cpp`
+- **glowImage()** (6 connections) — `src/core/HeatMapView.cpp`
+- **glowColor()** (5 connections) — `src/core/HeatMapView.cpp`
+- **kindColor()** (4 connections) — `src/core/HeatMapView.cpp`
+- **lumaRun()** (4 connections) — `src/core/HeatMapView.cpp`
+- **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
+- **glowBounds()** (3 connections) — `src/core/HeatMapView.cpp`
+- **wordLuma()** (3 connections) — `src/core/HeatMapView.cpp`
+- **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
+- **size_t** (2 connections)
+- **Rgb** (1 connections)
+- **cells** (1 connections) — `src/core/HeatMapView.hpp`
+- **column** (1 connections) — `src/core/HeatMapView.hpp`
+- **dirty0** (1 connections) — `src/core/HeatMapView.hpp`
+- **dirty1** (1 connections) — `src/core/HeatMapView.hpp`
+- **h** (1 connections) — `src/core/HeatMapView.hpp`
+- **pooledX** (1 connections) — `src/core/HeatMapView.hpp`
+- **pooledY** (1 connections) — `src/core/HeatMapView.hpp`
+- **px** (1 connections) — `src/core/HeatMapView.hpp`
+- **w** (1 connections) — `src/core/HeatMapView.hpp`
+- **x0** (1 connections) — `src/core/HeatMapView.hpp`
+- **x1** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (28 shared connections)
-- [Community 6](Community_6.md) (15 shared connections)
-- [Community 46](Community_46.md) (15 shared connections)
-- [Community 10](Community_10.md) (12 shared connections)
-- [Community 319](Community_319.md) (10 shared connections)
-- [Community 118](Community_118.md) (8 shared connections)
-- [Community 27](Community_27.md) (8 shared connections)
-- [Community 803](Community_803.md) (7 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 272](Community_272.md) (5 shared connections)
-- [Community 186](Community_186.md) (4 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
+- [Community 745](Community_745.md) (13 shared connections)
+- [Community 18](Community_18.md) (7 shared connections)
+- [Community 397](Community_397.md) (2 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 146](Community_146.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/core/Bus.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/ShifterInternal.hpp`
-- `src/core/ShifterMixed.cpp`
-- `src/core/VideoCounter.cpp`
-- `src/core/VideoGlue.cpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
+- `tests/heatmapview_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 114 (55%)
-- INFERRED: 95 (45%)
+- EXTRACTED: 55 (90%)
+- INFERRED: 6 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

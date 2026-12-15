@@ -1,31 +1,35 @@
 # Community 564
 
-> 9 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Item** (9 connections) — `src/gui/VideoRecorder.hpp`
-- **vector** (1 connections)
-- **frames** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **h** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **pcm** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **px** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **sx** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **sy** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **w** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **VideoGeometry** (10 connections) — `src/core/Shifter.hpp`
+- **Frame** (6 connections) — `src/core/Shifter.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
+- **displayLines** (1 connections) — `src/core/Shifter.hpp`
+- **dispStartLine** (1 connections) — `src/core/Shifter.hpp`
+- **lineEndCycle** (1 connections) — `src/core/Shifter.hpp`
+- **linesPerFrame** (1 connections) — `src/core/Shifter.hpp`
+- **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
+- **geo** (1 connections) — `src/core/Shifter.hpp`
+- **mode** (1 connections) — `src/core/Shifter.hpp`
+- **startRes** (1 connections) — `src/core/Shifter.hpp`
+- **sync** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (1 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/VideoRecorder.hpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (93%)
+- INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

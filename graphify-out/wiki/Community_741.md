@@ -1,32 +1,31 @@
 # Community 741
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **LevelEntry** (12 connections) — `src/core/EmulationLevels.hpp`
-- **group** (1 connections) — `src/core/EmulationLevels.hpp`
-- **id** (1 connections) — `src/core/EmulationLevels.hpp`
-- **level** (1 connections) — `src/core/EmulationLevels.hpp`
-- **modelled** (1 connections) — `src/core/EmulationLevels.hpp`
-- **name** (1 connections) — `src/core/EmulationLevels.hpp`
-- **note** (1 connections) — `src/core/EmulationLevels.hpp`
-- **presence** (1 connections) — `src/core/EmulationLevels.hpp`
+- **HeatMapWindow.hpp** (8 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatMapWindow.hpp** (5 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatWindowDeleter** (4 connections) — `src/gui/HeatMapWindow.hpp`
+- **App** (2 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatWindow** (2 connections) — `src/gui/HeatMapWindow.hpp`
+- **Machine** (2 connections) — `src/gui/HeatMapWindow.hpp`
 
 ## Relationships
 
-- [Community 588](Community_588.md) (2 shared connections)
-- [Community 764](Community_764.md) (1 shared connections)
-- [Community 306](Community_306.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmulationLevels.hpp`
+- `src/gui/HeatMapWindow.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

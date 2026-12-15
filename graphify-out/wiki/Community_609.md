@@ -1,42 +1,39 @@
 # Community 609
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
-- **Bus, bus error & cartouches de diagnostic** (4 connections) — `docs/IMPLEMENTED.md`
-- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
-- **Ports, cartouches et clés** (3 connections) — `docs/IMPLEMENTED.md`
-- **.supervisor()** (2 connections) — `src/core/Cpu68k.hpp`
-- **FPU MC68881** (2 connections) — `docs/IMPLEMENTED.md`
-- **Rechargement du compteur pendant VSYNC (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
-- **Réveil STOP avec HBL préarmée (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
+- **follow()** (8 connections) — `tests/hog_rig.hpp`
+- **unpark()** (7 connections) — `tests/hog_rig.hpp`
+- **park()** (6 connections) — `tests/hog_rig.hpp`
+- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
+- **bare()** (5 connections) — `tests/hog_rig.hpp`
+- **boot()** (5 connections) — `tests/hog_rig.hpp`
+- **Machine** (5 connections)
+- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
+- **resign()** (3 connections) — `tests/hog_rig.hpp`
+- **vector** (3 connections)
+- **unique_ptr** (2 connections)
 
 ## Relationships
 
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 576](Community_576.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 471](Community_471.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
+- [Community 750](Community_750.md) (8 shared connections)
+- [Community 466](Community_466.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
-- `src/core/Cpu68k.hpp`
+- `tests/hog_rig.hpp`
+- `tests/state_refusal_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (75%)
-- INFERRED: 7 (25%)
+- EXTRACTED: 21 (58%)
+- INFERRED: 15 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

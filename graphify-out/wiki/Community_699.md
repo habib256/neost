@@ -1,27 +1,34 @@
 # Community 699
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Lines** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.count()** (2 connections) — `tests/gemdos_content_logic.cpp`
-- **.Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
-- **.~Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
-- **all** (1 connections) — `tests/gemdos_content_logic.cpp`
+- **Segment** (11 connections) — `src/core/HeatMapView.hpp`
+- **segmentOf()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
+- **cells** (1 connections) — `src/core/HeatMapView.hpp`
+- **firstCell** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **row0** (1 connections) — `src/core/HeatMapView.hpp`
+- **rows** (1 connections) — `src/core/HeatMapView.hpp`
+- **Layout** (1 connections)
 
 ## Relationships
 
-- [Community 430](Community_430.md) (2 shared connections)
+- [Community 745](Community_745.md) (3 shared connections)
+- [Community 221](Community_221.md) (2 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 - [Community 750](Community_750.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_content_logic.cpp`
+- `src/core/HeatMapView.hpp`
+- `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,61 +1,65 @@
 # Community 244
 
-> 50 nodes
+> 89 nodes
 
 ## Key Concepts
 
-- **libretro_bench.py** (37 connections) — `tools/libretro_bench.py`
-- **time** (25 connections)
-- **run_perfbench.py** (22 connections) — `tools/run_perfbench.py`
-- **bench_badmood.py** (19 connections) — `tools/bench_badmood.py`
-- **main()** (13 connections) — `tools/bench_badmood.py`
-- **run_closure_intro_guard.py** (13 connections) — `tools/run_closure_intro_guard.py`
-- **host_info()** (10 connections) — `tools/run_perfbench.py`
-- **main()** (9 connections) — `tools/run_closure_intro_guard.py`
-- **statistics** (9 connections)
-- **main()** (8 connections) — `tools/libretro_bench.py`
-- **run()** (7 connections) — `tools/run_perfbench.py`
-- **platform** (7 connections)
-- **prepare_hatari()** (6 connections) — `tools/bench_badmood.py`
-- **run_pass()** (6 connections) — `tools/libretro_bench.py`
-- **budget()** (6 connections) — `tools/run_perfbench.py`
-- **_cpu_name()** (6 connections) — `tools/run_perfbench.py`
-- **measure_load()** (6 connections) — `tools/run_perfbench.py`
-- **host_label()** (5 connections) — `tools/libretro_bench.py`
-- **markdown()** (5 connections) — `tools/libretro_bench.py`
-- **module_sizes()** (5 connections) — `tools/libretro_bench.py`
-- **rss_now()** (5 connections) — `tools/libretro_bench.py`
-- **features()** (5 connections) — `tools/run_closure_intro_guard.py`
-- **execute()** (4 connections) — `tools/bench_badmood.py`
-- **aggregate()** (4 connections) — `tools/libretro_bench.py`
-- **scalar()** (4 connections) — `tools/libretro_bench.py`
-- *... and 25 more nodes in this community*
+- **os** (109 connections)
+- **make_hd_image.py** (26 connections) — `tools/make_hd_image.py`
+- **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
+- **run_falcon_ide.py** (23 connections) — `tools/run_falcon_ide.py`
+- **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
+- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
+- **make_ref_traces.py** (14 connections) — `tools/make_ref_traces.py`
+- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
+- **root_sector()** (12 connections) — `tools/make_hd_image.py`
+- **main()** (11 connections) — `tools/drive_oracle.py`
+- **main()** (10 connections) — `tools/run_falcon_ide.py`
+- **scenarios()** (10 connections) — `tools/run_falcon_state.py`
+- **drive_oracle.py** (10 connections) — `tools/drive_oracle.py`
+- **generate()** (9 connections) — `tools/make_hd_image.py`
+- **capture()** (9 connections) — `tools/make_ref_traces.py`
+- **fat16_volume()** (9 connections) — `tools/run_falcon_ide.py`
+- **main()** (9 connections) — `tools/run_falcon_scsi.py`
+- **part_type()** (8 connections) — `tools/make_hd_image.py`
+- **write_image()** (8 connections) — `tools/make_hd_image.py`
+- **ide_disk()** (8 connections) — `tools/run_falcon_ide.py`
+- **run()** (7 connections) — `tools/make_hd_image.py`
+- **scsi_disk()** (7 connections) — `tools/run_falcon_scsi.py`
+- **run()** (6 connections) — `tools/drive_oracle.py`
+- **find_donor()** (6 connections) — `tools/make_hd_image.py`
+- **probe_donor()** (6 connections) — `tools/make_hd_image.py`
+- *... and 64 more nodes in this community*
 
 ## Relationships
 
-- [Community 565](Community_565.md) (26 shared connections)
-- [Community 38](Community_38.md) (16 shared connections)
-- [Community 39](Community_39.md) (15 shared connections)
-- [Community 42](Community_42.md) (11 shared connections)
-- [Community 48](Community_48.md) (9 shared connections)
-- [Community 282](Community_282.md) (7 shared connections)
-- [Community 485](Community_485.md) (5 shared connections)
-- [Community 478](Community_478.md) (4 shared connections)
-- [Community 23](Community_23.md) (4 shared connections)
-- [Community 192](Community_192.md) (2 shared connections)
-- [Community 113](Community_113.md) (2 shared connections)
-- [Community 196](Community_196.md) (2 shared connections)
+- [Community 565](Community_565.md) (45 shared connections)
+- [Community 38](Community_38.md) (30 shared connections)
+- [Community 282](Community_282.md) (18 shared connections)
+- [Community 154](Community_154.md) (15 shared connections)
+- [Community 3](Community_3.md) (15 shared connections)
+- [Community 204](Community_204.md) (15 shared connections)
+- [Community 39](Community_39.md) (11 shared connections)
+- [Community 327](Community_327.md) (7 shared connections)
+- [Community 30](Community_30.md) (7 shared connections)
+- [Community 19](Community_19.md) (7 shared connections)
+- [Community 65](Community_65.md) (6 shared connections)
+- [Community 61](Community_61.md) (5 shared connections)
 
 ## Source Files
 
-- `tools/bench_badmood.py`
-- `tools/libretro_bench.py`
-- `tools/run_closure_intro_guard.py`
-- `tools/run_perfbench.py`
+- `tools/drive_oracle.py`
+- `tools/make_hd_image.py`
+- `tools/make_ref_traces.py`
+- `tools/run_falcon_ide.py`
+- `tools/run_falcon_scsi.py`
+- `tools/run_falcon_state.py`
+- `tools/run_server_equiv.py`
+- `tools/run_tt_scsi.py`
 
 ## Audit Trail
 
-- EXTRACTED: 201 (99%)
+- EXTRACTED: 391 (99%)
 - INFERRED: 3 (1%)
 - AMBIGUOUS: 0 (0%)
 

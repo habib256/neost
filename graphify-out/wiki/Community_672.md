@@ -1,27 +1,31 @@
 # Community 672
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **retro_video_decode_frame** (6 connections) — `src/libretro/libretro.h`
-- **hardware** (1 connections) — `src/libretro/libretro.h`
-- **height** (1 connections) — `src/libretro/libretro.h`
-- **planes** (1 connections) — `src/libretro/libretro.h`
-- **strides** (1 connections) — `src/libretro/libretro.h`
-- **width** (1 connections) — `src/libretro/libretro.h`
+- **ParentDirTime** (9 connections) — `src/io/GemdosHd.cpp`
+- **.ParentDirTime()** (2 connections) — `src/io/GemdosHd.cpp`
+- **.~ParentDirTime()** (1 connections) — `src/io/GemdosHd.cpp`
+- **.operator=()** (1 connections) — `src/io/GemdosHd.cpp`
+- **file_time_type** (1 connections)
+- **path** (1 connections)
+- **dir_** (1 connections) — `src/io/GemdosHd.cpp`
+- **ok_** (1 connections) — `src/io/GemdosHd.cpp`
+- **time_** (1 connections) — `src/io/GemdosHd.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 751](Community_751.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/io/GemdosHd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

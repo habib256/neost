@@ -1,25 +1,27 @@
 # Community 773
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **retro_vr_eye** (4 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_EYE_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_EYE_LEFT** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_EYE_RIGHT** (1 connections) — `src/libretro/libretro.h`
+- **5. 🪜 Harnais et preuve — monter chaque verdict sur l'échelle** (6 connections) — `TODO.md`
+- **5.1 Juges du fer à brancher — sources A ou B en main, sans permission** (1 connections) — `TODO.md`
+- **5.2 Verdicts à monter d'échelon — étalons `snapshot`, `hatari`, `rtl`** (1 connections) — `TODO.md`
+- **5.3 Sources à obtenir — matériel, pièces jointes, documents, auteurs** (1 connections) — `TODO.md`
+- **5.4 Instruments du harnais** (1 connections) — `TODO.md`
+- **5.5 Tenue des grades — dette de preuve et méthode** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `TODO.md`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

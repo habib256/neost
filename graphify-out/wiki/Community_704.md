@@ -1,25 +1,29 @@
 # Community 704
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **retro_savestate_lifetime** (4 connections) — `src/libretro/libretro.h`
-- **retro_savestate_release_t** (1 connections)
-- **release** (1 connections) — `src/libretro/libretro.h`
-- **version** (1 connections) — `src/libretro/libretro.h`
+- **Transfer** (8 connections) — `src/core/NfVdi.cpp`
+- **.clip()** (2 connections) — `src/core/NfVdi.cpp`
+- **dx** (1 connections) — `src/core/NfVdi.cpp`
+- **dy** (1 connections) — `src/core/NfVdi.cpp`
+- **height** (1 connections) — `src/core/NfVdi.cpp`
+- **sx** (1 connections) — `src/core/NfVdi.cpp`
+- **sy** (1 connections) — `src/core/NfVdi.cpp`
+- **width** (1 connections) — `src/core/NfVdi.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 58](Community_58.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/NfVdi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

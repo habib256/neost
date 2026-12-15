@@ -1,49 +1,42 @@
 # Community 273
 
-> 23 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **FloppyCompatibility** (30 connections) — `src/gui/MediaPages.hpp`
-- **optional** (1 connections)
-- **size_t** (1 connections)
-- **crc** (1 connections) — `src/gui/MediaPages.hpp`
-- **faultAddress** (1 connections) — `src/gui/MediaPages.hpp`
-- **faultPc** (1 connections) — `src/gui/MediaPages.hpp`
-- **filename** (1 connections) — `src/gui/MediaPages.hpp`
-- **minimumRam** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemCountry** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemEmuTos** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemMachine** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemTos** (1 connections) — `src/gui/MediaPages.hpp`
-- **size** (1 connections) — `src/gui/MediaPages.hpp`
-- **symptom** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedCountry** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedDescription** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedMachine** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedMono** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedRam** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedRomFile** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedTos** (1 connections) — `src/gui/MediaPages.hpp`
-- **title** (1 connections) — `src/gui/MediaPages.hpp`
-- **verifiedUntil** (1 connections) — `src/gui/MediaPages.hpp`
+- **MachinePreset** (19 connections) — `src/core/MachinePresets.hpp`
+- **isWorkstationPreset()** (3 connections) — `src/core/MachinePresets.hpp`
+- **emuTosOnly** (1 connections) — `src/core/MachinePresets.hpp`
+- **falconBootMode** (1 connections) — `src/core/MachinePresets.hpp`
+- **falconCpu** (1 connections) — `src/core/MachinePresets.hpp`
+- **falconMhz** (1 connections) — `src/core/MachinePresets.hpp`
+- **fastRamMiB** (1 connections) — `src/core/MachinePresets.hpp`
+- **fpu** (1 connections) — `src/core/MachinePresets.hpp`
+- **fpuModel** (1 connections) — `src/core/MachinePresets.hpp`
+- **id** (1 connections) — `src/core/MachinePresets.hpp`
+- **label** (1 connections) — `src/core/MachinePresets.hpp`
+- **machine** (1 connections) — `src/core/MachinePresets.hpp`
+- **mem** (1 connections) — `src/core/MachinePresets.hpp`
+- **monitor** (1 connections) — `src/core/MachinePresets.hpp`
+- **note** (1 connections) — `src/core/MachinePresets.hpp`
+- **workstationDir** (1 connections) — `src/core/MachinePresets.hpp`
 
 ## Relationships
 
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
 - [Community 573](Community_573.md) (2 shared connections)
+- [Community 474](Community_474.md) (1 shared connections)
 - [Community 187](Community_187.md) (1 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
+- [Community 725](Community_725.md) (1 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/MediaPages.hpp`
+- `src/core/MachinePresets.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

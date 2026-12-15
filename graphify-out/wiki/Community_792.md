@@ -1,26 +1,26 @@
 # Community 792
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.earliestEligible()** (2 connections) — `src/io/Mfp.hpp`
-- **A43, MFP : élection par priorité fixe, Fuzion à l'appui (2026-11-10)** (2 connections) — `CHANGELOG.md`
+- **retro_device_power** (4 connections) — `src/libretro/libretro.h`
+- **percent** (1 connections) — `src/libretro/libretro.h`
+- **seconds** (1 connections) — `src/libretro/libretro.h`
+- **state** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Mfp.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

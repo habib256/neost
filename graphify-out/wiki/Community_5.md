@@ -1,19 +1,16 @@
 # Community 5
 
-> 159 nodes
+> 151 nodes
 
 ## Key Concepts
 
 - **Shifter** (329 connections) — `src/core/Shifter.hpp`
-- **.geometryFor()** (8 connections) — `src/core/Shifter.hpp`
 - **function** (6 connections)
-- **Mode** (5 connections) — `src/core/Shifter.hpp`
 - **Shifter::beginTtFrame()** (5 connections) — `src/core/Shifter.cpp`
-- **Shifter::geometry()** (5 connections) — `src/core/Shifter.cpp`
-- **ScrollWrite** (3 connections) — `src/core/Shifter.hpp`
 - **.configureTtFrame()** (3 connections) — `src/core/Shifter.hpp`
+- **Shifter::glueLineBytes()** (3 connections) — `src/core/VideoGlue.cpp`
 - **.setLiveFrameClock()** (3 connections) — `src/core/Shifter.hpp`
-- **Shifter::syncGlueFrame()** (3 connections) — `src/core/VideoGlue.cpp`
+- **.blankVidelFrame()** (2 connections) — `src/core/Shifter.hpp`
 - **.videlFrameShown()** (2 connections) — `src/core/Shifter.hpp`
 - **Shifter::applyShifterBusAlignment()** (2 connections) — `src/core/Shifter.cpp`
 - **Shifter::blankVidelFrame()** (2 connections) — `src/core/Shifter.cpp`
@@ -28,23 +25,26 @@
 - **Shifter::setWakeState()** (2 connections) — `src/core/VideoGlue.cpp`
 - **Shifter::traceSyncWrites()** (2 connections) — `src/core/VideoCounter.cpp`
 - **Shifter::ttVideoCounter()** (2 connections) — `src/core/VideoCounter.cpp`
-- **Geometry** (2 connections)
-- *... and 134 more nodes in this community*
+- **.applyShifterBusAlignment()** (1 connections) — `src/core/Shifter.hpp`
+- **.beforeTtPaletteChange()** (1 connections) — `src/core/Shifter.hpp`
+- **.beforeTtPaletteChange()** (1 connections) — `src/core/Shifter.hpp`
+- **.beginFrame()** (1 connections) — `src/core/Shifter.hpp`
+- *... and 126 more nodes in this community*
 
 ## Relationships
 
-- [Community 46](Community_46.md) (41 shared connections)
-- [Community 169](Community_169.md) (28 shared connections)
+- [Community 46](Community_46.md) (37 shared connections)
+- [Community 803](Community_803.md) (22 shared connections)
 - [Community 186](Community_186.md) (20 shared connections)
-- [Community 118](Community_118.md) (19 shared connections)
-- [Community 803](Community_803.md) (17 shared connections)
-- [Community 319](Community_319.md) (14 shared connections)
-- [Community 6](Community_6.md) (8 shared connections)
-- [Community 272](Community_272.md) (8 shared connections)
+- [Community 118](Community_118.md) (16 shared connections)
+- [Community 573](Community_573.md) (12 shared connections)
+- [Community 560](Community_560.md) (10 shared connections)
+- [Community 10](Community_10.md) (10 shared connections)
+- [Community 272](Community_272.md) (9 shared connections)
 - [Community 292](Community_292.md) (7 shared connections)
-- [Community 170](Community_170.md) (6 shared connections)
+- [Community 621](Community_621.md) (6 shared connections)
+- [Community 396](Community_396.md) (5 shared connections)
 - [Community 155](Community_155.md) (5 shared connections)
-- [Community 396](Community_396.md) (4 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 346 (94%)
-- INFERRED: 21 (6%)
+- EXTRACTED: 332 (94%)
+- INFERRED: 22 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

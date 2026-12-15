@@ -1,31 +1,36 @@
 # Community 722
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
-- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
+- **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
+- **printerApply()** (8 connections) — `src/gui/PrinterWindow.cpp`
+- **.pagePrinter()** (4 connections) — `src/core/Machine.hpp`
+- **printerPagesDefaultDir()** (4 connections) — `src/gui/PrinterWindow.cpp`
+- **App** (3 connections)
 - **Machine** (2 connections)
-- **unique_ptr** (1 connections)
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 750](Community_750.md) (4 shared connections)
-- [Community 153](Community_153.md) (3 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 115](Community_115.md) (1 shared connections)
+- [Community 495](Community_495.md) (1 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/cpu_glue_logic.cpp`
+- `src/core/Machine.hpp`
+- `src/gui/PrinterWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (76%)
-- INFERRED: 4 (24%)
+- EXTRACTED: 14 (64%)
+- INFERRED: 8 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

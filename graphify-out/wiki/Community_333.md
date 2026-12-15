@@ -1,19 +1,17 @@
 # Community 333
 
-> 17 nodes
+> 15 nodes
 
 ## Key Concepts
 
 - **.hash()** (12 connections) — `src/io/GemdosContent.hpp`
 - **Reader** (9 connections) — `src/io/GemdosContent.cpp`
 - **.readAll()** (9 connections) — `src/io/GemdosContent.hpp`
-- **.wrote()** (5 connections) — `src/io/GemdosContent.hpp`
 - **blockHash()** (5 connections) — `src/io/GemdosContent.cpp`
 - **.at()** (4 connections) — `src/io/GemdosContent.cpp`
 - **FILE** (4 connections)
 - **.Reader()** (3 connections) — `src/io/GemdosContent.cpp`
 - **.ok()** (3 connections) — `src/io/GemdosContent.cpp`
-- **blocksFor()** (3 connections) — `src/io/GemdosContent.cpp`
 - **mix()** (3 connections) — `src/io/GemdosContent.cpp`
 - **size_t** (3 connections)
 - **.~Reader()** (1 connections) — `src/io/GemdosContent.cpp`
@@ -24,9 +22,9 @@
 
 ## Relationships
 
-- [Community 392](Community_392.md) (9 shared connections)
-- [Community 750](Community_750.md) (7 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
+- [Community 392](Community_392.md) (8 shared connections)
+- [Community 750](Community_750.md) (5 shared connections)
+- [Community 430](Community_430.md) (1 shared connections)
 
 ## Source Files
 
@@ -35,8 +33,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 38 (88%)
-- INFERRED: 5 (12%)
+- EXTRACTED: 33 (89%)
+- INFERRED: 4 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # App
 
-> God node · 334 connections · `src/gui/App.hpp`
+> God node · 353 connections · `src/gui/App.hpp`
 
 **Community:** [Community 1](Community_1.md)
 
@@ -8,6 +8,7 @@
 
 ### contains
 - App.cpp `EXTRACTED`
+- App.hpp `EXTRACTED`
 - App.hpp `EXTRACTED`
 - HeatKeyOwner `EXTRACTED`
 
@@ -32,7 +33,7 @@
 - gameSet `EXTRACTED`
 - gameSetIndex `EXTRACTED`
 - arrowPresses `EXTRACTED`
-- *…and 211 more `defines` connection(s) not listed (lowest-degree first to go)*
+- *…and 212 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
 - App::applyConfig() `EXTRACTED`
@@ -40,9 +41,9 @@
 - App::applyPeripherals() `EXTRACTED`
 - .switchKioskMode() `EXTRACTED`
 - .netUsbeeApply() `EXTRACTED`
+- .resolvePath() `EXTRACTED`
 - .openWorkstationPreset() `EXTRACTED`
 - App::cdRomApply() `EXTRACTED`
-- .resolvePath() `EXTRACTED`
 - .natApply() `EXTRACTED`
 - .etherApply() `EXTRACTED`
 - .configureWorkstation() `EXTRACTED`
@@ -55,7 +56,7 @@
 - .persistedDomains() `EXTRACTED`
 - App::midiRingApply() `EXTRACTED`
 - .addStateMsg() `EXTRACTED`
-- *…and 24 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 41 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - Config `EXTRACTED`
@@ -77,7 +78,7 @@
 - consumeMachineRequests() `INFERRED`
 - consumeStorageRequests() `INFERRED`
 - consumeUsbNatRequests() `INFERRED`
-- consumeMixMidiRequests() `INFERRED`
+- UiMessage `EXTRACTED`
 - *…and 36 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---

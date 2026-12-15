@@ -1,6 +1,6 @@
 # Community 157
 
-> 41 nodes
+> 39 nodes
 
 ## Key Concepts
 
@@ -16,7 +16,6 @@
 - **case_osk_timing()** (6 connections) — `tools/run_libretro.py`
 - **case_osk_type()** (6 connections) — `tools/run_libretro.py`
 - **case_state_callback_key()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_closed_image()** (5 connections) — `tools/run_libretro.py`
 - **case_osk_help_pause()** (5 connections) — `tools/run_libretro.py`
 - **case_osk_media_menu()** (5 connections) — `tools/run_libretro.py`
 - **case_keyboard_shared_make()** (4 connections) — `tools/run_libretro.py`
@@ -29,13 +28,14 @@
 - **hold()** (2 connections) — `tools/run_libretro.py`
 - **Un bouton et la touche hôte qui se recouvrent ne tapent qu'un seul caractère.** (1 connections) — `tools/run_libretro.py`
 - **Caractères rangés par le programme témoin (la plus longue des copies en RAM).** (1 connections) — `tools/run_libretro.py`
-- *... and 16 more nodes in this community*
+- **Machine (NSTM, sa taille est en tête) et bloc du clavier virtuel d'un état.** (1 connections) — `tools/run_libretro.py`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (22 shared connections)
-- [Community 182](Community_182.md) (6 shared connections)
-- [Community 397](Community_397.md) (3 shared connections)
+- [Community 646](Community_646.md) (21 shared connections)
+- [Community 241](Community_241.md) (6 shared connections)
+- [Community 549](Community_549.md) (4 shared connections)
 - [Community 65](Community_65.md) (2 shared connections)
 
 ## Source Files
@@ -44,7 +44,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 98 (100%)
+- EXTRACTED: 95 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

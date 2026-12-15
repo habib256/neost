@@ -1,12 +1,12 @@
 # Community 232
 
-> 53 nodes
+> 54 nodes
 
 ## Key Concepts
 
 - **CLAUDE.md** (43 connections) — `CLAUDE.md`
-- **TODO.md** (42 connections) — `TODO.md`
-- **CHANGELOG.md** (36 connections) — `CHANGELOG.md`
+- **TODO.md** (43 connections) — `TODO.md`
+- **CHANGELOG.md** (37 connections) — `CHANGELOG.md`
 - **README.md** (23 connections) — `README.md`
 - **TEST_SOFTWARE.md** (19 connections) — `docs/TEST_SOFTWARE.md`
 - **FALCON_BRINGUP.md** (18 connections) — `docs/FALCON_BRINGUP.md`
@@ -29,22 +29,22 @@
 - **LLE_HLE.md** (8 connections) — `docs/LLE_HLE.md`
 - **MFP_IACK_MEASUREMENT.md** (8 connections) — `docs/MFP_IACK_MEASUREMENT.md`
 - **CPU_SWAP_GATE.md** (7 connections) — `docs/CPU_SWAP_GATE.md`
-- *... and 28 more nodes in this community*
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 282](Community_282.md) (5 shared connections)
-- [Community 283](Community_283.md) (5 shared connections)
-- [Community 560](Community_560.md) (4 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 247](Community_247.md) (2 shared connections)
+- [Community 561](Community_561.md) (5 shared connections)
+- [Community 282](Community_282.md) (4 shared connections)
+- [Community 369](Community_369.md) (4 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 268](Community_268.md) (2 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 400](Community_400.md) (1 shared connections)
 - [Community 502](Community_502.md) (1 shared connections)
 - [Community 765](Community_765.md) (1 shared connections)
 - [Community 567](Community_567.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
+- [Community 782](Community_782.md) (1 shared connections)
+- [Community 487](Community_487.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,6 +53,7 @@
 - `DEV.md`
 - `README.md`
 - `TODO.md`
+- `docs/AUDIT_E_078.md`
 - `docs/CASE_STUDIES.md`
 - `docs/CLOSURE_CHANTIER.md`
 - `docs/CPU_SWAP_GATE.md`
@@ -67,11 +68,10 @@
 - `docs/HATARI_MAPPING.md`
 - `docs/HATARI_MEGASTE_AUDIT.md`
 - `docs/HW_VALIDATION.md`
-- `docs/HYPOTHESES_ST.md`
 
 ## Audit Trail
 
-- EXTRACTED: 285 (100%)
+- EXTRACTED: 289 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

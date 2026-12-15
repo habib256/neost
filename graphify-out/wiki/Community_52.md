@@ -1,44 +1,61 @@
 # Community 52
 
-> 17 nodes
+> 55 nodes
 
 ## Key Concepts
 
-- **.setDestinations()** (15 connections) — `src/audio/MidiOutHost.hpp`
-- **SysExJob** (7 connections) — `src/audio/MidiOutHost.cpp`
-- **MidiOutHost::destinations()** (7 connections) — `src/audio/MidiOutHost.cpp`
-- **displayName()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **uniqueId()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **vector** (5 connections)
-- **MidiOutHost::openDestinations()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- **.destinations()** (2 connections) — `src/audio/MidiOutHost.hpp`
-- **string** (2 connections)
-- **Dest** (2 connections)
-- **MIDIObjectRef** (2 connections)
-- **size_t** (1 connections)
-- **HMIDIOUT** (1 connections)
-- **MIDIHDR** (1 connections)
-- **buf** (1 connections) — `src/audio/MidiOutHost.cpp`
-- **h** (1 connections) — `src/audio/MidiOutHost.cpp`
-- **hdr** (1 connections) — `src/audio/MidiOutHost.cpp`
+- **Fdc::updateReadTrack()** (17 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateWriteTrack()** (17 connections) — `src/io/Fdc.cpp`
+- **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
+- **.readTrackStx()** (14 connections) — `src/io/Fdc.hpp`
+- **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
+- **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
+- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
+- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
+- **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
+- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
+- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
+- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
+- **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
+- **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
+- **.readSectorST()** (9 connections) — `src/io/Fdc.hpp`
+- **.bufferSize()** (9 connections) — `src/io/Fdc.hpp`
+- **.readSectorStx()** (8 connections) — `src/io/Fdc.hpp`
+- **.stOverrideFound()** (8 connections) — `src/io/Fdc.hpp`
+- **.bytesPerTrack()** (7 connections) — `src/io/Fdc.hpp`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 44](Community_44.md) (14 shared connections)
-- [Community 464](Community_464.md) (2 shared connections)
-- [Community 93](Community_93.md) (2 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 499](Community_499.md) (62 shared connections)
+- [Community 12](Community_12.md) (55 shared connections)
+- [Community 140](Community_140.md) (7 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 583](Community_583.md) (1 shared connections)
+- [Community 57](Community_57.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
+- [Community 233](Community_233.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.cpp`
-- `src/audio/MidiOutHost.hpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (80%)
-- INFERRED: 8 (20%)
+- EXTRACTED: 208 (74%)
+- INFERRED: 72 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,59 +1,64 @@
 # Community 176
 
-> 28 nodes
+> 42 nodes
 
 ## Key Concepts
 
+- **main()** (101 connections) — `src/headless/main_headless.cpp`
 - **Tracer** (25 connections) — `src/core/Tracer.hpp`
-- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
-- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
+- **YmDump** (11 connections) — `src/headless/YmDump.hpp`
 - **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **.setTracer()** (4 connections) — `src/core/Cpu68k.hpp`
+- **.capture()** (5 connections) — `src/headless/YmDump.hpp`
+- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
+- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
+- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
+- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
+- **.mfpPhaseForSeed()** (3 connections) — `src/core/Machine.hpp`
 - **.close()** (3 connections) — `src/core/Tracer.hpp`
-- **.close()** (3 connections) — `src/core/Tracer.hpp`
-- **.setCpu()** (3 connections) — `src/core/Tracer.hpp`
 - **.~Tracer()** (3 connections) — `src/core/Tracer.hpp`
-- **Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **argFrame()** (3 connections) — `src/headless/main_headless.cpp`
+- **.close()** (2 connections) — `src/core/Tracer.hpp`
 - **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
 - **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
 - **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
 - **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
 - **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
 - **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
-- **writePpm()** (2 connections) — `src/headless/Observe.hpp`
-- **Tracer** (2 connections)
-- **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
-- **string** (1 connections)
-- **FILE** (1 connections)
-- **count_** (1 connections) — `src/core/Tracer.hpp`
-- **cpu_** (1 connections) — `src/core/Tracer.hpp`
-- **f_** (1 connections) — `src/core/Tracer.hpp`
-- **logIrq_** (1 connections) — `src/core/Tracer.hpp`
-- *... and 3 more nodes in this community*
+- **.shapeWrites()** (2 connections) — `src/core/YM2149.hpp`
+- **.YmDump()** (2 connections) — `src/headless/YmDump.hpp`
+- **.save()** (2 connections) — `src/headless/YmDump.hpp`
+- **usage()** (2 connections) — `src/headless/main_headless.cpp`
+- **YM2149** (2 connections)
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 750](Community_750.md) (6 shared connections)
-- [Community 174](Community_174.md) (6 shared connections)
+- [Community 573](Community_573.md) (15 shared connections)
+- [Community 51](Community_51.md) (7 shared connections)
+- [Community 56](Community_56.md) (7 shared connections)
+- [Community 47](Community_47.md) (6 shared connections)
+- [Community 70](Community_70.md) (5 shared connections)
+- [Community 163](Community_163.md) (5 shared connections)
 - [Community 27](Community_27.md) (4 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 220](Community_220.md) (4 shared connections)
+- [Community 633](Community_633.md) (4 shared connections)
+- [Community 185](Community_185.md) (4 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 28](Community_28.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
 - `src/core/Tracer.cpp`
 - `src/core/Tracer.hpp`
-- `src/headless/Observe.hpp`
+- `src/core/YM2149.hpp`
+- `src/headless/YmDump.hpp`
+- `src/headless/main_headless.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (76%)
-- INFERRED: 13 (24%)
+- EXTRACTED: 92 (57%)
+- INFERRED: 69 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

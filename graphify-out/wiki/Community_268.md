@@ -1,60 +1,65 @@
 # Community 268
 
-> 24 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **media_ui_logic.cpp** (20 connections) — `tests/media_ui_logic.cpp`
-- **testAvi()** (10 connections) — `tests/media_ui_logic.cpp`
-- **AviWriter.hpp** (9 connections) — `src/util/AviWriter.hpp`
-- **MediaTitle** (6 connections) — `src/util/MediaTitle.hpp`
-- **testMediaUi()** (6 connections) — `tests/media_ui_logic.cpp`
-- **SettingEntry** (5 connections) — `src/gui/SettingsIndex.hpp`
-- **check()** (5 connections) — `tests/media_ui_logic.cpp`
-- **MediaTitle.hpp** (5 connections) — `src/util/MediaTitle.hpp`
-- **settingMatches()** (4 connections) — `src/gui/SettingsIndex.hpp`
-- **mediaTitle()** (4 connections) — `src/util/MediaTitle.hpp`
-- **le32()** (4 connections) — `tests/media_ui_logic.cpp`
-- **tag()** (4 connections) — `tests/media_ui_logic.cpp`
-- **testSettings()** (4 connections) — `tests/media_ui_logic.cpp`
-- **testTitles()** (4 connections) — `tests/media_ui_logic.cpp`
-- **testGameDisks()** (3 connections) — `tests/media_ui_logic.cpp`
-- **.frames()** (2 connections) — `src/util/AviWriter.hpp`
-- **string** (2 connections)
-- **size_t** (2 connections)
-- **vector** (2 connections)
-- **page** (2 connections) — `src/gui/SettingsIndex.hpp`
-- **label** (1 connections) — `src/gui/SettingsIndex.hpp`
-- **words** (1 connections) — `src/gui/SettingsIndex.hpp`
-- **rest** (1 connections) — `src/util/MediaTitle.hpp`
-- **title** (1 connections) — `src/util/MediaTitle.hpp`
+- **Divergences NeoST ↔ Hatari — inventaire par sous-système** (21 connections) — `docs/HATARI_DIVERGENCES.md`
+- **7. Bus, mémoire, bus error — `Bus.cpp` ↔ `ioMem*.c`, `cpu/memory.c`, `stMemory.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- **.rdMfp()** (7 connections) — `src/core/Bus.hpp`
+- **.rdStePads()** (7 connections) — `src/core/Bus.hpp`
+- **.triggerBusError()** (7 connections) — `src/core/Cpu68k.hpp`
+- **12. CPU 68000 et intégration — `Cpu68k.cpp`, `extern/moira` ↔ `cpu/newcpu.c`, `gencpu.c`, `hatari-glue.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.wrStePads()** (5 connections) — `src/core/Bus.hpp`
+- **10. RTC RP5C15 (Mega ST, Mega STE) — `Rtc.cpp` ↔ `rtc.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **11. FPU MC68881 (Mega STE) — `Fpu.cpp`, `SoftFloatX80.hpp`, `SoftFloatFpsp.hpp`, `SoftFloatDecimal.hpp` ↔ `fpp.c`, `softfloat/`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **14. TOS et configuration — `Machine.cpp` ↔ `tos.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
+- **SCC Z85C30 (Mega STE)** (4 connections) — `docs/MAME_DIVERGENCES.md`
+- **Socle matériel (2026-12-04)** (3 connections) — `docs/FALCON_BRINGUP.md`
+- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **2026-12-10 — Bus errors du TT et du Falcon rejoués, sources de grade A recensées** (2 connections) — `CHANGELOG.md`
+- **Sources et usages dans NeoST** (2 connections) — `docs/HARDWARE_SOURCES.md`
+- **Annexe — où sont passées les anciennes sections** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Verrous du cœur : verdicts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Bilan par sous-système** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (7 shared connections)
-- [Community 325](Community_325.md) (5 shared connections)
-- [Community 750](Community_750.md) (5 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 579](Community_579.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 49](Community_49.md) (7 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 100](Community_100.md) (3 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 232](Community_232.md) (2 shared connections)
+- [Community 140](Community_140.md) (2 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/SettingsIndex.hpp`
-- `src/util/AviWriter.hpp`
-- `src/util/MediaTitle.hpp`
-- `tests/media_ui_logic.cpp`
+- `CHANGELOG.md`
+- `docs/FALCON_BRINGUP.md`
+- `docs/HARDWARE_SOURCES.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/MAME_DIVERGENCES.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 59 (86%)
-- INFERRED: 10 (14%)
+- EXTRACTED: 62 (67%)
+- INFERRED: 31 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

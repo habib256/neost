@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **watchrange_logic.cpp** (35 connections) — `tests/watchrange_logic.cpp`
+- **watchrange_logic.cpp** (34 connections) — `tests/watchrange_logic.cpp`
 - **check()** (16 connections) — `tests/watchrange_logic.cpp`
 - **testWatchRanges()** (16 connections) — `tests/watchrange_logic.cpp`
 - **boot()** (13 connections) — `tests/watchrange_logic.cpp`
@@ -34,14 +34,12 @@
 ## Relationships
 
 - [Community 27](Community_27.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 750](Community_750.md) (2 shared connections)
 - [Community 405](Community_405.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
+- [Community 474](Community_474.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 750](Community_750.md) (1 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
 - [Community 416](Community_416.md) (1 shared connections)
 
 ## Source Files
@@ -50,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 124 (97%)
+- EXTRACTED: 123 (97%)
 - INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 

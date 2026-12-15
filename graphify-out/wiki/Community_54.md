@@ -1,78 +1,70 @@
 # Community 54
 
-> 251 nodes
+> 67 nodes
 
 ## Key Concepts
 
-- **appInit()** (104 connections) — `src/gui/AppInit.cpp`
 - **Frame** (76 connections) — `src/gui/AppLoop.cpp`
-- **App** (55 connections)
-- **consumeMediaRequests()** (54 connections) — `src/gui/AppLoop.cpp`
-- **.machineType()** (52 connections) — `src/core/Machine.hpp`
-- **App::applyConfig()** (43 connections) — `src/gui/App.cpp`
-- **saveConfig()** (41 connections) — `src/gui/App.cpp`
-- **appLoop()** (35 connections) — `src/gui/AppLoop.cpp`
-- **drawDesktopChrome()** (33 connections) — `src/gui/AppLoop.cpp`
 - **consumeProfileRequests()** (31 connections) — `src/gui/AppLoop.cpp`
-- **.mountedPath()** (26 connections) — `src/io/Fdc.hpp`
-- **drawMenuBar()** (25 connections) — `src/gui/AppLoop.cpp`
-- **drawStatusBar()** (24 connections) — `src/gui/AppLoop.cpp`
-- **appShutdown()** (22 connections) — `src/gui/AppLoop.cpp`
-- **applyRequests()** (21 connections) — `src/gui/AppLoop.cpp`
-- **runKioskMenu()** (20 connections) — `src/gui/AppLoop.cpp`
-- **string** (20 connections)
-- **resolveData()** (18 connections) — `src/gui/App.cpp`
-- **machineName()** (17 connections) — `src/core/MachineType.hpp`
-- **drawSideWindows()** (17 connections) — `src/gui/AppLoop.cpp`
-- **.colorMonitor()** (16 connections) — `src/io/Mfp.hpp`
-- **paletteCommands()** (16 connections) — `src/gui/AppLoop.cpp`
-- **toggleRecording()** (16 connections) — `src/gui/AppLoop.cpp`
-- **present()** (16 connections) — `src/gui/LevelsWindow.cpp`
-- **drawOverlays()** (15 connections) — `src/gui/AppLoop.cpp`
-- *... and 226 more nodes in this community*
+- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
+- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
+- **.enabled()** (12 connections) — `src/io/Ne2000.hpp`
+- **consumeConfigRequests()** (12 connections) — `src/gui/AppLoop.cpp`
+- **consumeUsbNatRequests()** (12 connections) — `src/gui/AppLoop.cpp`
+- **consumeMixMidiRequests()** (11 connections) — `src/gui/AppLoop.cpp`
+- **.etherApply()** (10 connections) — `src/gui/App.hpp`
+- **.natApply()** (10 connections) — `src/gui/App.hpp`
+- **.netUsbeeEnabled()** (9 connections) — `src/core/Machine.hpp`
+- **consumeSynthRequests()** (9 connections) — `src/gui/AppLoop.cpp`
+- **.setLoopback()** (8 connections) — `src/io/MidiAcia.hpp`
+- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
+- **consumeSerialNetRequests()** (8 connections) — `src/gui/AppLoop.cpp`
+- **.persistedDomains()** (6 connections) — `src/gui/App.hpp`
+- **.setMtcRate()** (6 connections) — `src/audio/MidiOutHost.hpp`
+- **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
+- **.disableEtherNec()** (6 connections) — `src/core/Machine.hpp`
+- **.setLeadMs()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **sameHostFile()** (5 connections) — `src/gui/AppLoop.cpp`
+- **.setMixGains()** (4 connections) — `src/audio/Audio.hpp`
+- **.setPortBDacGain()** (4 connections) — `src/core/YM2149.hpp`
+- **string** (2 connections)
+- **Câble de bouclage MIDI débranché par défaut — Cubase Lite charge ses morceaux (2026-08-21)** (2 connections) — `CHANGELOG.md`
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (105 shared connections)
-- [Community 187](Community_187.md) (55 shared connections)
-- [Community 10](Community_10.md) (40 shared connections)
-- [Community 136](Community_136.md) (39 shared connections)
-- [Community 223](Community_223.md) (26 shared connections)
-- [Community 226](Community_226.md) (26 shared connections)
-- [Community 94](Community_94.md) (26 shared connections)
-- [Community 174](Community_174.md) (25 shared connections)
-- [Community 1](Community_1.md) (25 shared connections)
-- [Community 47](Community_47.md) (25 shared connections)
-- [Community 545](Community_545.md) (25 shared connections)
-- [Community 195](Community_195.md) (21 shared connections)
+- [Community 226](Community_226.md) (27 shared connections)
+- [Community 541](Community_541.md) (16 shared connections)
+- [Community 573](Community_573.md) (13 shared connections)
+- [Community 141](Community_141.md) (12 shared connections)
+- [Community 1](Community_1.md) (10 shared connections)
+- [Community 51](Community_51.md) (7 shared connections)
+- [Community 183](Community_183.md) (7 shared connections)
+- [Community 633](Community_633.md) (7 shared connections)
+- [Community 47](Community_47.md) (6 shared connections)
+- [Community 40](Community_40.md) (6 shared connections)
+- [Community 212](Community_212.md) (5 shared connections)
+- [Community 44](Community_44.md) (5 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/CASE_STUDIES.md`
 - `src/audio/Audio.hpp`
-- `src/audio/DriveSound.hpp`
 - `src/audio/MidiOutHost.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
 - `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/Rewind.hpp`
 - `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
 - `src/gui/App.hpp`
-- `src/gui/AppConfig.hpp`
-- `src/gui/AppInit.cpp`
 - `src/gui/AppLoop.cpp`
-- `src/gui/ConfigWindow.cpp`
-- `src/gui/HeatMapHarness.cpp`
-- `src/gui/HelpWindows.cpp`
-- `src/gui/InputCallbacks.cpp`
-- `src/gui/JoyMap.cpp`
+- `src/io/MidiAcia.hpp`
+- `src/io/Ne2000.hpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 604 (45%)
-- INFERRED: 753 (55%)
+- EXTRACTED: 142 (57%)
+- INFERRED: 108 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

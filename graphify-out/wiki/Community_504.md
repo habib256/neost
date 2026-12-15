@@ -1,6 +1,6 @@
 # Community 504
 
-> 57 nodes
+> 56 nodes
 
 ## Key Concepts
 
@@ -19,7 +19,6 @@
 - **NfArgs** (5 connections)
 - **Clip** (4 connections) — `src/core/NatFeats.hpp`
 - **.reset()** (4 connections) — `src/core/NfHostFs.hpp`
-- **.enableVdi()** (3 connections) — `src/core/NatFeats.hpp`
 - **.invoke()** (3 connections) — `src/core/NatFeats.hpp`
 - **toGuest()** (3 connections) — `src/core/NatFeats.cpp`
 - **speed** (3 connections) — `src/core/NatFeats.hpp`
@@ -29,22 +28,23 @@
 - **NfVdi** (2 connections) — `src/core/NatFeats.hpp`
 - **.irq()** (2 connections) — `src/core/NatFeats.hpp`
 - **.operator[]()** (2 connections) — `src/core/NfArgs.hpp`
-- *... and 32 more nodes in this community*
+- **getText** (2 connections) — `src/core/NatFeats.hpp`
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (13 shared connections)
+- [Community 750](Community_750.md) (17 shared connections)
 - [Community 79](Community_79.md) (7 shared connections)
-- [Community 750](Community_750.md) (5 shared connections)
 - [Community 58](Community_58.md) (4 shared connections)
-- [Community 136](Community_136.md) (4 shared connections)
 - [Community 27](Community_27.md) (3 shared connections)
 - [Community 291](Community_291.md) (2 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 640](Community_640.md) (2 shared connections)
+- [Community 89](Community_89.md) (2 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 - [Community 88](Community_88.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 537](Community_537.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 470](Community_470.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 89 (72%)
-- INFERRED: 34 (28%)
+- EXTRACTED: 88 (73%)
+- INFERRED: 33 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

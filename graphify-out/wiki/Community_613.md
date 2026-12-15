@@ -1,35 +1,38 @@
 # Community 613
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **main()** (8 connections) — `tests/nat_backend_test.cpp`
-- **nat_backend_test.cpp** (6 connections) — `tests/nat_backend_test.cpp`
-- **.recv()** (4 connections) — `src/net/NatBackend.hpp`
-- **.send()** (3 connections) — `src/net/NatBackend.hpp`
-- **check()** (2 connections) — `tests/nat_backend_test.cpp`
-- **vector** (1 connections)
-- **natpacket** (1 connections)
-- **socketcompat** (1 connections)
+- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **DateTime** (2 connections)
+- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **Rtc** (1 connections)
 
 ## Relationships
 
-- [Community 40](Community_40.md) (3 shared connections)
-- [Community 174](Community_174.md) (3 shared connections)
-- [Community 461](Community_461.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 750](Community_750.md) (1 shared connections)
+- [Community 177](Community_177.md) (4 shared connections)
+- [Community 167](Community_167.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.hpp`
-- `tests/nat_backend_test.cpp`
+- `tests/rtc_long_elapsed_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (72%)
-- INFERRED: 5 (28%)
+- EXTRACTED: 17 (65%)
+- INFERRED: 9 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

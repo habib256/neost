@@ -1,45 +1,57 @@
 # Community 350
 
-> 22 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Timing** (23 connections) — `src/core/VideoGlue.hpp`
-- **stTiming()** (2 connections) — `src/core/VideoGlue.hpp`
-- **Hbl_Pos_Hi** (1 connections) — `src/core/VideoGlue.hpp`
-- **Hbl_Pos_Low_50** (1 connections) — `src/core/VideoGlue.hpp`
-- **Hbl_Pos_Low_60** (1 connections) — `src/core/VideoGlue.hpp`
-- **HBlank_Off_Low_50** (1 connections) — `src/core/VideoGlue.hpp`
-- **HBlank_Off_Low_60** (1 connections) — `src/core/VideoGlue.hpp`
-- **HDE_Off_Hi** (1 connections) — `src/core/VideoGlue.hpp`
-- **HDE_Off_Low_50** (1 connections) — `src/core/VideoGlue.hpp`
-- **HDE_Off_Low_60** (1 connections) — `src/core/VideoGlue.hpp`
-- **HDE_On_Hi** (1 connections) — `src/core/VideoGlue.hpp`
-- **HDE_On_Low_50** (1 connections) — `src/core/VideoGlue.hpp`
-- **HDE_On_Low_60** (1 connections) — `src/core/VideoGlue.hpp`
-- **HSync_Off_Off_Low** (1 connections) — `src/core/VideoGlue.hpp`
-- **HSync_On_Off_Low** (1 connections) — `src/core/VideoGlue.hpp`
-- **inc** (1 connections) — `src/core/VideoGlue.hpp`
-- **Line_Set_Pal** (1 connections) — `src/core/VideoGlue.hpp`
-- **Preload_Start_Hi** (1 connections) — `src/core/VideoGlue.hpp`
-- **Preload_Start_Low_50** (1 connections) — `src/core/VideoGlue.hpp`
-- **Preload_Start_Low_60** (1 connections) — `src/core/VideoGlue.hpp`
-- **RemoveBottomBorder_Pos** (1 connections) — `src/core/VideoGlue.hpp`
-- **RemoveTopBorder_Pos** (1 connections) — `src/core/VideoGlue.hpp`
+- **TosInfo** (20 connections) — `src/core/TosChoice.hpp`
+- **drawRomsWindow()** (13 connections) — `src/gui/RomsWindow.cpp`
+- **tosRunsMachine()** (12 connections) — `src/core/TosChoice.cpp`
+- **chosen()** (7 connections) — `src/gui/RomsWindow.cpp`
+- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
+- **pickMachineForTos()** (5 connections) — `src/core/TosChoice.cpp`
+- **Terminal sobre ; la page ROM choisit le modèle (2026-11-13)** (4 connections) — `CHANGELOG.md`
+- **refillThreshold()** (3 connections) — `src/core/Pacing.hpp`
+- **versionRank()** (3 connections) — `src/core/TosChoice.cpp`
+- **fadeStereo()** (2 connections) — `src/core/Pacing.hpp`
+- **firmwareRow()** (2 connections) — `src/gui/RomsWindow.cpp`
+- **vector** (1 connections)
+- **size_t** (1 connections)
+- **country** (1 connections) — `src/core/TosChoice.hpp`
+- **emuTos** (1 connections) — `src/core/TosChoice.hpp`
+- **ntsc** (1 connections) — `src/core/TosChoice.hpp`
+- **size** (1 connections) — `src/core/TosChoice.hpp`
+- **ver** (1 connections) — `src/core/TosChoice.hpp`
+- **App** (1 connections)
+- **ConfigUi** (1 connections)
 
 ## Relationships
 
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
+- [Community 447](Community_447.md) (5 shared connections)
+- [Community 474](Community_474.md) (5 shared connections)
+- [Community 212](Community_212.md) (4 shared connections)
+- [Community 37](Community_37.md) (4 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 750](Community_750.md) (4 shared connections)
+- [Community 461](Community_461.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
+- [Community 551](Community_551.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/VideoGlue.hpp`
+- `CHANGELOG.md`
+- `src/core/Pacing.hpp`
+- `src/core/TosChoice.cpp`
+- `src/core/TosChoice.hpp`
+- `src/gui/RomsWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 46 (73%)
+- INFERRED: 17 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

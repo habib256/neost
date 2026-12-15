@@ -1,52 +1,50 @@
 # Community 487
 
-> 20 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **.atariNames()** (10 connections) — `src/io/GemdosHd.hpp`
-- **ParentDirTime** (9 connections) — `src/io/GemdosHd.cpp`
-- **determineMaxPartitions()** (9 connections) — `src/io/GemdosHd.cpp`
-- **.matchHostDirEntry()** (8 connections) — `src/io/GemdosHd.hpp`
-- **dirExists()** (4 connections) — `src/io/GemdosHd.cpp`
-- **closedir** (4 connections) — `src/libretro/libretro.h`
-- **opendir** (4 connections) — `src/libretro/libretro.h`
-- **readdir** (4 connections) — `src/libretro/libretro.h`
-- **host2atari()** (3 connections) — `src/io/GemdosHd.cpp`
-- **Sur macOS, un fichier accentué du lecteur GEMDOS était introuvable (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **.ParentDirTime()** (2 connections) — `src/io/GemdosHd.cpp`
-- **.~ParentDirTime()** (1 connections) — `src/io/GemdosHd.cpp`
-- **.operator=()** (1 connections) — `src/io/GemdosHd.cpp`
-- **file_time_type** (1 connections)
-- **pair** (1 connections)
-- **path** (1 connections)
-- **vector** (1 connections)
-- **dir_** (1 connections) — `src/io/GemdosHd.cpp`
-- **ok_** (1 connections) — `src/io/GemdosHd.cpp`
-- **time_** (1 connections) — `src/io/GemdosHd.cpp`
+- **Machine::onHbl()** (24 connections) — `src/core/Machine.cpp`
+- **kHblOff()** (7 connections) — `src/core/Machine.cpp`
+- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.videlVblAt()** (4 connections) — `src/core/Shifter.hpp`
+- **.videlLiveLines()** (3 connections) — `src/core/Shifter.hpp`
+- **.videlStartLine()** (3 connections) — `src/core/Shifter.hpp`
+- **Audit de cartographie Hatari ↔ NeoST — tables du 2026-07-08 (archive)** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **docs/HATARI_DIVERGENCES.md** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.retimeVidelLine_()** (2 connections) — `src/core/Machine.hpp`
+- **Commentaires code (signalés au passage)** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **DEV.md** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **CHANGELOG.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **docs/CYCLE_ACCURACY.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **TODO.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 
 ## Relationships
 
-- [Community 200](Community_200.md) (14 shared connections)
-- [Community 211](Community_211.md) (3 shared connections)
-- [Community 17](Community_17.md) (2 shared connections)
-- [Community 381](Community_381.md) (2 shared connections)
-- [Community 705](Community_705.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 75](Community_75.md) (1 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 5](Community_5.md) (4 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 272](Community_272.md) (2 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 474](Community_474.md) (2 shared connections)
+- [Community 803](Community_803.md) (2 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
+- [Community 45](Community_45.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
-- `src/libretro/libretro.h`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (70%)
-- INFERRED: 14 (30%)
+- EXTRACTED: 22 (44%)
+- INFERRED: 28 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,10 +1,10 @@
 # Community 480
 
-> 19 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Sources de test relevées sur le fer** (11 connections) — `docs/HARDWARE_SOURCES.md`
+- **Sources de test relevées sur le fer** (12 connections) — `docs/HARDWARE_SOURCES.md`
 - **Pour le TT et le Falcon, le débit mémoire est le seul juge du fer** (4 connections) — `docs/HARDWARE_SOURCES.md`
 - **Trois relevés ST/STE nouveaux départagent déjà NeoST et Hatari** (4 connections) — `docs/HARDWARE_SOURCES.md`
 - **Relevés recueillis dans les fils (2026-12-10)** (3 connections) — `docs/HARDWARE_SOURCES.md`
@@ -15,6 +15,7 @@
 - **CENTEK, GemBench et les notes de crossbar.c** (1 connections) — `docs/HARDWARE_SOURCES.md`
 - **Conclusion** (1 connections) — `docs/HARDWARE_SOURCES.md`
 - **CoreMark de Christian Zietz, le plus facile à lancer** (1 connections) — `docs/HARDWARE_SOURCES.md`
+- **Dossier de mesure Falcon et STE** (1 connections) — `docs/HARDWARE_SOURCES.md`
 - **HWTST de Paulo Simoes (ljbk)** (1 connections) — `docs/HARDWARE_SOURCES.md`
 - **Le CPU nu plafonne au grade D** (1 connections) — `docs/HARDWARE_SOURCES.md`
 - **Le hardscroll de 4 px de Paulo Simoes, relevé sur deux STF** (1 connections) — `docs/HARDWARE_SOURCES.md`
@@ -26,9 +27,9 @@
 
 ## Relationships
 
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 558](Community_558.md) (1 shared connections)
+- [Community 268](Community_268.md) (1 shared connections)
 
 ## Source Files
 
@@ -36,7 +37,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 20 (95%)
+- EXTRACTED: 21 (95%)
 - INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 

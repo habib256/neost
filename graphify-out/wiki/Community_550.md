@@ -1,32 +1,37 @@
 # Community 550
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **DateTime** (2 connections)
-- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **Rtc** (1 connections)
+- **Rig** (12 connections) — `tests/midi_irq_timing_logic.cpp`
+- **.due()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
+- **.run()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
+- **Mfp** (1 connections)
+- **MidiAcia** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **live** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **mfp** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **midi** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **scheduler** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **sourceAvailable** (1 connections) — `tests/midi_irq_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 472](Community_472.md) (2 shared connections)
+- [Community 735](Community_735.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/rtc_long_elapsed_logic.cpp`
+- `tests/midi_irq_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 13 (81%)
+- INFERRED: 3 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

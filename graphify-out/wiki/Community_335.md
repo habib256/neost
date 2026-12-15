@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **NeoST 0.7.7 — Atari ST, STE, TT030 and Falcon030 Emulator** (13 connections) — `README.md`
+- **NeoST 0.7.8 — Atari ST, STE, TT030 and Falcon030 Emulator** (13 connections) — `README.md`
 - **Try it** (5 connections) — `README.md`
 - **Using it** (2 connections) — `README.md`
 - **Build it** (1 connections) — `README.md`

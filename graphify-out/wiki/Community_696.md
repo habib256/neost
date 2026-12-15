@@ -1,29 +1,27 @@
 # Community 696
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **After** (9 connections) — `src/io/Fpu.hpp`
-- **CtrlIn** (1 connections) — `src/io/Fpu.hpp`
-- **GenOp** (1 connections) — `src/io/Fpu.hpp`
-- **MovemIn** (1 connections) — `src/io/Fpu.hpp`
-- **MoveOutDone** (1 connections) — `src/io/Fpu.hpp`
-- **None** (1 connections) — `src/io/Fpu.hpp`
-- **RestoreIn** (1 connections) — `src/io/Fpu.hpp`
+- **Discipline de release — NeoST** (6 connections) — `docs/RELEASE.md`
+- **Ce que la machine vérifie déjà** (1 connections) — `docs/RELEASE.md`
+- **Ce qui BLOQUE encore une release publique** (1 connections) — `docs/RELEASE.md`
+- **Dossiers des versions passées** (1 connections) — `docs/RELEASE.md`
+- **La procédure** (1 connections) — `docs/RELEASE.md`
+- **Pourquoi ce fichier** (1 connections) — `docs/RELEASE.md`
 
 ## Relationships
 
-- [Community 153](Community_153.md) (2 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `docs/RELEASE.md`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

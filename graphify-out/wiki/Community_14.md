@@ -1,68 +1,68 @@
 # Community 14
 
-> 220 nodes
+> 216 nodes
 
 ## Key Concepts
 
 - **Bus** (347 connections) — `src/core/Bus.hpp`
 - **.videl()** (27 connections) — `src/core/Bus.hpp`
 - **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
 - **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
-- **cpuFastLimit()** (11 connections) — `src/core/Bus.hpp`
-- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
+- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
+- **.ioAccessWidth()** (10 connections) — `src/core/Bus.hpp`
 - **.mmioSlotFor()** (9 connections) — `src/core/Bus.hpp`
 - **.rdDsp()** (9 connections) — `src/core/Bus.hpp`
 - **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
 - **.aciaOddByteIsChipCycle()** (8 connections) — `src/core/Bus.hpp`
 - **.wrDsp()** (8 connections) — `src/core/Bus.hpp`
+- **Architecture** (8 connections) — `DEV.md`
+- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
 - **MmioSlot** (7 connections) — `src/core/Bus.hpp`
 - **FalconMonitor** (7 connections) — `src/core/Bus.hpp`
+- **.setHeatSink()** (7 connections) — `src/core/Bus.hpp`
 - **IoBlock** (6 connections) — `src/core/Bus.hpp`
 - **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
 - **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
 - **.wrCrossbar()** (6 connections) — `src/core/Bus.hpp`
 - **.wrVidel()** (6 connections) — `src/core/Bus.hpp`
-- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
-- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
-- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
-- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
-- **.active()** (6 connections) — `src/core/FalconTrace.hpp`
-- **HeatPause** (5 connections) — `src/core/Bus.hpp`
-- **MmioRange** (5 connections) — `src/core/Bus.hpp`
-- *... and 195 more nodes in this community*
+- **.read8()** (6 connections) — `src/io/MidiAcia.hpp`
+- **.renderTtLine()** (6 connections) — `src/core/Shifter.hpp`
+- **.megaSteReset()** (6 connections) — `src/core/Bus.hpp`
+- *... and 191 more nodes in this community*
 
 ## Relationships
 
-- [Community 49](Community_49.md) (59 shared connections)
-- [Community 405](Community_405.md) (38 shared connections)
-- [Community 757](Community_757.md) (21 shared connections)
-- [Community 136](Community_136.md) (18 shared connections)
-- [Community 9](Community_9.md) (18 shared connections)
-- [Community 187](Community_187.md) (14 shared connections)
-- [Community 27](Community_27.md) (14 shared connections)
-- [Community 24](Community_24.md) (8 shared connections)
-- [Community 545](Community_545.md) (8 shared connections)
-- [Community 292](Community_292.md) (7 shared connections)
-- [Community 140](Community_140.md) (7 shared connections)
-- [Community 627](Community_627.md) (6 shared connections)
+- [Community 49](Community_49.md) (104 shared connections)
+- [Community 405](Community_405.md) (19 shared connections)
+- [Community 27](Community_27.md) (16 shared connections)
+- [Community 9](Community_9.md) (15 shared connections)
+- [Community 187](Community_187.md) (12 shared connections)
+- [Community 28](Community_28.md) (10 shared connections)
+- [Community 474](Community_474.md) (8 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 782](Community_782.md) (6 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 268](Community_268.md) (6 shared connections)
+- [Community 133](Community_133.md) (6 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `DEV.md`
+- `src/core/BitmapView.cpp`
 - `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/CartDevice.hpp`
-- `src/core/Cpu68k.hpp`
 - `src/core/FalconTrace.hpp`
-- `src/core/MachineType.hpp`
+- `src/core/MmuGlue.hpp`
+- `src/core/Shifter.hpp`
 - `src/io/Dsp56001.hpp`
-- `src/io/TtRtc.hpp`
+- `src/io/MidiAcia.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 457 (73%)
-- INFERRED: 165 (27%)
+- EXTRACTED: 450 (71%)
+- INFERRED: 185 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

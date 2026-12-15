@@ -1,37 +1,46 @@
 # Community 560
 
-> 9 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **RELEASES_PASSEES.md** (8 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **0.6.3.md** (2 connections) — `docs/release-notes/0.6.3.md`
-- **0.6.4.md** (2 connections) — `docs/release-notes/0.6.4.md`
-- **0.6.5.md** (2 connections) — `docs/release-notes/0.6.5.md`
-- **0.7.0.md** (2 connections) — `docs/release-notes/0.7.0.md`
-- **0.7.2.md** (2 connections) — `docs/release-notes/0.7.2.md`
-- **NeoST 0.6.3 — NetUSBee USB and built-in networking** (1 connections) — `docs/release-notes/0.6.3.md`
-- **NeoST 0.6.4** (1 connections) — `docs/release-notes/0.6.4.md`
-- **NeoST 0.6.5** (1 connections) — `docs/release-notes/0.6.5.md`
+- **.recordColorWrite()** (9 connections) — `src/core/Shifter.hpp`
+- **liveFrameClock_** (9 connections) — `src/core/Shifter.hpp`
+- **Shifter::fetchWindowFrom()** (6 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::recordSyncWrite()** (6 connections) — `src/core/VideoGlue.cpp`
+- **.realLinePos()** (5 connections) — `src/core/Shifter.hpp`
+- **Shifter::outsideHorizontalDe()** (5 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::writeShifterRes()** (5 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::datedResWriteCycle()** (4 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::syncCpuBus()** (4 connections) — `src/core/Shifter.cpp`
+- **.datedResWriteCycle()** (3 connections) — `src/core/Shifter.hpp`
+- **.setStopInc()** (2 connections) — `src/core/Shifter.hpp`
+- **2026-12-10 — Tests BLiTTER de Cyprian : six sur six au pixel, bloquants de release** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (4 shared connections)
-- [Community 369](Community_369.md) (1 shared connections)
+- [Community 5](Community_5.md) (10 shared connections)
+- [Community 573](Community_573.md) (7 shared connections)
+- [Community 803](Community_803.md) (4 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 118](Community_118.md) (3 shared connections)
+- [Community 474](Community_474.md) (2 shared connections)
+- [Community 272](Community_272.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/RELEASES_PASSEES.md`
-- `docs/release-notes/0.6.3.md`
-- `docs/release-notes/0.6.4.md`
-- `docs/release-notes/0.6.5.md`
-- `docs/release-notes/0.7.0.md`
-- `docs/release-notes/0.7.2.md`
+- `CHANGELOG.md`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 28 (60%)
+- INFERRED: 19 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,29 +1,33 @@
 # Community 694
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Comparaison des cœurs libretro** (7 connections) — `docs/LIBRETRO.md`
-- **Bureau sur Mega STE, TT et Falcon** (1 connections) — `docs/LIBRETRO.md`
-- **Configuration matérielle par liste** (1 connections) — `docs/LIBRETRO.md`
-- **Mesure sur Atari ST** (1 connections) — `docs/LIBRETRO.md`
-- **Récupération après arrêt du CPU** (1 connections) — `docs/LIBRETRO.md`
-- **Réglages de la souris relative** (1 connections) — `docs/LIBRETRO.md`
-- **État de réveil vidéo ST** (1 connections) — `docs/LIBRETRO.md`
+- **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
+- **.claimsFpu()** (2 connections) — `src/core/Bus.hpp`
+- **3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache** (2 connections) — `TODO.md`
+- **3.1 GLUE, MMU, Shifter — vidéo et bus** (1 connections) — `TODO.md`
+- **3.2 MFP 68901** (1 connections) — `TODO.md`
+- **3.3 Blitter** (1 connections) — `TODO.md`
+- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (1 connections) — `TODO.md`
+- **3.8 TOS, GEMDOS, cartouche** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 545](Community_545.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/LIBRETRO.md`
+- `TODO.md`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

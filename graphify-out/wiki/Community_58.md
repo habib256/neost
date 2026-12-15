@@ -35,16 +35,14 @@
 
 - [Community 88](Community_88.md) (9 shared connections)
 - [Community 504](Community_504.md) (4 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
+- [Community 750](Community_750.md) (4 shared connections)
+- [Community 704](Community_704.md) (2 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
 - [Community 159](Community_159.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 750](Community_750.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 

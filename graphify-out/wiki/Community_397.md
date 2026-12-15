@@ -1,42 +1,60 @@
 # Community 397
 
-> 17 nodes
+> 88 nodes
 
 ## Key Concepts
 
-- **state_diff()** (14 connections) — `tools/run_libretro.py`
-- **case_state_audio_phase()** (5 connections) — `tools/run_libretro.py`
-- **case_state_input_edges()** (5 connections) — `tools/run_libretro.py`
-- **case_state_touch_replay()** (5 connections) — `tools/run_libretro.py`
-- **case_state_line_a_lookup()** (4 connections) — `tools/run_libretro.py`
-- **case_state_save_dir_form()** (4 connections) — `tools/run_libretro.py`
-- **state_tail()** (3 connections) — `tools/run_libretro.py`
-- **next_blocks()** (1 connections) — `tools/run_libretro.py`
-- **press()** (1 connections) — `tools/run_libretro.py`
-- **replay()** (1 connections) — `tools/run_libretro.py`
-- **Dossier des sauvegardes sous une forme non normale (« …/saves/. » ici ; sous…** (1 connections) — `tools/run_libretro.py`
-- **Un toucher avant une reprise d'état ne change pas la trame rejouée : le…** (1 connections) — `tools/run_libretro.py`
-- **Le tableau Line-A du bureau se cherche dans la RAM à chaque appel : une copie…** (1 connections) — `tools/run_libretro.py`
-- **Tiroir et fraction d'échantillon portés en fin d'état.** (1 connections) — `tools/run_libretro.py`
-- **Ce qui diffère entre deux états : la machine (NSTM) ou la fin du tampon.** (1 connections) — `tools/run_libretro.py`
-- **La fraction d'échantillon au moment de la sauvegarde survit au retour arrière.** (1 connections) — `tools/run_libretro.py`
-- **Les entrées passent au ST par leurs fronts : un état porte ceux que…** (1 connections) — `tools/run_libretro.py`
+- **HeatMapView.hpp** (49 connections) — `src/core/HeatMapView.hpp`
+- **Options** (18 connections) — `src/core/HeatMapView.hpp`
+- **ScreenGeometry** (11 connections) — `src/core/HeatMapView.hpp`
+- **RegionSpan** (10 connections) — `src/core/HeatMapView.hpp`
+- **NamedRange** (10 connections) — `src/core/HeatMapView.hpp`
+- **ScreenSpot** (9 connections) — `src/core/HeatMapView.hpp`
+- **AxisLabel** (8 connections) — `src/core/HeatMapView.hpp`
+- **ComposeStats** (8 connections) — `src/core/HeatMapView.hpp`
+- **MapKey** (7 connections) — `src/core/HeatMapView.hpp`
+- **ExportType** (6 connections) — `src/core/HeatMapView.hpp`
+- **screenCells()** (5 connections) — `src/core/HeatMapView.cpp`
+- **Rgb** (4 connections) — `src/core/HeatMapView.hpp`
+- **CellSpan** (4 connections) — `src/core/HeatMapView.hpp`
+- **WatchSpan** (4 connections) — `src/core/HeatMapView.hpp`
+- **ageText()** (3 connections) — `src/core/HeatMapView.cpp`
+- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
+- **string** (3 connections)
+- **.operator[]()** (2 connections) — `src/core/HeatMapView.hpp`
+- **registerRegion()** (2 connections) — `src/core/HeatMapView.hpp`
+- **Bus** (1 connections) — `src/core/HeatMapView.hpp`
+- **focus** (1 connections) — `src/core/HeatMapView.hpp`
+- **moved** (1 connections) — `src/core/HeatMapView.hpp`
+- **row** (1 connections) — `src/core/HeatMapView.hpp`
+- **seg** (1 connections) — `src/core/HeatMapView.hpp`
+- **tick** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 63 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (12 shared connections)
-- [Community 157](Community_157.md) (3 shared connections)
-- [Community 80](Community_80.md) (2 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
+- [Community 18](Community_18.md) (15 shared connections)
+- [Community 745](Community_745.md) (14 shared connections)
+- [Community 36](Community_36.md) (7 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 221](Community_221.md) (3 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 750](Community_750.md) (2 shared connections)
+- [Community 169](Community_169.md) (2 shared connections)
+- [Community 146](Community_146.md) (2 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 699](Community_699.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 142 (97%)
+- INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

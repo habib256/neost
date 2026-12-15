@@ -1,11 +1,17 @@
 # Community 561
 
-> 19 nodes
+> 29 nodes
 
 ## Key Concepts
 
 - **A. CONSTATS UTILES** (16 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- **STEEM_DIVERGENCES.md** (11 connections) — `docs/STEEM_DIVERGENCES.md`
 - **son_fdc_ikbd.md** (5 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- **Steem SSE, second témoin** (5 connections) — `docs/STEEM_DIVERGENCES.md`
+- **A4. READ TRACK : le premier $A1 d'une synchro ne se relit jamais $A1** (3 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- **mfp_cpu_blitter.md** (2 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **video.md** (2 connections) — `docs/archive/steem-4.2.1/video.md`
+- **Comparer les images** (2 connections) — `docs/STEEM_DIVERGENCES.md`
 - **A10. Mixage LMC1992 = 00 : trois comportements** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
 - **A11. Horloge du YM et du WD1772 sur STE : oscillateur à 8 010 613 Hz** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
 - **A12. Type I : délai avant exécution** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
@@ -23,20 +29,29 @@
 - **B. CONCORDANCES STEEM + NEOST CONTRE HATARI (déjà tranchées, renfort [D])** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
 - **C. DÉJÀ TRANCHÉ OU SANS SUITE** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
 - **Steem SSE 4.2.1 (r1514) ↔ NeoST ↔ Hatari 36a8acf0 — son, disquette, clavier (2026-12-12)** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 283](Community_283.md) (1 shared connections)
+- [Community 232](Community_232.md) (5 shared connections)
+- [Community 222](Community_222.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
 - [Community 671](Community_671.md) (1 shared connections)
+- [Community 283](Community_283.md) (1 shared connections)
+- [Community 161](Community_161.md) (1 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/STEEM_DIVERGENCES.md`
+- `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
 - `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- `docs/archive/steem-4.2.1/video.md`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 37 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

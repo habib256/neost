@@ -1,6 +1,6 @@
 # Community 116
 
-> 56 nodes
+> 55 nodes
 
 ## Key Concepts
 
@@ -17,34 +17,34 @@
 - **charconv** (6 connections)
 - **DateTime** (5 connections)
 - **.rdFalconNvram()** (4 connections) — `src/core/Bus.hpp`
-- **.wrFalconNvram()** (4 connections) — `src/core/Bus.hpp`
 - **.loadBatteryImage()** (4 connections) — `src/io/FalconNvram.hpp`
 - **daysFromCivil()** (4 connections) — `src/io/FalconNvram.cpp`
 - **fromLinear()** (4 connections) — `src/io/FalconNvram.cpp`
 - **linearSecond()** (4 connections) — `src/io/FalconNvram.cpp`
+- **.restartSecond()** (3 connections) — `src/io/Rtc.hpp`
 - **FalconNvram::batteryImage()** (3 connections) — `src/io/FalconNvram.cpp`
 - **FalconNvram::factoryImage()** (3 connections) — `src/io/FalconNvram.cpp`
 - **FalconNvram::running()** (3 connections) — `src/io/FalconNvram.cpp`
-- **.select()** (3 connections) — `src/io/FalconNvram.hpp`
 - **.secondCycles()** (3 connections) — `src/io/Rtc.hpp`
 - **civilFromDays()** (3 connections) — `src/io/FalconNvram.cpp`
 - **sunday()** (3 connections) — `src/io/FalconNvram.cpp`
-- *... and 31 more nodes in this community*
+- **.decode()** (2 connections) — `src/io/FalconNvram.hpp`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 24](Community_24.md) (8 shared connections)
-- [Community 177](Community_177.md) (7 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
+- [Community 177](Community_177.md) (10 shared connections)
+- [Community 187](Community_187.md) (7 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 481](Community_481.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 464](Community_464.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 - [Community 695](Community_695.md) (1 shared connections)
-- [Community 181](Community_181.md) (1 shared connections)
-- [Community 185](Community_185.md) (1 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 106 (79%)
-- INFERRED: 28 (21%)
+- EXTRACTED: 106 (80%)
+- INFERRED: 26 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

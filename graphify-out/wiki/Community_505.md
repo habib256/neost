@@ -1,11 +1,10 @@
 # Community 505
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
 - **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
-- **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
 - **.frame()** (4 connections) — `src/net/NatBackend.cpp`
 - **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
 - **.qname()** (3 connections) — `src/net/NatBackend.cpp`
@@ -18,20 +17,16 @@
 
 ## Relationships
 
-- [Community 461](Community_461.md) (3 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
 
 ## Source Files
 
 - `src/net/NatBackend.cpp`
-- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
