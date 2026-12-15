@@ -1,7 +1,7 @@
 # Graph Report - neost-workstation-merge-1214  (2026-12-15)
 
 ## Corpus Check
-- 994 files · ~2,678,986 words
+- 994 files · ~2,679,003 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 112 file(s) not represented in the graph (top: .ppm 24, (none) 12, .patch 7)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `de6f54f8`
+- Built from commit: `d81c1e82`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -811,16 +811,16 @@
 10. `Shifter` - 329 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `2026-11-26 — GUI et borne : disquettes en archive` --references--> `testArchiveDisks()`  [INFERRED]
-  CHANGELOG.md → tests/selftest_logic.cpp
-- `Le son : loi de volume YM et fréquence DMA` --references--> `testYmFixedVolume()`  [INFERRED]
-  docs/HARDWARE_SOURCES.md → tests/selftest_logic.cpp
-- `Les verdicts hors étalons pixel` --references--> `testYmFixedVolume()`  [INFERRED]
-  docs/REFERENCE_LADDER.md → tests/selftest_logic.cpp
-- `2026-12-04 — Falcon030 : le port hôte du DSP au rythme du 68030` --references--> `testFalconHostBusCycles()`  [INFERRED]
-  CHANGELOG.md → tests/dsp56001_logic.cpp
-- `2026-12-04 — Cache du TT après un DMA SCSI, CD-ROM dans le GUI et libretro` --references--> `testTtCback()`  [INFERRED]
-  CHANGELOG.md → tests/tt_ciin_logic.cpp
+- `UltraSatan — interface SD/MMC sur le bus ACSI (`--ultrasatan`, GUI Hard disks)` --references--> `Acsi`  [INFERRED]
+  docs/EXTENSIONS.md → src/io/Acsi.hpp
+- `Recette de capture matérielle (à faire quand une clé et un logiciel sont réunis)` --references--> `CartridgeKey`  [INFERRED]
+  docs/EXTENSIONS.md → src/io/CartridgeKey.hpp
+- `Actualisation du pin au 28 novembre 2026` --references--> `Unit`  [INFERRED]
+  docs/MIGRATION_MOIRA_070.md → src/io/FalconIde.hpp
+- `Mise à jour amont du 2026-12-06 : `5011f37f` → `b0c0c0f7`` --references--> `Unit`  [INFERRED]
+  extern/moira/NEOST_VENDOR.md → src/io/FalconIde.hpp
+- `Mise à jour amont du 2026-12-08 : `b0c0c0f7` → `6fe85982`` --references--> `Unit`  [INFERRED]
+  extern/moira/NEOST_VENDOR.md → src/io/FalconIde.hpp
 
 ## Import Cycles
 - None detected.
@@ -3676,24 +3676,24 @@ Cohesion: 0.53
 Nodes (4): App, HeatWindow, HeatWindowDeleter, Machine
 
 ## Knowledge Gaps
-- **7314 isolated node(s):** `text`, `when`, `frames`, `count`, `warning` (+7309 more)
+- **7314 isolated node(s):** `setup_`, `ABCD`, `ABCD_LOOP`, `ADD`, `ADD_LOOP` (+7309 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 12117 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **88 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Changelog — NeoST` connect `Changelog — NeoST` to `crossbar_logic.cpp`, `Crossbar`, `Mfp`, `CartridgeKey`, `.write16`, `Machine`, `stat`, `0.5.1 — Windows, et le vrai paquet Pi 400 (2026-08-10)`, `Fdc`, `Bus`, `VideoGlue`, `DmaSound`, `src_io_softfloatfpsp`, `Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)`, `Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)`, `.writeAcsi`, `2026-11-18 — Haute résolution sur moniteur couleur : trame noire`, `CrtEffectStack.cpp`, `AppConfig.cpp`, `Où en est le cœur`, `2026-11-30 — Moira amont : `67e7a468` → `57a7035f``, `A43, MFP : élection par priorité fixe, Fuzion à l'appui (2026-11-10)`, `MidiAcia`, `Horodatage MFP clarifié, sondes vidéo/FDC/blitter ajoutées (2026-10-19)`, `Fpu.cpp`, `Le halt du 68000 s'annonce (double faute de bus/adresse) (2026-08-25)`, `YM2149`, `setMouseCaptured`, `neost_libretro.cpp`, `Slirp : le « dernier pas » est clos — 5/5, le coupable était Little Snitch (2026-08-27)`, `.serializeState`, `.writeAcsi`, `drawStScreen`, `main_android.cpp`, `videl_logic.cpp`, `MidiOutHost`, `Divergences NeoST ↔ Hatari — inventaire par sous-système`, `retro_run`, `src_io_joystickinput`, `run_etalons.py`, `La carte, point par point`, `appInit`, `CartridgeKey`, `stContentRegion`, `MachineType`, `EmuFiber`, `cstdint`, `Disque dur GEMDOS (émulation HD façon Hatari)`, `CpuState`, `Mt32Synth`, `Socket.cpp`, `main_web.cpp`, `Blitter`, `.checkArea`, `Touch`, `A11 — l'oracle Hatari entre en CI, et sa première exécution trouve deux références non re-dérivables (2026-09-01)`, `testPacing`, `Disquette (FDC WD1772 + DMA)`, `Scheduler`, `Audio`, `parseTtRamMiB`, `Endpoint`, `BitmapView.cpp`, `Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)`, `CLAUDE.md`, `Acsi`, `.runFrame`, `Évaluation d'architecture — regard extérieur après une journée dans le code (2026-08-28)`, `MidiInHost.cpp`, `.loadImage`, `FatImage`, `VideoCounter`, `cstdio`, `.refreshDriveSide`?**
-  _High betweenness centrality (0.060) - this node is a cross-community bridge._
+- **Why does `Dsp56001::Core` connect `Dsp56001::Core` to `Dsp56001Ops.cpp`, `u32`, `Dsp56001Sci.cpp`, `runSeed`, `SpinKey`, `Ssi`, `Dsp56001.cpp`, `Dsp56001::Core::dsp_update_rn_bitreverse`, `Dsp56001::Core::write_memory`, `State`, `.read_memory`, `cstdint`?**
+  _High betweenness centrality (0.047) - this node is a cross-community bridge._
 - **Are the 48 inferred relationships involving `Machine` (e.g. with `main()` and `runDueFrames()`) actually correct?**
   _`Machine` has 48 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `text`, `when`, `frames` to the rest of the system?**
+- **What connects `setup_`, `ABCD`, `ABCD_LOOP` to the rest of the system?**
   _7314 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Instr` be split into smaller, more focused modules?**
   _Cohesion score 0.006734006734006734 - nodes in this community are weakly interconnected._
-- **Why does `Dsp56001::Core` connect `Dsp56001::Core` to `Dsp56001Ops.cpp`, `u32`, `Dsp56001Sci.cpp`, `runSeed`, `SpinKey`, `Ssi`, `Dsp56001.cpp`, `Dsp56001::Core::dsp_update_rn_bitreverse`, `Dsp56001::Core::write_memory`, `State`, `.read_memory`, `cstdint`?**
-  _High betweenness centrality (0.048) - this node is a cross-community bridge._
+- **Why does `retro_key` connect `retro_key` to `libretro.h`, `Session`?**
+  _High betweenness centrality (0.035) - this node is a cross-community bridge._
 - **Should `App` be split into smaller, more focused modules?**
   _Cohesion score 0.007042253521126761 - nodes in this community are weakly interconnected._
-- **Why does `Cpu68k` connect `Cpu68k` to `Crossbar`, `Mfp`, `CartridgeKey`, `.write16`, `Machine`, `Fdc`, `DmaSound`, `Bus`, `2026-11-30 — Moira amont : `67e7a468` → `57a7035f``, `main`, `Horodatage MFP clarifié, sondes vidéo/FDC/blitter ajoutées (2026-10-19)`, `Le halt du 68000 s'annonce (double faute de bus/adresse) (2026-08-25)`, `BitmapExplorerState`, `neost_libretro.cpp`, `NetBackend`, `.serializeState`, `.writeAcsi`, `dsp56001_logic.cpp`, `main_android.cpp`, `Machine::onHbl`, `DebugReport.cpp`, `Divergences NeoST ↔ Hatari — inventaire par sous-système`, `Tracer`, `retro_run`, `Dsp56001`, `Regs030`, `appInit`, `MachineType`, `watchrange_logic.cpp`, `cstdlib`, `CpuState`, `Blitter`, `.checkArea`, `ArchState`, `Scu`, `HeatMapHarness.cpp`, `.saver`, `Rig`, `.write8`, `WatchKind`, `Convergence Moira ↔ WinUAE — chantier « full timing-engine » (beam-sync)`, `.syncIrq`, `VideoCounter`, `Moira — copie vendorisée (fork NeoST)`, `NatFeats`, `drawHeatMapWindow`?**
-  _High betweenness centrality (0.033) - this node is a cross-community bridge._
+- **Why does `u32` connect `u32` to `MoiraDebugger.cpp`, `Cache`, `MoiraTypes.h`, `Moira`, `FpuEnv`, `MoiraDataflow_cpp.h`, `u8`, `FpuFrameType`, `MoiraDataflow_cpp.h`, `MFloat80`, `FpuEnvMath.cpp`, `Registers`, `u64`, `FpuFormats.cpp`, `BareMoira`, `StrWriter.h`, `MoiraExec_cpp.h`, `MoiraALU_cpp.h`, `Moira — copie vendorisée (fork NeoST)`, `NeostMoira`, `MoiraExecMMU_cpp.h`?**
+  _High betweenness centrality (0.031) - this node is a cross-community bridge._

@@ -116,7 +116,9 @@ CASES = {
 }
 # Trames émulées, en temps réel : les parcours longs d'abord nommés, 420 pour les autres.
 FRAMES = {"rewind-timeline": 700, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
-          "record-video": 520, "mounted-media-lock": 520}
+          "record-video": 520, "mounted-media-lock": 520,
+          # Le rendu logiciel sous Xvfb peut présenter moins de trames que l’Atari en 4K.
+          "interface-zoom": 1200}
 WORKERS = 4
 # Échecs que le parcours provoque exprès.
 EXPECTED_FAILED = ("This slot is empty",)
