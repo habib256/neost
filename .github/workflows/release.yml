@@ -745,6 +745,12 @@ jobs:
       - name: Démarrer FreeMiNT sur le disque livré par le Web
         run: node tools/check_web_jspi.mjs --only ocean,stt,profiles
 
+      # Disques GEMDOS de la page (C:/D: gardés dans IndexedDB, archives, liens de cours)
+      # et démos embarquées. Le contrôle de Doom a échoué quatre jours sans que la CI le
+      # voie (2026-12-11 → 15) : la vitrine publique se vérifie ici, sur le bundle livré.
+      - name: Banc web — disques GEMDOS et démos embarquées
+        run: node tools/check_web_jspi.mjs --only hdkeep,hdui,gemdos,demos
+
       - name: Joindre les sources du disque Ocean
         run: |
           set -euo pipefail
