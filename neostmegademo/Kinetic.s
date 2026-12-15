@@ -11,7 +11,7 @@ Finale
     clr.b $fffffa1b.w
     clr.b $fffffa07.w
     jsr StopMusic
-    jsr YmSilent
+    jsr YmMuet
     ifeq CLASSIC
     clr.b $ffff8901.w
     clr.b $ffff8265.w

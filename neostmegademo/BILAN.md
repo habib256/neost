@@ -9,7 +9,7 @@
 | Animaux | Aigle, cheval et papillon en volumes pleins articulés, avec éclairage, faces cachées et ciel en dégradé. Les 320 lumières forment l’entrée et la sortie de chaque animal. Le morphing géométrique précède ce bestiaire. |
 | Solides pleins | Cube, sphère, étoile, torsade puis moniteur, d’un seul maillage de 54 faces qui se déforme. Deux gemmes tournent autour. NeoST s’écrit dans la dalle. |
 | Cube final | Chacune des six vues possède un effet animé. Les faces utilisent des miniatures et des effets locaux. Elles ne rejouent pas les six moteurs en parallèle. |
-| Disquette | Le programme AUTO passe de 352 404 à 242 190 octets. Les neuf illustrations et les textures sont lues pendant les transitions. Conserver la disquette dans le lecteur A. |
+| Disquette | Le programme AUTO passe de 352 404 à 241 872 octets. Les neuf illustrations et les textures sont lues pendant les transitions. Conserver la disquette dans le lecteur A. |
 | Durée | La partition occupe 31 008 trames PAL, soit 10 min 20 s à 50 Hz hors démarrage. Le générique commence à 10 min. |
 
 ## Limites
@@ -21,7 +21,7 @@
 
 ## Choix conservés
 
-- Le titre définitif est NeoST Megademo. VibeCoding subsiste dans l’hommage à ses auteurs et dans la documentation sur les origines.
+- Le titre définitif est NeoST Megademo. VibeCoding apparaît uniquement dans les remerciements, parmi les démos qui ont donné des idées.
 - Les billes dorées passent directement au corail. La ville et ses reflets remplacent le damier liquide. Le titre rejoint directement le portrait de la pilote.
 - Les neuf images utilisent trois palettes par ligne partagées par groupes de quatre lignes, dans un format interne.
 - La route conserve la ville au loin. Les immeubles de proximité et les portiques ont été retirés. Caldeira est une séquence automatique avec tirs et impacts chorégraphiés.

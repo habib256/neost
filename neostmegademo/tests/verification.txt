@@ -19,15 +19,15 @@ ST boss ok
 ST art4 159 colors
 ST art4 ok
 ST morph ok
-ST eagle 337 solid pixels
+ST eagle 368 solid pixels
 ST eagle ok
-ST horse 5174 solid pixels
+ST horse 5354 solid pixels
 ST horse ok
-ST butterfly 3154 solid pixels
+ST butterfly 4762 solid pixels
 ST butterfly ok
-ST solids 8347 solid pixels
+ST solids 8957 solid pixels
 ST solids ok
-ST monitor 8807 solid pixels
+ST monitor 8795 solid pixels
 ST monitor ok
 ST art5 226 colors
 ST art5 ok
@@ -41,15 +41,15 @@ ST cube ok
 ST art7 201 colors
 ST art7 ok
 ST credits ok
-ST scroll -4 matching pairs 103
-ST scroll -4 matching pairs 72
+ST scroll -4 matching pairs 101
+ST scroll -4 matching pairs 73
 ST scroll 2 matching pairs 103
 ST pilot texture error 1.3
-ST lake texture error 2.5
-ST vortex texture error 0.5
+ST lake texture error 2.3
+ST vortex texture error 0.6
 ST logo texture error 1.4
 ST car texture error 5.9
-ST ST texture error 7.3
+ST ST texture error 8.0
 ST first open border sample 22163
 ST 32 centre scroll entries ok
 ST audio samples and GEM ok
@@ -74,9 +74,9 @@ STE boss ok
 STE art4 159 colors
 STE art4 ok
 STE morph ok
-STE eagle 355 solid pixels
+STE eagle 428 solid pixels
 STE eagle ok
-STE horse 5289 solid pixels
+STE horse 5290 solid pixels
 STE horse ok
 STE butterfly 4521 solid pixels
 STE butterfly ok
@@ -97,13 +97,13 @@ STE art7 201 colors
 STE art7 ok
 STE credits ok
 STE scroll -4 matching pairs 102
-STE scroll -4 matching pairs 73
+STE scroll -4 matching pairs 74
 STE scroll 2 matching pairs 103
 STE pilot texture error 1.3
-STE lake texture error 3.3
+STE lake texture error 3.8
 STE vortex texture error 0.5
 STE logo texture error 1.4
-STE car texture error 6.1
+STE car texture error 6.0
 STE ST texture error 7.7
 STE first open border sample 22163
 STE 32 centre scroll entries ok
@@ -113,19 +113,19 @@ Picture rate on ST (cadence.py)
 titre      50.0 i/s  trames/image {1: 149}
 pilote     50.0 i/s  trames/image {1: 149}
 vol        25.0 i/s  trames/image {2: 74}
-corail     24.7 i/s  trames/image {2: 71, 3: 2}
-lac        44.7 i/s  trames/image {1: 117, 2: 16}
+corail     24.7 i/s  trames/image {2: 72, 3: 1}
+lac        46.0 i/s  trames/image {1: 125, 2: 12}
 route      50.0 i/s  trames/image {1: 149}
 route2     50.0 i/s  trames/image {1: 149}
-caldera    28.7 i/s  trames/image {1: 23, 2: 61, 3: 1}
-boss       25.3 i/s  trames/image {1: 4, 2: 70, 3: 1}
-morph      24.0 i/s  trames/image {1: 5, 2: 56, 3: 10}
-aigle      17.0 i/s  trames/image {2: 5, 3: 43, 4: 2}
+caldera    28.0 i/s  trames/image {1: 18, 2: 64, 3: 1}
+boss       25.0 i/s  trames/image {1: 3, 2: 68, 3: 3}
+morph      23.7 i/s  trames/image {1: 4, 2: 54, 3: 12}
+aigle      17.3 i/s  trames/image {2: 6, 3: 44, 4: 1}
 cheval     12.0 i/s  trames/image {4: 29, 5: 6}
-papillon   16.0 i/s  trames/image {2: 7, 3: 27, 4: 13}
-solides    12.7 i/s  trames/image {3: 4, 4: 32, 5: 1}
+papillon   15.7 i/s  trames/image {2: 5, 3: 25, 4: 16}
+solides    12.7 i/s  trames/image {3: 2, 4: 33, 5: 2}
 vortex     50.0 i/s  trames/image {1: 149}
 merci      50.0 i/s  trames/image {1: 149}
-cube-lat   45.0 i/s  trames/image {1: 130, 2: 4}
+cube-lat   48.7 i/s  trames/image {1: 141, 2: 4}
 cube-bas   50.0 i/s  trames/image {1: 149}
 final      50.0 i/s  trames/image {1: 149}

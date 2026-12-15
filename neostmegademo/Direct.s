@@ -6,12 +6,12 @@ Ecart equ 39936
     else
 Ecart equ 32000
     endc
-SuperMain
+Demarre
     btst #1,$ffff8260.w
     bne.s .mono
     move.l sp,usp
     move.w #$2700,sr
-    bsr SaveSettings
+    bsr SauveSysteme
     clr.b $fffffa09.w
     bclr #3,$fffffa17.w
     move.b #2,$ffff820a.w
@@ -34,14 +34,13 @@ StopMusic
 exit
     jsr StopVol
     move.l usp,sp
-    bsr RestoreSettings
+    bsr RendSysteme
     move.w #$2300,sr
     rts
 _patch_music_stop dc.l 0
     include "Kinetic.s"
     section bss
-settings ds.b 256
-machine_is_megaste ds.w 1
+EtatSysteme ds.b 64
 face ds.l 1
 dos ds.l 1
 toile ds.l 1

@@ -58,7 +58,7 @@ reg set reg+1
     endc
     rts
 StopVol
-    jsr YmSilent
+    jsr YmMuet
     move.b #7,$ffff8800.w
     move.b ancienMix,$ffff8802.w
     rts

@@ -1,5 +1,4 @@
 /.local/
 /out/
-/export/*
-!/export/c64_charset_converted.pi3
+/export/
 __pycache__/

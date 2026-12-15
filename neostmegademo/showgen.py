@@ -1,5 +1,6 @@
 """Graphismes du spectacle. Les couleurs 1, 2 et 4 suivent les rasters."""
 from finalgen import *
+from lettering import droite
 from math import sin,cos,pi
 # Bas de casse pour le nom de l’émulateur, le lien et la dédicace.
 petites={
@@ -13,8 +14,7 @@ petites={
 'u':[0,0,102,102,102,102,62,0]}
 def letter(c,j):
     if c in petites:return petites[c][j]
-    i=ord(c)-32
-    return 255-font[i//16*128+i%16+j*16]
+    return droite(c,j)
 # Logo incliné, biseau et réflexion de l'horizon.
 screen=[[0]*320 for _ in range(200)]
 for _ in range(280):
