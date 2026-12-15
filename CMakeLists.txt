@@ -789,6 +789,9 @@ if(EMSCRIPTEN)
         RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/wasm")
     target_link_options(neost-web PRIVATE
         "-sUSE_GLFW=3"
+        # IDBFS : C: et D: de la page gardés dans IndexedDB d'une visite à l'autre
+        # (web/shell.html, « C: et D: gardés dans le navigateur »).
+        "-lidbfs.js"
         "-sALLOW_MEMORY_GROWTH=1"
         "-sEXPORTED_RUNTIME_METHODS=ccall,cwrap,FS,HEAPF32,addRunDependency,removeRunDependency"
         "-sEXPORTED_FUNCTIONS=_main,_neost_reset,_neost_hard_reset,_neost_set_mono,_neost_mount_disk,_neost_mount_disk_b,_neost_mount_hd,_neost_eject_hd,_neost_insert_cd,_neost_eject_cd,_neost_set_gemdos,_neost_set_autostart,_neost_load_tos,_neost_set_kbd_joystick,_neost_set_joy_deadzone,_neost_set_auto_zoom,_neost_audio_open,_neost_audio_close,_neost_audio_set_queued,_neost_set_volume,_neost_get_volume,_neost_set_rewind,_neost_rewind,_neost_web_tick,_neost_web_parked_frame,_neost_web_park_due,_neost_cart_key_label,_neost_port_device_count,_neost_port_device_label,_neost_set_cart_key,_neost_plug_port,_neost_press_port_button,_neost_get_dongles,_neost_set_dongles,_neost_get_cart_key,_neost_get_port_device,_neost_save_state,_neost_load_state,_neost_state_error,_neost_screenshot,_neost_set_mouse_capture,_neost_touch_mouse,_neost_touch_buttons,_neost_touch_tap,_neost_key_event,_neost_set_touch_joystick,_neost_tos_country,_neost_preset_count,_neost_preset_id,_neost_preset_label,_neost_preset_note,_neost_preset_query,_neost_preset_current,_neost_boot_rom,_malloc,_free"

@@ -363,7 +363,7 @@
         <label class="file" for="fileHdZip" title="Load a ZIP into GEMDOS and cold boot. A program archive starts its PRG or TOS automatically. C/, D/… folders fill those drives.">Load .zip…</label>
         <input type="file" id="fileHdZip">
         <button id="btnHdEmptyD" title="Use a new empty drive D: for your work. Cold boot.">Empty D:</button>
-        <button id="btnHdZip" disabled title="Save C: and D: to your computer as a .zip, with everything the ST wrote to them. They only live in this page: they are lost when it is closed or reloaded.">⤓ Download C:/D: (.zip)</button>
+        <button id="btnHdZip" disabled title="Save C: and D: to your computer as a .zip, with everything the ST wrote to them. Unless Keep C:/D: in this browser is ticked, they only live in this page and are lost when it is closed or reloaded.">⤓ Download C:/D: (.zip)</button>
         <button id="btnHdOff" disabled title="Unmount C: and D: and discard their files from this page. Cold boot.">Remove</button>
       </div>
       <div class="row" style="margin-top:0.45rem">
@@ -371,6 +371,11 @@
         <input type="text" id="hdAuto" spellcheck="false" autocomplete="off" placeholder="C:\DEVPAC\DEVPAC.PRG"
                style="flex:1;min-width:160px"
                title="Program the desktop starts at each boot, for example C:\DEVPAC\DEVPAC.PRG. Empty = none. Takes effect at the next boot.">
+      </div>
+      <div class="row" id="hdKeepRow" hidden style="margin-top:0.45rem">
+        <label style="font-size:0.78rem" title="Save C:, D: and the Start at boot program in this browser, and bring them back at the next visit. Untick it on a shared computer: this also erases what this browser kept.">
+          <input type="checkbox" id="hdKeep"> Keep C:/D: in this browser</label>
+        <span id="hdKeepInfo" style="font-size:0.78rem;color:var(--muted)"></span>
       </div>
     </fieldset>
 
@@ -450,7 +455,7 @@
       <li><b>Screenshot</b>: saves what the screen shows — the cropped picture when Auto zoom is on — as a PNG, low resolution pixels doubled to keep the screen's shape.</li>
       <li><b>Drag and drop</b>: drop a <code>.st</code> / <code>.msa</code> / <code>.dim</code> / <code>.stt</code> / <code>.stx</code> / <code>.ipf</code> image onto the screen to <b>insert</b> it in A: without a reset — that is how you swap to "disk 2" mid-game. Hold <kbd>Shift</kbd> while dropping to mount it <b>and reboot</b>.</li>
       <li><b>Your floppies live in this page only</b>: what the ST writes to them (saved games…) is lost when the page is closed or reloaded. <b>⤓ Download A:</b> saves the floppy in A: with its writes (for <code>.stx</code>/<code>.ipf</code>, which are never rewritten, it saves the <code>.wd1772</code> file that holds the writes — Hatari reads it too).</li>
-      <li><b>Hard disk (GEMDOS)</b>: <b>Folder as C:…</b> and <b>Folder as D:…</b> copy a folder of your computer into the page and show it to the ST as a hard disk — tools on C:, your work on D:, for example. <b>Empty D:</b> gives a blank D:. <b>Start at boot</b> names a program the desktop launches at each boot (<code>C:\DEVPAC\DEVPAC.PRG</code>). Each change reboots the ST. Nothing is uploaded, and <b>the files live in this page only</b>: <b>⤓ Download C:/D: (.zip)</b> saves them, with what the ST wrote, before you close or reload it; <b>Load .zip…</b> brings such an archive back next time. A teacher can also give a link that sets everything up: <code>index.html?machine=st&amp;mem=1m&amp;mono=1&amp;hd=course.zip&amp;boot=C:\DEVPAC\DEVPAC.PRG</code> loads <code>course.zip</code> (served next to the page, with <code>C/</code> and <code>D/</code> folders) and starts the program. Pages that embed NeoST can do the same from JavaScript (README, "GEMDOS drives for pages embedding NeoST").</li>
+      <li><b>Hard disk (GEMDOS)</b>: <b>Folder as C:…</b> and <b>Folder as D:…</b> copy a folder of your computer into the page and show it to the ST as a hard disk — tools on C:, your work on D:, for example. <b>Empty D:</b> gives a blank D:. <b>Start at boot</b> names a program the desktop launches at each boot (<code>C:\DEVPAC\DEVPAC.PRG</code>). Each change reboots the ST. Nothing is uploaded. With <b>Keep C:/D: in this browser</b> ticked, the drives and the Start at boot program are saved in this browser and come back at the next visit; untick it on a shared computer, which also erases them. <b>⤓ Download C:/D: (.zip)</b> saves them, with what the ST wrote, as a file of your own; <b>Load .zip…</b> brings such an archive back. A teacher can also give a link that sets everything up: <code>index.html?machine=st&amp;mem=1m&amp;mono=1&amp;hd=course.zip&amp;boot=C:\DEVPAC\DEVPAC.PRG</code> loads <code>course.zip</code> (served next to the page, with <code>C/</code> and <code>D/</code> folders) and starts the program. If this browser kept a drive that the archive also fills, the page asks which copy to use. Pages that embed NeoST can do the same from JavaScript (README, "GEMDOS drives for pages embedding NeoST").</li>
       <li><b>NeoST Workstation 800x600 Ocean</b> boots FreeMiNT, XaAES and TeraDesk on a temporary disk. No files are uploaded.</li>
       <li><b>Model</b>: the Atari as it was sold — 520 ST, 1040 ST, Mega ST, 520 STE, 1040 STE, Mega STE, TT030, Falcon 030, Falcon030 + DFB1 (50 MHz, 64 MB of local RAM), and Falcon 040: a Falcon030 with a generic 68040 at 32 MHz and 64 MB of fast RAM. Each model sets the machine, the RAM, the processor and the monitor it came with, and reloads the page (<code>?profile=falcon040</code> in a link does the same). Choosing a different machine under <b>More settings → Machine</b> restarts it with the ROM for that machine.</li>
       <li><b>Machine &amp; RAM</b>: fixed when the machine is built → changing them reloads the page (URL parameters <code>?machine=</code> and <code>?mem=</code>, shareable). The TT030 and the Falcon030 start on EmuTOS 512 KB, and the Falcon030 has a monitor choice (<code>?monitor=vga|rgb|tv</code>; monochrome is the Screen button). You are asked first when a floppy of yours is in use.</li>
@@ -504,6 +509,7 @@
     // avec la page). `leaving` = départ voulu, déjà confirmé (changement de machine).
     var session = { live: false, userDisk: false, userRom: false, userHd: false, leaving: false };
     window.addEventListener('beforeunload', function (e) {
+      if (typeof hdSave === 'function') hdSave();
       if (session.leaving || !(session.live || session.userDisk || session.userRom || session.userHd)) return;
       e.preventDefault();
       e.returnValue = '';                 // requis par Chrome et Safari
@@ -515,12 +521,13 @@
       var lost = [];
       if (session.userDisk) lost.push('the floppies you dropped, and everything the ST wrote to them');
       if (session.userRom)  lost.push('the TOS image you dropped (drop it again after the reload)');
-      if (session.userHd)   lost.push('the C:/D: hard disk folders, and everything the ST wrote to them');
+      if (session.userHd && !hdKeepSaved())
+        lost.push('the C:/D: hard disk folders, and everything the ST wrote to them');
       if (lost.length &&
           !window.confirm('Changing the ' + what + ' reloads the page: ' + lost.join(', and ') +
                           ' will be gone.\n\n' +
                           (session.userDisk ? 'Use "Download A:" first to keep the floppy. ' : '') +
-                          (session.userHd ? 'Use "Download C:/D:" first to keep the hard disk. ' : '') +
+                          (session.userHd && !hdKeepSaved() ? 'Use "Download C:/D:" first to keep the hard disk. ' : '') +
                           'Reload anyway?'))
         return false;
       session.leaving = true;
@@ -724,6 +731,42 @@
         statusEl.after(' ', back);
       });
     }];
+
+    // ===== C: et D: gardés dans le navigateur (IndexedDB) =======================
+    // Un onglet fermé par mégarde perdait la séance d'un étudiant (issue #45). Le FS IDBFS
+    // d'Emscripten est monté sur /keep ; les lecteurs vivent dans /keep/hd au lieu de /hd,
+    // que les pages intégratrices créent elles-mêmes (README). syncfs(true) relit la base
+    // avant main(), syncfs(false) la remet à jour par différence de dates. Ni les démos ni
+    // Ocean : leurs disques viennent du site. Le choix (neost.hdKeep, oui par défaut) et le
+    // programme lancé au boot (neost.hdAuto) restent dans localStorage.
+    var HD_KEEP_MOUNT = '/keep';
+    var hdKeep = { usable: !demo && !ocean && typeof indexedDB !== 'undefined',
+                   on: false, failed: false, restored: [] };
+    try { hdKeep.on = hdKeep.usable && localStorage.getItem('neost.hdKeep') !== '0'; }
+    catch (e) { hdKeep.on = hdKeep.usable; }
+    if (hdKeep.usable) (Module.preRun = Module.preRun || []).push(function () {
+      var FS = Module.FS;
+      try {
+        FS.mkdir(HD_KEEP_MOUNT);
+        FS.mount(FS.filesystems.IDBFS, {}, HD_KEEP_MOUNT);
+      } catch (err) {
+        console.warn('[web] IDBFS unavailable:', err);
+        hdKeep.usable = hdKeep.on = false;
+        return;
+      }
+      if (!hdKeep.on) return;
+      Module.addRunDependency('hdkeep');
+      FS.syncfs(true, function (err) {
+        if (err) { console.warn('[web] Cannot read the drives kept in this browser:', err); hdKeep.failed = true; }
+        else {
+          hdKeep.restored = hdLetters().filter(function (l) { return fsHasFiles(hdPath(l)); });
+          hdSync.stamp = hdSignature();
+          // Premier boot avec les lecteurs : neostOnReady monte, puis libère la machine.
+          if (hdKeep.restored.length) Module.neostBootPending = true;
+        }
+        Module.removeRunDependency('hdkeep');
+      });
+    });
 
     // JSPI (JavaScript Promise Integration) : un blit HOG de plusieurs secondes rend
     // la main à chaque trame au lieu de figer l'onglet (cf. src/web/main_web.cpp,
@@ -1906,7 +1949,7 @@
     // sont copiés dans /hd/C et /hd/D du FS de la page, puis neost_set_gemdos('/hd')
     // monte chaque sous-dossier lettre (boot à froid). Rien ne quitte la page, tout
     // disparaît au rechargement : d'où l'export .zip et la garde de départ.
-    var HD_ROOT = '/hd';
+    var HD_ROOT = hdKeep.usable ? HD_KEEP_MOUNT + '/hd' : '/hd';
     function hdPath(letter) { return HD_ROOT + '/' + letter; }
     function fsIsDir(p) {
       try { return Module.FS.isDir(Module.FS.stat(p).mode); } catch (e) { return false; }
@@ -1951,6 +1994,99 @@
       document.getElementById('btnHdOff').disabled = !any;
       if (any) session.userHd = true;
     }
+    function fsHasFiles(p) {
+      try { return Module.FS.readdir(p).length > 2; } catch (e) { return false; }
+    }
+    // Empreinte des lecteurs : chemins, tailles et dates. Elle évite une écriture dans la
+    // base quand rien n'a bougé, et dit au départ de la page si tout est déjà gardé.
+    function hdSignature() {
+      var h = 0x811c9dc5, n = 0, bytes = 0, times = 0;
+      function mix(str) {
+        for (var i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 0x01000193) >>> 0;
+      }
+      function walk(dir) {
+        var names;
+        try { names = Module.FS.readdir(dir); } catch (e) { return; }
+        names.sort().forEach(function (name) {
+          if (name === '.' || name === '..') return;
+          var p = dir + '/' + name, st;
+          try { st = Module.FS.stat(p); } catch (e) { return; }
+          mix(p); n++;
+          if (Module.FS.isDir(st.mode)) { mix('/'); walk(p); return; }
+          bytes += st.size;
+          times = (times + (+st.mtime || 0)) % 4294967296;
+        });
+      }
+      walk(HD_ROOT);
+      return n + ':' + bytes + ':' + times + ':' + h;
+    }
+    var hdSync = { busy: false, again: false, stamp: null, warned: false };
+    function hdKeepActive() { return hdKeep.usable && hdKeep.on && !hdKeep.failed; }
+    function hdKeepSaved() { return hdKeepActive() && !hdSync.busy && hdSignature() === hdSync.stamp; }
+    function hdKeepInfo(text) { document.getElementById('hdKeepInfo').textContent = text; }
+    // Écrit les changements dans la base. Une seule écriture à la fois : une demande
+    // faite pendant l'écriture en relance une à la fin.
+    function hdSave(force) {
+      if (!ready || !hdKeepActive()) return;
+      if (hdSync.busy) { hdSync.again = true; return; }
+      var sig = hdSignature();
+      if (!force && sig === hdSync.stamp) return;
+      hdSync.busy = true;
+      Module.FS.syncfs(false, function (err) {
+        hdSync.busy = false;
+        if (err) {
+          console.warn('[web] Cannot keep C:/D: in this browser:', err);
+          if (!hdSync.warned) {
+            hdSync.warned = true;
+            hdKeepInfo('Not saved: the browser refused the storage (full or blocked). Use ⤓ Download C:/D:.');
+          }
+        } else {
+          hdSync.stamp = sig;
+          if (hdSync.warned) { hdSync.warned = false; hdKeepInfo(''); }
+        }
+        if (hdSync.again) { hdSync.again = false; hdSave(); }
+      });
+    }
+    // Efface la base : la mémoire de la page garde ses lecteurs, la prochaine visite non.
+    function hdForget() {
+      if (hdSync.busy) { setTimeout(hdForget, 100); return; }
+      try { localStorage.removeItem('neost.hdAuto'); } catch (e) {}
+      var IDBFS = Module.FS.filesystems.IDBFS;
+      IDBFS.getDB(HD_KEEP_MOUNT, function (err, db) {
+        if (err) { console.warn('[web] Cannot erase the kept drives:', err); return; }
+        var tx = db.transaction([IDBFS.DB_STORE_NAME], 'readwrite');
+        tx.objectStore(IDBFS.DB_STORE_NAME).clear();
+        tx.oncomplete = function () { hdSync.stamp = null; hdKeepInfo('Erased from this browser.'); };
+        tx.onerror = function () { console.warn('[web] Cannot erase the kept drives:', tx.error); };
+      });
+    }
+    function hdSaveAutostart(value) {
+      if (!hdKeepActive()) return;
+      try {
+        if (value) localStorage.setItem('neost.hdAuto', value);
+        else localStorage.removeItem('neost.hdAuto');
+      } catch (e) {}
+    }
+    (function () {
+      var box = document.getElementById('hdKeep');
+      document.getElementById('hdKeepRow').hidden = !hdKeep.usable;
+      box.checked = hdKeep.on;
+      box.addEventListener('change', function () {
+        if (!ready) { this.checked = hdKeep.on; return; }
+        hdKeep.on = this.checked;
+        try { localStorage.setItem('neost.hdKeep', hdKeep.on ? '1' : '0'); } catch (e) {}
+        if (hdKeep.on) {
+          hdKeep.failed = false;
+          hdSaveAutostart(document.getElementById('hdAuto').value.trim());
+          hdSave(true);
+          hdKeepInfo(hdLetters().length ? 'Saved in this browser.' : '');
+        } else hdForget();
+        focusScreen();
+      });
+      setInterval(hdSave, 2000);
+      document.addEventListener('visibilitychange', function () { if (document.hidden) hdSave(); });
+      window.addEventListener('pagehide', function () { hdSave(); });
+    })();
     // Programme lancé au boot (champ « Start at boot ») : vide = aucun. Le cœur valide le
     // chemin GEMDOS et garde l'ancien sur refus ; l'effet vient au boot suivant.
     function hdSetAutostart() {
@@ -1968,9 +2104,11 @@
                             [letters.length ? HD_ROOT : null, 0]) === 1;
       hdRefresh();
       if (!ok) { Module.setStatus('Cannot mount the hard disk (see the console).'); return false; }
-      setStatusOk(what + ' — cold boot. ' + (letters.length
-        ? 'Drives ' + letters.join(': ') + ': live in this page only: ⤓ Download C:/D: keeps them.'
-        : 'No hard disk.'));
+      hdSaveAutostart(document.getElementById('hdAuto').value.trim());
+      hdSave(true);
+      setStatusOk(what + ' — cold boot. ' + (!letters.length ? 'No hard disk.'
+        : hdKeepActive() ? 'Drives ' + letters.join(': ') + ': are kept in this browser.'
+        : 'Drives ' + letters.join(': ') + ': live in this page only: ⤓ Download C:/D: keeps them.'));
       focusScreen();
       return true;
     }
@@ -2029,7 +2167,7 @@
       hdMount('Hard disk removed');
     });
     document.getElementById('hdAuto').addEventListener('change', function () {
-      if (ready && hdSetAutostart())
+      if (ready && hdSetAutostart() && (hdSaveAutostart(this.value.trim()), true))
         setStatusOk(this.value.trim() ? 'Start at boot: ' + this.value.trim() + ' (next boot).'
                                       : 'Start at boot: none.');
     });
@@ -2076,7 +2214,7 @@
     // « Download C:/D: », ou un cours avec ses outils en C/) elle remplit ces lecteurs,
     // les autres restent ; sinon elle devient C:. Même règle que le montage GEMDOS d'un
     // dossier. Sélectionne le programme avant de monter, une fois les alias 8.3 connus.
-    function hdImportZip(entries, archiveStem) {
+    function hdImportZip(entries, archiveStem, keepLetters) {
       // Archive d'un dossier entier (« Course/C/… », « Course/D/… ») : le dossier racine
       // unique est retiré, comme celui qu'on choisit avec « Folder as C:… ».
       var top = entries.length ? entries[0][0][0] : null;
@@ -2094,6 +2232,7 @@
       entries.forEach(function (e) {
         var parts = e[0].slice();
         var letter = lettered ? parts.shift().toUpperCase() : 'C';
+        if (keepLetters && keepLetters.indexOf(letter) >= 0) return;
         if (!touched[letter]) {
           touched[letter] = true;
           fsRemoveTree(hdPath(letter));
@@ -2112,6 +2251,7 @@
                          matches: name.slice(0, -4).toUpperCase() === archiveStem});
         }
       });
+      if (keepLetters) keepLetters.forEach(function (l) { if (fsIsDir(hdPath(l))) touched[l] = true; });
       if (!Object.keys(touched).length) throw new Error('empty archive');
       programs.sort(function (a, b) {
         return Number(b.matches) - Number(a.matches) || a.depth - b.depth
@@ -2132,6 +2272,22 @@
     }
     // Le dépôt choisit une disquette en priorité. Le bouton GEMDOS peut aussi
     // restaurer une sauvegarde qui contient des images comme simples fichiers.
+    // Lien de cours et lecteurs gardés par ce navigateur : un lecteur que l'archive
+    // remplirait aussi garde, au choix, la copie de l'étudiant ou celle de l'archive.
+    function hdKeepChoice(entries, label, options) {
+      if (!options.keepSaved || !hdKeep.restored.length) return null;
+      var lettered = entries.length > 0 && entries.every(function (e) {
+        return /^[C-Zc-z]$/.test(e[0][0]) && (e[0].length > 1 || e[1] === null);
+      });
+      var inArchive = {};
+      entries.forEach(function (e) { inArchive[lettered ? e[0][0].toUpperCase() : 'C'] = true; });
+      var both = hdKeep.restored.filter(function (l) { return inArchive[l]; });
+      if (!both.length) return null;
+      var names = both.join(': ') + ':';
+      return window.confirm('This browser kept ' + names + ' from your last visit, and ' + label +
+                            ' also has ' + names + '\n\nOK: keep your files from last time.\n' +
+                            'Cancel: replace them with the copy in ' + label + '.') ? both : null;
+    }
     function hdLoadZip(bytes, label, options = {}) {
       Module.setStatus('Loading ' + label + '…');
       return zipRead(bytes).then(function (entries) {
@@ -2150,7 +2306,7 @@
           return null;
         }
         var stem = options.autoStart && !floppies.length ? label.replace(/\.zip$/i, '').toUpperCase() : null;
-        var letters = hdImportZip(entries, stem);
+        var letters = hdImportZip(entries, stem, hdKeepChoice(entries, label, options));
         return hdMount(label + ' → ' + letters.join(': ') + ':') ? letters : null;
       }).catch(function (err) {
         hdRefresh();
@@ -2179,16 +2335,26 @@
       // Démo sur disque dur (table DEMOS, champs hd et boot) : même chemin qu'un lien de cours.
       if (demo && demo.hd && !url) { url = demo.hd; boot = demo.boot; }
       if (urlParams.get('mono') === '1' && !monoOn) document.getElementById('btnMono').click();
+      if (hdKeep.restored.length) {
+        try { document.getElementById('hdAuto').value = localStorage.getItem('neost.hdAuto') || ''; } catch (e) {}
+        hdKeepInfo('Restored ' + hdKeep.restored.join(': ') + ': from your last visit.');
+      }
       if (boot !== null) document.getElementById('hdAuto').value = boot;
-      if (!url) { if (boot !== null) hdSetAutostart(); return Promise.resolve(); }
+      if (!url) {
+        if (hdKeep.restored.length) hdMount('Restored ' + hdKeep.restored.join(': ') + ': from this browser');
+        else if (boot !== null) hdSetAutostart();
+        return Promise.resolve();
+      }
       Module.setStatus('Loading the hard disk ' + url + '…');
       return fetch(url).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.arrayBuffer();
       }).then(function (b) {
-        return hdLoadZip(new Uint8Array(b), url.split('/').pop().split('?')[0] || url, {autoStart: boot === null});
+        return hdLoadZip(new Uint8Array(b), url.split('/').pop().split('?')[0] || url,
+                         {autoStart: boot === null, keepSaved: true});
       }).catch(function (err) {
         Module.setStatus('Cannot load the hard disk ' + url + ' (' + err.message + ')');
+        if (hdKeep.restored.length) hdMount('Restored ' + hdKeep.restored.join(': ') + ': from this browser');
       });
     }
 

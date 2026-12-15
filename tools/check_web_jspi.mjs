@@ -48,6 +48,9 @@
 //               d'un chemin de boot invalide, retrait ; archive deflate chargée
 //               (déchets macOS écartés, « .. » contenu) ; lien de cours
 //               ?mono=1&hd=…&boot=… et signal neostReady / neost-ready ;
+//    hdkeep   : C:/D: gardés dans IndexedDB : fichier écrit par le ST rendu à la visite
+//               suivante avec le programme du boot, lien de cours qui remplirait un
+//               lecteur gardé (OK garde, Annuler remplace), case décochée = base effacée ;
 //    statedisk : état autonome — une disquette déposée revient d'un .state après un
 //               rechargement de la page, avec son contenu ; un .state nu reste accepté ;
 //    touch    : souris, joystick et clavier tactiles par de vrais événements tactiles
@@ -206,6 +209,12 @@ function probeSource(cfg) {
   return `(() => {
   const cfg = ${JSON.stringify(cfg)};
   const T = window.__jt = { parked: [], ticks: [], perTurn: [], cur: 0, thrown: 0 };
+  // Lecteurs C:/D: gardés dans IndexedDB : coupés, sauf pour le scénario hdkeep, pour
+  // qu'un scénario ne démarre pas avec les lecteurs laissés par le précédent.
+  if (cfg.hdKeep !== 'leave') {
+    try { localStorage.setItem('neost.hdKeep', cfg.hdKeep ? '1' : '0'); } catch (e) {}
+  }
+  if ('confirmAnswer' in cfg) window.confirm = () => cfg.confirmAnswer;
   if (cfg.falconTrace) {
     T.falconLines = [];
     T.falconCount = 0;
@@ -772,8 +781,8 @@ async function main() {
       const mountEnd = Date.now() + 5000;
       while (await cdp.ev("driveA !== '/uploads/writable.stt'") && Date.now() < mountEnd) await sleep(50);
       await cdp.ev(`(() => {
-        fsMkdirs('/hd/C');
-        Module.FS.writeFile('/hd/C/WRITE.PRG',
+        fsMkdirs(hdPath('C'));
+        Module.FS.writeFile(hdPath('C') + '/WRITE.PRG',
           Uint8Array.from(atob('${program.toString('base64')}'), ch => ch.charCodeAt(0)));
         document.getElementById('hdAuto').value = 'C:\\\\WRITE.PRG';
         return hdMount('STT write test');
@@ -1088,6 +1097,75 @@ async function main() {
       check(logsHave(/parked instruction abandoned/) && ld && ld[0] === 1 && lateFrames === 0,
             'mid-blit load: applied once the parked instruction unwinds');
     }
+    if (want('hdkeep')) {
+      // C:/D: gardés dans IndexedDB (web/shell.html, « C: et D: gardés dans le navigateur ») :
+      // écrits par le ST, rendus à la visite suivante avec le programme du boot ; lien de
+      // cours qui remplirait un lecteur gardé ; case décochée = base effacée.
+      await loadPage(cdp, base, '?machine=st&mem=1m', { hdKeep: true });
+      const result = "Module.FS.analyzePath(hdPath('D') + '/RESULT.TXT').exists ? Module.FS.readFile(hdPath('D') + '/RESULT.TXT', { encoding: 'utf8' }) : null";
+      const waitFor = async (expr, timeout = 25000) => {
+        const end = Date.now() + timeout;
+        let value;
+        while (!(value = await cdp.ev(expr)) && Date.now() < end) await sleep(100);
+        return value;
+      };
+      check(await cdp.ev("HD_ROOT === '/keep/hd' && !document.getElementById('hdKeepRow').hidden && document.getElementById('hdKeep').checked"),
+            'Kept drives: IDBFS root, option shown and ticked by default');
+      await cdp.ev(String.raw`(() => {
+        const auto = document.getElementById('hdAuto');
+        auto.value = 'C:\\TOOLS\\WRITE.PRG'; auto.dispatchEvent(new Event('change'));
+        document.getElementById('btnHdEmptyD').click();
+        const f = new File([new Uint8Array(${JSON.stringify(gemdosWriter())})], 'WRITE.PRG');
+        Object.defineProperty(f, 'webkitRelativePath', { value: 'Course/TOOLS/WRITE.PRG' });
+        hdImport('C', [f]);
+        return 1; })()`);
+      const wrote = await waitFor(result);
+      const saved = await waitFor('hdKeepSaved()', 10000);
+      check(wrote === 'OK!\r\n' && saved === true, 'Kept drives: the file written by the ST reaches IndexedDB');
+
+      await loadPage(cdp, base, '?machine=st&mem=1m', { hdKeep: 'leave' });
+      const back = await cdp.ev(String.raw`({
+        restored: hdKeep.restored.join(),
+        auto: document.getElementById('hdAuto').value,
+        prg: Module.FS.analyzePath(hdPath('C') + '/TOOLS/WRITE.PRG').exists,
+        res: Module.FS.analyzePath(hdPath('D') + '/RESULT.TXT').exists
+          ? Module.FS.readFile(hdPath('D') + '/RESULT.TXT', { encoding: 'utf8' }) : null,
+        status: document.getElementById('status').textContent })`);
+      console.log(`[web-jspi] hdkeep: next visit ${JSON.stringify(back)}`);
+      check(back.restored === 'C,D' && back.auto === 'C:\\TOOLS\\WRITE.PRG' && back.prg &&
+            back.res === 'OK!\r\n' && /^Restored C: D:/.test(back.status),
+            'Kept drives: the next visit restores C:, D: and the boot program, and mounts them');
+      // Le programme relancé au boot réécrit D: : preuve que GEMDOS a bien monté les lecteurs.
+      await cdp.ev("Module.FS.unlink(hdPath('D') + '/RESULT.TXT'), Module.ccall('neost_hard_reset', null, [], []), 1");
+      check(await waitFor(result) === 'OK!\r\n', 'Kept drives: restored drives are mounted and the boot program runs');
+      await waitFor('hdKeepSaved()', 10000);
+
+      // Lien de cours dont l'archive remplit aussi C: et D: : OK garde, Annuler remplace.
+      const served = path.join(wasmDir, 'neost-keep-test.zip');
+      fs.writeFileSync(served, deflateZip([
+        ['C/README.TXT', Buffer.from('course')], ['C/TOOLS/WRITE.PRG', Buffer.from(gemdosWriter())], ['D/', null],
+      ]));
+      try {
+        await loadPage(cdp, base, '?machine=st&mem=1m&hd=neost-keep-test.zip', { hdKeep: 'leave', confirmAnswer: true });
+        await sleep(1500);
+        const kept = await cdp.ev("[Module.FS.analyzePath(hdPath('C') + '/README.TXT').exists, Module.FS.analyzePath(hdPath('C') + '/TOOLS/WRITE.PRG').exists]");
+        check(JSON.stringify(kept) === '[false,true]', 'Kept drives: course link, OK keeps the saved drives');
+        await loadPage(cdp, base, '?machine=st&mem=1m&hd=neost-keep-test.zip', { hdKeep: 'leave', confirmAnswer: false });
+        const replaced = await waitFor("Module.FS.analyzePath(hdPath('C') + '/README.TXT').exists", 10000);
+        const dEmpty = await cdp.ev("Module.FS.readdir(hdPath('D')).length === 2 || Module.FS.readdir(hdPath('D')).join() === '.,..,RESULT.TXT'");
+        check(replaced === true && dEmpty, 'Kept drives: course link, Cancel takes the archive copy');
+      } finally { fs.rmSync(served, { force: true }); }
+
+      // Poste partagé : décocher efface la base ; la visite suivante repart sans lecteur.
+      await cdp.ev("(() => { const b = document.getElementById('hdKeep'); b.checked = false; b.dispatchEvent(new Event('change')); return 1; })()");
+      const erased = await waitFor("document.getElementById('hdKeepInfo').textContent === 'Erased from this browser.'", 5000);
+      const pref = await cdp.ev("localStorage.getItem('neost.hdKeep')");
+      await loadPage(cdp, base, '?machine=st&mem=1m', { hdKeep: true });
+      const after = await cdp.ev("[hdKeep.restored.length, hdLetters().length, document.getElementById('hdAuto').value]");
+      check(erased === true && pref === '0' && JSON.stringify(after) === '[0,0,""]',
+            'Kept drives: unticking erases them, the next visit starts without drives');
+      if (verbose) console.log(cdp.logs.join('\n'));
+    }
     if (want('hdui')) {
       await loadPage(cdp, base, '?machine=st&mem=1m', {});
       const status = () => cdp.ev("document.getElementById('status').textContent");
@@ -1108,10 +1186,10 @@ async function main() {
         hdImport('C', [f]);
         return 1; })()`);
       const deadline = Date.now() + 20000;
-      const result = "Module.FS.analyzePath('/hd/D/RESULT.TXT').exists ? Module.FS.readFile('/hd/D/RESULT.TXT', { encoding: 'utf8' }) : null";
+      const result = "Module.FS.analyzePath(HD_ROOT + '/D/RESULT.TXT').exists ? Module.FS.readFile(HD_ROOT + '/D/RESULT.TXT', { encoding: 'utf8' }) : null";
       let got = null;
       while (imported && !(got = await cdp.ev(result)) && Date.now() < deadline) await sleep(100);
-      check(got === 'OK!\r\n' && await cdp.ev("Module.FS.analyzePath('/hd/C/TOOLS/WRITE.PRG').exists"),
+      check(got === 'OK!\r\n' && await cdp.ev("Module.FS.analyzePath(HD_ROOT + '/C/TOOLS/WRITE.PRG').exists"),
             'Hard disk: folder copied to C: (root folder dropped), boot program run, file written on D:');
       check(JSON.stringify(await btnState()) === '[false,false]' && await cdp.ev('session.userHd === true'),
             'Hard disk: export and remove enabled, leaving the page is guarded');
@@ -1141,13 +1219,13 @@ async function main() {
             && bad.length === 0 && eocd === names.length && String(body['D/RESULT.TXT']) === 'OK!\r\n',
             'Hard disk: .zip export holds C: and D:, CRCs and contents right');
       await cdp.ev("(() => { window.confirm = () => true; document.getElementById('btnHdOff').click(); })()");
-      check(!(await cdp.ev("Module.FS.analyzePath('/hd').exists")) &&
+      check(!(await cdp.ev("Module.FS.analyzePath(HD_ROOT).exists")) &&
             JSON.stringify(await btnState()) === '[true,true]' && logsHave(/GEMDOS HDD unmounted/),
             'Hard disk: remove unmounts and discards the files');
 
       const single = deflateZip([['HELLO.PRG', Buffer.from(gemdosWriter())]]);
       const singleOk = await cdp.ev(`hdLoadZip(Uint8Array.from(atob('${single.toString('base64')}'), c => c.charCodeAt(0)), 'single.zip')
-        .then(letters => letters.join() === 'C' && Module.FS.analyzePath('/hd/C/HELLO.PRG').exists)`);
+        .then(letters => letters.join() === 'C' && Module.FS.analyzePath(HD_ROOT + '/C/HELLO.PRG').exists)`);
       check(singleOk, 'Hard disk: a single root file is imported on C:');
 
       // Archive « deflate » d'un dossier de cours entier, avec ses déchets macOS et une
@@ -1163,13 +1241,13 @@ async function main() {
       const tree = await cdp.ev(`(() => { const out = [];
         const walk = (d) => Module.FS.readdir(d).forEach(n => { if (n === '.' || n === '..') return;
           const p = d + '/' + n; out.push(p); if (Module.FS.isDir(Module.FS.stat(p).mode)) walk(p); });
-        walk('/hd'); return out.sort(); })()`);
+        walk(HD_ROOT); return out.map(p => '/hd' + p.slice(HD_ROOT.length)).sort(); })()`);
       console.log(`[web-jspi] hdui: loaded ${JSON.stringify(loaded)}, tree ${JSON.stringify(tree)}`);
       check(JSON.stringify(loaded) === '["C","D"]' &&
             tree.includes('/hd/C/TOOLS/WRITE.PRG') && tree.includes('/hd/C/README.TXT') &&
             tree.includes('/hd/D') && !tree.some(p => /MACOSX|DS_Store/.test(p)) &&
             tree.every(p => p.startsWith('/hd/C') || p.startsWith('/hd/D')) &&
-            (await cdp.ev("Module.FS.readFile('/hd/C/README.TXT', { encoding: 'utf8' }).length")) === 1000,
+            (await cdp.ev("Module.FS.readFile(HD_ROOT + '/C/README.TXT', { encoding: 'utf8' }).length")) === 1000,
             'Hard disk: deflate archive of a course folder fills C: and D:, junk dropped, ".." kept inside');
 
       // Lien de cours : l'archive servie à côté de la page, monochrome, programme au boot.
@@ -1211,7 +1289,7 @@ async function main() {
       ]), true);
       check(await waitFor(result) === 'OK!\r\n' &&
             await cdp.ev("document.getElementById('hdAuto').value") === 'C:\\RUN.PRG' &&
-            await cdp.ev("Module.FS.analyzePath('/hd/C/README.TXT').exists"),
+            await cdp.ev("Module.FS.analyzePath(HD_ROOT + '/C/README.TXT').exists"),
             'Hard disk: ZIP picker starts a root PRG and keeps its files on C:');
 
       await loadPage(cdp, base, '?machine=falcon&mem=4m', {});
@@ -1227,7 +1305,7 @@ async function main() {
       const ranTos = await waitFor(result);
       const tosPath = await cdp.ev("document.getElementById('hdAuto').value");
       check(ranTos === 'OK!\r\n' && /^C:\\[^\\]*~1\\PLAYDEMO\.TOS$/.test(tosPath) &&
-            await cdp.ev("Module.FS.analyzePath('/hd/C/LongFolderName/DATA.TXT').exists"),
+            await cdp.ev("Module.FS.analyzePath(HD_ROOT + '/C/LongFolderName/DATA.TXT').exists"),
             'Hard disk: on Falcon, dropped ZIP runs the matching nested TOS through its 8.3 alias');
 
       await uploadZip('mixed.zip', deflateZip([
@@ -1357,17 +1435,28 @@ async function main() {
       // bureau vert) ou qu'un écran uni. Bundle de production attendu (NEOST_WEB_FREE_ONLY).
       await loadPage(cdp, base, '', {});
       const demos = await cdp.ev('DEMOS');
-      // Secondes avant la capture : le premier écran parlant de chaque démo (relevé au headless).
+      // Secondes avant la capture : le premier écran parlant de chaque démo (relevé au headless ;
+      // Doom : titre BadMooD vers 20 s, page de commande vers 45 s, relevé dans la page le 2026-12-15).
       // Démos Falcon (champ hd, 2026-12-10) : archive téléchargée, C: monté par un démarrage
       // à froid, bureau d'EmuTOS 512 Ko puis programme (autostart) : bien plus long.
-      const wait = { doom: 3, suretrip: 35, sono: 60, lockup: 90, electric: 60 };
+      const wait = { doom: 25, suretrip: 35, sono: 60, lockup: 90, electric: 60 };
       for (const d of demos) {
         const mon = d.monitor ? `&monitor=${d.monitor}` : '';
         await loadPage(cdp, base, `?machine=${d.machine}&mem=${d.mem}${mon}&demo=${d.id}`, {});
         const page = await cdp.ev(`[document.getElementById('romSel').value, driveA,
           document.getElementById('status').textContent]`);
         const logs = cdp.logs.join('\n');
-        await sleep((wait[d.id] || 20) * 1000);
+        // Démo sur disque dur : attendre le programme lancé par GEMDOS (archive téléchargée,
+        // démarrage à froid, bureau puis autostart), au plus 120 s, puis le délai propre à la
+        // démo, compté depuis le chargement. Doom attendait 3 s fixes : jamais assez.
+        const t0 = Date.now();
+        if (d.hd) {
+          const started = () => /gemdos/i.test(cdp.logs.join('\n')) && cdp.logs.join('\n').includes('autostart');
+          while (!started() && Date.now() - t0 < 120000) await sleep(250);
+          console.log(`[web-jspi] demos: ${d.id} autostart after ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+        }
+        const left = (wait[d.id] || 20) * 1000 - (Date.now() - t0);
+        if (left > 0) await sleep(left);
         const shot = await cdp.ev(`new Promise((res) => {
           const prev = window.neostOnScreenshot;
           window.neostOnScreenshot = (px, w, h) => {
