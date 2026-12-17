@@ -607,7 +607,7 @@ def main():
     args = ap.parse_args()
     module = args.module.resolve()
     if not module.exists():
-        print(f"module not found: {module} (cmake -DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON)")
+        print(f"module not found: {module} (cmake -DNEOST_LIBRETRO_ONLY=ON)")
         return 2
     machines = [m for m in args.machines.split(",") if m]
     for m in machines:

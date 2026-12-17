@@ -3261,6 +3261,7 @@ bool loadContent(const char* path) {
     // 256 Ko efface l'écran au blitter au démarrage d'un STE ; campagne du 2026-12-03).
     // Même émulation (bd21ddba : empreintes identiques) ; seul un blit de plusieurs
     // trames tient un retro_run plus longtemps.
+    // La coroutine n'est même pas créée : retro_init pose Machine::setFrameFiberDefault(false).
     m.setFrameFiber(false);
     g_s.crashRecord.clear();                       // mémoire automatique : relevé de CETTE Machine
     g_s.voidAddr = 0;
@@ -3784,6 +3785,9 @@ RETRO_API void retro_init(void) {
     retro_log_callback lc{};
     if (g_env && g_env(RETRO_ENVIRONMENT_GET_LOG_INTERFACE, &lc)) g_log = lc.log;
     neost::log::setSink(coreLogSink, nullptr);   // règle 4 : avant toute Machine
+    // Trame d'un seul tenant (cf. loadContent) : aucune Machine du module ne réserve de
+    // coroutine (pile de 16 Mio, fil sous Android) qu'elle couperait aussitôt.
+    Machine::setFrameFiberDefault(false);
     const char* dir = nullptr;
     if (g_env && g_env(RETRO_ENVIRONMENT_GET_SAVE_DIRECTORY, &dir) && dir) g_saveDir = dir;
     if (g_env && g_systemDir.empty() && g_env(RETRO_ENVIRONMENT_GET_SYSTEM_DIRECTORY, &dir) && dir) {

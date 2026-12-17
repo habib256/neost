@@ -10,6 +10,7 @@
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
+#include <atomic>
 #include <algorithm>
 #include "core/Machine.hpp"
 #include "util/Log.hpp"
@@ -461,7 +462,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     // Coroutine de runFrame (cf. parkedInInstruction) : sa pile (16 Mio réservés, engagés
     // à l'usage) est prise ici. NEOST_NO_FIBER=1 rend le comportement d'un seul tenant.
     const char* noFiber = std::getenv("NEOST_NO_FIBER");
-    setFrameFiber(!(noFiber && *noFiber && *noFiber != '0'));
+    setFrameFiber(frameFiberDefault() && !(noFiber && *noFiber && *noFiber != '0'));
 }
 
 // -----------------------------------------------------------------------------
@@ -1244,6 +1245,16 @@ void Machine::runFrame() {
     }
     runFrameBody_();
 }
+
+namespace {
+std::atomic<bool>& frameFiberDefaultFlag() {
+    static std::atomic<bool> on{true};
+    return on;
+}
+}  // namespace
+
+bool Machine::frameFiberDefault() { return frameFiberDefaultFlag().load(std::memory_order_relaxed); }
+void Machine::setFrameFiberDefault(bool on) { frameFiberDefaultFlag().store(on, std::memory_order_relaxed); }
 
 void Machine::setFrameFiber(bool on) {
     if (parkedInInstruction()) return;

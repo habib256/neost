@@ -1,0 +1,127 @@
+# DESCRIPTION: GitLab CI/CD for libretro (NOT FOR GitLab-proper)
+#
+# Builds the NeoST libretro core on the libretro buildbot (GitLab mirror on
+# git.libretro.com) with the CMake templates of libretro-infrastructure/ci-templates
+# (read on 2026-12-17): linux-cmake.yml, windows-cmake-mingw.yml, osx-cmake-x86.yml,
+# osx-cmake-arm64.yml, android-cmake.yml, ios-cmake.yml and tvos-cmake.yml. Each template builds the
+# ${CORENAME}_libretro target and takes the module from the top of the build folder.
+# NEOST_LIBRETRO_ONLY configures the core alone: no SDL2, GLFW, network code, test
+# programs or downloads. The Git submodules (Dear ImGui, miniaudio) are not used.
+#
+# Minimum targets, set by std::filesystem and C++20 (Moira): macOS 10.15, iOS and tvOS 13,
+# GCC 10 or later (Linux x86_64 uses the "backports" image and GCC 14).
+
+##############################################################################
+################################# BOILERPLATE ################################
+##############################################################################
+
+# Core definitions
+.core-defs:
+  variables:
+    CORENAME: neost
+    CORE_ARGS: -DNEOST_LIBRETRO_ONLY=ON
+    EXTRA_PATH: ""
+
+# Inclusion templates, required for the build to work
+include:
+  ################################## DESKTOPS ################################
+  # Windows 64-bit
+  - project: 'libretro-infrastructure/ci-templates'
+    file: '/windows-cmake-mingw.yml'
+
+  # Linux 64-bit (x86_64 and ARM)
+  - project: 'libretro-infrastructure/ci-templates'
+    file: '/linux-cmake.yml'
+
+  # MacOS 64-bit
+  - project: 'libretro-infrastructure/ci-templates'
+    file: '/osx-cmake-x86.yml'
+
+  # MacOS arm64
+  - project: 'libretro-infrastructure/ci-templates'
+    file: '/osx-cmake-arm64.yml'
+
+  ################################## CELLULAR ################################
+  # Android
+  - project: 'libretro-infrastructure/ci-templates'
+    file: '/android-cmake.yml'
+
+  # iOS
+  - project: 'libretro-infrastructure/ci-templates'
+    file: '/ios-cmake.yml'
+
+  # tvOS
+  - project: 'libretro-infrastructure/ci-templates'
+    file: '/tvos-cmake.yml'
+
+# Stages for building
+stages:
+  - build-prepare
+  - build-shared
+
+##############################################################################
+#################################### STAGES ##################################
+##############################################################################
+#
+################################### DESKTOPS #################################
+# Windows 64-bit (MXE, GCC 16, static)
+libretro-build-windows-x64:
+  extends:
+    - .libretro-windows-cmake-x86_64
+    - .core-defs
+
+# Linux 64-bit: GCC 14 from the backports image. libstdc++ and libgcc are linked
+# statically (NEOST_STATIC_LIBSTDCXX), since that GCC's runtime is newer than the
+# system one of most hosts.
+libretro-build-linux-x64:
+  extends:
+    - .libretro-linux-cmake-x86_64
+    - .core-defs
+  image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-amd64-ubuntu:backports
+  variables:
+    CC: /usr/bin/gcc-14
+    CXX: /usr/bin/g++-14
+    CORE_ARGS: -DNEOST_LIBRETRO_ONLY=ON -DNEOST_STATIC_LIBSTDCXX=ON
+
+# Linux 64-bit (ARM)
+libretro-build-linux-aarch64:
+  extends:
+    - .libretro-linux-cmake-aarch64
+    - .core-defs
+
+# MacOS 64-bit (std::filesystem needs macOS 10.15)
+libretro-build-osx-x64:
+  extends:
+    - .libretro-osx-cmake-x86_64
+    - .core-defs
+  variables:
+    MACOSX_DEPLOYMENT_TARGET: "10.15"
+
+# MacOS arm64
+libretro-build-osx-arm64:
+  extends:
+    - .libretro-osx-cmake-arm64
+    - .core-defs
+
+################################### CELLULAR #################################
+# Android ARMv8a
+android-arm64-v8a:
+  extends:
+    - .libretro-android-cmake-arm64-v8a
+    - .core-defs
+
+# iOS arm64 (std::filesystem needs iOS 13)
+libretro-build-ios-arm64:
+  extends:
+    - .libretro-ios-cmake-arm64
+    - .core-defs
+  variables:
+    IOS_MINVER: "13.0"
+
+# tvOS arm64 (std::filesystem needs tvOS 13)
+libretro-build-tvos-arm64:
+  extends:
+    - .libretro-tvos-cmake-arm64
+    - .core-defs
+  variables:
+    MINVER: "13.0"

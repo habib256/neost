@@ -100,7 +100,7 @@ jobs:
         run: bash .github/apt-main-mirror.sh && sudo apt-get update && sudo apt-get install -y glslang-tools libarchive-tools
       - name: Compiler le module
         run: |
-          cmake -B build -DCMAKE_BUILD_TYPE=Release -DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DNEOST_LIBRETRO_ONLY=ON
           cmake --build build -j"$(nproc)" --target neost_libretro
       - name: Exports — les retro_* seuls
         run: |

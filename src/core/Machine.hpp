@@ -397,6 +397,11 @@ public:
     // Coupé, un tel blit rend la main à la fin de l'instruction (cf. lastRunFrames).
     // Sans effet tant qu'une instruction est garée.
     void setFrameFiber(bool on);
+    // Valeur prise par les Machine construites ENSUITE (défaut vrai). Un frontend qui
+    // coupe toujours la coroutine (libretro) la pose une fois : la Machine ne réserve
+    // alors pas une pile qu'elle rendrait aussitôt. Hors état sauvegardé.
+    static void setFrameFiberDefault(bool on);
+    static bool frameFiberDefault();
     // Abandon d'une instruction garée demandé par l'hôte AVANT un reset, une
     // reconfiguration ou un chargement de ROM. Sur une coroutine synchrone, fait sur
     // place (rend faux). Sur le web (JSPI), la pile garée ne se déroule qu'à sa reprise

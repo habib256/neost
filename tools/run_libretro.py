@@ -5064,7 +5064,7 @@ def main():
                     help="module bâti avec -fsanitize=address : injecter le runtime ASan dans chaque cas")
     args = ap.parse_args()
     if not args.module.exists():
-        print(f"module not found: {args.module} (cmake -DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON)")
+        print(f"module not found: {args.module} (cmake -DNEOST_LIBRETRO_ONLY=ON)")
         return 2
     if args.asan:
         os.environ.update(asan_env())

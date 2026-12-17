@@ -483,7 +483,7 @@ The **libretro core** is built from the same tree and is not part of the release
 ([`docs/LIBRETRO.md`](docs/LIBRETRO.md)):
 
 ```sh
-cmake -B build-libretro -DCMAKE_BUILD_TYPE=Release -DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON
+cmake -B build-libretro -DCMAKE_BUILD_TYPE=Release -DNEOST_LIBRETRO_ONLY=ON
 cmake --build build-libretro -j --target neost_libretro
 ```
 

@@ -11,7 +11,7 @@
 #                                              bruits du lecteur (freeware, crédités)
 #      licenses/, README.md
 #
-#  Le module est bâti avant (CMake, -DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON) ; ce
+#  Le module est bâti avant (CMake, -DNEOST_LIBRETRO_ONLY=ON) ; ce
 #  script ne fait qu'assembler, dépouiller les symboles et vérifier le contenu.
 #  Même liste blanche que les autres paquets : EmuTOS seul, jamais un TOS Atari.
 #

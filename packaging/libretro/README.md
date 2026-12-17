@@ -19,7 +19,7 @@ a Core**. [RetroArch core installation guide](https://docs.libretro.com/guides/d
 ## Build
 
 ```sh
-cmake -B build-libretro -DCMAKE_BUILD_TYPE=Release -DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON
+cmake -B build-libretro -DCMAKE_BUILD_TYPE=Release -DNEOST_LIBRETRO_ONLY=ON
 cmake --build build-libretro --target neost_libretro -j
 ```
 
