@@ -4934,13 +4934,15 @@ def case_unicode_program(module, work):
 
 
 # Dossier de contenu du joueur : un programme lancé en C: n'écrit jamais à sa place.
-def writer_prg():
-    """Fcreate("OUT.TXT"), Fwrite de « NEST », Fclose, puis attente sans fin."""
+def writer_prg(name="OUT.TXT"):
+    """Fcreate(name), Fwrite de « NEST », Fclose, puis attente sans fin."""
+    raw = name.encode("ascii") + b"\0"
+    raw += b"\0" * (len(raw) & 1)
     w = [0x3F3C, 0, 0x487A, 46, 0x3F3C, 0x3C, 0x4E41, 0x508F, 0x3600,   # Fcreate(nom, 0) ; d3 = handle
-         0x487A, 40, 0x2F3C, 0, 4, 0x3F03, 0x3F3C, 0x40, 0x4E41,         # Fwrite(d3, 4, data)
+         0x487A, 40 + len(raw) - 8, 0x2F3C, 0, 4, 0x3F03, 0x3F3C, 0x40, 0x4E41,   # Fwrite(d3, 4, data)
          0x4FEF, 12, 0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F, 0x60FE]       # Fclose(d3) ; bra.s *
     assert len(w) == 26
-    return w + [0x4F55, 0x542E, 0x5458, 0x5400, 0x4E45, 0x5354]         # "OUT.TXT\0" "NEST"
+    return w + [int.from_bytes(raw[i:i + 2], "big") for i in range(0, len(raw), 2)] + [0x4E45, 0x5354]   # nom, "NEST"
 
 
 def folder_snapshot(folder):
@@ -5011,6 +5013,47 @@ def case_content_gem_folder(module, work):
     copy, = (work / "saves" / "neost" / "programs").glob("img-*/GAME")
     assert folder_snapshot(copy) == before and folder_snapshot(d) == before
     return c.messages[0]
+
+
+def case_content_folder_empty_dir(module, work):
+    """Copie privée fidèle : un dossier livré vide (« SAVE ») existe dans la copie, où le
+    programme écrit SAVE\\OUT.TXT ; fichiers et dossiers gardent leur date d'origine."""
+    c, media = core(module, work)
+    d = media / "SAVER"
+    (d / "SAVE").mkdir(parents=True)
+    write_prg(d / "SAVER.PRG", writer_prg("SAVE\\OUT.TXT"))
+    (d / "DATA.BIN").write_bytes(b"x" * 64)
+    old = 978_307_200                                   # 2001-01-01, une date qui ne vient pas de la copie
+    for f in (d / "DATA.BIN", d / "SAVER.PRG", d / "SAVE"):
+        os.utime(f, (old, old))
+    assert c.load(d / "SAVER.PRG"), c.messages
+    c.run(900)
+    copy, = (work / "saves" / "neost" / "programs").glob("img-*/SAVER")
+    assert (copy / "SAVE" / "OUT.TXT").is_file(), sorted(str(p.relative_to(copy)) for p in copy.rglob("*"))
+    assert (copy / "SAVE" / "OUT.TXT").read_bytes() == b"NEST"
+    assert not (d / "SAVE" / "OUT.TXT").exists()
+    dates = {n: int((copy / n).stat().st_mtime) for n in ("DATA.BIN", "SAVER.PRG")}
+    assert dates == {"DATA.BIN": old, "SAVER.PRG": old}, dates
+    return "SAVE\\OUT.TXT written in the copy; file dates kept"
+
+
+def case_content_folder_updated(module, work):
+    """Le joueur modifie son dossier (mise à jour, fichier ajouté) : nouvelle copie, et un
+    message dit où restent les fichiers sauvegardés dans l'ancienne."""
+    c, media = core(module, work)
+    d = writer_folder(media)
+    assert c.load(d / "WRITER.PRG"), c.messages
+    c.run(900)
+    old, = (work / "saves" / "neost" / "programs").glob("img-*/WRITER/OUT.TXT")
+    c.lib.retro_unload_game()
+    (d / "PATCH.DAT").write_bytes(b"v2")
+    seen = len(c.messages)
+    assert c.load(d / "WRITER.PRG"), c.messages
+    where = f"saves/neost/programs/{old.parent.parent.name}/WRITER"
+    notes = [m for m in c.messages[seen:] if m.endswith(where)]
+    assert notes, c.messages[seen:]
+    assert old.read_bytes() == b"NEST"
+    return notes[0]
 
 
 def case_first_contact(module, work):

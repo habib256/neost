@@ -1101,7 +1101,7 @@ std::string provisionSaveFloppy(const std::string& original, const std::string& 
 // Dossier GEMDOS du joueur (programme .prg/.tos, dossier d'un marqueur .gem) : comme les
 // disquettes, l'Atari n'écrit jamais à sa place. Le dossier est copié UNE fois dans
 // saves/neost/programs/<empreinte>/<nom> et la copie est montée en C: ; elle garde ensuite
-// les sauvegardes du jeu. L'empreinte porte sur les chemins relatifs et le CONTENU de
+// les sauvegardes du jeu. L'empreinte porte sur les chemins relatifs (dossiers vides compris) et le CONTENU de
 // l'original (qui ne change plus), comme celle d'une disquette : un dossier déplacé retrouve
 // sa copie, un dossier modifié en reçoit une nouvelle. Au-delà de kFolderMaxBytes ou kFolderMaxFiles (un programme lancé
 // depuis un dossier de téléchargements), rien n'est copié : rend vide, et l'appelant monte
@@ -1116,21 +1116,32 @@ std::string privateFolder(const fs::path& original, std::string& why) {
     if (insideSaveDir(original.string())) return original.string();   // archive extraite, copie déjà faite
     std::error_code ec;
     std::vector<std::pair<std::string, uint64_t>> files;
+    // Les dossiers aussi, vides compris : un jeu qui écrit dans « SAVE\ », livré vide,
+    // trouvait EPTHNF dans une copie qui ne gardait que les fichiers.
+    std::vector<std::string> dirs;
     uint64_t total = 0;
     const auto options = fs::directory_options::skip_permission_denied;
     for (auto it = fs::recursive_directory_iterator(original, options, ec); !ec && it != fs::recursive_directory_iterator();
          it.increment(ec)) {
         std::error_code e2;
         if (it->is_symlink(e2)) { if (it->is_directory(e2)) it.disable_recursion_pending(); continue; }
-        if (!it->is_regular_file(e2)) continue;
-        const uint64_t size = it->file_size(e2);
-        total += size;
-        files.push_back({it->path().lexically_relative(original).generic_string(), size});
-        if (files.size() > kFolderMaxFiles || total > kFolderMaxBytes) { why = "folder too large to copy"; return {}; }
+        const std::string rel = it->path().lexically_relative(original).generic_string();
+        if (it->is_directory(e2)) dirs.push_back(rel);
+        else if (it->is_regular_file(e2)) {
+            const uint64_t size = it->file_size(e2);
+            total += size;
+            files.push_back({rel, size});
+        } else continue;
+        if (files.size() + dirs.size() > kFolderMaxFiles || total > kFolderMaxBytes) { why = "folder too large to copy"; return {}; }
     }
     if (ec) { why = ec.message(); return {}; }
     std::sort(files.begin(), files.end());
+    std::sort(dirs.begin(), dirs.end());
     uint64_t h = imageNameHash(original.filename());
+    for (const auto& rel : dirs) {
+        const std::string marked = rel + "/";       // un dossier ne se confond pas avec un fichier vide
+        h = hashImageBytes(h, reinterpret_cast<const uint8_t*>(marked.c_str()), marked.size() + 1);
+    }
     std::vector<uint8_t> chunk(65536);
     for (const auto& [rel, size] : files) {
         h = hashImageBytes(h, reinterpret_cast<const uint8_t*>(rel.c_str()), rel.size() + 1);
@@ -1160,12 +1171,28 @@ std::string privateFolder(const fs::path& original, std::string& why) {
         if (ec) { why = ec.message(); return {}; }
     }
     fs::create_directory(stage / original.filename(), ec);
+    for (const auto& rel : dirs) {
+        if (ec) break;
+        fs::create_directories(stage / original.filename() / neost::u8::path(rel), ec);
+    }
+    // Dates d'origine : copy_file date la copie du jour (libc++ et libstdc++), et Fsfirst,
+    // Fdatime et le bureau GEM les montrent. Les dossiers après leurs fichiers, du plus
+    // profond au plus haut : y créer un fichier change leur date.
+    const auto keepDate = [](const fs::path& from, const fs::path& to) {
+        std::error_code dated;
+        const auto when = fs::last_write_time(from, dated);
+        if (!dated) fs::last_write_time(to, when, dated);   // au mieux : une date manquée n'empêche rien
+    };
     for (const auto& [rel, size] : files) {
         if (ec) break;
         const fs::path from = original / neost::u8::path(rel), to = stage / original.filename() / neost::u8::path(rel);
         fs::create_directories(to.parent_path(), ec);
         if (!ec) fs::copy_file(from, to, ec);
+        if (!ec) keepDate(from, to);
     }
+    for (auto rel = dirs.rbegin(); !ec && rel != dirs.rend(); ++rel)
+        keepDate(original / neost::u8::path(*rel), stage / original.filename() / neost::u8::path(*rel));
+    if (!ec) keepDate(original, stage / original.filename());
     if (!ec) fs::rename(stage, dir, ec);
     std::error_code cleanup;
     if (ec) {
@@ -1174,6 +1201,27 @@ std::string privateFolder(const fs::path& original, std::string& why) {
         return fs::is_directory(dst, cleanup) ? dst.string() : std::string{};   // une autre instance a gagné
     }
     logf(RETRO_LOG_INFO, "C: is a private copy of %s in %s\n", original.string().c_str(), dst.string().c_str());
+    // Le dossier du joueur a changé (programme mis à jour, fichier ajouté) : nouvelle
+    // empreinte, nouvelle copie, et les sauvegardes du jeu restent dans l'ancienne. Le dire,
+    // avec la plus récente, plutôt que de les laisser derrière en silence.
+    fs::path previous;
+    fs::file_time_type newest{};
+    for (auto it = fs::directory_iterator(base, cleanup); !cleanup && it != fs::directory_iterator(); it.increment(cleanup)) {
+        std::error_code e2;
+        const fs::path other = it->path() / original.filename();
+        const std::string n = it->path().filename().string();
+        if (n == key || n.find(".tmp-") != std::string::npos || !fs::is_directory(other, e2)) continue;
+        const auto when = fs::last_write_time(it->path(), e2);
+        if (!e2 && (previous.empty() || when > newest)) { previous = other; newest = when; }
+    }
+    if (!previous.empty()) {
+        logf(RETRO_LOG_WARN, "%s changed: new private copy; the previous one stays in %s\n",
+             original.string().c_str(), previous.string().c_str());
+        notify(neost::lr::L("New copy of the changed folder; files saved before stay in ",
+                            "Dossier modifié, nouvelle copie ; les fichiers sauvegardés avant restent dans ") +
+                   (fs::path("saves/neost") / previous.lexically_relative(neostSaveDir())).generic_string(),
+               8000, RETRO_LOG_WARN);
+    }
     return dst.string();
 }
 

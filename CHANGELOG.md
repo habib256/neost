@@ -18,7 +18,10 @@ l'ordre inverse. Version courante : **0.7.8**.
   nom non ASCII s'extrait de nouveau quand le frontend pose une locale UTF-8 (macOS compris),
   et l'ordre des disquettes sœurs ne dépend plus de la locale.
 - Le module n'écrit plus dans le dossier du joueur : un `.prg` ou un dossier `.gem` est copié
-  une fois dans `saves/neost/programs/` (option *Program folder writes*).
+  une fois dans `saves/neost/programs/` (option *Program folder writes*). La copie garde les
+  dossiers vides (un jeu qui sauvegarde dans un dossier livré vide) et les dates des fichiers ;
+  un dossier modifié par le joueur reçoit une nouvelle copie, et un message dit où restent les
+  fichiers sauvegardés dans l'ancienne.
 - Journaux à leur niveau (diagnostics du cœur en DEBUG), `.info` au format de
   libretro-core-info (licence SPDX, version contrôlée par `tools/check_libretro_info.py`),
   `libretro.h` de libretro-common 0dba3604, premier contact à la manette (L3 annoncé, ordre
