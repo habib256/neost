@@ -939,6 +939,11 @@ struct Session {
     // de cette reprise, 0 sinon.
     uint64_t secondaryMark = 0;
     std::string keptNotified;                    // dossier de copies de secours déjà annoncé
+    // RAM publiée par SET_MEMORY_MAPS. Un redémarrage automatique remplace la Machine : sa
+    // RAM est gardée jusqu'à la fin du contenu, un frontend qui ne relit pas la carte
+    // republiée (ou une Machine qui ne se reconstruit pas) ne lit jamais de mémoire libérée.
+    const uint8_t* publishedRam = nullptr;
+    std::vector<std::vector<uint8_t>> retiredRam;
     bool serializedOnce = false;
     std::string tosOverride;
     MachineType lastMachine = MachineType::St;
@@ -2617,8 +2622,8 @@ bool adoptStateMachine(const uint8_t* data, std::size_t size) {
         g_s.restarts = std::max(saved.restarts, 1);
         g_s.undo = {};
         if (!loadContent(content.empty() ? nullptr : content.c_str())) continue;
-        publishMemoryMap();
         if (g_s.machine->loadStateWithMedia(data, size)) {
+            publishMemoryMap();
             logf(RETRO_LOG_INFO, "netplay: rebuilt the host's machine (%s, %u KB) for its state\n",
                  machineLabel(want), unsigned(ram >> 10));
             return true;
@@ -3601,6 +3606,11 @@ bool loadContent(const char* path) {
         for (auto& b : g_s.machine->bus.ttScsi.disks().bases()) g_s.hdBases.push_back(std::move(b));
         for (auto& b : g_s.machine->ide.disks().bases()) g_s.hdBases.push_back(std::move(b));
     }
+    if (g_s.machine && g_s.publishedRam && g_s.machine->bus.ram.data() == g_s.publishedRam) {
+        g_s.retiredRam.push_back(std::move(g_s.machine->bus.ram));
+        g_s.retiredRam.push_back(std::move(g_s.machine->bus.ttRam));
+        g_s.publishedRam = nullptr;
+    }
     g_s.machine = std::make_unique<Machine>(ram, CpuCore::Moira, machine);
     g_s.haltCycles = 0;
     Machine& m = *g_s.machine;
@@ -3968,6 +3978,7 @@ void publishMemoryMap() {
     if (bus.machine == MachineType::Tt) addBank(bus.ttRam, Bus::kTtRamBase);
     retro_memory_map map{descriptors.data(), static_cast<unsigned>(descriptors.size())};
     g_env(RETRO_ENVIRONMENT_SET_MEMORY_MAPS, &map);
+    g_s.publishedRam = bus.ram.data();
 }
 
 // Repli de TOS : une disquette qui devait démarrer seule (boot exécutable ou \AUTO),
@@ -4025,6 +4036,8 @@ bool loadContentOrDrop(const char* path) {
     g_s.serializedOnce = false;
     g_s.diskControlOverride = -1;
     g_s.machine.reset();   // la Machine d'un contenu précédent rend ses disques avant
+    g_s.publishedRam = nullptr;
+    g_s.retiredRam.clear();
     g_s.hdBases.clear();
     g_s.callbackKeys = {};
     g_s.content = path ? path : "";
@@ -4328,6 +4341,8 @@ RETRO_API void retro_unload_game(void) {
     g_s.ledOn = false;
     g_s.ledBOn = false;
     g_s.machine.reset();
+    g_s.publishedRam = nullptr;
+    g_s.retiredRam.clear();
     g_s.machineForced = false;
     g_s.ramForced = 0;
     g_s.playlistMachine = g_s.playlistRam = false;

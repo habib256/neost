@@ -184,7 +184,12 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   après une reprise d'état), les pas sont des événements du FDC joués seulement pour une
   trame entendue (une fois sous anticipation). Lecteur vide : silence, choix d'agrément.
 - **La carte mémoire** (`SET_MEMORY_MAPS`, ST-RAM grand-boutiste à 0) republiée après un
-  redémarrage sur une autre machine.
+  redémarrage sur une autre machine. RetroArch relit une carte republiée (rcheevos et
+  triches, [D] `runloop.c` `SET_MEMORY_MAPS` → `rcheevos_refresh_memory`,
+  `cheat_manager_initialize_memory` @ v1.22.2 et master du 2026-12-17) ; un frontend qui
+  garde le premier pointeur lisait la RAM libérée de la Machine remplacée (ASan,
+  heap-use-after-free). La RAM publiée d'une Machine remplacée reste allouée jusqu'à la fin
+  du contenu (cas `memory_map_after_restart`, sous `--asan`).
 - **Les écritures des disquettes protégées dans l'état** (état autonome v2) : une STX/IPF y
   porte son overlay d'écriture au format `.wd1772` (`StxImage::overlayBytes`) ; à la
   reprise, s'il diffère de celui du lecteur, l'image revient à l'origine

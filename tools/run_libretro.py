@@ -1287,6 +1287,25 @@ def case_restart_runahead(module, work):
     return "automatic restarts replayed under run-ahead: " + ", ".join(done)
 
 
+def case_memory_map_after_restart(module, work):
+    """Un frontend qui garde le pointeur de la première carte mémoire (SET_MEMORY_MAPS) après
+    un redémarrage automatique ne lit pas de mémoire libérée : l'ancienne RAM reste vivante
+    jusqu'à la fin du contenu (vérifié sous --asan ; sans, la lecture ne fait que réussir)."""
+    import ctypes
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    write_prg(media / "BIGMEM.PRG", [0x23FC, 0x4E4F, 0x5354, 0x0018, 0x0000, 0x4AFC] + LOOP)
+    assert c.load(media / "BIGMEM.PRG")
+    first, length = c.memory_maps[0]
+    for f in range(700):
+        c.run(1)
+        ctypes.string_at(first, 4096)            # rcheevos, triches : lecture à chaque trame
+        ctypes.string_at(first + length - 4096, 4096)
+    assert any("restarted" in m for m in c.messages), c.messages
+    assert len(c.memory_maps) >= 2 and c.memory_maps[-1][0] == c.lib.retro_get_memory_data(2), c.memory_maps
+    c.lib.retro_unload_game()
+    return f"old map still readable after the restart ({length >> 10} KB -> {c.memory_maps[-1][1] >> 10} KB)"
+
+
 def case_netplay_join_after_restart(module, work):
     """Netplay : l'hôte a redémarré seul en STE ; un invité qui rejoint ensuite (contenu
     chargé de neuf, donc ST) reçoit son état. En contexte netplay, l'invité reconstruit
