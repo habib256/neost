@@ -16,7 +16,7 @@
 #include <filesystem>
 #include <unordered_set>
 #include <unordered_map>
-#include <regex>
+#include <cstring>
 
 namespace fs = std::filesystem;
 
@@ -75,23 +75,56 @@ bool sameGameOtherDisk(const std::string& a, const std::string& b) {
     return diskIndexToken(token(a)) && diskIndexToken(token(b));
 }
 
+namespace {
+// Premier indice de disque d'un nom en minuscules, au sens de l'expression
+// ((?:[^a-z0-9](?:disk|disc|side|face|d)[ _-]*)(0?[1-9]|[a-h])(?=$|[^a-z0-9])|_([a-h])$)
+// cherchée de gauche à droite. Rend le début de la correspondance, et la place de
+// l'indice dans `at` et `len`. std::regex coûtait 20 µs par nom, sur le fil de
+// l'interface et à chaque relevé de la bibliothèque (toutes les deux secondes).
+std::size_t diskMarker(const std::string& s, std::size_t& at, std::size_t& len) {
+    auto alnum = [](char c) { return (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9'); };
+    auto boundary = [&](std::size_t i) { return i == s.size() || !alnum(s[i]); };
+    const std::size_t n = s.size();
+    for (std::size_t p = 0; p < n; ++p) {
+        if (alnum(s[p])) continue;
+        for (const char* word : {"disk", "disc", "side", "face", "d"}) {
+            const std::size_t w = std::strlen(word);
+            if (s.compare(p + 1, w, word) != 0) continue;
+            std::size_t r = p + 1 + w;
+            while (r < n && (s[r] == ' ' || s[r] == '_' || s[r] == '-')) ++r;
+            if (r >= n) continue;
+            const char c = s[r];
+            if (c == '0' && r + 1 < n && s[r + 1] >= '1' && s[r + 1] <= '9' && boundary(r + 2)) {
+                at = r; len = 2; return p;
+            }
+            if (((c >= '1' && c <= '9') || (c >= 'a' && c <= 'h')) && boundary(r + 1)) {
+                at = r; len = 1; return p;
+            }
+        }
+        if (s[p] == '_' && p + 2 == n && s[p + 1] >= 'a' && s[p + 1] <= 'h') {
+            at = p + 1; len = 1; return p;
+        }
+    }
+    return std::string::npos;
+}
+}  // namespace
+
 std::vector<std::vector<std::size_t>> groupLibraryDisks(const std::vector<std::string>& paths) {
     // Conserver le dossier, le format et les mentions d'édition. Un numéro
     // isolé peut être une suite du jeu. N'accepter que les indices explicites.
-    static const std::regex marker(R"((?:[^a-z0-9](?:disk|disc|side|face|d)[ _-]*)(0?[1-9]|[a-h])(?=$|[^a-z0-9])|_([a-h])$)");
     std::unordered_map<std::string, std::size_t> first;
     std::vector<std::vector<std::size_t>> groups;
     std::vector<int> rank(paths.size());
     for (std::size_t i = 0; i < paths.size(); ++i) {
         const fs::path file(paths[i]);
         std::string stem = lowerOf(file.stem().string());
-        std::smatch m;
-        if (!stem.empty() && std::regex_search(stem, m, marker) && m.position() > 0) {
-            const int part = m[1].matched ? 1 : 2;
-            const char c = m.str(part).back();
+        std::size_t at = 0, len = 0;
+        const std::size_t found = stem.empty() ? std::string::npos : diskMarker(stem, at, len);
+        if (found != std::string::npos && found > 0) {
+            const char c = stem[at + len - 1];
             const bool letter = c >= 'a';
             rank[i] = letter ? c - 'a' + 1 : c - '0';
-            stem.replace(m.position(part), m.length(part), letter ? "@letter" : "@number");
+            stem.replace(at, len, letter ? "@letter" : "@number");
             const auto key = file.parent_path().string() + "/" + stem + lowerOf(file.extension().string());
             const auto slot = first.emplace(key, groups.size());
             if (!slot.second) {

@@ -5,6 +5,10 @@
 #include <filesystem>
 #include <fstream>
 #include <iterator>
+#include <random>
+#include <regex>
+#include <unordered_map>
+#include <algorithm>
 #include <string>
 #include <vector>
 
@@ -105,6 +109,73 @@ void testGameDisks() {
     fs::remove_all(dir, ec);
 }
 
+// L'expression de la 0.7.7+ (d6934d22c), gardée ici comme oracle du lecteur écrit à la main.
+std::vector<std::vector<std::size_t>> groupByRegex(const std::vector<std::string>& paths) {
+    namespace fs = std::filesystem;
+    static const std::regex marker(R"((?:[^a-z0-9](?:disk|disc|side|face|d)[ _-]*)(0?[1-9]|[a-h])(?=$|[^a-z0-9])|_([a-h])$)");
+    std::unordered_map<std::string, std::size_t> first;
+    std::vector<std::vector<std::size_t>> groups;
+    std::vector<int> rank(paths.size());
+    for (std::size_t i = 0; i < paths.size(); ++i) {
+        const fs::path file(paths[i]);
+        std::string stem = file.stem().string(), ext = file.extension().string();
+        for (auto& ch : stem) ch = char(std::tolower((unsigned char)ch));
+        for (auto& ch : ext) ch = char(std::tolower((unsigned char)ch));
+        std::smatch m;
+        if (!stem.empty() && std::regex_search(stem, m, marker) && m.position() > 0) {
+            const int part = m[1].matched ? 1 : 2;
+            const char c = m.str(part).back();
+            const bool letter = c >= 'a';
+            rank[i] = letter ? c - 'a' + 1 : c - '0';
+            stem.replace(m.position(part), m.length(part), letter ? "@letter" : "@number");
+            const auto slot = first.emplace(file.parent_path().string() + "/" + stem + ext, groups.size());
+            if (!slot.second) { groups[slot.first->second].push_back(i); continue; }
+        }
+        groups.push_back({i});
+    }
+    std::vector<std::vector<std::size_t>> out;
+    for (auto& g : groups) {
+        if (g.size() > 1) {
+            std::stable_sort(g.begin(), g.end(), [&](auto a, auto b) { return rank[a] < rank[b]; });
+            bool complete = true;
+            for (std::size_t i = 0; i < g.size(); ++i) if (rank[g[i]] != int(i + 1)) complete = false;
+            if (!complete) { for (auto i : g) out.push_back({i}); continue; }
+        }
+        out.push_back(std::move(g));
+    }
+    return out;
+}
+
+// Noms tirés au hasard autour des marqueurs : le lecteur rend les mêmes lots que
+// l'expression.
+void testLibraryGroupingOracle() {
+    std::mt19937 rng(0x0778);
+    const char* bits[] = {"disk", "Disc", "SIDE", "face", "d", "D", "_", "-", " ", "(", ")", "0", "1", "2", "9",
+                          "a", "b", "h", "i", "x", "of", "é", "[a]"};
+    std::vector<std::string> names;
+    for (int i = 0; i < 6000; ++i) {
+        std::string stem;
+        const int parts = 1 + int(rng() % 7);
+        for (int k = 0; k < parts; ++k) stem += bits[rng() % (sizeof bits / sizeof *bits)];
+        names.push_back(std::string(rng() % 4 ? "lib/" : "lib/b/") + stem + (rng() % 3 ? ".st" : ".MSA"));
+    }
+    bool same = neost::groupLibraryDisks(names) == groupByRegex(names);
+    for (std::size_t lo = 0; same && lo + 3 <= names.size(); lo += 3)
+        same = neost::groupLibraryDisks({names.begin() + long(lo), names.begin() + long(lo + 3)})
+            == groupByRegex({names.begin() + long(lo), names.begin() + long(lo + 3)});
+    check(same, "library grouping agrees with its regular expression");
+
+    std::vector<std::string> tosec;
+    for (int i = 0; i < 600; ++i)
+        tosec.push_back("Atari/TOSEC/Game " + std::to_string(i / 3) + " (1990)(Publisher)(Disk " +
+                        std::to_string(i % 3 + 1) + " of 3)[cr Replicants][a].st");
+    // Pas de chronomètre : un rapport de durées mesuré une fois échoue au hasard sur
+    // une CI chargée, en Debug ou sous sanitizers. Le coût (pas de std::regex sur le
+    // fil de l'interface) est garanti par le code ; ici, seul le résultat compte.
+    check(neost::groupLibraryDisks(tosec).size() == 200 && groupByRegex(tosec).size() == 200,
+          "a TOSEC set of three disks is one entry");
+}
+
 void testSettings() {
     auto first = [](const char* q) { for (const SettingEntry& s : kSettings) if (settingMatches(s, q)) return std::string(s.label); return std::string(); };
     check(first("colour theme") == "Accent" && first("cubase dongle") == "CARTRIDGE PORT KEY", "every typed word counts");
@@ -120,6 +191,7 @@ int testMediaUi() {
     testTitles();
     testAvi();
     testGameDisks();
+    testLibraryGroupingOracle();
     testSettings();
     std::printf("[media-ui] %d checks, %d FAIL\n", g_checks, g_fail);
     return g_fail;
