@@ -5,6 +5,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "io/Ikbd.hpp"
+#include "util/Env.hpp"
 #include "util/Unknowns.hpp"   // NEOST_F : passages dans les chemins [F]
 #include "util/Log.hpp"
 #include "io/Mfp.hpp"
@@ -52,7 +53,7 @@ static constexpr int kJoystickDelayCycles = 8750;   // [7500,10000[
 // (Froggies : 0xed260822 au lieu de 0x2efb11b1) ; seul le test synthétique passait.
 namespace {
 bool kbdTraceEnabled() {
-    static const bool enabled = std::getenv("NEOST_KBD_TRACE") != nullptr;
+    static const bool enabled = neost::env::get("NEOST_KBD_TRACE") != nullptr;
     return enabled;
 }
 
@@ -213,7 +214,7 @@ uint8_t Ikbd::read8(uint32_t addr) {
     // [F] § Receiver Overrun p. 9 ne cite que la lecture de RDR pour remettre OVRN, § Interrupt Request
     // p. 6 exige SR puis RDR. Tranché par : deux lectures de RDR sans SR après un overrun sur un vrai 6850.
     // NEOST_DEBUG_ACIA=1 : trace chaque lecture du data register.
-    static const bool dbgRdr = std::getenv("NEOST_DEBUG_ACIA") != nullptr;
+    static const bool dbgRdr = neost::env::get("NEOST_DEBUG_ACIA") != nullptr;
     const uint8_t b = rdr_;          // RDR courant (conservé si relu à vide)
     const bool had = rdrf_;
     rdrf_ = false;
@@ -447,7 +448,7 @@ void Ikbd::dispatchCommand() {
     // NEOST_DEBUG_IKBD=1 : trace des commandes reçues par l'IKBD (équivalent du
     // --trace ikbd_cmds d'Hatari) — indispensable pour comprendre quel protocole
     // un jeu utilise (souris relative/absolue, joystick auto/monitoring…).
-    static const bool dbg = std::getenv("NEOST_DEBUG_IKBD") != nullptr;
+    static const bool dbg = neost::env::get("NEOST_DEBUG_IKBD") != nullptr;
     if (dbg) {
         neost::log::err("[ikbd] cmd $%02X", opcode);
         for (int i = 1; i < inBufLen_ && i < (int)inBuf_.size(); ++i)

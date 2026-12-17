@@ -138,6 +138,11 @@ FAST = [
     # d'une seule cause : rien ne le vérifiait. Cf. docs/RELEASE.md.
     ("check-release", "Cohérence de version (CMakeLists ↔ CHANGELOG ↔ releases)",
      [sys.executable, str(TOOLS / "check_release.py")]),
+    # Le .info du cœur libretro part tel quel dans libretro-core-info : RetroArch l'affiche
+    # avant de charger le module. Extensions, version, licence SPDX et micrologiciels
+    # doivent dire ce que dit le module (retro_get_system_info) et le projet.
+    ("check-libretro-info", "Fichier .info du cœur libretro (module, version, licence SPDX)",
+     [sys.executable, str(TOOLS / "check_libretro_info.py")]),
     # Auto-tests du HARNAIS lui-même (chantier A4). L'instrument produit TOUTE la
     # preuve du projet, et il avait des pannes silencieuses : trois « bloquants » sur
     # huit venaient de lui lors du balayage du 2026-08-25 (options de pilotage non

@@ -1,5 +1,6 @@
 // Voir AviWriter.hpp.
 #include "util/AviWriter.hpp"
+#include "util/Utf8Io.hpp"
 
 #include <algorithm>
 #include <cstring>
@@ -58,7 +59,7 @@ void AviWriter::header() {
 bool AviWriter::open(const std::string& path, int w, int h, uint32_t num, uint32_t den, uint32_t sampleRate) {
     close();
     if (w <= 0 || h <= 0 || w > 65535 || h > 65535 || !num || !den || !sampleRate) return false;
-    f_ = std::fopen(path.c_str(), "wb");
+    f_ = neost::u8::fopen(path.c_str(), "wb");
     if (!f_) return false;
     ok_ = true;
     w_ = w; h_ = h; num_ = num; den_ = den; rate_ = sampleRate;

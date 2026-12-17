@@ -9,6 +9,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "io/UltraSatan.hpp"
+#include "util/Env.hpp"
 #include "util/Log.hpp"
 
 #include <cstdio>
@@ -131,7 +132,7 @@ void UltraSatan::buildInquiry(int slot, uint8_t* buf, int n, bool lunOk) const {
 //  cdb[1..2] = "US", cdb[3..6] = code, cdb[7..9] = paramètres.
 // -----------------------------------------------------------------------------
 int UltraSatan::execute(const uint8_t* cdb) {
-    static const bool trace = std::getenv("NEOST_ACSI_TRACE") != nullptr;
+    static const bool trace = neost::env::get("NEOST_ACSI_TRACE") != nullptr;
     dataLen_ = 0;
     pendingWrite_ = Pending::None;
     std::memset(buf_, 0, sizeof buf_);

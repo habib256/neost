@@ -4,6 +4,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "util/HostFile.hpp"
+#include "util/Utf8Io.hpp"
 
 #include <atomic>
 #include <chrono>
@@ -93,7 +94,7 @@ bool replaceContents(const std::string& path, const uint8_t* data, std::size_t s
         fs::remove(stage, ignored);
     };
 
-    std::ofstream o(tmp, std::ios::binary);
+    std::ofstream o(neost::u8::path(tmp), std::ios::binary);
     if (o) {
         // Avant le contenu : un fichier privé ne devient pas lisible le temps de l'écrire.
         if (exists) fs::permissions(tmp, perms, ec);

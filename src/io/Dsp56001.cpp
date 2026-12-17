@@ -26,6 +26,7 @@
 //    SG  = Atari Falcon030 Service Guide C303062-001, 1er oct. 1992.
 // =============================================================================
 #include "io/Dsp56001Core.hpp"
+#include "util/Env.hpp"
 #include "core/StateArchive.hpp"
 #include "util/Log.hpp"
 #include "util/Unknowns.hpp"   // NEOST_F : passages dans les chemins [F]
@@ -2046,12 +2047,12 @@ void Dsp56001::Core::dsp_core_ssi_configure(uint32_t address, uint32_t value)
 // =============================================================================
 
 Dsp56001::Dsp56001() : core_(std::make_unique<Core>()) {
-    if (const char* e = std::getenv("NEOST_DSP_TRACE")) {
+    if (const char* e = neost::env::get("NEOST_DSP_TRACE")) {
         char* end = nullptr;
         core_->traceFrom = std::strtoull(e, &end, 10);
         core_->traceLeft = (end && *end == ':') ? std::strtoull(end + 1, nullptr, 10) : 100000;
     }
-    if (const char* e = std::getenv("NEOST_DSP_HOST_TRACE")) {
+    if (const char* e = neost::env::get("NEOST_DSP_HOST_TRACE")) {
         char* end = nullptr;
         const auto pc = std::strtoul(e, &end, 16);
         if (end != e && pc <= 0xffff && *end == ':') {

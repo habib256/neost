@@ -28,7 +28,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-FREE_TOS = ["etos192us.img", "etos192fr.img", "etos256us.img", "etos256fr.img"]
+# Les mêmes pays que le paquet (package_libretro.sh).
+FREE_TOS = ["etos192uk.img", "etos192us.img", "etos192fr.img", "etos256uk.img", "etos256us.img", "etos256fr.img"]
 
 
 def default_module():
@@ -525,14 +526,15 @@ def case_embedded_firmware(module, work):
     """Un module seul démarre chaque profil et écrit les mêmes états que la ROM externe."""
     from libretro_frontend import Core
     absent_system, absent_saves = work / "absent-system", work / "absent-saves"
-    models = (("st", "Atari ST", "etos192fr.img"), ("megast", "Mega ST", "etos192fr.img"),
-              ("ste", "Atari STE", "etos256fr.img"), ("megaste", "Mega STE", "etos256fr.img"),
+    models = (("st", "Atari ST", "etos192uk.img"), ("megast", "Mega ST", "etos192uk.img"),
+              ("ste", "Atari STE", "etos256uk.img"), ("megaste", "Mega STE", "etos256uk.img"),
               ("tt", "Atari TT030", "etos512us.img"), ("falcon", "Atari Falcon030", "etos512us.img"))
     for model, label, name in models:
         c = Core(module, absent_system, absent_saves,
                  {"neost_machine": model, "neost_clock": "fixed"})
         assert c.load(None), c.messages
         assert label in c.messages[0] and "(built-in)" in c.messages[0], c.messages
+        assert ("EmuTOS US" if model in ("tt", "falcon") else "EmuTOS UK") in c.messages[0], c.messages
         c.run(120)
         state = c.save_state()
         assert state and c.load_state(state), model
@@ -552,6 +554,16 @@ def case_embedded_firmware(module, work):
             assert c.load(None) and "(built-in)" not in c.messages[0], c.messages
             assert c.load_state(state), model
             c.close()
+    # Le paquet pose tous les pays : le choix automatique reste le britannique (QWERTY, 50 Hz).
+    every = work / "every"
+    (every / "neost").mkdir(parents=True)
+    for name in FREE_TOS:
+        shutil.copy(ROOT / "roms" / name, every / "neost")
+    for model in ("st", "ste"):
+        c = Core(module, every, absent_saves, {"neost_machine": model, "neost_clock": "fixed"})
+        assert c.load(None) and "EmuTOS UK" in c.messages[0], c.messages
+        assert 50 < c.av[3] < 51, c.av
+        c.close()
     assert not absent_system.exists() and not absent_saves.exists()
     return "ST, Mega ST, STE, Mega STE, TT and Falcon boot without system files; external ROMs resume embedded-ROM states"
 
@@ -1325,7 +1337,7 @@ def case_blitter_megast_fallback(module, work):
     """Sans TOS pour STE dans le dossier système (EmuTOS 192 Ko seul), une faute du
     blitter redémarre en Mega ST, qui le porte aussi, au lieu d'échouer."""
     c, media = core(module, work, {"neost_embedded_tos": "disabled"})
-    for t in ("etos256us.img", "etos256fr.img"):
+    for t in ("etos256uk.img", "etos256us.img", "etos256fr.img"):
         (work / "system" / "neost" / t).unlink()
     write_prg(media / "BLIT.PRG", SUPER + READ_BLITTER + LOOP)
     assert c.load(media / "BLIT.PRG")
@@ -2740,7 +2752,8 @@ def case_tos_fallback(module, work):
     c.run(3000)
     restarts = [m for m in c.messages if "did not start with" in m]
     assert len(restarts) == 1, c.messages
-    assert "EmuTOS FR" in restarts[0] and "restarted with EmuTOS US" in restarts[0], restarts
+    # EmuTOS FR, même programme traduit et même fréquence, n'est pas essayé entre les deux.
+    assert "EmuTOS UK" in restarts[0] and "restarted with EmuTOS US" in restarts[0], restarts
     return restarts[0]
 
 
@@ -2961,18 +2974,19 @@ def case_osk_layout(module, work):
     us = show_and_type()
     c.lib.retro_unload_game()
     program = work / "media" / "OSKTYPE.PRG"
-    c.set_option("neost_osk_layout", "builtin:st")
-    assert c.load(program)
-    c.run(900)
-    fr = show_and_type()
-    assert fr != us, "French override did not change the keyboard image"
-    c.lib.retro_unload_game()
-    c.set_option("neost_osk_layout", "etos192fr.img")
-    assert c.load(program)
-    c.run(900)
-    assert show_and_type() == fr, "installed and built-in copies of the same ROM drew different layouts"
+    pictures = {}
+    for layout in ("builtin:st", "etos192uk.img", "etos192fr.img"):
+        c.set_option("neost_osk_layout", layout)
+        assert c.load(program)
+        c.run(900)
+        pictures[layout] = show_and_type()
+        c.lib.retro_unload_game()
+    assert pictures["etos192fr.img"] != us, "French override did not change the keyboard image"
+    assert pictures["builtin:st"] != pictures["etos192fr.img"], "the built-in UK legends are French"
+    assert pictures["builtin:st"] == pictures["etos192uk.img"], \
+        "installed and built-in copies of the same ROM drew different layouts"
     c.close()
-    return "French legends from built-in or installed ROM, unchanged Atari key codes"
+    return "UK legends from built-in or installed ROM, French from an installed one, unchanged Atari key codes"
 
 
 def osk_script():
@@ -4314,7 +4328,7 @@ def boot_failure_floppy(media):
 
 
 def case_tos_fallback_runahead(module, work):
-    """Repli de TOS sous anticipation, entre deux ROM de même version (EmuTOS FR et US,
+    """Repli de TOS sous anticipation, entre deux ROM de même version (EmuTOS UK et US,
     $0104) : l'état d'avant le redémarrage reconstruit l'ancienne machine et s'y charge."""
     import hashlib
     c, media = core(module, work, {"neost_clock": "fixed"})
@@ -4834,6 +4848,291 @@ def case_hard_disk_standalone(module, work):
     return "state accepted over the same disk only"
 
 
+# Chemins non ASCII (accents, cyrillique, japonais). RetroArch passe des chemins UTF-8 ;
+# sous Windows le CRT étroit lit la page ANSI, d'où neost::u8 (util/Utf8Io.hpp). Joués
+# aussi par le job Windows de la CI (release.yml, libretro-windows).
+UNICODE_ROOT = "Jeux é ü 日本 Ж"
+
+
+def unicode_core(module, work):
+    """Dossiers system et saves sous un nom non ASCII, médias de même."""
+    from libretro_frontend import Core
+    root = work / UNICODE_ROOT
+    system, saves, media = sandbox(root)
+    return Core(module, system, str(saves)), media, root
+
+
+def case_unicode_floppy(module, work):
+    """Disquette à nom accentué et japonais : copie privée sous saves/ non ASCII, état repris."""
+    c, media, root = unicode_core(module, work)
+    floppy = media / "Disquette é 日本.st"
+    (media / "diskA.st").rename(floppy)
+    assert c.load(floppy), c.messages
+    c.run(200)
+    copy, = (root / "saves" / "neost" / "disks").glob("img-*/Disquette é 日本.st")
+    blob = c.save_state()
+    assert blob and c.load_state(blob)
+    return f"A: {copy.name}, {len(blob)} byte state"
+
+
+def case_unicode_playlist(module, work):
+    """Liste .m3u non ASCII qui nomme des disquettes non ASCII."""
+    c, media, _ = unicode_core(module, work)
+    (media / "diskA.st").rename(media / "Démarrage Ж.st")
+    (media / "PDATS295.msa").rename(media / "Données 日本.msa")
+    (media / "Liste ü.m3u").write_text("Démarrage Ж.st|Boot\nDonnées 日本.msa|Data\n", encoding="utf-8")
+    assert c.load(media / "Liste ü.m3u"), c.messages
+    assert c.disk.get_num_images() == 2, c.disk.get_num_images()
+    c.run(60)
+    assert c.disk.set_eject_state(True) and c.disk.set_image_index(1) and c.disk.set_eject_state(False)
+    c.run(10)
+    return c.messages[0]
+
+
+def case_unicode_archive(module, work):
+    """Archive .zip non ASCII, disquette non ASCII dedans : extraite sous saves/ non ASCII."""
+    import zipfile
+    c, media, root = unicode_core(module, work)
+    with zipfile.ZipFile(media / "Archive ö 日本.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        z.write(media / "diskA.st", "Jeu ñ Ж.st")
+    assert c.load(media / "Archive ö 日本.zip"), c.messages
+    c.run(60)
+    unpacked = list((root / "saves" / "neost" / "archives").glob("img-*/*/Jeu ñ Ж.st"))
+    assert unpacked, list((root / "saves" / "neost" / "archives").rglob("*"))
+    return c.messages[0]
+
+
+def case_unicode_hard_disk(module, work):
+    """Disque dur non ASCII : copie privée, écriture de l'Atari gardée, état repris."""
+    pattern = (b"NEOST-UTF8-DISK" * 35)[:512]
+    c, media, root = unicode_core(module, work)
+    write_prg(media / "HDW.PRG", hd_writer_prg(pattern))
+    disk = media / "Disque ø Ж.hd"
+    write_hard_disk(disk, {"AUTO/HDW.PRG": (media / "HDW.PRG").read_bytes()})
+    before = disk.read_bytes()
+    assert c.load(disk), c.messages
+    c.run(1400)
+    assert pattern in c.ram()
+    blob = c.save_state()
+    assert blob and c.load_state(blob)
+    c.lib.retro_unload_game()
+    copies = list((root / "saves" / "neost" / "harddisks").glob("by-image/Disque ø Ж.hd/img-*/img-*.hd"))
+    assert copies, list((root / "saves").rglob("*"))
+    assert disk.read_bytes() == before, "the original hard disk was written"
+    return f"{len(copies)} private copy, original intact"
+
+
+def case_unicode_program(module, work):
+    """Programme dans un dossier non ASCII : monté en C:, il démarre."""
+    c, media, _ = unicode_core(module, work)
+    folder = media / "Programme ñ 日本"
+    (media / "BARS_L").rename(folder)
+    assert c.load(folder / "BARS.TOS"), c.messages
+    c.run(900)
+    assert_bars(c)
+    return c.messages[0]
+
+
+# Dossier de contenu du joueur : un programme lancé en C: n'écrit jamais à sa place.
+def writer_prg():
+    """Fcreate("OUT.TXT"), Fwrite de « NEST », Fclose, puis attente sans fin."""
+    w = [0x3F3C, 0, 0x487A, 46, 0x3F3C, 0x3C, 0x4E41, 0x508F, 0x3600,   # Fcreate(nom, 0) ; d3 = handle
+         0x487A, 40, 0x2F3C, 0, 4, 0x3F03, 0x3F3C, 0x40, 0x4E41,         # Fwrite(d3, 4, data)
+         0x4FEF, 12, 0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F, 0x60FE]       # Fclose(d3) ; bra.s *
+    assert len(w) == 26
+    return w + [0x4F55, 0x542E, 0x5458, 0x5400, 0x4E45, 0x5354]         # "OUT.TXT\0" "NEST"
+
+
+def folder_snapshot(folder):
+    return {str(f.relative_to(folder)): f.read_bytes() for f in sorted(folder.rglob("*")) if f.is_file()}
+
+
+def writer_folder(media, name="WRITER"):
+    d = media / name
+    d.mkdir()
+    write_prg(d / "WRITER.PRG", writer_prg())
+    (d / "DATA.BIN").write_bytes(bytes(range(256)) * 8)
+    return d
+
+
+def case_content_folder_untouched(module, work):
+    """Un .PRG qui écrit : son dossier reste identique octet pour octet, le fichier va dans
+    la copie privée (saves/neost/programs), retrouvée au chargement suivant."""
+    c, media = core(module, work)
+    d = writer_folder(media)
+    before = folder_snapshot(d)
+    assert c.load(d / "WRITER.PRG"), c.messages
+    c.run(900)
+    assert folder_snapshot(d) == before, sorted(folder_snapshot(d))
+    out, = (work / "saves" / "neost" / "programs").glob("img-*/WRITER/OUT.TXT")
+    assert out.read_bytes() == b"NEST", out.read_bytes()
+    c.lib.retro_unload_game()
+    assert c.load(d / "WRITER.PRG") and out.exists()
+    copies = list((work / "saves" / "neost" / "programs").glob("img-*"))
+    assert len(copies) == 1, copies
+    return "folder unchanged, OUT.TXT in the private copy"
+
+
+def case_content_folder_original_option(module, work):
+    """Écritures du dossier du programme = Dossier d'origine : la conduite d'avant."""
+    c, media = core(module, work, {"neost_gemdos_writes": "original"})
+    d = writer_folder(media)
+    assert c.load(d / "WRITER.PRG"), c.messages
+    c.run(900)
+    assert (d / "OUT.TXT").read_bytes() == b"NEST"
+    assert not (work / "saves" / "neost" / "programs").exists()
+    return "OUT.TXT written next to the program"
+
+
+def case_content_folder_too_large(module, work):
+    """Dossier trop gros pour une copie : C: en lecture seule, rien d'écrit, message à l'écran."""
+    c, media = core(module, work)
+    d = writer_folder(media)
+    junk = d / "JUNK"
+    junk.mkdir()
+    for i in range(4100):
+        (junk / f"F{i:05d}.DAT").write_bytes(b"")
+    before = folder_snapshot(d)
+    assert c.load(d / "WRITER.PRG"), c.messages
+    c.run(900)
+    assert folder_snapshot(d) == before
+    assert any("read-only" in m for m in c.messages), c.messages
+    return [m for m in c.messages if "read-only" in m][0]
+
+
+def case_content_gem_folder(module, work):
+    """Marqueur .gem : le dossier voisin est copié puis monté ; l'original reste tel quel."""
+    c, media = core(module, work)
+    d = writer_folder(media, "GAME")
+    (media / "GAME.gem").write_bytes(b"")
+    before = folder_snapshot(d)
+    assert c.load(media / "GAME.gem"), c.messages
+    c.run(300)
+    copy, = (work / "saves" / "neost" / "programs").glob("img-*/GAME")
+    assert folder_snapshot(copy) == before and folder_snapshot(d) == before
+    return c.messages[0]
+
+
+def case_first_contact(module, work):
+    """Premier contact à la manette, sans TOS installé ni contenu : EmuTOS intégré démarre,
+    le message de chargement dit où sont le clavier et l'aide, une seule fois par session."""
+    from libretro_frontend import Core
+    (work / "system").mkdir()
+    (work / "saves").mkdir()
+    c = Core(module, work / "system", work / "saves")
+    assert c.load(None), c.messages
+    assert "EmuTOS" in c.messages[0] and "L3: keyboard, hold for help" in c.messages[0], c.messages
+    c.run(10)
+    c.lib.retro_unload_game()
+    assert c.load(None) and "L3" not in c.messages[-1], c.messages
+    return c.messages[0]
+
+
+# Verrous NEOST_* du cœur : ignorés par le module (util/Env.hpp, libretro/EnvGate.cpp),
+# sauf NEOST_LIBRETRO_ENV=1. Un verrou de comportement posé dans l'environnement du
+# frontend désynchronisait deux joueurs en netplay.
+ENV_LOCKS = {"NEOST_WS": "1", "NEOST_YM_MIXING": "1", "NEOST_NO_SNAP": "1", "NEOST_SHIFTER_STATE": "1",
+             "NEOST_IACK_MFP": "16", "NEOST_RAM_SLOT": "0"}
+
+
+def _env_probe(module, work, env):
+    """Processus neuf (le cœur lit certains verrous au chargement) : 300 trames de la
+    disquette de démonstration, empreinte de l'image, du son et de la RAM."""
+    import hashlib
+    os.environ.update(env)
+    work = Path(work)
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    c.measure_audio = True
+    assert c.load(media / "diskA.st"), c.messages
+    c.run(300)
+    h = hashlib.sha1(bytes(c.frame[2]))
+    h.update(str(c.audio_energy).encode())
+    h.update(bytes(c.ram()))
+    c.close()
+    return h.hexdigest()
+
+
+def case_env_ignored(module, work):
+    """Même émulation avec ou sans verrous NEOST_* dans l'environnement ; avec
+    NEOST_LIBRETRO_ENV=1, les verrous reprennent effet (porte des bancs)."""
+    ctx = mp.get_context("spawn")
+    got = {}
+    for name, env in (("plain", {}), ("locked", ENV_LOCKS), ("allowed", {**ENV_LOCKS, "NEOST_LIBRETRO_ENV": "1"})):
+        d = work / name
+        d.mkdir()
+        with ctx.Pool(1) as pool:
+            got[name] = pool.apply(_env_probe, (module, str(d), env))
+    assert got["locked"] == got["plain"], "a NEOST_* lock changed the emulation in the module"
+    assert got["allowed"] != got["plain"], "NEOST_LIBRETRO_ENV=1 did not let the locks through"
+    return "locks ignored; NEOST_LIBRETRO_ENV=1 lets them through"
+
+
+def _fd_count():
+    for d in ("/dev/fd", "/proc/self/fd"):
+        if os.path.isdir(d):
+            return len(os.listdir(d))
+    return None
+
+
+def _live_heap_kb():
+    """Octets alloués et non rendus (pas la mémoire résidente, que l'allocateur garde) :
+    malloc_zone_statistics sous macOS, mallinfo2 de la glibc sous Linux ; None ailleurs."""
+    import ctypes as C
+    try:
+        if sys.platform == "darwin":
+            class Stats(C.Structure):
+                _fields_ = [("blocks", C.c_uint), ("in_use", C.c_size_t), ("max", C.c_size_t), ("alloc", C.c_size_t)]
+            st = Stats()
+            C.CDLL("/usr/lib/libSystem.B.dylib").malloc_zone_statistics(None, C.byref(st))
+            return st.in_use // 1024
+        if sys.platform.startswith("linux"):
+            class Info2(C.Structure):
+                _fields_ = [(n, C.c_size_t) for n in ("arena", "ordblks", "smblks", "hblks", "hblkhd", "usmblks",
+                                                     "fsmblks", "uordblks", "fordblks", "keepcost")]
+            libc = C.CDLL(None)
+            libc.mallinfo2.restype = Info2
+            info = libc.mallinfo2()
+            return (info.uordblks + info.hblkhd) // 1024
+    except (OSError, AttributeError):
+        return None
+    return None
+
+
+def case_load_unload_cycles(module, work):
+    """Chargements, déchargements, deinit et init répétés : ni descripteur de fichier ni
+    mémoire perdus (même nombre de descripteurs ; tas vivant stable après chauffe)."""
+    import zipfile
+    c, media = core(module, work)
+    with zipfile.ZipFile(media / "Two.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        z.write(media / "diskA.st", "Game (Disk 1 of 2).st")
+        z.write(media / "PDATS295.msa", "Game (Disk 2 of 2).msa")
+    write_hard_disk(media / "Games.hd", {"README.TXT": b"NeoST\r\n"})
+    contents = [media / "diskA.st", media / "two.m3u", media / "Two.zip", media / "BARS_L" / "BARS.TOS",
+                media / "Games.hd", None]
+
+    def cycle(n):
+        for _ in range(n):
+            for item in contents:
+                assert c.load(item), (item, c.messages[-1:])
+                c.run(20)
+                assert c.save_state()
+                c.lib.retro_unload_game()
+            c.lib.retro_deinit()
+            c.lib.retro_init()
+    cycle(3)
+    fds, heap = _fd_count(), _live_heap_kb()
+    cycle(12)
+    fds2, heap2 = _fd_count(), _live_heap_kb()
+    assert fds == fds2, f"file descriptors {fds} -> {fds2}"
+    # Une Machine pèse plusieurs Mio (RAM, tampons vidéo) : une fuite par chargement
+    # dépasserait de loin cette marge sur 72 chargements. Sous ASan, la quarantaine garde
+    # les blocs rendus : le tas vivant n'y dit rien.
+    asan = "ASAN_OPTIONS" in os.environ
+    if heap is not None and heap2 is not None and not asan:
+        assert heap2 - heap < 4096, f"live heap grew by {heap2 - heap} KiB over 72 loads"
+    return f"72 loads: {fds} fds before and after, live heap {heap} -> {heap2} KiB"
+
+
 # Cas limites à la frontière du frontend.
 def case_playlist_remove_pending_middle(module, work):
     c, media = core(module, work)
@@ -5064,7 +5363,7 @@ def main():
                     help="module bâti avec -fsanitize=address : injecter le runtime ASan dans chaque cas")
     args = ap.parse_args()
     if not args.module.exists():
-        print(f"module not found: {args.module} (cmake -DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON)")
+        print(f"module not found: {args.module} (cmake -DNEOST_LIBRETRO_ONLY=ON)")
         return 2
     if args.asan:
         os.environ.update(asan_env())

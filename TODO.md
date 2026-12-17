@@ -912,7 +912,7 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
 ### Cœur libretro
 
 Le **cinquième frontend** existe depuis le 2026-11-25 : `src/libretro/neost_libretro.cpp`
-(`-DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON`), zoom adaptatif par la géométrie, options en
+(`-DNEOST_LIBRETRO_ONLY=ON`), zoom adaptatif par la géométrie, options en
 catégories (anglais, français), copies privées des disquettes, archives `.zip`/`.gz`,
 chargement accéléré, machine automatique, autorun des disquettes non amorçables,
 disquettes sœurs, ports clavier et souris du netplay, shaders slang, archives `.7z`, module
@@ -921,6 +921,13 @@ profils par jeu, triches, options du joueur, shaders GLSL et sortie RF. Jugé pa
 « Cœur libretro ») ; un zip par hôte sort de `release.yml` (jobs `libretro*`). État et
 règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libretro/README.md`.
 
+- **Proposer le cœur à libretro** · P2 ⏸ décision — prêt depuis le 2026-12-17 : `.gitlab-ci.yml`,
+  `NEOST_LIBRETRO_ONLY`, `.info` contrôlé, EmuTOS britannique intégré, brouillons de la page
+  libretro/docs et du message (`packaging/libretro/`). Restent : (1) décider `is_experimental`
+  (`"true"` aujourd'hui) ; (2) faire tourner `.gitlab-ci.yml` sur git.libretro.com (miroir à demander à un
+  administrateur ; jamais exécuté) ; (3) jouer les cas `unicode_*` sous Windows (CI GitHub
+  `libretro-windows` ; ici, compilation MinGW seule) ; (4) passe ASan complète du banc (partielle
+  le 2026-12-17, cf. [docs/LIBRETRO.md](docs/LIBRETRO.md#construction-par-la-chaîne-de-libretro)).
 - **Toucher sous retour arrière : cadrage hors de l'état** · P3 ⭘ — `applyPointer` convertit le
   toucher avec le cadre de la dernière trame montrée (`g_s.rx`…`rh`), absent de l'état et figé
   pendant les trames cachées. Après une reprise, le pointeur GEM peut tomber à quelques pixels de
@@ -960,8 +967,9 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   d'emblée, préréglage `presets/NeoST/NeoST.slangp` chargé seul et ses 5 passes compilées
   sous Vulkan (MoltenVK) et Metal, captures F8 avec lignes de balayage et courbure. Restent
   les autres hôtes, le pilote GLES (Pi, Android ; les `.glslp` générés sont livrés depuis le
-  2026-12-03, jamais essayés sur l'appareil), et l'anticipation et le retour arrière joués
-  à la main. Sous macOS, `--max-frames-ss` ne capture rien (Vulkan
+  2026-12-03, jamais essayés sur l'appareil). Sur macOS, états, retour arrière, anticipation
+  en seconde instance, Disc Control et rechargement sont passés le 2026-12-17 par les commandes
+  réseau de RetroArch (docs/LIBRETRO.md, « Construction par la chaîne de libretro »). Sous macOS, `--max-frames-ss` ne capture rien (Vulkan
   comme Metal) : capturer par F8 en jeu. Le pilote **Metal** de RetroArch (1.22.2, macOS)
   ralentit tout, accélération du chargement coupée comprise, sauf bouton du touchpad tenu
   (Cocoa fait alors tourner sa boucle autrement) ; Vulkan charge seul. Défaut de RetroArch,

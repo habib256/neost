@@ -459,6 +459,45 @@ KERNEL32 et l'UCRT). Ils ne sont pas attachés aux releases.
 Restent ouverts au TODO (§ 7, « Cœur libretro ») : l'essai sur les autres hôtes (Pi, Android, Windows, Linux), la publication des
 paquets.
 
+## Construction par la chaîne de libretro
+
+État au 2026-12-17 (branche `libretro-proposition`). Le buildbot de libretro lit un miroir
+GitLab du dépôt et son `.gitlab-ci.yml` (précédent : hatariB, miroir
+`git.libretro.com/libretro/hatarib`, créé par un administrateur ; procédure dans la page
+« Add your core to Libretro infrastructure » de libretro/docs).
+
+- **`.gitlab-ci.yml`** (racine) : modèles CMake de `libretro-infrastructure/ci-templates`
+  relus le 2026-12-17 (`linux-cmake`, `windows-cmake-mingw`, `osx-cmake-x86`,
+  `osx-cmake-arm64`, `android-cmake`, `ios-cmake`, `tvos-cmake`). Chacun bâtit
+  `${CORENAME}_libretro` et prend le module à la racine du dossier de construction.
+  Planchers : macOS 10.15 et iOS/tvOS 13 (`std::filesystem`), GCC ≥ 10 (C++20 de Moira) :
+  Linux x86_64 sur l'image `backports` avec GCC 14 (précédent : cœur dolphin) et libstdc++
+  liée en statique (`NEOST_STATIC_LIBSTDCXX`), l'image par défaut n'ayant que GCC 9 ;
+  aarch64 sur l'image par défaut (Ubuntu 24.04, GCC 12). Rien n'a tourné sur
+  git.libretro.com : iOS et tvOS sont compilés ici (SDK 26.2, sans avertissement, 25
+  exports), macOS x86_64 à 10.15 aussi, Windows par `x86_64-w64-mingw32-g++` 16.2 ; Linux et
+  Android sont bâtis par la CI GitHub (Android : configuration vérifiée ici avec le NDK 27).
+- **`-DNEOST_LIBRETRO_ONLY=ON`** : `neost_core` et `neost_libretro` seuls (ni SDL2, GLFW,
+  GUI, ALSA, sockets, exécutables d'essai, ni téléchargement) ; implique `NEOST_PIC` et
+  `NEOST_BUILD_LIBRETRO`. La CI GitHub, `package_libretro.sh` et
+  `tools/build_libretro_pgo.sh` l'utilisent. Sans elle, Android exigeait SDL2.
+- **C++20** : Moira et `Cpu68k.cpp` dans la bibliothèque objet `neost_moira`
+  (`CXX_STANDARD 20`), mêmes définitions et options que le cœur ; objets comparés : même code.
+- **Coroutine** : le module ne crée plus `EmuFiber` (`Machine::setFrameFiberDefault`).
+- **`.info`** : `src/libretro/neost_libretro.info` au format de libretro-core-info (licence
+  SPDX `GPL-3.0-or-later`, version du projet), gardé par `tools/check_libretro_info.py`
+  (palier fast). `is_experimental` reste `"true"` : décision de l'auteur.
+- **`libretro.h`** : copie exacte de libretro-common @ 0dba3604 (2026-12-16).
+- **Brouillons** (anglais) : page pour libretro/docs, `packaging/libretro/libretro-docs-neost.md` ;
+  message de présentation, `packaging/libretro/proposal-message-draft.md`. Rien n'est envoyé.
+
+**Essais dans RetroArch 1.22.2** (macOS, M1, Vulkan, configuration isolée, commandes réseau
+sur le port 55355) : sauvegarde et reprise d'état (`_frclock` à `$466` revenu à la valeur
+sauvée), retour arrière (−98 trames en 2 s), changement de disquette par Disc Control, pause,
+arrêt puis rechargement avec reprise d'un état de la session précédente, anticipation de deux
+trames en seconde instance. `QUIT` doit être envoyé deux fois (`quit_press_twice`) ; une
+instance restée vivante garde le port et la suivante n'a plus d'interface de commande.
+
 ## Positionnement : un cœur ST qui n'est pas Hatari
 
 Relevé du 2026-11-25. Le RetroArch d'aujourd'hui a **deux** cœurs Atari ST, tous deux tirés
@@ -539,8 +578,19 @@ présente sur ce qu'il fait le jour où il paraît.
    écritures disquette doivent aller ailleurs que dans le fichier du contenu (dossier de
    sauvegardes du frontend).
 4. **Journaux** : `neost::log::setSink` vers `retro_log_printf` avant de construire la
-   `Machine`, `setSink(nullptr)` au déchargement.
+   `Machine`, `setSink(nullptr)` au déchargement. Les lignes du cœur n'ont pas de niveau :
+   `libretro/LogLevel.hpp` les rend en DEBUG, en WARN quand elles signalent un échec
+   (« halted », « rejected », « cannot »…). Un démarrage normal n'écrit en INFO que le résumé
+   du contenu (vérifié dans RetroArch 1.22.2 : deux lignes INFO, le reste en DEBUG).
 5. **Cadrage** : un `FramingLatch` par session, `reset()` au changement de jeu.
+6. **Environnement** : les verrous NEOST_* du cœur ne passent pas (`util/Env.hpp`,
+   `libretro/EnvGate.cpp`, choisi à l'édition de liens), sauf `NEOST_LIBRETRO_ENV=1` ; cas
+   `env_ignored`. Exception : `NEOST_EXC_DIAG`, trace lue par `extern/moira`.
+7. **Dossier du joueur** : rien n'y est écrit. Disquettes, disques durs et dossiers de
+   programme (`.prg`, `.gem`) passent par une copie privée dans `saves/neost/` ; option
+   `neost_gemdos_writes` (*Original folder*) pour écrire à côté du programme.
+8. **Chemins** : UTF-8, ouverts par `neost::u8` (`util/Utf8Io.hpp`) : sous Windows, API larges
+   du CRT ; classes de caractères ASCII sans locale (`asciiAlnum`, `asciiLower`).
 
 ## L'image : zoom adaptatif et shaders
 

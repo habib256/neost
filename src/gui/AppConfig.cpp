@@ -4,6 +4,7 @@
 // =============================================================================
 #include "core/MachineType.hpp"  // parseTtRamMiB
 #include "util/ConfigPath.hpp"
+#include "util/Utf8Io.hpp"
 #include "util/HostFile.hpp"
 #include "util/Log.hpp"
 #include "util/MouseScale.hpp"   // bornes partagées avec le curseur
@@ -549,7 +550,7 @@ Config loadConfig(const std::string& exeDir) {
     const std::string path = cfgPath(exeDir);
     std::error_code ec;
     std::ifstream f;
-    if (fs::is_regular_file(path, ec)) f.open(path);
+    if (fs::is_regular_file(path, ec)) f.open(neost::u8::path(path));
     if (!f.is_open() && fs::is_regular_file("neost.cfg", ec)) f.open("neost.cfg");
     std::string line;
     while (std::getline(f, line)) parseConfigLine(c, line);
@@ -858,7 +859,7 @@ std::string stateSetupText(const Config& c) {
 }
 
 bool loadStateSetup(const std::string& path, Config& c) {
-    std::ifstream f(path);
+    std::ifstream f(neost::u8::path(path));
     if (!f) return false;
     Config next = c;
     bool any = false;
@@ -887,7 +888,7 @@ bool loadProfileInto(const std::string& dir, const std::string& name, Config& c)
     const fs::path path = dir + "/" + name + ".cfg";
     std::error_code ec;
     if (!fs::is_regular_file(path, ec)) return false;
-    std::ifstream f(path);
+    std::ifstream f(neost::u8::path(path));
     if (!f) return false;
     Config next = c;
     std::string line;

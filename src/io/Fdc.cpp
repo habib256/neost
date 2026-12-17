@@ -27,6 +27,8 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "io/Fdc.hpp"
+#include "util/Env.hpp"
+#include "util/Utf8Io.hpp"
 #include "io/Ncr5380.hpp"
 #include "util/HostFile.hpp"
 #include "util/Unknowns.hpp"   // NEOST_F : passages dans les chemins [F]
@@ -321,7 +323,7 @@ static bool decodeMsa(const std::vector<uint8_t>& raw, std::vector<uint8_t>& out
     // de milliers d'images DÉLIBÉRÉMENT corrompues, l'avertissement n'y apprend
     // rien. Un interrupteur explicite plutôt que rediriger stderr côté harnais —
     // on ne met JAMAIS en sourdine le flux où un sanitizer écrit son rapport.
-    static const bool quiet = std::getenv("NEOST_QUIET_PARSERS") != nullptr;
+    static const bool quiet = neost::env::get("NEOST_QUIET_PARSERS") != nullptr;
     bool rleWarned = quiet;
     const int spt   = (raw[2] << 8) | raw[3];
     const int sides = ((raw[4] << 8) | raw[5]) + 1;
@@ -654,7 +656,7 @@ bool Fdc::msaSelfTest() {
     // format), que writeBack met le fichier à jour dans son conteneur, et qu'un
     // remontage relit bien l'octet écrit.
     {
-        const char* td = std::getenv("TMPDIR");
+        const char* td = neost::env::get("TMPDIR");
         const std::string dir = (td && *td) ? std::string(td) : std::string("/tmp");
         const int spt = 9, sides = 2, tracks = 80;
         std::vector<uint8_t> src(std::size_t(spt) * 512u * sides * tracks);
@@ -676,7 +678,7 @@ bool Fdc::msaSelfTest() {
                 file[0x08] = uint8_t(spt); file[0x0A] = 0; file[0x0C] = uint8_t(tracks - 1);
                 file.insert(file.end(), src.begin(), src.end());
             }
-            { std::ofstream o(path, std::ios::binary | std::ios::trunc);
+            { std::ofstream o(neost::u8::path(path), std::ios::binary | std::ios::trunc);
               o.write(reinterpret_cast<const char*>(file.data()), std::streamsize(file.size())); }
 
             // Sur le lecteur B, pour ne pas déranger un éventuel disque en A.
@@ -752,7 +754,7 @@ static bool shareFloppyCompanion(const std::string& image, const std::string& co
 std::string Fdc::imageCompanionPath(const std::string& path) {
     std::error_code ec;
     if (!std::filesystem::is_regular_file(path, ec)) return {};
-    std::ifstream file(path, std::ios::binary);
+    std::ifstream file(neost::u8::path(path), std::ios::binary);
     uint8_t header[12];
     file.read(reinterpret_cast<char*>(header), sizeof header);
     const auto size = static_cast<std::size_t>(file.gcount());
@@ -783,7 +785,7 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
         return false;
     }
     const bool wasPresent = dk.present();   // disque déjà monté → échange à chaud
-    std::ifstream f(path, std::ios::binary | std::ios::ate);
+    std::ifstream f(neost::u8::path(path), std::ios::binary | std::ios::ate);
     if (!f) { neost::log::err("[FDC] image not found: %s\n", path.c_str()); return false; }
     const std::streamsize n = f.tellg();
     // tellg() peut renvoyer -1 (taille indéterminable) OU 2^63-1 (répertoire sous
@@ -1542,7 +1544,7 @@ int Fdc::spinWaitDelay() {
 //  IRQ / INTRQ (câblée sur GPIP5 + canal 7 du MFP, [D] fdc.c:2240-2242 @ f0736b24).
 // =============================================================================
 void Fdc::setIntrqLine(bool on) {
-    static const bool fdcDebug = getenv("NEOST_FDC_DEBUG") != nullptr;
+    static const bool fdcDebug = neost::env::get("NEOST_FDC_DEBUG") != nullptr;
     if (fdcDebug)
         neost::log::err("[fdc-irq] @%lldms intrq=%d (sig=%02x) pc=%06x\n",
                         (long long)(nowCyc() / 8021), on ? 1 : 0, irqSignal_, bus_.cpu ? bus_.cpu->pc() : 0u);
@@ -1630,7 +1632,7 @@ void Fdc::billDmaCycles(int n) {
 // les flushs elle est polluée par les seeks et les silences entre commandes, et
 // donne ~19000 cyc/flush — sans rapport avec un débit de rafale.
 void Fdc::noteFifoFlush() {
-    static const bool diag = std::getenv("NEOST_FDC_FLUSH_DIAG") != nullptr;
+    static const bool diag = neost::env::get("NEOST_FDC_FLUSH_DIAG") != nullptr;
     if (!diag || !sched_) return;
     static int64_t prev = -1, sum = 0; static long cnt = 0;
     const int64_t now = sched_->liveNow();
@@ -1772,7 +1774,7 @@ uint8_t Fdc::readSectorST(uint8_t track, uint8_t sector, uint8_t side, int* pSiz
     if (side >= dk.sides || sector == 0 || sector > dk.spt) return STR_RNF;
     const uint64_t off = lsnOffset(track, side, sector, dk.spt, dk.sides);
     if (off + 512u <= dk.image.size()) {
-        static const bool fdcDebug = getenv("NEOST_FDC_DEBUG") != nullptr;
+        static const bool fdcDebug = neost::env::get("NEOST_FDC_DEBUG") != nullptr;
         if (fdcDebug)
             neost::log::err("[fdc-rd] tr=%d sr=%d side=%d off=%llu data=%02x%02x%02x%02x\n",
                             track, sector, side, (unsigned long long)off, dk.image[off], dk.image[off+1],
@@ -2073,7 +2075,7 @@ void Fdc::writeBack(FloppyDisk& dk, uint64_t off, uint64_t len) {
     // perdre ses champs non documentés ([D] dim.c:134-149 @ f0736b24). Cet en-tête du conteneur
     // reste distinct du BPB invité modifiable dans le secteur de boot.
     const uint64_t fileOff = off + (dk.imgFormat == FloppyDisk::FMT_DIM ? 32u : 0u);
-    std::fstream f(dk.path, std::ios::binary | std::ios::in | std::ios::out);
+    std::fstream f(neost::u8::path(dk.path), std::ios::binary | std::ios::in | std::ios::out);
     if (!f) {                        // image en lecture seule / FS virtuel non inscriptible
         neost::log::err("[FDC] %s: cannot open for writing — "
                                 "sector NOT persisted\n", dk.path.c_str());
@@ -2359,7 +2361,7 @@ uint8_t Fdc::writeTrackStx() {
 }
 
 static bool sttBackingUnchanged(const std::string& path, const std::vector<uint8_t>& expected) {
-    std::ifstream file(path, std::ios::binary | std::ios::ate);
+    std::ifstream file(neost::u8::path(path), std::ios::binary | std::ios::ate);
     if (!file || file.tellg() != std::streamoff(expected.size())) return false;
     std::vector<uint8_t> contents(expected.size());
     file.seekg(0);
@@ -3420,7 +3422,7 @@ void Fdc::executeCommand(uint8_t cmd) {
     cr_ = cmd;
     const uint8_t type = cmdType(cmd);
     // Trace FDC optionnelle (NEOST_FDC_DEBUG=1) : commande + piste/secteur/horloge.
-    static const bool fdcDebug = getenv("NEOST_FDC_DEBUG") != nullptr;
+    static const bool fdcDebug = neost::env::get("NEOST_FDC_DEBUG") != nullptr;
     if (fdcDebug)
         neost::log::err("[fdc] @%lldms cmd=%02x type=%d tr=%d sr=%d side=%d head=%d dmaCnt=%d motor=%d\n",
             (long long)(nowCyc() / 8021), cmd, type, tr_, sr_, side_,
@@ -3544,7 +3546,7 @@ void Fdc::onFdcEvent() {
     // Trace des TRANSITIONS d'état (NEOST_FDC_DEBUG=1) : une ligne par changement
     // de commande/sous-état — complète la trace des écritures de commande
     // (executeCommand) pour suivre spin-up, latence rotationnelle et transferts.
-    static const bool fdcDebug = getenv("NEOST_FDC_DEBUG") != nullptr;
+    static const bool fdcDebug = neost::env::get("NEOST_FDC_DEBUG") != nullptr;
     if (fdcDebug) {
         static int lastCmd = -1, lastState = -1;
         if (command_ != lastCmd || commandState_ != lastState) {
@@ -3565,7 +3567,7 @@ void Fdc::onFdcEvent() {
         if (delayIndexPaced_) fdcConvRem_ = -1;
         // SONDE (NEOST_FDC_LATE_DIAG=1) : retard de dispatch par rapport à
         // l'échéance, distinct de la cadence du flux et du coût du DMA RAM.
-        static const bool lateDiag = std::getenv("NEOST_FDC_LATE_DIAG") != nullptr;
+        static const bool lateDiag = neost::env::get("NEOST_FDC_LATE_DIAG") != nullptr;
         if (lateDiag) {
             const int64_t due = sched_->firingDue();
             if (due >= 0) {
@@ -4544,7 +4546,7 @@ bool Fdc::recreateMediaFile(const MediaCopy& copy, std::string* created) {
     fs::create_directories(p.parent_path(), ec);
     // Un fichier apparu depuis exists() appartient à son créateur. Il ne doit
     // être ni écrasé ici, ni effacé si le deuxième lecteur refuse l'état.
-    FILE* out = std::fopen(copy.path.c_str(), "wbx");
+    FILE* out = neost::u8::fopen(copy.path.c_str(), "wbx");
     if (!out) return fs::exists(p, ec);
     const bool written = std::fwrite(file.data(), 1, file.size(), out) == file.size();
     if (std::fclose(out) != 0 || !written) {
@@ -4583,11 +4585,11 @@ bool Fdc::mediaSelfTest() {
         return v;
     };
     auto writeFile = [](const std::string& path, const std::vector<uint8_t>& v) {
-        std::ofstream o(path, std::ios::binary | std::ios::trunc);
+        std::ofstream o(neost::u8::path(path), std::ios::binary | std::ios::trunc);
         o.write(reinterpret_cast<const char*>(v.data()), std::streamsize(v.size()));
     };
     auto readFile = [](const std::string& path) {
-        std::ifstream f(path, std::ios::binary);
+        std::ifstream f(neost::u8::path(path), std::ios::binary);
         return std::vector<uint8_t>(std::istreambuf_iterator<char>(f), {});
     };
     const std::vector<uint8_t> imageA = makeImage(0x11), imageB = makeImage(0x22);
@@ -4672,7 +4674,7 @@ bool Fdc::mediaSelfTest() {
         check(restoreMedia(1, *copyM) && dk.image == imageA, "restore .msa after a write");
         std::vector<uint8_t> back;
         {
-            std::ifstream f(pathM, std::ios::binary);
+            std::ifstream f(neost::u8::path(pathM), std::ios::binary);
             back.assign(std::istreambuf_iterator<char>(f), {});
         }
         std::vector<uint8_t> decoded;

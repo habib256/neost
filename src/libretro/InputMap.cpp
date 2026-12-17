@@ -11,6 +11,8 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "libretro/InputMap.hpp"
+#include "util/Log.hpp"
+#include "util/Utf8Io.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -299,8 +301,12 @@ Bind defaultBind(unsigned port, unsigned btn, Dev dev) {
 
 std::string normalizeName(const std::string& s) {
     std::string out;
-    for (char c : s)
-        if (std::isalnum(static_cast<unsigned char>(c))) out += char(std::tolower(static_cast<unsigned char>(c)));
+    // ASCII seul, sans la locale du frontend (cf. asciiAlnum, neost_libretro.cpp) : le
+    // même nom donne le même profil sur tous les hôtes d'une partie en réseau.
+    for (char c : s) {
+        if (c >= 'A' && c <= 'Z') out += char(c - 'A' + 'a');
+        else if ((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9')) out += c;
+    }
     return out;
 }
 
@@ -348,7 +354,7 @@ void parseProfiles(const std::string& text, const char* origin, std::vector<Prof
             const std::string title = trim(line.substr(1, line.size() - 2));
             if (title.empty()) {
                 cur = nullptr;
-                std::fprintf(stderr, "[NeoST] %s:%d: ignored unnamed profile\n", origin, n);
+                neost::log::err("[NeoST] %s:%d: ignored unnamed profile\n", origin, n);
                 continue;
             }
             out.emplace_back();
@@ -358,11 +364,11 @@ void parseProfiles(const std::string& text, const char* origin, std::vector<Prof
         }
         const auto eq = line.find('=');
         if (!cur || eq == std::string::npos) {
-            std::fprintf(stderr, "[NeoST] %s:%d: ignored line\n", origin, n);
+            neost::log::err("[NeoST] %s:%d: ignored line\n", origin, n);
             continue;
         }
         std::string key = trim(line.substr(0, eq)), val = trim(line.substr(eq + 1));
-        for (char& c : key) c = char(std::tolower(static_cast<unsigned char>(c)));
+        for (char& c : key) if (c >= 'A' && c <= 'Z') c = char(c - 'A' + 'a');
         if (key == "match") {
             std::stringstream ss(val);
             std::string item;
@@ -378,26 +384,26 @@ void parseProfiles(const std::string& text, const char* origin, std::vector<Prof
                 const char* end = digits.data() + digits.size();
                 const auto parsed = std::from_chars(digits.data(), end, crc, 16);
                 if (parsed.ec == std::errc{} && parsed.ptr == end) cur->crcs.push_back(crc);
-                else std::fprintf(stderr, "[NeoST] %s:%d: ignored invalid CRC-32 %s\n", origin, n, item.c_str());
+                else neost::log::err("[NeoST] %s:%d: ignored invalid CRC-32 %s\n", origin, n, item.c_str());
             }
         } else if (key == "ports") {
             if (val == "swapped") cur->ports = Options::Ports::Swapped;
             else if (val == "normal") cur->ports = Options::Ports::Normal;
             else if (val == "auto") cur->ports = Options::Ports::Auto;
-            else std::fprintf(stderr, "[NeoST] %s:%d: ignored invalid ports setting %s\n", origin, n, val.c_str());
+            else neost::log::err("[NeoST] %s:%d: ignored invalid ports setting %s\n", origin, n, val.c_str());
         } else if (key.size() == 7 && key.compare(0, 6, "device") == 0 && key[6] >= '1' && key[6] <= '4') {
             bool ok = false;
             const unsigned port = unsigned(key[6] - '1');
             const Dev d = devFromName(val, ok);
             if (ok && validOn(port, d)) { cur->device[port] = d; cur->hasDevice[port] = true; }
-            else std::fprintf(stderr, "[NeoST] %s:%d: device %s not available on player %u\n", origin, n, val.c_str(), port + 1);
+            else neost::log::err("[NeoST] %s:%d: device %s not available on player %u\n", origin, n, val.c_str(), port + 1);
         } else if (key.size() > 3 && key[0] == 'p' && key[1] >= '1' && key[1] <= '4' && key[2] == '.') {
             const unsigned port = unsigned(key[1] - '1');
             const std::string bname = key.substr(3);
             const auto* source = std::find(std::begin(kDirectionNames), std::end(kDirectionNames), bname);
             if (source != std::end(kDirectionNames)) {
                 if (const auto* route = findRoute(val)) cur->routes[port][source - kDirectionNames] = route->route;
-                else std::fprintf(stderr, "[NeoST] %s:%d: unknown direction mapping %s\n", origin, n, val.c_str());
+                else neost::log::err("[NeoST] %s:%d: unknown direction mapping %s\n", origin, n, val.c_str());
                 continue;
             }
             unsigned btn = kBindButtons;
@@ -407,13 +413,13 @@ void parseProfiles(const std::string& text, const char* origin, std::vector<Prof
             const std::string act = val.substr(0, sp);
             const ActionDef* a = findAction(act);
             if (port >= kBindPorts || btn == kBindButtons || !a) {
-                std::fprintf(stderr, "[NeoST] %s:%d: unknown binding %s = %s\n", origin, n, key.c_str(), act.c_str());
+                neost::log::err("[NeoST] %s:%d: unknown binding %s = %s\n", origin, n, key.c_str(), act.c_str());
                 continue;
             }
             cur->binds[port][btn] = Bind{a->act, a->arg};
             cur->labels[port][btn] = sp == std::string::npos ? std::string() : trim(val.substr(sp));
         } else if (key != "source" && key != "note") {
-            std::fprintf(stderr, "[NeoST] %s:%d: unknown key %s\n", origin, n, key.c_str());
+            neost::log::err("[NeoST] %s:%d: unknown key %s\n", origin, n, key.c_str());
         }
     }
 }
@@ -429,7 +435,7 @@ std::optional<uint32_t> crc32File(const std::string& path) {
         }
         return values;
     }();
-    std::ifstream f(path, std::ios::binary);
+    std::ifstream f(neost::u8::path(path), std::ios::binary);
     if (!f) return std::nullopt;
     uint32_t crc = 0xFFFFFFFFu;
     char buf[65536];
@@ -576,7 +582,7 @@ void appendOptions(std::vector<retro_core_option_v2_definition>& defs, bool fr) 
             const ActionDef* da = findAction(dj);
             const char* dLabel = da ? (fr ? da->fr : da->en) : "?";
             const char* key = keep("neost_p" + std::to_string(p + 1) + "_" + kButtons[i].key);
-            const char* desc = keep(std::string(fr ? "Joueur " : "Player ") + std::to_string(p + 1) + " : " +
+            const char* desc = keep(std::string(fr ? "Joueur " : "Player ") + std::to_string(p + 1) + (fr ? " : " : ": ") +
                                     (fr ? kButtons[i].fr : kButtons[i].en));
             const char* info = keep(fr
                 ? std::string("Automatique : la liaison du profil du jeu s'il y en a un, sinon celle du "
@@ -763,7 +769,7 @@ void loadProfiles(const std::string& systemNeostDir) {
     // Le fichier du dossier système passe d'abord : l'utilisateur corrige la table livrée.
     if (!systemNeostDir.empty()) {
         const std::string path = systemNeostDir + "/input_profiles.txt";
-        std::ifstream f(path);
+        std::ifstream f(neost::u8::path(path));
         if (f) {
             const std::string text((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
             parseProfiles(text, path.c_str(), g_profiles);
@@ -948,8 +954,12 @@ Frame step(const PadState pads[kPorts]) {
             f.mouseL |= fire;
             break;
         case Dev::Parallel:
-            f.parallel = true;
-            f.par[p - 2] |= joy;
+            // Ports 3 et 4 seuls (setPortDevice) ; la borne rassure aussi GCC 16
+            // (-Wstringop-overflow, compilation MinGW du buildbot).
+            if (p >= 2 && p - 2 < std::size(f.par)) {
+                f.parallel = true;
+                f.par[p - 2] |= joy;
+            }
             break;
         default: break;
         }

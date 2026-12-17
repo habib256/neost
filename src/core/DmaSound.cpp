@@ -4,6 +4,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "core/Pacing.hpp"
+#include "util/Env.hpp"
 #include "util/Unknowns.hpp"   // NEOST_F : passages dans les chemins [F]
 #include "util/Log.hpp"
 #include "core/DmaSound.hpp"
@@ -198,7 +199,7 @@ void DmaSound::fifoRefill() {
     if (!playing_) return;                             // PLAY off : pas de fetch
     // Trace du fetch (NEOST_DMASND_TRACE=1) : même format que le LOG_TRACE
     // « DMA snd fifo refill » d'Hatari → diff direct des séquences adr/contenu.
-    static const bool trace = std::getenv("NEOST_DMASND_TRACE") != nullptr;
+    static const bool trace = neost::env::get("NEOST_DMASND_TRACE") != nullptr;
     while (8 - fifoNb_ >= 2) {
         // Carte de chaleur : Master/son (ramCycleRead8 n'enregistre rien lui-même).
         if (bus_.heatSink()) bus_.heatNoteRamCycle(curAddr_, 2, false, HeatMap::Source::Sound, true);
@@ -216,7 +217,7 @@ void DmaSound::fifoRefill() {
             // AUCUNE interruption de fin de trame n'est générée ([D] dmaSnd.c:336-341 @ f0736b24)
             // — le fetch vient de wrapper sur début, on continue SANS pulser XSINT.
             if ((ctrl_ & 0x02) && frameEndAddr_ == frameStartAddr_) continue;
-            static const bool traceEvents = std::getenv("NEOST_DMASND_EVENTS") != nullptr;
+            static const bool traceEvents = neost::env::get("NEOST_DMASND_EVENTS") != nullptr;
             if (traceEvents && sched_)
                 neost::log::err("[dma-audio] end cycle=%lld mode=%02x start=%06x end=%06x repeat=%u\n",
                                (long long)sched_->liveNow(), unsigned(mode_), frameStartAddr_,
@@ -367,7 +368,7 @@ void DmaSound::armFrameEnd() {
 
 void DmaSound::onFetchEvent() {
     if (!playing_) return;
-    static const bool trace = std::getenv("NEOST_DMASND_TRACE") != nullptr;
+    static const bool trace = neost::env::get("NEOST_DMASND_TRACE") != nullptr;
     if (trace && sched_)
         neost::log::err("DMA snd end-of-frame fetch event due=%lld live=%lld adr=%x end=%x nb %d\n",
                         (long long)sched_->firingDue(), (long long)sched_->liveNow(), curAddr_, frameEndAddr_, fifoNb_);
@@ -516,7 +517,7 @@ void DmaSound::decodeMicrowire() {
     if (cmdLen < 11 || ((cmd >> (cmdLen - 2)) & 0x03) != 0x02)
         return;
 
-    static const bool mwTrace = std::getenv("NEOST_MW_TRACE") != nullptr;
+    static const bool mwTrace = neost::env::get("NEOST_MW_TRACE") != nullptr;
     if (mwTrace)
         neost::log::err("Microwire command=%03x len=%d (data=%04x mask=%04x)\n",
                         unsigned(cmd & 0x7FF), cmdLen, mwData_, mwMask_);
@@ -840,7 +841,7 @@ void DmaSound::write8(uint32_t addr, uint8_t v) {
         catchUpMicrowire();
         // Trace Microwire (NEOST_MW_TRACE=1) : chaque écriture data/mask, avec le
         // nombre de décalages restants (≠ 0 = écriture pendant un transfert).
-        static const bool mwTrace = std::getenv("NEOST_MW_TRACE") != nullptr;
+        static const bool mwTrace = neost::env::get("NEOST_MW_TRACE") != nullptr;
         if (mwTrace)
             neost::log::err("Microwire write $FF89%02X=%02x width=%d steps=%d data=%04x mask=%04x cyc=%lld\n",
                             unsigned(addr & 0xFF), v, bus_.ioAccessWidth(), mwSteps_, mwData_, mwMask_,

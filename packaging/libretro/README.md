@@ -1,8 +1,7 @@
 # NeoST for RetroArch
 
-NeoST emulates the Atari ST, STE, Mega ST and Mega STE with a cycle-exact 68000
-and includes experimental TT030 and Falcon030 profiles. NeoST's CI builds
-and tests the core.
+NeoST emulates the Atari ST, STE, Mega ST and Mega STE with a cycle-exact 68000,
+and the TT030 and Falcon030 with a 68030. NeoST's CI builds and tests the core.
 
 ## Install
 
@@ -19,9 +18,12 @@ a Core**. [RetroArch core installation guide](https://docs.libretro.com/guides/d
 ## Build
 
 ```sh
-cmake -B build-libretro -DCMAKE_BUILD_TYPE=Release -DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON
+cmake -B build-libretro -DCMAKE_BUILD_TYPE=Release -DNEOST_LIBRETRO_ONLY=ON
 cmake --build build-libretro --target neost_libretro -j
 ```
+
+`NEOST_LIBRETRO_ONLY` configures the core alone (no SDL2, GLFW or network code); the
+libretro buildbot uses the same option through `.gitlab-ci.yml`.
 
 Copy `neost_libretro.dylib` (macOS), `.so` (Linux or Android) or `.dll` (Windows) into
 RetroArch's **Cores** directory and `neost_libretro.info` into **Core Info**
@@ -30,12 +32,14 @@ RetroArch's **Cores** directory and `neost_libretro.info` into **Core Info**
 ## TOS
 
 The core boots with built-in EmuTOS when the system directory has no compatible
-ROM. To use your own TOS images, place them in the **System/BIOS** directory
-under `neost/`. EmuTOS is free: `etos192us.img` or `etos192uk.img` for
-an ST, `etos256us.img` for an STE, `etos512us.img` or `etos512fr.img` for a
+ROM: the UK version (50 Hz, QWERTY keyboard) for the ST and STE models, the US
+version for the TT030 and Falcon030. To use your own TOS images, place them in the **System/BIOS** directory
+under `neost/`. EmuTOS is free: `etos192uk.img` or `etos192us.img` for
+an ST, `etos256uk.img` for an STE, `etos512us.img` or `etos512uk.img` for a
 TT030 or a Falcon030. Any Atari TOS image you own works too. With
 **Core Options → System → TOS** on *Automatic*, NeoST picks the TOS the machine
-shipped with when you have it (PAL before NTSC), otherwise EmuTOS. A real TOS
+shipped with when you have it (PAL before NTSC), otherwise EmuTOS (UK first).
+For an AZERTY keyboard, choose `etos192fr.img` or `etos256fr.img` there. A real TOS
 runs more games than EmuTOS: Stunt Car Racer, for one, needs it.
 
 On the colour ST models, a US TOS starts at 60 Hz and a European one at
@@ -50,7 +54,7 @@ Select **Monochrome** for the 1280 × 960 ECL display. ST-RAM and TT-RAM
 are separate options. With 10 MiB of ST-RAM and 16 MiB of TT-RAM,
 TOS reports 26 MiB in total.
 
-For the Falcon030 (experimental), select **Atari Falcon030** under **Machine**.
+For the Falcon030, select **Atari Falcon030** under **Machine**.
 It can use built-in EmuTOS, TOS 4.02 or TOS 4.04. **Falcon030 colour monitor** chooses VGA, RGB or TV,
 **Monitor** still selects monochrome, and **Falcon030 sound heard** picks
 the headphone jack, the monitor or the internal speaker. Hard disk images
@@ -71,11 +75,11 @@ empty, and with run-ahead each step is heard once.
 |---|---|
 | `.st`, `.msa`, `.dim`, `.stx` (Pasti), `.ipf`, `.ctr` (CT Raw) | Inserted in drive A. Other disks of the same game in the same folder (`Disk 1 of 3`, `_a`/`_b`) join a playlist. |
 | `.m3u`, `.m3u8` | A playlist, one media entry per line. Use `disk.st | Label` to name a floppy or CD in Disc Control. Hard disks mount on successive targets of their bus. |
-| `.prg`, `.tos`, `.app`, `.gtp`, `.ttp` | Its folder becomes drive C:, and the program starts by itself. |
+| `.prg`, `.tos`, `.app`, `.gtp`, `.ttp` | Its folder becomes drive C:, and the program starts by itself. NeoST copies the folder once to `saves/neost/programs/` and mounts the copy, so your folder is never written; **Media → Program folder writes** can use the original folder instead. A folder over 256 MiB or 4096 files is not copied and C: is read-only. |
 | `.hd`, `.vhd`, `.raw`, `.acsi`, `.scsi`, `.ide` | A raw sector image. TT and Falcon use SCSI by default, and the ST models use ACSI. The extensions `.acsi`, `.scsi` and `.ide` select the bus explicitly. Automatic machine selection chooses a TT for `.scsi` and a Falcon for `.ide`. Writes stay in save states and reach the private copy in `saves/neost/harddisks/` when you close the content. |
 | `.iso`, `.cue` | A CD on SCSI ID 6 of the TT or Falcon. **System → Falcon030 CD-ROM drive** can use ATAPI instead. A standalone CD selects the Falcon automatically. Disc Control ejects and inserts CDs unless the Atari has locked the drive. |
 | `.stc`, `.cart` | A cartridge. |
-| `.gem` | An empty marker file next to a folder of the same name. The folder becomes an Atari GEMDOS drive and the guest can write to it. |
+| `.gem` | An empty marker file next to a folder of the same name. The folder becomes an Atari GEMDOS drive, copied like a program folder (see above). |
 | `.zip`, `.zst`, `.7z`, `.gz` | Unpacked into `saves/neost/archives/`. ZST is the Atari convention for a renamed ZIP. ZIP and 7z can contain a playlist, disk images, a cartridge or a GEMDOS game. With a CUE, include its track files in the archive and use a playlist to list any additional ISO discs. Already unpacked files keep their game saves. The archive reader accepts up to 256 MiB of unpacked disk media. |
 
 An existing hatariB playlist can use `#BOOTA:2` and `#BOOTB:1` to select
@@ -303,7 +307,7 @@ press Select to cancel. You can use sticky Shift before typing.
 Use **Virtual keyboard minimum press** to hold short gamepad taps for more
 frames. The directional repeat delay and interval can be set independently.
 **Virtual keyboard legends** can follow the running TOS or use labels from
-another installed ROM or built-in French or US EmuTOS. Reload the content to
+another installed ROM or built-in UK or US EmuTOS. Reload the content to
 apply the choice. Choose the labels that match the key table used by the guest.
 
 **Devices.** Each port can be set in **Quick Menu → Controls**: joystick, Atari

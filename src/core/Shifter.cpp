@@ -4,6 +4,8 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "core/ShifterInternal.hpp"
+#include "util/Env.hpp"
+#include "util/Utf8Io.hpp"
 #include "core/BitmapView.hpp"
 #include "util/Unknowns.hpp"   // NEOST_F : passages dans les chemins [F]
 #include "util/Log.hpp"
@@ -949,7 +951,7 @@ void Shifter::beginVidelFrame() {
     v.beginFrame(neost::pacing::busHzExact());
     const Videl::Timing& t = v.frameTiming();
     static const bool cadence = [] {
-        const char* s = std::getenv("NEOST_VIDEL_CADENCE");
+        const char* s = neost::env::get("NEOST_VIDEL_CADENCE");
         return !s || std::atoi(s) != 0;
     }();
     videlCadence_ = cadence && t.valid;
@@ -1020,8 +1022,8 @@ void Shifter::presentVidelFrame(bool retainField) {
 
 static int diagnosticCapturePan() {
     static const int capturePan = [] {
-        const char* value = std::getenv("NEOST_RENDER_PAN");
-        if (!value) return std::getenv("NEOST_RENDER_LEFT8") ? 8 : 0;
+        const char* value = neost::env::get("NEOST_RENDER_PAN");
+        if (!value) return neost::env::get("NEOST_RENDER_LEFT8") ? 8 : 0;
         if (std::strcmp(value, "left") == 0) return 8;
         return std::strcmp(value, "right") == 0 ? -8 : 0;
     }();
@@ -1085,10 +1087,10 @@ void Shifter::finishFrame() {
     // idx, couleur, PC), même hors spec512 — diagnostic des rasters « normaux »
     // (raster bars, splits Timer B/HBL). Le fichier est réécrit à chaque trame →
     // il contient la DERNIÈRE trame rendue. Format aligné sur NEOST_SPEC512_TRACE.
-    static const char* palTrace = std::getenv("NEOST_PAL_TRACE");
+    static const char* palTrace = neost::env::get("NEOST_PAL_TRACE");
     // NEOST_PAL_TRACE_ALL=1 : mode CUMULATIF (append + en-tête « frame N ») pour
     // diff multi-trames contre l'oracle Hatari (--trace video_color, continu).
-    static const bool palTraceAll = std::getenv("NEOST_PAL_TRACE_ALL") != nullptr;
+    static const bool palTraceAll = neost::env::get("NEOST_PAL_TRACE_ALL") != nullptr;
     static long palTraceFrame = -1;
     ++palTraceFrame;
     if (palTrace && (palTraceAll || !colorWrites_.empty())) {
@@ -1101,7 +1103,7 @@ void Shifter::finishFrame() {
         // précédent (sinon les en-têtes « frame 0.. » de plusieurs sessions se
         // concaténaient et le diff multi-trames se synchronisait sur le run périmé).
         static bool palTraceFresh = true;
-        if (FILE* tf = std::fopen(palTrace, (palTraceAll && !palTraceFresh) ? "a" : "w")) {
+        if (FILE* tf = neost::u8::fopen(palTrace, (palTraceAll && !palTraceFresh) ? "a" : "w")) {
             palTraceFresh = false;
             if (palTraceAll) std::fprintf(tf, "frame %ld\n", palTraceFrame);
             const Geometry gg = geometry();
@@ -1221,7 +1223,7 @@ void Shifter::recordColorWrite(int index) {
     // « write col ... line_cyc_w » de l'oracle (--trace video_color). Chantier
     // Closure : l'effet plein écran est un raster de palette beam-racé, toute
     // erreur de datation par opcode se voit (hachis par segments).
-    if (std::getenv("NEOST_COL_DIAG")) {
+    if (neost::env::get("NEOST_COL_DIAG")) {
         const int cpl = geometry().cyclesPerLine;
         const int64_t into = bus_.cpu ? bus_.cpu->cyclesIntoInstr() : -1;
         neost::log::err("[COL] base=%06x line=%lld cyc=%lld into=%lld idx=%d col=%03x pc=%06x\n",
@@ -1389,10 +1391,10 @@ void Shifter::renderGlueFrame() {
     // (ligne, position dans la ligne) — format comparable au trace `video_color`
     // d'Hatari (« spec store col line N cyc=H idx=I col=RGB »). Diff oracle.
     // Après tri + alignement bus : datations telles que RENDUES.
-    static const char* spcTrace = std::getenv("NEOST_SPEC512_TRACE");
+    static const char* spcTrace = neost::env::get("NEOST_SPEC512_TRACE");
     if (spcTrace && spec512Active_) {
         const Geometry gg = geometry();
-        if (FILE* tf = std::fopen(spcTrace, "w")) {
+        if (FILE* tf = neost::u8::fopen(spcTrace, "w")) {
             for (const auto& w : colorWrites_)
                 std::fprintf(tf, "line %d cyc=%d idx=%d col=%03x pc=%06x\n",
                              static_cast<int>(w.frameCycle / gg.cyclesPerLine),
@@ -1415,8 +1417,8 @@ void Shifter::renderGlueFrame() {
 
     // DIAG (gated NEOST_RENDER_TRACE=<numéro de trame>) : état per-ligne au rendu glue.
     static int s_renderFrame = -1; ++s_renderFrame;
-    static const int traceFrame = []{ const char* s = std::getenv("NEOST_RENDER_TRACE"); return s ? std::atoi(s) : -1; }();
-    static const bool renderAll = std::getenv("NEOST_RENDER_ALL") != nullptr;   // toutes les lignes (≠ 12)
+    static const int traceFrame = []{ const char* s = neost::env::get("NEOST_RENDER_TRACE"); return s ? std::atoi(s) : -1; }();
+    static const bool renderAll = neost::env::get("NEOST_RENDER_ALL") != nullptr;   // toutes les lignes (≠ 12)
     const bool rtr = (traceFrame >= 0 && s_renderFrame >= traceFrame);
     if (rtr) neost::log::err("[render f%d] base=%06x start=%d end=%d vover=%d\n",
                              s_renderFrame, vc_.frameBase & 0xFFFFFF, glue_.vdeOn, glue_.vdeOff, glue_.vOverscan);
@@ -1529,7 +1531,7 @@ void Shifter::renderGlueFrame() {
         const bool lineMed = (frameMode_ == Mode::Low)
                            && ((bm & (glue::OVERSCAN_MED_RES | glue::LEFT_OFF_2_STE_MED)) != 0
                                || (bm == 0 && lineStartRes == 1));
-        static const bool medDiag = std::getenv("NEOST_MED_DIAG") != nullptr;
+        static const bool medDiag = neost::env::get("NEOST_MED_DIAG") != nullptr;
         if (medDiag && displayed && sl == 120) {
             static long n = 0;
             if (++n % 100 == 0)
@@ -1593,7 +1595,7 @@ void Shifter::renderGlueFrame() {
         // contre l'oracle Hatari sur l'écran greetings No Cooper (2026-07-08).
         // NEOST_MED_CAL pour l'A/B.
         static const int kMedCal = [] {
-            const char* e = std::getenv("NEOST_MED_CAL");
+            const char* e = neost::env::get("NEOST_MED_CAL");
             return e ? std::atoi(e) : -4;
         }();
         int medSrcBytes = lineMed
@@ -2159,11 +2161,11 @@ uint8_t Shifter::read8(uint32_t addr) {
         // LX/EL noir » datait d'AVANT RAM_SLOT défaut-ON → périmé. Override : NEOST_VC_WAIT.
         const bool tt = bus_.machine == MachineType::Tt;
         const uint32_t vc = videoCounter();
-        static const int vcWait = [] { const char* s = std::getenv("NEOST_VC_WAIT"); return s ? std::atoi(s) : 0; }();
+        static const int vcWait = [] { const char* s = neost::env::get("NEOST_VC_WAIT"); return s ? std::atoi(s) : 0; }();
         if (vcWait && bus_.cpu) bus_.cpu->addBusWaitCycles(vcWait);
         // DEBUG (oracle Hatari `--trace video_addr`) : trace chaque lecture du compteur
         // vidéo avec assez d'état pour diff'er au cycle. Gated NEOST_VC_TRACE.
-        static const char* vctr = std::getenv("NEOST_VC_TRACE");
+        static const char* vctr = neost::env::get("NEOST_VC_TRACE");
         if (vctr) {
             int64_t fc = beamClock_ ? beamClock_() : 0;
             if (!tt) fc += kVideoCounterReadOffsetCyc;
@@ -2266,7 +2268,7 @@ void Shifter::write8(uint32_t addr, uint8_t v) {
             // base vidéo. Une base jittery trame à trame (joueur immobile) = la boucle de
             // calibration fullscreen du jeu ne converge pas (résidu phase CPU↔faisceau),
             // PAS un trick glue res-switch — cf. EL en jeu (scramble).
-            static const bool baseTrace_ = std::getenv("NEOST_BASE_TRACE") != nullptr;
+            static const bool baseTrace_ = neost::env::get("NEOST_BASE_TRACE") != nullptr;
             if (baseTrace_ && liveFrameClock_) {
                 const int64_t fc = liveFrameClock_(); const int cpl = geometry().cyclesPerLine;
                 neost::log::err("[base] $8203=%02x line=%lld cyc=%lld\n", v,

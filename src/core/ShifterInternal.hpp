@@ -14,6 +14,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <cstring>
+#include "util/Env.hpp"
 
 // Lecture d'un verrou d'environnement booléen, avec la MÊME règle partout :
 // variable absente → défaut, sinon « 0 » (ou toute valeur nulle) = OFF. Les sites
@@ -22,7 +23,7 @@
 // l'A/B, désactivait la moitié Machine et ACTIVAIT la moitié Shifter — l'A/B
 // mesurait donc un hybride jamais validé.
 inline bool envFlag(const char* name, bool dflt) {
-    const char* s = std::getenv(name);
+    const char* s = neost::env::get(name);
     return s ? (std::atoi(s) != 0) : dflt;
 }
 
@@ -35,7 +36,7 @@ inline bool lineLenAttrEnv() {
 // Décalage de la lecture du compteur vidéo ($FF8205/07/09) — le récit de sa
 // calibration est dans VideoCounter.cpp. NEOST_VC_OFF ajuste pour l'A/B.
 inline const int kVideoCounterReadOffsetCyc =
-    -6 + [] { const char* s = std::getenv("NEOST_VC_OFF"); return s ? std::atoi(s) : 0; }();
+    -6 + [] { const char* s = neost::env::get("NEOST_VC_OFF"); return s ? std::atoi(s) : 0; }();
 
 // Décalage de datation des écritures freq/res — récit dans VideoGlue.cpp.
 inline constexpr int kSyncWriteOffsetCyc = +2;

@@ -41,7 +41,7 @@ CORE=""
 for f in "$ROOT"/build-libretro/neost_libretro.dylib "$ROOT"/build-libretro/neost_libretro.so; do
     [ -f "$f" ] && CORE=$f && break
 done
-[ -n "$CORE" ] || { echo "build the core first: cmake -B build-libretro -DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON" >&2; exit 2; }
+[ -n "$CORE" ] || { echo "build the core first: cmake -B build-libretro -DNEOST_LIBRETRO_ONLY=ON" >&2; exit 2; }
 
 # Architecture : un RetroArch x86_64 (sous Rosetta) ne charge pas un module arm64. Sous
 # macOS, le cask « retroarch » est x86_64 et OpenGL seul (pilote « gl », sans slang) ;

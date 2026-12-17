@@ -22,8 +22,10 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "libretro/libretro.h"
+#include "util/Utf8Io.hpp"
 #include "libretro/Cheats.hpp"
 #include "libretro/InputMap.hpp"
+#include "libretro/LogLevel.hpp"
 #include "libretro/Osk.hpp"
 #include "libretro/PlayerOptions.hpp"
 
@@ -98,6 +100,18 @@ constexpr unsigned kMaxWidth = 832, kMaxHeight = 570;
 // Trames émulées au plus par retro_run quand le lecteur tourne (« Fast floppy »).
 constexpr int kFastFloppyFrames = 8;
 
+// Classes de caractères ASCII, sans la locale du processus. RetroArch (comme Python)
+// peut poser une locale UTF-8 : std::isalnum et std::tolower y classent alors chaque
+// OCTET d'un nom UTF-8 comme un caractère Latin-1 (0xC3 → « Ã »), coupant une séquence
+// en deux. Un nom d'archive non ASCII donnait ainsi un dossier au nom invalide que macOS
+// refuse de créer, et l'ordre des disquettes d'un dossier dépendait de la locale
+// (netplay). Les octets non ASCII restent tels quels, comme dans la locale « C ».
+bool asciiAlnum(char ch) {
+    const auto c = static_cast<unsigned char>(ch);
+    return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
+}
+char asciiLower(char c) { return c >= 'A' && c <= 'Z' ? char(c - 'A' + 'a') : c; }
+
 void logf(retro_log_level lvl, const char* fmt, ...) {
     char buf[1024];
     va_list ap;
@@ -109,9 +123,11 @@ void logf(retro_log_level lvl, const char* fmt, ...) {
 }
 
 // Journaux du cœur → retro_log_printf (règle 4). Les lignes du cœur portent déjà leur
-// préfixe ([fdc], [state]…) et leur fin de ligne.
+// préfixe ([fdc], [state]…) et leur fin de ligne ; leur niveau vient de libretro/LogLevel.hpp.
 void coreLogSink(const char* text, void*) {
-    if (g_log) g_log(RETRO_LOG_INFO, "%s", text);
+    static neost::lr::CoreLogLevel previous = neost::lr::CoreLogLevel::Debug;
+    previous = neost::lr::coreLogLevel(text, previous);
+    if (g_log) g_log(static_cast<retro_log_level>(previous), "%s", text);
     else std::fputs(text, stderr);
 }
 
@@ -136,7 +152,7 @@ void notify(const std::string& msg, unsigned ms = 3000, retro_log_level lvl = RE
 }
 
 std::string lower(std::string s) {
-    for (char& c : s) c = char(std::tolower(static_cast<unsigned char>(c)));
+    for (char& c : s) c = asciiLower(c);
     return s;
 }
 
@@ -171,8 +187,8 @@ struct EmbeddedTos {
     std::size_t size;
 };
 constexpr EmbeddedTos kEmbeddedTos[] = {
-    {"builtin:st", "EmuTOS 192 KB FR (ST)", etos192fr, sizeof etos192fr},
-    {"builtin:ste", "EmuTOS 256 KB FR (STE)", etos256fr, sizeof etos256fr},
+    {"builtin:st", "EmuTOS 192 KB UK (ST)", etos192uk, sizeof etos192uk},
+    {"builtin:ste", "EmuTOS 256 KB UK (STE)", etos256uk, sizeof etos256uk},
     {"builtin:030", "EmuTOS 512 KB US (TT/Falcon)", etos512us, sizeof etos512us},
 };
 
@@ -279,6 +295,43 @@ retro_core_option_v2_category g_categories[2][9] = {
 };
 
 std::vector<retro_core_option_v2_definition> g_defs[2];   // [0] anglais, [1] français
+
+// Ordre d'affichage. RetroArch montre les options d'une catégorie dans l'ordre de leur
+// définition, et celles-ci viennent de trois fichiers (ici, PlayerOptions, InputMap). On
+// place d'abord ce qui sert à tous les modèles et à une partie à la manette, puis les
+// réglages d'un seul modèle (Mega STE, TT030, Falcon030) et ceux des cas rares. Les clés
+// non citées gardent leur ordre, après celles-ci (tri stable) : rien ne change de catégorie.
+void orderOptions(std::vector<retro_core_option_v2_definition>& defs) {
+    static constexpr const char* kOrder[] = {
+        // System
+        "neost_machine", "neost_tos", "neost_ram", "neost_video_standard", "neost_monitor",
+        "neost_reset", "neost_clock", "neost_embedded_tos",
+        // Input : ports et manette d'abord
+        "neost_ports", "neost_left_stick", "neost_autofire_rate", "neost_deadzone", "neost_mouse_stick",
+        // Media : disquettes d'abord
+        "neost_fast_floppy", "neost_fast_boot", "neost_drive_a", "neost_drive_b", "neost_disk_control_drive",
+        "neost_auto_insert_b", "neost_write_protect", "neost_floppy_writes", "neost_save_floppy",
+        "neost_autorun", "neost_gemdos_writes", "neost_drive_sound", "neost_drive_volume",
+    };
+    const auto rank = [](const char* key) {
+        for (std::size_t i = 0; i < std::size(kOrder); ++i)
+            if (std::strcmp(kOrder[i], key) == 0) return i;
+        return std::size(kOrder);
+    };
+    // Chaque catégorie est triée dans ses propres places : l'ordre relatif des catégories
+    // (et le reste du tableau) ne bouge pas.
+    std::vector<bool> done(defs.size());
+    for (std::size_t i = 0; i < defs.size(); ++i) {
+        if (done[i]) continue;
+        std::vector<std::size_t> slots;
+        for (std::size_t j = i; j < defs.size(); ++j)
+            if (!done[j] && std::strcmp(defs[j].category_key, defs[i].category_key) == 0) { slots.push_back(j); done[j] = true; }
+        std::vector<retro_core_option_v2_definition> group;
+        for (std::size_t j : slots) group.push_back(defs[j]);
+        std::stable_sort(group.begin(), group.end(), [&](const auto& x, const auto& y) { return rank(x.key) < rank(y.key); });
+        for (std::size_t k = 0; k < slots.size(); ++k) defs[slots[k]] = group[k];
+    }
+}
 
 void buildOptions(int lang) {
     const bool fr = lang == 1;
@@ -498,7 +551,7 @@ void buildOptions(int lang) {
               "The keys still send the scancodes for their Atari keyboard positions.",
               "Affiche les légendes d'une autre ROM si l'Atari utilise une table clavier différente. "
               "Les touches envoient les scancodes de leurs positions sur le clavier Atari."),
-            "input", {{"auto", T("Current TOS", "TOS en cours")}, {"builtin:st", T("French (built-in)", "Français (intégré)")},
+            "input", {{"auto", T("Current TOS", "TOS en cours")}, {"builtin:st", T("UK English (built-in)", "Anglais UK (intégré)")},
                       {"builtin:030", T("US English (built-in)", "Anglais US (intégré)")}}, "auto");
         std::size_t n = 3;
         for (const auto& name : g_tosFiles) d.values[n++] = {name.c_str(), name == "system:tos.img" ? "system/tos.img" : nullptr};
@@ -562,6 +615,15 @@ void buildOptions(int lang) {
         T("Add a formatted 720 KiB save floppy to Disc Control for floppy games, kept in the save directory.",
           "Ajoute dans Disc Control une disquette de sauvegarde formatée de 720 Kio pour les jeux sur disquette."),
         "media", {{"disabled", off}, {"enabled", on}}, "disabled"));
+    defs.push_back(def("neost_gemdos_writes", T("Program folder writes (reload)", "Écritures du dossier du programme (recharger)"),
+        T("Where a program started as C: (.prg, .tos or a .gem folder) writes its files. Private copy keeps "
+          "your folder unchanged: NeoST copies it once to saves/neost/programs. Original folder lets the "
+          "program write next to it.",
+          "Où écrit un programme lancé en C: (.prg, .tos ou dossier .gem). Copie privée laisse votre dossier "
+          "intact : NeoST le copie une fois dans saves/neost/programs. Dossier d'origine laisse le programme "
+          "écrire à côté de lui."),
+        "media", {{"copy", T("Private copy", "Copie privée")}, {"original", T("Original folder", "Dossier d'origine")}},
+        "copy"));
     defs.push_back(def("neost_autorun", T("Start the program (restart)", "Lancer le programme (redémarrage)"),
         T("A floppy that does not boot by itself but holds one game program: start it from the desktop, "
           "as a double-click would.",
@@ -613,6 +675,7 @@ void buildOptions(int lang) {
                   {"writable", T("Writable", "Inscriptible")}}, "auto"));
     neost::lr::appendPlayerOptions(defs, fr);   // image, son, système, disquettes (PlayerOptions)
     lrinput::appendOptions(defs, fr);   // boutons des joueurs 1 et 2, ports, tir automatique…
+    orderOptions(defs);
     retro_core_option_v2_definition end{};
     defs.push_back(end);
 }
@@ -919,6 +982,7 @@ bool insideSaveDir(const std::string& path) {
 using neost::fileImageKey;
 using neost::hashImageBytes;
 using neost::imageKey;
+using neost::imageNameHash;
 using neost::kImageHashSeed;
 
 std::string privateCopy(const std::string& original, bool hardDisk = false) {
@@ -997,7 +1061,7 @@ bool writeSaveFloppy(const fs::path& path, const std::string& key) {
         disk[offset] = 0xF9;
         disk[offset + 1] = disk[offset + 2] = 0xFF;
     }
-    std::ofstream out(path, std::ios::binary);
+    std::ofstream out(neost::u8::path(path), std::ios::binary);
     out.write(reinterpret_cast<const char*>(disk.data()), disk.size());
     out.close();
     return bool(out);
@@ -1032,6 +1096,99 @@ std::string provisionSaveFloppy(const std::string& original, const std::string& 
     std::error_code cleanup;
     fs::remove_all(stage, cleanup);
     return fs::is_regular_file(path, ec) ? path.string() : std::string{};
+}
+
+// Dossier GEMDOS du joueur (programme .prg/.tos, dossier d'un marqueur .gem) : comme les
+// disquettes, l'Atari n'écrit jamais à sa place. Le dossier est copié UNE fois dans
+// saves/neost/programs/<empreinte>/<nom> et la copie est montée en C: ; elle garde ensuite
+// les sauvegardes du jeu. L'empreinte porte sur les chemins relatifs et le CONTENU de
+// l'original (qui ne change plus), comme celle d'une disquette : un dossier déplacé retrouve
+// sa copie, un dossier modifié en reçoit une nouvelle. Au-delà de kFolderMaxBytes ou kFolderMaxFiles (un programme lancé
+// depuis un dossier de téléchargements), rien n'est copié : rend vide, et l'appelant monte
+// l'original en lecture seule.
+constexpr uint64_t kFolderMaxBytes = 256u << 20;
+constexpr std::size_t kFolderMaxFiles = 4096;
+
+bool contentWritesInPlace() { return optionValue("neost_gemdos_writes", "copy") == "original"; }
+
+std::string privateFolder(const fs::path& original, std::string& why) {
+    if (g_saveDir.empty()) { why = "no save directory"; return {}; }
+    if (insideSaveDir(original.string())) return original.string();   // archive extraite, copie déjà faite
+    std::error_code ec;
+    std::vector<std::pair<std::string, uint64_t>> files;
+    uint64_t total = 0;
+    const auto options = fs::directory_options::skip_permission_denied;
+    for (auto it = fs::recursive_directory_iterator(original, options, ec); !ec && it != fs::recursive_directory_iterator();
+         it.increment(ec)) {
+        std::error_code e2;
+        if (it->is_symlink(e2)) { if (it->is_directory(e2)) it.disable_recursion_pending(); continue; }
+        if (!it->is_regular_file(e2)) continue;
+        const uint64_t size = it->file_size(e2);
+        total += size;
+        files.push_back({it->path().lexically_relative(original).generic_string(), size});
+        if (files.size() > kFolderMaxFiles || total > kFolderMaxBytes) { why = "folder too large to copy"; return {}; }
+    }
+    if (ec) { why = ec.message(); return {}; }
+    std::sort(files.begin(), files.end());
+    uint64_t h = imageNameHash(original.filename());
+    std::vector<uint8_t> chunk(65536);
+    for (const auto& [rel, size] : files) {
+        h = hashImageBytes(h, reinterpret_cast<const uint8_t*>(rel.c_str()), rel.size() + 1);
+        std::ifstream f(original / neost::u8::path(rel), std::ios::binary);
+        if (!f) { why = "cannot read " + rel; return {}; }
+        uint64_t read = 0;
+        do {
+            f.read(reinterpret_cast<char*>(chunk.data()), std::streamsize(chunk.size()));
+            const auto n = static_cast<std::size_t>(f.gcount());
+            h = hashImageBytes(h, chunk.data(), n);
+            read += n;
+        } while (f);
+        if (read != size) { why = "folder changed while reading"; return {}; }
+    }
+    const std::string key = imageKey(h);
+    const fs::path base = neostSaveDir() / "programs";
+    const fs::path dir = base / key;
+    const fs::path dst = dir / original.filename();
+    if (fs::is_directory(dst, ec)) return dst.string();
+    fs::create_directories(base, ec);
+    if (ec) { why = ec.message(); return {}; }
+    // Publier la copie complète en un renommage (deux instances, copie interrompue).
+    fs::path stage;
+    for (unsigned suffix = 0; ; ++suffix) {
+        stage = base / (key + ".tmp-" + std::to_string(suffix));
+        if (fs::create_directory(stage, ec)) break;
+        if (ec) { why = ec.message(); return {}; }
+    }
+    fs::create_directory(stage / original.filename(), ec);
+    for (const auto& [rel, size] : files) {
+        if (ec) break;
+        const fs::path from = original / neost::u8::path(rel), to = stage / original.filename() / neost::u8::path(rel);
+        fs::create_directories(to.parent_path(), ec);
+        if (!ec) fs::copy_file(from, to, ec);
+    }
+    if (!ec) fs::rename(stage, dir, ec);
+    std::error_code cleanup;
+    if (ec) {
+        why = ec.message();
+        fs::remove_all(stage, cleanup);
+        return fs::is_directory(dst, cleanup) ? dst.string() : std::string{};   // une autre instance a gagné
+    }
+    logf(RETRO_LOG_INFO, "C: is a private copy of %s in %s\n", original.string().c_str(), dst.string().c_str());
+    return dst.string();
+}
+
+// Monte un dossier du joueur en C: selon neost_gemdos_writes. `folder` rendu : le dossier monté.
+bool mountPlayerFolder(Machine& m, const fs::path& original, std::string& folder) {
+    folder = original.string();
+    if (!contentWritesInPlace()) {
+        std::string why;
+        const std::string copy = privateFolder(original, why);
+        if (copy.empty()) {
+            m.gemdos.setWriteProtect(true);
+            notify("C: is read-only (" + why + ")", 5000, RETRO_LOG_WARN);
+        } else folder = copy;
+    }
+    return m.gemdos.setDirectory(folder);
 }
 
 // Le fichier disquette d'une entrée de la liste : elle-même, ou celle d'une archive nommée
@@ -1290,7 +1447,7 @@ bool rootHasProgram(const neost::FloppyCatalog& cat) {
     auto prog = [](const neost::FloppyEntry& e) {
         if (e.attr & 0x10) return false;
         std::string x = e.name.substr(e.name.rfind('.') == std::string::npos ? e.name.size() : e.name.rfind('.'));
-        for (char& c : x) c = char(std::tolower(static_cast<unsigned char>(c)));
+        for (char& c : x) c = asciiLower(c);
         return x == ".prg" || x == ".tos" || x == ".app" || x == ".ttp" || x == ".gtp";
     };
     for (const auto& e : cat.root) if (prog(e)) return true;
@@ -1372,7 +1529,7 @@ std::vector<Disk> siblingDisks(const std::string& path, unsigned& index) {
 // Un chemin par ligne, relatif au dossier de la liste ; « chemin|nom » donne un libellé.
 std::vector<Disk> readM3u(const std::string& path, const fs::path& archiveRoot, PlaylistBoot* boot) {
     std::vector<Disk> out;
-    std::ifstream in(path);
+    std::ifstream in(neost::u8::path(path));
     std::string line;
     const fs::path base = fs::path(path).parent_path();
     std::error_code archiveError;
@@ -1498,8 +1655,8 @@ bool parseMachine(const std::string& v, MachineType& out) {
 bool contentWantsSte(const std::string& path) {
     const std::string n = lower(fs::path(path).stem().string());
     for (std::size_t i = n.find("ste"); i != std::string::npos; i = n.find("ste", i + 1)) {
-        const bool before = i == 0 || !std::isalnum(static_cast<unsigned char>(n[i - 1]));
-        const bool after = i + 3 >= n.size() || !std::isalnum(static_cast<unsigned char>(n[i + 3]));
+        const bool before = i == 0 || !asciiAlnum(n[i - 1]);
+        const bool after = i + 3 >= n.size() || !asciiAlnum(n[i + 3]);
         if (before && after) return true;
     }
     return false;
@@ -1535,7 +1692,13 @@ bool chooseTos(const std::string& contentPath, bool wantsSte, const std::vector<
     for (const auto& f : g_tosFiles) {
         neost::TosInfo t;
         const std::string p = firmwarePath(f);
-        if (neost::readTosInfo(p, t)) { files.push_back(p); infos.push_back(t); }
+        if (!neost::readTosInfo(p, t)) continue;
+        // À égalité, pickTosForMachine garde le premier : l'EmuTOS britannique (PAL, QWERTY)
+        // passe devant les autres pays, comme l'EmuTOS intégré. L'ordre alphabétique donnait
+        // le français, donc un clavier AZERTY, au paquet complet.
+        const bool first = t.emuTos && t.country == 3;
+        files.insert(first ? files.begin() : files.end(), p);
+        infos.insert(first ? infos.begin() : infos.end(), t);
     }
     const std::string tOpt = optionValue("neost_tos", "auto");
     // Un disque `.scsi` demande le TT, un disque `.ide` le Falcon, seuls ou dans une liste .m3u.
@@ -2205,7 +2368,7 @@ bool undoRestartFor(const uint8_t* data, std::size_t size) {
     g_s.triedTos = back.triedTos;
     g_s.undo = {};
     const std::string content = g_s.content;
-    logf(RETRO_LOG_INFO, "state of the machine before the automatic restart: rebuilding it\n");
+    logf(RETRO_LOG_DEBUG, "state of the machine before the automatic restart: rebuilding it\n");
     if (!loadContent(content.empty() ? nullptr : content.c_str())) { g_s.machine.reset(); return false; }
     g_s.bootExpected = back.bootExpected;
     publishMemoryMap();
@@ -2711,7 +2874,7 @@ void mediaMenuAction(neost::lr::MediaAction action) {
 constexpr std::size_t kArchiveMaxBytes = 64u << 20;
 
 bool readFile(const std::string& path, std::vector<uint8_t>& out) {
-    std::ifstream f(path, std::ios::binary);
+    std::ifstream f(neost::u8::path(path), std::ios::binary);
     if (!f) return false;
     out.assign(std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>());
     return true;
@@ -2729,12 +2892,7 @@ bool writeNew(const fs::path& path, const std::vector<uint8_t>& data) {
     for (unsigned suffix = 0; !f && suffix < 100; ++suffix) {
         stage = path;
         stage += ".part-" + std::to_string(suffix);
-#ifdef _WIN32
-        // Chemin large : sans page de code UTF-8, fopen n'ouvrirait pas un dossier accentué.
-        f = _wfopen(stage.c_str(), L"wbx");
-#else
-        f = std::fopen(stage.c_str(), "wbx");
-#endif
+        f = neost::u8::fopen(neost::u8::string(stage), "wbx");   // chemin UTF-8, _wfopen sous Windows
     }
     if (!f) return false;
     bool ok = std::fwrite(data.data(), 1, data.size(), f) == data.size();
@@ -2750,7 +2908,7 @@ bool writeNew(const fs::path& path, const std::vector<uint8_t>& data) {
 std::string archiveCacheName(const std::string& archive) {
     std::string n;
     for (char c : fs::path(archive).stem().string())
-        n += (std::isalnum(static_cast<unsigned char>(c)) || c == ' ' || c == '-' || c == '_' || c == '(' || c == ')'
+        n += (asciiAlnum(c) || c == ' ' || c == '-' || c == '_' || c == '(' || c == ')'
               || c == '[' || c == ']' || c == '.') ? c : '_';
     return n.empty() ? std::string("archive") : n;
 }
@@ -2906,8 +3064,11 @@ bool floppyHasFile(Machine& m, const std::string& prg) {
 // Prochaine cible libre de chaque port pour les disques durs d'un contenu (.m3u).
 struct HardDiskSlots { int acsi = 0, scsi = 0, ide = 0; };
 
-bool mountGemDirectory(Machine& m, const fs::path& directory, std::string& what) {
-    if (!m.gemdos.setDirectory(directory.string())) {
+// `player` : dossier du contenu du joueur (marqueur .gem), copié selon neost_gemdos_writes ;
+// faux pour un dossier installé dans system/neost (son option d'accès décide).
+bool mountGemDirectory(Machine& m, const fs::path& directory, std::string& what, bool player = true) {
+    std::string folder;
+    if (!(player ? mountPlayerFolder(m, directory, folder) : m.gemdos.setDirectory(directory.string()))) {
         notify("Cannot mount GEMDOS folder " + directory.filename().string(), 5000, RETRO_LOG_ERROR);
         return false;
     }
@@ -3068,7 +3229,7 @@ bool mountInstalledDisks(Machine& m, MachineType machine, const std::vector<cons
     if (folder) {
         std::string label;
         m.gemdos.setWriteProtect(access != "writable");
-        if (!mountGemDirectory(m, folder->path, label)) return false;
+        if (!mountGemDirectory(m, folder->path, label, false)) return false;
         what += (what.empty() ? "" : " · ") + label;
     }
     return true;
@@ -3261,6 +3422,7 @@ bool loadContent(const char* path) {
     // 256 Ko efface l'écran au blitter au démarrage d'un STE ; campagne du 2026-12-03).
     // Même émulation (bd21ddba : empreintes identiques) ; seul un blit de plusieurs
     // trames tient un retro_run plus longtemps.
+    // La coroutine n'est même pas créée : retro_init pose Machine::setFrameFiberDefault(false).
     m.setFrameFiber(false);
     g_s.crashRecord.clear();                       // mémoire automatique : relevé de CETTE Machine
     g_s.voidAddr = 0;
@@ -3420,7 +3582,8 @@ bool loadContent(const char* path) {
     } else if (isProgramExt(ext)) {
         // Programme : son dossier devient C: (GEMDOS) et il démarre seul.
         const fs::path p(content);
-        if (!m.gemdos.setDirectory(p.parent_path().string()) || !m.gemdos.setAutoStart(p.filename().string())) {
+        std::string folder;
+        if (!mountPlayerFolder(m, p.parent_path(), folder) || !m.gemdos.setAutoStart(p.filename().string())) {
             notify("Cannot start " + p.filename().string(), 5000, RETRO_LOG_ERROR);
             return false;
         }
@@ -3565,7 +3728,15 @@ bool loadContent(const char* path) {
         head += " ST + " + std::to_string(m.bus.ttRam.size() >> 20) + " MB TT";
     if (machineHasWakeState(m.machineType()) && g_s.stWake > 0)
         head += " · WS" + std::to_string(m.shifter.wakestate());
-    notify(what.empty() ? head : head + " · " + what, 5000);
+    // Premier contenu de la session : rappeler où sont le clavier et l'aide, qu'un joueur à
+    // la manette ne peut pas deviner (L3 par défaut, sauf profil ou option qui le remplace).
+    static bool controlsHinted = false;
+    std::string hint;
+    if (!controlsHinted && lrinput::l3IsDefaultOsk()) {
+        hint = neost::lr::L(" · L3: keyboard, hold for help", " · L3 : clavier, maintenir pour l'aide");
+        controlsHinted = true;
+    }
+    notify((what.empty() ? head : head + " · " + what) + hint, 5000);
     return true;
 }
 
@@ -3620,7 +3791,14 @@ bool checkBootFailed() {
         const std::string p = firmwarePath(f);
         neost::TosInfo t;
         if (std::find(g_s.triedTos.begin(), g_s.triedTos.end(), p) != g_s.triedTos.end()) continue;
-        if (neost::readTosInfo(p, t)) { files.push_back(p); infos.push_back(t); }
+        if (!neost::readTosInfo(p, t)) continue;
+        // Le même EmuTOS dans une autre langue ne démarrera pas mieux : un redémarrage pour rien.
+        const bool translated = t.emuTos && std::any_of(g_s.triedTos.begin(), g_s.triedTos.end(),
+            [&](const std::string& tried) {
+                neost::TosInfo old;
+                return firmwareInfo(tried, old) && old.emuTos && old.ver == t.ver && old.ntsc == t.ntsc;
+            });
+        if (!translated) { files.push_back(p); infos.push_back(t); }
     }
     neost::TosInfo cur;
     const bool haveCur = firmwareInfo(g_s.tosPath, cur);
@@ -3784,6 +3962,9 @@ RETRO_API void retro_init(void) {
     retro_log_callback lc{};
     if (g_env && g_env(RETRO_ENVIRONMENT_GET_LOG_INTERFACE, &lc)) g_log = lc.log;
     neost::log::setSink(coreLogSink, nullptr);   // règle 4 : avant toute Machine
+    // Trame d'un seul tenant (cf. loadContent) : aucune Machine du module ne réserve de
+    // coroutine (pile de 16 Mio, fil sous Android) qu'elle couperait aussitôt.
+    Machine::setFrameFiberDefault(false);
     const char* dir = nullptr;
     if (g_env && g_env(RETRO_ENVIRONMENT_GET_SAVE_DIRECTORY, &dir) && dir) g_saveDir = dir;
     if (g_env && g_systemDir.empty() && g_env(RETRO_ENVIRONMENT_GET_SYSTEM_DIRECTORY, &dir) && dir) {
@@ -4512,7 +4693,7 @@ RETRO_API void retro_cheat_set(unsigned index, bool enabled, const char* code) {
     std::string err;
     const std::string text = code ? code : "";
     if (g_cheats.set(index, enabled, text, cheatBanks(), err)) {
-        if (enabled) logf(RETRO_LOG_INFO, "cheat %u on: %s\n", index, text.c_str());
+        if (enabled) logf(RETRO_LOG_DEBUG, "cheat %u on: %s\n", index, text.c_str());
         return;
     }
     notify(neost::lr::L("Cheat refused: ", "Triche refusée : ") + err, 5000, RETRO_LOG_WARN);

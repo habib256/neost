@@ -4,6 +4,8 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "core/Tracer.hpp"
+#include "util/Env.hpp"
+#include "util/Utf8Io.hpp"
 #include "core/Cpu68k.hpp"
 #include <cstdlib>                      // std::getenv (cycle column opt-in)
 
@@ -13,7 +15,7 @@ bool Tracer::open(const std::string& path) {
         f_ = stdout;
         ownsFile_ = false;
     } else {
-        f_ = std::fopen(path.c_str(), "w");
+        f_ = neost::u8::fopen(path.c_str(), "w");
         ownsFile_ = (f_ != nullptr);
     }
     count_ = 0;
@@ -51,7 +53,7 @@ void Tracer::onInstruction(uint32_t pc) {
     // Le compteur CPU brut contient les 40 cycles de reset,
     // absorbés au premier IACK : ne pas mélanger ces deux origines temporelles.
     static const bool traceCyc = [] {
-        const char* s = std::getenv("NEOST_TRACE_CYC"); return s && *s && *s != '0';
+        const char* s = neost::env::get("NEOST_TRACE_CYC"); return s && *s && *s != '0';
     }();
     if (traceCyc) std::fprintf(f_, "cyc=%lld ",
                                static_cast<long long>(cpu_->traceClockNow()));

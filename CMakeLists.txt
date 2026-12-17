@@ -38,12 +38,24 @@ if(MINGW)
     add_compile_definitions(_FILE_OFFSET_BITS=64)
 endif()
 
+# Cœur libretro SEUL (docs/LIBRETRO.md, « Construction par la chaîne de libretro ») : la
+# configuration du buildbot de libretro (.gitlab-ci.yml) et de package_libretro.sh. Rien
+# d'autre que neost_core et neost_libretro : ni GUI, GLFW, SDL2 (Android compris), ALSA,
+# sockets, exécutables d'essai, ni téléchargement. Implique NEOST_PIC et NEOST_BUILD_LIBRETRO.
+option(NEOST_LIBRETRO_ONLY "Ne configurer que le cœur libretro (buildbot de libretro)" OFF)
+if(NEOST_LIBRETRO_ONLY)
+    # Variables normales : option() les respecte (CMP0077) sans réécrire le cache.
+    set(NEOST_PIC ON)
+    set(NEOST_BUILD_LIBRETRO ON)
+    set(NEOST_WITH_NET OFF)
+endif()
+
 # Ressources Windows (MinGW) : manifeste d'application qui passe la page de code du
 # processus en UTF-8 (Windows 10 1903+), lié à neost et neost-headless. Raison et
 # contenu : packaging/windows/neost.rc.
 # Bibliothèque OBJET à part : windres ne reçoit ainsi ni les définitions des cibles
 # (NEOST_VERSION="…" et ses guillemets) ni leurs options, et ne compile qu'une fois.
-if(MINGW)
+if(MINGW AND NOT NEOST_LIBRETRO_ONLY)
     enable_language(RC)
     add_library(neost_win_rc OBJECT packaging/windows/neost.rc)
     set_source_files_properties(packaging/windows/neost.rc PROPERTIES
@@ -109,7 +121,6 @@ endif()
 # =============================================================================
 add_library(neost_core STATIC
     src/core/Bus.cpp
-    src/core/Cpu68k.cpp
     src/core/NatFeats.cpp
     src/core/NfHostFs.cpp
     src/core/NfVdi.cpp
@@ -173,6 +184,8 @@ add_library(neost_core STATIC
     src/core/DebugReport.cpp  # vues texte du débogueur (68030, PMMU, FPU, puces TT/Falcon)
     src/util/HostPath.cpp
     src/util/HostFile.cpp    # réécriture atomique d'un fichier de l'utilisateur (.msa, .wd1772)
+    src/util/Utf8Io.cpp      # ouvertures de fichiers par chemin UTF-8 (Windows : API larges)
+    src/util/Env.cpp         # porte des variables d'environnement (remplacée dans le module libretro)
     src/util/Crc32.cpp        # CRC des save-states (matériel ARMv8 ou découpage par 8)
     src/util/AviWriter.cpp    # AVI MJPEG et PCM (gui/VideoRecorder)
     src/util/Png.cpp          # encodeur PNG autonome (export de la carte de chaleur)
@@ -183,6 +196,19 @@ add_library(neost_core STATIC
     src/util/ConfigPath.cpp   # A36 : où vit neost.cfg (règle testable)
     src/util/RomProbe.cpp     # TOS ou disquette ? (argument positionnel du GUI, testable)
     src/gui/AppConfig.cpp)
+
+# Moira et Cpu68k.cpp (qui inclut Moira.h) exigent C++20 (std::rotr/rotl,
+# std::map::contains) ; le reste du cœur reste en C++17. Bibliothèque OBJET à part, pour
+# demander la norme par CXX_STANDARD (CMake écrit l'option du compilateur : -std=c++20,
+# -std=c++2a pour GCC 9, /std:c++20 pour MSVC) au lieu d'un « -std=c++20 » en dur. Ses
+# objets entrent dans l'archive neost_core ; elle reçoit les mêmes définitions, chemins
+# et options que le cœur (expressions $<TARGET_PROPERTY:neost_core,…>), donc le même code.
+add_library(neost_moira OBJECT)
+set_target_properties(neost_moira PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)
+target_include_directories(neost_moira PRIVATE $<TARGET_PROPERTY:neost_core,INCLUDE_DIRECTORIES>)
+target_compile_definitions(neost_moira PRIVATE $<TARGET_PROPERTY:neost_core,COMPILE_DEFINITIONS>)
+target_compile_options(neost_moira PRIVATE $<TARGET_PROPERTY:neost_core,COMPILE_OPTIONS>)
+target_sources(neost_core PRIVATE $<TARGET_OBJECTS:neost_moira>)
 
 set_source_files_properties(src/core/NatFeats.cpp PROPERTIES COMPILE_DEFINITIONS "NEOST_VERSION=\"${NEOST_VERSION_STR}\"")
 target_include_directories(neost_core PUBLIC "${CMAKE_SOURCE_DIR}/src")
@@ -213,6 +239,7 @@ endif()
 if(NOT EMSCRIPTEN AND NOT WIN32)
     find_package(Threads REQUIRED)
     target_link_libraries(neost_core PUBLIC Threads::Threads)
+    target_link_libraries(neost_moira PRIVATE Threads::Threads)
 endif()
 
 # Cœur en code indépendant de la position : la condition pour le lier dans une
@@ -226,17 +253,19 @@ option(NEOST_PIC "neost_core en code indépendant de la position (bibliothèques
 if(NEOST_PIC)
     # Visibilité cachée : la bibliothèque partagée n'exporte que ce qu'elle déclare
     # (les retro_* d'un cœur libretro), pas les milliers de symboles C++ du cœur.
-    set_target_properties(neost_core PROPERTIES POSITION_INDEPENDENT_CODE ON
+    set_target_properties(neost_core neost_moira PROPERTIES POSITION_INDEPENDENT_CODE ON
         CXX_VISIBILITY_PRESET hidden C_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
-    add_library(neost-shared-probe SHARED tests/shared_probe.cpp)
-    target_link_libraries(neost-shared-probe PRIVATE neost_core)
-    set_target_properties(neost-shared-probe PROPERTIES
-        CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
-    if(NOT APPLE AND NOT WIN32)
-        target_link_options(neost-shared-probe PRIVATE "-Wl,--no-undefined")
+    if(NOT NEOST_LIBRETRO_ONLY)
+        add_library(neost-shared-probe SHARED tests/shared_probe.cpp)
+        target_link_libraries(neost-shared-probe PRIVATE neost_core)
+        set_target_properties(neost-shared-probe PROPERTIES
+            CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
+        if(NOT APPLE AND NOT WIN32)
+            target_link_options(neost-shared-probe PRIVATE "-Wl,--no-undefined")
+        endif()
+        add_executable(neost-shared-probe-run tests/shared_probe_run.cpp)
+        target_link_libraries(neost-shared-probe-run PRIVATE neost-shared-probe)
     endif()
-    add_executable(neost-shared-probe-run tests/shared_probe_run.cpp)
-    target_link_libraries(neost-shared-probe-run PRIVATE neost-shared-probe)
 endif()
 # Cœur libretro (docs/LIBRETRO.md) : un cinquième frontend, adaptateur seul
 # (src/libretro/). Exige le cœur PIC. Le module n'exporte que les retro_* (visibilité
@@ -246,8 +275,10 @@ if(NEOST_BUILD_LIBRETRO)
     if(NOT NEOST_PIC)
         message(FATAL_ERROR "NEOST_BUILD_LIBRETRO exige -DNEOST_PIC=ON")
     endif()
+    # EnvGate.cpp remplace util/Env.cpp de l'archive : les verrous NEOST_* du cœur sont
+    # ignorés dans le module (netplay déterministe), sauf NEOST_LIBRETRO_ENV=1 (util/Env.hpp).
     add_library(neost_libretro SHARED src/libretro/neost_libretro.cpp src/libretro/Osk.cpp src/libretro/InputMap.cpp
-        src/libretro/Cheats.cpp src/libretro/Aspect.cpp src/libretro/PlayerOptions.cpp)
+        src/libretro/Cheats.cpp src/libretro/Aspect.cpp src/libretro/PlayerOptions.cpp src/libretro/EnvGate.cpp)
     target_link_libraries(neost_libretro PRIVATE neost_core)
     # Profils d'entrée par jeu (data/libretro/input_profiles.txt), compilés dans le module
     # en chaîne brute : le cœur n'a pas d'autre fichier à livrer. Réécrit seulement s'il
@@ -261,7 +292,7 @@ if(NEOST_BUILD_LIBRETRO)
     add_custom_command(OUTPUT "${NEOST_EMBEDDED_TOS}"
         COMMAND "${CMAKE_COMMAND}" "-DROM_DIR=${CMAKE_CURRENT_SOURCE_DIR}/roms"
                 "-DOUTPUT=${NEOST_EMBEDDED_TOS}" -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/EmbedEmuTOS.cmake"
-        DEPENDS cmake/EmbedEmuTOS.cmake roms/etos192fr.img roms/etos256fr.img roms/etos512us.img
+        DEPENDS cmake/EmbedEmuTOS.cmake roms/etos192uk.img roms/etos256uk.img roms/etos512us.img
         VERBATIM)
     target_sources(neost_libretro PRIVATE "${NEOST_EMBEDDED_TOS}")
     set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS data/libretro/input_profiles.txt)
@@ -286,6 +317,13 @@ if(NEOST_BUILD_LIBRETRO)
     else()
         target_link_options(neost_libretro PRIVATE
             "-Wl,--version-script=${CMAKE_SOURCE_DIR}/src/libretro/link.T" "-Wl,--no-undefined")
+        # Image Linux du buildbot de libretro (.gitlab-ci.yml) : GCC 14 d'un dépôt tiers sur
+        # Ubuntu 18.04, dont la libstdc++ manque à la plupart des hôtes. Liée dans le module,
+        # elle reste cachée par link.T (seuls les retro_* sont exportés).
+        option(NEOST_STATIC_LIBSTDCXX "Module libretro : libstdc++ et libgcc liées en statique" OFF)
+        if(NEOST_STATIC_LIBSTDCXX AND NOT ANDROID)
+            target_link_options(neost_libretro PRIVATE -static-libstdc++ -static-libgcc)
+        endif()
         if(ANDROID)
             # Android 15+ peut utiliser des pages mémoire de 16 Kio.
             target_link_options(neost_libretro PRIVATE
@@ -293,9 +331,9 @@ if(NEOST_BUILD_LIBRETRO)
         endif()
     endif()
     # Le .info à côté du module, sa version d'affichage prise à NEOST_VERSION_STR (la
-    # source garde « dev » pour tools/retroarch_try.sh).
+    # source porte la version du project(), tools/check_libretro_info.py y veille).
     file(READ src/libretro/neost_libretro.info NEOST_LIBRETRO_INFO)
-    string(REPLACE "display_version = \"dev\"" "display_version = \"${NEOST_VERSION_STR}\""
+    string(REGEX REPLACE "display_version = \"[^\"]*\"" "display_version = \"${NEOST_VERSION_STR}\""
         NEOST_LIBRETRO_INFO "${NEOST_LIBRETRO_INFO}")
     file(WRITE "${CMAKE_BINARY_DIR}/neost_libretro.info" "${NEOST_LIBRETRO_INFO}")
     set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS src/libretro/neost_libretro.info)
@@ -309,7 +347,7 @@ set_source_files_properties(
     src/io/FalconNvram.cpp src/io/TtRtc.cpp
     src/core/VideoCounter.cpp src/core/ShifterMixed.cpp src/core/YM2149.cpp src/core/DmaSound.cpp src/core/Crossbar.cpp src/core/Videl.cpp
     src/core/Blitter.cpp
-    src/core/Machine.cpp src/core/EmuFiber.cpp src/core/Rewind.cpp src/core/Tracer.cpp src/core/Symbols.cpp src/io/Mfp.cpp src/io/Ikbd.cpp src/io/IkbdMcu.cpp src/io/Hd6301.cpp src/io/Fdc.cpp src/io/StxImage.cpp src/io/WrittenTrack.cpp src/io/IpfImage.cpp src/io/Rtc.cpp src/io/MidiAcia.cpp src/io/Fpu.cpp src/io/GemdosHd.cpp src/io/GemdosContent.cpp src/io/Acsi.cpp src/io/Ncr5380.cpp src/io/TtScsi.cpp src/io/FalconIde.cpp src/io/CdRom.cpp src/io/CdImage.cpp src/io/EscpPrinter.cpp src/io/Scc.cpp src/io/MediaScan.cpp src/io/CompDisks.cpp src/io/FloppyCatalog.cpp src/audio/DriveSoundMix.cpp src/io/Ne2000.cpp src/io/UltraSatan.cpp src/io/Isp1160.cpp src/io/CartridgeKey.cpp src/io/PortDevices.cpp src/io/DongleTable.cpp src/core/Framing.cpp src/core/TosChoice.cpp src/core/MachinePresets.cpp src/core/BitmapView.cpp src/core/HeatMapView.cpp src/util/HostPath.cpp src/util/HostFile.cpp src/util/Crc32.cpp src/util/Png.cpp src/util/AviWriter.cpp src/util/ArchiveDisks.cpp src/util/Log.cpp src/util/ConfigPath.cpp src/util/RomProbe.cpp src/gui/AppConfig.cpp src/core/DebugReport.cpp
+    src/core/Machine.cpp src/core/EmuFiber.cpp src/core/Rewind.cpp src/core/Tracer.cpp src/core/Symbols.cpp src/io/Mfp.cpp src/io/Ikbd.cpp src/io/IkbdMcu.cpp src/io/Hd6301.cpp src/io/Fdc.cpp src/io/StxImage.cpp src/io/WrittenTrack.cpp src/io/IpfImage.cpp src/io/Rtc.cpp src/io/MidiAcia.cpp src/io/Fpu.cpp src/io/GemdosHd.cpp src/io/GemdosContent.cpp src/io/Acsi.cpp src/io/Ncr5380.cpp src/io/TtScsi.cpp src/io/FalconIde.cpp src/io/CdRom.cpp src/io/CdImage.cpp src/io/EscpPrinter.cpp src/io/Scc.cpp src/io/MediaScan.cpp src/io/CompDisks.cpp src/io/FloppyCatalog.cpp src/audio/DriveSoundMix.cpp src/io/Ne2000.cpp src/io/UltraSatan.cpp src/io/Isp1160.cpp src/io/CartridgeKey.cpp src/io/PortDevices.cpp src/io/DongleTable.cpp src/core/Framing.cpp src/core/TosChoice.cpp src/core/MachinePresets.cpp src/core/BitmapView.cpp src/core/HeatMapView.cpp src/util/HostPath.cpp src/util/HostFile.cpp src/util/Utf8Io.cpp src/util/Env.cpp src/util/Crc32.cpp src/util/Png.cpp src/util/AviWriter.cpp src/util/ArchiveDisks.cpp src/util/Log.cpp src/util/ConfigPath.cpp src/util/RomProbe.cpp src/gui/AppConfig.cpp src/core/DebugReport.cpp
     PROPERTIES COMPILE_OPTIONS "${NEOST_STRICT_OPTS}")
 
 # =============================================================================
@@ -385,8 +423,7 @@ endif()
 # Upstream : https://github.com/dirkwhoffmann/Moira
 # L'ancien cœur Musashi (rapide mais NON cycle-exact) a été retiré : Moira est
 # désormais le seul cœur 68000, et il est REQUIS pour bâtir NeoST.
-# Moira nécessite C++20 (std::rotr/rotl, std::map::contains) → on compile ses
-# sources ET Cpu68k.cpp (qui inclut Moira.h) en C++20, le reste reste en C++17.
+# Moira nécessite C++20 : ses sources ET Cpu68k.cpp vont dans neost_moira (cf. plus haut).
 set(MOIRA_SRC_DIR "${CMAKE_SOURCE_DIR}/extern/moira/Moira")
 set(MOIRA_BUILD_DIR "${CMAKE_BINARY_DIR}/generated/moira/Moira")
 if(EXISTS "${MOIRA_SRC_DIR}/Moira.cpp")
@@ -401,22 +438,24 @@ if(EXISTS "${MOIRA_SRC_DIR}/Moira.cpp")
             list(APPEND _moira_sources "${MOIRA_BUILD_DIR}/${_file}")
         endif()
     endforeach()
-    target_sources(neost_core PRIVATE ${_moira_sources})
+    target_sources(neost_moira PRIVATE ${_moira_sources} src/core/Cpu68k.cpp)
     target_include_directories(neost_core PUBLIC "${MOIRA_BUILD_DIR}")
     # Les délégués de bus et d'instruction ainsi que la classe dérivée doivent
     # voir les mêmes options que les trois unités de décodage. DEFAULT est le
     # profil de compatibilité natif du Moira officiel.
     target_compile_definitions(neost_core PUBLIC NEOST_HAS_MOIRA=1
         MOIRA_PRECISE_TIMING=true MOIRA_EMULATE_ADDRESS_ERROR=true MOIRA_WILL_EXECUTE=true)
-    set_source_files_properties(${_moira_sources} PROPERTIES COMPILE_OPTIONS "-std=c++20")
-    # Cpu68k.cpp inclut Moira.h (en-tête tiers) → C++20, sans -Wpedantic strict.
-    set_source_files_properties(src/core/Cpu68k.cpp
-        PROPERTIES COMPILE_OPTIONS "-std=c++20")
+    # C++20 : par la bibliothèque objet neost_moira (plus haut). Cpu68k.cpp inclut Moira.h
+    # (en-tête tiers) : compilé sans -Wpedantic strict.
 else()
     message(FATAL_ERROR
         "Moira introuvable (extern/moira/Moira) — c'est le SEUL cœur 68000 de NeoST et il est requis. "
         "Moira est vendorisé (cf. extern/moira/NEOST_VENDOR.md) : restaurez-le depuis l'historique Git "
         "(git checkout -- extern/moira) ou réclonez le dépôt NeoST.")
+endif()
+
+if(NEOST_LIBRETRO_ONLY)
+    return()   # cœur libretro seul : aucune autre cible (cf. l'option plus haut)
 endif()
 
 # =============================================================================
@@ -662,6 +701,7 @@ set_source_files_properties(tests/fuzz_devices.cpp
 # tools/run_all.py, sur une image STX FORGÉE (aucune dépendance à un disque commercial).
 add_executable(neost-stx-test tests/stx_writetrack_test.cpp src/io/StxImage.cpp src/io/WrittenTrack.cpp
     src/util/HostFile.cpp   # réécriture du .wd1772
+    src/util/Utf8Io.cpp     # ouverture par chemin UTF-8
     src/util/Log.cpp)   # journaux de StxImage (puits du cœur, cf. util/Log.hpp)
 target_include_directories(neost-stx-test PRIVATE "${CMAKE_SOURCE_DIR}/src")
 # ⚠ Le test vérifie par assert() : le -DNDEBUG du profil Release les VIDERAIT tous
@@ -679,7 +719,7 @@ target_compile_options(neost-stx-test PRIVATE -UNDEBUG)
 # =============================================================================
 add_executable(neost-moira-bare tools/moira_bare_bench.cpp)
 target_link_libraries(neost-moira-bare PRIVATE neost_core)
-set_source_files_properties(tools/moira_bare_bench.cpp PROPERTIES COMPILE_OPTIONS "-std=c++20")
+set_target_properties(neost-moira-bare PROPERTIES CXX_STANDARD 20)
 
 # =============================================================================
 #  neost-blitter-bare — Cpu68k + Blitter de NeoST, sans Machine, sur une RAM plate.

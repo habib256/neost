@@ -4,6 +4,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "io/Mfp.hpp"
+#include "util/Env.hpp"
 #include "util/Unknowns.hpp"   // NEOST_F : passages dans les chemins [F]
 #include "util/Log.hpp"
 #include "core/Pacing.hpp"   // kCpuHzInt — UNE horloge CPU pour tout l'arbre
@@ -21,14 +22,14 @@
 // cette frontière, ≙ MFP_ProcessIRQ « clock − IRQ_Time ≥ 4 → exception » ; l'ancien
 // modèle n'armait RIEN dans ce cas → broche seule, reconnue UNE instruction plus
 // tard). Défaut 3 (les deux) ; =0 restaure l'ancien comportement.
-namespace { const int g_mfpExact = []{ const char* s = std::getenv("NEOST_MFP_EXACT");
+namespace { const int g_mfpExact = []{ const char* s = neost::env::get("NEOST_MFP_EXACT");
                                        return s ? std::atoi(s) : 3; }(); }
 
 // NEOST_MFP_UPDTIMERS : dispatch des timers MFP échus AVANT tout accès registre du MFP
 // — port de `MFP_UpdateTimers` ([D] mfp.c:681 @ f0736b24). Défaut ON ; =0 restaure le comportement
 // « frontière de bloc » pour que l'A/B reste exécutable. Récit et cas Super Hang-On
 // dans `Scheduler::runMfpTimersTo`.
-namespace { const bool g_mfpUpdTimers = []{ const char* s = std::getenv("NEOST_MFP_UPDTIMERS");
+namespace { const bool g_mfpUpdTimers = []{ const char* s = neost::env::get("NEOST_MFP_UPDTIMERS");
                                             return s ? std::atoi(s) != 0 : true; }(); }
 
 // Instant d'un ÉVÉNEMENT DÉCLENCHÉ PAR UNE ÉCRITURE registre du MFP : le cycle où
@@ -49,7 +50,7 @@ namespace { const bool g_mfpUpdTimers = []{ const char* s = std::getenv("NEOST_M
 // writing to the MFP's registers, take the write cycles into account when updating
 // MFP_IRQ_Time (properly fix Super Hang On) ».
 int64_t Mfp::mmioWriteEnd() {
-    static const int64_t v = []{ const char* s = std::getenv("NEOST_MFP_WRITE_END");
+    static const int64_t v = []{ const char* s = neost::env::get("NEOST_MFP_WRITE_END");
                                  return s ? int64_t(std::atoi(s)) : int64_t(2); }();
     return v;
 }
@@ -61,7 +62,7 @@ int64_t Mfp::writeEventTime() const {
 // NEOST_MFP_BATCH : élection de l'IRQ GROUPÉE après toutes les entrées d'une même
 // instruction (défaut ON, ≙ MFP_UpdateNeeded). =0 restaure l'élection immédiate à
 // chaque entrée — l'ancien comportement, où la règle chronologique était inopérante.
-namespace { const bool g_mfpBatch = []{ const char* s = std::getenv("NEOST_MFP_BATCH");
+namespace { const bool g_mfpBatch = []{ const char* s = neost::env::get("NEOST_MFP_BATCH");
                                         return s ? std::atoi(s) != 0 : true; }(); }
 
 void Mfp::updateTimers() {
@@ -441,13 +442,13 @@ uint8_t Mfp::read8(uint32_t addr) {
             // DIAG (NEOST_MFPRD_DIAG=1) : lectures TADR/TBDR datées — à diff'er
             // contre Hatari --trace mfp_read (chantier Closure : la démo mesure
             // par les compteurs de timers, cf. docs/CLOSURE_CHANTIER.md).
-            static const bool d = std::getenv("NEOST_MFPRD_DIAG") != nullptr;
+            static const bool d = neost::env::get("NEOST_MFPRD_DIAG") != nullptr;
             if (d) neost::log::err("[MFPRD] TADR=%02X\n", r);
             return r;
         }
         case 0x21: {                          // TBDR : compteur VIVANT de Timer B
             const uint8_t r = readTimerData(1);
-            static const bool d = std::getenv("NEOST_MFPRD_DIAG") != nullptr;
+            static const bool d = neost::env::get("NEOST_MFPRD_DIAG") != nullptr;
             if (d) neost::log::err("[MFPRD] TBDR=%02X\n", r);
             return r;
         }
@@ -723,7 +724,7 @@ void Mfp::updateSerialConfig() {
     // celles du boot TOS sont informatives — puis on se tait. NEOST_MFP_TRACE=1 rétablit tout.
     static const int  kMaxLogs = 8;
     static int        nLogs    = 0;
-    static const bool traceAll = std::getenv("NEOST_MFP_TRACE") != nullptr;
+    static const bool traceAll = neost::env::get("NEOST_MFP_TRACE") != nullptr;
     if (!traceAll && !neost::log::verbose()) return;   // terminal sobre du GUI (util/Log.hpp)
     if (!traceAll && nLogs > kMaxLogs) return;
     if (!traceAll && nLogs == kMaxLogs) {
@@ -1643,7 +1644,7 @@ void Mfp::raise(int source) {
 
 // Observations du canal Timer A du MFP pour le banc son DMA.
 static bool traceDmaTimerA() {
-    static const bool enabled = std::getenv("NEOST_DMASND_EVENTS") != nullptr;
+    static const bool enabled = neost::env::get("NEOST_DMASND_EVENTS") != nullptr;
     return enabled;
 }
 

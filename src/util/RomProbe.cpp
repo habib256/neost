@@ -3,6 +3,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "util/RomProbe.hpp"
+#include "util/Utf8Io.hpp"
 #include "util/ArchiveDisks.hpp"
 
 #include <cctype>
@@ -36,7 +37,7 @@ bool looksLikeTosHeader(const std::string& path, std::uintmax_t& size) {
     size = fs::file_size(path, ec);
     if (ec) { size = 0; return false; }
     uint8_t h[4] = {0, 0, 0, 0};
-    std::ifstream f(path, std::ios::binary);
+    std::ifstream f(neost::u8::path(path), std::ios::binary);
     if (!f || !f.read(reinterpret_cast<char*>(h), 4)) return false;
     return tosHeader(h);
 }

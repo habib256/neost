@@ -41,7 +41,7 @@ if ! "${CXX:-c++}" --version 2>/dev/null | grep -qi clang; then
 fi
 
 configure() {   # $1 = drapeaux de compilation et d'édition de liens
-    cmake -B "$BUILD" -DCMAKE_BUILD_TYPE=Release -DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON \
+    cmake -B "$BUILD" -DCMAKE_BUILD_TYPE=Release -DNEOST_LIBRETRO_ONLY=ON \
           -DCMAKE_C_FLAGS="$1" -DCMAKE_CXX_FLAGS="$1" -DCMAKE_SHARED_LINKER_FLAGS="$1" \
           ${EXTRA[@]+"${EXTRA[@]}"} >/dev/null
     cmake --build "$BUILD" -j "$JOBS" --target neost_libretro

@@ -4,6 +4,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "util/ArchiveDisks.hpp"
+#include "util/Utf8Io.hpp"
 
 #include "util/Archive.hpp"
 #include "util/ImageKey.hpp"
@@ -46,7 +47,7 @@ bool readAll(const std::string& path, std::vector<uint8_t>& out, std::string& wh
     const std::uintmax_t size = fs::file_size(path, ec);
     if (ec) { why = "cannot read the archive"; return false; }
     if (size > kMaxArchiveBytes) { why = "archive too large (more than 1 GB)"; return false; }
-    std::ifstream f(path, std::ios::binary);
+    std::ifstream f(neost::u8::path(path), std::ios::binary);
     out.resize(std::size_t(size));
     if (!f || (size && !f.read(reinterpret_cast<char*>(out.data()), std::streamsize(size)))) {
         out.clear();
@@ -66,7 +67,7 @@ bool writeIfAbsent(const fs::path& path, const std::vector<uint8_t>& data) {
     fs::path tmp = path;
     tmp += ".part";
     {
-        std::ofstream f(tmp, std::ios::binary | std::ios::trunc);
+        std::ofstream f(neost::u8::path(tmp), std::ios::binary | std::ios::trunc);
         if (!f) return false;
         f.write(reinterpret_cast<const char*>(data.data()), std::streamsize(data.size()));
         if (!f) { f.close(); fs::remove(tmp, ec); return false; }
@@ -192,7 +193,7 @@ bool unpackGemdos(Reader& reader, const std::vector<ArchiveEntry>& entries,
         const bool exists = fs::exists(path, ec);
         if (exists || ec) return false;
         if (!reader.extract(entry.index, data, &err)) return false;
-        std::ofstream file(path, std::ios::binary);
+        std::ofstream file(neost::u8::path(path), std::ios::binary);
         if (!data.empty()) file.write(reinterpret_cast<const char*>(data.data()), std::streamsize(data.size()));
         file.close();
         if (!file) { err = "cannot write " + entry.rel.generic_string(); return false; }
