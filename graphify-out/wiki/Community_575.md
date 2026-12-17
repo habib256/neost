@@ -1,47 +1,31 @@
 # Community 575
 
-> 18 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **SaveSector** (17 connections) — `src/io/StxImage.hpp`
-- **vector** (7 connections)
-- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
-- **.sttBytes()** (2 connections) — `src/io/StxImage.hpp`
-- **data** (2 connections) — `src/io/StxImage.hpp`
-- **bitPos** (1 connections) — `src/io/StxImage.hpp`
-- **data** (1 connections) — `src/io/StxImage.hpp`
-- **dataMark** (1 connections) — `src/io/StxImage.hpp`
-- **idCrc** (1 connections) — `src/io/StxImage.hpp`
-- **idHead** (1 connections) — `src/io/StxImage.hpp`
-- **idSector** (1 connections) — `src/io/StxImage.hpp`
-- **idSize** (1 connections) — `src/io/StxImage.hpp`
-- **idTrack** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
-- **used** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
+- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Bus** (1 connections)
+- **Cpu68k** (1 connections)
+- **GemdosHd** (1 connections)
+- **bus** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **cpu** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **gemdos** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **intercepted** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 412](Community_412.md) (2 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 241](Community_241.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 619](Community_619.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `tests/gemdos_directory_entries_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

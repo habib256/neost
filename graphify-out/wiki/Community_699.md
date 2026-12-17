@@ -1,44 +1,26 @@
 # Community 699
 
-> 21 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **ComposeParams** (21 connections) — `src/core/HeatMapView.hpp`
-- **Layout** (10 connections) — `src/core/HeatMapView.hpp`
-- **changed** (1 connections) — `src/core/HeatMapView.hpp`
-- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
-- **heat** (1 connections) — `src/core/HeatMapView.hpp`
-- **layout** (1 connections) — `src/core/HeatMapView.hpp`
-- **levels** (1 connections) — `src/core/HeatMapView.hpp`
-- **map** (1 connections) — `src/core/HeatMapView.hpp`
-- **maxCount** (1 connections) — `src/core/HeatMapView.hpp`
-- **now** (1 connections) — `src/core/HeatMapView.hpp`
-- **show** (1 connections) — `src/core/HeatMapView.hpp`
-- **t** (1 connections) — `src/core/HeatMapView.hpp`
-- **viewH** (1 connections) — `src/core/HeatMapView.hpp`
-- **viewW** (1 connections) — `src/core/HeatMapView.hpp`
-- **HeatMap** (1 connections)
-- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
-- **columns** (1 connections) — `src/core/HeatMapView.hpp`
-- **gutter** (1 connections) — `src/core/HeatMapView.hpp`
-- **height** (1 connections) — `src/core/HeatMapView.hpp`
-- **rowCells** (1 connections) — `src/core/HeatMapView.hpp`
-- **width** (1 connections) — `src/core/HeatMapView.hpp`
+- **retro_execution_phase** (5 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_REPLAY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_RETAINED** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_SPECULATIVE** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_UNKNOWN** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 745](Community_745.md) (4 shared connections)
-- [Community 18](Community_18.md) (4 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

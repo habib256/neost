@@ -1,43 +1,36 @@
 # Community 486
 
-> 18 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **run_fx68k_bench.py** (22 connections) — `tools/run_fx68k_bench.py`
-- **main()** (14 connections) — `tools/run_fx68k_bench.py`
-- **ipl_sweep()** (7 connections) — `tools/run_fx68k_bench.py`
-- **compare()** (5 connections) — `tools/run_fx68k_bench.py`
-- **run_one()** (5 connections) — `tools/run_fx68k_bench.py`
-- **build_fx68k()** (4 connections) — `tools/run_fx68k_bench.py`
-- **parse()** (4 connections) — `tools/run_fx68k_bench.py`
-- **first_frame_write()** (3 connections) — `tools/run_fx68k_bench.py`
-- **cut()** (2 connections) — `tools/run_fx68k_bench.py`
-- **fmt()** (2 connections) — `tools/run_fx68k_bench.py`
-- **need_rebuild()** (2 connections) — `tools/run_fx68k_bench.py`
-- **signature()** (2 connections) — `tools/run_fx68k_bench.py`
-- **skip()** (2 connections) — `tools/run_fx68k_bench.py`
-- **variants()** (2 connections) — `tools/run_fx68k_bench.py`
-- **Path** (2 connections)
-- **Même suite d'accès, puis mêmes INTERVALLES entre accès consécutifs. Comparer…** (1 connections) — `tools/run_fx68k_bench.py`
-- **(PC empilé, date de la 1re écriture de trame), la date étant relative au 1er…** (1 connections) — `tools/run_fx68k_bench.py`
-- **Pour chaque instant T de montée de la broche : quelle frontière prend l'IRQ,…** (1 connections) — `tools/run_fx68k_bench.py`
+- **fdc_track_id_location_logic.cpp** (14 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **testFdcTrackIdLocation()** (6 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **trackImage()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.equal()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **main()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
 
 ## Relationships
 
-- [Community 32](Community_32.md) (7 shared connections)
-- [Community 38](Community_38.md) (4 shared connections)
-- [Community 107](Community_107.md) (4 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
+- [Community 405](Community_405.md) (7 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
+- [Community 363](Community_363.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_fx68k_bench.py`
+- `tests/fdc_track_id_location_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (91%)
+- INFERRED: 2 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

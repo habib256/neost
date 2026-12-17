@@ -1,30 +1,26 @@
 # Community 746
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **NavRepeat** (6 connections) — `src/gui/NavRepeat.hpp`
-- **.tick()** (3 connections) — `src/gui/NavRepeat.hpp`
-- **kFirstDelayMs** (1 connections) — `src/gui/NavRepeat.hpp`
-- **kRepeatMs** (1 connections) — `src/gui/NavRepeat.hpp`
-- **next_** (1 connections) — `src/gui/NavRepeat.hpp`
-- **previous_** (1 connections) — `src/gui/NavRepeat.hpp`
+- **PointerAction** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **left** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **y** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/NavRepeat.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (75%)
-- INFERRED: 2 (25%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

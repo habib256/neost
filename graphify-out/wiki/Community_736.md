@@ -1,69 +1,53 @@
 # Community 736
 
-> 55 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **MachineType** (84 connections) — `src/core/MachineType.hpp`
 - **TosInfo** (20 connections) — `src/core/TosChoice.hpp`
-- **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
-- **.adjustMachineForTos()** (14 connections) — `src/core/Machine.hpp`
+- **drawRomsWindow()** (13 connections) — `src/gui/RomsWindow.cpp`
 - **tosRunsMachine()** (12 connections) — `src/core/TosChoice.cpp`
-- **.resolveQuartz()** (11 connections) — `src/core/Machine.hpp`
-- **.switchTos()** (11 connections) — `src/core/Machine.hpp`
-- **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
-- **string** (11 connections)
-- **.adjustMachineForTosVersion()** (9 connections) — `src/core/Machine.hpp`
-- **.loadTos()** (9 connections) — `src/core/Bus.hpp`
-- **readTosInfo()** (9 connections) — `src/core/TosChoice.cpp`
-- **TosChoice.cpp** (9 connections) — `src/core/TosChoice.cpp`
-- **Types de machine & mémoire** (9 connections) — `docs/IMPLEMENTED.md`
-- **.switchTosImage()** (8 connections) — `src/core/Machine.hpp`
-- **matchMachinePreset()** (8 connections) — `src/core/MachinePresets.cpp`
-- **pickTosForPreset()** (8 connections) — `src/core/MachinePresets.cpp`
-- **MachinePreset** (8 connections)
-- **.finishTosSwitch_()** (7 connections) — `src/core/Machine.hpp`
-- **.quartzForRegion()** (7 connections) — `src/core/Machine.hpp`
-- **.connectIdeCdRom()** (7 connections) — `src/core/Machine.hpp`
-- **nativeEmuTos()** (7 connections) — `src/core/MachinePresets.cpp`
+- **TosChoice.cpp** (10 connections) — `src/core/TosChoice.cpp`
 - **chosen()** (7 connections) — `src/gui/RomsWindow.cpp`
-- **.loadCart()** (6 connections) — `src/core/Bus.hpp`
-- **ramOf()** (6 connections) — `src/core/MachinePresets.cpp`
-- *... and 30 more nodes in this community*
+- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
+- **pickMachineForTos()** (5 connections) — `src/core/TosChoice.cpp`
+- **versionRank()** (3 connections) — `src/core/TosChoice.cpp`
+- **firmwareRow()** (2 connections) — `src/gui/RomsWindow.cpp`
+- **vector** (1 connections)
+- **size_t** (1 connections)
+- **country** (1 connections) — `src/core/TosChoice.hpp`
+- **emuTos** (1 connections) — `src/core/TosChoice.hpp`
+- **ntsc** (1 connections) — `src/core/TosChoice.hpp`
+- **size** (1 connections) — `src/core/TosChoice.hpp`
+- **ver** (1 connections) — `src/core/TosChoice.hpp`
+- **App** (1 connections)
+- **ConfigUi** (1 connections)
 
 ## Relationships
 
-- [Community 51](Community_51.md) (22 shared connections)
-- [Community 20](Community_20.md) (18 shared connections)
-- [Community 54](Community_54.md) (16 shared connections)
-- [Community 10](Community_10.md) (16 shared connections)
-- [Community 474](Community_474.md) (10 shared connections)
-- [Community 757](Community_757.md) (8 shared connections)
+- [Community 54](Community_54.md) (11 shared connections)
 - [Community 37](Community_37.md) (7 shared connections)
-- [Community 9](Community_9.md) (7 shared connections)
-- [Community 6](Community_6.md) (7 shared connections)
-- [Community 281](Community_281.md) (5 shared connections)
-- [Community 803](Community_803.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
+- [Community 371](Community_371.md) (5 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
+- [Community 633](Community_633.md) (2 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 552](Community_552.md) (1 shared connections)
+- [Community 497](Community_497.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/core/MachinePresets.cpp`
-- `src/core/MachineType.hpp`
 - `src/core/TosChoice.cpp`
 - `src/core/TosChoice.hpp`
 - `src/gui/RomsWindow.cpp`
-- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 211 (74%)
-- INFERRED: 75 (26%)
+- EXTRACTED: 49 (78%)
+- INFERRED: 14 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

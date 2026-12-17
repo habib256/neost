@@ -1,60 +1,49 @@
 # Community 233
 
-> 25 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **string** (29 connections)
-- **.atariNames()** (10 connections) — `src/io/GemdosHd.hpp`
-- **determineMaxPartitions()** (9 connections) — `src/io/GemdosHd.cpp`
-- **.matchHostDirEntry()** (8 connections) — `src/io/GemdosHd.hpp`
-- **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
-- **.setExtraAttr()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.extraAttrOf()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.fileName2HardDriveID()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.findDriveNumber()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.renameHostEntry()** (4 connections) — `src/io/GemdosHd.hpp`
-- **dirExists()** (4 connections) — `src/io/GemdosHd.cpp`
-- **hostAttrWrite()** (4 connections) — `src/io/GemdosHd.cpp`
-- **closedir** (4 connections) — `src/libretro/libretro.h`
-- **opendir** (4 connections) — `src/libretro/libretro.h`
-- **readdir** (4 connections) — `src/libretro/libretro.h`
-- **.addRemainingPath()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.isDriveEmulated()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.markDeleted()** (3 connections) — `src/io/GemdosHd.hpp`
-- **clip_to_83()** (3 connections) — `src/io/GemdosHd.cpp`
-- **host2atari()** (3 connections) — `src/io/GemdosHd.cpp`
-- **hostAttrRead()** (3 connections) — `src/io/GemdosHd.cpp`
-- **Sur macOS, un fichier accentué du lecteur GEMDOS était introuvable (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **.currentDrive()** (2 connections) — `src/io/GemdosHd.hpp`
-- **pair** (1 connections)
-- **vector** (1 connections)
+- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
+- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
+- **Blitter** (2 connections)
+- **Bus** (2 connections)
+- **Cpu68k** (2 connections)
+- **Scheduler** (2 connections)
+- **Mfp** (1 connections)
+- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **writeBeforeService** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **writeCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
 
 ## Relationships
 
-- [Community 200](Community_200.md) (22 shared connections)
-- [Community 17](Community_17.md) (12 shared connections)
-- [Community 705](Community_705.md) (7 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 211](Community_211.md) (3 shared connections)
-- [Community 392](Community_392.md) (2 shared connections)
-- [Community 451](Community_451.md) (2 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 684](Community_684.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 75](Community_75.md) (1 shared connections)
+- [Community 71](Community_71.md) (4 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
-- `src/libretro/libretro.h`
+- `tests/blitter_rmw_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 72 (77%)
-- INFERRED: 22 (23%)
+- EXTRACTED: 34 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

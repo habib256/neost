@@ -1,6 +1,6 @@
 # Community 206
 
-> 20 nodes
+> 19 nodes
 
 ## Key Concepts
 
@@ -17,7 +17,6 @@
 - **label()** (2 connections) — `neostmegademo/check.py`
 - **ruban()** (2 connections) — `neostmegademo/check.py`
 - **strips()** (2 connections) — `neostmegademo/forge.py`
-- **menu()** (2 connections) — `tools/run_heatmap_gestures.py`
 - **Effets CRT : version GLSL choisie à l'exécution (débloque le Raspberry Pi) (2026-08-07)** (2 connections) — `CHANGELOG.md`
 - **erreur()** (1 connections) — `neostmegademo/check.py`
 - **mask()** (1 connections) — `neostmegademo/check.py`
@@ -27,30 +26,28 @@
 
 ## Relationships
 
+- [Community 32](Community_32.md) (5 shared connections)
 - [Community 478](Community_478.md) (3 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
 - [Community 462](Community_462.md) (2 shared connections)
 - [Community 578](Community_578.md) (2 shared connections)
-- [Community 252](Community_252.md) (2 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
+- [Community 696](Community_696.md) (2 shared connections)
 - [Community 255](Community_255.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
+- [Community 769](Community_769.md) (1 shared connections)
 - [Community 721](Community_721.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `neostmegademo/check.py`
 - `neostmegademo/forge.py`
-- `tools/run_heatmap_gestures.py`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (86%)
-- INFERRED: 7 (14%)
+- EXTRACTED: 41 (85%)
+- INFERRED: 7 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

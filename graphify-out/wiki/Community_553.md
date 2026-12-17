@@ -1,41 +1,30 @@
 # Community 553
 
-> 13 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
-- **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
-- **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
-- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
-- **put()** (8 connections) — `tests/gemdos_content_logic.cpp`
-- **path** (8 connections)
-- **.load()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.save()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **eq()** (5 connections) — `tests/gemdos_content_logic.cpp`
-- **get()** (4 connections) — `tests/gemdos_content_logic.cpp`
-- **Bytes** (3 connections) — `tests/gemdos_content_logic.cpp`
+- **retro_link_port_info** (8 connections) — `src/libretro/libretro.h`
+- **clock_rate** (1 connections) — `src/libretro/libretro.h`
+- **desc** (1 connections) — `src/libretro/libretro.h`
+- **flags** (1 connections) — `src/libretro/libretro.h`
+- **idle_ticks** (1 connections) — `src/libretro/libretro.h`
+- **max_ports** (1 connections) — `src/libretro/libretro.h`
+- **port** (1 connections) — `src/libretro/libretro.h`
+- **protocol_id** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 430](Community_430.md) (20 shared connections)
-- [Community 633](Community_633.md) (10 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 333](Community_333.md) (4 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 539](Community_539.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_content_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (88%)
-- INFERRED: 9 (12%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

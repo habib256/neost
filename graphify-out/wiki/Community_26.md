@@ -1,6 +1,6 @@
 # Community 26
 
-> 76 nodes
+> 77 nodes
 
 ## Key Concepts
 
@@ -20,6 +20,7 @@
 - **didAccessBus()** (6 connections) — `extern/moira/Moira/MoiraInterface.h`
 - **Mode** (6 connections)
 - **.translate()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **.getIRD()** (5 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::read()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::readAcrossPages()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::writeAcrossPages()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
@@ -28,26 +29,26 @@
 - **7. Synthèse** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **Moira::completesDataCycle()** (4 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::read2x16()** (4 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::readDataCache()** (4 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- *... and 51 more nodes in this community*
+- *... and 52 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (51 shared connections)
-- [Community 112](Community_112.md) (14 shared connections)
-- [Community 41](Community_41.md) (10 shared connections)
-- [Community 8](Community_8.md) (7 shared connections)
-- [Community 125](Community_125.md) (7 shared connections)
+- [Community 2](Community_2.md) (52 shared connections)
+- [Community 41](Community_41.md) (11 shared connections)
+- [Community 112](Community_112.md) (10 shared connections)
+- [Community 16](Community_16.md) (6 shared connections)
+- [Community 8](Community_8.md) (6 shared connections)
 - [Community 136](Community_136.md) (6 shared connections)
+- [Community 125](Community_125.md) (6 shared connections)
 - [Community 391](Community_391.md) (5 shared connections)
+- [Community 87](Community_87.md) (5 shared connections)
 - [Community 284](Community_284.md) (5 shared connections)
-- [Community 16](Community_16.md) (4 shared connections)
 - [Community 98](Community_98.md) (2 shared connections)
-- [Community 697](Community_697.md) (2 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
+- [Community 97](Community_97.md) (2 shared connections)
 
 ## Source Files
 
+- `docs/FALCON_BRINGUP.md`
 - `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraALU_cpp.h`
@@ -59,8 +60,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 157 (65%)
-- INFERRED: 85 (35%)
+- EXTRACTED: 158 (64%)
+- INFERRED: 88 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

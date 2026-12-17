@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **CompDisks.cpp** (27 connections) — `src/io/CompDisks.cpp`
+- **CompDisks.cpp** (28 connections) — `src/io/CompDisks.cpp`
 - **string** (22 connections)
 - **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
 - **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
@@ -37,9 +37,10 @@
 - [Community 633](Community_633.md) (2 shared connections)
 - [Community 541](Community_541.md) (1 shared connections)
 - [Community 4](Community_4.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 406](Community_406.md) (1 shared connections)
-- [Community 304](Community_304.md) (1 shared connections)
+- [Community 185](Community_185.md) (1 shared connections)
+- [Community 820](Community_820.md) (1 shared connections)
+- [Community 769](Community_769.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,7 +50,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 90 (81%)
+- EXTRACTED: 91 (81%)
 - INFERRED: 21 (19%)
 - AMBIGUOUS: 0 (0%)
 

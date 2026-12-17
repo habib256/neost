@@ -1,6 +1,6 @@
 # Community 58
 
-> 46 nodes
+> 55 nodes
 
 ## Key Concepts
 
@@ -8,8 +8,10 @@
 - **Surface** (24 connections) — `src/core/NfVdi.cpp`
 - **.call()** (22 connections) — `src/core/NfVdi.hpp`
 - **NfArgs** (17 connections)
+- **Point** (11 connections) — `src/core/NfVdi.cpp`
 - **.put()** (10 connections) — `src/core/NfVdi.cpp`
 - **read()** (10 connections) — `src/core/NfVdi.cpp`
+- **Rect** (8 connections) — `src/core/NfVdi.cpp`
 - **.get()** (8 connections) — `src/core/NfVdi.cpp`
 - **decode()** (8 connections) — `src/core/NfVdi.cpp`
 - **getSurface()** (8 connections) — `src/core/NfVdi.cpp`
@@ -27,21 +29,22 @@
 - **writeValue()** (5 connections) — `src/core/NfVdi.cpp`
 - **.setResolution()** (4 connections) — `src/core/NfVdi.hpp`
 - **.row()** (4 connections) — `src/core/NfVdi.cpp`
-- **.planeWord()** (4 connections) — `src/core/NfVdi.cpp`
-- **vector** (4 connections)
-- *... and 21 more nodes in this community*
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
 - [Community 88](Community_88.md) (8 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 504](Community_504.md) (3 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 782](Community_782.md) (3 shared connections)
 - [Community 359](Community_359.md) (3 shared connections)
+- [Community 504](Community_504.md) (3 shared connections)
 - [Community 660](Community_660.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 159](Community_159.md) (1 shared connections)
+- [Community 282](Community_282.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 769](Community_769.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 146 (95%)
-- INFERRED: 7 (5%)
+- EXTRACTED: 159 (96%)
+- INFERRED: 7 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

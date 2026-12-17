@@ -1,25 +1,23 @@
 # Community 798
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **.equal()** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **count** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **failures** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **proposal-message-draft.md** (1 connections) — `packaging/libretro/proposal-message-draft.md`
+- **NeoST core: request to add it to the libretro buildbot** (1 connections) — `packaging/libretro/proposal-message-draft.md`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `tests/dmasound_microwire_timing_logic.cpp`
+- `packaging/libretro/proposal-message-draft.md`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 1 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

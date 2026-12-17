@@ -1,26 +1,30 @@
 # Community 526
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **retro_camera_buffer** (5 connections) — `src/libretro/libretro.h`
-- **RETRO_CAMERA_BUFFER_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_CAMERA_BUFFER_OPENGL_TEXTURE** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_CAMERA_BUFFER_PLANAR** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_CAMERA_BUFFER_RAW_FRAMEBUFFER** (1 connections) — `src/libretro/libretro.h`
+- **FloatFlags** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **ALL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **DIV_BY_ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **INEXACT** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **OVFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **SIG_NAN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **UNFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 145](Community_145.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `extern/moira/Moira/FPU/FpuEnv.h`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

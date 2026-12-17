@@ -1,47 +1,34 @@
 # Community 412
 
-> 17 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **.loadOverlayBytes()** (14 connections) — `src/io/StxImage.hpp`
-- **.findTrack()** (11 connections) — `src/io/StxImage.hpp`
-- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
-- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **Track** (8 connections)
-- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
-- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
-- **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
-- **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
-- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
-- **Sector** (4 connections)
-- **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
-- **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
-- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
-- **rd32be()** (2 connections) — `src/io/StxImage.cpp`
-- **unique_ptr** (1 connections)
+- **ArchState** (13 connections) — `src/core/Cpu68k.hpp`
+- **a** (1 connections) — `src/core/Cpu68k.hpp`
+- **busClock** (1 connections) — `src/core/Cpu68k.hpp`
+- **d** (1 connections) — `src/core/Cpu68k.hpp`
+- **halted** (1 connections) — `src/core/Cpu68k.hpp`
+- **irc** (1 connections) — `src/core/Cpu68k.hpp`
+- **ird** (1 connections) — `src/core/Cpu68k.hpp`
+- **pc0** (1 connections) — `src/core/Cpu68k.hpp`
+- **sr** (1 connections) — `src/core/Cpu68k.hpp`
+- **ssp** (1 connections) — `src/core/Cpu68k.hpp`
+- **stopped** (1 connections) — `src/core/Cpu68k.hpp`
+- **usp** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 174](Community_174.md) (22 shared connections)
-- [Community 67](Community_67.md) (10 shared connections)
-- [Community 499](Community_499.md) (3 shared connections)
-- [Community 12](Community_12.md) (2 shared connections)
-- [Community 241](Community_241.md) (2 shared connections)
-- [Community 575](Community_575.md) (2 shared connections)
-- [Community 619](Community_619.md) (2 shared connections)
-- [Community 471](Community_471.md) (1 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (65%)
-- INFERRED: 25 (35%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,46 +1,38 @@
 # Community 364
 
-> 25 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Registers** (25 connections) — `src/io/Nova.hpp`
-- **array** (1 connections)
-- **attr** (1 connections) — `src/io/Nova.hpp`
-- **attrData** (1 connections) — `src/io/Nova.hpp`
-- **attrIndex** (1 connections) — `src/io/Nova.hpp`
-- **crtc** (1 connections) — `src/io/Nova.hpp`
-- **crtcIndex** (1 connections) — `src/io/Nova.hpp`
-- **dacCommand** (1 connections) — `src/io/Nova.hpp`
-- **dacMaskReads** (1 connections) — `src/io/Nova.hpp`
-- **dacRead** (1 connections) — `src/io/Nova.hpp`
-- **dacReading** (1 connections) — `src/io/Nova.hpp`
-- **dacWrite** (1 connections) — `src/io/Nova.hpp`
-- **feature** (1 connections) — `src/io/Nova.hpp`
-- **gdc** (1 connections) — `src/io/Nova.hpp`
-- **gdcIndex** (1 connections) — `src/io/Nova.hpp`
-- **key** (1 connections) — `src/io/Nova.hpp`
-- **latches** (1 connections) — `src/io/Nova.hpp`
-- **misc** (1 connections) — `src/io/Nova.hpp`
-- **modeControl** (1 connections) — `src/io/Nova.hpp`
-- **palette** (1 connections) — `src/io/Nova.hpp`
-- **pelMask** (1 connections) — `src/io/Nova.hpp`
-- **segment** (1 connections) — `src/io/Nova.hpp`
-- **seq** (1 connections) — `src/io/Nova.hpp`
-- **seqIndex** (1 connections) — `src/io/Nova.hpp`
-- **subsystem** (1 connections) — `src/io/Nova.hpp`
+- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
+- **condition_variable** (1 connections)
+- **mutex** (1 connections)
+- **size_t** (1 connections)
+- **pthread_t** (1 connections)
+- **cv** (1 connections) — `src/core/EmuFiber.cpp`
+- **fiber** (1 connections) — `src/core/EmuFiber.cpp`
+- **fiberTurn** (1 connections) — `src/core/EmuFiber.cpp`
+- **host** (1 connections) — `src/core/EmuFiber.cpp`
+- **m** (1 connections) — `src/core/EmuFiber.cpp`
+- **map** (1 connections) — `src/core/EmuFiber.cpp`
+- **mapBytes** (1 connections) — `src/core/EmuFiber.cpp`
+- **quit** (1 connections) — `src/core/EmuFiber.cpp`
+- **thread** (1 connections) — `src/core/EmuFiber.cpp`
+- **ucontext_t** (1 connections)
 
 ## Relationships
 
-- [Community 81](Community_81.md) (1 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
+- [Community 392](Community_392.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Nova.hpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

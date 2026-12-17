@@ -1,61 +1,71 @@
 # Community 20
 
-> 68 nodes
+> 96 nodes
 
 ## Key Concepts
 
-- **loadContent()** (96 connections) — `src/libretro/neost_libretro.cpp`
-- **string** (48 connections)
-- **mountHardDisk()** (26 connections) — `src/libretro/neost_libretro.cpp`
-- **notify()** (26 connections) — `src/libretro/neost_libretro.cpp`
-- **optionValue()** (23 connections) — `src/libretro/neost_libretro.cpp`
-- **unpackArchive()** (21 connections) — `src/libretro/neost_libretro.cpp`
-- **adoptStateMachine()** (18 connections) — `src/libretro/neost_libretro.cpp`
-- **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **checkMissingHardware()** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **chooseTos()** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **extOf()** (16 connections) — `src/libretro/neost_libretro.cpp`
-- **logf()** (15 connections) — `src/libretro/neost_libretro.cpp`
-- **floppyFile()** (14 connections) — `src/libretro/neost_libretro.cpp`
-- **checkBootFailed()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **readM3u()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **checkMissingMemory()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **mountCd()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **mountInstalledDisks()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **vector** (12 connections)
-- **lower()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **tosLabel()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **fallbackFirmware()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **firmwareInfo()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **firmwarePath()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **selectCartridge()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 43 more nodes in this community*
+- **.write16()** (70 connections) — `src/core/Bus.hpp`
+- **.write32()** (56 connections) — `src/core/Bus.hpp`
+- **Rig** (27 connections) — `tests/gemdos_process_logic.cpp`
+- **Rig** (19 connections) — `tests/gemdos_snapshot_logic.cpp`
+- **.setReg()** (19 connections) — `src/core/Cpu68k.hpp`
+- **.setSr()** (18 connections) — `src/core/Cpu68k.hpp`
+- **.setDirectory()** (18 connections) — `src/io/GemdosHd.hpp`
+- **.trap()** (17 connections) — `tests/gemdos_process_logic.cpp`
+- **.reg()** (16 connections) — `src/core/Cpu68k.hpp`
+- **Rig** (15 connections) — `tests/gemdos_dta_reuse_logic.cpp`
+- **.handleOpcode()** (15 connections) — `src/io/GemdosHd.hpp`
+- **.trap()** (14 connections) — `tests/gemdos_snapshot_logic.cpp`
+- **Rig** (13 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **.MegaSteRig()** (12 connections) — `tests/blitter_rmw_logic.cpp`
+- **.Rig()** (9 connections) — `tests/gemdos_snapshot_logic.cpp`
+- **.trap()** (9 connections) — `tests/gemdos_dta_reuse_logic.cpp`
+- **.trap()** (9 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **.cartRelaunch()** (9 connections) — `tests/gemdos_process_logic.cpp`
+- **.Rig()** (8 connections) — `tests/gemdos_process_logic.cpp`
+- **.trap()** (8 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **.list()** (8 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **.Rig()** (7 connections) — `tests/gemdos_dta_reuse_logic.cpp`
+- **.string()** (7 connections) — `tests/gemdos_snapshot_logic.cpp`
+- **.Rig()** (7 connections) — `tests/gemdos_names_logic.cpp`
+- **.Rig()** (7 connections) — `tests/gemdos_content_logic.cpp`
+- *... and 71 more nodes in this community*
 
 ## Relationships
 
-- [Community 48](Community_48.md) (93 shared connections)
-- [Community 732](Community_732.md) (27 shared connections)
-- [Community 736](Community_736.md) (18 shared connections)
-- [Community 672](Community_672.md) (16 shared connections)
-- [Community 51](Community_51.md) (15 shared connections)
-- [Community 10](Community_10.md) (10 shared connections)
-- [Community 289](Community_289.md) (8 shared connections)
-- [Community 505](Community_505.md) (8 shared connections)
-- [Community 54](Community_54.md) (7 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 281](Community_281.md) (4 shared connections)
-- [Community 784](Community_784.md) (4 shared connections)
+- [Community 9](Community_9.md) (49 shared connections)
+- [Community 27](Community_27.md) (15 shared connections)
+- [Community 200](Community_200.md) (10 shared connections)
+- [Community 71](Community_71.md) (9 shared connections)
+- [Community 175](Community_175.md) (9 shared connections)
+- [Community 430](Community_430.md) (8 shared connections)
+- [Community 380](Community_380.md) (8 shared connections)
+- [Community 165](Community_165.md) (6 shared connections)
+- [Community 17](Community_17.md) (6 shared connections)
+- [Community 592](Community_592.md) (5 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 157](Community_157.md) (3 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.hpp`
-- `src/libretro/neost_libretro.cpp`
-- `src/util/ImageKey.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/io/GemdosHd.hpp`
+- `tests/blitter_reset_retention_logic.cpp`
+- `tests/blitter_rmw_logic.cpp`
+- `tests/fdc_timing_logic.cpp`
+- `tests/gemdos_content_logic.cpp`
+- `tests/gemdos_directory_entries_logic.cpp`
+- `tests/gemdos_drive_mapping_logic.cpp`
+- `tests/gemdos_dta_reuse_logic.cpp`
+- `tests/gemdos_names_logic.cpp`
+- `tests/gemdos_process_logic.cpp`
+- `tests/gemdos_snapshot_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 380 (80%)
-- INFERRED: 93 (20%)
+- EXTRACTED: 152 (39%)
+- INFERRED: 239 (61%)
 - AMBIGUOUS: 0 (0%)
 
 ---

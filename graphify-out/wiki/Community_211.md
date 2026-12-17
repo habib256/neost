@@ -1,6 +1,6 @@
 # Community 211
 
-> 72 nodes
+> 75 nodes
 
 ## Key Concepts
 
@@ -29,11 +29,10 @@
 - **retro_vfs_seek_t** (1 connections)
 - **retro_vfs_set_mtime_t** (1 connections)
 - **retro_vfs_set_readonly_t** (1 connections)
-- *... and 47 more nodes in this community*
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [Community 233](Community_233.md) (3 shared connections)
 - [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files

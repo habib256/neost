@@ -1,6 +1,6 @@
 # Machine
 
-> God node · 348 connections · `src/core/Machine.hpp`
+> God node · 351 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
@@ -55,7 +55,7 @@
 - .scheduleFrameEvents() `EXTRACTED`
 - .runFrame() `EXTRACTED`
 - .retargetTimerB() `EXTRACTED`
-- *…and 158 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 161 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - loadContent() `INFERRED`

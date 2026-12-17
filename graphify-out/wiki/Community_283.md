@@ -1,10 +1,11 @@
 # Community 283
 
-> 16 nodes
+> 17 nodes
 
 ## Key Concepts
 
 - **Steem SSE 4.2.1 (SVN r1514) face à NeoST et Hatari 36a8acf0 — vidéo** (16 connections) — `docs/archive/steem-4.2.1/video.md`
+- **video.md** (2 connections) — `docs/archive/steem-4.2.1/video.md`
 - **10. Haute résolution tenue jusqu'au cycle 16 (STF) : deux mots perdus, pas trois** (1 connections) — `docs/archive/steem-4.2.1/video.md`
 - **11. Même effet avec prefetch STE et R0 à 12** (1 connections) — `docs/archive/steem-4.2.1/video.md`
 - **12. Accords Steem-NeoST contre Hatari (écarts voulus renforcés, rien à changer)** (1 connections) — `docs/archive/steem-4.2.1/video.md`
@@ -23,7 +24,7 @@
 
 ## Relationships
 
-- [Community 561](Community_561.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
@@ -31,7 +32,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 17 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

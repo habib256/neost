@@ -37,11 +37,11 @@
 - [Community 460](Community_460.md) (11 shared connections)
 - [Community 462](Community_462.md) (6 shared connections)
 - [Community 32](Community_32.md) (5 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
+- [Community 696](Community_696.md) (4 shared connections)
 - [Community 646](Community_646.md) (3 shared connections)
 - [Community 740](Community_740.md) (2 shared connections)
 - [Community 244](Community_244.md) (2 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 
 ## Source Files
 

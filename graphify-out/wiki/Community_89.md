@@ -1,14 +1,12 @@
 # Community 89
 
-> 84 nodes
+> 82 nodes
 
 ## Key Concepts
 
 - **Ne2000** (91 connections) — `src/io/Ne2000.hpp`
-- **Ne2000.cpp** (34 connections) — `src/io/Ne2000.cpp`
-- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
+- **Ne2000.cpp** (35 connections) — `src/io/Ne2000.cpp`
 - **.deliverFrame()** (8 connections) — `src/io/Ne2000.hpp`
-- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
 - **.readReg()** (7 connections) — `src/io/Ne2000.hpp`
 - **.setIsr()** (7 connections) — `src/io/Ne2000.hpp`
 - **.writeReg()** (7 connections) — `src/io/Ne2000.hpp`
@@ -29,32 +27,33 @@
 - **.page1Read()** (3 connections) — `src/io/Ne2000.hpp`
 - **.page1Write()** (3 connections) — `src/io/Ne2000.hpp`
 - **.page2Read()** (3 connections) — `src/io/Ne2000.hpp`
-- *... and 59 more nodes in this community*
+- **.page3Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **.powerUpConfig()** (3 connections) — `src/io/Ne2000.hpp`
+- *... and 57 more nodes in this community*
 
 ## Relationships
 
-- [Community 40](Community_40.md) (12 shared connections)
-- [Community 405](Community_405.md) (7 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 9](Community_9.md) (5 shared connections)
 - [Community 291](Community_291.md) (4 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
+- [Community 51](Community_51.md) (3 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
 - [Community 175](Community_175.md) (1 shared connections)
 - [Community 504](Community_504.md) (1 shared connections)
-- [Community 820](Community_820.md) (1 shared connections)
-- [Community 633](Community_633.md) (1 shared connections)
 
 ## Source Files
 
-- `src/headless/main_headless.cpp`
 - `src/io/Ne2000.cpp`
 - `src/io/Ne2000.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 140 (78%)
-- INFERRED: 39 (22%)
+- EXTRACTED: 138 (83%)
+- INFERRED: 29 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

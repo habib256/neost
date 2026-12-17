@@ -1,12 +1,13 @@
 # Community 770
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **SpreadTable** (3 connections) — `src/core/ShifterInternal.hpp`
-- **.SpreadTable()** (1 connections) — `src/core/ShifterInternal.hpp`
-- **v** (1 connections) — `src/core/ShifterInternal.hpp`
+- **Checks** (4 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **failed** (1 connections) — `tests/ikbd_monitor_logic.cpp`
 
 ## Relationships
 
@@ -14,11 +15,11 @@
 
 ## Source Files
 
-- `src/core/ShifterInternal.hpp`
+- `tests/ikbd_monitor_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

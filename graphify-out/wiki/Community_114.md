@@ -1,50 +1,58 @@
 # Community 114
 
-> 33 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **Bench** (17 connections) — `tools/libretro_bench.py`
-- **worker()** (17 connections) — `tools/libretro_bench.py`
-- **light_core_class()** (12 connections) — `tools/libretro_bench.py`
-- **.states()** (10 connections) — `tools/libretro_bench.py`
-- **.run()** (7 connections) — `tools/libretro_bench.py`
-- **.wait_drive_quiet()** (6 connections) — `tools/libretro_bench.py`
-- **timed()** (6 connections) — `tools/libretro_bench.py`
-- **.frames()** (5 connections) — `tools/libretro_bench.py`
-- **.put()** (5 connections) — `tools/libretro_bench.py`
-- **.serialize()** (5 connections) — `tools/libretro_bench.py`
-- **.wait_title()** (5 connections) — `tools/libretro_bench.py`
-- **.runahead()** (4 connections) — `tools/libretro_bench.py`
-- **.wait_desktop()** (4 connections) — `tools/libretro_bench.py`
-- **.ensure_buffer()** (3 connections) — `tools/libretro_bench.py`
-- **.led()** (3 connections) — `tools/libretro_bench.py`
-- **.unserialize()** (3 connections) — `tools/libretro_bench.py`
-- **_env()** (3 connections) — `tools/libretro_bench.py`
-- **.__init__()** (2 connections) — `tools/libretro_bench.py`
-- **__init__()** (2 connections) — `tools/libretro_bench.py`
-- **rss_peak()** (2 connections) — `tools/libretro_bench.py`
-- **_audio()** (1 connections) — `tools/libretro_bench.py`
-- **frame_digest()** (1 connections) — `tools/libretro_bench.py`
-- **_input()** (1 connections) — `tools/libretro_bench.py`
-- **pixels()** (1 connections) — `tools/libretro_bench.py`
-- **_video()** (1 connections) — `tools/libretro_bench.py`
-- *... and 8 more nodes in this community*
+- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
+- **.syncTo()** (9 connections) — `src/core/Scheduler.hpp`
+- **StateSources** (5 connections) — `src/core/Scheduler.hpp`
+- **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
+- **function** (5 connections)
+- **.runBlitterTo()** (4 connections) — `src/core/Scheduler.hpp`
+- **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
+- **.armedInvariant()** (2 connections) — `src/core/Scheduler.hpp`
+- **.isMfpTimer()** (2 connections) — `src/core/Scheduler.hpp`
+- **.peekNextDue()** (2 connections) — `src/core/Scheduler.hpp`
+- **.setEndSlice()** (2 connections) — `src/core/Scheduler.hpp`
+- **Callback** (2 connections)
+- **endSlice_** (2 connections) — `src/core/Scheduler.hpp`
+- **liveClock_** (2 connections) — `src/core/Scheduler.hpp`
+- **rollCb_** (2 connections) — `src/core/Scheduler.hpp`
+- **.Scheduler()** (1 connections) — `src/core/Scheduler.hpp`
+- **array** (1 connections)
+- **armed_** (1 connections) — `src/core/Scheduler.hpp`
+- **cb_** (1 connections) — `src/core/Scheduler.hpp`
+- **dispatchBegin_** (1 connections) — `src/core/Scheduler.hpp`
+- **dispatchDepth_** (1 connections) — `src/core/Scheduler.hpp`
+- **dispatchEnd_** (1 connections) — `src/core/Scheduler.hpp`
+- **due_** (1 connections) — `src/core/Scheduler.hpp`
+- **FALCON_SOURCE_END** (1 connections) — `src/core/Scheduler.hpp`
+- **kInactive** (1 connections) — `src/core/Scheduler.hpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 39](Community_39.md) (13 shared connections)
-- [Community 646](Community_646.md) (2 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
+- [Community 592](Community_592.md) (18 shared connections)
+- [Community 6](Community_6.md) (13 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
+- [Community 165](Community_165.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 281](Community_281.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
+- [Community 510](Community_510.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_bench.py`
+- `src/core/Scheduler.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 66 (88%)
-- INFERRED: 9 (12%)
+- EXTRACTED: 72 (87%)
+- INFERRED: 11 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

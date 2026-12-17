@@ -1,41 +1,45 @@
 # Community 451
 
-> 13 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **.closeFileHandle()** (11 connections) — `src/io/GemdosHd.hpp`
-- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
-- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
-- **.replaceForcedTarget()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.unforceFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
-- **time_t** (3 connections)
-- **.closeInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.forgetInfHandles()** (2 connections) — `src/io/GemdosHd.hpp`
-- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
-- **errno2gemdos()** (2 connections) — `src/io/GemdosHd.cpp`
-- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
+- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- **.rdStePads()** (7 connections) — `src/core/Bus.hpp`
+- **.wrStePads()** (5 connections) — `src/core/Bus.hpp`
+- **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
+- **Socle matériel (2026-12-04)** (3 connections) — `docs/FALCON_BRINGUP.md`
+- **2026-12-10 — Bus errors du TT et du Falcon rejoués, sources de grade A recensées** (2 connections) — `CHANGELOG.md`
+- **Sources et usages dans NeoST** (2 connections) — `docs/HARDWARE_SOURCES.md`
+- **Blitter** (1 connections) — `docs/MAME_DIVERGENCES.md`
+- **Écarts qu'une source de rang supérieur tranche** (1 connections) — `docs/MAME_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 200](Community_200.md) (10 shared connections)
-- [Community 17](Community_17.md) (9 shared connections)
-- [Community 233](Community_233.md) (2 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 392](Community_392.md) (1 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 268](Community_268.md) (2 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 382](Community_382.md) (2 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 225](Community_225.md) (1 shared connections)
+- [Community 480](Community_480.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `CHANGELOG.md`
+- `docs/FALCON_BRINGUP.md`
+- `docs/HARDWARE_SOURCES.md`
+- `docs/MAME_DIVERGENCES.md`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (73%)
-- INFERRED: 10 (27%)
+- EXTRACTED: 15 (58%)
+- INFERRED: 11 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

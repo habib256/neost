@@ -1,32 +1,26 @@
 # Community 658
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **LevelEntry** (12 connections) — `src/core/EmulationLevels.hpp`
-- **group** (1 connections) — `src/core/EmulationLevels.hpp`
-- **id** (1 connections) — `src/core/EmulationLevels.hpp`
-- **level** (1 connections) — `src/core/EmulationLevels.hpp`
-- **modelled** (1 connections) — `src/core/EmulationLevels.hpp`
-- **name** (1 connections) — `src/core/EmulationLevels.hpp`
-- **note** (1 connections) — `src/core/EmulationLevels.hpp`
-- **presence** (1 connections) — `src/core/EmulationLevels.hpp`
+- **3. MFP 68901 (timers, IACK, GPIP, USART), ACIA 6850, IKBD HD6301, boucles MIDI** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Relationships
 
-- [Community 588](Community_588.md) (2 shared connections)
-- [Community 678](Community_678.md) (1 shared connections)
-- [Community 306](Community_306.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 692](Community_692.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmulationLevels.hpp`
+- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

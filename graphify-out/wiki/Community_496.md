@@ -1,12 +1,10 @@
 # Community 496
 
-> 24 nodes
+> 22 nodes
 
 ## Key Concepts
 
 - **Timing** (23 connections) — `src/core/VideoGlue.hpp`
-- **VIDEL — `Videl.cpp` ↔ `falcon/videl.c` @ a03cd7c3 (ne pas réaligner)** (10 connections) — `docs/HATARI_DIVERGENCES.md`
-- **timing()** (6 connections) — `src/core/VideoGlue.hpp`
 - **stTiming()** (2 connections) — `src/core/VideoGlue.hpp`
 - **Hbl_Pos_Hi** (1 connections) — `src/core/VideoGlue.hpp`
 - **Hbl_Pos_Low_50** (1 connections) — `src/core/VideoGlue.hpp`
@@ -31,28 +29,17 @@
 
 ## Relationships
 
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 170](Community_170.md) (2 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 803](Community_803.md) (1 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
-- [Community 531](Community_531.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
-- [Community 206](Community_206.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
 - `src/core/VideoGlue.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (68%)
-- INFERRED: 12 (32%)
+- EXTRACTED: 24 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

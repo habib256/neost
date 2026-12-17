@@ -1,64 +1,66 @@
 # Community 252
 
-> 86 nodes
+> 117 nodes
 
 ## Key Concepts
 
 - **run_steem.py** (35 connections) — `tools/run_steem.py`
 - **run_fat32.py** (25 connections) — `tools/run_fat32.py`
-- **pil** (15 connections)
+- **threading** (17 connections)
+- **steem()** (15 connections) — `tools/run_steem.py`
+- **net_gateway80.py** (14 connections) — `tools/net_gateway80.py`
 - **steem_timing.py** (14 connections) — `tools/steem_timing.py`
 - **Asm** (12 connections) — `tools/steem_timing.py`
 - **main()** (11 connections) — `tools/run_fat32.py`
 - **main()** (11 connections) — `tools/run_steem.py`
-- **caldera.py** (11 connections) — `neostmegademo/caldera.py`
 - **test_program()** (9 connections) — `tools/run_fat32.py`
 - **probe()** (9 connections) — `tools/run_steem.py`
-- **apercu.py** (9 connections) — `neostmegademo/apercu.py`
+- **net_localdns.py** (9 connections) — `tools/net_localdns.py`
+- **handle()** (8 connections) — `tools/net_gateway80.py`
 - **dismiss_dialogs()** (8 connections) — `tools/run_steem.py`
+- **quiet()** (7 connections) — `tools/check_net_helpers.py`
 - **build_disk()** (7 connections) — `tools/run_fat32.py`
 - **mtools()** (7 connections) — `tools/run_fat32.py`
 - **scan()** (7 connections) — `tools/run_steem.py`
 - **windows_report()** (7 connections) — `tools/run_steem.py`
+- **DnsCases** (6 connections) — `tools/check_net_helpers.py`
 - **driver()** (6 connections) — `tools/run_fat32.py`
 - **hatari()** (6 connections) — `tools/run_steem.py`
 - **signature()** (6 connections) — `tools/steem_timing.py`
-- **fsck()** (5 connections) — `tools/run_fat32.py`
-- **prg()** (5 connections) — `tools/run_fat32.py`
-- **neost()** (5 connections) — `tools/run_steem.py`
-- **report_timing()** (5 connections) — `tools/run_steem.py`
-- **watchdog()** (5 connections) — `tools/run_steem.py`
-- **run()** (4 connections) — `tools/run_fat32.py`
-- *... and 61 more nodes in this community*
+- **GatewayCases** (5 connections) — `tools/check_net_helpers.py`
+- **query()** (5 connections) — `tools/check_net_helpers.py`
+- *... and 92 more nodes in this community*
 
 ## Relationships
 
-- [Community 32](Community_32.md) (25 shared connections)
-- [Community 646](Community_646.md) (11 shared connections)
-- [Community 42](Community_42.md) (8 shared connections)
-- [Community 3](Community_3.md) (8 shared connections)
-- [Community 39](Community_39.md) (8 shared connections)
-- [Community 38](Community_38.md) (4 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 19](Community_19.md) (3 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 206](Community_206.md) (2 shared connections)
-- [Community 578](Community_578.md) (1 shared connections)
-- [Community 203](Community_203.md) (1 shared connections)
+- [Community 32](Community_32.md) (35 shared connections)
+- [Community 23](Community_23.md) (8 shared connections)
+- [Community 696](Community_696.md) (7 shared connections)
+- [Community 204](Community_204.md) (7 shared connections)
+- [Community 38](Community_38.md) (7 shared connections)
+- [Community 557](Community_557.md) (5 shared connections)
+- [Community 19](Community_19.md) (5 shared connections)
+- [Community 646](Community_646.md) (4 shared connections)
+- [Community 244](Community_244.md) (4 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
-- `neostmegademo/apercu.py`
-- `neostmegademo/caldera.py`
 - `tools/check_compare_titles.py`
+- `tools/check_net_helpers.py`
+- `tools/net_gateway80.py`
+- `tools/net_localdns.py`
 - `tools/run_fat32.py`
+- `tools/run_libretro.py`
 - `tools/run_steem.py`
 - `tools/steem_timing.py`
 
 ## Audit Trail
 
-- EXTRACTED: 216 (97%)
-- INFERRED: 7 (3%)
+- EXTRACTED: 279 (95%)
+- INFERRED: 15 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

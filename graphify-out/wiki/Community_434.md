@@ -1,56 +1,65 @@
 # Community 434
 
-> 21 nodes
+> 43 nodes
 
 ## Key Concepts
 
 - **** (28 connections) — `src/io/JoystickInput.hpp`
+- **MediaScan.cpp** (20 connections) — `src/io/MediaScan.cpp`
+- **Frontend & outillage** (18 connections) — `docs/IMPLEMENTED.md`
 - **** (15 connections) — `src/io/StJoyBits.hpp`
+- **areSiblingImages()** (10 connections) — `src/io/MediaScan.cpp`
+- **string** (9 connections)
+- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
 - **compose()** (7 connections) — `src/io/JoystickInput.hpp`
+- **sameGameOtherDisk()** (7 connections) — `src/io/MediaScan.cpp`
+- **gameDisks()** (6 connections) — `src/io/MediaScan.cpp`
+- **groupLibraryDisks()** (6 connections) — `src/io/MediaScan.cpp`
+- **resolveAssign()** (5 connections) — `src/io/JoystickInput.hpp`
+- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
+- **lowerOf()** (5 connections) — `src/io/MediaScan.cpp`
+- **Terminal sobre ; la page ROM choisit le modèle (2026-11-13)** (5 connections) — `CHANGELOG.md`
+- **composeAux()** (4 connections) — `src/io/JoystickInput.hpp`
 - **debug()** (4 connections) — `src/io/JoystickInput.hpp`
 - **readStick()** (4 connections) — `src/io/JoystickInput.hpp`
 - **readStickRaw()** (4 connections) — `src/io/JoystickInput.hpp`
+- **diskMarker()** (4 connections) — `src/io/MediaScan.cpp`
+- **size_t** (4 connections)
 - **Dongles joystick au bon port ; tir au clavier sur Alt droit (2026-11-13)** (4 connections) — `CHANGELOG.md`
-- **kbdBit()** (2 connections) — `src/io/JoystickInput.hpp`
-- **analogDirections()** (2 connections) — `src/io/StJoyBits.hpp`
-- **GLFWwindow** (2 connections)
-- **AUX_RETURN** (1 connections) — `src/io/JoystickInput.hpp`
-- **AUX_SPACE** (1 connections) — `src/io/JoystickInput.hpp`
-- **ROLE_AUTO** (1 connections) — `src/io/JoystickInput.hpp`
-- **ROLE_OFF** (1 connections) — `src/io/JoystickInput.hpp`
-- **ROLE_PORT0** (1 connections) — `src/io/JoystickInput.hpp`
-- **ROLE_PORT1** (1 connections) — `src/io/JoystickInput.hpp`
-- **DOWN** (1 connections) — `src/io/StJoyBits.hpp`
-- **FIRE** (1 connections) — `src/io/StJoyBits.hpp`
-- **LEFT** (1 connections) — `src/io/StJoyBits.hpp`
-- **RIGHT** (1 connections) — `src/io/StJoyBits.hpp`
-- **UP** (1 connections) — `src/io/StJoyBits.hpp`
+- **unordered_set** (4 connections)
+- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
+- **refillThreshold()** (3 connections) — `src/core/Pacing.hpp`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (9 shared connections)
-- [Community 151](Community_151.md) (4 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
+- [Community 757](Community_757.md) (15 shared connections)
+- [Community 769](Community_769.md) (5 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 48](Community_48.md) (3 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
 - [Community 68](Community_68.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
-- [Community 294](Community_294.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 705](Community_705.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 820](Community_820.md) (1 shared connections)
+- [Community 92](Community_92.md) (2 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 633](Community_633.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 165](Community_165.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
+- `src/android/AndroidMenu.cpp`
+- `src/core/Pacing.hpp`
 - `src/io/JoystickInput.hpp`
+- `src/io/MediaScan.cpp`
 - `src/io/StJoyBits.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (89%)
-- INFERRED: 6 (11%)
+- EXTRACTED: 105 (74%)
+- INFERRED: 36 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

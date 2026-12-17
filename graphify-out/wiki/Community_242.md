@@ -1,6 +1,6 @@
 # Community 242
 
-> 27 nodes
+> 28 nodes
 
 ## Key Concepts
 
@@ -25,19 +25,20 @@
 - **bloc()** (5 connections) — `neostmegademo/spectacle.c`
 - **copie()** (5 connections) — `neostmegademo/spectacle.c`
 - **fois()** (5 connections) — `neostmegademo/spectacle.c`
+- **trait()** (5 connections) — `neostmegademo/spectacle.c`
 - **efface8()** (4 connections) — `neostmegademo/spectacle.c`
 - **etoile()** (4 connections) — `neostmegademo/spectacle.c`
 - **rase()** (4 connections) — `neostmegademo/spectacle.c`
-- **RAPIDE** (3 connections)
-- *... and 2 more nodes in this community*
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
 - [Community 282](Community_282.md) (7 shared connections)
-- [Community 359](Community_359.md) (6 shared connections)
+- [Community 359](Community_359.md) (4 shared connections)
 - [Community 538](Community_538.md) (2 shared connections)
 - [Community 653](Community_653.md) (1 shared connections)
 - [Community 596](Community_596.md) (1 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 119 (96%)
-- INFERRED: 5 (4%)
+- EXTRACTED: 120 (95%)
+- INFERRED: 6 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

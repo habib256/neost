@@ -34,16 +34,17 @@
 ## Relationships
 
 - [Community 32](Community_32.md) (17 shared connections)
-- [Community 42](Community_42.md) (3 shared connections)
-- [Community 38](Community_38.md) (3 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 253](Community_253.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
+- [Community 557](Community_557.md) (3 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 253](Community_253.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
+- `docs/HATARI_AUTOMATION.md`
 - `tools/check_suite_result.py`
 - `tools/run_etalons.py`
 

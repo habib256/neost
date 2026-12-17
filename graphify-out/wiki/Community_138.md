@@ -1,6 +1,6 @@
 # Community 138
 
-> 39 nodes
+> 38 nodes
 
 ## Key Concepts
 
@@ -18,7 +18,6 @@
 - **dspHostChanged** (3 connections) — `src/core/Bus.hpp`
 - **dspSync** (3 connections) — `src/core/Bus.hpp`
 - **.setTrace()** (2 connections) — `src/core/Crossbar.hpp`
-- **.begin()** (2 connections) — `src/core/FalconTrace.hpp`
 - **.configure()** (2 connections) — `src/core/FalconTrace.hpp`
 - **.finish()** (2 connections) — `src/core/FalconTrace.hpp`
 - **Channels** (2 connections) — `src/core/FalconTrace.hpp`
@@ -29,22 +28,23 @@
 - **Videl** (1 connections) — `src/core/FalconTrace.hpp`
 - **detail_** (1 connections) — `src/core/FalconTrace.hpp`
 - **frame_** (1 connections) — `src/core/FalconTrace.hpp`
-- *... and 14 more nodes in this community*
+- **DmaRead** (1 connections) — `src/core/FalconTrace.hpp`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
 - [Community 133](Community_133.md) (9 shared connections)
 - [Community 14](Community_14.md) (7 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
 - [Community 27](Community_27.md) (4 shared connections)
 - [Community 163](Community_163.md) (2 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
+- [Community 281](Community_281.md) (2 shared connections)
+- [Community 165](Community_165.md) (2 shared connections)
+- [Community 769](Community_769.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
 - [Community 128](Community_128.md) (1 shared connections)
-- [Community 383](Community_383.md) (1 shared connections)
+- [Community 170](Community_170.md) (1 shared connections)
 - [Community 77](Community_77.md) (1 shared connections)
-- [Community 179](Community_179.md) (1 shared connections)
-- [Community 275](Community_275.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,7 +56,7 @@
 ## Audit Trail
 
 - EXTRACTED: 51 (65%)
-- INFERRED: 28 (35%)
+- INFERRED: 27 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

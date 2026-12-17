@@ -4,31 +4,30 @@
 
 ## Key Concepts
 
-- **cpu_stop_irq_logic.cpp** (10 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **Result** (5 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **runProbe()** (4 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **probeRom()** (3 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **testCpuStopIrq()** (3 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **array** (1 connections)
-- **vector** (1 connections)
-- **data** (1 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **halted** (1 connections) — `tests/cpu_stop_irq_logic.cpp`
+- **Rig** (12 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.bootDue()** (2 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **scheduler** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 633](Community_633.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 592](Community_592.md) (3 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/cpu_stop_irq_logic.cpp`
+- `tests/ikbd_sci_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---
