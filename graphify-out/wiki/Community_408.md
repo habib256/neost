@@ -1,10 +1,10 @@
 # Community 408
 
-> 23 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **env** (6 connections) — `.github/workflows/rerun-runners.yml`
+- **env** (9 connections) — `.github/workflows/rerun-runners.yml`
 - **rerun** (5 connections) — `.github/workflows/rerun-runners.yml`
 - **rerun-runners.yml** (4 connections) — `.github/workflows/rerun-runners.yml`
 - **steps** (4 connections) — `.github/workflows/rerun-runners.yml`
@@ -13,10 +13,13 @@
 - **jobs** (2 connections) — `.github/workflows/rerun-runners.yml`
 - **on** (2 connections) — `.github/workflows/rerun-runners.yml`
 - **ATTEMPT** (1 connections) — `.github/workflows/rerun-runners.yml`
+- **BRANCH** (1 connections) — `.github/workflows/rerun-runners.yml`
+- **EVENT** (1 connections) — `.github/workflows/rerun-runners.yml`
 - **GH_REPO** (1 connections) — `.github/workflows/rerun-runners.yml`
 - **GH_TOKEN** (1 connections) — `.github/workflows/rerun-runners.yml`
 - **NAME** (1 connections) — `.github/workflows/rerun-runners.yml`
 - **RUN_ID** (1 connections) — `.github/workflows/rerun-runners.yml`
+- **WORKFLOW_ID** (1 connections) — `.github/workflows/rerun-runners.yml`
 - **name** (1 connections) — `.github/workflows/rerun-runners.yml`
 - **actions** (1 connections) — `.github/workflows/rerun-runners.yml`
 - **checks** (1 connections) — `.github/workflows/rerun-runners.yml`
@@ -26,7 +29,7 @@
 - **name** (1 connections) — `.github/workflows/rerun-runners.yml`
 - **run** (1 connections) — `.github/workflows/rerun-runners.yml`
 - **types** (1 connections) — `.github/workflows/rerun-runners.yml`
-- **workflows** (1 connections) — `.github/workflows/rerun-runners.yml`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
@@ -38,7 +41,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 22 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,51 +1,65 @@
 # Community 157
 
-> 39 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **osk_core()** (17 connections) — `tools/run_libretro.py`
-- **osk_typed()** (17 connections) — `tools/run_libretro.py`
-- **osk_parts()** (10 connections) — `tools/run_libretro.py`
-- **play()** (10 connections) — `tools/run_libretro.py`
-- **case_osk_runahead()** (8 connections) — `tools/run_libretro.py`
-- **osk_script()** (7 connections) — `tools/run_libretro.py`
-- **case_osk_help_release()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_one_shot()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_state()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_timing()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_type()** (6 connections) — `tools/run_libretro.py`
-- **case_state_callback_key()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_closed_image()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_help_pause()** (5 connections) — `tools/run_libretro.py`
-- **case_keyboard_shared_make()** (4 connections) — `tools/run_libretro.py`
-- **case_osk_layout()** (4 connections) — `tools/run_libretro.py`
-- **show_and_type()** (4 connections) — `tools/run_libretro.py`
-- **case_osk_pointer()** (4 connections) — `tools/run_libretro.py`
-- **case_mouse_held_across_reset()** (3 connections) — `tools/run_libretro.py`
-- **after()** (2 connections) — `tools/run_libretro.py`
-- **block()** (2 connections) — `tools/run_libretro.py`
-- **hold()** (2 connections) — `tools/run_libretro.py`
-- **Un bouton et la touche hôte qui se recouvrent ne tapent qu'un seul caractère.** (1 connections) — `tools/run_libretro.py`
-- **Caractères rangés par le programme témoin (la plus longue des copies en RAM).** (1 connections) — `tools/run_libretro.py`
-- **Machine (NSTM, sa taille est en tête) et bloc du clavier virtuel d'un état.** (1 connections) — `tools/run_libretro.py`
-- *... and 14 more nodes in this community*
+- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
+- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
+- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
+- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
+- **DmaSound::fifoRefill()** (10 connections) — `src/core/DmaSound.cpp`
+- **cpuFastLimit()** (10 connections) — `src/core/Bus.hpp`
+- **.ramCycleMask()** (9 connections) — `src/core/Bus.hpp`
+- **.ramCycleRead16()** (9 connections) — `src/core/Bus.hpp`
+- **.heatNoteRamCycle()** (8 connections) — `src/core/Bus.hpp`
+- **ramBanks()** (8 connections) — `src/core/Bus.cpp`
+- **.ramSpaceRead8()** (7 connections) — `src/core/Bus.hpp`
+- **.ramCycleRead8()** (7 connections) — `src/core/Bus.hpp`
+- **mmuBank0Size()** (7 connections) — `src/core/Bus.cpp`
+- **.videoRead16At()** (6 connections) — `src/core/Bus.hpp`
+- **Performance du cœur : ~2,4× sur la même machine, à sortie octet-identique (2026-08-02)** (6 connections) — `CHANGELOG.md`
+- **.ramCycleRead16Slow()** (5 connections) — `src/core/Bus.hpp`
+- **.cpuFastLimitNow()** (4 connections) — `src/core/Bus.hpp`
+- **.mmuConfNow()** (4 connections) — `src/core/Bus.hpp`
+- **mmuFastLimit_** (4 connections) — `src/core/Bus.hpp`
+- **.ramCycleWrite8()** (4 connections) — `src/core/Bus.hpp`
+- **.read16FastRam()** (4 connections) — `src/core/Bus.hpp`
+- **mmuConfSize()** (4 connections) — `src/core/Bus.cpp`
+- **mmuXlatSTE()** (4 connections) — `src/core/Bus.cpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (20 shared connections)
-- [Community 182](Community_182.md) (6 shared connections)
-- [Community 80](Community_80.md) (3 shared connections)
-- [Community 65](Community_65.md) (2 shared connections)
+- [Community 175](Community_175.md) (19 shared connections)
+- [Community 14](Community_14.md) (17 shared connections)
+- [Community 405](Community_405.md) (14 shared connections)
+- [Community 9](Community_9.md) (9 shared connections)
+- [Community 241](Community_241.md) (7 shared connections)
+- [Community 13](Community_13.md) (6 shared connections)
+- [Community 786](Community_786.md) (5 shared connections)
+- [Community 54](Community_54.md) (5 shared connections)
+- [Community 281](Community_281.md) (4 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/MAME_DIVERGENCES.md`
+- `docs/PERFORMANCE.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 94 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 69 (40%)
+- INFERRED: 103 (60%)
 - AMBIGUOUS: 0 (0%)
 
 ---

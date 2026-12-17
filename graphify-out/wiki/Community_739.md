@@ -1,33 +1,26 @@
 # Community 739
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **FalconAudio** (15 connections) — `src/core/AudioMix.hpp`
-- **function** (1 connections)
-- **audioIn** (1 connections) — `src/core/AudioMix.hpp`
-- **crossbar** (1 connections) — `src/core/AudioMix.hpp`
-- **lineIn** (1 connections) — `src/core/AudioMix.hpp`
-- **output** (1 connections) — `src/core/AudioMix.hpp`
-- **t0** (1 connections) — `src/core/AudioMix.hpp`
-- **t1** (1 connections) — `src/core/AudioMix.hpp`
+- **** (5 connections) — `src/io/Ikbd.cpp`
+- **ACIA_IRQ** (1 connections) — `src/io/Ikbd.cpp`
+- **ACIA_OVRN** (1 connections) — `src/io/Ikbd.cpp`
+- **ACIA_RDRF** (1 connections) — `src/io/Ikbd.cpp`
+- **ACIA_TDRE** (1 connections) — `src/io/Ikbd.cpp`
 
 ## Relationships
 
-- [Community 70](Community_70.md) (3 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 779](Community_779.md) (1 shared connections)
-- [Community 474](Community_474.md) (1 shared connections)
+- [Community 65](Community_65.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/AudioMix.hpp`
+- `src/io/Ikbd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

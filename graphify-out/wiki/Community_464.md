@@ -1,44 +1,39 @@
 # Community 464
 
-> 16 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.EchoClockRig()** (6 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **Held** (10 connections) — `src/io/IkbdHeld.hpp`
+- **capture()** (7 connections) — `src/io/IkbdHeld.hpp`
+- **restore()** (7 connections) — `src/io/IkbdHeld.hpp`
+- **.hostJoystick()** (4 connections) — `src/io/Ikbd.hpp`
+- **.hostButtons()** (3 connections) — `src/io/Ikbd.hpp`
+- **.hostKeyDown()** (3 connections) — `src/io/Ikbd.hpp`
+- **captureFrom()** (3 connections) — `src/io/IkbdHeld.hpp`
+- **restoreTo()** (3 connections) — `src/io/IkbdHeld.hpp`
+- **Ikbd** (2 connections)
+- **joy0** (1 connections) — `src/io/IkbdHeld.hpp`
+- **joy1** (1 connections) — `src/io/IkbdHeld.hpp`
+- **keys** (1 connections) — `src/io/IkbdHeld.hpp`
+- **left** (1 connections) — `src/io/IkbdHeld.hpp`
+- **right** (1 connections) — `src/io/IkbdHeld.hpp`
 
 ## Relationships
 
-- [Community 483](Community_483.md) (3 shared connections)
-- [Community 175](Community_175.md) (3 shared connections)
-- [Community 173](Community_173.md) (2 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_tx_clock_logic.cpp`
+- `src/io/Ikbd.hpp`
+- `src/io/IkbdHeld.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (75%)
-- INFERRED: 8 (25%)
+- EXTRACTED: 21 (75%)
+- INFERRED: 7 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

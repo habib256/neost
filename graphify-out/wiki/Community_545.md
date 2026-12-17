@@ -1,11 +1,10 @@
 # Community 545
 
-> 15 nodes
+> 14 nodes
 
 ## Key Concepts
 
 - **Rig** (16 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.advance()** (3 connections) — `tests/machine_timer_b_aer_logic.cpp`
 - **.edge()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
 - **.deadline()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
 - **.selectStart()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
@@ -23,12 +22,10 @@
 ## Relationships
 
 - [Community 9](Community_9.md) (3 shared connections)
-- [Community 771](Community_771.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 - [Community 5](Community_5.md) (1 shared connections)
-- [Community 193](Community_193.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
 
 ## Source Files
 
@@ -36,8 +33,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 16 (70%)
-- INFERRED: 7 (30%)
+- EXTRACTED: 16 (76%)
+- INFERRED: 5 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

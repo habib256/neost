@@ -1,39 +1,38 @@
 # Community 583
 
-> 14 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **ResetRig** (11 connections) — `tests/scc_channel_reset_logic.cpp`
-- **testSccChannelReset()** (7 connections) — `tests/scc_channel_reset_logic.cpp`
-- **scc_channel_reset_logic.cpp** (6 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.control()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.configure()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.resetChannel()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.ResetRig()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.pending()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.pop()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
-- **main()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_channel_reset_logic.cpp`
+- **stx_sector_dam_logic.cpp** (18 connections) — `tests/stx_sector_dam_logic.cpp`
+- **testStxSectorDam()** (9 connections) — `tests/stx_sector_dam_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **formattedTrack()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.equal()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **main()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **failures** (1 connections) — `tests/stx_sector_dam_logic.cpp`
 
 ## Relationships
 
-- [Community 175](Community_175.md) (3 shared connections)
-- [Community 483](Community_483.md) (3 shared connections)
+- [Community 405](Community_405.md) (8 shared connections)
+- [Community 158](Community_158.md) (3 shared connections)
 - [Community 592](Community_592.md) (2 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
+- [Community 633](Community_633.md) (2 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_channel_reset_logic.cpp`
+- `tests/stx_sector_dam_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (88%)
-- INFERRED: 4 (12%)
+- EXTRACTED: 32 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

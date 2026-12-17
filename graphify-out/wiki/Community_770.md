@@ -1,33 +1,25 @@
 # Community 770
 
-> 7 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **run()** (10 connections) — `tests/blitter_share_gap_logic.cpp`
-- **Slice** (5 connections) — `tests/blitter_share_gap_logic.cpp`
-- **testBlitterShareGap()** (3 connections) — `tests/blitter_share_gap_logic.cpp`
-- **vector** (1 connections)
-- **accesses** (1 connections) — `tests/blitter_share_gap_logic.cpp`
-- **last** (1 connections) — `tests/blitter_share_gap_logic.cpp`
-- **start** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **SpreadTable** (3 connections) — `src/core/ShifterInternal.hpp`
+- **.SpreadTable()** (1 connections) — `src/core/ShifterInternal.hpp`
+- **v** (1 connections) — `src/core/ShifterInternal.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 193](Community_193.md) (1 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_share_gap_logic.cpp`
+- `src/core/ShifterInternal.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (67%)
-- INFERRED: 5 (33%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

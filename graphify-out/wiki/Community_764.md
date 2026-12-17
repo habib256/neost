@@ -1,26 +1,24 @@
 # Community 764
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Steem SSE, second témoin** (5 connections) — `docs/STEEM_DIVERGENCES.md`
-- **Corrigé dans NeoST** (1 connections) — `docs/STEEM_DIVERGENCES.md`
-- **À instruire** (1 connections) — `docs/STEEM_DIVERGENCES.md`
-- **Écarté** (1 connections) — `docs/STEEM_DIVERGENCES.md`
+- **dataCallback()** (3 connections) — `src/audio/Audio.cpp`
+- **ma_device** (1 connections)
+- **ma_uint32** (1 connections)
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 732](Community_732.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/STEEM_DIVERGENCES.md`
+- `src/audio/Audio.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

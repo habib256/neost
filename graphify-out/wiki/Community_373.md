@@ -1,61 +1,50 @@
 # Community 373
 
-> 22 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **MFloat80.cpp** (11 connections) — `extern/moira/Moira/FPU/MFloat80.cpp`
-- **.fromInt()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
-- **.toInt32Truncated()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **MFloat80.h** (5 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **Int** (4 connections) — `extern/moira/Moira/StrWriter.h`
-- **.toInt32()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.fromInteger()** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **.str()** (3 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **.Ims()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **.Int()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **string** (1 connections)
-- **divisor** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **quotient** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **rem** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **small** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **unit** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **sz** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
+- **.bootRom()** (8 connections) — `src/io/Ikbd.hpp`
+- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
+- **.clockSciRx()** (7 connections) — `src/io/Ikbd.hpp`
+- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
+- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
+- **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
+- **.ocfTick()** (5 connections) — `src/io/Ikbd.hpp`
+- **.sendAutoInput()** (5 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::removeMcu()** (5 connections) — `src/io/IkbdMcu.cpp`
+- **.keycodeTenths()** (4 connections) — `src/io/Ikbd.hpp`
+- **.addOcfDelay()** (3 connections) — `src/io/Ikbd.hpp`
+- **.mcuClock()** (3 connections) — `src/io/Ikbd.hpp`
+- **.sciFramingError()** (3 connections) — `src/io/Ikbd.hpp`
+- **.clockBcd()** (3 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::exitExeMode()** (3 connections) — `src/io/Ikbd.cpp`
+- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.mcuLineLow()** (2 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 63](Community_63.md) (12 shared connections)
-- [Community 287](Community_287.md) (10 shared connections)
-- [Community 112](Community_112.md) (9 shared connections)
-- [Community 202](Community_202.md) (7 shared connections)
-- [Community 98](Community_98.md) (4 shared connections)
-- [Community 109](Community_109.md) (3 shared connections)
-- [Community 145](Community_145.md) (3 shared connections)
-- [Community 2](Community_2.md) (2 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 633](Community_633.md) (2 shared connections)
-- [Community 215](Community_215.md) (2 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 7](Community_7.md) (17 shared connections)
+- [Community 65](Community_65.md) (13 shared connections)
+- [Community 6](Community_6.md) (8 shared connections)
+- [Community 193](Community_193.md) (5 shared connections)
+- [Community 25](Community_25.md) (4 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.cpp`
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `extern/moira/Moira/FPU/FpuFormats.h`
-- `extern/moira/Moira/FPU/MFloat80.cpp`
-- `extern/moira/Moira/FPU/MFloat80.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/Moira/StrWriter.h`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
+- `src/io/IkbdMcu.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 78 (94%)
-- INFERRED: 5 (6%)
+- EXTRACTED: 42 (58%)
+- INFERRED: 30 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

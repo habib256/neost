@@ -1,44 +1,41 @@
 # Community 497
 
-> 15 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **whenUnparked()** (17 connections) — `src/web/main_web.cpp`
-- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
-- **Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30)** (5 connections) — `CHANGELOG.md`
-- **neost_hard_reset()** (4 connections) — `src/web/main_web.cpp`
-- **neost_reset()** (4 connections) — `src/web/main_web.cpp`
-- **neost_eject_hd()** (3 connections) — `src/web/main_web.cpp`
-- **neost_insert_cd()** (3 connections) — `src/web/main_web.cpp`
-- **neost_mount_hd()** (3 connections) — `src/web/main_web.cpp`
-- **neost_plug_port()** (3 connections) — `src/web/main_web.cpp`
-- **neost_press_port_button()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_cart_key()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_dongles()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_joy_deadzone()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_mono()** (3 connections) — `src/web/main_web.cpp`
-- **function** (2 connections)
+- **ConfigPath.cpp** (10 connections) — `src/util/ConfigPath.cpp`
+- **Probe** (9 connections) — `src/util/ConfigPath.hpp`
+- **resolve()** (6 connections) — `src/util/ConfigPath.cpp`
+- **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
+- **profilesDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
+- **string** (4 connections)
+- **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
+- **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
+- **function** (1 connections)
+- **string** (1 connections)
+- **dirWritable** (1 connections) — `src/util/ConfigPath.hpp`
+- **env** (1 connections) — `src/util/ConfigPath.hpp`
+- **exists** (1 connections) — `src/util/ConfigPath.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (24 shared connections)
-- [Community 730](Community_730.md) (2 shared connections)
-- [Community 756](Community_756.md) (2 shared connections)
-- [Community 533](Community_533.md) (1 shared connections)
-- [Community 59](Community_59.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 75](Community_75.md) (3 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
+- [Community 736](Community_736.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/web/main_web.cpp`
+- `src/util/ConfigPath.cpp`
+- `src/util/ConfigPath.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (90%)
-- INFERRED: 5 (10%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

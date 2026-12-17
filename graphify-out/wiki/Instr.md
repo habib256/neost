@@ -1,6 +1,6 @@
 # Instr
 
-> God node · 459 connections · `extern/moira/Moira/MoiraTypes.h`
+> God node · 460 connections · `extern/moira/Moira/MoiraTypes.h`
 
 **Community:** [Community 0](Community_0.md)
 
@@ -53,7 +53,7 @@
 - Moira::dasmPMove() `EXTRACTED`
 - Moira::dasmPTest() `EXTRACTED`
 - Moira::dasmAbcdEa() `EXTRACTED`
-- *…and 144 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 145 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

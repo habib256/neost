@@ -1,10 +1,10 @@
 # Community 270
 
-> 36 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **Theme.cpp** (19 connections) — `src/gui/Theme.cpp`
+- **Theme.cpp** (21 connections) — `src/gui/Theme.cpp`
 - **Palette** (13 connections) — `src/gui/Theme.hpp`
 - **Spec** (7 connections) — `src/gui/Theme.cpp`
 - **apply()** (7 connections) — `src/gui/Theme.cpp`
@@ -22,20 +22,21 @@
 - **Accent** (2 connections)
 - **dimWrapped()** (1 connections) — `src/gui/Theme.cpp`
 - **heading()** (1 connections) — `src/gui/Theme.cpp`
+- **selectableText()** (1 connections) — `src/gui/Theme.cpp`
 - **tooltip()** (1 connections) — `src/gui/Theme.cpp`
 - **zoomSlider()** (1 connections) — `src/gui/Theme.cpp`
 - **Palette** (1 connections)
 - **ImVec4** (1 connections)
 - **accent** (1 connections) — `src/gui/Theme.hpp`
 - **accentDim** (1 connections) — `src/gui/Theme.hpp`
-- **danger** (1 connections) — `src/gui/Theme.hpp`
-- *... and 11 more nodes in this community*
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
 - [Community 757](Community_757.md) (3 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
 
 ## Source Files
 
@@ -44,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 56 (100%)
+- EXTRACTED: 58 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

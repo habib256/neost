@@ -1,35 +1,34 @@
 # Community 543
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **BitmapExplorerState** (14 connections) — `src/gui/DebugWindows.cpp`
-- **vector** (1 connections)
-- **GlScreen** (1 connections)
-- **addr** (1 connections) — `src/gui/DebugWindows.cpp`
-- **argb** (1 connections) — `src/gui/DebugWindows.cpp`
-- **bytes** (1 connections) — `src/gui/DebugWindows.cpp`
-- **follow** (1 connections) — `src/gui/DebugWindows.cpp`
-- **height** (1 connections) — `src/gui/DebugWindows.cpp`
-- **planes** (1 connections) — `src/gui/DebugWindows.cpp`
-- **stride** (1 connections) — `src/gui/DebugWindows.cpp`
-- **tex** (1 connections) — `src/gui/DebugWindows.cpp`
-- **valid** (1 connections) — `src/gui/DebugWindows.cpp`
-- **zoom** (1 connections) — `src/gui/DebugWindows.cpp`
+- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
+- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
+- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconOutput** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttFastRam** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttHd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttMem** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttOutput** (1 connections) — `src/android/AndroidRoms.hpp`
 
 ## Relationships
 
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 481](Community_481.md) (7 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/DebugWindows.cpp`
+- `src/android/AndroidRoms.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
+- EXTRACTED: 19 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

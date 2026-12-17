@@ -1,60 +1,59 @@
 # Community 197
 
-> 52 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **run_cdrom.py** (32 connections) — `tools/run_cdrom.py`
-- **iso_image()** (15 connections) — `tools/run_cdrom.py`
-- **main()** (15 connections) — `tools/run_cdrom.py`
-- **scsi_cart()** (15 connections) — `tools/run_cdrom.py`
-- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
-- **atapi_cart()** (10 connections) — `tools/run_cdrom.py`
-- **Cart** (9 connections) — `tools/run_cdrom.py`
-- **audio_track()** (8 connections) — `tools/run_cdrom.py`
-- **.copy()** (8 connections) — `tools/run_cdrom.py`
-- **.lea()** (7 connections) — `tools/run_cdrom.py`
-- **audio_body()** (6 connections) — `tools/run_cdrom.py`
-- **iso_walk()** (6 connections) — `tools/run_cdrom.py`
-- **judge()** (6 connections) — `tools/run_cdrom.py`
-- **judge_audio()** (6 connections) — `tools/run_cdrom.py`
-- **judge_sound()** (6 connections) — `tools/run_cdrom.py`
-- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
-- **.mark()** (5 connections) — `tools/run_cdrom.py`
-- **default_body()** (5 connections) — `tools/run_cdrom.py`
-- **read_wav()** (5 connections) — `tools/run_cdrom.py`
-- **audio_commands()** (4 connections) — `tools/run_cdrom.py`
-- **both16()** (4 connections) — `tools/run_cdrom.py`
-- **both32()** (4 connections) — `tools/run_cdrom.py`
-- **.data()** (4 connections) — `tools/run_cdrom.py`
-- **dir_record()** (4 connections) — `tools/run_cdrom.py`
-- **commands()** (3 connections) — `tools/run_cdrom.py`
-- *... and 27 more nodes in this community*
+- **Scu** (17 connections) — `src/io/Scu.hpp`
+- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
+- **1. Feuille de route du TT030 — mesures sur le fer** (6 connections) — `TODO.md`
+- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
+- **.wrScu()** (4 connections) — `src/core/Bus.hpp`
+- **.rdScu()** (3 connections) — `src/core/Bus.hpp`
+- **.read8()** (3 connections) — `src/io/Scu.hpp`
+- **.gatedLevel()** (2 connections) — `src/io/Scu.hpp`
+- **.write8()** (2 connections) — `src/io/Scu.hpp`
+- **tag** (1 connections) — `src/core/Bus.hpp`
+- **valid** (1 connections) — `src/core/Bus.hpp`
+- **value** (1 connections) — `src/core/Bus.hpp`
+- **gpr1** (1 connections) — `src/io/Scu.hpp`
+- **gpr2** (1 connections) — `src/io/Scu.hpp`
+- **sysInterrupter** (1 connections) — `src/io/Scu.hpp`
+- **sysIntMask** (1 connections) — `src/io/Scu.hpp`
+- **sysIntState** (1 connections) — `src/io/Scu.hpp`
+- **vmeInterrupter** (1 connections) — `src/io/Scu.hpp`
+- **vmeIntMask** (1 connections) — `src/io/Scu.hpp`
+- **vmeIntState** (1 connections) — `src/io/Scu.hpp`
+- **Autres travaux du projet** (1 connections) — `TODO.md`
+- **Règles de tenue de ce fichier** (1 connections) — `TODO.md`
+- **Références du projet** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 204](Community_204.md) (12 shared connections)
-- [Community 646](Community_646.md) (9 shared connections)
-- [Community 3](Community_3.md) (9 shared connections)
-- [Community 65](Community_65.md) (4 shared connections)
-- [Community 478](Community_478.md) (3 shared connections)
-- [Community 565](Community_565.md) (3 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
-- [Community 59](Community_59.md) (1 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
+- [Community 268](Community_268.md) (1 shared connections)
+- [Community 394](Community_394.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 65](Community_65.md) (1 shared connections)
+- [Community 258](Community_258.md) (1 shared connections)
+- [Community 106](Community_106.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_cdrom.py`
-- `tools/run_libretro.py`
+- `CHANGELOG.md`
+- `TODO.md`
+- `src/core/Bus.hpp`
+- `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 129 (88%)
-- INFERRED: 17 (12%)
+- EXTRACTED: 28 (62%)
+- INFERRED: 17 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

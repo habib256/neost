@@ -1,34 +1,26 @@
 # Community 768
 
-> 7 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
-- **Mfp** (3 connections)
-- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
-- **lines_** (1 connections) — `src/net/HayesModem.cpp`
+- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
+- **ImVec2** (1 connections)
+- **ImVec4** (1 connections)
 
 ## Relationships
 
-- [Community 369](Community_369.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 236](Community_236.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
+- `src/android/AndroidMenu.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (80%)
-- INFERRED: 3 (20%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

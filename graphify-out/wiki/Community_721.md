@@ -1,40 +1,28 @@
 # Community 721
 
-> 12 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
-- **DebugWindows.hpp** (10 connections) — `src/gui/DebugWindows.hpp`
-- **DebugWindows.hpp** (8 connections) — `src/gui/DebugWindows.hpp`
-- **glowBlendOff()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **glowBlendOn()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **ImDrawList** (3 connections)
-- **App** (2 connections) — `src/gui/DebugWindows.hpp`
-- **Bus** (2 connections) — `src/gui/DebugWindows.hpp`
-- **Cpu68k** (2 connections) — `src/gui/DebugWindows.hpp`
-- **GLFWwindow** (2 connections) — `src/gui/DebugWindows.hpp`
-- **Machine** (2 connections) — `src/gui/DebugWindows.hpp`
-- **ImDrawCmd** (2 connections)
+- **sortie.sh script** (3 connections) — `neostmegademo/sortie.sh`
+- **verify.sh script** (3 connections) — `neostmegademo/verify.sh`
+- **sortie.sh** (2 connections) — `neostmegademo/sortie.sh`
+- **run()** (2 connections) — `neostmegademo/sortie.sh`
+- **verify.sh** (1 connections) — `neostmegademo/verify.sh`
 
 ## Relationships
 
-- [Community 121](Community_121.md) (11 shared connections)
-- [Community 757](Community_757.md) (7 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 633](Community_633.md) (4 shared connections)
-- [Community 483](Community_483.md) (1 shared connections)
-- [Community 699](Community_699.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/DebugWindows.hpp`
-- `src/gui/HeatMapCanvas.cpp`
+- `neostmegademo/sortie.sh`
+- `neostmegademo/verify.sh`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (83%)
+- INFERRED: 1 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

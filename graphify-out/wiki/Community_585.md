@@ -1,40 +1,37 @@
 # Community 585
 
-> 14 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **ErrorModeRig** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **testSccRxErrorMode()** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **scc_rx_error_mode_logic.cpp** (6 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.lockError()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.pending()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.pop()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.resetError()** (3 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.ErrorModeRig()** (2 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **main()** (2 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **Scc** (1 connections)
-- **channel** (1 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **scc** (1 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **stx_sector_rewrite_logic.cpp** (16 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **testStxSectorRewrite()** (7 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **formattedTrack()** (3 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **main()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **failures** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
 
 ## Relationships
 
-- [Community 175](Community_175.md) (7 shared connections)
-- [Community 483](Community_483.md) (3 shared connections)
+- [Community 405](Community_405.md) (8 shared connections)
 - [Community 592](Community_592.md) (2 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
+- [Community 72](Community_72.md) (2 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_rx_error_mode_logic.cpp`
+- `tests/stx_sector_rewrite_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (76%)
-- INFERRED: 9 (24%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

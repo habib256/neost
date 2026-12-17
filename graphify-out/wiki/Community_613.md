@@ -1,39 +1,38 @@
 # Community 613
 
-> 13 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **vector** (12 connections)
-- **.replaceSttTrack()** (10 connections) — `src/io/StxImage.hpp`
-- **.writeSttSector()** (10 connections) — `src/io/StxImage.hpp`
-- **SttField** (7 connections) — `src/io/StxImage.cpp`
-- **.writeSttTrack()** (7 connections) — `src/io/StxImage.hpp`
-- **.isStt()** (6 connections) — `src/io/StxImage.hpp`
-- **sttRecord()** (6 connections) — `src/io/StxImage.cpp`
-- **sttDataField()** (5 connections) — `src/io/StxImage.cpp`
-- **sttTrackFromTable()** (5 connections) — `src/io/StxImage.cpp`
-- **put16le()** (4 connections) — `src/io/StxImage.cpp`
-- **put32le()** (3 connections) — `src/io/StxImage.cpp`
-- **array** (1 connections)
-- **id** (1 connections) — `src/io/StxImage.cpp`
+- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
+- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
+- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.rom3Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.rom4Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.udsCycle()** (1 connections) — `src/core/CartDevice.hpp`
+- **.wantsUds()** (1 connections) — `src/core/CartDevice.hpp`
+- **.~CartDevice()** (1 connections) — `src/core/CartDevice.hpp`
 
 ## Relationships
 
-- [Community 412](Community_412.md) (15 shared connections)
-- [Community 174](Community_174.md) (7 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 619](Community_619.md) (1 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `src/core/Bus.hpp`
+- `src/core/CartDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (87%)
-- INFERRED: 7 (13%)
+- EXTRACTED: 16 (70%)
+- INFERRED: 7 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,36 +1,27 @@
 # Community 730
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
-- **neost_set_autostart()** (5 connections) — `src/web/main_web.cpp`
-- **coldBoot()** (4 connections) — `src/web/main_web.cpp`
-- **configureMegaCpu()** (4 connections) — `src/web/main_web.cpp`
-- **neost_load_tos()** (4 connections) — `src/web/main_web.cpp`
-- **Machine** (3 connections)
-- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
-- **warmBoot()** (2 connections) — `src/web/main_web.cpp`
+- **PalWrite** (5 connections) — `src/core/Videl.hpp`
+- **after** (1 connections) — `src/core/Videl.hpp`
+- **before** (1 connections) — `src/core/Videl.hpp`
+- **slot** (1 connections) — `src/core/Videl.hpp`
+- **x** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (10 shared connections)
-- [Community 497](Community_497.md) (2 shared connections)
-- [Community 165](Community_165.md) (2 shared connections)
-- [Community 59](Community_59.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/web/main_web.cpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (79%)
-- INFERRED: 5 (21%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,64 +1,78 @@
 # Community 51
 
-> 42 nodes
+> 153 nodes
 
 ## Key Concepts
 
-- **PortDevices** (56 connections) — `src/io/PortDevices.hpp`
-- **testPortDevices()** (25 connections) — `tests/selftest_logic.cpp`
-- **PortDevices.cpp** (25 connections) — `src/io/PortDevices.cpp`
+- **appInit()** (105 connections) — `src/gui/AppInit.cpp`
+- **App.cpp** (82 connections) — `src/gui/App.cpp`
+- **.machineType()** (57 connections) — `src/core/Machine.hpp`
+- **consumeMediaRequests()** (54 connections) — `src/gui/AppLoop.cpp`
+- **App::applyConfig()** (44 connections) — `src/gui/App.cpp`
+- **saveConfig()** (41 connections) — `src/gui/App.cpp`
+- **TtScsi** (39 connections) — `src/io/TtScsi.hpp`
+- **applyRequests()** (25 connections) — `src/gui/AppLoop.cpp`
+- **string** (20 connections)
+- **resolveData()** (18 connections) — `src/gui/App.cpp`
+- **machineName()** (17 connections) — `src/core/MachineType.hpp`
+- **.setTtRamSize()** (16 connections) — `src/core/Machine.hpp`
 - **autoDongleSync()** (16 connections) — `src/gui/App.cpp`
-- **.fits()** (12 connections) — `src/io/PortDevices.hpp`
-- **.id()** (9 connections) — `src/io/PortDevices.hpp`
-- **.defaultPort()** (8 connections) — `src/io/PortDevices.hpp`
-- **.fromId()** (8 connections) — `src/io/PortDevices.hpp`
-- **.label()** (8 connections) — `src/io/PortDevices.hpp`
-- **.pressButton()** (8 connections) — `src/io/PortDevices.hpp`
-- **Device** (8 connections)
-- **.onVbl()** (7 connections) — `src/io/PortDevices.hpp`
-- **.plug()** (7 connections) — `src/io/PortDevices.hpp`
-- **.portFromId()** (7 connections) — `src/io/PortDevices.hpp`
-- **.portId()** (7 connections) — `src/io/PortDevices.hpp`
-- **.serialize()** (7 connections) — `src/io/PortDevices.hpp`
-- **.setMonitorButton()** (6 connections) — `src/io/Mfp.hpp`
-- **.setRs232Ri()** (6 connections) — `src/io/Mfp.hpp`
-- **Port** (6 connections)
-- **.onPortA()** (5 connections) — `src/io/PortDevices.hpp`
-- **di()** (5 connections) — `src/io/PortDevices.cpp`
-- **.gpipRead()** (4 connections) — `src/io/PortDevices.hpp`
-- **.joyOverlay()** (4 connections) — `src/io/PortDevices.hpp`
-- **.onJoystick()** (4 connections) — `src/io/PortDevices.hpp`
-- **PortDevices::unplugAll()** (3 connections) — `src/io/PortDevices.cpp`
-- *... and 17 more nodes in this community*
+- **.falconFastRam()** (15 connections) — `src/core/Bus.hpp`
+- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
+- **.openWorkstationPreset()** (14 connections) — `src/gui/App.hpp`
+- **.resolvePath()** (14 connections) — `src/gui/App.hpp`
+- **.falconNvram()** (14 connections) — `src/core/Bus.hpp`
+- **machineHasDmaScsi()** (14 connections) — `src/core/MachineType.hpp`
+- **string** (14 connections)
+- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
+- **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
+- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
+- **consumeStorageRequests()** (12 connections) — `src/gui/AppLoop.cpp`
+- **.unmount()** (11 connections) — `src/io/FalconIde.hpp`
+- *... and 128 more nodes in this community*
 
 ## Relationships
 
-- [Community 236](Community_236.md) (18 shared connections)
-- [Community 541](Community_541.md) (13 shared connections)
-- [Community 290](Community_290.md) (9 shared connections)
-- [Community 820](Community_820.md) (9 shared connections)
-- [Community 383](Community_383.md) (4 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 183](Community_183.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 193](Community_193.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 574](Community_574.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 541](Community_541.md) (72 shared connections)
+- [Community 757](Community_757.md) (51 shared connections)
+- [Community 10](Community_10.md) (36 shared connections)
+- [Community 54](Community_54.md) (32 shared connections)
+- [Community 40](Community_40.md) (30 shared connections)
+- [Community 9](Community_9.md) (22 shared connections)
+- [Community 1](Community_1.md) (22 shared connections)
+- [Community 736](Community_736.md) (22 shared connections)
+- [Community 64](Community_64.md) (19 shared connections)
+- [Community 820](Community_820.md) (18 shared connections)
+- [Community 172](Community_172.md) (18 shared connections)
+- [Community 70](Community_70.md) (15 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/IMPLEMENTED.md`
+- `src/Workstation.hpp`
+- `src/android/main_android.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/DebugReport.cpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 - `src/gui/App.cpp`
-- `src/io/Mfp.hpp`
-- `src/io/PortDevices.cpp`
-- `src/io/PortDevices.hpp`
-- `tests/selftest_logic.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppConfig.cpp`
+- `src/gui/AppConfig.hpp`
+- `src/gui/AppInit.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/HeatMapHarness.cpp`
+- `src/gui/MachineSummary.hpp`
+- `src/gui/MediaPages.cpp`
+- `src/headless/main_headless.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 141 (74%)
-- INFERRED: 49 (26%)
+- EXTRACTED: 418 (41%)
+- INFERRED: 597 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

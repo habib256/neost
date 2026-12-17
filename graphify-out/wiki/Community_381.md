@@ -1,51 +1,42 @@
 # Community 381
 
-> 19 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **SocketHandle** (18 connections) — `src/net/Socket.hpp`
-- **tcpConnect()** (8 connections) — `src/net/Socket.cpp`
-- **tcpListen()** (8 connections) — `src/net/Socket.cpp`
-- **Listener** (7 connections) — `tests/hayes_modem_logic.cpp`
-- **socketValid()** (7 connections) — `src/net/Socket.hpp`
-- **sockAcceptPending()** (5 connections) — `src/net/Socket.cpp`
-- **sockClose()** (5 connections) — `src/net/Socket.cpp`
-- **.accept()** (4 connections) — `tests/hayes_modem_logic.cpp`
-- **setBlocking()** (4 connections) — `src/net/Socket.cpp`
-- **FujiNet retiré : NeoST n'émule plus que du matériel qui a existé (2026-08-22)** (4 connections) — `CHANGELOG.md`
-- **netInitOnce()** (3 connections) — `src/net/Socket.cpp`
-- **sockHasData()** (3 connections) — `src/net/Socket.cpp`
-- **sockRecv()** (3 connections) — `src/net/Socket.cpp`
-- **sockSend()** (3 connections) — `src/net/Socket.cpp`
-- **.open()** (2 connections) — `tests/hayes_modem_logic.cpp`
-- **string** (2 connections)
-- **.~Listener()** (1 connections) — `tests/hayes_modem_logic.cpp`
-- **fd** (1 connections) — `tests/hayes_modem_logic.cpp`
-- **port** (1 connections) — `tests/hayes_modem_logic.cpp`
+- **build()** (10 connections) — `tools/make_selftest_cart.py`
+- **pose()** (5 connections) — `neostmegademo/bestiaire.py`
+- **bestiaire.py** (5 connections) — `neostmegademo/bestiaire.py`
+- **make_selftest_cart.py** (5 connections) — `tools/make_selftest_cart.py`
+- **raw()** (3 connections) — `tools/make_selftest_cart.py`
+- **stritem()** (3 connections) — `tools/make_selftest_cart.py`
+- **main()** (3 connections) — `tools/make_selftest_cart.py`
+- **animation()** (2 connections) — `neostmegademo/bestiaire.py`
+- **lbl()** (2 connections) — `tools/make_selftest_cart.py`
+- **raw32()** (2 connections) — `tools/make_selftest_cart.py`
+- **aile()** (1 connections) — `neostmegademo/bestiaire.py`
+- **cercle()** (1 connections) — `neostmegademo/bestiaire.py`
+- **ligne()** (1 connections) — `neostmegademo/bestiaire.py`
+- **br()** (1 connections) — `tools/make_selftest_cart.py`
+- **imm_addr()** (1 connections) — `tools/make_selftest_cart.py`
+- **vec()** (1 connections) — `tools/make_selftest_cart.py`
+- **Dessins articulés, 320 points de contour par pose, coordonnées signées.** (1 connections) — `neostmegademo/bestiaire.py`
 
 ## Relationships
 
-- [Community 196](Community_196.md) (13 shared connections)
-- [Community 369](Community_369.md) (2 shared connections)
-- [Community 350](Community_350.md) (2 shared connections)
-- [Community 56](Community_56.md) (2 shared connections)
-- [Community 756](Community_756.md) (1 shared connections)
-- [Community 608](Community_608.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 42](Community_42.md) (3 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/net/Socket.cpp`
-- `src/net/Socket.hpp`
-- `tests/hayes_modem_logic.cpp`
+- `neostmegademo/bestiaire.py`
+- `tools/make_selftest_cart.py`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (80%)
-- INFERRED: 11 (20%)
+- EXTRACTED: 27 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

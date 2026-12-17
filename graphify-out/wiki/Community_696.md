@@ -1,33 +1,31 @@
 # Community 696
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **grade_census.py** (15 connections) — `tools/grade_census.py`
-- **main()** (7 connections) — `tools/grade_census.py`
-- **census()** (4 connections) — `tools/grade_census.py`
-- **annotations()** (3 connections) — `tools/grade_census.py`
-- **sources()** (3 connections) — `tools/grade_census.py`
-- **comments()** (2 connections) — `tools/grade_census.py`
-- **component()** (2 connections) — `tools/grade_census.py`
-- **totals()** (2 connections) — `tools/grade_census.py`
-- **Inventaire des marqueurs de preuve dans les commentaires C++ et Objective-C++.** (1 connections) — `tools/grade_census.py`
+- **make_spec512_view.py** (8 connections) — `tools/make_spec512_view.py`
+- **dbra()** (3 connections) — `tools/make_spec512_view.py`
+- **w()** (3 connections) — `tools/make_spec512_view.py`
+- **bcc_s()** (2 connections) — `tools/make_spec512_view.py`
+- **l()** (2 connections) — `tools/make_spec512_view.py`
+- **label()** (2 connections) — `tools/make_spec512_view.py`
+- **wsum()** (2 connections) — `tools/make_spec512_view.py`
 
 ## Relationships
 
-- [Community 38](Community_38.md) (4 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 565](Community_565.md) (3 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/grade_census.py`
+- `tools/make_spec512_view.py`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (80%)
+- INFERRED: 3 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

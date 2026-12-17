@@ -1,31 +1,29 @@
 # Community 742
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Panel** (11 connections) — `src/gui/Panels.hpp`
-- **App** (1 connections) — `src/gui/Panels.hpp`
-- **group** (1 connections) — `src/gui/Panels.hpp`
-- **icon** (1 connections) — `src/gui/Panels.hpp`
-- **id** (1 connections) — `src/gui/Panels.hpp`
-- **label** (1 connections) — `src/gui/Panels.hpp`
-- **tip** (1 connections) — `src/gui/Panels.hpp`
-- **window** (1 connections) — `src/gui/Panels.hpp`
+- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
+- **.chaosRead()** (2 connections) — `src/io/Ikbd.hpp`
+- **.checkPressedKey()** (2 connections) — `src/io/Ikbd.hpp`
+- **.transbeauce2Read()** (2 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
+- [Community 7](Community_7.md) (5 shared connections)
+- [Community 65](Community_65.md) (3 shared connections)
 
 ## Source Files
 
-- `src/gui/Panels.hpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (83%)
+- INFERRED: 2 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

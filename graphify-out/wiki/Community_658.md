@@ -1,36 +1,33 @@
 # Community 658
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **AviWriter.cpp** (12 connections) — `src/util/AviWriter.cpp`
-- **.put()** (8 connections) — `src/util/AviWriter.hpp`
-- **.u32()** (6 connections) — `src/util/AviWriter.hpp`
-- **.chunk()** (5 connections) — `src/util/AviWriter.hpp`
-- **.video()** (5 connections) — `src/util/AviWriter.hpp`
-- **AviWriter::close()** (5 connections) — `src/util/AviWriter.cpp`
-- **AviWriter::header()** (5 connections) — `src/util/AviWriter.cpp`
-- **.u16()** (4 connections) — `src/util/AviWriter.hpp`
-- **size_t** (4 connections)
+- **LevelEntry** (12 connections) — `src/core/EmulationLevels.hpp`
+- **group** (1 connections) — `src/core/EmulationLevels.hpp`
+- **id** (1 connections) — `src/core/EmulationLevels.hpp`
+- **level** (1 connections) — `src/core/EmulationLevels.hpp`
+- **modelled** (1 connections) — `src/core/EmulationLevels.hpp`
+- **name** (1 connections) — `src/core/EmulationLevels.hpp`
+- **note** (1 connections) — `src/core/EmulationLevels.hpp`
+- **presence** (1 connections) — `src/core/EmulationLevels.hpp`
 
 ## Relationships
 
-- [Community 325](Community_325.md) (12 shared connections)
-- [Community 748](Community_748.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 633](Community_633.md) (1 shared connections)
+- [Community 588](Community_588.md) (2 shared connections)
+- [Community 678](Community_678.md) (1 shared connections)
+- [Community 306](Community_306.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/AviWriter.cpp`
-- `src/util/AviWriter.hpp`
+- `src/core/EmulationLevels.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (83%)
-- INFERRED: 6 (17%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

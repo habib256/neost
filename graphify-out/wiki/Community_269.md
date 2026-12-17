@@ -28,8 +28,8 @@
 
 - [Community 469](Community_469.md) (5 shared connections)
 - [Community 144](Community_144.md) (3 shared connections)
-- [Community 615](Community_615.md) (2 shared connections)
 - [Community 209](Community_209.md) (2 shared connections)
+- [Community 615](Community_615.md) (2 shared connections)
 - [Community 148](Community_148.md) (2 shared connections)
 - [Community 208](Community_208.md) (1 shared connections)
 - [Community 637](Community_637.md) (1 shared connections)

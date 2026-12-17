@@ -4,26 +4,27 @@
 
 ## Key Concepts
 
-- **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
-- **.sel()** (4 connections) — `src/io/StePads.hpp`
-- **.readDirections()** (3 connections) — `src/io/StePads.hpp`
-- **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
-- **.stickData()** (2 connections) — `src/io/StePads.hpp`
+- **FloppyActivity** (10 connections) — `src/io/Fdc.hpp`
+- **Idle** (1 connections) — `src/io/Fdc.hpp`
+- **Motor** (1 connections) — `src/io/Fdc.hpp`
+- **Read** (1 connections) — `src/io/Fdc.hpp`
+- **Write** (1 connections) — `src/io/Fdc.hpp`
 
 ## Relationships
 
-- [Community 106](Community_106.md) (5 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 732](Community_732.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StePads.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (82%)
-- INFERRED: 2 (18%)
+- EXTRACTED: 7 (78%)
+- INFERRED: 2 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

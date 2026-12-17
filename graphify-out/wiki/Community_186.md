@@ -4,61 +4,53 @@
 
 ## Key Concepts
 
-- **drawSideWindows()** (17 connections) — `src/gui/AppLoop.cpp`
+- **BitmapExplorerState** (14 connections) — `src/gui/DebugWindows.cpp`
 - **drawJoystickWindow()** (11 connections) — `src/gui/DebugWindows.cpp`
-- **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
 - **drawCpuState()** (9 connections) — `src/gui/DebugWindows.cpp`
 - **drawRegisters()** (8 connections) — `src/gui/DebugWindows.cpp`
-- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **printerApply()** (8 connections) — `src/gui/PrinterWindow.cpp`
 - **palette** (8 connections) — `src/gui/DebugWindows.cpp`
 - **App** (8 connections)
-- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
-- **.pagePrinter()** (4 connections) — `src/core/Machine.hpp`
+- **cpuWindowTitle()** (5 connections) — `src/gui/DebugWindows.cpp`
 - **requestMemoryView()** (4 connections) — `src/gui/DebugWindows.cpp`
-- **printerPagesDefaultDir()** (4 connections) — `src/gui/PrinterWindow.cpp`
 - **drawJoyDirLed()** (3 connections) — `src/gui/DebugWindows.cpp`
 - **drawJoystickAxisBar()** (3 connections) — `src/gui/DebugWindows.cpp`
 - **drawStick()** (3 connections) — `src/gui/DebugWindows.cpp`
 - **Machine** (3 connections)
-- **App** (3 connections)
 - **padJustPressed()** (2 connections) — `src/gui/DebugWindows.cpp`
-- **isArrow()** (2 connections) — `src/gui/KeyboardWindow.cpp`
 - **Cpu68k** (2 connections)
-- **Machine** (2 connections)
-- **string** (1 connections)
+- **vector** (1 connections)
+- **addr** (1 connections) — `src/gui/DebugWindows.cpp`
+- **argb** (1 connections) — `src/gui/DebugWindows.cpp`
+- **bytes** (1 connections) — `src/gui/DebugWindows.cpp`
+- **follow** (1 connections) — `src/gui/DebugWindows.cpp`
+- **height** (1 connections) — `src/gui/DebugWindows.cpp`
+- **planes** (1 connections) — `src/gui/DebugWindows.cpp`
+- **stride** (1 connections) — `src/gui/DebugWindows.cpp`
+- **tex** (1 connections) — `src/gui/DebugWindows.cpp`
+- **valid** (1 connections) — `src/gui/DebugWindows.cpp`
+- **zoom** (1 connections) — `src/gui/DebugWindows.cpp`
 - *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (14 shared connections)
-- [Community 757](Community_757.md) (12 shared connections)
+- [Community 757](Community_757.md) (10 shared connections)
 - [Community 27](Community_27.md) (7 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 614](Community_614.md) (5 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 121](Community_121.md) (3 shared connections)
-- [Community 115](Community_115.md) (1 shared connections)
-- [Community 179](Community_179.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
+- [Community 175](Community_175.md) (3 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 281](Community_281.md) (1 shared connections)
 - [Community 4](Community_4.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/gui/AppLoop.cpp`
 - `src/gui/DebugWindows.cpp`
-- `src/gui/InputCallbacks.cpp`
-- `src/gui/KeyboardWindow.cpp`
-- `src/gui/PrinterWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 67 (67%)
-- INFERRED: 33 (33%)
+- EXTRACTED: 52 (83%)
+- INFERRED: 11 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

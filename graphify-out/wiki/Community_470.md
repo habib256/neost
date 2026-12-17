@@ -1,39 +1,40 @@
 # Community 470
 
-> 15 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
-- **condition_variable** (1 connections)
-- **mutex** (1 connections)
-- **size_t** (1 connections)
-- **pthread_t** (1 connections)
-- **cv** (1 connections) — `src/core/EmuFiber.cpp`
-- **fiber** (1 connections) — `src/core/EmuFiber.cpp`
-- **fiberTurn** (1 connections) — `src/core/EmuFiber.cpp`
-- **host** (1 connections) — `src/core/EmuFiber.cpp`
-- **m** (1 connections) — `src/core/EmuFiber.cpp`
-- **map** (1 connections) — `src/core/EmuFiber.cpp`
-- **mapBytes** (1 connections) — `src/core/EmuFiber.cpp`
-- **quit** (1 connections) — `src/core/EmuFiber.cpp`
-- **thread** (1 connections) — `src/core/EmuFiber.cpp`
-- **ucontext_t** (1 connections)
+- **Rig** (13 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **.due()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **.data()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **initializer_list** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
 
 ## Relationships
 
-- [Community 59](Community_59.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 411](Community_411.md) (1 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `tests/ikbd_mouse_monitor_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 15 (79%)
+- INFERRED: 4 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

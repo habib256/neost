@@ -1,41 +1,46 @@
 # Community 533
 
-> 15 nodes
+> 13 nodes
 
 ## Key Concepts
 
 - **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
-- **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
-- **neost_web_parked_frame()** (5 connections) — `src/web/main_web.cpp`
+- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
+- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
+- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
 - **runDueFrames()** (5 connections) — `src/web/main_web.cpp`
-- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
-- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
-- **touchRight()** (5 connections) — `src/web/main_web.cpp`
 - **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
-- **neost_touch_buttons()** (4 connections) — `src/web/main_web.cpp`
-- **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
 - **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
-- **produceAudioFrame()** (4 connections) — `src/web/main_web.cpp`
+- **.normalizeAutoStartProgram()** (3 connections) — `src/io/GemdosHd.hpp`
 - **neost_web_park_due()** (3 connections) — `src/web/main_web.cpp`
 - **pollHostInput()** (3 connections) — `src/web/main_web.cpp`
+- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
 - **mainLoop()** (2 connections) — `src/web/main_web.cpp`
+- **function** (2 connections)
 
 ## Relationships
 
-- [Community 68](Community_68.md) (21 shared connections)
-- [Community 668](Community_668.md) (2 shared connections)
-- [Community 497](Community_497.md) (1 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
+- [Community 68](Community_68.md) (16 shared connections)
+- [Community 392](Community_392.md) (2 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 668](Community_668.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 756](Community_756.md) (1 shared connections)
+- [Community 714](Community_714.md) (1 shared connections)
 - [Community 474](Community_474.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `src/io/GemdosHd.hpp`
 - `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 34 (87%)
+- INFERRED: 5 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

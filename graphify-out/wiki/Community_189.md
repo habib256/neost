@@ -1,49 +1,56 @@
 # Community 189
 
-> 24 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
-- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
-- **Blitter** (2 connections)
-- **Bus** (2 connections)
-- **Cpu68k** (2 connections)
-- **Scheduler** (2 connections)
-- **Mfp** (1 connections)
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeBeforeService** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **Isp1160.cpp** (24 connections) — `src/io/Isp1160.cpp`
+- **fuzzUsb()** (10 connections) — `tests/fuzz_devices.cpp`
+- **.cartRead()** (7 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::dataPortRead()** (6 connections) — `src/io/Isp1160.cpp`
+- **.dataPortWrite()** (5 connections) — `src/io/Isp1160.hpp`
+- **.finishFifo()** (4 connections) — `src/io/Isp1160.hpp`
+- **.keyEvent()** (4 connections) — `src/io/Isp1160.hpp`
+- **.mouseEvent()** (4 connections) — `src/io/Isp1160.hpp`
+- **.trace()** (4 connections) — `src/io/Isp1160.hpp`
+- **.writeReg()** (4 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::poll()** (4 connections) — `src/io/Isp1160.cpp`
+- **.setClock()** (4 connections) — `src/io/Isp1160.hpp`
+- **.portPower()** (3 connections) — `src/io/Isp1160.hpp`
+- **.readReg()** (3 connections) — `src/io/Isp1160.hpp`
+- **.softReset()** (3 connections) — `src/io/Isp1160.hpp`
+- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
+- **.is32()** (3 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::reset()** (3 connections) — `src/io/Isp1160.cpp`
+- **main()** (3 connections) — `tests/fuzz_devices.cpp`
+- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
+- **.updateIrq()** (2 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::softReset()** (2 connections) — `src/io/Isp1160.cpp`
+- **Isp1160::updateIrq()** (2 connections) — `src/io/Isp1160.cpp`
+- **function** (2 connections)
+- **path** (2 connections)
 
 ## Relationships
 
-- [Community 71](Community_71.md) (5 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 45](Community_45.md) (23 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 40](Community_40.md) (5 shared connections)
+- [Community 633](Community_633.md) (3 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 53](Community_53.md) (2 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_rmw_logic.cpp`
+- `src/io/Isp1160.cpp`
+- `src/io/Isp1160.hpp`
+- `tests/fuzz_devices.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 59 (76%)
+- INFERRED: 19 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

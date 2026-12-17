@@ -1,6 +1,6 @@
 # Community 62
 
-> 51 nodes
+> 41 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **NativeHandle** (26 connections) — `src/core/NfHostFs.win.hpp`
 - **windowsError()** (16 connections) — `src/core/NfHostFs.win.hpp`
 - **hostStat()** (14 connections) — `src/core/NfHostFs.win.hpp`
-- **HostDir** (13 connections) — `src/core/NfHostFs.win.hpp`
 - **openRelative()** (13 connections) — `src/core/NfHostFs.win.hpp`
 - **hostClose()** (11 connections) — `src/core/NfHostFs.win.hpp`
 - **hostStatAt()** (11 connections) — `src/core/NfHostFs.win.hpp`
@@ -29,17 +28,18 @@
 - **hostOpenAt()** (5 connections) — `src/core/NfHostFs.win.hpp`
 - **hostOpenRoot()** (5 connections) — `src/core/NfHostFs.win.hpp`
 - **hostRead()** (5 connections) — `src/core/NfHostFs.win.hpp`
-- *... and 26 more nodes in this community*
+- **hostWriteAt()** (5 connections) — `src/core/NfHostFs.win.hpp`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 79](Community_79.md) (28 shared connections)
+- [Community 113](Community_113.md) (13 shared connections)
+- [Community 79](Community_79.md) (12 shared connections)
+- [Community 829](Community_829.md) (8 shared connections)
 - [Community 201](Community_201.md) (7 shared connections)
 - [Community 634](Community_634.md) (2 shared connections)
-- [Community 829](Community_829.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
 - [Community 164](Community_164.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 - [Community 196](Community_196.md) (1 shared connections)
 - [Community 633](Community_633.md) (1 shared connections)
 - [Community 100](Community_100.md) (1 shared connections)
@@ -51,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 158 (85%)
-- INFERRED: 27 (15%)
+- EXTRACTED: 146 (86%)
+- INFERRED: 24 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

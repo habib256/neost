@@ -1,75 +1,72 @@
 # Community 27
 
-> 202 nodes
+> 201 nodes
 
 ## Key Concepts
 
-- **Cpu68k** (296 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k.cpp** (131 connections) — `src/core/Cpu68k.cpp`
+- **Cpu68k** (297 connections) — `src/core/Cpu68k.hpp`
+- **Cpu68k.cpp** (133 connections) — `src/core/Cpu68k.cpp`
 - **drawDebugger()** (33 connections) — `src/gui/DebugWindows.cpp`
-- **.scheduleFrameEvents()** (19 connections) — `src/core/Machine.hpp`
-- **busOfClock()** (18 connections) — `src/core/Cpu68k.cpp`
-- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
+- **Machine::onHbl()** (24 connections) — `src/core/Machine.cpp`
 - **neostUpdateIpl()** (14 connections) — `src/core/Cpu68k.cpp`
+- **ArchState** (13 connections) — `src/core/Cpu68k.hpp`
 - **.activate()** (13 connections) — `src/core/Cpu68k.hpp`
-- **CpuCore** (10 connections) — `src/core/Cpu68k.hpp`
 - **.busClockNow()** (10 connections) — `src/core/Cpu68k.hpp`
 - **.disassemble()** (10 connections) — `src/core/Cpu68k.hpp`
-- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (10 connections) — `docs/IMPLEMENTED.md`
-- **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
-- **.parseCore()** (9 connections) — `src/core/Cpu68k.hpp`
-- **heatSetWatch()** (9 connections) — `src/gui/HeatMapWindow.cpp`
+- **.rebaseQuantumAndSync()** (9 connections) — `src/core/Cpu68k.hpp`
+- **.setMegaSteSpeed()** (9 connections) — `src/core/Cpu68k.hpp`
+- **7. Bus, mémoire, bus error — `Bus.cpp` ↔ `ioMem*.c`, `cpu/memory.c`, `stMemory.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
 - **BreakCondition** (8 connections) — `src/core/Cpu68k.hpp`
 - **BreakCompare** (8 connections) — `src/core/Cpu68k.hpp`
-- **App::hardwareOptionsApply()** (8 connections) — `src/gui/App.cpp`
 - **Machine::rollFrameInInstruction_()** (8 connections) — `src/core/Machine.cpp`
-- **.readIrqVector()** (8 connections) — `src/core/Cpu68k.cpp`
 - **Fault** (7 connections) — `src/core/Cpu68k.hpp`
 - **HeatAccess** (7 connections) — `src/core/Cpu68k.hpp`
-- **.triggerBusError()** (7 connections) — `src/core/Cpu68k.hpp`
+- **.rdMfp()** (7 connections) — `src/core/Bus.hpp`
+- **.setBusSpeed()** (7 connections) — `src/core/Cpu68k.hpp`
 - **Cpu68k::beginStepOver()** (7 connections) — `src/core/Cpu68k.cpp`
 - **Cpu68k::raiseHbl()** (7 connections) — `src/core/Cpu68k.cpp`
-- *... and 177 more nodes in this community*
+- **Cpu68k::raiseVbl()** (7 connections) — `src/core/Cpu68k.cpp`
+- **recomputePinNextDue()** (7 connections) — `src/core/Cpu68k.cpp`
+- **.wrMfp()** (6 connections) — `src/core/Bus.hpp`
+- **.armHblPinAt()** (6 connections) — `src/core/Cpu68k.hpp`
+- *... and 176 more nodes in this community*
 
 ## Relationships
 
-- [Community 9](Community_9.md) (40 shared connections)
-- [Community 10](Community_10.md) (40 shared connections)
-- [Community 14](Community_14.md) (39 shared connections)
-- [Community 541](Community_541.md) (25 shared connections)
-- [Community 71](Community_71.md) (19 shared connections)
-- [Community 125](Community_125.md) (18 shared connections)
-- [Community 405](Community_405.md) (14 shared connections)
-- [Community 165](Community_165.md) (14 shared connections)
-- [Community 474](Community_474.md) (11 shared connections)
-- [Community 121](Community_121.md) (10 shared connections)
-- [Community 66](Community_66.md) (10 shared connections)
-- [Community 87](Community_87.md) (9 shared connections)
+- [Community 9](Community_9.md) (41 shared connections)
+- [Community 6](Community_6.md) (31 shared connections)
+- [Community 405](Community_405.md) (21 shared connections)
+- [Community 71](Community_71.md) (16 shared connections)
+- [Community 125](Community_125.md) (14 shared connections)
+- [Community 51](Community_51.md) (13 shared connections)
+- [Community 10](Community_10.md) (12 shared connections)
+- [Community 175](Community_175.md) (11 shared connections)
+- [Community 474](Community_474.md) (10 shared connections)
+- [Community 541](Community_541.md) (10 shared connections)
+- [Community 14](Community_14.md) (8 shared connections)
+- [Community 165](Community_165.md) (8 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `DEV.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- `extern/moira/Moira/Moira.h`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.cpp`
 - `src/core/Cpu68k.hpp`
 - `src/core/EmuFiber.hpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/Tracer.hpp`
-- `src/gui/App.cpp`
+- `src/core/NatFeats.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/YM2149.hpp`
 - `src/gui/DebugWindows.cpp`
-- `src/gui/HeatMapWindow.cpp`
-- `src/io/GemdosHd.cpp`
+- `tests/fdc_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 482 (63%)
-- INFERRED: 288 (37%)
+- EXTRACTED: 446 (62%)
+- INFERRED: 274 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

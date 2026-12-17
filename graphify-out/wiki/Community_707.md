@@ -1,34 +1,31 @@
 # Community 707
 
-> 10 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/selftest_scc.cpp`
-- **.wr()** (3 connections) — `tests/selftest_scc.cpp`
-- **.rr()** (3 connections) — `tests/selftest_scc.cpp`
-- **.command()** (2 connections) — `tests/selftest_scc.cpp`
-- **.arm()** (2 connections) — `tests/selftest_scc.cpp`
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **events** (1 connections) — `tests/selftest_scc.cpp`
-- **scc** (1 connections) — `tests/selftest_scc.cpp`
-- **sched** (1 connections) — `tests/selftest_scc.cpp`
+- **HeatPause** (5 connections) — `src/core/Bus.hpp`
+- **.heatSink()** (5 connections) — `src/core/Bus.hpp`
+- **.HeatPause()** (2 connections) — `src/core/Bus.hpp`
+- **HeatMap** (2 connections)
+- **.~HeatPause()** (1 connections) — `src/core/Bus.hpp`
+- **saved** (1 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 175](Community_175.md) (4 shared connections)
-- [Community 483](Community_483.md) (1 shared connections)
-- [Community 173](Community_173.md) (1 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 157](Community_157.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_scc.cpp`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (75%)
-- INFERRED: 4 (25%)
+- EXTRACTED: 8 (73%)
+- INFERRED: 3 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

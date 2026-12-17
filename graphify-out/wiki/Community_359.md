@@ -1,6 +1,6 @@
 # Community 359
 
-> 23 nodes
+> 24 nodes
 
 ## Key Concepts
 
@@ -15,6 +15,7 @@
 - **quotient()** (6 connections) — `neostmegademo/cube.c`
 - **dot()** (5 connections) — `neostmegademo/cube.c`
 - **produit()** (5 connections) — `neostmegademo/cube.c`
+- **trait()** (5 connections) — `neostmegademo/spectacle.c`
 - **sprite()** (5 connections) — `neostmegademo/sprite.h`
 - **L** (3 connections)
 - **ligne.h** (3 connections) — `neostmegademo/ligne.h`
@@ -30,7 +31,7 @@
 
 ## Relationships
 
-- [Community 242](Community_242.md) (5 shared connections)
+- [Community 242](Community_242.md) (6 shared connections)
 - [Community 58](Community_58.md) (3 shared connections)
 - [Community 282](Community_282.md) (3 shared connections)
 
@@ -38,13 +39,14 @@
 
 - `neostmegademo/cube.c`
 - `neostmegademo/ligne.h`
+- `neostmegademo/spectacle.c`
 - `neostmegademo/sprite.h`
 - `src/core/NfVdi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 51 (91%)
-- INFERRED: 5 (9%)
+- EXTRACTED: 54 (92%)
+- INFERRED: 5 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

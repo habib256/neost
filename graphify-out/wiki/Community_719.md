@@ -1,33 +1,30 @@
 # Community 719
 
-> 9 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **.serializeState()** (11 connections) — `src/core/Cpu68k.cpp`
-- **.serializeFpu()** (7 connections) — `src/core/Cpu68k.cpp`
-- **.serialize030()** (6 connections) — `src/core/Cpu68k.cpp`
-- **.serialize040()** (6 connections) — `src/core/Cpu68k.cpp`
-- **StateArchive** (6 connections)
-- **.serializeRegisters()** (5 connections) — `src/core/Cpu68k.cpp`
-- **.irqDeliverable()** (2 connections) — `src/core/Cpu68k.cpp`
-- **.is040()** (2 connections) — `src/core/Cpu68k.cpp`
-- **Registers** (1 connections)
+- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
+- **delay()** (4 connections) — `tools/make_blankline_test.py`
+- **relative()** (4 connections) — `tools/make_blankline_test.py`
+- **label()** (3 connections) — `tools/make_blankline_test.py`
+- **w()** (3 connections) — `tools/make_blankline_test.py`
+- **Path** (1 connections)
 
 ## Relationships
 
-- [Community 125](Community_125.md) (9 shared connections)
-- [Community 292](Community_292.md) (8 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
+- `tools/make_blankline_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (72%)
-- INFERRED: 9 (28%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 26
 
-> 71 nodes
+> 76 nodes
 
 ## Key Concepts
 
@@ -13,6 +13,7 @@
 - **Moira::writeBus()** (11 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **willAccessBus()** (9 connections) — `extern/moira/Moira/MoiraInterface.h`
 - **portSize()** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::makeFrame()** (8 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **.didReachWatchpoint()** (8 connections) — `src/core/Cpu68k.cpp`
 - **.setFC()** (7 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::write()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
@@ -24,34 +25,33 @@
 - **Moira::writeAcrossPages()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::writeLongSplit()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **WRITE()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **7. Synthèse** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **Moira::completesDataCycle()** (4 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::read2x16()** (4 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::readDataCache()** (4 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::readLongSplit()** (4 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::translateAcrossPages()** (4 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- *... and 46 more nodes in this community*
+- *... and 51 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (50 shared connections)
+- [Community 2](Community_2.md) (51 shared connections)
 - [Community 112](Community_112.md) (14 shared connections)
-- [Community 41](Community_41.md) (12 shared connections)
+- [Community 41](Community_41.md) (10 shared connections)
+- [Community 8](Community_8.md) (7 shared connections)
+- [Community 125](Community_125.md) (7 shared connections)
 - [Community 136](Community_136.md) (6 shared connections)
-- [Community 8](Community_8.md) (6 shared connections)
 - [Community 391](Community_391.md) (5 shared connections)
 - [Community 284](Community_284.md) (5 shared connections)
 - [Community 16](Community_16.md) (4 shared connections)
-- [Community 125](Community_125.md) (4 shared connections)
-- [Community 287](Community_287.md) (2 shared connections)
-- [Community 97](Community_97.md) (2 shared connections)
-- [Community 483](Community_483.md) (2 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 697](Community_697.md) (2 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraALU_cpp.h`
 - `extern/moira/Moira/MoiraDataflow_cpp.h`
-- `extern/moira/Moira/MoiraInfo_cpp.h`
 - `extern/moira/Moira/MoiraInterface.h`
 - `extern/moira/Moira/MoiraTypes.h`
 - `extern/moira/NEOST_VENDOR.md`
@@ -59,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 151 (65%)
-- INFERRED: 82 (35%)
+- EXTRACTED: 157 (65%)
+- INFERRED: 85 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

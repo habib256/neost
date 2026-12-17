@@ -1,62 +1,61 @@
 # Community 140
 
-> 33 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
-- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
-- **.write8()** (11 connections) — `src/io/Rtc.hpp`
-- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
-- **.setClock()** (10 connections) — `src/io/Rtc.hpp`
-- **.read8()** (7 connections) — `src/io/Rtc.hpp`
-- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
-- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
-- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
-- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
-- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
-- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
-- **.rdRtc()** (3 connections) — `src/core/Bus.hpp`
-- **.wrRtc()** (3 connections) — `src/core/Bus.hpp`
-- **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
-- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_bank_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_timer_logic.cpp`
-- **address()** (2 connections) — `tests/rtc_write_only_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_write_only_logic.cpp`
-- **function** (2 connections)
-- *... and 8 more nodes in this community*
+- **Cas tranchés — diagnostics de terrain** (33 connections) — `docs/CASE_STUDIES.md`
+- **.runFrame()** (18 connections) — `src/core/Machine.hpp`
+- **Démos Falcon et TT (2026-12-04)** (6 connections) — `docs/CASE_STUDIES.md`
+- **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
+- **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (4 connections) — `docs/CASE_STUDIES.md`
+- **.stepInstruction()** (3 connections) — `src/core/Machine.hpp`
+- **A34 — un seul modèle d'exécution, et les 83 verrous du cœur sont enfin classés (2026-08-28)** (3 connections) — `CHANGELOG.md`
+- **Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **Cubase Lite « figé » au chargement d'un morceau : le câble MIDI de bouclage (2026-08-21)** (2 connections) — `docs/CASE_STUDIES.md`
+- **Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A (2026-12-05)** (2 connections) — `docs/CASE_STUDIES.md`
+- **Switchblade : une VBL du TOS acquitte le READ TRACK du chargeur (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
+- **Systematic Error : le masque Microwire écrit en plein décalage (2026-11-11)** (2 connections) — `docs/CASE_STUDIES.md`
+- **Vroom sous TOS 2.06 : la VBL désélectionne le lecteur pendant le chargement (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
+- **Autre échec : une interruption audio relance le timer arrêté** (1 connections) — `docs/CASE_STUDIES.md`
+- **Beams sur le web — flashes blancs entre les scènes (2026-12-10)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Conseils de compatibilité affichés dans Floppies** (1 connections) — `docs/CASE_STUDIES.md`
+- **Contre-épreuve des phases audio** (1 connections) — `docs/CASE_STUDIES.md`
+- **Croisement des deux images et des deux TOS (2026-11-05)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Cubase Lite sur le web avec EmuTOS** (1 connections) — `docs/CASE_STUDIES.md`
+- **Elite sous TOS 2.06 : intro qualifiée et course rejouée (2026-11-05)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Ika : affichage du bus CPU** (1 connections) — `docs/CASE_STUDIES.md`
+- **Infinite Live : comparaison temporelle du scroll** (1 connections) — `docs/CASE_STUDIES.md`
+- **Le réflexe qui tranche le plus de cas : la RAM (puis la ROM)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Lemmings : aligner le menu sur son entrée effective (2026-11-04)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Lethal Xcess STE : la bordure haute calibrée sur la gigue du MFP (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 177](Community_177.md) (19 shared connections)
-- [Community 592](Community_592.md) (8 shared connections)
-- [Community 405](Community_405.md) (7 shared connections)
-- [Community 574](Community_574.md) (6 shared connections)
-- [Community 9](Community_9.md) (6 shared connections)
-- [Community 483](Community_483.md) (6 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 697](Community_697.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 803](Community_803.md) (2 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 125](Community_125.md) (2 shared connections)
+- [Community 157](Community_157.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 272](Community_272.md) (1 shared connections)
+- [Community 542](Community_542.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/Rtc.hpp`
-- `tests/rtc_bank_logic.cpp`
-- `tests/rtc_elapsed_differential_logic.cpp`
-- `tests/rtc_long_phase_logic.cpp`
-- `tests/rtc_timer_logic.cpp`
-- `tests/rtc_write_only_logic.cpp`
+- `CHANGELOG.md`
+- `docs/CASE_STUDIES.md`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (56%)
-- INFERRED: 47 (44%)
+- EXTRACTED: 35 (49%)
+- INFERRED: 37 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

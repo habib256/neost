@@ -1,22 +1,22 @@
 # Community 89
 
-> 93 nodes
+> 84 nodes
 
 ## Key Concepts
 
-- **Ne2000** (102 connections) — `src/io/Ne2000.hpp`
+- **Ne2000** (91 connections) — `src/io/Ne2000.hpp`
 - **Ne2000.cpp** (34 connections) — `src/io/Ne2000.cpp`
 - **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
 - **.deliverFrame()** (8 connections) — `src/io/Ne2000.hpp`
+- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
 - **.readReg()** (7 connections) — `src/io/Ne2000.hpp`
 - **.setIsr()** (7 connections) — `src/io/Ne2000.hpp`
 - **.writeReg()** (7 connections) — `src/io/Ne2000.hpp`
 - **.remoteDmaWriteByte()** (6 connections) — `src/io/Ne2000.hpp`
 - **Ne2000::transmit()** (6 connections) — `src/io/Ne2000.cpp`
-- **NetBackend** (5 connections) — `src/io/Ne2000.hpp`
-- **.Ne2000()** (5 connections) — `src/io/Ne2000.hpp`
 - **Ne2000::powerCycle()** (5 connections) — `src/io/Ne2000.cpp`
 - **Ne2000::remoteDmaReadByte()** (5 connections) — `src/io/Ne2000.cpp`
+- **NetBackend** (4 connections) — `src/io/Ne2000.hpp`
 - **.loadProm()** (4 connections) — `src/io/Ne2000.hpp`
 - **.page3Write()** (4 connections) — `src/io/Ne2000.hpp`
 - **.localDmaOff()** (4 connections) — `src/io/Ne2000.hpp`
@@ -29,22 +29,21 @@
 - **.page1Read()** (3 connections) — `src/io/Ne2000.hpp`
 - **.page1Write()** (3 connections) — `src/io/Ne2000.hpp`
 - **.page2Read()** (3 connections) — `src/io/Ne2000.hpp`
-- *... and 68 more nodes in this community*
+- *... and 59 more nodes in this community*
 
 ## Relationships
 
-- [Community 290](Community_290.md) (9 shared connections)
+- [Community 40](Community_40.md) (12 shared connections)
 - [Community 405](Community_405.md) (7 shared connections)
 - [Community 291](Community_291.md) (4 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 633](Community_633.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
 - [Community 504](Community_504.md) (1 shared connections)
-- [Community 483](Community_483.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 820](Community_820.md) (1 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 154 (82%)
-- INFERRED: 34 (18%)
+- EXTRACTED: 140 (78%)
+- INFERRED: 39 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

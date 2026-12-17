@@ -1,63 +1,53 @@
 # Community 173
 
-> 29 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.setScheduler()** (12 connections) — `src/io/Scc.hpp`
-- **.setSerialSink()** (9 connections) — `src/io/Scc.hpp`
-- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.BrgEchoRig()** (6 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.BrgControlRig()** (6 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.Rig()** (6 connections) — `tests/scc_serial_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.Rig()** (4 connections) — `tests/selftest_scc.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **Scheduler** (2 connections)
-- **vector** (1 connections)
-- **vector** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- *... and 4 more nodes in this community*
+- **testTouchHold()** (15 connections) — `tests/touch_hold_logic.cpp`
+- **State** (14 connections) — `src/util/TouchHold.hpp`
+- **Holds** (11 connections) — `src/util/TouchHold.hpp`
+- **JoyHold** (10 connections) — `src/util/TouchHold.hpp`
+- **.sample()** (9 connections) — `src/util/TouchHold.hpp`
+- **.frameDone()** (8 connections) — `src/util/TouchHold.hpp`
+- **autofireSeen()** (8 connections) — `tests/touch_hold_logic.cpp`
+- **seenOf200()** (8 connections) — `tests/touch_hold_logic.cpp`
+- **.frameDone()** (6 connections) — `src/util/TouchHold.hpp`
+- **.value()** (5 connections) — `src/util/TouchHold.hpp`
+- **.buttons()** (5 connections) — `src/util/TouchHold.hpp`
+- **.left()** (5 connections) — `src/util/TouchHold.hpp`
+- **.joyBits()** (4 connections) — `src/util/TouchHold.hpp`
+- **.right()** (4 connections) — `src/util/TouchHold.hpp`
+- **.setJoy()** (4 connections) — `src/util/TouchHold.hpp`
+- **padSeenOf200()** (4 connections) — `tests/touch_hold_logic.cpp`
+- **.frameDone()** (3 connections) — `src/util/TouchHold.hpp`
+- **.sample()** (3 connections) — `src/util/TouchHold.hpp`
+- **.drop()** (2 connections) — `src/util/TouchHold.hpp`
+- **.opposite()** (2 connections) — `src/util/TouchHold.hpp`
+- **.tapStart()** (2 connections) — `src/util/TouchHold.hpp`
+- **host** (1 connections) — `src/util/TouchHold.hpp`
+- **minFrames** (1 connections) — `src/util/TouchHold.hpp`
+- **out** (1 connections) — `src/util/TouchHold.hpp`
+- **pending** (1 connections) — `src/util/TouchHold.hpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 175](Community_175.md) (11 shared connections)
-- [Community 85](Community_85.md) (8 shared connections)
-- [Community 483](Community_483.md) (4 shared connections)
-- [Community 230](Community_230.md) (4 shared connections)
-- [Community 464](Community_464.md) (2 shared connections)
-- [Community 551](Community_551.md) (2 shared connections)
-- [Community 289](Community_289.md) (2 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
-- [Community 707](Community_707.md) (1 shared connections)
-- [Community 642](Community_642.md) (1 shared connections)
-- [Community 369](Community_369.md) (1 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `tests/scc_echo_brg_config_logic.cpp`
-- `tests/scc_echo_brg_control_logic.cpp`
-- `tests/scc_serial_logic.cpp`
-- `tests/selftest_scc.cpp`
+- `src/util/TouchHold.hpp`
+- `tests/touch_hold_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (58%)
-- INFERRED: 31 (42%)
+- EXTRACTED: 41 (54%)
+- INFERRED: 35 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

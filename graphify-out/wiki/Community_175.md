@@ -1,71 +1,66 @@
 # Community 175
 
-> 57 nodes
+> 48 nodes
 
 ## Key Concepts
 
-- **.read8()** (43 connections) — `src/io/Scc.hpp`
-- **.write8()** (39 connections) — `src/io/Scc.hpp`
-- **testSccAutoEcho()** (17 connections) — `tests/scc_auto_echo_logic.cpp`
-- **testSccRxParity()** (15 connections) — `tests/scc_rx_parity_logic.cpp`
-- **testSccExtStatus()** (14 connections) — `tests/scc_ext_status_logic.cpp`
-- **.serialize()** (13 connections) — `src/io/Scc.hpp`
-- **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **testSccRxErrorIrq()** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **testSccBreakStatus()** (10 connections) — `tests/scc_break_status_logic.cpp`
-- **testSccEomReset()** (10 connections) — `tests/scc_eom_reset_logic.cpp`
-- **PriorityRig** (9 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.read8Slow()** (29 connections) — `src/core/Bus.hpp`
+- **.normalizeAddress()** (27 connections) — `src/core/Bus.hpp`
+- **.busFault()** (23 connections) — `src/core/Bus.hpp`
+- **.peek8()** (21 connections) — `src/core/Bus.hpp`
+- **.write8Slow()** (20 connections) — `src/core/Bus.hpp`
+- **.wide32()** (20 connections) — `src/core/Bus.hpp`
+- **.peekMapped8()** (17 connections) — `src/core/Bus.hpp`
+- **.busFaultN()** (15 connections) — `src/core/Bus.hpp`
+- **.busFaultNSlow()** (13 connections) — `src/core/Bus.hpp`
+- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
+- **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
+- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
+- **.addressMask()** (10 connections) — `src/core/Bus.hpp`
+- **drawBitmapExplorer()** (10 connections) — `src/gui/DebugWindows.cpp`
+- **.heatNoteHostRange()** (9 connections) — `src/core/Bus.hpp`
+- **.protectedBusCycle()** (9 connections) — `src/core/Bus.hpp`
+- **.cartPortSelect()** (9 connections) — `src/core/Bus.hpp`
+- **Bus::heatLocate()** (9 connections) — `src/core/Bus.cpp`
+- **.novaEnabled()** (9 connections) — `src/core/Bus.hpp`
+- **.novaIoSelect()** (9 connections) — `src/core/Bus.hpp`
+- **.novaMemorySelect()** (9 connections) — `src/core/Bus.hpp`
+- **7. Le 68030 du TT et du Falcon (2026-12-04)** (9 connections) — `docs/PERFORMANCE.md`
+- **.heatNoteAccess()** (8 connections) — `src/core/Bus.hpp`
 - **Bus::runTtSccDma()** (8 connections) — `src/core/Bus.cpp`
-- **.irqActive()** (8 connections) — `src/io/Scc.hpp`
-- **testSccEchoBrgConfig()** (8 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **ExtendedRig** (7 connections) — `tests/scc_extended_read_logic.cpp`
-- **testSccStatusModes()** (7 connections) — `tests/scc_status_modes_logic.cpp`
-- **testSccSync()** (6 connections) — `tests/scc_sync_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_extended_read_logic.cpp`
-- **.pending()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.vector()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- *... and 32 more nodes in this community*
+- **drawHexViewer()** (8 connections) — `src/gui/DebugWindows.cpp`
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 85](Community_85.md) (26 shared connections)
-- [Community 483](Community_483.md) (21 shared connections)
-- [Community 592](Community_592.md) (15 shared connections)
-- [Community 173](Community_173.md) (11 shared connections)
-- [Community 574](Community_574.md) (9 shared connections)
-- [Community 585](Community_585.md) (7 shared connections)
-- [Community 642](Community_642.md) (7 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 230](Community_230.md) (5 shared connections)
-- [Community 551](Community_551.md) (4 shared connections)
-- [Community 707](Community_707.md) (4 shared connections)
-- [Community 289](Community_289.md) (4 shared connections)
+- [Community 14](Community_14.md) (35 shared connections)
+- [Community 9](Community_9.md) (32 shared connections)
+- [Community 157](Community_157.md) (19 shared connections)
+- [Community 405](Community_405.md) (18 shared connections)
+- [Community 27](Community_27.md) (11 shared connections)
+- [Community 81](Community_81.md) (8 shared connections)
+- [Community 18](Community_18.md) (7 shared connections)
+- [Community 281](Community_281.md) (5 shared connections)
+- [Community 51](Community_51.md) (4 shared connections)
+- [Community 200](Community_200.md) (3 shared connections)
+- [Community 745](Community_745.md) (3 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
+- `docs/PERFORMANCE.md`
 - `src/core/Bus.cpp`
-- `src/io/Scc.hpp`
-- `tests/scc_ack_priority_logic.cpp`
-- `tests/scc_auto_echo_logic.cpp`
-- `tests/scc_break_status_logic.cpp`
-- `tests/scc_echo_brg_config_logic.cpp`
-- `tests/scc_eom_reset_logic.cpp`
-- `tests/scc_ext_status_logic.cpp`
-- `tests/scc_extended_read_logic.cpp`
-- `tests/scc_rx_error_irq_logic.cpp`
-- `tests/scc_rx_parity_logic.cpp`
-- `tests/scc_status_modes_logic.cpp`
-- `tests/scc_sync_logic.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/gui/DebugWindows.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 111 (46%)
-- INFERRED: 130 (54%)
+- EXTRACTED: 97 (31%)
+- INFERRED: 215 (69%)
 - AMBIGUOUS: 0 (0%)
 
 ---

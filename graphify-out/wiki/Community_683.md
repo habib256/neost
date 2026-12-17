@@ -1,36 +1,29 @@
 # Community 683
 
-> 12 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **check_hog_park.py** (10 connections) — `tools/check_hog_park.py`
-- **hog_prg()** (8 connections) — `tools/check_hog_park.py`
-- **main()** (7 connections) — `tools/check_hog_park.py`
-- **run()** (5 connections) — `tools/check_hog_park.py`
-- **hashes()** (2 connections) — `tools/check_hog_park.py`
-- **Path** (2 connections)
-- **mvb()** (1 connections) — `tools/check_hog_park.py`
-- **mvl()** (1 connections) — `tools/check_hog_park.py`
-- **mvw()** (1 connections) — `tools/check_hog_park.py`
-- **check()** (1 connections) — `tools/check_hog_park.py`
-- **CompletedProcess** (1 connections)
-- **PRG superviseur : blit HOG xcount×ycount mots, puis compteur en $600.** (1 connections) — `tools/check_hog_park.py`
+- **utcOffset()** (7 connections) — `src/core/NfHostFs.cpp`
+- **.dateTime()** (6 connections) — `src/core/NfHostFs.cpp`
+- **hostLocalTime()** (5 connections) — `src/core/NfHostFs.cpp`
+- **time_t** (5 connections)
+- **hostUtcOffset()** (4 connections) — `src/core/NfHostFs.cpp`
+- **packDosTime()** (4 connections) — `src/core/NfHostFs.cpp`
+- **tm** (2 connections)
 
 ## Relationships
 
-- [Community 565](Community_565.md) (5 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
+- [Community 79](Community_79.md) (8 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_hog_park.py`
+- `src/core/NfHostFs.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
+- EXTRACTED: 21 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

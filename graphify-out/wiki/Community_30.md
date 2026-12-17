@@ -33,14 +33,16 @@
 
 ## Relationships
 
-- [Community 565](Community_565.md) (17 shared connections)
-- [Community 32](Community_32.md) (11 shared connections)
-- [Community 3](Community_3.md) (9 shared connections)
-- [Community 38](Community_38.md) (8 shared connections)
-- [Community 244](Community_244.md) (8 shared connections)
+- [Community 32](Community_32.md) (23 shared connections)
+- [Community 39](Community_39.md) (8 shared connections)
+- [Community 3](Community_3.md) (6 shared connections)
+- [Community 565](Community_565.md) (5 shared connections)
+- [Community 42](Community_42.md) (5 shared connections)
+- [Community 19](Community_19.md) (3 shared connections)
+- [Community 38](Community_38.md) (3 shared connections)
 - [Community 204](Community_204.md) (1 shared connections)
 - [Community 61](Community_61.md) (1 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
@@ -55,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 196 (84%)
-- INFERRED: 37 (16%)
+- EXTRACTED: 191 (82%)
+- INFERRED: 42 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

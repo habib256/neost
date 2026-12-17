@@ -1,6 +1,6 @@
 # Machine
 
-> God node · 347 connections · `src/core/Machine.hpp`
+> God node · 348 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
@@ -47,24 +47,24 @@
 - Machine::wireCrossbar() `EXTRACTED`
 - .saveState() `EXTRACTED`
 - .loadStateBody_() `EXTRACTED`
+- .loadState() `EXTRACTED`
 - .loadStateWithMedia() `EXTRACTED`
 - .mouseEvent() `EXTRACTED`
-- .loadState() `EXTRACTED`
 - .appendMediaState_() `EXTRACTED`
 - .parkedInInstruction() `EXTRACTED`
 - .scheduleFrameEvents() `EXTRACTED`
-- .retargetTimerB() `EXTRACTED`
 - .runFrame() `EXTRACTED`
-- *…and 157 more `method` connection(s) not listed (lowest-degree first to go)*
+- .retargetTimerB() `EXTRACTED`
+- *…and 158 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - loadContent() `INFERRED`
 - MachineType `EXTRACTED`
 - EscpPrinter `EXTRACTED`
 - testTosImageLoad() `INFERRED`
-- CartridgeKey `EXTRACTED`
 - PortDevices `EXTRACTED`
 - main() `INFERRED`
+- CartridgeKey `EXTRACTED`
 - runDueFrames() `INFERRED`
 - EmuFiber `EXTRACTED`
 - retro_run() `INFERRED`
@@ -73,11 +73,11 @@
 - PsgAdcTap `EXTRACTED`
 - stepTimes() `INFERRED`
 - adoptStateMachine() `INFERRED`
-- FalconAudio `EXTRACTED`
 - testHostileStates() `INFERRED`
 - testDataCycle030() `INFERRED`
 - testDataCycleNested030() `INFERRED`
 - string `EXTRACTED`
+- FalconAudio `EXTRACTED`
 - *…and 63 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---

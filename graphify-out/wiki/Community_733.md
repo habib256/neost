@@ -1,46 +1,27 @@
 # Community 733
 
-> 17 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Rig** (17 connections) — `tests/ikbd_response_logic.cpp`
-- **.load()** (6 connections) — `tests/ikbd_response_logic.cpp`
-- **.save()** (5 connections) — `tests/ikbd_response_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.ready()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.due()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.froggies()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **vector** (2 connections)
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **Layout** (5 connections) — `src/gui/Panels.hpp`
+- **icon** (1 connections) — `src/gui/Panels.hpp`
+- **id** (1 connections) — `src/gui/Panels.hpp`
+- **label** (1 connections) — `src/gui/Panels.hpp`
+- **tip** (1 connections) — `src/gui/Panels.hpp`
 
 ## Relationships
 
-- [Community 230](Community_230.md) (3 shared connections)
-- [Community 592](Community_592.md) (3 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 483](Community_483.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
-- [Community 193](Community_193.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_response_logic.cpp`
+- `src/gui/Panels.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (69%)
-- INFERRED: 10 (31%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

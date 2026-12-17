@@ -1,52 +1,43 @@
 # Community 485
 
-> 37 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **render_shaders.py** (25 connections) — `tools/render_shaders.py`
-- **slang_to_glsl.py** (15 connections) — `tools/slang_to_glsl.py`
-- **main()** (11 connections) — `tools/render_shaders.py`
-- **expand()** (8 connections) — `tools/slang_to_glsl.py`
-- **generate()** (7 connections) — `tools/slang_to_glsl.py`
-- **Pass** (6 connections) — `tools/slang_to_glsl.py`
-- **read_preset()** (6 connections) — `tools/render_shaders.py`
-- **render_glsl()** (6 connections) — `tools/render_shaders.py`
-- **slang_program()** (6 connections) — `tools/render_shaders.py`
-- **parse_slangp()** (6 connections) — `tools/slang_to_glsl.py`
-- **translate_pass()** (6 connections) — `tools/slang_to_glsl.py`
-- **render_slang()** (5 connections) — `tools/render_shaders.py`
-- **translate_preset()** (5 connections) — `tools/slang_to_glsl.py`
-- **parameter_defaults()** (4 connections) — `tools/render_shaders.py`
-- **pass_sizes()** (4 connections) — `tools/render_shaders.py`
-- **glsl_program()** (3 connections) — `tools/render_shaders.py`
-- **set_uniform()** (3 connections) — `tools/render_shaders.py`
-- **test_card()** (3 connections) — `tools/render_shaders.py`
-- **main()** (3 connections) — `tools/slang_to_glsl.py`
-- **sampler_glue()** (3 connections) — `tools/slang_to_glsl.py`
-- **make_context()** (2 connections) — `tools/render_shaders.py`
-- **next_pow2()** (2 connections) — `tools/render_shaders.py`
-- **preset_paths()** (2 connections) — `tools/render_shaders.py`
-- **pot_tex()** (2 connections) — `tools/render_shaders.py`
-- **.__init__()** (2 connections) — `tools/slang_to_glsl.py`
-- *... and 12 more nodes in this community*
+- **.write()** (11 connections) — `src/io/FalconNvram.hpp`
+- **.read()** (8 connections) — `src/io/FalconNvram.hpp`
+- **.internal()** (7 connections) — `src/io/FalconNvram.hpp`
+- **.userCopy()** (7 connections) — `src/io/FalconNvram.hpp`
+- **Rtc** (7 connections)
+- **.setInternal()** (6 connections) — `src/io/FalconNvram.hpp`
+- **DateTime** (5 connections)
+- **.rdFalconNvram()** (4 connections) — `src/core/Bus.hpp`
+- **.wrFalconNvram()** (4 connections) — `src/core/Bus.hpp`
+- **.restartSecond()** (3 connections) — `src/io/Rtc.hpp`
+- **.select()** (3 connections) — `src/io/FalconNvram.hpp`
+- **.secondCycles()** (3 connections) — `src/io/Rtc.hpp`
+- **.running()** (2 connections) — `src/io/FalconNvram.hpp`
 
 ## Relationships
 
-- [Community 565](Community_565.md) (18 shared connections)
-- [Community 38](Community_38.md) (6 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
+- [Community 177](Community_177.md) (10 shared connections)
+- [Community 406](Community_406.md) (9 shared connections)
+- [Community 116](Community_116.md) (7 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 531](Community_531.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/render_shaders.py`
-- `tools/slang_to_glsl.py`
+- `src/core/Bus.hpp`
+- `src/io/FalconNvram.hpp`
+- `src/io/Rtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 92 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 31 (61%)
+- INFERRED: 20 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

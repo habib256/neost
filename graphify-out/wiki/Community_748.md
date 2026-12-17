@@ -1,32 +1,27 @@
 # Community 748
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **testAvi()** (10 connections) — `tests/media_ui_logic.cpp`
-- **le32()** (4 connections) — `tests/media_ui_logic.cpp`
-- **tag()** (4 connections) — `tests/media_ui_logic.cpp`
-- **.frames()** (2 connections) — `src/util/AviWriter.hpp`
-- **size_t** (2 connections)
-- **vector** (2 connections)
+- **ReplayTests** (5 connections) — `tools/check_suite_result.py`
+- **.invoke()** (4 connections) — `tools/check_suite_result.py`
+- **.test_failure_commands_replay_only_the_failed_steps()** (2 connections) — `tools/check_suite_result.py`
+- **.test_gui_image_regenerates_its_input()** (2 connections) — `tools/check_suite_result.py`
+- **.test_ids_are_unique_and_safe_to_paste()** (1 connections) — `tools/check_suite_result.py`
 
 ## Relationships
 
-- [Community 325](Community_325.md) (4 shared connections)
-- [Community 633](Community_633.md) (3 shared connections)
-- [Community 349](Community_349.md) (2 shared connections)
-- [Community 658](Community_658.md) (1 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
 
 ## Source Files
 
-- `src/util/AviWriter.hpp`
-- `tests/media_ui_logic.cpp`
+- `tools/check_suite_result.py`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (71%)
-- INFERRED: 5 (29%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

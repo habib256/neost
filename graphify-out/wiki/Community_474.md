@@ -1,56 +1,57 @@
 # Community 474
 
-> 61 nodes
+> 59 nodes
 
 ## Key Concepts
 
 - **.reconfigure()** (52 connections) — `src/core/Machine.hpp`
 - **Machine::Machine()** (25 connections) — `src/core/Machine.cpp`
-- **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
 - **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
-- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
+- **.frameCycles()** (14 connections) — `src/core/Machine.hpp`
 - **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
-- **.frameCycles()** (13 connections) — `src/core/Machine.hpp`
-- **.loadTos()** (12 connections) — `src/core/Bus.hpp`
 - **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
 - **machineHasBlitter()** (11 connections) — `src/core/MachineType.hpp`
-- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
-- **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
-- **machineSummary()** (10 connections) — `src/gui/MachineSummary.hpp`
-- **size_t** (10 connections)
 - **machineHasScc()** (9 connections) — `src/core/MachineType.hpp`
-- **tosUnsupportedMachine()** (9 connections) — `src/core/MachineType.hpp`
+- **produceAudioFrame()** (9 connections) — `src/web/main_web.cpp`
 - **.applyAudioPath()** (8 connections) — `src/core/Machine.hpp`
 - **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **2. Plan mémoire figé** (8 connections) — `docs/HYPOTHESES_ST.md`
-- **.falconAudio()** (6 connections) — `src/core/Machine.hpp`
-- **.setHpfBypass()** (6 connections) — `src/core/YM2149.hpp`
-- **tosHeaderVersion()** (6 connections) — `src/core/MachineType.hpp`
-- **testRamDisplay()** (6 connections) — `tests/selftest_logic.cpp`
-- **string** (6 connections)
-- **Audit Hatari, 10ᵉ passe : le banc Super Hang-On, la chaîne son STE et sa chasse, en détail (2026-08-06/07)** (6 connections) — `CHANGELOG.md`
-- *... and 36 more nodes in this community*
+- **4. Ce qui RESTE — l'angle « précision cycle »** (8 connections) — `docs/CYCLE_ACCURACY.md`
+- **.falconAudio()** (7 connections) — `src/core/Machine.hpp`
+- **Audit Hatari, 10ᵉ passe : le banc Super Hang-On, la chaîne son STE et sa chasse, en détail (2026-08-06/07)** (7 connections) — `CHANGELOG.md`
+- **.setFalconCpu()** (5 connections) — `src/core/Cpu68k.hpp`
+- **.iack()** (5 connections) — `src/io/Mfp.hpp`
+- **Bus::buildIoFault()** (5 connections) — `src/core/Bus.cpp`
+- **.syncFrameEnd_()** (5 connections) — `src/core/Machine.hpp`
+- **produceAudioFrame()** (5 connections) — `src/android/main_android.cpp`
+- **machineHasCrossbar()** (5 connections) — `src/core/MachineType.hpp`
+- **machineHasDsp()** (5 connections) — `src/core/MachineType.hpp`
+- **drawNetworkPage()** (5 connections) — `src/gui/MediaPages.cpp`
+- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **2026-11-27 — Restes de la chasse : TAI au RESET, états forgés, web, fuzz des archives** (5 connections) — `CHANGELOG.md`
+- **15. E/S : imprimante, joypads, joysticks — `Machine.cpp`, `StePads.hpp`, `JoystickInput.hpp` ↔ `psg.c`, `printer.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (38 shared connections)
-- [Community 14](Community_14.md) (26 shared connections)
-- [Community 10](Community_10.md) (25 shared connections)
-- [Community 757](Community_757.md) (16 shared connections)
-- [Community 736](Community_736.md) (14 shared connections)
-- [Community 27](Community_27.md) (11 shared connections)
-- [Community 9](Community_9.md) (8 shared connections)
-- [Community 574](Community_574.md) (6 shared connections)
-- [Community 71](Community_71.md) (5 shared connections)
-- [Community 37](Community_37.md) (4 shared connections)
-- [Community 165](Community_165.md) (4 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
+- [Community 10](Community_10.md) (20 shared connections)
+- [Community 51](Community_51.md) (15 shared connections)
+- [Community 6](Community_6.md) (13 shared connections)
+- [Community 736](Community_736.md) (10 shared connections)
+- [Community 27](Community_27.md) (10 shared connections)
+- [Community 9](Community_9.md) (10 shared connections)
+- [Community 14](Community_14.md) (9 shared connections)
+- [Community 757](Community_757.md) (8 shared connections)
+- [Community 54](Community_54.md) (6 shared connections)
+- [Community 13](Community_13.md) (6 shared connections)
+- [Community 70](Community_70.md) (4 shared connections)
+- [Community 121](Community_121.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/HYPOTHESES_ST.md`
+- `docs/CYCLE_ACCURACY.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
 - `src/android/main_android.cpp`
 - `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
@@ -60,14 +61,16 @@
 - `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
 - `src/core/YM2149.hpp`
-- `src/gui/MachineSummary.hpp`
+- `src/gui/MediaPages.cpp`
+- `src/io/Mfp.hpp`
+- `src/io/Scc.hpp`
 - `src/libretro/neost_libretro.cpp`
-- `tests/selftest_logic.cpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 128 (40%)
-- INFERRED: 191 (60%)
+- EXTRACTED: 107 (41%)
+- INFERRED: 152 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

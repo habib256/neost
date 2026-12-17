@@ -1,59 +1,55 @@
 # Community 113
 
-> 49 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **Core** (44 connections) — `tools/libretro_frontend.py`
-- **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
-- **case_installed_hard_disks()** (13 connections) — `tools/run_libretro.py`
-- **sandbox()** (13 connections) — `tools/run_libretro.py`
-- **.load()** (12 connections) — `tools/libretro_frontend.py`
-- **.run()** (12 connections) — `tools/libretro_frontend.py`
-- **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
-- **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
-- **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
-- **.close()** (8 connections) — `tools/libretro_frontend.py`
-- **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
-- **free_program()** (7 connections) — `tools/run_libretro.py`
-- **AvInfo** (6 connections) — `tools/libretro_frontend.py`
-- **.load_state()** (6 connections) — `tools/libretro_frontend.py`
-- **.save_state()** (6 connections) — `tools/libretro_frontend.py`
-- **child()** (6 connections) — `tools/libretro_fuzz.py`
-- **Log** (5 connections) — `tools/libretro_fuzz.py`
-- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
-- **bars_program()** (5 connections) — `tools/run_libretro.py`
-- **case_av_query_after_frequency_change()** (4 connections) — `tools/run_libretro.py`
-- **.key()** (3 connections) — `tools/libretro_frontend.py`
-- **.ram()** (3 connections) — `tools/libretro_frontend.py`
-- **.set_option()** (3 connections) — `tools/libretro_frontend.py`
-- **.tap()** (3 connections) — `tools/libretro_frontend.py`
-- **.touch()** (3 connections) — `tools/libretro_frontend.py`
-- *... and 24 more nodes in this community*
+- **state_** (42 connections) — `src/core/NfHostFs.hpp`
+- **.move()** (22 connections) — `src/core/NfHostFs.cpp`
+- **.mutation()** (21 connections) — `src/core/NfHostFs.cpp`
+- **.openFile()** (13 connections) — `src/core/NfHostFs.cpp`
+- **Fd** (12 connections) — `src/core/NfHostFs.cpp`
+- **NativeHandle** (10 connections) — `src/core/NfHostFs.cpp`
+- **.editable()** (9 connections) — `src/core/NfHostFs.cpp`
+- **.parentOf()** (8 connections) — `src/core/NfHostFs.cpp`
+- **.openDirectory()** (7 connections) — `src/core/NfHostFs.cpp`
+- **.truncate()** (7 connections) — `src/core/NfHostFs.cpp`
+- **.detach()** (6 connections) — `src/core/NfHostFs.cpp`
+- **hostOpenAt()** (6 connections) — `src/core/NfHostFs.cpp`
+- **.Fd()** (4 connections) — `src/core/NfHostFs.cpp`
+- **hostAfterAppend()** (4 connections) — `src/core/NfHostFs.cpp`
+- **subtree()** (4 connections) — `src/core/NfHostFs.cpp`
+- **.operator=()** (3 connections) — `src/core/NfHostFs.cpp`
+- **.~Fd()** (2 connections) — `src/core/NfHostFs.cpp`
+- **HostOffset** (2 connections) — `src/core/NfHostFs.cpp`
+- **.State()** (1 connections) — `src/core/NfHostFs.cpp`
+- **unordered_map** (1 connections)
+- **mode_t** (1 connections)
+- **val** (1 connections) — `src/core/NfHostFs.cpp`
+- **cookies** (1 connections) — `src/core/NfHostFs.cpp`
+- **dev** (1 connections) — `src/core/NfHostFs.cpp`
+- **devDriver** (1 connections) — `src/core/NfHostFs.cpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (16 shared connections)
-- [Community 39](Community_39.md) (9 shared connections)
-- [Community 65](Community_65.md) (9 shared connections)
-- [Community 38](Community_38.md) (8 shared connections)
-- [Community 80](Community_80.md) (7 shared connections)
-- [Community 252](Community_252.md) (7 shared connections)
-- [Community 182](Community_182.md) (5 shared connections)
-- [Community 248](Community_248.md) (4 shared connections)
-- [Community 778](Community_778.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
+- [Community 79](Community_79.md) (61 shared connections)
+- [Community 62](Community_62.md) (13 shared connections)
+- [Community 256](Community_256.md) (3 shared connections)
+- [Community 655](Community_655.md) (2 shared connections)
+- [Community 2](Community_2.md) (1 shared connections)
+- [Community 537](Community_537.md) (1 shared connections)
+- [Community 683](Community_683.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_frontend.py`
-- `tools/libretro_fuzz.py`
-- `tools/run_libretro.py`
+- `src/core/NfHostFs.cpp`
+- `src/core/NfHostFs.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 108 (70%)
-- INFERRED: 47 (30%)
+- EXTRACTED: 129 (92%)
+- INFERRED: 11 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

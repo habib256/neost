@@ -1,12 +1,13 @@
 # Community 100
 
-> 34 nodes
+> 35 nodes
 
 ## Key Concepts
 
 - **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
 - **FileDialog.cpp** (15 connections) — `src/gui/FileDialog.cpp`
 - **openNative()** (7 connections) — `src/gui/FileDialog.cpp`
+- **EmuFiber.hpp** (7 connections) — `src/core/EmuFiber.hpp`
 - **windows** (7 connections)
 - **FileDialog.hpp** (6 connections) — `src/gui/FileDialog.hpp`
 - **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
@@ -28,23 +29,22 @@
 - **FileDialog_mac.mm** (2 connections) — `src/gui/FileDialog_mac.mm`
 - **emscripten** (2 connections)
 - **Module** (1 connections)
-- **neost_jspi_park** (1 connections)
-- *... and 9 more nodes in this community*
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 59](Community_59.md) (9 shared connections)
+- [Community 59](Community_59.md) (11 shared connections)
+- [Community 757](Community_757.md) (7 shared connections)
+- [Community 405](Community_405.md) (7 shared connections)
 - [Community 633](Community_633.md) (6 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
 - [Community 64](Community_64.md) (2 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
-- [Community 483](Community_483.md) (2 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
-- [Community 470](Community_470.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 - [Community 196](Community_196.md) (1 shared connections)
 - [Community 304](Community_304.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 263](Community_263.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 79 (96%)
-- INFERRED: 3 (4%)
+- EXTRACTED: 85 (97%)
+- INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

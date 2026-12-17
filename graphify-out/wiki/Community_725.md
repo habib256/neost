@@ -1,28 +1,27 @@
 # Community 725
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Stats** (7 connections) — `src/net/MidiRing.hpp`
-- **accepted** (1 connections) — `src/net/MidiRing.hpp`
-- **duplicate** (1 connections) — `src/net/MidiRing.hpp`
-- **foreign** (1 connections) — `src/net/MidiRing.hpp`
-- **lost** (1 connections) — `src/net/MidiRing.hpp`
-- **malformed** (1 connections) — `src/net/MidiRing.hpp`
-- **overflow** (1 connections) — `src/net/MidiRing.hpp`
+- **Monitor** (6 connections) — `src/core/Videl.hpp`
+- **Mono** (1 connections) — `src/core/Videl.hpp`
+- **Rgb** (1 connections) — `src/core/Videl.hpp`
+- **Tv** (1 connections) — `src/core/Videl.hpp`
+- **Vga** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 176](Community_176.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 170](Community_170.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.hpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

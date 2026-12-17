@@ -1,43 +1,34 @@
 # Community 642
 
-> 13 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **testSccSerial()** (19 connections) — `tests/scc_serial_logic.cpp`
-- **Rig** (11 connections) — `tests/scc_serial_logic.cpp`
-- **scc_serial_logic.cpp** (6 connections) — `tests/scc_serial_logic.cpp`
-- **.rr()** (4 connections) — `tests/scc_serial_logic.cpp`
-- **.wr()** (4 connections) — `tests/scc_serial_logic.cpp`
-- **.arm()** (3 connections) — `tests/scc_serial_logic.cpp`
-- **main()** (2 connections) — `tests/scc_serial_logic.cpp`
+- **archive_total_logic.cpp** (13 connections) — `tests/archive_total_logic.cpp`
+- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
+- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
+- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
+- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
+- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
+- **size_t** (1 connections)
+- **string** (1 connections)
 - **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **output** (1 connections) — `tests/scc_serial_logic.cpp`
-- **scc** (1 connections) — `tests/scc_serial_logic.cpp`
-- **sched** (1 connections) — `tests/scc_serial_logic.cpp`
 
 ## Relationships
 
-- [Community 175](Community_175.md) (7 shared connections)
-- [Community 230](Community_230.md) (3 shared connections)
-- [Community 483](Community_483.md) (3 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
-- [Community 173](Community_173.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 193](Community_193.md) (1 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 633](Community_633.md) (2 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_serial_logic.cpp`
+- `tests/archive_total_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (53%)
-- INFERRED: 18 (47%)
+- EXTRACTED: 23 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

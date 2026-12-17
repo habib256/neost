@@ -1,6 +1,6 @@
 # Community 480
 
-> 21 nodes
+> 20 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,6 @@
 - **Relevés recueillis dans les fils (2026-12-10)** (3 connections) — `docs/HARDWARE_SOURCES.md`
 - **Le son : loi de volume YM et fréquence DMA** (2 connections) — `docs/HARDWARE_SOURCES.md`
 - **Les captures OSSC des bordures d'overscan** (2 connections) — `docs/HARDWARE_SOURCES.md`
-- **Sources et usages dans NeoST** (2 connections) — `docs/HARDWARE_SOURCES.md`
 - **Autres tests du blitter, relevés sur le fer** (1 connections) — `docs/HARDWARE_SOURCES.md`
 - **Ce qui manque presque partout : le binaire, la licence ou le fer** (1 connections) — `docs/HARDWARE_SOURCES.md`
 - **CENTEK, GemBench et les notes de crossbar.c** (1 connections) — `docs/HARDWARE_SOURCES.md`
@@ -28,9 +27,9 @@
 
 ## Relationships
 
-- [Community 574](Community_574.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 382](Community_382.md) (1 shared connections)
 
 ## Source Files
 
@@ -38,8 +37,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 21 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 21 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

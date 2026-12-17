@@ -1,49 +1,53 @@
 # Community 383
 
-> 19 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **string** (12 connections)
-- **.plugPort()** (11 connections) — `src/core/Machine.hpp`
-- **prepareData()** (9 connections) — `src/android/main_android.cpp`
-- **loadDongles()** (8 connections) — `src/android/main_android.cpp`
-- **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
-- **currentDongles()** (7 connections) — `src/android/main_android.cpp`
-- **Machine** (7 connections)
-- **saveDongles()** (6 connections) — `src/android/main_android.cpp`
-- **copyAsset()** (5 connections) — `src/android/main_android.cpp`
-- **readAsset()** (5 connections) — `src/android/main_android.cpp`
-- **readSmallFile()** (5 connections) — `src/android/main_android.cpp`
-- **saveHw()** (4 connections) — `src/android/main_android.cpp`
-- **saveRomChoice()** (4 connections) — `src/android/main_android.cpp`
-- **fileSize()** (3 connections) — `src/android/main_android.cpp`
-- **importDir()** (3 connections) — `src/android/main_android.cpp`
-- **fnv1a()** (2 connections) — `src/android/main_android.cpp`
-- **vector** (2 connections)
-- **Port** (1 connections)
-- **Device** (1 connections)
+- **.videl()** (25 connections) — `src/core/Bus.hpp`
+- **.presentVidelFrame()** (13 connections) — `src/core/Shifter.hpp`
+- **Shifter::videlFrameShown()** (10 connections) — `src/core/Shifter.cpp`
+- **pixelUnits()** (9 connections) — `src/core/Shifter.cpp`
+- **VidelPixelUnits** (4 connections) — `src/core/Shifter.cpp`
+- **.pictureHeight()** (4 connections) — `src/core/Videl.hpp`
+- **.rdVidel()** (3 connections) — `src/core/Bus.hpp`
+- **.videlLiveLines()** (3 connections) — `src/core/Shifter.hpp`
+- **.videlStartLine()** (3 connections) — `src/core/Shifter.hpp`
+- **.hasPicture()** (3 connections) — `src/core/Videl.hpp`
+- **.falconMonitorType()** (2 connections) — `src/core/Bus.hpp`
+- **.blankVidelFrame()** (2 connections) — `src/core/Shifter.hpp`
+- **.framePixelCycles()** (2 connections) — `src/core/Videl.hpp`
+- **Videl** (2 connections)
+- **Videl** (1 connections)
+- **x** (1 connections) — `src/core/Shifter.cpp`
+- **y** (1 connections) — `src/core/Shifter.cpp`
 
 ## Relationships
 
-- [Community 541](Community_541.md) (16 shared connections)
-- [Community 70](Community_70.md) (13 shared connections)
-- [Community 51](Community_51.md) (4 shared connections)
-- [Community 236](Community_236.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
-- [Community 820](Community_820.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
+- [Community 170](Community_170.md) (11 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 5](Community_5.md) (5 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 52](Community_52.md) (4 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 82](Community_82.md) (4 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 138](Community_138.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/main_android.cpp`
-- `src/core/Machine.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 61 (86%)
-- INFERRED: 10 (14%)
+- EXTRACTED: 28 (41%)
+- INFERRED: 41 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

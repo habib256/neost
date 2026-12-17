@@ -1,6 +1,6 @@
 # Community 255
 
-> 20 nodes
+> 19 nodes
 
 ## Key Concepts
 
@@ -20,18 +20,18 @@
 - **.setUpClass()** (2 connections) — `tools/test_timing_oracle.py`
 - **near()** (1 connections) — `tools/run_heatmap_gestures.py`
 - **near()** (1 connections) — `tools/run_heatmap_gestures.py`
-- **menu()** (1 connections) — `tools/run_heatmap_gestures.py`
 - **submenu()** (1 connections) — `tools/run_heatmap_gestures.py`
 - **Lot 6 : trackpad, AZERTY, ancrage et taille, chaque bouton cliqué à sa place,…** (1 connections) — `tools/run_heatmap_gestures.py`
 - **opt=C<cum>S<show>F<fade>W<row>:<12 bascules> (cf. optCode, HeatMapHarness.cpp).** (1 connections) — `tools/run_heatmap_gestures.py`
 
 ## Relationships
 
-- [Community 565](Community_565.md) (4 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
 - [Community 327](Community_327.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
 
 ## Source Files
 

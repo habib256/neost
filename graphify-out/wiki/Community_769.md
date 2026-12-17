@@ -1,27 +1,25 @@
 # Community 769
 
-> 2 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **.setDmaFixture()** (3 connections) — `src/io/Fdc.hpp`
-- **LE MEGASTE AU BANC FIELD SERVICE — suite Q 12/12, l'objectif de tête du TODO est ATTEINT (2026-08-27)** (2 connections) — `CHANGELOG.md`
+- **toHost()** (3 connections) — `src/core/NfCharset.hpp`
+- **string** (1 connections)
+- **string_view** (1 connections)
 
 ## Relationships
 
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Fdc.hpp`
+- `src/core/NfCharset.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (50%)
-- INFERRED: 2 (50%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

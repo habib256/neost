@@ -1,78 +1,78 @@
 # Community 71
 
-> 156 nodes
+> 133 nodes
 
 ## Key Concepts
 
-- **.runTo()** (110 connections) — `src/core/Scheduler.hpp`
-- **Blitter** (65 connections) — `src/core/Blitter.hpp`
-- **.now()** (38 connections) — `src/core/Scheduler.hpp`
-- **Blitter.cpp** (31 connections) — `src/core/Blitter.cpp`
-- **.write8()** (25 connections) — `src/core/DmaSound.hpp`
-- **testDmaSoundMono()** (25 connections) — `tests/dmasound_mono_logic.cpp`
+- **Blitter** (57 connections) — `src/core/Blitter.hpp`
+- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
 - **.addBusWaitCycles()** (15 connections) — `src/core/Cpu68k.hpp`
-- **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.reset()** (14 connections) — `src/core/Blitter.hpp`
-- **.Rig()** (14 connections) — `tests/blitter_rmw_logic.cpp`
 - **Refermés** (14 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.billCycles()** (13 connections) — `src/core/Blitter.hpp`
 - **Cartographie Hatari ↔ NeoST — audit de correspondance** (13 connections) — `docs/HATARI_MAPPING.md`
-- **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
-- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
-- **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
+- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
+- **.onSlice()** (11 connections) — `src/core/Blitter.hpp`
 - **8. Blitter (blitter.c)** (11 connections) — `docs/HATARI_MAPPING.md`
 - **.write8()** (10 connections) — `src/core/Blitter.hpp`
 - **.stealBusCycles()** (10 connections) — `src/core/Bus.hpp`
-- **.setBlitterLine()** (10 connections) — `src/io/Mfp.hpp`
-- **Passes d'audit et chasses aux bugs** (10 connections) — `docs/IMPLEMENTED.md`
-- **.onSlice()** (9 connections) — `src/core/Blitter.hpp`
+- **Les cycles volés par le blitter avancent enfin l'horloge des timers (2026-08-25)** (10 connections) — `CHANGELOG.md`
 - **.readWord()** (9 connections) — `src/core/Blitter.hpp`
 - **.writeWord()** (9 connections) — `src/core/Blitter.hpp`
-- **.rebaseQuantumAndSync()** (9 connections) — `src/core/Cpu68k.hpp`
-- *... and 131 more nodes in this community*
+- **Blitter::start()** (9 connections) — `src/core/Blitter.cpp`
+- **.inRun()** (9 connections) — `src/core/Cpu68k.hpp`
+- **.controlWritten()** (8 connections) — `src/core/Blitter.hpp`
+- **.noteCpuBusAccess()** (8 connections) — `src/core/Blitter.hpp`
+- **.write16()** (8 connections) — `src/core/Blitter.hpp`
+- **.write32()** (8 connections) — `src/core/Blitter.hpp`
+- **Blitter::onSlice()** (8 connections) — `src/core/Blitter.cpp`
+- **Écarts voulus — ne pas réaligner** (8 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.copyToOperand()** (7 connections) — `tests/blitter_rmw_logic.cpp`
+- **Le palier P1 de l'audit est soldé : A16-A24, neuf corrections en une passe (2026-08-27)** (7 connections) — `CHANGELOG.md`
+- *... and 108 more nodes in this community*
 
 ## Relationships
 
-- [Community 230](Community_230.md) (46 shared connections)
-- [Community 9](Community_9.md) (27 shared connections)
-- [Community 193](Community_193.md) (23 shared connections)
-- [Community 405](Community_405.md) (20 shared connections)
-- [Community 27](Community_27.md) (19 shared connections)
-- [Community 10](Community_10.md) (14 shared connections)
-- [Community 14](Community_14.md) (13 shared connections)
-- [Community 574](Community_574.md) (12 shared connections)
-- [Community 90](Community_90.md) (11 shared connections)
-- [Community 13](Community_13.md) (11 shared connections)
-- [Community 203](Community_203.md) (9 shared connections)
-- [Community 382](Community_382.md) (9 shared connections)
+- [Community 405](Community_405.md) (31 shared connections)
+- [Community 6](Community_6.md) (28 shared connections)
+- [Community 9](Community_9.md) (18 shared connections)
+- [Community 27](Community_27.md) (16 shared connections)
+- [Community 230](Community_230.md) (11 shared connections)
+- [Community 592](Community_592.md) (10 shared connections)
+- [Community 292](Community_292.md) (5 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 241](Community_241.md) (5 shared connections)
+- [Community 272](Community_272.md) (4 shared connections)
+- [Community 125](Community_125.md) (4 shared connections)
+- [Community 803](Community_803.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/CASE_STUDIES.md`
-- `docs/CYCLE_ACCURACY.md`
+- `docs/CLOSURE_CHANTIER.md`
+- `docs/CPU_SWAP_GATE.md`
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/HATARI_MAPPING.md`
+- `docs/HYPOTHESES_ST.md`
 - `docs/IMPLEMENTED.md`
-- `docs/PERFORMANCE.md`
 - `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/audio/Audio.hpp`
 - `src/core/Blitter.cpp`
 - `src/core/Blitter.hpp`
 - `src/core/Bus.hpp`
+- `src/core/Cpu68k.cpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/DmaSound.hpp`
+- `src/core/EmuFiber.hpp`
 - `src/core/Machine.hpp`
 - `src/core/Scheduler.hpp`
 - `src/core/Shifter.hpp`
-- `src/io/Fdc.cpp`
-- `src/io/Mfp.hpp`
 - `tests/blitter_rmw_logic.cpp`
+- `tests/fdc_force_interrupt_logic.cpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 258 (38%)
-- INFERRED: 426 (62%)
+- EXTRACTED: 204 (53%)
+- INFERRED: 183 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

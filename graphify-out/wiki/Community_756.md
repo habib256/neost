@@ -1,24 +1,28 @@
 # Community 756
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **announceDriveA()** (4 connections) — `src/web/main_web.cpp`
-- **neost_load_state()** (4 connections) — `src/web/main_web.cpp`
-- **neost_mount_disk()** (4 connections) — `src/web/main_web.cpp`
+- **configureMegaCpu()** (6 connections) — `src/web/main_web.cpp`
+- **coldBoot()** (5 connections) — `src/web/main_web.cpp`
+- **keepingHeldInput()** (5 connections) — `src/web/main_web.cpp`
+- **stepRewind()** (5 connections) — `src/web/main_web.cpp`
 - **neost_rewind()** (4 connections) — `src/web/main_web.cpp`
-- **stepRewind()** (4 connections) — `src/web/main_web.cpp`
 - **Retour arrière sur le web et Android (2026-11-11)** (4 connections) — `CHANGELOG.md`
 - **neost_set_rewind()** (3 connections) — `src/web/main_web.cpp`
+- **warmBoot()** (3 connections) — `src/web/main_web.cpp`
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 68](Community_68.md) (10 shared connections)
-- [Community 497](Community_497.md) (2 shared connections)
+- [Community 68](Community_68.md) (12 shared connections)
+- [Community 533](Community_533.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 - [Community 413](Community_413.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
-- [Community 381](Community_381.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
 
 ## Source Files
 
@@ -27,8 +31,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 18 (86%)
-- INFERRED: 3 (14%)
+- EXTRACTED: 22 (81%)
+- INFERRED: 5 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

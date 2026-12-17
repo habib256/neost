@@ -1,53 +1,58 @@
 # Community 187
 
-> 24 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Mt32Synth.cpp** (21 connections) — `src/audio/Mt32Synth.cpp`
-- **NeostReport** (8 connections) — `src/audio/Mt32Synth.cpp`
-- **.open()** (7 connections) — `src/audio/Mt32Synth.hpp`
-- **loadRom()** (5 connections) — `src/audio/Mt32Synth.cpp`
-- **freeRom()** (4 connections) — `src/audio/Mt32Synth.cpp`
-- **.parse()** (3 connections) — `src/audio/Mt32Synth.hpp`
-- **.render()** (3 connections) — `src/audio/Mt32Synth.hpp`
-- **Mt32Synth::close()** (3 connections) — `src/audio/Mt32Synth.cpp`
-- **report()** (3 connections) — `src/audio/Mt32Synth.cpp`
-- **.printDebug()** (2 connections) — `src/audio/Mt32Synth.cpp`
-- **Mt32Synth::clearEvents()** (2 connections) — `src/audio/Mt32Synth.cpp`
-- **Mt32Synth::panic()** (2 connections) — `src/audio/Mt32Synth.cpp`
-- **dataBytesFor()** (2 connections) — `src/audio/Mt32Synth.cpp`
+- **ImGuiProbe.cpp** (15 connections) — `src/gui/ImGuiProbe.cpp`
+- **cstdarg** (10 connections)
+- **Log.cpp** (7 connections) — `src/util/Log.cpp`
+- **ImGuiTestEngineHook_ItemAdd()** (5 connections) — `src/gui/ImGuiProbe.cpp`
+- **ImGuiContext** (5 connections)
+- **find()** (4 connections) — `src/gui/ImGuiProbe.cpp`
+- **ImGuiTestEngineHook_ItemInfo()** (4 connections) — `src/gui/ImGuiProbe.cpp`
+- **ImGuiTestEngine_FindItemDebugLabel()** (3 connections) — `src/gui/ImGuiProbe.cpp`
+- **items()** (3 connections) — `src/gui/ImGuiProbe.cpp`
+- **onNewFrame()** (3 connections) — `src/gui/ImGuiProbe.cpp`
+- **visibleLabel()** (3 connections) — `src/gui/ImGuiProbe.cpp`
+- **err()** (3 connections) — `src/util/Log.cpp`
+- **verr()** (3 connections) — `src/util/Log.cpp`
+- **ImGuiID** (3 connections)
+- **ImGuiTestEngineHook_Log()** (2 connections) — `src/gui/ImGuiProbe.cpp`
 - **string** (2 connections)
-- **ROMImage** (2 connections)
-- **.showLCDMessage()** (1 connections) — `src/audio/Mt32Synth.cpp`
-- **Mt32Synth::Mt32Synth()** (1 connections) — `src/audio/Mt32Synth.cpp`
-- **path** (1 connections)
-- **ReportHandler** (1 connections)
+- **Item** (2 connections)
+- **install()** (1 connections) — `src/gui/ImGuiProbe.cpp`
+- **installed()** (1 connections) — `src/gui/ImGuiProbe.cpp`
+- **vector** (1 connections)
+- **ImGuiContextHook** (1 connections)
+- **ImGuiItemStatusFlags** (1 connections)
+- **ImGuiLastItemData** (1 connections)
+- **ImRect** (1 connections)
 - **va_list** (1 connections)
-- **foreignSysexSeen_** (1 connections) — `src/audio/Mt32Synth.cpp`
-- **last_** (1 connections) — `src/audio/Mt32Synth.cpp`
-- **repeats_** (1 connections) — `src/audio/Mt32Synth.cpp`
-- **mt32emu** (1 connections)
 
 ## Relationships
 
-- [Community 195](Community_195.md) (8 shared connections)
-- [Community 483](Community_483.md) (2 shared connections)
-- [Community 633](Community_633.md) (2 shared connections)
-- [Community 711](Community_711.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
+- [Community 270](Community_270.md) (1 shared connections)
+- [Community 77](Community_77.md) (1 shared connections)
+- [Community 65](Community_65.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Mt32Synth.cpp`
-- `src/audio/Mt32Synth.hpp`
+- `src/gui/ImGuiProbe.cpp`
+- `src/util/Log.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 50 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

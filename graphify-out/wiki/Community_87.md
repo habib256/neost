@@ -1,74 +1,59 @@
 # Community 87
 
-> 42 nodes
+> 44 nodes
 
 ## Key Concepts
 
-- **parseTtRamMiB()** (14 connections) — `src/core/MachineType.hpp`
-- **Vidéo (Shifter)** (14 connections) — `docs/IMPLEMENTED.md`
-- **Refermés** (12 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
-- **7. Bus, mémoire, bus error — `Bus.cpp` ↔ `ioMem*.c`, `cpu/memory.c`, `stMemory.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.writeShifterRes()** (8 connections) — `src/core/Shifter.hpp`
-- **MFP 68901, RTC RP5C15, YM2149 — survol** (8 connections) — `docs/MAME_DIVERGENCES.md`
-- **.rdMfp()** (7 connections) — `src/core/Bus.hpp`
-- **.setTtRingIndicator()** (7 connections) — `src/core/Machine.hpp`
-- **.updateGlueRes()** (7 connections) — `src/core/Shifter.hpp`
-- **.activeHeight()** (7 connections) — `src/core/Shifter.hpp`
-- **kHblOff()** (7 connections) — `src/core/Machine.cpp`
-- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **.wrMfp()** (6 connections) — `src/core/Bus.hpp`
-- **Prochains travaux de précision** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **.addPsgWaitCycles()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.syncFrameEnd_()** (5 connections) — `src/core/Machine.hpp`
-- **6. Côté machine NeoST** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **P3 — Comportement / protocole (IRQ, registres, resets)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **.rdPsg()** (4 connections) — `src/core/Bus.hpp`
-- **.read8()** (4 connections) — `src/core/YM2149.hpp`
-- **3. Ce qui est ACQUIS (phases 0-6 + extensions)** (4 connections) — `docs/CYCLE_ACCURACY.md`
-- **Faux positifs** (4 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (4 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Geometry** (3 connections) — `tools/libretro_frontend.py`
-- *... and 17 more nodes in this community*
+- **compare_screenshot.py** (30 connections) — `tools/compare_screenshot.py`
+- **run_cyprian_blitter.py** (27 connections) — `tools/run_cyprian_blitter.py`
+- **main()** (11 connections) — `tools/run_cyprian_blitter.py`
+- **compare()** (10 connections) — `tools/compare_screenshot.py`
+- **parse_p6()** (9 connections) — `tools/check_ppm_nonuniform.py`
+- **_load_image()** (9 connections) — `tools/compare_screenshot.py`
+- **photo_report()** (9 connections) — `tools/run_cyprian_blitter.py`
+- **load_member()** (7 connections) — `tools/run_cyprian_blitter.py`
+- **write_png()** (6 connections) — `tools/run_cyprian_blitter.py`
+- **_align_buffer()** (5 connections) — `tools/compare_screenshot.py`
+- **main()** (5 connections) — `tools/compare_screenshot.py`
+- **_read_png()** (5 connections) — `tools/compare_screenshot.py`
+- **capture()** (5 connections) — `tools/run_cyprian_blitter.py`
+- **fetch()** (5 connections) — `tools/run_cyprian_blitter.py`
+- **sha256()** (5 connections) — `tools/run_cyprian_blitter.py`
+- **Path** (5 connections)
+- **UnsupportedPng** (4 connections) — `tools/compare_screenshot.py`
+- **Path** (4 connections)
+- **.test_png_rejects_incomplete_capture()** (3 connections) — `tools/check_compare_titles.py`
+- **_crop()** (3 connections) — `tools/compare_screenshot.py`
+- **_downscale2()** (3 connections) — `tools/compare_screenshot.py`
+- **parse_zone()** (3 connections) — `tools/compare_screenshot.py`
+- **_print_report()** (3 connections) — `tools/compare_screenshot.py`
+- **.test_full_keeps_native_pixels_for_equal_dimensions()** (2 connections) — `tools/check_compare_titles.py`
+- **.test_ppm_rejects_multiple_captures()** (2 connections) — `tools/check_compare_titles.py`
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (12 shared connections)
-- [Community 27](Community_27.md) (9 shared connections)
-- [Community 71](Community_71.md) (8 shared connections)
-- [Community 10](Community_10.md) (8 shared connections)
-- [Community 193](Community_193.md) (7 shared connections)
-- [Community 396](Community_396.md) (5 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 28](Community_28.md) (4 shared connections)
-- [Community 5](Community_5.md) (4 shared connections)
-- [Community 803](Community_803.md) (4 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 165](Community_165.md) (3 shared connections)
+- [Community 32](Community_32.md) (25 shared connections)
+- [Community 38](Community_38.md) (11 shared connections)
+- [Community 42](Community_42.md) (8 shared connections)
+- [Community 39](Community_39.md) (4 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/CYCLE_ACCURACY.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `docs/MAME_DIVERGENCES.md`
-- `docs/TT_BRINGUP.md`
-- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/YM2149.hpp`
-- `tools/libretro_frontend.py`
+- `tools/check_compare_titles.py`
+- `tools/check_ppm_nonuniform.py`
+- `tools/compare_screenshot.py`
+- `tools/run_cyprian_blitter.py`
 
 ## Audit Trail
 
-- EXTRACTED: 59 (38%)
-- INFERRED: 97 (62%)
+- EXTRACTED: 129 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

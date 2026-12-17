@@ -1,6 +1,6 @@
 # Community 93
 
-> 40 nodes
+> 43 nodes
 
 ## Key Concepts
 
@@ -20,30 +20,31 @@
 - **alsaBusAddress()** (5 connections) — `src/audio/MidiEndpoint.hpp`
 - **sameEndpoint()** (5 connections) — `src/audio/MidiEndpoint.hpp`
 - **vector** (5 connections)
+- **Bug hunt sur les travaux du 27-30 août : quatre bugs, quatre correctifs, quatre tests (2026-08-30)** (5 connections) — `CHANGELOG.md`
+- **.closeDestinations()** (4 connections) — `src/audio/MidiOutHost.hpp`
 - **MidiInHost::openEndpoints()** (4 connections) — `src/audio/MidiInHost.cpp`
 - **endpoints()** (4 connections) — `src/audio/MidiAlsa.hpp`
+- **.midiLearnUids()** (3 connections) — `src/gui/App.hpp`
 - **cardLongname()** (3 connections) — `src/audio/MidiAlsa.hpp`
-- **Bug hunt sur les travaux du 27-30 août : quatre bugs, quatre correctifs, quatre tests (2026-08-30)** (3 connections) — `CHANGELOG.md`
 - **vector** (2 connections)
 - **size_t** (2 connections)
 - **uintptr_t** (2 connections)
-- **string** (1 connections)
-- **snd_seq_t** (1 connections)
-- *... and 15 more nodes in this community*
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
 - [Community 757](Community_757.md) (15 shared connections)
-- [Community 574](Community_574.md) (6 shared connections)
+- [Community 44](Community_44.md) (6 shared connections)
+- [Community 9](Community_9.md) (6 shared connections)
 - [Community 220](Community_220.md) (4 shared connections)
-- [Community 663](Community_663.md) (3 shared connections)
 - [Community 560](Community_560.md) (3 shared connections)
 - [Community 11](Community_11.md) (2 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 - [Community 718](Community_718.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,11 +53,13 @@
 - `src/audio/MidiAlsa.hpp`
 - `src/audio/MidiEndpoint.hpp`
 - `src/audio/MidiInHost.cpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 83 (83%)
-- INFERRED: 17 (17%)
+- EXTRACTED: 86 (80%)
+- INFERRED: 22 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

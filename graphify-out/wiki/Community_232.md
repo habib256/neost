@@ -1,6 +1,6 @@
 # Community 232
 
-> 55 nodes
+> 56 nodes
 
 ## Key Concepts
 
@@ -8,43 +8,43 @@
 - **TODO.md** (43 connections) — `TODO.md`
 - **CHANGELOG.md** (37 connections) — `CHANGELOG.md`
 - **README.md** (23 connections) — `README.md`
+- **FALCON_BRINGUP.md** (19 connections) — `docs/FALCON_BRINGUP.md`
 - **TEST_SOFTWARE.md** (19 connections) — `docs/TEST_SOFTWARE.md`
-- **FALCON_BRINGUP.md** (18 connections) — `docs/FALCON_BRINGUP.md`
+- **TT_BRINGUP.md** (16 connections) — `docs/TT_BRINGUP.md`
 - **HATARI_DIVERGENCES.md** (15 connections) — `docs/HATARI_DIVERGENCES.md`
 - **IMPLEMENTED.md** (15 connections) — `docs/IMPLEMENTED.md`
 - **REFERENCE_LADDER.md** (15 connections) — `docs/REFERENCE_LADDER.md`
-- **TT_BRINGUP.md** (15 connections) — `docs/TT_BRINGUP.md`
 - **WORKSTATION.md** (12 connections) — `docs/WORKSTATION.md`
+- **DEV.md** (11 connections) — `DEV.md`
 - **CASE_STUDIES.md** (11 connections) — `docs/CASE_STUDIES.md`
 - **CYCLE_ACCURACY.md** (11 connections) — `docs/CYCLE_ACCURACY.md`
 - **EXTENSIONS.md** (11 connections) — `docs/EXTENSIONS.md`
-- **STEEM_DIVERGENCES.md** (11 connections) — `docs/STEEM_DIVERGENCES.md`
 - **FX68K_BENCH.md** (10 connections) — `docs/FX68K_BENCH.md`
 - **HARDWARE_SOURCES.md** (10 connections) — `docs/HARDWARE_SOURCES.md`
 - **NOVA.md** (10 connections) — `docs/NOVA.md`
-- **DEV.md** (9 connections) — `DEV.md`
 - **MIGRATION_MOIRA_070.md** (9 connections) — `docs/MIGRATION_MOIRA_070.md`
 - **NETUSBEE.md** (9 connections) — `docs/NETUSBEE.md`
 - **PERFORMANCE.md** (9 connections) — `docs/PERFORMANCE.md`
 - **HATARI_MAPPING.md** (8 connections) — `docs/HATARI_MAPPING.md`
 - **LLE_HLE.md** (8 connections) — `docs/LLE_HLE.md`
 - **MFP_IACK_MEASUREMENT.md** (8 connections) — `docs/MFP_IACK_MEASUREMENT.md`
-- *... and 30 more nodes in this community*
+- **CPU_SWAP_GATE.md** (7 connections) — `docs/CPU_SWAP_GATE.md`
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
 - [Community 38](Community_38.md) (5 shared connections)
-- [Community 664](Community_664.md) (4 shared connections)
-- [Community 59](Community_59.md) (2 shared connections)
+- [Community 561](Community_561.md) (5 shared connections)
+- [Community 594](Community_594.md) (4 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
 - [Community 136](Community_136.md) (2 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 400](Community_400.md) (1 shared connections)
 - [Community 502](Community_502.md) (1 shared connections)
 - [Community 765](Community_765.md) (1 shared connections)
 - [Community 567](Community_567.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 788](Community_788.md) (1 shared connections)
-- [Community 272](Community_272.md) (1 shared connections)
+- [Community 786](Community_786.md) (1 shared connections)
 
 ## Source Files
 
@@ -71,7 +71,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 295 (100%)
+- EXTRACTED: 292 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

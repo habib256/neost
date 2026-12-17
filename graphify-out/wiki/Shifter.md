@@ -1,13 +1,12 @@
 # Shifter
 
-> God node · 329 connections · `src/core/Shifter.hpp`
+> God node · 313 connections · `src/core/Shifter.hpp`
 
 **Community:** [Community 5](Community_5.md)
 
 ## Connections by Relation
 
 ### contains
-- Shifter.hpp `EXTRACTED`
 - Shifter.hpp `EXTRACTED`
 - GlueProbe `EXTRACTED`
 - ColorWrite `EXTRACTED`
@@ -46,12 +45,12 @@
 - .hasNativeFrame() `EXTRACTED`
 - .width() `EXTRACTED`
 - .write8() `EXTRACTED`
+- .wakestate() `EXTRACTED`
 - .height() `EXTRACTED`
 - Shifter::endVideoLine() `EXTRACTED`
 - .pixels() `EXTRACTED`
 - .read8() `EXTRACTED`
 - .renderLine() `EXTRACTED`
-- .wakestate() `EXTRACTED`
 - .serialize() `EXTRACTED`
 - Shifter::finishFrame() `EXTRACTED`
 - .presentVidelFrame() `EXTRACTED`
@@ -60,30 +59,30 @@
 - .resizeFor() `EXTRACTED`
 - .nativeTiming() `EXTRACTED`
 - Shifter::stepPixelModel() `EXTRACTED`
-- *…and 181 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 163 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
+- appInit() `INFERRED`
 - loadContent() `INFERRED`
 - VideoGlue `EXTRACTED`
 - .reset() `INFERRED`
 - .hardReset() `INFERRED`
 - Machine::installSchedulerCallbacks() `INFERRED`
+- App::applyConfig() `INFERRED`
 - VideoCounter `EXTRACTED`
 - ShifterPixels `EXTRACTED`
+- applyRequests() `INFERRED`
 - Machine::onHbl() `INFERRED`
 - .scheduleFrameEvents() `INFERRED`
 - In `EXTRACTED`
 - .retargetTimerB() `INFERRED`
 - .mmioWrite8() `INFERRED`
 - Machine::finalizeFrame_() `INFERRED`
+- loadAdoptingWakeState() `INFERRED`
 - Machine::onTimerB() `INFERRED`
 - loadWithSavedWakeState() `INFERRED`
 - .timerBEdgeCycle() `INFERRED`
-- .Rig() `INFERRED`
-- function `EXTRACTED`
-- .wrShifter() `INFERRED`
-- .timerBPosLine() `INFERRED`
-- *…and 8 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 11 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

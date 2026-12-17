@@ -1,15 +1,15 @@
 # Community 499
 
-> 75 nodes
+> 79 nodes
 
 ## Key Concepts
 
 - **Fdc.cpp** (164 connections) — `src/io/Fdc.cpp`
 - **.loadImage()** (35 connections) — `src/io/Fdc.hpp`
+- **Disquette (FDC WD1772 + DMA)** (23 connections) — `docs/IMPLEMENTED.md`
 - **.restoreMediaPair()** (20 connections) — `src/io/Fdc.hpp`
 - **.nowCyc()** (15 connections) — `src/io/Fdc.hpp`
 - **.writeBack()** (14 connections) — `src/io/Fdc.hpp`
-- **.writeSectorST()** (14 connections) — `src/io/Fdc.hpp`
 - **vector** (14 connections)
 - **.eject()** (13 connections) — `src/io/Fdc.hpp`
 - **.sameHostFile()** (13 connections) — `src/io/Fdc.hpp`
@@ -19,43 +19,46 @@
 - **.touchMedia()** (11 connections) — `src/io/Fdc.hpp`
 - **.installSttWrite()** (10 connections) — `src/io/Fdc.hpp`
 - **.recreateMediaFile()** (10 connections) — `src/io/Fdc.hpp`
+- **.setIntrqLine()** (10 connections) — `src/io/Fdc.hpp`
 - **Fdc::mediaSelfTest()** (9 connections) — `src/io/Fdc.cpp`
-- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (9 connections) — `CHANGELOG.md`
 - **.copyMedia()** (8 connections) — `src/io/Fdc.hpp`
+- **.readLogicalSector()** (8 connections) — `src/io/Fdc.hpp`
 - **.refreshImageGeometry()** (8 connections) — `src/io/Fdc.hpp`
 - **.saveStt()** (8 connections) — `src/io/Fdc.hpp`
 - **.stxPersist()** (8 connections) — `src/io/Fdc.hpp`
 - **Fdc::falconScsiDma()** (8 connections) — `src/io/Fdc.cpp`
+- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
 - **decodeMsa()** (8 connections) — `src/io/Fdc.cpp`
-- **encodeMsa()** (8 connections) — `src/io/Fdc.cpp`
-- **MediaCopy** (8 connections)
-- *... and 50 more nodes in this community*
+- *... and 54 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (79 shared connections)
-- [Community 52](Community_52.md) (61 shared connections)
-- [Community 241](Community_241.md) (15 shared connections)
+- [Community 12](Community_12.md) (126 shared connections)
+- [Community 241](Community_241.md) (24 shared connections)
+- [Community 405](Community_405.md) (13 shared connections)
 - [Community 57](Community_57.md) (12 shared connections)
-- [Community 541](Community_541.md) (12 shared connections)
 - [Community 292](Community_292.md) (10 shared connections)
-- [Community 405](Community_405.md) (9 shared connections)
-- [Community 759](Community_759.md) (7 shared connections)
-- [Community 633](Community_633.md) (6 shared connections)
-- [Community 268](Community_268.md) (5 shared connections)
-- [Community 193](Community_193.md) (5 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
+- [Community 51](Community_51.md) (10 shared connections)
+- [Community 382](Community_382.md) (10 shared connections)
+- [Community 48](Community_48.md) (7 shared connections)
+- [Community 130](Community_130.md) (6 shared connections)
+- [Community 171](Community_171.md) (6 shared connections)
+- [Community 6](Community_6.md) (6 shared connections)
+- [Community 531](Community_531.md) (5 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Machine.hpp`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 364 (74%)
-- INFERRED: 127 (26%)
+- EXTRACTED: 367 (71%)
+- INFERRED: 151 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

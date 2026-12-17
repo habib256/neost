@@ -4,29 +4,23 @@
 
 ## Key Concepts
 
-- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
-- **vector** (7 connections)
+- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
+- **string** (7 connections)
+- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
+- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
+- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
 - **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
-- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
-- **.sttBytes()** (2 connections) — `src/io/StxImage.hpp`
-- **data** (2 connections) — `src/io/StxImage.hpp`
+- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
+- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
 - **bytes** (1 connections) — `src/io/StxImage.hpp`
 - **present** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (4 shared connections)
+- [Community 67](Community_67.md) (7 shared connections)
+- [Community 174](Community_174.md) (7 shared connections)
 - [Community 412](Community_412.md) (2 shared connections)
-- [Community 152](Community_152.md) (2 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 776](Community_776.md) (1 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
 - [Community 575](Community_575.md) (1 shared connections)
-- [Community 613](Community_613.md) (1 shared connections)
 
 ## Source Files
 
@@ -34,8 +28,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 19 (79%)
-- INFERRED: 5 (21%)
+- EXTRACTED: 25 (76%)
+- INFERRED: 8 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

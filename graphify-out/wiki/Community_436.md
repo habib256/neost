@@ -1,47 +1,39 @@
 # Community 436
 
-> 17 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **StateArchive** (37 connections) — `src/core/StateArchive.hpp`
-- **vector** (7 connections)
-- **.backupSaver()** (5 connections) — `src/core/StateArchive.hpp`
-- **.backupLoader()** (4 connections) — `src/core/StateArchive.hpp`
-- **.blankSaver()** (4 connections) — `src/core/StateArchive.hpp`
-- **.trialLoader()** (4 connections) — `src/core/StateArchive.hpp`
-- **.blankLoader()** (3 connections) — `src/core/StateArchive.hpp`
-- **.operator()()** (2 connections) — `src/core/StateArchive.hpp`
-- **.rejected()** (2 connections) — `src/core/StateArchive.hpp`
-- **.sizer()** (2 connections) — `src/core/StateArchive.hpp`
-- **capacity_** (1 connections) — `src/core/StateArchive.hpp`
-- **checked_** (1 connections) — `src/core/StateArchive.hpp`
-- **fixed_** (1 connections) — `src/core/StateArchive.hpp`
-- **in_** (1 connections) — `src/core/StateArchive.hpp`
-- **inEnd_** (1 connections) — `src/core/StateArchive.hpp`
-- **out_** (1 connections) — `src/core/StateArchive.hpp`
-- **written_** (1 connections) — `src/core/StateArchive.hpp`
+- **Quartz** (11 connections) — `src/core/Pacing.hpp`
+- **QuartzInfo** (7 connections) — `src/core/Pacing.hpp`
+- **quartzInfo()** (4 connections) — `src/core/Pacing.hpp`
+- **parseQuartz()** (3 connections) — `src/core/Pacing.hpp`
+- **setQuartzGlobal()** (3 connections) — `src/core/Pacing.hpp`
+- **quartz()** (2 connections) — `src/core/Pacing.hpp`
+- **Pal** (1 connections) — `src/core/Pacing.hpp`
+- **Q32042** (1 connections) — `src/core/Pacing.hpp`
+- **Q32216** (1 connections) — `src/core/Pacing.hpp`
+- **busHz** (1 connections) — `src/core/Pacing.hpp`
+- **cpuHz** (1 connections) — `src/core/Pacing.hpp`
+- **label** (1 connections) — `src/core/Pacing.hpp`
+- **mclkHz** (1 connections) — `src/core/Pacing.hpp`
+- **name** (1 connections) — `src/core/Pacing.hpp`
 
 ## Relationships
 
-- [Community 292](Community_292.md) (12 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 592](Community_592.md) (6 shared connections)
-- [Community 564](Community_564.md) (4 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 170](Community_170.md) (1 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 736](Community_736.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/StateArchive.hpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 56 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 24 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,56 +1,56 @@
 # Community 206
 
-> 33 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
-- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
-- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
-- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
-- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
-- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
-- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
-- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
-- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
-- **testHeatMap()** (5 connections) — `tests/heatmap_logic.cpp`
-- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
-- **check()** (4 connections) — `tests/heatmap_logic.cpp`
-- **program()** (3 connections) — `tests/heatmap_logic.cpp`
-- **vector** (3 connections)
-- **R** (3 connections) — `tests/heatmap_logic.cpp`
-- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
-- **size_t** (2 connections)
-- **unique_ptr** (2 connections)
-- **HeatMap** (2 connections)
-- **Kind** (2 connections)
-- **Machine** (2 connections)
-- **.Asm()** (1 connections) — `tests/heatmap_logic.cpp`
-- **.here()** (1 connections) — `tests/heatmap_logic.cpp`
-- *... and 8 more nodes in this community*
+- **inspect()** (15 connections) — `neostmegademo/check.py`
+- **check.py** (12 connections) — `neostmegademo/check.py`
+- **forge.py** (9 connections) — `neostmegademo/forge.py`
+- **layout()** (6 connections) — `neostmegademo/forge.py`
+- **shot()** (5 connections) — `neostmegademo/check.py`
+- **build()** (4 connections) — `neostmegademo/forge.py`
+- **glyph()** (4 connections) — `neostmegademo/forge.py`
+- **read()** (3 connections) — `neostmegademo/check.py`
+- **texture()** (3 connections) — `neostmegademo/check.py`
+- **accroche()** (2 connections) — `neostmegademo/check.py`
+- **label()** (2 connections) — `neostmegademo/check.py`
+- **ruban()** (2 connections) — `neostmegademo/check.py`
+- **strips()** (2 connections) — `neostmegademo/forge.py`
+- **menu()** (2 connections) — `tools/run_heatmap_gestures.py`
+- **Effets CRT : version GLSL choisie à l'exécution (débloque le Raspberry Pi) (2026-08-07)** (2 connections) — `CHANGELOG.md`
+- **erreur()** (1 connections) — `neostmegademo/check.py`
+- **mask()** (1 connections) — `neostmegademo/check.py`
+- **signature()** (1 connections) — `neostmegademo/check.py`
+- **Contrôles des deux machines, sur captures NeoST PAL espacées de 37 VBL.** (1 connections) — `neostmegademo/check.py`
+- **Lettrage arcade biseauté sur quatre plans.** (1 connections) — `neostmegademo/forge.py`
 
 ## Relationships
 
-- [Community 9](Community_9.md) (8 shared connections)
-- [Community 221](Community_221.md) (6 shared connections)
-- [Community 18](Community_18.md) (4 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 483](Community_483.md) (2 shared connections)
-- [Community 633](Community_633.md) (2 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
-- [Community 468](Community_468.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 478](Community_478.md) (3 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
+- [Community 462](Community_462.md) (2 shared connections)
+- [Community 578](Community_578.md) (2 shared connections)
+- [Community 252](Community_252.md) (2 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
+- [Community 255](Community_255.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 721](Community_721.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/heatmap_logic.cpp`
+- `CHANGELOG.md`
+- `neostmegademo/check.py`
+- `neostmegademo/forge.py`
+- `tools/run_heatmap_gestures.py`
 
 ## Audit Trail
 
-- EXTRACTED: 67 (81%)
-- INFERRED: 16 (19%)
+- EXTRACTED: 42 (86%)
+- INFERRED: 7 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

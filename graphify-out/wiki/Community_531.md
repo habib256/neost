@@ -1,57 +1,48 @@
 # Community 531
 
-> 27 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
-- **Rig** (12 connections) — `tests/ikbd_autosend_logic.cpp`
-- **.onVbl()** (10 connections) — `src/io/Ikbd.hpp`
-- **.due()** (3 connections) — `tests/ikbd_autosend_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.monitorDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.rxDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.warm()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
-- **.warm()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_autosend_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_autosend_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_autosend_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_autosend_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- *... and 2 more nodes in this community*
+- **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (11 connections) — `docs/HATARI_DIVERGENCES.md`
+- **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
+- **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
+- **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
+- **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
+- **.onFalconScsiEvent()** (3 connections) — `src/io/Fdc.hpp`
+- **DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner)** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Falcon à 68040 générique — `Cpu68k.cpp`, `Bus.hpp` ↔ `tos.c`, `cpu/memory.c`, `ioMemTabFalcon.c` @ `36a8acf0`** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 230](Community_230.md) (5 shared connections)
-- [Community 7](Community_7.md) (5 shared connections)
-- [Community 193](Community_193.md) (3 shared connections)
-- [Community 483](Community_483.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 499](Community_499.md) (5 shared connections)
+- [Community 12](Community_12.md) (4 shared connections)
+- [Community 382](Community_382.md) (2 shared connections)
+- [Community 474](Community_474.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
+- [Community 736](Community_736.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
+- [Community 268](Community_268.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
-- `tests/ikbd_autosend_logic.cpp`
-- `tests/ikbd_monitor_logic.cpp`
+- `TODO.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (70%)
-- INFERRED: 14 (30%)
+- EXTRACTED: 23 (55%)
+- INFERRED: 19 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

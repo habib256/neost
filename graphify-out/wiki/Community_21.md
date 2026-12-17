@@ -1,10 +1,11 @@
 # Community 21
 
-> 124 nodes
+> 126 nodes
 
 ## Key Concepts
 
-- **Config** (147 connections) — `src/gui/AppConfig.hpp`
+- **Config** (149 connections) — `src/gui/AppConfig.hpp`
+- **effectiveWakeState()** (3 connections) — `src/gui/AppConfig.hpp`
 - **array** (1 connections)
 - **map** (1 connections)
 - **size_t** (1 connections)
@@ -28,20 +29,17 @@
 - **driveSound** (1 connections) — `src/gui/AppConfig.hpp`
 - **ethernec** (1 connections) — `src/gui/AppConfig.hpp`
 - **falconCpu** (1 connections) — `src/gui/AppConfig.hpp`
-- **falconCpuMhz** (1 connections) — `src/gui/AppConfig.hpp`
-- *... and 99 more nodes in this community*
+- *... and 101 more nodes in this community*
 
 ## Relationships
 
 - [Community 151](Community_151.md) (10 shared connections)
+- [Community 51](Community_51.md) (6 shared connections)
 - [Community 394](Community_394.md) (5 shared connections)
-- [Community 172](Community_172.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
 - [Community 43](Community_43.md) (1 shared connections)
 - [Community 11](Community_11.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 145 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 148 (98%)
+- INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---
