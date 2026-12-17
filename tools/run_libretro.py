@@ -5081,6 +5081,25 @@ def case_state_other_tos(module, work):
     return "etos192fr.img named; another ROM when none matches"
 
 
+def case_archive_empty_dir(module, work):
+    """Programme dans une archive avec un dossier vide (« GAME/SAVE/ ») : le dossier est
+    créé à l'extraction, et le programme y écrit SAVE\\OUT.TXT."""
+    import zipfile
+    c, media = core(module, work)
+    prg = media / "GAME.PRG"
+    write_prg(prg, writer_prg("SAVE\\OUT.TXT"))
+    with zipfile.ZipFile(media / "Game.zip", "w") as z:
+        z.write(prg, "GAME/GAME.PRG")
+        z.writestr("GAME/SAVE/", b"")
+    prg.unlink()
+    assert c.load(media / "Game.zip"), c.messages
+    c.run(900)
+    out = list((work / "saves" / "neost" / "archives").rglob("GAME/SAVE/OUT.TXT"))
+    assert len(out) == 1 and out[0].read_bytes() == b"NEST", \
+        sorted(str(p) for p in (work / "saves" / "neost" / "archives").rglob("*"))
+    return "SAVE\\OUT.TXT written in the unpacked folder"
+
+
 def case_tos_uk_order(module, work):
     """Choix automatique, paquet EmuTOS 256 et 512 britanniques : le STE prend le 256 Ko,
     comme avec un seul pays installé (même version 2.06, l'ordre des noms départage)."""

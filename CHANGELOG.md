@@ -21,7 +21,8 @@ l'ordre inverse. Version courante : **0.7.8**.
   une fois dans `saves/neost/programs/` (option *Program folder writes*). La copie garde les
   dossiers vides (un jeu qui sauvegarde dans un dossier livré vide) et les dates des fichiers ;
   un dossier modifié par le joueur reçoit une nouvelle copie, et un message dit où restent les
-  fichiers sauvegardés dans l'ancienne.
+  fichiers sauvegardés dans l'ancienne. Un programme en archive retrouve de même les dossiers
+  vides de l'archive.
 - Journaux à leur niveau (diagnostics du cœur en DEBUG), `.info` au format de
   libretro-core-info (licence SPDX, version contrôlée par `tools/check_libretro_info.py`),
   `libretro.h` de libretro-common 0dba3604, premier contact à la manette (L3 annoncé, ordre

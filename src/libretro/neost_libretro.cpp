@@ -2986,9 +2986,14 @@ std::string unpackArchive(const std::string& archive, std::string& note, fs::pat
     if (!reader.open(raw, &err)) { notify("Cannot open the archive: " + err, 5000, RETRO_LOG_ERROR); return {}; }
     using Member = std::pair<std::string, std::size_t>;
     std::vector<Member> disks, hardDisks, sheets, isos, carts, gemDirs, lists, progs, all;
+    std::vector<std::string> folders;   // dossiers de l'archive : un dossier vide (« SAVE/ ») n'a pas d'autre trace
     for (std::size_t i = 0; i < reader.members().size(); ++i) {
         const auto& m = reader.members()[i];
-        if (m.directory) continue;
+        if (m.directory) {
+            const std::string rel = ar::safeMemberPath(m.name);
+            if (!rel.empty() && !ar::isMacMetadata(rel)) folders.push_back(rel);
+            continue;
+        }
         const std::string rel = ar::safeMemberPath(m.name);
         if (rel.empty() || ar::isMacMetadata(rel)) continue;
         const std::string e = extOf(rel);
@@ -3015,6 +3020,9 @@ std::string unpackArchive(const std::string& archive, std::string& note, fs::pat
     };
     auto byName = [](const auto& a, const auto& b) { return lower(a.first) < lower(b.first); };
     auto extractAll = [&](const std::vector<Member>& members, uint64_t limit) {
+        // Tout le contenu (C:) : ses dossiers vides aussi, où un jeu peut sauvegarder.
+        if (&members == &all)
+            for (const auto& f : folders) fs::create_directories(root / neost::u8::path(f), ec);
         uint64_t size = 0;
         for (const auto& member : members) {
             size += reader.members()[member.second].size;
