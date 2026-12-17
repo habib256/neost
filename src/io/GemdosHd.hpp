@@ -33,6 +33,7 @@
 #include <map>
 #include <set>
 #include <string>
+#include <utility>
 #include <vector>
 #include "io/GemdosContent.hpp"
 
@@ -145,7 +146,17 @@ public:
     // Rend aux chemins touchés depuis `mark` leur état d'alors. Faux, et rien de changé,
     // si le point est inconnu ou oublié, ou si un intervalle est irréversible. Vrai : la
     // reprise est en suspens jusqu'à hostJournalSettle.
-    bool hostJournalRollback(uint64_t mark);
+    // `keep` (reprise que le joueur a pu demander : emplacement d'état, retour arrière,
+    // contexte inconnu) : un contenu que le programme a écrit et que la reprise effacerait
+    // est d'abord copié sous le dossier de setHostJournalKeep ; sans ce dossier, ou si la
+    // copie échoue, rien n'est défait (faux). Sans `keep` (anticipation, netplay) : rien
+    // n'est gardé, les trames défaites seront rejouées.
+    bool hostJournalRollback(uint64_t mark, bool keep = false);
+    // Dossier des copies de secours : <dir>/<nom du dossier monté>/<AAAAMMJJ-HHMMSS>/<chemin>,
+    // hors de C: (le programme ne les voit pas). Vide : aucune copie, donc aucune reprise `keep`.
+    void setHostJournalKeep(const std::string& dir) { journalKeepRoot_ = dir; }
+    // Dossier où la dernière reprise `keep` a copié un fichier, puis vide.
+    std::string takeHostJournalKept() { return std::exchange(journalKept_, std::string()); }
     // `loaded` : l'état s'est chargé, la reprise tient. Sinon l'hôte revient à l'instant
     // d'avant hostJournalRollback.
     void hostJournalSettle(bool loaded);
@@ -348,6 +359,14 @@ private:
     std::vector<JournalInterval> journalUndone_;   // reprise en suspens (hostJournalSettle)
     uint64_t journalPending_ = 0;
     std::size_t journalBytes_ = 0;
+    // Chemins dont le contenu vient du programme (et non d'une restitution) : seuls ceux-là
+    // sont copiés avant d'être effacés par une reprise `keep`. Un retour arrière qui traverse
+    // plusieurs points ne copie ainsi que le présent, une fois.
+    std::set<std::string> journalFresh_, journalFreshBefore_;
+    bool journalRewinding_ = false;          // restitution d'une reprise en cours
+    std::string journalKeepRoot_, journalKeepDir_, journalKept_;
+    static constexpr std::size_t kJournalKeepFolders = 32;   // reprises gardées par dossier monté
+    bool journalKeep(const std::string& host);
     void journalTouch(const std::string& host);
     void journalRename(const std::string& from, const std::string& to);
     bool journalRestore(const JournalEntry& e);

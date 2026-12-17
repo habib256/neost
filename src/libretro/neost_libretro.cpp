@@ -938,6 +938,7 @@ struct Session {
     // en contexte RUNAHEAD_SAME_BINARY, sans avoir jamais sauvé elle-même : point du journal
     // de cette reprise, 0 sinon.
     uint64_t secondaryMark = 0;
+    std::string keptNotified;                    // dossier de copies de secours déjà annoncé
     bool serializedOnce = false;
     std::string tosOverride;
     MachineType lastMachine = MachineType::St;
@@ -3606,6 +3607,10 @@ bool loadContent(const char* path) {
     // Les fichiers du lecteur GEMDOS suivent les reprises d'état de la session (cf.
     // GemdosHd::setHostJournal, et retro_serialize / retro_unserialize).
     m.gemdos.setHostJournal(true);
+    {
+        const fs::path saves = neostSaveDir();
+        m.gemdos.setHostJournalKeep(saves.empty() ? std::string() : neost::u8::string(saves / "undone"));
+    }
     g_s.journalMarks.clear();
     g_s.journalOrder.clear();
     g_s.secondaryMark = 0;
@@ -4889,15 +4894,35 @@ RETRO_API bool retro_unserialize(const void* data, size_t size) {
     // reprise vérifie ceux qu'il tient ouverts), puis l'état se charge ; refusé, ils
     // reviennent au présent.
     // Tranché avant les autres essais, qui peuvent reconstruire la Machine.
+    // Anticipation et netplay rejouent aussitôt les trames défaites : rien à garder. Une
+    // reprise ordinaire (emplacement d'état ou retour arrière, que RetroArch ne distingue
+    // pas : tous deux en NORMAL) ou de contexte inconnu peut venir du joueur : ce que le
+    // programme a écrit et qu'elle efface est d'abord copié dans saves/neost/undone (cf.
+    // GemdosHd::hostJournalRollback) ; sans ce dossier, les fichiers restent tels quels.
+    unsigned ctx = RETRO_SAVESTATE_CONTEXT_UNKNOWN;
+    const bool knownCtx = g_env(RETRO_ENVIRONMENT_GET_SAVESTATE_CONTEXT, &ctx);
+    const bool speculative = knownCtx && (ctx == RETRO_SAVESTATE_CONTEXT_RUNAHEAD_SAME_INSTANCE
+                                          || ctx == RETRO_SAVESTATE_CONTEXT_RUNAHEAD_SAME_BINARY
+                                          || ctx == RETRO_SAVESTATE_CONTEXT_ROLLBACK_NETPLAY
+                                          || ctx == RETRO_SAVESTATE_CONTEXT_SAME_INSTANCE_MANAGED);
     bool rolledBack = false;
     {
         uint64_t id = 0;
         const auto known = Machine::stateWithMediaIdentity(raw, size, id) ? g_s.journalMarks.find(id)
                                                                         : g_s.journalMarks.end();
-        rolledBack = known != g_s.journalMarks.end() && g_s.machine->gemdos.hostJournalRollback(known->second);
+        rolledBack = known != g_s.journalMarks.end()
+                     && g_s.machine->gemdos.hostJournalRollback(known->second, !speculative);
     }
     const bool loaded = g_s.machine->loadStateWithMedia(raw, size);
     if (rolledBack) g_s.machine->gemdos.hostJournalSettle(loaded);
+    if (rolledBack && loaded) {
+        const std::string kept = g_s.machine->gemdos.takeHostJournalKept();
+        if (!kept.empty() && kept != g_s.keptNotified) {
+            g_s.keptNotified = kept;
+            notify(neost::lr::L("Files the state took back were kept in ", "Fichiers défaits par l'état gardés dans ")
+                       + kept, 6000, RETRO_LOG_INFO);
+        }
+    }
     if (!loaded
         && !loadWithSavedWakeState(raw, size)
         && !(undoRestartFor(raw, size) && g_s.machine->loadStateWithMedia(raw, size))
@@ -4947,8 +4972,7 @@ RETRO_API bool retro_unserialize(const void* data, size_t size) {
     readHostBlock(size >= kTrayBytes + kPacerBytes + kOskBytes + kInputBytes + kHostBytes
                       ? bytes + size - kTrayBytes - kPacerBytes - kOskBytes - kInputBytes - kHostBytes
                       : nullptr);
-    unsigned ctx = RETRO_SAVESTATE_CONTEXT_UNKNOWN;
-    g_s.secondaryMark = !rolledBack && !g_s.serializedOnce && g_env(RETRO_ENVIRONMENT_GET_SAVESTATE_CONTEXT, &ctx)
+    g_s.secondaryMark = !rolledBack && !g_s.serializedOnce && knownCtx
                                 && ctx == RETRO_SAVESTATE_CONTEXT_RUNAHEAD_SAME_BINARY
                             ? g_s.machine->gemdos.hostJournalMark() : 0;
     return true;

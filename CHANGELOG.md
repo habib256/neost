@@ -38,7 +38,11 @@ l'ordre inverse. Version courante : **0.7.8**.
   l'anticipation, le retour arrière et le netplay ne les font plus deux ou trois fois (un
   ajout en fin de fichier triplé sous anticipation de deux trames, une relecture qui voyait
   le futur), et la seconde instance de l'anticipation n'écrit plus dans les fichiers de la
-  première.
+  première. Reprendre un état de la session pris avant une sauvegarde du jeu rend à C: son
+  contenu d'alors, comme une disquette ou un disque dur, mais ce que le jeu avait écrit est
+  d'abord copié dans `saves/neost/undone/` (un message le dit) : un emplacement d'état ne
+  détruit plus sans recours une sauvegarde de jeu. Sans dossier de sauvegardes, les
+  fichiers restent tels quels.
 - Brouillons : page pour libretro/docs et message de présentation (`packaging/libretro/`).
 
 ## 0.7.8 — MegaDemo : page web légère et tactile, wakestate du ST au choix (2026-12-17)

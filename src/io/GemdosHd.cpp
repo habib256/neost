@@ -1255,6 +1255,7 @@ std::atomic<uint64_t> g_journalMarks{0};
 }
 
 void GemdosHd::journalClear() {
+    journalFresh_.clear();
     journal_.clear();
     journalUndone_.clear();
     journalPending_ = 0;
@@ -1295,6 +1296,7 @@ void GemdosHd::journalTrim() {
 // L'état de `host` avant sa première modification de l'intervalle courant.
 void GemdosHd::journalTouch(const std::string& host) {
     if (!journalOn_ || journalApplying_ || journal_.empty() || writeProtect_) return;
+    if (!journalRewinding_) journalFresh_.insert(host);
     JournalInterval& cur = journal_.back();
     if (cur.broken || !cur.touched.insert(host).second) return;
     namespace fs = std::filesystem;
@@ -1333,6 +1335,7 @@ void GemdosHd::journalTouch(const std::string& host) {
 // touchés ensuite sous l'un ou l'autre nom sont retenus de nouveau (ils ont changé d'objet).
 void GemdosHd::journalRename(const std::string& from, const std::string& to) {
     if (!journalOn_ || journalApplying_ || journal_.empty() || writeProtect_) return;
+    if (!journalRewinding_ && journalFresh_.erase(from)) journalFresh_.insert(to);
     JournalInterval& cur = journal_.back();
     if (cur.broken) return;
     JournalEntry e;
@@ -1358,6 +1361,7 @@ bool GemdosHd::journalRestore(const JournalEntry& e) {
         const uint8_t bits = isDir ? 0 : extraAttrOf(e.to);
         if (neost::u8::access(e.path.c_str(), F_OK) == 0 || neost::u8::rename(e.to.c_str(), e.path.c_str()) != 0)
             return false;
+        if (journalFresh_.erase(e.to)) journalFresh_.insert(e.path);
         journalRename(e.to, e.path);
         content_.replacedAll();
         renameHostEntry(e.to, e.path, bits, isDir);
@@ -1369,6 +1373,9 @@ bool GemdosHd::journalRestore(const JournalEntry& e) {
     const ParentDirTime keep(e.path, !hostTime_);
     const fs::file_status now = fs::symlink_status(at, ec);
     const bool exists = !ec && fs::exists(now);
+    // Ce que le programme a écrit et que la restitution efface : copié d'abord (reprise `keep`).
+    if (exists && !journalKeep(e.path)) return false;
+    journalFresh_.erase(e.path);
     content_.replaced(e.path);
     if (!e.existed) {
         if (exists && !fs::remove(at, ec)) return false;    // un dossier non vide reste : échec
@@ -1396,9 +1403,56 @@ bool GemdosHd::journalRestore(const JournalEntry& e) {
     return true;
 }
 
-bool GemdosHd::hostJournalRollback(uint64_t mark) {
-    if (!journalOn_ || !mark) return false;
+// Copie de secours de `host` avant qu'une reprise `keep` ne l'efface, s'il tient un contenu
+// écrit par le programme (journalFresh_). La première copie d'une seconde reste : c'est la
+// plus récente (une reprise défait du plus récent au plus ancien). Faux si la copie échoue.
+bool GemdosHd::journalKeep(const std::string& host) {
+    namespace fs = std::filesystem;
+    if (journalKeepDir_.empty() || !journalFresh_.count(host)) return true;
+    std::error_code ec;
+    const fs::path at = neost::u8::path(host);
+    if (!fs::is_regular_file(at, ec)) return true;          // un dossier : son contenu est retenu à part
+    fs::path rel = at.lexically_relative(neost::u8::path(mountedDirectory_));
+    if (rel.empty() || *rel.begin() == "..") rel = at.filename();
+    const fs::path base = neost::u8::path(journalKeepDir_);
+    const fs::path dst = base / rel;
+    const bool fresh = !fs::exists(base, ec);
+    fs::create_directories(dst.parent_path(), ec);
+    if (ec) return false;
+    if (!fs::exists(dst, ec) && !fs::copy_file(at, dst, ec)) {
+        neost::log::err("[gemdos] cannot keep %s before taking it back: %s\n", host.c_str(), ec.message().c_str());
+        return false;
+    }
+    journalKept_ = journalKeepDir_;
+    if (fresh) {
+        // Les plus anciennes reprises de ce dossier monté s'effacent au-delà de la borne.
+        std::vector<fs::path> runs;
+        for (const auto& d : fs::directory_iterator(base.parent_path(), ec))
+            if (d.is_directory(ec)) runs.push_back(d.path());
+        std::sort(runs.begin(), runs.end());
+        for (std::size_t i = 0; i + kJournalKeepFolders < runs.size(); ++i) fs::remove_all(runs[i], ec);
+    }
+    return true;
+}
+
+bool GemdosHd::hostJournalRollback(uint64_t mark, bool keep) {
+    if (!journalOn_ || !mark || (keep && journalKeepRoot_.empty())) return false;
     hostJournalSettle(true);
+    journalKeepDir_.clear();
+    if (keep) {
+        const std::time_t now = std::time(nullptr);
+        std::tm tm{};
+#ifdef _WIN32
+        localtime_s(&tm, &now);
+#else
+        localtime_r(&now, &tm);
+#endif
+        char stamp[32];
+        std::strftime(stamp, sizeof(stamp), "%Y%m%d-%H%M%S", &tm);
+        std::filesystem::path mounted = neost::u8::path(mountedDirectory_);
+        if (!mounted.has_filename()) mounted = mounted.parent_path();
+        journalKeepDir_ = neost::u8::string(neost::u8::path(journalKeepRoot_) / mounted.filename() / stamp);
+    }
     std::size_t from = journal_.size();
     while (from > 0 && journal_[from - 1].mark != mark) --from;
     if (from == 0) return false;
@@ -1415,9 +1469,13 @@ bool GemdosHd::hostJournalRollback(uint64_t mark) {
     redo.mark = mark;
     journal_.push_back(std::move(redo));
     bool ok = true;
+    journalFreshBefore_ = journalFresh_;
+    journalRewinding_ = true;
     for (auto in = journalUndone_.rbegin(); ok && in != journalUndone_.rend(); ++in)
         for (auto it = in->entries.rbegin(); ok && it != in->entries.rend(); ++it)
             ok = journalRestore(*it) && !journal_.back().broken;
+    journalRewinding_ = false;
+    journalKeepDir_.clear();
     journalPending_ = mark;
     if (!ok) {
         neost::log::err("[gemdos] host files could not be taken back to the state: kept as they were\n");
@@ -1433,6 +1491,8 @@ void GemdosHd::hostJournalSettle(bool loaded) {
     journalPending_ = 0;
     JournalInterval redo = std::move(journal_.back());
     journal_.pop_back();
+    std::set<std::string> fresh = std::move(journalFreshBefore_);
+    journalFreshBefore_.clear();
     if (loaded) {
         // L'hôte est au point `mark` : un nouvel intervalle sous ce point, le chemin défait
         // est oublié (l'avenir qu'il décrivait n'aura pas lieu).
@@ -1447,6 +1507,7 @@ void GemdosHd::hostJournalSettle(bool loaded) {
     for (auto it = redo.entries.rbegin(); ok && it != redo.entries.rend(); ++it) ok = journalRestore(*it);
     journalApplying_ = false;
     if (!ok) neost::log::err("[gemdos] host files could not be restored after a refused state\n");
+    journalFresh_ = std::move(fresh);                // le présent revient : ce qui était à copier l'est encore
     for (auto& in : journalUndone_) {
         journalBytes_ += in.bytes;
         journal_.push_back(std::move(in));

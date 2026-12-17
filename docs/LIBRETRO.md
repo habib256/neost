@@ -235,6 +235,23 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   les lisait. Cas `gemdos_runahead_writes` (ajout, relecture, Dcreate/Frename/Fattrib/
   Fdelete/Ddelete sous anticipation) et `gemdos_second_instance` (deux copies du module
   dans un processus) ; ils échouent sur le module d'avant.
+  **Reprise demandée par le joueur** (2026-12-17) : RetroArch ne distingue pas un
+  emplacement d'état du retour arrière, tous deux en contexte `NORMAL` ([D] RetroArch
+  `tasks/task_save.c`, `content_deserialize_state` → `core_unserialize`, sans
+  `REQUEST_SPECIAL_SAVESTATE` @ master du 2026-12-17). Défaire sans recours la sauvegarde
+  qu'un jeu vient d'écrire n'est juste que pour l'anticipation et le netplay, qui rejouent
+  aussitôt. En `NORMAL`, en contexte inconnu ou sans `GET_SAVESTATE_CONTEXT`, la reprise
+  défait donc toujours (même conduite que la disquette et le disque dur, dont l'état porte le
+  contenu), mais copie d'abord chaque fichier qu'elle efface et que le programme avait
+  écrit dans `saves/neost/undone/<dossier monté>/<AAAAMMJJ-HHMMSS>/<chemin>`, hors de C: ;
+  un message le dit. Seul le contenu venu du programme est copié : un retour arrière qui
+  traverse cent points ne garde que le présent, une fois. 32 reprises gardées par dossier
+  monté, les plus anciennes effacées. Si la copie échoue, rien n'est défait ; sans dossier de
+  sauvegardes, rien n'est défait non plus. Avec *Original folder*, la reprise touche le
+  dossier du joueur, la copie va dans les sauvegardes. Limite : un fichier de C: modifié sur
+  l'hôte entre l'état et sa reprise n'est pas copié. Disquette et disque dur, eux, reviennent
+  sans copie, l'état portant le disque entier (cf. plus haut). Cas `gemdos_manual_load_keeps`
+  (il échoue sur le module d'avant : rien gardé).
 - **La mémoire automatique** (2026-11-26, option Mémoire sur *Automatique*, défaut) : 1 Mo,
   et un programme qui écrit au-delà de la RAM depuis une instruction en RAM
   (`Bus::voidWrites`, écritures du TOS écartées) PUIS plante redémarre une fois avec 2 Mo

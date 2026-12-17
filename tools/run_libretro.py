@@ -5139,6 +5139,97 @@ def case_gemdos_runahead_writes(module, work):
     return "appends written once, reads never see the future, a state restores the file size"
 
 
+def core_again(module, work, options):
+    """Un cœur de plus sur le bac à sable déjà posé par `core`."""
+    from libretro_frontend import Core
+    return Core(module, work / "system", work / "saves", options)
+
+
+def case_gemdos_manual_load_keeps(module, work):
+    """Le joueur écrit dans C:, puis reprend un état de la session pris AVANT : le fichier
+    revient à son instant (comme la disquette et le disque dur), mais ce que le programme
+    avait écrit est d'abord copié dans saves/neost/undone ; jamais sous anticipation. Sans
+    dossier de sauvegardes, rien ne peut être gardé : rien n'est défait."""
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    d = media / "APPEND"
+    d.mkdir()
+    write_prg(d / "APPEND.PRG", append_prg())
+    undone = work / "saves" / "neost" / "undone"
+    for ctx in (0, None):                 # NORMAL (emplacement, retour arrière), contexte non géré
+        c.savestate_context = ctx
+        assert c.load(d / "APPEND.PRG"), c.messages
+        c.run(260)
+        log, = (work / "saves" / "neost" / "programs").glob("img-*/APPEND/LOG")
+        middle, size = c.save_state(), log.stat().st_size
+        c.run(300)
+        written = log.read_bytes()
+        assert len(written) > size
+        assert c.load_state(middle)
+        assert log.stat().st_size == size, (log.stat().st_size, size)
+        kept = sorted(undone.glob("APPEND/*/LOG"))
+        assert kept and kept[-1].read_bytes() == written, (ctx, kept)
+        assert any("kept in" in m for m in c.messages), c.messages
+        c.lib.retro_unload_game()
+        shutil.rmtree(undone)
+        log.unlink()
+    # Retour arrière pas à pas (un état par trame, repris à rebours) : le présent est
+    # gardé une fois, pas chacune des versions qu'il traverse.
+    c.savestate_context = 0
+    assert c.load(d / "APPEND.PRG"), c.messages
+    c.run(200)
+    states = []
+    for f in range(120):
+        states.append(c.save_state())
+        c.run(1)
+    log, = (work / "saves" / "neost" / "programs").glob("img-*/APPEND/LOG")
+    present = log.read_bytes()
+    for st in reversed(states):
+        assert c.load_state(st)
+    kept = list(undone.glob("APPEND/*/LOG"))
+    assert [k.read_bytes() for k in kept] == [present], [len(k.read_bytes()) for k in kept]
+    c.lib.retro_unload_game()
+    shutil.rmtree(undone)
+    log.unlink(missing_ok=True)
+    # Anticipation : les trames défaites seront rejouées, rien n'est gardé.
+    c.savestate_context = 1
+    assert c.load(d / "APPEND.PRG"), c.messages
+    for f in range(400):
+        c.run(1)
+        if f > 150:
+            s = c.save_state()
+            c.run(2)
+            assert c.load_state(s), f
+    assert not undone.exists(), sorted(undone.rglob("*"))
+    c.lib.retro_unload_game()
+    c.close()
+    # Dossier d'origine : la copie va dans les sauvegardes, jamais à côté du programme.
+    c = core_again(module, work, {"neost_clock": "fixed", "neost_gemdos_writes": "original"})
+    c.savestate_context = 0
+    assert c.load(d / "APPEND.PRG"), c.messages
+    c.run(260)
+    middle = c.save_state()
+    c.run(300)
+    written = (d / "LOG").read_bytes()
+    assert c.load_state(middle) and len((d / "LOG").read_bytes()) < len(written)
+    kept, = undone.glob("APPEND/*/LOG")
+    assert kept.read_bytes() == written and sorted(p.name for p in d.iterdir()) == ["APPEND.PRG", "LOG"]
+    c.close()
+    (d / "LOG").unlink()
+    # Sans dossier de sauvegardes, rien ne peut être gardé : rien n'est défait.
+    from libretro_frontend import Core
+    bare = Core(module, work / "system", "", {"neost_clock": "fixed", "neost_gemdos_writes": "original"})
+    bare.savestate_context = 0
+    assert bare.load(d / "APPEND.PRG"), bare.messages
+    bare.run(260)
+    middle = bare.save_state()
+    bare.run(300)
+    written = (d / "LOG").read_bytes()
+    assert bare.load_state(middle)
+    assert (d / "LOG").read_bytes() == written, "a file was taken back with nowhere to keep it"
+    bare.close()
+    return "a manual load keeps what it takes back in saves/neost/undone; run-ahead keeps nothing"
+
+
 def case_gemdos_second_instance(module, work):
     """Anticipation à deux instances (RetroArch « second instance ») : la seconde reçoit
     les états de la première (contexte RUNAHEAD_SAME_BINARY) sur le même dossier C: ; ce
