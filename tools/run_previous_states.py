@@ -22,7 +22,7 @@ from suite_result import report_cases
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "tests" / "previous_states"
 CURRENT = ROOT / "build" / ("neost-headless.exe" if sys.platform == "win32" else "neost-headless")
-VERSIONS = ("0.7.5", "0.7.6", "0.7.7")
+VERSIONS = ("0.7.5", "0.7.6", "0.7.7", "0.7.8")
 CASES = {"st": 192, "ste": 256, "tt": 512, "falcon": 512}
 
 
@@ -81,14 +81,14 @@ def main():
                 try:
                     state.write_bytes(gzip.decompress(path.read_bytes()))
                     if args.reference_reader:
-                        if version == "0.7.7":
+                        if version in ("0.7.7", "0.7.8"):   # relus comme un démarrage neuf
                             continue
                         expected[path.name] = trajectory(base, tmp, state, args.reference_reader.resolve())
                         continue
                     got = trajectory(base, tmp, state)
                     # Le 68030 a changé de cadence en 0.7.6. Une ancienne partie
                     # ne suit donc pas toujours un démarrage neuf du cœur actuel.
-                    want = reference if version == "0.7.7" else expected[path.name]
+                    want = reference if version in ("0.7.7", "0.7.8") else expected[path.name]
                     for name, actual, target in zip(("CPU", "screen", "full state"), got, want, strict=True):
                         if actual != target:
                             raise ValueError(f"{name} mismatch")

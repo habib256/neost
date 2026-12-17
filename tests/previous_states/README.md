@@ -1,11 +1,11 @@
 # Reprise des versions publiées
 
 Depuis la racine, lancer `python3 tools/run_all.py --tier full --step previous-states --headless`.
-Les douze fichiers compressés proviennent des tags 0.7.5, 0.7.6 et 0.7.7 reconstruits sur macOS.
+Les seize fichiers compressés proviennent des tags 0.7.5, 0.7.6, 0.7.7 et 0.7.8 reconstruits sur macOS.
 EmuTOS UK du dépôt, A vide, sauvegarde à la trame 60. ST et STE ont 1 Mio, TT et Falcon 4 Mio.
 
 Le lecteur courant reprend chaque état pendant 60 trames. Le contrôle compare CPU et état complet
-à +20, +40 et +60, puis l’image finale. Pour 0.7.7, il compare à un démarrage continu de 120 trames.
+à +20, +40 et +60, puis l’image finale. Pour 0.7.7 et 0.7.8, il compare à un démarrage continu de 120 trames.
 Pour 0.7.5 et 0.7.6, les références sont les reprises des mêmes fichiers par le lecteur 0.7.7.
 Les anciens formats n’enregistraient pas tous les champs actuels et la cadence du 68030 a changé.
 
@@ -15,6 +15,7 @@ Pour reproduire le corpus, compiler chaque tag séparément puis utiliser ses pr
 python3 tools/run_previous_states.py --generate 0.7.5 /chemin/0.7.5/neost-headless
 python3 tools/run_previous_states.py --generate 0.7.6 /chemin/0.7.6/neost-headless
 python3 tools/run_previous_states.py --generate 0.7.7 /chemin/0.7.7/neost-headless
+python3 tools/run_previous_states.py --generate 0.7.8 /chemin/0.7.8/neost-headless
 python3 tools/run_previous_states.py --reference-reader /chemin/0.7.7/neost-headless
 ```
 
