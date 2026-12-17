@@ -55,7 +55,7 @@ line.
 - The Android module is built by the CI; it has not been run in RetroArch on a device.
 - Netplay: RetroArch does not send core options, so both players need the same options.
   A program started as C: keeps its files outside the state; both players need the same
-  folder. The core warns when the two copies of C: were made from different folders, but
+  folder. The core warns when the two copies of C: were made from different contents, but
   not when only the game's own saves differ.
 - The floppy drive sounds shipped in the zip come from Steem SSE (freeware, recorded by
   Stefan jL); no licence is written for the samples themselves.

@@ -66,7 +66,8 @@ The zip puts the drive sounds in `system/neost/drivesound/epson_smd480l`: motor,
 head steps and seeks, recorded from a real Epson SMD-480L drive by Stefan jL and
 taken from Steem SSE (freeware). No licence is written for the samples
 themselves; keep this credit when you pass them on. If you build the core
-yourself, copy NeoST's `roms/drivesound/epson_smd480l` folder there. **Media → Drive sounds** turns them off and
+yourself, copy NeoST's `roms/drivesound/epson_smd480l` folder there.
+**Media → Drive sounds** turns them off and
 **Drive sound volume** sets their level. The drive stays silent while it is
 empty, and with run-ahead each step is heard once.
 
@@ -347,7 +348,7 @@ by its name. Both need the same disk image under the same file name.
 
 A program started as C: is not in the state: its files stay on each player's
 computer. Both players need the same folder. NeoST warns when the two copies of
-C: were made from different folders ("this C: folder differs from the host's");
+C: were made from different contents ("this C: folder differs from the host's");
 it does not see files the game saved since the copy, so the game can still
 desync if one player has saves the other does not.
 
