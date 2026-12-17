@@ -46,6 +46,7 @@
 #endif
 
 #include "core/Machine.hpp"
+#include "core/VideoGlue.hpp"   // glue::envWakeState (NEOST_WS)
 #include "net/NetBackend.hpp"
 #include "net/NatBackend.hpp"
 #ifdef NEOST_WITH_NET
@@ -54,6 +55,7 @@
 #endif
 #include "audio/Audio.hpp"
 #include "audio/DriveSound.hpp"
+#include "io/IkbdHeld.hpp"       // entrée tenue rendue à l'IKBD après une reprise
 #include "io/JoystickInput.hpp"
 #include "io/MediaScan.hpp"
 #include "util/ArchiveDisks.hpp"     // archives déposées : leurs disquettes
@@ -333,6 +335,13 @@ static void feedJoysticks(App& A) {
         int8_t joyRoles[GLFW_JOYSTICK_LAST + 1];
         joyResolveRoles(A, joyRoles);   // affectation par GUID (menu kiosk « Joysticks »)
         stjoy::compose(window, kbd, A.kbdJoyPort, A.joyDeadzone, joy0, joy1, joyRoles, A.port0Auto);
+        const uint8_t pulse = std::exchange(A.kbdJoyPulse, uint8_t(0));
+        // Une touche latchée dont l'opposée est tenue maintenant (gauche tapée puis droite) ne
+        // s'ajoute pas : un vrai joystick ne ferme jamais deux contacts opposés.
+        if (kbd) {
+            uint8_t& port = A.kbdJoyPort == 0 ? joy0 : joy1;
+            port |= uint8_t(pulse & ~neost::touchhold::JoyHold::opposite(port));
+        }
         // Port 0 occupé par un joystick (manette affectée, ou clavier qui le vise) :
         // sur un vrai ST il a pris la place de la souris — on la débranche.
         {
@@ -344,7 +353,8 @@ static void feedJoysticks(App& A) {
         }
         // Overlay kiosk ouvert : la manette pilote l'overlay → on n'envoie
         // rien au ST (sinon le jeu bougerait pendant la navigation).
-        if (A.kioskDiskMenu) { joy0 = 0; joy1 = 0; }
+        if (A.kioskDiskMenu) { joy0 = 0; joy1 = 0; A.joyHold[0] = A.joyHold[1] = {}; }
+        else { joy0 = A.joyHold[0].sample(joy0); joy1 = A.joyHold[1].sample(joy1); }
         machine.setJoysticks(joy0, joy1);        // IKBD + joypads STE ($FF9200/02)
         // Boutons auxiliaires manette → touches ST : X = ESPACE, Y = RETURN
         // (cf. stjoy::readAux — jeux « PRESS SPACE » jouables sans clavier).
@@ -456,6 +466,7 @@ static void runDueFrames(App& A) {
             machine.cpu.clearBreakpointHit();
             if (machine.bus.dsp) machine.dsp.resumeFromBreak();
             machine.runFrame();
+            A.joyHold[0].frameDone(); A.joyHold[1].frameDone();
             audio.produceFrame(machine.frameCycles(), machine.sched.now(), A.machineSpeed);
         }
         // Pas-à-pas INSTRUCTION : une seule instruction, ordonnanceur en lockstep
@@ -540,6 +551,7 @@ static void runDueFrames(App& A) {
                 }
             }
             machine.runFrame();                          // une trame (timing + décodage)
+            A.joyHold[0].frameDone(); A.joyHold[1].frameDone();
             if (machine.nf.exiting || machine.nf.debugger) break;
             audio.produceFrame(machine.frameCycles(), machine.sched.now(), A.machineSpeed);
             if (!audio.ok() && A.recorder.recording()) {   // sans périphérique, pas de prise (Audio::setTap) : image et silence
@@ -632,6 +644,34 @@ static void runDueFrames(App& A) {
     }
 }
 
+// Reprise d'un état ou retour arrière : ce que l'hôte tient (bouton, touche, joystick, et la
+// frappe de la borne dont la relâche est en attente) est rendu à l'IKBD (io/IkbdHeld.hpp).
+// La relâche en attente garde donc son MAKE : elle n'est plus annulée ici.
+template <class F> static bool keepingHeldInput(Machine& machine, F&& load) {
+    const auto held = neost::ikbdheld::captureFrom(machine);
+    const bool ok = load();
+    neost::ikbdheld::restoreTo(machine, held);
+    return ok;
+}
+
+// Un état pris sous un autre wakestate (ST, Mega ST) l'impose pour la session, comme libretro
+// (loadWithSavedWakeState), au lieu d'être refusé ; neost.cfg n'est pas récrit. Les
+// instantanés du retour arrière, pris sous l'ancien, sont vidés. Refusé, l'ancien revient.
+static bool loadAdoptingWakeState(App& A, const std::string& path) {
+    Machine& m = *A.machine;
+    const int before = m.shifter.wakestate();
+    int ws = before;
+    std::vector<uint8_t> buf;
+    if (!machineHasWakeState(m.machineType()) || !m.readStateFile(path, buf)
+        || !Machine::stateWakeState(buf.data(), buf.size(), ws) || ws == before)
+        return m.loadStateFile(path);
+    m.shifter.setWakeState(ws);
+    if (!m.loadState(buf.data(), buf.size())) { m.shifter.setWakeState(before); return false; }
+    A.rewind.clear();
+    std::fprintf(stderr, "[state] wake state WS%d taken from the state (was WS%d)\n", ws, before);
+    return true;
+}
+
 // Rechargement du slot de save-state (Ctrl+Alt+F7, menu Machine, page Emulation), avec la
 // RAISON d'un échec. Les trois sites affichaient « No state / failed » : depuis que
 // l'en-tête porte la clé, les ports et le FDC rapide (v60), un état se refuse pour bien
@@ -646,14 +686,14 @@ static bool loadQuickState(App& A, const char* okText, int slot = 0) {
     if (!fileExists(path)) {
         A.stateMsg = slot ? "This slot is empty" : "No saved state yet (Ctrl+Alt+F5 saves one)";
     } else {
-        ok = machine.loadStateFile(path);
+        ok = keepingHeldInput(machine, [&] { return loadAdoptingWakeState(A, path); });
         const bool retried = std::exchange(A.stateAfterSwitch, false);
         if (!ok && !retried && !A.kiosk && !A.fullscreen && stateNeedsOtherSetup(A, slot)) {
             std::fprintf(stderr, "[state] slot %d needs another setup : %s\n", slot, machine.lastStateError().c_str());
             A.stateSwitchSlot = slot;
             return false;
         }
-        if (ok)                                    { A.stateMsg = okText; A.cancelKioskInject(); }
+        if (ok)                                    A.stateMsg = okText;
         else if (!machine.lastStateError().empty()) A.stateMsg = "State refused: " + machine.lastStateError();
         else                                       A.stateMsg = "State file unreadable";
     }
@@ -744,8 +784,7 @@ static void handleQuickState(App& A) {
             const std::size_t index = std::size_t(std::exchange(A.rewindTo, -1));
             const int seconds = int(A.rewind.secondsAgo(index) + 0.5);
             std::string why = "Not while debugging";
-            const bool ok = !A.dbgPaused && A.rewind.stepTo(machine, index, &why);
-            if (ok) A.cancelKioskInject();
+            const bool ok = !A.dbgPaused && keepingHeldInput(machine, [&] { return A.rewind.stepTo(machine, index, &why); });
             A.stateMsg = ok ? "Back " + std::to_string(seconds) + " seconds" : why;
             A.stateMsgFrames = ok ? 120 : 300;
             std::fprintf(stderr, "[rewind] %s (%zu in ring)\n", ok ? A.stateMsg.c_str() : ("FAILED: " + why).c_str(), A.rewind.count());
@@ -753,8 +792,7 @@ static void handleQuickState(App& A) {
         if (A.rewindReq) {
             A.rewindReq = false;
             std::string why = "Not while debugging";     // le pas-à-pas s'arrête en milieu de trame
-            const bool ok = !A.dbgPaused && A.rewind.stepBack(machine, &why);
-            if (ok) A.cancelKioskInject();               // pas de BREAK orphelin
+            const bool ok = !A.dbgPaused && keepingHeldInput(machine, [&] { return A.rewind.stepBack(machine, &why); });
             A.stateMsg = ok ? "\xef\x80\x9e Rewind" : why;
             A.stateMsgFrames = 120;
             std::fprintf(stderr, "[rewind] %s (%zu in ring)\n", ok ? "OK" : why.c_str(), A.rewind.count());
@@ -1357,9 +1395,13 @@ static void drawStatusBar(App& A, Frame& F) {
         // la page correspondante de Configuration.
         // `led` : activité du lecteur de disquette, voyant vert en lecture, rouge en écriture, orange moteur seul.
         using Act = Fdc::FloppyActivity;
+        // Segment du wakestate tel que seg() l'a tracé : le journal --verbose le lit ici, pas
+        // dans la valeur de la machine, pour qu'un segment retiré du dessin se voie au banc.
+        std::string drawnWs;
         auto seg = [&](const std::string& text, int page, const char* tip, bool warn = false, const Act* led = nullptr) {
             if (!first) { ImGui::SameLine(); ImGui::TextDisabled("|"); ImGui::SameLine(); }
             first = false;
+            if (page == kCfgMachine && text.size() == 3 && text.rfind("WS", 0) == 0) drawnWs = text;
             if (led) theme::led(*led != Act::Idle, *led == Act::Write ? theme::palette().danger
                                                  : *led == Act::Read ? theme::palette().ok : theme::palette().warn);
             if (warn) ImGui::TextColored(theme::palette().warn, "%s", text.c_str());
@@ -1418,6 +1460,19 @@ static void drawStatusBar(App& A, Frame& F) {
         // TT et Falcon : la cadence suit le mode vidéo et le moniteur, pas la ROM.
         if (machineHas68030(machine.machineType())) seg(hzbuf, kCfgScreen, "Frame rate and monitor");
         else seg(hzbuf, kCfgRom, "Scan rate", hz == 60);
+        // Wakestate du ST et du Mega ST, comme Hatari : valeur de l'instance (machine
+        // changée, état repris, NEOST_WS compris), aucun segment sur les autres modèles.
+        {
+            static std::string shownWs;
+            if (machineHasWakeState(machine.machineType()))
+                seg("WS" + std::to_string(machine.shifter.wakestate()), kCfgMachine,
+                    "Wakestate: the MMU/GLUE clock alignment taken at power-on (1 to 4).\n"
+                    "It changes what overscan and sync-switch screens show, as on a real ST.\n"
+                    "Set on the Machine page (NEOST_WS overrides it).");
+            if (drawnWs != shownWs && neost::log::verbose())
+                std::fprintf(stderr, "[statusbar] wakestate %s\n", drawnWs.empty() ? "hidden" : drawnWs.c_str());
+            shownWs = drawnWs;
+        }
         const Act driveA = machine.fdc.floppyActivity(0), driveB = machine.fdc.floppyActivity(1);
         seg("A: " + shortName(machine.fdc.mountedPath(0)), -1, "Floppy drive A", false, &driveA);
         if (A.gameSet.size() > 1) {
@@ -2005,6 +2060,7 @@ static void consumeApplyRequests(App& A, Frame& F) {
             cfg.fpu     = cfgUi.pendFpu;
             cfg.fpuModel = cfgUi.pendFpuModel;
             cfg.quartz  = cfgUi.pendQuartz;
+            cfg.wakeState = cfgUi.pendWakeState;
             cfg.rom     = rom;
             saveConfig(A, exeDir, cfg, &machine);
             reqRebuild = true;
@@ -2095,6 +2151,11 @@ static void consumeProfileRequests(App& A, Frame& F) {
         if (stateSetup >= 0 ? loadStateSetup(stateSetupPath(A, stateSetup), p)
                             : loadProfileInto(cfgUi.profDir, cfgUi.reqLoadProfile, p)) {
             if (stateSetup >= 0) { A.loadSlotReq = stateSetup; A.stateAfterSwitch = true; }   // au tour suivant, machine refaite
+            // Le wakestate du réglage d'accompagnement n'est pas repris : c'est celui qui était
+            // configuré à la sauvegarde, pas forcément celui de l'état (adopté à la reprise par
+            // loadAdoptingWakeState, sans récrire neost.cfg). Repris, il remplaçait en silence
+            // le réglage de l'utilisateur dans neost.cfg.
+            if (stateSetup >= 0) p.wakeState = cfg.wakeState;
             // Tout ce que le profil désigne sur le disque est vérifié AVANT d'être
             // appliqué. L'invariant des montages vaut ici aussi : on ne persiste QU'un
             // support présent, sinon le fantôme est retenté à chaque démarrage. Ce qui
@@ -3166,6 +3227,9 @@ static void consumeMediaRequests(App& A, Frame& F) {
         auto saved = cfg.libraryBootRom.find(reqMount);
         if (trial.empty() && saved != cfg.libraryBootRom.end()) trial = saved->second;
         if (!trial.empty()) {
+            // Un chemin relatif (dossier roms/ de l'arbre) se résout comme rom= : lancé
+            // depuis un autre dossier, le réglage retenu bloquait le démarrage du jeu.
+            trial = A.resolvePath(trial);
             setup = gameSetup(trial);
             if (!setup) {
                 A.stateMsg = "Setup ROM unavailable. Choose another setup in the Disk Library.";
@@ -3740,7 +3804,16 @@ static void applyRequests(App& A, Frame& F) {
         autoDongleSync(A, machine, cfg, machine.fdc.mountedPath(0), true, dongleChanged);
         if (dongleChanged) saveConfig(A, exeDir, cfg, &machine);
     }
-    if (reqHardReset) machine.hardReset(); // power-cycle (RAM effacée, boot à froid)
+    // Mise sous tension : le wakestate redevient celui de la configuration (un état repris
+    // avait pu en imposer un autre pour la session).
+    if (reqHardReset) {
+        // Les instantanés pris sous le wakestate repris seraient refusés (« State refused ») et
+        // bloqueraient le retour arrière : vidés comme à l'adoption (loadAdoptingWakeState).
+        const int ws = neost::appconfig::effectiveWakeState(A.cfg, glue::envWakeState());
+        if (machineHasWakeState(machine.machineType()) && machine.shifter.wakestate() != ws) A.rewind.clear();
+        machine.shifter.setWakeState(ws);
+        machine.hardReset();               // power-cycle (RAM effacée, boot à froid)
+    }
     if (reqReset)     machine.reset();     // reset « doux » (RAM conservée)
     // Pas de BREAK différé (page Clavier de la borne) vers une machine qui redémarre.
     if (reqHardReset || reqReset || reqRebuild || reqMonitor >= 0) A.cancelKioskInject();

@@ -31,6 +31,15 @@ def click(item):
     return [f"item {item}", "wait 2", "click left", "wait 6"]
 
 
+def wake_setting(reopen=False):
+    """Page Machine de la configuration, par sa recherche : « Video wake state ».
+
+    Avec un neost.cfg lu, la configuration est déjà ouverte (onglet caché) : la refermer puis la rouvrir.
+    """
+    return (palette("close configuration") if reopen else []) + palette("open configuration") + ["item Configuration>##cfgsearch", "wait 2", "click left", "wait 2",
+                                            "key ctrl+a", "type wake state", "wait 4"] + click("Video wake state")
+
+
 OPEN_PADLOCK = "Disk Library>\uf3c1###WriteProtect"
 CLOSED_PADLOCK = "Disk Library>\uf023###WriteProtect"
 CASES = {
@@ -97,10 +106,18 @@ CASES = {
                         [], []),
     "debugger-condition": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 5",
                             "item ##margin", "wait 2", "click right", "wait 3"]
-                           + click("Breakpoint condition...") + click("Breakpoint condition>Hex value (unsigned)")
+                           + click("Stop here if...") + click("Breakpoint condition>Hex value (unsigned)")
                            + ["key ctrl+a", "type 2A", "wait 3"] + click("Breakpoint condition>Apply")
-                           + ["state condition-applied"] + click("##margin") + ["key ctrl+alt+p", "wait 5"],
-                           ["state condition-applied", "bp=1"], []),
+                           + ["state condition-applied", "item ##margin", "wait 2", "click right", "wait 3"]
+                           + click("Breakpoint condition...") + click("Breakpoint condition>Remove condition")
+                           + ["state condition-removed"] + click("##margin") + ["key ctrl+alt+p", "wait 5"],
+                           ["state condition-applied", "bp=1 bpcond=1", "bp=1 bpcond=0"], []),
+    # Symbole contenant « ## » : la ligne du désassembleur ne sert pas de libellé ImGui
+    # (ImGui y masquerait la suite). Le symbole à $0 vaut pour toutes les lignes.
+    "debugger-symbol-hash": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 5", "reveal ##bplist", "wait 3"]
+                             + click("Debugger>*###symbols") + click("Debugger>##sympath") + ["type {symfile}", "wait 3"]
+                             + click("Debugger>Load") + ["wait 4", "dump items", "key ctrl+alt+p", "wait 5"],
+                             ["[heatmap] item '##text'"], ["a##b"]),
     "choose-a-pad": (palette("open joysticks") + click("Joystick>Choose a pad for port 1") + click("Joystick>Cancel")
                      + ["item Joystick>Choose a pad for port 1", "wait 2"], [], []),
     # Deux disquettes « _a » et « _b » : la suivante, puis le retour à la première.
@@ -117,6 +134,9 @@ CASES = {
                    + click("Disk Library>##Name") + click("This game won't start")
                    + click("STE / 1 MB / PAL / EmuTOS / etos256uk.img") + ["wait 20"],
                    ["[open]", "etos256uk.img", "live reconfigure"], []),
+    # Réglage retenu (library_boot) avec une ROM relative au dossier de l'arbre, NeoST lancé
+    # d'ailleurs : la ROM se résout comme rom=, le jeu démarre au lieu d'être refusé.
+    "saved-game-setup": (["key ctrl+alt+o", "wait 60"], ["[open]", "etos256uk.img", "live reconfigure"], []),
     "mounted-media-lock": (["key ctrl+alt+o", "wait 60"] + palette("close configuration")
                            + click(OPEN_PADLOCK) + click("Disk Library>Boot A:")
                            + click(CLOSED_PADLOCK) + ["item " + OPEN_PADLOCK, "wait 2"]
@@ -124,25 +144,79 @@ CASES = {
                            + click("Disk Library>##Name") + click("Insert in B")
                            + click(CLOSED_PADLOCK) + ["item " + CLOSED_PADLOCK, "wait 2",
                                                       "item " + OPEN_PADLOCK, "wait 2"], ["[open]"], []),
+    # Wakestate dans la barre du bas, comme Hatari : ST seulement (EmuTOS 192 Ko = ST), valeur de
+    # l'instance (WS3 par défaut, NEOST_WS sinon) ; aucun segment en STE (ROM du banc, 256 Ko).
+    "wakestate-st": (["wait 30"], ["[statusbar] wakestate WS3"], ["[statusbar] wakestate hidden"]),
+    "wakestate-ws1": (["wait 30"], ["[statusbar] wakestate WS1"], ["[statusbar] wakestate WS3"]),
+    "wakestate-ste": (["wait 30"], [], ["[statusbar] wakestate WS"]),
+    # Réglage du bureau (page Machine) : WS1 choisi puis appliqué → la barre suit.
+    "wakestate-config": (wake_setting() + click("Configuration>WS1") + click("Configuration>*Apply and restart")
+                         + ["wait 20"], ["[cfg] pending hardware settings: 1", "[statusbar] wakestate WS1", "live reconfigure"], []),
+    # Sur STE, le réglage est grisé : cliquer WS1 ne met rien en attente, rien ne redémarre.
+    "wakestate-ste-page": (wake_setting(reopen=True) + click("Configuration>WS1") + ["wait 10"],
+                           [], ["[statusbar] wakestate WS", "live reconfigure", "[cfg] pending hardware settings: 1"]),
+    # STE demandé, TOS du ST (EmuTOS 192 Ko) : la machine tourne en ST (adjustMachineForTos), le
+    # réglage n'est pas grisé ; WS1 choisi se met en attente.
+    "wakestate-tos-st-page": (wake_setting(reopen=True) + click("Configuration>WS1") + ["wait 10"],
+                              ["[statusbar] wakestate WS3", "[cfg] pending hardware settings: 1"], []),
+    # État pris en WS2, repris en WS3 : adopté (barre WS2), pas refusé.
+    "wakestate-state": (wake_setting() + click("Configuration>WS2") + click("Configuration>*Apply and restart")
+                        + ["wait 30"] + palette("state in slot 2") + wake_setting()
+                        + click("Configuration>WS3 (default)") + click("Configuration>*Apply and restart")
+                        + ["wait 30"] + palette("from slot 2") + ["wait 10"],
+                        ["[statusbar] wakestate WS2", "save OK", "[state] wake state WS2 taken from the state (was WS3)",
+                         "load OK"], ["State needs the same ST video wake state"]),
+    # Wakestate repris d'un état, puis mise sous tension (retour au WS3 de la configuration) : le
+    # retour arrière ne bute pas sur les instantanés de l'autre wakestate (« State refused »).
+    "wakestate-rewind-reset": (wake_setting() + click("Configuration>WS2") + click("Configuration>*Apply and restart")
+                               + ["wait 30"] + palette("state in slot 2") + wake_setting()
+                               + click("Configuration>WS3 (default)") + click("Configuration>*Apply and restart")
+                               + ["wait 30"] + palette("close configuration") + palette("open rewind")
+                               + click("rewind>Keep the last moments in memory") + palette("from slot 2")
+                               + ["wait 160"] + palette("off and on again") + ["wait 40"]
+                               + ["key ctrl+alt+r", "wait 8"] * 4,
+                               ["[state] wake state WS2 taken from the state (was WS3)", "[rewind] "],
+                               ["[rewind] State refused"]),
+    # État illisible dont le réglage ne diffère que par le wakestate (adopté à la reprise) :
+    # refusé avec sa raison, sans la popup « Another machine » qui refaisait la machine.
+    "wakestate-broken-state": (palette("from slot 3") + ["wait 10"], ["[state] load FAILED"],
+                               ["needs another setup"]),
+    # « Switch and load » vers un ST dont le réglage porte wakestate=2 (banc en STE, WS3 configuré) :
+    # le modèle change, le wakestate configuré reste (la reprise adopte celui de l'état, sans
+    # récrire neost.cfg).
+    "wakestate-switch-keeps-setting": (palette("from slot 3") + ["wait 10"] + click("Another machine>Switch and load")
+                                       + ["wait 40"],
+                                       ["slot 3 needs another setup", "[statusbar] wakestate WS3"],
+                                       ["[statusbar] wakestate WS2"]),
 }
+# Cas lancés sur une autre ROM ou avec une variable d'environnement.
+CASE_ROM = {name: "roms/etos192uk.img" for name in ("wakestate-st", "wakestate-ws1", "wakestate-config", "wakestate-state",
+                                                    "wakestate-tos-st-page", "wakestate-rewind-reset",
+                                                    "wakestate-broken-state")}
+CASE_ENV = {"wakestate-ws1": {"NEOST_WS": "1"}}
+# Configuration lue au lieu de --no-config (le modèle par défaut est le ST, même sous EmuTOS 256 Ko).
+CASE_CFG = {"wakestate-ste": "machine=ste\nuiVersion=5\n", "wakestate-ste-page": "machine=ste\nuiVersion=5\n",
+            "wakestate-tos-st-page": "machine=ste\nuiVersion=5\n",
+            "wakestate-switch-keeps-setting": "machine=ste\nuiVersion=5\n"}
 # Trames émulées, en temps réel : les parcours longs d'abord nommés, 420 pour les autres.
-FRAMES = {"rewind-timeline": 700, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
-          "record-video": 520, "game-setup": 650, "mounted-media-lock": 520,
+FRAMES = {"rewind-timeline": 700, "wakestate-state": 900, "wakestate-rewind-reset": 1300, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
+          "record-video": 520, "game-setup": 650, "saved-game-setup": 520, "mounted-media-lock": 520,
           # Le rendu logiciel sous Xvfb peut présenter moins de trames que l’Atari en 4K.
           "interface-zoom": 1200}
 WORKERS = 4
 # Échecs que le parcours provoque exprès.
-EXPECTED_FAILED = ("This slot is empty",)
+EXPECTED_FAILED = ("This slot is empty", "slot3.state : State refused")
 
 
 def run(gui, name, commands, expected, forbidden):
-    args = [gui, ROM, "--no-config", "--verbose", "--run-frames", str(FRAMES.get(name, 420))]
+    args = [gui, CASE_ROM.get(name, ROM), "--no-config", "--verbose", "--run-frames", str(FRAMES.get(name, 420))]
     with tempfile.TemporaryDirectory(prefix="neost-gui-windows-") as tmp:
         hostfs = Path(tmp) / "share"
         if name == "workstation-hostfs":
             hostfs.mkdir()
         for command in commands + ["state journey-end"]:                    # une commande due attend la fin de la précédente
-            args += ["--heat-at", "60", command.replace("{hostfs}", str(hostfs))]
+            args += ["--heat-at", "60", command.replace("{hostfs}", str(hostfs)).replace("{symfile}", str(Path(tmp) / "hash.sym"))]
+        (Path(tmp) / "hash.sym").write_text("00000000 T a##b\n")
         cwd = ROOT
         disk_dir = Path(tmp)
         if name == "workstation-model-menu":
@@ -151,6 +225,31 @@ def run(gui, name, commands, expected, forbidden):
             copy = cwd / Path(gui).name
             shutil.copy2(Path(gui).resolve(), copy)
             args[:2] = [str(copy), str(ROOT / ROM)]
+        if name in CASE_CFG:
+            args.remove("--no-config")
+            cwd = disk_dir
+            args[:2] = [str(Path(gui).resolve()), str(ROOT / args[1])]
+            (Path(tmp) / "neost").mkdir()
+            (Path(tmp) / "neost" / "neost.cfg").write_text(CASE_CFG[name])
+        if name == "wakestate-broken-state":
+            # Emplacement 3 : état abîmé, réglage pris sous WS2 (le banc tourne en WS3).
+            states_dir = Path(tmp) / "neost-harness" / "states"
+            states_dir.mkdir(parents=True)
+            (states_dir / "slot3.state").write_bytes(b"NSTS" + bytes(200))
+            (states_dir / "slot3.state.cfg").write_text("wakestate=2\n")
+        if name == "wakestate-switch-keeps-setting":
+            # Emplacement 3 : état abîmé pris sur un ST sous WS2 ; le banc tourne en STE.
+            states_dir = Path(tmp) / "neost-harness" / "states"
+            states_dir.mkdir(parents=True)
+            (states_dir / "slot3.state").write_bytes(b"NSTS" + bytes(200))
+            (states_dir / "slot3.state.cfg").write_text(
+                f'machine=st\nrom={ROOT / "roms" / "etos192uk.img"}\nwakestate=2\n')
+        if name == "saved-game-setup":
+            # Configuration lue (XDG_CONFIG_HOME=tmp, écriture gelée par le harnais) ; aucun roms/ ici.
+            # Un neost.cfg à la racine de l'arbre passerait avant (util/ConfigPath.hpp, cas 1).
+            args.remove("--no-config")
+            cwd = disk_dir
+            args[:2] = [str(Path(gui).resolve()), str(ROOT / ROM)]
         if name in ("mounted-media-lock", "game-setup"):
             # La bibliothèque doit indexer les copies inscriptibles du banc.
             cwd = disk_dir
@@ -165,8 +264,12 @@ def run(gui, name, commands, expected, forbidden):
         second = shutil.copy(disk, disk.with_name("opened_b.msa"))
         if name == "mounted-media-lock":
             Path(second).chmod(0o400)
+        if name == "saved-game-setup":
+            (Path(tmp) / "neost").mkdir()
+            (Path(tmp) / "neost" / "neost.cfg").write_text('library_boot="' + str(disk).replace("\\", "\\\\") + '" "roms/etos256uk.img"\n')
         done = subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=180,
-                              env=dict(os.environ, XDG_CONFIG_HOME=tmp, TMPDIR=tmp, NEOST_OPEN_FILE=str(disk)))
+                              env=dict(os.environ, XDG_CONFIG_HOME=tmp, TMPDIR=tmp, NEOST_OPEN_FILE=str(disk),
+                                       **CASE_ENV.get(name, {})))
         shots = list(Path(tmp).glob("neost-harness/screenshots/*.png"))
         videos = list(Path(tmp).glob("neost-harness/recordings/*.avi"))
         video = videos[0].read_bytes() if len(videos) == 1 else b""

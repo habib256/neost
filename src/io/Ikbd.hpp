@@ -123,6 +123,10 @@ public:
     // readJoystickState) : le mode serveur s'en sert pour reprendre l'entrée qu'un
     // --joy ou un état restauré a posée, au lieu de supposer 0.
     void    hostJoystick(uint8_t& joy0, uint8_t& joy1) const { joy0 = hostJoy_[0]; joy1 = hostJoy_[1]; }
+    // Touches et boutons que l'hôte TIENT (derniers keyEvent / mouseEvent reçus) : relevés
+    // avant une reprise d'état ou un reset, puis rendus à l'IKBD (io/IkbdHeld.hpp).
+    bool    hostKeyDown(uint8_t sc) const { return hostKeys_[sc & 0x7F] != 0; }
+    void    hostButtons(bool& left, bool& right) const { left = mouseLeft_; right = mouseRight_; }
 
     // Force l'horloge IKBD (YY MM DD hh mm ss, décimal). Utilisé par le headless
     // pour un boot DÉTERMINISTE : EmuTOS/TOS lit la date/heure du bureau via la

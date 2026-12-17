@@ -191,7 +191,11 @@ void onKey(GLFWwindow*, int key, int scancode, int action, int mods) {
     // Émulation joystick clavier active : les touches du joystick (flèches + Alt droit,
     // cf. stjoy::kbdBit) pilotent la manette et NE sont PAS transmises au clavier ST (sinon
     // double effet) ; elles sont scrutées par trame dans la boucle (cf. stjoy::compose).
-    if (A.kbdJoy && stjoy::kbdBit(key)) return;
+    // L'appui est aussi latché : enfoncée et lâchée entre deux tours, la touche compte.
+    if (A.kbdJoy && stjoy::kbdBit(key)) {
+        if (action == GLFW_PRESS) A.kbdJoyPulse |= stjoy::kbdBit(key);
+        return;
+    }
     // Overlay kiosk de choix de disquette ouvert : le clavier pilote l'overlay
     // (flèches/Entrée/Échap), on ne transmet PAS le MAKE au ST. Les BREAK des
     // touches déjà tenues sont gérés plus haut → pas de touche « collée ».

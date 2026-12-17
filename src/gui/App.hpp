@@ -48,6 +48,7 @@
 #include "io/DongleTable.hpp"     // neost::DongleRule (auto-plug par image)
 #include "io/FalconIde.hpp"       // FalconIde::ByteOrder (ide_order=)
 #include "io/PortDevices.hpp"     // PortDevices::Device/Port (auto-plug)
+#include "util/TouchHold.hpp"      // JoyHold (appui bref d'une manette)
 
 // Périphériques HÔTES : possédés par pointeur pour que cet en-tête n'entraîne pas
 // tout le cœur et toute la pile audio/réseau dans chaque fichier d'interface qui
@@ -304,6 +305,10 @@ struct App {
     bool  port0Joystick = false;           // calculé chaque trame : un joystick OCCUPE le port 0
     float joyDeadzone = 0.30f;             // zone morte centrale des sticks analogiques [0,0.95]
     uint8_t lastJoy0 = 0, lastJoy1 = 0;    // dernier octet composé posé sur l'IKBD (fenêtre Joystick)
+    // Manettes et joystick au clavier, scrutés par tour : un appui vu une fois, ou une touche
+    // enfoncée puis lâchée entre deux tours (bits latchés par onKey), est tenu deux trames.
+    neost::touchhold::JoyHold joyHold[2];
+    uint8_t kbdJoyPulse = 0;
     // Affectation des manettes hôte aux ports ST, par GUID (stable au rebranchement —
     // le jid GLFW peut changer). Absente de la table = AUTO. Éditée dans le menu kiosk
     // « Joysticks », persistée dans neost.cfg (joymap=).

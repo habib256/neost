@@ -4979,6 +4979,29 @@ def case_mouse_held_across_reset(module, work):
     return "a stationary mouse button held across a reset reaches the guest"
 
 
+def case_mouse_released_after_state(module, work):
+    """Un état pris bouton de souris enfoncé, rechargé bouton lâché : l'adaptateur garde dans
+    l'état le bouton qu'il a envoyé (g_s.mouseL) et envoie le relâchement dès la première
+    trame, comme la session qui le lâche sans recharger (TODO § 3.6, passe 9 du 2026-12-17)."""
+    c, _ = core(module, work, {"neost_clock": "fixed", "neost_fast_boot": "disabled",
+                              "neost_fast_floppy": "disabled"})
+    assert c.load(None)
+    c.run(300)
+    c.mouse[2] = True
+    c.run(4)
+    held = c.save_state()
+    machine = {}
+    for name, reload, down in (("continued", False, False), ("reloaded", True, False), ("kept", True, True)):
+        if reload:
+            assert c.load_state(held)
+        c.mouse[2] = down
+        c.run(12)
+        machine[name], _ = osk_parts(c.save_state())
+    assert machine["kept"] != machine["continued"], "the held button left no trace in the guest"
+    assert machine["reloaded"] == machine["continued"], "a state reloaded with the button released keeps it held"
+    return "a button held in a state is released on the first frame after a reload"
+
+
 def case_playlist_retry_missing_floppy(module, work):
     c, media = core(module, work, {"neost_clock": "fixed"})
     (media / "retry.m3u").write_text("diskA.st\nmissing.st\n")

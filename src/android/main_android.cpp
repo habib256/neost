@@ -27,6 +27,7 @@
 #include <sys/stat.h>          // mkdir : le déballage vit dans un sous-dossier
 #include <cstring>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "android/AndroidMenu.hpp"
@@ -37,6 +38,9 @@
 #include "core/Framing.hpp"
 #include "core/Rewind.hpp"
 #include "io/DongleTable.hpp"   // dongles.cfg (format partagé avec le web)
+#include "io/StJoyBits.hpp"     // bits du joystick (UP…FIRE)
+#include "io/IkbdHeld.hpp"      // entrée tenue rendue à l'IKBD après un retour arrière
+#include "util/TouchHold.hpp"    // JoyHold : appui bref de la manette
 #include "gui/StKeys.hpp"      // tables symboliques par pays (StKeysSymbolic, sans GLFW)
 #include "imgui.h"
 #include "imgui_impl_opengl3.h"
@@ -732,25 +736,37 @@ void handleTouch(const SDL_Event& e) {
 }
 
 // Manette physique → octet IKBD (bit0 haut, 1 bas, 2 gauche, 3 droite, 7 feu).
+uint8_t padButtonBit(int button) {
+    switch (button) {
+    case SDL_CONTROLLER_BUTTON_DPAD_UP:    return stjoy::UP;
+    case SDL_CONTROLLER_BUTTON_DPAD_DOWN:  return stjoy::DOWN;
+    case SDL_CONTROLLER_BUTTON_DPAD_LEFT:  return stjoy::LEFT;
+    case SDL_CONTROLLER_BUTTON_DPAD_RIGHT: return stjoy::RIGHT;
+    case SDL_CONTROLLER_BUTTON_A: case SDL_CONTROLLER_BUTTON_B: return stjoy::FIRE;
+    default: return 0;
+    }
+}
+// Stick analogique gauche, zone morte 30 % (anti-drift des encodeurs bon marché).
+uint8_t padAxisBits(int axis, int value) {
+    const int dz = 32767 * 30 / 100;
+    if (axis == SDL_CONTROLLER_AXIS_LEFTX) return value < -dz ? stjoy::LEFT : value > dz ? stjoy::RIGHT : 0;
+    if (axis == SDL_CONTROLLER_AXIS_LEFTY) return value < -dz ? stjoy::UP : value > dz ? stjoy::DOWN : 0;
+    return 0;
+}
 uint8_t readPad(SDL_GameController* pad) {
     if (!pad) return 0;
     uint8_t b = 0;
-    if (SDL_GameControllerGetButton(pad, SDL_CONTROLLER_BUTTON_DPAD_UP))    b |= 0x01;
-    if (SDL_GameControllerGetButton(pad, SDL_CONTROLLER_BUTTON_DPAD_DOWN))  b |= 0x02;
-    if (SDL_GameControllerGetButton(pad, SDL_CONTROLLER_BUTTON_DPAD_LEFT))  b |= 0x04;
-    if (SDL_GameControllerGetButton(pad, SDL_CONTROLLER_BUTTON_DPAD_RIGHT)) b |= 0x08;
-    if (SDL_GameControllerGetButton(pad, SDL_CONTROLLER_BUTTON_A) ||
-        SDL_GameControllerGetButton(pad, SDL_CONTROLLER_BUTTON_B))          b |= 0x80;
-    // Stick analogique gauche, zone morte 30 % (anti-drift des encodeurs bon marché).
-    const int dz = 32767 * 30 / 100;
-    const int ax = SDL_GameControllerGetAxis(pad, SDL_CONTROLLER_AXIS_LEFTX);
-    const int ay = SDL_GameControllerGetAxis(pad, SDL_CONTROLLER_AXIS_LEFTY);
-    if (ax < -dz) b |= 0x04;
-    if (ax >  dz) b |= 0x08;
-    if (ay < -dz) b |= 0x01;
-    if (ay >  dz) b |= 0x02;
+    for (int i = 0; i < SDL_CONTROLLER_BUTTON_MAX; ++i)
+        if (SDL_GameControllerGetButton(pad, SDL_GameControllerButton(i))) b |= padButtonBit(i);
+    b |= padAxisBits(SDL_CONTROLLER_AXIS_LEFTX, SDL_GameControllerGetAxis(pad, SDL_CONTROLLER_AXIS_LEFTX));
+    b |= padAxisBits(SDL_CONTROLLER_AXIS_LEFTY, SDL_GameControllerGetAxis(pad, SDL_CONTROLLER_AXIS_LEFTY));
     return b;
 }
+// readPad lit l'état au tour de boucle : un bouton enfoncé puis lâché dans le même tour
+// (deux événements SDL) n'y paraît pas. Les appuis sont donc latchés à l'événement, et
+// tout appui vu est tenu deux trames (util/TouchHold.hpp, JoyHold).
+uint8_t g_padPulse = 0;
+neost::touchhold::JoyHold g_padHold;
 
 // --- ROM système : choix persistant (page ROM du menu) ------------------------
 // Le choix vit dans <données>/rom.cfg, un nom de fichier de kAndroidRoms ; tout
@@ -1092,7 +1108,13 @@ int main(int argc, char* argv[]) {
                 ImGui_ImplOpenGL3_CreateDeviceObjects();
                 if (g_audioDev) SDL_PauseAudioDevice(g_audioDev, 0);
                 break;
+            case SDL_CONTROLLERAXISMOTION:
+                if (pad && SDL_JoystickInstanceID(SDL_GameControllerGetJoystick(pad)) == e.caxis.which)
+                    g_padPulse |= padAxisBits(e.caxis.axis, e.caxis.value);
+                break;
             case SDL_CONTROLLERBUTTONDOWN:
+                if (pad && SDL_JoystickInstanceID(SDL_GameControllerGetJoystick(pad)) == e.cbutton.which)
+                    g_padPulse |= padButtonBit(e.cbutton.button);
                 // START ouvre/ferme le menu, comme le menu borne (F9/START).
                 if (e.cbutton.button == SDL_CONTROLLER_BUTTON_START) {
                     g_menu.keysPage = false;
@@ -1229,12 +1251,13 @@ int main(int argc, char* argv[]) {
         if (g_menu.reqRewind) {
             g_menu.reqRewind = false;
             std::string why = "Rewind is off";
+            // Ce que l'hôte tient (touche, clic de la page clavier en attente de relâche)
+            // est rendu à l'IKBD (io/IkbdHeld.hpp) : la relâche en attente garde son MAKE.
+            const auto held = neost::ikbdheld::captureFrom(machine);
             const bool ok = rewind.enabled() && rewind.stepBack(machine, &why);
+            neost::ikbdheld::restoreTo(machine, held);
             g_menu.status = ok ? std::string() : why;
-            if (ok) {
-                g_menu.mounted = machine.fdc.mountedPath(0);   // le lecteur a pu changer
-                cancelPendingInput();                           // pas de BREAK orphelin
-            }
+            if (ok) g_menu.mounted = machine.fdc.mountedPath(0);   // le lecteur a pu changer
             NEOLOG("[rewind] %s (%zu in ring)", ok ? "OK" : why.c_str(), rewind.count());
         }
         if (g_menu.reqQuit)    { running = false; g_menu.reqQuit = false; }
@@ -1255,7 +1278,13 @@ int main(int argc, char* argv[]) {
         }
 
         // Manette : au ST seulement quand l'interface ne la réclame pas.
-        const uint8_t joy = uiHasInput ? 0 : readPad(pad);
+        const uint8_t pulse = std::exchange(g_padPulse, uint8_t(0));
+        if (uiHasInput) g_padHold = {};
+        // Un appui latché dont l'opposé est tenu maintenant (stick passé de gauche à droite
+        // dans le tour) ne s'ajoute pas : jamais deux contacts opposés à la fois.
+        const uint8_t padNow = readPad(pad);
+        const uint8_t joy = uiHasInput ? 0
+            : g_padHold.sample(uint8_t(padNow | (pulse & ~neost::touchhold::JoyHold::opposite(padNow))));
         machine.setJoysticks(0, joy);                 // port 1 = port « jeux » (IKBD + STE)
         machine.cpu.updateIpl();
 
@@ -1269,6 +1298,7 @@ int main(int argc, char* argv[]) {
         } else {
             ran = framePacer.runDue(nowMs, [&] {
                 machine.runFrame();
+                g_padHold.frameDone();
                 produceAudioFrame();                  // le son suit la trame
                 rewind.onFrame(machine);
                 if (g_injectHold > 0 && --g_injectHold == 0) {
