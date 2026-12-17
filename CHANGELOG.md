@@ -46,9 +46,10 @@ Cœur libretro :
   lisait de la mémoire libérée.
 - **Noms de fichiers.** Chemins UTF-8 sous Windows dans tout le cœur et le module ; une
   archive à nom non ASCII s'extrait de nouveau quand le frontend pose une locale UTF-8, et
-  l'ordre des disquettes sœurs ne dépend plus de la locale. Sous Windows, deux noms de C: qui
-  ne diffèrent que par un caractère accentué de l'Atari ne désignent plus le même fichier, et
-  le mode « x » de `fopen`, que seul l'UCRT comprend, n'est plus utilisé.
+  l'ordre des disquettes sœurs ne dépend plus de la locale. Sous Windows, un
+  fichier de C: ouvert ou mis en lecture seule par le programme n'empêche plus une reprise
+  d'état. Un nom de C: avec un caractère accentué de l'Atari reste refusé sous Windows et
+  macOS (TODO). Le mode « x » de `fopen`, que seul l'UCRT comprend, n'est plus utilisé.
 - **Restes de copies interrompues effacés** : dossiers `.tmp-N` d'une copie privée et
   fichiers `.part-N` d'une extraction d'archive, au chargement suivant.
 - **Premier contact** : le message de démarrage annonce L3 (clavier, aide), les options

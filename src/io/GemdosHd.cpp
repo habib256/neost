@@ -1321,7 +1321,7 @@ void GemdosHd::journalTouch(const std::string& host) {
             const auto size = fs::file_size(at, ec);
             if (ec || size > kJournalFileMax) { cur.broken = true; return; }
             e.data.resize(std::size_t(size));
-            FILE* f = neost::u8::fopen(host.c_str(), "rb");
+            FILE* f = neost::u8::fopenShared(host.c_str(), "rb");
             const bool read = f && std::fread(e.data.data(), 1, e.data.size(), f) == e.data.size();
             if (f) std::fclose(f);
             if (!read) { cur.broken = true; return; }
@@ -1380,6 +1380,11 @@ bool GemdosHd::journalRestore(const JournalEntry& e) {
     if (exists && !journalKeep(e.path)) return false;
     journalFresh_.erase(e.path);
     content_.replaced(e.path);
+#ifdef _WIN32
+    // Windows n'efface pas un fichier en lecture seule ([B] Microsoft Learn, DeleteFileW) : le
+    // programme a pu le poser (Fattrib) entre l'état et sa reprise. POSIX n'a pas cette règle.
+    if (exists && !fs::is_directory(now)) fs::permissions(at, fs::perms::owner_write, fs::perm_options::add, ec);
+#endif
     if (!e.existed) {
         if (exists && !fs::remove(at, ec)) return false;    // un dossier non vide reste : échec
         setExtraAttr(e.path, 0);
@@ -1393,7 +1398,7 @@ bool GemdosHd::journalRestore(const JournalEntry& e) {
     } else {
         // En place (même inode) : un handle de l'hôte encore ouvert dessus le reste.
         if (fs::exists(at, ec)) fs::permissions(at, fs::perms::owner_write, fs::perm_options::add, ec);
-        FILE* f = neost::u8::fopen(e.path.c_str(), fs::exists(at, ec) ? "rb+" : "wb");
+        FILE* f = neost::u8::fopenShared(e.path.c_str(), fs::exists(at, ec) ? "rb+" : "wb");
         bool ok = f && (e.data.empty() || std::fwrite(e.data.data(), 1, e.data.size(), f) == e.data.size());
         if (f) ok = std::fclose(f) == 0 && ok;
         if (!ok) return false;
@@ -2164,7 +2169,7 @@ bool GemdosHd::gemCreate(uint32_t p) {
 #endif
 
     journalTouch(host);
-    fileHandles_[idx].fp = neost::u8::fopen(host.c_str(), "wb+");
+    fileHandles_[idx].fp = neost::u8::fopenShared(host.c_str(), "wb+");
     if (fileHandles_[idx].fp) {
         content_.replaced(host);
 #if !defined(_WIN32)
@@ -2258,7 +2263,7 @@ bool GemdosHd::gemOpen(uint32_t p) {
         modeStr = "rb+";
         fileHandles_[idx].readOnly = (mode == 0);
     }
-    fileHandles_[idx].fp = neost::u8::fopen(host.c_str(), modeStr);
+    fileHandles_[idx].fp = neost::u8::fopenShared(host.c_str(), modeStr);
 
     if (fileHandles_[idx].fp) {
         fileHandles_[idx].used = true;
@@ -2954,7 +2959,7 @@ int GemdosHd::gemPexec(uint32_t p) {
     if (drive == -1) return false;
 
     std::string host; createHostFileName(drive, name, host);
-    FILE* fh = neost::u8::fopen(host.c_str(), "rb");
+    FILE* fh = neost::u8::fopenShared(host.c_str(), "rb");
     if (!fh) { setD0(cpu_, GEMDOS_EFILNF); return true; }
     uint8_t prgh[28];
     size_t len = fread(prgh, 1, sizeof(prgh), fh);
@@ -2978,7 +2983,7 @@ int GemdosHd::gemPexec(uint32_t p) {
 }
 
 int GemdosHd::loadAndReloc(const std::string& prgName, uint32_t baseaddr, bool fullBpSetup) {
-    FILE* fp = neost::u8::fopen(prgName.c_str(), "rb");
+    FILE* fp = neost::u8::fopenShared(prgName.c_str(), "rb");
     if (!fp) return GEMDOS_EFILNF;
     fseek(fp, 0, SEEK_END);
     long fileSize = ftell(fp);
@@ -3482,7 +3487,7 @@ void GemdosHd::createInfOverride() {
     if (infDrive >= 0) {
         std::string host;
         createHostFileName(infDrive, std::string(1, char('A' + infDrive)) + ":\\" + infName_, host);
-        if (FILE* f = neost::u8::fopen(host.c_str(), "rb")) {
+        if (FILE* f = neost::u8::fopenShared(host.c_str(), "rb")) {
             char buf[4096]; size_t n;
             while ((n = std::fread(buf, 1, sizeof buf, f)) > 0) inf.append(buf, n);
             std::fclose(f);
@@ -3768,9 +3773,9 @@ bool GemdosHd::handleOpcode(uint16_t opcode) {
 // droit d'écrire le temps de l'ouverture, rendu aussitôt. Sans cela l'état se sauvait et ne
 // se rechargeait jamais. Lecteur protégé (--gemdos-ro) : rien n'y sera écrit, lecture seule.
 FILE* GemdosHd::reopenForState(const std::string& host, bool write) {
-    FILE* fp = neost::u8::fopen(host.c_str(), write ? "rb+" : "rb");
+    FILE* fp = neost::u8::fopenShared(host.c_str(), write ? "rb+" : "rb");
     if (fp || !write || !hostFileReadOnly(host)) return fp;
-    if (writeProtect_) return neost::u8::fopen(host.c_str(), "rb");
+    if (writeProtect_) return neost::u8::fopenShared(host.c_str(), "rb");
     namespace fs = std::filesystem;
     const GemdosContent::GuestEdit edit(content_, host);
     std::error_code ec;
@@ -3778,7 +3783,7 @@ FILE* GemdosHd::reopenForState(const std::string& host, bool write) {
     if (ec) return nullptr;
     fs::permissions(host, fs::perms::owner_write, fs::perm_options::add, ec);
     if (ec) return nullptr;
-    fp = neost::u8::fopen(host.c_str(), "rb+");
+    fp = neost::u8::fopenShared(host.c_str(), "rb+");
     fs::permissions(host, before, ec);
     return fp;
 }

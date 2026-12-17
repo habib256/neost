@@ -47,6 +47,7 @@ std::string narrow(const std::wstring& wide);
 std::filesystem::path path(const std::string& utf8);
 std::string string(const std::filesystem::path& p);
 std::FILE* fopen(const char* utf8, const char* mode);
+std::FILE* fopenShared(const char* utf8, const char* mode);
 int stat(const char* utf8, struct stat* st);
 int access(const char* utf8, int mode);
 int mkdir(const char* utf8, int mode);
@@ -59,6 +60,7 @@ int utime(const char* utf8, const struct utimbuf* times);
 inline std::filesystem::path path(const std::string& utf8) { return std::filesystem::path(utf8); }
 inline std::string string(const std::filesystem::path& p) { return p.string(); }
 inline std::FILE* fopen(const char* utf8, const char* mode) { return std::fopen(utf8, mode); }
+inline std::FILE* fopenShared(const char* utf8, const char* mode) { return std::fopen(utf8, mode); }
 inline int stat(const char* utf8, struct stat* st) { return ::stat(utf8, st); }
 inline int access(const char* utf8, int mode) { return ::access(utf8, mode); }
 inline int mkdir(const char* utf8, int mode) { return ::mkdir(utf8, mode_t(mode)); }
@@ -74,6 +76,10 @@ inline int utime(const char* utf8, const struct utimbuf* times) { return ::utime
 inline const std::filesystem::path& path(const std::filesystem::path& p) { return p; }
 inline std::filesystem::path path(const char* utf8) { return path(std::string(utf8)); }
 inline std::FILE* fopen(const std::string& utf8, const char* mode) { return fopen(utf8.c_str(), mode); }
+// fopenShared : un fichier que NeoST peut renommer ou effacer pendant qu'il est ouvert (une reprise
+// d'état défait des fichiers que le programme tient encore). C'est la règle de POSIX ; Windows la
+// refuse aux fichiers de fopen, qui ne partagent pas l'effacement ([B] Microsoft Learn, CreateFileW,
+// FILE_SHARE_DELETE).
 // Crée un fichier qui n'existe pas encore, en écriture binaire (nullptr s'il existe). Le
 // mode « wbx » de C11 n'est compris que de l'UCRT ([B] Microsoft Learn, fopen, modificateur
 // x, absent avant Visual Studio 2015) ; le msvcrt.dll des chaînes MXE, dont celle du buildbot

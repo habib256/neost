@@ -5,6 +5,9 @@
 // =============================================================================
 #include "util/Utf8Io.hpp"
 
+#include <cerrno>
+#include <cstdint>
+#include <cstring>
 #include <fcntl.h>
 
 #if defined(_WIN32)
@@ -57,6 +60,25 @@ std::string string(const std::filesystem::path& p) { return narrow(p.wstring());
 
 std::FILE* fopen(const char* utf8, const char* mode) {
     return ::_wfopen(widen(utf8).c_str(), widen(mode).c_str());
+}
+std::FILE* fopenShared(const char* utf8, const char* mode) {
+    const bool plus = std::strchr(mode, '+') != nullptr, read = mode[0] == 'r', append = mode[0] == 'a';
+    const DWORD access = (read || plus ? GENERIC_READ : 0) | (!read || plus ? GENERIC_WRITE : 0);
+    const HANDLE h = ::CreateFileW(widen(utf8).c_str(), access, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+                                   nullptr, read ? OPEN_EXISTING : append ? OPEN_ALWAYS : CREATE_ALWAYS,
+                                   FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (h == INVALID_HANDLE_VALUE) {
+        const DWORD e = ::GetLastError();
+        errno = e == ERROR_FILE_NOT_FOUND || e == ERROR_PATH_NOT_FOUND ? ENOENT
+              : e == ERROR_ACCESS_DENIED || e == ERROR_SHARING_VIOLATION ? EACCES : EINVAL;
+        return nullptr;
+    }
+    const int fd = ::_open_osfhandle(reinterpret_cast<intptr_t>(h),
+                                     (plus ? _O_RDWR : read ? _O_RDONLY : _O_WRONLY) | (append ? _O_APPEND : 0) | _O_BINARY);
+    if (fd < 0) { ::CloseHandle(h); return nullptr; }
+    std::FILE* f = ::_fdopen(fd, mode);
+    if (!f) ::_close(fd);
+    return f;
 }
 int stat(const char* utf8, struct stat* st) { return ::wstat(widen(utf8).c_str(), st); }
 int access(const char* utf8, int mode) { return ::_waccess(widen(utf8).c_str(), mode); }

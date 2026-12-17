@@ -437,6 +437,12 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
 
 ### 3.8 TOS, GEMDOS, cartouche
 
+- **Noms accentués créés par un programme sur C:** · P2 ⭘ — un nom Atari à octet ≥ $80 (É = $90) n'est pas de l'UTF-8 :
+  refusé sous Windows (« is not a usable host name », CI du 2026-12-18) et par macOS, écrit en octets bruts sous Linux. Un
+  logiciel français peut ainsi ne pas sauvegarder. Convertir le jeu de caractères de l'Atari en UTF-8 à la création et à la
+  lecture du dossier, dans les deux sens, sans casser les dossiers Linux déjà écrits ni les états. Cas du banc :
+  `gemdos_high_byte_names`, à durcir (il accepte aujourd'hui le refus).
+
 - **GEMDOS : conventions du montage** · P3 ⏸ décision — 79 écarts au banc
   (`tools/run_gemdos_ab.py`, TOS 1.04, 2.06, EmuTOS), tous de convention : ordre de listage (FAT
   contre hôte trié), lecteur de boot, carte des lecteurs, Dfree, étiquette de volume, octets
