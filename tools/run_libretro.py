@@ -4999,6 +4999,21 @@ def case_content_gem_folder(module, work):
     return c.messages[0]
 
 
+def case_first_contact(module, work):
+    """Premier contact à la manette, sans TOS installé ni contenu : EmuTOS intégré démarre,
+    le message de chargement dit où sont le clavier et l'aide, une seule fois par session."""
+    from libretro_frontend import Core
+    (work / "system").mkdir()
+    (work / "saves").mkdir()
+    c = Core(module, work / "system", work / "saves")
+    assert c.load(None), c.messages
+    assert "EmuTOS" in c.messages[0] and "L3: keyboard, hold for help" in c.messages[0], c.messages
+    c.run(10)
+    c.lib.retro_unload_game()
+    assert c.load(None) and "L3" not in c.messages[-1], c.messages
+    return c.messages[0]
+
+
 # Cas limites à la frontière du frontend.
 def case_playlist_remove_pending_middle(module, work):
     c, media = core(module, work)

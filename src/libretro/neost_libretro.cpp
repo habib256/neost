@@ -296,6 +296,43 @@ retro_core_option_v2_category g_categories[2][9] = {
 
 std::vector<retro_core_option_v2_definition> g_defs[2];   // [0] anglais, [1] français
 
+// Ordre d'affichage. RetroArch montre les options d'une catégorie dans l'ordre de leur
+// définition, et celles-ci viennent de trois fichiers (ici, PlayerOptions, InputMap). On
+// place d'abord ce qui sert à tous les modèles et à une partie à la manette, puis les
+// réglages d'un seul modèle (Mega STE, TT030, Falcon030) et ceux des cas rares. Les clés
+// non citées gardent leur ordre, après celles-ci (tri stable) : rien ne change de catégorie.
+void orderOptions(std::vector<retro_core_option_v2_definition>& defs) {
+    static constexpr const char* kOrder[] = {
+        // System
+        "neost_machine", "neost_tos", "neost_ram", "neost_video_standard", "neost_monitor",
+        "neost_reset", "neost_clock", "neost_embedded_tos",
+        // Input : ports et manette d'abord
+        "neost_ports", "neost_left_stick", "neost_autofire_rate", "neost_deadzone", "neost_mouse_stick",
+        // Media : disquettes d'abord
+        "neost_fast_floppy", "neost_fast_boot", "neost_drive_a", "neost_drive_b", "neost_disk_control_drive",
+        "neost_auto_insert_b", "neost_write_protect", "neost_floppy_writes", "neost_save_floppy",
+        "neost_autorun", "neost_gemdos_writes", "neost_drive_sound", "neost_drive_volume",
+    };
+    const auto rank = [](const char* key) {
+        for (std::size_t i = 0; i < std::size(kOrder); ++i)
+            if (std::strcmp(kOrder[i], key) == 0) return i;
+        return std::size(kOrder);
+    };
+    // Chaque catégorie est triée dans ses propres places : l'ordre relatif des catégories
+    // (et le reste du tableau) ne bouge pas.
+    std::vector<bool> done(defs.size());
+    for (std::size_t i = 0; i < defs.size(); ++i) {
+        if (done[i]) continue;
+        std::vector<std::size_t> slots;
+        for (std::size_t j = i; j < defs.size(); ++j)
+            if (!done[j] && std::strcmp(defs[j].category_key, defs[i].category_key) == 0) { slots.push_back(j); done[j] = true; }
+        std::vector<retro_core_option_v2_definition> group;
+        for (std::size_t j : slots) group.push_back(defs[j]);
+        std::stable_sort(group.begin(), group.end(), [&](const auto& x, const auto& y) { return rank(x.key) < rank(y.key); });
+        for (std::size_t k = 0; k < slots.size(); ++k) defs[slots[k]] = group[k];
+    }
+}
+
 void buildOptions(int lang) {
     const bool fr = lang == 1;
     auto T = [fr](const char* en, const char* f) { return fr ? f : en; };
@@ -638,6 +675,7 @@ void buildOptions(int lang) {
                   {"writable", T("Writable", "Inscriptible")}}, "auto"));
     neost::lr::appendPlayerOptions(defs, fr);   // image, son, système, disquettes (PlayerOptions)
     lrinput::appendOptions(defs, fr);   // boutons des joueurs 1 et 2, ports, tir automatique…
+    orderOptions(defs);
     retro_core_option_v2_definition end{};
     defs.push_back(end);
 }
@@ -3684,7 +3722,15 @@ bool loadContent(const char* path) {
         head += " ST + " + std::to_string(m.bus.ttRam.size() >> 20) + " MB TT";
     if (machineHasWakeState(m.machineType()) && g_s.stWake > 0)
         head += " · WS" + std::to_string(m.shifter.wakestate());
-    notify(what.empty() ? head : head + " · " + what, 5000);
+    // Premier contenu de la session : rappeler où sont le clavier et l'aide, qu'un joueur à
+    // la manette ne peut pas deviner (L3 par défaut, sauf profil ou option qui le remplace).
+    static bool controlsHinted = false;
+    std::string hint;
+    if (!controlsHinted && lrinput::l3IsDefaultOsk()) {
+        hint = neost::lr::L(" · L3: keyboard, hold for help", " · L3 : clavier, maintenir pour l'aide");
+        controlsHinted = true;
+    }
+    notify((what.empty() ? head : head + " · " + what) + hint, 5000);
     return true;
 }
 

@@ -582,7 +582,7 @@ void appendOptions(std::vector<retro_core_option_v2_definition>& defs, bool fr) 
             const ActionDef* da = findAction(dj);
             const char* dLabel = da ? (fr ? da->fr : da->en) : "?";
             const char* key = keep("neost_p" + std::to_string(p + 1) + "_" + kButtons[i].key);
-            const char* desc = keep(std::string(fr ? "Joueur " : "Player ") + std::to_string(p + 1) + " : " +
+            const char* desc = keep(std::string(fr ? "Joueur " : "Player ") + std::to_string(p + 1) + (fr ? " : " : ": ") +
                                     (fr ? kButtons[i].fr : kButtons[i].en));
             const char* info = keep(fr
                 ? std::string("Automatique : la liaison du profil du jeu s'il y en a un, sinon celle du "
