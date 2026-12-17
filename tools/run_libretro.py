@@ -5742,6 +5742,29 @@ def case_archive_empty_dir(module, work):
     return "SAVE\\OUT.TXT written in the unpacked folder"
 
 
+def case_archive_stale_parts(module, work):
+    """Extraction interrompue (processus tué) : « GAME.PRG.part-0 » reste à côté du fichier
+    publié ensuite sous un autre numéro, visible en C:. Effacé au chargement suivant s'il a
+    plus d'une heure ; un plus récent (autre instance en train d'extraire) reste."""
+    import zipfile
+    c, media = core(module, work)
+    prg = media / "GAME.PRG"
+    write_prg(prg, writer_prg())
+    with zipfile.ZipFile(media / "Game.zip", "w") as z:
+        z.write(prg, "GAME/GAME.PRG")
+    prg.unlink()
+    assert c.load(media / "Game.zip"), c.messages
+    c.lib.retro_unload_game()
+    game, = (work / "saves" / "neost" / "archives").rglob("GAME/GAME.PRG")
+    old, recent = game.parent / "GAME.PRG.part-0", game.parent / "GAME.PRG.part-1"
+    for part in (old, recent):
+        part.write_bytes(b"half")
+    os.utime(old, (1, 1))
+    assert c.load(media / "Game.zip"), c.messages
+    assert not old.exists() and recent.exists() and game.is_file(), sorted(p.name for p in game.parent.iterdir())
+    return "stale .part-N removed, recent one kept"
+
+
 def case_tos_uk_order(module, work):
     """Choix automatique, paquet EmuTOS 256 et 512 britanniques : le STE prend le 256 Ko,
     comme avec un seul pays installé (même version 2.06, l'ordre des noms départage)."""

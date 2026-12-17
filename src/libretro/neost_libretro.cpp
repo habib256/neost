@@ -3109,6 +3109,26 @@ bool writeNew(const fs::path& path, const std::vector<uint8_t>& data) {
     return ok;
 }
 
+// Fichiers de travail « <nom>.part-N » qu'une extraction interrompue (processus tué, panne)
+// a laissés : writeNew ne les revoit plus une fois le fichier publié sous un autre N, et ils
+// restaient pour toujours dans le dossier extrait, visibles en C:. Effacés s'ils ont plus
+// d'une heure (une autre instance peut être en train d'écrire les siens).
+void sweepStaleParts(const fs::path& root) {
+    std::error_code ec;
+    const auto now = fs::file_time_type::clock::now();
+    for (auto it = fs::recursive_directory_iterator(root, fs::directory_options::skip_permission_denied, ec);
+         !ec && it != fs::recursive_directory_iterator(); it.increment(ec)) {
+        std::error_code e2;
+        if (it->is_symlink(e2) || !it->is_regular_file(e2)) continue;
+        const std::string n = it->path().filename().string();
+        const std::size_t at = n.rfind(".part-");
+        if (at == std::string::npos || at + 6 == n.size() || n.find_first_not_of("0123456789", at + 6) != std::string::npos)
+            continue;
+        const auto when = fs::last_write_time(it->path(), e2);
+        if (!e2 && now - when > std::chrono::hours(1)) fs::remove(it->path(), e2);
+    }
+}
+
 std::string archiveCacheName(const std::string& archive) {
     std::string n;
     for (char c : fs::path(archive).stem().string())
@@ -3124,6 +3144,7 @@ std::string unpackArchive(const std::string& archive, std::string& note, fs::pat
     std::error_code ec;
     root = (g_saveDir.empty() ? fs::temp_directory_path(ec) / "neost-archives"
                                              : neostSaveDir() / "archives") / imageKey(hashImageBytes(kImageHashSeed, raw.data(), raw.size())) / archiveCacheName(archive);
+    if (fs::is_directory(root, ec)) sweepStaleParts(root);   // déjà extraite : restes d'une extraction interrompue
     std::string err;
     if (ar::isGzip(raw)) {
         std::vector<uint8_t> out;
