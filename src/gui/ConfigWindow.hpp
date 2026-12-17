@@ -83,6 +83,7 @@ struct ConfigUi {
     // Dernier changement de ROM fait par le choix de la machine (page Machine), à
     // afficher sous les boutons ; vide sinon. Cf. core/TosChoice.hpp.
     std::string romAutoNote;
+    int pendWakeState = 3;        // wakestate vidéo du ST et du Mega ST (1..4)
     std::string pendQuartz;       // quartz maître : pal, 32042, 32216, auto (cf. core/Pacing.hpp)
     bool pendFpu  = false;
     std::string pendFpuModel;     // TT et Falcon : "68882" ou "68881"

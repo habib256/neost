@@ -13,6 +13,7 @@
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
+#include <utility>
 
 #include "imgui.h"
 
@@ -22,6 +23,7 @@
 #include "audio/Mt32Synth.hpp"
 #include "audio/GmSynth.hpp"
 #include "core/Machine.hpp"
+#include "core/VideoGlue.hpp"   // glue::envWakeState (NEOST_WS)
 #include "core/MachinePresets.hpp"
 #include "core/TosChoice.hpp"
 #include "gui/App.hpp"
@@ -31,6 +33,7 @@
 #include "gui/Panels.hpp"
 #include "gui/Theme.hpp"
 #include "gui/UiCommon.hpp"
+#include "util/Log.hpp"
 #include "io/JoystickInput.hpp"
 #include "io/MediaScan.hpp"
 #include "net/NatBackend.hpp"
@@ -323,8 +326,12 @@ void seedPendingHardware(ConfigUi& ui) {
     ui.pendTtRamMiB = cfg.ttRamMiB;
     ui.pendTtFloppyDd = cfg.ttFloppyDd;
     ui.pendQuartz = cfg.quartz;
+    ui.pendWakeState = cfg.wakeState;
     ui.pendInit = true;
 }
+
+// Réglage choisi dans la recherche : sa page l'amène dans la vue à la trame suivante.
+static bool g_scrollToFind = false;
 
 void drawConfigWindow(App& A, ConfigUi& ui) {
     ImGui::SetNextWindowSize(ImVec2(560, 520), ImGuiCond_FirstUseEver);
@@ -427,7 +434,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
             ImGui::PushID(hits++);
             const float width = std::min(ImGui::CalcTextSize(s.label).x, ImGui::GetContentRegionAvail().x);
             if (ImGui::Selectable(s.label, false, 0, ImVec2(width, 0))) {
-                A.cfgPage = s.page; A.cfgFind = s.label; query[0] = 0;
+                A.cfgPage = s.page; A.cfgFind = s.label; query[0] = 0; g_scrollToFind = true;
             }
             ImGui::PopID();
             sameLineIfRoom(ImGui::CalcTextSize(where).x);
@@ -505,6 +512,38 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
             ImGui::TextWrapped("Measured on real machines (HWTST): 8.021 MHz on PAL STE and "
                                "most STFM, 8.010 MHz on some STF and Mega ST, 8.054 MHz on "
                                "an NTSC Mega STE. Changes the CPU/MFP timer ratio.");
+        }
+        ImGui::Separator();
+        // Wakestate vidéo (Shifter::setWakeState) : ST et Mega ST seulement ; la valeur reste
+        // gardée sur les autres modèles. Appliqué au redémarrage à froid, comme sur le fer.
+        {
+            // Le modèle qui TOURNERA : sans changement en attente, celui qui tourne (un TOS
+            // ≤ 1.04 fait d'un STE demandé un ST, adjustMachineForTos) ; sinon le modèle
+            // choisi, dont le choix a aussi pris un TOS qui le fait tourner.
+            const bool pendIsCurrent = ui.pendMachine == cfg.machine && sameRom(ui.pendRom, cfg.rom, A.exeDir);
+            const bool hasWs = machineHasWakeState(pendIsCurrent && ui.machine ? ui.machine->machineType()
+                                                                                : parseMachine(ui.pendMachine));
+            // Trouvé par la recherche : amené dans la vue une fois (la page Machine est longue).
+            if (std::exchange(g_scrollToFind, false) && A.cfgFind == "Video wake state") ImGui::SetScrollHereY(0.2f);
+            ImGui::TextDisabled("Video wake state (ST, Mega ST)");
+            ImGui::BeginDisabled(!hasWs);
+            static const char* wlabels[] = { "WS1", "WS2", "WS3 (default)", "WS4" };
+            for (int i = 1; i <= 4; ++i) {
+                if (i > 1) ImGui::SameLine();
+                if (ImGui::RadioButton(wlabels[i - 1], ui.pendWakeState == i)) ui.pendWakeState = i;
+            }
+            ImGui::EndDisabled();
+            if (!hasWs) ImGui::TextDisabled("(STE, Mega STE, TT and Falcon have no wake state)");
+            ImGui::TextWrapped("Fixed at power-on on a real ST: the MMU and GLUE clocks start in one "
+                               "of four alignments. It changes what a few overscan and sync-switch "
+                               "screens show. Keep WS3 unless a demo needs another.");
+            if (glue::envWakeState())
+                ImGui::TextColored(theme::palette().warn, "NEOST_WS=%d is set: it wins for this session "
+                                   "and is not saved.", glue::envWakeState());
+            else if (A.machine && machineHasWakeState(A.machine->machineType())
+                     && A.machine->shifter.wakestate() != cfg.wakeState)
+                ImGui::TextColored(theme::palette().warn, "Running WS%d, taken from a restored state.",
+                                   A.machine->shifter.wakestate());
         }
         ImGui::Separator();
         ImGui::TextWrapped("Picking a model also picks a TOS that runs it from roms/ "
@@ -1531,7 +1570,14 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
     if (ui.pendFpu     != cfg.fpu)     ++pending;
     if (ui.pendFpuModel != cfg.fpuModel) ++pending;
     if (ui.pendQuartz  != cfg.quartz)  ++pending;
+    if (ui.pendWakeState != cfg.wakeState) ++pending;
     if (!sameRom(ui.pendRom, cfg.rom, A.exeDir)) ++pending;
+    {   // Journal (--verbose) : le harnais y lit qu'un réglage grisé ne met rien en attente.
+        static int shownPending = 0;
+        if (pending != shownPending && neost::log::verbose())
+            std::fprintf(stderr, "[cfg] pending hardware settings: %d\n", pending);
+        shownPending = pending;
+    }
     if (A.cfgPage == kCfgWorkstation && !query[0]) {
         if (workstationChanged)
             ImGui::TextColored(theme::palette().warn, ICON_FA_REDO " Pending workstation settings");

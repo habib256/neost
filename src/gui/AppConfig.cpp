@@ -469,6 +469,10 @@ void parseConfigLine(Config& c, std::string line) {
     }
     else if (line.rfind("tt_output=", 0) == 0) c.ttOutput = line.substr(10) == "speaker" ? "speaker" : "line";
     else if (line.rfind("quartz=", 0) == 0) c.quartz = line.substr(7);
+    else if (line.rfind("wakestate=", 0) == 0) {
+        const std::string v = line.substr(10);
+        c.wakeState = (v.size() == 1 && v[0] >= '1' && v[0] <= '4') ? v[0] - '0' : 3;   // absent ou invalide : WS3
+    }
     else if (line.rfind("joyport=", 0) == 0) c.joyport = (line.substr(8) == "0") ? 0 : 1;
     else if (line.rfind("joymap=", 0) == 0) c.joymap = line.substr(7);
     else if (line.rfind("port0=", 0) == 0) c.port0 = (line.substr(6) == "auto") ? "auto" : "mouse";
@@ -634,6 +638,7 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
       << "\nfalcon_output=" << oneLine(w.falconOutput)
       << "\ntt_output=" << oneLine(w.ttOutput)
       << "\nquartz=" << oneLine(w.quartz)
+      << "\nwakestate=" << w.wakeState
       << "\njoyport=" << w.joyport
       << "\njoymap=" << oneLine(w.joymap)
       << "\nport0=" << oneLine(w.port0)
@@ -838,7 +843,7 @@ static bool isStateSetupKey(const std::string& line) {
         "scsi3", "scsi4", "scsi5", "scsi6", "ide", "ide2", "ide_order", "ide2_order", "ide_cd", "ide2_cd", "ide_cd_off",
         "ide2_cd_off", "scsi_cd", "cd_audio", "dongle", "joy0", "joy1", "rs232", "printer", "cartbutton", "ethernec", "netusbee",
         "usb1", "usb2", "ultrasatan", "sd2", "mono", "cpu", "machine", "mem", "tt_ram", "tt_floppy", "fpu", "fpu_model",
-        "falcon_cpu", "falcon_cpu_mhz", "falcon_monitor", "quartz", "fastfdc", "real_keyboard", "ste_pads"};
+        "falcon_cpu", "falcon_cpu_mhz", "falcon_monitor", "quartz", "wakestate", "fastfdc", "real_keyboard", "ste_pads"};
     const std::string key = line.substr(0, line.find('='));
     return std::find(std::begin(kKeys), std::end(kKeys), key) != std::end(kKeys);
 }

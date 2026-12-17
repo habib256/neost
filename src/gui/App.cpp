@@ -32,6 +32,7 @@
 #include "audio/Mt32Synth.hpp"
 #include "audio/GmSynth.hpp"
 #include "core/Machine.hpp"
+#include "core/VideoGlue.hpp"   // glue::envWakeState (NEOST_WS)
 #include "core/MachinePresets.hpp"
 #include "gui/InputCallbacks.hpp"
 #include "gui/KeyboardWindow.hpp"
@@ -1082,6 +1083,8 @@ void App::applyConfig() {
     // Horloges AVANT la reconfiguration, qui est un boot à froid : la phase MFP reste celle
     // de la session (0 dans le GUI), le quartz suit la config.
     machine.setClocks(quartzFromConfig(cfg.quartz, machTypeR, romP), machine.mfp.clockPhase64());
+    // Wakestate (wakestate=, NEOST_WS prioritaire) posé avant le boot à froid, comme le fer à l'allumage.
+    machine.shifter.setWakeState(neost::appconfig::effectiveWakeState(cfg, glue::envWakeState()));
     cfg.mem = ramLabel(machineRamBytes(machTypeR, parseRamBytes(cfg.mem)));
     machine.reconfigure(parseRamBytes(cfg.mem), Cpu68k::parseCore(cfg.cpu), machTypeR);
     bool romOk = machine.loadTos(romP);

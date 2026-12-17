@@ -164,6 +164,9 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 std::string ttOutput = "line";
                 // Quartz maître (core/Pacing.hpp) : pal (défaut), 32042, 32216 ou auto.
                 std::string quartz = "pal";
+                // Wakestate vidéo du ST et du Mega ST (1..4, défaut 3 ; Shifter::setWakeState). NEOST_WS
+                // l'emporte pour la session sans être écrit ici. Sans effet sur les autres modèles.
+                int wakeState = 3;
                 int joyport = 1;
                 // port0 = ce qui occupe le port 0 (port souris) : "mouse" (défaut — une
                 // manette n'y va que si on l'y ÉPINGLE par joymap) ou "auto" (historique :
@@ -232,6 +235,10 @@ void trimConfigLine(std::string& line);
 
 // Applique UNE ligne « clé=valeur » à `c` (partagé par neost.cfg et les profils).
 void parseConfigLine(Config& c, std::string line);
+// Wakestate en service : NEOST_WS (envWs, 1..4) s'il est posé, sinon wakestate= de la configuration.
+inline int effectiveWakeState(const Config& c, int envWs) {
+    return (envWs >= 1 && envWs <= 4) ? envWs : (c.wakeState >= 1 && c.wakeState <= 4 ? c.wakeState : 3);
+}
 
 // modem_listen= : « [127.0.0.1:|0.0.0.0:]PORT » (PORT 0 = port libre choisi par l'hôte), la
 // grammaire de --modem-listen. false si la valeur est illisible ; `loopbackOnly` vaut faux

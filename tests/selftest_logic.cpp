@@ -271,6 +271,8 @@ int testDmaSoundStateBounds(); // dates du son DMA relues d'un état
 int testDmaSoundMono(); // précision du repli mono et drainage après STOP
 int testShifterStateGeometry(); // géométrie du save-state liée à la résolution (idx[660])
 int testIkbdAutoSend(); // autosend indépendant de la fréquence vidéo
+int testTouchHold();    // appuis tactiles brefs vus par l'IKBD (page web)
+int testIkbdHeld();     // entrée tenue rendue à l'IKBD après une reprise ou un reset
 int testMediaState();   // états autonomes : save-state + disquettes (libretro)
 int testMachineReconstruct(); // une Machine reconstruite repart du même état
 int testLogSink();      // puits des journaux du cœur
@@ -2111,6 +2113,29 @@ static void testConfigParser() {
         writeConfigKeys(profile, saved, false);
         checkBool("bibliothèque : les profils restent indépendants des favoris et de l’historique",
                   profile.str().find("library_") == std::string::npos, true);
+    }
+    {
+        // Wakestate du ST (wakestate=) : aller-retour, défaut 3, valeur invalide = 3, NEOST_WS
+        // prioritaire pour la session mais jamais écrit, clé gardée par les profils et états.
+        Config c;
+        checkInt("wakestate : défaut 3", c.wakeState, 3);
+        parseConfigLine(c, "wakestate=2");
+        std::ostringstream out;
+        writeConfigKeys(out, c, true);
+        Config back;
+        std::istringstream in(out.str());
+        for (std::string line; std::getline(in, line);) parseConfigLine(back, line);
+        checkInt("wakestate : aller-retour WS2", back.wakeState, 2);
+        for (const char* bad : {"wakestate=0", "wakestate=5", "wakestate=", "wakestate=2x", "wakestate=-1"}) {
+            Config d; d.wakeState = 1; parseConfigLine(d, bad);
+            checkInt(bad, d.wakeState, 3);
+        }
+        checkInt("wakestate : configuration sans NEOST_WS", effectiveWakeState(back, 0), 2);
+        checkInt("wakestate : NEOST_WS l'emporte", effectiveWakeState(back, 4), 4);
+        std::ostringstream again;
+        writeConfigKeys(again, back, true);
+        checkBool("wakestate : NEOST_WS jamais écrit", again.str().find("\nwakestate=2\n") != std::string::npos, true);
+        checkBool("wakestate : gardé par un profil", stateSetupText(back).find("wakestate=2") != std::string::npos, true);
     }
     {
         Config c;
@@ -6524,6 +6549,30 @@ static void testGmSynth() {
     checkBool("CC121 conserve la plage du bend et désélectionne le RPN",
               attack({0xB0, 101, 0, 100, 0, 6, 12, 121, 0, 6, 3, 0xE0, 127, 127})
               == attack({0xB0, 101, 0, 100, 0, 6, 12, 0xE0, 127, 127}), true);
+    // Banque chargée tardivement (page web, au premier octet MIDI) : les réglages reçus
+    // synthé fermé s'appliquent à l'ouverture, les notes de l'attente ne sonnent pas.
+    {
+        GmSynth late;
+        for (int b : {0xC0, 16, 0xB0, 7, 90, 101, 0, 100, 0, 6, 12, 0x90, 60, 100, 0xE0, 127, 127})
+            late.byteAt(uint8_t(b), 0);
+        checkBool("fermé : programme retenu", late.heldProgram(0) == 16, true);
+        checkBool("fermé : volume retenu", late.heldControl(0, 7) == 90, true);
+        checkBool("fermé : plage du bend retenue", late.heldControl(0, 6) == 12, true);
+        if (!late.open("roms/gm", 48000)) {
+            ++g_fail;
+            std::printf("  FAIL open tardif : %s\n", late.lastError().c_str());
+        } else {
+            checkBool("ouvert : réglages appliqués puis oubliés", late.heldProgram(0) == -1, true);
+            std::vector<float> lr(1600);
+            late.render(lr.data(), 800, 0, 160000);
+            checkBool("note de l'attente non jouée (aucune note tenue)", energy(lr.data(), 0, 800) == 0.0, true);
+            std::fill(lr.begin(), lr.end(), 0.0f);
+            for (int b : {0x90, 60, 100}) late.byteAt(uint8_t(b), 0);
+            late.render(lr.data(), 800, 0, 160000);
+            checkBool("ouverture tardive = mêmes réglages qu'envoyés synthé ouvert",
+                      lr == attack({0xC0, 16, 0xB0, 7, 90, 101, 0, 100, 0, 6, 12, 0xE0, 127, 127}), true);
+        }
+    }
     gm.close();
     checkBool("close() : plus ouvert", gm.isOpen(), false);
 }
@@ -7387,6 +7436,8 @@ int main() {
     if (const int failures = testShifterStateGeometry()) g_fail += failures; else ++g_ok;
     if (const int failures = testHostFrontend()) g_fail += failures; else ++g_ok;
     if (const int failures = testIkbdAutoSend()) g_fail += failures; else ++g_ok;
+    if (const int failures = testTouchHold()) g_fail += failures; else ++g_ok;
+    if (const int failures = testIkbdHeld()) g_fail += failures; else ++g_ok;
     testFramingLatch();
     testPacing();
     testNavRepeat();

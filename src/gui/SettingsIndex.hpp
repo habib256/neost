@@ -19,6 +19,7 @@ inline constexpr SettingEntry kSettings[] = {
     {kCfgMachine, "Machine model", "computer st ste mega falcon tt atari"},
     {kCfgMachine, "FPU socket", "coprocessor 68881 68882 math floating point"},
     {kCfgMachine, "Master quartz", "clock speed mhz frequency crystal pal ntsc"},
+    {kCfgMachine, "Video wake state", "wakestate ws1 ws2 ws3 ws4 mmu glue overscan sync st"},
     {kCfgMem, "ST-RAM", "memory size megabytes ram"},
     {kCfgMem, "TT-RAM", "fast ram memory alt"},
     {kCfgMem, "Floppy drive", "high density tt 1.44 720"},

@@ -49,6 +49,7 @@
 #endif
 
 #include "core/Machine.hpp"
+#include "core/VideoGlue.hpp"   // glue::envWakeState (NEOST_WS)
 #include "core/EmuFiber.hpp"
 #include "core/Rewind.hpp"
 #include "util/HostPath.hpp"   // chemins hôte : UNE définition d'« absolu »
@@ -199,6 +200,8 @@ void usage() {
         "  --mfp-phase-seed N  seed of the MFP timer clock phase against the CPU clock\n"
         "                    (64 steps of 1/64 MFP cycle; 0 = default: MFP edge 0 at CPU\n"
         "                    cycle 0). On real hardware the two oscillators are free.\n"
+        "  --wakestate N     ST/Mega ST video wake state 1-4 (default: NEOST_WS, else the\n"
+        "                    wakestate= key of --from-cfg, else 3)\n"
         "  --quartz Q        master quartz: pal (32.084988 MHz, default), 32042\n"
         "                    (32.0424 MHz: NTSC STF, some PAL STF/Mega ST), 32216\n"
         "                    (32.215905 MHz: NTSC STE/Mega STE), or auto (from the\n"
@@ -1708,6 +1711,8 @@ int main(int argc, char** argv) {
     bool        haveFdcSeed = false;
     uint32_t    mfpPhaseSeed = 0;     // --mfp-phase-seed : phase de l'horloge MFP (0 = historique)
     std::string quartzSpec = "pal";   // --quartz : quartz maître (core/Pacing.hpp)
+    int wakeStateOpt = 0;             // --wakestate N (ST, Mega ST) ; 0 = NEOST_WS, sinon wakestate= de --from-cfg, sinon 3
+    int wakeStateCfg = 0;             // wakestate= lu par --from-cfg
     bool        diskRo     = false;   // A14 (--disk-ro) : les écritures ne touchent PAS le fichier hôte
     std::string romPath    = "roms/etos192us.img";
     std::string cartPath;
@@ -2006,6 +2011,14 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--fdc-seed"))   { fdcSeed = argU32(a, next(a)); haveFdcSeed = true; }
         else if (!std::strcmp(a, "--mfp-phase-seed")) mfpPhaseSeed = argU32(a, next(a));
         else if (!std::strcmp(a, "--quartz"))     quartzSpec = next(a);
+        else if (!std::strcmp(a, "--wakestate")) {
+            const char* v = next(a);
+            if (!v || std::strlen(v) != 1 || v[0] < '1' || v[0] > '4') {
+                std::fprintf(stderr, "[headless] --wakestate: expected 1, 2, 3 or 4\n");
+                return 2;
+            }
+            wakeStateOpt = v[0] - '0';
+        }
         else if (!std::strcmp(a, "--disk-ro"))    diskRo    = true;
         else if (!std::strcmp(a, "--cart"))       cartPath  = next(a);
         else if (!std::strcmp(a, "--natfeats")) ws.natfeats = true;
@@ -2518,6 +2531,7 @@ int main(int argc, char** argv) {
             ttNvram = fc.ttNvram;
             if (!fc.cpu.empty())     cpuCore  = Cpu68k::parseCore(fc.cpu.c_str());
             if (!fc.quartz.empty())  quartzSpec = fc.quartz;
+            wakeStateCfg = fc.wakeState;
             machineMono  = fc.mono;
             fastFdc      = fc.fastfdc;
             stePads      = fc.stePads;
@@ -3035,6 +3049,11 @@ int main(int argc, char** argv) {
         return 2;
     }
     Machine machine(ramBytes, cpuCore, machType);
+    // Wakestate : --wakestate, sinon NEOST_WS (déjà pris par le Shifter), sinon wakestate= du cfg.
+    if (const int ws = wakeStateOpt ? wakeStateOpt : glue::envWakeState() ? 0 : wakeStateCfg; ws >= 1 && ws <= 4) {
+        machine.shifter.setWakeState(ws);
+        if (machineHasWakeState(machType) && ws != 3) std::fprintf(stderr, "[headless] video wake state WS%d\n", ws);
+    }
     if (!ws.configure(machine, {slirpRestricted, natAllowLoopback, {}, netAllowDomains})) return 2;
     if (ws.clipboard) {
         machine.nf.getText = [&nfText] { return nfText; };

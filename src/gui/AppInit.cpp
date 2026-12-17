@@ -55,6 +55,7 @@
 #endif
 
 #include "core/Machine.hpp"
+#include "core/VideoGlue.hpp"   // glue::envWakeState (NEOST_WS)
 #include "net/NetBackend.hpp"
 #include "net/NatBackend.hpp"
 #include "Workstation.hpp"
@@ -543,9 +544,9 @@ int appInit(App& A, int argc, char** argv) {
         }
         if (!infoOnly) {
 #ifdef NEOST_VERSION
-            std::printf("NeoST %s - Atari ST, STE & Mega STE emulator\n", NEOST_VERSION);
+            std::printf("NeoST %s - Atari ST, STE, TT030 & Falcon030 emulator\n", NEOST_VERSION);
 #else
-            std::printf("NeoST - Atari ST, STE & Mega STE emulator\n");
+            std::printf("NeoST - Atari ST, STE, TT030 & Falcon030 emulator\n");
 #endif
             std::printf("GPL-3.0 - (c) 2026 VERHILLE Arnaud\n");
             std::fflush(stdout);
@@ -782,6 +783,9 @@ int appInit(App& A, int argc, char** argv) {
     A.machine = std::make_unique<Machine>(parseRamBytes(cfg.mem), Cpu68k::parseCore(cfg.cpu),
                                           machType0);   // RAM + cœur + modèle (cfg, ajusté au TOS)
     Machine& machine = *A.machine;
+    // Wakestate du ST (wakestate= de neost.cfg, NEOST_WS prioritaire) : gardé par le Shifter à
+    // travers resets et reconfigurations ; App::applyConfig le repose à chaque redémarrage à froid.
+    machine.shifter.setWakeState(neost::appconfig::effectiveWakeState(cfg, glue::envWakeState()));
     if (ws.nova && machType0 != MachineType::Tt && machType0 != MachineType::MegaSte) {
         std::fprintf(stderr, "--nova requires TT or Mega STE\n");
         return 2;

@@ -23,6 +23,7 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
 HEADLESS = ROOT / "build" / "neost-headless"
@@ -31,16 +32,33 @@ ST_ROM, STE_ROM = "roms/etos192fr.img", "roms/etos256fr.img"
 # (nom, machine, ROM, wakestate, octets attendus d'après WSDETECT.S, commentaire de _detect_ws)
 CASES = [("st_ws1", "st", ST_ROM, 1, 162), ("st_ws2", "st", ST_ROM, 2, 54), ("st_ws3", "st", ST_ROM, 3, 206),
          ("st_ws4", "st", ST_ROM, 4, 204), ("megast_defaut", "megast", ST_ROM, 0, 206),
-         ("ste", "ste", STE_ROM, 0, 180), ("megaste", "megaste", STE_ROM, 0, 180)]
+         ("ste", "ste", STE_ROM, 0, 180), ("megaste", "megaste", STE_ROM, 0, 180),
+         # Même mesure quand le wakestate vient de la configuration du bureau (wakestate= d'un
+         # neost.cfg relu par --from-cfg) ou de l'option --wakestate, NEOST_WS retiré.
+         ("st_ws1_cfg", "st", ST_ROM, (1, "cfg"), 162), ("st_ws2_cfg", "st", ST_ROM, (2, "cfg"), 54),
+         ("st_ws4_cfg", "st", ST_ROM, (4, "cfg"), 204), ("megast_ws2_cfg", "megast", ST_ROM, (2, "cfg"), 54),
+         ("st_ws1_opt", "st", ST_ROM, (1, "opt"), 162), ("ste_ws1_cfg", "ste", STE_ROM, (1, "cfg"), 180)]
 MATCH = re.compile(r"cmp\.w\s+#\$36,\s*D4")
 
 
 def measure(case) -> tuple[str, int, int | None]:
     name, machine, rom, ws, want = case
     env = dict(os.environ)
-    if ws:
+    source = "env"
+    if isinstance(ws, tuple):
+        ws, source = ws
+        env.pop("NEOST_WS", None)
+    if ws and source == "env":
         env["NEOST_WS"] = str(ws)
-    cmd = [str(HEADLESS), rom, "--machine", machine, "--mem", "1m", "--disk", DISK, "--auto", "A:\\WSDETECT.PRG",
+    pre = []
+    tmp = tempfile.TemporaryDirectory(prefix="neost-wsdetect-")
+    if source == "cfg":
+        cfg = Path(tmp.name) / "neost.cfg"
+        cfg.write_text(f"wakestate={ws}\n")
+        pre = ["--from-cfg", str(cfg)]
+    elif source == "opt":
+        pre = ["--wakestate", str(ws)]
+    cmd = [str(HEADLESS), rom, *pre, "--machine", machine, "--mem", "1m", "--disk", DISK, "--auto", "A:\\WSDETECT.PRG",
            "--frames", "1500", "--trace", "-", "--regs"]
     with subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                           text=True, errors="replace") as proc:
@@ -51,6 +69,7 @@ def measure(case) -> tuple[str, int, int | None]:
                     return name, want, int(re.search(r"D4=([0-9A-F]+)", line).group(1), 16)
         finally:
             proc.kill()
+            tmp.cleanup()
     return name, want, None
 
 

@@ -493,6 +493,9 @@ public:
     // Configuration qu'exige un état autonome (en-tête de l'état intérieur : machine, RAM,
     // version du TOS et empreinte de sa ROM), sans la comparer à la session. Faux si le
     // blob n'en est pas un, est d'un autre format, ou abîmé (CRC de l'état et des lecteurs).
+    // Wakestate (ST, Mega ST) qu'un état porte dans son en-tête, état simple ou avec médias ;
+    // faux si ce n'est pas un état NeoST. Sert au bureau à adopter celui d'un état repris.
+    static bool stateWakeState(const uint8_t* data, std::size_t n, int& ws);
     static bool stateWithMediaConfig(const uint8_t* data, std::size_t n, uint8_t& machine,
                                      uint32_t& ram, uint16_t& tos, uint32_t& rom, int* wakeState = nullptr);
     // Empreinte de la ROM en service, telle que l'en-tête d'un état la porte (0 sans ROM).

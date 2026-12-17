@@ -231,6 +231,10 @@ bool stateNeedsOtherSetup(const App& A, int slot) {
     if (!neost::appconfig::loadStateSetup(stateSetupPath(A, slot), saved)) return false;
     saved.disk = now.disk;                                // l'état porte ses disquettes : elles ne le font jamais refuser
     saved.diskb = now.diskb;
+    // Le wakestate non plus : la reprise adopte celui de l'état (loadAdoptingWakeState). Un
+    // état refusé pour une autre raison (fichier abîmé) proposait sinon « Switch and load »,
+    // qui récrivait neost.cfg et refaisait la machine pour échouer de nouveau.
+    saved.wakeState = now.wakeState;
     return neost::appconfig::stateSetupText(saved) != neost::appconfig::stateSetupText(now);
 }
 

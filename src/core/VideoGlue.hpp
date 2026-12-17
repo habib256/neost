@@ -85,14 +85,17 @@ constexpr uint32_t VO_NO_DE        = 0x10;
 // A32 : `inline` — la table est passée d'une unité de compilation à un en-tête
 // partagé par trois. Sans lui, chaque .cpp en emportait sa copie et le lien
 // refusait le doublon.
-inline int defaultWakeState() {
+// NEOST_WS (1..4) s'il est posé et valide, sinon 0. Il l'emporte sur le réglage du bureau
+// (wakestate= de neost.cfg) pour toute la session, sans y être écrit.
+inline int envWakeState() {
     static const int v = [] {
         const char* s = std::getenv("NEOST_WS");
-        const int n = s ? std::atoi(s) : 3;
-        return (n >= 1 && n <= 4) ? n : 3;
+        const int n = s ? std::atoi(s) : 0;
+        return (n >= 1 && n <= 4) ? n : 0;
     }();
     return v;
 }
+inline int defaultWakeState() { return envWakeState() ? envWakeState() : 3; }
 constexpr int LINE_END_FULL      = 512;        // FIXE (LINE_END_CYCLE_FULL, hors table wakestate)
 
 // Table de timings de la Glue PAR MACHINE — port de VideoTimings[] ([D] video.c:927-1057 @ f0736b24).

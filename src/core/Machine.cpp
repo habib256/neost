@@ -2791,6 +2791,19 @@ bool Machine::stateWithMediaConfig(const uint8_t* data, std::size_t n, uint8_t& 
     return true;
 }
 
+bool Machine::stateWakeState(const uint8_t* data, std::size_t n, int& ws) {
+    if (isStateWithMedia(data, n)) {
+        uint8_t machine; uint32_t ram, rom; uint16_t tos;
+        return stateWithMediaConfig(data, n, machine, ram, tos, rom, &ws);
+    }
+    uint32_t magic = 0;
+    if (n <= kStateHeaderSize) return false;
+    std::memcpy(&magic, data, 4);
+    if (magic != 0x4E535453u) return false;
+    ws = wakeStateFromFlags(data[13]);
+    return true;
+}
+
 uint32_t Machine::romFingerprint() const {
     return bus.rom.empty() ? 0u : stateCrc32(bus.rom.data(), bus.rom.size());
 }
