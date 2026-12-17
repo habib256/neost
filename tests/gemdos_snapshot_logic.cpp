@@ -1,5 +1,6 @@
 // Reprise par les appels GEMDOS publics : handles, modes, recherches et rollback.
 #include "core/Machine.hpp"
+#include "util/Crc32.hpp"
 #include <filesystem>
 #include <fstream>
 #include <memory>
@@ -7,6 +8,7 @@
 #include <cstring>
 #include <chrono>
 #include <thread>
+#include <vector>
 
 namespace {
 struct Rig {
@@ -285,6 +287,68 @@ int testGemdosSnapshot() {
         eq(table?"heure = mot du GEMDOS":"sans table : heure de la puce",r.bus.peek16(0x2800+22),
            table?time:12<<11);
         fs::remove(root/"GEM.TXT");
+    }
+    // Racine de C: déplacée (GemdosHd::serialize, rebase) : un état pris sous un dossier se
+    // reprend sous un autre du MÊME nom (copie privée de l'invité du netplay, autre joueur,
+    // état de la 0.7.8 qui montait le dossier du joueur), fichier ouvert compris ; jamais sous
+    // un autre nom. Montage partitionné (sous-dossiers C, D) : c'est le dossier monté qui se
+    // nomme, pas « C » ; deux jeux partitionnés ne se confondent plus.
+    {
+        auto tree=[&](const fs::path& dir,bool partitioned) {
+            const fs::path c=partitioned?dir/"C":dir;
+            fs::create_directories(c/"SUB"); if(partitioned) fs::create_directories(dir/"D");
+            std::ofstream(c/"A.TXT")<<"abcdef";
+            // Même date partout : la reprise compare taille, date et contenu du fichier ouvert.
+            fs::last_write_time(c/"A.TXT",fs::last_write_time(root/"B.TXT"));
+            return dir.string();
+        };
+        auto stateIn=[&](const std::string& dir) {
+            Rig r(dir); const int h=r.open("C:\\A.TXT"); r.seek(h,2); eq("Dsetpath SUB",r.chdir("C:\\SUB"),0);
+            return r.save();
+        };
+        const auto single=stateIn(tree(root/"one"/"GAME",false));
+        { Rig r(tree(root/"two"/"GAME",false)); eq("même nom de dossier : repris",r.load(single),true);
+          eq("fichier ouvert repris sous la nouvelle racine",r.read(88),'c'); }
+        { Rig r(tree(root/"two"/"OTHER",false)); eq("autre nom : refusé",r.load(single),false); }
+        // Nouvelle racine DANS l'ancienne (même nom) : l'état sauvé après la reprise garde ses
+        // chemins ; le rebase ne vaut qu'au chargement.
+        {
+            const std::string inner=tree(root/"one"/"GAME"/"in"/"GAME",false);
+            Rig r(inner); eq("racine incluse : repris",r.load(single),true);
+            const auto again=r.save();
+            Rig fresh(inner); eq("état sauvé après un rebase : repris",fresh.load(again),true);
+            eq("fichier ouvert de l'état resauvé",fresh.read(88),'c');
+            fs::remove_all(root/"one"/"GAME"/"in");
+        }
+        // Chemins d'un état pris sous Windows (« C:/… », séparateurs génériques de physicalCanon).
+        {
+            std::string from=fs::canonical(root/"one").generic_string(), to="C:/Users/Joueur";
+            std::vector<uint8_t> win;
+            const std::size_t head=Machine::kStateHeaderSize;
+            win.assign(single.begin(),single.begin()+std::ptrdiff_t(head));
+            int rewritten=0;
+            for(std::size_t i=head;i<single.size();) {
+                if(i>=head+4 && single.size()-i>=from.size() && std::memcmp(&single[i],from.data(),from.size())==0) {
+                    uint32_t n; std::memcpy(&n,&single[i-4],4);
+                    if(n>=from.size() && i+n<=single.size()) {
+                        const uint32_t m=uint32_t(n-from.size()+to.size());
+                        std::memcpy(&win[win.size()-4],&m,4);
+                        win.insert(win.end(),to.begin(),to.end());
+                        win.insert(win.end(),single.begin()+std::ptrdiff_t(i+from.size()),single.begin()+std::ptrdiff_t(i+n));
+                        i+=n; ++rewritten; continue;
+                    }
+                }
+                win.push_back(single[i++]);
+            }
+            const uint32_t crc=neost::crc32(win.data()+head,win.size()-head);
+            std::memcpy(&win[head-4],&crc,4);
+            eq("chemins de l'état réécrits",rewritten>=3,true);
+            Rig r((root/"two"/"GAME").string()); eq("état pris sous Windows : repris",r.load(win),true);
+            eq("fichier ouvert repris (Windows)",r.read(88),'c');
+        }
+        const auto parted=stateIn(tree(root/"one"/"PARTED",true));
+        { Rig r(tree(root/"two"/"PARTED",true)); eq("partitionné, même dossier : repris",r.load(parted),true); }
+        { Rig r(tree(root/"two"/"ELSE",true)); eq("partitionné, autre dossier : refusé",r.load(parted),false); }
     }
     std::printf("[gemdos-snapshot] %d checks, %d FAIL\n",checks,failures);
     return failures;

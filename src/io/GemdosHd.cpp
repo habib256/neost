@@ -29,6 +29,8 @@
 #include <cstring>
 #include <ctime>
 #include <algorithm>
+#include <atomic>
+#include <chrono>
 
 #include <dirent.h>
 #include <sys/stat.h>
@@ -414,6 +416,7 @@ bool GemdosHd::setDirectory(const std::string& hostDir) {
         return false;
     }
     trace_ = neost::env::get("NEOST_GEMDOS_TRACE") != nullptr;
+    journalClear();               // un autre dossier : les points d'avant ne le décrivent pas
     // Le dossier monté doit être ABSOLU (comme Configuration_Apply chez Hatari, qui
     // applique File_CleanFileName PUIS File_MakeAbsoluteName avant GemDOS_InitDrives).
     // Gardé relatif, il ne pouvait jamais préfixer le chemin absolu que gemChDir
@@ -475,6 +478,7 @@ void GemdosHd::unmount() {
     procPaths_.clear();
     extraAttr_.clear();
     content_.clear();
+    journalClear();
     bus_.gemdos = nullptr;
     // Ne retirer QUE la cartouche système GEMDOS — reconnaissable à son chemin VIDE
     // (elle est posée en mémoire par setDirectory, pas chargée d'un fichier). Vider
@@ -677,6 +681,7 @@ bool GemdosHd::initDrives(const std::string& hostDir) {
     clearAllInternalDTAs();
     for (int i = 0; i < MAX_HARDDRIVES; ++i) emudrives_[i] = std::move(candidate[i]);
     nDrives_ = mapped;
+    partitioned_ = multi;
     connectedDriveMask_ = mask;
     initCurPaths();
     // Lecteur de boot : C: si présent, sinon A:. (Affiné par _bootdev au boot.)
@@ -735,6 +740,7 @@ int GemdosHd::closeFileHandle(int i, bool guestClose) {
     const GemdosContent::GuestEdit edit(content_, fh.actualName);   // attributs et date, plus bas
     const int result = real && fclose(fh.fp) != 0 ? errno2gemdos(errno, false) : GEMDOS_EOK;
     if (real && !fh.actualName.empty()) {
+        if (fh.written || (fh.datimeSet && !hostTime_ && !writeProtect_)) journalTouch(fh.actualName);
         // Fermeture d'un fichier modifié : le TOS pose le bit archive et recopie dans
         // l'entrée de dossier la date de l'OFD — celle d'un Fdatime, s'il y en a eu un,
         // qu'un Fwrite postérieur n'efface pas. [C] EmuTOS fsopnclo.c:530-545 @ 5679730f ;
@@ -1242,6 +1248,335 @@ void GemdosHd::renameHostEntry(const std::string& from, const std::string& to, u
 }
 
 // -----------------------------------------------------------------------------
+//  Journal des écritures sur l'hôte (cf. le .hpp, setHostJournal)
+// -----------------------------------------------------------------------------
+namespace {
+// Points uniques pour tout le processus : un point d'une autre Machine (contenu rechargé,
+// redémarrage automatique) n'est jamais trouvé dans ce journal.
+std::atomic<uint64_t> g_journalMarks{0};
+}
+
+void GemdosHd::journalClear() {
+    journalFresh_.clear();
+    journalKeepEpisode_.clear();
+    journal_.clear();
+    journalUndone_.clear();
+    journalPending_ = 0;
+    journalBytes_ = 0;
+}
+
+void GemdosHd::setHostJournal(bool on) {
+    if (!on) journalClear();
+    journalOn_ = on;
+}
+
+uint64_t GemdosHd::hostJournalMark() {
+    if (!journalOn_ || !active_) return 0;
+    hostJournalSettle(true);
+    JournalInterval next;
+    next.mark = ++g_journalMarks;
+    journal_.push_back(std::move(next));
+    journalTrim();
+    return journal_.back().mark;
+}
+
+void GemdosHd::journalTrim() {
+    while (journal_.size() > 1 && (journal_.size() > kJournalIntervalsMax || journalBytes_ > kJournalBytesMax)) {
+        journalBytes_ -= journal_.front().bytes;
+        journal_.pop_front();
+    }
+    auto& cur = journal_.back();
+    if (journalBytes_ > kJournalBytesMax && !cur.broken) {
+        // L'intervalle courant à lui seul dépasse la borne : il ne se défera pas.
+        journalBytes_ -= cur.bytes;
+        cur.bytes = 0;
+        cur.entries.clear();
+        cur.touched.clear();
+        cur.broken = true;
+    }
+}
+
+// L'état de `host` avant sa première modification de l'intervalle courant.
+void GemdosHd::journalTouch(const std::string& host) {
+    if (!journalOn_ || journalApplying_ || journal_.empty() || writeProtect_) return;
+    if (!journalRewinding_) journalFresh_.insert(host);
+    JournalInterval& cur = journal_.back();
+    if (cur.broken || !cur.touched.insert(host).second) return;
+    namespace fs = std::filesystem;
+    const fs::path at = neost::u8::path(host);
+    std::error_code ec;
+    const fs::file_status st = fs::symlink_status(at, ec);
+    JournalEntry e;
+    e.path = host;
+    e.existed = !ec && fs::exists(st);
+    if (e.existed) {
+        // Un lien symbolique, un fichier spécial ou trop gros : l'intervalle ne se défera pas.
+        if (!fs::is_directory(st) && !fs::is_regular_file(st)) { cur.broken = true; return; }
+        e.dir = fs::is_directory(st);
+        e.perms = st.permissions();
+        e.mtime = fs::last_write_time(at, ec);
+        if (ec) { cur.broken = true; return; }
+        e.extra = extraAttrOf(host);
+        if (!e.dir) {
+            const auto size = fs::file_size(at, ec);
+            if (ec || size > kJournalFileMax) { cur.broken = true; return; }
+            e.data.resize(std::size_t(size));
+            FILE* f = neost::u8::fopen(host.c_str(), "rb");
+            const bool read = f && std::fread(e.data.data(), 1, e.data.size(), f) == e.data.size();
+            if (f) std::fclose(f);
+            if (!read) { cur.broken = true; return; }
+        }
+    }
+    const std::size_t bytes = e.data.size() + e.path.size() + sizeof(JournalEntry);
+    cur.bytes += bytes;
+    journalBytes_ += bytes;
+    cur.entries.push_back(std::move(e));
+    journalTrim();
+}
+
+// Renommage réussi de `from` en `to` : défait en renommant à rebours. Les chemins
+// touchés ensuite sous l'un ou l'autre nom sont retenus de nouveau (ils ont changé d'objet).
+void GemdosHd::journalRename(const std::string& from, const std::string& to) {
+    if (!journalOn_ || journalApplying_ || journal_.empty() || writeProtect_) return;
+    if (!journalRewinding_ && journalFresh_.erase(from)) journalFresh_.insert(to);
+    JournalInterval& cur = journal_.back();
+    if (cur.broken) return;
+    JournalEntry e;
+    e.path = from;
+    e.to = to;
+    const std::size_t bytes = from.size() + to.size() + sizeof(JournalEntry);
+    cur.bytes += bytes;
+    journalBytes_ += bytes;
+    cur.entries.push_back(std::move(e));
+    cur.touched.clear();
+    journalTrim();
+}
+
+// Remet un chemin dans l'état retenu (ou défait un renommage). Passe elle-même par le
+// journal : l'intervalle courant (celui du rétablissement) retient l'instant d'avant.
+bool GemdosHd::journalRestore(const JournalEntry& e) {
+    namespace fs = std::filesystem;
+    std::error_code ec;
+    if (!e.to.empty()) {
+        const ParentDirTime keepOld(e.path, !hostTime_), keepNew(e.to, !hostTime_);
+        struct stat st {};
+        const bool isDir = neost::u8::stat(e.to.c_str(), &st) == 0 && S_ISDIR(st.st_mode);
+        const uint8_t bits = isDir ? 0 : extraAttrOf(e.to);
+        if (neost::u8::access(e.path.c_str(), F_OK) == 0 || neost::u8::rename(e.to.c_str(), e.path.c_str()) != 0)
+            return false;
+        if (journalFresh_.erase(e.to)) journalFresh_.insert(e.path);
+        journalRename(e.to, e.path);
+        content_.replacedAll();
+        renameHostEntry(e.to, e.path, bits, isDir);
+        return true;
+    }
+    journalTouch(e.path);
+    if (!journalApplying_ && !journal_.empty() && journal_.back().broken) return false;
+    const fs::path at = neost::u8::path(e.path);
+    const ParentDirTime keep(e.path, !hostTime_);
+    const fs::file_status now = fs::symlink_status(at, ec);
+    const bool exists = !ec && fs::exists(now);
+    // Ce que le programme a écrit et que la restitution efface : copié d'abord (reprise `keep`).
+    if (exists && !journalKeep(e.path)) return false;
+    journalFresh_.erase(e.path);
+    content_.replaced(e.path);
+    if (!e.existed) {
+        if (exists && !fs::remove(at, ec)) return false;    // un dossier non vide reste : échec
+        setExtraAttr(e.path, 0);
+        return true;
+    }
+    if (exists && fs::is_directory(now) != e.dir) {
+        if (!fs::remove(at, ec)) return false;
+    }
+    if (e.dir) {
+        if (!fs::is_directory(at, ec) && !fs::create_directory(at, ec)) return false;
+    } else {
+        // En place (même inode) : un handle de l'hôte encore ouvert dessus le reste.
+        if (fs::exists(at, ec)) fs::permissions(at, fs::perms::owner_write, fs::perm_options::add, ec);
+        FILE* f = neost::u8::fopen(e.path.c_str(), fs::exists(at, ec) ? "rb+" : "wb");
+        bool ok = f && (e.data.empty() || std::fwrite(e.data.data(), 1, e.data.size(), f) == e.data.size());
+        if (f) ok = std::fclose(f) == 0 && ok;
+        if (!ok) return false;
+        fs::resize_file(at, e.data.size(), ec);
+        if (ec) return false;
+    }
+    fs::permissions(at, e.perms, ec);
+    fs::last_write_time(at, e.mtime, ec);
+    setExtraAttr(e.path, e.extra);
+    return true;
+}
+
+// Copie de secours de `host` avant qu'une reprise `keep` ne l'efface, s'il tient un contenu
+// écrit par le programme (journalFresh_). Dans un épisode (cf. hostJournalRollback), la
+// première copie d'un chemin reste : c'est le présent (une reprise défait du plus récent au
+// plus ancien ; un retour arrière tenu ne rejoue ensuite que des versions plus anciennes).
+// Faux si la copie échoue ou dépasse la borne de l'épisode : rien n'est alors défait.
+bool GemdosHd::journalKeep(const std::string& host) {
+    namespace fs = std::filesystem;
+    if (journalKeepDir_.empty() || !journalFresh_.count(host)) return true;
+    std::error_code ec;
+    const fs::path at = neost::u8::path(host);
+    if (!fs::is_regular_file(at, ec)) return true;          // un dossier : son contenu est retenu à part
+    // Chemin relatif au dossier monté sous sa forme PHYSIQUE, comme `host` (clampToSandbox) :
+    // monté par un lien (/var → /private/var sous macOS, /sdcard sous Android), la forme
+    // lexicale donnait « ../.. » ; le repli sur le seul nom confondait alors A\LOG et B\LOG,
+    // et la seconde, jugée déjà gardée, était effacée sans copie. Hors du montage (jamais
+    // vu) : rien n'est défait plutôt qu'une copie au mauvais nom.
+    const fs::path rel = at.lexically_relative(neost::u8::path(physicalCanon(mountedDirectory_)));
+    if (rel.empty() || *rel.begin() == "..") {
+        neost::log::err("[gemdos] cannot keep %s before taking it back: outside %s\n", host.c_str(), mountedDirectory_.c_str());
+        return false;
+    }
+    const fs::path base = neost::u8::path(journalKeepDir_);
+    const fs::path dst = base / rel;
+    if (fs::exists(dst, ec)) return true;
+    const auto size = fs::file_size(at, ec);
+    if (ec || journalKeepBytes_ + size > kJournalKeepBytes) {
+        neost::log::err("[gemdos] cannot keep %s before taking it back: too much to keep\n", host.c_str());
+        return false;
+    }
+    const bool fresh = !fs::exists(base, ec);
+    fs::create_directories(dst.parent_path(), ec);
+    if (ec || !fs::copy_file(at, dst, ec)) {
+        neost::log::err("[gemdos] cannot keep %s before taking it back: %s\n", host.c_str(), ec.message().c_str());
+        return false;
+    }
+    journalKeepBytes_ += size;
+    journalKept_ = journalKeepDir_;
+    if (fresh) {
+        // Les plus anciens épisodes de ce dossier monté s'effacent au-delà des bornes (nombre,
+        // octets) ; jamais l'épisode en cours.
+        std::vector<std::pair<fs::path, std::uintmax_t>> runs;
+        std::uintmax_t total = 0;
+        for (const auto& d : fs::directory_iterator(base.parent_path(), ec)) {
+            if (!d.is_directory(ec) || d.path() == base) continue;
+            std::uintmax_t bytes = 0;
+            for (const auto& f : fs::recursive_directory_iterator(d.path(), ec))
+                if (f.is_regular_file(ec)) bytes += f.file_size(ec);
+            runs.emplace_back(d.path(), bytes);
+            total += bytes;
+        }
+        std::sort(runs.begin(), runs.end());
+        for (std::size_t i = 0; i < runs.size() && (runs.size() - i >= kJournalKeepFolders || total > kJournalKeepBytes); ++i) {
+            fs::remove_all(runs[i].first, ec);
+            total -= runs[i].second;
+        }
+    }
+    return true;
+}
+
+bool GemdosHd::hostJournalRollback(uint64_t mark, bool keep) {
+    if (!journalOn_ || !mark || (keep && journalKeepRoot_.empty())) return false;
+    hostJournalSettle(true);
+    journalKeepDir_.clear();
+    if (keep) {
+        // Épisode : les reprises `keep` à moins de kJournalKeepGap l'une de l'autre (un retour
+        // arrière tenu en fait une par trame) partagent un dossier, nommé à sa première.
+        const auto now = std::chrono::steady_clock::now();
+        if (journalKeepEpisode_.empty() || now - journalKeepLast_ > kJournalKeepGap) {
+            const std::time_t wall = std::time(nullptr);
+            std::tm tm{};
+#ifdef _WIN32
+            localtime_s(&tm, &wall);
+#else
+            localtime_r(&wall, &tm);
+#endif
+            char stamp[32];
+            std::strftime(stamp, sizeof(stamp), "%Y%m%d-%H%M%S", &tm);
+            std::filesystem::path mounted = neost::u8::path(mountedDirectory_);
+            if (!mounted.has_filename()) mounted = mounted.parent_path();
+            journalKeepEpisode_ = neost::u8::string(neost::u8::path(journalKeepRoot_) / mounted.filename() / stamp);
+            journalKeepBytes_ = 0;
+        }
+        journalKeepLast_ = now;
+        journalKeepDir_ = journalKeepEpisode_;
+    }
+    std::size_t from = journal_.size();
+    while (from > 0 && journal_[from - 1].mark != mark) --from;
+    if (from == 0) return false;
+    --from;
+    for (std::size_t i = from; i < journal_.size(); ++i)
+        if (journal_[i].broken) return false;
+    // Avant tout changement : l'intervalle du rétablissement devra retenir le présent de
+    // chaque chemin (cf. journalTouch). Un fichier devenu trop gros (ou un lien) le cassait
+    // EN ROUTE : ce qui était déjà rendu ne revenait plus, l'hôte restait à moitié défait.
+    {
+        namespace fs = std::filesystem;
+        std::set<std::string> seen;
+        std::uintmax_t bytes = 0;
+        for (std::size_t i = from; i < journal_.size(); ++i)
+            for (const auto& e : journal_[i].entries)
+                for (const std::string* p : {&e.path, &e.to}) {
+                    if (p->empty() || !seen.insert(*p).second) continue;
+                    std::error_code ec;
+                    const fs::path at = neost::u8::path(*p);
+                    const fs::file_status st = fs::symlink_status(at, ec);
+                    if (ec || !fs::exists(st) || fs::is_directory(st)) continue;
+                    const auto size = fs::is_regular_file(st) ? fs::file_size(at, ec) : kJournalFileMax + 1;
+                    if (ec || size > kJournalFileMax || (bytes += size) > kJournalBytesMax) {
+                        neost::log::err("[gemdos] host files could not be taken back to the state: %s too large to keep\n",
+                                        p->c_str());
+                        return false;
+                    }
+                }
+    }
+    for (std::size_t i = from; i < journal_.size(); ++i) {
+        journalBytes_ -= journal_[i].bytes;
+        journalUndone_.push_back(std::move(journal_[i]));
+    }
+    journal_.erase(journal_.begin() + std::ptrdiff_t(from), journal_.end());
+    // L'intervalle du rétablissement : ce qu'il change, retenu pour pouvoir le défaire.
+    JournalInterval redo;
+    redo.mark = mark;
+    journal_.push_back(std::move(redo));
+    bool ok = true;
+    journalFreshBefore_ = journalFresh_;
+    journalRewinding_ = true;
+    for (auto in = journalUndone_.rbegin(); ok && in != journalUndone_.rend(); ++in)
+        for (auto it = in->entries.rbegin(); ok && it != in->entries.rend(); ++it)
+            ok = journalRestore(*it) && !journal_.back().broken;
+    journalRewinding_ = false;
+    journalKeepDir_.clear();
+    journalPending_ = mark;
+    if (!ok) {
+        neost::log::err("[gemdos] host files could not be taken back to the state: kept as they were\n");
+        hostJournalSettle(false);
+        return false;
+    }
+    return true;
+}
+
+void GemdosHd::hostJournalSettle(bool loaded) {
+    if (!journalPending_) return;
+    const uint64_t mark = journalPending_;
+    journalPending_ = 0;
+    JournalInterval redo = std::move(journal_.back());
+    journal_.pop_back();
+    std::set<std::string> fresh = std::move(journalFreshBefore_);
+    journalFreshBefore_.clear();
+    if (loaded) {
+        // L'hôte est au point `mark` : un nouvel intervalle sous ce point, le chemin défait
+        // est oublié (l'avenir qu'il décrivait n'aura pas lieu).
+        journalUndone_.clear();
+        JournalInterval fresh;
+        fresh.mark = mark;
+        journal_.push_back(std::move(fresh));
+        return;
+    }
+    journalApplying_ = true;
+    bool ok = !redo.broken;
+    for (auto it = redo.entries.rbegin(); ok && it != redo.entries.rend(); ++it) ok = journalRestore(*it);
+    journalApplying_ = false;
+    if (!ok) neost::log::err("[gemdos] host files could not be restored after a refused state\n");
+    journalFresh_ = std::move(fresh);                // le présent revient : ce qui était à copier l'est encore
+    for (auto& in : journalUndone_) {
+        journalBytes_ += in.bytes;
+        journal_.push_back(std::move(in));
+    }
+    journalUndone_.clear();
+}
+
+// -----------------------------------------------------------------------------
 //  Noms 8.3 d'un dossier hôte, sans collision (cf. le .hpp)
 // -----------------------------------------------------------------------------
 std::vector<std::pair<std::string, std::string>> GemdosHd::atariNames(const std::string& dir) {
@@ -1710,6 +2045,7 @@ bool GemdosHd::gemMkDir(uint32_t p) {
     std::string host; createHostFileName(drive, name, host);
     if (jokerTaken(name, host)) { setD0(cpu_, GEMDOS_EACCDN); return true; }
     const ParentDirTime keep(host, !hostTime_);
+    journalTouch(host);
     if (neost::u8::mkdir(host.c_str(), 0755) == 0) {
         // Date du dossier créé : l'heure GEMDOS de la machine émulée, comme un Fcreate
         // (cf. gemCreate, emulatedNow) — l'hôte posait la sienne. [C] EmuTOS fsdir.c
@@ -1735,6 +2071,7 @@ bool GemdosHd::gemRmDir(uint32_t p) {
     if (writeProtect_) { setD0(cpu_, GEMDOS_EWRPRO); return true; }
     std::string host; createHostFileName(drive, name, host);
     const ParentDirTime keep(host, !hostTime_);
+    journalTouch(host);
     if (neost::u8::rmdir(host.c_str()) == 0) setD0(cpu_, GEMDOS_EOK);
     else setD0(cpu_, errno2gemdos(errno, true));
     return true;
@@ -1826,6 +2163,7 @@ bool GemdosHd::gemCreate(uint32_t p) {
     if (replaces) markDeleted(host);   // cf. gemFDelete : fermer avant de tronquer
 #endif
 
+    journalTouch(host);
     fileHandles_[idx].fp = neost::u8::fopen(host.c_str(), "wb+");
     if (fileHandles_[idx].fp) {
         content_.replaced(host);
@@ -2060,6 +2398,7 @@ bool GemdosHd::gemWrite(uint32_t p) {
     const bool tracked = size > 0 && content_.tracked(hostName);
     const GemdosContent::GuestEdit edit(content_, tracked ? hostName : std::string());
     const off_t at = tracked ? ftello(fp) : 0;
+    if (src) journalTouch(hostName);
     long nwritten = src ? (long)fwrite(src, 1, size, fp) : 0;
     if (tracked && nwritten > 0) content_.wrote(hostName, int64_t(at), nwritten);
     // Un fwrite mis en tampon peut réussir même si l'hôte refuse ensuite les octets.
@@ -2093,6 +2432,7 @@ bool GemdosHd::gemFDelete(uint32_t p) {
       if (neost::u8::stat(host.c_str(), &st) == 0 && S_ISDIR(st.st_mode)) { setD0(cpu_, GEMDOS_EFILNF); return true; } }
     if (openByOther(host)) { setD0(cpu_, GEMDOS_EACCDN); return true; }
     const ParentDirTime keep(host, !hostTime_);
+    journalTouch(host);
 #if defined(_WIN32)
     markDeleted(host);                 // Windows ne détruit pas un fichier encore ouvert
     const bool gone = neost::u8::unlink(host.c_str()) == 0;
@@ -2170,6 +2510,7 @@ bool GemdosHd::gemFattrib(uint32_t p) {
     mode &= S_IRWXU | S_IRWXG | S_IRWXO;
     if (attrib & FA_READONLY) mode &= ~(mode_t)(S_IWUSR | S_IWGRP | S_IWOTH);
     else mode |= S_IWUSR;
+    journalTouch(host);
     if (neost::u8::chmod(host.c_str(), mode) == 0) {
         // Caché, système et archive : retenus pour la session (cf. extraAttr_).
         setExtraAttr(host, (uint8_t)attrib);
@@ -2519,6 +2860,7 @@ bool GemdosHd::gemRename(uint32_t p) {
         const uint8_t bits = isDir ? 0 : extraAttrOf(oldHost);   // avant que la source disparaisse
         const ParentDirTime keepOld(oldHost, !hostTime_), keepNew(newHost, !hostTime_);
         if (neost::u8::rename(oldHost.c_str(), newHost.c_str()) == 0) {
+            journalRename(oldHost, newHost);
             content_.replacedAll();
             renameHostEntry(oldHost, newHost, bits, isDir);
             setD0(cpu_, GEMDOS_EOK);
@@ -2546,6 +2888,7 @@ bool GemdosHd::gemGSDToF(uint32_t p) {
         tb.modtime = tos2Time(tw, dw);
         if (neost::u8::stat(fileHandles_[handle].actualName.c_str(), &fs) != 0) { setD0(cpu_, GEMDOS_EACCDN); return true; }
         tb.actime = fs.st_atime;
+        journalTouch(fileHandles_[handle].actualName);
         if (neost::u8::utime(fileHandles_[handle].actualName.c_str(), &tb) == 0) {
             // Retenue jusqu'à la fermeture, où closeFileHandle la repose : un Fwrite
             // postérieur ne doit pas l'effacer (cf. FileHandle::datime).
@@ -3098,6 +3441,15 @@ static std::string setDeskResolution(const std::string& inf, const Bus& bus, boo
                   : setDeskOptions(inf, 1, {uint8_t(res)}, 0xF0);
 }
 
+namespace {
+// Nom de l'INF du bureau que lit ce TOS (cf. createInfOverride).
+const char* deskInfName(bool emuTos, uint16_t tos) {
+    if (emuTos) return "EMUDESK.INF";
+    if (tos >= 0x400 || (tos >= 0x200 && tos != 0x300)) return "NEWDESK.INF";
+    return "DESKTOP.INF";
+}
+}  // namespace
+
 void GemdosHd::createInfOverride() {
     clearInfOverride();
     const bool startProgram = !autoPrg_.empty() && (!autoFilter_ || autoFilter_(autoPrg_));
@@ -3109,11 +3461,9 @@ void GemdosHd::createInfOverride() {
         return;
     }
     const bool bootC = bootDrive_ == 2 && isDriveEmulated(2);
-    const char* contents;
-    if (emuTos)                             { infName_ = "EMUDESK.INF"; contents = kEmudeskInf; }
-    else if (tos >= 0x400)                  { infName_ = "NEWDESK.INF"; contents = kTos4deskInf; }
-    else if (tos >= 0x200 && tos != 0x300)  { infName_ = "NEWDESK.INF"; contents = kNewdeskInf; }
-    else                                    { infName_ = "DESKTOP.INF"; contents = kDesktopInf; }
+    infName_ = deskInfName(emuTos, tos);
+    const char* contents = emuTos ? kEmudeskInf : tos >= 0x400 ? kTos4deskInf
+                         : infName_ == "NEWDESK.INF" ? kNewdeskInf : kDesktopInf;
 
     // INF de l'utilisateur : sur le C: GEMDOS de boot (get_inf_file d'Hatari), ou, à
     // défaut, à la racine du lecteur GEMDOS du programme lancé, qui sera son lecteur
@@ -3439,9 +3789,16 @@ FILE* GemdosHd::reopenForState(const std::string& host, bool write) {
 // session (retour arrière, exécution anticipée) : elles gardent taille et date (cf. gemWrite),
 // et l'état se reprend avec le contenu nouveau quand la session est passée par celui qu'il
 // nomme. Un état d'une autre session, ou un fichier rétabli avec sa date, est refusé. Suivi
-// du contenu et coût : io/GemdosContent.hpp.
+// du contenu et coût : io/GemdosContent.hpp. Le module libretro fait, lui, remonter le
+// contenu avant la reprise (journal, cf. setHostJournal).
 void GemdosHd::serialize(StateArchive& ar) {
     namespace fs = std::filesystem;
+    // Racines des lecteurs de l'état → celles du montage courant, quand seul leur emplacement
+    // sur l'hôte a changé (même nom de dossier) : un invité du netplay, un autre joueur ou une
+    // autre machine montent la copie privée sous LEUR dossier de sauvegardes, et le module
+    // 0.7.8 montait le dossier du joueur lui-même. Chaque chemin lu ensuite est rebasé.
+    std::vector<std::pair<std::string, std::string>>& rebase = stateRebase_;
+    if (ar.loading()) rebase.clear();
     auto text = [&](std::string& value) {
         uint32_t n = uint32_t(value.size());
         ar(n);
@@ -3450,6 +3807,14 @@ void GemdosHd::serialize(StateArchive& ar) {
         if (ar.loading()) value.resize(n);
         ar.raw(value.data(), n);
         if (value.find('\0') != std::string::npos) ar.fail("GEMDOS state: embedded NUL");
+        if (ar.loading())
+          for (const auto& [from, to] : rebase)
+            if (value.compare(0, from.size(), from) == 0
+                && (value.size() == from.size() || value[from.size()] == '/' || value[from.size()] == '\\'
+                    || from.back() == '/' || from.back() == '\\')) {
+                value = to + value.substr(from.size());
+                break;
+            }
     };
     auto within = [&](const std::string& path, const std::string& root, bool mustExist = true) {
         std::error_code ec;
@@ -3513,6 +3878,10 @@ void GemdosHd::serialize(StateArchive& ar) {
         } else {
             clearInfOverride();
             if (infPending) {
+                // Le nom vient du TOS, pas de l'état : une instance qui n'a pas démarré
+                // elle-même (seconde instance, autre session, invité du netplay) ne l'avait
+                // pas, et le bureau ne trouvait plus l'INF (programme jamais lancé).
+                infName_ = deskInfName(romIsEmuTos(), bus_.tosVersion);
                 infFile_ = std::tmpfile();
                 if (!infFile_ || std::fwrite(infText.data(), 1, infText.size(), infFile_) != infText.size()
                     || std::fseek(infFile_, 0, SEEK_SET) != 0) {
@@ -3551,7 +3920,30 @@ void GemdosHd::serialize(StateArchive& ar) {
         // Dossier courant détruit depuis par l'invité (Ddelete) ou par l'hôte : sauvé comme
         // la racine du lecteur. La garde stricte reste au chargement (dossier présent).
         if (!ar.loading() && !within(d.fsCurrPath, d.hdEmuDir)) { d.fsCurrPath = d.hdEmuDir; addSlash(d.fsCurrPath); }
-        ar(d.driveNumber); text(d.hdEmuDir); text(d.fsCurrPath);
+        ar(d.driveNumber); text(d.hdEmuDir);
+        if (ar.loading() && ar.ok() && d.driveNumber == emudrives_[i].driveNumber && d.hdEmuDir != emudrives_[i].hdEmuDir) {
+            // Le nom du dossier MONTÉ : son dernier composant, ou les deux derniers sur un
+            // montage partitionné (« JEU/C ») — sinon deux jeux partitionnés se confondaient.
+            // Séparateurs des deux formes : l'état peut venir d'un autre système.
+            auto tail = [parts = partitioned_ ? 2 : 1](const std::string& p) {
+                std::size_t end = p.size();
+                while (end > 1 && (p[end - 1] == '/' || p[end - 1] == '\\')) --end;
+                std::size_t begin = end;
+                for (int k = 0; k < parts; ++k) {
+                    if (k && begin-- == 0) return std::string();
+                    while (begin > 0 && p[begin - 1] != '/' && p[begin - 1] != '\\') --begin;
+                }
+                std::string t = p.substr(begin, end - begin);
+                std::replace(t.begin(), t.end(), '\\', '/');
+                return t;
+            };
+            const std::string mounted = tail(emudrives_[i].hdEmuDir);
+            if (!mounted.empty() && tail(d.hdEmuDir) == mounted) {
+                rebase.emplace_back(d.hdEmuDir, emudrives_[i].hdEmuDir);
+                d.hdEmuDir = emudrives_[i].hdEmuDir;
+            }
+        }
+        text(d.fsCurrPath);
         if (!ar.ok()) return;
         if (d.driveNumber != emudrives_[i].driveNumber || d.hdEmuDir != emudrives_[i].hdEmuDir
             || !within(d.fsCurrPath, d.hdEmuDir)) {

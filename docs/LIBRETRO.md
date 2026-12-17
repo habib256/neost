@@ -1,17 +1,16 @@
 # Libretro — carte de la frontière
 
-(c) 2026 VERHILLE Arnaud. Relevé du 2026-11-24, puis frontière préparée le même jour, avant
-toute ligne de code libretro.
+(c) 2026 VERHILLE Arnaud. Relevé du 2026-11-24 ; le module existe depuis le 2026-11-25.
 
 Ce document confronte ce que l'API libretro demande à un cœur avec ce que `neost_core`
-offre. Il dit ce qui est **prêt**, ce qui reste **à adapter** dans le futur adaptateur, et
-les **règles** que cet adaptateur doit suivre. Les items ouverts vivent dans
+offre. Il dit ce que l'adaptateur (`src/libretro/`) fait, ce qui reste **ouvert**, et les
+**règles** qu'il suit. Les items ouverts vivent dans
 [`TODO.md`](../TODO.md), § 7, sous « Cœur libretro » ; on les cite ici par leur titre.
 
 ## Principe
 
 Un cœur libretro est un **cinquième frontend**, au même titre que le GUI de bureau, le
-headless, le web et Android. Il vivrait dans `src/libretro/` et ne ferait que traduire :
+headless, le web et Android. Il vit dans `src/libretro/` et ne fait que traduire :
 `neost_core` ne dépend pas de libretro, comme il ne dépend pas de GLFW. Ce que chaque
 frontend recopiait est passé dans le cœur, pour que le cinquième n'en fasse pas une
 cinquième copie.
@@ -73,8 +72,9 @@ DSP, le Crossbar et l'image du VIDEL, dont la taille suit le mode vidéo : la bo
 `retro_serialize_size` réserve l'image la plus grande (2048 × 1024).
 [Guide Falcon030](FALCON_BRINGUP.md#interfaces)
 
-Le 2026-11-25, le module existe : `src/libretro/neost_libretro.cpp`, bâti par
-`-DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON` (cible `neost_libretro`), n'exportant que les 25
+Le module existe depuis le 2026-11-25 : `src/libretro/neost_libretro.cpp`, cible
+`neost_libretro`, bâtie seule par `-DNEOST_LIBRETRO_ONLY=ON` (ou par
+`-DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON` à côté du reste), n'exportant que les 25
 `retro_*`. Son guide d'utilisation est `packaging/libretro/README.md` ; ses shaders sont
 dans `packaging/libretro/shaders/`. Il est jugé sans RetroArch :
 
@@ -143,7 +143,11 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   et `.gz` décompressés une fois dans `saves/neost/archives/<empreinte>/<nom>/`, jamais réécrits ; la liste `.m3u` de
   l'archive, sinon ses disquettes en liste, sinon son programme sur C: (jeu GEMDOS zippé),
   sinon son dossier en C:. `block_extract = true` : RetroArch n'en extrairait qu'un fichier.
-  Chaque fichier est publié par un renommage : une extraction interrompue ne laisse rien.
+  Chaque fichier est écrit sous `<nom>.part-N` puis publié par un renommage : une extraction
+  interrompue ne laisse pas de fichier tronqué sous son nom. Les restes `.part-N` de plus
+  d'une heure sont effacés au chargement suivant de l'archive (cas `archive_stale_parts`),
+  comme les dossiers d'étape `<clé>.tmp-N` des copies privées interrompues (cas
+  `stale_copy_stages`).
   Une archive nommée par une liste `.m3u` ou choisie dans Disc Control donne sa (première)
   disquette ; sans disquette, l'insertion est refusée (cas `archive_as_disk`).
 - **Les ZIP et 7z de médias mixtes** chargés comme contenu acceptent les disques durs et les
@@ -172,13 +176,24 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   Le contenu vient de l'état. `tools/libretro_netplay.py` le prouve en deux processus aux
   dossiers distincts, ceux de l'hôte effacés avant que l'invité ne le rejoigne à la trame
   500 : image et RAM identiques pendant 400 trames (CI).
+  Les options qui décident d'une trame (chargement et démarrage accélérés, vitesses de la
+  souris, redémarrage après un arrêt du CPU, temporisations du clavier virtuel) ne voyagent
+  pas : RetroArch ne transmet pas les options du cœur, et les deux joueurs doivent avoir les
+  mêmes. Mesuré le 2026-12-17 (deux copies du module, `diskA.st`, chargement accéléré actif
+  chez l'hôte seulement) : la RAM diverge 197 trames après la jonction ; options égales,
+  aucune divergence en 600 trames.
 - **Les bruits du lecteur** dans le flux de la trame (`audio/DriveSoundMix`, cœur, sans
   bibliothèque) : échantillons Epson de `roms/drivesound` posés dans
   `system/neost/drivesound`. Le ronron suit l'état du moteur à chaque trame entendue (juste
   après une reprise d'état), les pas sont des événements du FDC joués seulement pour une
   trame entendue (une fois sous anticipation). Lecteur vide : silence, choix d'agrément.
 - **La carte mémoire** (`SET_MEMORY_MAPS`, ST-RAM grand-boutiste à 0) republiée après un
-  redémarrage sur une autre machine.
+  redémarrage sur une autre machine. RetroArch relit une carte republiée (rcheevos et
+  triches, [D] `runloop.c` `SET_MEMORY_MAPS` → `rcheevos_refresh_memory`,
+  `cheat_manager_initialize_memory` @ v1.22.2 et master du 2026-12-17) ; un frontend qui
+  garde le premier pointeur lisait la RAM libérée de la Machine remplacée (ASan,
+  heap-use-after-free). La RAM publiée d'une Machine remplacée reste allouée jusqu'à la fin
+  du contenu (cas `memory_map_after_restart`, sous `--asan`).
 - **Les écritures des disquettes protégées dans l'état** (état autonome v2) : une STX/IPF y
   porte son overlay d'écriture au format `.wd1772` (`StxImage::overlayBytes`) ; à la
   reprise, s'il diffère de celui du lecteur, l'image revient à l'origine
@@ -210,6 +225,87 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   joueur monte sa copie. `retro_serialize_size` réserve 4 Mo au calque (au-delà, l'état ne
   tient plus et le module le dit).
   Cas `hard_disk_state` (il échoue sur le module d'avant).
+- **Le lecteur GEMDOS** (C: d'un programme ou d'un dossier, 2026-12-17) écrit dans des
+  fichiers de l'hôte, hors de l'état. Avant, une reprise les laissait tels que les trames
+  défaites les avaient écrits, et la trame rejouée écrivait une seconde fois : sous
+  anticipation de deux trames, un ajout en fin de fichier était fait trois fois (600 octets
+  attendus, 1 788 écrits) et une relecture voyait le futur. Le module active le **journal**
+  de `GemdosHd` (`setHostJournal`) : entre deux états, l'état d'avant de chaque chemin touché
+  (contenu jusqu'à 4 Mio, droits, date, attributs) et les renommages. Chaque état produit
+  est associé à son point du journal par son identité (CRC inscrits,
+  `Machine::stateWithMediaIdentity`) ; le reprendre rend d'abord aux fichiers leur état
+  d'alors, puis charge l'état — refusé, les fichiers reviennent au présent. Vaut pour
+  l'anticipation, le retour arrière, le retour en arrière du netplay et les emplacements
+  d'états de la session ; un état d'une autre session ou d'un autre joueur laisse les
+  fichiers tels quels, comme avant. Borné (64 Mio, 65 536 points). Une reprise défait tout
+  ou rien : avant de toucher un fichier, elle vérifie que chaque chemin à défaire pourra
+  être retenu ; un fichier de plus de 4 Mio (ou un lien) dans l'intervalle, ou au présent,
+  et elle ne défait rien (avertissement « host files could not be taken back » au
+  journal), l'état se charge sur les fichiers tels qu'ils sont. Les fichiers sont rendus en
+  place (même inode : les descripteurs de la session restent valides si l'état est
+  refusé) ; une restitution interrompue par l'arrêt du processus laisse un fichier mêlé.
+  Cas `gemdos_rollback_all_or_nothing` (il échoue sur le module d'avant : un fichier rendu,
+  l'autre resté au présent). **Seconde instance** de l'anticipation (états
+  reçus en `RUNAHEAD_SAME_BINARY`, jamais produits par elle) : ses écritures sur le même
+  dossier C: sont défaites à la fin de chacune de ses trames, sinon l'instance principale
+  les lisait. Cas `gemdos_runahead_writes` (ajout, relecture, Dcreate/Frename/Fattrib/
+  Fdelete/Ddelete sous anticipation) et `gemdos_second_instance` (deux copies du module
+  dans un processus) ; ils échouent sur le module d'avant.
+  **Disquettes et disques durs de la seconde instance** (2026-12-17) : elle monte les mêmes
+  copies privées que la première. Ses secteurs écrits en avance allaient droit dans la
+  disquette (174 ajouts seul, 175 avec elle) et son calque de disque dur dans la copie à sa
+  destruction. Dès son premier état reçu en `RUNAHEAD_SAME_BINARY` sans en avoir produit,
+  elle n'écrit plus rien sur l'hôte (`applyLiveOptions`, `g_s.secondary`). Si elle produit
+  ensuite un état, ou en reçoit un dans un autre contexte, elle redevient principale : la
+  disquette entière est rendue à l'hôte (`Fdc::persistDisk`), le calque le sera à la fin.
+  Cas `second_instance_media` (copies identiques avec ou sans seconde instance ; instance
+  promue = 600 trames d'une instance seule) : il échoue sur le module d'avant et sur une
+  variante où l'instance reste seconde.
+  **Reprise demandée par le joueur** (2026-12-17) : RetroArch ne distingue pas un
+  emplacement d'état du retour arrière, tous deux en contexte `NORMAL` ([D] RetroArch
+  `tasks/task_save.c`, `content_deserialize_state` → `core_unserialize`, sans
+  `REQUEST_SPECIAL_SAVESTATE` @ master du 2026-12-17). Défaire sans recours la sauvegarde
+  qu'un jeu vient d'écrire n'est juste que pour l'anticipation et le netplay, qui rejouent
+  aussitôt. En `NORMAL`, en contexte inconnu ou sans `GET_SAVESTATE_CONTEXT`, la reprise
+  défait donc toujours (même conduite que la disquette et le disque dur, dont l'état porte le
+  contenu), mais copie d'abord chaque fichier qu'elle efface et que le programme avait
+  écrit dans `saves/neost/undone/<dossier monté>/<AAAAMMJJ-HHMMSS>/<chemin>`, hors de C: ;
+  un message le dit. `<chemin>` est relatif au dossier monté pris sous sa forme physique,
+  liens résolus (monté par `/var` → `/private/var` sous macOS ou `/sdcard` sous Android,
+  la forme lexicale donnait `../..` et confondait `A\LOG` et `B\LOG` ; cas
+  `gemdos_keep_nested`) ; un chemin hors du montage, et la reprise ne défait rien. Seul le contenu venu du programme est copié, et les reprises à moins de
+  deux secondes l'une de l'autre forment un **épisode**, un seul dossier où la première copie
+  d'un chemin reste : un retour arrière tenu une minute (une reprise et une trame rejouée par
+  trame de l'hôte, comme RetroArch) ne garde que le présent, une fois, et non les versions que
+  les trames rejouées récrivent (avant : un dossier par seconde, et la borne de nombre
+  effaçait le présent au bout de 32 secondes). Bornes : 32 épisodes et 256 Mio pour les
+  anciens d'un même dossier monté, effacés du plus ancien ; 256 Mio par épisode, au-delà la
+  reprise ne défait plus rien. Limite : deux reprises voulues à moins de deux secondes
+  partagent un épisode, la seconde ne copie pas un chemin déjà copié. Si la copie échoue,
+  rien n'est défait ; sans dossier de sauvegardes, rien n'est défait non plus. Avec *Original folder*, la reprise touche le
+  dossier du joueur, la copie va dans les sauvegardes. Limite : un fichier de C: modifié sur
+  l'hôte entre l'état et sa reprise n'est pas copié. Disquette et disque dur, eux, reviennent
+  sans copie, l'état portant le disque entier (cf. plus haut). Cas `gemdos_manual_load_keeps`
+  (il échoue sur le module d'avant : rien gardé).
+- **États d'un C: monté ailleurs** (2026-12-17) : l'état inscrit la racine absolue de
+  chaque lecteur GEMDOS. Chaque joueur monte la copie privée sous son dossier de sauvegardes,
+  et le module 0.7.8 montait le dossier du joueur lui-même : l'état d'un autre joueur
+  (netplay) ou de la 0.7.8 était refusé (« drive root … changed »), le netplay d'un `.prg` ne
+  démarrait pas. Au chargement seulement, une racine qui ne diffère que par son emplacement
+  est rebasée sur le montage courant, avec tous les chemins qui suivent
+  (`GemdosHd::serialize`, `stateRebase`). Le nom comparé est celui du dossier monté : son
+  dernier composant, les deux derniers sur un montage partitionné (`JEU/C`), séparateurs
+  `/` et `\` (un état pris sous Windows). Deux jeux partitionnés différents ne se
+  confondent donc pas. Si les deux copies privées de C: ont des empreintes différentes
+  (autre version du dossier, joueur qui a d'autres fichiers), l'état se reprend et un
+  message le dit une fois (netplay : « this C: folder differs from the host's; the game may
+  desync »). Limite : même empreinte de copie, mais des sauvegardes différentes écrites
+  depuis : rien ne le signale. Relevé le 2026-12-17 : 12 états d'un module bâti depuis le tag
+  0.7.8 (ST, STE, TT, Falcon × disquette, disque dur, dossier GEMDOS) se reprennent et
+  donnent la même RAM 120 trames plus loin (ST et STE : TOS `etos192fr`/`etos256fr` choisi,
+  cf. EmuTOS britannique). Limite : les fichiers de C: sont hors de l'état ; deux joueurs
+  dont les C: diffèrent (l'hôte a déjà joué et sauvé) divergent dès que le programme les
+  lit. Cas `gemdos_state_other_player` (il échoue sur le module d'avant : état refusé).
 - **La mémoire automatique** (2026-11-26, option Mémoire sur *Automatique*, défaut) : 1 Mo,
   et un programme qui écrit au-delà de la RAM depuis une instruction en RAM
   (`Bus::voidWrites`, écritures du TOS écartées) PUIS plante redémarre une fois avec 2 Mo
@@ -461,7 +557,7 @@ paquets.
 
 ## Construction par la chaîne de libretro
 
-État au 2026-12-17 (branche `libretro-proposition`). Le buildbot de libretro lit un miroir
+État au 2026-12-17. Le buildbot de libretro lit un miroir
 GitLab du dépôt et son `.gitlab-ci.yml` (précédent : hatariB, miroir
 `git.libretro.com/libretro/hatarib`, créé par un administrateur ; procédure dans la page
 « Add your core to Libretro infrastructure » de libretro/docs).
@@ -473,10 +569,25 @@ GitLab du dépôt et son `.gitlab-ci.yml` (précédent : hatariB, miroir
   Planchers : macOS 10.15 et iOS/tvOS 13 (`std::filesystem`), GCC ≥ 10 (C++20 de Moira) :
   Linux x86_64 sur l'image `backports` avec GCC 14 (précédent : cœur dolphin) et libstdc++
   liée en statique (`NEOST_STATIC_LIBSTDCXX`), l'image par défaut n'ayant que GCC 9 ;
-  aarch64 sur l'image par défaut (Ubuntu 24.04, GCC 12). Rien n'a tourné sur
+  aarch64 sur l'image par défaut `aarch64-ubuntu:latest` (version de GCC non vérifiée). Rien n'a tourné sur
   git.libretro.com : iOS et tvOS sont compilés ici (SDK 26.2, sans avertissement, 25
   exports), macOS x86_64 à 10.15 aussi, Windows par `x86_64-w64-mingw32-g++` 16.2 ; Linux et
   Android sont bâtis par la CI GitHub (Android : configuration vérifiée ici avec le NDK 27).
+- **Simulation des modèles** (2026-12-17, `git clone` neuf sans sous-modules, sous un chemin
+  à espace et accent, seule option `-DNEOST_LIBRETRO_ONLY=ON`, lignes `cmake` des modèles
+  reprises telles quelles) : macOS arm64, macOS x86_64 (`minos 10.15`), iOS 13, tvOS 13
+  (`RelWithDebInfo`, `-DIOS`), Android arm64 (NDK 27.2 au lieu de 29, API 21,
+  `c++_static`), Windows (mingw-w64 16.2 UCRT au lieu de l'image MXE) : tous bâtis, **aucun
+  avertissement**. Non simulés : les images Linux de
+  libretro (GCC exact de `aarch64-ubuntu:latest` non vérifié), ni l'image MXE elle-même.
+- **Windows, CRT** : l'image `libretro-build-mxe-win-cross-cores:gcc16` cible
+  `x86_64-w64-mingw32.static` ; ses paquets MXE lient en principe `msvcrt.dll` [F] (à
+  vérifier dans l'image ; la CI GitHub, elle, bâtit en UCRT64). D'où : pas de mode `x` de
+  `fopen` (UCRT seul, `u8::fopenNew`), et le format des journaux vérifié comme le lit le
+  `vsnprintf` de MinGW (`__MINGW_PRINTF_FORMAT`, `util/Log.hpp` : en C++, libstdc++ pose
+  `__USE_MINGW_ANSI_STDIO=1`, donc `%zu` s'affiche juste avec l'un ou l'autre CRT ; les 84
+  avertissements `-Wformat` étaient faux). Noms de fichiers : `u8::widen` passe par la page
+  ANSI ce qui n'est pas de l'UTF-8 (`MB_ERR_INVALID_CHARS`), cas `gemdos_high_byte_names`.
 - **`-DNEOST_LIBRETRO_ONLY=ON`** : `neost_core` et `neost_libretro` seuls (ni SDL2, GLFW,
   GUI, ALSA, sockets, exécutables d'essai, ni téléchargement) ; implique `NEOST_PIC` et
   `NEOST_BUILD_LIBRETRO`. La CI GitHub, `package_libretro.sh` et
@@ -531,16 +642,16 @@ présente sur ce qu'il fait le jour où il paraît.
 
 | Besoin libretro | Ce que NeoST offre | Verdict |
 |---|---|---|
-| `retro_run` : une trame, puis rendre la main | `Machine::runFrame` ; la coroutine `EmuFiber` rend la main à chaque fin de trame, même au milieu d'un blit HOG | **Prêt** |
-| Image `RETRO_PIXEL_FORMAT_XRGB8888` | `Shifter::pixels()` est en ARGB8888 sur `uint32_t` (`src/core/Shifter.hpp:398`) : l'octet haut est ignoré par libretro | **Prêt** |
+| `retro_run` : une trame, puis rendre la main | `Machine::runFrame`, joué sans la coroutine `EmuFiber` : chaque `retro_run` finit sur une frontière d'instruction, un blit HOG de plusieurs trames tient un seul `retro_run` plus longtemps | **Fait** (cf. « Anticipation et netplay sur la collection ») |
+| Image `RETRO_PIXEL_FORMAT_XRGB8888` | `Shifter::pixels()` est en ARGB8888 sur `uint32_t` (`src/core/Shifter.hpp:434`) : l'octet haut est ignoré par libretro | **Prêt** |
 | Recadrage des bordures | `neost::stContentRegion` (`src/core/Framing.hpp`), verrous dans un `FramingLatch` tenu par l'appelant | **Prêt** |
 | Annonce de taille et de cadence (`SET_GEOMETRY`, `SET_SYSTEM_AV_INFO`) | `neost::pacing::AvTracker` (`src/core/Pacing.hpp`) : annonce après trois trames identiques, distingue taille et cadence, `fps()` suit le quartz | **Prêt** |
-| Son `audio_sample_batch` en `int16` | `neost::mixEmulatedFrame` (`src/core/AudioMix.hpp`) rend du `float` stéréo ; `AudioPacer::samplesForFrame` avec coussin et file à 0 donne le débit exact sans asservissement (`src/core/Pacing.hpp:185`) | **Prêt** (conversion `float` → `int16` dans l'adaptateur) |
+| Son `audio_sample_batch` en `int16` | `neost::mixEmulatedFrame` (`src/core/AudioMix.hpp`) rend du `float` stéréo ; `AudioPacer::samplesForFrame` avec coussin et file à 0 donne le débit exact sans asservissement (`src/core/Pacing.hpp:205`) | **Prêt** (conversion `float` → `int16` dans l'adaptateur) |
 | Horodatage des écritures son | `Machine::armAudioClocks()`, contrat de drainage écrit dans `Machine.hpp` | **Prêt** |
 | Bruits du lecteur dans le même flux | `DriveSound` joue par son propre moteur miniaudio ; `audio/DriveSoundMix` rend du PCM | **Fait** pour libretro ; Android ouvert |
 | `retro_serialize` rapide | `saveState` 0,41 ms, `loadState` 0,52 ms ; avec les disquettes 0,66 et 0,76 ms ; une trame ≈ 1 ms (mesures ci-dessous) | **Prêt** |
 | Le blob contient tout ce qui change | `Machine::saveStateWithMedia` / `loadStateWithMedia` : l'état `.state` intact, les deux lecteurs (et l'overlay d'écriture d'une STX/IPF depuis la v2, le calque d'écriture des disques durs et sa base depuis la v4) et un CRC | **Fait** |
-| `retro_serialize_size` fixe | Conteneur à longueur inscrite, remplissage final ignoré ; taille constante tant que les médias ne changent pas, sauf GEMDOS (+322 octets au boot sous EmuTOS) | **Prêt** (borne à poser par l'adaptateur) |
+| `retro_serialize_size` fixe | Conteneur à longueur inscrite, remplissage final ignoré ; taille constante tant que les médias ne changent pas, sauf GEMDOS (+322 octets au boot sous EmuTOS) | **Fait** : `retro_serialize_size` ne change plus après le chargement (cas `state_size_fixed`) |
 | État pendant un blit HOG | `saveState` rend faux tant qu'une instruction est garée (`Machine::kParkedReason`) | **Fait** : le module joue `runFrame` sans coroutine depuis le 2026-12-03, aucune instruction n'est garée entre deux `retro_run` |
 | `retro_load_game` / `retro_unload_game` répétés | Machine reconstruite = même état (gardé par `neost-selftest`) ; restent process-globaux le quartz (`setClocks`), le pays clavier (`stkeys`) et `g_cur` du CPU (A33, § 9) | **Prêt** avec les règles ci-dessous |
 | Déterminisme (netplay, rejeu) | `Machine::freezeHostClocks()` : RTC, IKBD et UltraSatan au 1er janvier 2026, 12:00 | **Prêt** |
@@ -552,10 +663,10 @@ présente sur ce qu'il fait le jour où il paraît.
 | Contenu | `.st/.msa/.dim/.stx/.ipf` par chemin (`Fdc::loadImage`) ; `.prg` par le GEMDOS et le démarrage automatique (`neost_set_autostart` du web) ; cartouche brute ou `.stc` (`Bus::loadCart`) | **Prêt** avec `need_fullpath = true` |
 | Interface de changement de disque (`.m3u`) | `Fdc::loadImage(path, drive)` et l'éjection | **Fait** : interface étendue, `.m3u` à libellés, disquettes sœurs, R3 |
 | BIOS dans le dossier système | `Machine::switchTos(path, machine demandée)` | **Prêt** (seul EmuTOS peut accompagner le cœur) |
-| Options du cœur | `neost.cfg` analysé par `src/gui/AppConfig.cpp`, déjà dans `neost_core` | **Fait** : options v2 en quatre catégories, anglais et français |
-| Carte mémoire (succès, triches) | `bus.ram` est un `std::vector` **réalloué** par `Machine::reconfigure` | **Fait** pour `retro_get_memory_data` ; le redémarrage sur une autre machine change le pointeur (ouvert) |
-| Bibliothèque partagée | Option `NEOST_PIC` : cœur PIC à visibilité cachée ; `neost-shared-probe` le prouve (CI Linux x86_64, un seul symbole exporté) | **Prêt** (l'adaptateur ajoute un script de version) |
-| Fil unique | `EmuFiber` : ucontext (Linux, macOS), fibres Win32, fil dédié (Android, ASan), JSPI (web) ; libretro-common fournit `libco` | **À adapter** si une plate-forme visée n'a aucun des dorsaux |
+| Options du cœur | `neost.cfg` analysé par `src/gui/AppConfig.cpp`, déjà dans `neost_core` | **Fait** : options v2 en huit catégories (System, Video, Sound, Input, Player 1 buttons, Player 2 buttons, Directional controls, Media), anglais et français ; dans chaque catégorie, les réglages de tous les modèles d'abord, ceux d'un seul modèle et des cas rares ensuite (`orderOptions`) |
+| Carte mémoire (succès, triches) | `bus.ram` est un `std::vector` **réalloué** par `Machine::reconfigure` | **Fait** : `retro_get_memory_data` et `SET_MEMORY_MAPS`, republiée après un redémarrage sur une autre machine ; la RAM publiée de la Machine remplacée reste allouée jusqu'à la fin du contenu (cas `memory_map_after_restart`) |
+| Bibliothèque partagée | Option `NEOST_PIC` : cœur PIC à visibilité cachée ; `neost-shared-probe` le prouve (CI Linux x86_64, un seul symbole exporté) | **Fait** : le module n'exporte que les 25 `retro_*` (`src/libretro/link.T`, `exports.apple`), vérifié en CI |
+| Fil unique | `EmuFiber` : ucontext (Linux, macOS), fibres Win32, fil dédié (Android, ASan), JSPI (web) ; libretro-common fournit `libco` | **Sans objet** pour le module, qui ne crée pas d'`EmuFiber` (`Machine::setFrameFiberDefault`) |
 
 ## Règles de l'adaptateur
 
@@ -580,7 +691,8 @@ présente sur ce qu'il fait le jour où il paraît.
 4. **Journaux** : `neost::log::setSink` vers `retro_log_printf` avant de construire la
    `Machine`, `setSink(nullptr)` au déchargement. Les lignes du cœur n'ont pas de niveau :
    `libretro/LogLevel.hpp` les rend en DEBUG, en WARN quand elles signalent un échec
-   (« halted », « rejected », « cannot »…). Un démarrage normal n'écrit en INFO que le résumé
+   (« halted », « rejected », « refused », « cannot », « could not »… ; selftest
+   `log-sink`). Un démarrage normal n'écrit en INFO que le résumé
    du contenu (vérifié dans RetroArch 1.22.2 : deux lignes INFO, le reste en DEBUG).
 5. **Cadrage** : un `FramingLatch` par session, `reset()` au changement de jeu.
 6. **Environnement** : les verrous NEOST_* du cœur ne passent pas (`util/Env.hpp`,
@@ -588,14 +700,20 @@ présente sur ce qu'il fait le jour où il paraît.
    `env_ignored`. Exception : `NEOST_EXC_DIAG`, trace lue par `extern/moira`.
 7. **Dossier du joueur** : rien n'y est écrit. Disquettes, disques durs et dossiers de
    programme (`.prg`, `.gem`) passent par une copie privée dans `saves/neost/` ; option
-   `neost_gemdos_writes` (*Original folder*) pour écrire à côté du programme.
+   `neost_gemdos_writes` (*Original folder*) pour écrire à côté du programme. Un dossier mis
+   à jour par le joueur reçoit une nouvelle copie ; `.neost-source`, à côté de chaque copie,
+   garde le chemin de l'original et l'empreinte de chacun de ses fichiers, d'où l'on sait ce
+   que le jeu a écrit (les dates ne le disent pas : GEMDOS pose l'heure de l'Atari). Ces
+   fichiers passent dans la copie neuve s'ils y manquent ou s'y trouvent tels que dans
+   l'original d'avant ; changés des deux côtés, ils restent dans l'ancienne copie, jamais
+   modifiée, et un message le dit (cas `content_folder_updated`).
 8. **Chemins** : UTF-8, ouverts par `neost::u8` (`util/Utf8Io.hpp`) : sous Windows, API larges
    du CRT ; classes de caractères ASCII sans locale (`asciiAlnum`, `asciiLower`).
 
 ## L'image : zoom adaptatif et shaders
 
 Relevé du 2026-11-25. C'est là que le cœur doit dépasser les cœurs Hatari, et là que le cœur
-libretro de POM2 (`~/src/pom2/libretro`) sert d'étalon. POM2 n'a pas de zoom à résoudre : son
+libretro de [POM2](https://github.com/habib256/POM2), du même auteur, sert d’étalon. POM2 n'a pas de zoom à résoudre : son
 image est fixe (280 ou 560 × 192). Ses shaders, en revanche, sont le niveau à atteindre :
 
 - **cinq passes slang** (`pom2-cable`, `pom2-bloom-h`/`-v`, `pom2-glass`, `pom2-present`),
@@ -716,20 +834,21 @@ D'où le plan des shaders :
 
 ### Le reste du métier, à hauteur de POM2
 
-Ce que le cœur de POM2 fait en plus de l'image, et dont NeoST a besoin pour égaler son niveau :
+Ce que le cœur de POM2 fait en plus de l'image, et ce que fait NeoST (relevé du 2026-11-25,
+état au 2026-12-17) :
 
-| POM2 | Pour NeoST |
+| POM2 | NeoST |
 |---|---|
-| Options rangées en catégories, traduites en français (`SET_CORE_OPTIONS_V2_INTL`) | Les clés de `neost.cfg`, rangées : Système, Image, Son, Entrées, Disquettes |
-| Port 3 « clavier pour le netplay » lu comme un périphérique, port 4 « souris pour le netplay » | Le clavier et la souris du ST, indispensables au netplay hors manette |
-| Profils de manette par jeu (touches nommées dans *Controls*) | La ludothèque du kiosque et `CompDisks.json` nomment déjà les titres |
-| Copies privées des disquettes dans *Save Files*, l'original jamais écrit, noms portables | `fdc.setHostWriteBack(false)` (règle 3) et un dossier par jeu |
-| Notification au démarrage : machine, cartes, états disponibles | Machine, TOS, 50/60 Hz, médias montés |
-| Témoin du lecteur (`GET_LED_INTERFACE`) ; bruits du lecteur entendus une fois sous anticipation | « Bruits du lecteur rendus en PCM » |
-| `.zip`/`.gz` ouverts comme leur contenu ; `.m3u` | « Disquettes `.zip` et `.gz` ouvertes directement » |
-| `tools/libretro_netplay.py` en CI : deux instances, mêmes entrées, état identique, rejoindre en cours de partie | Le déterminisme est notre argument : le banc doit exister avant la première annonce |
-| CI qui démarre RetroArch avec le module, le tue pendant le boot et vérifie la reprise ; cœur statique Emscripten testé sous Node ; armhf sous QEMU | Les mêmes cibles que nos paquets, plus le web |
-| Rapport de compatibilité daté | Une campagne de titres jouée par le module, pas par le headless |
+| Options rangées en catégories, traduites en français (`SET_CORE_OPTIONS_V2_INTL`) | Fait : huit catégories, anglais et français |
+| Port 3 « clavier pour le netplay » lu comme un périphérique, port 4 « souris pour le netplay » | Fait : ports 3 et 4 |
+| Profils de manette par jeu (touches nommées dans *Controls*) | Fait : `data/libretro/input_profiles.txt`, deux profils livrés |
+| Copies privées des disquettes dans *Save Files*, l'original jamais écrit, noms portables | Fait : copies privées des disquettes, disques durs et dossiers de programme (règle 7) |
+| Notification au démarrage : machine, cartes, états disponibles | Fait : machine, TOS, 50/60 Hz, mémoire, médias |
+| Témoin du lecteur (`GET_LED_INTERFACE`) ; bruits du lecteur entendus une fois sous anticipation | Fait : témoins A et B, bruits du lecteur en PCM (`audio/DriveSoundMix`) |
+| `.zip`/`.gz` ouverts comme leur contenu ; `.m3u` | Fait : `.zip`, `.zst`, `.7z`, `.gz`, `.m3u` |
+| `tools/libretro_netplay.py` en CI : deux instances, mêmes entrées, état identique, rejoindre en cours de partie | Fait : `tools/libretro_netplay.py` en CI |
+| CI qui démarre RetroArch avec le module, le tue pendant le boot et vérifie la reprise ; cœur statique Emscripten testé sous Node ; armhf sous QEMU | Ouvert : RetroArch n'est lancé qu'à la main (`tools/retroarch_try.sh`) ; ni Emscripten ni armhf |
+| Rapport de compatibilité daté | Fait : `tools/libretro_corpus.py` (médias privés, local), campagnes datées plus haut |
 
 ## Mesures : coût d'un état face à une trame
 
@@ -761,7 +880,7 @@ Le gain des états vient du CRC-32 d'ARMv8 mené en trois flux au-delà de 48 Ko
 l'état à sa place sans tampon intermédiaire. États identiques à l'octet entre l'ancien et
 le nouveau module, reprises croisées comprises. `tools/build_libretro_pgo.sh` bâtit un
 module PGO+LTO (clang seulement, entraîné par le banc, états identiques au module -O3) ;
-il n'est pas branché sur les paquets. Lors de ce relevé, une sauvegarde se partageait entre le CRC
+le paquet macOS de `release.yml` l'utilise, les autres hôtes non. Lors de ce relevé, une sauvegarde se partageait entre le CRC
 (47 %), la copie de la RAM et de la disquette (27 %) et le `memcpy` vers le tampon du
 frontend (20 %). Depuis le 2026-12-07, le sérialiseur écrit directement dans le
 tampon libretro et vérifie sa capacité. Le format reste identique.
@@ -1055,7 +1174,7 @@ Les colonnes concurrentes décrivent les fonctions annoncées et les essais ci-d
 | Audio | Réglages du menu Hatari | Six débits entre 11,025 et 48 kHz et filtres réglables | Six débits plus 96 kHz, passe-bas et passe-haut à coupures indépendantes, bruits de lecteur et routage CD |
 | MIDI | Interface MIDI frontend non annoncée dans le guide du cœur | Entrée et sortie frontend avec un interrupteur commun | Entrée et sortie frontend indépendantes, coupure de la sortie à chaud et câble interne MIDI OUT → IN isolé du frontend |
 | Triches et succès | Intégration non annoncée | Intégrés | Triches et carte mémoire. Déclenchement local vérifié avec rcheevos. Aucun ensemble Atari ST publié dans le catalogue RetroAchievements |
-| Livraison | Buildbot Libretro | Paquets Android, Pi, macOS, Linux et Windows | Paquets Android ARM64, macOS, Linux x86_64 et ARM64, et Windows x86_64 via les builds du projet. Essais RetroArch par plateforme au TODO |
+| Livraison | Buildbot Libretro | Paquets Android, Pi, macOS, Linux et Windows | Zips Android ARM64, macOS, Linux x86_64 et ARM64, et Windows x86_64 bâtis par la CI du projet, non publiés ; `.gitlab-ci.yml` prêt pour le buildbot, jamais exécuté. Essais RetroArch par plateforme au TODO |
 
 Dans le frontend de test macOS, Hatari (build du 2026-12-06) ne demande pas
 l'interface MIDI à l'initialisation ni pendant les 350 premières trames avec
@@ -1227,8 +1346,8 @@ compilation locale. Le coût d'un jeu et celui de l'interface RetroArch restent
 à mesurer sur le Falcon.
 
 Le firmware embarqué est construit par CMake à partir des images EmuTOS du
-dépôt, 192 Kio FR pour ST/Mega ST, 256 Kio FR pour STE/Mega STE et 512 Kio US
-pour TT/Falcon. Le module lit leur en-tête et les légendes du clavier dans la
+dépôt, 192 Kio UK pour ST/Mega ST, 256 Kio UK pour STE/Mega STE (FR jusqu'à la 0.7.8)
+et 512 Kio US pour TT/Falcon. Le module lit leur en-tête et les légendes du clavier dans la
 ROM en mémoire. Les états identifient la ROM par ses octets, ce qui permet des
 reprises entre une installation avec le BIOS embarqué et la même ROM en fichier.
 
@@ -1372,6 +1491,6 @@ n'affichait aucun ensemble de succès publié le 2026-12-07.
   `src/libretro/`.
 - **L'échange du cœur 68000 n'est pas concerné** : l'adaptateur parle à `Machine`, pas à
   Moira. La porte d'échange (`docs/CPU_SWAP_GATE.md`) n'a rien à apprendre de libretro ;
-  le cœur libretro, une fois là, devra seulement se rebâtir après l'échange.
+  le module se rebâtit après un échange, sans autre changement.
 - **Rien de public** sur le futur cœur 68000 ni sur le TT et le Falcon dans les notes du
   cœur libretro.

@@ -118,6 +118,13 @@ Frontend-level settings or features that the NeoST core respects:
 Save states are deterministic: run-ahead (same or second instance), rewind and netplay
 replay the same frames. The core publishes the ST RAM through the memory map.
 
+Netplay limits: RetroArch does not send core options, so both players need the same
+options. A state carries the floppy contents and the sectors written to hard disk
+images, not the files of a GEMDOS drive (a program started as C:). Both players need
+the same hard disk images and the same C: folder. The core warns when the two private
+copies of C: were made from different contents; files the game wrote since the copy are
+not compared.
+
 ## Directories
 
 The NeoST core's library name is 'NeoST'.
@@ -154,8 +161,8 @@ The NeoST core never writes to the content's own folder. It saves/loads to/from 
 - The NeoST core's core provided sample rate is 48000 Hz (Sound → Audio sample rate)
 - The NeoST core's base width is 320
 - The NeoST core's base height is 200
-- The NeoST core's max width is 832
-- The NeoST core's max height is 570
+- The NeoST core's max width is 832 (1280 on the TT030, 2048 on the Falcon030)
+- The NeoST core's max height is 570 (960 on the TT030, 1024 on the Falcon030)
 - The NeoST core's core provided aspect ratio is that of the selected monitor (Video → Aspect ratio)
 
 The core changes the geometry within these limits to follow the picture the program

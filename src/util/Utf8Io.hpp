@@ -74,6 +74,11 @@ inline int utime(const char* utf8, const struct utimbuf* times) { return ::utime
 inline const std::filesystem::path& path(const std::filesystem::path& p) { return p; }
 inline std::filesystem::path path(const char* utf8) { return path(std::string(utf8)); }
 inline std::FILE* fopen(const std::string& utf8, const char* mode) { return fopen(utf8.c_str(), mode); }
+// Crée un fichier qui n'existe pas encore, en écriture binaire (nullptr s'il existe). Le
+// mode « wbx » de C11 n'est compris que de l'UCRT ([B] Microsoft Learn, fopen, modificateur
+// x, absent avant Visual Studio 2015) ; le msvcrt.dll des chaînes MXE, dont celle du buildbot
+// de libretro, le refuse ou l'ignore : open(O_CREAT | O_EXCL) partout.
+std::FILE* fopenNew(const std::string& utf8);
 
 // Lecture d'un dossier : noms rendus en UTF-8 (« . » et « .. » compris, comme readdir).
 class Dir {

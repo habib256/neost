@@ -816,6 +816,7 @@ void Acsi::cmdWriteSector() {
 void Acsi::writeToDisk(const uint8_t* src, int len) {
     // Hatari conserve dmawrite_to_fh et sa position après le CDB WRITE.
     // Une nouvelle sélection avant ouverture du DMA ne change pas sa destination.
+    if (dmaTarget_ < 0 || dmaTarget_ >= MAX_DEVS) return;   // invariant (serialize le vérifie) ; -Warray-bounds de GCC 16
     Dev& dev = devs_[dmaTarget_];
     if (usatanPending_ && usatan_ && usatanSlot(dmaTarget_) >= 0) {   // secteur d'un 'USWr…'
         usatanPending_ = false;

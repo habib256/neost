@@ -27,5 +27,25 @@ class HoleCases(unittest.TestCase):
         self.assertEqual(cr.undocumented(["0.5.3"], "# Changelog\n"), ["0.5.3"])
 
 
+BANNER = ("> Latest release **0.7.8** (17 December 2026): [What's new](docs/release-notes/0.7.8.md) ·\n"
+          "\n- 0.7.8 writes **v100 save states**. Use the same ROM.\n")
+
+
+class ReadmeCases(unittest.TestCase):
+    def test_banner_follows_the_last_release(self):
+        self.assertEqual(cr.readme_errors(BANNER, "0.7.8", "2026-12-17", {"0.7.8.md"}), [])
+
+    def test_stale_banner_is_reported(self):
+        errs = cr.readme_errors(BANNER.replace("0.7.8", "0.7.7"), "0.7.8", "2026-12-17", {"0.7.8.md"})
+        self.assertEqual(len(errs), 3)   # version, lien des notes, ligne des états
+
+    def test_missing_notes_and_wrong_date(self):
+        errs = cr.readme_errors(BANNER, "0.7.8", "2026-12-18", set())
+        self.assertEqual(len(errs), 2)
+
+    def test_no_banner(self):
+        self.assertEqual(len(cr.readme_errors("# NeoST\n", "0.7.8", None, {"0.7.8.md"})), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -765,10 +765,6 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
 *Après la 0.6.5 : idées relevées le 2026-11-13 dans [BMAtariST v0.1.1](https://github.com/jhonnaker1/bmatarist/releases/tag/v0.1.1)
 (Hatari non modifié, bare metal sur Raspberry Pi avec Circle, GPL-3.0 comme NeoST).*
 
-- **Profil FreeMiNT prêt à démarrer sur le bureau** · P2 ⭘ — Reprendre le profil Falcon 040 de
-  la démo web. Préparer une image amorçable à partir de versions libres épinglées d'EmuTOS et
-  de FreeMiNT, lancer XaAES et TeraDesk, puis vérifier qu'un fichier créé survit au redémarrage
-  sur la copie de travail. → [Profil web](web/shell.html) · [Recette du banc](tools/run_os_judges.py)
 - **Disquettes `.zip`, `.7z` et `.gz` sur le web et Android** · P3 ⭘ — le GUI de bureau et la
   borne les montent depuis le 2026-11-26 (`util/ArchiveDisks`) ; la page web et l'APK n'en
   montent pas encore. Le web extrairait dans son FS (ou IDBFS, item suivant) ; Android
@@ -883,14 +879,42 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   grille, palette du moment, pause, adresse verrouillable, avertissement si les couleurs changent en cours d'image.
   *Bitmap explorer* reste en lecture seule, avec un bouton qui ouvre l'éditeur à son adresse. Ensuite : TT et Falcon,
   copier-coller, motifs, texte, fichiers Degas et NEOchrome.
+- **Paint editor : importer des images, Spectrum 512 compris** · P1 ⭘ — après la première version de l'éditeur.
+  (1) Import normal : PNG, JPEG, BMP, par bouton ou glisser-déposer ; cadrage, réduction, tramage ; 16, 4 ou 2 couleurs
+  selon la résolution, palette du ST (512) ou du STE (4 096) ; aperçu avant d'écrire la RAM et la palette.
+  (2) Conversion Spectrum 512 : 320 × 199, trois palettes de 16 par ligne, la couleur permise dépend de x (même règle que
+  `tools/run_spec512_truth.py`). Choisir les 48 entrées ligne par ligne, diffuser l'erreur, repasser tant que le résultat
+  s'améliore. Enregistrer en `.SPU`, puis `.SPC`.
+  **Aucun pavé ni carré** : jamais de palette partagée entre lignes, ni de zone de couleurs interdites autour d'une
+  bascule. Contrôle : écart à l'original après léger flou, et aucune rupture aux positions des bascules.
+  (3) Affichage : la RAM ne suffit pas, un programme doit changer la palette au cycle près. Fabriquer une disquette
+  amorçable avec l'image et un afficheur écrit pour NeoST (repris de `neostmegademo/Spectrum.s`), et la démarrer dans la
+  machine après confirmation. Dans l'éditeur, montrer le décodage.
+  (4) Plus tard : retoucher l'image avec la contrainte des palettes. Clôture : image convertie, affichée par le vrai
+  programme dans NeoST sur ST et STE, 0 pixel d'écart avec le décodage.
+- **NeoST Megademo : refaire les neuf illustrations** · P1 ⭘ — pavés de couleur et carrés noirs (signalé par l'auteur le
+  2026-12-18). Cause : `neostmegademo/gallery.py` partage ses palettes entre quatre lignes, découpe l'image en trois
+  zones et interdit presque toutes les couleurs près des bascules, sans tramage. Reprendre le convertisseur Spectrum 512
+  du Paint editor, une palette par ligne. Essai sur l'image du cube : écart de 12,8 à 3,3 (moyenne quadratique sur 255,
+  flou d'un pixel), simulation, pas encore affichée par le ST. Coût : environ 14 Ko de palettes de plus par image ;
+  vérifier la place sur la disquette, la durée des lectures et l'afficheur.
 - **Workstation installable depuis l'application** · P1 ⭘ — dans un paquet, la fenêtre *Install Workstation* demande une
   commande du dossier source, avec Python et mtools : sans issue pour qui a téléchargé NeoST. (1) Bouton **Install** sans
   terminal : un disque de départ livré dans le paquet, comme `ocean.img.gz` sur la page web (licences dans
   THIRD-PARTY.txt, poids du paquet à mesurer). (2) Installation dans le dossier de données de l'utilisateur, gardée à la
   mise à jour de NeoST ; `App::openWorkstationPreset` ne cherche aujourd'hui qu'auprès des données de l'application. Jamais
   d'écrasement d'un bureau existant. (3) Bouton **Open existing...** pour choisir un dossier déjà installé, et s'en
-  souvenir. Clôture : le paquet macOS, Windows et Linux installe et démarre Ocean sur un compte neuf.
+  souvenir. Clôture : le paquet macOS, Windows et Linux installe et démarre Ocean sur un compte neuf, et un fichier
+  créé sous FreeMiNT survit au redémarrage (le profil Workstation de la 0.7.7 remplace l'ancien item « Profil FreeMiNT
+  prêt à démarrer sur le bureau »). → [Workstation](docs/WORKSTATION.md) · [Recette du banc](tools/run_os_judges.py)
 
+- **Bruits du lecteur au choix : Steem SSE ou MAME** · P2 ⭘ — garder les sons de Steem SSE (défaut) et ajouter ceux du
+  3"½ de MAME (`samples/floppy/35_*.wav`, CC0 1.0 selon
+  [`samples/LICENSE`](https://github.com/mamedev/mame/blob/master/samples/LICENSE), lu le 2026-12-17 @ `a2b4e547abd9`).
+  Réglage sur le bureau, la page web et libretro. Les deux jeux n'ont pas les mêmes fichiers : MAME a quatre durées de
+  déplacement de la tête et un arrêt du moteur ; `audio/DriveSoundMix` doit accepter les deux. Créditer chaque jeu dans
+  THIRD-PARTY.txt, et ne télécharger sur la page web que celui qui est choisi. Licence des sons de Steem SSE : MIT selon
+  l'auteur (2026-12-17), source écrite à retrouver avant de l'inscrire dans la notice.
 - **Disquette réseau sans carte réseau** · P2 ⭘ — `sting_ethernec.st`, livrée dans les paquets, reste sur « resolving... »
   puis échoue tant qu'EtherNEC et le NAT sont éteints (défaut), et rien ne le dit (constaté le 2026-12-17). À l'insertion,
   afficher « This disk needs the network card » avec un bouton qui branche EtherNEC et le NAT puis redémarre. Reconnaître
@@ -947,9 +971,10 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   `NEOST_LIBRETRO_ONLY`, `.info` contrôlé, EmuTOS britannique intégré, brouillons de la page
   libretro/docs et du message (`packaging/libretro/`). Restent : (1) décider `is_experimental`
   (`"true"` aujourd'hui) ; (2) faire tourner `.gitlab-ci.yml` sur git.libretro.com (miroir à demander à un
-  administrateur ; jamais exécuté) ; (3) jouer les cas `unicode_*` sous Windows (CI GitHub
-  `libretro-windows` ; ici, compilation MinGW seule) ; (4) passe ASan complète du banc (partielle
+  administrateur ; jamais exécuté) ; (3) passe ASan complète du banc (partielle
   le 2026-12-17, cf. [docs/LIBRETRO.md](docs/LIBRETRO.md#construction-par-la-chaîne-de-libretro)).
+  Les bruits du lecteur (Steem SSE, Stefan jL) restent dans les paquets, crédités et sans modification
+  (auteur, 2026-12-17).
 - **Toucher sous retour arrière : cadrage hors de l'état** · P3 ⭘ — `applyPointer` convertit le
   toucher avec le cadre de la dernière trame montrée (`g_s.rx`…`rh`), absent de l'état et figé
   pendant les trames cachées. Après une reprise, le pointeur GEM peut tomber à quelques pixels de

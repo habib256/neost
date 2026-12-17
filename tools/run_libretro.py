@@ -62,8 +62,14 @@ def asan_env():
     else:
         lib = subprocess.run([cxx, "-print-file-name=libasan.so"], capture_output=True, text=True).stdout.strip()
         env["LD_PRELOAD"] = lib
-    env.setdefault("ASAN_OPTIONS", "detect_leaks=0:abort_on_error=1:halt_on_error=1:detect_container_overflow=0")
-    env.setdefault("UBSAN_OPTIONS", "print_stacktrace=1:halt_on_error=1")
+    # Sortie par un code distinctif, sans abort() : sous macOS, un SIGABRT ouvre chez
+    # l'utilisateur une fenêtre « Python a quitté de manière imprévue » et laisse un rapport
+    # de plantage (abort_on_error vaut 1 par défaut sous Darwin, pour UBSan aussi). Code 86 pour
+    # les deux (le runtime commun lit le dernier exitcode posé). Le cas
+    # échoue toujours : code de sortie non nul, lu par run_case et libretro_fuzz.
+    env.setdefault("ASAN_OPTIONS", "detect_leaks=0:abort_on_error=0:exitcode=86:halt_on_error=1:"
+                                   "detect_container_overflow=0")
+    env.setdefault("UBSAN_OPTIONS", "print_stacktrace=1:halt_on_error=1:abort_on_error=0:exitcode=86")
     return env
 
 
@@ -1279,6 +1285,25 @@ def case_restart_runahead(module, work):
         assert bad is None, f"{name}: run-ahead diverged at frame {bad}: {plain[bad][0]} -> {ahead[bad][0]} bytes"
         done.append(f"{name} ({plain[-1][0] >> 10} KB at the end)")
     return "automatic restarts replayed under run-ahead: " + ", ".join(done)
+
+
+def case_memory_map_after_restart(module, work):
+    """Un frontend qui garde le pointeur de la première carte mémoire (SET_MEMORY_MAPS) après
+    un redémarrage automatique ne lit pas de mémoire libérée : l'ancienne RAM reste vivante
+    jusqu'à la fin du contenu (vérifié sous --asan ; sans, la lecture ne fait que réussir)."""
+    import ctypes
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    write_prg(media / "BIGMEM.PRG", [0x23FC, 0x4E4F, 0x5354, 0x0018, 0x0000, 0x4AFC] + LOOP)
+    assert c.load(media / "BIGMEM.PRG")
+    first, length = c.memory_maps[0]
+    for f in range(700):
+        c.run(1)
+        ctypes.string_at(first, 4096)            # rcheevos, triches : lecture à chaque trame
+        ctypes.string_at(first + length - 4096, 4096)
+    assert any("restarted" in m for m in c.messages), c.messages
+    assert len(c.memory_maps) >= 2 and c.memory_maps[-1][0] == c.lib.retro_get_memory_data(2), c.memory_maps
+    c.lib.retro_unload_game()
+    return f"old map still readable after the restart ({length >> 10} KB -> {c.memory_maps[-1][1] >> 10} KB)"
 
 
 def case_netplay_join_after_restart(module, work):
@@ -4934,13 +4959,15 @@ def case_unicode_program(module, work):
 
 
 # Dossier de contenu du joueur : un programme lancé en C: n'écrit jamais à sa place.
-def writer_prg():
-    """Fcreate("OUT.TXT"), Fwrite de « NEST », Fclose, puis attente sans fin."""
+def writer_prg(name="OUT.TXT"):
+    """Fcreate(name), Fwrite de « NEST », Fclose, puis attente sans fin."""
+    raw = name.encode("ascii") + b"\0"
+    raw += b"\0" * (len(raw) & 1)
     w = [0x3F3C, 0, 0x487A, 46, 0x3F3C, 0x3C, 0x4E41, 0x508F, 0x3600,   # Fcreate(nom, 0) ; d3 = handle
-         0x487A, 40, 0x2F3C, 0, 4, 0x3F03, 0x3F3C, 0x40, 0x4E41,         # Fwrite(d3, 4, data)
+         0x487A, 40 + len(raw) - 8, 0x2F3C, 0, 4, 0x3F03, 0x3F3C, 0x40, 0x4E41,   # Fwrite(d3, 4, data)
          0x4FEF, 12, 0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F, 0x60FE]       # Fclose(d3) ; bra.s *
     assert len(w) == 26
-    return w + [0x4F55, 0x542E, 0x5458, 0x5400, 0x4E45, 0x5354]         # "OUT.TXT\0" "NEST"
+    return w + [int.from_bytes(raw[i:i + 2], "big") for i in range(0, len(raw), 2)] + [0x4E45, 0x5354]   # nom, "NEST"
 
 
 def folder_snapshot(folder):
@@ -4953,6 +4980,665 @@ def writer_folder(media, name="WRITER"):
     write_prg(d / "WRITER.PRG", writer_prg())
     (d / "DATA.BIN").write_bytes(bytes(range(256)) * 8)
     return d
+
+
+def gemdos_asm(build):
+    """Petit assembleur : `build(W, pcrel)` pose les mots, `pcrel(op, label)` un opcode
+    suivi d'un déplacement PC-relatif vers `label`. Rend les mots et la table des étiquettes
+    à remplir (dict nom → indice) par `build`."""
+    w, fix, labels = [], [], {}
+
+    def W(*xs):
+        w.extend(xs)
+
+    def pcrel(op, label):
+        W(op)
+        fix.append((len(w), label))
+        W(0)
+    build(W, pcrel, labels, w)
+    for at, label in fix:
+        w[at] = (2 * (labels[label] - at)) & 0xFFFF
+    return w
+
+
+def append_prg(times=150, name=b"LOG"):
+    """Fcreate(« LOG »), puis `times` fois, une par trame : Fopen(LOG, 2), Fseek(0, h, 2),
+    Fwrite de 4 octets, Fclose, Vsync. Le fichier finit à 4 × `times` octets."""
+    def build(W, pcrel, labels, w):
+        W(0x3F3C, 0); pcrel(0x487A, "name"); W(0x3F3C, 0x3C, 0x4E41, 0x508F, 0x3600)       # Fcreate
+        W(0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F)                                            # Fclose
+        W(0x3E3C, times - 1)                                                               # move.w #n-1,d7
+        loop = len(w)
+        W(0x3F3C, 2); pcrel(0x487A, "name"); W(0x3F3C, 0x3D, 0x4E41, 0x508F, 0x3600)        # Fopen(name, 2)
+        W(0x3F3C, 2, 0x3F03, 0x2F3C, 0, 0, 0x3F3C, 0x42, 0x4E41, 0x4FEF, 10)                 # Fseek(0, h, 2)
+        pcrel(0x487A, "data"); W(0x2F3C, 0, 4, 0x3F03, 0x3F3C, 0x40, 0x4E41, 0x4FEF, 12)     # Fwrite
+        W(0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F)                                            # Fclose
+        W(0x3F3C, 37, 0x4E4E, 0x548F)                                                      # Vsync
+        W(0x51CF, (2 * (loop - len(w) - 1)) & 0xFFFF)                                      # dbra d7
+        W(0x60FE)
+        z = name + bytes(2 - len(name) % 2)                                                # nom, NUL compris
+        labels["name"] = len(w); W(*(int.from_bytes(z[i:i + 2], "big") for i in range(0, len(z), 2)))
+        labels["data"] = len(w); W(0x4142, 0x4344)
+    return gemdos_asm(build)
+
+
+def readback_prg():
+    """Sans fin : écrit le compteur d7 dans « CNT », deux Vsync, le relit ; un écart compte
+    dans d6, recopié derrière la marque « MISM » (cf. readback_mismatches)."""
+    def build(W, pcrel, labels, w):
+        W(0x7E00, 0x7C00)                                                                  # d7 = d6 = 0
+        loop = len(w)
+        W(0x3F3C, 0); pcrel(0x487A, "name"); W(0x3F3C, 0x3C, 0x4E41, 0x508F, 0x3600)       # Fcreate
+        pcrel(0x41FA, "buf"); W(0x2087)                                                    # buf = d7
+        pcrel(0x487A, "buf"); W(0x2F3C, 0, 4, 0x3F03, 0x3F3C, 0x40, 0x4E41, 0x4FEF, 12)     # Fwrite
+        W(0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F)                                            # Fclose
+        W(0x3F3C, 37, 0x4E4E, 0x548F, 0x3F3C, 37, 0x4E4E, 0x548F)                           # Vsync × 2
+        W(0x3F3C, 0); pcrel(0x487A, "name"); W(0x3F3C, 0x3D, 0x4E41, 0x508F, 0x3600)        # Fopen
+        pcrel(0x487A, "rd"); W(0x2F3C, 0, 4, 0x3F03, 0x3F3C, 0x3F, 0x4E41, 0x4FEF, 12)      # Fread
+        W(0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F)                                            # Fclose
+        pcrel(0x203A, "rd"); W(0xB087, 0x6702, 0x5286)                                     # écart : d6 + 1
+        pcrel(0x41FA, "mism"); W(0x2086)
+        W(0x5287, 0x3F3C, 37, 0x4E4E, 0x548F)                                              # d7 + 1 ; Vsync
+        W(0x6000, (2 * (loop - len(w) - 1)) & 0xFFFF)                                      # bra.w
+        labels["name"] = len(w); W(0x434E, 0x5400)                                         # « CNT »
+        labels["buf"] = len(w); W(0, 0)
+        labels["rd"] = len(w); W(0, 0)
+        W(0x4D49, 0x534D)                                                                  # « MISM »
+        labels["mism"] = len(w); W(0, 0)
+    return gemdos_asm(build)
+
+
+def tree_prg(rounds=40):
+    """`rounds` fois, un appel par trame : Dcreate(D), Fcreate(D\\F) + Fwrite + Fclose,
+    Frename(D\\F, D\\G), Fattrib(D\\G, lecture seule) puis rendu, Fdelete(D\\G),
+    Ddelete(D), Fcreate(KEEP) + Fwrite du tour. Chaque refus compte dans d6, recopié derrière
+    « MISM » à la fin ; l'arbre final : KEEP seul."""
+    def build(W, pcrel, labels, w):
+        def check():
+            W(0x4A80, 0x6A02, 0x5286, 0x3F3C, 37, 0x4E4E, 0x548F)        # tst.l d0 ; bpl ; d6+1 ; Vsync
+
+        def create_write(name):
+            W(0x3F3C, 0); pcrel(0x487A, name); W(0x3F3C, 0x3C, 0x4E41, 0x508F, 0x3600)
+            check()
+            pcrel(0x41FA, "buf"); W(0x2087)
+            pcrel(0x487A, "buf"); W(0x2F3C, 0, 4, 0x3F03, 0x3F3C, 0x40, 0x4E41, 0x4FEF, 12)
+            check()
+            W(0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F)
+            check()
+        W(0x7C00, 0x3E3C, rounds - 1)                                     # d6 = 0 ; d7 = rounds - 1
+        loop = len(w)
+        pcrel(0x487A, "dir"); W(0x3F3C, 0x39, 0x4E41, 0x5C8F); check()    # Dcreate
+        create_write("f")
+        pcrel(0x487A, "g"); pcrel(0x487A, "f"); W(0x3F3C, 0, 0x3F3C, 0x56, 0x4E41, 0x4FEF, 12); check()   # Frename
+        for attr in (1, 0):
+            W(0x3F3C, attr, 0x3F3C, 1); pcrel(0x487A, "g"); W(0x3F3C, 0x43, 0x4E41, 0x4FEF, 10); check()  # Fattrib
+        pcrel(0x487A, "g"); W(0x3F3C, 0x41, 0x4E41, 0x5C8F); check()      # Fdelete
+        pcrel(0x487A, "dir"); W(0x3F3C, 0x3A, 0x4E41, 0x5C8F); check()    # Ddelete
+        create_write("keep")
+        W(0x51CF, (2 * (loop - len(w) - 1)) & 0xFFFF)                      # dbra d7
+        pcrel(0x41FA, "mism"); W(0x2086, 0x60FE)                           # résultat ; bra.s *
+        labels["dir"] = len(w); W(0x4400)                                  # « D »
+        labels["f"] = len(w); W(0x445C, 0x4600)                            # « D\F »
+        labels["g"] = len(w); W(0x445C, 0x4700)                            # « D\G »
+        labels["keep"] = len(w); W(0x4B45, 0x4550, 0)                      # « KEEP »
+        labels["buf"] = len(w); W(0, 0)
+        W(0x4D49, 0x534D)
+        labels["mism"] = len(w); W(0xFFFF, 0xFFFF)                         # -1 tant que pas fini
+    return gemdos_asm(build)
+
+
+def readback_mismatches(c):
+    ram = c.ram()
+    at = ram.find(b"MISM")
+    assert at >= 0, "readback program not found in RAM"
+    return int.from_bytes(ram[at + 4:at + 8], "big")
+
+
+def case_gemdos_runahead_writes(module, work):
+    """Anticipation, retour arrière : les écritures des trames défaites sur C: le sont aussi
+    (journal de GemdosHd). Un ajout en fin de fichier n'est fait qu'une fois, une relecture ne
+    voit jamais le futur, et un état repris rend au fichier sa taille d'alors."""
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    c.savestate_context = 1                     # RUNAHEAD_SAME_INSTANCE
+    d = media / "APPEND"
+    d.mkdir()
+    write_prg(d / "APPEND.PRG", append_prg())
+    assert c.load(d / "APPEND.PRG"), c.messages
+    for f in range(1100):
+        c.run(1)
+        if f > 150:
+            s = c.save_state()
+            c.run(2)
+            assert c.load_state(s), f
+    log, = (work / "saves" / "neost" / "programs").glob("img-*/APPEND/LOG")
+    assert log.stat().st_size == 600, f"LOG is {log.stat().st_size} bytes instead of 600 (frames replayed twice)"
+    c.lib.retro_unload_game()
+    # Retour arrière : un état pris à mi-course rend au fichier sa taille d'alors.
+    log.unlink()
+    assert c.load(d / "APPEND.PRG"), c.messages
+    c.run(260)
+    middle, size = c.save_state(), log.stat().st_size
+    c.run(300)
+    assert log.stat().st_size > size
+    c.savestate_context = 0
+    assert c.load_state(middle)
+    assert log.stat().st_size == size, (log.stat().st_size, size)
+    c.run(400)
+    assert log.stat().st_size == 600, log.stat().st_size
+    c.lib.retro_unload_game()
+    # Relecture : écrire, attendre deux trames, relire ; l'anticipation ne la change pas.
+    c.savestate_context = 1
+    r = media / "READBACK"
+    r.mkdir()
+    write_prg(r / "READBACK.PRG", readback_prg())
+    assert c.load(r / "READBACK.PRG"), c.messages
+    for f in range(900):
+        c.run(1)
+        if f > 150:
+            s = c.save_state()
+            c.run(2)
+            assert c.load_state(s), f
+    assert readback_mismatches(c) == 0, f"{readback_mismatches(c)} reads saw the future"
+    c.lib.retro_unload_game()
+    # Dossiers, renommage, attributs et destructions, sous anticipation : aucun refus, et
+    # l'arbre final de la session sans anticipation.
+    t = media / "TREE"
+    t.mkdir()
+    write_prg(t / "TREE.PRG", tree_prg())
+    assert c.load(t / "TREE.PRG"), c.messages
+    for f in range(1500):
+        c.run(1)
+        if f > 150:
+            s = c.save_state()
+            c.run(3)
+            assert c.load_state(s), f
+    copy, = [p.parent for p in (work / "saves" / "neost" / "programs").glob("img-*/TREE/TREE.PRG")]
+    tree = sorted(str(p.relative_to(copy)) for p in copy.rglob("*"))
+    assert readback_mismatches(c) == 0, f"{readback_mismatches(c)} GEMDOS calls refused under run-ahead"
+    assert tree == ["KEEP", "TREE.PRG"] and (copy / "KEEP").read_bytes() == bytes(4), (tree, (copy / "KEEP").read_bytes())
+    return "appends written once, reads never see the future, a state restores the file size"
+
+
+def core_again(module, work, options):
+    """Un cœur de plus sur le bac à sable déjà posé par `core`."""
+    from libretro_frontend import Core
+    return Core(module, work / "system", work / "saves", options)
+
+
+def case_gemdos_manual_load_keeps(module, work):
+    """Le joueur écrit dans C:, puis reprend un état de la session pris AVANT : le fichier
+    revient à son instant (comme la disquette et le disque dur), mais ce que le programme
+    avait écrit est d'abord copié dans saves/neost/undone ; jamais sous anticipation. Sans
+    dossier de sauvegardes, rien ne peut être gardé : rien n'est défait."""
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    d = media / "APPEND"
+    d.mkdir()
+    write_prg(d / "APPEND.PRG", append_prg())
+    undone = work / "saves" / "neost" / "undone"
+    for ctx in (0, None):                 # NORMAL (emplacement, retour arrière), contexte non géré
+        c.savestate_context = ctx
+        assert c.load(d / "APPEND.PRG"), c.messages
+        c.run(260)
+        log, = (work / "saves" / "neost" / "programs").glob("img-*/APPEND/LOG")
+        middle, size = c.save_state(), log.stat().st_size
+        c.run(300)
+        written = log.read_bytes()
+        assert len(written) > size
+        assert c.load_state(middle)
+        assert log.stat().st_size == size, (log.stat().st_size, size)
+        kept = sorted(undone.glob("APPEND/*/LOG"))
+        assert kept and kept[-1].read_bytes() == written, (ctx, kept)
+        assert any("kept in" in m for m in c.messages), c.messages
+        c.lib.retro_unload_game()
+        shutil.rmtree(undone)
+        log.unlink()
+    # Retour arrière tenu quelques secondes (un état par trame, repris à rebours, une trame
+    # rejouée après chacun comme RetroArch) : le présent est gardé une fois, dans un seul
+    # dossier, pas chacune des versions que les trames rejouées écrivent de nouveau.
+    import time
+    c.savestate_context = 0
+    assert c.load(d / "APPEND.PRG"), c.messages
+    c.run(200)
+    states = []
+    for f in range(160):
+        states.append(c.save_state())
+        c.run(1)
+    log, = (work / "saves" / "neost" / "programs").glob("img-*/APPEND/LOG")
+    present = log.read_bytes()
+    for st in reversed(states):
+        assert c.load_state(st)
+        c.run(1)
+        time.sleep(0.02)
+    kept = list(undone.glob("APPEND/*/LOG"))
+    assert [k.read_bytes() for k in kept] == [present], [len(k.read_bytes()) for k in kept]
+    # Une reprise plus tard est un autre épisode : son propre dossier.
+    time.sleep(2.5)
+    c.run(100)
+    again = log.read_bytes()
+    assert c.load_state(states[0])
+    kept = sorted(undone.glob("APPEND/*/LOG"))
+    assert len(kept) == 2 and kept[-1].read_bytes() == again, [len(k.read_bytes()) for k in kept]
+    c.lib.retro_unload_game()
+    shutil.rmtree(undone)
+    log.unlink(missing_ok=True)
+    # Ce qu'une reprise a rendu n'est pas écrit par le programme : une seconde reprise, plus
+    # tard et sans trame jouée entre les deux, n'a rien à garder (un seul dossier).
+    assert c.load(d / "APPEND.PRG"), c.messages
+    c.run(200)
+    early = c.save_state()
+    c.run(60)
+    later = c.save_state()
+    c.run(60)
+    assert c.load_state(later)
+    time.sleep(2.5)
+    assert c.load_state(early)
+    kept = sorted(undone.glob("APPEND/*/LOG"))
+    assert len(kept) == 1, [str(k.relative_to(undone)) for k in kept]
+    c.lib.retro_unload_game()
+    shutil.rmtree(undone)
+    log.unlink(missing_ok=True)
+    # Anticipation : les trames défaites seront rejouées, rien n'est gardé.
+    c.savestate_context = 1
+    assert c.load(d / "APPEND.PRG"), c.messages
+    for f in range(400):
+        c.run(1)
+        if f > 150:
+            s = c.save_state()
+            c.run(2)
+            assert c.load_state(s), f
+    assert not undone.exists(), sorted(undone.rglob("*"))
+    c.lib.retro_unload_game()
+    c.close()
+    # Dossier d'origine : la copie va dans les sauvegardes, jamais à côté du programme.
+    c = core_again(module, work, {"neost_clock": "fixed", "neost_gemdos_writes": "original"})
+    c.savestate_context = 0
+    assert c.load(d / "APPEND.PRG"), c.messages
+    c.run(260)
+    middle = c.save_state()
+    c.run(300)
+    written = (d / "LOG").read_bytes()
+    assert c.load_state(middle) and len((d / "LOG").read_bytes()) < len(written)
+    kept, = undone.glob("APPEND/*/LOG")
+    assert kept.read_bytes() == written and sorted(p.name for p in d.iterdir()) == ["APPEND.PRG", "LOG"]
+    c.close()
+    (d / "LOG").unlink()
+    # Sans dossier de sauvegardes, rien ne peut être gardé : rien n'est défait.
+    from libretro_frontend import Core
+    bare = Core(module, work / "system", "", {"neost_clock": "fixed", "neost_gemdos_writes": "original"})
+    bare.savestate_context = 0
+    assert bare.load(d / "APPEND.PRG"), bare.messages
+    bare.run(260)
+    middle = bare.save_state()
+    bare.run(300)
+    written = (d / "LOG").read_bytes()
+    assert bare.load_state(middle)
+    assert (d / "LOG").read_bytes() == written, "a file was taken back with nowhere to keep it"
+    bare.close()
+    return "a manual load keeps what it takes back in saves/neost/undone; run-ahead keeps nothing"
+
+
+def append_each_prg(times, names):
+    """Comme append_prg, sur chacun des fichiers `names` à chaque trame (« A »×4, « B »×4…)."""
+    def build(W, pcrel, labels, w):
+        for i in range(len(names)):
+            W(0x3F3C, 0); pcrel(0x487A, f"n{i}"); W(0x3F3C, 0x3C, 0x4E41, 0x508F, 0x3600)   # Fcreate
+            W(0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F)                                        # Fclose
+        W(0x3E3C, times - 1)
+        loop = len(w)
+        for i in range(len(names)):
+            W(0x3F3C, 2); pcrel(0x487A, f"n{i}"); W(0x3F3C, 0x3D, 0x4E41, 0x508F, 0x3600)    # Fopen(n, 2)
+            W(0x3F3C, 2, 0x3F03, 0x2F3C, 0, 0, 0x3F3C, 0x42, 0x4E41, 0x4FEF, 10)             # Fseek(0, h, 2)
+            pcrel(0x487A, f"d{i}"); W(0x2F3C, 0, 4, 0x3F03, 0x3F3C, 0x40, 0x4E41, 0x4FEF, 12) # Fwrite
+            W(0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F)                                        # Fclose
+        W(0x3F3C, 37, 0x4E4E, 0x548F)                                                      # Vsync
+        W(0x51CF, (2 * (loop - len(w) - 1)) & 0xFFFF, 0x60FE)                              # dbra d7 ; bra.s *
+        for i, n in enumerate(names):
+            z = n + bytes(2 - len(n) % 2)
+            labels[f"n{i}"] = len(w); W(*(int.from_bytes(z[j:j + 2], "big") for j in range(0, len(z), 2)))
+            labels[f"d{i}"] = len(w); W(0x4141 + 0x101 * i, 0x4141 + 0x101 * i)
+    return gemdos_asm(build)
+
+
+def case_gemdos_keep_nested(module, work):
+    """Reprise d'un état : deux fichiers de même nom dans deux dossiers de C: (A\\LOG, B\\LOG)
+    sont gardés chacun sous son chemin, même quand les sauvegardes sont atteintes par un lien
+    symbolique (/var sous macOS, /sdcard sous Android). Avant, le chemin relatif au montage
+    passait par « .. », le repli sur le seul nom les confondait, et le second était effacé
+    sans copie."""
+    real = work / "real"
+    real.mkdir()
+    base = work / "link"
+    try:
+        base.symlink_to(real, target_is_directory=True)
+    except OSError:                     # Windows sans le droit des liens : sans lien
+        base = real
+    c, media = core(module, base, {"neost_clock": "fixed"})
+    c.savestate_context = 0
+    d = media / "TWO"
+    (d / "A").mkdir(parents=True)
+    (d / "B").mkdir()
+    write_prg(d / "TWO.PRG", append_each_prg(300, [b"A\\LOG", b"B\\LOG"]))
+    assert c.load(d / "TWO.PRG"), c.messages
+    c.run(260)
+    middle = c.save_state()
+    c.run(200)
+    copy, = (base / "saves" / "neost" / "programs").glob("img-*/TWO")
+    present = {n: (copy / n / "LOG").read_bytes() for n in "AB"}
+    assert c.load_state(middle)
+    assert all(len((copy / n / "LOG").read_bytes()) < len(present[n]) for n in "AB"), "nothing was taken back"
+    undone = base / "saves" / "neost" / "undone"
+    kept = {p.parent.name: p.read_bytes() for p in undone.rglob("LOG")}
+    assert kept == present, ({k: len(v) for k, v in kept.items()}, {k: len(v) for k, v in present.items()})
+    return "A\\LOG and B\\LOG kept apart through a symlinked save folder"
+
+
+def big_and_small_prg(rounds=40):
+    """Fcreate « BIG » et « A », puis `rounds` fois, une par trame : 512 Kio ajoutés à BIG
+    (la RAM depuis l'adresse 0), puis 4 octets à A."""
+    def build(W, pcrel, labels, w):
+        for n in ("big", "a"):
+            W(0x3F3C, 0); pcrel(0x487A, n); W(0x3F3C, 0x3C, 0x4E41, 0x508F, 0x3600)       # Fcreate
+            W(0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F)                                        # Fclose
+        W(0x3E3C, rounds - 1)
+        loop = len(w)
+        for n, size in (("big", None), ("a", 4)):
+            W(0x3F3C, 2); pcrel(0x487A, n); W(0x3F3C, 0x3D, 0x4E41, 0x508F, 0x3600)        # Fopen(n, 2)
+            W(0x3F3C, 2, 0x3F03, 0x2F3C, 0, 0, 0x3F3C, 0x42, 0x4E41, 0x4FEF, 10)            # Fseek(0, h, 2)
+            if size is None:
+                W(0x2F3C, 0, 0, 0x2F3C, 0x0008, 0x0000)                                    # depuis 0, 512 Kio
+            else:
+                pcrel(0x487A, "d"); W(0x2F3C, 0, size)
+            W(0x3F03, 0x3F3C, 0x40, 0x4E41, 0x4FEF, 12)                                    # Fwrite
+            W(0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F)                                        # Fclose
+        W(0x3F3C, 37, 0x4E4E, 0x548F)                                                      # Vsync
+        W(0x51CF, (2 * (loop - len(w) - 1)) & 0xFFFF, 0x60FE)
+        labels["big"] = len(w); W(0x4249, 0x4700)                                          # « BIG »
+        labels["a"] = len(w); W(0x4100)                                                    # « A »
+        labels["d"] = len(w); W(0x4142, 0x4344)
+    return gemdos_asm(build)
+
+
+def case_gemdos_rollback_all_or_nothing(module, work):
+    """Une reprise qui ne peut pas retenir le présent d'un fichier (devenu plus gros que la
+    borne du journal) ne défait RIEN : avant, A revenait à l'état et BIG restait au présent
+    (l'intervalle du rétablissement se cassait en route), l'hôte à moitié défait."""
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    c.savestate_context = 0
+    d = media / "BIGW"
+    d.mkdir()
+    write_prg(d / "BIGW.PRG", big_and_small_prg())
+    assert c.load(d / "BIGW.PRG"), c.messages
+    big = None
+    for _ in range(900):
+        c.run(1)
+        found = list((work / "saves" / "neost" / "programs").glob("img-*/BIGW/BIG"))
+        if found and found[0].stat().st_size >= 5 * 512 * 1024:
+            big = found[0]
+            break
+    assert big, "BIG never reached 2.5 MiB"
+    small = big.parent / "A"
+    state = c.save_state()
+    c.run(4)
+    present = {"BIG": big.read_bytes(), "A": small.read_bytes()}
+    assert len(present["BIG"]) > 4 << 20
+    assert c.load_state(state)
+    after = {"BIG": big.read_bytes(), "A": small.read_bytes()}
+    assert after == present, {k: (len(present[k]), len(after[k])) for k in after}
+    return "nothing taken back when one file cannot be kept"
+
+
+def case_gemdos_second_instance(module, work):
+    """Anticipation à deux instances (RetroArch « second instance ») : la seconde reçoit
+    les états de la première (contexte RUNAHEAD_SAME_BINARY) sur le même dossier C: ; ce
+    qu'elle y écrit en avance ne doit jamais atteindre la première."""
+    from libretro_frontend import Core
+    system, saves, media = sandbox(work)
+    copy = work / "second" / module.name
+    copy.parent.mkdir()
+    shutil.copy(module, copy)
+    for prg, name in ((readback_prg(), "READBACK"), (append_prg(), "APPEND"), (tree_prg(), "TREE")):
+        d = media / name
+        d.mkdir()
+        write_prg(d / f"{name}.PRG", prg)
+        first = Core(module, system, saves, {"neost_clock": "fixed"})
+        second = Core(copy, system, saves, {"neost_clock": "fixed"})
+        assert first.lib._handle != second.lib._handle, "the second copy shares the first's globals"
+        assert first.load(d / f"{name}.PRG") and second.load(d / f"{name}.PRG")
+        first.savestate_context = second.savestate_context = 2   # RUNAHEAD_SAME_BINARY
+        for f in range(1500 if name == "TREE" else 1100):
+            first.run(1)
+            if f > 150:
+                assert second.load_state(first.save_state()), f
+                second.run(3)
+        if name == "TREE":
+            copy, = [p.parent for p in (saves / "neost" / "programs").glob("img-*/TREE/TREE.PRG")]
+            tree = sorted(str(p.relative_to(copy)) for p in copy.rglob("*"))
+            assert readback_mismatches(first) == 0 and tree == ["KEEP", "TREE.PRG"], (readback_mismatches(first), tree)
+        elif name == "READBACK":
+            assert readback_mismatches(first) == 0, f"{readback_mismatches(first)} reads saw the second instance"
+        else:
+            log, = (saves / "neost" / "programs").glob("img-*/APPEND/LOG")
+            assert log.stat().st_size == 600, f"LOG is {log.stat().st_size} bytes instead of 600"
+        second.close()
+        first.close()
+    return "the second instance's writes never reach the first"
+
+
+def case_second_instance_media(module, work):
+    """Seconde instance de l'anticipation avec une disquette et un disque dur : ses trames en
+    avance n'atteignent pas les copies privées, communes aux deux instances, ni en cours de
+    route (disquette) ni à sa destruction (calque du disque dur), même détruite la dernière.
+    Les copies finissent identiques à celles d'une session sans seconde instance."""
+    from libretro_frontend import Core
+    images = {}
+    for run in ("solo", "pair"):
+        system, saves, media = sandbox(work / run)
+        copy = work / run / "second" / module.name
+        copy.parent.mkdir()
+        shutil.copy(module, copy)
+        a, c = work / run / "a.prg", work / run / "c.prg"
+        write_prg(a, append_prg(3000, b"A:\\LOG"))
+        write_prg(c, append_prg(3000, b"C:\\LOG"))
+        write_floppy(media / "w.st", {"APPEND.PRG": a.read_bytes()})
+        (media / "w.m3u").write_text("#AUTO:A:\\APPEND.PRG\nw.st\n")
+        write_hard_disk(media / "Boot.hd", {"AUTO/APPEND.PRG": c.read_bytes()})
+        for content, frames in (("w.m3u", 1100), ("Boot.hd", 900)):
+            first = Core(module, system, saves, {"neost_clock": "fixed"})
+            second = Core(copy, system, saves, {"neost_clock": "fixed"}) if run == "pair" else None
+            assert first.load(media / content), first.messages
+            if second:
+                assert second.load(media / content)
+                first.savestate_context = second.savestate_context = 2   # RUNAHEAD_SAME_BINARY
+            for f in range(frames):
+                first.run(1)
+                if second and f > 150:
+                    assert second.load_state(first.save_state()), f
+                    second.run(3)
+            first.close()
+            if second:
+                second.close()
+        images[run] = [p.read_bytes() for p in sorted((saves / "neost").rglob("*"))
+                       if p.suffix in (".st", ".hd") and p.is_file()]
+    assert len(images["solo"]) == 2 and images["solo"][0].count(b"ABCD") > 2, [len(i) for i in images["solo"]]
+    for solo, pair in zip(images["solo"], images["pair"]):
+        assert solo == pair, f"LOG appends: {solo.count(b'ABCD')} alone, {pair.count(b'ABCD')} with a second instance"
+    # Une seconde instance qui devient la principale (elle produit un état, ou en reçoit un
+    # hors anticipation) rend de nouveau ses écritures à l'hôte, celles d'avant comprises :
+    # la disquette finit comme après 600 trames d'une instance seule.
+    system, saves, media = work / "pair" / "system", work / "pair" / "saves", work / "pair" / "media"
+    finals = {}
+    for promote in ("solo", "serialize", "load"):
+        shutil.rmtree(saves / "neost" / "disks")
+        first = Core(module, system, saves, {"neost_clock": "fixed"})
+        assert first.load(media / "w.m3u")
+        if promote == "solo":
+            first.run(600)
+            first.close()
+        else:
+            second = Core(work / "pair" / "second" / module.name, system, saves, {"neost_clock": "fixed"})
+            assert second.load(media / "w.m3u")
+            first.savestate_context = second.savestate_context = 2
+            first.run(200)
+            assert second.load_state(first.save_state())
+            first.close()
+            second.run(100)
+            second.savestate_context = 0
+            if promote == "serialize":
+                assert second.save_state()
+            else:
+                assert second.load_state(second.save_state())
+            second.run(300)
+            second.close()
+        disk, = (saves / "neost" / "disks").glob("img-*/w.st")
+        finals[promote] = disk.read_bytes()
+    for promote in ("serialize", "load"):
+        assert finals[promote] == finals["solo"], (promote, finals[promote].count(b"ABCD"), finals["solo"].count(b"ABCD"))
+    return "floppy and hard disk copies identical with or without a second instance; a promoted one writes again"
+
+
+def case_autostart_state_new_instance(module, work):
+    """Un état pris pendant le démarrage d'un programme lancé par l'INF virtuel (liste
+    « #AUTO: »), repris par une instance qui n'a pas démarré elle-même (seconde instance de
+    l'anticipation, autre session, invité du netplay) : la machine suit la même trajectoire.
+    Avant, le nom de l'INF manquait à cette instance, le bureau ne le trouvait plus et le
+    programme n'était jamais lancé (divergence 20 trames après la reprise)."""
+    from libretro_frontend import Core
+    system, saves, media = sandbox(work)
+    copy = work / "second" / module.name
+    copy.parent.mkdir()
+    shutil.copy(module, copy)
+    a = work / "a.prg"
+    write_prg(a, append_prg(3000, b"A:\\LOG"))
+    write_floppy(media / "w.st", {"APPEND.PRG": a.read_bytes()})
+    (media / "w.m3u").write_text("#AUTO:A:\\APPEND.PRG\nw.st\n")
+    first = Core(module, system, saves, {"neost_clock": "fixed"})
+    second = Core(copy, system, saves, {"neost_clock": "fixed"})
+    assert first.load(media / "w.m3u") and second.load(media / "w.m3u")
+    first.run(200)
+    assert second.load_state(first.save_state())
+    for f in range(120):
+        first.run(1)
+        second.run(1)
+        assert first.ram() == second.ram(), f"diverged {f + 1} frames after the state"
+    assert second.save_state().count(b"ABCD") > 2, "the program never wrote"
+    return "same frames after a state taken while the desktop was reading the virtual INF"
+
+
+def twonames_prg():
+    """Fcreate « A\\x84.DAT » (« 1111 »), puis « A\\x94.DAT » (« 2222 »), relit le premier
+    derrière la marque « RESU ». Deux noms Atari distincts (Ä et ö du jeu de l'Atari)."""
+    def build(W, pcrel, labels, w):
+        for name, data in (("n1", "b1"), ("n2", "b2")):
+            W(0x3F3C, 0); pcrel(0x487A, name); W(0x3F3C, 0x3C, 0x4E41, 0x508F, 0x3600)     # Fcreate
+            pcrel(0x487A, data); W(0x2F3C, 0, 4, 0x3F03, 0x3F3C, 0x40, 0x4E41, 0x4FEF, 12)  # Fwrite
+            W(0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F)                                        # Fclose
+        W(0x3F3C, 0); pcrel(0x487A, "n1"); W(0x3F3C, 0x3D, 0x4E41, 0x508F, 0x3600)          # Fopen
+        pcrel(0x487A, "rd"); W(0x2F3C, 0, 4, 0x3F03, 0x3F3C, 0x3F, 0x4E41, 0x4FEF, 12)      # Fread
+        W(0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F, 0x60FE)
+        labels["n1"] = len(w); W(0x4184, 0x2E44, 0x4154, 0)                               # « A\x84.DAT »
+        labels["n2"] = len(w); W(0x4194, 0x2E44, 0x4154, 0)                               # « A\x94.DAT »
+        labels["b1"] = len(w); W(0x3131, 0x3131)
+        labels["b2"] = len(w); W(0x3232, 0x3232)
+        W(0x5245, 0x5355)                                                                  # « RESU »
+        labels["rd"] = len(w); W(0, 0)
+    return gemdos_asm(build)
+
+
+def case_gemdos_high_byte_names(module, work):
+    """Deux noms GEMDOS qui ne diffèrent que par un octet ≥ $80 désignent deux fichiers, ou
+    l'hôte refuse le nom (macOS : pas d'UTF-8 valide) ; jamais le même fichier. Sous Windows,
+    u8::widen rendait les deux en « A\uFFFD.DAT » (MultiByteToWideChar sans
+    MB_ERR_INVALID_CHARS) : la relecture du premier donnait « 2222 »."""
+    c, media = core(module, work)
+    d = media / "NAMES"
+    d.mkdir()
+    write_prg(d / "NAMES.PRG", twonames_prg())
+    assert c.load(d / "NAMES.PRG"), c.messages
+    c.run(900)
+    ram = c.ram()
+    at = ram.find(b"RESU")
+    assert at >= 0, "program not found in RAM"
+    got = ram[at + 4:at + 8]
+    copy, = (work / "saves" / "neost" / "programs").glob("img-*/NAMES")
+    names = sorted(p.name for p in copy.iterdir())
+    assert got in (b"1111", bytes(4)), f"the first name read {got!r}: both names hit one host file ({names})"
+    return f"read back {got!r}, host names {names}"
+
+
+def case_stale_copy_stages(module, work):
+    """Une copie privée interrompue (processus tué) laisse « <clé>.tmp-N » : effacé à la copie
+    suivante s'il a plus d'une heure ; un plus récent (autre instance en train de copier)
+    reste."""
+    import os
+    c, media = core(module, work)
+    d = writer_folder(media)
+    assert c.load(d / "WRITER.PRG"), c.messages
+    c.lib.retro_unload_game()
+    programs = work / "saves" / "neost" / "programs"
+    copy, = programs.glob("img-*")
+    shutil.rmtree(copy)
+    old, recent = programs / (copy.name + ".tmp-0"), programs / (copy.name + ".tmp-7")
+    for stage in (old, recent):
+        (stage / "WRITER").mkdir(parents=True)
+    os.utime(old, (1, 1))
+    assert c.load(d / "WRITER.PRG"), c.messages
+    assert not old.exists() and recent.exists(), sorted(p.name for p in programs.iterdir())
+    assert copy.is_dir()
+    return "stale stage removed, recent one kept"
+
+
+def case_gemdos_state_other_player(module, work):
+    """Un programme sur C: (copie privée), en netplay entre deux joueurs : chacun monte la
+    copie sous SON dossier de sauvegardes. L'état de l'hôte se reprend chez l'invité et les
+    deux machines restent égales. Avant, la racine absolue de C: inscrite dans l'état devait
+    être la même : refusé (« drive root … changed »), le netplay ne démarrait pas ; de même
+    pour les états du module 0.7.8, qui montait le dossier du joueur."""
+    from libretro_frontend import Core
+    cores = []
+    for who in ("host", "guest"):
+        system, saves, media = sandbox(work / who)
+        d = media / "APPEND"
+        d.mkdir()
+        write_prg(d / "APPEND.PRG", append_prg(3000))
+        mod = module
+        if who == "guest":
+            mod = work / who / "lib" / module.name
+            mod.parent.mkdir()
+            shutil.copy(module, mod)
+        c = Core(mod, system, saves, {"neost_clock": "fixed"})
+        c.savestate_context = 3                     # ROLLBACK_NETPLAY
+        assert c.load(d / "APPEND.PRG"), c.messages
+        cores.append(c)
+    host, guest = cores
+    assert host.lib._handle != guest.lib._handle
+    # Même C: des deux côtés (les fichiers de l'hôte sont hors de l'état : un C: différent
+    # ferait diverger, limite écrite dans docs/LIBRETRO.md).
+    host.run(300)
+    guest.run(300)
+    assert guest.load_state(host.save_state()), "the guest refused the host's state"
+    host.run(300)
+    guest.run(300)
+    assert host.ram() == guest.ram(), "host and guest diverged"
+    assert not any("differs" in m for m in guest.messages), guest.messages
+    # Un invité dont le dossier a un fichier de plus (autre version, autres sauvegardes) :
+    # l'état se reprend, mais les fichiers hors de l'état diffèrent ; l'écran le dit.
+    system, saves, media = sandbox(work / "other")
+    d = media / "APPEND"
+    d.mkdir()
+    write_prg(d / "APPEND.PRG", append_prg(3000))
+    (d / "README.TXT").write_bytes(b"another copy")
+    mod = work / "other" / "lib" / module.name
+    mod.parent.mkdir()
+    shutil.copy(module, mod)
+    other = Core(mod, system, saves, {"neost_clock": "fixed"})
+    other.savestate_context = 3
+    assert other.load(d / "APPEND.PRG"), other.messages
+    other.run(300)
+    state = host.save_state()
+    assert other.load_state(state) and other.load_state(state), "the guest refused the host's state"
+    warned = [m for m in other.messages if "differs from the host" in m]
+    assert len(warned) == 1, other.messages
+    return "guest took the host's state with C: under its own save folder; another copy is named"
 
 
 def case_content_folder_untouched(module, work):
@@ -5013,6 +5699,190 @@ def case_content_gem_folder(module, work):
     return c.messages[0]
 
 
+def case_content_folder_empty_dir(module, work):
+    """Copie privée fidèle : un dossier livré vide (« SAVE ») existe dans la copie, où le
+    programme écrit SAVE\\OUT.TXT ; fichiers et dossiers gardent leur date d'origine."""
+    c, media = core(module, work)
+    d = media / "SAVER"
+    (d / "SAVE").mkdir(parents=True)
+    write_prg(d / "SAVER.PRG", writer_prg("SAVE\\OUT.TXT"))
+    (d / "DATA.BIN").write_bytes(b"x" * 64)
+    old = 978_307_200                                   # 2001-01-01, une date qui ne vient pas de la copie
+    for f in (d / "DATA.BIN", d / "SAVER.PRG", d / "SAVE"):
+        os.utime(f, (old, old))
+    assert c.load(d / "SAVER.PRG"), c.messages
+    c.run(900)
+    copy, = (work / "saves" / "neost" / "programs").glob("img-*/SAVER")
+    assert (copy / "SAVE" / "OUT.TXT").is_file(), sorted(str(p.relative_to(copy)) for p in copy.rglob("*"))
+    assert (copy / "SAVE" / "OUT.TXT").read_bytes() == b"NEST"
+    assert not (d / "SAVE" / "OUT.TXT").exists()
+    dates = {n: int((copy / n).stat().st_mtime) for n in ("DATA.BIN", "SAVER.PRG")}
+    assert dates == {"DATA.BIN": old, "SAVER.PRG": old}, dates
+    return "SAVE\\OUT.TXT written in the copy; file dates kept"
+
+
+def case_content_folder_updated(module, work):
+    """Le joueur met son dossier à jour : nouvelle copie, où passent les fichiers que le
+    jeu a écrits dans l'ancienne (créés, ou modifiés là où la mise à jour n'a pas touché) ;
+    un fichier changé des deux côtés reste dans l'ancienne, et un message dit où."""
+    c, media = core(module, work)
+    d = writer_folder(media)
+    (d / "README.TXT").write_bytes(b"v1")            # livré, jamais écrit par le jeu
+    programs = work / "saves" / "neost" / "programs"
+    assert c.load(d / "WRITER.PRG"), c.messages
+    c.run(900)
+    first, = programs.glob("img-*/WRITER/OUT.TXT")
+    first = first.parent
+    c.lib.retro_unload_game()
+    (first / "DATA.BIN").write_bytes(b"SAVED")        # le jeu récrit un fichier livré
+    (first / "SLOT").mkdir()
+    (first / "SLOT" / "1.SAV").write_bytes(b"slot")   # et en crée un dans un dossier neuf
+    (d / "PATCH.DAT").write_bytes(b"v2")              # mise à jour : un fichier ajouté
+    (d / "README.TXT").write_bytes(b"v2")             # et un fichier livré changé, que le jeu n'a pas écrit
+    seen = len(c.messages)
+    assert c.load(d / "WRITER.PRG"), c.messages
+    assert "Folder changed: saved files carried over to its new copy" in c.messages[seen:], c.messages[seen:]
+    second, = [p.parent for p in programs.glob("img-*/WRITER/PATCH.DAT")]
+    assert second != first
+    got = {n: (second / n).read_bytes() for n in ("OUT.TXT", "DATA.BIN", "SLOT/1.SAV", "PATCH.DAT", "README.TXT")}
+    assert got == {"OUT.TXT": b"NEST", "DATA.BIN": b"SAVED", "SLOT/1.SAV": b"slot", "PATCH.DAT": b"v2",
+                   "README.TXT": b"v2"}, got
+    assert (first / "DATA.BIN").read_bytes() == b"SAVED" and (first / "OUT.TXT").read_bytes() == b"NEST"
+    c.lib.retro_unload_game()
+    # Seconde mise à jour qui change DATA.BIN : la version du jeu ne l'écrase pas.
+    (d / "DATA.BIN").write_bytes(b"new data v3")
+    seen = len(c.messages)
+    assert c.load(d / "WRITER.PRG"), c.messages
+    where = f"saves/neost/programs/{second.parent.name}/WRITER"
+    notes = [m for m in c.messages[seen:] if m.endswith(where)]
+    assert notes, c.messages[seen:]
+    third, = [p.parent for p in programs.glob("img-*/WRITER/DATA.BIN") if p.read_bytes() == b"new data v3"]
+    assert (third / "OUT.TXT").read_bytes() == b"NEST" and (third / "SLOT" / "1.SAV").read_bytes() == b"slot"
+    assert (second / "DATA.BIN").read_bytes() == b"SAVED"
+    c.lib.retro_unload_game()
+    # Un autre jeu dans un dossier du même nom n'est pas une mise à jour du premier.
+    (media / "elsewhere").mkdir()
+    other = writer_folder(media / "elsewhere")
+    (other / "OTHER.DAT").write_bytes(b"other game")
+    seen = len(c.messages)
+    assert c.load(other / "WRITER.PRG"), c.messages
+    assert not any("New copy" in m or "carried" in m for m in c.messages[seen:]), c.messages[seen:]
+    mine, = [p.parent for p in programs.glob("img-*/WRITER/OTHER.DAT")]
+    assert not (mine / "OUT.TXT").exists() and not (mine / "SLOT").exists()
+    return notes[0]
+
+
+def case_state_other_tos(module, work):
+    """État pris avec un autre EmuTOS (le français intégré à la 0.7.8 : mêmes octets
+    qu'etos192fr.img) : refusé, et l'écran dit quel fichier installé le relirait."""
+    from libretro_frontend import Core
+    system, saves, media = sandbox(work)
+    c = Core(module, system, saves, {"neost_tos": "etos192fr.img", "neost_clock": "fixed"})
+    assert c.load(media / "diskA.st"), c.messages
+    c.run(300)
+    blob = c.save_state()
+    c.close()
+    c = Core(module, system, saves, {"neost_clock": "fixed"})
+    assert c.load(media / "diskA.st") and "EmuTOS UK" in c.messages[-1], c.messages
+    c.run(5)
+    assert not c.load_state(blob)
+    assert c.messages[-1] == "State saved with etos192fr.img: choose it in the TOS option", c.messages
+    c.close()
+    (system / "neost" / "etos192fr.img").unlink()
+    c = Core(module, system, saves, {"neost_clock": "fixed"})
+    assert c.load(media / "diskA.st")
+    c.run(5)
+    assert not c.load_state(blob)
+    assert c.messages[-1] == "State refused: it was saved with another TOS ROM", c.messages
+    return "etos192fr.img named; another ROM when none matches"
+
+
+def case_archive_empty_dir(module, work):
+    """Programme dans une archive avec un dossier vide (« GAME/SAVE/ ») : le dossier est
+    créé à l'extraction, et le programme y écrit SAVE\\OUT.TXT."""
+    import zipfile
+    c, media = core(module, work)
+    prg = media / "GAME.PRG"
+    write_prg(prg, writer_prg("SAVE\\OUT.TXT"))
+    with zipfile.ZipFile(media / "Game.zip", "w") as z:
+        z.write(prg, "GAME/GAME.PRG")
+        z.writestr("GAME/SAVE/", b"")
+    prg.unlink()
+    assert c.load(media / "Game.zip"), c.messages
+    c.run(900)
+    out = list((work / "saves" / "neost" / "archives").rglob("GAME/SAVE/OUT.TXT"))
+    assert len(out) == 1 and out[0].read_bytes() == b"NEST", \
+        sorted(str(p) for p in (work / "saves" / "neost" / "archives").rglob("*"))
+    return "SAVE\\OUT.TXT written in the unpacked folder"
+
+
+def case_archive_stale_parts(module, work):
+    """Extraction interrompue (processus tué) : « GAME.PRG.part-0 » reste à côté du fichier
+    publié ensuite sous un autre numéro, visible en C:. Effacé au chargement suivant s'il a
+    plus d'une heure ; un plus récent (autre instance en train d'extraire) reste."""
+    import zipfile
+    c, media = core(module, work)
+    prg = media / "GAME.PRG"
+    write_prg(prg, writer_prg())
+    with zipfile.ZipFile(media / "Game.zip", "w") as z:
+        z.write(prg, "GAME/GAME.PRG")
+    prg.unlink()
+    assert c.load(media / "Game.zip"), c.messages
+    c.lib.retro_unload_game()
+    game, = (work / "saves" / "neost" / "archives").rglob("GAME/GAME.PRG")
+    old, recent = game.parent / "GAME.PRG.part-0", game.parent / "GAME.PRG.part-1"
+    for part in (old, recent):
+        part.write_bytes(b"half")
+    os.utime(old, (1, 1))
+    assert c.load(media / "Game.zip"), c.messages
+    assert not old.exists() and recent.exists() and game.is_file(), sorted(p.name for p in game.parent.iterdir())
+    return "stale .part-N removed, recent one kept"
+
+
+def case_options_order(module, work):
+    """Ordre d'affichage des options (orderOptions) : dans chaque catégorie, ce qui sert à
+    tous les modèles et à la manette d'abord (machine, TOS, RAM… ; ports, stick… ;
+    disquettes rapides, lecteurs…)."""
+    c, _ = core(module, work)
+    keys = list(c.option_defs)
+    for group in (["neost_machine", "neost_tos", "neost_ram", "neost_video_standard", "neost_monitor",
+                   "neost_reset", "neost_clock"],
+                  ["neost_ports", "neost_left_stick", "neost_autofire_rate"],
+                  ["neost_fast_floppy", "neost_fast_boot", "neost_drive_a", "neost_drive_b",
+                   "neost_disk_control_drive", "neost_autorun", "neost_gemdos_writes"]):
+        at = [keys.index(k) for k in group if k in keys]
+        assert len(at) == len(group), [k for k in group if k not in keys]
+        assert at == sorted(at), [keys[i] for i in sorted(at)]
+    return f"{len(keys)} options, groups in order"
+
+
+def case_tos_uk_order(module, work):
+    """Choix automatique, paquet EmuTOS 256 et 512 britanniques : le STE prend le 256 Ko,
+    comme avec un seul pays installé (même version 2.06, l'ordre des noms départage)."""
+    def sysvars(roms):
+        sub = work / "-".join(r[4:7] for r in roms)
+        system, _, media = sandbox(sub)
+        for f in (system / "neost").iterdir():
+            f.unlink()
+        for r in roms:
+            shutil.copy(ROOT / "roms" / r, system / "neost" / r)
+        from libretro_frontend import Core
+        c = Core(module, system, sub / "saves", {"neost_clock": "fixed", "neost_machine": "ste"})
+        assert c.load(media / "diskA.st"), c.messages
+        c.run(400)
+        ram = c.ram()[0x400:0x1000]
+        c.close()
+        return ram
+    if not (ROOT / "roms" / "etos512uk.img").is_file():
+        return "skipped: roms/etos512uk.img absent"
+    only256 = sysvars(["etos256uk.img"])
+    only512 = sysvars(["etos512uk.img"])
+    assert only256 != only512, "the two ROMs leave the same system variables: the case cannot tell them apart"
+    both = sysvars(["etos256uk.img", "etos512uk.img"])
+    assert both == only256, "STE started with etos512uk.img"
+    return "STE: etos256uk.img chosen before etos512uk.img"
+
+
 def case_first_contact(module, work):
     """Premier contact à la manette, sans TOS installé ni contenu : EmuTOS intégré démarre,
     le message de chargement dit où sont le clavier et l'aide, une seule fois par session."""
@@ -5056,12 +5926,19 @@ def case_env_ignored(module, work):
     """Même émulation avec ou sans verrous NEOST_* dans l'environnement ; avec
     NEOST_LIBRETRO_ENV=1, les verrous reprennent effet (porte des bancs)."""
     ctx = mp.get_context("spawn")
+    # Sous --asan, l'enfant doit recevoir le runtime comme le cas lui-même. dyld retire
+    # DYLD_INSERT_LIBRARIES de l'environnement du cas : l'enfant chargeait le module sans
+    # ASan (« Interceptors are not working »), mourait, et le Pool attendait sans fin (cas
+    # bloqué 1 500 s). Le banc marque --asan (LIBRETRO_BENCH_ASAN) ; l'attente est bornée.
+    if os.environ.get("LIBRETRO_BENCH_ASAN"):
+        ctx.set_executable(asan_python())
+        os.environ.update(asan_env())
     got = {}
     for name, env in (("plain", {}), ("locked", ENV_LOCKS), ("allowed", {**ENV_LOCKS, "NEOST_LIBRETRO_ENV": "1"})):
         d = work / name
         d.mkdir()
         with ctx.Pool(1) as pool:
-            got[name] = pool.apply(_env_probe, (module, str(d), env))
+            got[name] = pool.apply_async(_env_probe, (module, str(d), env)).get(timeout=240)
     assert got["locked"] == got["plain"], "a NEOST_* lock changed the emulation in the module"
     assert got["allowed"] != got["plain"], "NEOST_LIBRETRO_ENV=1 did not let the locks through"
     return "locks ignored; NEOST_LIBRETRO_ENV=1 lets them through"
@@ -5367,15 +6244,20 @@ def main():
         return 2
     if args.asan:
         os.environ.update(asan_env())
+        os.environ["LIBRETRO_BENCH_ASAN"] = "1"      # cf. case_env_ignored
     results, failed = {}, 0
     for name in ([args.only] if args.only else CASES):
-        ok, detail = run_case(CASES[name], args.module.resolve(), asan=args.asan)
+        # Sous ASan, un cas va 3 à 5 fois moins vite : second_instance_media (deux instances,
+        # 4 000 trames) dépassait les 300 s du délai ordinaire.
+        ok, detail = run_case(CASES[name], args.module.resolve(), timeout=1200 if args.asan else 300, asan=args.asan)
         results[name] = {"ok": ok, "detail": detail}
         failed += not ok
         print(f"{'OK  ' if ok else 'FAIL'} {name:24s} {detail}")
     if args.json:
         args.json.write_text(json.dumps(results, indent=2))
-    print(f"\n{len(results) - failed}/{len(results)} passed")
+    # Un cas sauté (ROM absente, autre système) compte comme passé : le dire, nommément.
+    skipped = sorted(n for n, r in results.items() if r["ok"] and str(r["detail"]).startswith("skipped"))
+    print(f"\n{len(results) - failed}/{len(results)} passed" + (f", {len(skipped)} skipped: {', '.join(skipped)}" if skipped else ""))
     return 1 if failed else 0
 
 

@@ -39,14 +39,17 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
+#include <deque>
 #include <filesystem>
 #include <fstream>
 #include <iterator>
+#include <map>
 #include <memory>
 #include <optional>
 #include <random>
 #include <string>
 #include <system_error>
+#include <unordered_map>
 #include <vector>
 
 #include "audio/DriveSoundMix.hpp"
@@ -924,6 +927,27 @@ struct Session {
     int64_t framesSinceLoad = 0;
     int desktopSeen = 0;
     std::vector<std::string> triedTos;
+    // Point du journal GEMDOS de chaque état produit (identité de l'état → point) : une
+    // reprise rend aux fichiers de C: leur contenu d'alors. Borné, les plus anciens oubliés.
+    std::unordered_map<uint64_t, uint64_t> journalMarks;
+    std::deque<uint64_t> journalOrder;
+    // Seconde instance de l'anticipation (RetroArch « second instance ») : elle reçoit les
+    // états de l'instance principale, sur le MÊME dossier C:, et n'en produit jamais
+    // (reconnue à une reprise en RUNAHEAD_SAME_BINARY sans avoir sauvé elle-même). Rien de
+    // ce qu'elle écrit n'atteint l'hôte : disquette et disque dur gardés en calque
+    // (applyLiveOptions), et ce qu'elle écrit sur C: pendant ses trames d'avance défait à la
+    // fin de chacune (secondaryMark : point du journal de sa dernière reprise, 0 sinon),
+    // sinon l'instance principale le lisait à sa trame suivante.
+    bool secondary = false;
+    uint64_t secondaryMark = 0;
+    std::string keptNotified;                    // dossier de copies de secours déjà annoncé
+    std::string folderNotified;                  // C: d'un autre contenu déjà annoncé (noteOtherFolder)
+    // RAM publiée par SET_MEMORY_MAPS. Un redémarrage automatique remplace la Machine : sa
+    // RAM est gardée jusqu'à la fin du contenu, un frontend qui ne relit pas la carte
+    // republiée (ou une Machine qui ne se reconstruit pas) ne lit jamais de mémoire libérée.
+    const uint8_t* publishedRam = nullptr;
+    std::vector<std::vector<uint8_t>> retiredRam;
+    bool serializedOnce = false;
     std::string tosOverride;
     MachineType lastMachine = MachineType::St;
     int restarts = 0;                              // redémarrages sur une autre machine
@@ -985,6 +1009,28 @@ using neost::imageKey;
 using neost::imageNameHash;
 using neost::kImageHashSeed;
 
+// Dossier de travail « <key>.tmp-N », publié ensuite par un renommage. Ceux qu'une copie
+// interrompue (processus tué, panne) a laissés depuis plus d'une heure sont effacés : sans
+// cela, chaque échec en laissait un de plus dans les sauvegardes, pour toujours.
+fs::path makeStage(const fs::path& parent, const std::string& key, std::error_code& ec) {
+    const std::string prefix = key + ".tmp-";
+    const auto now = fs::file_time_type::clock::now();
+    std::error_code e2;
+    for (const auto& d : fs::directory_iterator(parent, e2)) {
+        const std::string n = d.path().filename().string();
+        if (n.compare(0, prefix.size(), prefix) != 0) continue;
+        const auto when = fs::last_write_time(d.path(), e2);
+        if (!e2 && now - when > std::chrono::hours(1)) fs::remove_all(d.path(), e2);
+    }
+    fs::path stage;
+    for (unsigned suffix = 0; ; ++suffix) {
+        stage = parent / (prefix + std::to_string(suffix));
+        ec.clear();
+        if (fs::create_directory(stage, ec)) return stage;
+        if (ec) return {};
+    }
+}
+
 std::string privateCopy(const std::string& original, bool hardDisk = false) {
     if (g_saveDir.empty()) return {};
     // Disquette extraite ou copie ouverte explicitement. Les disques durs d'archive
@@ -1008,12 +1054,8 @@ std::string privateCopy(const std::string& original, bool hardDisk = false) {
     if (ec) return {};
     // Publier le répertoire complet en un renommage. Deux instances peuvent
     // copier la même source ; la seconde retrouve le répertoire déjà publié.
-    fs::path stage;
-    for (unsigned suffix = 0; ; ++suffix) {
-        stage = dir.parent_path() / (key + ".tmp-" + std::to_string(suffix));
-        if (fs::create_directory(stage, ec)) break;
-        if (ec) return {};
-    }
+    const fs::path stage = makeStage(dir.parent_path(), key, ec);
+    if (ec) return {};
     fs::copy_file(original, stage / leaf, ec);
     const fs::path legacy = base / name;
     std::error_code lookup;
@@ -1086,12 +1128,8 @@ std::string provisionSaveFloppy(const std::string& original, const std::string& 
     fs::create_directories(base, ec);
     if (ec) return {};
     // Publier l'image complète en une fois. Si une autre instance gagne, lire sa copie.
-    fs::path stage;
-    for (unsigned suffix = 0; ; ++suffix) {
-        stage = base / (key + ".tmp-" + std::to_string(suffix));
-        if (fs::create_directory(stage, ec)) break;
-        if (ec) return {};
-    }
+    const fs::path stage = makeStage(base, key, ec);
+    if (ec) return {};
     if (writeSaveFloppy(stage / name, key)) fs::rename(stage, dir, ec);
     std::error_code cleanup;
     fs::remove_all(stage, cleanup);
@@ -1101,7 +1139,7 @@ std::string provisionSaveFloppy(const std::string& original, const std::string& 
 // Dossier GEMDOS du joueur (programme .prg/.tos, dossier d'un marqueur .gem) : comme les
 // disquettes, l'Atari n'écrit jamais à sa place. Le dossier est copié UNE fois dans
 // saves/neost/programs/<empreinte>/<nom> et la copie est montée en C: ; elle garde ensuite
-// les sauvegardes du jeu. L'empreinte porte sur les chemins relatifs et le CONTENU de
+// les sauvegardes du jeu. L'empreinte porte sur les chemins relatifs (dossiers vides compris) et le CONTENU de
 // l'original (qui ne change plus), comme celle d'une disquette : un dossier déplacé retrouve
 // sa copie, un dossier modifié en reçoit une nouvelle. Au-delà de kFolderMaxBytes ou kFolderMaxFiles (un programme lancé
 // depuis un dossier de téléchargements), rien n'est copié : rend vide, et l'appelant monte
@@ -1111,39 +1149,147 @@ constexpr std::size_t kFolderMaxFiles = 4096;
 
 bool contentWritesInPlace() { return optionValue("neost_gemdos_writes", "copy") == "original"; }
 
+// Reprise des sauvegardes d'une copie précédente du MÊME dossier (le joueur l'a mis à
+// jour) dans la copie neuve `fresh`, sans jamais écraser ce qui pourrait être plus récent.
+// Le manifeste de l'ancienne copie (.neost-source : empreinte de chaque fichier de
+// l'original d'alors) dit ce que le jeu a écrit — les dates ne le disent pas : GEMDOS les
+// pose à l'heure de l'Atari, souvent fixe. Un fichier écrit par le jeu passe :
+//  · s'il manque à la copie neuve (fichier créé par le jeu) ;
+//  · s'il y est identique à l'original d'avant (la mise à jour n'y a pas touché).
+// Ailleurs (fichier changé des deux côtés, retiré par la mise à jour, même nom à une
+// casse près), il reste dans l'ancienne copie, qui n'est jamais modifiée, et le joueur
+// en est averti.
+struct CarryReport { std::size_t brought = 0, left = 0; };
+
+bool contentHash(const fs::path& file, uint64_t& out) {
+    std::ifstream f(neost::u8::path(file), std::ios::binary);
+    if (!f) return false;
+    std::array<uint8_t, 65536> chunk;
+    out = neost::kImageHashSeed;
+    do {
+        f.read(reinterpret_cast<char*>(chunk.data()), std::streamsize(chunk.size()));
+        out = hashImageBytes(out, chunk.data(), static_cast<std::size_t>(f.gcount()));
+    } while (f);
+    return f.eof() && !f.bad();
+}
+
+CarryReport carryGameFiles(const fs::path& previous, const fs::path& fresh) {
+    CarryReport r;
+    std::map<std::string, uint64_t> manifest;
+    {
+        std::ifstream mark(neost::u8::path(previous.parent_path() / ".neost-source"), std::ios::binary);
+        std::string line;
+        std::getline(mark, line);   // chemin de l'original
+        while (std::getline(mark, line)) {
+            if (line.size() < 18 || line[16] != ' ') continue;
+            const std::string hex = line.substr(0, 16);   // `end` pointe dedans : vivante jusqu'au test
+            char* end = nullptr;
+            const uint64_t h = std::strtoull(hex.c_str(), &end, 16);
+            if (end == hex.c_str() + hex.size()) manifest[line.substr(17)] = h;
+        }
+    }
+    // Noms de la copie neuve, à la casse près : GEMDOS ignore la casse, un « SAVE.DAT » posé
+    // à côté d'un « save.dat » en ferait deux sur un système de fichiers qui la distingue.
+    std::map<std::string, std::string> freshNames;
+    std::error_code ec;
+    for (auto it = fs::recursive_directory_iterator(fresh, fs::directory_options::skip_permission_denied, ec);
+         !ec && it != fs::recursive_directory_iterator(); it.increment(ec)) {
+        const std::string rel = it->path().lexically_relative(fresh).generic_string();
+        freshNames[lower(rel)] = rel;
+    }
+    if (ec) return r;
+    std::size_t seen = 0;
+    uint64_t bytes = 0;
+    for (auto it = fs::recursive_directory_iterator(previous, fs::directory_options::skip_permission_denied, ec);
+         !ec && it != fs::recursive_directory_iterator(); it.increment(ec)) {
+        std::error_code e2;
+        if (it->is_symlink(e2)) { if (it->is_directory(e2)) it.disable_recursion_pending(); continue; }
+        if (!it->is_regular_file(e2)) continue;
+        if (++seen > kFolderMaxFiles || (bytes += it->file_size(e2)) > kFolderMaxBytes) { ++r.left; break; }
+        const std::string rel = it->path().lexically_relative(previous).generic_string();
+        const auto known = manifest.find(rel);
+        uint64_t now = 0;
+        if (!contentHash(it->path(), now)) { ++r.left; continue; }
+        if (known != manifest.end() && known->second == now) continue;     // pas écrit par le jeu
+        const auto there = freshNames.find(lower(rel));
+        const fs::path to = fresh / neost::u8::path(rel);
+        if (there != freshNames.end()) {
+            uint64_t target = 0;
+            if (there->second != rel || known == manifest.end() || !contentHash(to, target) || target != known->second) {
+                ++r.left;   // la mise à jour l'a changé aussi, ou l'a ajouté sous ce nom
+                continue;
+            }
+        } else if (known != manifest.end()) {
+            ++r.left;       // retiré par la mise à jour
+            continue;
+        }
+        // Copie à côté puis renommage : jamais un fichier à moitié écrit dans C:.
+        fs::path part = to;
+        part += ".neost-part";
+        fs::create_directories(to.parent_path(), e2);
+        if (!e2) fs::copy_file(it->path(), part, fs::copy_options::overwrite_existing, e2);
+        if (!e2) {
+            std::error_code dated;
+            const auto when = fs::last_write_time(it->path(), dated);
+            if (!dated) fs::last_write_time(part, when, dated);
+            fs::rename(part, to, e2);
+        }
+        if (e2) { fs::remove(part, e2); ++r.left; continue; }
+        ++r.brought;
+    }
+    if (ec) ++r.left;
+    return r;
+}
+
 std::string privateFolder(const fs::path& original, std::string& why) {
     if (g_saveDir.empty()) { why = "no save directory"; return {}; }
     if (insideSaveDir(original.string())) return original.string();   // archive extraite, copie déjà faite
     std::error_code ec;
     std::vector<std::pair<std::string, uint64_t>> files;
+    // Les dossiers aussi, vides compris : un jeu qui écrit dans « SAVE\ », livré vide,
+    // trouvait EPTHNF dans une copie qui ne gardait que les fichiers.
+    std::vector<std::string> dirs;
     uint64_t total = 0;
     const auto options = fs::directory_options::skip_permission_denied;
     for (auto it = fs::recursive_directory_iterator(original, options, ec); !ec && it != fs::recursive_directory_iterator();
          it.increment(ec)) {
         std::error_code e2;
         if (it->is_symlink(e2)) { if (it->is_directory(e2)) it.disable_recursion_pending(); continue; }
-        if (!it->is_regular_file(e2)) continue;
-        const uint64_t size = it->file_size(e2);
-        total += size;
-        files.push_back({it->path().lexically_relative(original).generic_string(), size});
-        if (files.size() > kFolderMaxFiles || total > kFolderMaxBytes) { why = "folder too large to copy"; return {}; }
+        const std::string rel = it->path().lexically_relative(original).generic_string();
+        if (it->is_directory(e2)) dirs.push_back(rel);
+        else if (it->is_regular_file(e2)) {
+            const uint64_t size = it->file_size(e2);
+            total += size;
+            files.push_back({rel, size});
+        } else continue;
+        if (files.size() + dirs.size() > kFolderMaxFiles || total > kFolderMaxBytes) { why = "folder too large to copy"; return {}; }
     }
     if (ec) { why = ec.message(); return {}; }
     std::sort(files.begin(), files.end());
+    std::sort(dirs.begin(), dirs.end());
     uint64_t h = imageNameHash(original.filename());
+    for (const auto& rel : dirs) {
+        const std::string marked = rel + "/";       // un dossier ne se confond pas avec un fichier vide
+        h = hashImageBytes(h, reinterpret_cast<const uint8_t*>(marked.c_str()), marked.size() + 1);
+    }
     std::vector<uint8_t> chunk(65536);
+    // Empreinte de chaque fichier, inscrite à côté de la copie : elle dira plus tard ce que
+    // le jeu y a écrit (cf. carryGameFiles).
+    std::vector<uint64_t> fileHashes;
     for (const auto& [rel, size] : files) {
         h = hashImageBytes(h, reinterpret_cast<const uint8_t*>(rel.c_str()), rel.size() + 1);
         std::ifstream f(original / neost::u8::path(rel), std::ios::binary);
         if (!f) { why = "cannot read " + rel; return {}; }
-        uint64_t read = 0;
+        uint64_t read = 0, own = neost::kImageHashSeed;
         do {
             f.read(reinterpret_cast<char*>(chunk.data()), std::streamsize(chunk.size()));
             const auto n = static_cast<std::size_t>(f.gcount());
             h = hashImageBytes(h, chunk.data(), n);
+            own = hashImageBytes(own, chunk.data(), n);
             read += n;
         } while (f);
         if (read != size) { why = "folder changed while reading"; return {}; }
+        fileHashes.push_back(own);
     }
     const std::string key = imageKey(h);
     const fs::path base = neostSaveDir() / "programs";
@@ -1153,19 +1299,43 @@ std::string privateFolder(const fs::path& original, std::string& why) {
     fs::create_directories(base, ec);
     if (ec) { why = ec.message(); return {}; }
     // Publier la copie complète en un renommage (deux instances, copie interrompue).
-    fs::path stage;
-    for (unsigned suffix = 0; ; ++suffix) {
-        stage = base / (key + ".tmp-" + std::to_string(suffix));
-        if (fs::create_directory(stage, ec)) break;
-        if (ec) { why = ec.message(); return {}; }
-    }
+    const fs::path stage = makeStage(base, key, ec);
+    if (ec) { why = ec.message(); return {}; }
     fs::create_directory(stage / original.filename(), ec);
+    // Chemin de l'original, à côté de la copie (hors de C:) : retrouver plus tard la copie
+    // précédente du MÊME dossier, et non d'un homonyme (« GAME » de deux jeux).
+    std::error_code noted;
+    const std::string source = fs::absolute(original, noted).lexically_normal().string();
+    // Puis, une ligne par fichier de l'original : empreinte et chemin relatif.
+    if (!ec) {
+        std::ofstream mark(neost::u8::path(stage / ".neost-source"), std::ios::binary);
+        mark << source << '\n';
+        for (std::size_t i = 0; i < files.size(); ++i)
+            if (files[i].first.find('\n') == std::string::npos)
+                mark << imageKey(fileHashes[i]).substr(4) << ' ' << files[i].first << '\n';
+    }
+    for (const auto& rel : dirs) {
+        if (ec) break;
+        fs::create_directories(stage / original.filename() / neost::u8::path(rel), ec);
+    }
+    // Dates d'origine : copy_file date la copie du jour (libc++ et libstdc++), et Fsfirst,
+    // Fdatime et le bureau GEM les montrent. Les dossiers après leurs fichiers, du plus
+    // profond au plus haut : y créer un fichier change leur date.
+    const auto keepDate = [](const fs::path& from, const fs::path& to) {
+        std::error_code dated;
+        const auto when = fs::last_write_time(from, dated);
+        if (!dated) fs::last_write_time(to, when, dated);   // au mieux : une date manquée n'empêche rien
+    };
     for (const auto& [rel, size] : files) {
         if (ec) break;
         const fs::path from = original / neost::u8::path(rel), to = stage / original.filename() / neost::u8::path(rel);
         fs::create_directories(to.parent_path(), ec);
         if (!ec) fs::copy_file(from, to, ec);
+        if (!ec) keepDate(from, to);
     }
+    for (auto rel = dirs.rbegin(); !ec && rel != dirs.rend(); ++rel)
+        keepDate(original / neost::u8::path(*rel), stage / original.filename() / neost::u8::path(*rel));
+    if (!ec) keepDate(original, stage / original.filename());
     if (!ec) fs::rename(stage, dir, ec);
     std::error_code cleanup;
     if (ec) {
@@ -1174,6 +1344,34 @@ std::string privateFolder(const fs::path& original, std::string& why) {
         return fs::is_directory(dst, cleanup) ? dst.string() : std::string{};   // une autre instance a gagné
     }
     logf(RETRO_LOG_INFO, "C: is a private copy of %s in %s\n", original.string().c_str(), dst.string().c_str());
+    // Le dossier du joueur a changé (programme mis à jour, fichier ajouté) : nouvelle
+    // empreinte, nouvelle copie, et les sauvegardes du jeu restent dans l'ancienne. Le dire,
+    // avec la plus récente du même original, plutôt que de les laisser derrière en silence.
+    fs::path previous;
+    fs::file_time_type newest{};
+    for (auto it = fs::directory_iterator(base, cleanup); !cleanup && it != fs::directory_iterator(); it.increment(cleanup)) {
+        std::error_code e2;
+        const fs::path other = it->path() / original.filename();
+        const std::string n = it->path().filename().string();
+        if (n == key || n.find(".tmp-") != std::string::npos || !fs::is_directory(other, e2)) continue;
+        std::ifstream mark(neost::u8::path(it->path() / ".neost-source"), std::ios::binary);
+        std::string from;
+        if (!std::getline(mark, from) || from != source) continue;
+        const auto when = fs::last_write_time(it->path(), e2);
+        if (!e2 && (previous.empty() || when > newest)) { previous = other; newest = when; }
+    }
+    if (previous.empty()) return dst.string();
+    const CarryReport carried = carryGameFiles(previous, dst);
+    const std::string where = (fs::path("saves/neost") / previous.lexically_relative(neostSaveDir())).generic_string();
+    logf(RETRO_LOG_WARN, "%s changed: new private copy; %zu saved files carried over, %zu left in %s\n",
+         original.string().c_str(), carried.brought, carried.left, previous.string().c_str());
+    if (carried.left)
+        notify(neost::lr::L("New copy of the changed folder; files saved before stay in ",
+                            "Dossier modifié, nouvelle copie ; les fichiers sauvegardés avant restent dans ") + where,
+               8000, RETRO_LOG_WARN);
+    else if (carried.brought)
+        notify(neost::lr::L("Folder changed: saved files carried over to its new copy",
+                            "Dossier modifié : fichiers sauvegardés repris dans sa nouvelle copie"), 6000);
     return dst.string();
 }
 
@@ -1325,7 +1523,9 @@ void applyLiveOptions() {
     g_s.machine->setTtSpeaker(optionValue("neost_tt_output", "line") == "speaker");
     g_s.machine->setCdAudioRoute(Machine::cdAudioRouteNamed(optionValue("neost_cd_audio", "line")));
     Fdc& f = g_s.machine->fdc;
-    const bool keepWrites = !neost::lr::g_player.discardWrites;
+    // La seconde instance de l'anticipation n'écrit rien sur l'hôte : ses trames sont jetées,
+    // et ses disquettes et disques durs sont les copies privées de la première.
+    const bool keepWrites = !neost::lr::g_player.discardWrites && !g_s.secondary;
     f.setAcsiWriteOverlay(true, keepWrites);
     auto& scsiDisks = g_s.machine->bus.ttScsi.disks();
     auto& ideDisks = g_s.machine->ide.disks();
@@ -1687,19 +1887,22 @@ bool tosAvailableFor(MachineType m) {
 bool chooseTos(const std::string& contentPath, bool wantsSte, const std::vector<Disk>& playlist,
                const std::vector<const InstalledDisk*>& installed, const std::string& mOpt,
                std::string& tosPath, MachineType& machine) {
-    std::vector<std::string> files;
-    std::vector<neost::TosInfo> infos;
+    std::vector<std::pair<std::string, neost::TosInfo>> found;
     for (const auto& f : g_tosFiles) {
         neost::TosInfo t;
         const std::string p = firmwarePath(f);
-        if (!neost::readTosInfo(p, t)) continue;
-        // À égalité, pickTosForMachine garde le premier : l'EmuTOS britannique (PAL, QWERTY)
-        // passe devant les autres pays, comme l'EmuTOS intégré. L'ordre alphabétique donnait
-        // le français, donc un clavier AZERTY, au paquet complet.
-        const bool first = t.emuTos && t.country == 3;
-        files.insert(first ? files.begin() : files.end(), p);
-        infos.insert(first ? infos.begin() : infos.end(), t);
+        if (neost::readTosInfo(p, t)) found.push_back({p, t});
     }
+    // À égalité, pickTosForMachine garde le premier : l'EmuTOS britannique (PAL, QWERTY)
+    // passe devant les autres pays, comme l'EmuTOS intégré. L'ordre alphabétique donnait
+    // le français, donc un clavier AZERTY, au paquet complet. Partition STABLE : les
+    // britanniques gardent entre eux l'ordre des noms. Les insérer chacun en tête
+    // l'inversait, et un STE prenait etos512uk avant etos256uk (même version 2.06).
+    std::stable_partition(found.begin(), found.end(),
+                          [](const auto& f) { return f.second.emuTos && f.second.country == 3; });
+    std::vector<std::string> files;
+    std::vector<neost::TosInfo> infos;
+    for (const auto& [p, t] : found) { files.push_back(p); infos.push_back(t); }
     const std::string tOpt = optionValue("neost_tos", "auto");
     // Un disque `.scsi` demande le TT, un disque `.ide` le Falcon, seuls ou dans une liste .m3u.
     // Un disque compact `.iso` ou `.cue` va au lecteur de l'une ou l'autre (mountCd) : avec un
@@ -2434,8 +2637,8 @@ bool adoptStateMachine(const uint8_t* data, std::size_t size) {
         g_s.restarts = std::max(saved.restarts, 1);
         g_s.undo = {};
         if (!loadContent(content.empty() ? nullptr : content.c_str())) continue;
-        publishMemoryMap();
         if (g_s.machine->loadStateWithMedia(data, size)) {
+            publishMemoryMap();
             logf(RETRO_LOG_INFO, "netplay: rebuilt the host's machine (%s, %u KB) for its state\n",
                  machineLabel(want), unsigned(ram >> 10));
             return true;
@@ -2892,7 +3095,7 @@ bool writeNew(const fs::path& path, const std::vector<uint8_t>& data) {
     for (unsigned suffix = 0; !f && suffix < 100; ++suffix) {
         stage = path;
         stage += ".part-" + std::to_string(suffix);
-        f = neost::u8::fopen(neost::u8::string(stage), "wbx");   // chemin UTF-8, _wfopen sous Windows
+        f = neost::u8::fopenNew(neost::u8::string(stage));   // chemin UTF-8, exclusif (cf. Utf8Io.hpp)
     }
     if (!f) return false;
     bool ok = std::fwrite(data.data(), 1, data.size(), f) == data.size();
@@ -2903,6 +3106,26 @@ bool writeNew(const fs::path& path, const std::vector<uint8_t>& data) {
     }
     if (!ok) fs::remove(stage, ec);
     return ok;
+}
+
+// Fichiers de travail « <nom>.part-N » qu'une extraction interrompue (processus tué, panne)
+// a laissés : writeNew ne les revoit plus une fois le fichier publié sous un autre N, et ils
+// restaient pour toujours dans le dossier extrait, visibles en C:. Effacés s'ils ont plus
+// d'une heure (une autre instance peut être en train d'écrire les siens).
+void sweepStaleParts(const fs::path& root) {
+    std::error_code ec;
+    const auto now = fs::file_time_type::clock::now();
+    for (auto it = fs::recursive_directory_iterator(root, fs::directory_options::skip_permission_denied, ec);
+         !ec && it != fs::recursive_directory_iterator(); it.increment(ec)) {
+        std::error_code e2;
+        if (it->is_symlink(e2) || !it->is_regular_file(e2)) continue;
+        const std::string n = it->path().filename().string();
+        const std::size_t at = n.rfind(".part-");
+        if (at == std::string::npos || at + 6 == n.size() || n.find_first_not_of("0123456789", at + 6) != std::string::npos)
+            continue;
+        const auto when = fs::last_write_time(it->path(), e2);
+        if (!e2 && now - when > std::chrono::hours(1)) fs::remove(it->path(), e2);
+    }
 }
 
 std::string archiveCacheName(const std::string& archive) {
@@ -2920,6 +3143,7 @@ std::string unpackArchive(const std::string& archive, std::string& note, fs::pat
     std::error_code ec;
     root = (g_saveDir.empty() ? fs::temp_directory_path(ec) / "neost-archives"
                                              : neostSaveDir() / "archives") / imageKey(hashImageBytes(kImageHashSeed, raw.data(), raw.size())) / archiveCacheName(archive);
+    if (fs::is_directory(root, ec)) sweepStaleParts(root);   // déjà extraite : restes d'une extraction interrompue
     std::string err;
     if (ar::isGzip(raw)) {
         std::vector<uint8_t> out;
@@ -2935,9 +3159,14 @@ std::string unpackArchive(const std::string& archive, std::string& note, fs::pat
     if (!reader.open(raw, &err)) { notify("Cannot open the archive: " + err, 5000, RETRO_LOG_ERROR); return {}; }
     using Member = std::pair<std::string, std::size_t>;
     std::vector<Member> disks, hardDisks, sheets, isos, carts, gemDirs, lists, progs, all;
+    std::vector<std::string> folders;   // dossiers de l'archive : un dossier vide (« SAVE/ ») n'a pas d'autre trace
     for (std::size_t i = 0; i < reader.members().size(); ++i) {
         const auto& m = reader.members()[i];
-        if (m.directory) continue;
+        if (m.directory) {
+            const std::string rel = ar::safeMemberPath(m.name);
+            if (!rel.empty() && !ar::isMacMetadata(rel)) folders.push_back(rel);
+            continue;
+        }
         const std::string rel = ar::safeMemberPath(m.name);
         if (rel.empty() || ar::isMacMetadata(rel)) continue;
         const std::string e = extOf(rel);
@@ -2964,6 +3193,9 @@ std::string unpackArchive(const std::string& archive, std::string& note, fs::pat
     };
     auto byName = [](const auto& a, const auto& b) { return lower(a.first) < lower(b.first); };
     auto extractAll = [&](const std::vector<Member>& members, uint64_t limit) {
+        // Tout le contenu (C:) : ses dossiers vides aussi, où un jeu peut sauvegarder.
+        if (&members == &all)
+            for (const auto& f : folders) fs::create_directories(root / neost::u8::path(f), ec);
         uint64_t size = 0;
         for (const auto& member : members) {
             size += reader.members()[member.second].size;
@@ -3122,7 +3354,7 @@ bool mountHardDisk(Machine& m, MachineType machine, const std::string& content, 
     const std::string copy = privateCopy(content, true);
     const auto& path = copy.empty() ? content : copy;
     Acsi& disks = port == Port::Ide ? m.ide.disks() : port == Port::Scsi ? m.bus.ttScsi.disks() : m.fdc.acsi();
-    disks.setWriteOverlay(true, !neost::lr::g_player.discardWrites);
+    disks.setWriteOverlay(true, !neost::lr::g_player.discardWrites && !g_s.secondary);
     if (port == Port::Ide) {
         // Ordre des octets (--ide-order du headless, ide_order= du GUI), posé au montage
         // seulement : changé à chaud, il retournerait le disque sous le système en marche.
@@ -3410,9 +3642,24 @@ bool loadContent(const char* path) {
         for (auto& b : g_s.machine->bus.ttScsi.disks().bases()) g_s.hdBases.push_back(std::move(b));
         for (auto& b : g_s.machine->ide.disks().bases()) g_s.hdBases.push_back(std::move(b));
     }
+    if (g_s.machine && g_s.publishedRam && g_s.machine->bus.ram.data() == g_s.publishedRam) {
+        g_s.retiredRam.push_back(std::move(g_s.machine->bus.ram));
+        g_s.retiredRam.push_back(std::move(g_s.machine->bus.ttRam));
+        g_s.publishedRam = nullptr;
+    }
     g_s.machine = std::make_unique<Machine>(ram, CpuCore::Moira, machine);
     g_s.haltCycles = 0;
     Machine& m = *g_s.machine;
+    // Les fichiers du lecteur GEMDOS suivent les reprises d'état de la session (cf.
+    // GemdosHd::setHostJournal, et retro_serialize / retro_unserialize).
+    m.gemdos.setHostJournal(true);
+    {
+        const fs::path saves = neostSaveDir();
+        m.gemdos.setHostJournalKeep(saves.empty() ? std::string() : neost::u8::string(saves / "undone"));
+    }
+    g_s.journalMarks.clear();
+    g_s.journalOrder.clear();
+    g_s.secondaryMark = 0;
     m.fdc.setDriveEnabled(0, driveA != "off");
     if (machineHasWakeState(machine) && g_s.stWake > 0) m.shifter.setWakeState(g_s.stWake);
     // Trame d'un seul tenant, sans coroutine (comme Android, le web et les builds ASan) :
@@ -3767,6 +4014,7 @@ void publishMemoryMap() {
     if (bus.machine == MachineType::Tt) addBank(bus.ttRam, Bus::kTtRamBase);
     retro_memory_map map{descriptors.data(), static_cast<unsigned>(descriptors.size())};
     g_env(RETRO_ENVIRONMENT_SET_MEMORY_MAPS, &map);
+    g_s.publishedRam = bus.ram.data();
 }
 
 // Repli de TOS : une disquette qui devait démarrer seule (boot exécutable ou \AUTO),
@@ -3821,8 +4069,12 @@ bool checkBootFailed() {
 
 bool loadContentOrDrop(const char* path) {
     g_s.undo = {};
+    g_s.serializedOnce = false;
+    g_s.secondary = false;
     g_s.diskControlOverride = -1;
     g_s.machine.reset();   // la Machine d'un contenu précédent rend ses disques avant
+    g_s.publishedRam = nullptr;
+    g_s.retiredRam.clear();
     g_s.hdBases.clear();
     g_s.callbackKeys = {};
     g_s.content = path ? path : "";
@@ -4126,6 +4378,8 @@ RETRO_API void retro_unload_game(void) {
     g_s.ledOn = false;
     g_s.ledBOn = false;
     g_s.machine.reset();
+    g_s.publishedRam = nullptr;
+    g_s.retiredRam.clear();
     g_s.machineForced = false;
     g_s.ramForced = 0;
     g_s.playlistMachine = g_s.playlistRam = false;
@@ -4233,6 +4487,9 @@ RETRO_API void retro_run(void) {
     presentAudio(heard);
     updateDriveLeds(*g_s.machine);
     if (hasBatteryNvram(*g_s.machine) && !g_ttNvramPending) ttNvramFromMachine(*g_s.machine);
+    // Seconde instance : ses écritures sur C: ne survivent pas à sa trame (cf. secondaryMark).
+    if (g_s.secondaryMark && g_s.machine->gemdos.hostJournalRollback(g_s.secondaryMark))
+        g_s.machine->gemdos.hostJournalSettle(true);
     if (measure) (shown ? g_s.perf.displayed : g_s.perf.hidden)
         .add(std::chrono::duration_cast<Microseconds>(PerfClock::now() - started).count());
 }
@@ -4495,6 +4752,22 @@ void restoreDiskControl(const uint8_t* data, std::size_t size) {
     g_s.driveBLabel = g_s.ejectedB ? std::string() : diskLabel(g_s.diskIndexB);
 }
 
+// Le journal GEMDOS (GemdosHd::setHostJournal) : chaque état produit est associé au point
+// du journal de son instant, par son identité (CRC inscrits). Un état d'une autre session
+// ou d'une autre instance n'y est pas : ses fichiers restent tels quels, comme avant.
+constexpr std::size_t kJournalStatesMax = 1u << 16;
+
+void rememberJournalMark(const uint8_t* state, std::size_t size) {
+    uint64_t id = 0;
+    const uint64_t mark = g_s.machine->gemdos.hostJournalMark();
+    if (!mark || !Machine::stateWithMediaIdentity(state, size, id)) return;
+    if (g_s.journalMarks.insert_or_assign(id, mark).second) g_s.journalOrder.push_back(id);
+    while (g_s.journalOrder.size() > kJournalStatesMax) {
+        g_s.journalMarks.erase(g_s.journalOrder.front());
+        g_s.journalOrder.pop_front();
+    }
+}
+
 RETRO_API size_t retro_serialize_size(void) {
     if (!g_s.machine) return 0;
     if (const std::size_t stateBytes = g_s.machine->measureStateWithMedia()) {
@@ -4530,6 +4803,10 @@ RETRO_API bool retro_serialize(void* data, size_t size) {
     constexpr auto hostBytes = kAdapterBytes;
     if (!g_s.machine || !data || size <= hostBytes) return false;
     const MeasureCall measure(g_s.perf.save);
+    if (g_s.secondary) {             // l'instance produit des états : elle est la principale
+        g_s.secondary = false;
+        applyLiveOptions();
+    }
     // Anticipation à une instance : l'état ne quitte pas la session, la base du disque dur
     // (ce que les sessions d'avant y ont installé) n'y est que nommée. Ailleurs (retour
     // arrière, emplacements, netplay) elle suit, copiée droit dans le tampon du frontend.
@@ -4572,6 +4849,9 @@ RETRO_API bool retro_serialize(void* data, size_t size) {
     tail[sizeof(kTrayTag) - 1] = g_s.ejected;
     const uint32_t index = g_s.diskIndex < diskCount() ? g_s.diskIndex : UINT32_MAX;
     std::memcpy(tail + sizeof(kTrayTag), &index, sizeof(index));
+    g_s.serializedOnce = true;
+    g_s.secondaryMark = 0;
+    rememberJournalMark(bytes, total);
     return true;
 }
 
@@ -4622,6 +4902,74 @@ bool loadWithSavedWakeState(const uint8_t* data, std::size_t size) {
     return false;
 }
 
+// État refusé parce qu'il vient d'une autre ROM de TOS (EmuTOS intégré français de la
+// 0.7.8, autre pays installé…) : RetroArch ne dit que « échec ». Le dire au joueur, avec le
+// fichier installé qui le relirait s'il y en a un — l'option TOS le choisit. Seulement
+// pour une reprise demandée par le joueur : ni anticipation ni netplay.
+void explainForeignRom(const uint8_t* data, std::size_t size) {
+    unsigned ctx = RETRO_SAVESTATE_CONTEXT_NORMAL;
+    if (g_env(RETRO_ENVIRONMENT_GET_SAVESTATE_CONTEXT, &ctx) && ctx != RETRO_SAVESTATE_CONTEXT_NORMAL) return;
+    uint8_t mt;
+    uint32_t ram, rom;
+    uint16_t tos;
+    if (!Machine::stateWithMediaConfig(data, size, mt, ram, tos, rom) || rom == g_s.machine->romFingerprint()) return;
+    std::string match;
+    for (const auto& f : g_tosFiles) {
+        std::vector<uint8_t> image;
+        if (!readFile(firmwarePath(f), image)) continue;
+        // Même empreinte que Machine::romFingerprint (192 Ko décodés en $FC0000 au plus).
+        if (neost::crc32(image.data(), image.size()) == rom
+            || (image.size() > 0x30000u && neost::crc32(image.data(), 0x30000u) == rom)) {
+            match = f == "system:tos.img" ? "system/tos.img" : f;
+            break;
+        }
+    }
+    notify(match.empty()
+        ? neost::lr::L("State refused: it was saved with another TOS ROM",
+                       "État refusé : il a été pris avec une autre ROM de TOS")
+        : neost::lr::L("State saved with ", "État pris avec ") + match +
+              neost::lr::L(": choose it in the TOS option", " : le choisir dans l'option TOS"),
+        6000, RETRO_LOG_WARN);
+}
+
+// Empreinte d'une copie privée de dossier (« …/programs/img-<16 chiffres>/<nom> », cf.
+// privateFolder), vide pour un autre chemin. Les deux formes de séparateur : l'état peut
+// venir d'un autre système.
+std::string privateFolderKey(const std::string& path) {
+    std::vector<std::string> parts;
+    std::string part;
+    for (char ch : path + "/") {
+        if (ch != '/' && ch != '\\') { part += ch; continue; }
+        if (!part.empty()) parts.push_back(std::move(part));
+        part.clear();
+    }
+    for (std::size_t i = parts.size(); i-- > 0;) {
+        const std::string& k = parts[i];
+        if (i >= 1 && parts[i - 1] == "programs" && i + 1 < parts.size() && k.size() == 20 && k.compare(0, 4, "img-") == 0
+            && k.find_first_not_of("0123456789abcdef", 4) == std::string::npos)
+            return k;
+    }
+    return {};
+}
+
+// État repris sur un C: déplacé (GemdosHd::stateRebase) : deux copies privées d'empreintes
+// différentes n'ont pas le même contenu (autre version du dossier, un autre joueur qui a
+// d'autres fichiers). L'état se reprend, mais les fichiers hors de l'état diffèrent : en
+// netplay, les deux machines divergeront dès que le programme les lit. Le dire une fois.
+void noteOtherFolder(bool netplay) {
+    for (const auto& [from, to] : g_s.machine->gemdos.stateRebase()) {
+        const std::string was = privateFolderKey(from), now = privateFolderKey(to);
+        if (was.empty() || now.empty() || was == now || g_s.folderNotified == from) continue;
+        g_s.folderNotified = from;
+        logf(RETRO_LOG_WARN, "state taken with another copy of C: (%s, here %s)\n", from.c_str(), to.c_str());
+        notify(netplay ? neost::lr::L("Netplay: this C: folder differs from the host's; the game may desync",
+                                      "Netplay : ce dossier C: diffère de celui de l'hôte ; le jeu peut diverger")
+                       : neost::lr::L("State saved with other files in C: (folder changed); they stay as they are",
+                                      "État pris avec d'autres fichiers dans C: (dossier modifié) ; ils restent tels quels"),
+               8000, RETRO_LOG_WARN);
+    }
+}
+
 RETRO_API bool retro_unserialize(const void* data, size_t size) {
     if (!g_s.machine || !data) return false;
     const MeasureCall measure(g_s.perf.restore);
@@ -4636,7 +4984,47 @@ RETRO_API bool retro_unserialize(const void* data, size_t size) {
         logf(RETRO_LOG_WARN, "state refused: different floppy drive connections\n");
         return false;
     }
-    if (!g_s.machine->loadStateWithMedia(raw, size)
+    // Un état de la session : les fichiers de C: reviennent d'abord à son instant (la
+    // reprise vérifie ceux qu'il tient ouverts), puis l'état se charge ; refusé, ils
+    // reviennent au présent.
+    // Tranché avant les autres essais, qui peuvent reconstruire la Machine.
+    // Anticipation et netplay rejouent aussitôt les trames défaites : rien à garder. Une
+    // reprise ordinaire (emplacement d'état ou retour arrière, que RetroArch ne distingue
+    // pas : tous deux en NORMAL) ou de contexte inconnu peut venir du joueur : ce que le
+    // programme a écrit et qu'elle efface est d'abord copié dans saves/neost/undone (cf.
+    // GemdosHd::hostJournalRollback) ; sans ce dossier, les fichiers restent tels quels.
+    unsigned ctx = RETRO_SAVESTATE_CONTEXT_UNKNOWN;
+    const bool knownCtx = g_env(RETRO_ENVIRONMENT_GET_SAVESTATE_CONTEXT, &ctx);
+    const bool speculative = knownCtx && (ctx == RETRO_SAVESTATE_CONTEXT_RUNAHEAD_SAME_INSTANCE
+                                          || ctx == RETRO_SAVESTATE_CONTEXT_RUNAHEAD_SAME_BINARY
+                                          || ctx == RETRO_SAVESTATE_CONTEXT_ROLLBACK_NETPLAY
+                                          || ctx == RETRO_SAVESTATE_CONTEXT_SAME_INSTANCE_MANAGED);
+    const bool secondary = knownCtx && ctx == RETRO_SAVESTATE_CONTEXT_RUNAHEAD_SAME_BINARY && !g_s.serializedOnce;
+    if (secondary != g_s.secondary) {
+        // Une instance qui reçoit un état autrement redevient principale : applyLiveOptions
+        // rend alors à l'hôte la disquette entière (Fdc::persistDisk) et, à la fin, le calque.
+        g_s.secondary = secondary;
+        applyLiveOptions();
+    }
+    bool rolledBack = false;
+    {
+        uint64_t id = 0;
+        const auto known = Machine::stateWithMediaIdentity(raw, size, id) ? g_s.journalMarks.find(id)
+                                                                        : g_s.journalMarks.end();
+        rolledBack = known != g_s.journalMarks.end()
+                     && g_s.machine->gemdos.hostJournalRollback(known->second, !speculative);
+    }
+    const bool loaded = g_s.machine->loadStateWithMedia(raw, size);
+    if (rolledBack) g_s.machine->gemdos.hostJournalSettle(loaded);
+    if (rolledBack && loaded) {
+        const std::string kept = g_s.machine->gemdos.takeHostJournalKept();
+        if (!kept.empty() && kept != g_s.keptNotified) {
+            g_s.keptNotified = kept;
+            notify(neost::lr::L("Files the state took back were kept in ", "Fichiers défaits par l'état gardés dans ")
+                       + kept, 6000, RETRO_LOG_INFO);
+        }
+    }
+    if (!loaded
         && !loadWithSavedWakeState(raw, size)
         && !(undoRestartFor(raw, size) && g_s.machine->loadStateWithMedia(raw, size))
         && !loadWithListedCd(raw, size)
@@ -4644,6 +5032,7 @@ RETRO_API bool retro_unserialize(const void* data, size_t size) {
         if (g_s.machine) logf(RETRO_LOG_WARN, "state refused: %s\n", g_s.machine->lastStateError().c_str());
         if (g_s.machine && g_s.machine->lastLoadReset())
             notify(neost::lr::L("State refused; the machine was reset", "État refusé ; la machine a redémarré"), 5000, RETRO_LOG_WARN);
+        else if (g_s.machine) explainForeignRom(raw, size);
         return false;
     }
     const auto* bytes = static_cast<const uint8_t*>(data);
@@ -4684,6 +5073,10 @@ RETRO_API bool retro_unserialize(const void* data, size_t size) {
     readHostBlock(size >= kTrayBytes + kPacerBytes + kOskBytes + kInputBytes + kHostBytes
                       ? bytes + size - kTrayBytes - kPacerBytes - kOskBytes - kInputBytes - kHostBytes
                       : nullptr);
+    noteOtherFolder(knownCtx && ctx == RETRO_SAVESTATE_CONTEXT_ROLLBACK_NETPLAY);
+    // Une seconde instance n'a jamais sauvé : aucun point du journal ne la concerne
+    // (journalMarks ne se remplit qu'en sauvant), sa reprise n'a rien défait.
+    g_s.secondaryMark = secondary ? g_s.machine->gemdos.hostJournalMark() : 0;
     return true;
 }
 

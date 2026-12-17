@@ -62,10 +62,12 @@ go to the SCSI port; `.ide` images go to the IDE port.
 
 ## Drive sounds
 
-Copy NeoST's `roms/drivesound/epson_smd480l` folder to `system/neost/drivesound`
-to hear the drive: motor, head steps and seeks, recorded from a real Epson
-SMD-480L drive by Stefan jL (from STeem SSE, freeware; keep this credit when
-you pass the samples on). **Media → Drive sounds** turns them off and
+The zip puts the drive sounds in `system/neost/drivesound/epson_smd480l`: motor,
+head steps and seeks, recorded from a real Epson SMD-480L drive by Stefan jL and
+taken from Steem SSE (freeware). No licence is written for the samples
+themselves; keep this credit when you pass them on. If you build the core
+yourself, copy NeoST's `roms/drivesound/epson_smd480l` folder there.
+**Media → Drive sounds** turns them off and
 **Drive sound volume** sets their level. The drive stays silent while it is
 empty, and with run-ahead each step is heard once.
 
@@ -148,7 +150,7 @@ the content. Use two images, or an image and a GEMDOS folder. A playlist,
 program or archive that supplies its own hard disk or GEMDOS folder takes
 priority. **Installed hard disk access** defaults to writing disk images via private
 copies in `saves/neost/harddisks/` and protecting the GEMDOS folder. Choose
-**Protected** to block guest writes to both, or **Writable** to allow guest
+**Write protected** to block guest writes to both, or **Writable** to allow guest
 writes directly to the host GEMDOS folder as well.
 
 **CD audio.** Under **System → CD audio**, choose the CD drive's line out,
@@ -241,7 +243,7 @@ copy to start afresh from its original.
   80% to 120% while playing, including with adaptive framing.
   *Square pixels* follow the dimensions supplied by the core. *Fixed 4:3*
   keeps the same aspect through all resolutions.
-- **Sound.** **Audio** sets the volume of the YM2149 and of the STE's DMA sound
+- **Sound.** **Sound** sets the volume of the YM2149 and of the STE's DMA sound
   separately, and the stereo separation of the STE (lower it for headphones).
   **Audio sample rate** offers 11.025, 16, 22.05, 32, 44.1, 48 and 96 kHz.
   Reload the content to apply it. The default is 48 kHz.
@@ -252,6 +254,9 @@ copy to start afresh from its original.
   under a millisecond on a recent computer, and replays exactly: run-ahead,
   rewind and netplay work. It also carries what a game wrote on a protected
   (STX or IPF) floppy, so a high score saved on the disk rewinds with the game.
+  Files a program wrote on C: are outside the state: loading a state of the
+  same session takes them back to that moment, and what it removes is first
+  copied to `saves/neost/undone/` (a message says so).
 
 ## Controls
 
@@ -340,6 +345,12 @@ the same content and the same core options.
 A player who joins takes the host's state and stays in step, even though each
 keeps the floppies in their own save folder: NeoST finds its own copy of a disk
 by its name. Both need the same disk image under the same file name.
+
+A program started as C: is not in the state: its files stay on each player's
+computer. Both players need the same folder. NeoST warns when the two copies of
+C: were made from different contents ("this C: folder differs from the host's");
+it does not see files the game saved since the copy, so the game can still
+desync if one player has saves the other does not.
 
 **Touch screens.** With **Input → Touch moves the GEM pointer** (on by default
 on Android), a tap on the GEM desktop or in a GEM program puts the mouse pointer

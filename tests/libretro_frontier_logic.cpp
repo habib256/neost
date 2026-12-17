@@ -401,6 +401,13 @@ int testLogSink() {
           "a halted CPU is WARN");
     check(coreLogLevel("[state] Rejected: other machine\n", CoreLogLevel::Debug) == CoreLogLevel::Warn,
           "a rejected state is WARN, whatever the case");
+    check(coreLogLevel("[state] GEMDOS file restore refused; current session preserved\n", CoreLogLevel::Debug)
+              == CoreLogLevel::Warn, "a refused restore is WARN");
+    // Écritures perdues et fichiers de C: non rendus : « could not », sans autre mot d'échec.
+    check(coreLogLevel("[acsi] could not save changed sectors to x.hd\n", CoreLogLevel::Debug) == CoreLogLevel::Warn,
+          "lost hard disk writes are WARN");
+    check(coreLogLevel("[gemdos] host files could not be taken back to the state: kept as they were\n", CoreLogLevel::Debug)
+              == CoreLogLevel::Warn, "C: files not taken back is WARN");
     check(coreLogLevel("      The emulated machine is frozen until reset.\n", CoreLogLevel::Warn) == CoreLogLevel::Warn,
           "an indented line keeps the level of its head");
     check(static_cast<int>(CoreLogLevel::Warn) == RETRO_LOG_WARN && static_cast<int>(CoreLogLevel::Debug) == RETRO_LOG_DEBUG,

@@ -153,7 +153,7 @@ void Scc::resetFull(bool hw) {
 void Scc::reset() {
     trace_ = neost::env::get("NEOST_SCC_TRACE") != nullptr;
     // Le canal est sauvé en bloc : effacer aussi son bourrage pour un état déterministe.
-    std::memset(chn_, 0, sizeof(chn_));
+    std::memset(static_cast<void*>(chn_), 0, sizeof(chn_));   // octets bruts voulus (-Wclass-memaccess)
     resetFull(true);
 }
 

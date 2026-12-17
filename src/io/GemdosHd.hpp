@@ -24,12 +24,17 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #pragma once
+#include <chrono>
 #include <cstdint>
 #include <cstdio>
 #include <ctime>
+#include <deque>
+#include <filesystem>
 #include <functional>
 #include <map>
+#include <set>
 #include <string>
+#include <utility>
 #include <vector>
 #include "io/GemdosContent.hpp"
 
@@ -126,6 +131,42 @@ public:
     // cartouche. Traite l'appel et renvoie true (l'appelant le consomme en NOP).
     bool handleOpcode(uint16_t opcode);
 
+    // ---- Journal des écritures sur l'hôte (états d'une même session) ----------------
+    // Les fichiers hôtes sont hors de l'état : sans journal, une reprise (anticipation,
+    // retour arrière, retour en arrière du netplay) laissait sur l'hôte ce que les trames
+    // défaites y avaient écrit, et la trame rejouée l'écrivait une seconde fois (un ajout en
+    // fin de fichier doublé ou triplé, une relecture qui voyait le futur). Actif, le journal
+    // retient, entre deux points de reprise, l'état d'avant de chaque chemin touché (contenu,
+    // droits, date, attributs) et les renommages ; une reprise vers un point le restitue.
+    // Hors de l'état (l'hôte n'en a qu'une copie) ; borné (kJournal*) : au-delà, les points
+    // les plus anciens sont oubliés, et un fichier trop gros rend son intervalle irréversible.
+    // L'appelant (module libretro) associe chaque état produit à son point.
+    void setHostJournal(bool on);
+    // Point de reprise : l'hôte tel qu'il est maintenant. 0 sans journal.
+    uint64_t hostJournalMark();
+    // Rend aux chemins touchés depuis `mark` leur état d'alors. Faux, et rien de changé,
+    // si le point est inconnu ou oublié, ou si un intervalle est irréversible. Vrai : la
+    // reprise est en suspens jusqu'à hostJournalSettle.
+    // `keep` (reprise que le joueur a pu demander : emplacement d'état, retour arrière,
+    // contexte inconnu) : un contenu que le programme a écrit et que la reprise effacerait
+    // est d'abord copié sous le dossier de setHostJournalKeep ; sans ce dossier, ou si la
+    // copie échoue, rien n'est défait (faux). Sans `keep` (anticipation, netplay) : rien
+    // n'est gardé, les trames défaites seront rejouées.
+    bool hostJournalRollback(uint64_t mark, bool keep = false);
+    // Dossier des copies de secours : <dir>/<nom du dossier monté>/<AAAAMMJJ-HHMMSS>/<chemin>,
+    // hors de C: (le programme ne les voit pas). Vide : aucune copie, donc aucune reprise `keep`.
+    void setHostJournalKeep(const std::string& dir) { journalKeepRoot_ = dir; }
+    // Dossier où la dernière reprise `keep` a copié un fichier, puis vide.
+    std::string takeHostJournalKept() { return std::exchange(journalKept_, std::string()); }
+    // `loaded` : l'état s'est chargé, la reprise tient. Sinon l'hôte revient à l'instant
+    // d'avant hostJournalRollback.
+    void hostJournalSettle(bool loaded);
+
+    // Racines de lecteur que la dernière reprise a déplacées (dossier inscrit dans l'état →
+    // dossier monté, même nom ; cf. serialize). Le module libretro y lit l'empreinte de deux
+    // copies privées pour dire qu'un C: diffère de celui de l'état (netplay, mise à jour).
+    const std::vector<std::pair<std::string, std::string>>& stateRebase() const { return stateRebase_; }
+
     // A39 (2026-08-28) — auto-test du BAC À SABLE : monte un dossier temporaire et
     // vérifie qu'une table de noms GEMDOS hostiles reste SOUS la racine. Même forme
     // que Shifter::glueSelfTest (verdict par code de sortie, détail sur stderr) ;
@@ -190,6 +231,8 @@ private:
     };
     EmuDrive emudrives_[MAX_HARDDRIVES];
     int      nDrives_ = 0;        // nombre d'entrées emudrives_ peuplées
+    bool     partitioned_ = false; // dossier monté fait de sous-dossiers C, D… (cf. initDrives)
+    std::vector<std::pair<std::string, std::string>> stateRebase_;   // cf. stateRebase
 
     struct FileHandle {
         bool  used = false;
@@ -297,6 +340,50 @@ private:
     // préservée, pas de conversion de jeu de caractères. trace_ activé par la
     // variable d'environnement NEOST_GEMDOS_TRACE (débogage).
     GemdosContent content_;       // contenu des fichiers ouverts (garde des états), hors de l'état
+
+    // Journal des écritures (cf. setHostJournal). Une entrée : l'état d'un chemin avant
+    // sa première modification dans l'intervalle, ou un renommage (`to` non vide).
+    struct JournalEntry {
+        std::string path, to;
+        bool existed = false, dir = false;
+        std::vector<uint8_t> data;
+        std::filesystem::file_time_type mtime{};
+        std::filesystem::perms perms = std::filesystem::perms::none;
+        uint8_t extra = 0;
+    };
+    struct JournalInterval {
+        uint64_t mark = 0;
+        bool broken = false;                 // un chemin n'a pas pu être retenu
+        std::size_t bytes = 0;
+        std::vector<JournalEntry> entries;
+        std::set<std::string> touched;
+    };
+    static constexpr std::size_t kJournalFileMax = 4u << 20;     // un fichier retenu au plus
+    static constexpr std::size_t kJournalBytesMax = 64u << 20;   // tout le journal
+    static constexpr std::size_t kJournalIntervalsMax = 1u << 16;
+    bool journalOn_ = false;
+    bool journalApplying_ = false;           // restitution d'un rétablissement : rien à retenir
+    std::deque<JournalInterval> journal_;
+    std::vector<JournalInterval> journalUndone_;   // reprise en suspens (hostJournalSettle)
+    uint64_t journalPending_ = 0;
+    std::size_t journalBytes_ = 0;
+    // Chemins dont le contenu vient du programme (et non d'une restitution) : seuls ceux-là
+    // sont copiés avant d'être effacés par une reprise `keep`. Un retour arrière qui traverse
+    // plusieurs points ne copie ainsi que le présent, une fois.
+    std::set<std::string> journalFresh_, journalFreshBefore_;
+    bool journalRewinding_ = false;          // restitution d'une reprise en cours
+    std::string journalKeepRoot_, journalKeepDir_, journalKept_, journalKeepEpisode_;
+    std::chrono::steady_clock::time_point journalKeepLast_{};
+    std::uintmax_t journalKeepBytes_ = 0;                     // copié dans l'épisode en cours
+    static constexpr std::chrono::seconds kJournalKeepGap{2};
+    static constexpr std::size_t kJournalKeepFolders = 32;   // épisodes gardés par dossier monté
+    static constexpr std::uintmax_t kJournalKeepBytes = 256u << 20;   // par épisode, et les anciens ensemble
+    bool journalKeep(const std::string& host);
+    void journalTouch(const std::string& host);
+    void journalRename(const std::string& from, const std::string& to);
+    bool journalRestore(const JournalEntry& e);
+    void journalTrim();
+    void journalClear();
 
     bool writeProtect_ = false;
     bool hostTime_     = false;

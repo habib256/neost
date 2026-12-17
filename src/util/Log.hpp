@@ -21,9 +21,17 @@
 
 #include <atomic>
 #include <cstdarg>
+#include <cstdio>
 #include <string>
 
-#if defined(__GNUC__) || defined(__clang__)
+// MinGW : « printf » y désigne le format du CRT de Microsoft (ms_printf), qui ignore %zu et
+// %Lg ; mais en C++, libstdc++ pose __USE_MINGW_ANSI_STDIO=1 et std::vsnprintf (util/Log.cpp)
+// est celui de MinGW, au format GNU (C99). __MINGW_PRINTF_FORMAT nomme le format que
+// vsnprintf suit vraiment ([D] mingw-w64 stdio.h:273-284 @ 14.0.0) : les 84 avertissements
+// -Wformat de la construction MinGW étaient faux, l'affichage juste.
+#if defined(__MINGW32__) && defined(__MINGW_PRINTF_FORMAT)
+#define NEOST_PRINTF_FMT(f, a) __attribute__((format(__MINGW_PRINTF_FORMAT, f, a)))
+#elif defined(__GNUC__) || defined(__clang__)
 #define NEOST_PRINTF_FMT(f, a) __attribute__((format(printf, f, a)))
 #else
 #define NEOST_PRINTF_FMT(f, a)

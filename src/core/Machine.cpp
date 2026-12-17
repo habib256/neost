@@ -500,7 +500,8 @@ uint64_t Machine::dspCycleAt(int64_t t) const {
     dspAtU_ = u; dspAtQ_ = q; dspAtR_ = r;
     const uint64_t x = uint64_t(r) * uint64_t(kDspOscHz);
 #if defined(__SIZEOF_INT128__)
-    uint64_t f = uint64_t((static_cast<unsigned __int128>(x) * dspAtInv_) >> 64);
+    __extension__ typedef unsigned __int128 U128;   // extension GCC/Clang (-Wpedantic)
+    uint64_t f = uint64_t((static_cast<U128>(x) * dspAtInv_) >> 64);
     if (x - f * uint64_t(hz) >= uint64_t(hz)) ++f;
 #else
     const uint64_t f = x / uint64_t(hz);   // MSVC, cibles 32 bits : la division
@@ -2801,6 +2802,17 @@ bool Machine::stateWithMediaConfig(const uint8_t* data, std::size_t n, uint8_t& 
     std::memcpy(&tos, st + 11, 2);
     std::memcpy(&rom, st + 18, 4);
     if (wakeState) *wakeState = wakeStateFromFlags(st[13]);
+    return true;
+}
+
+bool Machine::stateWithMediaIdentity(const uint8_t* data, std::size_t n, uint64_t& id) {
+    const uint8_t* st; const uint8_t* media; uint32_t len; std::size_t mediaLen;
+    std::string why;
+    if (!splitMediaState(data, n, st, len, media, mediaLen, why) || len < kStateHeaderSize) return false;
+    uint32_t stCrc, mediaCrc;
+    std::memcpy(&stCrc, st + kStateCrcOffset, 4);
+    std::memcpy(&mediaCrc, media + mediaLen, 4);
+    id = (uint64_t(stCrc) << 32 | mediaCrc) ^ (uint64_t(len) * 0x9E3779B97F4A7C15ULL);
     return true;
 }
 

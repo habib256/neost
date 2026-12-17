@@ -52,7 +52,17 @@ references Casso @ 2d899adf (MIT), as recorded in the imported sources.
 EmuTOS source: https://emutos.sourceforge.io/ — the exact version shipped here is the
 one named in the ROM's own banner (Options ▸ ROM in the interface, or `--version`).
 Its sources are available from that site. The libretro module embeds the
-unmodified `etos192fr.img`, `etos256fr.img` and `etos512us.img` images as firmware.
+unmodified `etos192uk.img`, `etos256uk.img` and `etos512us.img` images as firmware.
+
+Floppy drive sounds (`roms/drivesound/`)
+----------------------------------------
+`epson_smd480l/*.wav` were recorded from a real Epson SMD-480L drive by Stefan jL and
+come from the drive sounds of Steem SSE (https://sourceforge.net/projects/steemsse/),
+which its documentation calls freeware. They ship as data files in the desktop, web and
+libretro packages, unmodified, with this credit. No licence written for the samples
+themselves has been found: neither in this repository nor in the Steem SSE sources
+(svn trunk, read on 2026-12-17; the source code there is GPLv3). `basic/*.wav` come
+from the same Steem SSE folder, under the same terms.
 
 Atari TOS images
 ----------------

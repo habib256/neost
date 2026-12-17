@@ -4546,7 +4546,7 @@ bool Fdc::recreateMediaFile(const MediaCopy& copy, std::string* created) {
     fs::create_directories(p.parent_path(), ec);
     // Un fichier apparu depuis exists() appartient à son créateur. Il ne doit
     // être ni écrasé ici, ni effacé si le deuxième lecteur refuse l'état.
-    FILE* out = neost::u8::fopen(copy.path.c_str(), "wbx");
+    FILE* out = neost::u8::fopenNew(copy.path);   // exclusif, msvcrt compris (cf. Utf8Io.hpp)
     if (!out) return fs::exists(p, ec);
     const bool written = std::fwrite(file.data(), 1, file.size(), out) == file.size();
     if (std::fclose(out) != 0 || !written) {
