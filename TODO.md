@@ -885,11 +885,19 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   (2) Conversion Spectrum 512 : 320 × 199, trois palettes de 16 par ligne, la couleur permise dépend de x (même règle que
   `tools/run_spec512_truth.py`). Choisir les 48 entrées ligne par ligne, diffuser l'erreur, repasser tant que le résultat
   s'améliore. Enregistrer en `.SPU`, puis `.SPC`.
+  **Aucun pavé ni carré** : jamais de palette partagée entre lignes, ni de zone de couleurs interdites autour d'une
+  bascule. Contrôle : écart à l'original après léger flou, et aucune rupture aux positions des bascules.
   (3) Affichage : la RAM ne suffit pas, un programme doit changer la palette au cycle près. Fabriquer une disquette
   amorçable avec l'image et un afficheur écrit pour NeoST (repris de `neostmegademo/Spectrum.s`), et la démarrer dans la
   machine après confirmation. Dans l'éditeur, montrer le décodage.
   (4) Plus tard : retoucher l'image avec la contrainte des palettes. Clôture : image convertie, affichée par le vrai
   programme dans NeoST sur ST et STE, 0 pixel d'écart avec le décodage.
+- **NeoST Megademo : refaire les neuf illustrations** · P1 ⭘ — pavés de couleur et carrés noirs (signalé par l'auteur le
+  2026-12-18). Cause : `neostmegademo/gallery.py` partage ses palettes entre quatre lignes, découpe l'image en trois
+  zones et interdit presque toutes les couleurs près des bascules, sans tramage. Reprendre le convertisseur Spectrum 512
+  du Paint editor, une palette par ligne. Essai sur l'image du cube : écart de 12,8 à 3,3 (moyenne quadratique sur 255,
+  flou d'un pixel), simulation, pas encore affichée par le ST. Coût : environ 14 Ko de palettes de plus par image ;
+  vérifier la place sur la disquette, la durée des lectures et l'afficheur.
 - **Workstation installable depuis l'application** · P1 ⭘ — dans un paquet, la fenêtre *Install Workstation* demande une
   commande du dossier source, avec Python et mtools : sans issue pour qui a téléchargé NeoST. (1) Bouton **Install** sans
   terminal : un disque de départ livré dans le paquet, comme `ocean.img.gz` sur la page web (licences dans
