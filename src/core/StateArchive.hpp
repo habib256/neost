@@ -118,13 +118,12 @@ public:
         if (n == 0) return;
         // Mesure (sizing_) : p peut être nul. Ailleurs, n octets sans tampon ne sont jamais
         // voulus (et GCC 16 ne voit pas que n > 0 suppose un tampon : -Wnonnull).
-        if (!p && !sizing_) { ok_ = false; return; }
+        if (sizing_) { written_ += n; return; }
+        if (!p) { ok_ = false; return; }
         if (loading_) {
             if (n > static_cast<size_t>(inEnd_ - in_)) { ok_ = false; return; }
             std::memcpy(p, in_, n);
             in_ += n;
-        } else if (sizing_) {
-            written_ += n;
         } else if (out_) {
             const uint8_t* c = static_cast<const uint8_t*>(p);
             out_->insert(out_->end(), c, c + n);
