@@ -13,6 +13,7 @@ Demarre
     move.w #$2700,sr
     bsr SauveSysteme
     clr.b $fffffa09.w
+    bsr CoupeIkbd
     bclr #3,$fffffa17.w
     move.b #2,$ffff820a.w
     lea $ffff8201.w,a0
@@ -33,6 +34,7 @@ StopMusic
     rts
 exit
     jsr StopVol
+    bsr RendIkbd
     move.l usp,sp
     bsr RendSysteme
     move.w #$2300,sr

@@ -1,6 +1,6 @@
 # NeoST Megademo
 
-Une démo pour [NeoST](https://habib256.github.io/neost/) et un hommage aux créateurs de la scène Atari ST et STE. Durée de 10 min 20 s à 50 Hz à partir du premier logo. La lecture reprend automatiquement. Espace revient au bureau GEM.
+Une démo pour [NeoST](https://habib256.github.io/neost/) et un hommage aux créateurs de la scène Atari ST et STE. Durée de 10 min 20 s à 50 Hz à partir du premier logo. La lecture reprend automatiquement. Espace revient au bureau GEM. La souris et les joysticks sont coupés par l’IKBD pendant la démo, puis rendus au bureau ; chaque VBL vide le tampon du clavier, de sorte qu’un paquet de souris ne passe pas pour Espace et qu’Espace n’est pas écrasé par un autre octet. La sortie rend aussi le vecteur du timer C, même au milieu d’une lecture, et la lecture coupe ce timer sous IPL 7 : coupé au moment où le 68000 le prend, il laissait le MFP sans réponse au cycle d’acquittement (vecteur 24, MC68901 § 2.2.2).
 
 ## Lecture
 
@@ -48,7 +48,7 @@ NeoST Megademo est une création originale de VERHILLE Arnaud. Les groupes et le
 
 ## Moteur et musique
 
-Sequence.s compte 31 008 interruptions verticales, dont neuf interludes de 576 trames chacun (11,52 s hors préparation), et pilote le timer B pour ouvrir la bordure basse. spectacle.c dessine les scènes en fonction du temps écoulé. La cadence de calcul varie selon la complexité. Les changements de tableau prennent effet à la prochaine image prête. Le ciel et les sprites sont préparés pendant le logo. La partition longue de « Courant ascendant » utilise les trois voix du YM2149, avec un passage plus doux à 0:15 et un fondu final. Les scènes partagent trois pages de 39 936 octets. Les sections du programme décompressé totalisent 943 834 octets. Le PRG compressé occupe 241 872 octets.
+Sequence.s compte 31 008 interruptions verticales, dont neuf interludes de 576 trames chacun (11,52 s hors préparation), et pilote le timer B pour ouvrir la bordure basse. spectacle.c dessine les scènes en fonction du temps écoulé. La cadence de calcul varie selon la complexité. Les changements de tableau prennent effet à la prochaine image prête. Le ciel et les sprites sont préparés pendant le logo. La partition longue de « Courant ascendant » utilise les trois voix du YM2149, avec un passage plus doux à 0:15 et un fondu final. Les scènes partagent trois pages de 39 936 octets. Les sections du programme décompressé totalisent 943 916 octets. Le PRG compressé occupe 241 960 octets.
 
 worlds.py engendre le panorama et une projection polaire du vortex au moment de la compilation. Le ST dessine le cube avant de composer le reflet en décalant la lecture des lignes à chaque image. Le timer B assombrit les teintes sous l’horizon. Les particules utilisent cinq tailles de halos alignés au pixel. Les trois animaux sont décrits plus bas. Le mouvement dans le vortex combine une déformation des lignes et un cycle de douze couleurs.
 
@@ -60,7 +60,7 @@ Les illustrations vol.png, auto.png et cosmos.png ont été générées avec Ope
 
 Les illustrations supplémentaires ont été générées avec OpenAI pour ce projet, dans les deux planches depart.png et retour.png. Les neuf images occupent quatre cylindres chacune. Les sept premières sont précédées chacune d’un cylindre de textures du cube. Cette organisation évite de lire les textures au démarrage et limite les déplacements de tête pendant le spectacle. Les cylindres 33 à 75 sont réservés à GALERIE.DAT sur la disquette de 720 Kio. show.sh vérifie les emplacements et les octets après assemblage. En cas de lecture défectueuse, une photo est masquée et une erreur de texture interrompt le spectacle avant la décompression du cube.
 
-Les volets se ferment pendant la lecture. La préparation est prévue sur 336 trames par transition illustrée. La troisième page accueille les palettes intermédiaires. Le fondu se déroule sur les deux extrémités de chaque illustration. Le noir est maintenu jusqu’à la prise en compte de l’adresse de la nouvelle page. Un lecteur plus lent peut décaler la musique.
+Les volets se ferment pendant la lecture. La préparation est prévue sur 336 trames par transition illustrée. La troisième page accueille les palettes intermédiaires. Le fondu se déroule sur les deux extrémités de chaque illustration. Le noir est maintenu jusqu’à la prise en compte de l’adresse de la nouvelle page. Un lecteur plus lent peut décaler la musique. Essai avec 0,4 s de plus par piste (une lecture de 502 trames au lieu de 322) : l’écran reste noir jusqu’à la fin de la lecture, la musique continue, l’image paraît entière et les tableaux suivants prennent le retard. Avec un lecteur normal, la boucle dure exactement 31 008 trames à partir de la deuxième.
 
 Les 4 800 octets de palettes suivent les plans dans une page vidéo. Le compteur de la scène est suspendu, le YM continue. Le logo, les fontes et les vues du cube sont décompressés successivement dans le cache partagé sans nouvel accès au disque. Les sources PNG restent sur la machine de développement.
 

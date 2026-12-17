@@ -47,7 +47,7 @@ The web page offers this demo from its own copy. After a new build, refresh it:
 cp 'out/NeoST Megademo.st' '../disks/etalons/demos/NeoST Megademo - NeoST (ST 1MB).st'
 ```
 
-Run `./verify.sh ..` with the parent NeoST headless build and local tos104uk.img and tos162uk.img. Allow at least 1.5 GiB free for temporary screenshots and sound. This refreshes the contact sheets in tests/. The separate six-second road measurement is recorded in the historical log.
+Run `./verify.sh ..` with the parent NeoST headless build and local tos104uk.img and tos162uk.img. Allow at least 1.5 GiB free for temporary screenshots and sound. This refreshes the contact sheets in tests/. The separate six-second road measurement is recorded in the historical log. It ends with `sortie.sh`, which also runs alone (`sh sortie.sh .. [disk]`): Space during a picture read must give the timer C back to TOS, fast mouse moves must not end the demo, and Space must still work while the mouse moves.
 
 ## Source map
 
@@ -62,7 +62,7 @@ Run `./verify.sh ..` with the parent NeoST headless build and local tos104uk.img
 | Lettering and credits | Bandeau.s, Forge.s, forge.py, lettering.py, scroll.txt, references.txt |
 | Music | Replay.s, flight_music.py |
 | Images and disk layout | gallery.py, show.sh, pack.py, unpack.s |
-| Build and regression tests | build.sh, compile.sh, verify.sh, check.py |
+| Build and regression tests | build.sh, compile.sh, verify.sh, check.py, sortie.sh |
 
 Keep this project separate from emulator code. Keep the photograph attribution in VERSION-10MIN.md.
 

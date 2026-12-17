@@ -253,11 +253,8 @@ Vertical
     endc
 .son
     jsr JoueVol
-    btst #0,$fffffc00.w
-    beq.s .fin
-    move.b $fffffc02.w,d0
-    cmp.b #$39,d0
-    beq SortieFinale
+    jsr LitClavier
+    bne SortieFinale
 .fin
     movem.l (sp)+,d0-d7/a0-a6
     rte

@@ -150,8 +150,15 @@ Projection
     clr.l (a1)+
     dbra d0,.vide
 .lu
+    ; Couper le timer C sous IPL 7. Effacé dans IERB pendant que le 68000 prend
+    ; déjà son interruption, il laisse le MFP sans requête au cycle IACK : le
+    ; processeur prend alors le vecteur 24 (MC68901 § 2.2.2) et le TOS termine
+    ; le programme, vecteurs détournés encore en place.
+    move.w sr,-(sp)
+    or.w #$0700,sr
     bclr #5,$fffffa09.w
     move.l AncienC,$114.w
+    move.w (sp)+,sr
 .montre
     ; La troisième page reste hors affichage jusqu’au prochain tableau.
     ; Elle reçoit les palettes intermédiaires, calculées une seule fois.
@@ -309,10 +316,8 @@ rang set rang+1
     endr
 .son
     jsr JoueVol
-    btst #0,$fffffc00.w
-    beq.s .fin
-    cmp.b #$39,$fffffc02.w
-    beq SortieFinale
+    jsr LitClavier
+    bne SortieFinale
 .fin
     subq.w #1,Duree
     bne.s .rte

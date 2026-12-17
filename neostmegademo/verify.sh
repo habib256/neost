@@ -22,3 +22,5 @@ for model in st ste; do
         --frames 2450 --shot-every 7 "$work/$model/cube/f"
 done
 python3 check.py "$work/st" "$work/ste"
+# Sortie par Espace et clavier (souris rapide, Espace pendant une lecture).
+sh sortie.sh "$neo"
