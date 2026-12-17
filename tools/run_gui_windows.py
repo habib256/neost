@@ -209,18 +209,23 @@ CASES = {
                      + palette("reset button") + ["wait 20", "state paint-reset"],
                      ["[paint] stroke line:", "[paint] undo: ", "[paint] redo: ", "[paint] lock $",
                       "[paint] open at $", "History cleared"], []),
+    # Bandes Spectrum 512 : la palette change à chaque ligne, l'éditeur prévient.
+    "paint-raster": (["key ctrl+alt+o", "wait 400"] + palette("open paint editor") + ["wait 20", "state paint-raster"],
+                     ["[open]"], []),
 }
 # Cas lancés sur une autre ROM ou avec une variable d'environnement.
 CASE_ROM = {name: "roms/etos192uk.img" for name in ("wakestate-st", "wakestate-ws1", "wakestate-config", "wakestate-state",
                                                     "wakestate-tos-st-page", "wakestate-rewind-reset",
                                                     "wakestate-broken-state")}
 CASE_ENV = {"wakestate-ws1": {"NEOST_WS": "1"}}
+# Disquette ouverte par Ctrl+Alt+O (disks/etalons/), cuddly_demos.msa sinon.
+CASE_DISK = {"paint-raster": "spec512_bands.st"}
 # Configuration lue au lieu de --no-config (le modèle par défaut est le ST, même sous EmuTOS 256 Ko).
 CASE_CFG = {"wakestate-ste": "machine=ste\nuiVersion=5\n", "wakestate-ste-page": "machine=ste\nuiVersion=5\n",
             "wakestate-tos-st-page": "machine=ste\nuiVersion=5\n",
             "wakestate-switch-keeps-setting": "machine=ste\nuiVersion=5\n"}
 # Trames émulées, en temps réel : les parcours longs d'abord nommés, 420 pour les autres.
-FRAMES = {"paint-editor": 900, "rewind-timeline": 700, "wakestate-state": 900, "wakestate-rewind-reset": 1300, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
+FRAMES = {"paint-editor": 900, "paint-raster": 700, "rewind-timeline": 700, "wakestate-state": 900, "wakestate-rewind-reset": 1300, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
           "record-video": 520, "game-setup": 650, "saved-game-setup": 520, "mounted-media-lock": 520,
           # Le rendu logiciel sous Xvfb peut présenter moins de trames que l’Atari en 4K.
           "interface-zoom": 1200}
@@ -280,9 +285,10 @@ def run(gui, name, commands, expected, forbidden):
                 (cwd / "roms").mkdir()
                 shutil.copy(ROOT / "roms" / "etos256uk.img", cwd / "roms")
             args[:2] = [str(Path(gui).resolve()), str(ROOT / ROM)]
-        disk = disk_dir / "opened_a.msa"             # une copie : l'émulateur écrit dans l'image montée
-        shutil.copy(ROOT / "disks" / "etalons" / "cuddly_demos.msa", disk)
-        second = shutil.copy(disk, disk.with_name("opened_b.msa"))
+        source = ROOT / "disks" / "etalons" / CASE_DISK.get(name, "cuddly_demos.msa")
+        disk = disk_dir / ("opened_a" + source.suffix)  # une copie : l'émulateur écrit dans l'image montée
+        shutil.copy(source, disk)
+        second = shutil.copy(disk, disk.with_name("opened_b" + source.suffix))
         if name == "mounted-media-lock":
             Path(second).chmod(0o400)
         if name == "saved-game-setup":
@@ -322,6 +328,8 @@ def run(gui, name, commands, expected, forbidden):
     errors += [f"présent : {t}" for t in forbidden if t in log]
     if name == "paint-editor":
         errors += paint_checks(log)
+    if name == "paint-raster" and paint_states(log).get("paint-raster", {}).get("palwarn") != "1":
+        errors.append("rasters de palette non signalés")
     print(("ÉCHEC " if errors else "OK    ") + name + "".join(f"\n      {e}" for e in errors[:6]))
     return not errors
 
@@ -372,6 +380,8 @@ def paint_checks(log):
     fb = st["paint-from-bitmap"]
     if fb["follow"] != "1" or fb["open"] != "1":
         e.append("Open in Paint editor : l'éditeur ne suit pas l'écran du Bitmap explorer")
+    if any(st[t]["palwarn"] != "0" for t in ("paint-before", "paint-running")):
+        e.append("palette signalée changeante sur le bureau du TOS")
     if st["paint-reset"]["undo"] != "0" or st["paint-reset"]["redo"] != "0":
         e.append("reset : l'historique n'est pas vidé")
     return e
