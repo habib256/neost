@@ -102,7 +102,7 @@ private:
     // Tampon de transfert de l'Operand CIR ($10-$13) : les transferts > 4
     // octets bouclent sur la même fenêtre, octet par octet, poids fort d'abord.
     uint8_t  buf_[96] = {};                // max : FMOVEM des 8 registres (8×12)
-    uint8_t  pad1_ = 0;                    // 279 : → int aligné sur 4 (cf. pad0_)
+    [[maybe_unused]] uint8_t pad1_ = 0;                  // 279 : → int aligné sur 4 (cf. pad0_)
 public:
     // Le FPU n'a pas de serialize() : Bus le copie en bloc (POD). Cette garde permet
     // au Bus de valider les index APRÈS restauration sans changer le format du
@@ -115,11 +115,11 @@ public:
 private:
     int      bufLen_ = 0, bufPos_ = 0;
     bool     bufIn_  = false;              // true = on attend des octets du CPU
-    uint8_t  pad2_[3] = {};                // 289..291 : bool → enum aligné sur 4 (cf. pad0_)
+    [[maybe_unused]] uint8_t pad2_[3] = {};               // 289..291 : bool → enum aligné sur 4 (cf. pad0_)
     enum class After { None, GenOp, MoveOutDone, CtrlIn, MovemIn, RestoreIn };
     After    after_  = After::None;        // quoi faire une fois le tampon plein/vidé
     uint16_t cmd_    = 0;                  // mot de commande en cours
-    uint8_t  pad3_[2] = {};                // 298..299 : uint16 → int aligné sur 4 (cf. pad0_)
+    [[maybe_unused]] uint8_t pad3_[2] = {};               // 298..299 : uint16 → int aligné sur 4 (cf. pad0_)
 
     // ---- Décodage / exécution ----
     void command(uint16_t cmd);            // écriture du Command CIR
