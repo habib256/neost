@@ -190,6 +190,7 @@ void cancelStroke(Machine& m) {
     if (P.tool == kPencil || P.tool == kEraser) {
         GuiMemory mem(m, false);
         History::revert(mem, P.stroke);
+        P.previewDirty = true;               // groupes déjà notés au tracé : l'aperçu se refait
     }
     P.drawing = false;
     P.stroke = Stroke{};
