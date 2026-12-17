@@ -24,7 +24,9 @@ with open("out/GALERIE.DAT","wb") as f:
     cube=cube.ljust(64512,b"\0")
     for pos,k in enumerate(('ART1','vol','auto','ART3','ART4','ART5','cosmos','ART6','ART7')):
         if pos<7:f.write(cube[pos*9216:(pos+1)*9216])
-        f.write(Path(f"out/{k}.PIC").read_bytes()+bytes(64))
+        pic=Path(f"out/{k}.PIC").read_bytes()
+        assert len(pic)==36864
+        f.write(pic)
 END
 mcopy -i "$disk" out/GALERIE.DAT ::
 python3 - <<'END'
@@ -34,5 +36,5 @@ cube=Path('out/faces.lz').read_bytes()
 assert b"".join(img[k*9216:(k+1)*9216] for k in range(33,68,5))[:len(cube)]==cube
 for pos,k in enumerate(('ART1','vol','auto','ART3','ART4','ART5','cosmos','ART6','ART7')):
     offset=(34+5*pos if pos<7 else 40+4*pos)*9216
-    assert img[offset:offset+36800]==Path(f"out/{k}.PIC").read_bytes()
+    assert img[offset:offset+36864]==Path(f"out/{k}.PIC").read_bytes()
 END

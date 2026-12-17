@@ -35,6 +35,14 @@ StopMusic
 exit
     jsr StopVol
     bsr RendIkbd
+    ifd SHOW
+    ; L'écran du TOS a porté les illustrations : le rendre vide.
+    move.l $44e.w,a0
+    move.w #7999,d0
+.efface
+    clr.l (a0)+
+    dbra d0,.efface
+    endc
     move.l usp,sp
     bsr RendSysteme
     move.w #$2300,sr

@@ -113,12 +113,36 @@ Projection
     lsl.w #3,d7
     add.w #80,d7
 .photo
+    ; Les deux premières pistes en fin de page dos : palettes compactées et fin
+    ; des bits. Les six autres vont droit dans l'écran du TOS, lignes 1 à 173.
+    ; Les préparations se glissent entre deux pistes, pendant que le lecteur
+    ; attend le secteur 1 de la suivante (moins d'un tour chacune).
+    clr.w PhotoPerdue
     move.l dos,a5
-    moveq #7,d6
-    bsr.s .lit
+    lea Tampon(a5),a5
+    moveq #1,d6
+    bsr .lit
     tst.w d0
-    bne.s .echec
-    bra.s .lu
+    bne .echec
+    move.w d7,-(sp)
+    bsr Prepare512
+    move.w (sp)+,d7
+    move.l $44e.w,a5
+    lea 160(a5),a5
+    moveq #0,d6
+    bsr .lit
+    tst.w d0
+    bne .echec
+    move.l a5,-(sp)
+    move.w d7,-(sp)
+    bsr Sombres512
+    move.w (sp)+,d7
+    move.l (sp)+,a5
+    moveq #4,d6
+    bsr .lit
+    tst.w d0
+    bne .echec
+    bra .lu
 .lit
 .piste
     move.w #9,-(sp)
@@ -143,12 +167,8 @@ Projection
 .retour
     rts
 .echec
-    ; Ne jamais interpréter des données partielles comme des palettes.
-    move.l dos,a1
-    move.w #9199,d0
-.vide
-    clr.l (a1)+
-    dbra d0,.vide
+    ; Ne jamais montrer des données partielles : l'image reste noire.
+    st PhotoPerdue
 .lu
     ; Couper le timer C sous IPL 7. Effacé dans IERB pendant que le 68000 prend
     ; déjà son interruption, il laisse le MFP sans requête au cycle IACK : le
@@ -160,33 +180,33 @@ Projection
     move.l AncienC,$114.w
     move.w (sp)+,sr
 .montre
-    ; La troisième page reste hors affichage jusqu’au prochain tableau.
-    ; Elle reçoit les palettes intermédiaires, calculées une seule fois.
-    move.l reserve,a0
-    move.l a0,Nuancier
-    move.l dos,a1
-    lea 32000(a1),a1
-    move.w #2399,d7
-.degrade
-    move.w (a1)+,d0
-    move.w d0,d1
-    and.w #$666,d1
-    lsr.w #1,d1
-    move.w d1,d2
-    and.w #$222,d2
-    lsr.w #1,d2
-    clr.w (a0)
-    move.w d2,4800(a0)
-    move.w d1,d3
-    sub.w d2,d3
-    move.w d3,9600(a0)
-    move.w d1,14400(a0)
-    sub.w d1,d0
-    move.w d0,19200(a0)
-    add.w d2,d0
-    move.w d0,24000(a0)
-    addq.l #2,a0
-    dbra d7,.degrade
+    ; Les deux niveaux clairs vont dans la page fermée par les volets.
+.volets
+    tst.w Rideau
+    bne.s .clairs
+    stop #$2300
+    bra.s .volets
+.clairs
+    move.l dos,a0
+    move.l reserve,a1
+    move.l dos,a3
+    lea BLOC(a3),a3
+    move.l face,a4
+    lea BLOC(a4),a5
+    bsr Clairs
+    lea Niveaux,a0
+    move.l reserve,d0
+    move.l d0,(a0)+
+    add.l #BLOC,d0
+    move.l d0,(a0)+
+    move.l dos,d0
+    add.l #BLOC,d0
+    move.l d0,(a0)+
+    move.l face,d0
+    move.l d0,(a0)+
+    add.l #BLOC,d0
+    move.l d0,(a0)+
+    move.l dos,(a0)
 .pause
     cmp.w #576,Attente
     bhi.s .pause
@@ -202,7 +222,6 @@ TopC
     addq.l #1,$4ba.w
     rte
 
-Nuancier dc.l 0
 Rideau dc.w 0
 ; Fermer les volets par rangées symétriques pendant la lecture. Le VBL
 ; écrit sur la page figée avant le début de la zone visible.
@@ -252,68 +271,36 @@ Rayon
     move.w Attente,d0
     cmp.w Duree,d0
     bne.s .image
-    move.l dos,d0
-    move.l reserve,dos
-    move.l face,reserve
-    move.l d0,face
+    ; Première trame : l'écran du TOS porte l'illustration, prise en compte à la
+    ; trame suivante. Le noir tient jusque-là.
+    move.l $44e.w,d0
     lsr.l #8,d0
     lea $ffff8201.w,a0
     movep.w d0,0(a0)
     bsr Noir
     bra .son
 .image
-    move.l face,a0
-    lea 32000(a0),a0
     move.w #576,d0
     sub.w Duree,d0
     cmp.w Duree,d0
     bls.s .index
     move.w Duree,d0
 .index
+    ; Fondu : six niveaux de quatre trames à chaque extrémité. Au niveau 0, les
+    ; registres restent nuls depuis Noir ou depuis la bordure du bas.
     lsr.w #2,d0
+    beq.s .son
+    tst.w PhotoPerdue
+    bne.s .son
     cmp.w #6,d0
-    bhs.s .plein
-    move.l Nuancier,a0
-    mulu #4800,d0
-    adda.l d0,a0
-.plein
-    lea $ffff8240.w,a1
-    clr.w (a1)
-    lea $ffff8209.w,a2
-    moveq #49,d7
-
-    moveq #0,d0
-    moveq #16,d1
-.sync
-    move.b (a2),d0
-    beq.s .sync
-    sub.w d0,d1
-    lsl.w d1,d0
-    rept 72
-    nop
-    endr
-.bloc
-rang set 0
-    rept 4
-    rept 3
-    movem.l (a0)+,d0-d6/a4
-    movem.l d0-d6/a4,(a1)
-    rept 4
-    nop
-    endr
-    endr
-    iflt rang-3
-    lea -96(a0),a0
-    nop
-    nop
-    nop
-    else
-    nop
-    nop
-    dbra d7,.bloc
-    endc
-rang set rang+1
-    endr
+    bls.s .niveau
+    moveq #6,d0
+.niveau
+    subq.w #1,d0
+    lsl.w #2,d0
+    lea Niveaux,a0
+    move.l 0(a0,d0.w),a4
+    bsr Affiche512
 .son
     jsr JoueVol
     jsr LitClavier
@@ -328,6 +315,146 @@ rang set rang+1
 .rte
     movem.l (sp)+,d0-d7/a0-a6
     rte
+
+; Palettes d'une illustration : 199 lignes de 48 mots puis 16 mots nuls (BLOC
+; octets). Le fondu en garde six jeux : les niveaux 1 à 5 puis les couleurs.
+BLOC equ 199*96+32
+; Les deux dernières pistes lues finissent la page dos.
+Tampon equ Ecart-9216
+; Place des palettes compactées en tête des pistes lues (gallery.py).
+FLUX equ 9216-(31840-6*4608)
+Niveaux ds.l 6
+PhotoPerdue dc.w 0
+
+; Après les deux premières pistes : ligne 0 vide et fin des bits dans l'écran du
+; TOS, palettes complètes au début de la page dos. Rien dans la page affichée.
+Prepare512
+    move.l $44e.w,a1
+    moveq #39,d0
+.haut
+    clr.l (a1)+
+    dbra d0,.haut
+    move.l $44e.w,a1
+    lea 160+6*4608(a1),a1
+    move.l dos,a0
+    adda.l #Tampon+FLUX,a0
+    move.w #(31840-6*4608)/4-1,d0
+.bits
+    move.l (a0)+,(a1)+
+    dbra d0,.bits
+    move.l dos,a0
+    lea Tampon(a0),a0
+    move.l dos,a1
+    bra Palettes512
+; Puis, après la piste suivante, les niveaux sombres.
+Sombres512
+    move.l dos,a0
+    move.l reserve,a1
+    lea BLOC(a1),a2
+    move.l dos,a3
+    lea BLOC(a3),a3
+    bra Sombres
+
+; Décompacter les palettes. A0 : flux, A1 : sortie (BLOC octets).
+; Flux : un mot, décalage des octets depuis le début du flux ; puis des bits par
+; mots longs, poids fort d'abord ; puis un octet par couleur, rrrgggbb, dont le
+; dernier bit du bleu suit dans les bits. Ligne 1 : les 45 couleurs (les
+; registres 0, 16 et 32 restent noirs). Lignes suivantes : un bit par registre,
+; 1 si sa couleur change, suivi alors de la couleur.
+Palettes512
+    move.w (a0)+,d0
+    lea -2(a0,d0.w),a2
+    move.l #$80000000,d5
+    moveq #2,d6
+.premiere
+    clr.w (a1)+
+    moveq #14,d7
+.registre
+    bsr.s .couleur
+    dbra d7,.registre
+    dbra d6,.premiere
+    move.w #197,d4
+.ligne
+    moveq #2,d6
+.palette
+    clr.w (a1)+
+    moveq #14,d7
+.suivant
+    add.l d5,d5
+    bne.s .lu
+    move.l (a0)+,d5
+    addx.l d5,d5
+.lu
+    bcs.s .change
+    move.w -96(a1),(a1)+
+    dbra d7,.suivant
+    dbra d6,.palette
+    dbra d4,.ligne
+    bra.s .fond
+.change
+    bsr.s .couleur
+    dbra d7,.suivant
+    dbra d6,.palette
+    dbra d4,.ligne
+.fond
+    moveq #7,d0
+.nul
+    clr.l (a1)+
+    dbra d0,.nul
+    rts
+.couleur
+    moveq #0,d0
+    move.b (a2)+,d0
+    move.w d0,d1
+    and.w #$e0,d1
+    lsl.w #3,d1
+    move.w d0,d2
+    and.w #$1c,d2
+    lsl.w #2,d2
+    or.w d2,d1
+    and.w #3,d0
+    add.l d5,d5
+    bne.s .bit
+    move.l (a0)+,d5
+    addx.l d5,d5
+.bit
+    addx.w d0,d0
+    or.w d1,d0
+    move.w d0,(a1)+
+    rts
+
+; Niveaux du fondu, deux couleurs par mot long, sans retenue entre composantes.
+; A0 : couleurs c. Sorties : A1 c/4, A2 c/2 - c/4, A3 c/2.
+Sombres
+    move.l #$06660666,d6
+    move.l #$02220222,d5
+    move.w #BLOC/4-1,d7
+.long
+    move.l (a0)+,d0
+    and.l d6,d0
+    lsr.l #1,d0
+    move.l d0,(a3)+
+    move.l d0,d1
+    and.l d5,d1
+    lsr.l #1,d1
+    move.l d1,(a1)+
+    sub.l d1,d0
+    move.l d0,(a2)+
+    dbra d7,.long
+    rts
+; A0 : c, A1 : c/4, A3 : c/2. Sorties : A4 c - c/2, A5 c - c/2 + c/4.
+Clairs
+    move.w #BLOC/4-1,d7
+.long
+    move.l (a0)+,d0
+    sub.l (a3)+,d0
+    move.l d0,(a4)+
+    add.l (a1)+,d0
+    move.l d0,(a5)+
+    dbra d7,.long
+    rts
+
+    include "Ligne512.s"
 
 Noir
     lea $ffff8240.w,a1

@@ -7,6 +7,26 @@ scenes=[('title', 8), ('portrait', 25), ('art1', 45), ('flight', 66), ('coral', 
 # Les solides pleins ont décalé de 1008 trames tout ce qui suit le papillon.
 AJOUT=1008
 scenes=[(n,t+AJOUT/50 if n in ('art5','tunnel','cosmos','overscan','art6','cube','art7','credits') else t) for n,t in scenes]
+def rendu(nom):
+    """Image attendue d'une illustration : décodage de out/NOM.SPU par la règle du
+    format, que Ligne512.s reproduit (regle.py). Niveaux ST 0 à 7 par composante."""
+    import struct
+    donnees=Path('out/'+nom+'.SPU').read_bytes()
+    mots=struct.unpack('>16000H',donnees[:32000])
+    palettes=struct.unpack('>9552H',donnees[32000:])
+    sortie=bytearray()
+    for y in range(199):
+        for x in range(320):
+            g=mots[(y+1)*80+(x>>4)*4:(y+1)*80+(x>>4)*4+4]
+            c=sum((g[p]>>(15-(x&15))&1)<<p for p in range(4))
+            x1=10*c+(-5 if c&1 else 1)
+            v=palettes[y*48+c+(16 if x>=x1 else 0)+(16 if x>=x1+160 else 0)]
+            sortie+=bytes((v>>8&7,v>>4&7,v&7))
+    return bytes(sortie)
+ILLUSTRATIONS={'art1':'ART1','vol':'vol','auto':'auto','art3':'ART3','art4':'ART4','art5':'ART5',
+               'cosmos':'cosmos','art6':'ART6','art7':'ART7'}
+ATTENDU={}
+
 def inspect(root,model):
     frames=sorted(root.glob('f*.ppm'))
     def label(f):
@@ -35,10 +55,20 @@ def inspect(root,model):
             assert shot(t+4).tobytes()==a.tobytes(),(model,name,'duration')
             assert a.tobytes() not in vues,(model,name,'duplicate')
             vues.add(a.tobytes())
+            # Chaque pixel est celui du convertisseur : 48 couleurs par ligne, à la
+            # position que donne la règle du format .SPU.
+            nom=ILLUSTRATIONS[name]
+            if nom not in ATTENDU:ATTENDU[nom]=rendu(nom)
+            vue=bytes(v//34 for v in a.crop((48,39,368,238)).tobytes())
+            faux=sum(1 for i in range(0,len(vue),3) if vue[i:i+3]!=ATTENDU[nom][i:i+3])
+            assert faux==0,(model,name,faux,'pixels')
             if name=='cosmos':
-                # Vérifier la partie gauche du boîtier sur toute sa hauteur.
-                for _,(r,g,b) in a.crop((120,51,133,129)).getcolors(65536):
-                    assert r==g and 0<=b-r<=34,(model,'monitor',r,g,b)
+                # Partie gauche du boîtier, sur toute sa hauteur : un gris, à peine
+                # bleuté comme l'original, sans point coloré (niveaux ST). Le liseré
+                # cyan de l'original, au coin (72, 12) de l'image, reste hors cadre.
+                for _,col in a.crop((121,52,133,129)).getcolors(65536):
+                    r,g,b=(v//34 for v in col)
+                    assert abs(r-g)<=1 and 0<=b-min(r,g)<=2,(model,'monitor',col)
                 a.crop((48,38,368,238)).save('tests/1040-'+model+'.png')
             print(model,name,colors,'colors')
         else:assert changed,(model,name)
