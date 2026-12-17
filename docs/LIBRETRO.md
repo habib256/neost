@@ -552,6 +552,21 @@ GitLab du dépôt et son `.gitlab-ci.yml` (précédent : hatariB, miroir
   git.libretro.com : iOS et tvOS sont compilés ici (SDK 26.2, sans avertissement, 25
   exports), macOS x86_64 à 10.15 aussi, Windows par `x86_64-w64-mingw32-g++` 16.2 ; Linux et
   Android sont bâtis par la CI GitHub (Android : configuration vérifiée ici avec le NDK 27).
+- **Simulation des modèles** (2026-12-17, `git clone` neuf sans sous-modules, sous un chemin
+  à espace et accent, seule option `-DNEOST_LIBRETRO_ONLY=ON`, lignes `cmake` des modèles
+  reprises telles quelles) : macOS arm64, macOS x86_64 (`minos 10.15`), iOS 13, tvOS 13
+  (`RelWithDebInfo`, `-DIOS`), Android arm64 (NDK 27.2 au lieu de 29, API 21,
+  `c++_static`), Windows (mingw-w64 16.2 UCRT au lieu de l'image MXE) : tous bâtis, **aucun
+  avertissement** (Android en avait 1, MinGW 84 puis 5). Non simulés : les images Linux de
+  libretro (GCC exact de `aarch64-ubuntu:latest` non vérifié), ni l'image MXE elle-même.
+- **Windows, CRT** : l'image `libretro-build-mxe-win-cross-cores:gcc16` cible
+  `x86_64-w64-mingw32.static` ; ses paquets MXE lient en principe `msvcrt.dll` [F] (à
+  vérifier dans l'image ; la CI GitHub, elle, bâtit en UCRT64). D'où : pas de mode `x` de
+  `fopen` (UCRT seul, `u8::fopenNew`), et le format des journaux vérifié comme le lit le
+  `vsnprintf` de MinGW (`__MINGW_PRINTF_FORMAT`, `util/Log.hpp` : en C++, libstdc++ pose
+  `__USE_MINGW_ANSI_STDIO=1`, donc `%zu` s'affiche juste avec l'un ou l'autre CRT ; les 84
+  avertissements `-Wformat` étaient faux). Noms de fichiers : `u8::widen` passe par la page
+  ANSI ce qui n'est pas de l'UTF-8 (`MB_ERR_INVALID_CHARS`), cas `gemdos_high_byte_names`.
 - **`-DNEOST_LIBRETRO_ONLY=ON`** : `neost_core` et `neost_libretro` seuls (ni SDL2, GLFW,
   GUI, ALSA, sockets, exécutables d'essai, ni téléchargement) ; implique `NEOST_PIC` et
   `NEOST_BUILD_LIBRETRO`. La CI GitHub, `package_libretro.sh` et
