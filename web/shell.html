@@ -43,19 +43,26 @@
          margin: 0; font-size: 1.35rem; font-weight: 700; letter-spacing: 0.02em; }
     .sub { color: var(--muted); font-size: 0.8rem; margin-top: 0.35rem; }
 
-    /* --- Le « moniteur » : bezel autour du canvas ------------------------- */
+    /* --- Le « moniteur » : bezel autour de l'écran ------------------------ */
     #monitor {
       background: linear-gradient(180deg, #2b2b33, #1d1d24);
       border: 1px solid var(--border); border-radius: 14px;
       padding: 14px 14px 10px; box-shadow: 0 12px 40px rgba(0,0,0,0.5);
       width: min(96vw, 760px);
     }
-    #bezel {
-      background: #000; border-radius: 6px; overflow: hidden;
-      border: 1px solid #000; position: relative;
+    /* #bezel est l'élément mis en plein écran (rien hors de lui ne s'y affiche) ; #stage
+       porte son contenu : l'image (#screen), la barre des modes (#fsBar) et le pupitre des
+       commandes tactiles (#deck). */
+    #bezel { position: relative; }
+    /* Cadre du glisser-déposer AUTOUR de l'image (page normale). En plein écran, aucun
+       cadre : il longerait l'image ; le dépôt marche sans lui. */
+    #bezel.dragover { outline: 3px dashed var(--accent); outline-offset: 3px; }
+    html.fs #bezel.dragover { outline: none; }
+    #stage { position: relative; display: flex; flex-direction: column; }
+    #screen {
+      background: #000; border-radius: 6px; overflow: hidden; border: 1px solid #000;
       display: flex; align-items: center; justify-content: center;
     }
-    #bezel.dragover { outline: 3px dashed var(--accent); outline-offset: -6px; }
     /* Le cœur donne au canvas les dimensions de l'image active. Le navigateur
        ajuste ensuite son affichage à la place disponible en conservant le ratio. */
     #canvas {
@@ -63,80 +70,195 @@
       width: 100%; height: auto; max-height: 78vh; object-fit: contain;
       outline: none;
     }
-    #bezel:fullscreen { border-radius: 0; border: 0; }
-    /* max-height: none INDISPENSABLE : sans lui, le plafond 78vh de #canvas (pensé pour le
-       fenêtré) restait actif en plein écran, et l'image n'occupait que 78 % de la hauteur de
-       l'écran (signalé sur Mac le 2026-11-18). Même règle que le repli immersif. */
-    #bezel:fullscreen #canvas { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    #bezel:fullscreen { background: #000; }
     /* Plein écran « immersif » : repli CSS quand l'élément ne peut pas passer en plein
        écran (Safari sur iPhone n'a pas l'API pour un autre élément qu'une vidéo). */
     #bezel.immersive {
-      position: fixed; inset: 0; z-index: 50; border-radius: 0; border: 0;
+      position: fixed; inset: 0; z-index: 50; background: #000;
       width: 100vw; height: 100vh; height: 100dvh;
     }
-    #bezel.immersive #canvas { width: 100%; height: 100%; max-height: none; object-fit: contain; }
     html.immersive, html.immersive body { overflow: hidden; }
-    /* Barre flottante du plein écran : clavier, joystick, sortie (pas d'Échap sur iOS). */
-    #fsBar {
-      display: none; position: absolute; z-index: 60; gap: 0.4rem;
-      top: max(0.6rem, env(safe-area-inset-top)); right: max(0.6rem, env(safe-area-inset-right));
-    }
-    html.touch #bezel:fullscreen #fsBar, html.touch #bezel.immersive #fsBar { display: flex; }
-    #fsBar button { background: rgba(34,34,43,0.75); padding: 0.35rem 0.6rem; }
+    /* max-height: none INDISPENSABLE : sans lui, le plafond 78vh de #canvas (pensé pour le
+       fenêtré) restait actif en plein écran, et l'image n'occupait que 78 % de la hauteur de
+       l'écran (signalé sur Mac le 2026-11-18). html.fs : vrai plein écran ou repli immersif. */
+    html.fs #stage { display: block; width: 100%; height: 100%; }
+    html.fs #screen { width: 100%; height: 100%; border-radius: 0; border: 0; }
+    html.fs #canvas { width: 100%; height: 100%; max-height: none; object-fit: contain; }
 
-    /* --- Commandes tactiles (dans #bezel : visibles aussi en plein écran) ---- */
+    /* --- Barre des modes : Mouse | Joystick | Keyboard, plein écran, sortie ------- */
+    #fsBar { display: none; align-items: center; gap: 0.4rem; margin-top: 8px; }
+    html.touch #fsBar, html.deck-on #fsBar { display: flex; }
+    html.fs:not(.fs-ui) #fsBar { display: none; }
+    .seg {
+      display: flex; flex: 1 1 auto; min-width: 0; border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+    }
+    .seg button {
+      flex: 1 1 0; min-width: 0; min-height: 44px; border: 0; border-radius: 0; margin: 0;
+      background: var(--panel2); padding: 0 0.3rem; font-size: 0.85rem; white-space: nowrap;
+    }
+    .seg button + button { border-left: 1px solid var(--border); }
+    .seg button[aria-pressed="true"] { background: var(--on); color: #fff; font-weight: 600; }
+    .barbtn { min-width: 44px; min-height: 44px; padding: 0 0.7rem; font-size: 0.85rem; }
+    #fsCtl { display: none; }
+    html.fs #fsCtl { display: flex; }
+    #fsEnter { display: none; }
+    html.touch:not(.fs) #fsEnter { display: inline-block; }
+    /* Sur écran tactile, le plein écran passe par la barre des modes, et la capture de la
+       souris (Pointer Lock) n'a pas de sens. */
+    html.touch #btnFullscreen, html.touch #btnMouseCapture { display: none; }
+
+    /* Logo du plein écran tactile (image de l'en-tête, recopiée par le script) : jamais sur
+       l'image du ST, ne capte aucun geste. */
+    #fsLogo {
+      display: none; align-items: center; gap: 0.3rem; pointer-events: none; flex: none;
+      color: var(--muted); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.02em; opacity: 0.85;
+    }
+    #fsLogo img { width: 28px; height: 28px; }
+    #fsLogo span { display: none; }
+    html.fs-ui #fsLogo { display: flex; order: -1; }
+    @media (min-width: 400px) { html.fs-ui.port #fsLogo span { display: inline; } }
+    html.fs-ui.land #fsLogo { position: absolute; right: calc(var(--r-x) + var(--x-w, 44px) + 6px); top: calc(var(--sa-t) + 14px); }
+    html.fs-ui.land.logo-word #fsLogo span { display: inline; }
+    html.fs-ui.land.logo-off #fsLogo { display: none; }
+
+    /* --- Pupitre des commandes tactiles (sous l'image, jamais dessus) -------------- */
     .touchui { touch-action: none; user-select: none; -webkit-user-select: none;
-               -webkit-touch-callout: none; }
+               -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+    /* Hors des commandes, un geste défile la page (page normale). */
+    #fsBar, #deck { touch-action: pan-y; }
     .touchbtn {
-      background: rgba(34,34,43,0.55); color: var(--text); border: 1px solid rgba(120,120,140,0.6);
-      border-radius: 10px; font-size: 0.9rem; font-weight: 600;
+      background: rgba(34,34,43,0.85); color: var(--text); border: 1px solid rgba(120,120,140,0.6);
+      border-radius: 12px; font-size: 1rem; font-weight: 600; padding: 0;
     }
-    .touchbtn.down { background: rgba(87,217,163,0.55); }
-    #mouseBtns { display: none; }
-    #mouseBtns.open { display: block; }
-    /* Ancrés à l'écran (#bezel, position: relative), pas à la fenêtre : en fenêtré, au
-       milieu de la fenêtre ils tombaient sur les contrôles de la page. */
-    #mouseBtns button {
-      position: absolute; z-index: 55; top: 50%; transform: translateY(-50%);
-      width: 3.6rem; height: min(5.5rem, 45%);
+    .touchbtn.down { background: rgba(87,217,163,0.55); border-color: #57d9a3; }
+    #deck { display: none; margin-top: 8px; }
+    html.deck-on #deck { display: block; }
+    .panel { display: none; }
+    .panel.open { display: flex; }
+    #mousePanel { flex-direction: column; gap: 8px; height: 13.5rem; }
+    #mousePad {
+      flex: 1 1 auto; min-height: 0; border: 1px dashed rgba(120,120,140,0.7); border-radius: 12px;
+      background: rgba(34,34,43,0.5); color: var(--faint); font-size: 0.78rem;
+      display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 1rem;
     }
-    /* Immersif avec clavier ou joystick ouvert : l'image monte en haut, les commandes
-       occupent le bas. (Le vrai plein écran dessine l'image lui-même, centrée.) */
-    html.overlays #bezel.immersive #canvas { object-position: 50% 0; }
-    #mouseL { left: max(0.5rem, env(safe-area-inset-left)); }
-    #mouseR { right: max(0.5rem, env(safe-area-inset-right)); }
-    #joyOverlay {
-      display: none; position: fixed; z-index: 55; left: 0; right: 0;
-      bottom: calc(var(--kbd-h, 0px) + max(0.8rem, env(safe-area-inset-bottom)));
-      padding: 0 max(1rem, env(safe-area-inset-left)) 0 max(1rem, env(safe-area-inset-right));
-      justify-content: space-between; align-items: flex-end; pointer-events: none;
-    }
-    #joyOverlay.open { display: flex; }
+    #mouseBtns { display: flex; gap: 10px; height: 64px; flex: 0 0 auto; }
+    #mouseBtns button { flex: 1 1 0; font-size: 1.2rem; }
+    #joyOverlay { height: 14rem; gap: 8px; }
+    #joyZone, #joyBtns { position: relative; flex: 1 1 0; min-width: 0; border-radius: 12px; }
+    #joyZone { background: rgba(34,34,43,0.3); }
     #joyPad {
-      position: relative; width: 9rem; height: 9rem; border-radius: 50%; pointer-events: auto;
-      background: rgba(34,34,43,0.45); border: 2px solid rgba(120,120,140,0.6);
+      position: absolute; border-radius: 50%; pointer-events: none;
+      background: rgba(34,34,43,0.6); border: 2px solid rgba(140,140,160,0.7);
     }
+    #joyPad.active { border-color: #57d9a3; }
     #joyKnob {
-      position: absolute; left: 50%; top: 50%; width: 3.4rem; height: 3.4rem; margin: -1.7rem;
-      border-radius: 50%; background: rgba(200,200,215,0.55); pointer-events: none;
+      position: absolute; left: 50%; top: 50%; width: 40%; height: 40%; transform: translate(-50%, -50%);
+      border-radius: 50%; background: rgba(200,200,215,0.6); pointer-events: none;
     }
-    #joyBtns { display: flex; gap: 0.7rem; align-items: flex-end; pointer-events: auto; }
-    #joyBtns button { width: 4.6rem; height: 4.6rem; border-radius: 50%; }
-    #joyFire { width: 5.6rem !important; height: 5.6rem !important; }
+    #joyBtns button { position: absolute; }
+    #joyFire, #joy2 { border-radius: 50%; }
+    #joyFire { font-size: 1.05rem; background: rgba(120,40,40,0.75); }
+    #joy2 { font-size: 1.1rem; background: rgba(40,60,120,0.75); }
+    #joySpace { font-size: 0.8rem; border-radius: 22px; }
+    #joyFire.down, #joy2.down { background: rgba(87,217,163,0.6); }
     #kbdOverlay {
-      display: none; position: fixed; z-index: 56; left: 0; right: 0; bottom: 0;
-      padding: 0.3rem max(0.3rem, env(safe-area-inset-right)) max(0.3rem, env(safe-area-inset-bottom))
-               max(0.3rem, env(safe-area-inset-left));
-      background: rgba(26,26,33,0.88); border-top: 1px solid var(--border);
+      flex-direction: column; padding: 3px; background: rgba(26,26,33,0.95);
+      border: 1px solid var(--border); border-radius: 10px;
     }
-    #kbdOverlay.open { display: block; }
-    .krow { display: flex; gap: 0.18rem; margin: 0.18rem auto; max-width: 980px; }
+    .kset { display: none; }
+    #kbdOverlay:not(.compact) .kset.full,
+    #kbdOverlay.compact:not(.l2) .kset.c1,
+    #kbdOverlay.compact.l2 .kset.c2 { display: block; }
+    .krow { display: flex; gap: 3px; margin: 3px auto; max-width: 980px; }
     .krow button {
-      flex: 1 1 0; min-width: 0; padding: 0.55rem 0; font-size: clamp(0.6rem, 2.6vw, 0.85rem);
+      flex: 1 1 0; min-width: 0; height: var(--key-h, 2.3rem); padding: 0;
+      font-size: clamp(0.66rem, 2.8vw, 0.9rem);
       background: #2a2a33; border: 1px solid #3a3a46; border-bottom-width: 3px; border-radius: 5px;
       overflow: hidden; white-space: nowrap;
     }
+    .krow .kgap { flex: 1 1 0; visibility: hidden; }
     .krow button.down, .krow button.armed { background: var(--on); border-color: #3f7a5c; }
+    .krow button.layer { background: #33405e; }
+    #kbdOverlay.compact { --key-h: 44px; padding: 3px 1px; }
+    #kbdOverlay.compact .krow { gap: 1px; margin: 4px auto; }
+    #kbdOverlay.compact .krow button { font-size: clamp(0.66rem, 3.6vw, 0.9rem); }
+
+    /* --- Plein écran tactile : disposition calculée par layoutTouch() -------------
+       Variables posées par le script : --img-* (image), --bar-h et --deck-y (portrait),
+       --l-x, --l-w, --r-x, --r-w (marges du paysage), --sa-* (zones sûres de l'encoche). */
+    #saProbe {
+      position: fixed; visibility: hidden; pointer-events: none; left: 0; top: 0;
+      padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+               env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    }
+    html.fs-ui #screen {
+      position: absolute; left: var(--img-x); top: var(--img-y);
+      width: var(--img-w); height: var(--img-h);
+    }
+    /* Portrait : barre fine en haut, image pleine largeur, pupitre dessous. */
+    html.fs-ui.port #fsBar {
+      position: absolute; left: 0; right: 0; top: 0; height: var(--bar-h); margin: 0;
+      padding: var(--sa-t) calc(var(--sa-r) + 6px) 0 calc(var(--sa-l) + 6px);
+    }
+    html.fs-ui.port #deck {
+      position: absolute; left: 0; right: 0; top: var(--deck-y); bottom: 0; margin: 0;
+      padding: 0 calc(var(--sa-r) + 8px) calc(var(--sa-b) + var(--deck-pb)) calc(var(--sa-l) + 8px);
+      display: flex; flex-direction: column;
+    }
+    html.fs-ui.port .panel.open { flex: 1 1 auto; height: auto; min-height: 0; }
+    html.fs-ui.port #mouseBtns { height: 76px; }
+    html.fs-ui.port #kbdOverlay.open { flex: 0 0 auto; margin-top: auto; }
+    /* Clavier compact : 10 colonnes de 28 px au moins dès 320 px, marges réduites. */
+    html.fs-ui.port.mode-kbd #deck { padding-left: calc(var(--sa-l) + 4px); padding-right: calc(var(--sa-r) + 4px); }
+    /* Paysage : image au centre, commandes dans les marges gauche et droite. */
+    html.fs-ui.land #fsBar, html.fs-ui.land #deck, html.fs-ui.land #mousePanel.open,
+    html.fs-ui.land #joyOverlay.open, html.fs-ui.land #mouseBtns {
+      position: static; height: 0; margin: 0; padding: 0; border: 0;
+    }
+    html.fs-ui.land #modeSel {
+      position: absolute; left: var(--l-x); top: calc(var(--sa-t) + 6px); width: min(var(--l-w), 150px);
+      flex-direction: column; flex: none;
+    }
+    html.fs-ui.land .seg button { min-height: 44px; font-size: 0.75rem; }
+    html.fs-ui.land .seg button + button { border-left: 0; border-top: 1px solid var(--border); }
+    html.fs-ui.land.sel-row #modeSel { flex-direction: row; width: min(var(--l-w), 330px); }
+    html.fs-ui.land.sel-row .seg button + button { border-top: 0; border-left: 1px solid var(--border); }
+    html.fs-ui.land #fsCtl { position: absolute; right: var(--r-x); top: calc(var(--sa-t) + 6px); }
+    html.fs-ui.land #mousePad { display: none; }
+    html.fs-ui.land #mouseL, html.fs-ui.land #mouseR {
+      position: absolute; top: var(--btn-y); height: var(--btn-h); flex: none;
+    }
+    html.fs-ui.land #mouseL { left: var(--l-x); width: var(--l-w); }
+    html.fs-ui.land #mouseR { right: var(--r-x); width: var(--r-w); }
+    html.fs-ui.land #joyZone, html.fs-ui.land #joyBtns {
+      position: absolute; top: var(--zone-y); bottom: calc(var(--sa-b) + 4px); flex: none;
+    }
+    html.fs-ui.land #joyZone { left: var(--sa-l); width: calc(var(--l-w) + 12px); }
+    html.fs-ui.land #joyBtns { right: var(--sa-r); width: calc(var(--r-w) + 12px); }
+    html.fs-ui.land #kbdOverlay.open {
+      position: absolute; left: 0; right: 0; bottom: 0; height: auto; border-radius: 0;
+      padding: 2px calc(var(--sa-r) + 4px) calc(var(--sa-b) + 2px) calc(var(--sa-l) + 4px);
+    }
+    html.fs-ui.land #kbdOverlay.open .krow { margin: 2px auto; }
+
+    /* --- Téléphone, page normale : en-tête compact, image le plus haut possible ---- */
+    @media (max-width: 600px) and (pointer: coarse), (max-height: 500px) and (pointer: coarse) {
+      body { padding: 0 0.4rem 1.5rem; }
+      header { margin: 0.35rem 0 0.35rem; }
+      h1 { font-size: 1.05rem; }
+      h1 img { width: 26px; height: 26px; }
+      .sub { display: none; }
+      #monitor { width: 100%; padding: 5px 5px 6px; border-radius: 10px; }
+      #play, details, #controls { width: 100%; }
+      #screenbar { gap: 0.4rem; }
+      #status { flex: 1 1 100%; order: -1; }
+    }
+    /* Téléphone en paysage : l'image tient dans la hauteur, la barre des modes juste dessous. */
+    @media (max-height: 500px) and (pointer: coarse) {
+      #monitor { width: 100%; }
+      #canvas { max-height: calc(100vh - 110px); max-height: calc(100dvh - 110px); }
+    }
     /* Sélecteurs de fichier : seulement là où l'on ne peut pas déposer un fichier. */
     .touch-only { display: none !important; }
     html.touch .touch-only { display: inline-block !important; }
@@ -149,6 +271,8 @@
     #status { flex: 1; font-size: 0.8rem; color: var(--muted);
               white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     #status.ok { color: var(--accent2); }
+    /* Téléchargements en cours (fichiers de la page, cf. neostFiles) : hors de l'écran du ST. */
+    #netStatus { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
     .badge {
       font-size: 0.72rem; color: var(--text); background: var(--panel2);
       border: 1px solid var(--border); border-radius: 999px; padding: 0.15rem 0.6rem;
@@ -223,29 +347,51 @@
 
   <div id="monitor">
     <div id="bezel">
-      <canvas id="canvas" tabindex="0" oncontextmenu="event.preventDefault()" onauxclick="event.preventDefault()"></canvas>
-      <!-- Tout ce qui suit est DANS #bezel, l'élément mis en plein écran : hors de lui,
-           rien ne s'affiche en plein écran. -->
-      <div id="fsBar">
-        <button type="button" id="fsKbd" title="Atari ST keyboard">⌨ Keyboard</button>
-        <button type="button" id="fsJoy" title="Touch joystick">Joystick</button>
-        <button type="button" id="fsExit" title="Leave full screen">✕</button>
-      </div>
-      <div id="mouseBtns" class="touchui">
-        <button type="button" class="touchbtn" id="mouseL" title="Left mouse button, held">L</button>
-        <button type="button" class="touchbtn" id="mouseR" title="Right mouse button, held">R</button>
-      </div>
-      <div id="joyOverlay" class="touchui">
-        <div id="joyPad" title="Joystick: slide your finger, eight directions"><div id="joyKnob"></div></div>
-        <div id="joyBtns">
-          <button type="button" class="touchbtn" id="joySpace" title="Space bar">SPACE</button>
-          <button type="button" class="touchbtn" id="joyFire" title="Fire">FIRE</button>
+      <!-- Tout est DANS #bezel, l'élément mis en plein écran : hors de lui, rien ne
+           s'affiche en plein écran. Les commandes tactiles sont posées AUTOUR de l'image
+           (#screen), jamais dessus. Pas d'attribut title ici : une infobulle du navigateur
+           se poserait sur l'image ; aria-label porte la description. -->
+      <div id="stage">
+        <div id="screen">
+          <canvas id="canvas" tabindex="0" oncontextmenu="event.preventDefault()" onauxclick="event.preventDefault()"></canvas>
+        </div>
+        <div id="fsBar" class="touchui">
+          <div id="modeSel" class="seg" role="group" aria-label="Touch controls">
+            <button type="button" data-mode="mouse" aria-pressed="false" aria-label="Touch mouse: drag to move, tap to click, two-finger tap for a right click; L and R hold a button">Mouse</button>
+            <button type="button" data-mode="joy" aria-pressed="false" aria-label="Touch joystick: pad, FIRE, second button and SPACE">Joystick</button>
+            <button type="button" data-mode="kbd" aria-pressed="false" aria-label="Atari ST keyboard">Keyboard</button>
+          </div>
+          <div id="fsLogo" aria-hidden="true"><img alt="" width="28" height="28"><span>NeoST</span></div>
+          <button type="button" class="barbtn primary" id="fsEnter" aria-label="Full screen">⛶ Full screen</button>
+          <div id="fsCtl"><button type="button" class="barbtn" id="fsExit" aria-label="Leave full screen">✕</button></div>
+        </div>
+        <div id="deck">
+          <div id="mousePanel" class="panel">
+            <div id="mousePad" class="touchui" aria-label="Touchpad: drag to move the ST mouse, tap = left click, two-finger tap = right click">drag to move · tap to click · two-finger tap = right click</div>
+            <div id="mouseBtns" class="touchui">
+              <button type="button" class="touchbtn" id="mouseL" aria-label="Left mouse button, held">L</button>
+              <button type="button" class="touchbtn" id="mouseR" aria-label="Right mouse button, held">R</button>
+            </div>
+          </div>
+          <div id="joyOverlay" class="panel">
+            <div id="joyZone" class="touchui" aria-label="Joystick: put your thumb anywhere here and slide, eight directions">
+              <div id="joyPad"><div id="joyKnob"></div></div>
+            </div>
+            <div id="joyBtns" class="touchui">
+              <button type="button" class="touchbtn" id="joySpace" aria-label="Space bar">SPACE</button>
+              <button type="button" class="touchbtn" id="joy2" aria-label="Second button">2</button>
+              <button type="button" class="touchbtn" id="joyFire" aria-label="Fire">FIRE</button>
+            </div>
+          </div>
+          <div id="kbdOverlay" class="panel touchui" aria-label="Atari ST keyboard"></div>
         </div>
       </div>
-      <div id="kbdOverlay" class="touchui" aria-label="Atari ST keyboard"></div>
+      <div id="saProbe"></div>
     </div>
     <div id="screenbar">
       <span id="status">Loading the WebAssembly module…</span>
+      <span id="netStatus" role="status" hidden></span>
+      <button class="iconbtn" id="btnRetry" hidden>Retry</button>
       <span class="badge" id="machineBadge">—</span>
       <button class="iconbtn" id="btnEnableAudio" hidden>Enable sound</button>
       <button class="iconbtn" id="btnMouseCapture" aria-pressed="false" disabled>Use Atari mouse</button>
@@ -451,7 +597,7 @@
       <li><b>Games and demos</b>: choose a title and press <b>Run</b>. The page reloads with its machine settings. Doom shareware opens at its title screen on the Falcon030 + DFB1 at 50 MHz.</li>
       <li><b>Save states</b>: <b>⤓ Save state</b> downloads the whole machine (CPU, RAM, every chip) as a <code>.state</code> file; drop it on the screen to come back to that instant. It restores only on the same machine model, RAM size and exact ROM image. The floppies in A: and B: are inside it, writes included: after a reload, a floppy you had dropped comes back from the state (an <code>.stt</code>, <code>.stx</code> or <code>.ipf</code> image must be dropped again first). A hard disk folder (C:, D:) is not inside it.</li>
       <li><b>Trackpad mode</b> under <b>More settings → Joystick &amp; touch</b> lets you hold a click and slide on the screen to move the Atari pointer. Release to use the page again. A stationary click or secondary click acts at the Atari pointer.</li>
-      <li><b>Touch screens</b>: <b>Touch mouse</b> (on by default on phones and tablets) turns the screen into a touchpad — drag to move, tap to click, tap with two fingers for a right click; hold <b>L</b> or <b>R</b> to keep a button down (dragging in GEM). <b>Touch joystick</b>: slide your finger on the pad (eight directions), <b>FIRE</b> and <b>SPACE</b> on the right, plugged into the port picked in <b>More settings → Joystick &amp; touch</b>. <b>ST keyboard</b>: Atari ST keys sent as they are; <b>Shift</b>, <b>Ctrl</b> and <b>Alt</b> stay down until the next key (tap again to release). Letters are labelled for the TOS language (AZERTY under a French TOS, QWERTZ under a German one). In full screen, the buttons at the top right open the keyboard and the joystick, and <b>✕</b> leaves. On a touch device, the floppy file pickers in <b>More settings → Floppies</b> and the <b>Open state / TOS…</b> button replace dropping a file.</li>
+      <li><b>Touch screens</b>: pick <b>Mouse</b>, <b>Joystick</b> or <b>Keyboard</b> in the bar under the screen — one at a time (the choice is remembered), and the controls sit below the picture, never on it. <b>Mouse</b> (the default on phones and tablets): drag on the picture or on the touchpad to move, tap to click, tap with two fingers for a right click; hold <b>L</b> or <b>R</b> to keep a button down (dragging in GEM). <b>Joystick</b>: put your left thumb anywhere in the left area and slide (eight directions; the pad comes under your thumb); <b>FIRE</b> and <b>2</b> on the right, both pressed when your thumb sits between them, and <b>SPACE</b> above. FIRE is the fire button of the port picked in <b>More settings → Joystick &amp; touch</b>; <b>2</b> is the ST's other button line: the left mouse button (port 0 fire) when the joystick is on port 1, the right mouse button (port 1 fire) when it is on port 0. <b>Keyboard</b>: Atari ST keys sent as they are; <b>Shift</b>, <b>Ctrl</b> and <b>Alt</b> stay down until the next key (tap again to release). On a narrow screen it has two layers: <b>Fn</b> shows F1–F10, Help, Undo, Tab, the arrows and the punctuation, <b>ABC</b> comes back. Letters are labelled for the TOS language (AZERTY under a French TOS, QWERTZ under a German one). <b>⛶ Full screen</b> gives the picture the whole width in portrait, and the whole height in landscape with the controls on both sides; turn the phone at any time, and <b>✕</b> leaves. On a touch device, the floppy file pickers in <b>More settings → Floppies</b> and the <b>Open state / TOS…</b> button replace dropping a file.</li>
       <li><b>Screenshot</b>: saves what the screen shows — the cropped picture when Auto zoom is on — as a PNG, low resolution pixels doubled to keep the screen's shape.</li>
       <li><b>Drag and drop</b>: drop a <code>.st</code> / <code>.msa</code> / <code>.dim</code> / <code>.stt</code> / <code>.stx</code> / <code>.ipf</code> image onto the screen to <b>insert</b> it in A: without a reset — that is how you swap to "disk 2" mid-game. Hold <kbd>Shift</kbd> while dropping to mount it <b>and reboot</b>.</li>
       <li><b>Your floppies live in this page only</b>: what the ST writes to them (saved games…) is lost when the page is closed or reloaded. <b>⤓ Download A:</b> saves the floppy in A: with its writes (for <code>.stx</code>/<code>.ipf</code>, which are never rewritten, it saves the <code>.wd1772</code> file that holds the writes — Hatari reads it too).</li>
@@ -459,7 +605,7 @@
       <li><b>NeoST Workstation 800x600 Ocean</b> boots FreeMiNT, XaAES and TeraDesk on a temporary disk. No files are uploaded.</li>
       <li><b>Model</b>: the Atari as it was sold — 520 ST, 1040 ST, Mega ST, 520 STE, 1040 STE, Mega STE, TT030, Falcon 030, Falcon030 + DFB1 (50 MHz, 64 MB of local RAM), and Falcon 040: a Falcon030 with a generic 68040 at 32 MHz and 64 MB of fast RAM. Each model sets the machine, the RAM, the processor and the monitor it came with, and reloads the page (<code>?profile=falcon040</code> in a link does the same). Choosing a different machine under <b>More settings → Machine</b> restarts it with the ROM for that machine.</li>
       <li><b>Machine &amp; RAM</b>: fixed when the machine is built → changing them reloads the page (URL parameters <code>?machine=</code> and <code>?mem=</code>, shareable). The TT030 and the Falcon030 start on EmuTOS 512 KB, and the Falcon030 has a monitor choice (<code>?monitor=vga|rgb|tv</code>; monochrome is the Screen button). You are asked first when a floppy of yours is in use.</li>
-      <li><b>Sound</b>: the first click or key press anywhere on the page unlocks audio, including the built-in General MIDI synth.</li>
+      <li><b>Sound</b>: the first click or key press anywhere on the page unlocks audio, including the built-in General MIDI synth. Its sound bank (6 MB) downloads the first time a program sends MIDI: notes played before it arrives are not heard.</li>
     </ul>
   </details>
 
@@ -660,8 +806,232 @@
     document.getElementById('machineBadge').textContent =
       'Atari ' + (MACHINE_LABELS[machineParam] || machineParam) + ' · ' + (MEM_LABELS[memParam] || memParam);
 
+    // ===== Fichiers de la page, téléchargés à la demande (0.7.8) ================
+    // ROM, disquettes, banque MIDI, bruits du lecteur et démos sont servis à côté de la
+    // page (wasm/data/, wasm/demos/) au lieu d'un index.data de 10,9 Mo compressés. Le
+    // manifeste (chemin → URL versionnée, taille, SHA-256, CRC-32, en-tête des ROM) est
+    // injecté ici par tools/stage_web_data.py après le lien : la page et ses fichiers
+    // sont toujours de la même construction. Toute ouverture de fichier passe par
+    // neostFiles.ensure (écrit dans le FS virtuel au même chemin, gardé pour la séance)
+    // ou neostFiles.take (archives des démos, disque Ocean, non gardées). Une demande déjà en cours
+    // est partagée ; un fichier de la mauvaise taille ou empreinte (téléchargement coupé,
+    // page d'erreur, site mis à jour entre-temps) n'est jamais écrit ni monté.
+    var NEOST_MANIFEST = "@NEOST_MANIFEST@";
+    var NEOST_WASM_URL = "@NEOST_WASM_URL@";
+    var neostFiles = (function () {
+      var man = (NEOST_MANIFEST && typeof NEOST_MANIFEST === 'object' && NEOST_MANIFEST.files) || {};
+      var pending = {};       // clé → Promise<Uint8Array> (une seule requête par fichier)
+      var written = {};       // chemin FS → Promise (écriture dans le FS)
+      var active = {};        // clé → { got, size } pour la barre d'état
+      var netEl = document.getElementById('netStatus');
+      function name(key) { return key.split('/').pop(); }
+      function kb(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+      function showProgress() {
+        var keys = Object.keys(active);
+        if (!keys.length) { netEl.hidden = true; netEl.textContent = ''; return; }
+        var got = 0, size = 0;
+        keys.forEach(function (k) { got += active[k].got; size += active[k].size; });
+        netEl.hidden = false;
+        netEl.textContent = 'Downloading ' + (keys.length === 1 ? name(keys[0]) : keys.length + ' files') +
+          ' — ' + Math.floor(100 * got / Math.max(1, size)) + ' % of ' + kb(size);
+      }
+      function hex(buf) {
+        return Array.prototype.map.call(new Uint8Array(buf), function (b) { return (b < 16 ? '0' : '') + b.toString(16); }).join('');
+      }
+      // Empreinte : SHA-256 (contexte sûr : https, localhost), sinon CRC-32 (page servie en
+      // http sur le réseau local, où crypto.subtle n'existe pas).
+      function verify(e, bytes) {
+        if (window.crypto && crypto.subtle && crypto.subtle.digest)
+          return crypto.subtle.digest('SHA-256', bytes).then(function (d) { return hex(d) === e.sha256; });
+        return Promise.resolve(zipCrc32(bytes) === e.crc32);
+      }
+      // Un fichier de la mauvaise taille ou empreinte est redemandé une fois en contournant
+      // le cache HTTP : une page d'une autre construction (en cache au moment d'une mise en
+      // ligne, ou d'un retour arrière du site) a pu y laisser, sous la même URL versionnée,
+      // le contenu d'une autre version ; « reload the page » n'y changeait rien avant son
+      // expiration (max-age=600 sur GitHub Pages).
+      async function download(key) {
+        var e = man[key];
+        if (!e) throw new Error('not part of this page');
+        active[key] = { got: 0, size: e.size };
+        showProgress();
+        try {
+          try { return await attempt(key, e, 'default'); }
+          catch (err) { if (!err.integrity) throw err; }
+          active[key].got = 0;
+          return await attempt(key, e, 'reload');
+        } finally {
+          delete active[key];
+          showProgress();
+        }
+      }
+      async function attempt(key, e, cacheMode) {
+        function bad(text) { var err = new Error(text); err.integrity = true; return err; }
+        var r;
+        try { r = await fetch(e.url, { cache: cacheMode }); }
+        catch (err) { throw new Error('network error'); }
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        var bytes = new Uint8Array(e.size), got = 0;
+        if (r.body && r.body.getReader) {
+          var reader = r.body.getReader();
+          for (;;) {
+            var part = await reader.read();
+            if (part.done) break;
+            if (got + part.value.length > e.size) { reader.cancel(); throw bad('larger than expected — reload the page'); }
+            bytes.set(part.value, got);
+            got += part.value.length;
+            active[key].got = got;
+            showProgress();
+          }
+        } else {
+          var all = new Uint8Array(await r.arrayBuffer());
+          if (all.length > e.size) throw bad('larger than expected — reload the page');
+          bytes.set(all); got = all.length;
+        }
+        if (got !== e.size) throw bad('incomplete download (' + got + ' of ' + e.size + ' bytes)');
+        if (!(await verify(e, bytes))) throw bad('corrupted download (checksum mismatch) — reload the page');
+        return bytes;
+      }
+      function bytes(key) {
+        if (!pending[key]) {
+          pending[key] = download(key);
+          // Échec : la prochaine demande retélécharge. Succès : les octets restent tant
+          // qu'une écriture dans le FS ne les a pas pris (ensure), puis sont libérés.
+          pending[key].catch(function () { delete pending[key]; });
+        }
+        return pending[key];
+      }
+      function inFs(path) {
+        try { return !!(Module.FS && Module.FS.analyzePath(path).exists); } catch (e) { return false; }
+      }
+      function mkdirs(path) {
+        var cur = '';
+        path.split('/').slice(1, -1).forEach(function (p) {
+          cur += '/' + p;
+          try { Module.FS.mkdir(cur); } catch (e) { /* déjà là */ }
+        });
+      }
+      // Rend une promesse résolue quand `path` est dans le FS. Un fichier hors manifeste
+      // (déposé, téléversé) doit déjà y être.
+      function ensure(path) {
+        if (inFs(path)) return Promise.resolve(path);
+        if (!man[path]) return Promise.reject(new Error('file not found'));
+        if (!written[path]) {
+          written[path] = Promise.all([bytes(path), fsReady]).then(function (r) {
+            if (!inFs(path)) { mkdirs(path); Module.FS.writeFile(path, r[0]); }
+            delete pending[path];
+            return path;
+          });
+          written[path].catch(function () { delete written[path]; });
+        }
+        return written[path];
+      }
+      // Les fichiers d'un dossier du FS (menus) : tout le manifeste, téléchargé ou non.
+      function list(dir) {
+        return Object.keys(man).filter(function (k) {
+          return k.indexOf(dir + '/') === 0 && k.indexOf('/', dir.length + 1) < 0;
+        }).map(function (k) { return k.slice(dir.length + 1); });
+      }
+      // Catalogue des ROM de /roms pour le choix du TOS d'un modèle (main_web.cpp, pickBootRom).
+      window.neostRomCatalog = function () {
+        return Object.keys(man).filter(function (k) { return man[k].head; }).sort().map(function (k) {
+          return k + '\t' + man[k].size + '\t' + man[k].head;
+        }).join('\n');
+      };
+      var fsReadyResolve;
+      var fsReady = new Promise(function (r) { fsReadyResolve = r; });
+      // Octets remis une fois pour toutes (archives des démos, disque Ocean) : la page ne
+      // les garde pas (jusqu'à 9 Mo compressés retenus toute la séance auparavant).
+      function take(key) {
+        return bytes(key).then(function (b) { delete pending[key]; return b; });
+      }
+      return { bytes: bytes, take: take, ensure: ensure, list: list, known: function (k) { return !!man[k]; },
+               has: inFs, size: function (k) { return man[k] ? man[k].size : 0; },
+               fsIsReady: function () { fsReadyResolve(); } };
+    })();
+    // Échec d'un téléchargement : le dire hors de l'écran du ST, avec un bouton pour
+    // réessayer ; la machine en cours n'a pas été touchée.
+    var retryAction = null;
+    // Page ouverte depuis le disque (file://) : le navigateur refuse ses fichiers (module et
+    // fichiers à la demande). « Emulator crashed — reload the page » ne disait pas quoi faire.
+    var FILE_URL_TEXT = location.protocol === 'file:'
+      ? 'Opened from the disk (file://): the browser blocks its files. Serve this folder ' +
+        '(python3 -m http.server) and open http://localhost:8000/'
+      : '';
+    if (FILE_URL_TEXT) statusEl.style.whiteSpace = 'normal';   // message entier, sur deux lignes
+    // index.js introuvable : la page restait sur « Loading the WebAssembly module… ». Cas
+    // vu : adresse d'un dossier sans « / » final (/neost) servie sans redirection, où
+    // index.js et data/ se résolvent à la racine du site.
+    window.addEventListener('error', function (e) {
+      var t = e.target;
+      if (!t || t.tagName !== 'SCRIPT' || !/(^|\/)index\.js(\?|$)/.test(t.getAttribute('src') || '')) return;
+      statusEl.style.whiteSpace = 'normal';
+      statusEl.textContent = FILE_URL_TEXT || ('Cannot load index.js' +
+        (/\/[^\/.]+$/.test(location.pathname) ? ': add a final / to the address (' + location.pathname + '/).' : '.'));
+    }, true);
+    function fileFailed(what, err, retry) {
+      console.warn('[web] download failed: ' + what + ': ' + (err && err.message || err));
+      if (FILE_URL_TEXT) { Module.setStatus(FILE_URL_TEXT); return; }
+      Module.setStatus('Could not download ' + what + ' (' + (err && err.message || err) + ')' +
+                       (ready ? ' — machine unchanged.' : '.'));
+      var b = document.getElementById('btnRetry');
+      retryAction = retry || null;
+      b.hidden = !retry;
+    }
+    document.getElementById('btnRetry').addEventListener('click', function () {
+      var r = retryAction;
+      retryAction = null;
+      this.hidden = true;
+      if (r) { Module.setStatus('Retrying…'); r(); }
+      focusScreen();
+    });
+    // Ouvre `path` (téléchargé au besoin) puis appelle `action`. `what` nomme le fichier
+    // dans le message d'échec ; le bouton Retry rejoue l'ensemble. `current` (facultatif,
+    // cf. claim) : false si un autre choix a remplacé cette demande pendant le
+    // téléchargement ; ni l'action ni l'échec ne passent alors (une disquette lente
+    // arrivée après une autre insérée ensuite la remplaçait en silence).
+    function withFile(path, action, current) {
+      if (neostFiles.has(path)) return Promise.resolve(action());
+      return neostFiles.ensure(path).then(function () {
+        // La banque MIDI arrive seule (au premier octet MIDI émis) : elle ne retire que son
+        // propre Retry. Elle effaçait celui d'une disquette ou d'une archive en échec, dont le
+        // message restait affiché sans bouton. Un fichier choisi, lui, remplace l'échec.
+        var b = document.getElementById('btnRetry');
+        if (retryAction && (path !== GM_BANK || retryAction.path === path)) { retryAction = null; b.hidden = true; }
+        // « Retrying… » restait affiché quand l'action n'écrit rien (banque MIDI).
+        if (statusEl && statusEl.textContent === 'Retrying…') setStatusOk('Downloaded ' + path.split('/').pop());
+        if (current && !current()) return false;
+        return action();
+      }, function (err) {
+        if (current && !current()) return false;
+        var again = function () { withFile(path, action, current); };
+        again.path = path;
+        fileFailed(path.split('/').pop(), err, again);
+        return false;
+      });
+    }
+    // Dernière demande d'une cible (lecteur A ou B) : rend la garde `current` de withFile.
+    // Un changement du lecteur A venu d'ailleurs (dépôt, état, retour arrière) la périme
+    // aussi : neostOnDriveA appelle claim('A').
+    var claims = {};
+    function claim(slot) {
+      var n = claims[slot] = (claims[slot] || 0) + 1;
+      return function () { return claims[slot] === n; };
+    }
+
+    // Démarrage : la ROM que main() chargera et la disquette de boot, rien d'autre. Le
+    // téléchargement part tout de suite, en parallèle du module, sur la ROM probable ; le
+    // cœur tranche ensuite (neost_pick_boot_rom : un modèle choisi peut prendre un autre TOS).
+    var bootRomGuess = demo ? demo.rom : ocean || is68030 ? '/roms/etos512us.img'
+      : (machineParam === 'ste' || machineParam === 'megaste') ? '/roms/etos256us.img' : '/roms/etos192us.img';
+    var bootDisk = ocean ? null : demo && demo.id === 'cubase' ? '/disks/cubase_lite.st'
+      : demo && demo.file ? demo.file : '/disks/diskA.st';
+    [bootRomGuess, bootDisk].forEach(function (k) { if (k && neostFiles.known(k)) neostFiles.bytes(k).catch(function () {}); });
+
     var Module = {
       neostBootPending: !!(urlParams.get('hd') || (demo && demo.hd)),
+      // main() attend ses fichiers : la page l'appelle elle-même (bootMain, plus bas).
+      noInitialRun: true,
       canvas: (function () {
         var c = canvasEl;
         // Le focus clavier suit le canvas dès qu'on clique dedans. (Le déblocage de
@@ -682,7 +1052,7 @@
       onAbort: function (what) {
         ready = false;
         if (statusEl) {
-          statusEl.textContent = 'Emulator crashed (' + what + ') — reload the page.';
+          statusEl.textContent = FILE_URL_TEXT || 'Emulator crashed (' + what + ') — reload the page.';
           statusEl.className = '';
         }
       },
@@ -712,9 +1082,8 @@
       }
       async function loadOcean() {
         Module.setStatus('Loading NeoST Workstation Ocean…');
-        var response = await fetch('ocean.img.gz');
-        if (!response.ok) throw new Error('Ocean disk not installed on this server');
-        var reader = response.body.pipeThrough(new DecompressionStream('gzip')).getReader();
+        var gz = await neostFiles.take('ocean.img.gz');
+        var reader = new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();
         var bytes = new Uint8Array(size), offset = 0;
         for (;;) {
           var part = await reader.read();
@@ -744,9 +1113,27 @@
     // programme lancé au boot (neost.hdAuto) restent dans localStorage.
     var HD_KEEP_MOUNT = '/keep';
     var hdKeep = { usable: !demo && !ocean && typeof indexedDB !== 'undefined',
-                   on: false, failed: false, restored: [] };
+                   on: false, failed: false, restored: [], owner: true, other: false };
     try { hdKeep.on = hdKeep.usable && localStorage.getItem('neost.hdKeep') !== '0'; }
     catch (e) { hdKeep.on = hdKeep.usable; }
+    // Un seul onglet garde : deux pages sur la même base s'écrasaient (chacune retire de la
+    // base les fichiers qu'elle n'a pas, et y remet ses anciennes copies). Le premier onglet
+    // tient le verrou jusqu'à sa fermeture ; les suivants lisent la base sans l'écrire, et
+    // ne reprennent pas la main après lui (leur copie est plus ancienne que la sienne).
+    // Sans Web Locks (navigateur ancien) : comme avant.
+    var HD_KEEP_OTHER = 'Another NeoST tab keeps C:/D: in this browser: what the ST writes here is not kept.';
+    if (hdKeep.usable && navigator.locks) {
+      hdKeep.owner = false;
+      navigator.locks.request('neost-hdkeep', { ifAvailable: true }, function (lock) {
+        if (!lock) {
+          hdKeep.other = true;
+          hdKeepInfo(HD_KEEP_OTHER);
+          return;
+        }
+        hdKeep.owner = true;
+        return new Promise(function () {});     // tenu jusqu'à la fermeture de la page
+      }).catch(function (err) { console.warn('[web] Web Locks:', err); hdKeep.owner = true; });
+    }
     // IDBFS exporté par le module (EXPORTED_RUNTIME_METHODS) ; FS.filesystems avant
     // Emscripten 6.0.13, qui l'a retiré : la CI en 7.0.0 ne gardait rien, sans erreur visible.
     function idbfs() { return Module.IDBFS || (Module.FS.filesystems && Module.FS.filesystems.IDBFS); }
@@ -774,6 +1161,11 @@
         else {
           hdKeep.restored = hdLetters().filter(function (l) { return fsHasFiles(hdPath(l)); });
           hdSync.stamp = hdSignature();
+          try {
+            idbfs().getLocalSet(FS.lookupPath(HD_KEEP_MOUNT).node.mount, function (e, local) {
+              if (!e) hdSync.ctimes = hdCtimes(local);
+            });
+          } catch (e) {}
           // Premier boot avec les lecteurs : neostOnReady monte, puis libère la machine.
           if (hdKeep.restored.length) Module.neostBootPending = true;
         }
@@ -793,7 +1185,7 @@
                  new URLSearchParams(location.search).get('fiber') !== '0' &&
                  imports.env && typeof imports.env.neost_jspi_park === 'function';
       if (jspi) imports.env.neost_jspi_park = new WebAssembly.Suspending(imports.env.neost_jspi_park);
-      var url = 'index.wasm';
+      var url = typeof NEOST_WASM_URL === 'string' && NEOST_WASM_URL.charAt(0) !== '@' ? NEOST_WASM_URL : 'index.wasm';
       function go(r) {
         if (jspi) {
           Module.neostTickPromising = WebAssembly.promising(r.instance.exports.neost_web_tick);
@@ -813,12 +1205,33 @@
       return {};
     };
     Module.setStatus('Loading the WebAssembly module…');
-    // Démo demandée : ROM et disquette en argv (main de main_web.cpp), lus au boot.
-    if (demoArgs) Module.arguments = demoArgs;
+    // Le FS virtuel existe dès preRun : les fichiers déjà arrivés peuvent y être écrits.
+    (Module.preRun = Module.preRun || []).unshift(function () { neostFiles.fsIsReady(); });
+
+    // main() démarre quand ses fichiers sont là : la ROM choisie par le cœur, la disquette
+    // de boot et, pour une ROM hors manifeste, l'EmuTOS 192 Ko de son repli. Démo demandée :
+    // ROM et disquette en argv (main de main_web.cpp). Échec réseau : message et Retry.
+    Module.onRuntimeInitialized = function bootMain() {
+      var argRom = demoArgs ? demoArgs[0] : '';
+      var rom = Module.ccall('neost_pick_boot_rom', 'string', ['string'], [argRom]);
+      var need = [rom];
+      if (bootDisk) need.push(bootDisk);
+      if (!neostFiles.known(rom) && !neostFiles.has(rom)) need.push('/roms/etos192us.img');
+      Module.setStatus('Loading ' + rom.split('/').pop() + '…');
+      Promise.all(need.map(function (p) {
+        return neostFiles.ensure(p).catch(function (err) { err.file = p; throw err; });
+      })).then(function () {
+        if (demo && demo.id === 'cubase') patchCubase();
+        Module.setStatus('Starting…');
+        Module.callMain(demoArgs || []);
+      }, function (err) {
+        fileFailed((err.file || rom).split('/').pop(), err, bootMain);
+      });
+    };
 
     // La disquette distribuée reste intacte. Avant main(), adapter sa copie en RAM
     // pour ce seul lancement. Les adresses sont des offsets de texte de MROS 2.15.
-    if (demo && demo.id === 'cubase') Module.onRuntimeInitialized = function () {
+    function patchCubase() {
       var disk = Module.FS.readFile('/disks/cubase_lite.st');
       if (zipCrc32(disk) !== 0x873ddef8) {
         Module.setStatus('Unrecognized Cubase Lite disk image.');
@@ -842,7 +1255,7 @@
         0x60, 0x04              // bra.s : reprendre la boucle ACIA
       ], text + 0x204a);
       Module.FS.writeFile(demo.file, disk);
-    };
+    }
 
     function setStatusOk(text) {
       if (statusEl) { statusEl.textContent = text; statusEl.className = 'ok'; }
@@ -921,7 +1334,10 @@
         romUserChosen = true;
         setStatusOk('Demo: ' + demo.title + (demo.hint ? ' — ' + demo.hint : ''));
       }
-      driveLoad();       // crée l'AudioContext + précharge les WAV de bruits de lecteur
+      ensureAudioCtx();  // un seul AudioContext pour la page (son de la machine, lecteur)
+      // Bruits du lecteur : en arrière-plan, une fois la machine partie (rien ne doit
+      // retarder le premier écran) ; chacun joue dès son arrivée.
+      setTimeout(driveLoad, 1000);
       audioStart();      // branche la sortie son de la machine (YM2149 + DMA STE)
       if (window.neostApplyVolume) neostApplyVolume();   // volume initial du curseur
       if (rewindOn) Module.ccall('neost_set_rewind', null, ['number'], [1]);   // basculé avant la fin du chargement
@@ -1199,10 +1615,10 @@
     // codes dans l'ordre de l'énum FdcSound : 0 = moteur ON (boucle + spin-up),
     // 1 = pas de tête (clic), 2 = seek, 3 = moteur OFF (coupé par le cœur après
     // ~10 tours d'inactivité), 4 = impulsion d'index (léger « tic » 1/tour).
-    // Les échantillons WAV sont embarqués dans le FS virtuel (roms/drivesound/).
+    // Les échantillons WAV sont servis à côté de la page (roms/drivesound/, cf. driveLoad).
     // L'AudioContext est celui de `au` (un seul pour toute la page) : bruits de
     // lecteur et son de la machine se mélangent naturellement à la destination.
-    var drive = { buf: {}, motorSrc: null, motorOn: false, enabled: true,
+    var drive = { buf: {}, loading: {}, motorSrc: null, motorOn: false, enabled: true,
                   dir: '/roms/drivesound/epson_smd480l/' };
 
     // Un SEUL AudioContext pour la page, créé à la demande : au premier geste de
@@ -1237,13 +1653,18 @@
       document.addEventListener(t, unlockAudio, true);
     });
 
+    // Échantillons téléchargés en arrière-plan après le démarrage (neostFiles) : chacun
+    // joue dès son arrivée ; la boucle du moteur démarre si le moteur tourne déjà. Échec :
+    // nouvel essai au prochain démarrage du moteur.
     function driveLoad() {
       if (!ensureAudioCtx()) return;
       var files = { spin: 'drive_spin.wav', startup: 'drive_startup.wav',
                     click: 'drive_click.wav', seek: 'drive_seek.wav' };
       Object.keys(files).forEach(function (k) {
-        try {
-          var d = Module.FS.readFile(drive.dir + files[k]);   // Uint8Array
+        if (drive.buf[k] || drive.loading[k]) return;
+        drive.loading[k] = true;
+        neostFiles.ensure(drive.dir + files[k]).then(function (p) {
+          var d = Module.FS.readFile(p);   // Uint8Array
           var ab = d.buffer.slice(d.byteOffset, d.byteOffset + d.byteLength);
           au.ctx.decodeAudioData(ab,
             function (b) {
@@ -1263,10 +1684,11 @@
                 }
               }
               drive.buf[k] = b;
+              drive.loading[k] = false;
               if (k === 'spin' && drive.motorOn && drive.enabled) driveMotorStart();
             },
-            function (e) { console.warn('decode ' + k, e); });
-        } catch (e) { console.warn('FS read ' + files[k], e); }
+            function (e) { drive.loading[k] = false; console.warn('decode ' + k, e); });
+        }).catch(function (e) { drive.loading[k] = false; console.warn('[web] drive sound ' + files[k] + ':', e && e.message || e); });
       });
     }
 
@@ -1306,6 +1728,7 @@
       if (code === 0 || code === 3) drive.motorOn = code === 0;
       if (code === 3) { driveMotorStop(); return; }
       if (!drive.enabled || !au.ctx) return;
+      if (code === 0 && !drive.buf.spin) driveLoad();     // échec précédent : nouvel essai
       if (au.ctx.state === 'suspended') au.ctx.resume();   // débloque après geste
       switch (code) {
         case 0:                               // moteur ON : spin-up + boucle ronron
@@ -1316,6 +1739,21 @@
         case 2: driveOneShot('seek', 1);  break; // seek
         case 4: driveOneShot('click', 0.18); break; // impulsion d'index
       }
+    };
+
+    // ===== Banque General MIDI, au premier besoin ================================
+    // Le cœur appelle window.neostMidiWanted au premier octet MIDI émis sans banque
+    // (main_web.cpp). La banque (5,7 Mo) se télécharge sans arrêter la machine ni le
+    // son ; à son arrivée, neost_midi_ready ouvre le synthé avec les réglages de voie
+    // reçus entre-temps (programmes, volumes), sans les notes de l'attente.
+    var GM_BANK = '/roms/gm/TimGM6mb.sf2';
+    window.neostMidiWanted = function () {
+      if (!neostFiles.known(GM_BANK) && !neostFiles.has(GM_BANK)) return;
+      withFile(GM_BANK, function () {
+        var t0 = performance.now();
+        if (Module.ccall('neost_midi_ready', 'number', [], []) === 1)
+          console.log('[web] General MIDI bank ready (synth opened in ' + Math.round(performance.now() - t0) + ' ms)');
+      });
     };
 
     // Volume maître : appliqué par le CŒUR (rampe anti-clic sur le bloc, comme le
@@ -1345,12 +1783,16 @@
     document.getElementById('volSlider').addEventListener('change', focusScreen);
     document.getElementById('joyDzSlider').addEventListener('change', focusScreen);
 
-    // Remplit un <select> avec les fichiers du dossier FS correspondant au filtre.
+    // Remplit un <select> avec les fichiers du dossier correspondant au filtre : ceux du
+    // manifeste, téléchargés ou non (neostFiles), et ceux déjà écrits dans le FS virtuel.
     function populateSelect(id, dir, rx, preselect) {
       try {
         var sel = document.getElementById(id);
-        var files = Module.FS.readdir(dir)
-          .filter(function (f) { return rx.test(f); }).sort();
+        var names = neostFiles.list(dir);
+        try {
+          Module.FS.readdir(dir).forEach(function (f) { if (names.indexOf(f) < 0) names.push(f); });
+        } catch (e) { /* dossier pas encore créé */ }
+        var files = names.filter(function (f) { return f !== '.' && f !== '..' && rx.test(f); }).sort();
         sel.innerHTML = '';
         files.forEach(function (f) {
           var o = document.createElement('option');
@@ -1358,7 +1800,7 @@
           if (preselect && o.value === preselect) o.selected = true;
           sel.appendChild(o);
         });
-      } catch (e) { console.warn('FS.readdir ' + dir + ':', e); }
+      } catch (e) { console.warn('menu ' + dir + ':', e); }
     }
 
     // Redémarrage à froid lors d’un boot sur disquette.
@@ -1511,6 +1953,7 @@
       if (wasFullscreen && !active && document.pointerLockElement === canvasEl)
         document.exitPointerLock();
       wasFullscreen = active;
+      relayoutSoon();                           // disposition des commandes tactiles
     }
     window.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && document.getElementById('bezel').classList.contains('immersive'))
@@ -1523,16 +1966,25 @@
     // Échec (fichier illisible, taille invalide) : le cœur garde l'ancienne ROM et ne
     // redémarre pas — le sélecteur y revient et la page le dit.
     var romPrev = '';
+    // ROM pas encore téléchargée : la machine continue sur l'ancienne pendant le
+    // téléchargement ; un échec la laisse intacte et le sélecteur revient en arrière.
+    var romReq = 0;
     document.getElementById('romSel').addEventListener('change', function () {
-      var v = this.value;
-      if (callLoadTos(v)) {
-        romUserChosen = true;
-        romPrev = v;
-        setStatusOk('ROM: ' + v.split('/').pop());
-      } else {
-        Module.setStatus('Cannot load ROM ' + v.split('/').pop() + ' — previous ROM kept, machine untouched.');
-        if (romPrev) this.value = romPrev;
+      var sel = this, v = this.value, req = ++romReq;
+      function load() {
+        if (req !== romReq) return;      // un autre choix est arrivé pendant le téléchargement
+        if (callLoadTos(v)) {
+          romUserChosen = true;
+          romPrev = v;
+          sel.value = v;
+          setStatusOk('ROM: ' + v.split('/').pop());
+        } else {
+          Module.setStatus('Cannot load ROM ' + v.split('/').pop() + ' — previous ROM kept, machine untouched.');
+          if (romPrev) sel.value = romPrev;
+        }
       }
+      if (!neostFiles.has(v) && romPrev) sel.value = romPrev;   // jusqu'à l'arrivée
+      withFile(v, load, function () { return req === romReq; });
       focusScreen();
     });
 
@@ -1555,8 +2007,10 @@
     document.getElementById('btnMountB').addEventListener('click', function () {
       var p = document.getElementById('diskSel').value;
       var name = p.split('/').pop();
-      if (callMountB(p)) setStatusOk('Drive B: ' + name);
-      else Module.setStatus('Cannot mount ' + name + ' in drive B.');
+      if (p) withFile(p, function () {
+        if (callMountB(p)) setStatusOk('Drive B: ' + name);
+        else Module.setStatus('Cannot mount ' + name + ' in drive B.');
+      }, claim('B'));
       focusScreen();
     });
     document.getElementById('diskSel').addEventListener('change', focusScreen);
@@ -1625,7 +2079,16 @@
     // sous EmuTOS : si on y est encore (et que l'utilisateur n'a pas choisi de
     // ROM), bascule sur un vrai TOS adapté à la machine au démarrage, sinon
     // « monter » semble ne rien faire.
+    // Rend true/false, ou une promesse de ce booléen quand le vrai TOS est à télécharger
+    // (build local) : il arrive AVANT le montage, un échec laisse la machine intacte.
     function mountWithAutoTos(path, displayName) {
+      var rom = document.getElementById('romSel');
+      var tos = !romUserChosen && /etos|emutos/i.test(rom.value) ? findRealTos() : null;
+      if (tos && !neostFiles.has(tos))
+        return withFile(tos, function () { return mountWithTos(path, displayName, tos); }, claim('A'));
+      return mountWithTos(path, displayName, tos);
+    }
+    function mountWithTos(path, displayName, tos) {
       // Un fichier refusé doit aussi laisser la ROM et la session en cours intactes.
       if (!callMount(path, false)) {
         Module.setStatus('Cannot mount ' + displayName + ' (unreadable or unsupported image).');
@@ -1636,7 +2099,6 @@
       var noRealTos = false;
       var booted = false;
       if (!romUserChosen && /etos|emutos/i.test(rom.value)) {
-        var tos = findRealTos();
         booted = tos && callLoadTos(tos);   // le changement de ROM inclut son boot à froid
         if (booted) { rom.value = tos; romPrev = tos; note = ' — ROM: ' + tos.split('/').pop(); }
         else {
@@ -1663,7 +2125,7 @@
 
     document.getElementById('btnInsertA').addEventListener('click', function () {
       var p = document.getElementById('diskSel').value;
-      if (p) insertDiskA(p, p.split('/').pop());
+      if (p) withFile(p, function () { insertDiskA(p, p.split('/').pop()); }, claim('A'));
       focusScreen();
     });
     document.getElementById('btnMount').addEventListener('click', function () {
@@ -1696,6 +2158,7 @@
     }
     window.neostOnDriveA = function (p) {
       driveA = p || '';
+      claim('A');                  // une demande en cours pour A: est périmée
       // Une disquette déposée revenue d'un état (recréée dans /uploads) est à
       // l'utilisateur : le départ de la page doit la protéger comme au dépôt.
       if (/^\/uploads\//.test(driveA)) {
@@ -1795,8 +2258,10 @@
             if (mounted) { listUploadedDisk(path); setStatusOk('Drive B: ' + label); }
             else Module.setStatus('Cannot mount ' + label + ' in drive B.');
           } else mounted = withReset ? mountWithAutoTos(path, label) : insertDiskA(path, label);
-          if (mounted) uploadNames[path] = file.name;
-          else Module.FS.unlink(path);
+          Promise.resolve(mounted).then(function (ok) {
+            if (ok) uploadNames[path] = file.name;
+            else if (Module.FS.analyzePath(path).exists) Module.FS.unlink(path);
+          });
           focusScreen();
         } catch (e) {
           Module.setStatus('Cannot store the image (' + e + ')');
@@ -2027,14 +2492,46 @@
           mix(p); n++;
           if (Module.FS.isDir(st.mode)) { mix('/'); walk(p); return; }
           bytes += st.size;
-          times = (times + (+st.mtime || 0)) % 4294967296;
+          // ctime aussi : un fichier récrit en place garde sa date (cf. hdSyncOut).
+          times = (times + (+st.mtime || 0) + (+st.ctime || 0)) % 4294967296;
         });
       }
       walk(HD_ROOT);
       return n + ':' + bytes + ':' + times + ':' + h;
     }
-    var hdSync = { busy: false, again: false, stamp: null, warned: false };
-    function hdKeepActive() { return hdKeep.usable && hdKeep.on && !hdKeep.failed; }
+    var hdSync = { busy: false, again: false, stamp: null, warned: false, ctimes: {} };
+    // ctime des fichiers (chemin → ms) tels que la base les a reçus.
+    function hdCtimes(local) {
+      var out = {};
+      Object.keys(local.entries).forEach(function (p) {
+        try { out[p] = +Module.FS.lstat(p).ctime; } catch (e) {}
+      });
+      return out;
+    }
+    // Écriture vers la base, en une transaction. syncfs(false) ne récrit qu'un fichier dont
+    // la DATE a changé ; or le TOS garde la date d'un fichier récrit en place (Fopen + Fwrite,
+    // cf. GemdosHd::gemWrite) : son nouveau contenu n'atteignait jamais la base. Le ctime,
+    // que toute écriture avance et qu'utime ne rétablit pas, désigne ces fichiers : leur
+    // entrée dans la base est tenue pour absente, et IDBFS les récrit.
+    function hdSyncOut(done) {
+      var IDBFS = idbfs(), mount;
+      try { mount = Module.FS.lookupPath(HD_KEEP_MOUNT).node.mount; } catch (e) { done(e); return; }
+      IDBFS.getRemoteSet(mount, function (err, remote) {
+        if (err) { done(err); return; }
+        IDBFS.getLocalSet(mount, function (err2, local) {
+          if (err2) { done(err2); return; }
+          var ctimes = hdCtimes(local);
+          Object.keys(ctimes).forEach(function (p) {
+            if (p in hdSync.ctimes && hdSync.ctimes[p] !== ctimes[p]) delete remote.entries[p];
+          });
+          IDBFS.reconcile(local, remote, function (err3) {
+            if (!err3) hdSync.ctimes = ctimes;
+            done(err3);
+          });
+        });
+      });
+    }
+    function hdKeepActive() { return hdKeep.usable && hdKeep.on && !hdKeep.failed && hdKeep.owner; }
     function hdKeepSaved() { return hdKeepActive() && !hdSync.busy && hdSignature() === hdSync.stamp; }
     function hdKeepInfo(text) { document.getElementById('hdKeepInfo').textContent = text; }
     function hdKeepUnavailable() {
@@ -2049,7 +2546,7 @@
       var sig = hdSignature();
       if (!force && sig === hdSync.stamp) return;
       hdSync.busy = true;
-      Module.FS.syncfs(false, function (err) {
+      hdSyncOut(function (err) {
         hdSync.busy = false;
         if (err) {
           console.warn('[web] Cannot keep C:/D: in this browser:', err);
@@ -2066,6 +2563,7 @@
     }
     // Efface la base : la mémoire de la page garde ses lecteurs, la prochaine visite non.
     function hdForget() {
+      if (hdKeep.on) return;                    // case recochée avant que l'effacement ne passe
       if (hdSync.busy) { setTimeout(hdForget, 100); return; }
       try { localStorage.removeItem('neost.hdAuto'); } catch (e) {}
       var IDBFS = idbfs();
@@ -2082,7 +2580,10 @@
           try {
             var tx = db.transaction([store], 'readwrite');
             tx.objectStore(store).clear();
-            tx.oncomplete = function () { hdSync.stamp = null; hdKeepInfo('Erased from this browser.'); };
+            tx.oncomplete = function () {
+              hdSync.stamp = null;              // recochée entre-temps : tout repart à la base
+              if (!hdKeep.on) hdKeepInfo('Erased from this browser.');
+            };
             tx.onerror = function () { failed(tx.error); };
           } catch (e) { failed(e); }
         });
@@ -2107,7 +2608,7 @@
           hdKeep.failed = false;
           hdSaveAutostart(document.getElementById('hdAuto').value.trim());
           hdSave(true);
-          hdKeepInfo(hdLetters().length ? 'Saved in this browser.' : '');
+          hdKeepInfo(hdKeep.other ? HD_KEEP_OTHER : hdLetters().length ? 'Saved in this browser.' : '');
         } else hdForget();
         focusScreen();
       });
@@ -2242,43 +2743,72 @@
     // « Download C:/D: », ou un cours avec ses outils en C/) elle remplit ces lecteurs,
     // les autres restent ; sinon elle devient C:. Même règle que le montage GEMDOS d'un
     // dossier. Sélectionne le programme avant de monter, une fois les alias 8.3 connus.
-    function hdImportZip(entries, archiveStem, keepLetters) {
-      // Archive d'un dossier entier (« Course/C/… », « Course/D/… ») : le dossier racine
-      // unique est retiré, comme celui qu'on choisit avec « Folder as C:… ».
+    // Archive d'un dossier entier (« Course/C/… », « Course/D/… ») : le dossier racine
+    // unique est retiré, comme celui qu'on choisit avec « Folder as C:… ». Une seule fois,
+    // avant tout examen des lettres : le choix des lecteurs gardés (hdKeepChoice) voyait
+    // sinon « Course » au lieu de C/ et D/, et remplaçait D: même sur OK.
+    function zipDropTop(entries) {
       var top = entries.length ? entries[0][0][0] : null;
       if (top && !/^[C-Zc-z]$/.test(top) && entries.every(function (e) {
         return e[0][0] === top && (e[0].length > 1 || e[1] === null);
       }))
         entries = entries.map(function (e) { return [e[0].slice(1), e[1]]; })
                          .filter(function (e) { return e[0].length > 0; });
+      return entries;
+    }
+    // Lettres que l'archive remplit (après zipDropTop) : ses dossiers C/ à Z/, sinon C:.
+    function zipLetters(entries) {
+      var lettered = entries.length > 0 && entries.every(function (e) {
+        return /^[C-Zc-z]$/.test(e[0][0]) && (e[0].length > 1 || e[1] === null);
+      });
+      var inArchive = {};
+      entries.forEach(function (e) { inArchive[lettered ? e[0][0].toUpperCase() : 'C'] = true; });
+      return Object.keys(inArchive).sort();
+    }
+    function hdImportZip(entries, archiveStem, keepLetters) {
       var total = entries.reduce(function (n, e) { return n + (e[1] ? e[1].length : 0); }, 0);
       if (total > 256 * 1024 * 1024) throw new Error('archive too large (' + Math.round(total / 1048576) + ' MB, 256 MB at most)');
       var lettered = entries.length > 0 && entries.every(function (e) {
         return /^[C-Zc-z]$/.test(e[0][0]) && (e[0].length > 1 || e[1] === null);
       });
-      var touched = {}, programs = [];
-      entries.forEach(function (e) {
-        var parts = e[0].slice();
-        var letter = lettered ? parts.shift().toUpperCase() : 'C';
-        if (keepLetters && keepLetters.indexOf(letter) >= 0) return;
-        if (!touched[letter]) {
-          touched[letter] = true;
-          fsRemoveTree(hdPath(letter));
-          fsMkdirs(hdPath(letter));
-        }
-        if (!parts.length) return;
-        var relative = parts.map(hdSegment).join('/');
-        var dest = hdPath(letter) + '/' + relative;
-        if (e[1] === null) { fsMkdirs(dest); return; }
-        fsMkdirs(dest.slice(0, dest.lastIndexOf('/')));
-        Module.FS.writeFile(dest, e[1]);
-        var name = parts[parts.length - 1];
-        if (archiveStem !== null && /\.(prg|tos)$/i.test(name)
-            && e[1].length >= 28 && e[1][0] === 0x60 && e[1][1] === 0x1a) {
-          programs.push({letter: letter, relative: relative, depth: parts.length,
-                         matches: name.slice(0, -4).toUpperCase() === archiveStem});
-        }
-      });
+      // Copie dans un dossier à part, puis échange : une archive qui échoue à mi-chemin
+      // (fichier et dossier du même nom…) laissait le lecteur vidé et à moitié rempli, et
+      // l'écriture régulière dans IndexedDB perdait alors le lecteur gardé. Même FS que
+      // HD_ROOT (le renommage ne traverse pas les montages) ; tout est synchrone, aucune
+      // écriture dans la base ne voit le dossier de passage.
+      var stage = HD_ROOT + '.import';
+      var touched = {}, staged = {}, programs = [];
+      fsRemoveTree(stage);
+      try {
+        entries.forEach(function (e) {
+          var parts = e[0].slice();
+          var letter = lettered ? parts.shift().toUpperCase() : 'C';
+          if (keepLetters && keepLetters.indexOf(letter) >= 0) return;
+          if (!touched[letter]) {
+            touched[letter] = staged[letter] = true;
+            fsMkdirs(stage + '/' + letter);
+          }
+          if (!parts.length) return;
+          var relative = parts.map(hdSegment).join('/');
+          var dest = stage + '/' + letter + '/' + relative;
+          if (e[1] === null) { fsMkdirs(dest); return; }
+          fsMkdirs(dest.slice(0, dest.lastIndexOf('/')));
+          Module.FS.writeFile(dest, e[1]);
+          var name = parts[parts.length - 1];
+          if (archiveStem !== null && /\.(prg|tos)$/i.test(name)
+              && e[1].length >= 28 && e[1][0] === 0x60 && e[1][1] === 0x1a) {
+            programs.push({letter: letter, relative: relative, depth: parts.length,
+                           matches: name.slice(0, -4).toUpperCase() === archiveStem});
+          }
+        });
+        Object.keys(staged).forEach(function (l) {
+          fsRemoveTree(hdPath(l));
+          fsMkdirs(HD_ROOT);
+          Module.FS.rename(stage + '/' + l, hdPath(l));
+        });
+      } finally {
+        try { fsRemoveTree(stage); } catch (e) {}
+      }
       if (keepLetters) keepLetters.forEach(function (l) { if (fsIsDir(hdPath(l))) touched[l] = true; });
       if (!Object.keys(touched).length) throw new Error('empty archive');
       programs.sort(function (a, b) {
@@ -2304,12 +2834,8 @@
     // remplirait aussi garde, au choix, la copie de l'étudiant ou celle de l'archive.
     function hdKeepChoice(entries, label, options) {
       if (!options.keepSaved || !hdKeep.restored.length) return null;
-      var lettered = entries.length > 0 && entries.every(function (e) {
-        return /^[C-Zc-z]$/.test(e[0][0]) && (e[0].length > 1 || e[1] === null);
-      });
-      var inArchive = {};
-      entries.forEach(function (e) { inArchive[lettered ? e[0][0].toUpperCase() : 'C'] = true; });
-      var both = hdKeep.restored.filter(function (l) { return inArchive[l]; });
+      var inArchive = zipLetters(entries);
+      var both = hdKeep.restored.filter(function (l) { return inArchive.indexOf(l) >= 0; });
       if (!both.length) return null;
       var names = both.join(': ') + ':';
       return window.confirm('This browser kept ' + names + ' from your last visit, and ' + label +
@@ -2334,11 +2860,25 @@
           return null;
         }
         var stem = options.autoStart && !floppies.length ? label.replace(/\.zip$/i, '').toUpperCase() : null;
+        entries = zipDropTop(entries);
+        // Archive chargée ou déposée qui viderait un lecteur rempli (gardé peut-être depuis des
+        // jours) : on demande, comme « Empty D: ». Le lien de cours a son propre choix.
+        if (!options.keepSaved) {
+          var full = zipLetters(entries).filter(function (l) { return fsHasFiles(hdPath(l)); });
+          if (full.length && !window.confirm(label + ' replaces ' + full.join(': ') + ':, which ' +
+              (full.length > 1 ? 'hold' : 'holds') + ' files. Replace ' + (full.length > 1 ? 'them' : 'it') +
+              '? Use "Download C:/D:" first to keep them.')) {
+            setStatusOk(label + ' not loaded: ' + full.join(': ') + ': kept.');
+            return null;
+          }
+        }
         var letters = hdImportZip(entries, stem, hdKeepChoice(entries, label, options));
         return hdMount(label + ' → ' + letters.join(': ') + ':') ? letters : null;
       }).catch(function (err) {
         hdRefresh();
-        Module.setStatus('Cannot load ' + label + ' (' + err.message + ')');
+        // Erreur du FS d'Emscripten : ErrnoError, sans message.
+        Module.setStatus('Cannot load ' + label + ' (' + (err.message ||
+          (err.errno !== undefined ? 'file error ' + err.errno : String(err))) + ')');
         return null;
       });
     }
@@ -2365,7 +2905,7 @@
       if (urlParams.get('mono') === '1' && !monoOn) document.getElementById('btnMono').click();
       if (hdKeep.restored.length) {
         try { document.getElementById('hdAuto').value = localStorage.getItem('neost.hdAuto') || ''; } catch (e) {}
-        hdKeepInfo('Restored ' + hdKeep.restored.join(': ') + ': from your last visit.');
+        if (!hdKeep.other) hdKeepInfo('Restored ' + hdKeep.restored.join(': ') + ': from your last visit.');
       }
       if (boot !== null) document.getElementById('hdAuto').value = boot;
       if (!url) {
@@ -2373,16 +2913,25 @@
         else if (boot !== null) hdSetAutostart();
         return Promise.resolve();
       }
+      return hdDownload(url, boot, true);
+    }
+    // Archive d'une démo : par le chargeur de la page (taille et empreinte vérifiées).
+    // Lien de cours : l'URL donnée, telle quelle. Échec : message et bouton Retry (avant,
+    // seul un rechargement de la page relançait le téléchargement de la démo).
+    function hdDownload(url, boot, first) {
       Module.setStatus('Loading the hard disk ' + url + '…');
-      return fetch(url).then(function (r) {
+      var name = url.split('/').pop().split('?')[0] || url;
+      return (neostFiles.known(url) ? neostFiles.take(url) : fetch(url).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.arrayBuffer();
-      }).then(function (b) {
-        return hdLoadZip(new Uint8Array(b), url.split('/').pop().split('?')[0] || url,
-                         {autoStart: boot === null, keepSaved: true});
       }).catch(function (err) {
-        Module.setStatus('Cannot load the hard disk ' + url + ' (' + err.message + ')');
-        if (hdKeep.restored.length) hdMount('Restored ' + hdKeep.restored.join(': ') + ': from this browser');
+        throw err instanceof TypeError ? new Error('network error') : err;
+      })).then(function (b) {
+        return hdLoadZip(new Uint8Array(b), name, {autoStart: boot === null, keepSaved: true});
+      }, function (err) {
+        // Lecteurs gardés montés d'abord : leur message remplaçait celui de l'échec.
+        if (first && hdKeep.restored.length) hdMount('Restored ' + hdKeep.restored.join(': ') + ': from this browser');
+        fileFailed('the hard disk ' + name, err, function () { hdDownload(url, boot, false); });
       });
     }
 
@@ -2549,9 +3098,8 @@
           var name = 'FreeMiNT.ide';
           try {
             Module.setStatus('Loading ' + name + '…');
-            var response = await fetch(demo.ide);
-            if (!response.ok) throw new Error('HTTP ' + response.status);
-            var disk = new Response(response.body.pipeThrough(new DecompressionStream('gzip')));
+            var gz = await neostFiles.take(demo.ide);
+            var disk = new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip')));
             var bytes = new Uint8Array(await disk.arrayBuffer());
             if (!manualDisk) mountImage(name, bytes);
           } catch (e) {
@@ -2677,15 +3225,20 @@
     function setToggle(btn, on, label) {
       btn.textContent = label + ': ' + (on ? 'on' : 'off');
       btn.classList.toggle('on', on);
-      // Clavier ou joystick ouvert : l'image immersive se range en haut (cf. CSS).
-      document.documentElement.classList.toggle('overlays',
-        document.getElementById('kbdOverlay').classList.contains('open') ||
-        document.getElementById('joyOverlay').classList.contains('open'));
     }
 
-    // --- Souris : l'écran entier sert de pavé tactile ---------------------------
+    // Boutons de souris tenus par la page : L et R du mode Mouse, ou bouton 2 du mode
+    // Joystick (même ligne que le bouton gauche ou droit, cf. plus bas). Les modes sont
+    // exclusifs : un seul de ces usages tient les lignes à la fois.
+    var touchBtnL = false, touchBtnR = false;
+    function sendTouchButtons() {
+      if (ready) Module.ccall('neost_touch_buttons', null, ['number', 'number'], [touchBtnL ? 1 : 0, touchBtnR ? 1 : 0]);
+    }
+
+    // --- Souris : l'image (et le pavé du pupitre) servent de pavé tactile ---------
     var captureBtn = document.getElementById('btnMouseCapture');
     var trackpadBtn = document.getElementById('btnTrackpad');
+    var mousePad = document.getElementById('mousePad');
     var trackpadOn = false;
     try { trackpadOn = localStorage.getItem('neost-trackpad') === '1'; } catch (e) {}
 
@@ -2724,43 +3277,38 @@
     var tm = { on: false, pts: {}, count: 0, mover: null, peak: 0, start: 0,
                travel: 0, remX: 0, remY: 0, cancelled: false };
     // Échelle de l'APK (kTouchSpeed = 900 unités ST par largeur d'écran) : un glissé
-    // sur toute la largeur du canvas parcourt ~2,8 écrans basse résolution.
+    // sur toute la largeur du canvas parcourt ~2,8 écrans basse résolution. Le pavé du
+    // pupitre garde la même échelle (largeur de l'image) : même vitesse sur les deux.
     var kTouchSpeed = 900, kTapMaxMs = 250, kTapMaxTravel = 0.02;
     function cancelTouchMouse() {
-      var ids = Object.keys(tm.pts);
+      var ids = Object.keys(tm.pts), pts = tm.pts;
       tm.pts = {};
       ids.forEach(function (id) {
-        if (canvasEl.hasPointerCapture(+id)) canvasEl.releasePointerCapture(+id);
+        var el = pts[id].el;
+        if (el.hasPointerCapture(+id)) el.releasePointerCapture(+id);
       });
       tm.count = 0; tm.mover = null; tm.remX = 0; tm.remY = 0;
       releaseMouseL(); releaseMouseR();
     }
-    function setTouchMouse(on) {
-      tm.on = on;
-      if (!on) cancelTouchMouse();
-      canvasEl.style.touchAction = on ? 'none' : '';
-      document.getElementById('mouseBtns').classList.toggle('open', on);
-      setToggle(document.getElementById('btnTouchMouse'), on, 'Touch mouse');
-    }
-    canvasEl.addEventListener('pointerdown', function (e) {
-      var mouse = e.pointerType === 'mouse';
-      if (mouse) {
+    function tmDown(e) {
+      var el = e.currentTarget, mouse = e.pointerType === 'mouse';
+      if (el === canvasEl && mouse) {
         if (!ready || !trackpadOn || document.pointerLockElement || (e.button !== 0 && e.button !== 2)) return;
-      } else if (!tm.on || e.pointerType !== 'touch') return;
+      } else if (!tm.on || mouse) return;
       if (tm.count && tm.mouse !== mouse) return;
       tm.mouse = mouse;
       e.preventDefault();
-      try { canvasEl.setPointerCapture(e.pointerId); } catch (x) {}
+      try { el.setPointerCapture(e.pointerId); } catch (x) {}
       canvasEl.focus();                         // un clavier physique suit
       if (!tm.pts[e.pointerId]) tm.count++;
-      tm.pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      tm.pts[e.pointerId] = { x: e.clientX, y: e.clientY, el: el };
       if (tm.count === 1) {                     // début du geste
         tm.start = performance.now(); tm.travel = 0; tm.peak = 0; tm.cancelled = false;
       }
       if (tm.count > tm.peak) tm.peak = tm.count;
       if (tm.mover === null) tm.mover = e.pointerId;
-    });
-    canvasEl.addEventListener('pointermove', function (e) {
+    }
+    function tmMove(e) {
       var p = tm.pts[e.pointerId];
       if (!p) return;
       e.preventDefault();
@@ -2778,7 +3326,7 @@
       var mx = Math.trunc(tm.remX), my = Math.trunc(tm.remY);
       tm.remX -= mx; tm.remY -= my;
       if ((mx || my) && ready) Module.ccall('neost_touch_mouse', null, ['number', 'number'], [mx, my]);
-    });
+    }
     function touchEnd(e) {
       if (!tm.pts[e.pointerId]) return;
       delete tm.pts[e.pointerId];
@@ -2794,32 +3342,50 @@
       if (tap && ready) Module.ccall('neost_touch_tap', 'number', ['number'], [(tm.mouse ? e.button === 2 : tm.peak >= 2) ? 1 : 0]);
       tm.mover = null; tm.remX = 0; tm.remY = 0;
     }
-    canvasEl.addEventListener('pointerup', touchEnd);
-    canvasEl.addEventListener('pointercancel', touchEnd);
-    canvasEl.addEventListener('lostpointercapture', touchEnd);
-    var releaseMouseL, releaseMouseR;
-    (function () {
-      var l = false, r = false;
-      function send() {
-        if (ready) Module.ccall('neost_touch_buttons', null, ['number', 'number'], [l ? 1 : 0, r ? 1 : 0]);
-      }
-      releaseMouseL = holdButton(document.getElementById('mouseL'), function () { l = true; send(); },
-                                                    function () { l = false; send(); });
-      releaseMouseR = holdButton(document.getElementById('mouseR'), function () { r = true; send(); },
-                                                    function () { r = false; send(); });
-    })();
-    document.getElementById('btnTouchMouse').addEventListener('click', function () {
-      setTouchMouse(!tm.on);
-      focusScreen();
+    [canvasEl, mousePad].forEach(function (el) {
+      el.addEventListener('pointerdown', tmDown);
+      el.addEventListener('pointermove', tmMove);
+      el.addEventListener('pointerup', touchEnd);
+      el.addEventListener('pointercancel', touchEnd);
+      el.addEventListener('lostpointercapture', touchEnd);
     });
-    setTouchMouse(isTouchDevice);               // par défaut sur téléphone et tablette
+    mousePad.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    var releaseMouseL = holdButton(document.getElementById('mouseL'),
+      function () { touchBtnL = true; sendTouchButtons(); }, function () { touchBtnL = false; sendTouchButtons(); });
+    var releaseMouseR = holdButton(document.getElementById('mouseR'),
+      function () { touchBtnR = true; sendTouchButtons(); }, function () { touchBtnR = false; sendTouchButtons(); });
+    // Fenêtre quittée, onglet caché : L, R et le glisser tenus se relâchent (comme le
+    // joystick et le clavier plus bas).
     onTouchInterrupted(cancelTouchMouse);
 
-    // --- Joystick : pavé 8 directions, FEU, ESPACE -----------------------------
+    // --- Joystick : pavé 8 directions, FIRE, bouton 2, SPACE -----------------------
+    // Le pavé flotte : un pouce posé dans la zone hors du pavé le recentre sous lui ; posé
+    // dans le pavé, le centre reste fixe. FIRE et 2 se partagent la moitié droite (le plus
+    // proche l'emporte), et un pouce posé entre les deux les presse ensemble.
+    //
+    // Bouton 2 = l'autre ligne de bouton de l'IKBD. Sur le ST, le feu du port 0 et le bouton
+    // gauche de la souris sont UNE ligne (P21 du HD6301), le feu du port 1 et le bouton
+    // droit une autre (P22) :
+    //   [B] Atari Falcon030 Service Guide C303062-001 (1992), brochage du port souris :
+    //       broche 6 « Left Button / Fire Button », broche 9 « Right Button / Joy1 Fire »
+    //       (extern/datasheets/Atari_Falcon030_Service_Guide_C303062-001_1992.txt, l. 7365-7368,
+    //       empreinte sha256 a973ca891f8f) ;
+    //   [C] ROM de l'IKBD $F186 (lecture de P21/P22), cité dans src/io/IkbdMcu.cpp:10-11 ;
+    //   [D] modèle HLE src/io/Ikbd.cpp:1147-1159 (IKBD_DuplicateMouseFireButtons d'Hatari).
+    // Joystick sur le port 1 : FIRE = feu du port 1 (= bouton droit), 2 = bouton gauche
+    // (= feu du port 0). Joystick sur le port 0 : FIRE = feu du port 0, 2 = bouton droit
+    // (= feu du port 1). Le bouton 2 passe donc par neost_touch_buttons ; FIRE par les bits
+    // du joystick tactile : deux états distincts côté C++, tenus ensemble sans s'écraser.
+    var cancelJoy, layoutJoy;
     (function () {
       var overlay = document.getElementById('joyOverlay');
+      var zone = document.getElementById('joyZone'), btns = document.getElementById('joyBtns');
       var pad = document.getElementById('joyPad'), knob = document.getElementById('joyKnob');
-      var dir = 0, fire = false, padId = null, sent = -1;
+      var fireEl = document.getElementById('joyFire'), twoEl = document.getElementById('joy2');
+      var spaceEl = document.getElementById('joySpace');
+      var dir = 0, fire = false, two = false, padId = null, sent = -1;
+      var cx = 0, cy = 0, rad = 1, home = { x: 0, y: 0, d: 0 };
+      var held = {};                            // doigt → { fire, two }
       // Secteurs de 45° autour de l'axe droit, sens horaire (y écran vers le bas).
       var SECTORS = [0x08, 0x08 | 0x02, 0x02, 0x04 | 0x02, 0x04, 0x04 | 0x01, 0x01, 0x08 | 0x01];
       function send() {
@@ -2828,78 +3394,208 @@
         sent = bits;
         Module.ccall('neost_set_touch_joystick', null, ['number', 'number'], [bits, joyPort()]);
       }
+      // Le bouton 2 dit ce qu'il envoie (lecteur d'écran, aide) ; pas d'infobulle sur l'image.
+      function labelTwo() {
+        twoEl.setAttribute('aria-label', joyPort() === 1
+          ? 'Second button: left mouse button, which is also the fire button of port 0'
+          : 'Second button: right mouse button, which is also the fire button of port 1');
+      }
+      labelTwo();
+      function setTwo(on) {
+        two = on;
+        var left = joyPort() === 1;             // joystick au port 1 : 2 = bouton gauche
+        var l = left && on, r = !left && on;
+        if (l === touchBtnL && r === touchBtnR) return;
+        touchBtnL = l; touchBtnR = r;
+        sendTouchButtons();
+      }
+      function placePad(x, y) {                 // centre visuel, gardé dans la zone
+        var w = zone.clientWidth, h = zone.clientHeight, r = home.d / 2;
+        x = Math.max(r, Math.min(w - r, x)); y = Math.max(r, Math.min(h - r, y));
+        pad.style.left = (x - r) + 'px'; pad.style.top = (y - r) + 'px';
+      }
       function track(e) {
-        var r = pad.getBoundingClientRect();
-        var rad = r.width / 2;
-        var dx = (e.clientX - (r.left + rad)) / rad, dy = (e.clientY - (r.top + rad)) / rad;
+        var dx = (e.clientX - cx) / rad, dy = (e.clientY - cy) / rad;
         var d = Math.sqrt(dx * dx + dy * dy);
         if (d < 0.25) dir = 0;                 // zone morte centrale
         else dir = SECTORS[(Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8];
         var k = Math.min(d, 1) / (d || 1);
-        knob.style.transform = 'translate(' + (dx * k * rad * 0.6) + 'px,' + (dy * k * rad * 0.6) + 'px)';
+        knob.style.transform = 'translate(-50%, -50%) translate(' + (dx * k * rad * 0.6) + 'px,' + (dy * k * rad * 0.6) + 'px)';
         send();
       }
-      pad.addEventListener('pointerdown', function (e) {
+      function padReset() {
+        padId = null; dir = 0;
+        knob.style.transform = '';
+        pad.classList.remove('active');
+        placePad(home.x, home.y);
+      }
+      zone.addEventListener('pointerdown', function (e) {
         e.preventDefault();
         if (padId !== null) return;
         padId = e.pointerId;
-        try { pad.setPointerCapture(e.pointerId); } catch (x) {}
+        try { zone.setPointerCapture(e.pointerId); } catch (x) {}
+        var pr = pad.getBoundingClientRect(), zr = zone.getBoundingClientRect();
+        rad = pr.width / 2;
+        var pcx = pr.left + rad, pcy = pr.top + rad;
+        var ox = e.clientX - pcx, oy = e.clientY - pcy;
+        if (ox * ox + oy * oy <= rad * rad) { cx = pcx; cy = pcy; }       // dans le pavé : centre fixe
+        else {                                                            // ailleurs : recentré sous le pouce
+          cx = e.clientX; cy = e.clientY;
+          placePad(cx - zr.left, cy - zr.top);
+        }
+        pad.classList.add('active');
         track(e);
       });
-      pad.addEventListener('pointermove', function (e) { if (e.pointerId === padId) track(e); });
+      zone.addEventListener('pointermove', function (e) { if (e.pointerId === padId) track(e); });
       function padUp(e) {
         if (e.pointerId !== padId) return;
-        padId = null; dir = 0; knob.style.transform = '';
+        padReset();
         send();
       }
-      pad.addEventListener('pointerup', padUp);
-      pad.addEventListener('pointercancel', padUp);
-      pad.addEventListener('lostpointercapture', padUp);
-      pad.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-      var releaseFire = holdButton(document.getElementById('joyFire'), function () { fire = true; send(); },
-                                                     function () { fire = false; send(); });
-      var releaseSpace = holdButton(document.getElementById('joySpace'), function () { kbdSend(0x39, true, true); },
-                                                                        function () { kbdSend(0x39, false, true); });
-      function cancelJoy() {
-        dir = 0; padId = null; knob.style.transform = '';
-        releaseFire(); releaseSpace(); send();
+      zone.addEventListener('pointerup', padUp);
+      zone.addEventListener('pointercancel', padUp);
+      zone.addEventListener('lostpointercapture', padUp);
+      zone.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+      // FIRE et 2 : distance au centre rapportée au rayon, le plus proche l'emporte ; à
+      // peu près à égale distance des deux (pouce posé à cheval), les deux sont pressés.
+      function circle(el) {
+        var r = el.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width / 2 };
       }
+      function pick(e) {
+        var f = circle(fireEl), t = circle(twoEl);
+        var nf = Math.hypot(e.clientX - f.x, e.clientY - f.y) / f.r;
+        var nt = Math.hypot(e.clientX - t.x, e.clientY - t.y) / t.r;
+        if (Math.abs(nf - nt) < 0.35 && Math.max(nf, nt) < 1.6) return { fire: true, two: true };
+        return nf <= nt ? { fire: true, two: false } : { fire: false, two: true };
+      }
+      function update() {
+        var f = false, t = false;
+        Object.keys(held).forEach(function (id) { f = f || held[id].fire; t = t || held[id].two; });
+        fire = f;
+        fireEl.classList.toggle('down', f);
+        twoEl.classList.toggle('down', t);
+        send();
+        if (t !== two) setTwo(t);
+      }
+      btns.addEventListener('pointerdown', function (e) {
+        if (e.target === spaceEl) return;       // SPACE : bouton à part (holdButton)
+        e.preventDefault();
+        try { btns.setPointerCapture(e.pointerId); } catch (x) {}
+        held[e.pointerId] = pick(e);
+        update();
+      });
+      btns.addEventListener('pointermove', function (e) {
+        if (!held[e.pointerId]) return;
+        var p = pick(e), h = held[e.pointerId];
+        if (p.fire !== h.fire || p.two !== h.two) { held[e.pointerId] = p; update(); }
+      });
+      function btnUp(e) {
+        if (!held[e.pointerId]) return;
+        delete held[e.pointerId];
+        update();
+      }
+      btns.addEventListener('pointerup', btnUp);
+      btns.addEventListener('pointercancel', btnUp);
+      btns.addEventListener('lostpointercapture', btnUp);
+      btns.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      var releaseSpace = holdButton(spaceEl, function () { kbdSend(0x39, true, true); },
+                                             function () { kbdSend(0x39, false, true); });
+      // Relâche tout sans rien envoyer pour la direction et FIRE (l'appelant envoie).
+      function dropAll() {
+        var ids = Object.keys(held);
+        held = {};
+        ids.forEach(function (id) { if (btns.hasPointerCapture(+id)) btns.releasePointerCapture(+id); });
+        if (padId !== null && zone.hasPointerCapture(padId)) zone.releasePointerCapture(padId);
+        padReset();
+        fire = false;
+        fireEl.classList.remove('down'); twoEl.classList.remove('down');
+        if (two) setTwo(false);
+        releaseSpace();
+      }
+      cancelJoy = function () { dropAll(); send(); };
       onTouchInterrupted(cancelJoy);
-      window.neostSetTouchJoy = function (on) {
-        overlay.classList.toggle('open', on);
-        if (!on) cancelJoy();
-        setToggle(document.getElementById('btnTouchJoy'), on, 'Touch joystick');
+      // Disposition des boutons dans leur zone : FIRE le plus gros, sous le pouce, 2 sur
+      // l'arc du pouce (en haut à gauche de FIRE, ou au-dessus dans une marge étroite),
+      // SPACE plus petit, à l'écart en haut à droite.
+      layoutJoy = function () {
+        if (!overlay.classList.contains('open')) return;
+        var zw = zone.clientWidth, zh = zone.clientHeight;
+        if (!zw || !zh) return;
+        home.d = Math.round(Math.max(96, Math.min(180, Math.min(zw, zh) * 0.82)));
+        home.x = zw / 2; home.y = Math.max(home.d / 2, Math.min(zh - home.d / 2, zh * 0.56));
+        pad.style.width = pad.style.height = home.d + 'px';
+        if (padId === null) placePad(home.x, home.y);
+        var bw = btns.clientWidth, bh = btns.clientHeight;
+        var narrow = bh > bw * 1.4;
+        var D0 = Math.round(Math.max(64, Math.min(116, narrow ? bw * 0.66 : Math.min(bw * 0.42, bh * 0.46))));
+        var sw = 84, sh = 44;
+        var ux = narrow ? -0.45 : -0.8, uy = narrow ? -0.89 : -0.6;   // de FIRE vers 2
+        var D, d, fx, fy, tx, ty;
+        // Zone basse (encoche, barres du navigateur) : FIRE remonte après que 2 est passé
+        // sous SPACE et le rattrapait. On réduit alors les deux boutons (44 px au moins)
+        // jusqu'à ce qu'ils ne se chevauchent plus.
+        for (D = D0; ; D -= 4) {
+          d = Math.round(Math.max(44, Math.max(52, D * 0.74) - (D0 - D)));
+          var gap = (D + d) / 2 + 8;
+          fx = narrow ? bw * 0.58 : bw * 0.66; fy = bh * (narrow ? 0.66 : 0.64);
+          fx = Math.min(bw - D / 2 - 4, Math.max(D / 2 + 4, fx));
+          fy = Math.min(bh - D / 2 - 6, fy);
+          tx = fx + ux * gap; ty = fy + uy * gap;
+          tx = Math.max(d / 2 + 2, tx);
+          // 2 doit rester sous SPACE : sinon FIRE et 2 descendent ensemble.
+          var minTy = sh + 8 + d / 2;
+          if (ty < minTy) { fy += minTy - ty; ty = minTy; }
+          fy = Math.min(bh - D / 2 - 2, fy);
+          if (Math.hypot(fx - tx, fy - ty) >= (D + d) / 2 + 2 || D <= 48) break;
+        }
+        function put(el, x, y, w, h) {
+          el.style.left = Math.round(x) + 'px'; el.style.top = Math.round(y) + 'px';
+          el.style.width = Math.round(w) + 'px'; el.style.height = Math.round(h) + 'px';
+        }
+        put(fireEl, fx - D / 2, fy - D / 2, D, D);
+        put(twoEl, tx - d / 2, ty - d / 2, d, d);
+        put(spaceEl, bw - sw - 4, 4, sw, sh);
       };
-      // Le port suit la boîte Joystick : renvoyer l'état sur le nouveau port.
+      window.neostSetTouchJoy = function (on) {
+        if (on) setTouchMode('joy');
+        else if (touchMode === 'joy') setTouchMode(defaultMode());
+      };
+      // Le port suit la boîte Joystick : tout relâcher (le bouton 2 change de ligne avec
+      // le port), puis renvoyer l'état sur le nouveau port.
       document.getElementById('joyPortSel').addEventListener('change', function () {
+        dropAll();
+        labelTwo();
         sent = -1; send();
       });
     })();
-    document.getElementById('btnTouchJoy').addEventListener('click', function () {
-      neostSetTouchJoy(!document.getElementById('joyOverlay').classList.contains('open'));
-      focusScreen();
-    });
-    document.getElementById('fsJoy').addEventListener('click', function () {
-      neostSetTouchJoy(!document.getElementById('joyOverlay').classList.contains('open'));
-    });
 
     // --- Clavier ST à l'écran ----------------------------------------------------
-    // Espace se trouve sur les deux panneaux, qui peuvent être ouverts ensemble.
-    var touchKeySources = new Uint8Array(128);
+    // Espace se trouve aussi sur le pupitre du joystick : chaque source tient sa part.
+    // Deux touches du clavier portent le même code (⏎ et Return du clavier compact) : chaque
+    // doigt compte, et la touche n'est relâchée qu'au départ du dernier.
+    var touchKeySources = new Uint8Array(128), touchKeyFingers = new Uint8Array(128);
     function kbdSend(sc, down, fromJoystick) {
       if (!ready) return;
-      var source = fromJoystick ? 2 : 1, previous = touchKeySources[sc];
-      var current = down ? previous | source : previous & ~source;
+      var previous = touchKeySources[sc], current;
+      if (fromJoystick) current = down ? previous | 2 : previous & ~2;
+      else {
+        var n = touchKeyFingers[sc] = down ? touchKeyFingers[sc] + 1 : Math.max(0, touchKeyFingers[sc] - 1);
+        current = n ? previous | 1 : previous & ~1;
+      }
       touchKeySources[sc] = current;
       if (!!previous !== !!current)
         Module.ccall('neost_key_event', null, ['number', 'number'], [sc, current ? 1 : 0]);
     }
+    var cancelKeys;
     (function () {
       var overlay = document.getElementById('kbdOverlay');
       // [libellé, scancode ST, largeur relative, 'mod' = modificateur collant]. Scancodes
       // de l'IKBD (Atari ST, F1-F10 seulement : pas de F11/F12 sur un ST). Libellés US ;
-      // les lettres suivent le pays du TOS (LABELS plus bas).
-      var ROWS = [
+      // les lettres suivent le pays du TOS (LABELS plus bas). null = espace vide ;
+      // ['Fn', 'layer'] change de couche (clavier compact).
+      var FULL = [
         [['F1', 0x3B], ['F2', 0x3C], ['F3', 0x3D], ['F4', 0x3E], ['F5', 0x3F], ['F6', 0x40],
          ['F7', 0x41], ['F8', 0x42], ['F9', 0x43], ['F10', 0x44], ['Help', 0x62, 1.3], ['Undo', 0x61, 1.3]],
         [['Esc', 0x01], ['1', 0x02], ['2', 0x03], ['3', 0x04], ['4', 0x05], ['5', 0x06], ['6', 0x07],
@@ -2915,6 +3611,34 @@
         [['Alt', 0x38, 1.4, 'mod'], ['Caps', 0x3A, 1.3], ['Space', 0x39, 5], ['Ins', 0x52], ['Home', 0x47],
          ['←', 0x4B], ['↑', 0x48], ['↓', 0x50], ['→', 0x4D]]
       ];
+      // Clavier compact (portrait étroit) : 10 colonnes au plus, pour des touches d'au moins
+      // 28 px dès 320 px de large (11 colonnes donnaient 24 à 27 px). Deux couches. Couche 1 :
+      // chiffres, lettres (toutes les positions des lettres FR, DE et US, $27 et $32-$34
+      // compris), Shift, Fn, Ctrl, Alt, Esc, Space, ⌫, Return. Couche 2 : F1-F10, Help, Undo,
+      // Tab, Caps, Ins, Home, Del, ponctuation, flèches.
+      var C1 = [
+        [['1', 0x02], ['2', 0x03], ['3', 0x04], ['4', 0x05], ['5', 0x06], ['6', 0x07], ['7', 0x08],
+         ['8', 0x09], ['9', 0x0A], ['0', 0x0B]],
+        [['Q', 0x10], ['W', 0x11], ['E', 0x12], ['R', 0x13], ['T', 0x14], ['Y', 0x15],
+         ['U', 0x16], ['I', 0x17], ['O', 0x18], ['P', 0x19]],
+        [['A', 0x1E], ['S', 0x1F], ['D', 0x20], ['F', 0x21], ['G', 0x22], ['H', 0x23], ['J', 0x24],
+         ['K', 0x25], ['L', 0x26], [';', 0x27]],
+        [['<', 0x60], ['Z', 0x2C], ['X', 0x2D], ['C', 0x2E], ['V', 0x2F],
+         ['B', 0x30], ['N', 0x31], ['M', 0x32], [',', 0x33], ['.', 0x34]],
+        [['⇧', 0x2A, 1.2, 'mod'], ['Fn', 'layer', 1.2], ['Ctrl', 0x1D, 1.2, 'mod'], ['Alt', 0x38, 1.2, 'mod'],
+         ['Esc', 0x01, 1.2], ['Space', 0x39, 2.4], ['⌫', 0x0E, 1.2], ['⏎', 0x1C, 1.4]]
+      ];
+      var C2 = [
+        [['F1', 0x3B], ['F2', 0x3C], ['F3', 0x3D], ['F4', 0x3E], ['F5', 0x3F], ['F6', 0x40],
+         ['F7', 0x41], ['F8', 0x42], ['F9', 0x43], ['F10', 0x44]],
+        [['Esc', 0x01], ['Tab', 0x0F], ['Caps', 0x3A], ['Help', 0x62, 1.3], ['Undo', 0x61, 1.3],
+         ['Ins', 0x52], ['Home', 0x47], ['Del', 0x53]],
+        [['-', 0x0C], ['=', 0x0D], ['`', 0x29], ['[', 0x1A], [']', 0x1B], ['\\', 0x2B], ["'", 0x28],
+         ['/', 0x35], ['⌫', 0x0E, 1.5]],
+        [['⇧', 0x2A, 1.5, 'mod'], ['⏎', 0x1C, 2], null, null, null, null, ['↑', 0x48, 1.5], null],
+        [['ABC', 'layer', 1.5], ['Ctrl', 0x1D, 1.5, 'mod'], ['Alt', 0x38, 1.5, 'mod'], ['Space', 0x39, 2],
+         ['←', 0x4B, 1.5], ['↓', 0x50, 1.5], ['→', 0x4D, 1.5]]
+      ];
       // [C] Pays du TOS (mot os_conf à $1C >> 1, cf. neost_tos_country) ; positions des
       // lettres et de la ponctuation d'après les tables symboliques de gui/StKeysSymbolic.cpp
       // ([D] Hatari sdl/keymap.c @ f0736b24) : FR AZERTY, DE et CZ QWERTZ. Les autres pays
@@ -2926,40 +3650,69 @@
         15: { 0x15: 'Z', 0x2C: 'Y' }
       };
       var keys = [], releases = [], armed = {};
+      function markArmed(sc, on) {
+        keys.forEach(function (b) { if (+b.dataset.sc === sc) b.classList.toggle('armed', on); });
+      }
       function releaseMods() {
         Object.keys(armed).forEach(function (sc) {
           kbdSend(+sc, false);
-          armed[sc].classList.remove('armed');
+          markArmed(+sc, false);
         });
         armed = {};
       }
-      ROWS.forEach(function (row) {
-        var div = document.createElement('div');
-        div.className = 'krow';
-        row.forEach(function (k) {
-          var b = document.createElement('button');
-          b.type = 'button';
-          b.style.flexGrow = k[2] || 1;
-          b.dataset.sc = k[1];
-          b.dataset.us = k[0];
-          keys.push(b);
-          if (k[3] === 'mod') {
-            // Collant : un tap l'enfonce, la touche suivante (ou un second tap) le relâche.
-            b.addEventListener('pointerdown', function (e) {
-              e.preventDefault();
-              if (armed[k[1]]) { kbdSend(k[1], false); b.classList.remove('armed'); delete armed[k[1]]; }
-              else { kbdSend(k[1], true); b.classList.add('armed'); armed[k[1]] = b; }
-            });
-            b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-          } else {
-            // Tenue tant que le doigt est posé : la répétition est celle du TOS.
-            releases.push(holdButton(b, function () { kbdSend(k[1], true); },
-                                        function () { kbdSend(k[1], false); releaseMods(); }));
-          }
-          div.appendChild(b);
+      function build(rows, cls) {
+        var set = document.createElement('div');
+        set.className = 'kset ' + cls;
+        rows.forEach(function (row) {
+          var div = document.createElement('div');
+          div.className = 'krow';
+          row.forEach(function (k) {
+            if (!k) {
+              var g = document.createElement('span');
+              g.className = 'kgap';
+              div.appendChild(g);
+              return;
+            }
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.style.flexGrow = k[2] || 1;
+            b.textContent = k[0];
+            if (k[1] === 'layer') {
+              b.className = 'layer';
+              b.setAttribute('aria-label', 'Other keys');
+              b.addEventListener('pointerdown', function (e) {
+                e.preventDefault();
+                overlay.classList.toggle('l2');
+              });
+              b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+              div.appendChild(b);
+              return;
+            }
+            b.dataset.sc = k[1];
+            b.dataset.us = k[0];
+            keys.push(b);
+            if (k[3] === 'mod') {
+              // Collant : un tap l'enfonce, la touche suivante (ou un second tap) le relâche.
+              b.addEventListener('pointerdown', function (e) {
+                e.preventDefault();
+                if (armed[k[1]]) { kbdSend(k[1], false); markArmed(k[1], false); delete armed[k[1]]; }
+                else { kbdSend(k[1], true); markArmed(k[1], true); armed[k[1]] = true; }
+              });
+              b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+            } else {
+              // Tenue tant que le doigt est posé : la répétition est celle du TOS.
+              releases.push(holdButton(b, function () { kbdSend(k[1], true); },
+                                          function () { kbdSend(k[1], false); releaseMods(); }));
+            }
+            div.appendChild(b);
+          });
+          set.appendChild(div);
         });
-        overlay.appendChild(div);
-      });
+        overlay.appendChild(set);
+      }
+      build(FULL, 'full');
+      build(C1, 'c1');
+      build(C2, 'c2');
       window.neostKbdRelabel = function () {
         var c = ready ? Module.ccall('neost_tos_country', 'number', [], []) : -1;
         var map = LABELS[c] || {};
@@ -2970,32 +3723,197 @@
         });
       };
       neostKbdRelabel();
-      function cancelKeys() {
+      cancelKeys = function () {
         releases.forEach(function (release) { release(); });
         releaseMods();
-      }
+      };
       onTouchInterrupted(cancelKeys);
-      function setOpen(on) {
-        overlay.classList.toggle('open', on);
-        if (!on) cancelKeys();
-        else neostKbdRelabel();
-        // Le joystick tactile se pose au-dessus du clavier.
-        document.documentElement.style.setProperty('--kbd-h', on ? overlay.offsetHeight + 'px' : '0px');
-        setToggle(document.getElementById('btnKbd'), on, 'ST keyboard');
-      }
-      window.neostSetKbd = setOpen;
-      window.addEventListener('resize', function () {
-        if (overlay.classList.contains('open'))
-          document.documentElement.style.setProperty('--kbd-h', overlay.offsetHeight + 'px');
-      });
+      window.neostSetKbd = function (on) {
+        if (on) setTouchMode('kbd');
+        else if (touchMode === 'kbd') setTouchMode(defaultMode());
+      };
     })();
-    document.getElementById('btnKbd').addEventListener('click', function () {
-      neostSetKbd(!document.getElementById('kbdOverlay').classList.contains('open'));
+
+    // --- Un seul mode tactile à la fois : Mouse | Joystick | Keyboard ---------------
+    // 'none' : aucun (ordinateur par défaut). Changer de mode relâche tout ce qui est tenu.
+    // Le mode est gardé dans le navigateur (écran tactile seulement).
+    var touchMode = 'none';
+    function defaultMode() { return isTouchDevice ? 'mouse' : 'none'; }
+    function cancelAllTouch() { cancelTouchMouse(); cancelJoy(); cancelKeys(); }
+    function setTouchMode(m) {
+      if (m !== 'mouse' && m !== 'joy' && m !== 'kbd') m = 'none';
+      var html = document.documentElement;
+      cancelAllTouch();
+      touchMode = m;
+      tm.on = m === 'mouse';
+      canvasEl.style.touchAction = tm.on ? 'none' : '';
+      document.getElementById('mousePanel').classList.toggle('open', m === 'mouse');
+      document.getElementById('joyOverlay').classList.toggle('open', m === 'joy');
+      var kbd = document.getElementById('kbdOverlay');
+      kbd.classList.toggle('open', m === 'kbd');
+      if (m === 'kbd') neostKbdRelabel();
+      else kbd.classList.remove('l2');
+      html.classList.toggle('deck-on', m === 'joy' || m === 'kbd' || (m === 'mouse' && isTouchDevice));
+      ['mouse', 'joy', 'kbd'].forEach(function (x) { html.classList.toggle('mode-' + x, m === x); });
+      [].forEach.call(document.querySelectorAll('#modeSel button'), function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.mode === m));
+      });
+      setToggle(document.getElementById('btnTouchMouse'), m === 'mouse', 'Touch mouse');
+      setToggle(document.getElementById('btnTouchJoy'), m === 'joy', 'Touch joystick');
+      setToggle(document.getElementById('btnKbd'), m === 'kbd', 'ST keyboard');
+      if (isTouchDevice) try { localStorage.setItem('neost-touch-mode', m); } catch (e) {}
+      layoutTouch();
+    }
+    window.neostSetTouchMode = setTouchMode;
+    function setTouchMouse(on) {
+      if (on) setTouchMode('mouse');
+      else if (touchMode === 'mouse') setTouchMode('none');
+    }
+    [].forEach.call(document.querySelectorAll('#modeSel button'), function (b) {
+      b.addEventListener('pointerdown', function (e) { e.preventDefault(); });   // pas de focus volé
+      b.addEventListener('click', function () { setTouchMode(b.dataset.mode); });
+    });
+    document.getElementById('btnTouchMouse').addEventListener('click', function () {
+      setTouchMouse(touchMode !== 'mouse');
       focusScreen();
     });
-    document.getElementById('fsKbd').addEventListener('click', function () {
-      neostSetKbd(!document.getElementById('kbdOverlay').classList.contains('open'));
+    document.getElementById('btnTouchJoy').addEventListener('click', function () {
+      neostSetTouchJoy(touchMode !== 'joy');
+      focusScreen();
     });
+    document.getElementById('btnKbd').addEventListener('click', function () {
+      neostSetKbd(touchMode !== 'kbd');
+      focusScreen();
+    });
+    document.getElementById('fsEnter').addEventListener('click', function () { enterFullscreen(); });
+    (function () {                              // logo du plein écran = celui de l'en-tête
+      var src = document.querySelector('header h1 img');
+      if (src) document.querySelector('#fsLogo img').src = src.src;
+    })();
+
+    // --- Disposition --------------------------------------------------------------
+    // Page normale : flux CSS (image, barre des modes, pupitre). Plein écran tactile (ou
+    // pupitre ouvert en plein écran sur ordinateur) : positions calculées ici, d'après
+    // l'orientation RÉELLE de la fenêtre, à chaque changement de taille.
+    //   portrait : barre en haut (logo, modes, ✕), image pleine largeur, pupitre dessous ;
+    //   paysage  : image au centre, la plus grande possible ; marge gauche = modes puis
+    //              pavé ou L, marge droite = logo et ✕ puis FIRE, 2, SPACE ou R. Les marges
+    //              ont une largeur minimale (cibles confortables) : sinon l'image rétrécit.
+    var lastLand = null;
+    function px(v) { return Math.round(v) + 'px'; }
+    function layoutTouch() {
+      var html = document.documentElement, bezel = document.getElementById('bezel');
+      var kbd = document.getElementById('kbdOverlay');
+      var fs = isFullscreen();
+      html.classList.toggle('fs', fs);
+      var ui = fs && (isTouchDevice || html.classList.contains('deck-on'));
+      html.classList.toggle('fs-ui', ui);
+      var W = ui ? bezel.clientWidth : 0, H = ui ? bezel.clientHeight : 0;
+      var land = ui ? W > H : null;
+      // Rotation en cours de jeu : rien de tenu ne doit survivre au changement de disposition.
+      if (land !== lastLand && lastLand !== null && land !== null) cancelAllTouch();
+      lastLand = land;
+      html.classList.toggle('land', ui && land);
+      if (!(ui && land)) html.classList.remove('sel-row');
+      html.classList.toggle('port', ui && !land);
+      if (!ui) {
+        kbd.classList.toggle('compact', (document.getElementById('stage').clientWidth || 800) < 560);
+        kbd.style.removeProperty('--key-h');
+        layoutJoy();
+        return;
+      }
+      var cs = getComputedStyle(document.getElementById('saProbe'));
+      var sa = { t: parseFloat(cs.paddingTop) || 0, r: parseFloat(cs.paddingRight) || 0,
+                 b: parseFloat(cs.paddingBottom) || 0, l: parseFloat(cs.paddingLeft) || 0 };
+      var aspect = canvasEl.width && canvasEl.height ? canvasEl.width / canvasEl.height : 1.6;
+      var mode = html.classList.contains('deck-on') ? touchMode : 'none';
+      var st = html.style, img;
+      st.setProperty('--sa-t', px(sa.t)); st.setProperty('--sa-r', px(sa.r));
+      st.setProperty('--sa-b', px(sa.b)); st.setProperty('--sa-l', px(sa.l));
+      if (!land) {
+        var barH = 54 + sa.t;
+        var compact = W < 560;
+        kbd.classList.toggle('compact', compact);
+        // Hauteur minimale du pupitre ; le reste va à l'image (pleine largeur).
+        var deckMin = { none: 0, mouse: 230, joy: 230, kbd: compact ? 5 * 50 + 20 : 6 * 40 + 20 }[mode];
+        var avail = H - barH - sa.b;
+        var ih = Math.min(W / aspect, avail - deckMin - 8);
+        img = { x: 0, y: barH, w: W, h: Math.max(0, ih) };
+        var deckY = barH + img.h + 8;
+        var deckH = H - deckY - sa.b;
+        // Commandes dans l'arc des pouces, pas collées au bord bas.
+        st.setProperty('--deck-pb', px(mode === 'kbd' ? 6 : Math.min(40, Math.max(14, deckH * 0.08))));
+        st.setProperty('--bar-h', px(barH));
+        st.setProperty('--deck-y', px(deckY));
+        if (mode === 'kbd') {
+          var rows = compact ? 5 : 6;
+          var kh = Math.floor((deckH - 20) / rows - (compact ? 8 : 6));
+          kbd.style.setProperty('--key-h', px(Math.max(compact ? 44 : 30, Math.min(compact ? 56 : 46, kh))));
+        }
+      } else {
+        kbd.classList.remove('compact');
+        var minM = { none: 92, mouse: 92, joy: 126, kbd: 92 }[mode];
+        var maxW = W - sa.l - sa.r - 2 * minM;
+        var top = sa.t, bottom = H - sa.b, ih2 = bottom - top;
+        if (mode === 'kbd') {
+          var keyH = Math.max(28, Math.min(44, Math.floor((H * 0.5 - 6) / 6 - 4)));
+          kbd.style.setProperty('--key-h', px(keyH));
+          bottom = H - (6 * (keyH + 4) + 6 + sa.b);
+          ih2 = bottom - top - 4;
+        }
+        // Paysage court (barres du navigateur, encoche) : le clavier monterait sur la colonne
+        // des modes. Elle passe alors en ligne au-dessus du clavier, dans une marge d'au moins
+        // 3 × 50 px (l'image, déjà basse, rétrécit si besoin).
+        var selRow = mode === 'kbd' && bottom < sa.t + 6 + 3 * 45 + 4;
+        if (selRow) { minM = Math.max(minM, 172); maxW = W - sa.l - sa.r - 2 * minM; }
+        html.classList.toggle('sel-row', selRow);
+        var iw = Math.min(ih2 * aspect, maxW);
+        var ihh = iw / aspect;
+        var x = sa.l + minM + (maxW - iw) / 2;
+        img = { x: x, y: mode === 'kbd' ? top + 2 : top + (ih2 - ihh) / 2, w: iw, h: ihh };
+        var lw = x - sa.l - 12, rw = W - (x + iw) - sa.r - 12;
+        st.setProperty('--l-x', px(sa.l + 6)); st.setProperty('--l-w', px(lw));
+        st.setProperty('--r-x', px(sa.r + 6)); st.setProperty('--r-w', px(rw));
+        // Largeur réelle de ✕ (texte agrandi par le navigateur : plus de 44 px).
+        var xw = document.getElementById('fsExit').offsetWidth || 44;
+        st.setProperty('--x-w', px(xw));
+        html.classList.toggle('logo-word', rw >= xw + 96);
+        // Place insuffisante à côté de ✕ : le logo disparaît, l'image ne rétrécit pas pour lui.
+        html.classList.toggle('logo-off', rw < xw + 6 + 28 + 2);
+        // Sélecteur (3 × 44 px) et ✕ en haut, hors du trajet des pouces ; pouces sur la
+        // moitié basse des marges, sans toucher le bord.
+        var selBottom = sa.t + 6 + 3 * 45 + 10;
+        st.setProperty('--zone-y', px(selBottom));
+        var bh = Math.min(150, (H - sa.b - 16) - Math.max(selBottom, H * 0.42));
+        st.setProperty('--btn-h', px(Math.max(56, bh)));
+        st.setProperty('--btn-y', px(H - sa.b - 16 - Math.max(56, bh)));
+      }
+      st.setProperty('--img-x', px(img.x)); st.setProperty('--img-y', px(img.y));
+      st.setProperty('--img-w', px(img.w)); st.setProperty('--img-h', px(img.h));
+      layoutJoy();
+    }
+    window.neostLayoutTouch = layoutTouch;
+    // Les barres du navigateur et l'entrée en plein écran donnent des tailles tardives :
+    // recalculer au changement, à la trame suivante, puis un peu plus tard.
+    var layoutTimer = 0;
+    function relayoutSoon() {
+      layoutTouch();
+      requestAnimationFrame(layoutTouch);
+      clearTimeout(layoutTimer);
+      layoutTimer = setTimeout(layoutTouch, 350);
+    }
+    window.addEventListener('resize', relayoutSoon);
+    window.addEventListener('orientationchange', relayoutSoon);
+    if (window.visualViewport) visualViewport.addEventListener('resize', relayoutSoon);
+    document.addEventListener('fullscreenchange', relayoutSoon);
+    document.addEventListener('webkitfullscreenchange', relayoutSoon);
+    // Changement de résolution du ST : le ratio de l'image change.
+    new MutationObserver(layoutTouch).observe(canvasEl, { attributes: true, attributeFilter: ['width', 'height'] });
+    (function () {
+      var m = defaultMode();
+      if (isTouchDevice) try { m = localStorage.getItem('neost-touch-mode') || m; } catch (e) {}
+      setTouchMode(m);
+    })();
 
     // Glisser-déposer d'une image disquette directement sur l'écran.
     (function () {

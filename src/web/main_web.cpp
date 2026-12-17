@@ -8,8 +8,10 @@
 //    - la boucle est pilotée par emscripten_set_main_loop (requestAnimationFrame)
 //      au lieu d'un sleep, car le navigateur cadence lui-même les trames.
 //
-//  Le ROM (EmuTOS) et la disquette par défaut sont embarqués dans le système de
-//  fichiers virtuel via --preload-file (cf. CMakeLists.txt). Des fonctions C
+//  ROM, disquettes, banque MIDI et bruits du lecteur sont des fichiers servis à côté
+//  de la page (wasm/data/, manifeste injecté dans index.html, cf. CMakeLists.txt et
+//  tools/stage_web_data.py) : la page les télécharge à la demande et les écrit dans le
+//  FS virtuel aux mêmes chemins (/roms, /disks) avant de les confier au cœur. Des fonctions C
 //  exportées (neost_reset, neost_set_mono, neost_mount_disk) permettent à la
 //  page HTML (shell) de piloter la machine.
 //
@@ -29,6 +31,7 @@
 #include <cstring>
 #include <filesystem>
 #include <functional>
+#include <utility>
 #include <string>
 #include <vector>
 
@@ -39,8 +42,10 @@
 #include "core/MachinePresets.hpp"
 #include "core/Rewind.hpp"
 #include "io/DongleTable.hpp"
+#include "io/IkbdHeld.hpp"
 #include "io/JoystickInput.hpp"
 #include "util/MouseScale.hpp"
+#include "util/TouchHold.hpp"
 
 namespace {
 
@@ -54,6 +59,7 @@ std::string g_bootRom;   // ROM de démarrage, pour le menu ROM de la page (neos
 const neost::MachinePreset* g_workstation = nullptr;
 constexpr const char* kOceanProfile = "ws-ocean";
 constexpr const char* kWorkstationImage = "/workstation.img";
+constexpr const char* kGmBank = "/roms/gm/TimGM6mb.sf2";   // banque GM, téléchargée au premier octet MIDI
 MachineType g_reqMachine = MachineType::St;  // machine DEMANDÉE (?machine=…) — cf. neost_load_tos
 GLFWwindow* g_window = nullptr;
 bool   g_kbdJoy = false;                 // émulation joystick clavier (flèches + Alt droit)
@@ -102,24 +108,35 @@ float g_mouseScale = 1.f, g_touchScale = 1.f;
 // relative, tap = clic. Un clic se TIENT quelques trames : Ikbd::mouseEvent écrase
 // l'état des boutons et le paquet souris ne part qu'à la VBL, donc un appui relâché
 // dans la même trame ne produit aucun clic (constat de l'APK, recette de la borne).
-constexpr int kTapHoldFrames = 4;
-bool    g_touchL = false, g_touchR = false;   // boutons tenus (boutons de la page)
-int     g_tapHold = 0;                        // trames de clic de tap restantes
-bool    g_tapRight = false;
-// Joystick tactile : état tenu + bits « vus au moins une trame » (un tap bref de FEU
-// relâché entre deux relevés ne serait jamais lu par l'IKBD).
-uint8_t g_touchJoy = 0, g_touchJoyLatch = 0;
+// Boutons tenus (L, R, bouton 2) et joystick : un appui bref est vu au moins deux
+// trames, sinon la scrutation de l'IKBD le manque (cf. util/TouchHold.hpp).
+neost::touchhold::State g_touch;
 int     g_touchJoyPort = 1;
+// Manettes (API Gamepad) et joystick au clavier, scrutés par tour de boucle : un appui
+// vu une seule fois, ou une touche enfoncée et lâchée entre deux tours (bits latchés
+// dans onKey), est tenu deux trames (util/TouchHold.hpp, JoyHold).
+neost::touchhold::JoyHold g_padHold[2];
+uint8_t g_kbdJoyPulse = 0;
 
-bool touchLeft()  { return g_touchL || (g_tapHold > 0 && !g_tapRight); }
-bool touchRight() { return g_touchR || (g_tapHold > 0 && g_tapRight); }
+bool touchLeft()  { return g_touch.left(); }
+bool touchRight() { return g_touch.right(); }
 
-// Après chaque trame émulée : le tap se relâche au bout de son maintien, les bits
-// tactiles brefs ont été vus.
+// Après chaque trame émulée : les appuis brefs et le clic d'un tap se relâchent au
+// bout de leur maintien.
 void touchFrameDone() {
-    g_touchJoyLatch = 0;
-    if (g_tapHold > 0 && --g_tapHold == 0)
+    if (g_touch.frameDone() && g_machine)
         g_machine->mouseEvent(0, 0, touchLeft(), touchRight());
+    g_padHold[0].frameDone();
+    g_padHold[1].frameDone();
+}
+
+// Remplace l'état de la machine (état rechargé, retour arrière, reset) sans changer ce que
+// l'hôte tient : boutons, touches et joystick sont rendus à l'IKBD (io/IkbdHeld.hpp).
+template <class F> auto keepingHeldInput(F&& replace) {
+    const auto held = neost::ikbdheld::captureFrom(*g_machine);
+    auto result = replace();
+    neost::ikbdheld::restoreTo(*g_machine, held);
+    return result;
 }
 
 // Signe des deltas souris → IKBD (identique au frontend natif, cf. main.cpp).
@@ -377,7 +394,7 @@ void announceDriveA() {
 int stepRewind() {
     if (!g_machine) return 0;
     std::string why = "Rewind is off";
-    const bool ok = g_rewind.enabled() && g_rewind.stepBack(*g_machine, &why);
+    const bool ok = g_rewind.enabled() && keepingHeldInput([&] { return g_rewind.stepBack(*g_machine, &why); });
     std::printf("[rewind] %s (%zu in ring)\n", ok ? "OK" : why.c_str(), g_rewind.count());
     if (ok) announceDriveA();          // le lecteur a pu changer
     return ok ? 1 : 0;
@@ -402,7 +419,10 @@ void onKey(GLFWwindow* w, int key, int /*scancode*/, int action, int mods) {
     }
     // Émulation joystick clavier active : les touches du joystick (flèches + Alt droit
     // droit) pilotent la manette et ne sont PAS transmises au clavier ST.
-    if (g_kbdJoy && stjoy::kbdBit(key)) return;
+    if (g_kbdJoy && stjoy::kbdBit(key)) {
+        if (action == GLFW_PRESS) g_kbdJoyPulse |= stjoy::kbdBit(key);   // vu même si lâché avant le tour
+        return;
+    }
     // Ctrl+Alt+R : retour arrière, même accord que le bureau ; R seul va à l'IKBD.
     static bool rewindChordHeld = false;
     if (key == GLFW_KEY_R) {
@@ -509,7 +529,15 @@ void pollHostInput() {
     {
         uint8_t joy0 = 0, joy1 = 0;
         stjoy::compose(g_window, g_kbdJoy, g_kbdJoyPort, g_joyDeadzone, joy0, joy1);
-        const uint8_t touch = g_touchJoy | g_touchJoyLatch;   // joystick tactile, OR-é
+        const uint8_t pulse = std::exchange(g_kbdJoyPulse, uint8_t(0));
+        // Touche latchée dont l'opposée est tenue maintenant : pas ajoutée (contacts opposés).
+        if (g_kbdJoy) {
+            uint8_t& port = g_kbdJoyPort == 0 ? joy0 : joy1;
+            port |= uint8_t(pulse & ~neost::touchhold::JoyHold::opposite(port));
+        }
+        joy0 = g_padHold[0].sample(joy0);
+        joy1 = g_padHold[1].sample(joy1);
+        const uint8_t touch = g_touch.joyBits();   // joystick tactile, OR-é
         (g_touchJoyPort == 0 ? joy0 : joy1) |= touch;
         g_machine->setJoysticks(joy0, joy1);   // IKBD + joypads STE ($FF9200/02)
     }
@@ -575,7 +603,8 @@ void configureMegaCpu(Machine& machine) {
 void warmBoot() {
     g_midiSynth.clearEvents();
     g_midiSynth.panic();
-    g_machine->reset();
+    // Un doigt encore posé (bouton, touche) est rendu à l'IKBD après son reset.
+    keepingHeldInput([] { g_machine->reset(); return 0; });
     configureMegaCpu(*g_machine);
 }
 
@@ -591,7 +620,7 @@ void coldBoot() {
     }
     g_midiSynth.clearEvents();
     g_midiSynth.panic();
-    g_machine->hardReset();
+    keepingHeldInput([] { g_machine->hardReset(); return 0; });
     configureMegaCpu(*g_machine);
 }
 
@@ -811,6 +840,64 @@ static std::string presetQuery(const neost::MachinePreset& p) {
     q += std::string("&profile=") + p.id;
     return q;
 }
+// ROM de démarrage : argv[1] (démo), sinon l'EmuTOS de la machine, ou le TOS du modèle
+// choisi (?profile=). Appelée deux fois avec les mêmes entrées : par la page AVANT main()
+// (neost_pick_boot_rom), pour télécharger cette ROM-là, puis par main(). Les ROM candidates
+// d'un modèle viennent du manifeste de la page (chemin, taille, en-tête), pas d'un readdir :
+// /roms ne contient que ce qui a déjà été téléchargé.
+static std::string pickBootRom(const char* argvRom, const neost::MachinePreset* preset, bool workstation,
+                        MachineType machType) {
+    const bool wantsSte     = (machType == MachineType::Ste);
+    const bool wantsMegaSte = (machType == MachineType::MegaSte);
+    std::string romPath = workstation ? "/roms/etos512us.img" : argvRom ? std::string(argvRom)
+        : machineHas68030(machType) ? "/roms/etos512us.img"
+        : (wantsSte || wantsMegaSte ? "/roms/etos256us.img"
+                                    : "/roms/etos192us.img");
+    // Modèle choisi (?profile=) sans ROM imposée : son TOS d'Atari d'origine s'il est dans
+    // /roms (build local), sinon l'EmuTOS de sa taille (core/MachinePresets.hpp,
+    // pickTosForPreset), au pays de la ROM par défaut (US).
+    if (!argvRom && preset && !workstation) {
+        // Catalogue de la page : « chemin\ttaille\ten-tête hexadécimal (0x30 octets) » par ligne.
+        const int n = EM_ASM_INT({
+            Module.neostRomCatalogText = window.neostRomCatalog ? window.neostRomCatalog() : '';
+            return lengthBytesUTF8(Module.neostRomCatalogText) + 1;
+        });
+        std::string text(std::size_t(n), '\0');
+        EM_ASM({ stringToUTF8(Module.neostRomCatalogText, $0, $1); delete Module.neostRomCatalogText; },
+               text.data(), n);
+        text.resize(std::strlen(text.c_str()));
+        std::vector<std::pair<std::string, neost::TosInfo>> cands;
+        std::size_t pos = 0;
+        while (pos < text.size()) {
+            std::size_t end = text.find('\n', pos);
+            if (end == std::string::npos) end = text.size();
+            const std::string line = text.substr(pos, end - pos);
+            pos = end + 1;
+            const std::size_t t1 = line.find('\t'), t2 = line.find('\t', t1 == std::string::npos ? t1 : t1 + 1);
+            if (t1 == std::string::npos || t2 == std::string::npos) continue;
+            const std::string hex = line.substr(t2 + 1);
+            uint8_t head[0x30] = {};
+            std::size_t got = 0;
+            for (; got < sizeof head && 2 * got + 1 < hex.size(); ++got)
+                head[got] = uint8_t(std::strtoul(hex.substr(2 * got, 2).c_str(), nullptr, 16));
+            neost::TosInfo t;
+            if (!neost::readTosInfo(head, got, t)) continue;
+            t.size = std::size_t(std::strtoull(line.substr(t1 + 1, t2 - t1 - 1).c_str(), nullptr, 10));
+            cands.emplace_back(line.substr(0, t1), t);
+        }
+        std::sort(cands.begin(), cands.end(),
+                  [](const auto& a, const auto& b) { return a.first < b.first; });
+        std::vector<neost::TosInfo> infos;
+        const neost::TosInfo* def = nullptr;
+        for (const auto& c : cands) infos.push_back(c.second);
+        for (std::size_t k = 0; k < cands.size(); ++k)
+            if (cands[k].first == romPath) def = &infos[k];
+        const int i = neost::pickTosForPreset(*preset, def, infos);
+        if (i >= 0) romPath = cands[std::size_t(i)].first;
+    }
+    return romPath;
+}
+
 extern "C" {
 
 // Un tour de boucle sous JSPI (appelé par la page via WebAssembly.promising) : seul
@@ -1054,7 +1141,10 @@ EMSCRIPTEN_KEEPALIVE void neost_set_auto_zoom(int on) { g_autoZoom = (on != 0); 
 
 EMSCRIPTEN_KEEPALIVE void neost_audio_open(int rate, int cushionMs, float midiGain, int sinkPaces) {
     if (rate <= 0) return;
-    if (!g_midiSynth.isOpen() && !g_midiSynth.open("/roms/gm/TimGM6mb.sf2", uint32_t(rate)))
+    // La banque GM n'est là qu'une fois téléchargée (premier octet MIDI, cf. neost_midi_ready).
+    std::error_code ec;
+    if (!g_midiSynth.isOpen() && std::filesystem::is_regular_file(kGmBank, ec)
+        && !g_midiSynth.open(kGmBank, uint32_t(rate)))
         std::fprintf(stderr, "[gm] %s\n", g_midiSynth.lastError().c_str());
     g_midiSynth.setGain(midiGain >= 0.0f && midiGain <= 1.0f ? midiGain : 0.9f);
     if (cushionMs < 20)  cushionMs = 20;
@@ -1066,6 +1156,37 @@ EMSCRIPTEN_KEEPALIVE void neost_audio_open(int rate, int cushionMs, float midiGa
     g_queuedFrames  = 0;
     std::fprintf(stderr, "[web] audio out: %d Hz stereo, cushion %d ms (%d frames)\n",
                  rate, cushionMs, g_cushionFrames);
+}
+
+// Banque GM arrivée dans le FS (téléchargée par la page au premier octet MIDI, cf.
+// window.neostMidiWanted) : le synthé s'ouvre avec les réglages de voie reçus pendant
+// l'attente (GmSynth::byteAt), sans les notes de cette période. Rend 1 si le synthé joue.
+// Sortie audio pas encore ouverte : neost_audio_open l'ouvrira.
+EMSCRIPTEN_KEEPALIVE int neost_midi_ready() {
+    if (g_midiSynth.isOpen()) return 1;
+    if (g_audioRate == 0) return 0;
+    if (!g_midiSynth.open(kGmBank, g_audioRate)) {
+        std::fprintf(stderr, "[gm] %s\n", g_midiSynth.lastError().c_str());
+        return 0;
+    }
+    return 1;
+}
+
+// ROM de démarrage que main() chargera (cf. pickBootRom) : la page la télécharge avant
+// d'appeler main(). `argvRom` : la ROM de la démo, ou vide.
+EMSCRIPTEN_KEEPALIVE const char* neost_pick_boot_rom(const char* argvRom) {
+    static std::string out;
+    char profBuf[32] = "", machBuf[16] = "st";
+    EM_ASM({
+        var p = new URLSearchParams(location.search);
+        stringToUTF8(p.get('profile') || '', $0, 32);
+        stringToUTF8(p.get('machine') || 'st', $1, 16);
+    }, profBuf, machBuf);
+    const auto* preset = profBuf[0] ? neost::findMachinePreset(profBuf) : nullptr;
+    const bool ws = preset && !std::strcmp(profBuf, kOceanProfile);
+    out = pickBootRom(argvRom && *argvRom ? argvRom : nullptr, preset, ws,
+                      ws ? preset->machine : parseMachine(machBuf));
+    return out.c_str();
 }
 
 // Ferme la sortie (onglet muet, échec Web Audio) : la production s'arrête, le cœur
@@ -1246,9 +1367,10 @@ EMSCRIPTEN_KEEPALIVE int neost_load_state(const char* path) {
     }
     whenUnparked([d = std::move(data), withMedia] {
         g_machine->lastStateError_.clear();
-        const bool ok = withMedia
-            ? g_machine->loadStateWithMedia(d.data(), d.size(), /*recreateMissing=*/true)
-            : g_machine->loadState(d.data(), d.size());
+        const bool ok = keepingHeldInput([&] {
+            return withMedia ? g_machine->loadStateWithMedia(d.data(), d.size(), /*recreateMissing=*/true)
+                             : g_machine->loadState(d.data(), d.size());
+        });
         const std::string why = ok ? std::string() : g_machine->lastStateError();
         std::printf("[state] load %s%s%s\n", ok ? "OK" : "FAILED", ok ? "" : " : ", why.c_str());
         announceDriveA();
@@ -1289,18 +1411,15 @@ EMSCRIPTEN_KEEPALIVE void neost_touch_mouse(int dx, int dy) {
 // Boutons de souris TENUS par la page (glisser-déposer GEM, tir maintenu).
 EMSCRIPTEN_KEEPALIVE void neost_touch_buttons(int left, int right) {
     if (!g_machine) return;
-    g_touchL = left != 0;
-    g_touchR = right != 0;
+    g_touch.buttons(left != 0, right != 0);
     g_machine->mouseEvent(0, 0, touchLeft(), touchRight());
 }
 
-// Clic d'un tap, tenu kTapHoldFrames trames puis relâché par touchFrameDone. Refusé
+// Clic d'un tap, tenu neost::touchhold::kTapFrames trames puis relâché par touchFrameDone. Refusé
 // (0) tant que le précédent court : un second tap dans le maintien l'écraserait, et le
 // relâchement attendu ne viendrait jamais (constat de l'APK). Rend 1 si posé.
 EMSCRIPTEN_KEEPALIVE int neost_touch_tap(int right) {
-    if (!g_machine || g_tapHold > 0) return 0;
-    g_tapRight = right != 0;
-    g_tapHold  = kTapHoldFrames;
+    if (!g_machine || !g_touch.tapStart(right != 0)) return 0;
     g_machine->mouseEvent(0, 0, touchLeft(), touchRight());
     return 1;
 }
@@ -1315,8 +1434,7 @@ EMSCRIPTEN_KEEPALIVE void neost_key_event(int scancode, int down) {
 // Joystick tactile : bits IKBD (haut $01, bas $02, gauche $04, droite $08, feu $80)
 // sur le port `port` (0 ou 1), OR-és avec les manettes et le joystick clavier.
 EMSCRIPTEN_KEEPALIVE void neost_set_touch_joystick(int bits, int port) {
-    g_touchJoy = uint8_t(bits) & (stjoy::UP | stjoy::DOWN | stjoy::LEFT | stjoy::RIGHT | stjoy::FIRE);
-    g_touchJoyLatch |= g_touchJoy;
+    g_touch.setJoy(uint8_t(bits) & (stjoy::UP | stjoy::DOWN | stjoy::LEFT | stjoy::RIGHT | stjoy::FIRE));
     g_touchJoyPort = (port == 0) ? 0 : 1;
 }
 
@@ -1486,33 +1604,7 @@ int main(int argc, char** argv) {
     // TT030 et Falcon030 (profils expérimentaux, proposés sur toutes les plateformes
     // depuis le 2026-12-04) : **EmuTOS 512 Ko**, le seul EmuTOS qui contienne le code
     // du 68030 et que le Bus accepte sur ces profils (Bus::loadTos).
-    const bool wantsSte     = (machType == MachineType::Ste);
-    const bool wantsMegaSte = (machType == MachineType::MegaSte);
-    std::string romPath = g_workstation ? "/roms/etos512us.img" : (argc > 1) ? argv[1]
-        : machineHas68030(machType) ? "/roms/etos512us.img"
-        : (wantsSte || wantsMegaSte ? "/roms/etos256us.img"
-                                    : "/roms/etos192us.img");
-    // Modèle choisi (?profile=) sans ROM imposée : son TOS d'Atari d'origine s'il est dans
-    // /roms (build local), sinon l'EmuTOS de sa taille (core/MachinePresets.hpp,
-    // pickTosForPreset), au pays de la ROM par défaut (US).
-    if (argc <= 1 && preset && !g_workstation) {
-        namespace fs = std::filesystem;
-        std::error_code ec;
-        std::vector<std::string> paths;
-        for (fs::directory_iterator it("/roms", ec), end; !ec && it != end; it.increment(ec))
-            if (it->is_regular_file(ec)) paths.push_back(it->path().string());
-        std::sort(paths.begin(), paths.end());
-        std::vector<neost::TosInfo> infos;
-        std::vector<std::string> ok;
-        for (const auto& p : paths) {
-            neost::TosInfo t;
-            if (neost::readTosInfo(p, t)) { infos.push_back(t); ok.push_back(p); }
-        }
-        neost::TosInfo def;
-        const bool haveDef = neost::readTosInfo(romPath, def);
-        const int i = neost::pickTosForPreset(*preset, haveDef ? &def : nullptr, infos);
-        if (i >= 0) romPath = ok[std::size_t(i)];
-    }
+    std::string romPath = pickBootRom(argc > 1 ? argv[1] : nullptr, preset, g_workstation != nullptr, machType);
     g_bootRom = romPath;
 
     if (!glfwInit()) { std::fprintf(stderr, "[web] glfwInit failed\n"); return 1; }
@@ -1672,7 +1764,16 @@ int main(int argc, char** argv) {
         return {};
     });
 
-    machine.midi.setMidiSinkTimed([](uint8_t b, int64_t cycle) { g_midiSynth.byteAt(b, cycle); });
+    // Premier octet MIDI sans banque : la page la télécharge (window.neostMidiWanted) et
+    // rappelle neost_midi_ready ; d'ici là, GmSynth retient les réglages de voie.
+    machine.midi.setMidiSinkTimed([](uint8_t b, int64_t cycle) {
+        static bool asked = false;
+        if (!g_midiSynth.isOpen() && !asked) {
+            asked = true;
+            EM_ASM({ if (window.neostMidiWanted) window.neostMidiWanted(); });
+        }
+        g_midiSynth.byteAt(b, cycle);
+    });
     warmBoot();
 
     initGl();

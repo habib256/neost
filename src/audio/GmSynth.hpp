@@ -32,15 +32,25 @@ public:
 
     // Ouvre le synthé. `sf` = un fichier .sf2, ou un dossier où en chercher un
     // (premier *.sf2 par ordre de nom) ; à défaut, banques système. `outputRate` =
-    // fréquence de la sortie audio.
+    // fréquence de la sortie audio. Les réglages de voie reçus synthé FERMÉ (programme,
+    // contrôleurs, pitch bend : cf. byteAt) sont appliqués à l'ouverture ; les notes de
+    // cette période ne le sont pas (aucune note tenue sans son relâchement).
     bool open(const std::string& sf, uint32_t outputRate);
     void close();
     bool isOpen() const { return synth_ != nullptr; }
     const std::string& soundFont() const { return sfName_; }   // fichier chargé
     const std::string& lastError() const { return error_; }
 
-    // Octet MIDI OUT daté (thread d'émulation — le même que render).
+    // Octet MIDI OUT daté (thread d'émulation — le même que render). Synthé fermé :
+    // l'octet n'est pas joué, mais les réglages de voie qu'il porte sont retenus pour
+    // la prochaine ouverture (banque chargée tardivement par la page web).
     void byteAt(uint8_t b, int64_t cycle);
+    // Réglages retenus synthé fermé : programme de la voie `ch` (-1 si aucun), valeur
+    // du contrôleur `cc` (-1 si aucune).
+    int heldProgram(int ch) const { return ch >= 0 && ch < 16 ? held_[ch].program : -1; }
+    int heldControl(int ch, int cc) const {
+        return ch >= 0 && ch < 16 && cc >= 0 && cc < 128 ? held_[ch].cc[cc] : -1;
+    }
     // Jette les événements en attente SANS les jouer (pas de périphérique audio) —
     // même contrat que Mt32Synth::clearEvents, mêmes raisons (cf. Audio::produceFrame).
     void clearEvents();
@@ -76,4 +86,11 @@ private:
     int64_t curCycle_ = 0;
 
     void apply(const uint8_t* msg, int len); // message complet → TSF
+
+    // Réglages de voie reçus synthé fermé, rejoués par open() puis oubliés.
+    struct Held { int16_t program = -1; int16_t bend = -1; int16_t cc[128]; Held() { for (auto& v : cc) v = -1; } };
+    Held held_[16];
+    bool anyHeld_ = false;
+    void hold(const uint8_t* msg, int len);  // message complet, synthé fermé
+    void replayHeld();
 };

@@ -593,7 +593,7 @@ add_executable(neost-selftest tests/selftest_logic.cpp
     tests/mmu_logic.cpp tests/heatmap_logic.cpp tests/heatmapview_logic.cpp tests/watchrange_logic.cpp tests/png_logic.cpp tests/fdc_selection_logic.cpp tests/mmio_fidelity_logic.cpp tests/shifter_pixels_logic.cpp tests/hd6301_logic.cpp tests/levels_logic.cpp tests/media_ui_logic.cpp
     tests/ikbd_response_logic.cpp tests/fdc_timing_logic.cpp tests/ikbd_monitor_logic.cpp
     tests/ikbd_keycode_logic.cpp tests/ikbd_sci_framing_logic.cpp tests/mfp_break_rx_logic.cpp
-    tests/ikbd_monitor_machine_logic.cpp tests/ikbd_autosend_logic.cpp tests/dmasound_mono_logic.cpp tests/shifter_state_geometry_logic.cpp
+    tests/ikbd_monitor_machine_logic.cpp tests/ikbd_autosend_logic.cpp tests/touch_hold_logic.cpp tests/ikbd_held_logic.cpp tests/dmasound_mono_logic.cpp tests/shifter_state_geometry_logic.cpp
     tests/host_frontend_logic.cpp src/audio/MidiInHost.cpp
     tests/stkeyboard_layout_logic.cpp src/gui/StKeyboardLayout.cpp
     src/audio/GmSynth.cpp src/gui/AppConfig.cpp src/gui/StKeysSymbolic.cpp
@@ -758,9 +758,9 @@ endif()
 #
 #  Réutilise tel quel neost_core ; remplace l'OpenGL immédiat par un shader
 #  WebGL et la boucle sleep par emscripten_set_main_loop. ROM + disquettes sont
-#  embarquées dans le FS virtuel via --preload-file. Construire avec emcmake :
+#  servies à côté de la page (wasm/data/) et téléchargées à la demande. Construire avec emcmake :
 #    emcmake cmake -B build-web -DCMAKE_BUILD_TYPE=Release
-#    cmake --build build-web -j           # → build-web/index.html (+ .js/.wasm/.data)
+#    cmake --build build-web -j           # → wasm/index.html (+ .js/.wasm, data/)
 #  puis servir le dossier en HTTP (les .wasm/.data ne se chargent pas en file://).
 # =============================================================================
 if(EMSCRIPTEN)
@@ -781,6 +781,10 @@ if(EMSCRIPTEN)
     add_executable(neost-web src/web/main_web.cpp src/gui/StKeys.cpp src/gui/StKeysSymbolic.cpp
         src/audio/GmSynth.cpp)
     target_link_libraries(neost-web PRIVATE neost_core)
+    # EM_ASM d'Emscripten : $0, $1… et le JavaScript entre parenthèses font avertir clang sur
+    # chaque bloc (36 à 0.7.7, propres à l'idiome, aucun ailleurs) ; seuls ces trois-là sont tus.
+    set_source_files_properties(src/web/main_web.cpp PROPERTIES COMPILE_OPTIONS
+        "-Wno-dollar-in-identifier-extension;-Wno-invalid-pp-token;-Wno-variadic-macro-arguments-omitted")
     target_include_directories(neost-web PRIVATE extern/tsf)
     set_source_files_properties(src/web/main_web.cpp
         PROPERTIES COMPILE_OPTIONS "${NEOST_STRICT_OPTS}")
@@ -794,8 +798,8 @@ if(EMSCRIPTEN)
         # EXPORTED_RUNTIME_METHODS : Emscripten 6.0.13 a retiré FS.filesystems.
         "-lidbfs.js"
         "-sALLOW_MEMORY_GROWTH=1"
-        "-sEXPORTED_RUNTIME_METHODS=ccall,cwrap,FS,IDBFS,HEAPF32,addRunDependency,removeRunDependency"
-        "-sEXPORTED_FUNCTIONS=_main,_neost_reset,_neost_hard_reset,_neost_set_mono,_neost_mount_disk,_neost_mount_disk_b,_neost_mount_hd,_neost_eject_hd,_neost_insert_cd,_neost_eject_cd,_neost_set_gemdos,_neost_set_autostart,_neost_load_tos,_neost_set_kbd_joystick,_neost_set_joy_deadzone,_neost_set_auto_zoom,_neost_audio_open,_neost_audio_close,_neost_audio_set_queued,_neost_set_volume,_neost_get_volume,_neost_set_rewind,_neost_rewind,_neost_web_tick,_neost_web_parked_frame,_neost_web_park_due,_neost_cart_key_label,_neost_port_device_count,_neost_port_device_label,_neost_set_cart_key,_neost_plug_port,_neost_press_port_button,_neost_get_dongles,_neost_set_dongles,_neost_get_cart_key,_neost_get_port_device,_neost_save_state,_neost_load_state,_neost_state_error,_neost_screenshot,_neost_set_mouse_capture,_neost_touch_mouse,_neost_touch_buttons,_neost_touch_tap,_neost_key_event,_neost_set_touch_joystick,_neost_tos_country,_neost_preset_count,_neost_preset_id,_neost_preset_label,_neost_preset_note,_neost_preset_query,_neost_preset_current,_neost_boot_rom,_malloc,_free"
+        "-sEXPORTED_RUNTIME_METHODS=ccall,cwrap,callMain,FS,IDBFS,HEAPF32,addRunDependency,removeRunDependency"
+        "-sEXPORTED_FUNCTIONS=_main,_neost_reset,_neost_hard_reset,_neost_set_mono,_neost_mount_disk,_neost_mount_disk_b,_neost_mount_hd,_neost_eject_hd,_neost_insert_cd,_neost_eject_cd,_neost_set_gemdos,_neost_set_autostart,_neost_load_tos,_neost_set_kbd_joystick,_neost_set_joy_deadzone,_neost_set_auto_zoom,_neost_audio_open,_neost_audio_close,_neost_audio_set_queued,_neost_set_volume,_neost_get_volume,_neost_set_rewind,_neost_rewind,_neost_web_tick,_neost_web_parked_frame,_neost_web_park_due,_neost_cart_key_label,_neost_port_device_count,_neost_port_device_label,_neost_set_cart_key,_neost_plug_port,_neost_press_port_button,_neost_get_dongles,_neost_set_dongles,_neost_get_cart_key,_neost_get_port_device,_neost_save_state,_neost_load_state,_neost_state_error,_neost_screenshot,_neost_set_mouse_capture,_neost_touch_mouse,_neost_touch_buttons,_neost_touch_tap,_neost_key_event,_neost_set_touch_joystick,_neost_tos_country,_neost_preset_count,_neost_preset_id,_neost_preset_label,_neost_preset_note,_neost_preset_query,_neost_preset_current,_neost_boot_rom,_neost_pick_boot_rom,_neost_midi_ready,_malloc,_free"
         # JSPI (blit HOG long, cf. src/web/main_web.cpp) : web/shell.html enveloppe
         # l'import env.neost_jspi_park et l'export neost_web_tick PAR LEUR NOM à
         # l'instanciation — les noms d'imports et d'exports ne doivent pas être minifiés.
@@ -826,42 +830,43 @@ if(EMSCRIPTEN)
                 -P ${CMAKE_SOURCE_DIR}/cmake/CheckWasmStubs.cmake
         VERBATIM)
 
-    # Choix des données embarquées dans le FS virtuel (--preload-file). Pour un
-    # déploiement PUBLIC (GitHub Pages / artefact web-wasm), on n'embarque que la
-    # liste autorisée des paquets (EmuTOS GPL + TOS 1.02/1.62 UK des profils
-    # 520 ST / 1040 STE + diskA généré) — jamais les autres TOS ni les jeux sous
-    # copyright. En local (défaut), on y ajoute ce que les menus de la page voient :
-    # les fichiers à la RACINE de roms/ et de disks/ (cf. plus bas).
-    option(NEOST_WEB_FREE_ONLY "WASM : n'embarquer que les ROM/disquettes du paquet" OFF)
+    # Données de la page (2026-12-16, 0.7.8) : plus rien n'est embarqué par --preload-file.
+    # index.data pesait 10,9 Mo compressés, tous téléchargés avant le premier écran (banque
+    # MIDI 5,6 Mo, démos 3,7 Mo, six EmuTOS 0,9 Mo). Les fichiers sont maintenant copiés dans
+    # wasm/data/ par tools/stage_web_data.py, avec un manifeste (taille, SHA-256, CRC-32,
+    # URL versionnée) injecté dans wasm/index.html après le lien ; la page télécharge au
+    # démarrage la ROM de la machine et la disquette de boot, le reste à la demande, et les
+    # écrit dans le FS virtuel aux mêmes chemins (/roms, /disks). Pour un déploiement PUBLIC
+    # (GitHub Pages / artefact web-wasm), seule la liste autorisée part (EmuTOS GPL, diskA
+    # généré, démos gardées) — jamais les autres TOS ni les jeux sous copyright. En local
+    # (défaut), on y ajoute ce que les menus de la page voient : les fichiers à la RACINE de
+    # roms/ et de disks/ (cf. plus bas). Un fichier retiré de la liste quitte wasm/data/.
+    option(NEOST_WEB_FREE_ONLY "WASM : ne servir que les ROM/disquettes du paquet" OFF)
     # Même NOM et même polarité que packaging/stage_free_data.sh, à dessein : le
     # bundle web est 100 % LIBRE PAR DÉFAUT depuis la purge du 2026-08-30, comme les
-    # paquets bureau. Les TOS Atari ne sont plus suivis par git ; la CI ne les a plus
-    # et le lien mourait ici sur un « file_packager: error: … does not exist » que
-    # rien n'expliquait — le pas 4 avait inversé les gardes de release.yml et de
-    # stage_free_data.sh, mais PAS cette liste-ci, qui vit dans le CMake et non dans
-    # le YAML. NEOST_PACKAGE_NO_ATARI_TOS=0 les ré-embarque depuis des copies LOCALES
+    # paquets bureau. Les TOS Atari ne sont plus suivis par git ; la CI ne les a plus.
+    # NEOST_PACKAGE_NO_ATARI_TOS=0 les ré-embarque depuis des copies LOCALES
     # (gitignorées, cf. tools/private_assets.sh) — paquet personnel, jamais release.
     option(NEOST_PACKAGE_NO_ATARI_TOS "Paquet 100 % libre : aucun TOS Atari embarqué" ON)
-    # La liste libre est embarquée dans LES DEUX modes : le build local y gagne les démos
-    # du menu « Demos », qu'il n'avait pas (elles sont montées à plat sous /disks).
     set(NEOST_WEB_PRELOAD
         roms/etos192us.img
         roms/etos192fr.img
         # EmuTOS 256 Ko : GPL lui aussi, et INDISPENSABLE au STE/Mega STE — sans lui
         # le frontend web se rabat sur l'EmuTOS 192 Ko, qui se présente en TOS 1.4 et
-        # fait rétrograder la machine en ST (adjustMachineForTos) : le mode STE du
-        # paquet public était donc silencieusement inopérant. Les paquets bureau, eux,
-        # embarquent bien les 4 (packaging/stage_free_data.sh) — c'est l'incohérence
-        # entre les deux listes qui était le bug. Coût : +512 Ko sur 40 Mo de marge.
+        # fait rétrograder la machine en ST (adjustMachineForTos).
         roms/etos256us.img
         roms/etos256fr.img
-        # EmuTOS 512 Ko (GPL) : le TOS des profils TT030 et Falcon030, proposés sur
-        # toutes les plateformes depuis le 2026-12-04 (décision de l'auteur). Le Bus
-        # refuse sur ces profils toute image qui n'est pas une ROM 512 Ko liée en
-        # $E00000 : sans elles, ?machine=tt|falcon ne démarrerait sur rien. +1 Mo.
+        # EmuTOS 512 Ko (GPL) : le TOS des profils TT030 et Falcon030. Le Bus refuse sur
+        # ces profils toute image qui n'est pas une ROM 512 Ko liée en $E00000.
         roms/etos512us.img
         roms/etos512fr.img
-        roms/drivesound
+        # Bruits du lecteur (jeu Epson SMD-480L, le seul que lit la page) et leur crédit.
+        roms/drivesound/README.md
+        roms/drivesound/epson_smd480l/drive_click.wav
+        roms/drivesound/epson_smd480l/drive_seek.wav
+        roms/drivesound/epson_smd480l/drive_spin.wav
+        roms/drivesound/epson_smd480l/drive_startup.wav
+        roms/gm/README.md
         roms/gm/TimGM6mb.sf2
         disks/diskA.st
         disks/cubase_lite.st)
@@ -871,36 +876,31 @@ if(EMSCRIPTEN)
     endif()
     # Démos de démonstration : les trois productions demoscene que la purge du
     # 2026-08-30 a délibérément gardées. MÊME liste que packaging/stage_free_data.sh
-    # pour les paquets bureau — les deux doivent rester d'accord, c'est justement
-    # une divergence entre ces deux listes qui avait rendu le mode STE du paquet
-    # web silencieusement inopérant. +1,9 Mo sur 40 Mo de marge.
-    # ⚠ Montées À PLAT dans /disks, pas sous /disks/etalons/ : le sélecteur de
-    # disquette du shell fait un FS.readdir('/disks') NON RÉCURSIF (web/shell.html,
-    # populateSelect) — dans un sous-dossier elles seraient embarquées mais
-    # INVISIBLES dans le menu.
+    # pour les paquets bureau — les deux doivent rester d'accord.
+    # Servies à plat sous /disks : le menu des disquettes ne liste que ce dossier.
     set(NEOST_WEB_DEMOS
         disks/etalons/cuddly_demos.msa
         disks/etalons/nocooper.msa
         disks/etalons/closure.msa)
-    # Manquer une donnée doit se dire AU CONFIGURE, en nommant le fichier :
-    # laissée au file_packager, l'absence sort au LIEN, noyée dans la ligne de
-    # commande em++ complète.
-    function(neost_web_preload src dst)
-        if(NOT EXISTS "${CMAKE_SOURCE_DIR}/${src}")
+    # Liste « source<TAB>chemin FS » lue par tools/stage_web_data.py ; « =chemin » : fichier
+    # déjà servi dans wasm/ (démos Falcon, disque Ocean), seulement versionné.
+    # Manquer une donnée doit se dire AU CONFIGURE, en nommant le fichier.
+    set(neost_web_data_lines "")
+    function(neost_web_data src dst)
+        if(NOT EXISTS "${src}")
             message(FATAL_ERROR
-                "WASM : donnée à embarquer absente : ${src} "
+                "WASM : donnée de la page absente : ${src} "
                 "(TOS Atari ? ils sont hors dépôt — cf. tools/private_assets.sh)")
         endif()
-        target_link_options(neost-web PRIVATE
-            "SHELL:--preload-file ${CMAKE_SOURCE_DIR}/${src}@${dst}")
+        set(neost_web_data_lines "${neost_web_data_lines}${src}\t${dst}\n" PARENT_SCOPE)
     endfunction()
 
     foreach(item IN LISTS NEOST_WEB_PRELOAD)
-        neost_web_preload("${item}" "/${item}")
+        neost_web_data("${CMAKE_SOURCE_DIR}/${item}" "/${item}")
     endforeach()
     foreach(item IN LISTS NEOST_WEB_DEMOS)
         get_filename_component(demo_name "${item}" NAME)
-        neost_web_preload("${item}" "/disks/${demo_name}")
+        neost_web_data("${CMAKE_SOURCE_DIR}/${item}" "/disks/${demo_name}")
     endforeach()
     # Démos du catalogue d'étalons (2026-11-18), web SEULEMENT : chacune a été jouée sous
     # EmuTOS FR (le seul TOS du bundle public) dans la configuration que la page lui
@@ -909,8 +909,7 @@ if(EMSCRIPTEN)
     # The LoSTE Screens (bloqué sur LOADING), Punish Your Machine (parties du menu non
     # vérifiées). Les paquets bureau n'en ont pas besoin : on y pose son propre TOS.
     # Blue Period (Paradox, STE 2 Mo) retirée le 2026-11-25 à la demande du mainteneur.
-    # Les noms sources ont des espaces, que « SHELL:--preload-file » découperait : copie
-    # au configure sous un nom simple, embarquée depuis le dossier de build.
+    # Servies sous un nom simple (les noms sources ont des espaces).
     # NeoST Megademo (2026-12-16) : la démo du projet, sources dans neostmegademo/. Jouée en
     # entier sous EmuTOS 192 Ko FR, boucle comprise. Recopier la disquette après chaque version.
     set(NEOST_WEB_CATALOG_DEMOS
@@ -923,18 +922,11 @@ if(EMSCRIPTEN)
         string(REPLACE "|" ";" pair "${entry}")
         list(GET pair 0 demo_src)
         list(GET pair 1 demo_dst)
-        set(demo_path "${CMAKE_SOURCE_DIR}/disks/etalons/demos/${demo_src}")
-        if(NOT EXISTS "${demo_path}")
-            message(FATAL_ERROR "WASM : démo à embarquer absente : ${demo_path}")
-        endif()
-        configure_file("${demo_path}" "${CMAKE_BINARY_DIR}/webdemos/${demo_dst}" COPYONLY)
-        target_link_options(neost-web PRIVATE
-            "SHELL:--preload-file ${CMAKE_BINARY_DIR}/webdemos/${demo_dst}@/disks/${demo_dst}")
+        neost_web_data("${CMAKE_SOURCE_DIR}/disks/etalons/demos/${demo_src}" "/disks/${demo_dst}")
     endforeach()
 
     # Démos Falcon030 (2026-12-10, disks/etalons/falcon/README.txt) : archives .zip
-    # ORIGINALES servies à côté de la page (wasm/demos/, publié tel quel par le job Pages)
-    # et NON embarquées dans index.data : 18 Mo qui doubleraient le premier chargement.
+    # ORIGINALES servies à côté de la page (wasm/demos/, publié tel quel par le job Pages).
     # La page les télécharge au lancement de la démo et en fait le lecteur C:
     # (web/shell.html, table DEMOS, champ hd).
     # Nettoie aussi le paquet d'une compilation web antérieure.
@@ -947,14 +939,14 @@ if(EMSCRIPTEN)
         endif()
         string(TOLOWER "${z}" z_dst)
         configure_file("${z_src}" "${CMAKE_SOURCE_DIR}/wasm/demos/${z_dst}" COPYONLY)
+        set(neost_web_data_lines "${neost_web_data_lines}=demos/${z_dst}\n")
     endforeach()
+    set(neost_web_data_lines "${neost_web_data_lines}=ocean.img.gz\n")
 
     # Build local : en plus, les fichiers à la RACINE de roms/ et de disks/ que les
-    # menus listent (web/shell.html, populateSelect : FS.readdir NON récursif, mêmes
-    # extensions). Jusqu'au 2026-11-25 on embarquait roms/ et disks/ EN ENTIER :
-    # 194 Mo d'index.data, téléchargés et gardés en mémoire à chaque chargement, dont
-    # 16 seulement atteignables — disks/st, disks/stx, disks/etalons, disks/midi,
-    # roms/gm et roms/mt32 étaient embarqués mais invisibles.
+    # menus listent (mêmes extensions que web/shell.html, populateSelect). Les
+    # sous-dossiers (disks/st, disks/stx, disks/etalons…) restent dehors : les menus
+    # ne les montreraient pas.
     if(NOT NEOST_WEB_FREE_ONLY)
         file(GLOB local_roms LIST_DIRECTORIES false CONFIGURE_DEPENDS
              RELATIVE "${CMAKE_SOURCE_DIR}" "${CMAKE_SOURCE_DIR}/roms/*")
@@ -964,18 +956,39 @@ if(EMSCRIPTEN)
         list(FILTER local_disks INCLUDE REGEX "\\.([sS][tT]|[mM][sS][aA]|[dD][iI][mM]|[sS][tT][xX]|[iI][pP][fF])$")
         list(REMOVE_ITEM local_disks "disks/PDATS295.msa")
         set(local_items ${local_roms} ${local_disks})
-        list(REMOVE_ITEM local_items ${NEOST_WEB_PRELOAD})   # déjà embarqués
+        list(REMOVE_ITEM local_items ${NEOST_WEB_PRELOAD})   # déjà dans la liste
         foreach(item IN LISTS local_items)
-            # Les guillemets protègent les noms à espaces (« TOS v1.02 (1987)… ») du
-            # découpage de « SHELL: ». Un « @ » couperait la paire source@destination.
-            if(item MATCHES "@|\"")
-                message(WARNING "WASM : ${item} ignoré (nom avec @ ou guillemet)")
+            if(item MATCHES "\t|\n")
+                message(WARNING "WASM : ${item} ignoré (tabulation ou saut de ligne dans le nom)")
                 continue()
             endif()
-            target_link_options(neost-web PRIVATE
-                "SHELL:--preload-file \"${CMAKE_SOURCE_DIR}/${item}@/${item}\"")
+            neost_web_data("${CMAKE_SOURCE_DIR}/${item}" "/${item}")
         endforeach()
     endif()
+
+    set(NEOST_WEB_DATA_LIST "${CMAKE_BINARY_DIR}/web_data_list.txt")
+    set(NEOST_WEB_MANIFEST "${CMAKE_BINARY_DIR}/web_manifest.json")
+    file(WRITE "${NEOST_WEB_DATA_LIST}" "${neost_web_data_lines}")
+    if(NOT EXISTS "${NEOST_WEB_MANIFEST}")
+        file(WRITE "${NEOST_WEB_MANIFEST}" "{}")
+    endif()
+    # Toujours exécutée (copie seulement ce qui a changé) ; le manifeste n'est réécrit que
+    # s'il change, et le lien en dépend : la page régénérée porte toujours le bon.
+    add_custom_target(neost-web-data
+        COMMAND python3 "${CMAKE_SOURCE_DIR}/tools/stage_web_data.py" stage
+                --list "${NEOST_WEB_DATA_LIST}" --wasm-dir "${CMAKE_SOURCE_DIR}/wasm"
+                --data-dir "${CMAKE_SOURCE_DIR}/wasm/data" --manifest "${NEOST_WEB_MANIFEST}"
+        WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+        VERBATIM)
+    add_dependencies(neost-web-data neost-web-ocean)
+    add_dependencies(neost-web neost-web-data)
+    set_property(TARGET neost-web APPEND PROPERTY LINK_DEPENDS "${NEOST_WEB_MANIFEST}")
+    add_custom_command(TARGET neost-web POST_BUILD
+        COMMAND python3 "${CMAKE_SOURCE_DIR}/tools/stage_web_data.py" finalize
+                --html "${CMAKE_SOURCE_DIR}/wasm/index.html" --manifest "${NEOST_WEB_MANIFEST}"
+        VERBATIM)
+    # index.data d'une version antérieure : plus servi, plus produit.
+    file(REMOVE "${CMAKE_SOURCE_DIR}/wasm/index.data")
     return()   # sous Emscripten on ne construit QUE le cœur + le frontend web
 endif()
 

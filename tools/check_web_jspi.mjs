@@ -27,6 +27,16 @@
 //               DragEvent) ; aller-retour d'état à l'octet ; refus (CRC, autre ROM,
 //               ROM invalide) ; en plein blit, sauvegarde refusée, capture différée à
 //               la trame close suivante, restauration au déroulement de l'instruction ;
+//    firstload : premier chargement à froid (serveur gzip, cache coupé) en ST, STE et
+//               Falcon : octets compressés demandés avant « prêt » ≤ 2,5 Mo, bureau
+//               atteint ; --slow4g ajoute la mesure en « Slow 4G » de Chrome (CDP) ;
+//    ondemand : fichiers de la page à la demande (0.7.8) : menus complets avant tout
+//               téléchargement, deux demandes = une requête, progression sous l'écran,
+//               échec réseau puis Retry (machine intacte), fichier tronqué, page d'erreur
+//               ou altéré refusé, banque MIDI au premier octet MIDI (entendue ensuite, son
+//               jamais gelé), chaque modèle de la liste démarre sur sa ROM ; demande remplacée
+//               pendant son téléchargement (disquette, ROM) sans effet, Retry réussi sans
+//               « Retrying… » restant, copie périmée du cache HTTP redemandée, file:// expliqué ;
 //    demos    : chaque démo embarquée dans sa configuration (ROM, disquette, machine,
 //               RAM au journal du cœur ; écran autre que le bureau EmuTOS), bouton Run demo ;
 //    machines : TT030 et Falcon030 (?machine=tt|falcon, ?mem=, ?monitor=) jusqu'au
@@ -46,16 +56,25 @@
 //               (sous-dossiers, dossier racine retiré), programme au boot depuis C:,
 //               fichier écrit sur D:, export .zip relu ici (noms, CRC, contenu), refus
 //               d'un chemin de boot invalide, retrait ; archive deflate chargée
-//               (déchets macOS écartés, « .. » contenu) ; lien de cours
+//               (déchets macOS écartés, « .. » contenu), archive en échec à mi-copie
+//               sans effet sur les lecteurs ; lien de cours
 //               ?mono=1&hd=…&boot=… et signal neostReady / neost-ready ;
 //    hdkeep   : C:/D: gardés dans IndexedDB : fichier écrit par le ST rendu à la visite
-//               suivante avec le programme du boot, lien de cours qui remplirait un
-//               lecteur gardé (OK garde, Annuler remplace), case décochée = base effacée ;
+//               suivante avec le programme du boot, fichier récrit en place (date
+//               gardée) aussi, deux onglets (le second ne garde rien), lien de cours qui
+//               remplirait un lecteur gardé (OK garde, Annuler remplace), case décochée
+//               puis recochée pendant une écriture, case décochée = base effacée ;
 //    statedisk : état autonome — une disquette déposée revient d'un .state après un
 //               rechargement de la page, avec son contenu ; un .state nu reste accepté ;
 //    touch    : souris, joystick et clavier tactiles par de vrais événements tactiles
 //               (CDP, Chrome seul) ; curseur GEM amené sur la barre de menus ;
-//               repli plein écran « immersif » sans l'API (Safari sur iPhone) ;
+//               repli plein écran « immersif » sans l'API (Safari sur iPhone) ; un seul
+//               mode à la fois ; disposition du téléphone (360×740, 412×915 et leurs
+//               paysages, page normale, plein écran et repli immersif, rotation en cours) :
+//               rien sur l'image affichée, commandes dans la fenêtre, sans recouvrement,
+//               44 px ; paysage court, encoche (safe-area) et texte agrandi ;
+//               direction + FIRE + 2 ensemble et relâchements. Sous Firefox, la
+//               disposition seule (pointeur grossier déclaré dans le profil) ;
 //    fullscreen : le plein écran du navigateur suit un changement de résolution
 //               du TT pendant l'exécution, puis la sortie en mode fenêtré ;
 ////    ?fiber=0 : pas de JSPI, le blit d'un seul tenant (un tour rAF de plusieurs secondes) ;
@@ -75,7 +94,8 @@
 //    emcmake cmake -B build-web -DCMAKE_BUILD_TYPE=Release -DNEOST_WEB_FREE_ONLY=ON
 //    cmake --build build-web -j --target neost-web        # → wasm/index.html
 //    node tools/check_web_jspi.mjs [--browser chrome|firefox] [--only nom,nom]
-//                                  [--ycount N] [--verbose]
+//                                  [--ycount N] [--verbose] [--shots DOSSIER]
+//  --shots : captures PNG de la scène touch (page et plein écran, chaque mode).
 //  Variables : CHROME, FIREFOX (binaires), NEOST_WASM_DIR (défaut wasm/). Node ≥ 22, ou
 //  Node 20 (le script se relance lui-même avec --experimental-websocket).
 //
@@ -132,6 +152,38 @@ function hogDisk(xcount, ycount) {
   return img;
 }
 
+// Disquette dont le secteur de boot joue une note MIDI en boucle (ACIA MIDI $FFFC04) :
+// Program Change 19 (orgue d'église) + Note On, ~0,6 s, Note Off, ~0,6 s, et ainsi de suite.
+// Sert au chargement tardif de la banque GM (scène ondemand).
+function midiDisk() {
+  const code = [
+    0x41F9, 0x00FF, 0xFC04,                 // $1E lea $FFFC04,a0
+    0x10BC, 0x0003, 0x10BC, 0x0015,         // $24 reset maître, puis ÷16, 8N1, sans IRQ
+    0x43FA, 0x0038, 0x7004,                 // $2C loop: lea on(pc),a1 ; moveq #4,d0
+    0x6100, 0x0016, 0x6100, 0x0022,         // $32 bsr send ; bsr delay
+    0x43FA, 0x0030, 0x7002,                 // $3A lea off(pc),a1 ; moveq #2,d0
+    0x6100, 0x0008, 0x6100, 0x0014,         // $40 bsr send ; bsr delay
+    0x60E2,                                 // $48 bra.s loop
+    0x0810, 0x0001, 0x67FA,                 // $4A send: btst #1,(a0) ; beq.s send
+    0x1159, 0x0002, 0x51C8, 0xFFF4, 0x4E75, // $50 move.b (a1)+,2(a0) ; dbra d0,send ; rts
+    0x223C, 0x0004, 0x0000, 0x5381, 0x66FC, 0x4E75,   // $5A delay
+    0xC013, 0x903C, 0x6400,                 // $66 on: C0 13 90 3C 64
+    0x803C, 0x4000,                         // $6C off: 80 3C 40
+  ];
+  const img = new Uint8Array(1440 * 512);
+  const dv = new DataView(img.buffer);
+  dv.setUint16(0, 0x601C, false);
+  code.forEach((x, i) => dv.setUint16(0x1E + 2 * i, x, false));
+  dv.setUint16(0x0B, 512, true); img[0x0D] = 2; dv.setUint16(0x0E, 1, true);
+  img[0x10] = 2; dv.setUint16(0x11, 112, true); dv.setUint16(0x13, 1440, true);
+  img[0x15] = 0xF9; dv.setUint16(0x16, 5, true); dv.setUint16(0x18, 9, true);
+  dv.setUint16(0x1A, 2, true);
+  let sum = 0;
+  for (let i = 0; i < 255; i++) sum = (sum + dv.getUint16(2 * i, false)) & 0xFFFF;
+  dv.setUint16(0x1FE, (0x1234 - sum) & 0xFFFF, false);
+  return img;
+}
+
 // Programme TOS absolu : démarre en ST Low, puis passe en TT Medium
 // après 240 VBL. Le mot vidéo change pendant que le navigateur reste en plein écran.
 function resolutionProgram() {
@@ -165,6 +217,27 @@ function gemdosWriter() {
   prg.writeUInt16BE(0x601a, 0);
   prg.writeUInt32BE(prg.length - 28, 2);             // taille du TEXT, paire
   prg.writeUInt16BE(1, 26);                        // programme sans relocations
+  code.forEach((word, i) => prg.writeUInt16BE(word, 28 + 2 * i));
+  data.copy(prg, 28 + 2 * code.length);
+  return Array.from(prg);
+}
+
+// Programme qui RÉÉCRIT en place D:\DATA.TXT (Fopen en lecture-écriture, Fwrite de
+// « NEW!\r\n », Fclose) : le TOS garde alors la date de l'entrée (cf. GemdosHd::gemWrite),
+// la date du fichier dans le FS de la page ne bouge pas.
+function gemdosUpdater() {
+  const code = [
+    0x3f3c, 0x0002, 0x487a, 50, 0x3f3c, 0x003d, 0x4e41, 0x508f,  // Fopen(mode 2)
+    0x4a80, 0x6b20, 0x3e00,                                      // si erreur, Pterm0
+    0x487a, 44, 0x4878, 6, 0x3f07, 0x3f3c, 0x0040, 0x4e41, 0x4fef, 12,  // Fwrite
+    0x3f07, 0x3f3c, 0x003e, 0x4e41, 0x588f,                      // Fclose
+    0x4267, 0x4e41,                                              // Pterm0
+  ];
+  const data = Buffer.from('D:\\DATA.TXT\0NEW!\r\n', 'ascii');
+  const prg = Buffer.alloc(28 + 2 * code.length + data.length);
+  prg.writeUInt16BE(0x601a, 0);
+  prg.writeUInt32BE(prg.length - 28, 2);
+  prg.writeUInt16BE(1, 26);
   code.forEach((word, i) => prg.writeUInt16BE(word, 28 + 2 * i));
   data.copy(prg, 28 + 2 * code.length);
   return Array.from(prg);
@@ -271,17 +344,50 @@ function probeSource(cfg) {
 //  Serveur HTTP statique (application/wasm pour instantiateStreaming) et Chrome.
 // -----------------------------------------------------------------------------
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.wasm': 'application/wasm',
-               '.data': 'application/octet-stream' };
-function serve(dir) {
+               '.data': 'application/octet-stream', '.json': 'application/json' };
+// Journal des requêtes (srv.log : instant, chemin, statut) : budget du premier chargement,
+// téléchargements en double. srv.hook(chemin, rsp) peut répondre à la place du fichier
+// (panne réseau, fichier altéré) : rend true s'il a répondu. Avec gzip, le serveur compresse
+// comme GitHub Pages (Content-Encoding: gzip) et interdit le cache : chaque mesure est à froid.
+const gzipCache = new Map();
+function gzipOf(p) {
+  const st = fs.statSync(p);
+  const key = `${p}:${st.mtimeMs}:${st.size}`;
+  if (!gzipCache.has(key)) gzipCache.set(key, zlib.gzipSync(fs.readFileSync(p), { level: 9 }));
+  return gzipCache.get(key);
+}
+function serve(dir, { gzip = false } = {}) {
   return new Promise((res) => {
     const srv = http.createServer((req, rsp) => {
-      const p = path.join(dir, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+      const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+      const p = path.join(dir, rel);
+      const entry = { t: Date.now(), path: rel, status: 200 };
+      srv.log.push(entry);
+      const h = srv.hook ? srv.hook(rel, rsp, entry) : false;
+      if (h === true) return;
+      if (typeof h === 'number') { setTimeout(() => answer(), h); return; }
+      answer();
+      function answer() {
       if (!p.startsWith(dir) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) {
+        entry.status = 404;
         rsp.writeHead(404); rsp.end(); return;
       }
-      rsp.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream' });
+      const headers = { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream' };
+      if (gzip) {
+        headers['Cache-Control'] = 'no-store';
+        if (/\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
+          const z = gzipOf(p);
+          headers['Content-Encoding'] = 'gzip';
+          headers['Content-Length'] = z.length;
+          rsp.writeHead(200, headers); rsp.end(z); return;
+        }
+      }
+      rsp.writeHead(200, headers);
       fs.createReadStream(p).pipe(rsp);
+      }
     });
+    srv.log = [];
+    srv.hook = null;
     srv.listen(0, '127.0.0.1', () => res(srv));
   });
 }
@@ -370,7 +476,7 @@ function firefoxPath() {
   return c.find((p) => fs.existsSync(p));
 }
 
-async function launchFirefox(bin, profile) {
+async function launchFirefox(bin, profile, touchPrefs = false) {
   // Profil jetable : son et lecture automatique permis, aucun écran de premier
   // lancement, minuteurs des onglets d'arrière-plan non bridés (comme Chrome ici).
   fs.writeFileSync(path.join(profile, 'user.js'), [
@@ -379,6 +485,9 @@ async function launchFirefox(bin, profile) {
     ['toolkit.telemetry.reportingpolicy.firstRun', false], ['browser.aboutwelcome.enabled', false],
     ['browser.startup.homepage_override.mstone', 'ignore'], ['dom.timeout.enable_budget_timer_throttling', false],
     ['remote.active-protocols', 1], ['dom.max_script_run_time', 0], ['dom.max_chrome_script_run_time', 0],
+    // Scène touch : pointeur grossier sans survol, comme un téléphone ((pointer: coarse)).
+    ...(touchPrefs ? [['ui.primaryPointerCapabilities', 1], ['ui.allPointerCapabilities', 1],
+                      ['dom.w3c_touch_events.enabled', 1]] : []),
   ].map(([k, v]) => `user_pref(${JSON.stringify(k)}, ${JSON.stringify(v)});`).join('\n') + '\n');
   const proc = spawn(bin, ['--headless', '--no-remote', '--profile', profile,
     '--remote-debugging-port', '0', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
@@ -444,6 +553,88 @@ class Bidi {
   close() { this.send('session.end').catch(() => {}); this.ws.close(); }
 }
 
+// Disposition des commandes tactiles (web/shell.html), relevée dans la page : image
+// RÉELLEMENT affichée (object-fit: contain), commandes visibles, recouvrements, fenêtre,
+// tailles des cibles, mode unique, logo du plein écran. Rend { fails, img, keys, mode, layout }.
+const TOUCH_LAYOUT = `(() => {
+  const out = { fails: [] };
+  const fail = (m) => out.fails.push(m);
+  const vis = (el) => el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden' &&
+                      el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().height > 0;
+  const R = (el) => { const r = el.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; };
+  const c = document.getElementById('canvas'), cr = R(c);
+  const k = Math.min(cr.w / c.width, cr.h / c.height);
+  const iw = c.width * k, ih = c.height * k;
+  const img = { l: cr.l + (cr.w - iw) / 2, t: cr.t + (cr.h - ih) / 2, w: iw, h: ih };
+  img.r = img.l + iw; img.b = img.t + ih;
+  out.img = [Math.round(img.w), Math.round(img.h)];
+  const inter = (a, b) => Math.min(a.r, b.r) - Math.max(a.l, b.l) > 0.5 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > 0.5;
+  const fs = document.documentElement.classList.contains('fs');
+  const name = (el) => el.id || (el.dataset.mode ? 'mode:' + el.dataset.mode : el.className);
+  const leaves = [...document.querySelectorAll('#modeSel button, #fsEnter, #fsExit, #fsLogo, #mousePad, #mouseL, #mouseR, #joyPad, #joyFire, #joy2, #joySpace, #kbdOverlay')].filter(vis);
+  // Recouvrement : TOUT élément visible de la page (pas une liste de commandes), sauf le
+  // canvas et ce qui le contient ; un ajout futur posé sur l'image est donc pris aussi.
+  // En plein écran, le reste de la page est SOUS l'écran : vrai plein écran (couche
+  // supérieure du navigateur) ou repli immersif (#bezel fixe, z-index 50). Hors de #bezel,
+  // seul compte ce qui passerait au-dessus : un ancêtre positionné de z-index > 50.
+  const bezel = document.getElementById('bezel');
+  const fsTop = !!document.fullscreenElement;
+  const above = (el) => {
+    if (fsTop) return false;
+    for (let e = el; e && e !== document.body; e = e.parentElement) {
+      const cs = getComputedStyle(e);
+      if (cs.position !== 'static' && +cs.zIndex > 50) return true;
+    }
+    return false;
+  };
+  const fsNow = document.documentElement.classList.contains('fs');
+  for (const el of document.querySelectorAll('body *')) {
+    if (el === c || el.contains(c) || !vis(el)) continue;
+    if (fsNow && !bezel.contains(el) && !above(el)) continue;
+    if (inter(R(el), img)) fail((el.id || el.tagName.toLowerCase() + '.' + el.className) + ' covers the picture');
+  }
+  const W = innerWidth, H = innerHeight;
+  if (document.documentElement.scrollWidth > W + 1) fail('page wider than the window (' + document.documentElement.scrollWidth + ')');
+  for (const el of leaves) {
+    const r = R(el);
+    if (r.l < -0.5 || r.r > W + 0.5 || (fs && (r.t < -0.5 || r.b > H + 0.5))) fail(name(el) + ' outside the window');
+    if (el.id !== 'fsLogo' && el.id !== 'kbdOverlay' && (r.w < 43.5 || r.h < 43.5))
+      fail(name(el) + ' smaller than 44 px (' + Math.round(r.w) + 'x' + Math.round(r.h) + ')');
+  }
+  for (let i = 0; i < leaves.length; i++) for (let j = i + 1; j < leaves.length; j++) {
+    const a = leaves[i], b = leaves[j];
+    const pair = [a.id, b.id].sort().join();
+    if (pair === 'joy2,joyFire') {
+      const ra = R(a), rb = R(b);
+      const d = Math.hypot((ra.l + ra.r - rb.l - rb.r) / 2, (ra.t + ra.b - rb.t - rb.b) / 2);
+      if (d < (ra.w + rb.w) / 2) fail('FIRE and 2 overlap');
+    } else if (inter(R(a), R(b))) fail(name(a) + ' overlaps ' + name(b));
+  }
+  const kb = document.getElementById('kbdOverlay');
+  if (vis(kb)) {
+    const compact = kb.classList.contains('compact');
+    const ks = [...kb.querySelectorAll('button')].filter(vis);
+    const minW = Math.min(...ks.map((b) => R(b).w)), minH = Math.min(...ks.map((b) => R(b).h));
+    out.keys = [Math.round(minW * 10) / 10, Math.round(minH * 10) / 10, compact];
+    // Clavier compact : 28 px de large au moins, sans arrondi (2026-12-17 ; 24 à 27 px avant à 320 et 344 px).
+    if (minW < (compact ? 27.99 : 27.5) || minH < (compact ? 43.5 : 27.5)) fail('keys too small ' + out.keys);
+    if (ks.some((b) => R(b).r > W + 0.5 || R(b).l < -0.5)) fail('a key is outside the window');
+  }
+  const open = [...document.querySelectorAll('.panel.open')].map((p) => p.id);
+  const pressed = [...document.querySelectorAll('#modeSel button[aria-pressed="true"]')].map((b) => b.dataset.mode);
+  out.mode = pressed.join();
+  if (open.length !== 1 || pressed.length !== 1 ||
+      ({ mouse: 'mousePanel', joy: 'joyOverlay', kbd: 'kbdOverlay' })[pressed[0]] !== open[0]) fail('modes: ' + open + ' / ' + pressed);
+  if (fs) {
+    const logo = document.getElementById('fsLogo');
+    if (!vis(logo)) fail('logo hidden in full screen');
+    else if (getComputedStyle(logo).pointerEvents !== 'none') fail('logo catches touches');
+    const cls = document.documentElement.classList;
+    out.layout = cls.contains('land') ? 'land' : cls.contains('port') ? 'port' : '?';
+    if (out.layout !== (W > H ? 'land' : 'port')) fail('layout ' + out.layout + ' in a ' + W + 'x' + H + ' window');
+  }
+  return out; })()`;
+
 // -----------------------------------------------------------------------------
 //  Mesures
 // -----------------------------------------------------------------------------
@@ -473,8 +664,13 @@ async function writeDisk(cdp, img) {
 }
 const mount = (cdp, reset) =>
   cdp.ev(`Module.ccall('neost_mount_disk', 'number', ['string', 'number'], ['/disks/hogblit.st', ${reset}])`);
-const loadTos = (cdp, rom) =>
-  cdp.ev(`Module.ccall('neost_load_tos', 'number', ['string'], ['${rom}'])`);
+// Depuis la 0.7.8, seules la ROM de boot et la disquette de démarrage sont dans le FS au
+// départ : les autres arrivent par le chargeur de la page (neostFiles.ensure).
+const ensureFile = (cdp, p) => cdp.ev(`neostFiles.ensure('${p}').then(() => 1)`);
+const loadTos = async (cdp, rom) => {
+  await ensureFile(cdp, rom);
+  return cdp.ev(`Module.ccall('neost_load_tos', 'number', ['string'], ['${rom}'])`);
+};
 const parkedCount = (cdp) => cdp.ev('__jt.parked.length');
 
 // Attend une série de trames garées (un blit) : début, puis fin (silence de quietMs).
@@ -649,7 +845,9 @@ async function main() {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'neost-jspi-'));
   let proc, cdp;
   if (browser === 'firefox') {
-    const ff = await launchFirefox(bin, profile);
+    // Pointeur grossier seulement quand la scène touch tourne seule : les autres scènes
+    // gardent le profil d'un ordinateur.
+    const ff = await launchFirefox(bin, profile, only.length === 1 && only[0] === 'touch');
     proc = ff.proc;
     cdp = await Bidi.open(ff.url);
   } else {
@@ -701,7 +899,83 @@ async function main() {
   }
   const bootHog = async () => { await mount(cdp, 1); };
 
+  // Bureau d'EmuTOS à l'écran : son vert (pur sur le ST, (0, 238, 0) au headless ; plus
+  // clair sur TT et Falcon) sur plus de 15 % de l'image, au moins trois couleurs.
+  const desktopShown = () => cdp.ev(`new Promise((res) => {
+    if (typeof ready === 'undefined' || !ready) { res(false); return; }
+    const prev = window.neostOnScreenshot;
+    window.neostOnScreenshot = (px, w, h) => {
+      window.neostOnScreenshot = prev;
+      const cols = new Set(); let green = 0;
+      for (let i = 0; i < px.length; i += 4) {
+        cols.add((px[i] << 16) | (px[i + 1] << 8) | px[i + 2]);
+        if (px[i + 1] > 200 && px[i] < 160 && px[i + 2] < 160) green++;
+      }
+      res(green / (w * h) > 0.15 && cols.size >= 3);
+    };
+    Module.ccall('neost_screenshot', null, [], []);
+  })`);
+  // Premier chargement à froid : octets compressés demandés avant « prêt » (gzip niveau 9,
+  // comme les chiffres du CHANGELOG), temps jusqu'à « prêt » et jusqu'au bureau.
+  let coldRuns = 0;
+  async function coldLoad(srvG, query, { maxMs = 60000 } = {}) {
+    const baseG = `http://127.0.0.1:${srvG.address().port}`;
+    try { await cdp.ev("typeof session !== 'undefined' && (session.leaving = true)"); } catch {}
+    await cdp.navigate('about:blank');
+    await sleep(300);
+    srvG.log.length = 0;
+    cdp.logs.length = 0;
+    const nonce = `cold=${++coldRuns}`;
+    const t0 = Date.now();
+    await cdp.navigate(`${baseG}/index.html${query}${query ? '&' : '?'}${nonce}`);
+    let tReady = 0, tDesk = 0;
+    while (Date.now() - t0 < maxMs && !tDesk) {
+      await sleep(100);
+      let r = false;
+      try { r = await cdp.ev(`location.search.includes(${JSON.stringify(nonce)}) && typeof ready !== "undefined" && ready === true`); } catch {}
+      if (r && !tReady) tReady = Date.now();
+      if (r) { try { if (await desktopShown()) tDesk = Date.now(); } catch {} await sleep(150); }
+    }
+    const before = srvG.log.filter((e) => tReady && e.t <= tReady && e.status === 200);
+    const files = [...new Set(before.map((e) => e.path))];
+    const bytes = files.reduce((s, f) => {
+      const p = path.join(wasmDir, f);
+      return s + (fs.existsSync(p) ? gzipOf(p).length : 0);
+    }, 0);
+    return { files, bytes, ready: tReady ? (tReady - t0) / 1000 : null,
+             desktop: tDesk ? (tDesk - t0) / 1000 : null };
+  }
+
   try {
+    if (want('firstload')) {
+      // Budget du premier chargement (0.7.8) : module, ROM de la machine et disquette de
+      // démarrage seulement, environ 2 Mo compressés ; au-delà de 2,5 Mo, échec. Le reste
+      // (démos, banque MIDI, bruits du lecteur, autres ROM) vient à la demande.
+      const srvG = await serve(wasmDir, { gzip: true });
+      try {
+        for (const q of ['', '?machine=ste&mem=1m', '?machine=falcon&mem=4m']) {
+          const r = await coldLoad(srvG, q);
+          console.log(`[web-jspi] firstload ${q || '(default)'}: ${(r.bytes / 1e6).toFixed(2)} MB gzip ` +
+                      `before ready, ready ${r.ready ?? '-'} s, desktop ${r.desktop ?? '-'} s`);
+          console.log(`[web-jspi]   requested before ready: ${r.files.join(' ')}`);
+          check(r.ready !== null && r.desktop !== null, `first load ${q || '(default)'}: EmuTOS desktop reached`);
+          check(r.bytes > 0 && r.bytes <= 2.5e6, `first load ${q || '(default)'}: ≤ 2.5 MB compressed before start`);
+        }
+        if (browser === 'chrome' && process.argv.includes('--slow4g')) {
+          // « Slow 4G » des outils de Chrome : 1,44 Mbit/s descendant, 562,5 ms d'aller-retour.
+          await cdp.send('Network.enable');
+          await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 562.5,
+            downloadThroughput: 180000, uploadThroughput: 84375 });
+          const r = await coldLoad(srvG, '', { maxMs: 240000 });
+          await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 0,
+            downloadThroughput: -1, uploadThroughput: -1 });
+          await cdp.send('Network.disable');
+          console.log(`[web-jspi] firstload slow 4G: ${(r.bytes / 1e6).toFixed(2)} MB gzip, ` +
+                      `ready ${r.ready ?? '-'} s, desktop ${r.desktop ?? '-'} s`);
+          check(r.desktop !== null, 'first load over slow 4G: EmuTOS desktop reached');
+        }
+      } finally { srvG.close(); }
+    }
     if (only.includes('falcontrace')) {
       if (browser !== 'chrome') throw new Error('the Lockup trace bench uses Chrome CDP');
       const frames = Number(argValue('--trace-frames', '1800'));
@@ -848,6 +1122,7 @@ async function main() {
       ];
       for (const [what, call, hz] of orders) {
         await loadPage(cdp, base, '?machine=ste', {});
+        await ensureFile(cdp, '/roms/etos256fr.img');
         const idle0 = await cdp.ev('__jt.ticks.length');   // témoin, cf. blit()
         await sleep(2000);
         const idleHz = ((await cdp.ev('__jt.ticks.length')) - idle0) / 2;
@@ -1035,6 +1310,8 @@ async function main() {
             'Screenshot button: display-sized PNG of the desktop');
 
       // ROM déposée : chemin /userroms, menu, boot à froid ; puis un état d'une autre ROM.
+      await ensureFile(cdp, '/roms/etos256fr.img');
+      await ensureFile(cdp, '/roms/etos192us.img');
       await cdp.ev(`__drop('MyTos.IMG', Module.FS.readFile('/roms/etos256fr.img'))`);
       await waitFor(`/ROM:/.test(document.getElementById('status').textContent)`);
       const rom = await cdp.ev(`[document.getElementById('romSel').value,
@@ -1144,6 +1421,52 @@ async function main() {
       check(await waitFor(result) === 'OK!\r\n', 'Kept drives: restored drives are mounted and the boot program runs');
       await waitFor('hdKeepSaved()', 10000);
 
+      // Fichier récrit EN PLACE par le ST (Fopen + Fwrite, même taille) : le TOS garde sa
+      // date, mais le contenu nouveau doit atteindre la base quand même.
+      const data = "Module.FS.analyzePath(hdPath('D') + '/DATA.TXT').exists ? Module.FS.readFile(hdPath('D') + '/DATA.TXT', { encoding: 'utf8' }) : null";
+      await cdp.ev(String.raw`(() => {
+        Module.FS.writeFile(hdPath('D') + '/DATA.TXT', 'OLD!\r\n');
+        Module.FS.writeFile(hdPath('C') + '/TOOLS/UPDATE.PRG', new Uint8Array(${JSON.stringify(gemdosUpdater())}));
+        const auto = document.getElementById('hdAuto');
+        auto.value = 'C:\\TOOLS\\UPDATE.PRG'; auto.dispatchEvent(new Event('change'));
+        hdMount('update test');
+        return 1; })()`);
+      const updated = await waitFor(String.raw`(${data}) === 'NEW!\r\n'`);
+      await sleep(2500);                       // une période de l'écriture régulière
+      await waitFor('hdKeepSaved()', 10000);
+      await cdp.ev(String.raw`(() => {
+        const auto = document.getElementById('hdAuto');
+        auto.value = 'C:\\TOOLS\\WRITE.PRG'; auto.dispatchEvent(new Event('change'));
+        return 1; })()`);
+      await loadPage(cdp, base, '?machine=st&mem=1m', { hdKeep: 'leave' });
+      const updBack = await cdp.ev(data);
+      console.log(`[web-jspi] hdkeep: in-place update ${JSON.stringify([updated, updBack])}`);
+      check(updated === true && updBack === 'NEW!\r\n',
+            'Kept drives: a file rewritten in place by the ST (date kept) reaches IndexedDB');
+      await waitFor(result);
+      await waitFor('hdKeepSaved()', 10000);
+
+      // Deux onglets sur les mêmes lecteurs (ici une iframe : même origine, autre page) :
+      // l'écriture du second ne doit pas retirer de la base ce que le premier y a mis.
+      await cdp.ev(`(() => { const f = document.createElement('iframe'); f.id = 'tab2';
+        f.style.cssText = 'width:640px;height:480px'; f.src = 'index.html?machine=st&mem=1m';
+        document.body.appendChild(f); return 1; })()`);
+      const tab2 = "document.getElementById('tab2').contentWindow";
+      const tab2Ready = await waitFor(`${tab2}.ready === true`, 30000);
+      await cdp.ev("(Module.FS.writeFile(hdPath('D') + '/TAB1.TXT', 'one'), hdSave(), 1)");
+      await waitFor('hdKeepSaved()', 10000);
+      await cdp.ev(`((w) => (w.Module.FS.writeFile(w.hdPath('D') + '/TAB2.TXT', 'two'), w.hdSave(), 1))(${tab2})`);
+      await sleep(3000);
+      const tab2Info = await cdp.ev(`${tab2}.document.getElementById('hdKeepInfo').textContent`);
+      await loadPage(cdp, base, '?machine=st&mem=1m', { hdKeep: 'leave' });
+      const tab1Kept = await cdp.ev("Module.FS.analyzePath(hdPath('D') + '/TAB1.TXT').exists");
+      console.log(`[web-jspi] hdkeep: two tabs ${JSON.stringify([tab2Ready, tab1Kept, tab2Info])}`);
+      check(tab2Ready === true && tab1Kept === true && /another NeoST tab/i.test(tab2Info),
+            'Kept drives: a second tab neither erases what the first one kept nor claims to keep');
+      await cdp.ev("(Module.FS.unlink(hdPath('D') + '/TAB1.TXT'), 1)");
+      await waitFor(result);
+      await waitFor('hdKeepSaved()', 10000);
+
       // Lien de cours dont l'archive remplit aussi C: et D: : OK garde, Annuler remplace.
       const served = path.join(wasmDir, 'neost-keep-test.zip');
       fs.writeFileSync(served, deflateZip([
@@ -1154,12 +1477,40 @@ async function main() {
         await sleep(1500);
         const kept = await cdp.ev("[Module.FS.analyzePath(hdPath('C') + '/README.TXT').exists, Module.FS.analyzePath(hdPath('C') + '/TOOLS/WRITE.PRG').exists]");
         check(JSON.stringify(kept) === '[false,true]', 'Kept drives: course link, OK keeps the saved drives');
+        // Même cours, zippé comme dossier (« Course/C/… », « Course/D/ ») : D: aussi est vu.
+        const wrapped = path.join(wasmDir, 'neost-keep-wrapped.zip');
+        fs.writeFileSync(wrapped, deflateZip([
+          ['Course/C/README.TXT', Buffer.from('course')], ['Course/D/', null],
+        ]));
+        try {
+          await loadPage(cdp, base, '?machine=st&mem=1m&hd=neost-keep-wrapped.zip', { hdKeep: 'leave', confirmAnswer: true });
+          await sleep(1500);
+          const keptW = await cdp.ev("[Module.FS.analyzePath(hdPath('C') + '/README.TXT').exists, Module.FS.analyzePath(hdPath('D') + '/RESULT.TXT').exists]");
+          console.log(`[web-jspi] hdkeep: course folder zipped, OK ${JSON.stringify(keptW)}`);
+          check(JSON.stringify(keptW) === '[false,true]', 'Kept drives: course link zipped as a folder, OK keeps C: and D:');
+        } finally { fs.rmSync(wrapped, { force: true }); }
         await loadPage(cdp, base, '?machine=st&mem=1m&hd=neost-keep-test.zip', { hdKeep: 'leave', confirmAnswer: false });
         const replaced = await waitFor("Module.FS.analyzePath(hdPath('C') + '/README.TXT').exists", 10000);
         const dEmpty = await cdp.ev("Module.FS.readdir(hdPath('D')).length === 2 || Module.FS.readdir(hdPath('D')).join() === '.,..,RESULT.TXT'");
         check(replaced === true && dEmpty, 'Kept drives: course link, Cancel takes the archive copy');
       } finally { fs.rmSync(served, { force: true }); }
 
+      // Case décochée puis recochée pendant une écriture : l'effacement remis à plus tard
+      // ne doit pas passer une fois la case recochée (programme du boot, base).
+      const flip = await cdp.ev(String.raw`(async () => {
+        const b = document.getElementById('hdKeep');
+        const auto = document.getElementById('hdAuto');
+        auto.value = 'C:\\TOOLS\\WRITE.PRG';
+        hdSync.busy = true;
+        b.checked = false; b.dispatchEvent(new Event('change'));
+        b.checked = true; b.dispatchEvent(new Event('change'));
+        hdSync.busy = false; hdSync.again = false;
+        await new Promise((r) => setTimeout(r, 600));
+        return [localStorage.getItem('neost.hdAuto'), document.getElementById('hdKeepInfo').textContent]; })()`);
+      console.log(`[web-jspi] hdkeep: untick + tick during a write ${JSON.stringify(flip)}`);
+      check(flip[0] === 'C:\\TOOLS\\WRITE.PRG' && flip[1] !== 'Erased from this browser.',
+            'Kept drives: unticked then ticked again during a write, nothing is erased');
+      await waitFor('hdKeepSaved()', 10000);
       // Poste partagé : décocher efface la base ; la visite suivante repart sans lecteur.
       await cdp.ev("(() => { const b = document.getElementById('hdKeep'); b.checked = false; b.dispatchEvent(new Event('change')); return 1; })()");
       const erased = await waitFor("document.getElementById('hdKeepInfo').textContent === 'Erased from this browser.'", 5000);
@@ -1253,6 +1604,27 @@ async function main() {
             tree.every(p => p.startsWith('/hd/C') || p.startsWith('/hd/D')) &&
             (await cdp.ev("Module.FS.readFile(HD_ROOT + '/C/README.TXT', { encoding: 'utf8' }).length")) === 1000,
             'Hard disk: deflate archive of a course folder fills C: and D:, junk dropped, ".." kept inside');
+      // Archive qui échoue en cours de copie (un fichier et un dossier du même nom) : les
+      // lecteurs déjà là restent entiers, rien de l'archive n'y entre.
+      const broken = deflateZip([['C/NEW.TXT', Buffer.from('new')], ['C/X', Buffer.from('file')],
+                                 ['C/X/Y.TXT', Buffer.from('inside')]]);
+      const brokenRes = await cdp.ev(`hdLoadZip(Uint8Array.from(atob('${broken.toString('base64')}'), c => c.charCodeAt(0)), 'broken.zip')
+        .then(letters => [letters, Module.FS.analyzePath(HD_ROOT + '/C/README.TXT').exists,
+                          Module.FS.analyzePath(HD_ROOT + '/C/NEW.TXT').exists,
+                          document.getElementById('status').textContent])`);
+      console.log(`[web-jspi] hdui: broken archive ${JSON.stringify(brokenRes)}`);
+      check(brokenRes[0] === null && brokenRes[1] === true && brokenRes[2] === false &&
+            /^Cannot load broken\.zip/.test(brokenRes[3]),
+            'Hard disk: an archive failing half-way leaves the drives as they were');
+      // Une archive déposée qui remplacerait un lecteur rempli demande d'abord ; Annuler le garde.
+      const refused = await cdp.ev(`(window.confirm = () => false,
+        hdLoadZip(Uint8Array.from(atob('${single.toString('base64')}'), c => c.charCodeAt(0)), 'single.zip')
+        .then(letters => [letters, Module.FS.analyzePath(HD_ROOT + '/C/README.TXT').exists,
+                          Module.FS.analyzePath(HD_ROOT + '/C/HELLO.PRG').exists])
+        .finally(() => { window.confirm = () => true; }))`);
+      console.log(`[web-jspi] hdui: archive over a full C:, Cancel ${JSON.stringify(refused)}`);
+      check(JSON.stringify(refused) === '[null,true,false]',
+            'Hard disk: an archive that would replace a drive holding files asks first, Cancel keeps it');
 
       // Lien de cours : l'archive servie à côté de la page, monochrome, programme au boot.
       const served = path.join(wasmDir, 'neost-course-test.zip');
@@ -1267,6 +1639,41 @@ async function main() {
         console.log(`[web-jspi] hdui: course link -> ${JSON.stringify([got2, mono, readyFlag, await status()])}`);
         check(got2 === 'OK!\r\n' && mono === true && readyFlag === 'resolved',
               'Hard disk: course link (?mono=1&hd=&boot=) runs the program from C: and writes D:');
+
+        // Archive du disque dur en échec (lien de cours, démo Falcon) : message et Retry, qui la
+        // retélécharge et démarre dessus. Avant (passe 9) : message seul, recharger la page.
+        let failing = true;
+        srv.hook = (rel, rsp, e) => {
+          if (!/neost-course-test/.test(rel) || !failing) return false;
+          e.status = 503; rsp.writeHead(503); rsp.end('busy'); return true;
+        };
+        try {
+          await loadPage(cdp, base, String.raw`?machine=st&mem=1m&hd=neost-course-test.zip&boot=C:\TOOLS\WRITE.PRG`, {});
+          for (const end = Date.now() + 20000; Date.now() < end; await sleep(100))
+            if (await cdp.ev("/Could not download/.test(document.getElementById('status').textContent)")) break;
+          const shown = await cdp.ev(`[document.getElementById('status').textContent,
+            document.getElementById('btnRetry').hidden]`);
+          console.log(`[web-jspi] hdui: course link failure "${shown[0]}"`);
+          check(/^Could not download the hard disk neost-course-test\.zip \(HTTP 503\)/.test(shown[0]) && !shown[1],
+                'Hard disk: an archive that fails to download says so and offers Retry');
+          // La banque MIDI, téléchargée seule au premier octet MIDI, ne retire pas ce Retry.
+          await cdp.ev('(window.neostMidiWanted(), 1)');
+          for (const end = Date.now() + 30000; Date.now() < end; await sleep(100))
+            if (await cdp.ev("neostFiles.has('/roms/gm/TimGM6mb.sf2')")) break;
+          await sleep(300);
+          const kept = await cdp.ev(`[neostFiles.has('/roms/gm/TimGM6mb.sf2'),
+            document.getElementById('btnRetry').hidden, document.getElementById('status').textContent]`);
+          console.log(`[web-jspi] hdui: after the MIDI bank ${JSON.stringify(kept)}`);
+          check(kept[0] === true && kept[1] === false && /^Could not download the hard disk/.test(kept[2]),
+                'Hard disk: the MIDI bank arriving on its own keeps the Retry of a failed archive');
+          failing = false;
+          await cdp.ev("document.getElementById('btnRetry').click()");
+          const deadline3 = Date.now() + 25000;
+          let got3 = null;
+          while (!(got3 = await cdp.ev(result)) && Date.now() < deadline3) await sleep(100);
+          check(got3 === 'OK!\r\n' && (await cdp.ev("document.getElementById('btnRetry').hidden")),
+                'Hard disk: Retry downloads the archive again and boots on it');
+        } finally { srv.hook = null; }
       } finally { fs.rmSync(served, { force: true }); }
 
       const uploadZip = (name, bytes, picker = false) => cdp.ev(`(() => {
@@ -1349,6 +1756,7 @@ async function main() {
       await helpers();
       check(await cdp.ev("driveA === '/disks/diskA.st' && !document.querySelector('#diskSel option[value=\"/disks/diskA.st\"]') && !!document.querySelector('#more #diskSel') && !!document.querySelector('#more #btnMount')"),
             'the default floppy boots privately and the drive controls are in More settings');
+      await ensureFile(cdp, '/disks/cubase_lite.st');
       await cdp.ev("callMount('/disks/cubase_lite.st', false)");
       const mountBundledInB = () => cdp.ev(`(() => {
         document.getElementById('diskSel').value = '/disks/cubase_lite.st';
@@ -1430,6 +1838,255 @@ async function main() {
         Array.from(document.getElementById('diskSel').options).some(o => o.value === '/uploads/Mine.st')`),
             'reload restores both namesakes and keeps the B image available in the floppy menu');
       if (verbose) console.log(cdp.logs.join('\n'));
+    }
+    if (want('ondemand')) {
+      // Fichiers de la page à la demande (0.7.8) : menus complets avant tout
+      // téléchargement, un seul téléchargement pour deux demandes, progression hors de
+      // l'écran du ST, échec réseau puis Retry (machine intacte), fichier tronqué, page
+      // d'erreur ou altéré jamais monté, banque MIDI au premier octet MIDI (son entendu
+      // après son arrivée, machine et son jamais gelés pendant), chaque modèle démarre.
+      const waitFor = async (expr, ms = 20000) => {
+        const t0 = Date.now();
+        while (!(await cdp.ev(expr)) && Date.now() - t0 < ms) await sleep(50);
+        return cdp.ev(expr);
+      };
+      const reqs = (re) => srv.log.filter((e) => re.test(e.path)).length;
+      const status = () => cdp.ev("document.getElementById('status').textContent");
+      srv.log.length = 0;
+      srv.hook = null;
+      await loadPage(cdp, base, '?machine=st&mem=1m', {});
+      const menus = await cdp.ev(`[Array.from(document.getElementById('diskSel').options).map((o) => o.value),
+        Array.from(document.getElementById('romSel').options).map((o) => o.value),
+        DEMOS.filter((d) => d.file && /^\\/disks\\//.test(d.file)).map((d) => d.file)]`);
+      const wantRoms = ['192', '256', '512'].flatMap((k) => ['us', 'fr'].map((c) => `/roms/etos${k}${c}.img`));
+      console.log(`[web-jspi] ondemand: menus ${menus[0].length} floppies, ${menus[1].length} ROMs`);
+      check(menus[2].length >= 8 && menus[2].every((f) => menus[0].includes(f)) &&
+            menus[0].includes('/disks/cubase_lite.st') && wantRoms.every((r) => menus[1].includes(r)),
+            'menus list every bundled floppy and ROM before any download');
+      const early = srv.log.map((e) => e.path);
+      check(!early.some((p) => /TimGM6mb|cuddly|nocooper|closure|overscan|demos\//.test(p)) &&
+            !(await cdp.ev("neostFiles.has('/disks/nocooper.msa') || neostFiles.has('/roms/etos192fr.img')")),
+            'demos, MIDI bank and other ROMs are not downloaded at start');
+
+      // Deux demandes du même fichier pendant son téléchargement (ralenti) : une requête.
+      srv.log.length = 0;
+      srv.hook = (rel) => /nocooper/.test(rel) ? 1500 : false;
+      await cdp.ev(`(() => { const s = document.getElementById('diskSel'); s.value = '/disks/nocooper.msa';
+        document.getElementById('btnInsertA').click(); document.getElementById('btnInsertA').click(); return 1; })()`);
+      await sleep(300);
+      const prog = await cdp.ev("[document.getElementById('netStatus').hidden, document.getElementById('netStatus').textContent]");
+      console.log(`[web-jspi] ondemand: progress "${prog[1]}"`);
+      check(!prog[0] && /^Downloading nocooper\.msa — \d+ % of /.test(prog[1]),
+            'download progress shown under the screen, not on the ST display');
+      await waitFor("driveA === '/disks/nocooper.msa'");
+      check((await cdp.ev("driveA")) === '/disks/nocooper.msa' && reqs(/nocooper/) === 1 &&
+            /^Inserted in A: nocooper\.msa/.test(await status()),
+            'Insert A clicked twice while downloading: one download, then inserted');
+      check(await cdp.ev("document.getElementById('netStatus').hidden"), 'progress hidden once done');
+
+      // « Boot from A: » sous EmuTOS : build local, le vrai TOS du menu est téléchargé AVANT
+      // le montage puis chargé ; bundle libre, l'avertissement « only EmuTOS ».
+      const realTos = await cdp.ev("Object.keys(NEOST_MANIFEST.files).some((k) => /^\\/roms\\/tos10[024]/.test(k))");
+      await cdp.ev("document.getElementById('btnMount').click()");
+      await waitFor(`/^Mounted: nocooper/.test(document.getElementById('status').textContent)`);
+      const booted = await status();
+      console.log(`[web-jspi] ondemand: Boot from A: "${booted.slice(0, 90)}"`);
+      check(realTos ? /^Mounted: nocooper\.msa — ROM: tos10[024]/.test(booted) && logsHave(/TOS loaded: \/roms\/tos10/)
+                    : /^Mounted: nocooper\.msa — WARNING: only EmuTOS/.test(booted),
+            `Boot from A: ${realTos ? 'real TOS downloaded, then loaded' : 'EmuTOS warning (free bundle)'}`);
+      if (realTos) {   // retour à EmuTOS pour la suite (menu ROM)
+        await cdp.ev(`(() => { const s = document.getElementById('romSel'); s.value = '/roms/etos192us.img';
+          s.dispatchEvent(new Event('change')); return 1; })()`);
+        await waitFor("document.getElementById('status').textContent === 'ROM: etos192us.img'");
+      }
+
+      // Menu ROM : téléchargée, puis chargée (boot à froid).
+      srv.hook = null;
+      await cdp.ev(`(() => { const s = document.getElementById('romSel'); s.value = '/roms/etos192fr.img';
+        s.dispatchEvent(new Event('change')); return 1; })()`);
+      await waitFor("document.getElementById('status').textContent === 'ROM: etos192fr.img'");
+      check((await status()) === 'ROM: etos192fr.img' && logsHave(/TOS loaded: \/roms\/etos192fr\.img/) &&
+            (await cdp.ev("document.getElementById('romSel').value")) === '/roms/etos192fr.img',
+            'ROM menu: a ROM not yet downloaded is fetched, then loaded');
+
+      // Échec réseau, puis Retry.
+      let failing = true;
+      srv.hook = (rel, rsp, e) => {
+        if (!/closure/.test(rel) || !failing) return false;
+        e.status = 503; rsp.writeHead(503); rsp.end('busy'); return true;
+      };
+      const ticks0 = await cdp.ev('__jt.ticks.length');
+      await cdp.ev(`(() => { const s = document.getElementById('diskSel'); s.value = '/disks/closure.msa';
+        document.getElementById('btnInsertA').click(); return 1; })()`);
+      await waitFor("/Could not download/.test(document.getElementById('status').textContent)");
+      const failed = await cdp.ev(`[document.getElementById('status').textContent, document.getElementById('btnRetry').hidden,
+        driveA, neostFiles.has('/disks/closure.msa')]`);
+      await sleep(500);
+      console.log(`[web-jspi] ondemand: failure "${failed[0]}"`);
+      check(/^Could not download closure\.msa \(HTTP 503\) — machine unchanged\./.test(failed[0]) && !failed[1] &&
+            failed[2] === '/disks/nocooper.msa' && !failed[3] && (await cdp.ev('__jt.ticks.length')) > ticks0,
+            'network failure: clear message, Retry offered, machine and drive A untouched');
+      failing = false;
+      await cdp.ev("document.getElementById('btnRetry').click()");
+      await waitFor("driveA === '/disks/closure.msa'");
+      check((await cdp.ev("driveA")) === '/disks/closure.msa' && (await cdp.ev("document.getElementById('btnRetry').hidden")),
+            'Retry downloads the file again and inserts it');
+
+      // Demande remplacée pendant son téléchargement (passe 7, 2026-12-17) : une disquette
+      // lente arrivée après une autre insérée ensuite la remplaçait en silence ; une ROM
+      // abandonnée en échec affichait son erreur et un Retry inutile.
+      srv.hook = (rel) => /suretrip/.test(rel) ? 2000 : false;
+      await cdp.ev(`(() => { const s = document.getElementById('diskSel'); s.value = '/disks/suretrip49.msa';
+        document.getElementById('btnInsertA').click(); s.value = '/disks/nocooper.msa';
+        document.getElementById('btnInsertA').click(); return 1; })()`);
+      await waitFor("neostFiles.has('/disks/suretrip49.msa')");
+      await sleep(500);
+      check((await cdp.ev("driveA")) === '/disks/nocooper.msa' && /^Inserted in A: nocooper\.msa/.test(await status()),
+            'a slow floppy arriving after another insert does not replace it');
+      srv.hook = (rel, rsp, e) => {
+        if (!/etos256us/.test(rel)) return false;
+        setTimeout(() => { e.status = 503; rsp.writeHead(503); rsp.end(); }, 1000); return true;
+      };
+      await cdp.ev(`(() => { const s = document.getElementById('romSel'); s.value = '/roms/etos256us.img';
+        s.dispatchEvent(new Event('change')); s.value = '/roms/etos192fr.img';
+        s.dispatchEvent(new Event('change')); return 1; })()`);
+      await sleep(1800);
+      check((await status()) === 'ROM: etos192fr.img' && (await cdp.ev("document.getElementById('btnRetry').hidden")),
+            'an abandoned ROM download that fails says nothing');
+      srv.hook = null;
+
+      // Fichiers altérés : tronqué, page d'erreur servie en 200, même taille mais un octet changé.
+      const good = fs.readFileSync(path.join(wasmDir, 'data/disks/overscan_demos.st'));
+      const variants = {
+        truncated: good.subarray(0, good.length >> 1),
+        'error page': Buffer.from('<!DOCTYPE html><html><body>404 Not Found</body></html>'),
+        altered: (() => { const b = Buffer.from(good); b[b.length >> 1] ^= 0xFF; return b; })(),
+      };
+      const driveBefore = await cdp.ev('driveA');
+      for (const [what, body] of Object.entries(variants)) {
+        srv.hook = (rel, rsp) => {
+          if (!/overscan_demos/.test(rel)) return false;
+          rsp.writeHead(200, { 'Content-Type': 'application/octet-stream' }); rsp.end(body); return true;
+        };
+        await cdp.ev(`(() => { const s = document.getElementById('diskSel'); s.value = '/disks/overscan_demos.st';
+          document.getElementById('btnInsertA').click(); return 1; })()`);
+        await waitFor("/Could not download overscan/.test(document.getElementById('status').textContent)");
+        const st = await cdp.ev(`[document.getElementById('status').textContent, driveA,
+          neostFiles.has('/disks/overscan_demos.st')]`);
+        console.log(`[web-jspi] ondemand: ${what}: "${st[0]}"`);
+        check(/^Could not download overscan_demos\.st/.test(st[0]) && st[1] === driveBefore && !st[2],
+              `${what} file refused: never written nor mounted`);
+        await cdp.ev("(() => { Module.setStatus(''); return 1; })()");
+        await cdp.ev("(() => { document.getElementById('status').textContent = ''; return 1; })()");
+      }
+      srv.hook = null;
+
+      // Copie d'une autre construction gardée par le cache HTTP sous la même URL versionnée
+      // (page en cache pendant une mise en ligne, retour arrière du site) : redemandée une
+      // fois sans le cache, puis montée. Avant : « reload the page » jusqu'à expiration.
+      {
+        let served = 0;
+        const stale = Buffer.from(good); stale[stale.length >> 1] ^= 0xFF;
+        srv.hook = (rel, rsp) => {
+          if (!/overscan_demos/.test(rel)) return false;
+          rsp.writeHead(200, { 'Content-Type': 'application/octet-stream', 'Cache-Control': 'max-age=600' });
+          rsp.end(served++ ? good : stale); return true;
+        };
+        await cdp.ev(`(() => { const s = document.getElementById('diskSel'); s.value = '/disks/overscan_demos.st';
+          document.getElementById('btnInsertA').click(); return 1; })()`);
+        await waitFor("driveA === '/disks/overscan_demos.st' || /Could not/.test(document.getElementById('status').textContent)");
+        console.log(`[web-jspi] ondemand: stale cached copy: ${served} request(s), "${await status()}"`);
+        check((await cdp.ev('driveA')) === '/disks/overscan_demos.st' && served === 2,
+              'a stale copy in the HTTP cache is fetched again past the cache, then inserted');
+        srv.hook = null;
+      }
+
+      // Banque MIDI : rien avant le premier octet MIDI ; téléchargée (ralentie) pendant que
+      // la machine et le son continuent ; une fois là, l'orgue s'entend.
+      await loadPage(cdp, base, '?machine=st&mem=1m', {});
+      srv.log.length = 0;
+      srv.hook = (rel) => /TimGM6mb/.test(rel) ? 2500 : false;
+      await cdp.ev(`(() => {
+        const orig = window.neostAudioPush;
+        window.__au = { e: 0, n: 0 };
+        window.neostAudioPush = function (ptr, frames) {
+          const a = Module.HEAPF32.subarray(ptr >> 2, (ptr >> 2) + frames * 2);
+          let e = 0; for (let i = 0; i < a.length; i++) e += a[i] * a[i];
+          __au.e += e; __au.n += frames;
+          return orig.apply(this, arguments);
+        };
+        return 1; })()`);
+      const md = Buffer.from(midiDisk()).toString('base64');
+      await cdp.ev(`(() => { const s = atob('${md}'); const a = new Uint8Array(s.length);
+        for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+        Module.FS.writeFile('/disks/midi.st', a); return 1; })()`);
+      await sleep(1500);
+      check(reqs(/TimGM6mb/) === 0, 'MIDI bank not requested before the first MIDI byte');
+      await cdp.ev("Module.ccall('neost_mount_disk', 'number', ['string', 'number'], ['/disks/midi.st', 1])");
+      let tReq = 0;
+      for (let i = 0; i < 300 && !tReq; i++) { await sleep(100); if (reqs(/TimGM6mb/)) tReq = Date.now(); }
+      const at0 = await cdp.ev('[__au.n, __au.e]');
+      await waitFor("neostFiles.has('/roms/gm/TimGM6mb.sf2')", 30000);
+      const at1 = await cdp.ev('[__au.n, __au.e]');
+      const wait = (Date.now() - tReq) / 1000;
+      await sleep(3000);
+      const at2 = await cdp.ev('[__au.n, __au.e]');
+      const rate = await cdp.ev('au.ctx ? au.ctx.sampleRate : 0');
+      console.log(`[web-jspi] ondemand: MIDI bank asked ${tReq ? 'yes' : 'no'}, ${wait.toFixed(1)} s download, ` +
+                  `${at1[0] - at0[0]} frames during it, energy before ${(at1[1] - at0[1]).toExponential(2)}, ` +
+                  `after ${(at2[1] - at1[1]).toExponential(2)}`);
+      check(tReq && reqs(/TimGM6mb/) === 1, 'MIDI bank requested once, at the first MIDI byte');
+      check(rate > 0 && at1[0] - at0[0] > 0.5 * rate * Math.max(0, wait - 0.5),
+            'machine and sound keep running while the bank downloads');
+      check(at2[1] - at1[1] > 1e-3 && logsHave(/General MIDI synth started/),
+            'MIDI heard once the late bank has arrived');
+      const opened = cdp.logs.find((l) => /General MIDI bank ready/.test(l));
+      if (opened) console.log(`[web-jspi] ondemand: ${opened}`);
+      srv.hook = null;
+
+      // Retry réussi d'une action muette (banque MIDI) : « Retrying… » ne reste pas affiché.
+      await loadPage(cdp, base, '?machine=st&mem=1m', {});
+      srv.hook = (rel, rsp, e) => {
+        if (!/TimGM6mb/.test(rel)) return false;
+        e.status = 503; rsp.writeHead(503); rsp.end(); return true;
+      };
+      await cdp.ev('(window.neostMidiWanted(), 1)');
+      await waitFor("/Could not download TimGM6mb/.test(document.getElementById('status').textContent)");
+      srv.hook = null;
+      await cdp.ev("document.getElementById('btnRetry').click()");
+      await waitFor("neostFiles.has('/roms/gm/TimGM6mb.sf2')", 30000);
+      await sleep(300);
+      const after = await status();
+      console.log(`[web-jspi] ondemand: after a MIDI bank Retry: "${after}"`);
+      check(after !== 'Retrying…' && (await cdp.ev("document.getElementById('btnRetry').hidden")),
+            'a successful Retry of a silent download does not stay on "Retrying…"');
+
+      // Page ouverte depuis le disque : dire quoi faire, pas « Emulator crashed ».
+      if (browser === 'chrome') {
+        cdp.logs.length = 0;
+        await cdp.navigate(`file://${wasmDir}/index.html`);
+        await sleep(5000);
+        const st = await status();
+        console.log(`[web-jspi] ondemand: file:// "${st}"`);
+        check(/file:\/\/.*http\.server/.test(st), 'page opened from the disk (file://): says to serve it');
+      }
+      await loadPage(cdp, base, '?machine=st&mem=1m', {});
+
+      // Chaque modèle de la liste démarre (ROM choisie par le cœur, téléchargée avant main).
+      const presets = await cdp.ev(`Array.from({ length: Module.ccall('neost_preset_count', 'number', [], []) },
+        (_, i) => Module.ccall('neost_preset_id', 'string', ['number'], [i])).filter((id) => !/^ws-/.test(id))`);
+      for (const id of presets) {
+        let ok = false, rom = '';
+        try {
+          await loadPage(cdp, base, `?profile=${id}`, {});
+          rom = await cdp.ev("Module.ccall('neost_boot_rom', 'string', [], [])");
+          await sleep(1500);
+          ok = logsHave(new RegExp(`TOS loaded: ${rom.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`)) &&
+               !(await cdp.ev("/crashed|stopped/i.test(document.getElementById('status').textContent)"));
+        } catch (e) { console.log(`[web-jspi] ondemand: ${id}: ${e.message.split('\n')[0]}`); }
+        console.log(`[web-jspi] ondemand: model ${id.padEnd(12)} ${rom}`);
+        check(ok, `model ${id}: boots on its ROM`);
+      }
     }
     if (want('demos')) {
       // Démos embarquées (table DEMOS de web/shell.html) : chacune dans SA configuration,
@@ -1739,7 +2396,7 @@ async function main() {
       check(await waitLog(/hard disk mounted: \/hdimg\/Boot\.scsi/), 'drives: TT hard disk image mounted on SCSI 0');
       const cue = 'FILE "data.iso" BINARY\n  TRACK 01 MODE1/2048\n    INDEX 01 00:00:00\n' +
                   'FILE "audio.bin" BINARY\n  TRACK 02 AUDIO\n    INDEX 01 00:00:00\n';
-      await cdp.ev(`window.__cue = ${JSON.stringify(cue)}; 1`);
+      await cdp.ev(`(window.__cue = ${JSON.stringify(cue)}, 1)`);
       await cdp.ev(`(() => {
         const dt = new DataTransfer();
         dt.items.add(new File([window.__cue], 'Game.cue'));
@@ -1763,7 +2420,7 @@ async function main() {
         refused = /^CD refused: Bad\.iso/.test(await status());
       check(refused, 'drives: an unreadable image is refused');
       check(await cdDirs() === '["2"]', 'drives: a refused disc leaves nothing behind');
-      await cdp.ev("document.getElementById('btnCdEject').click(); 1");
+      await cdp.ev("(document.getElementById('btnCdEject').click(), 1)");
       check(/^CD ejected/.test(await status()), 'drives: CD ejected');
       check(await cdDirs() === '[]', 'drives: the ejected disc leaves the page memory');
       await pick('fileHdImg', [['Other.scsi', 65536, 0]]);
@@ -1870,7 +2527,51 @@ async function main() {
             'trackpad drag moves only while held, stationary clicks send left and right');
       await click(await center('btnTrackpad'));
     }
-    if (want('touch') && browser !== 'chrome') {
+    if (want('touch') && browser === 'firefox') {
+      // Firefox : pas d'événements tactiles pilotables ici. Le profil déclare un pointeur
+      // grossier (ui.primaryPointerCapabilities, cf. launchFirefox) : disposition du
+      // téléphone, page normale et repli immersif, portrait et paysage, avec captures.
+      console.log('[web-jspi] touch: Firefox, layout only (touch input needs CDP, Chrome only)');
+      const shots = argValue('--shots', '');
+      if (shots) fs.mkdirSync(shots, { recursive: true });
+      const view = async (w, h) => {
+        await cdp.send('browsingContext.setViewport', { context: cdp.ctx, viewport: { width: w, height: h }, devicePixelRatio: 2 });
+        await sleep(700);
+      };
+      const shoot = async (name) => {
+        if (!shots) return;
+        const r = await cdp.send('browsingContext.captureScreenshot', { context: cdp.ctx });
+        if (r.result?.data) fs.writeFileSync(path.join(shots, 'firefox-' + name + '.png'), Buffer.from(r.result.data, 'base64'));
+      };
+      const lay = async (what) => {
+        const r = await cdp.ev(TOUCH_LAYOUT);
+        console.log(`[web-jspi] touch layout ${what}: picture ${r.img.join('x')}${r.keys ? ', smallest key ' + r.keys.slice(0, 2).join('x') : ''}` +
+                    `${r.layout ? ', ' + r.layout : ''}${r.fails.length ? ' — ' + r.fails.join('; ') : ''}`);
+        check(r.fails.length === 0, `Firefox layout ${what}: nothing on the picture, in the window, no overlap`);
+      };
+      await view(360, 740);
+      await loadPage(cdp, base, '?machine=ste', {});
+      await sleep(4000);
+      check(await cdp.ev("document.documentElement.classList.contains('touch')"), 'Firefox: coarse pointer seen by the page');
+      for (const m of ['mouse', 'joy', 'kbd']) {
+        await cdp.ev(`(document.querySelector('#modeSel [data-mode="${m}"]').click(), 1)`);
+        for (const [w, h] of [[360, 740], [740, 360]]) {
+          await view(w, h); await cdp.ev('(window.scrollTo(0, 0), 1)');
+          await lay(`page ${w}x${h} ${m}`); await shoot(`page-${w}x${h}-${m}`);
+        }
+      }
+      await cdp.ev(`(() => { const b = document.getElementById('bezel');
+        b.requestFullscreen = undefined; b.webkitRequestFullscreen = undefined; b.mozRequestFullScreen = undefined;
+        document.getElementById('fsEnter').click(); return 1; })()`);
+      for (const m of ['mouse', 'joy', 'kbd']) {
+        await cdp.ev(`(document.querySelector('#modeSel [data-mode="${m}"]').click(), 1)`);
+        for (const [w, h] of [[412, 915], [915, 412], [412, 915]]) {
+          await view(w, h);
+          await lay(`immersive ${w}x${h} ${m}`); await shoot(`fs-${w}x${h}-${m}`);
+        }
+      }
+      await cdp.ev("(document.getElementById('fsExit').click(), 1)");
+    } else if (want('touch') && browser !== 'chrome') {
       console.log('[web-jspi] touch: SKIP (needs CDP Input.dispatchTouchEvent, Chrome only)');
     } else if (want('touch')) {
       // Commandes tactiles (web/shell.html) : de vrais événements tactiles (CDP), et les
@@ -1905,7 +2606,9 @@ async function main() {
       const clear = () => cdp.ev('(__tc.length = 0, 1)');
       const touch = (type, pts) => cdp.send('Input.dispatchTouchEvent',
         { type, touchPoints: pts.map(([x, y], i) => ({ x, y, id: i + 1 })) });
-      const rect = (id) => cdp.ev(`(() => { const r = document.getElementById('${id}').getBoundingClientRect();
+      // Le pupitre est sous l'image (page normale) : l'amener dans la fenêtre avant de toucher.
+      const rect = (id) => cdp.ev(`(() => { const el = document.getElementById('${id}');
+        el.scrollIntoView({block: 'nearest'}); const r = el.getBoundingClientRect();
         return [r.left, r.top, r.width, r.height]; })()`);
       const shotLit = async () => {
         const n = await cdp.ev('__lit.length');
@@ -1987,8 +2690,12 @@ async function main() {
             'touch joystick: eight sectors, dead zone, FIRE, port from the Joystick box');
 
       await cdp.ev("document.getElementById('btnKbd').click()");
+      // Touche de la disposition affichée (le clavier complet et les deux couches du clavier
+      // compact portent les mêmes scancodes).
       const keyRect = (sc) => cdp.ev(`(() => { const b = [...document.querySelectorAll('#kbdOverlay button')]
-        .find((x) => +x.dataset.sc === ${sc}); const r = b.getBoundingClientRect();
+        .find((x) => +x.dataset.sc === ${sc} && getComputedStyle(x.closest('.kset')).display !== 'none');
+        document.getElementById('kbdOverlay').scrollIntoView({block: 'nearest'});
+        const r = b.getBoundingClientRect();
         return [r.left + r.width / 2, r.top + r.height / 2, b.textContent, getComputedStyle(b).display]; })()`);
       await clear();
       const sh = await keyRect(0x2A), a = await keyRect(0x1E), iso = await keyRect(0x60);
@@ -2005,6 +2712,23 @@ async function main() {
       await touch('touchEnd', []);
       check(onClose === '1e+ 1e-' && await keyTrace() === onClose,
             'closing the keyboard releases the held key immediately and exactly once');
+      // Deux touches au même code (⏎ des deux couches du clavier compact, Return du clavier
+      // complet) : chaque doigt compte, la touche n'est relâchée qu'au départ du dernier.
+      await cdp.ev('neostSetKbd(true)');
+      await clear();
+      const twoReturns = await cdp.ev(`(() => {
+        const bs = [...document.querySelectorAll('#kbdOverlay button')].filter((b) => +b.dataset.sc === 0x1C);
+        const ev = (b, type, id) => b.dispatchEvent(new PointerEvent(type, { pointerId: id, bubbles: true, cancelable: true }));
+        ev(bs[0], 'pointerdown', 41); ev(bs[1], 'pointerdown', 42); ev(bs[0], 'pointerup', 41);
+        const afterFirst = __tc.filter((c) => c[0] === 'neost_key_event').length;
+        ev(bs[1], 'pointerup', 42);
+        return [bs.length, afterFirst]; })()`);
+      const returns = await keyTrace();
+      console.log(`[web-jspi] touch: two Return keys ${returns} (${twoReturns[0]} keys, ${twoReturns[1]} call(s) after the first release)`);
+      check(twoReturns[0] >= 2 && twoReturns[1] === 1 && returns === '1c+ 1c-',
+            'ST keyboard: two keys with one code are released when the last finger leaves');
+      await cdp.ev('neostSetKbd(false)');
+      await cdp.ev('neostSetTouchJoy(true)');        // un seul mode : le joystick remplace le clavier
       const [sl, st, sw, shgt] = await rect('joySpace');
       await clear();
       await touch('touchStart', [[sl + sw / 2, st + shgt / 2]]);
@@ -2019,16 +2743,18 @@ async function main() {
       await cdp.ev("window.dispatchEvent(new Event('blur'))");
       check(await keyTrace() === '2a+ 2a-',
             'losing window focus releases the sticky Shift key');
-      await cdp.ev('neostSetTouchJoy(true)');
-      const [jl, jt, jw, jh] = await rect('joySpace');
+      // Un seul mode à la fois (2026-12-16) : clavier et joystick ne sont plus ouverts
+      // ensemble. Passer du clavier au joystick relâche l'Espace tenu sur le clavier, une fois.
       const space = await keyRect(0x39);
       await clear();
-      await touch('touchStart', [[space[0], space[1]], [jl + jw / 2, jt + jh / 2]]);
-      await cdp.ev('neostSetTouchJoy(false)');
-      const heldSpace = await keyTrace();
+      await touch('touchStart', [[space[0], space[1]]]);
+      await cdp.ev('neostSetTouchJoy(true)');
+      const switched = await keyTrace();
+      const oneMode = await cdp.ev(`[...document.querySelectorAll('.panel.open')].map((p) => p.id).join() === 'joyOverlay' &&
+        [...document.querySelectorAll('#modeSel button[aria-pressed="true"]')].map((b) => b.dataset.mode).join() === 'joy'`);
       await touch('touchEnd', []);
-      check(heldSpace === '39+' && await keyTrace() === '39+ 39-',
-            'keyboard and joystick share Space until the last finger releases');
+      check(switched === '39+ 39-' && await keyTrace() === switched && oneMode,
+            'one mode at a time: opening the joystick closes the keyboard and releases its Space');
       await loadTos(cdp, '/roms/etos256fr.img');
       await cdp.ev("neostKbdRelabel()");             // ce que fait callLoadTos sur la page
       const fr = [await keyRect(0x10), await keyRect(0x1E), await keyRect(0x60)];
@@ -2051,6 +2777,291 @@ async function main() {
       console.log(`[web-jspi] touch: immersive fallback ${JSON.stringify(imm)}`);
       check(imm[0] === true && imm[1] === 'flex' && imm[2] === true && imm[3] === false,
             'full screen without the API: immersive fallback covers the window, ✕ leaves');
+
+      // --- Disposition sur téléphone (2026-12-16) ------------------------------------
+      // Écran tactile émulé à la taille d'un téléphone. Pour chaque mode, en page normale
+      // puis en plein écran (vrai plein écran en 360×740, repli immersif en 412×915), passage
+      // portrait → paysage → portrait sans recharger. À chaque étape, par rectangles : rien
+      // ne recouvre l'image RÉELLEMENT affichée (object-fit: contain), les commandes sont dans
+      // la fenêtre, ne se recouvrent pas et mesurent 44 px ou plus (touches : 28 px de large,
+      // 44 de haut sur le clavier compact), un seul mode actif, logo visible en plein écran.
+      const shots = argValue('--shots', '');
+      if (shots) fs.mkdirSync(shots, { recursive: true });
+      const shoot = async (name) => {
+        if (!shots) return;
+        await sleep(150);
+        const r = await cdp.send('Page.captureScreenshot', { format: 'png' });
+        if (r.result?.data) fs.writeFileSync(path.join(shots, name + '.png'), Buffer.from(r.result.data, 'base64'));
+      };
+      const metrics = async (w, h) => {
+        await cdp.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 2, mobile: true,
+          screenOrientation: w > h ? { type: 'landscapePrimary', angle: 90 } : { type: 'portraitPrimary', angle: 0 } });
+        await sleep(600);                              // resize, puis recalcul différé de la page
+      };
+      const layoutCheck = async (what) => {
+        const r = await cdp.ev(TOUCH_LAYOUT);
+        console.log(`[web-jspi] touch layout ${what}: picture ${r.img.join('x')}${r.keys ? ', smallest key ' + r.keys.slice(0, 2).join('x') : ''}` +
+                    `${r.layout ? ', ' + r.layout : ''}${r.fails.length ? ' — ' + r.fails.join('; ') : ''}`);
+        check(r.fails.length === 0, `layout ${what}: nothing on the picture, in the window, no overlap`);
+        return r;
+      };
+      const MODES = [['mouse', 'Mouse'], ['joy', 'Joystick'], ['kbd', 'Keyboard']];
+      await metrics(360, 740);
+      await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+      await loadPage(cdp, base, '?machine=ste', {});
+      await sleep(4000);                               // bureau d'EmuTOS, pour les captures
+      await cdp.ev(`(() => { window.__tc = [];
+        ['neost_touch_mouse', 'neost_touch_tap', 'neost_touch_buttons', 'neost_set_touch_joystick',
+         'neost_key_event'].forEach((n) => {
+          const f = Module['_' + n];
+          Module['_' + n] = (...a) => { const r = f(...a); __tc.push([n, ...a, r]); return r; };
+        }); return 1; })()`);
+      check(await cdp.ev("document.documentElement.classList.contains('touch') && " +
+                         "[...document.querySelectorAll('#modeSel button[aria-pressed=\"true\"]')].map((b) => b.dataset.mode).join() === 'mouse'"),
+            'phone: touch mouse is the default mode');
+      for (const [w, h] of [[360, 740], [412, 915], [740, 360]]) {
+        await metrics(w, h);
+        for (const [m, label] of MODES) {
+          await cdp.ev(`document.querySelector('#modeSel [data-mode="${m}"]').click()`);
+          await sleep(200);
+          await cdp.ev('window.scrollTo(0, 0)');
+          await layoutCheck(`page ${w}x${h} ${label}`);
+          await shoot(`page-${w}x${h}-${m}`);
+        }
+      }
+      // Clavier compact sur un téléphone étroit (320 et 344 px) : 10 colonnes, touches de
+      // 28 px de large et 44 de haut au moins, dans la fenêtre, sur les deux couches.
+      const compactKeys = async (what) => {
+        for (const l2 of [false, true]) {
+          await cdp.ev(`(document.getElementById('kbdOverlay').classList.toggle('l2', ${l2}), 1)`);
+          await sleep(150);
+          const r = await layoutCheck(`${what} compact keyboard, layer ${l2 ? 2 : 1}`);
+          check(!!r.keys && r.keys[2] === true, `${what}: the compact keyboard is shown`);
+        }
+        await cdp.ev("(document.getElementById('kbdOverlay').classList.remove('l2'), 1)");
+      };
+      for (const [w, h] of [[320, 568], [344, 640]]) {
+        await metrics(w, h);
+        await cdp.ev(`document.querySelector('#modeSel [data-mode="kbd"]').click()`);
+        await cdp.ev('window.scrollTo(0, 0)');
+        await compactKeys(`page ${w}x${h}`);
+        await shoot(`page-${w}x${h}-kbd`);
+      }
+      // Plein écran, portrait → paysage → portrait, dans chaque mode.
+      const fsPairs = [[360, 740, true], [412, 915, false]];
+      const areas = {};
+      for (const [w, h, real] of fsPairs) {
+        await metrics(w, h);
+        await cdp.ev('window.scrollTo(0, 0)');
+        if (real) {
+          await cdp.send('Page.bringToFront');           // sans lui, le plein écran est refusé
+          await cdp.send('Runtime.evaluate', { expression: "document.getElementById('fsEnter').click()", userGesture: true });
+          await sleep(800);
+          check(await cdp.ev('!!document.fullscreenElement'), `full screen ${w}x${h}: entered from the mode bar`);
+        } else {
+          await cdp.ev(`(() => { const b = document.getElementById('bezel');
+            b.requestFullscreen = undefined; b.webkitRequestFullscreen = undefined;
+            document.getElementById('fsEnter').click(); return 1; })()`);
+          await sleep(400);
+          check(await cdp.ev("document.getElementById('bezel').classList.contains('immersive')"),
+                `full screen ${w}x${h}: immersive fallback without the API`);
+        }
+        for (const [m, label] of MODES) {
+          await cdp.ev(`document.querySelector('#modeSel [data-mode="${m}"]').click()`);
+          for (const [vw, vh] of [[w, h], [h, w], [w, h]]) {
+            await metrics(vw, vh);
+            const r = await layoutCheck(`${real ? 'full screen' : 'immersive'} ${vw}x${vh} ${label}`);
+            areas[`${vw}x${vh} ${m}`] = r.img[0] * r.img[1];
+            await shoot(`fs-${vw}x${vh}-${m}`);
+          }
+          check(await cdp.ev(`document.querySelector('#modeSel [aria-pressed="true"]').dataset.mode === '${m}' && ` +
+                             (real ? '!!document.fullscreenElement' : "document.getElementById('bezel').classList.contains('immersive')")),
+                `full screen ${w}x${h} ${label}: mode and full screen kept across rotations`);
+        }
+        console.log(`[web-jspi] touch: picture area portrait/landscape ${w}x${h}: ` +
+                    MODES.map(([m]) => `${m} ${areas[`${w}x${h} ${m}`]}/${areas[`${h}x${w} ${m}`]}`).join(', '));
+        check(MODES.every(([m]) => areas[`${h}x${w} ${m}`] > areas[`${w}x${h} ${m}`] || m === 'kbd'),
+              `full screen ${w}x${h}: the picture is larger in landscape (mouse, joystick)`);
+        // Auto zoom coupé : le cadre s'élargit aux bordures du ST (une démo y dessine), la
+        // disposition suit le nouveau rectangle affiché.
+        await cdp.ev(`document.querySelector('#modeSel [data-mode="mouse"]').click()`);
+        const size0 = await cdp.ev("Module.canvas.width + 'x' + Module.canvas.height");
+        await cdp.ev("document.getElementById('btnZoom').click()");
+        let size1 = size0;
+        for (let i = 0; i < 40 && size1 === size0; i++) { await sleep(100); size1 = await cdp.ev("Module.canvas.width + 'x' + Module.canvas.height"); }
+        console.log(`[web-jspi] touch: auto zoom off ${size0} -> ${size1}`);
+        check(size1 !== size0, `full screen ${w}x${h}: auto zoom off changes the frame`);
+        for (const [vw, vh] of [[w, h], [h, w], [w, h]]) {
+          await metrics(vw, vh);
+          await layoutCheck(`${real ? 'full screen' : 'immersive'} ${vw}x${vh} Mouse, auto zoom off`);
+          if (vw > vh) await shoot(`fs-${vw}x${vh}-mouse-zoomoff`);
+        }
+        await cdp.ev("document.getElementById('btnZoom').click()");
+        await cdp.ev("document.getElementById('fsExit').click()");
+        await sleep(500);
+        check(await cdp.ev("!document.fullscreenElement && !document.getElementById('bezel').classList.contains('immersive') && " +
+                           "!document.documentElement.classList.contains('fs-ui')"), `full screen ${w}x${h}: ✕ leaves cleanly`);
+      }
+
+      // Joystick en plein écran : direction + FIRE + 2 ensemble, relâchements indépendants,
+      // tout relâché au changement de mode, de port, d'orientation et à la perte de focus ;
+      // SPACE indépendant. Le bouton 2 envoie le bouton gauche (port 1) ou droit (port 0).
+      await metrics(360, 740);
+      await cdp.ev("(() => { const s = document.getElementById('joyPortSel'); s.value = '1'; s.dispatchEvent(new Event('change')); return 1; })()");
+      await cdp.ev("document.getElementById('fsEnter').click()");    // repli immersif (API retirée plus haut)
+      await cdp.ev(`document.querySelector('#modeSel [data-mode="joy"]').click()`);
+      await sleep(400);
+      const ctr = async (id) => { const [l, t, w2, h2] = await cdp.ev(`(() => { const r = document.getElementById('${id}').getBoundingClientRect();
+        return [r.left, r.top, r.width, r.height]; })()`); return [l + w2 / 2, t + h2 / 2, w2 / 2]; };
+      const pts = (list) => list.map(([x, y, id]) => ({ x, y, id }));
+      const tev = (type, list) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts(list) });
+      const joyCalls = async () => (await calls('neost_set_touch_joystick')).map((c) => `${c[0].toString(16)}@${c[1]}`).join(' ');
+      const btnCalls = async () => (await calls('neost_touch_buttons')).map((c) => `${c[0]}${c[1]}`).join(' ');
+      for (const [vw, vh] of [[360, 740], [740, 360]]) {
+        await metrics(vw, vh);
+        const pad = await ctr('joyPad'), fire = await ctr('joyFire'), two = await ctr('joy2');
+        const P = [pad[0] + pad[2] * 0.7, pad[1], 1], F = [fire[0], fire[1], 2], T = [two[0], two[1], 3];
+        await clear();
+        await tev('touchStart', [P]);
+        await tev('touchStart', [P, F]);
+        await tev('touchStart', [P, F, T]);
+        const all3 = [await joyCalls(), await btnCalls()];
+        await tev('touchEnd', [F]);                    // FIRE relâché, 2 et la direction tenus
+                                                       // (touchEnd avec des points : ceux-là seuls)
+        const noFire = [await joyCalls(), await btnCalls()];
+        await tev('touchEnd', [P]);                    // direction relâchée
+        await tev('touchEnd', []);
+        const end = [await joyCalls(), await btnCalls()];
+        console.log(`[web-jspi] touch: ${vw}x${vh} joystick ${end[0]} / buttons ${end[1]}`);
+        check(all3[0] === '8@1 88@1' && all3[1] === '10' && noFire[0] === '8@1 88@1 8@1' && noFire[1] === '10' &&
+              end[0] === '8@1 88@1 8@1 0@1' && end[1] === '10 00',
+              `joystick ${vw}x${vh}: right + FIRE + 2 together (2 = left button on port 1), released one by one`);
+        // Pouce posé entre FIRE et 2 : les deux.
+        await clear();
+        const mid = [(fire[0] * two[2] + two[0] * fire[2]) / (fire[2] + two[2]), (fire[1] * two[2] + two[1] * fire[2]) / (fire[2] + two[2]), 4];
+        await tev('touchStart', [mid]); await tev('touchEnd', []);
+        check(await joyCalls() === '80@1 0@1' && await btnCalls() === '10 00',
+              `joystick ${vw}x${vh}: a thumb between FIRE and 2 presses both`);
+        // Doigt posé hors du pavé : recentré sous le pouce (pas de direction au contact).
+        const zone = await cdp.ev(`(() => { const r = document.getElementById('joyZone').getBoundingClientRect(),
+          p = document.getElementById('joyPad').getBoundingClientRect();
+          return [r.left + 8 + 30, r.bottom - 8 - 30, p.left, p.top]; })()`);
+        await clear();
+        await tev('touchStart', [[zone[0], zone[1], 5]]);
+        const moved = await cdp.ev(`(() => { const p = document.getElementById('joyPad').getBoundingClientRect();
+          return Math.abs(p.left - ${zone[2]}) + Math.abs(p.top - ${zone[3]}) > 4; })()`);
+        await tev('touchMove', [[zone[0], zone[1] - 40, 5]]);
+        await tev('touchEnd', []);
+        check(moved && await joyCalls() === '1@1 0@1', `joystick ${vw}x${vh}: a thumb outside the pad recentres it, then up`);
+      }
+      const holdAll = async () => {
+        const pad = await ctr('joyPad'), fire = await ctr('joyFire'), two = await ctr('joy2');
+        await tev('touchStart', [[pad[0], pad[1] - pad[2] * 0.7, 1], [fire[0], fire[1], 2], [two[0], two[1], 3]]);
+      };
+      await clear(); await holdAll();
+      await cdp.ev("window.dispatchEvent(new Event('blur'))");
+      const afterBlur = [await joyCalls(), await btnCalls()];
+      await tev('touchEnd', []);
+      check(afterBlur[0] === '1@1 81@1 0@1' && afterBlur[1] === '10 00', 'joystick: losing focus releases direction, FIRE and 2');
+      await clear(); await holdAll();
+      await cdp.ev("(() => { const s = document.getElementById('joyPortSel'); s.value = '0'; s.dispatchEvent(new Event('change')); return 1; })()");
+      const afterPort = [await joyCalls(), await btnCalls()];
+      await tev('touchEnd', []);
+      const two0 = await ctr('joy2');
+      await clear();
+      await tev('touchStart', [[two0[0], two0[1], 1]]); await tev('touchEnd', []);
+      const twoPort0 = await btnCalls();
+      console.log(`[web-jspi] touch: port change ${afterPort.join(' / ')}; 2 on port 0: ${twoPort0}`);
+      check(afterPort[0] === '1@1 81@1 0@0' && afterPort[1] === '10 00' && twoPort0 === '01 00',
+            'joystick: a port change releases everything; on port 0, 2 is the right button');
+      await cdp.ev("(() => { const s = document.getElementById('joyPortSel'); s.value = '1'; s.dispatchEvent(new Event('change')); return 1; })()");
+      await clear(); await holdAll();
+      await cdp.ev(`document.querySelector('#modeSel [data-mode="mouse"]').click()`);
+      const afterMode = [await joyCalls(), await btnCalls()];
+      await tev('touchEnd', []);
+      check(afterMode[0] === '1@1 81@1 0@1' && afterMode[1] === '10 00', 'joystick: switching to Mouse releases everything');
+      await cdp.ev(`document.querySelector('#modeSel [data-mode="joy"]').click()`);
+      await clear(); await holdAll();
+      await metrics(360, 740);                         // paysage (boucle ci-dessus) → portrait
+      const afterRot = [await joyCalls(), await btnCalls()];
+      await tev('touchEnd', []);
+      console.log(`[web-jspi] touch: turning the phone: ${afterRot.join(' / ')}`);
+      check(afterRot[0] === '1@1 81@1 0@1' && afterRot[1] === '10 00', 'joystick: turning the phone releases everything');
+      const sp = await ctr('joySpace'), fi = await ctr('joyFire');
+      await clear();
+      await tev('touchStart', [[sp[0], sp[1], 1]]);
+      await tev('touchStart', [[sp[0], sp[1], 1], [fi[0], fi[1], 2]]);
+      await tev('touchEnd', [[fi[0], fi[1], 2]]);
+      const spaceHeld = await keyTrace();
+      await tev('touchEnd', []);
+      check(spaceHeld === '39+' && await keyTrace() === '39+ 39-' && await joyCalls() === '80@1 0@1',
+            'joystick: SPACE is held on its own while FIRE comes and goes');
+      // Souris en plein écran, paysage puis portrait : glisser sur l'image et sur le pavé.
+      await cdp.ev(`document.querySelector('#modeSel [data-mode="mouse"]').click()`);
+      for (const [vw, vh, el] of [[740, 360, 'canvas'], [360, 740, 'mousePad']]) {
+        await metrics(vw, vh);
+        const c = await ctr(el);
+        await clear();
+        await tev('touchStart', [[c[0], c[1], 1]]);
+        for (let i = 1; i <= 5; i++) await tev('touchMove', [[c[0] + i * 6, c[1], 1]]);
+        await tev('touchEnd', []);
+        const mv = await calls('neost_touch_mouse');
+        check(mv.reduce((s, x) => s + x[0], 0) > 0 && mv.every((x) => x[1] === 0) && (await calls('neost_touch_tap')).length === 0,
+              `touch mouse ${vw}x${vh}: dragging right on the ${el} moves right`);
+      }
+      const L = await ctr('mouseL'), Rr = await ctr('mouseR');
+      await clear();
+      await tev('touchStart', [[L[0], L[1], 1]]);
+      await tev('touchStart', [[L[0], L[1], 1], [Rr[0], Rr[1], 2]]);
+      await cdp.ev(`document.querySelector('#modeSel [data-mode="kbd"]').click()`);
+      const lr = await btnCalls();
+      await tev('touchEnd', []);
+      console.log(`[web-jspi] touch: L and R: ${lr}`);
+      check(lr === '10 11 01 00', 'touch mouse: L and R held together, released by a mode change');
+      // Fenêtre quittée en tenant L (glisser GEM) : L relâché, comme le joystick et le clavier.
+      await cdp.ev(`document.querySelector('#modeSel [data-mode="mouse"]').click()`);
+      const L2 = await ctr('mouseL');
+      await clear();
+      await tev('touchStart', [[L2[0], L2[1], 1]]);
+      await cdp.ev("window.dispatchEvent(new Event('blur'))");
+      const lBlur = await btnCalls();
+      await tev('touchEnd', []);
+      check(lBlur === '10 00' && await btnCalls() === '10 00', 'touch mouse: losing focus releases a held L');
+      // Paysage court (barres du navigateur) et encoche : le clavier ne monte pas sur les
+      // modes, FIRE et 2 ne se chevauchent pas (TOUCH_LAYOUT).
+      for (const [vw, vh, m] of [[740, 300, 'kbd'], [568, 320, 'kbd']]) {
+        await metrics(vw, vh);
+        await cdp.ev(`document.querySelector('#modeSel [data-mode="${m}"]').click()`);
+        await sleep(200);
+        await layoutCheck(`immersive ${vw}x${vh} short landscape ${m}`);
+      }
+      for (const [vw, vh] of [[320, 568], [344, 640]]) {
+        await metrics(vw, vh);
+        await cdp.ev(`document.querySelector('#modeSel [data-mode="kbd"]').click()`);
+        await compactKeys(`immersive ${vw}x${vh}`);
+      }
+      const sa = await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 0, right: 48, bottom: 21, left: 48 } });
+      if (sa.error) console.log(`[web-jspi]   safe-area layouts SKIP (${sa.error.message})`);
+      else {
+        for (const [vw, vh, ins] of [[740, 360, [0, 48, 21, 48]], [640, 360, [0, 48, 21, 48]], [320, 568, [48, 0, 34, 0]]]) {
+          await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: ins[0], right: ins[1], bottom: ins[2], left: ins[3] } });
+          await metrics(vw, vh);
+          for (const m of ['joy', 'kbd']) {
+            await cdp.ev(`document.querySelector('#modeSel [data-mode="${m}"]').click()`);
+            await sleep(200);
+            if (m === 'kbd' && vw < vh) await compactKeys(`immersive ${vw}x${vh} safe area ${ins.join(',')}`);
+            else await layoutCheck(`immersive ${vw}x${vh} safe area ${ins.join(',')} ${m}`);
+          }
+        }
+        await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: {} });
+      }
+      // Texte agrandi par le navigateur : ✕ s'élargit, le logo se range à côté.
+      await metrics(740, 360);
+      await cdp.ev("(document.documentElement.style.fontSize = '150%', neostLayoutTouch(), 1)");
+      await layoutCheck('immersive 740x360 text at 150%');
+      await cdp.ev("(document.documentElement.style.fontSize = '', neostLayoutTouch(), 1)");
+      await cdp.ev("document.getElementById('fsExit').click()");
+      await cdp.send('Emulation.clearDeviceMetricsOverride');
       await cdp.send('Emulation.setTouchEmulationEnabled', {enabled:false});
     }
 

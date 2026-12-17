@@ -91,6 +91,7 @@ bool GmSynth::open(const std::string& sf, uint32_t outputRate) {
     sfName_ = loaded.filename().string();
     std::fprintf(stderr, "[gm] General MIDI synth started (TinySoundFont, %s, %d presets)\n",
                  loaded.string().c_str(), tsf_get_presetcount(f));
+    replayHeld();
     return true;
 }
 
@@ -106,10 +107,10 @@ void GmSynth::close() {
 namespace { constexpr std::size_t kMaxPending = 8192; }   // même filet que Mt32Synth
 
 void GmSynth::byteAt(uint8_t b, int64_t cycle) {
-    if (!synth_) return;
     curCycle_ = cycle;
     parser_.byte(b, [this](const uint8_t* msg, int len) {
         if (msg[0] >= 0xF0 || len > 3) return;           // système/SysEx : rien pour un synthé GM
+        if (!synth_) { hold(msg, len); return; }
         if (pending_.size() >= kMaxPending) return;
         Event ev; ev.cycle = curCycle_; ev.len = len;
         for (int i = 0; i < len; ++i) ev.msg[i] = msg[i];
@@ -120,7 +121,15 @@ void GmSynth::byteAt(uint8_t b, int64_t cycle) {
 void GmSynth::clearEvents() { pending_.clear(); }
 
 void GmSynth::panic() {
-    if (!synth_) return;
+    if (!synth_) {
+        // Fermé : aucune note ne sonne ; seuls les contrôleurs retenus reviennent au repos.
+        if (!anyHeld_) return;
+        for (int ch = 0; ch < 16; ++ch) {
+            const uint8_t reset[3] = {uint8_t(0xB0 | ch), 121, 0};
+            hold(reset, 3);
+        }
+        return;
+    }
     tsf* f = static_cast<tsf*>(synth_);
     // Les événements datés de la trame en cours sont joués d'abord par render ; la
     // panique arrive entre deux trames (requête de l'interface), la file est vide.
@@ -145,6 +154,74 @@ void GmSynth::apply(const uint8_t* msg, int len) {
     case 0xE0: if (len >= 3) tsf_channel_set_pitchwheel(f, ch, (int(msg[2]) << 7) | msg[1]); break;
     default: break;                                      // $A0/$D0 : TSF ne module pas la pression
     }
+}
+
+// -----------------------------------------------------------------------------
+//  Réglages de voie reçus synthé fermé
+// -----------------------------------------------------------------------------
+//  La page web ne télécharge la banque (5,7 Mo) qu'au premier octet MIDI : un
+//  programme envoie souvent ses Program Change et son volume au démarrage, avant
+//  l'arrivée de la banque. On retient ces réglages et open() les applique ; les notes
+//  de l'attente sont perdues, aucune ne reste donc tenue faute de son Note Off.
+//  RPN : seule la plage du pitch bend (RPN 0, CC 6) compte pour TSF ; elle est retenue
+//  à part, puisque CC 6 ne vaut que pour le RPN choisi à ce moment-là.
+void GmSynth::hold(const uint8_t* msg, int len) {
+    Held& h = held_[msg[0] & 0x0F];
+    switch (msg[0] & 0xF0) {
+    case 0xB0:
+        if (len < 3) return;
+        if (msg[1] == 121) {                             // même repos que controlChange
+            h.bend = -1; h.cc[64] = 0; h.cc[11] = 127; h.cc[43] = 127;
+            h.cc[101] = 127; h.cc[100] = 127;
+        } else if (msg[1] == 6) {
+            if (h.cc[101] == 0 && h.cc[100] == 0) h.cc[6] = msg[2];   // plage du bend
+        } else if (msg[1] == 38 || msg[1] >= 120) {
+            return;                                      // LSB de donnée, messages de mode
+        } else {
+            h.cc[msg[1]] = msg[2];
+        }
+        break;
+    case 0xC0: h.program = msg[1]; break;
+    case 0xE0: if (len >= 3) h.bend = int16_t((msg[2] << 7) | msg[1]); break;
+    default: return;                                     // notes, pression : rien à retenir
+    }
+    anyHeld_ = true;
+}
+
+void GmSynth::replayHeld() {
+    if (!anyHeld_ || !synth_) return;
+    for (int ch = 0; ch < 16; ++ch) {
+        Held& h = held_[ch];
+        const uint8_t st = uint8_t(0xB0 | ch);
+        for (int cc = 0; cc < 120; ++cc) {
+            if (cc == 6 || cc == 100 || cc == 101 || h.cc[cc] < 0) continue;
+            const uint8_t m[3] = {st, uint8_t(cc), uint8_t(h.cc[cc])};
+            apply(m, 3);
+        }
+        if (h.cc[6] >= 0) {                              // RPN 0 puis sa donnée
+            for (const uint8_t m2 : {uint8_t(101), uint8_t(100)}) {
+                const uint8_t m[3] = {st, m2, 0};
+                apply(m, 3);
+            }
+            const uint8_t m[3] = {st, 6, uint8_t(h.cc[6])};
+            apply(m, 3);
+        }
+        for (const int cc : {101, 100})                  // dernier RPN choisi
+            if (h.cc[cc] >= 0) {
+                const uint8_t m[3] = {st, uint8_t(cc), uint8_t(h.cc[cc])};
+                apply(m, 3);
+            }
+        if (h.program >= 0) {
+            const uint8_t m[2] = {uint8_t(0xC0 | ch), uint8_t(h.program)};
+            apply(m, 2);
+        }
+        if (h.bend >= 0) {
+            const uint8_t m[3] = {uint8_t(0xE0 | ch), uint8_t(h.bend & 0x7F), uint8_t(h.bend >> 7)};
+            apply(m, 3);
+        }
+        h = Held();
+    }
+    anyHeld_ = false;
 }
 
 // -----------------------------------------------------------------------------

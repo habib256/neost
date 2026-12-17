@@ -684,7 +684,8 @@ jobs:
   # ------------------------------------------------------------------ WASM --
   # Même liste autorisée que les paquets bureau (NEOST_WEB_FREE_ONLY=ON : EmuTOS
   # SEUL + drivesound + diskA depuis la purge du 2026-08-30), jamais le reste de
-  # roms/ ni disks/. La liste elle-même vit dans le CMakeLists, pas ici.
+  # roms/ ni disks/. La liste elle-même vit dans le CMakeLists ; ce job refuse tout
+  # fichier de wasm/data/ qui n'y serait pas (0.7.8 : fichiers servis à côté de la page).
   wasm:
     needs: version
     runs-on: ubuntu-latest
@@ -710,12 +711,24 @@ jobs:
       - name: Vérifier le bundle (fichiers présents, taille bornée)
         run: |
           set -euo pipefail
-          for f in index.html index.js index.wasm index.data ocean.img.gz; do
+          for f in index.html index.js index.wasm ocean.img.gz data/disks/diskA.st data/roms/etos192us.img; do
             test -s "wasm/$f" || { echo "ERREUR : wasm/$f absent ou vide"; exit 1; }
           done
+          # Depuis la 0.7.8, plus d'index.data : les fichiers de la page sont dans wasm/data/,
+          # décrits par le manifeste injecté dans index.html (tools/stage_web_data.py).
+          test ! -e wasm/index.data || { echo "ERREUR : wasm/index.data ne doit plus exister"; exit 1; }
+          grep -q '"files":{' wasm/index.html || { echo "ERREUR : manifeste absent de index.html"; exit 1; }
+          grep -q 'index\.wasm?v=' wasm/index.html || { echo "ERREUR : index.wasm non versionné"; exit 1; }
+          # Liste autorisée de wasm/data/ : EmuTOS (GPL), bruits du lecteur et leur crédit,
+          # banque GM (GPL-2) et sa notice, disquettes et démos gardées. Tout autre fichier
+          # (TOS Atari, jeu) est une fuite : le paquet est refusé.
+          ALLOWED='^wasm/data/(roms/etos(192|256|512)(us|fr)\.img|roms/drivesound/README\.md|roms/drivesound/epson_smd480l/drive_(click|seek|spin|startup)\.wav|roms/gm/(README\.md|TimGM6mb\.sf2)|disks/(diskA|cubase_lite|neost_megademo|overscan_demos|ika_compofylla|whatifgame)\.st|disks/(cuddly_demos|nocooper|closure|suretrip49)\.msa)$'
+          if find wasm/data -type f | grep -Ev "$ALLOWED"; then
+            echo "ERREUR : fichiers hors liste autorisée dans wasm/data/ (ci-dessus)"; exit 1
+          fi
           # Contenu libre → le bundle doit rester léger. Le mode « tout embarqué »
           # pèse ~73 Mo ; une dérive au-delà de 40 Mo signale une fuite de contenu.
-          TOTAL=$(du -cb wasm/index.* wasm/ocean.img.gz | tail -1 | cut -f1)
+          TOTAL=$(du -cb wasm/index.* wasm/ocean.img.gz wasm/data | tail -1 | cut -f1)
           echo "Taille du bundle : $TOTAL octets"
           test "$TOTAL" -lt 40000000 \
             || { echo "ERREUR : bundle > 40 Mo — du contenu non libre a fui dedans ?"; exit 1; }
@@ -736,6 +749,27 @@ jobs:
             test -s "wasm/licenses/$lic" \
               || { echo "ERREUR : licence absente du bundle web : $lic"; exit 1; }
           done
+          # Notice et page d'accord entre elles : chaque disquette servie (hors diskA.st, générée) est
+          # nommée dans THIRD-PARTY.txt, et chaque disquette que la notice dit servie
+          # (`nom.st` ou `nom.msa` sans dossier) l'est. shforstv, retirée le 2026-12-12,
+          # y était restée annoncée jusqu'à la 0.7.8.
+          for f in wasm/data/disks/*; do
+            n=$(basename "$f")
+            [ "$n" = diskA.st ] && continue
+            grep -qF "\`$n\`" wasm/licenses/THIRD-PARTY.txt \
+              || grep -qF "\`disks/$n\`" wasm/licenses/THIRD-PARTY.txt \
+              || { echo "ERREUR : $n servie par la page mais absente de THIRD-PARTY.txt"; exit 1; }
+          done
+          # Archives Falcon et disque Ocean servis à côté de la page : chacun a son entrée.
+          for f in wasm/demos/* wasm/ocean.img.gz; do
+            n=$(basename "$f")
+            grep -qF "\`$n\`" wasm/licenses/THIRD-PARTY.txt \
+              || { echo "ERREUR : $n servi par la page mais absent de THIRD-PARTY.txt"; exit 1; }
+          done
+          for n in $(grep -oE '`[A-Za-z0-9_]+\.(st|msa)`' wasm/licenses/THIRD-PARTY.txt | tr -d '`' | sort -u); do
+            test -s "wasm/data/disks/$n" \
+              || { echo "ERREUR : THIRD-PARTY.txt annonce $n, que la page ne sert pas"; exit 1; }
+          done
 
       - name: Installer Node pour le banc Chrome
         uses: actions/setup-node@v4
@@ -743,7 +777,7 @@ jobs:
           node-version: '22'
 
       - name: Démarrer FreeMiNT sur le disque livré par le Web
-        run: node tools/check_web_jspi.mjs --only ocean,stt,profiles
+        run: node tools/check_web_jspi.mjs --only firstload,ondemand,ocean,stt,profiles
 
       # Disques GEMDOS de la page (C:/D: gardés dans IndexedDB, archives, liens de cours)
       # et démos embarquées. Le contrôle de Doom a échoué quatre jours sans que la CI le
@@ -766,7 +800,7 @@ jobs:
           NEOST_VERSION: ${{ needs.version.outputs.neost_version }}
         run: |
           mkdir -p dist
-          (cd wasm && zip -9 -r "../dist/NeoST-$NEOST_VERSION-web-wasm.zip" index.html index.js index.wasm index.data ocean.img.gz ocean-sources licenses demos)
+          (cd wasm && zip -9 -r "../dist/NeoST-$NEOST_VERSION-web-wasm.zip" index.html index.js index.wasm data ocean.img.gz ocean-sources licenses demos)
 
       - uses: actions/upload-artifact@v5
         with:
