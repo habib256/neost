@@ -172,6 +172,12 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   Le contenu vient de l'état. `tools/libretro_netplay.py` le prouve en deux processus aux
   dossiers distincts, ceux de l'hôte effacés avant que l'invité ne le rejoigne à la trame
   500 : image et RAM identiques pendant 400 trames (CI).
+  Les options qui décident d'une trame (chargement et démarrage accélérés, vitesses de la
+  souris, redémarrage après un arrêt du CPU, temporisations du clavier virtuel) ne voyagent
+  pas : RetroArch ne transmet pas les options du cœur, et les deux joueurs doivent avoir les
+  mêmes. Mesuré le 2026-12-17 (deux copies du module, `diskA.st`, chargement accéléré actif
+  chez l'hôte seulement) : la RAM diverge 197 trames après la jonction ; options égales,
+  aucune divergence en 600 trames.
 - **Les bruits du lecteur** dans le flux de la trame (`audio/DriveSoundMix`, cœur, sans
   bibliothèque) : échantillons Epson de `roms/drivesound` posés dans
   `system/neost/drivesound`. Le ronron suit l'état du moteur à chaque trame entendue (juste
