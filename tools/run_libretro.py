@@ -5056,6 +5056,33 @@ def case_content_folder_updated(module, work):
     return notes[0]
 
 
+def case_tos_uk_order(module, work):
+    """Choix automatique, paquet EmuTOS 256 et 512 britanniques : le STE prend le 256 Ko,
+    comme avec un seul pays installé (même version 2.06, l'ordre des noms départage)."""
+    def sysvars(roms):
+        sub = work / "-".join(r[4:7] for r in roms)
+        system, _, media = sandbox(sub)
+        for f in (system / "neost").iterdir():
+            f.unlink()
+        for r in roms:
+            shutil.copy(ROOT / "roms" / r, system / "neost" / r)
+        from libretro_frontend import Core
+        c = Core(module, system, sub / "saves", {"neost_clock": "fixed", "neost_machine": "ste"})
+        assert c.load(media / "diskA.st"), c.messages
+        c.run(400)
+        ram = c.ram()[0x400:0x1000]
+        c.close()
+        return ram
+    if not (ROOT / "roms" / "etos512uk.img").is_file():
+        return "skipped: roms/etos512uk.img absent"
+    only256 = sysvars(["etos256uk.img"])
+    only512 = sysvars(["etos512uk.img"])
+    assert only256 != only512, "the two ROMs leave the same system variables: the case cannot tell them apart"
+    both = sysvars(["etos256uk.img", "etos512uk.img"])
+    assert both == only256, "STE started with etos512uk.img"
+    return "STE: etos256uk.img chosen before etos512uk.img"
+
+
 def case_first_contact(module, work):
     """Premier contact à la manette, sans TOS installé ni contenu : EmuTOS intégré démarre,
     le message de chargement dit où sont le clavier et l'aide, une seule fois par session."""

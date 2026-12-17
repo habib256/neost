@@ -27,7 +27,8 @@ l'ordre inverse. Version courante : **0.7.8**.
   `libretro.h` de libretro-common 0dba3604, premier contact à la manette (L3 annoncé, ordre
   des options), verrous NEOST_* ignorés dans le module (netplay déterministe).
 - EmuTOS intégré du module en version britannique (50 Hz, QWERTY) pour le ST et le STE, au lieu de la
-  française ; le choix automatique la préfère aussi aux autres pays quand le paquet complet est installé.
+  française ; le choix automatique la préfère aussi aux autres pays quand le paquet complet est installé
+  (un STE garde l'EmuTOS de 256 Ko quand celui de 512 Ko est aussi là).
   Un état pris avec l'EmuTOS français intégré demande `etos192fr.img` ou `etos256fr.img`.
 - Brouillons : page pour libretro/docs et message de présentation (`packaging/libretro/`).
 

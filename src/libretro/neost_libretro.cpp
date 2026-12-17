@@ -1735,19 +1735,22 @@ bool tosAvailableFor(MachineType m) {
 bool chooseTos(const std::string& contentPath, bool wantsSte, const std::vector<Disk>& playlist,
                const std::vector<const InstalledDisk*>& installed, const std::string& mOpt,
                std::string& tosPath, MachineType& machine) {
-    std::vector<std::string> files;
-    std::vector<neost::TosInfo> infos;
+    std::vector<std::pair<std::string, neost::TosInfo>> found;
     for (const auto& f : g_tosFiles) {
         neost::TosInfo t;
         const std::string p = firmwarePath(f);
-        if (!neost::readTosInfo(p, t)) continue;
-        // À égalité, pickTosForMachine garde le premier : l'EmuTOS britannique (PAL, QWERTY)
-        // passe devant les autres pays, comme l'EmuTOS intégré. L'ordre alphabétique donnait
-        // le français, donc un clavier AZERTY, au paquet complet.
-        const bool first = t.emuTos && t.country == 3;
-        files.insert(first ? files.begin() : files.end(), p);
-        infos.insert(first ? infos.begin() : infos.end(), t);
+        if (neost::readTosInfo(p, t)) found.push_back({p, t});
     }
+    // À égalité, pickTosForMachine garde le premier : l'EmuTOS britannique (PAL, QWERTY)
+    // passe devant les autres pays, comme l'EmuTOS intégré. L'ordre alphabétique donnait
+    // le français, donc un clavier AZERTY, au paquet complet. Partition STABLE : les
+    // britanniques gardent entre eux l'ordre des noms. Les insérer chacun en tête
+    // l'inversait, et un STE prenait etos512uk avant etos256uk (même version 2.06).
+    std::stable_partition(found.begin(), found.end(),
+                          [](const auto& f) { return f.second.emuTos && f.second.country == 3; });
+    std::vector<std::string> files;
+    std::vector<neost::TosInfo> infos;
+    for (const auto& [p, t] : found) { files.push_back(p); infos.push_back(t); }
     const std::string tOpt = optionValue("neost_tos", "auto");
     // Un disque `.scsi` demande le TT, un disque `.ide` le Falcon, seuls ou dans une liste .m3u.
     // Un disque compact `.iso` ou `.cue` va au lecteur de l'une ou l'autre (mountCd) : avec un
