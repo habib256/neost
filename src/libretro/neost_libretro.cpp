@@ -932,17 +932,16 @@ struct Session {
     std::unordered_map<uint64_t, uint64_t> journalMarks;
     std::deque<uint64_t> journalOrder;
     // Seconde instance de l'anticipation (RetroArch « second instance ») : elle reçoit les
-    // états de l'instance principale, sur le MÊME dossier C:. Ce qu'elle y écrit pendant
-    // ses trames d'avance est défait à la fin de chacune, sinon l'instance principale le
-    // lisait à sa trame suivante. Reconnue à une reprise d'un état qu'elle n'a pas produit,
-    // en contexte RUNAHEAD_SAME_BINARY, sans avoir jamais sauvé elle-même : point du journal
-    // de cette reprise, 0 sinon.
+    // états de l'instance principale, sur le MÊME dossier C:, et n'en produit jamais
+    // (reconnue à une reprise en RUNAHEAD_SAME_BINARY sans avoir sauvé elle-même). Rien de
+    // ce qu'elle écrit n'atteint l'hôte : disquette et disque dur gardés en calque
+    // (applyLiveOptions), et ce qu'elle écrit sur C: pendant ses trames d'avance défait à la
+    // fin de chacune (secondaryMark : point du journal de sa dernière reprise, 0 sinon),
+    // sinon l'instance principale le lisait à sa trame suivante.
+    bool secondary = false;
     uint64_t secondaryMark = 0;
     std::string keptNotified;                    // dossier de copies de secours déjà annoncé
     std::string folderNotified;                  // C: d'un autre contenu déjà annoncé (noteOtherFolder)
-    // Seconde instance de l'anticipation (états reçus en RUNAHEAD_SAME_BINARY sans en avoir
-    // produit) : rien de ce qu'elle écrit n'atteint l'hôte (applyLiveOptions).
-    bool secondary = false;
     // RAM publiée par SET_MEMORY_MAPS. Un redémarrage automatique remplace la Machine : sa
     // RAM est gardée jusqu'à la fin du contenu, un frontend qui ne relit pas la carte
     // republiée (ou une Machine qui ne se reconstruit pas) ne lit jamais de mémoire libérée.
@@ -5075,9 +5074,9 @@ RETRO_API bool retro_unserialize(const void* data, size_t size) {
                       ? bytes + size - kTrayBytes - kPacerBytes - kOskBytes - kInputBytes - kHostBytes
                       : nullptr);
     noteOtherFolder(knownCtx && ctx == RETRO_SAVESTATE_CONTEXT_ROLLBACK_NETPLAY);
-    g_s.secondaryMark = !rolledBack && !g_s.serializedOnce && knownCtx
-                                && ctx == RETRO_SAVESTATE_CONTEXT_RUNAHEAD_SAME_BINARY
-                            ? g_s.machine->gemdos.hostJournalMark() : 0;
+    // Une seconde instance n'a jamais sauvé : aucun point du journal ne la concerne
+    // (journalMarks ne se remplit qu'en sauvant), sa reprise n'a rien défait.
+    g_s.secondaryMark = secondary ? g_s.machine->gemdos.hostJournalMark() : 0;
     return true;
 }
 
