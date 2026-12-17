@@ -588,7 +588,13 @@ présente sur ce qu'il fait le jour où il paraît.
    `env_ignored`. Exception : `NEOST_EXC_DIAG`, trace lue par `extern/moira`.
 7. **Dossier du joueur** : rien n'y est écrit. Disquettes, disques durs et dossiers de
    programme (`.prg`, `.gem`) passent par une copie privée dans `saves/neost/` ; option
-   `neost_gemdos_writes` (*Original folder*) pour écrire à côté du programme.
+   `neost_gemdos_writes` (*Original folder*) pour écrire à côté du programme. Un dossier mis
+   à jour par le joueur reçoit une nouvelle copie ; `.neost-source`, à côté de chaque copie,
+   garde le chemin de l'original et l'empreinte de chacun de ses fichiers, d'où l'on sait ce
+   que le jeu a écrit (les dates ne le disent pas : GEMDOS pose l'heure de l'Atari). Ces
+   fichiers passent dans la copie neuve s'ils y manquent ou s'y trouvent tels que dans
+   l'original d'avant ; changés des deux côtés, ils restent dans l'ancienne copie, jamais
+   modifiée, et un message le dit (cas `content_folder_updated`).
 8. **Chemins** : UTF-8, ouverts par `neost::u8` (`util/Utf8Io.hpp`) : sous Windows, API larges
    du CRT ; classes de caractères ASCII sans locale (`asciiAlnum`, `asciiLower`).
 

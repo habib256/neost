@@ -42,6 +42,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iterator>
+#include <map>
 #include <memory>
 #include <optional>
 #include <random>
@@ -1111,6 +1112,97 @@ constexpr std::size_t kFolderMaxFiles = 4096;
 
 bool contentWritesInPlace() { return optionValue("neost_gemdos_writes", "copy") == "original"; }
 
+// Reprise des sauvegardes d'une copie précédente du MÊME dossier (le joueur l'a mis à
+// jour) dans la copie neuve `fresh`, sans jamais écraser ce qui pourrait être plus récent.
+// Le manifeste de l'ancienne copie (.neost-source : empreinte de chaque fichier de
+// l'original d'alors) dit ce que le jeu a écrit — les dates ne le disent pas : GEMDOS les
+// pose à l'heure de l'Atari, souvent fixe. Un fichier écrit par le jeu passe :
+//  · s'il manque à la copie neuve (fichier créé par le jeu) ;
+//  · s'il y est identique à l'original d'avant (la mise à jour n'y a pas touché).
+// Ailleurs (fichier changé des deux côtés, retiré par la mise à jour, même nom à une
+// casse près), il reste dans l'ancienne copie, qui n'est jamais modifiée, et le joueur
+// en est averti.
+struct CarryReport { std::size_t brought = 0, left = 0; };
+
+bool contentHash(const fs::path& file, uint64_t& out) {
+    std::ifstream f(neost::u8::path(file), std::ios::binary);
+    if (!f) return false;
+    std::array<uint8_t, 65536> chunk;
+    out = neost::kImageHashSeed;
+    do {
+        f.read(reinterpret_cast<char*>(chunk.data()), std::streamsize(chunk.size()));
+        out = hashImageBytes(out, chunk.data(), static_cast<std::size_t>(f.gcount()));
+    } while (f);
+    return f.eof() && !f.bad();
+}
+
+CarryReport carryGameFiles(const fs::path& previous, const fs::path& fresh) {
+    CarryReport r;
+    std::map<std::string, uint64_t> manifest;
+    {
+        std::ifstream mark(neost::u8::path(previous.parent_path() / ".neost-source"), std::ios::binary);
+        std::string line;
+        std::getline(mark, line);   // chemin de l'original
+        while (std::getline(mark, line)) {
+            if (line.size() < 18 || line[16] != ' ') continue;
+            char* end = nullptr;
+            const uint64_t h = std::strtoull(line.substr(0, 16).c_str(), &end, 16);
+            if (end && *end == '\0') manifest[line.substr(17)] = h;
+        }
+    }
+    // Noms de la copie neuve, à la casse près : GEMDOS ignore la casse, un « SAVE.DAT » posé
+    // à côté d'un « save.dat » en ferait deux sur un système de fichiers qui la distingue.
+    std::map<std::string, std::string> freshNames;
+    std::error_code ec;
+    for (auto it = fs::recursive_directory_iterator(fresh, fs::directory_options::skip_permission_denied, ec);
+         !ec && it != fs::recursive_directory_iterator(); it.increment(ec)) {
+        const std::string rel = it->path().lexically_relative(fresh).generic_string();
+        freshNames[lower(rel)] = rel;
+    }
+    if (ec) return r;
+    std::size_t seen = 0;
+    uint64_t bytes = 0;
+    for (auto it = fs::recursive_directory_iterator(previous, fs::directory_options::skip_permission_denied, ec);
+         !ec && it != fs::recursive_directory_iterator(); it.increment(ec)) {
+        std::error_code e2;
+        if (it->is_symlink(e2)) { if (it->is_directory(e2)) it.disable_recursion_pending(); continue; }
+        if (!it->is_regular_file(e2)) continue;
+        if (++seen > kFolderMaxFiles || (bytes += it->file_size(e2)) > kFolderMaxBytes) { ++r.left; break; }
+        const std::string rel = it->path().lexically_relative(previous).generic_string();
+        const auto known = manifest.find(rel);
+        uint64_t now = 0;
+        if (!contentHash(it->path(), now)) { ++r.left; continue; }
+        if (known != manifest.end() && known->second == now) continue;     // pas écrit par le jeu
+        const auto there = freshNames.find(lower(rel));
+        const fs::path to = fresh / neost::u8::path(rel);
+        if (there != freshNames.end()) {
+            uint64_t target = 0;
+            if (there->second != rel || known == manifest.end() || !contentHash(to, target) || target != known->second) {
+                ++r.left;   // la mise à jour l'a changé aussi, ou l'a ajouté sous ce nom
+                continue;
+            }
+        } else if (known != manifest.end()) {
+            ++r.left;       // retiré par la mise à jour
+            continue;
+        }
+        // Copie à côté puis renommage : jamais un fichier à moitié écrit dans C:.
+        fs::path part = to;
+        part += ".neost-part";
+        fs::create_directories(to.parent_path(), e2);
+        if (!e2) fs::copy_file(it->path(), part, fs::copy_options::overwrite_existing, e2);
+        if (!e2) {
+            std::error_code dated;
+            const auto when = fs::last_write_time(it->path(), dated);
+            if (!dated) fs::last_write_time(part, when, dated);
+            fs::rename(part, to, e2);
+        }
+        if (e2) { fs::remove(part, e2); ++r.left; continue; }
+        ++r.brought;
+    }
+    if (ec) ++r.left;
+    return r;
+}
+
 std::string privateFolder(const fs::path& original, std::string& why) {
     if (g_saveDir.empty()) { why = "no save directory"; return {}; }
     if (insideSaveDir(original.string())) return original.string();   // archive extraite, copie déjà faite
@@ -1143,18 +1235,23 @@ std::string privateFolder(const fs::path& original, std::string& why) {
         h = hashImageBytes(h, reinterpret_cast<const uint8_t*>(marked.c_str()), marked.size() + 1);
     }
     std::vector<uint8_t> chunk(65536);
+    // Empreinte de chaque fichier, inscrite à côté de la copie : elle dira plus tard ce que
+    // le jeu y a écrit (cf. carryGameFiles).
+    std::vector<uint64_t> fileHashes;
     for (const auto& [rel, size] : files) {
         h = hashImageBytes(h, reinterpret_cast<const uint8_t*>(rel.c_str()), rel.size() + 1);
         std::ifstream f(original / neost::u8::path(rel), std::ios::binary);
         if (!f) { why = "cannot read " + rel; return {}; }
-        uint64_t read = 0;
+        uint64_t read = 0, own = neost::kImageHashSeed;
         do {
             f.read(reinterpret_cast<char*>(chunk.data()), std::streamsize(chunk.size()));
             const auto n = static_cast<std::size_t>(f.gcount());
             h = hashImageBytes(h, chunk.data(), n);
+            own = hashImageBytes(own, chunk.data(), n);
             read += n;
         } while (f);
         if (read != size) { why = "folder changed while reading"; return {}; }
+        fileHashes.push_back(own);
     }
     const std::string key = imageKey(h);
     const fs::path base = neostSaveDir() / "programs";
@@ -1175,9 +1272,13 @@ std::string privateFolder(const fs::path& original, std::string& why) {
     // précédente du MÊME dossier, et non d'un homonyme (« GAME » de deux jeux).
     std::error_code noted;
     const std::string source = fs::absolute(original, noted).lexically_normal().string();
+    // Puis, une ligne par fichier de l'original : empreinte et chemin relatif.
     if (!ec) {
         std::ofstream mark(neost::u8::path(stage / ".neost-source"), std::ios::binary);
-        mark << source;
+        mark << source << '\n';
+        for (std::size_t i = 0; i < files.size(); ++i)
+            if (files[i].first.find('\n') == std::string::npos)
+                mark << imageKey(fileHashes[i]).substr(4) << ' ' << files[i].first << '\n';
     }
     for (const auto& rel : dirs) {
         if (ec) break;
@@ -1220,19 +1321,23 @@ std::string privateFolder(const fs::path& original, std::string& why) {
         const std::string n = it->path().filename().string();
         if (n == key || n.find(".tmp-") != std::string::npos || !fs::is_directory(other, e2)) continue;
         std::ifstream mark(neost::u8::path(it->path() / ".neost-source"), std::ios::binary);
-        const std::string from((std::istreambuf_iterator<char>(mark)), std::istreambuf_iterator<char>());
-        if (from != source) continue;
+        std::string from;
+        if (!std::getline(mark, from) || from != source) continue;
         const auto when = fs::last_write_time(it->path(), e2);
         if (!e2 && (previous.empty() || when > newest)) { previous = other; newest = when; }
     }
-    if (!previous.empty()) {
-        logf(RETRO_LOG_WARN, "%s changed: new private copy; the previous one stays in %s\n",
-             original.string().c_str(), previous.string().c_str());
+    if (previous.empty()) return dst.string();
+    const CarryReport carried = carryGameFiles(previous, dst);
+    const std::string where = (fs::path("saves/neost") / previous.lexically_relative(neostSaveDir())).generic_string();
+    logf(RETRO_LOG_WARN, "%s changed: new private copy; %zu saved files carried over, %zu left in %s\n",
+         original.string().c_str(), carried.brought, carried.left, previous.string().c_str());
+    if (carried.left)
         notify(neost::lr::L("New copy of the changed folder; files saved before stay in ",
-                            "Dossier modifié, nouvelle copie ; les fichiers sauvegardés avant restent dans ") +
-                   (fs::path("saves/neost") / previous.lexically_relative(neostSaveDir())).generic_string(),
+                            "Dossier modifié, nouvelle copie ; les fichiers sauvegardés avant restent dans ") + where,
                8000, RETRO_LOG_WARN);
-    }
+    else if (carried.brought)
+        notify(neost::lr::L("Folder changed: saved files carried over to its new copy",
+                            "Dossier modifié : fichiers sauvegardés repris dans sa nouvelle copie"), 6000);
     return dst.string();
 }
 

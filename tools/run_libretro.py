@@ -5038,21 +5038,40 @@ def case_content_folder_empty_dir(module, work):
 
 
 def case_content_folder_updated(module, work):
-    """Le joueur modifie son dossier (mise à jour, fichier ajouté) : nouvelle copie, et un
-    message dit où restent les fichiers sauvegardés dans l'ancienne."""
+    """Le joueur met son dossier à jour : nouvelle copie, où passent les fichiers que le
+    jeu a écrits dans l'ancienne (créés, ou modifiés là où la mise à jour n'a pas touché) ;
+    un fichier changé des deux côtés reste dans l'ancienne, et un message dit où."""
     c, media = core(module, work)
     d = writer_folder(media)
+    programs = work / "saves" / "neost" / "programs"
     assert c.load(d / "WRITER.PRG"), c.messages
     c.run(900)
-    old, = (work / "saves" / "neost" / "programs").glob("img-*/WRITER/OUT.TXT")
+    first, = programs.glob("img-*/WRITER/OUT.TXT")
+    first = first.parent
     c.lib.retro_unload_game()
-    (d / "PATCH.DAT").write_bytes(b"v2")
+    (first / "DATA.BIN").write_bytes(b"SAVED")        # le jeu récrit un fichier livré
+    (first / "SLOT").mkdir()
+    (first / "SLOT" / "1.SAV").write_bytes(b"slot")   # et en crée un dans un dossier neuf
+    (d / "PATCH.DAT").write_bytes(b"v2")              # mise à jour : un fichier ajouté
     seen = len(c.messages)
     assert c.load(d / "WRITER.PRG"), c.messages
-    where = f"saves/neost/programs/{old.parent.parent.name}/WRITER"
+    assert any("carried over" in m for m in c.messages[seen:]), c.messages[seen:]
+    second, = [p.parent for p in programs.glob("img-*/WRITER/PATCH.DAT")]
+    assert second != first
+    got = {n: (second / n).read_bytes() for n in ("OUT.TXT", "DATA.BIN", "SLOT/1.SAV", "PATCH.DAT")}
+    assert got == {"OUT.TXT": b"NEST", "DATA.BIN": b"SAVED", "SLOT/1.SAV": b"slot", "PATCH.DAT": b"v2"}, got
+    assert (first / "DATA.BIN").read_bytes() == b"SAVED" and (first / "OUT.TXT").read_bytes() == b"NEST"
+    c.lib.retro_unload_game()
+    # Seconde mise à jour qui change DATA.BIN : la version du jeu ne l'écrase pas.
+    (d / "DATA.BIN").write_bytes(b"new data v3")
+    seen = len(c.messages)
+    assert c.load(d / "WRITER.PRG"), c.messages
+    where = f"saves/neost/programs/{second.parent.name}/WRITER"
     notes = [m for m in c.messages[seen:] if m.endswith(where)]
     assert notes, c.messages[seen:]
-    assert old.read_bytes() == b"NEST"
+    third, = [p.parent for p in programs.glob("img-*/WRITER/DATA.BIN") if p.read_bytes() == b"new data v3"]
+    assert (third / "OUT.TXT").read_bytes() == b"NEST" and (third / "SLOT" / "1.SAV").read_bytes() == b"slot"
+    assert (second / "DATA.BIN").read_bytes() == b"SAVED"
     c.lib.retro_unload_game()
     # Un autre jeu dans un dossier du même nom n'est pas une mise à jour du premier.
     (media / "elsewhere").mkdir()
@@ -5060,7 +5079,9 @@ def case_content_folder_updated(module, work):
     (other / "OTHER.DAT").write_bytes(b"other game")
     seen = len(c.messages)
     assert c.load(other / "WRITER.PRG"), c.messages
-    assert not any("New copy" in m for m in c.messages[seen:]), c.messages[seen:]
+    assert not any("New copy" in m or "carried" in m for m in c.messages[seen:]), c.messages[seen:]
+    mine, = [p.parent for p in programs.glob("img-*/WRITER/OTHER.DAT")]
+    assert not (mine / "OUT.TXT").exists() and not (mine / "SLOT").exists()
     return notes[0]
 
 

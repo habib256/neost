@@ -20,9 +20,10 @@ l'ordre inverse. Version courante : **0.7.8**.
 - Le module n'écrit plus dans le dossier du joueur : un `.prg` ou un dossier `.gem` est copié
   une fois dans `saves/neost/programs/` (option *Program folder writes*). La copie garde les
   dossiers vides (un jeu qui sauvegarde dans un dossier livré vide) et les dates des fichiers ;
-  un dossier modifié par le joueur reçoit une nouvelle copie, et un message dit où restent les
-  fichiers sauvegardés dans l'ancienne. Un programme en archive retrouve de même les dossiers
-  vides de l'archive.
+  un dossier modifié par le joueur reçoit une nouvelle copie, où passent les fichiers que le
+  jeu a écrits dans l'ancienne (créés, ou modifiés là où la mise à jour n'a pas touché) ; un
+  fichier changé des deux côtés n'est jamais écrasé : il reste dans l'ancienne copie, et un
+  message dit où. Un programme en archive retrouve de même les dossiers vides de l'archive.
 - Journaux à leur niveau (diagnostics du cœur en DEBUG), `.info` au format de
   libretro-core-info (licence SPDX, version contrôlée par `tools/check_libretro_info.py`),
   `libretro.h` de libretro-common 0dba3604, premier contact à la manette (L3 annoncé, ordre
