@@ -1,57 +1,66 @@
 # Community 212
 
-> 22 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **CompDisks.cpp** (28 connections) — `src/io/CompDisks.cpp`
-- **string** (22 connections)
-- **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
-- **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
-- **.find()** (9 connections) — `src/io/CompDisks.hpp`
-- **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
-- **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
-- **.load()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadSupplement()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadFromText()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLegendIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLocalIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadFingerprints()** (5 connections) — `src/io/CompDisks.hpp`
-- **.loadLgdIndex()** (5 connections) — `src/io/CompDisks.hpp`
-- **lowerAscii()** (5 connections) — `src/io/CompDisks.cpp`
-- **normalizedStem()** (5 connections) — `src/io/CompDisks.cpp`
-- **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
-- **stemOf()** (5 connections) — `src/io/CompDisks.cpp`
-- **diskLetters()** (4 connections) — `src/io/CompDisks.cpp`
-- **normalizedSuperGauStem()** (4 connections) — `src/io/CompDisks.cpp`
-- **readText()** (4 connections) — `src/io/CompDisks.cpp`
-- **LocalIndex** (1 connections)
+- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
+- **InputCallbacks.cpp** (21 connections) — `src/gui/InputCallbacks.cpp`
+- **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
+- **drawSideWindows()** (17 connections) — `src/gui/AppLoop.cpp`
+- **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
+- **drawBitmapExplorer()** (10 connections) — `src/gui/DebugWindows.cpp`
+- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
+- **App::toggleFullscreen()** (8 connections) — `src/gui/App.cpp`
+- **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
+- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
+- **GLFWwindow** (7 connections)
+- **onKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **onMouseButton()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **hostButtonDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
+- **drawArrow()** (5 connections) — `src/gui/KeyboardWindow.cpp`
+- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
+- **hostKeyDown()** (4 connections) — `src/gui/InputCallbacks.cpp`
+- **hostSetCursorMode()** (4 connections) — `src/gui/InputCallbacks.cpp`
+- **hostWindowFocused()** (4 connections) — `src/gui/InputCallbacks.cpp`
+- **mouseReachesSt()** (3 connections) — `src/gui/InputCallbacks.cpp`
+- **Machine** (3 connections)
+- **holdKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 300](Community_300.md) (15 shared connections)
-- [Community 546](Community_546.md) (11 shared connections)
-- [Community 51](Community_51.md) (5 shared connections)
-- [Community 9](Community_9.md) (5 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 633](Community_633.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 185](Community_185.md) (1 shared connections)
-- [Community 820](Community_820.md) (1 shared connections)
-- [Community 769](Community_769.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 541](Community_541.md) (21 shared connections)
+- [Community 757](Community_757.md) (15 shared connections)
+- [Community 186](Community_186.md) (4 shared connections)
+- [Community 1](Community_1.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 628](Community_628.md) (3 shared connections)
+- [Community 175](Community_175.md) (3 shared connections)
+- [Community 121](Community_121.md) (3 shared connections)
+- [Community 216](Community_216.md) (3 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.cpp`
-- `src/io/CompDisks.hpp`
-- `tests/selftest_logic.cpp`
+- `src/core/Machine.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/DebugWindows.cpp`
+- `src/gui/InputCallbacks.cpp`
+- `src/gui/KeyboardWindow.cpp`
+- `src/util/DesktopPointer.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (81%)
-- INFERRED: 21 (19%)
+- EXTRACTED: 71 (46%)
+- INFERRED: 82 (54%)
 - AMBIGUOUS: 0 (0%)
 
 ---

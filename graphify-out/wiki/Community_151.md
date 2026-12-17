@@ -25,26 +25,26 @@
 - **configDecimal()** (5 connections) — `src/gui/AppConfig.cpp`
 - **mixGain()** (5 connections) — `src/gui/AppConfig.cpp`
 - **parseChannelMask()** (5 connections) — `src/gui/AppConfig.cpp`
+- **testInterfaceZoom()** (5 connections) — `tests/selftest_logic.cpp`
 - **configInt()** (4 connections) — `src/gui/AppConfig.cpp`
 - **crtF()** (4 connections) — `src/gui/AppConfig.cpp`
 - **decodeRecords()** (4 connections) — `src/gui/AppConfig.cpp`
-- **formatChannelMask()** (4 connections) — `src/gui/AppConfig.cpp`
 - *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 9](Community_9.md) (18 shared connections)
-- [Community 51](Community_51.md) (15 shared connections)
+- [Community 9](Community_9.md) (19 shared connections)
 - [Community 21](Community_21.md) (11 shared connections)
-- [Community 757](Community_757.md) (7 shared connections)
+- [Community 541](Community_541.md) (9 shared connections)
+- [Community 757](Community_757.md) (8 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
 - [Community 130](Community_130.md) (6 shared connections)
-- [Community 769](Community_769.md) (5 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
+- [Community 51](Community_51.md) (5 shared connections)
+- [Community 54](Community_54.md) (5 shared connections)
 - [Community 97](Community_97.md) (2 shared connections)
 - [Community 434](Community_434.md) (2 shared connections)
 - [Community 394](Community_394.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
+- [Community 633](Community_633.md) (2 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 147 (69%)
-- INFERRED: 65 (31%)
+- EXTRACTED: 149 (70%)
+- INFERRED: 65 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,50 +1,50 @@
 # Community 130
 
-> 394 nodes
+> 386 nodes
 
 ## Key Concepts
 
 - **Changelog — NeoST** (518 connections) — `CHANGELOG.md`
-- **2026-11-24 — Web : disques durs dans la page, lien de cours, états avec disquettes** (3 connections) — `CHANGELOG.md`
-- **2026-11-25 — Libretro : archives, options en français, netplay au clavier** (3 connections) — `CHANGELOG.md`
-- **2026-12-05 — DSP56001 : erreurs du SSI d'après le manuel, rustine d'Hatari retirée** (3 connections) — `CHANGELOG.md`
+- **Reset à chaud : la trame reste sur la grille du bus (2026-11-13)** (3 connections) — `CHANGELOG.md`
 - **2026-11-18 — Web : save-states, TOS déposé, capture d'écran** (2 connections) — `CHANGELOG.md`
-- **2026-11-26 — GUI et borne : disquettes en archive** (2 connections) — `CHANGELOG.md`
-- **2026-12-04 — Cache du TT après un DMA SCSI, CD-ROM dans le GUI et libretro** (2 connections) — `CHANGELOG.md`
 - **2026-12-04 — Falcon030 : le port hôte du DSP au rythme du 68030** (2 connections) — `CHANGELOG.md`
-- **2026-12-05 — MFP : décompte engagé à l'arrêt ; ST Connexion débloqué, Obnoxious réduite** (2 connections) — `CHANGELOG.md`
 - **2026-12-09 — Falcon030 : blitter et 68030, Beams passe le tunnel vert** (2 connections) — `CHANGELOG.md`
-- **A42 soldé : l'élection de l'IRQ MFP voit enfin tout le lot de dispatch (2026-09-03)** (2 connections) — `CHANGELOG.md`
-- **Bug hunt 11ᵉ passe : 24 correctifs sur six sous-systèmes, save-state v51 (2026-10-20)** (2 connections) — `CHANGELOG.md`
-- **Bug hunt : les 67 disques du dépôt passés au headless (2026-08-25)** (2 connections) — `CHANGELOG.md`
-- **Fidélité matérielle, suite : Mediach en VBL réels et reset PSG (2026-10-19)** (2 connections) — `CHANGELOG.md`
+- **Autostart `--auto`, EMail 1.56, chasse aux bugs (2026-10-24)** (2 connections) — `CHANGELOG.md`
 - **Headless : disquette A montée d'office, smoke des paquets (2026-11-12)** (2 connections) — `CHANGELOG.md`
-- **Images IPF (SPS/CAPS) dans les lecteurs A et B, sans libcapsimage (2026-10-22)** (2 connections) — `CHANGELOG.md`
+- **IACK MFP +4 cyc (raster Super Hang-On verrouillé à l'oracle) + chaîne son STE fidèle (2026-08-06/07)** (2 connections) — `CHANGELOG.md`
 - **Inventaire des hypothèses ST dans le code (2026-11-10)** (2 connections) — `CHANGELOG.md`
-- **LE MEGASTE AU BANC FIELD SERVICE — suite Q 12/12, l'objectif de tête du TODO est ATTEINT (2026-08-27)** (2 connections) — `CHANGELOG.md`
 - **Le poll de timer MFP passe à 0 px de l'oracle — et la divergence qu'on croyait tenir n'existait plus (2026-09-02)** (2 connections) — `CHANGELOG.md`
-- **Porte d'échange du cœur 68000 (2026-11-10)** (2 connections) — `CHANGELOG.md`
+- **MIDI IN — l'ACIA tire à 31 250 bauds au lieu d'une rafale par trame (2026-08-29)** (2 connections) — `CHANGELOG.md`
+- **Paquet Android : premier APK qui tourne (2026-08-11)** (2 connections) — `CHANGELOG.md`
 - **Porte d'échange élargie : parcours, collection, Mega STE à 16 MHz (2026-11-10)** (2 connections) — `CHANGELOG.md`
 - **Réseau : FujiNet + modem Hayes + EtherNEC + anneau MIDI (2026-08-12)** (2 connections) — `CHANGELOG.md`
 - **0.5.2 — la 0.5.1, mais réellement livrée (2026-08-10)** (1 connections) — `CHANGELOG.md`
 - **0.5.4 — dongles, ports, MIDI vérifié (2026-08-23)** (1 connections) — `CHANGELOG.md`
 - **0.5 « Newborn » — première release taguée (2026-08-10)** (1 connections) — `CHANGELOG.md`
-- *... and 369 more nodes in this community*
+- **0.6.1 — vos réglages restent en place (2026-09-02)** (1 connections) — `CHANGELOG.md`
+- **0.6.2 — plus près du silicium (2026-10-20)** (1 connections) — `CHANGELOG.md`
+- **0.6.3 — USB du NetUSBee et réseau intégré (2026-11-10)** (1 connections) — `CHANGELOG.md`
+- **0.6.4 — un filet avant le nouveau cœur (2026-11-11)** (1 connections) — `CHANGELOG.md`
+- **0.6.5 — la dernière sur le Moira de NeoST (2026-11-13)** (1 connections) — `CHANGELOG.md`
+- **0.6 — le MegaSTE au banc, le studio MIDI, un paquet 100 % libre (2026-09-01)** (1 connections) — `CHANGELOG.md`
+- **0.7.0 — nouveau cœur 68000, TT030 expérimental et Falcon030 en alpha (2026-11-29)** (1 connections) — `CHANGELOG.md`
+- **0.7.1 — puces du TT030 et du Falcon030, toujours expérimentaux (2026-12-05)** (1 connections) — `CHANGELOG.md`
+- *... and 361 more nodes in this community*
 
 ## Relationships
 
 - [Community 6](Community_6.md) (7 shared connections)
 - [Community 151](Community_151.md) (6 shared connections)
-- [Community 175](Community_175.md) (6 shared connections)
-- [Community 505](Community_505.md) (5 shared connections)
-- [Community 13](Community_13.md) (5 shared connections)
+- [Community 71](Community_71.md) (6 shared connections)
 - [Community 803](Community_803.md) (5 shared connections)
-- [Community 499](Community_499.md) (4 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 165](Community_165.md) (4 shared connections)
-- [Community 71](Community_71.md) (4 shared connections)
-- [Community 48](Community_48.md) (4 shared connections)
-- [Community 54](Community_54.md) (3 shared connections)
+- [Community 499](Community_499.md) (5 shared connections)
+- [Community 175](Community_175.md) (5 shared connections)
+- [Community 162](Community_162.md) (4 shared connections)
+- [Community 13](Community_13.md) (4 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 25](Community_25.md) (3 shared connections)
+- [Community 118](Community_118.md) (3 shared connections)
+- [Community 434](Community_434.md) (3 shared connections)
 
 ## Source Files
 
@@ -52,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 518 (96%)
-- INFERRED: 24 (4%)
+- EXTRACTED: 518 (97%)
+- INFERRED: 14 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

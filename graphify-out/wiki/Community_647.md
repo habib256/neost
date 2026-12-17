@@ -1,28 +1,41 @@
 # Community 647
 
-> 6 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **5. 🪜 Harnais et preuve — monter chaque verdict sur l'échelle** (6 connections) — `TODO.md`
-- **5.1 Juges du fer à brancher — sources A ou B en main, sans permission** (1 connections) — `TODO.md`
-- **5.2 Verdicts à monter d'échelon — étalons `snapshot`, `hatari`, `rtl`** (1 connections) — `TODO.md`
-- **5.3 Sources à obtenir — matériel, pièces jointes, documents, auteurs** (1 connections) — `TODO.md`
-- **5.4 Instruments du harnais** (1 connections) — `TODO.md`
-- **5.5 Tenue des grades — dette de preuve et méthode** (1 connections) — `TODO.md`
+- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
+- **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.transmit()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.status()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **main()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
+- **vector** (1 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **channel** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **output** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **scc** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_rx_stop_logic.cpp`
 
 ## Relationships
 
-- [Community 237](Community_237.md) (1 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 354](Community_354.md) (2 shared connections)
+- [Community 290](Community_290.md) (2 shared connections)
+- [Community 193](Community_193.md) (2 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
+- `tests/scc_rx_stop_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 23 (82%)
+- INFERRED: 5 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

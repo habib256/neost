@@ -1,78 +1,78 @@
 # Community 165
 
-> 85 nodes
+> 77 nodes
 
 ## Key Concepts
 
-- **.reset()** (70 connections) — `src/core/Machine.hpp`
-- **.hardReset()** (60 connections) — `src/core/Machine.hpp`
-- **.reconfigure()** (52 connections) — `src/core/Machine.hpp`
-- **.run()** (35 connections) — `src/core/Cpu68k.hpp`
-- **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (23 connections) — `CHANGELOG.md`
-- **bus030_logic.cpp** (21 connections) — `tests/bus030_logic.cpp`
-- **stepTimes()** (19 connections) — `tests/bus030_logic.cpp`
-- **testBus030Cycles()** (18 connections) — `tests/bus030_logic.cpp`
-- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
-- **romWith()** (17 connections) — `tests/bus030_logic.cpp`
-- **switchRom()** (16 connections) — `src/android/main_android.cpp`
-- **Bus::peripheralReset()** (15 connections) — `src/core/Bus.cpp`
-- **expect()** (15 connections) — `tests/bus030_logic.cpp`
-- **.reset()** (14 connections) — `src/core/Blitter.hpp`
-- **.resetHw()** (13 connections) — `src/io/Ikbd.hpp`
-- **.setClocks()** (13 connections) — `src/core/Machine.hpp`
-- **testFalconHostBusCycles()** (13 connections) — `tests/dsp56001_logic.cpp`
-- **Machine::stepInstruction()** (12 connections) — `src/core/Machine.cpp`
-- **testFalconDspStreamResume()** (12 connections) — `tests/bus030_logic.cpp`
-- **Machine::runFrameBody_()** (11 connections) — `src/core/Machine.cpp`
-- **testFalconMoveCache()** (11 connections) — `tests/bus030_logic.cpp`
-- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (11 connections) — `docs/IMPLEMENTED.md`
-- **.resetFalconIo()** (10 connections) — `src/core/Bus.hpp`
-- **.abortParked_()** (10 connections) — `src/core/Machine.hpp`
-- **Machine::runFrame()** (10 connections) — `src/core/Machine.cpp`
-- *... and 60 more nodes in this community*
+- **main()** (102 connections) — `src/headless/main_headless.cpp`
+- **.stateMatchesSession_()** (24 connections) — `src/core/Machine.hpp`
+- **Tracer** (23 connections) — `src/core/Tracer.hpp`
+- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
+- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
+- **present()** (16 connections) — `src/gui/LevelsWindow.cpp`
+- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
+- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
+- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
+- **.enabled()** (12 connections) — `src/io/Ne2000.hpp`
+- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
+- **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
+- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
+- **.etherApply()** (10 connections) — `src/gui/App.hpp`
+- **.natApply()** (10 connections) — `src/gui/App.hpp`
+- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
+- **.enableEtherNec()** (9 connections) — `src/core/Machine.hpp`
+- **.netUsbeeEnabled()** (9 connections) — `src/core/Machine.hpp`
+- **.active()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
+- **.setLoopback()** (8 connections) — `src/io/MidiAcia.hpp`
+- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
+- **.open()** (7 connections) — `src/net/NatBackend.hpp`
+- **.disableNetUsbee()** (7 connections) — `src/core/Machine.hpp`
+- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- *... and 52 more nodes in this community*
 
 ## Relationships
 
-- [Community 9](Community_9.md) (43 shared connections)
-- [Community 10](Community_10.md) (40 shared connections)
-- [Community 6](Community_6.md) (32 shared connections)
-- [Community 27](Community_27.md) (32 shared connections)
-- [Community 51](Community_51.md) (22 shared connections)
-- [Community 592](Community_592.md) (22 shared connections)
-- [Community 14](Community_14.md) (16 shared connections)
-- [Community 54](Community_54.md) (13 shared connections)
-- [Community 136](Community_136.md) (9 shared connections)
-- [Community 71](Community_71.md) (8 shared connections)
-- [Community 25](Community_25.md) (8 shared connections)
-- [Community 85](Community_85.md) (8 shared connections)
+- [Community 541](Community_541.md) (23 shared connections)
+- [Community 757](Community_757.md) (21 shared connections)
+- [Community 820](Community_820.md) (16 shared connections)
+- [Community 10](Community_10.md) (15 shared connections)
+- [Community 54](Community_54.md) (14 shared connections)
+- [Community 47](Community_47.md) (13 shared connections)
+- [Community 40](Community_40.md) (11 shared connections)
+- [Community 292](Community_292.md) (11 shared connections)
+- [Community 51](Community_51.md) (11 shared connections)
+- [Community 89](Community_89.md) (8 shared connections)
+- [Community 14](Community_14.md) (7 shared connections)
+- [Community 20](Community_20.md) (7 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/CYCLE_ACCURACY.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `extern/moira/NEOST_VENDOR.md`
-- `src/android/main_android.cpp`
-- `src/core/Blitter.cpp`
-- `src/core/Blitter.hpp`
-- `src/core/Bus.cpp`
+- `docs/CASE_STUDIES.md`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Crossbar.hpp`
-- `src/core/DmaSound.hpp`
+- `src/core/CartDevice.hpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/Scheduler.hpp`
-- `src/io/GemdosHd.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/Mfp.hpp`
+- `src/core/Tracer.cpp`
+- `src/core/Tracer.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/LevelsWindow.cpp`
+- `src/headless/Observe.hpp`
+- `src/headless/main_headless.cpp`
+- `src/io/CartridgeKey.hpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/Isp1160.hpp`
 - `src/io/MidiAcia.hpp`
+- `src/io/Ne2000.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 227 (36%)
-- INFERRED: 409 (64%)
+- EXTRACTED: 169 (42%)
+- INFERRED: 233 (58%)
 - AMBIGUOUS: 0 (0%)
 
 ---

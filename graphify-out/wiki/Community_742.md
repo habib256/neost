@@ -1,29 +1,32 @@
 # Community 742
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **.resume()** (5 connections) — `src/core/EmuFiber.hpp`
-- **.switchToFiber()** (3 connections) — `src/core/EmuFiber.hpp`
-- **EmuFiber::abort()** (2 connections) — `src/core/EmuFiber.cpp`
-- **function** (1 connections)
+- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
+- **w()** (4 connections) — `tools/make_overscan_lr.py`
+- **dbra()** (3 connections) — `tools/make_overscan_lr.py`
+- **lea_pc()** (3 connections) — `tools/make_overscan_lr.py`
+- **bra_s()** (2 connections) — `tools/make_overscan_lr.py`
+- **l()** (2 connections) — `tools/make_overscan_lr.py`
+- **label()** (2 connections) — `tools/make_overscan_lr.py`
+- **wsum()** (2 connections) — `tools/make_overscan_lr.py`
 
 ## Relationships
 
-- [Community 392](Community_392.md) (2 shared connections)
-- [Community 59](Community_59.md) (2 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
+- [Community 460](Community_460.md) (4 shared connections)
+- [Community 696](Community_696.md) (4 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `tools/make_overscan_lr.py`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (62%)
-- INFERRED: 3 (38%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

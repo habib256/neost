@@ -1,17 +1,15 @@
 # Community 24
 
-> 49 nodes
+> 52 nodes
 
 ## Key Concepts
 
 - **GmSynth** (44 connections) — `src/audio/GmSynth.hpp`
-- **App::midiOutApply()** (21 connections) — `src/gui/App.cpp`
 - **GmSynth.cpp** (19 connections) — `src/audio/GmSynth.cpp`
 - **testGmSynth()** (13 connections) — `tests/selftest_logic.cpp`
 - **.open()** (7 connections) — `src/audio/GmSynth.hpp`
 - **.byteAt()** (6 connections) — `src/audio/GmSynth.hpp`
-- **.isOpen()** (6 connections) — `src/audio/GmSynth.hpp`
-- **.addStateMsg()** (5 connections) — `src/gui/App.hpp`
+- **Held** (5 connections) — `src/audio/GmSynth.hpp`
 - **.apply()** (5 connections) — `src/audio/GmSynth.hpp`
 - **.render()** (5 connections) — `src/audio/GmSynth.hpp`
 - **GmSynth::available()** (5 connections) — `src/audio/GmSynth.cpp`
@@ -29,35 +27,33 @@
 - **.replayHeld()** (2 connections) — `src/audio/GmSynth.hpp`
 - **GmSynth::clearEvents()** (2 connections) — `src/audio/GmSynth.cpp`
 - **.heldControl()** (2 connections) — `src/audio/GmSynth.hpp`
-- *... and 24 more nodes in this community*
+- **.heldProgram()** (2 connections) — `src/audio/GmSynth.hpp`
+- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 195](Community_195.md) (8 shared connections)
-- [Community 51](Community_51.md) (6 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 44](Community_44.md) (4 shared connections)
-- [Community 141](Community_141.md) (4 shared connections)
+- [Community 195](Community_195.md) (11 shared connections)
 - [Community 607](Community_607.md) (3 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
 - [Community 9](Community_9.md) (3 shared connections)
-- [Community 1](Community_1.md) (2 shared connections)
-- [Community 674](Community_674.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
 - `src/audio/GmSynth.cpp`
 - `src/audio/GmSynth.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
+- `src/audio/MidiMessageParser.hpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 85 (66%)
-- INFERRED: 43 (34%)
+- EXTRACTED: 83 (76%)
+- INFERRED: 26 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

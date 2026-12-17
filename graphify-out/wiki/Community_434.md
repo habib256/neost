@@ -26,25 +26,25 @@
 - **diskMarker()** (4 connections) — `src/io/MediaScan.cpp`
 - **size_t** (4 connections)
 - **Dongles joystick au bon port ; tir au clavier sur Alt droit (2026-11-13)** (4 connections) — `CHANGELOG.md`
-- **unordered_set** (4 connections)
 - **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
 - **refillThreshold()** (3 connections) — `src/core/Pacing.hpp`
+- **readAux()** (3 connections) — `src/io/JoystickInput.hpp`
 - *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (15 shared connections)
-- [Community 769](Community_769.md) (5 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 48](Community_48.md) (3 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
+- [Community 757](Community_757.md) (16 shared connections)
+- [Community 405](Community_405.md) (7 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
 - [Community 68](Community_68.md) (2 shared connections)
-- [Community 92](Community_92.md) (2 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
-- [Community 505](Community_505.md) (2 shared connections)
-- [Community 633](Community_633.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 165](Community_165.md) (2 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 298](Community_298.md) (2 shared connections)
+- [Community 371](Community_371.md) (2 shared connections)
+- [Community 151](Community_151.md) (2 shared connections)
+- [Community 212](Community_212.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 628](Community_628.md) (1 shared connections)
 
 ## Source Files
 
@@ -58,8 +58,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 105 (74%)
-- INFERRED: 36 (26%)
+- EXTRACTED: 103 (74%)
+- INFERRED: 37 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

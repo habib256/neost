@@ -1,35 +1,38 @@
 # Community 645
 
-> 6 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
-- **.out()** (7 connections) — `src/net/HayesModem.hpp`
-- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
-- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
-- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
-- **toSt_** (2 connections) — `src/net/HayesModem.hpp`
+- **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.cr()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.send()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.count()** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **pair** (1 connections)
+- **vector** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **got** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **k** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **m** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **s** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
 
 ## Relationships
 
-- [Community 369](Community_369.md) (8 shared connections)
-- [Community 56](Community_56.md) (6 shared connections)
-- [Community 467](Community_467.md) (3 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 797](Community_797.md) (3 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `tests/ikbd_sci_framing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (42%)
-- INFERRED: 15 (58%)
+- EXTRACTED: 16 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

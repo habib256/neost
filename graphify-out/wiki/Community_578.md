@@ -20,8 +20,9 @@
 
 - [Community 332](Community_332.md) (8 shared connections)
 - [Community 203](Community_203.md) (7 shared connections)
-- [Community 206](Community_206.md) (2 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
 - [Community 32](Community_32.md) (1 shared connections)
+- [Community 392](Community_392.md) (1 shared connections)
 
 ## Source Files
 

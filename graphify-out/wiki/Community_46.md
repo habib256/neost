@@ -1,6 +1,6 @@
 # Community 46
 
-> 50 nodes
+> 58 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **.renderLine()** (15 connections) — `src/core/Shifter.hpp`
 - **Shifter::finishFrame()** (13 connections) — `src/core/Shifter.cpp`
 - **.resizeFor()** (11 connections) — `src/core/Shifter.hpp`
+- **FrameGeometry** (10 connections) — `src/core/Shifter.hpp`
 - **Shifter::beginFrame()** (10 connections) — `src/core/Shifter.cpp`
 - **.decodeLineIndices()** (9 connections) — `src/core/Shifter.hpp`
 - **.scrollCounterAdvance()** (9 connections) — `src/core/Shifter.hpp`
@@ -27,24 +28,23 @@
 - **.endVideoLine()** (5 connections) — `src/core/Shifter.hpp`
 - **Shifter::Shifter()** (5 connections) — `src/core/Shifter.cpp`
 - **Shifter::commitScanline()** (5 connections) — `src/core/VideoCounter.cpp`
-- **Synchronisation CPU dans Vector Rally et Obsession** (5 connections) — `docs/LIBRETRO.md`
-- **.beginFrame()** (4 connections) — `src/core/Shifter.hpp`
-- *... and 25 more nodes in this community*
+- **.supportsPalTop()** (5 connections) — `src/core/Shifter.hpp`
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (36 shared connections)
-- [Community 803](Community_803.md) (22 shared connections)
-- [Community 319](Community_319.md) (18 shared connections)
-- [Community 175](Community_175.md) (4 shared connections)
-- [Community 272](Community_272.md) (4 shared connections)
-- [Community 474](Community_474.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 49](Community_49.md) (3 shared connections)
-- [Community 396](Community_396.md) (3 shared connections)
+- [Community 5](Community_5.md) (40 shared connections)
+- [Community 405](Community_405.md) (20 shared connections)
+- [Community 803](Community_803.md) (19 shared connections)
+- [Community 248](Community_248.md) (6 shared connections)
+- [Community 292](Community_292.md) (5 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
+- [Community 298](Community_298.md) (4 shared connections)
+- [Community 175](Community_175.md) (3 shared connections)
+- [Community 223](Community_223.md) (3 shared connections)
+- [Community 474](Community_474.md) (3 shared connections)
 - [Community 155](Community_155.md) (3 shared connections)
-- [Community 592](Community_592.md) (3 shared connections)
-- [Community 303](Community_303.md) (3 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
 
 ## Source Files
 
@@ -59,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 152 (72%)
-- INFERRED: 58 (28%)
+- EXTRACTED: 165 (74%)
+- INFERRED: 59 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

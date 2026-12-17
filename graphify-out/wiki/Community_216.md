@@ -1,6 +1,6 @@
 # Community 216
 
-> 54 nodes
+> 52 nodes
 
 ## Key Concepts
 
@@ -13,7 +13,6 @@
 - **injKey()** (8 connections) — `src/gui/HeatMapHarness.cpp`
 - **GLFWwindow** (7 connections)
 - **injButton()** (6 connections) — `src/gui/HeatMapHarness.cpp`
-- **onKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
 - **KeyName** (5 connections) — `src/gui/HeatMapHarness.cpp`
 - **heatHarnessFrame()** (5 connections) — `src/gui/HeatMapHarness.cpp`
 - **injModKeys()** (5 connections) — `src/gui/HeatMapHarness.cpp`
@@ -29,32 +28,29 @@
 - **buttonByName()** (3 connections) — `src/gui/HeatMapHarness.cpp`
 - **cellPoint()** (3 connections) — `src/gui/HeatMapHarness.cpp`
 - **heatHarnessInstall()** (3 connections) — `src/gui/HeatMapHarness.cpp`
-- *... and 29 more nodes in this community*
+- **hexOr()** (3 connections) — `src/gui/HeatMapHarness.cpp`
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (10 shared connections)
-- [Community 121](Community_121.md) (6 shared connections)
+- [Community 757](Community_757.md) (9 shared connections)
+- [Community 121](Community_121.md) (5 shared connections)
 - [Community 27](Community_27.md) (4 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 212](Community_212.md) (3 shared connections)
+- [Community 633](Community_633.md) (3 shared connections)
 - [Community 51](Community_51.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 633](Community_633.md) (2 shared connections)
-- [Community 769](Community_769.md) (2 shared connections)
-- [Community 157](Community_157.md) (1 shared connections)
-- [Community 221](Community_221.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
+- [Community 221](Community_221.md) (2 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/HeatMapHarness.cpp`
-- `src/gui/InputCallbacks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 139 (90%)
-- INFERRED: 15 (10%)
+- EXTRACTED: 135 (91%)
+- INFERRED: 14 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

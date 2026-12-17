@@ -1,30 +1,32 @@
 # Community 751
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **FrameGeometry** (10 connections) — `src/core/Shifter.hpp`
-- **ah** (1 connections) — `src/core/Shifter.hpp`
-- **h** (1 connections) — `src/core/Shifter.hpp`
-- **w** (1 connections) — `src/core/Shifter.hpp`
-- **x** (1 connections) — `src/core/Shifter.hpp`
-- **y** (1 connections) — `src/core/Shifter.hpp`
+- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
+- **string** (7 connections)
+- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
+- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
+- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
+- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
+- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
+- [Community 299](Community_299.md) (7 shared connections)
+- [Community 67](Community_67.md) (6 shared connections)
+- [Community 574](Community_574.md) (2 shared connections)
+- [Community 694](Community_694.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (72%)
+- INFERRED: 8 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

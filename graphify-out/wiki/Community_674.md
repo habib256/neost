@@ -1,26 +1,37 @@
 # Community 674
 
-> 5 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Held** (5 connections) — `src/audio/GmSynth.hpp`
-- **.Held()** (1 connections) — `src/audio/GmSynth.hpp`
-- **bend** (1 connections) — `src/audio/GmSynth.hpp`
-- **cc** (1 connections) — `src/audio/GmSynth.hpp`
-- **program** (1 connections) — `src/audio/GmSynth.hpp`
+- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
+- **main()** (6 connections) — `tools/run_server_equiv.py`
+- **EmulatorFailed** (5 connections) — `tools/run_server_equiv.py`
+- **run_bin()** (5 connections) — `tools/run_server_equiv.py`
+- **run_cli()** (5 connections) — `tools/run_server_equiv.py`
+- **run_server()** (4 connections) — `tools/run_server_equiv.py`
+- **check()** (2 connections) — `tools/run_server_equiv.py`
+- **md5()** (2 connections) — `tools/run_server_equiv.py`
+- **Exception** (1 connections)
+- **Session serveur : rend la liste des réponses.** (1 connections) — `tools/run_server_equiv.py`
+- **Le binaire est sorti ≠ 0 : le message du binaire DOIT remonter, sinon le…** (1 connections) — `tools/run_server_equiv.py`
+- **Boucle --frames : la référence.** (1 connections) — `tools/run_server_equiv.py`
 
 ## Relationships
 
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Community 244](Community_244.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/GmSynth.hpp`
+- `tools/run_server_equiv.py`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 27 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,6 +1,6 @@
 # Community 136
 
-> 79 nodes
+> 83 nodes
 
 ## Key Concepts
 
@@ -19,6 +19,7 @@
 - **.coreChecksum()** (5 connections) — `src/core/Cpu68k.hpp`
 - **.halt()** (5 connections) — `extern/moira/Moira/Moira.h`
 - **Patches de NeoST à vérifier à chaque import** (5 connections) — `docs/CPU_SWAP_GATE.md`
+- **Watchpoints de plage typés (2026-11-30)** (5 connections) — `extern/moira/NEOST_VENDOR.md`
 - **9. 🔁 Validation du port et questions du 68000** (5 connections) — `TODO.md`
 - **.ByteReader()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
 - **.data()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
@@ -26,25 +27,24 @@
 - **size_t** (4 connections)
 - **La porte** (4 connections) — `docs/CPU_SWAP_GATE.md`
 - **Questions du 68000** (4 connections) — `TODO.md`
+- **.checkForIrq()** (3 connections) — `extern/moira/Moira/Moira.h`
 - **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.heatFetching()** (3 connections) — `src/core/Cpu68k.cpp`
-- **vector** (3 connections)
-- *... and 54 more nodes in this community*
+- *... and 58 more nodes in this community*
 
 ## Relationships
 
 - [Community 16](Community_16.md) (11 shared connections)
-- [Community 165](Community_165.md) (9 shared connections)
+- [Community 10](Community_10.md) (9 shared connections)
 - [Community 284](Community_284.md) (7 shared connections)
 - [Community 26](Community_26.md) (6 shared connections)
 - [Community 391](Community_391.md) (5 shared connections)
-- [Community 125](Community_125.md) (4 shared connections)
 - [Community 134](Community_134.md) (4 shared connections)
-- [Community 769](Community_769.md) (3 shared connections)
-- [Community 531](Community_531.md) (3 shared connections)
+- [Community 125](Community_125.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
 - [Community 217](Community_217.md) (3 shared connections)
 - [Community 2](Community_2.md) (2 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
 
 ## Source Files
 
@@ -60,8 +60,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 113 (67%)
-- INFERRED: 55 (33%)
+- EXTRACTED: 115 (66%)
+- INFERRED: 60 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

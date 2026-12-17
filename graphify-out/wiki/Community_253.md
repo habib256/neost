@@ -5,9 +5,9 @@
 ## Key Concepts
 
 - **Automatiser Hatari (oracle de référence)** (18 connections) — `docs/HATARI_AUTOMATION.md`
-- **Patchs TOS : ce qu'ils contournent (audit du 2026-11-04)** (3 connections) — `docs/HATARI_AUTOMATION.md`
 - **Autres signaux (sans image)** (2 connections) — `docs/HATARI_AUTOMATION.md`
 - **Comparaison temporelle des IRQ** (2 connections) — `docs/HATARI_AUTOMATION.md`
+- **⚠ Hatari n'est PAS déterministe d'un run à l'autre (et ça change la méthode)** (2 connections) — `docs/HATARI_AUTOMATION.md`
 - **Contrôler les références SANS les écraser (`--oracle-check`, A11)** (1 connections) — `docs/HATARI_AUTOMATION.md`
 - **CPU et cache MegaSTE à 16 MHz** (1 connections) — `docs/HATARI_AUTOMATION.md`
 - **Injection d'entrée headless — l'oracle appuie sur les touches TOUT SEUL (A11, 2026-09-01)** (1 connections) — `docs/HATARI_AUTOMATION.md`
@@ -26,10 +26,9 @@
 ## Relationships
 
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 181](Community_181.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
 - [Community 241](Community_241.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 181](Community_181.md) (1 shared connections)
 
 ## Source Files
 
@@ -37,8 +36,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 19 (86%)
-- INFERRED: 3 (14%)
+- EXTRACTED: 19 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

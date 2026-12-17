@@ -1,26 +1,35 @@
 # Community 658
 
-> 5 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **3. MFP 68901 (timers, IACK, GPIP, USART), ACIA 6850, IKBD HD6301, boucles MIDI** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **FileHandle** (14 connections) — `src/io/GemdosHd.hpp`
+- **FILE** (2 connections)
+- **actualName** (1 connections) — `src/io/GemdosHd.hpp`
+- **aliasOf** (1 connections) — `src/io/GemdosHd.hpp`
+- **basepage** (1 connections) — `src/io/GemdosHd.hpp`
+- **datime** (1 connections) — `src/io/GemdosHd.hpp`
+- **datimeSet** (1 connections) — `src/io/GemdosHd.hpp`
+- **deleted** (1 connections) — `src/io/GemdosHd.hpp`
+- **fp** (1 connections) — `src/io/GemdosHd.hpp`
+- **mode** (1 connections) — `src/io/GemdosHd.hpp`
+- **readOnly** (1 connections) — `src/io/GemdosHd.hpp`
+- **used** (1 connections) — `src/io/GemdosHd.hpp`
+- **written** (1 connections) — `src/io/GemdosHd.hpp`
 
 ## Relationships
 
-- [Community 692](Community_692.md) (1 shared connections)
+- [Community 17](Community_17.md) (2 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,36 +1,30 @@
 # Community 750
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **NfClipboard.hpp** (8 connections) — `src/gui/NfClipboard.hpp`
-- **nfclipboard_mac.mm** (5 connections) — `tests/nfclipboard_mac.mm`
-- **connectNfClipboard()** (4 connections) — `src/gui/NfClipboard.hpp`
-- **GLFWwindow** (2 connections) — `src/gui/NfClipboard.hpp`
-- **NfClipboard_mac.mm** (2 connections) — `src/gui/NfClipboard_mac.mm`
-- **appkit** (2 connections)
-- **NSPasteboard** (1 connections) — `src/gui/NfClipboard.hpp`
-- **NatFeats** (1 connections)
+- **After** (9 connections) — `src/io/Fpu.hpp`
+- **CtrlIn** (1 connections) — `src/io/Fpu.hpp`
+- **GenOp** (1 connections) — `src/io/Fpu.hpp`
+- **MovemIn** (1 connections) — `src/io/Fpu.hpp`
+- **MoveOutDone** (1 connections) — `src/io/Fpu.hpp`
+- **None** (1 connections) — `src/io/Fpu.hpp`
+- **RestoreIn** (1 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 504](Community_504.md) (1 shared connections)
-- [Community 633](Community_633.md) (1 shared connections)
+- [Community 153](Community_153.md) (2 shared connections)
+- [Community 435](Community_435.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/NfClipboard.hpp`
-- `src/gui/NfClipboard_mac.mm`
-- `tests/nfclipboard_mac.mm`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

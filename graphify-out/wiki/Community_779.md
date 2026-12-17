@@ -1,30 +1,30 @@
 # Community 779
 
-> 3 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **.requestParkedAbort()** (3 connections) — `src/core/Machine.hpp`
-- **Blit HOG long sur le web et Android (2026-11-12)** (3 connections) — `CHANGELOG.md`
-- **.yield()** (2 connections) — `src/core/EmuFiber.hpp`
+- **case_video_formats()** (7 connections) — `tools/run_libretro.py`
+- **_env()** (4 connections) — `tools/run_libretro.py`
+- **_env()** (2 connections) — `tools/run_libretro.py`
+- **frames()** (1 connections) — `tools/run_libretro.py`
+- **_video()** (1 connections) — `tools/run_libretro.py`
+- **Frontends 16 bits : pixels, pas de ligne et clavier virtuel, y compris sans…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 59](Community_59.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/EmuFiber.hpp`
-- `src/core/Machine.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (50%)
-- INFERRED: 3 (50%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

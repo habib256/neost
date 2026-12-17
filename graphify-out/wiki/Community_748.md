@@ -1,27 +1,36 @@
 # Community 748
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **ReplayTests** (5 connections) — `tools/check_suite_result.py`
-- **.invoke()** (4 connections) — `tools/check_suite_result.py`
-- **.test_failure_commands_replay_only_the_failed_steps()** (2 connections) — `tools/check_suite_result.py`
-- **.test_gui_image_regenerates_its_input()** (2 connections) — `tools/check_suite_result.py`
-- **.test_ids_are_unique_and_safe_to_paste()** (1 connections) — `tools/check_suite_result.py`
+- **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
+- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
+- **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
+- **.lastError()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **string** (2 connections)
+- **App** (2 connections)
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 32](Community_32.md) (2 shared connections)
+- [Community 43](Community_43.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 621](Community_621.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
+- [Community 212](Community_212.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_suite_result.py`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/CrtUi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (67%)
+- INFERRED: 6 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

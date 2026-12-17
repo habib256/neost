@@ -1,76 +1,69 @@
 # Community 141
 
-> 83 nodes
+> 76 nodes
 
 ## Key Concepts
 
 - **runDueFrames()** (45 connections) — `src/gui/AppLoop.cpp`
-- **VideoRecorder** (36 connections) — `src/gui/VideoRecorder.hpp`
 - **DriveSound** (28 connections) — `src/audio/DriveSound.hpp`
-- **syncConfigUi()** (19 connections) — `src/gui/AppLoop.cpp`
-- **toggleRecording()** (16 connections) — `src/gui/AppLoop.cpp`
-- **.frameCycles()** (14 connections) — `src/core/Machine.hpp`
-- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
+- **DriveSoundMix** (23 connections) — `src/audio/DriveSoundMix.hpp`
+- **testMediaState()** (21 connections) — `tests/libretro_frontier_logic.cpp`
+- **DriveSoundMix.cpp** (16 connections) — `src/audio/DriveSoundMix.cpp`
 - **FdcSound** (13 connections) — `src/io/Fdc.hpp`
-- **.recording()** (10 connections) — `src/gui/VideoRecorder.hpp`
-- **produceAudioFrame()** (9 connections) — `src/web/main_web.cpp`
-- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **.start()** (7 connections) — `src/gui/VideoRecorder.hpp`
-- **.falconAudio()** (7 connections) — `src/core/Machine.hpp`
+- **.load()** (9 connections) — `src/audio/DriveSoundMix.hpp`
+- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
 - **.init()** (6 connections) — `src/audio/DriveSound.hpp`
+- **.selectedFloppyInserted()** (6 connections) — `src/io/Fdc.hpp`
+- **Voice** (5 connections) — `src/audio/DriveSoundMix.hpp`
+- **.render()** (5 connections) — `src/audio/DriveSound.hpp`
 - **.shutdown()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.onEvent()** (5 connections) — `src/audio/DriveSoundMix.hpp`
 - **.frame()** (5 connections) — `src/gui/VideoRecorder.hpp`
 - **.debugBreakHit()** (5 connections) — `src/core/Machine.hpp`
-- **.isOpen()** (5 connections) — `src/audio/Mt32Synth.hpp`
-- **produceAudioFrame()** (5 connections) — `src/android/main_android.cpp`
-- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **2026-11-27 — Restes de la chasse : TAI au RESET, états forgés, web, fuzz des archives** (5 connections) — `CHANGELOG.md`
+- **writeFile()** (5 connections) — `tests/libretro_frontier_logic.cpp`
 - **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
-- **.ok()** (4 connections) — `src/audio/Audio.hpp`
-- **.delivered()** (4 connections) — `src/audio/MidiInHost.hpp`
+- **.mix()** (4 connections) — `src/audio/DriveSoundMix.hpp`
+- **.setMotor()** (4 connections) — `src/audio/DriveSoundMix.hpp`
 - **.dropped()** (4 connections) — `src/audio/MidiInHost.hpp`
-- *... and 58 more nodes in this community*
+- **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
+- **readFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
+- **.setInterval()** (3 connections) — `src/core/Rewind.hpp`
+- **.setPictures()** (3 connections) — `src/core/Rewind.hpp`
+- *... and 51 more nodes in this community*
 
 ## Relationships
 
-- [Community 51](Community_51.md) (14 shared connections)
-- [Community 541](Community_541.md) (10 shared connections)
-- [Community 757](Community_757.md) (8 shared connections)
-- [Community 54](Community_54.md) (7 shared connections)
-- [Community 47](Community_47.md) (7 shared connections)
-- [Community 223](Community_223.md) (7 shared connections)
-- [Community 48](Community_48.md) (7 shared connections)
-- [Community 281](Community_281.md) (6 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 220](Community_220.md) (5 shared connections)
-- [Community 195](Community_195.md) (5 shared connections)
-- [Community 325](Community_325.md) (4 shared connections)
+- [Community 47](Community_47.md) (14 shared connections)
+- [Community 633](Community_633.md) (7 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 51](Community_51.md) (5 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
+- [Community 187](Community_187.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 165](Community_165.md) (4 shared connections)
+- [Community 195](Community_195.md) (4 shared connections)
+- [Community 12](Community_12.md) (3 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
+- [Community 179](Community_179.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/main_android.cpp`
-- `src/audio/Audio.hpp`
 - `src/audio/DriveSound.cpp`
 - `src/audio/DriveSound.hpp`
+- `src/audio/DriveSoundMix.cpp`
+- `src/audio/DriveSoundMix.hpp`
 - `src/audio/MidiInHost.hpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/audio/Mt32Synth.hpp`
-- `src/core/Bus.hpp`
 - `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
+- `src/core/Rewind.hpp`
 - `src/gui/AppLoop.cpp`
-- `src/gui/VideoRecorder.cpp`
 - `src/gui/VideoRecorder.hpp`
 - `src/io/Fdc.hpp`
-- `src/libretro/neost_libretro.cpp`
-- `src/net/Socket.cpp`
-- `src/web/main_web.cpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 127 (48%)
-- INFERRED: 135 (52%)
+- EXTRACTED: 124 (60%)
+- INFERRED: 82 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

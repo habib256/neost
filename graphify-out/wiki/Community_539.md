@@ -1,33 +1,44 @@
 # Community 539
 
-> 8 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
-- **.claimsFpu()** (2 connections) — `src/core/Bus.hpp`
-- **3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache** (2 connections) — `TODO.md`
-- **3.1 GLUE, MMU, Shifter — vidéo et bus** (1 connections) — `TODO.md`
-- **3.2 MFP 68901** (1 connections) — `TODO.md`
-- **3.3 Blitter** (1 connections) — `TODO.md`
-- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (1 connections) — `TODO.md`
-- **3.8 TOS, GEMDOS, cartouche** (1 connections) — `TODO.md`
+- **Sector** (22 connections) — `src/io/StxImage.hpp`
+- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
+- **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
+- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
+- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **pData** (1 connections) — `src/io/StxImage.hpp`
+- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
+- **pTiming** (1 connections) — `src/io/StxImage.hpp`
+- **readTime** (1 connections) — `src/io/StxImage.hpp`
+- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
+- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
+- **sttDataLength** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 268](Community_268.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
+- [Community 694](Community_694.md) (1 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `src/core/Bus.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 22 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

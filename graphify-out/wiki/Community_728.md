@@ -1,26 +1,32 @@
 # Community 728
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Dest** (6 connections) — `src/core/Crossbar.hpp`
-- **Dac** (1 connections) — `src/core/Crossbar.hpp`
-- **DmaRecord** (1 connections) — `src/core/Crossbar.hpp`
-- **DspRecv** (1 connections) — `src/core/Crossbar.hpp`
-- **ExtOut** (1 connections) — `src/core/Crossbar.hpp`
+- **LevelEntry** (12 connections) — `src/core/EmulationLevels.hpp`
+- **group** (1 connections) — `src/core/EmulationLevels.hpp`
+- **id** (1 connections) — `src/core/EmulationLevels.hpp`
+- **level** (1 connections) — `src/core/EmulationLevels.hpp`
+- **modelled** (1 connections) — `src/core/EmulationLevels.hpp`
+- **name** (1 connections) — `src/core/EmulationLevels.hpp`
+- **note** (1 connections) — `src/core/EmulationLevels.hpp`
+- **presence** (1 connections) — `src/core/EmulationLevels.hpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
+- [Community 588](Community_588.md) (2 shared connections)
+- [Community 746](Community_746.md) (1 shared connections)
+- [Community 306](Community_306.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `src/core/EmulationLevels.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

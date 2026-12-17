@@ -1,30 +1,32 @@
 # Community 711
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **.write()** (5 connections) — `src/io/Hd6301.hpp`
-- **.push()** (5 connections) — `src/io/Hd6301.hpp`
-- **.push16()** (4 connections) — `src/io/Hd6301.hpp`
-- **.ioWrite()** (3 connections) — `src/io/Hd6301.hpp`
-- **Hd6301::stackAll()** (3 connections) — `src/io/Hd6301.cpp`
-- **.write16()** (3 connections) — `src/io/Hd6301.hpp`
+- **Stream** (16 connections) — `src/io/IpfImage.cpp`
+- **.wrap()** (4 connections) — `src/io/IpfImage.cpp`
+- **.cell()** (4 connections) — `src/io/IpfImage.cpp`
+- **.weak()** (3 connections) — `src/io/IpfImage.cpp`
+- **.byte()** (3 connections) — `src/io/IpfImage.cpp`
+- **.raw16()** (2 connections) — `src/io/IpfImage.cpp`
+- **.timeAt()** (2 connections) — `src/io/IpfImage.cpp`
+- **n** (1 connections) — `src/io/IpfImage.cpp`
+- **start** (1 connections) — `src/io/IpfImage.cpp`
 
 ## Relationships
 
-- [Community 402](Community_402.md) (6 shared connections)
-- [Community 111](Community_111.md) (5 shared connections)
+- [Community 610](Community_610.md) (6 shared connections)
+- [Community 426](Community_426.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Hd6301.cpp`
-- `src/io/Hd6301.hpp`
+- `src/io/IpfImage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (65%)
-- INFERRED: 6 (35%)
+- EXTRACTED: 22 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

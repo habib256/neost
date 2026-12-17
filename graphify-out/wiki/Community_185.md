@@ -1,26 +1,22 @@
 # Community 185
 
-> 36 nodes
+> 28 nodes
 
 ## Key Concepts
 
 - **SymbolTable** (23 connections) — `src/core/Symbols.hpp`
 - **Symbols.cpp** (19 connections) — `src/core/Symbols.cpp`
-- **printTop()** (10 connections) — `src/headless/HeatReport.hpp`
 - **.nameFor()** (9 connections) — `src/core/Symbols.hpp`
 - **.load()** (8 connections) — `src/core/Symbols.hpp`
 - **.lookup()** (8 connections) — `src/core/Symbols.hpp`
 - **.loadTosProgram()** (7 connections) — `src/core/Symbols.hpp`
 - **.count()** (6 connections) — `src/core/Symbols.hpp`
-- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
 - **string** (6 connections)
-- **charconv** (6 connections)
 - **Sym** (5 connections) — `src/core/Symbols.hpp`
 - **.loadSymText()** (5 connections) — `src/core/Symbols.hpp`
 - **symbolSuffix()** (5 connections) — `src/headless/HeatReport.hpp`
 - **.all()** (4 connections) — `src/core/Symbols.hpp`
 - **lower()** (4 connections) — `src/core/Symbols.cpp`
-- **displayAddress()** (4 connections) — `src/headless/HeatReport.hpp`
 - **.finalize()** (3 connections) — `src/core/Symbols.hpp`
 - **SymbolTable::finalize()** (3 connections) — `src/core/Symbols.cpp`
 - **SymbolTable::clear()** (2 connections) — `src/core/Symbols.cpp`
@@ -28,23 +24,27 @@
 - **be32()** (2 connections) — `src/core/Symbols.cpp`
 - **string** (2 connections)
 - **vector** (2 connections)
-- **Bus** (2 connections)
-- *... and 11 more nodes in this community*
+- **.clear()** (1 connections) — `src/core/Symbols.hpp`
+- **unordered_map** (1 connections)
+- **string** (1 connections)
+- **addressMask_** (1 connections) — `src/core/Symbols.hpp`
+- **byName_** (1 connections) — `src/core/Symbols.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 121](Community_121.md) (8 shared connections)
-- [Community 769](Community_769.md) (6 shared connections)
+- [Community 121](Community_121.md) (6 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
 - [Community 27](Community_27.md) (4 shared connections)
-- [Community 47](Community_47.md) (4 shared connections)
+- [Community 165](Community_165.md) (4 shared connections)
 - [Community 9](Community_9.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
 - [Community 221](Community_221.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
 - [Community 434](Community_434.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
+- [Community 820](Community_820.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 76 (72%)
-- INFERRED: 29 (28%)
+- EXTRACTED: 59 (71%)
+- INFERRED: 24 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,58 +1,63 @@
 # Community 193
 
-> 24 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **.firmwareEventTime()** (17 connections) — `src/io/Ikbd.hpp`
-- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::bootRom()** (10 connections) — `src/io/Ikbd.cpp`
-- **.trace()** (9 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onRxDeliver()** (9 connections) — `src/io/Ikbd.cpp`
-- **.runMcu()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::stopJoystickSampling()** (7 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::onResetResponse()** (6 connections) — `src/io/Ikbd.cpp`
-- **.onLineIdle()** (5 connections) — `src/io/Ikbd.hpp`
-- **.raiseIfReady()** (5 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::sciFramingError()** (5 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::startAutoSend()** (5 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::mcuLineLow()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::mcuMouse()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **.outputBlocked()** (4 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::receiveMcu()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **.receiveMcu()** (3 connections) — `src/io/Ikbd.hpp`
-- **.startAutoSend()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::lineFree()** (3 connections) — `src/io/Ikbd.cpp`
-- **kbdTraceEnabled()** (3 connections) — `src/io/Ikbd.cpp`
-- **.mcuDelivered()** (2 connections) — `src/io/Ikbd.hpp`
-- **.onResetResponse()** (2 connections) — `src/io/Ikbd.hpp`
-- **.onRxDeliver()** (2 connections) — `src/io/Ikbd.hpp`
+- **.read8()** (43 connections) — `src/io/Scc.hpp`
+- **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **testSccRxErrorIrq()** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **Bus::runTtSccDma()** (8 connections) — `src/core/Bus.cpp`
+- **testSccEchoBrgConfig()** (8 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **testSccSync()** (6 connections) — `tests/scc_sync_logic.cpp`
+- **scc_rx_error_irq_logic.cpp** (6 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.pending()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.vector()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **scc_sync_logic.cpp** (4 connections) — `tests/scc_sync_logic.cpp`
+- **.dmaRequestA()** (3 connections) — `src/io/Scc.hpp`
+- **.available()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.overflow()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **.ErrorIrqRig()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **main()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **main()** (2 connections) — `tests/scc_sync_logic.cpp`
+- **vector** (1 connections)
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 7](Community_7.md) (23 shared connections)
-- [Community 65](Community_65.md) (17 shared connections)
-- [Community 6](Community_6.md) (17 shared connections)
-- [Community 452](Community_452.md) (8 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
-- [Community 411](Community_411.md) (2 shared connections)
-- [Community 438](Community_438.md) (2 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
-- [Community 272](Community_272.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
+- [Community 290](Community_290.md) (11 shared connections)
+- [Community 354](Community_354.md) (10 shared connections)
+- [Community 405](Community_405.md) (9 shared connections)
+- [Community 85](Community_85.md) (6 shared connections)
+- [Community 592](Community_592.md) (5 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
+- [Community 719](Community_719.md) (2 shared connections)
+- [Community 406](Community_406.md) (2 shared connections)
+- [Community 661](Community_661.md) (2 shared connections)
+- [Community 640](Community_640.md) (2 shared connections)
+- [Community 701](Community_701.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/IkbdMcu.cpp`
+- `src/core/Bus.cpp`
+- `src/io/Scc.hpp`
+- `tests/scc_echo_brg_config_logic.cpp`
+- `tests/scc_rx_error_irq_logic.cpp`
+- `tests/scc_sync_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 72 (67%)
-- INFERRED: 36 (33%)
+- EXTRACTED: 65 (55%)
+- INFERRED: 53 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

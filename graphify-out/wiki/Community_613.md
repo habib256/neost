@@ -1,30 +1,44 @@
 # Community 613
 
-> 7 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Fault** (7 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::lastFault()** (3 connections) — `src/core/Cpu68k.cpp`
-- **addr** (1 connections) — `src/core/Cpu68k.hpp`
-- **pc** (1 connections) — `src/core/Cpu68k.hpp`
-- **valid** (1 connections) — `src/core/Cpu68k.hpp`
-- **vector** (1 connections) — `src/core/Cpu68k.hpp`
-- **write** (1 connections) — `src/core/Cpu68k.hpp`
+- **Reader::SevenZip** (16 connections) — `src/util/Archive.cpp`
+- **LookToRead2_CreateVTable()** (3 connections) — `extern/lzma/7zStream.c`
+- **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
+- **.SevenZip()** (2 connections) — `src/util/Archive.cpp`
+- **.~SevenZip()** (2 connections) — `src/util/Archive.cpp`
+- **Byte** (1 connections)
+- **CSzArEx** (1 connections)
+- **UInt32** (1 connections)
+- **blockIndex** (1 connections) — `src/util/Archive.cpp`
+- **db** (1 connections) — `src/util/Archive.cpp`
+- **look** (1 connections) — `src/util/Archive.cpp`
+- **lookBuf** (1 connections) — `src/util/Archive.cpp`
+- **mem** (1 connections) — `src/util/Archive.cpp`
+- **outBuffer** (1 connections) — `src/util/Archive.cpp`
+- **outBufferSize** (1 connections) — `src/util/Archive.cpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (3 shared connections)
+- [Community 376](Community_376.md) (2 shared connections)
+- [Community 285](Community_285.md) (2 shared connections)
+- [Community 767](Community_767.md) (1 shared connections)
+- [Community 377](Community_377.md) (1 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
+- [Community 164](Community_164.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
+- `extern/lzma/7zStream.c`
+- `extern/lzma/7zTypes.h`
+- `src/util/Archive.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 19 (86%)
+- INFERRED: 3 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

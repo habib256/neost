@@ -1,52 +1,44 @@
 # Community 655
 
-> 24 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **state_** (42 connections) — `src/core/NfHostFs.hpp`
-- **.editable()** (9 connections) — `src/core/NfHostFs.cpp`
-- **File** (8 connections) — `src/core/NfHostFs.cpp`
-- **.truncate()** (7 connections) — `src/core/NfHostFs.cpp`
-- **.State()** (1 connections) — `src/core/NfHostFs.cpp`
-- **unordered_map** (1 connections)
-- **cookies** (1 connections) — `src/core/NfHostFs.cpp`
-- **dev** (1 connections) — `src/core/NfHostFs.cpp`
-- **devDriver** (1 connections) — `src/core/NfHostFs.cpp`
-- **dirs** (1 connections) — `src/core/NfHostFs.cpp`
-- **drive** (1 connections) — `src/core/NfHostFs.cpp`
-- **address** (1 connections) — `src/core/NfHostFs.cpp`
-- **append** (1 connections) — `src/core/NfHostFs.cpp`
-- **fd** (1 connections) — `src/core/NfHostFs.cpp`
-- **node** (1 connections) — `src/core/NfHostFs.cpp`
-- **position** (1 connections) — `src/core/NfHostFs.cpp`
-- **writable** (1 connections) — `src/core/NfHostFs.cpp`
-- **files** (1 connections) — `src/core/NfHostFs.cpp`
-- **flags** (1 connections) — `src/core/NfHostFs.cpp`
-- **fs** (1 connections) — `src/core/NfHostFs.cpp`
-- **label** (1 connections) — `src/core/NfHostFs.cpp`
-- **root** (1 connections) — `src/core/NfHostFs.cpp`
-- **timezone** (1 connections) — `src/core/NfHostFs.cpp`
-- **writable** (1 connections) — `src/core/NfHostFs.cpp`
+- **.write()** (11 connections) — `src/io/FalconNvram.hpp`
+- **.read()** (8 connections) — `src/io/FalconNvram.hpp`
+- **.internal()** (7 connections) — `src/io/FalconNvram.hpp`
+- **.userCopy()** (7 connections) — `src/io/FalconNvram.hpp`
+- **Rtc** (7 connections)
+- **.setInternal()** (6 connections) — `src/io/FalconNvram.hpp`
+- **DateTime** (5 connections)
+- **.rdFalconNvram()** (4 connections) — `src/core/Bus.hpp`
+- **.wrFalconNvram()** (4 connections) — `src/core/Bus.hpp`
+- **.restartSecond()** (3 connections) — `src/io/Rtc.hpp`
+- **.select()** (3 connections) — `src/io/FalconNvram.hpp`
+- **.secondCycles()** (3 connections) — `src/io/Rtc.hpp`
+- **.running()** (2 connections) — `src/io/FalconNvram.hpp`
 
 ## Relationships
 
-- [Community 79](Community_79.md) (18 shared connections)
-- [Community 113](Community_113.md) (14 shared connections)
-- [Community 62](Community_62.md) (2 shared connections)
-- [Community 256](Community_256.md) (2 shared connections)
-- [Community 537](Community_537.md) (1 shared connections)
-- [Community 683](Community_683.md) (1 shared connections)
+- [Community 609](Community_609.md) (9 shared connections)
+- [Community 116](Community_116.md) (7 shared connections)
+- [Community 177](Community_177.md) (7 shared connections)
+- [Community 592](Community_592.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 268](Community_268.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfHostFs.cpp`
-- `src/core/NfHostFs.hpp`
+- `src/core/Bus.hpp`
+- `src/io/FalconNvram.hpp`
+- `src/io/Rtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 31 (61%)
+- INFERRED: 20 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

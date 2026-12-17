@@ -1,6 +1,6 @@
 # Community 304
 
-> 41 nodes
+> 48 nodes
 
 ## Key Concepts
 
@@ -13,10 +13,12 @@
 - **handleCodeWheelFile()** (6 connections) — `src/gui/CodeWheel.cpp`
 - **readLocalFile()** (6 connections) — `src/gui/CodeWheel.cpp`
 - **readWheel()** (6 connections) — `src/gui/CodeWheel.cpp`
+- **FileDialog.hpp** (6 connections) — `src/gui/FileDialog.hpp`
 - **loadArtwork()** (5 connections) — `src/gui/CodeWheel.cpp`
 - **positionCombo()** (5 connections) — `src/gui/CodeWheel.cpp`
 - **releaseArtwork()** (5 connections) — `src/gui/CodeWheel.cpp`
 - **string** (5 connections)
+- **Result** (4 connections) — `src/gui/FileDialog.hpp`
 - **positionFor()** (4 connections) — `src/gui/CodeWheel.cpp`
 - **radial()** (4 connections) — `src/gui/CodeWheel.cpp`
 - **ringControls()** (4 connections) — `src/gui/CodeWheel.cpp`
@@ -27,29 +29,28 @@
 - **CodeWheel.hpp** (3 connections) — `src/gui/CodeWheel.hpp`
 - **ImVec2** (3 connections)
 - **path** (3 connections)
-- **App** (2 connections)
-- **ImDrawList** (2 connections)
-- *... and 16 more nodes in this community*
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (7 shared connections)
-- [Community 769](Community_769.md) (3 shared connections)
-- [Community 633](Community_633.md) (3 shared connections)
-- [Community 223](Community_223.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
+- [Community 757](Community_757.md) (12 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
 - [Community 820](Community_820.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
+- [Community 377](Community_377.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/CodeWheel.cpp`
 - `src/gui/CodeWheel.hpp`
+- `src/gui/FileDialog.hpp`
+- `src/gui/FileDialog_mac.mm`
 
 ## Audit Trail
 
-- EXTRACTED: 96 (96%)
+- EXTRACTED: 105 (96%)
 - INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 

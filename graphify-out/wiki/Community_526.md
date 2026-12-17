@@ -1,31 +1,51 @@
 # Community 526
 
-> 8 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **FloatFlags** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **ALL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **DIV_BY_ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **INEXACT** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **OVFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **SIG_NAN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **UNFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **privateFolder()** (14 connections) — `src/libretro/neost_libretro.cpp`
+- **privateCopy()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **path** (12 connections)
+- **neostSaveDir()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
+- **resolveForeignDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **hashImageBytes()** (9 connections) — `src/util/ImageKey.hpp`
+- **insideSaveDir()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **makeStage()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **provisionSaveFloppy()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **carryGameFiles()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **imageKey()** (6 connections) — `src/util/ImageKey.hpp`
+- **imageNameHash()** (6 connections) — `src/util/ImageKey.hpp`
+- **writeSaveFloppy()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **contentHash()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **sweepStaleParts()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **2026-11-30 — libretro : reprise d'état sous Windows** (3 connections) — `CHANGELOG.md`
+- **path** (2 connections)
+- **string** (2 connections)
+- **error_code** (1 connections)
+- **size_t** (1 connections)
 
 ## Relationships
 
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 145](Community_145.md) (1 shared connections)
+- [Community 76](Community_76.md) (27 shared connections)
+- [Community 48](Community_48.md) (17 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 235](Community_235.md) (4 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FpuEnv.h`
+- `CHANGELOG.md`
+- `src/libretro/neost_libretro.cpp`
+- `src/util/ImageKey.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 80 (82%)
+- INFERRED: 17 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

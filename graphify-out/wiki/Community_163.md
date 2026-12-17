@@ -1,6 +1,6 @@
 # Community 163
 
-> 74 nodes
+> 75 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **testSsi()** (16 connections) — `tests/dsp56001_logic.cpp`
 - **testNormLua()** (14 connections) — `tests/dsp56001_logic.cpp`
 - **.pc()** (13 connections) — `src/io/Dsp56001.hpp`
-- *... and 49 more nodes in this community*
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [Community 128](Community_128.md) (37 shared connections)
-- [Community 179](Community_179.md) (36 shared connections)
-- [Community 9](Community_9.md) (14 shared connections)
-- [Community 275](Community_275.md) (11 shared connections)
-- [Community 592](Community_592.md) (10 shared connections)
+- [Community 128](Community_128.md) (38 shared connections)
+- [Community 179](Community_179.md) (37 shared connections)
+- [Community 292](Community_292.md) (13 shared connections)
+- [Community 275](Community_275.md) (12 shared connections)
+- [Community 592](Community_592.md) (11 shared connections)
 - [Community 77](Community_77.md) (7 shared connections)
-- [Community 133](Community_133.md) (7 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
-- [Community 165](Community_165.md) (5 shared connections)
+- [Community 133](Community_133.md) (6 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
 - [Community 405](Community_405.md) (5 shared connections)
-- [Community 47](Community_47.md) (4 shared connections)
-- [Community 769](Community_769.md) (3 shared connections)
+- [Community 165](Community_165.md) (4 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 301 (59%)
-- INFERRED: 207 (41%)
+- EXTRACTED: 301 (58%)
+- INFERRED: 217 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

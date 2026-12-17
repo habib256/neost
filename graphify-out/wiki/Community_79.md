@@ -1,57 +1,59 @@
 # Community 79
 
-> 25 nodes
+> 65 nodes
 
 ## Key Concepts
 
-- **.device()** (27 connections) — `src/core/NfHostFs.cpp`
-- **.xfs()** (24 connections) — `src/core/NfHostFs.cpp`
-- **.list()** (21 connections) — `src/core/NfHostFs.cpp`
-- **.ctrl()** (18 connections) — `src/core/NfHostFs.cpp`
-- **NfArgs** (16 connections)
-- **.statPath()** (13 connections) — `src/core/NfHostFs.cpp`
-- **.timestamps()** (11 connections) — `src/core/NfHostFs.cpp`
-- **.writeCookie()** (11 connections) — `src/core/NfHostFs.cpp`
-- **hostError()** (11 connections) — `src/core/NfHostFs.cpp`
-- **writeMem()** (11 connections) — `src/core/NfHostFs.cpp`
-- **.call()** (10 connections) — `src/core/NfHostFs.hpp`
-- **.writeStat()** (10 connections) — `src/core/NfHostFs.cpp`
-- **readMem()** (10 connections) — `src/core/NfHostFs.cpp`
-- **.childPath()** (9 connections) — `src/core/NfHostFs.cpp`
-- **.findChild()** (9 connections) — `src/core/NfHostFs.cpp`
-- **.init()** (9 connections) — `src/core/NfHostFs.cpp`
-- **readName()** (9 connections) — `src/core/NfHostFs.cpp`
-- **writeName()** (8 connections) — `src/core/NfHostFs.cpp`
-- **get()** (7 connections) — `src/core/NfHostFs.cpp`
-- **put()** (7 connections) — `src/core/NfHostFs.cpp`
-- **writeLong()** (7 connections) — `src/core/NfHostFs.cpp`
-- **component()** (6 connections) — `src/core/NfHostFs.cpp`
-- **cookie** (5 connections) — `src/core/NfHostFs.cpp`
-- **.releaseCookie()** (4 connections) — `src/core/NfHostFs.cpp`
-- **clamp32()** (4 connections) — `src/core/NfHostFs.cpp`
+- **write_floppy()** (49 connections) — `tools/run_libretro.py`
+- **case_drive_overlay()** (12 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_a_disconnect()** (8 connections) — `tools/run_libretro.py`
+- **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_write_options()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
+- **boot_failure_floppy()** (6 connections) — `tools/run_libretro.py`
+- **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
+- **case_disk_control_state()** (6 connections) — `tools/run_libretro.py`
+- **case_autorun()** (5 connections) — `tools/run_libretro.py`
+- **case_autorun_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
+- **case_personal_save_floppy()** (5 connections) — `tools/run_libretro.py`
+- **case_playlist_hatarib()** (5 connections) — `tools/run_libretro.py`
+- **case_tos_fallback()** (5 connections) — `tools/run_libretro.py`
+- **case_tos_fallback_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_touch_pointer()** (5 connections) — `tools/run_libretro.py`
+- **_floppy_probe_result()** (5 connections) — `tools/run_libretro.py`
+- **case_archive_as_disk()** (4 connections) — `tools/run_libretro.py`
+- **setup()** (4 connections) — `tools/run_libretro.py`
+- **case_aspect_tv()** (4 connections) — `tools/run_libretro.py`
+- **case_netplay_join_after_restart()** (4 connections) — `tools/run_libretro.py`
+- **case_netplay_join_after_tos_fallback()** (4 connections) — `tools/run_libretro.py`
+- *... and 40 more nodes in this community*
 
 ## Relationships
 
-- [Community 113](Community_113.md) (50 shared connections)
-- [Community 655](Community_655.md) (18 shared connections)
-- [Community 62](Community_62.md) (10 shared connections)
-- [Community 256](Community_256.md) (5 shared connections)
-- [Community 683](Community_683.md) (4 shared connections)
-- [Community 2](Community_2.md) (3 shared connections)
-- [Community 504](Community_504.md) (3 shared connections)
-- [Community 829](Community_829.md) (2 shared connections)
-- [Community 537](Community_537.md) (1 shared connections)
-- [Community 398](Community_398.md) (1 shared connections)
+- [Community 646](Community_646.md) (50 shared connections)
+- [Community 100](Community_100.md) (16 shared connections)
+- [Community 23](Community_23.md) (5 shared connections)
+- [Community 32](Community_32.md) (5 shared connections)
+- [Community 38](Community_38.md) (4 shared connections)
+- [Community 531](Community_531.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 204](Community_204.md) (2 shared connections)
+- [Community 117](Community_117.md) (2 shared connections)
+- [Community 462](Community_462.md) (2 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/NfHostFs.cpp`
-- `src/core/NfHostFs.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 171 (91%)
-- INFERRED: 16 (9%)
+- EXTRACTED: 168 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

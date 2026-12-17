@@ -1,35 +1,36 @@
 # Community 642
 
-> 9 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **archive_total_logic.cpp** (13 connections) — `tests/archive_total_logic.cpp`
-- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
-- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
-- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
-- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
-- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
+- **Visibilité et contacts** (12 connections) — `docs/outreach.md`
+- **Vidéos NeoST 0.7.6 — premier montage du 12 décembre 2026** (3 connections) — `docs/outreach.md`
+- **A. Wikis techniques** (1 connections) — `docs/outreach.md`
+- **Avant de proposer un lieu** (1 connections) — `docs/outreach.md`
+- **B. Forums** (1 connections) — `docs/outreach.md`
+- **C. Blogs, chaînes et bases de données** (1 connections) — `docs/outreach.md`
+- **Ce qu'une annonce peut affirmer aujourd'hui** (1 connections) — `docs/outreach.md`
+- **D. NeoST Megademo** (1 connections) — `docs/outreach.md`
+- **Lire les retours** (1 connections) — `docs/outreach.md`
+- **Méthode de capture et de montage** (1 connections) — `docs/outreach.md`
+- **Par où commencer** (1 connections) — `docs/outreach.md`
+- **Règles** (1 connections) — `docs/outreach.md`
+- **Trois sujets, trois publics** (1 connections) — `docs/outreach.md`
+- **À reprendre pour la deuxième série** (1 connections) — `docs/outreach.md`
 
 ## Relationships
 
-- [Community 769](Community_769.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 633](Community_633.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/archive_total_logic.cpp`
+- `docs/outreach.md`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 14 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

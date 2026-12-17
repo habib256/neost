@@ -1,6 +1,6 @@
 # Community 53
 
-> 142 nodes
+> 147 nodes
 
 ## Key Concepts
 
@@ -15,6 +15,7 @@
 - **.cmdReadHeader()** (10 connections) — `src/io/CdRom.hpp`
 - **.ready()** (10 connections) — `src/io/CdRom.hpp`
 - **.reply()** (10 connections) — `src/io/CdRom.hpp`
+- **testCdRom()** (10 connections) — `tests/cdrom_logic.cpp`
 - **fuzzUsb()** (10 connections) — `tests/fuzz_devices.cpp`
 - **.cmdPlay()** (9 connections) — `src/io/CdRom.hpp`
 - **.eject()** (9 connections) — `src/io/CdRom.hpp`
@@ -28,23 +29,22 @@
 - **.audioFrame()** (7 connections) — `src/io/CdRom.hpp`
 - **.audioLbaAt()** (7 connections) — `src/io/CdRom.hpp`
 - **.cmdModeSense()** (7 connections) — `src/io/CdRom.hpp`
-- **.cmdPlayTrackIndex()** (7 connections) — `src/io/CdRom.hpp`
-- *... and 117 more nodes in this community*
+- *... and 122 more nodes in this community*
 
 ## Relationships
 
 - [Community 129](Community_129.md) (38 shared connections)
 - [Community 548](Community_548.md) (19 shared connections)
-- [Community 64](Community_64.md) (11 shared connections)
-- [Community 319](Community_319.md) (8 shared connections)
+- [Community 64](Community_64.md) (13 shared connections)
+- [Community 405](Community_405.md) (12 shared connections)
 - [Community 292](Community_292.md) (7 shared connections)
+- [Community 189](Community_189.md) (4 shared connections)
 - [Community 45](Community_45.md) (4 shared connections)
 - [Community 628](Community_628.md) (3 shared connections)
-- [Community 769](Community_769.md) (3 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 189](Community_189.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,12 +52,13 @@
 - `src/io/CdRom.cpp`
 - `src/io/CdRom.hpp`
 - `src/io/Isp1160.hpp`
+- `tests/cdrom_logic.cpp`
 - `tests/fuzz_devices.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 276 (67%)
-- INFERRED: 136 (33%)
+- EXTRACTED: 281 (66%)
+- INFERRED: 146 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

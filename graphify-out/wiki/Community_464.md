@@ -1,9 +1,10 @@
 # Community 464
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
+- **IkbdHeld.hpp** (11 connections) — `src/io/IkbdHeld.hpp`
 - **Held** (10 connections) — `src/io/IkbdHeld.hpp`
 - **capture()** (7 connections) — `src/io/IkbdHeld.hpp`
 - **restore()** (7 connections) — `src/io/IkbdHeld.hpp`
@@ -21,9 +22,12 @@
 
 ## Relationships
 
-- [Community 405](Community_405.md) (5 shared connections)
 - [Community 7](Community_7.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 - [Community 281](Community_281.md) (1 shared connections)
+- [Community 628](Community_628.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
@@ -32,8 +36,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 21 (75%)
-- INFERRED: 7 (25%)
+- EXTRACTED: 27 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

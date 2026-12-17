@@ -1,44 +1,57 @@
 # Community 248
 
-> 17 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **AvTracker** (17 connections) — `src/core/Pacing.hpp`
-- **Av** (6 connections) — `src/core/Pacing.hpp`
-- **Change** (4 connections) — `src/core/Pacing.hpp`
-- **.onFrame()** (3 connections) — `src/core/Pacing.hpp`
-- **.same()** (3 connections) — `src/core/Pacing.hpp`
-- **.announced()** (2 connections) — `src/core/Pacing.hpp`
-- **.reset()** (1 connections) — `src/core/Pacing.hpp`
-- **armed_** (1 connections) — `src/core/Pacing.hpp`
-- **frameCycles** (1 connections) — `src/core/Pacing.hpp`
-- **height** (1 connections) — `src/core/Pacing.hpp`
-- **width** (1 connections) — `src/core/Pacing.hpp`
-- **candidate_** (1 connections) — `src/core/Pacing.hpp`
-- **Geometry** (1 connections) — `src/core/Pacing.hpp`
-- **None** (1 connections) — `src/core/Pacing.hpp`
-- **Timing** (1 connections) — `src/core/Pacing.hpp`
-- **kStable** (1 connections) — `src/core/Pacing.hpp`
-- **streak_** (1 connections) — `src/core/Pacing.hpp`
+- **VideoCounter** (38 connections) — `src/core/Shifter.hpp`
+- **Shifter::reset()** (8 connections) — `src/core/Shifter.cpp`
+- **PixelFeed** (6 connections) — `src/core/Shifter.hpp`
+- **WriteMode** (5 connections) — `src/core/Shifter.hpp`
+- **Splice** (3 connections) — `src/core/Shifter.hpp`
+- **Shifter::restartVideoCounter()** (3 connections) — `src/core/VideoCounter.cpp`
+- **.applyWrite()** (3 connections) — `src/core/Shifter.hpp`
+- **array** (3 connections)
+- **.clearPendingWrites()** (2 connections) — `src/core/Shifter.hpp`
+- **.clearStopInc()** (2 connections) — `src/core/Shifter.hpp`
+- **.resetAll()** (2 connections) — `src/core/Shifter.hpp`
+- **.restart()** (2 connections) — `src/core/Shifter.hpp`
+- **bytes** (1 connections) — `src/core/Shifter.hpp`
+- **count** (1 connections) — `src/core/Shifter.hpp`
+- **off** (1 connections) — `src/core/Shifter.hpp`
+- **on** (1 connections) — `src/core/Shifter.hpp`
+- **delayedAddr** (1 connections) — `src/core/Shifter.hpp`
+- **delayedOffset** (1 connections) — `src/core/Shifter.hpp`
+- **frameBase** (1 connections) — `src/core/Shifter.hpp`
+- **kAddrMask** (1 connections) — `src/core/Shifter.hpp`
+- **kMaxSplices** (1 connections) — `src/core/Shifter.hpp`
+- **lineBase** (1 connections) — `src/core/Shifter.hpp`
+- **lineY** (1 connections) — `src/core/Shifter.hpp`
+- **restartBase** (1 connections) — `src/core/Shifter.hpp`
+- **restartLine** (1 connections) — `src/core/Shifter.hpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 505](Community_505.md) (3 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 162](Community_162.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
+- [Community 803](Community_803.md) (10 shared connections)
+- [Community 46](Community_46.md) (6 shared connections)
+- [Community 5](Community_5.md) (5 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 219](Community_219.md) (1 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
+- [Community 502](Community_502.md) (1 shared connections)
+- [Community 303](Community_303.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Pacing.hpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoCounter.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (81%)
-- INFERRED: 5 (19%)
+- EXTRACTED: 52 (83%)
+- INFERRED: 11 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

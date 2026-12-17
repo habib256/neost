@@ -29,9 +29,9 @@
 - [Community 11](Community_11.md) (2 shared connections)
 - [Community 151](Community_151.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 769](Community_769.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 - [Community 86](Community_86.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 - [Community 197](Community_197.md) (1 shared connections)
 
 ## Source Files

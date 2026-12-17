@@ -1,6 +1,6 @@
 # Community 282
 
-> 32 nodes
+> 33 nodes
 
 ## Key Concepts
 
@@ -24,22 +24,21 @@
 - **borne()** (6 connections) — `neostmegademo/faune.h`
 - **facettes()** (6 connections) — `neostmegademo/faune.h`
 - **souffle()** (6 connections) — `neostmegademo/faune.h`
+- **B** (6 connections) — `neostmegademo/faune.h`
 - **arete()** (5 connections) — `neostmegademo/faune.h`
 - **efface()** (5 connections) — `neostmegademo/faune.h`
 - **enseigne()** (5 connections) — `neostmegademo/faune.h`
 - **mul14()** (5 connections) — `neostmegademo/faune.h`
-- **quot()** (5 connections) — `neostmegademo/faune.h`
-- *... and 7 more nodes in this community*
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 242](Community_242.md) (7 shared connections)
-- [Community 596](Community_596.md) (3 shared connections)
+- [Community 242](Community_242.md) (8 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
 - [Community 653](Community_653.md) (2 shared connections)
-- [Community 58](Community_58.md) (2 shared connections)
+- [Community 596](Community_596.md) (2 shared connections)
 - [Community 459](Community_459.md) (1 shared connections)
 - [Community 111](Community_111.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 117 (89%)
-- INFERRED: 14 (11%)
+- EXTRACTED: 118 (88%)
+- INFERRED: 16 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

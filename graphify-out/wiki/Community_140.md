@@ -1,14 +1,21 @@
 # Community 140
 
-> 22 nodes
+> 31 nodes
 
 ## Key Concepts
 
 - **Cas tranchés — diagnostics de terrain** (33 connections) — `docs/CASE_STUDIES.md`
+- **.runFrame()** (18 connections) — `src/core/Machine.hpp`
+- **Démos Falcon et TT (2026-12-04)** (6 connections) — `docs/CASE_STUDIES.md`
 - **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
 - **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (4 connections) — `docs/CASE_STUDIES.md`
 - **.stepInstruction()** (3 connections) — `src/core/Machine.hpp`
+- **A34 — un seul modèle d'exécution, et les 83 verrous du cœur sont enfin classés (2026-08-28)** (3 connections) — `CHANGELOG.md`
+- **Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02)** (3 connections) — `CHANGELOG.md`
 - **Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A (2026-12-05)** (2 connections) — `docs/CASE_STUDIES.md`
+- **Switchblade : une VBL du TOS acquitte le READ TRACK du chargeur (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
+- **Systematic Error : le masque Microwire écrit en plein décalage (2026-11-11)** (2 connections) — `docs/CASE_STUDIES.md`
+- **Vroom sous TOS 2.06 : la VBL désélectionne le lecteur pendant le chargement (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Autre échec : une interruption audio relance le timer arrêté** (1 connections) — `docs/CASE_STUDIES.md`
 - **Beams sur le web — flashes blancs entre les scènes (2026-12-10)** (1 connections) — `docs/CASE_STUDIES.md`
 - **Conseils de compatibilité affichés dans Floppies** (1 connections) — `docs/CASE_STUDIES.md`
@@ -21,36 +28,34 @@
 - **Le réflexe qui tranche le plus de cas : la RAM (puis la ROM)** (1 connections) — `docs/CASE_STUDIES.md`
 - **Lemmings : aligner le menu sur son entrée effective (2026-11-04)** (1 connections) — `docs/CASE_STUDIES.md`
 - **Lethal Xcess STE : la bordure haute calibrée sur la gigue du MFP (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Magic Pockets STX sur STE : retour à gauche sensible à l’alignement (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Premiers parcours souris : Bubble Ghost et Lemmings (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
-- **shforstv : flash après Espace en STF (2026-11-15)** (1 connections) — `docs/CASE_STUDIES.md`
-- **shforstv : ligne suivante invalidée** (1 connections) — `docs/CASE_STUDIES.md`
-- **shforstv STE : réveil STOP après une HBL préarmée (2026-11-15)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Lockup : traits au transfert DSP → 68030 (2026-12-12)** (1 connections) — `docs/CASE_STUDIES.md`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 803](Community_803.md) (3 shared connections)
 - [Community 6](Community_6.md) (3 shared connections)
-- [Community 510](Community_510.md) (3 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
 - [Community 128](Community_128.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
-- [Community 803](Community_803.md) (1 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 125](Community_125.md) (2 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Community 162](Community_162.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/CASE_STUDIES.md`
 - `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (66%)
-- INFERRED: 15 (34%)
+- EXTRACTED: 35 (49%)
+- INFERRED: 36 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

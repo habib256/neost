@@ -1,18 +1,19 @@
 # Community 226
 
-> 28 nodes
+> 29 nodes
 
 ## Key Concepts
 
 - **Moteur et musique** (7 connections) — `neostmegademo/VERSION-10MIN.md`
+- **outreach.md** (6 connections) — `docs/outreach.md`
 - **NeoST Megademo** (6 connections) — `neostmegademo/VERSION-10MIN.md`
 - **NeoST Megademo — Inside the Atari** (5 connections) — `neostmegademo/PLAN.md`
+- **neostmegademo/README.md** (5 connections) — `neostmegademo/README.md`
 - **NeoST Megademo — bilan des demandes** (4 connections) — `neostmegademo/BILAN.md`
-- **neostmegademo/README.md** (4 connections) — `neostmegademo/README.md`
+- **BILAN.md** (3 connections) — `neostmegademo/BILAN.md`
 - **PLAN.md** (3 connections) — `neostmegademo/PLAN.md`
 - **NeoST Megademo** (3 connections) — `neostmegademo/README.md`
 - **VERSION-10MIN.md** (3 connections) — `neostmegademo/VERSION-10MIN.md`
-- **BILAN.md** (2 connections) — `neostmegademo/BILAN.md`
 - **Choix conservés** (1 connections) — `neostmegademo/BILAN.md`
 - **Limites** (1 connections) — `neostmegademo/BILAN.md`
 - **Version dix minutes** (1 connections) — `neostmegademo/BILAN.md`
@@ -28,15 +29,17 @@
 - **Corniche et fontes** (1 connections) — `neostmegademo/VERSION-10MIN.md`
 - **Fluidité** (1 connections) — `neostmegademo/VERSION-10MIN.md`
 - **Hommages** (1 connections) — `neostmegademo/VERSION-10MIN.md`
-- **Interludes Spectrum 512** (1 connections) — `neostmegademo/VERSION-10MIN.md`
-- *... and 3 more nodes in this community*
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [Community 232](Community_232.md) (2 shared connections)
+- [Community 110](Community_110.md) (1 shared connections)
+- [Community 642](Community_642.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/outreach.md`
 - `neostmegademo/BILAN.md`
 - `neostmegademo/PLAN.md`
 - `neostmegademo/README.md`
@@ -44,7 +47,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 28 (100%)
+- EXTRACTED: 34 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

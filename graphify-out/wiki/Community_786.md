@@ -1,62 +1,29 @@
 # Community 786
 
-> 26 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
-- **.mmioSlotFor()** (9 connections) — `src/core/Bus.hpp`
-- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
-- **IoBlock** (6 connections) — `src/core/Bus.hpp`
-- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
-- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
-- **MmioRange** (5 connections) — `src/core/Bus.hpp`
-- **Bus::mmioTableSize()** (5 connections) — `src/core/Bus.cpp`
-- **A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28)** (5 connections) — `CHANGELOG.md`
-- **Bus::machineIoBlocks()** (4 connections) — `src/core/Bus.cpp`
-- **.mbit()** (4 connections) — `src/core/Bus.hpp`
-- **.mmioChipAt()** (4 connections) — `src/core/Bus.hpp`
-- **size_t** (4 connections)
-- **vector** (3 connections)
-- **Le Bus** (3 connections) — `DEV.md`
-- **hi** (1 connections) — `src/core/Bus.hpp`
-- **lo** (1 connections) — `src/core/Bus.hpp`
-- **longName** (1 connections) — `src/core/Bus.hpp`
-- **name** (1 connections) — `src/core/Bus.hpp`
-- **hi** (1 connections) — `src/core/Bus.hpp`
-- **lo** (1 connections) — `src/core/Bus.hpp`
-- **name** (1 connections) — `src/core/Bus.hpp`
-- **hi** (1 connections) — `src/core/Bus.hpp`
-- **lo** (1 connections) — `src/core/Bus.hpp`
-- **machines** (1 connections) — `src/core/Bus.hpp`
-- *... and 1 more nodes in this community*
+- **case_load_unload_cycles()** (7 connections) — `tools/run_libretro.py`
+- **_live_heap_kb()** (3 connections) — `tools/run_libretro.py`
+- **_fd_count()** (2 connections) — `tools/run_libretro.py`
+- **cycle()** (1 connections) — `tools/run_libretro.py`
+- **Octets alloués et non rendus (pas la mémoire résidente, que l'allocateur garde)…** (1 connections) — `tools/run_libretro.py`
+- **Chargements, déchargements, deinit et init répétés : ni descripteur de fichier…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (13 shared connections)
-- [Community 405](Community_405.md) (6 shared connections)
-- [Community 175](Community_175.md) (3 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 54](Community_54.md) (3 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 197](Community_197.md) (1 shared connections)
+- [Community 646](Community_646.md) (4 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `DEV.md`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (74%)
-- INFERRED: 17 (26%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

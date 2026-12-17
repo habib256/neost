@@ -1,6 +1,6 @@
 # Community 247
 
-> 18 nodes
+> 19 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **.available()** (4 connections) — `src/audio/SampleRing.hpp`
 - **.pullAdaptiveStereo()** (4 connections) — `src/audio/SampleRing.hpp`
 - **.pull()** (3 connections) — `src/audio/SampleRing.hpp`
+- **.push()** (3 connections) — `src/audio/SampleRing.hpp`
 - **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
 - **.space()** (2 connections) — `src/audio/SampleRing.hpp`
 - **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
@@ -28,8 +29,8 @@
 - [Community 94](Community_94.md) (4 shared connections)
 - [Community 162](Community_162.md) (3 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
+- [Community 195](Community_195.md) (2 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
 
 ## Source Files
 
@@ -38,8 +39,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 25 (76%)
-- INFERRED: 8 (24%)
+- EXTRACTED: 25 (71%)
+- INFERRED: 10 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,57 +1,57 @@
 # Community 442
 
-> 32 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **DriveSoundMix** (23 connections) — `src/audio/DriveSoundMix.hpp`
-- **DriveSoundMix.cpp** (16 connections) — `src/audio/DriveSoundMix.cpp`
-- **.load()** (9 connections) — `src/audio/DriveSoundMix.hpp`
-- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
-- **Voice** (5 connections) — `src/audio/DriveSoundMix.hpp`
-- **.render()** (5 connections) — `src/audio/DriveSound.hpp`
-- **.onEvent()** (5 connections) — `src/audio/DriveSoundMix.hpp`
-- **.mix()** (4 connections) — `src/audio/DriveSoundMix.hpp`
-- **.setMotor()** (4 connections) — `src/audio/DriveSoundMix.hpp`
-- **joinLoop()** (3 connections) — `src/audio/DriveSoundMix.cpp`
-- **shapeClip()** (3 connections) — `src/audio/DriveSoundMix.cpp`
-- **vector** (3 connections)
-- **.loaded()** (2 connections) — `src/audio/DriveSoundMix.hpp`
-- **DriveSoundMix::reset()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **le16()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **le32()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **string** (2 connections)
-- **vector** (2 connections)
-- **.reset()** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **click_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **mixGain_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **motor_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **motorLevel_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **motorRamp_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **seek_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- *... and 7 more nodes in this community*
+- **SRes** (44 connections) — `extern/lzma/7zTypes.h`
+- **7zStream.c** (19 connections) — `extern/lzma/7zStream.c`
+- **ILookInStreamPtr** (9 connections)
+- **LookInStream_SeekTo()** (5 connections) — `extern/lzma/7zStream.c`
+- **LookToRead2_Seek()** (5 connections) — `extern/lzma/7zStream.c`
+- **memSeek()** (5 connections) — `src/util/Archive.cpp`
+- **LookInStream_LookRead()** (4 connections) — `extern/lzma/7zStream.c`
+- **LookInStream_Read()** (4 connections) — `extern/lzma/7zStream.c`
+- **LookInStream_Read2()** (4 connections) — `extern/lzma/7zStream.c`
+- **SecToLook_Read()** (4 connections) — `extern/lzma/7zStream.c`
+- **SeqInStream_ReadByte()** (4 connections) — `extern/lzma/7zStream.c`
+- **ISeqInStreamPtr** (4 connections)
+- **LookToRead2_Look_Exact()** (3 connections) — `extern/lzma/7zStream.c`
+- **LookToRead2_Look_Lookahead()** (3 connections) — `extern/lzma/7zStream.c`
+- **LookToRead2_Read()** (3 connections) — `extern/lzma/7zStream.c`
+- **LookToRead2_Skip()** (3 connections) — `extern/lzma/7zStream.c`
+- **SecToRead_Read()** (3 connections) — `extern/lzma/7zStream.c`
+- **SeqInStream_ReadMax()** (3 connections) — `extern/lzma/7zStream.c`
+- **memRead()** (3 connections) — `src/util/Archive.cpp`
+- **ESzSeek** (3 connections) — `extern/lzma/7zTypes.h`
+- **Int64** (3 connections) — `extern/lzma/7zTypes.h`
+- **ISeekInStreamPtr** (2 connections)
+- **Byte** (1 connections)
 
 ## Relationships
 
-- [Community 141](Community_141.md) (4 shared connections)
-- [Community 47](Community_47.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 769](Community_769.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 633](Community_633.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 419](Community_419.md) (8 shared connections)
+- [Community 285](Community_285.md) (8 shared connections)
+- [Community 164](Community_164.md) (6 shared connections)
+- [Community 228](Community_228.md) (6 shared connections)
+- [Community 74](Community_74.md) (6 shared connections)
+- [Community 377](Community_377.md) (2 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 613](Community_613.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
+- [Community 305](Community_305.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.hpp`
-- `src/audio/DriveSoundMix.cpp`
-- `src/audio/DriveSoundMix.hpp`
+- `extern/lzma/7zStream.c`
+- `extern/lzma/7zTypes.h`
+- `src/util/Archive.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (85%)
-- INFERRED: 10 (15%)
+- EXTRACTED: 90 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

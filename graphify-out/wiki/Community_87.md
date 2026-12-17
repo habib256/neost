@@ -1,62 +1,63 @@
 # Community 87
 
-> 37 nodes
+> 58 nodes
 
 ## Key Concepts
 
-- **MoiraALU_cpp.h** (42 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **i64** (27 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **NBIT()** (19 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **ZERO()** (17 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **CLIP()** (15 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::shift()** (8 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::execBitFieldEa()** (7 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::addsub()** (6 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::bitfield()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::cmp()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::mulls()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::mullu()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::bcd()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divlu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divs()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::logic()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::muls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::mulu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setMoveFlags()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setUndefinedDIVSL()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setUndefinedDIVUL()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **CARRY()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **MSBIT()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- *... and 12 more nodes in this community*
+- **socket** (20 connections)
+- **threading** (17 connections)
+- **net_gateway80.py** (14 connections) — `tools/net_gateway80.py`
+- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
+- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
+- **main()** (9 connections) — `tools/run_nat_sting.py`
+- **net_localdns.py** (9 connections) — `tools/net_localdns.py`
+- **handle()** (8 connections) — `tools/net_gateway80.py`
+- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
+- **quiet()** (7 connections) — `tools/check_net_helpers.py`
+- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
+- **DnsCases** (6 connections) — `tools/check_net_helpers.py`
+- **build_prg()** (6 connections) — `tools/make_sting_test.py`
+- **GatewayCases** (5 connections) — `tools/check_net_helpers.py`
+- **build_code()** (5 connections) — `tools/make_sting_test.py`
+- **query()** (5 connections) — `tools/check_net_helpers.py`
+- **main()** (5 connections) — `tools/make_sting_test.py`
+- **local_peer()** (5 connections) — `tools/net_gateway80.py`
+- **read_head()** (5 connections) — `tools/net_gateway80.py`
+- **serve()** (5 connections) — `tools/net_gateway80.py`
+- **upstream_address()** (5 connections) — `tools/net_gateway80.py`
+- **upstream_host()** (5 connections) — `tools/net_gateway80.py`
+- **local_peer()** (5 connections) — `tools/net_localdns.py`
+- **ipaddress** (5 connections)
+- **.test_unknown_name_is_nxdomain()** (4 connections) — `tools/check_net_helpers.py`
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (24 shared connections)
-- [Community 112](Community_112.md) (16 shared connections)
-- [Community 98](Community_98.md) (10 shared connections)
-- [Community 16](Community_16.md) (7 shared connections)
-- [Community 26](Community_26.md) (5 shared connections)
-- [Community 350](Community_350.md) (4 shared connections)
-- [Community 215](Community_215.md) (4 shared connections)
-- [Community 284](Community_284.md) (3 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 125](Community_125.md) (2 shared connections)
-- [Community 145](Community_145.md) (2 shared connections)
+- [Community 32](Community_32.md) (20 shared connections)
+- [Community 204](Community_204.md) (7 shared connections)
+- [Community 696](Community_696.md) (5 shared connections)
+- [Community 196](Community_196.md) (5 shared connections)
+- [Community 19](Community_19.md) (4 shared connections)
+- [Community 565](Community_565.md) (4 shared connections)
+- [Community 252](Community_252.md) (3 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 244](Community_244.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraALU_cpp.h`
-- `extern/moira/Moira/MoiraExec_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `tools/check_net_helpers.py`
+- `tools/make_sting_test.py`
+- `tools/net_gateway80.py`
+- `tools/net_localdns.py`
+- `tools/run_nat_sting.py`
 
 ## Audit Trail
 
-- EXTRACTED: 141 (89%)
-- INFERRED: 17 (11%)
+- EXTRACTED: 151 (97%)
+- INFERRED: 5 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

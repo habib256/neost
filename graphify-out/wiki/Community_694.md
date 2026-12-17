@@ -1,28 +1,42 @@
 # Community 694
 
-> 6 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **JoystickMode** (6 connections) — `src/io/Ikbd.hpp`
-- **JOY_AUTO** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_FIRE** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_KEYCODE** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_MONITOR** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_OFF** (1 connections) — `src/io/Ikbd.hpp`
+- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
+- **vector** (7 connections)
+- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
+- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
+- **.sttBytes()** (2 connections) — `src/io/StxImage.hpp`
+- **data** (2 connections) — `src/io/StxImage.hpp`
+- **bytes** (1 connections) — `src/io/StxImage.hpp`
+- **present** (1 connections) — `src/io/StxImage.hpp`
+- **side** (1 connections) — `src/io/StxImage.hpp`
+- **track** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 152](Community_152.md) (2 shared connections)
+- [Community 751](Community_751.md) (1 shared connections)
+- [Community 539](Community_539.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 574](Community_574.md) (1 shared connections)
+- [Community 776](Community_776.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 670](Community_670.md) (1 shared connections)
+- [Community 299](Community_299.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 19 (79%)
+- INFERRED: 5 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

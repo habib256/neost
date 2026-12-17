@@ -4,21 +4,21 @@
 
 ## Key Concepts
 
-- **PrecSave** (5 connections) — `src/io/SoftFloatFpsp.hpp`
-- **mode** (1 connections) — `src/io/SoftFloatFpsp.hpp`
-- **prec** (1 connections) — `src/io/SoftFloatFpsp.hpp`
+- **Accent** (3 connections) — `src/gui/Theme.hpp`
+- **id** (1 connections) — `src/gui/Theme.hpp`
+- **label** (1 connections) — `src/gui/Theme.hpp`
 
 ## Relationships
 
-- [Community 76](Community_76.md) (3 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/SoftFloatFpsp.hpp`
+- `src/gui/Theme.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

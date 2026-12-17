@@ -1,29 +1,29 @@
 # Community 767
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **ComposeStats** (8 connections) — `src/core/HeatMapView.hpp`
-- **missingDetail** (1 connections) — `src/core/HeatMapView.hpp`
-- **pagesSkipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **pageVisits** (1 connections) — `src/core/HeatMapView.hpp`
-- **rowsComposed** (1 connections) — `src/core/HeatMapView.hpp`
-- **stampCells** (1 connections) — `src/core/HeatMapView.hpp`
-- **valueCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **MemInStream** (8 connections) — `src/util/Archive.cpp`
+- **size** (2 connections) — `src/util/Archive.cpp`
+- **ISeekInStream** (1 connections)
+- **data** (1 connections) — `src/util/Archive.cpp`
+- **pos** (1 connections) — `src/util/Archive.cpp`
+- **vt** (1 connections) — `src/util/Archive.cpp`
 
 ## Relationships
 
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 769](Community_769.md) (1 shared connections)
+- [Community 376](Community_376.md) (2 shared connections)
+- [Community 613](Community_613.md) (1 shared connections)
+- [Community 377](Community_377.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/util/Archive.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

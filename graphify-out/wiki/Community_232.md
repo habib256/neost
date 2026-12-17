@@ -1,12 +1,12 @@
 # Community 232
 
-> 54 nodes
+> 57 nodes
 
 ## Key Concepts
 
 - **CLAUDE.md** (43 connections) — `CLAUDE.md`
 - **TODO.md** (43 connections) — `TODO.md`
-- **CHANGELOG.md** (37 connections) — `CHANGELOG.md`
+- **CHANGELOG.md** (38 connections) — `CHANGELOG.md`
 - **README.md** (23 connections) — `README.md`
 - **FALCON_BRINGUP.md** (19 connections) — `docs/FALCON_BRINGUP.md`
 - **TEST_SOFTWARE.md** (19 connections) — `docs/TEST_SOFTWARE.md`
@@ -14,11 +14,11 @@
 - **HATARI_DIVERGENCES.md** (15 connections) — `docs/HATARI_DIVERGENCES.md`
 - **IMPLEMENTED.md** (15 connections) — `docs/IMPLEMENTED.md`
 - **REFERENCE_LADDER.md** (15 connections) — `docs/REFERENCE_LADDER.md`
+- **EXTENSIONS.md** (12 connections) — `docs/EXTENSIONS.md`
 - **WORKSTATION.md** (12 connections) — `docs/WORKSTATION.md`
 - **DEV.md** (11 connections) — `DEV.md`
 - **CASE_STUDIES.md** (11 connections) — `docs/CASE_STUDIES.md`
 - **CYCLE_ACCURACY.md** (11 connections) — `docs/CYCLE_ACCURACY.md`
-- **EXTENSIONS.md** (11 connections) — `docs/EXTENSIONS.md`
 - **STEEM_DIVERGENCES.md** (11 connections) — `docs/STEEM_DIVERGENCES.md`
 - **FX68K_BENCH.md** (10 connections) — `docs/FX68K_BENCH.md`
 - **HARDWARE_SOURCES.md** (10 connections) — `docs/HARDWARE_SOURCES.md`
@@ -29,22 +29,22 @@
 - **HATARI_MAPPING.md** (8 connections) — `docs/HATARI_MAPPING.md`
 - **LLE_HLE.md** (8 connections) — `docs/LLE_HLE.md`
 - **MFP_IACK_MEASUREMENT.md** (8 connections) — `docs/MFP_IACK_MEASUREMENT.md`
-- *... and 29 more nodes in this community*
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 743](Community_743.md) (6 shared connections)
-- [Community 38](Community_38.md) (5 shared connections)
+- [Community 557](Community_557.md) (4 shared connections)
+- [Community 743](Community_743.md) (4 shared connections)
+- [Community 197](Community_197.md) (2 shared connections)
+- [Community 451](Community_451.md) (2 shared connections)
 - [Community 136](Community_136.md) (2 shared connections)
+- [Community 226](Community_226.md) (2 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 400](Community_400.md) (1 shared connections)
 - [Community 502](Community_502.md) (1 shared connections)
 - [Community 765](Community_765.md) (1 shared connections)
 - [Community 567](Community_567.md) (1 shared connections)
-- [Community 197](Community_197.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
 - [Community 788](Community_788.md) (1 shared connections)
-- [Community 140](Community_140.md) (1 shared connections)
 
 ## Source Files
 
@@ -71,7 +71,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 294 (100%)
+- EXTRACTED: 300 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

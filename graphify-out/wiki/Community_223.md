@@ -1,70 +1,71 @@
 # Community 223
 
-> 82 nodes
+> 95 nodes
 
 ## Key Concepts
 
 - **StateSlots.cpp** (47 connections) — `src/gui/StateSlots.cpp`
-- **drawDesktopChrome()** (33 connections) — `src/gui/AppLoop.cpp`
-- **drawMenuBar()** (25 connections) — `src/gui/AppLoop.cpp`
-- **.colorMonitor()** (17 connections) — `src/io/Mfp.hpp`
-- **paletteCommands()** (16 connections) — `src/gui/AppLoop.cpp`
+- **stContentRegion()** (28 connections) — `src/core/Framing.cpp`
+- **.hasNativeFrame()** (21 connections) — `src/core/Shifter.hpp`
+- **.width()** (20 connections) — `src/core/Shifter.hpp`
+- **.height()** (18 connections) — `src/core/Shifter.hpp`
+- **.pixels()** (16 connections) — `src/core/Shifter.hpp`
 - **App** (16 connections)
-- **drawToolbar()** (15 connections) — `src/gui/AppLoop.cpp`
-- **handleQuickState()** (15 connections) — `src/gui/AppLoop.cpp`
 - **string** (15 connections)
-- **loadQuickState()** (13 connections) — `src/gui/AppLoop.cpp`
+- **Machine::finalizeFrame_()** (14 connections) — `src/core/Machine.cpp`
+- **drawStScreen()** (13 connections) — `src/gui/StScreenView.cpp`
 - **noteStateSaved()** (12 connections) — `src/gui/StateSlots.cpp`
-- **saveQuickState()** (11 connections) — `src/gui/AppLoop.cpp`
+- **frameRect()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **GlScreen** (11 connections) — `src/gui/StScreenView.hpp`
 - **stateSlotPath()** (11 connections) — `src/gui/StateSlots.cpp`
-- **centerOnce()** (11 connections) — `src/gui/UiCommon.cpp`
-- **Panel** (10 connections) — `src/gui/Panels.hpp`
-- **showPanel()** (10 connections) — `src/gui/Panels.cpp`
+- **drawStKiosk()** (11 connections) — `src/gui/StScreenView.cpp`
+- **ContentRegion** (10 connections) — `src/core/Framing.hpp`
+- **.desktopMouseMove()** (10 connections) — `src/core/Machine.hpp`
+- **beginDraw()** (10 connections) — `src/gui/AppLoop.cpp`
 - **autoMediaPicture()** (10 connections) — `src/gui/StateSlots.cpp`
 - **writeScreenPng()** (10 connections) — `src/gui/StateSlots.cpp`
+- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
 - **Card** (9 connections) — `src/gui/StateSlots.cpp`
-- **.count()** (9 connections) — `src/core/Rewind.hpp`
-- **toggleDesktopPause()** (8 connections) — `src/gui/AppLoop.cpp`
-- **layouts()** (8 connections) — `src/gui/Panels.cpp`
+- **.desktopMouse_()** (8 connections) — `src/core/Machine.hpp`
+- **.activeWidth()** (8 connections) — `src/core/Shifter.hpp`
 - **mediaPicturePath()** (8 connections) — `src/gui/StateSlots.cpp`
-- **sidecar()** (8 connections) — `src/gui/StateSlots.cpp`
-- **userFileBase()** (8 connections) — `src/gui/StateSlots.cpp`
-- *... and 57 more nodes in this community*
+- *... and 70 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (34 shared connections)
-- [Community 541](Community_541.md) (27 shared connections)
-- [Community 51](Community_51.md) (20 shared connections)
-- [Community 54](Community_54.md) (13 shared connections)
+- [Community 757](Community_757.md) (23 shared connections)
+- [Community 5](Community_5.md) (20 shared connections)
+- [Community 541](Community_541.md) (15 shared connections)
+- [Community 303](Community_303.md) (12 shared connections)
 - [Community 47](Community_47.md) (10 shared connections)
-- [Community 141](Community_141.md) (7 shared connections)
-- [Community 769](Community_769.md) (6 shared connections)
-- [Community 281](Community_281.md) (6 shared connections)
-- [Community 4](Community_4.md) (5 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 633](Community_633.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
+- [Community 405](Community_405.md) (8 shared connections)
+- [Community 298](Community_298.md) (7 shared connections)
+- [Community 505](Community_505.md) (6 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 51](Community_51.md) (4 shared connections)
+- [Community 628](Community_628.md) (4 shared connections)
+- [Community 4](Community_4.md) (4 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Framing.cpp`
+- `src/core/Framing.hpp`
+- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/Rewind.hpp`
+- `src/core/Shifter.hpp`
 - `src/gui/AppLoop.cpp`
-- `src/gui/HelpWindows.cpp`
-- `src/gui/MessagesWindow.cpp`
-- `src/gui/Panels.cpp`
-- `src/gui/Panels.hpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/StScreenView.cpp`
+- `src/gui/StScreenView.hpp`
 - `src/gui/StateSlots.cpp`
-- `src/gui/UiCommon.cpp`
-- `src/gui/WelcomeWindow.cpp`
-- `src/io/Mfp.hpp`
+- `src/headless/Observe.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 229 (65%)
-- INFERRED: 124 (35%)
+- EXTRACTED: 234 (61%)
+- INFERRED: 152 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

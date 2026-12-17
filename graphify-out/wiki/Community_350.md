@@ -1,51 +1,52 @@
 # Community 350
 
-> 16 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
-- **.toInt32Truncated()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **Int** (4 connections) — `extern/moira/Moira/StrWriter.h`
-- **.toInt32()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.Ims()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **.Int()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **divisor** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **quotient** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **rem** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **small** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **unit** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **sz** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **gemdos_asm()** (10 connections) — `tools/run_libretro.py`
+- **case_gemdos_runahead_writes()** (8 connections) — `tools/run_libretro.py`
+- **readback_prg()** (7 connections) — `tools/run_libretro.py`
+- **tree_prg()** (7 connections) — `tools/run_libretro.py`
+- **append_each_prg()** (6 connections) — `tools/run_libretro.py`
+- **build()** (6 connections) — `tools/run_libretro.py`
+- **big_and_small_prg()** (6 connections) — `tools/run_libretro.py`
+- **twonames_prg()** (6 connections) — `tools/run_libretro.py`
+- **case_gemdos_high_byte_names()** (5 connections) — `tools/run_libretro.py`
+- **case_gemdos_keep_nested()** (5 connections) — `tools/run_libretro.py`
+- **case_gemdos_rollback_all_or_nothing()** (5 connections) — `tools/run_libretro.py`
+- **W()** (3 connections) — `tools/run_libretro.py`
+- **readback_mismatches()** (3 connections) — `tools/run_libretro.py`
+- **build()** (3 connections) — `tools/run_libretro.py`
+- **pcrel()** (2 connections) — `tools/run_libretro.py`
+- **check()** (2 connections) — `tools/run_libretro.py`
+- **create_write()** (2 connections) — `tools/run_libretro.py`
+- **build()** (1 connections) — `tools/run_libretro.py`
+- **build()** (1 connections) — `tools/run_libretro.py`
+- **build()** (1 connections) — `tools/run_libretro.py`
+- **Petit assembleur : `build(W, pcrel)` pose les mots, `pcrel(op, label)` un…** (1 connections) — `tools/run_libretro.py`
+- **Sans fin : écrit le compteur d7 dans « CNT », deux Vsync, le relit ; un écart…** (1 connections) — `tools/run_libretro.py`
+- **`rounds` fois, un appel par trame : Dcreate(D), Fcreate(D\\F) + Fwrite +…** (1 connections) — `tools/run_libretro.py`
+- **Anticipation, retour arrière : les écritures des trames défaites sur C: le sont…** (1 connections) — `tools/run_libretro.py`
+- **Comme append_prg, sur chacun des fichiers `names` à chaque trame (« A »×4, « B…** (1 connections) — `tools/run_libretro.py`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 98](Community_98.md) (10 shared connections)
-- [Community 63](Community_63.md) (6 shared connections)
-- [Community 145](Community_145.md) (4 shared connections)
-- [Community 202](Community_202.md) (4 shared connections)
-- [Community 87](Community_87.md) (4 shared connections)
-- [Community 109](Community_109.md) (3 shared connections)
-- [Community 112](Community_112.md) (3 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 215](Community_215.md) (2 shared connections)
-- [Community 2](Community_2.md) (1 shared connections)
-- [Community 287](Community_287.md) (1 shared connections)
+- [Community 646](Community_646.md) (15 shared connections)
+- [Community 23](Community_23.md) (6 shared connections)
+- [Community 100](Community_100.md) (4 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.cpp`
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/Moira/StrWriter.h`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (95%)
-- INFERRED: 3 (5%)
+- EXTRACTED: 54 (86%)
+- INFERRED: 9 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

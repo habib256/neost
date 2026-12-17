@@ -1,61 +1,57 @@
 # Community 452
 
-> 32 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
-- **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
-- **.mouseEvent()** (10 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
-- **.pushRxDelayed()** (9 connections) — `src/io/Ikbd.hpp`
-- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
-- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
-- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
-- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
-- **.readJoystickState()** (6 connections) — `src/io/Ikbd.hpp`
-- **.selectMouseMode()** (6 connections) — `src/io/Ikbd.hpp`
-- **.sendAbsMousePos()** (6 connections) — `src/io/Ikbd.hpp`
-- **.sendAutoJoysticks()** (5 connections) — `src/io/Ikbd.hpp`
-- **.sendOnMouseAction()** (5 connections) — `src/io/Ikbd.hpp`
-- **.statusReply()** (5 connections) — `src/io/Ikbd.hpp`
-- **.effectiveButtons()** (4 connections) — `src/io/Ikbd.hpp`
-- **.lineFree()** (4 connections) — `src/io/Ikbd.hpp`
-- **.sendAutoJoysticksMonitoring()** (4 connections) — `src/io/Ikbd.hpp`
-- **.syncMouseMode()** (4 connections) — `src/io/Ikbd.hpp`
-- **Relecture adversariale pré-release (2026-08-01)** (4 connections) — `CHANGELOG.md`
-- **.stopJoystickSampling()** (3 connections) — `src/io/Ikbd.hpp`
-- **.updateInternalAbsPos()** (3 connections) — `src/io/Ikbd.hpp`
-- **.port0ToJoystick()** (3 connections) — `src/io/Ikbd.hpp`
-- **joyProbe_** (3 connections) — `src/io/Ikbd.hpp`
-- *... and 7 more nodes in this community*
+- **retro_init()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **size** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **systemNeostDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **.setFrameFiberDefault()** (6 connections) — `src/core/Machine.hpp`
+- **orderOptions()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **hasBatteryNvram()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **buildOptions()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_get_memory_data()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **performanceEnabled()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_get_memory_size()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **Comparer les images** (3 connections) — `docs/STEEM_DIVERGENCES.md`
+- **registerDiskControl()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **Mire de timing** (2 connections) — `docs/STEEM_DIVERGENCES.md`
+- **retro_environment_t** (1 connections)
+- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (26 shared connections)
-- [Community 65](Community_65.md) (26 shared connections)
-- [Community 193](Community_193.md) (8 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 438](Community_438.md) (3 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 197](Community_197.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
-- [Community 411](Community_411.md) (1 shared connections)
+- [Community 48](Community_48.md) (16 shared connections)
+- [Community 76](Community_76.md) (15 shared connections)
+- [Community 298](Community_298.md) (4 shared connections)
+- [Community 505](Community_505.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 - [Community 373](Community_373.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
+- [Community 329](Community_329.md) (1 shared connections)
+- [Community 99](Community_99.md) (1 shared connections)
+- [Community 526](Community_526.md) (1 shared connections)
+- [Community 718](Community_718.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `docs/STEEM_DIVERGENCES.md`
+- `src/core/Machine.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 87 (68%)
-- INFERRED: 41 (32%)
+- EXTRACTED: 72 (92%)
+- INFERRED: 6 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

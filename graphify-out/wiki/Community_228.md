@@ -1,6 +1,6 @@
 # Community 228
 
-> 23 nodes
+> 22 nodes
 
 ## Key Concepts
 
@@ -17,38 +17,37 @@
 - **Lzma2Dec_Init()** (5 connections) — `extern/lzma/Lzma2Dec.c`
 - **Lzma2Dec_UpdateState()** (5 connections) — `extern/lzma/Lzma2Dec.c`
 - **LzmaDec_UpdateWithUncompressed()** (5 connections) — `extern/lzma/Lzma2Dec.c`
-- **Delta.c** (5 connections) — `extern/lzma/Delta.c`
-- **Delta_Decode()** (3 connections) — `extern/lzma/Delta.c`
-- **Delta_Encode()** (3 connections) — `extern/lzma/Delta.c`
+- **Lzma2Dec.h** (5 connections) — `extern/lzma/Lzma2Dec.h`
+- **LzmaDec.h** (4 connections) — `extern/lzma/LzmaDec.h`
 - **Lzma2Dec_GetOldProps()** (3 connections) — `extern/lzma/Lzma2Dec.c`
-- **Byte** (3 connections)
-- **Delta.h** (3 connections) — `extern/lzma/Delta.h`
 - **ELzmaFinishMode** (3 connections)
 - **ELzmaStatus** (3 connections)
-- **Delta_Init()** (2 connections) — `extern/lzma/Delta.c`
+- **typedef()** (2 connections) — `extern/lzma/Lzma2Dec.h`
+- **ELzma2ParseStatus** (2 connections) — `extern/lzma/Lzma2Dec.h`
 - **CLzmaDec** (1 connections)
+- **EXTERN_C_BEGIN** (1 connections)
 
 ## Relationships
 
-- [Community 74](Community_74.md) (9 shared connections)
-- [Community 419](Community_419.md) (9 shared connections)
-- [Community 164](Community_164.md) (8 shared connections)
-- [Community 101](Community_101.md) (4 shared connections)
-- [Community 285](Community_285.md) (3 shared connections)
+- [Community 74](Community_74.md) (13 shared connections)
+- [Community 419](Community_419.md) (8 shared connections)
+- [Community 442](Community_442.md) (6 shared connections)
+- [Community 101](Community_101.md) (5 shared connections)
+- [Community 164](Community_164.md) (2 shared connections)
 - [Community 305](Community_305.md) (1 shared connections)
 - [Community 123](Community_123.md) (1 shared connections)
-- [Community 769](Community_769.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
 - `extern/lzma/7zTypes.h`
-- `extern/lzma/Delta.c`
-- `extern/lzma/Delta.h`
 - `extern/lzma/Lzma2Dec.c`
+- `extern/lzma/Lzma2Dec.h`
+- `extern/lzma/LzmaDec.h`
 
 ## Audit Trail
 
-- EXTRACTED: 83 (92%)
+- EXTRACTED: 81 (92%)
 - INFERRED: 7 (8%)
 - AMBIGUOUS: 0 (0%)
 

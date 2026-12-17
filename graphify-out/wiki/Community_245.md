@@ -1,58 +1,56 @@
 # Community 245
 
-> 35 nodes
+> 24 nodes
 
 ## Key Concepts
 
 - **cpu_swap_gate.py** (29 connections) — `tools/cpu_swap_gate.py`
-- **workstation_media.py** (12 connections) — `tools/workstation_media.py`
 - **main()** (11 connections) — `tools/cpu_swap_gate.py`
 - **Scenario** (7 connections) — `tools/cpu_swap_gate.py`
 - **scenarios()** (7 connections) — `tools/cpu_swap_gate.py`
-- **acquire_one()** (6 connections) — `tools/workstation_media.py`
 - **megaste_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
 - **replay_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
-- **acquire()** (6 connections) — `tools/workstation_media.py`
-- **download()** (6 connections) — `tools/workstation_media.py`
-- **validate()** (6 connections) — `tools/workstation_media.py`
 - **collection_scenarios()** (5 connections) — `tools/cpu_swap_gate.py`
 - **run()** (5 connections) — `tools/cpu_swap_gate.py`
-- **Archive** (4 connections) — `tools/workstation_media.py`
 - **assemble_at_speed()** (4 connections) — `tools/cpu_swap_gate.py`
 - **etalon_scenarios()** (4 connections) — `tools/cpu_swap_gate.py`
 - **build()** (4 connections) — `tools/cpu_swap_gate.py`
-- **Path** (4 connections)
 - **__init__()** (3 connections) — `tools/cpu_swap_gate.py`
 - **compare()** (3 connections) — `tools/cpu_swap_gate.py`
 - **build()** (3 connections) — `tools/cpu_swap_gate.py`
 - **self_blit()** (3 connections) — `tools/cpu_swap_gate.py`
 - **suite_of()** (2 connections) — `tools/cpu_swap_gate.py`
-- **dataclasses** (2 connections)
-- **http_client** (2 connections)
-- *... and 10 more nodes in this community*
+- **build()** (1 connections) — `tools/cpu_swap_gate.py`
+- **diag()** (1 connections) — `tools/cpu_swap_gate.py`
+- **build()** (1 connections) — `tools/cpu_swap_gate.py`
+- **Assemble une sonde pour le Mega STE : `move.b #$40,$FF8E0D` (SCU : MFP…** (1 connections) — `tools/cpu_swap_gate.py`
+- **Le blitter écrit sa RAM de demi-teinte ($FF8A00), le CPU la relit, puis le…** (1 connections) — `tools/cpu_swap_gate.py`
+- **(id, statut, empreintes). Statut : 'ok', ou 'skip: …', ou 'error: …'.** (1 connections) — `tools/cpu_swap_gate.py`
+- **None si accord ; sinon la description de la première divergence.** (1 connections) — `tools/cpu_swap_gate.py`
+- **typing** (1 connections)
 
 ## Relationships
 
-- [Community 32](Community_32.md) (14 shared connections)
-- [Community 38](Community_38.md) (4 shared connections)
-- [Community 244](Community_244.md) (3 shared connections)
-- [Community 39](Community_39.md) (3 shared connections)
-- [Community 557](Community_557.md) (3 shared connections)
+- [Community 32](Community_32.md) (7 shared connections)
+- [Community 38](Community_38.md) (5 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
 - [Community 565](Community_565.md) (1 shared connections)
-- [Community 252](Community_252.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 - [Community 181](Community_181.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
 - [Community 3](Community_3.md) (1 shared connections)
+- [Community 65](Community_65.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/cpu_swap_gate.py`
-- `tools/workstation_media.py`
 
 ## Audit Trail
 
-- EXTRACTED: 87 (91%)
-- INFERRED: 9 (9%)
+- EXTRACTED: 58 (87%)
+- INFERRED: 9 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

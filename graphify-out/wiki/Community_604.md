@@ -20,9 +20,10 @@
 
 ## Relationships
 
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
-- [Community 769](Community_769.md) (1 shared connections)
+- [Community 165](Community_165.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 381](Community_381.md) (1 shared connections)
 
 ## Source Files
 

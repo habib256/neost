@@ -26,10 +26,11 @@
 
 ## Relationships
 
-- [Community 101](Community_101.md) (2 shared connections)
 - [Community 83](Community_83.md) (2 shared connections)
-- [Community 769](Community_769.md) (1 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 - [Community 164](Community_164.md) (1 shared connections)
+- [Community 676](Community_676.md) (1 shared connections)
 - [Community 228](Community_228.md) (1 shared connections)
 - [Community 653](Community_653.md) (1 shared connections)
 

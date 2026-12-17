@@ -1,60 +1,63 @@
 # Community 65
 
-> 54 nodes
+> 77 nodes
 
 ## Key Concepts
 
-- **Ikbd.cpp** (91 connections) — `src/io/Ikbd.cpp`
-- **.catchUpCpuTx()** (12 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
-- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
-- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
-- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
-- **.clockSciRx()** (7 connections) — `src/io/Ikbd.hpp`
-- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
-- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onAutoSend()** (7 connections) — `src/io/Ikbd.cpp`
-- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
-- **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
-- **** (5 connections) — `src/io/Ikbd.cpp`
-- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
-- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
-- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
-- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
-- **.ocfTick()** (5 connections) — `src/io/Ikbd.hpp`
-- **.sendAutoInput()** (5 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
-- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
-- **crc32Reset()** (5 connections) — `src/io/Ikbd.cpp`
-- **.advanceTx()** (4 connections) — `src/io/Ikbd.hpp`
-- **.chaosWrite()** (4 connections) — `src/io/Ikbd.hpp`
-- **.exitExeMode()** (4 connections) — `src/io/Ikbd.hpp`
-- *... and 29 more nodes in this community*
+- **run_falcon_demos.py** (35 connections) — `tools/run_falcon_demos.py`
+- **demo_corpus.py** (22 connections) — `tools/demo_corpus.py`
+- **fetch_etalons.py** (13 connections) — `tools/fetch_etalons.py`
+- **workstation_media.py** (12 connections) — `tools/workstation_media.py`
+- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
+- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
+- **extract()** (8 connections) — `tools/demo_corpus.py`
+- **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
+- **fetch()** (7 connections) — `tools/demo_corpus.py`
+- **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
+- **case_relative_open()** (7 connections) — `tools/run_falcon_demos.py`
+- **fetch_corpus()** (7 connections) — `tools/run_falcon_demos.py`
+- **run()** (7 connections) — `tools/run_falcon_demos.py`
+- **run_title()** (7 connections) — `tools/run_falcon_demos.py`
+- **acquire_one()** (6 connections) — `tools/workstation_media.py`
+- **adopt_download()** (6 connections) — `tools/fetch_etalons.py`
+- **acquire()** (6 connections) — `tools/workstation_media.py`
+- **download()** (6 connections) — `tools/workstation_media.py`
+- **validate()** (6 connections) — `tools/workstation_media.py`
+- **urllib_request** (6 connections)
+- **download()** (5 connections) — `tools/demo_corpus.py`
+- **download_zip_member()** (5 connections) — `tools/fetch_etalons.py`
+- **fetch_entry()** (5 connections) — `tools/fetch_etalons.py`
+- **images_in()** (5 connections) — `tools/fetch_etalons.py`
+- **falcon_nvram_hex()** (5 connections) — `tools/run_falcon_demos.py`
+- *... and 52 more nodes in this community*
 
 ## Relationships
 
-- [Community 7](Community_7.md) (44 shared connections)
-- [Community 452](Community_452.md) (26 shared connections)
-- [Community 193](Community_193.md) (17 shared connections)
-- [Community 6](Community_6.md) (12 shared connections)
-- [Community 592](Community_592.md) (7 shared connections)
-- [Community 165](Community_165.md) (5 shared connections)
-- [Community 319](Community_319.md) (5 shared connections)
-- [Community 411](Community_411.md) (4 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 447](Community_447.md) (3 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 373](Community_373.md) (2 shared connections)
+- [Community 32](Community_32.md) (25 shared connections)
+- [Community 38](Community_38.md) (16 shared connections)
+- [Community 557](Community_557.md) (7 shared connections)
+- [Community 100](Community_100.md) (6 shared connections)
+- [Community 565](Community_565.md) (5 shared connections)
+- [Community 244](Community_244.md) (4 shared connections)
+- [Community 696](Community_696.md) (3 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 752](Community_752.md) (2 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 254](Community_254.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `tools/check_fetch_disk.py`
+- `tools/demo_corpus.py`
+- `tools/fetch_etalons.py`
+- `tools/run_falcon_demos.py`
+- `tools/workstation_media.py`
 
 ## Audit Trail
 
-- EXTRACTED: 169 (76%)
-- INFERRED: 54 (24%)
+- EXTRACTED: 198 (97%)
+- INFERRED: 6 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---
