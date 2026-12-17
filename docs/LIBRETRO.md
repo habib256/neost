@@ -72,8 +72,9 @@ DSP, le Crossbar et l'image du VIDEL, dont la taille suit le mode vidéo : la bo
 `retro_serialize_size` réserve l'image la plus grande (2048 × 1024).
 [Guide Falcon030](FALCON_BRINGUP.md#interfaces)
 
-Le 2026-11-25, le module existe : `src/libretro/neost_libretro.cpp`, bâti par
-`-DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON` (cible `neost_libretro`), n'exportant que les 25
+Le module existe depuis le 2026-11-25 : `src/libretro/neost_libretro.cpp`, cible
+`neost_libretro`, bâtie seule par `-DNEOST_LIBRETRO_ONLY=ON` (ou par
+`-DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON` à côté du reste), n'exportant que les 25
 `retro_*`. Son guide d'utilisation est `packaging/libretro/README.md` ; ses shaders sont
 dans `packaging/libretro/shaders/`. Il est jugé sans RetroArch :
 
