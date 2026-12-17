@@ -50,6 +50,13 @@ l'ordre inverse. Version courante : **0.7.8**.
 - Un programme sur C: se joue en netplay : l'état de l'hôte n'est plus refusé parce que
   l'invité range sa copie de C: ailleurs ; les états de la 0.7.8 pris avec un programme ou
   un dossier se reprennent aussi.
+- Windows : l'extraction des archives et la recréation d'une disquette depuis un état
+  n'utilisent plus le mode « x » de fopen, que seul l'UCRT comprend (la chaîne MXE de
+  libretro lie msvcrt) ; deux noms de fichiers de C: qui ne diffèrent que par un caractère
+  accentué de l'Atari ne désignent plus le même fichier ; module construit sans aucun
+  avertissement sur MinGW, Android, iOS et tvOS.
+- Une copie privée interrompue (RetroArch tué pendant la copie d'un dossier) ne laisse plus
+  de dossier `.tmp-N` pour toujours dans les sauvegardes.
 - Brouillons : page pour libretro/docs et message de présentation (`packaging/libretro/`).
 
 ## 0.7.8 — MegaDemo : page web légère et tactile, wakestate du ST au choix (2026-12-17)
