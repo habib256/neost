@@ -39,6 +39,10 @@ le reste est ci-dessous.
    hash signale un arbre de travail modifié, donc un binaire qui n'est PAS celui du tag.
 4. **Écrire l'entrée de release** dans le `CHANGELOG.md` : ce que l'utilisateur gagne,
    pas la liste des commits. Les chantiers datés vivent déjà en dessous.
+   Écrire aussi `docs/release-notes/x.y.z.md` (anglais, le texte de la Release GitHub) et
+   mettre à jour le bandeau du `README.md` (« Latest release **x.y.z** (date) », lien vers
+   ces notes, ligne « x.y.z writes **vNNN save states** »). `check_release.py` échoue tant
+   que le bandeau ne nomme pas la dernière release du CHANGELOG ou que les notes manquent.
 5. **`python3 tools/run_all.py --tier full`** — vert, sur un poste au repos. Le palier
    `full` porte les étalons pixel : c'est le seul qui interdit de publier une régression
    de rendu. **Les six tests BLiTTER de Cyprian doivent y être verts, pas « NON
@@ -128,7 +132,7 @@ Les dossiers des versions 0.6.1 à 0.7.2 figurent dans [l’archive des publicat
 
 | Contrôle | Ce qu'il garde |
 |---|---|
-| `tools/check_release.py` | les trois numéros de version disent la même chose ; aucun numéro sauté en silence |
+| `tools/check_release.py` | les trois numéros de version disent la même chose ; aucun numéro sauté en silence ; le bandeau du README et `docs/release-notes/` suivent la dernière release |
 | `tools/check_licenses.py` | tout composant livré est nommé avec sa licence, README **et** `THIRD-PARTY.txt` |
 | `tools/check_doc_claims.py` | les chiffres cités dans la doc se recomptent |
 | `tools/check_doc_anchors.py` | les symboles cités existent encore |

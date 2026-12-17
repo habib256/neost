@@ -23,7 +23,7 @@ macOS · Windows · Linux · Raspberry Pi · Android · WebAssembly · libretro 
 [Bundled disks](#bundled-disks) · [Controls](#using-it) · [Build it](#build-it) ·
 [Documentation](#documentation)**
 
-> Latest release **0.7.7** (14 December 2026): [What's new](docs/release-notes/0.7.7.md) ·
+> Latest release **0.7.8** (17 December 2026): [What's new](docs/release-notes/0.7.8.md) ·
 > [Downloads and checksums](https://github.com/habib256/neost/releases/latest) ·
 > [`CHANGELOG.md`](CHANGELOG.md)
 
@@ -492,7 +492,7 @@ cmake --build build-libretro -j --target neost_libretro
 - The ST, Mega ST, STE and Mega STE run on Dirk W. Hoffmann's Moira 6.0b1 68000
   interpreter; the TT030 and Falcon030 on its 68030.
   [Migration and verification results](docs/MIGRATION_MOIRA_070.md)
-- 0.7.7 writes **v100 save states**. Use the same ROM and media as the original session when loading older states.
+- 0.7.8 writes **v100 save states**. Use the same ROM and media as the original session when loading older states.
 - macOS and Linux are the development platforms; the Windows package is verified in CI
   only, the Android package under QEMU only.
 - What is open is listed, not hidden: [`TODO.md`](TODO.md) and

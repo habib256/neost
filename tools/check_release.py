@@ -9,11 +9,15 @@
 #  est une variable de CACHE CMake : après un bump, sans `-DNEOST_VERSION_STR=<ver>`,
 #  `--version` MENT — c'est écrit dans CLAUDE.md, et ça ne s'attrapait qu'à l'œil).
 #
-#  Ce contrôle vérifie trois égalités, et rien d'autre :
+#  Ce contrôle vérifie, et rien d'autre :
 #    1. CMakeLists `project(... VERSION x.y.z)` == « Version courante » du CHANGELOG ;
 #    2. == la plus récente en-tête de release du CHANGELOG (`## x.y.z — …`) ;
 #    3. les releases du CHANGELOG ne SAUTENT pas de numéro de patch sans qu'une
-#       ligne de la section « Numéros sautés » le justifie.
+#       ligne de la section « Numéros sautés » le justifie ;
+#    4. le bandeau du README (« Latest release **x.y.z** (date) », ses notes et la
+#       ligne des états sauvegardés) nomme cette dernière release, et
+#       docs/release-notes/x.y.z.md existe (le bandeau annonçait encore la 0.7.7
+#       au lendemain de la 0.7.8).
 #
 #  Il ne pose PAS de tag et ne publie rien : taguer est une décision de mainteneur.
 #  Il garantit seulement qu'au moment de la poser, elle porte sur des chiffres qui
@@ -32,6 +36,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CMAKE = ROOT / "CMakeLists.txt"
 CHANGELOG = ROOT / "CHANGELOG.md"
+README = ROOT / "README.md"
+NOTES = ROOT / "docs" / "release-notes"
 
 REL_HEADING = re.compile(r"^## (\d+\.\d+(?:\.\d+)?)\b", re.M)
 
@@ -54,6 +60,37 @@ def undocumented(holes: list[str], chlog: str) -> list[str]:
     end = chlog.find("\n## ", start + len(SKIPPED_TITLE))
     section = chlog[start:end if end >= 0 else len(chlog)]
     return [h for h in holes if not re.search(r"(?<![\d.])" + re.escape(h) + r"(?![\d])", section)]
+
+
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August",
+          "September", "October", "November", "December")
+
+
+def readme_errors(readme: str, top: str, date: str | None, notes: set[str]) -> list[str]:
+    """Écarts du bandeau du README avec la dernière release du CHANGELOG.
+
+    `date` est la date ISO de l'en-tête du CHANGELOG (None si elle n'en porte pas) ;
+    `notes` les noms de fichiers de docs/release-notes/."""
+    errors = []
+    m = re.search(r"Latest release \*\*(\d+\.\d+(?:\.\d+)?)\*\*(?: \(([^)]*)\))?", readme)
+    if not m:
+        return ["README.md : bandeau « Latest release **x.y.z** » INTROUVABLE"]
+    if m.group(1) != top:
+        errors.append(f"README.md annonce la release {m.group(1)}, la dernière du CHANGELOG est {top}")
+    if date and m.group(2) is not None:
+        y, mo, d = (int(x) for x in date.split("-"))
+        want = f"{d} {MONTHS[mo - 1]} {y}"
+        if m.group(2) != want:
+            errors.append(f"README.md date la release du « {m.group(2)} », le CHANGELOG du {want}")
+    link = re.search(r"\]\(docs/release-notes/([^)]+)\.md\)", readme[m.end():m.end() + 400])
+    if not link or link.group(1) != top:
+        errors.append(f"README.md : le bandeau doit renvoyer à docs/release-notes/{top}.md")
+    if f"{top}.md" not in notes:
+        errors.append(f"docs/release-notes/{top}.md MANQUE (notes de la release, en anglais)")
+    states = re.search(r"^- (\d+\.\d+(?:\.\d+)?) writes \*\*v\d+ save states\*\*", readme, re.M)
+    if states and states.group(1) != top:
+        errors.append(f"README.md : « {states.group(1)} writes … save states » ne nomme pas {top}")
+    return errors
 
 
 def main() -> int:
@@ -96,6 +133,12 @@ def main() -> int:
         errors.append(f"CMakeLists dit {cmake_ver}, le CHANGELOG dit « Version courante {chlog_cur} »")
     if cmake_ver != top:
         errors.append(f"CMakeLists dit {cmake_ver}, la dernière release du CHANGELOG est {top}")
+
+    head = re.search(r"^## " + re.escape(top) + r" — .*\((\d{4}-\d{2}-\d{2})\)\s*$", chlog, re.M)
+    if README.exists():
+        notes = {p.name for p in NOTES.glob("*.md")} if NOTES.is_dir() else set()
+        errors += readme_errors(README.read_text(encoding="utf-8"), top,
+                                head.group(1) if head else None, notes)
 
     # L'APK Android annonce sa version à part (packaging/android/app/build.gradle) : elle
     # était restée à 0.6 pendant quatre releases, sans que rien ne le signale.
