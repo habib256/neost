@@ -51,6 +51,10 @@ src/
                             règle pour le kiosk, la fenêtre bureau et le plein écran WASM.
     BitmapView.{hpp,cpp}    Mémoire lue en plans ST (1/2/4) → ARGB, pour l'explorateur de
                             bitmaps du débogueur ; testé dans neost-selftest.
+    PaintModel.{hpp,cpp}    Éditeur de dessin : pixels posés en plans entrelacés, outils,
+                            traits (adresse, avant, après), annuler et rétablir sans écraser
+                            ce que la machine a changé ; BusMemory = Bus::peekMapped8 et
+                            Bus::pokeRam8 (RAM seule), caches vidés une fois par lot.
     Machine.{hpp,cpp}       Assemble tout + runFrame() événementiel.
     Scheduler.hpp           Ordonnanceur d'événements datés (cycles).
     Tracer.{hpp,cpp}        Trace d'instructions/IRQ.  Symbols.{hpp,cpp} : .sym / TOS $601A.
@@ -96,6 +100,9 @@ src/
     KioskMenu.{hpp,cpp}     Menu plein écran de la borne + scrutations (jeux, dossiers).
     DebugWindows.{hpp,cpp}  Hexa, CPU, joystick, débogueur, explorateur de bitmaps
                             (décodage dans core/BitmapView, lecture par Bus::peekMapped8).
+    PaintEditor.{hpp,cpp}   Tools › Paint editor, sur core/PaintModel. Écrit entre deux
+                            trames, pendant le dessin de l'interface ; à l'arrêt, repeint la
+                            dernière trame (paintScreenPreview, appelé par beginDraw).
     Theme.{hpp,cpp}         Couleurs, accents, échelle et briques communes (pastille, voyant, infobulle).
     Panels.{hpp,cpp}        Liste unique des fenêtres : menu Window, palette de commandes, dispositions.
     InfoWindows.hpp         Fenêtres ROMs, Emulation levels, Thank you, About, raccourcis ; palette.
@@ -835,6 +842,46 @@ appelle ses rappels perd Maj et Ctrl. Le dernier PC d'une cellule touchée avant
 l'allocation de la couche détail est inconnu (pas `$000000`). La copie figée et la carte
 vivante partagent leur époque : la liste des plus sollicitées se remet à zéro au gel et
 au dégel. Ce qui reste ouvert : `TODO.md`, items « Carte de chaleur ».
+
+## Éditeur de dessin (`core/PaintModel`, `gui/PaintEditor`)
+
+*Tools › Paint editor* écrit dans la RAM de l'Atari. Règles :
+
+- **Écriture.** `Bus::pokeRam8`, pendant de `peekMapped8` : ST-RAM décodée par la MMU, TT-RAM ;
+  jamais la ROM, la cartouche, un registre, la mémoire d'une carte graphique ni un trou
+  (`Bus::ramAt` le dit à la fenêtre, qui voile ces rangées). Pas de carte de chaleur, pas
+  d'attente. `BusMemory` vide les caches avant la première écriture d'un lot, avec la règle
+  de `GemdosHd::flushCache` : 68030 vidé, cache de 16 Ko du Mega STE vidé comme avant un DMA
+  disque (`Fdc::fifoPush`). Le 68040 de Moira est cohérent sans cela.
+- **Quand.** Pendant le dessin de l'interface, entre deux `runFrame`, comme toute action du
+  bureau. Rien n'est écrit si l'on ne dessine pas ; fenêtre fermée, rien ne tourne
+  (`paintScreenPreview` rend `nullptr` sur une liste vide).
+- **À l'arrêt.** La trame affichée n'est refaite que par `runFrame`. `paintScreenPreview` la
+  recopie (dans l'interface, pas dans le Shifter) et repeint chaque groupe de 16 pixels touché
+  depuis la pause, à `activeLeft() + x`, `activeTop() + y`, seulement si la trame montrait
+  pixel pour pixel son ancien contenu avec la palette du moment. Bordure ouverte, défilement
+  fin du STE, autre tampon ou raster : le groupe attend la reprise et la fenêtre le dit. La
+  copie tombe dès que l'horloge de la machine bouge (reprise, pas à pas) ou que `Machine::timeline`
+  change.
+- **Adresse.** « Follow screen » lit `$FF8201/03/0D` et la résolution (`screenBitmapLayout`,
+  comme le Bitmap explorer) ; « Lock address » garde adresse, plans, largeur et hauteur. Un
+  tracé fige son image à son début ; un changement de résolution l'arrête là. La base qui
+  change trois fois en 100 trames entre deux adresses est signalée comme double tampon.
+- **Palette.** `Shifter::paletteChangedInDisplay` rejoue les écritures palette datées de la
+  dernière trame (`colorWrites_`, depuis `frameStartPalette_`) et ne retient que celles qui
+  changent une valeur pendant les lignes affichées ; l'avertissement dure 100 trames.
+- **Annuler.** Un trait = les octets changés (adresse, avant, après). Annuler ne remet un octet
+  que s'il vaut encore l'« après » (rétablir : l'« avant ») ; sinon il reste et la fenêtre le
+  compte. Historique : 256 traits ou 2²⁰ octets. `Machine::timeline` (reset, mise sous tension,
+  reconfiguration, reprise d'état, retour arrière) et un autre modèle ou une autre taille de
+  RAM le vident.
+- **Clavier.** Fenêtre au premier plan : `SetNextFrameWantCaptureKeyboard`, donc aucune touche
+  ne part à l'Atari (`InputCallbacks`) ; lettres d'outils, Ctrl ou Cmd+Z, Ctrl ou Cmd+Maj+Z, Échap.
+  Sans le focus, la fenêtre ne lit aucune touche.
+- **Tests.** `tests/paint_model_logic.cpp` (neost-selftest) ; parcours `paint-editor` de
+  `tools/run_gui_windows.py` (`--only paint-editor`) : trait tiré à la souris simulée, RAM et
+  écran relus à l'arrêt puis après la reprise, annuler, rétablir, touches, verrou, bouton du
+  Bitmap explorer, reset.
 
 ## Référence d’implémentation : composant NeoST ↔ Hatari
 

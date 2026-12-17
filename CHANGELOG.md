@@ -8,6 +8,19 @@ l'ordre inverse. Version courante : **0.7.8**.
 
 ## 0.7.9 — En préparation
 
+Interface :
+
+- **Paint editor** (*Tools*). Dessiner directement dans la RAM de l'Atari, le trait aussitôt à
+  l'écran : ST, Mega ST, STE et Mega STE, dans les trois résolutions. Crayon, gomme, ligne,
+  rectangle vide ou plein, remplissage, pipette ; couleur du bouton gauche et du bouton droit,
+  palette du moment, taille 1 à 8 ; zoom à la molette sous le pointeur, *Fit*, grille avec une
+  ligne tous les 16 pixels ; annuler et rétablir (Ctrl+Z, Ctrl+Maj+Z, Cmd sur Mac) sans écraser
+  ce que le programme a changé depuis. *Pause/Run* : à l'arrêt, l'écran montre les traits.
+  *Follow screen* ou *Lock address* ; un double tampon et des couleurs changées pendant l'image
+  sont signalés. Seule la RAM change : ROM, cartouche, registres et trous restent tels quels.
+  Les lettres d'outils ne servent que fenêtre au premier plan et ne partent jamais à l'Atari.
+  Le *Bitmap explorer* reste en lecture seule et ouvre l'éditeur à son adresse.
+
 Cœur libretro :
 
 - **Prêt pour la chaîne de libretro.** `.gitlab-ci.yml` sur les modèles CMake de

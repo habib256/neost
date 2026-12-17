@@ -203,6 +203,12 @@ single-stepping, symbols (`.sym` or straight out of a TOS executable), annotated
 disassembly, live registers and chip state, and a **memory heatmap** of what the CPU
 reads, writes and runs and what the blitter and DMA touch.
 
+**You can draw on it.** *Tools › Paint editor* paints straight into the Atari's memory, in
+any of the three ST and STE resolutions: pencil, eraser, line, rectangle, fill and colour
+picker, with the current palette, zoom, grid and undo. Pause the machine to draw on a still
+picture; the screen shows your strokes at once. Only RAM is ever changed. TT and Falcon
+come later.
+
 **Deterministic and scriptable.** `neost-headless` replays a boot identically, with
 traces and screenshots. Its `--server` mode lets an external program — a test harness, an
 MCP server — drive the machine over stdin/stdout, with memory probes

@@ -108,6 +108,7 @@ struct PaintState {
     float scale = 1.0f;
     int hoverX = -1, hoverY = -1;
     bool nonRam = false;
+    std::string status = "x 0";                // ligne d'état de la trame précédente (sa hauteur)
 };
 PaintState P;
 
@@ -224,9 +225,11 @@ void checkOwner(Machine& m) {
 // ---- Petites briques d'interface ---------------------------------------------------------
 
 // Sur la même ligne si l'élément suivant (largeur w) y tient, sinon à la ligne.
-void flow(float w) {
+bool flow(float w) {
     const float right = ImGui::GetWindowPos().x + ImGui::GetWindowContentRegionMax().x;
-    if (ImGui::GetItemRectMax().x + ImGui::GetStyle().ItemSpacing.x + w <= right) ImGui::SameLine();
+    if (ImGui::GetItemRectMax().x + ImGui::GetStyle().ItemSpacing.x + w > right) return false;
+    ImGui::SameLine();
+    return true;
 }
 float buttonWidth(const char* label) {
     return ImGui::CalcTextSize(label, nullptr, true).x + ImGui::GetStyle().FramePadding.x * 2.0f;
@@ -265,8 +268,7 @@ void drawToolbar(App& A, Machine& m, const Surface& s, bool drawable) {
     ImGui::BeginDisabled(!drawable);
     for (int t = 0; t < kToolCount; ++t) {
         ImGui::PushID(t);
-        flow(buttonWidth(kTools[t].icon) + (t == 0 ? ImGui::GetStyle().ItemSpacing.x : 0.0f));
-        if (t == 0 && ImGui::GetCursorPosX() > ImGui::GetStyle().WindowPadding.x + 1.0f)
+        if (flow(buttonWidth(kTools[t].icon) + (t == 0 ? ImGui::GetStyle().ItemSpacing.x : 0.0f)) && t == 0)
             ImGui::SetCursorPosX(ImGui::GetCursorPosX() + ImGui::GetStyle().ItemSpacing.x);
         if (toggleButton((std::string(kTools[t].icon) + "##" + kTools[t].name).c_str(), P.tool == t, kTools[t].tip)
             && !P.drawing) {
@@ -334,8 +336,8 @@ void drawColorLine(const Machine& m, int planes) {
         // Valeur du registre $FF8240 + 2i : 3 bits par canal sur ST, 4 sur STE.
         std::snprintf(text, sizeof text, "%s %u  $%03X", b ? "Right" : "Left", i, unsigned(m.shifter.palette[i & 15] & 0xFFF));
         const float w = ImGui::GetFrameHeight() * 0.7f + ImGui::GetStyle().ItemInnerSpacing.x + ImGui::CalcTextSize(text).x;
-        if (b) flow(w + ImGui::GetStyle().ItemSpacing.x * 2);
-        if (b) ImGui::SetCursorPosX(ImGui::GetCursorPosX() + ImGui::GetStyle().ItemSpacing.x * 2);
+        if (b && flow(w + ImGui::GetStyle().ItemSpacing.x * 2))
+            ImGui::SetCursorPosX(ImGui::GetCursorPosX() + ImGui::GetStyle().ItemSpacing.x * 2);
         const float sz = ImGui::GetFrameHeight() * 0.7f;
         const ImVec2 p0 = ImGui::GetCursorScreenPos();
         const float dy = (ImGui::GetTextLineHeight() - sz) * 0.5f;
@@ -360,10 +362,12 @@ void drawAddressRow(Machine& m, const Surface& s) {
     char geo[64];
     std::snprintf(geo, sizeof geo, "%d x %d, %d plane%s", s.width, s.height, s.planes, s.planes > 1 ? "s" : "");
     if (P.follow) {
-        char text[96];
-        std::snprintf(text, sizeof text, "$%0*X  %s", aw, unsigned(s.base), geo);
+        char text[16];
+        std::snprintf(text, sizeof text, "$%0*X", aw, unsigned(s.base));
         flow(ImGui::CalcTextSize(text).x);
         ImGui::TextDisabled("%s", text);
+        flow(ImGui::CalcTextSize(geo).x);
+        ImGui::TextDisabled("%s", geo);
         return;
     }
     const float w = ImGui::CalcTextSize("00000000").x + ImGui::GetStyle().FramePadding.x * 2.0f;
@@ -580,8 +584,12 @@ void drawShapePreview(ImDrawList* dl, const ImVec2& o, float sc) {
 }
 
 void drawCanvas(App& A, Machine& m, const Surface& s, bool drawable) {
-    const float statusH = ImGui::GetTextLineHeightWithSpacing() + ImGui::GetStyle().ItemSpacing.y;
-    ImGui::BeginChild("##paintview", ImVec2(0, -statusH), true,
+    // Place de la ligne d'état, repliée à la largeur de la fenêtre (texte de la trame précédente).
+    const float statusH = ImGui::CalcTextSize(P.status.c_str(), nullptr, false, ImGui::GetContentRegionAvail().x).y
+                        + ImGui::GetStyle().ItemSpacing.y * 2.0f;
+    // Toujours une vue utilisable : dans une fenêtre basse, la fenêtre défile plutôt que d'écraser l'image.
+    const float viewH = std::max(ImGui::GetContentRegionAvail().y - statusH, ImGui::GetFontSize() * 12.0f);
+    ImGui::BeginChild("##paintview", ImVec2(0, viewH), true,
                       ImGuiWindowFlags_HorizontalScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
     const ImVec2 avail = ImGui::GetContentRegionAvail();
     ImGuiIO& io = ImGui::GetIO();
@@ -662,19 +670,26 @@ void drawCanvas(App& A, Machine& m, const Surface& s, bool drawable) {
     }
     ImGui::EndChild();
 
-    // Ligne d'état : position, mot, index.
+    // Ligne d'état : position, mot, index ; repliée dans une fenêtre étroite.
+    char line[96];
     if (P.hoverX >= 0) {
         GuiMemory mem(m, false);
         Stroke none;
         const int v = Canvas(mem, s, none).pixel(P.hoverX, P.hoverY);
         const int aw = m.bus.addressMask() > 0xFFFFFFu ? 8 : 6;
-        if (v >= 0)
-            ImGui::Text("x %d  y %d   word $%0*X   colour %d", P.hoverX, P.hoverY, aw, unsigned(wordAddress(s, P.hoverX, P.hoverY)), v);
-        else
-            ImGui::Text("x %d  y %d   word $%0*X   not mapped", P.hoverX, P.hoverY, aw, unsigned(wordAddress(s, P.hoverX, P.hoverY)));
+        char what[24];
+        if (v >= 0) std::snprintf(what, sizeof what, "colour %d", v);
+        else std::snprintf(what, sizeof what, "not mapped");
+        std::snprintf(line, sizeof line, "x %d  y %d   word $%0*X   %s", P.hoverX, P.hoverY, aw,
+                      unsigned(wordAddress(s, P.hoverX, P.hoverY)), what);
+        P.status = line;
+        ImGui::TextWrapped("%s", line);
     } else {
-        ImGui::TextDisabled(drawable ? "Left button: left colour. Right button: right colour. Middle: move."
-                                     : "Nothing to draw on here.");
+        P.status = drawable ? "Left button: left colour. Right button: right colour. Middle: move."
+                            : "Nothing to draw on here.";
+        ImGui::PushStyleColor(ImGuiCol_Text, theme::palette().dim);
+        ImGui::TextWrapped("%s", P.status.c_str());
+        ImGui::PopStyleColor();
     }
 }
 

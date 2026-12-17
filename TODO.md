@@ -874,11 +874,13 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
 
 ### Prochains chantiers de l'interface *(auteur, 2026-12-17, dans cet ordre)*
 
-- **Paint editor** · P1 ⭘ — fenêtre *Tools › Paint editor* : dessiner directement dans la RAM de l'Atari. Première version
-  sur ST et STE, trois résolutions : crayon, gomme, ligne, rectangle, remplissage, pipette, annuler et rétablir, zoom,
-  grille, palette du moment, pause, adresse verrouillable, avertissement si les couleurs changent en cours d'image.
-  *Bitmap explorer* reste en lecture seule, avec un bouton qui ouvre l'éditeur à son adresse. Ensuite : TT et Falcon,
-  copier-coller, motifs, texte, fichiers Degas et NEOchrome.
+- **Paint editor, suite** · P2 ⭘ — la première version (ST et STE, trois résolutions) est faite
+  (→ [DEV § Éditeur de dessin](DEV.md#éditeur-de-dessin-corepaintmodel-guipainteditor)). Reste : (1) TT et
+  Falcon dans la fenêtre — le modèle pose déjà 8 plans et 16 bits ; manquent la palette TT ou VIDEL de la
+  vue et l'aperçu à l'arrêt sur une image native ; (2) aperçu à l'arrêt des trames truquées (bordure
+  ouverte, défilement fin du STE, raster) : aujourd'hui le groupe attend la reprise ; (3) suivre la base
+  de la trame affichée plutôt que le registre `$FF8201`, pour un double tampon ; (4) copier-coller,
+  motifs, ellipse, texte ; (5) fichiers Degas (.PI1-3) et NEOchrome (.NEO), ouvrir et enregistrer.
 - **Workstation installable depuis l'application** · P1 ⭘ — dans un paquet, la fenêtre *Install Workstation* demande une
   commande du dossier source, avec Python et mtools : sans issue pour qui a téléchargé NeoST. (1) Bouton **Install** sans
   terminal : un disque de départ livré dans le paquet, comme `ocean.img.gz` sur la page web (licences dans
