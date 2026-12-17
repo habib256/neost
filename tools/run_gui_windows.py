@@ -5,7 +5,7 @@ Le harnais --heat-at clique chaque élément à sa place, par son libellé ; un 
 script. Vérifie donc qu'une action trouvée a son effet : la ROM choisie est chargée, un niveau basculé propose
 le retour, un accent change sans casser la trame.
 
-  python3 tools/run_gui_windows.py [build/neost]
+  python3 tools/run_gui_windows.py [build/neost] [--only NOM]
 
 (c) 2026 VERHILLE Arnaud — projet NeoST. Outil de test (domaine public).
 """
@@ -41,6 +41,8 @@ def wake_setting(reopen=False):
 
 
 OPEN_PADLOCK = "Disk Library>\uf3c1###WriteProtect"
+# Éditeur de dessin : le pointeur au départ du trait, en haut à gauche du centre de l'image.
+PAINT_SEEK = ["item Paint editor>##canvas", "wait 2", "drag middle -100 -60 5", "wait 2"]
 CLOSED_PADLOCK = "Disk Library>\uf023###WriteProtect"
 CASES = {
     # nom : (ROM de départ, commandes, textes attendus sur stderr, textes interdits)
@@ -188,6 +190,25 @@ CASES = {
                                        + ["wait 40"],
                                        ["slot 3 needs another setup", "[statusbar] wakestate WS3"],
                                        ["[statusbar] wakestate WS2"]),
+    # Éditeur de dessin : à l'arrêt, une ligne tracée à la souris simulée change la RAM et l'image montrée ;
+    # annuler, rétablir, raccourcis gardés hors de l'Atari, adresse verrouillée, reprise, puis reset qui vide
+    # l'historique. Les valeurs sont vérifiées par paint_checks.
+    "paint-editor": (["wait 400"] + palette("open paint editor") + ["wait 10"]
+                     + click("Paint editor>*##pause") + ["wait 4"] + click("Paint editor>*##line")
+                     # Le pointeur va à la fin du futur trait sans dessiner (bouton du milieu) : couleur d'avant.
+                     # Loin du centre, où le pointeur de GEM repeint son fond à la reprise.
+                     + PAINT_SEEK + ["drag middle 60 0 10", "wait 3", "state paint-before"]
+                     + PAINT_SEEK + ["drag left 60 0 10", "wait 4", "state paint-line",
+                                     "key ctrl+z", "wait 4", "state paint-undone", "key ctrl+shift+z", "wait 4",
+                                     "state paint-redone", "key p", "wait 3", "state paint-key"]
+                     + click("Paint editor>Lock address") + ["state paint-locked"]
+                     + click("Paint editor>*##pause") + ["wait 30"]
+                     + PAINT_SEEK + ["drag middle 60 0 10", "wait 3", "state paint-running"]
+                     + palette("open bitmap explorer") + ["key l", "wait 3", "state paint-unfocused"]
+                     + click("Bitmap explorer>*Open in Paint editor") + ["wait 6", "state paint-from-bitmap"]
+                     + palette("reset button") + ["wait 20", "state paint-reset"],
+                     ["[paint] stroke line:", "[paint] undo: ", "[paint] redo: ", "[paint] lock $",
+                      "[paint] open at $", "History cleared"], []),
 }
 # Cas lancés sur une autre ROM ou avec une variable d'environnement.
 CASE_ROM = {name: "roms/etos192uk.img" for name in ("wakestate-st", "wakestate-ws1", "wakestate-config", "wakestate-state",
@@ -199,7 +220,7 @@ CASE_CFG = {"wakestate-ste": "machine=ste\nuiVersion=5\n", "wakestate-ste-page":
             "wakestate-tos-st-page": "machine=ste\nuiVersion=5\n",
             "wakestate-switch-keeps-setting": "machine=ste\nuiVersion=5\n"}
 # Trames émulées, en temps réel : les parcours longs d'abord nommés, 420 pour les autres.
-FRAMES = {"rewind-timeline": 700, "wakestate-state": 900, "wakestate-rewind-reset": 1300, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
+FRAMES = {"paint-editor": 900, "rewind-timeline": 700, "wakestate-state": 900, "wakestate-rewind-reset": 1300, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
           "record-video": 520, "game-setup": 650, "saved-game-setup": 520, "mounted-media-lock": 520,
           # Le rendu logiciel sous Xvfb peut présenter moins de trames que l’Atari en 4K.
           "interface-zoom": 1200}
@@ -275,6 +296,8 @@ def run(gui, name, commands, expected, forbidden):
         video = videos[0].read_bytes() if len(videos) == 1 else b""
         states = sorted(p.name for p in Path(tmp).glob("neost-harness/states/*"))
     log = done.stderr + done.stdout
+    if os.environ.get("NEOST_GUI_LOG_DIR"):                 # journal complet de chaque parcours, pour enquêter
+        (Path(os.environ["NEOST_GUI_LOG_DIR"]) / f"{name}.log").write_text(log)
     errors = [l for l in log.splitlines() if "FAILED" in l and not any(e in l for e in EXPECTED_FAILED)]
     if "[harness] offscreen rendering, virtual audio" not in log:
         errors.append("le harnais n'a pas activé le rendu hors écran")
@@ -297,8 +320,61 @@ def run(gui, name, commands, expected, forbidden):
         elif video.count(b"\xff\xd8\xff") < int.from_bytes(video[48:52], "little") // 2 or video.count(b"\xff\xd8\xff") < 30:
             errors.append("AVI presque sans image")
     errors += [f"présent : {t}" for t in forbidden if t in log]
+    if name == "paint-editor":
+        errors += paint_checks(log)
     print(("ÉCHEC " if errors else "OK    ") + name + "".join(f"\n      {e}" for e in errors[:6]))
     return not errors
+
+
+def paint_states(log):
+    """Lignes « [paint] state TAG: clé=valeur … » du harnais, par étiquette."""
+    states = {}
+    for tag, rest in re.findall(r"\[paint\] state (\S+): (.*)", log):
+        states[tag] = dict(kv.split("=", 1) for kv in rest.split() if "=" in kv)
+    return states
+
+
+def paint_checks(log):
+    """Le trait est en RAM et à l'écran, il s'annule et revient ; les touches ne partent pas à l'Atari."""
+    st = paint_states(log)
+    want = ["paint-before", "paint-line", "paint-undone", "paint-redone", "paint-key", "paint-locked",
+            "paint-running", "paint-unfocused", "paint-from-bitmap", "paint-reset"]
+    missing = [t for t in want if t not in st]
+    if missing:
+        return [f"états absents : {missing}"]
+    e = []
+    before, line, undone, redone = st["paint-before"], st["paint-line"], st["paint-undone"], st["paint-redone"]
+    if before["paused"] != "1" or line["paused"] != "1":
+        e.append("la machine n'était pas à l'arrêt pendant le tracé")
+    if before["hover"] != line["hover"] or before["hover"].startswith("-1"):
+        e.append(f"pointeur hors de l'image ou déplacé : {before['hover']} / {line['hover']}")
+    if line["px"] != line["colors"].split("/")[0] or line["px"] == before["px"]:
+        e.append(f"RAM : pixel {line['px']} après le trait (avant {before['px']}, couleur {line['colors']})")
+    if line["undo"] != "1":
+        e.append(f"trait non noté : undo={line['undo']}")
+    if line["shown"] != line["argb"] or line["preview"].split("/")[0] == "0":
+        e.append(f"écran à l'arrêt : {line['shown']} au lieu de {line['argb']} (aperçu {line['preview']})")
+    if undone["px"] != before["px"] or undone["redo"] != "1" or undone["shown"] != before["shown"]:
+        e.append(f"annuler : pixel {undone['px']} (attendu {before['px']}), écran {undone['shown']}")
+    if redone["px"] != line["px"] or redone["undo"] != "1" or redone["shown"] != line["argb"]:
+        e.append(f"rétablir : pixel {redone['px']}, écran {redone['shown']}")
+    key = st["paint-key"]
+    if key["tool"] != "pencil" or key["stkeys"] != redone["stkeys"]:
+        e.append(f"touche P : outil {key['tool']}, touches Atari {redone['stkeys']} -> {key['stkeys']}")
+    if st["paint-locked"]["follow"] != "0":
+        e.append("adresse non verrouillée")
+    run = st["paint-running"]
+    if run["paused"] != "0" or run["shown"] != line["argb"] or run["px"] != line["px"]:
+        e.append(f"après la reprise : écran {run['shown']}, pixel {run['px']}")
+    unf = st["paint-unfocused"]
+    if unf["tool"] != "pencil" or int(unf["stkeys"]) <= int(run["stkeys"]):
+        e.append(f"fenêtre sans le focus : outil {unf['tool']}, touches Atari {run['stkeys']} -> {unf['stkeys']}")
+    fb = st["paint-from-bitmap"]
+    if fb["follow"] != "1" or fb["open"] != "1":
+        e.append("Open in Paint editor : l'éditeur ne suit pas l'écran du Bitmap explorer")
+    if st["paint-reset"]["undo"] != "0" or st["paint-reset"]["redo"] != "0":
+        e.append("reset : l'historique n'est pas vidé")
+    return e
 
 
 def labels_exist():
@@ -331,6 +407,8 @@ def main():
     gui = sys.argv[1] if len(sys.argv) > 1 else str(ROOT / "build" / "neost")
     if len(sys.argv) == 4 and sys.argv[2] == "--interface-zoom":
         return 0 if interface_zoom(gui, int(sys.argv[3])) else 1
+    if len(sys.argv) == 4 and sys.argv[2] == "--only":     # un parcours : python3 tools/run_gui_windows.py build/neost --only NOM
+        return 0 if run(gui, sys.argv[3], *CASES[sys.argv[3]]) else 1
     ok = [labels_exist()]
     with ThreadPoolExecutor(WORKERS) as pool:
         ok += pool.map(lambda item: run(gui, item[0], *item[1]), CASES.items())

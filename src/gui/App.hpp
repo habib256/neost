@@ -332,6 +332,11 @@ struct App {
     bool uiZoomResetReq = false;           // Ctrl+Alt+0, même si les menus débordent
     bool themeDirty = false;               // accent ou taille changés : reposés entre deux trames
     bool showBitmap = false;               // explorateur de bitmaps (RAM en plans ST)
+    // Éditeur de dessin (gui/PaintEditor) : fenêtre, zoom (0 = ajusté à la fenêtre) et grille,
+    // persistés dans neost.cfg (showPaint=, paint_zoom=, paint_grid=).
+    bool showPaint = false;
+    int  paintZoom = 0;
+    bool paintGrid = true;
     bool showChips = false;                // fenêtre Chips : vues des puces (cf. ChipWindows.cpp)
     // Carte de chaleur des accès mémoire (gui/HeatMapWindow) : fenêtre et options
     // (une chaîne « clé=valeur », core/HeatMapView optionsText), persistées dans

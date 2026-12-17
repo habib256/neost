@@ -502,6 +502,9 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("showHex=", 0) == 0) c.showHex = (line.substr(8) == "1");
     else if (line.rfind("showCpu=", 0) == 0) c.showCpu = (line.substr(8) == "1");
     else if (line.rfind("showBitmap=", 0) == 0) c.showBitmap = (line.substr(11) == "1");
+    else if (line.rfind("showPaint=", 0) == 0) c.showPaint = (line.substr(10) == "1");
+    else if (line.rfind("paint_zoom=", 0) == 0) c.paintZoom = std::clamp(configInt(line.substr(11), 0), 0, 32);
+    else if (line.rfind("paint_grid=", 0) == 0) c.paintGrid = (line.substr(11) == "1");
     else if (line.rfind("showChips=", 0) == 0) c.showChips = (line.substr(10) == "1");
     else if (line.rfind("showHeat=", 0) == 0) c.showHeat = (line.substr(9) == "1");
     else if (line.rfind("heatmap=", 0) == 0) c.heatOpts = line.substr(8);
@@ -676,6 +679,9 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
         f << "showHex=" << (w.showHex ? 1 : 0)
           << "\nshowCpu=" << (w.showCpu ? 1 : 0)
           << "\nshowBitmap=" << (w.showBitmap ? 1 : 0)
+          << "\nshowPaint=" << (w.showPaint ? 1 : 0)
+          << "\npaint_zoom=" << w.paintZoom
+          << "\npaint_grid=" << (w.paintGrid ? 1 : 0)
           << "\nshowChips=" << (w.showChips ? 1 : 0)
           << "\nshowHeat=" << (w.showHeat ? 1 : 0)
           << "\nheatmap=" << w.heatOpts
