@@ -5316,6 +5316,61 @@ def case_gemdos_keep_nested(module, work):
     return "A\\LOG and B\\LOG kept apart through a symlinked save folder"
 
 
+def big_and_small_prg(rounds=40):
+    """Fcreate « BIG » et « A », puis `rounds` fois, une par trame : 512 Kio ajoutés à BIG
+    (la RAM depuis l'adresse 0), puis 4 octets à A."""
+    def build(W, pcrel, labels, w):
+        for n in ("big", "a"):
+            W(0x3F3C, 0); pcrel(0x487A, n); W(0x3F3C, 0x3C, 0x4E41, 0x508F, 0x3600)       # Fcreate
+            W(0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F)                                        # Fclose
+        W(0x3E3C, rounds - 1)
+        loop = len(w)
+        for n, size in (("big", None), ("a", 4)):
+            W(0x3F3C, 2); pcrel(0x487A, n); W(0x3F3C, 0x3D, 0x4E41, 0x508F, 0x3600)        # Fopen(n, 2)
+            W(0x3F3C, 2, 0x3F03, 0x2F3C, 0, 0, 0x3F3C, 0x42, 0x4E41, 0x4FEF, 10)            # Fseek(0, h, 2)
+            if size is None:
+                W(0x2F3C, 0, 0, 0x2F3C, 0x0008, 0x0000)                                    # depuis 0, 512 Kio
+            else:
+                pcrel(0x487A, "d"); W(0x2F3C, 0, size)
+            W(0x3F03, 0x3F3C, 0x40, 0x4E41, 0x4FEF, 12)                                    # Fwrite
+            W(0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F)                                        # Fclose
+        W(0x3F3C, 37, 0x4E4E, 0x548F)                                                      # Vsync
+        W(0x51CF, (2 * (loop - len(w) - 1)) & 0xFFFF, 0x60FE)
+        labels["big"] = len(w); W(0x4249, 0x4700)                                          # « BIG »
+        labels["a"] = len(w); W(0x4100)                                                    # « A »
+        labels["d"] = len(w); W(0x4142, 0x4344)
+    return gemdos_asm(build)
+
+
+def case_gemdos_rollback_all_or_nothing(module, work):
+    """Une reprise qui ne peut pas retenir le présent d'un fichier (devenu plus gros que la
+    borne du journal) ne défait RIEN : avant, A revenait à l'état et BIG restait au présent
+    (l'intervalle du rétablissement se cassait en route), l'hôte à moitié défait."""
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    c.savestate_context = 0
+    d = media / "BIGW"
+    d.mkdir()
+    write_prg(d / "BIGW.PRG", big_and_small_prg())
+    assert c.load(d / "BIGW.PRG"), c.messages
+    big = None
+    for _ in range(900):
+        c.run(1)
+        found = list((work / "saves" / "neost" / "programs").glob("img-*/BIGW/BIG"))
+        if found and found[0].stat().st_size >= 5 * 512 * 1024:
+            big = found[0]
+            break
+    assert big, "BIG never reached 2.5 MiB"
+    small = big.parent / "A"
+    state = c.save_state()
+    c.run(4)
+    present = {"BIG": big.read_bytes(), "A": small.read_bytes()}
+    assert len(present["BIG"]) > 4 << 20
+    assert c.load_state(state)
+    after = {"BIG": big.read_bytes(), "A": small.read_bytes()}
+    assert after == present, {k: (len(present[k]), len(after[k])) for k in after}
+    return "nothing taken back when one file cannot be kept"
+
+
 def case_gemdos_second_instance(module, work):
     """Anticipation à deux instances (RetroArch « second instance ») : la seconde reçoit
     les états de la première (contexte RUNAHEAD_SAME_BINARY) sur le même dossier C: ; ce

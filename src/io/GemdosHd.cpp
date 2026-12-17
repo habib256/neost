@@ -1497,6 +1497,29 @@ bool GemdosHd::hostJournalRollback(uint64_t mark, bool keep) {
     --from;
     for (std::size_t i = from; i < journal_.size(); ++i)
         if (journal_[i].broken) return false;
+    // Avant tout changement : l'intervalle du rétablissement devra retenir le présent de
+    // chaque chemin (cf. journalTouch). Un fichier devenu trop gros (ou un lien) le cassait
+    // EN ROUTE : ce qui était déjà rendu ne revenait plus, l'hôte restait à moitié défait.
+    {
+        namespace fs = std::filesystem;
+        std::set<std::string> seen;
+        std::uintmax_t bytes = 0;
+        for (std::size_t i = from; i < journal_.size(); ++i)
+            for (const auto& e : journal_[i].entries)
+                for (const std::string* p : {&e.path, &e.to}) {
+                    if (p->empty() || !seen.insert(*p).second) continue;
+                    std::error_code ec;
+                    const fs::path at = neost::u8::path(*p);
+                    const fs::file_status st = fs::symlink_status(at, ec);
+                    if (ec || !fs::exists(st) || fs::is_directory(st)) continue;
+                    const auto size = fs::is_regular_file(st) ? fs::file_size(at, ec) : kJournalFileMax + 1;
+                    if (ec || size > kJournalFileMax || (bytes += size) > kJournalBytesMax) {
+                        neost::log::err("[gemdos] host files could not be taken back to the state: %s too large to keep\n",
+                                        p->c_str());
+                        return false;
+                    }
+                }
+    }
     for (std::size_t i = from; i < journal_.size(); ++i) {
         journalBytes_ -= journal_[i].bytes;
         journalUndone_.push_back(std::move(journal_[i]));
