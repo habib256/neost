@@ -2242,7 +2242,8 @@ async function main() {
     // Ocean utilise le disque livré par le paquet Web.
     if (only.includes('ocean')) {
       await loadPage(cdp, base, '?profile=520st', {});
-      const oceanRequests = "performance.getEntriesByName(new URL('ocean.img.gz', location.href).href).length";
+      // Par chemin : l'URL porte ?v= depuis la 0.7.8, un nom exact n'y trouvait jamais rien.
+      const oceanRequests = "performance.getEntriesByType('resource').filter((e) => new URL(e.name).pathname.endsWith('/ocean.img.gz')).length";
       check(await cdp.ev(oceanRequests) === 0, '520 ST does not fetch the Ocean disk');
       await cdp.ev(`(() => {
         session.leaving = true;
