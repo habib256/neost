@@ -47,6 +47,9 @@ l'ordre inverse. Version courante : **0.7.8**.
 - Un état pris pendant le lancement d'un programme de liste (`#AUTO:`) se reprend dans une
   autre instance (seconde instance de l'anticipation, autre session, invité du netplay) :
   le programme démarre, au lieu d'un bureau vide et d'une machine qui divergeait.
+- Un programme sur C: se joue en netplay : l'état de l'hôte n'est plus refusé parce que
+  l'invité range sa copie de C: ailleurs ; les états de la 0.7.8 pris avec un programme ou
+  un dossier se reprennent aussi.
 - Brouillons : page pour libretro/docs et message de présentation (`packaging/libretro/`).
 
 ## 0.7.8 — MegaDemo : page web légère et tactile, wakestate du ST au choix (2026-12-17)

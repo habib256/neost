@@ -5461,6 +5461,41 @@ def case_stale_copy_stages(module, work):
     return "stale stage removed, recent one kept"
 
 
+def case_gemdos_state_other_player(module, work):
+    """Un programme sur C: (copie privée), en netplay entre deux joueurs : chacun monte la
+    copie sous SON dossier de sauvegardes. L'état de l'hôte se reprend chez l'invité et les
+    deux machines restent égales. Avant, la racine absolue de C: inscrite dans l'état devait
+    être la même : refusé (« drive root … changed »), le netplay ne démarrait pas ; de même
+    pour les états du module 0.7.8, qui montait le dossier du joueur."""
+    from libretro_frontend import Core
+    cores = []
+    for who in ("host", "guest"):
+        system, saves, media = sandbox(work / who)
+        d = media / "APPEND"
+        d.mkdir()
+        write_prg(d / "APPEND.PRG", append_prg(3000))
+        mod = module
+        if who == "guest":
+            mod = work / who / "lib" / module.name
+            mod.parent.mkdir()
+            shutil.copy(module, mod)
+        c = Core(mod, system, saves, {"neost_clock": "fixed"})
+        c.savestate_context = 3                     # ROLLBACK_NETPLAY
+        assert c.load(d / "APPEND.PRG"), c.messages
+        cores.append(c)
+    host, guest = cores
+    assert host.lib._handle != guest.lib._handle
+    # Même C: des deux côtés (les fichiers de l'hôte sont hors de l'état : un C: différent
+    # ferait diverger, limite écrite dans docs/LIBRETRO.md).
+    host.run(300)
+    guest.run(300)
+    assert guest.load_state(host.save_state()), "the guest refused the host's state"
+    host.run(300)
+    guest.run(300)
+    assert host.ram() == guest.ram(), "host and guest diverged"
+    return "guest took the host's state with C: under its own save folder"
+
+
 def case_content_folder_untouched(module, work):
     """Un .PRG qui écrit : son dossier reste identique octet pour octet, le fichier va dans
     la copie privée (saves/neost/programs), retrouvée au chargement suivant."""
@@ -5703,6 +5738,11 @@ def case_env_ignored(module, work):
     """Même émulation avec ou sans verrous NEOST_* dans l'environnement ; avec
     NEOST_LIBRETRO_ENV=1, les verrous reprennent effet (porte des bancs)."""
     ctx = mp.get_context("spawn")
+    # Sous --asan, l'enfant doit être lancé comme le cas lui-même (cf. asan_python) : le
+    # python3 d'un framework relançait Python.app sans DYLD_INSERT_LIBRARIES, le module
+    # avortait au chargement et le Pool relançait son processus sans fin (cas bloqué 1 500 s).
+    if "DYLD_INSERT_LIBRARIES" in os.environ or "LD_PRELOAD" in os.environ:
+        ctx.set_executable(asan_python())
     got = {}
     for name, env in (("plain", {}), ("locked", ENV_LOCKS), ("allowed", {**ENV_LOCKS, "NEOST_LIBRETRO_ENV": "1"})):
         d = work / name

@@ -3761,6 +3761,11 @@ FILE* GemdosHd::reopenForState(const std::string& host, bool write) {
 // contenu avant la reprise (journal, cf. setHostJournal).
 void GemdosHd::serialize(StateArchive& ar) {
     namespace fs = std::filesystem;
+    // Racines des lecteurs de l'état → celles du montage courant, quand seul leur emplacement
+    // sur l'hôte a changé (même nom de dossier) : un invité du netplay, un autre joueur ou une
+    // autre machine montent la copie privée sous LEUR dossier de sauvegardes, et le module
+    // 0.7.8 montait le dossier du joueur lui-même. Chaque chemin lu ensuite est rebasé.
+    std::vector<std::pair<std::string, std::string>> rebase;
     auto text = [&](std::string& value) {
         uint32_t n = uint32_t(value.size());
         ar(n);
@@ -3769,6 +3774,13 @@ void GemdosHd::serialize(StateArchive& ar) {
         if (ar.loading()) value.resize(n);
         ar.raw(value.data(), n);
         if (value.find('\0') != std::string::npos) ar.fail("GEMDOS state: embedded NUL");
+        for (const auto& [from, to] : rebase)
+            if (value.compare(0, from.size(), from) == 0
+                && (value.size() == from.size() || value[from.size()] == '/' || value[from.size()] == '\\'
+                    || from.back() == '/' || from.back() == '\\')) {
+                value = to + value.substr(from.size());
+                break;
+            }
     };
     auto within = [&](const std::string& path, const std::string& root, bool mustExist = true) {
         std::error_code ec;
@@ -3874,7 +3886,18 @@ void GemdosHd::serialize(StateArchive& ar) {
         // Dossier courant détruit depuis par l'invité (Ddelete) ou par l'hôte : sauvé comme
         // la racine du lecteur. La garde stricte reste au chargement (dossier présent).
         if (!ar.loading() && !within(d.fsCurrPath, d.hdEmuDir)) { d.fsCurrPath = d.hdEmuDir; addSlash(d.fsCurrPath); }
-        ar(d.driveNumber); text(d.hdEmuDir); text(d.fsCurrPath);
+        ar(d.driveNumber); text(d.hdEmuDir);
+        if (ar.loading() && ar.ok() && d.driveNumber == emudrives_[i].driveNumber && d.hdEmuDir != emudrives_[i].hdEmuDir) {
+            auto leaf = [](std::string p) {
+                while (p.size() > 1 && (p.back() == '/' || p.back() == '\\')) p.pop_back();
+                return neost::u8::path(p).filename();
+            };
+            if (leaf(d.hdEmuDir) == leaf(emudrives_[i].hdEmuDir)) {
+                rebase.emplace_back(d.hdEmuDir, emudrives_[i].hdEmuDir);
+                d.hdEmuDir = emudrives_[i].hdEmuDir;
+            }
+        }
+        text(d.fsCurrPath);
         if (!ar.ok()) return;
         if (d.driveNumber != emudrives_[i].driveNumber || d.hdEmuDir != emudrives_[i].hdEmuDir
             || !within(d.fsCurrPath, d.hdEmuDir)) {

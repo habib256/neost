@@ -273,6 +273,18 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   l'hôte entre l'état et sa reprise n'est pas copié. Disquette et disque dur, eux, reviennent
   sans copie, l'état portant le disque entier (cf. plus haut). Cas `gemdos_manual_load_keeps`
   (il échoue sur le module d'avant : rien gardé).
+- **États d'un C: monté ailleurs** (2026-12-17) : l'état inscrit la racine absolue de
+  chaque lecteur GEMDOS. Chaque joueur monte la copie privée sous son dossier de sauvegardes,
+  et le module 0.7.8 montait le dossier du joueur lui-même : l'état d'un autre joueur
+  (netplay) ou de la 0.7.8 était refusé (« drive root … changed »), le netplay d'un `.prg` ne
+  démarrait pas. À la reprise, une racine qui ne diffère que par son emplacement (même nom
+  de dossier) est rebasée sur le montage courant, avec tous les chemins qui suivent
+  (`GemdosHd::serialize`). Relevé le 2026-12-17 : 12 états d'un module bâti depuis le tag
+  0.7.8 (ST, STE, TT, Falcon × disquette, disque dur, dossier GEMDOS) se reprennent et
+  donnent la même RAM 120 trames plus loin (ST et STE : TOS `etos192fr`/`etos256fr` choisi,
+  cf. EmuTOS britannique). Limite : les fichiers de C: sont hors de l'état ; deux joueurs
+  dont les C: diffèrent (l'hôte a déjà joué et sauvé) divergent dès que le programme les
+  lit. Cas `gemdos_state_other_player` (il échoue sur le module d'avant : état refusé).
 - **La mémoire automatique** (2026-11-26, option Mémoire sur *Automatique*, défaut) : 1 Mo,
   et un programme qui écrit au-delà de la RAM depuis une instruction en RAM
   (`Bus::voidWrites`, écritures du TOS écartées) PUIS plante redémarre une fois avec 2 Mo
