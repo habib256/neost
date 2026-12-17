@@ -29,7 +29,7 @@ inline CoreLogLevel coreLogLevel(const char* text, CoreLogLevel previous) {
     for (char& c : t)
         if (c >= 'A' && c <= 'Z') c = char(c - 'A' + 'a');   // ASCII, sans la locale
     static constexpr const char* kWarn[] = {
-        "error", "cannot", "can't", "failed", "rejected", "refused", "unable", "missing", "corrupt",
+        "error", "cannot", "can't", "could not", "failed", "rejected", "refused", "unable", "missing", "corrupt",
         "invalid", "not found", "halted", "warning", "ignored", "unknown", "truncated", "too large", "too many"};
     for (const char* w : kWarn)
         if (t.find(w) != std::string::npos) return CoreLogLevel::Warn;
