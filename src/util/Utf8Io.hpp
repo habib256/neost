@@ -80,6 +80,10 @@ inline std::FILE* fopen(const std::string& utf8, const char* mode) { return fope
 // d'état défait des fichiers que le programme tient encore). C'est la règle de POSIX ; Windows la
 // refuse aux fichiers de fopen, qui ne partagent pas l'effacement ([B] Microsoft Learn, CreateFileW,
 // FILE_SHARE_DELETE).
+// Le fichier ouvert `f` est-il celui que nomme `utf8` ? POSIX : même périphérique et même inode.
+// Windows ne remplit pas ces champs de la même façon selon fstat et stat ([B] Microsoft Learn, _fstat
+// et _stat, st_dev et st_ino) : on compare le volume et l'index du fichier.
+bool sameFile(std::FILE* f, const std::string& utf8);
 // Crée un fichier qui n'existe pas encore, en écriture binaire (nullptr s'il existe). Le
 // mode « wbx » de C11 n'est compris que de l'UCRT ([B] Microsoft Learn, fopen, modificateur
 // x, absent avant Visual Studio 2015) ; le msvcrt.dll des chaînes MXE, dont celle du buildbot

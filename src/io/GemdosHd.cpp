@@ -3837,13 +3837,19 @@ void GemdosHd::serialize(StateArchive& ar) {
             if (drive.used && within(path, drive.hdEmuDir, mustExist)) return true;
         return false;
     };
+    // Windows n'écrit la date d'un fichier qu'à la fermeture de ses handles ([B] Microsoft Learn,
+    // File Times) : celle d'un fichier ouvert ne prouve rien. L'empreinte du contenu entier,
+    // contrôlée plus bas, décide seule.
+#ifdef _WIN32
+    constexpr bool kStampTells = false;
+#else
+    constexpr bool kStampTells = true;
+#endif
     auto fileInfo = [&](FILE* fp, const std::string& path, int64_t& size, int64_t& stamp) {
-        struct stat opened{}, named{};
+        struct stat opened{};
         std::error_code ec;
-        const auto time = fs::last_write_time(path, ec);
-        if (ec || fstat(fileno(fp), &opened) || neost::u8::stat(path.c_str(), &named)
-            || !S_ISREG(opened.st_mode) || opened.st_dev != named.st_dev
-            || opened.st_ino != named.st_ino) return false;
+        const auto time = fs::last_write_time(neost::u8::path(path), ec);
+        if (ec || fstat(fileno(fp), &opened) || !S_ISREG(opened.st_mode) || !neost::u8::sameFile(fp, path)) return false;
         size = opened.st_size;
         stamp = int64_t(time.time_since_epoch().count());
         return true;
@@ -4030,7 +4036,7 @@ void GemdosHd::serialize(StateArchive& ar) {
             File fp(reopenForState(h.actualName, mode != "rb"), fclose);
             int64_t actualSize = 0, actualStamp = 0;
             if (!fp || !fileInfo(fp.get(), h.actualName, actualSize, actualStamp)
-                || actualSize != size || actualStamp != stamp
+                || actualSize != size || (kStampTells && actualStamp != stamp)
                 || int64_t(off_t(position)) != position || fseeko(fp.get(), off_t(position), SEEK_SET)) {
                 neost::log::err("[state] GEMDOS file missing, changed or inaccessible: %s\n", h.actualName.c_str());
                 ar.fail("GEMDOS file restore refused; current session preserved"); return;

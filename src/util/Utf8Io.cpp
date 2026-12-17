@@ -103,6 +103,18 @@ const char* Dir::next() {
     name_ = narrow(e->d_name);
     return name_.c_str();
 }
+bool sameFile(std::FILE* f, const std::string& utf8) {
+    BY_HANDLE_FILE_INFORMATION a{}, b{};
+    const auto open = reinterpret_cast<HANDLE>(::_get_osfhandle(::_fileno(f)));
+    if (open == INVALID_HANDLE_VALUE || !::GetFileInformationByHandle(open, &a)) return false;
+    const HANDLE named = ::CreateFileW(widen(utf8).c_str(), 0, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+                                       nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (named == INVALID_HANDLE_VALUE) return false;
+    const bool ok = ::GetFileInformationByHandle(named, &b) != 0;
+    ::CloseHandle(named);
+    return ok && a.dwVolumeSerialNumber == b.dwVolumeSerialNumber && a.nFileIndexHigh == b.nFileIndexHigh
+        && a.nFileIndexLow == b.nFileIndexLow;
+}
 std::FILE* fopenNew(const std::string& utf8) {
     const int fd = ::_wopen(widen(utf8).c_str(), _O_CREAT | _O_EXCL | _O_WRONLY | _O_BINARY, _S_IREAD | _S_IWRITE);
     if (fd < 0) return nullptr;
@@ -111,6 +123,10 @@ std::FILE* fopenNew(const std::string& utf8) {
     return f;
 }
 #else
+bool sameFile(std::FILE* f, const std::string& utf8) {
+    struct stat a{}, b{};
+    return ::fstat(::fileno(f), &a) == 0 && ::stat(utf8.c_str(), &b) == 0 && a.st_dev == b.st_dev && a.st_ino == b.st_ino;
+}
 std::FILE* fopenNew(const std::string& utf8) {
     const int fd = ::open(utf8.c_str(), O_CREAT | O_EXCL | O_WRONLY | O_CLOEXEC, 0666);
     if (fd < 0) return nullptr;
