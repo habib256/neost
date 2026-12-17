@@ -4919,6 +4919,86 @@ def case_unicode_program(module, work):
     return c.messages[0]
 
 
+# Dossier de contenu du joueur : un programme lancé en C: n'écrit jamais à sa place.
+def writer_prg():
+    """Fcreate("OUT.TXT"), Fwrite de « NEST », Fclose, puis attente sans fin."""
+    w = [0x3F3C, 0, 0x487A, 46, 0x3F3C, 0x3C, 0x4E41, 0x508F, 0x3600,   # Fcreate(nom, 0) ; d3 = handle
+         0x487A, 40, 0x2F3C, 0, 4, 0x3F03, 0x3F3C, 0x40, 0x4E41,         # Fwrite(d3, 4, data)
+         0x4FEF, 12, 0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F, 0x60FE]       # Fclose(d3) ; bra.s *
+    assert len(w) == 26
+    return w + [0x4F55, 0x542E, 0x5458, 0x5400, 0x4E45, 0x5354]         # "OUT.TXT\0" "NEST"
+
+
+def folder_snapshot(folder):
+    return {str(f.relative_to(folder)): f.read_bytes() for f in sorted(folder.rglob("*")) if f.is_file()}
+
+
+def writer_folder(media, name="WRITER"):
+    d = media / name
+    d.mkdir()
+    write_prg(d / "WRITER.PRG", writer_prg())
+    (d / "DATA.BIN").write_bytes(bytes(range(256)) * 8)
+    return d
+
+
+def case_content_folder_untouched(module, work):
+    """Un .PRG qui écrit : son dossier reste identique octet pour octet, le fichier va dans
+    la copie privée (saves/neost/programs), retrouvée au chargement suivant."""
+    c, media = core(module, work)
+    d = writer_folder(media)
+    before = folder_snapshot(d)
+    assert c.load(d / "WRITER.PRG"), c.messages
+    c.run(900)
+    assert folder_snapshot(d) == before, sorted(folder_snapshot(d))
+    out, = (work / "saves" / "neost" / "programs").glob("img-*/WRITER/OUT.TXT")
+    assert out.read_bytes() == b"NEST", out.read_bytes()
+    c.lib.retro_unload_game()
+    assert c.load(d / "WRITER.PRG") and out.exists()
+    copies = list((work / "saves" / "neost" / "programs").glob("img-*"))
+    assert len(copies) == 1, copies
+    return "folder unchanged, OUT.TXT in the private copy"
+
+
+def case_content_folder_original_option(module, work):
+    """Écritures du dossier du programme = Dossier d'origine : la conduite d'avant."""
+    c, media = core(module, work, {"neost_gemdos_writes": "original"})
+    d = writer_folder(media)
+    assert c.load(d / "WRITER.PRG"), c.messages
+    c.run(900)
+    assert (d / "OUT.TXT").read_bytes() == b"NEST"
+    assert not (work / "saves" / "neost" / "programs").exists()
+    return "OUT.TXT written next to the program"
+
+
+def case_content_folder_too_large(module, work):
+    """Dossier trop gros pour une copie : C: en lecture seule, rien d'écrit, message à l'écran."""
+    c, media = core(module, work)
+    d = writer_folder(media)
+    junk = d / "JUNK"
+    junk.mkdir()
+    for i in range(4100):
+        (junk / f"F{i:05d}.DAT").write_bytes(b"")
+    before = folder_snapshot(d)
+    assert c.load(d / "WRITER.PRG"), c.messages
+    c.run(900)
+    assert folder_snapshot(d) == before
+    assert any("read-only" in m for m in c.messages), c.messages
+    return [m for m in c.messages if "read-only" in m][0]
+
+
+def case_content_gem_folder(module, work):
+    """Marqueur .gem : le dossier voisin est copié puis monté ; l'original reste tel quel."""
+    c, media = core(module, work)
+    d = writer_folder(media, "GAME")
+    (media / "GAME.gem").write_bytes(b"")
+    before = folder_snapshot(d)
+    assert c.load(media / "GAME.gem"), c.messages
+    c.run(300)
+    copy, = (work / "saves" / "neost" / "programs").glob("img-*/GAME")
+    assert folder_snapshot(copy) == before and folder_snapshot(d) == before
+    return c.messages[0]
+
+
 # Cas limites à la frontière du frontend.
 def case_playlist_remove_pending_middle(module, work):
     c, media = core(module, work)

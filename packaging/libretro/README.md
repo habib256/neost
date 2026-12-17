@@ -71,11 +71,11 @@ empty, and with run-ahead each step is heard once.
 |---|---|
 | `.st`, `.msa`, `.dim`, `.stx` (Pasti), `.ipf`, `.ctr` (CT Raw) | Inserted in drive A. Other disks of the same game in the same folder (`Disk 1 of 3`, `_a`/`_b`) join a playlist. |
 | `.m3u`, `.m3u8` | A playlist, one media entry per line. Use `disk.st | Label` to name a floppy or CD in Disc Control. Hard disks mount on successive targets of their bus. |
-| `.prg`, `.tos`, `.app`, `.gtp`, `.ttp` | Its folder becomes drive C:, and the program starts by itself. |
+| `.prg`, `.tos`, `.app`, `.gtp`, `.ttp` | Its folder becomes drive C:, and the program starts by itself. NeoST copies the folder once to `saves/neost/programs/` and mounts the copy, so your folder is never written; **Media → Program folder writes** can use the original folder instead. A folder over 256 MiB or 4096 files is not copied and C: is read-only. |
 | `.hd`, `.vhd`, `.raw`, `.acsi`, `.scsi`, `.ide` | A raw sector image. TT and Falcon use SCSI by default, and the ST models use ACSI. The extensions `.acsi`, `.scsi` and `.ide` select the bus explicitly. Automatic machine selection chooses a TT for `.scsi` and a Falcon for `.ide`. Writes stay in save states and reach the private copy in `saves/neost/harddisks/` when you close the content. |
 | `.iso`, `.cue` | A CD on SCSI ID 6 of the TT or Falcon. **System → Falcon030 CD-ROM drive** can use ATAPI instead. A standalone CD selects the Falcon automatically. Disc Control ejects and inserts CDs unless the Atari has locked the drive. |
 | `.stc`, `.cart` | A cartridge. |
-| `.gem` | An empty marker file next to a folder of the same name. The folder becomes an Atari GEMDOS drive and the guest can write to it. |
+| `.gem` | An empty marker file next to a folder of the same name. The folder becomes an Atari GEMDOS drive, copied like a program folder (see above). |
 | `.zip`, `.zst`, `.7z`, `.gz` | Unpacked into `saves/neost/archives/`. ZST is the Atari convention for a renamed ZIP. ZIP and 7z can contain a playlist, disk images, a cartridge or a GEMDOS game. With a CUE, include its track files in the archive and use a playlist to list any additional ISO discs. Already unpacked files keep their game saves. The archive reader accepts up to 256 MiB of unpacked disk media. |
 
 An existing hatariB playlist can use `#BOOTA:2` and `#BOOTB:1` to select

@@ -575,6 +575,15 @@ void buildOptions(int lang) {
         T("Add a formatted 720 KiB save floppy to Disc Control for floppy games, kept in the save directory.",
           "Ajoute dans Disc Control une disquette de sauvegarde formatée de 720 Kio pour les jeux sur disquette."),
         "media", {{"disabled", off}, {"enabled", on}}, "disabled"));
+    defs.push_back(def("neost_gemdos_writes", T("Program folder writes (reload)", "Écritures du dossier du programme (recharger)"),
+        T("Where a program started as C: (.prg, .tos or a .gem folder) writes its files. Private copy keeps "
+          "your folder unchanged: NeoST copies it once to saves/neost/programs. Original folder lets the "
+          "program write next to it.",
+          "Où écrit un programme lancé en C: (.prg, .tos ou dossier .gem). Copie privée laisse votre dossier "
+          "intact : NeoST le copie une fois dans saves/neost/programs. Dossier d'origine laisse le programme "
+          "écrire à côté de lui."),
+        "media", {{"copy", T("Private copy", "Copie privée")}, {"original", T("Original folder", "Dossier d'origine")}},
+        "copy"));
     defs.push_back(def("neost_autorun", T("Start the program (restart)", "Lancer le programme (redémarrage)"),
         T("A floppy that does not boot by itself but holds one game program: start it from the desktop, "
           "as a double-click would.",
@@ -932,6 +941,7 @@ bool insideSaveDir(const std::string& path) {
 using neost::fileImageKey;
 using neost::hashImageBytes;
 using neost::imageKey;
+using neost::imageNameHash;
 using neost::kImageHashSeed;
 
 std::string privateCopy(const std::string& original, bool hardDisk = false) {
@@ -1045,6 +1055,99 @@ std::string provisionSaveFloppy(const std::string& original, const std::string& 
     std::error_code cleanup;
     fs::remove_all(stage, cleanup);
     return fs::is_regular_file(path, ec) ? path.string() : std::string{};
+}
+
+// Dossier GEMDOS du joueur (programme .prg/.tos, dossier d'un marqueur .gem) : comme les
+// disquettes, l'Atari n'écrit jamais à sa place. Le dossier est copié UNE fois dans
+// saves/neost/programs/<empreinte>/<nom> et la copie est montée en C: ; elle garde ensuite
+// les sauvegardes du jeu. L'empreinte porte sur les chemins relatifs et le CONTENU de
+// l'original (qui ne change plus), comme celle d'une disquette : un dossier déplacé retrouve
+// sa copie, un dossier modifié en reçoit une nouvelle. Au-delà de kFolderMaxBytes ou kFolderMaxFiles (un programme lancé
+// depuis un dossier de téléchargements), rien n'est copié : rend vide, et l'appelant monte
+// l'original en lecture seule.
+constexpr uint64_t kFolderMaxBytes = 256u << 20;
+constexpr std::size_t kFolderMaxFiles = 4096;
+
+bool contentWritesInPlace() { return optionValue("neost_gemdos_writes", "copy") == "original"; }
+
+std::string privateFolder(const fs::path& original, std::string& why) {
+    if (g_saveDir.empty()) { why = "no save directory"; return {}; }
+    if (insideSaveDir(original.string())) return original.string();   // archive extraite, copie déjà faite
+    std::error_code ec;
+    std::vector<std::pair<std::string, uint64_t>> files;
+    uint64_t total = 0;
+    const auto options = fs::directory_options::skip_permission_denied;
+    for (auto it = fs::recursive_directory_iterator(original, options, ec); !ec && it != fs::recursive_directory_iterator();
+         it.increment(ec)) {
+        std::error_code e2;
+        if (it->is_symlink(e2)) { if (it->is_directory(e2)) it.disable_recursion_pending(); continue; }
+        if (!it->is_regular_file(e2)) continue;
+        const uint64_t size = it->file_size(e2);
+        total += size;
+        files.push_back({it->path().lexically_relative(original).generic_string(), size});
+        if (files.size() > kFolderMaxFiles || total > kFolderMaxBytes) { why = "folder too large to copy"; return {}; }
+    }
+    if (ec) { why = ec.message(); return {}; }
+    std::sort(files.begin(), files.end());
+    uint64_t h = imageNameHash(original.filename());
+    std::vector<uint8_t> chunk(65536);
+    for (const auto& [rel, size] : files) {
+        h = hashImageBytes(h, reinterpret_cast<const uint8_t*>(rel.c_str()), rel.size() + 1);
+        std::ifstream f(original / neost::u8::path(rel), std::ios::binary);
+        if (!f) { why = "cannot read " + rel; return {}; }
+        uint64_t read = 0;
+        do {
+            f.read(reinterpret_cast<char*>(chunk.data()), std::streamsize(chunk.size()));
+            const auto n = static_cast<std::size_t>(f.gcount());
+            h = hashImageBytes(h, chunk.data(), n);
+            read += n;
+        } while (f);
+        if (read != size) { why = "folder changed while reading"; return {}; }
+    }
+    const std::string key = imageKey(h);
+    const fs::path base = neostSaveDir() / "programs";
+    const fs::path dir = base / key;
+    const fs::path dst = dir / original.filename();
+    if (fs::is_directory(dst, ec)) return dst.string();
+    fs::create_directories(base, ec);
+    if (ec) { why = ec.message(); return {}; }
+    // Publier la copie complète en un renommage (deux instances, copie interrompue).
+    fs::path stage;
+    for (unsigned suffix = 0; ; ++suffix) {
+        stage = base / (key + ".tmp-" + std::to_string(suffix));
+        if (fs::create_directory(stage, ec)) break;
+        if (ec) { why = ec.message(); return {}; }
+    }
+    fs::create_directory(stage / original.filename(), ec);
+    for (const auto& [rel, size] : files) {
+        if (ec) break;
+        const fs::path from = original / neost::u8::path(rel), to = stage / original.filename() / neost::u8::path(rel);
+        fs::create_directories(to.parent_path(), ec);
+        if (!ec) fs::copy_file(from, to, ec);
+    }
+    if (!ec) fs::rename(stage, dir, ec);
+    std::error_code cleanup;
+    if (ec) {
+        why = ec.message();
+        fs::remove_all(stage, cleanup);
+        return fs::is_directory(dst, cleanup) ? dst.string() : std::string{};   // une autre instance a gagné
+    }
+    logf(RETRO_LOG_INFO, "C: is a private copy of %s in %s\n", original.string().c_str(), dst.string().c_str());
+    return dst.string();
+}
+
+// Monte un dossier du joueur en C: selon neost_gemdos_writes. `folder` rendu : le dossier monté.
+bool mountPlayerFolder(Machine& m, const fs::path& original, std::string& folder) {
+    folder = original.string();
+    if (!contentWritesInPlace()) {
+        std::string why;
+        const std::string copy = privateFolder(original, why);
+        if (copy.empty()) {
+            m.gemdos.setWriteProtect(true);
+            notify("C: is read-only (" + why + ")", 5000, RETRO_LOG_WARN);
+        } else folder = copy;
+    }
+    return m.gemdos.setDirectory(folder);
 }
 
 // Le fichier disquette d'une entrée de la liste : elle-même, ou celle d'une archive nommée
@@ -2914,8 +3017,11 @@ bool floppyHasFile(Machine& m, const std::string& prg) {
 // Prochaine cible libre de chaque port pour les disques durs d'un contenu (.m3u).
 struct HardDiskSlots { int acsi = 0, scsi = 0, ide = 0; };
 
-bool mountGemDirectory(Machine& m, const fs::path& directory, std::string& what) {
-    if (!m.gemdos.setDirectory(directory.string())) {
+// `player` : dossier du contenu du joueur (marqueur .gem), copié selon neost_gemdos_writes ;
+// faux pour un dossier installé dans system/neost (son option d'accès décide).
+bool mountGemDirectory(Machine& m, const fs::path& directory, std::string& what, bool player = true) {
+    std::string folder;
+    if (!(player ? mountPlayerFolder(m, directory, folder) : m.gemdos.setDirectory(directory.string()))) {
         notify("Cannot mount GEMDOS folder " + directory.filename().string(), 5000, RETRO_LOG_ERROR);
         return false;
     }
@@ -3076,7 +3182,7 @@ bool mountInstalledDisks(Machine& m, MachineType machine, const std::vector<cons
     if (folder) {
         std::string label;
         m.gemdos.setWriteProtect(access != "writable");
-        if (!mountGemDirectory(m, folder->path, label)) return false;
+        if (!mountGemDirectory(m, folder->path, label, false)) return false;
         what += (what.empty() ? "" : " · ") + label;
     }
     return true;
@@ -3429,7 +3535,8 @@ bool loadContent(const char* path) {
     } else if (isProgramExt(ext)) {
         // Programme : son dossier devient C: (GEMDOS) et il démarre seul.
         const fs::path p(content);
-        if (!m.gemdos.setDirectory(p.parent_path().string()) || !m.gemdos.setAutoStart(p.filename().string())) {
+        std::string folder;
+        if (!mountPlayerFolder(m, p.parent_path(), folder) || !m.gemdos.setAutoStart(p.filename().string())) {
             notify("Cannot start " + p.filename().string(), 5000, RETRO_LOG_ERROR);
             return false;
         }
