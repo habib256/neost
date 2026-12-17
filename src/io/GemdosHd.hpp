@@ -162,6 +162,11 @@ public:
     // d'avant hostJournalRollback.
     void hostJournalSettle(bool loaded);
 
+    // Racines de lecteur que la dernière reprise a déplacées (dossier inscrit dans l'état →
+    // dossier monté, même nom ; cf. serialize). Le module libretro y lit l'empreinte de deux
+    // copies privées pour dire qu'un C: diffère de celui de l'état (netplay, mise à jour).
+    const std::vector<std::pair<std::string, std::string>>& stateRebase() const { return stateRebase_; }
+
     // A39 (2026-08-28) — auto-test du BAC À SABLE : monte un dossier temporaire et
     // vérifie qu'une table de noms GEMDOS hostiles reste SOUS la racine. Même forme
     // que Shifter::glueSelfTest (verdict par code de sortie, détail sur stderr) ;
@@ -226,6 +231,8 @@ private:
     };
     EmuDrive emudrives_[MAX_HARDDRIVES];
     int      nDrives_ = 0;        // nombre d'entrées emudrives_ peuplées
+    bool     partitioned_ = false; // dossier monté fait de sous-dossiers C, D… (cf. initDrives)
+    std::vector<std::pair<std::string, std::string>> stateRebase_;   // cf. stateRebase
 
     struct FileHandle {
         bool  used = false;

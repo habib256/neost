@@ -681,6 +681,7 @@ bool GemdosHd::initDrives(const std::string& hostDir) {
     clearAllInternalDTAs();
     for (int i = 0; i < MAX_HARDDRIVES; ++i) emudrives_[i] = std::move(candidate[i]);
     nDrives_ = mapped;
+    partitioned_ = multi;
     connectedDriveMask_ = mask;
     initCurPaths();
     // Lecteur de boot : C: si présent, sinon A:. (Affiné par _bootdev au boot.)
@@ -3773,7 +3774,8 @@ void GemdosHd::serialize(StateArchive& ar) {
     // sur l'hôte a changé (même nom de dossier) : un invité du netplay, un autre joueur ou une
     // autre machine montent la copie privée sous LEUR dossier de sauvegardes, et le module
     // 0.7.8 montait le dossier du joueur lui-même. Chaque chemin lu ensuite est rebasé.
-    std::vector<std::pair<std::string, std::string>> rebase;
+    std::vector<std::pair<std::string, std::string>>& rebase = stateRebase_;
+    if (ar.loading()) rebase.clear();
     auto text = [&](std::string& value) {
         uint32_t n = uint32_t(value.size());
         ar(n);
@@ -3782,7 +3784,8 @@ void GemdosHd::serialize(StateArchive& ar) {
         if (ar.loading()) value.resize(n);
         ar.raw(value.data(), n);
         if (value.find('\0') != std::string::npos) ar.fail("GEMDOS state: embedded NUL");
-        for (const auto& [from, to] : rebase)
+        if (ar.loading())
+          for (const auto& [from, to] : rebase)
             if (value.compare(0, from.size(), from) == 0
                 && (value.size() == from.size() || value[from.size()] == '/' || value[from.size()] == '\\'
                     || from.back() == '/' || from.back() == '\\')) {
@@ -3896,11 +3899,23 @@ void GemdosHd::serialize(StateArchive& ar) {
         if (!ar.loading() && !within(d.fsCurrPath, d.hdEmuDir)) { d.fsCurrPath = d.hdEmuDir; addSlash(d.fsCurrPath); }
         ar(d.driveNumber); text(d.hdEmuDir);
         if (ar.loading() && ar.ok() && d.driveNumber == emudrives_[i].driveNumber && d.hdEmuDir != emudrives_[i].hdEmuDir) {
-            auto leaf = [](std::string p) {
-                while (p.size() > 1 && (p.back() == '/' || p.back() == '\\')) p.pop_back();
-                return neost::u8::path(p).filename();
+            // Le nom du dossier MONTÉ : son dernier composant, ou les deux derniers sur un
+            // montage partitionné (« JEU/C ») — sinon deux jeux partitionnés se confondaient.
+            // Séparateurs des deux formes : l'état peut venir d'un autre système.
+            auto tail = [parts = partitioned_ ? 2 : 1](const std::string& p) {
+                std::size_t end = p.size();
+                while (end > 1 && (p[end - 1] == '/' || p[end - 1] == '\\')) --end;
+                std::size_t begin = end;
+                for (int k = 0; k < parts; ++k) {
+                    if (k && begin-- == 0) return std::string();
+                    while (begin > 0 && p[begin - 1] != '/' && p[begin - 1] != '\\') --begin;
+                }
+                std::string t = p.substr(begin, end - begin);
+                std::replace(t.begin(), t.end(), '\\', '/');
+                return t;
             };
-            if (leaf(d.hdEmuDir) == leaf(emudrives_[i].hdEmuDir)) {
+            const std::string mounted = tail(emudrives_[i].hdEmuDir);
+            if (!mounted.empty() && tail(d.hdEmuDir) == mounted) {
                 rebase.emplace_back(d.hdEmuDir, emudrives_[i].hdEmuDir);
                 d.hdEmuDir = emudrives_[i].hdEmuDir;
             }
