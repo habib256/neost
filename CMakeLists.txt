@@ -596,6 +596,7 @@ add_executable(neost-selftest tests/selftest_logic.cpp
     tests/stx_raw_track_overlay_logic.cpp
     tests/stx_raw_track_wrap_logic.cpp
     tests/stx_read_address_crc_logic.cpp tests/ipf_image_logic.cpp tests/ikbd_acia_init_logic.cpp
+    tests/spectrum512_logic.cpp src/util/Spectrum512.cpp
     tests/ikbd_acia_reset_logic.cpp
     tests/ikbd_sci_reset_logic.cpp
     tests/dmasound_microwire_timing_logic.cpp
