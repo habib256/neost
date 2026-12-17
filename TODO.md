@@ -882,22 +882,23 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
 - **Paint editor : importer des images, Spectrum 512 compris** · P1 ⭘ — après la première version de l'éditeur.
   (1) Import normal : PNG, JPEG, BMP, par bouton ou glisser-déposer ; cadrage, réduction, tramage ; 16, 4 ou 2 couleurs
   selon la résolution, palette du ST (512) ou du STE (4 096) ; aperçu avant d'écrire la RAM et la palette.
-  (2) Conversion Spectrum 512 : 320 × 199, trois palettes de 16 par ligne, la couleur permise dépend de x (même règle que
-  `tools/run_spec512_truth.py`). Choisir les 48 entrées ligne par ligne, diffuser l'erreur, repasser tant que le résultat
-  s'améliore. Enregistrer en `.SPU`, puis `.SPC`.
+  (2) Conversion Spectrum 512 : le convertisseur existe, `src/util/Spectrum512` (48 couleurs par ligne, règle de
+  `tools/run_spec512_truth.py` ou table d'un autre afficheur, `.SPU`, tramage réglable, autotest), utilisé par la
+  NeoST Megademo depuis le 2026-12-18. Reste : le brancher dans l'éditeur, l'option 4 096 couleurs du STE, le `.SPC`.
   **Aucun pavé ni carré** : jamais de palette partagée entre lignes, ni de zone de couleurs interdites autour d'une
   bascule. Contrôle : écart à l'original après léger flou, et aucune rupture aux positions des bascules.
   (3) Affichage : la RAM ne suffit pas, un programme doit changer la palette au cycle près. Fabriquer une disquette
-  amorçable avec l'image et un afficheur écrit pour NeoST (repris de `neostmegademo/Spectrum.s`), et la démarrer dans la
+  amorçable avec l'image et un afficheur écrit pour NeoST (repris de `neostmegademo/Ligne512.s`, règle du format mesurée), et la démarrer dans la
   machine après confirmation. Dans l'éditeur, montrer le décodage.
   (4) Plus tard : retoucher l'image avec la contrainte des palettes. Clôture : image convertie, affichée par le vrai
   programme dans NeoST sur ST et STE, 0 pixel d'écart avec le décodage.
-- **NeoST Megademo : refaire les neuf illustrations** · P1 ⭘ — pavés de couleur et carrés noirs (signalé par l'auteur le
-  2026-12-18). Cause : `neostmegademo/gallery.py` partage ses palettes entre quatre lignes, découpe l'image en trois
-  zones et interdit presque toutes les couleurs près des bascules, sans tramage. Reprendre le convertisseur Spectrum 512
-  du Paint editor, une palette par ligne. Essai sur l'image du cube : écart de 12,8 à 3,3 (moyenne quadratique sur 255,
-  flou d'un pixel), simulation, pas encore affichée par le ST. Coût : environ 14 Ko de palettes de plus par image ;
-  vérifier la place sur la disquette, la durée des lectures et l'afficheur.
+- **NeoST Megademo : lectures du disque plus régulières** · P2 ⭘ — le TOS lit secteur par secteur ; quand la VBL
+  de la démo retarde la commande suivante, le secteur attend un tour, et la période des secteurs, proche de celle de la
+  trame, groupe ces pertes. Dans NeoST (ST, TOS 1.04), dix pistes prennent de 250 à 360 trames ; à la première boucle,
+  deux images commencent en retard sur ST (14 et 27 trames ; deux fois 15 avant la refonte des illustrations du
+  2026-12-18) et trois sur STE TOS 1.62 (2, 14 et 28 ; avant : 3, 25 et 25). Aucune avec EmuTOS ou TOS 2.06. Pistes :
+  alléger la VBL pendant la lecture sans changer le bandeau, ou un chargeur à lecture multisecteur. À mesurer sur un
+  vrai lecteur avant de choisir. → `neostmegademo/VERSION-10MIN.md` § Interludes Spectrum 512.
 - **Workstation installable depuis l'application** · P1 ⭘ — dans un paquet, la fenêtre *Install Workstation* demande une
   commande du dossier source, avec Python et mtools : sans issue pour qui a téléchargé NeoST. (1) Bouton **Install** sans
   terminal : un disque de départ livré dans le paquet, comme `ocean.img.gz` sur la page web (licences dans

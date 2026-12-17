@@ -56,6 +56,24 @@ Cœur libretro :
   sont ignorées (deux joueurs du netplay émulent la même machine). Journaux à leur niveau :
   diagnostics du cœur en DEBUG, échecs (« could not », « refused »…) en WARN.
 
+NeoST Megademo et Spectrum 512 :
+
+- **Les neuf illustrations refaites, 48 couleurs par ligne.** L'ancien convertisseur partageait
+  ses palettes entre quatre lignes, découpait l'image en trois zones et interdisait presque
+  toutes les couleurs près des bascules : pavés de couleur et carrés noirs. Écart moyen à
+  l'original après un flou d'un pixel, mesuré sur les captures NeoST : de 6,3 à 8,8 sur 255
+  avant, de 2,1 à 2,9 après. Chaque pixel affiché égale le décodage du `.SPU` (contrôlé par
+  `neostmegademo/check.py`, ST et STE). Même disposition de la disquette, huit pistes par
+  image : seules les couleurs qui changent d'une ligne à la suivante sont stockées. Les bits
+  passent par l'écran du TOS, les six jeux de palettes du fondu par les trois pages.
+- **Convertisseur Spectrum 512 réutilisable** (`src/util/Spectrum512`, outil
+  `tools/spectrum512.cpp`) : image RVB de 320 × 199 vers bits planaires et 48 couleurs par
+  ligne, règle de position du `.SPU` ou table d'un autre afficheur, lecture et écriture du
+  `.SPU`, tramage réglable, calcul entier reproductible. Autotest dans `neost-selftest`.
+  Servira l'import d'images du Paint editor.
+- **Afficheur `neostmegademo/Ligne512.s`** : règle du format à chaque pixel sur ST (états de
+  réveil 1 à 4) et STE, mesurée par `neostmegademo/regle.py` dans NeoST.
+
 Publication :
 
 - `docs/release-notes/0.7.8.md` ajouté ; `check_release.py` vérifie que le bandeau du README
