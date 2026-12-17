@@ -939,6 +939,7 @@ struct Session {
     // de cette reprise, 0 sinon.
     uint64_t secondaryMark = 0;
     std::string keptNotified;                    // dossier de copies de secours déjà annoncé
+    std::string folderNotified;                  // C: d'un autre contenu déjà annoncé (noteOtherFolder)
     // Seconde instance de l'anticipation (états reçus en RUNAHEAD_SAME_BINARY sans en avoir
     // produit) : rien de ce qu'elle écrit n'atteint l'hôte (applyLiveOptions).
     bool secondary = false;
@@ -4911,6 +4912,44 @@ void explainForeignRom(const uint8_t* data, std::size_t size) {
         6000, RETRO_LOG_WARN);
 }
 
+// Empreinte d'une copie privée de dossier (« …/programs/img-<16 chiffres>/<nom> », cf.
+// privateFolder), vide pour un autre chemin. Les deux formes de séparateur : l'état peut
+// venir d'un autre système.
+std::string privateFolderKey(const std::string& path) {
+    std::vector<std::string> parts;
+    std::string part;
+    for (char ch : path + "/") {
+        if (ch != '/' && ch != '\\') { part += ch; continue; }
+        if (!part.empty()) parts.push_back(std::move(part));
+        part.clear();
+    }
+    for (std::size_t i = parts.size(); i-- > 0;) {
+        const std::string& k = parts[i];
+        if (i >= 1 && parts[i - 1] == "programs" && i + 1 < parts.size() && k.size() == 20 && k.compare(0, 4, "img-") == 0
+            && k.find_first_not_of("0123456789abcdef", 4) == std::string::npos)
+            return k;
+    }
+    return {};
+}
+
+// État repris sur un C: déplacé (GemdosHd::stateRebase) : deux copies privées d'empreintes
+// différentes n'ont pas le même contenu (autre version du dossier, un autre joueur qui a
+// d'autres fichiers). L'état se reprend, mais les fichiers hors de l'état diffèrent : en
+// netplay, les deux machines divergeront dès que le programme les lit. Le dire une fois.
+void noteOtherFolder(bool netplay) {
+    for (const auto& [from, to] : g_s.machine->gemdos.stateRebase()) {
+        const std::string was = privateFolderKey(from), now = privateFolderKey(to);
+        if (was.empty() || now.empty() || was == now || g_s.folderNotified == from) continue;
+        g_s.folderNotified = from;
+        logf(RETRO_LOG_WARN, "state taken with another copy of C: (%s, here %s)\n", from.c_str(), to.c_str());
+        notify(netplay ? neost::lr::L("Netplay: this C: folder differs from the host's; the game may desync",
+                                      "Netplay : ce dossier C: diffère de celui de l'hôte ; le jeu peut diverger")
+                       : neost::lr::L("State saved with other files in C: (folder changed); they stay as they are",
+                                      "État pris avec d'autres fichiers dans C: (dossier modifié) ; ils restent tels quels"),
+               8000, RETRO_LOG_WARN);
+    }
+}
+
 RETRO_API bool retro_unserialize(const void* data, size_t size) {
     if (!g_s.machine || !data) return false;
     const MeasureCall measure(g_s.perf.restore);
@@ -5014,6 +5053,7 @@ RETRO_API bool retro_unserialize(const void* data, size_t size) {
     readHostBlock(size >= kTrayBytes + kPacerBytes + kOskBytes + kInputBytes + kHostBytes
                       ? bytes + size - kTrayBytes - kPacerBytes - kOskBytes - kInputBytes - kHostBytes
                       : nullptr);
+    noteOtherFolder(knownCtx && ctx == RETRO_SAVESTATE_CONTEXT_ROLLBACK_NETPLAY);
     g_s.secondaryMark = !rolledBack && !g_s.serializedOnce && knownCtx
                                 && ctx == RETRO_SAVESTATE_CONTEXT_RUNAHEAD_SAME_BINARY
                             ? g_s.machine->gemdos.hostJournalMark() : 0;

@@ -5548,7 +5548,26 @@ def case_gemdos_state_other_player(module, work):
     host.run(300)
     guest.run(300)
     assert host.ram() == guest.ram(), "host and guest diverged"
-    return "guest took the host's state with C: under its own save folder"
+    assert not any("differs" in m for m in guest.messages), guest.messages
+    # Un invité dont le dossier a un fichier de plus (autre version, autres sauvegardes) :
+    # l'état se reprend, mais les fichiers hors de l'état diffèrent ; l'écran le dit.
+    system, saves, media = sandbox(work / "other")
+    d = media / "APPEND"
+    d.mkdir()
+    write_prg(d / "APPEND.PRG", append_prg(3000))
+    (d / "README.TXT").write_bytes(b"another copy")
+    mod = work / "other" / "lib" / module.name
+    mod.parent.mkdir()
+    shutil.copy(module, mod)
+    other = Core(mod, system, saves, {"neost_clock": "fixed"})
+    other.savestate_context = 3
+    assert other.load(d / "APPEND.PRG"), other.messages
+    other.run(300)
+    state = host.save_state()
+    assert other.load_state(state) and other.load_state(state), "the guest refused the host's state"
+    warned = [m for m in other.messages if "differs from the host" in m]
+    assert len(warned) == 1, other.messages
+    return "guest took the host's state with C: under its own save folder; another copy is named"
 
 
 def case_content_folder_untouched(module, work):
