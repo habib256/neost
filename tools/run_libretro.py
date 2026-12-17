@@ -5439,6 +5439,28 @@ def case_gemdos_high_byte_names(module, work):
     return f"read back {got!r}, host names {names}"
 
 
+def case_stale_copy_stages(module, work):
+    """Une copie privée interrompue (processus tué) laisse « <clé>.tmp-N » : effacé à la copie
+    suivante s'il a plus d'une heure ; un plus récent (autre instance en train de copier)
+    reste."""
+    import os
+    c, media = core(module, work)
+    d = writer_folder(media)
+    assert c.load(d / "WRITER.PRG"), c.messages
+    c.lib.retro_unload_game()
+    programs = work / "saves" / "neost" / "programs"
+    copy, = programs.glob("img-*")
+    shutil.rmtree(copy)
+    old, recent = programs / (copy.name + ".tmp-0"), programs / (copy.name + ".tmp-7")
+    for stage in (old, recent):
+        (stage / "WRITER").mkdir(parents=True)
+    os.utime(old, (1, 1))
+    assert c.load(d / "WRITER.PRG"), c.messages
+    assert not old.exists() and recent.exists(), sorted(p.name for p in programs.iterdir())
+    assert copy.is_dir()
+    return "stale stage removed, recent one kept"
+
+
 def case_content_folder_untouched(module, work):
     """Un .PRG qui écrit : son dossier reste identique octet pour octet, le fichier va dans
     la copie privée (saves/neost/programs), retrouvée au chargement suivant."""

@@ -1009,6 +1009,28 @@ using neost::imageKey;
 using neost::imageNameHash;
 using neost::kImageHashSeed;
 
+// Dossier de travail « <key>.tmp-N », publié ensuite par un renommage. Ceux qu'une copie
+// interrompue (processus tué, panne) a laissés depuis plus d'une heure sont effacés : sans
+// cela, chaque échec en laissait un de plus dans les sauvegardes, pour toujours.
+fs::path makeStage(const fs::path& parent, const std::string& key, std::error_code& ec) {
+    const std::string prefix = key + ".tmp-";
+    const auto now = fs::file_time_type::clock::now();
+    std::error_code e2;
+    for (const auto& d : fs::directory_iterator(parent, e2)) {
+        const std::string n = d.path().filename().string();
+        if (n.compare(0, prefix.size(), prefix) != 0) continue;
+        const auto when = fs::last_write_time(d.path(), e2);
+        if (!e2 && now - when > std::chrono::hours(1)) fs::remove_all(d.path(), e2);
+    }
+    fs::path stage;
+    for (unsigned suffix = 0; ; ++suffix) {
+        stage = parent / (prefix + std::to_string(suffix));
+        ec.clear();
+        if (fs::create_directory(stage, ec)) return stage;
+        if (ec) return {};
+    }
+}
+
 std::string privateCopy(const std::string& original, bool hardDisk = false) {
     if (g_saveDir.empty()) return {};
     // Disquette extraite ou copie ouverte explicitement. Les disques durs d'archive
@@ -1032,12 +1054,8 @@ std::string privateCopy(const std::string& original, bool hardDisk = false) {
     if (ec) return {};
     // Publier le répertoire complet en un renommage. Deux instances peuvent
     // copier la même source ; la seconde retrouve le répertoire déjà publié.
-    fs::path stage;
-    for (unsigned suffix = 0; ; ++suffix) {
-        stage = dir.parent_path() / (key + ".tmp-" + std::to_string(suffix));
-        if (fs::create_directory(stage, ec)) break;
-        if (ec) return {};
-    }
+    const fs::path stage = makeStage(dir.parent_path(), key, ec);
+    if (ec) return {};
     fs::copy_file(original, stage / leaf, ec);
     const fs::path legacy = base / name;
     std::error_code lookup;
@@ -1110,12 +1128,8 @@ std::string provisionSaveFloppy(const std::string& original, const std::string& 
     fs::create_directories(base, ec);
     if (ec) return {};
     // Publier l'image complète en une fois. Si une autre instance gagne, lire sa copie.
-    fs::path stage;
-    for (unsigned suffix = 0; ; ++suffix) {
-        stage = base / (key + ".tmp-" + std::to_string(suffix));
-        if (fs::create_directory(stage, ec)) break;
-        if (ec) return {};
-    }
+    const fs::path stage = makeStage(base, key, ec);
+    if (ec) return {};
     if (writeSaveFloppy(stage / name, key)) fs::rename(stage, dir, ec);
     std::error_code cleanup;
     fs::remove_all(stage, cleanup);
@@ -1285,12 +1299,8 @@ std::string privateFolder(const fs::path& original, std::string& why) {
     fs::create_directories(base, ec);
     if (ec) { why = ec.message(); return {}; }
     // Publier la copie complète en un renommage (deux instances, copie interrompue).
-    fs::path stage;
-    for (unsigned suffix = 0; ; ++suffix) {
-        stage = base / (key + ".tmp-" + std::to_string(suffix));
-        if (fs::create_directory(stage, ec)) break;
-        if (ec) { why = ec.message(); return {}; }
-    }
+    const fs::path stage = makeStage(base, key, ec);
+    if (ec) { why = ec.message(); return {}; }
     fs::create_directory(stage / original.filename(), ec);
     // Chemin de l'original, à côté de la copie (hors de C:) : retrouver plus tard la copie
     // précédente du MÊME dossier, et non d'un homonyme (« GAME » de deux jeux).
