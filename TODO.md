@@ -876,6 +876,28 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   Signature du `.zip` Windows écartée (token HSM, SmartScreen = un clic). Une future
   intégration JIT nécessitera de revoir le hardened runtime (`allow-jit`). → `docs/RELEASE.md`
 
+### Prochains chantiers de l'interface *(auteur, 2026-12-17, dans cet ordre)*
+
+- **Paint editor** · P1 ⭘ — fenêtre *Tools › Paint editor* : dessiner directement dans la RAM de l'Atari. Première version
+  sur ST et STE, trois résolutions : crayon, gomme, ligne, rectangle, remplissage, pipette, annuler et rétablir, zoom,
+  grille, palette du moment, pause, adresse verrouillable, avertissement si les couleurs changent en cours d'image.
+  *Bitmap explorer* reste en lecture seule, avec un bouton qui ouvre l'éditeur à son adresse. Ensuite : TT et Falcon,
+  copier-coller, motifs, texte, fichiers Degas et NEOchrome.
+- **Workstation installable depuis l'application** · P1 ⭘ — dans un paquet, la fenêtre *Install Workstation* demande une
+  commande du dossier source, avec Python et mtools : sans issue pour qui a téléchargé NeoST. (1) Bouton **Install** sans
+  terminal : un disque de départ livré dans le paquet, comme `ocean.img.gz` sur la page web (licences dans
+  THIRD-PARTY.txt, poids du paquet à mesurer). (2) Installation dans le dossier de données de l'utilisateur, gardée à la
+  mise à jour de NeoST ; `App::openWorkstationPreset` ne cherche aujourd'hui qu'auprès des données de l'application. Jamais
+  d'écrasement d'un bureau existant. (3) Bouton **Open existing...** pour choisir un dossier déjà installé, et s'en
+  souvenir. Clôture : le paquet macOS, Windows et Linux installe et démarre Ocean sur un compte neuf.
+
+- **Disquette réseau sans carte réseau** · P2 ⭘ — `sting_ethernec.st`, livrée dans les paquets, reste sur « resolving... »
+  puis échoue tant qu'EtherNEC et le NAT sont éteints (défaut), et rien ne le dit (constaté le 2026-12-17). À l'insertion,
+  afficher « This disk needs the network card » avec un bouton qui branche EtherNEC et le NAT puis redémarre. Reconnaître
+  le **pilote** présent sur la disquette (`ENEC.STX` et ses équivalents MiNTnet), jamais le nom du fichier ni du titre.
+  Ne rien activer sans clic ; le dire si le port cartouche est pris ; se taire si la carte est déjà là ; ne pas reposer la
+  question après un refus. Mettre aussi à jour la page de test, qui répond « 403 Forbidden » aujourd'hui.
+
 ### Scène démo et outils de développement
 
 *Annoncé seulement une fois livré : [ce qu'une annonce peut affirmer](docs/outreach.md#ce-quune-annonce-peut-affirmer-aujourdhui).*

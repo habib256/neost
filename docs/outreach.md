@@ -31,6 +31,27 @@ Règlements lus le 2026-12-17 ; les relire avant de s'y appuyer.
 Une annonce de l'émulateur ne prend donc pas la Megademo pour vitrine : elle montre un logiciel que son public
 connaît déjà.
 
+## Par où commencer
+
+Classement du 2026-12-17, selon ce que NeoST apporte déjà à chacun et non selon la taille du public. Une seule
+démarche à la fois ; passer à la suivante quand on sait si la précédente a servi.
+
+| | Public | Ce que NeoST lui apporte | Premier pas | Continuer si |
+|---|---|---|---|---|
+| 1 | Développeurs 68000, enseignants | Un ST dans le navigateur avec C: et D:, un débogueur symbolique, une carte de chaleur, le pilotage par `--server` | Publier une recette de cours en anglais, tirée de [#45](https://github.com/habib256/neost/issues/45), puis un message dans *Coding* d'Atari-Forum | Quelqu'un l'essaie et nomme son programme |
+| 2 | Musiciens MIDI | Clés Steinberg et C-Lab émulées, ports MIDI réels, synthé intégré | **Demander un essai**, sans annoncer : aucune clé n'a été confrontée à un logiciel original ([extensions](EXTENSIONS.md)) | Un possesseur essaie sa copie d'origine |
+| 3 | TT, Falcon, FreeMiNT | FreeMiNT et Linux, réseau intégré, SCSI, IDE | Attendre la Workstation installable depuis l'application ([TODO](../TODO.md)), puis la montrer | Des questions sur l'usage, pas seulement sur la vitesse |
+| 4 | Possesseurs de vrais Atari | Leur mesure, créditée et gradée [A] dans le code | Une demande précise et courte : un signal, une machine | Une mesure arrive |
+| 5 | Joueurs | Jouer dans le navigateur, sans ROM ni installation | Le fil officiel d'Atari-Forum, puis AtariAge | Des essais avec la machine et le jeu nommés |
+| 6 | RetroArch, consoles portables | Le cœur libretro | Le proposer à l'équipe libretro ; aucune annonce aux joueurs avant | Le cœur est accepté |
+
+Plusieurs émulateurs ST sont actifs : dire ce que NeoST permet de faire, pas qu'il est plus précis. Ne comparer qu'avec
+une mesure publiée, et sans dénigrer.
+
+**Ce qui aiderait plus qu'une annonce** : la recette de cours ; l'installation de la Workstation sans terminal ; un essai sur
+un vrai téléphone et sous Safari ; des pochettes dans la bibliothèque ; pour les archivistes, une option qui garde les
+écritures à part des images `.st` et `.msa`.
+
 ## Ce qu'une annonce peut affirmer aujourd'hui
 
 | À dire | À ne pas dire encore |
@@ -39,7 +60,7 @@ connaît déjà.
 | Décodeurs IPF et STX intégrés, sans `libcapsimage` | |
 | EmuTOS inclus, démarrage sans ROM | « TOS intégré » : aucun TOS d'Atari n'est livré |
 | Ports MIDI, synthé General MIDI intégré, MT-32 avec les ROM de l'utilisateur | |
-| Symboles DRI, GST et `nm`, points d'arrêt par nom, carte de chaleur, `--server` | Serveur MCP et symboles DWARF : ils n'existent pas |
+| Symboles DRI, GST et `nm`, points d'arrêt par nom, carte de chaleur, `--server` | Serveur MCP et symboles DWARF : NeoST n'en fournit pas (un serveur MCP tiers existe, [#46](https://github.com/habib256/neost/issues/46)) |
 | Version jouable dans le navigateur, environ 1,5 Mo avant le premier écran, commandes tactiles | « Testée sur téléphone » ou « sur Safari » : essais faits sur ordinateur, tailles d'écran simulées |
 | Cœur libretro présent dans le dépôt | « Disponible dans RetroArch » : il n'a pas encore été proposé à l'équipe libretro |
 | Megademo : faite avec l'aide d'une IA ; des extraits filmés sur un 1040 STE réel de 1 Mo | « Testée sur un vrai ST » : aucun ST sans E, ni la démo entière, n'a été vu sur le fer |
@@ -67,7 +88,7 @@ Sujet : l'émulateur. Des pages de référence, sans fil à animer : à faire en
 - **[Emulation General Wiki](https://emulation.gametechwiki.com/index.php/Atari_ST_emulators)**, page *Atari ST
   emulators* : NeoST n'y figure pas (2026-12-12). L'ajouter à la section *Emulators*, à côté de Hatari et de
   Steem SSE, avec les points du tableau ci-dessus.
-- **[Atari-Wiki](https://atari-wiki.com)**, section *Emulators* : créer une fiche avec les liens macOS, Windows,
+- **[Atari-Wiki](https://atari-wiki.co.uk)**, section *Emulators* : créer une fiche avec les liens macOS, Windows,
   Linux et web.
 
 ## B. Forums
@@ -76,12 +97,17 @@ Sujet : l'émulateur ou l'outil, jamais la Megademo. Fiche à remplir pour chacu
 
 - **[Atari-Forum](https://www.atari-forum.com)**, *Emulation → Other emulators & tools* : un seul fil officiel,
   *[Release] NeoST - Cycle-accurate ST/STE emulator, with TT030 and Falcon030*, mis à jour aux versions majeures.
-  On y trouve les développeurs de FreeMiNT et de Hatari. Des membres de la scène démo le lisent aussi : s'en tenir à
-  la section des émulateurs.
+  Un message distinct seulement si le sujet l'est : *Coding* pour le débogueur, *MIDI Software and Hardware* pour les clés.
+  Le forum a une catégorie *AI Related* ; demander à la modération si un émulateur développé avec une IA doit y aller.
+  [Règles](https://www.atari-forum.com/app.php/rules) : pas le même message dans plusieurs sections.
 - **[AtariAge](https://forums.atariage.com/forum/20-atari-sttt-falcon-computers/)**, *Atari ST/TT/Falcon Computers* :
   un fil pour les joueurs. EmuTOS inclus, IPF et STX sans greffon, son MIDI sans configuration.
 - **[Atari-Home.de](https://forum.atari-home.de/index.php?board=12.0)**, section *Emulatoren* : un message en
   anglais. Communauté active sur TT030 et Falcon030, pour la musique et FreeMiNT.
+- **[Forum d'exxos](https://www.exxoshost.co.uk/forum/)** : entraide matérielle, le lieu d'une demande de mesure sur le fer.
+  Ses [règles](https://www.exxoshost.co.uk/forum/app.php/rules) demandent de déclarer l'IA dans tout travail publié, et
+  admettent l'IA comme outil. Premiers messages validés par un modérateur.
+- **[yAronet](https://www.yaronet.com/forums/9)**, *Forum Atari* : francophone, pour l'outil et l'enseignement. Règles à lire.
 - **[r/atarist](https://www.reddit.com/r/atarist/)** : vidéo de 20 secondes (jeu, MIDI ou Falcon), avec le lien web
   jouable.
 
@@ -90,11 +116,13 @@ Sujet : l'émulateur ou l'outil, jamais la Megademo. Fiche à remplir pour chacu
 - **AtariCrypt** ([blog](https://ataricrypt.blogspot.com), [YouTube](https://www.youtube.com/@AtariCrypt)) :
   proposer un essai de l'émulateur par les commentaires du blog ou le Discord ; montrer le rendu CRT et le lancement
   des jeux STE.
-- **[Atari8.cz](https://atari8.cz)** : agrégateur de nouvelles d'Europe centrale. Le site se présente comme celui de la
-  scène huit bits ; vérifier qu'il reprend bien les sujets ST d'Atari-Forum.
 - **[Indie Retro News](https://www.indieretronews.com)** : proposer l'annonce d'une version majeure, vidéo à l'appui.
 - **[Demozoo](https://demozoo.org)** : **en veille**. C'est un lieu de la scène démo. Répondre à une question sur
   l'émulateur reste possible ; n'y inscrire ni n'y annoncer la Megademo.
+
+**Fiche de presse à écrire.** Les sites reprennent les versions d'eux-mêmes, et complètent quand un texte leur manque. Une
+page courte en anglais et en français, dans le dépôt : ce que fait NeoST, ses limites, sa licence, l'aide de l'IA, trois
+images, une vidéo de 20 à 30 secondes. Rien d'absolu : ni « fidélité parfaite », ni « sans bug ».
 
 ## D. NeoST Megademo
 
@@ -126,6 +154,7 @@ Demander ce qu'ils en retiennent, pas de la défendre ailleurs.
 - **Trois jugements distincts** : le résultat, la méthode et l'utilité de l'émulateur. On peut aimer une démo et
   préférer des pixels faits main, ou refuser la méthode et vouloir essayer l'émulateur.
 - **Un silence ne dit rien** : ni rejet, ni accord. Le noter, sans lui prêter de motif.
+- **Les téléchargements ne comptent pas des personnes** : une part vient de robots.
 - **Quelques commentaires ne mesurent pas un public.** Relever à part les questions utiles, les essais (machine, mémoire,
   TOS), les corrections et les attaques.
 - **Critiquer l'IA n'est pas une attaque.** Le travail, la rémunération et le contrôle créatif des artistes sont de
