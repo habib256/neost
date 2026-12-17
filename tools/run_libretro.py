@@ -5221,6 +5221,22 @@ def case_gemdos_manual_load_keeps(module, work):
     c.lib.retro_unload_game()
     shutil.rmtree(undone)
     log.unlink(missing_ok=True)
+    # Ce qu'une reprise a rendu n'est pas écrit par le programme : une seconde reprise, plus
+    # tard et sans trame jouée entre les deux, n'a rien à garder (un seul dossier).
+    assert c.load(d / "APPEND.PRG"), c.messages
+    c.run(200)
+    early = c.save_state()
+    c.run(60)
+    later = c.save_state()
+    c.run(60)
+    assert c.load_state(later)
+    time.sleep(2.5)
+    assert c.load_state(early)
+    kept = sorted(undone.glob("APPEND/*/LOG"))
+    assert len(kept) == 1, [str(k.relative_to(undone)) for k in kept]
+    c.lib.retro_unload_game()
+    shutil.rmtree(undone)
+    log.unlink(missing_ok=True)
     # Anticipation : les trames défaites seront rejouées, rien n'est gardé.
     c.savestate_context = 1
     assert c.load(d / "APPEND.PRG"), c.messages
@@ -5711,6 +5727,7 @@ def case_content_folder_updated(module, work):
     un fichier changé des deux côtés reste dans l'ancienne, et un message dit où."""
     c, media = core(module, work)
     d = writer_folder(media)
+    (d / "README.TXT").write_bytes(b"v1")            # livré, jamais écrit par le jeu
     programs = work / "saves" / "neost" / "programs"
     assert c.load(d / "WRITER.PRG"), c.messages
     c.run(900)
@@ -5721,13 +5738,15 @@ def case_content_folder_updated(module, work):
     (first / "SLOT").mkdir()
     (first / "SLOT" / "1.SAV").write_bytes(b"slot")   # et en crée un dans un dossier neuf
     (d / "PATCH.DAT").write_bytes(b"v2")              # mise à jour : un fichier ajouté
+    (d / "README.TXT").write_bytes(b"v2")             # et un fichier livré changé, que le jeu n'a pas écrit
     seen = len(c.messages)
     assert c.load(d / "WRITER.PRG"), c.messages
-    assert any("carried over" in m for m in c.messages[seen:]), c.messages[seen:]
+    assert "Folder changed: saved files carried over to its new copy" in c.messages[seen:], c.messages[seen:]
     second, = [p.parent for p in programs.glob("img-*/WRITER/PATCH.DAT")]
     assert second != first
-    got = {n: (second / n).read_bytes() for n in ("OUT.TXT", "DATA.BIN", "SLOT/1.SAV", "PATCH.DAT")}
-    assert got == {"OUT.TXT": b"NEST", "DATA.BIN": b"SAVED", "SLOT/1.SAV": b"slot", "PATCH.DAT": b"v2"}, got
+    got = {n: (second / n).read_bytes() for n in ("OUT.TXT", "DATA.BIN", "SLOT/1.SAV", "PATCH.DAT", "README.TXT")}
+    assert got == {"OUT.TXT": b"NEST", "DATA.BIN": b"SAVED", "SLOT/1.SAV": b"slot", "PATCH.DAT": b"v2",
+                   "README.TXT": b"v2"}, got
     assert (first / "DATA.BIN").read_bytes() == b"SAVED" and (first / "OUT.TXT").read_bytes() == b"NEST"
     c.lib.retro_unload_game()
     # Seconde mise à jour qui change DATA.BIN : la version du jeu ne l'écrase pas.
@@ -5818,6 +5837,23 @@ def case_archive_stale_parts(module, work):
     assert c.load(media / "Game.zip"), c.messages
     assert not old.exists() and recent.exists() and game.is_file(), sorted(p.name for p in game.parent.iterdir())
     return "stale .part-N removed, recent one kept"
+
+
+def case_options_order(module, work):
+    """Ordre d'affichage des options (orderOptions) : dans chaque catégorie, ce qui sert à
+    tous les modèles et à la manette d'abord (machine, TOS, RAM… ; ports, stick… ;
+    disquettes rapides, lecteurs…)."""
+    c, _ = core(module, work)
+    keys = list(c.option_defs)
+    for group in (["neost_machine", "neost_tos", "neost_ram", "neost_video_standard", "neost_monitor",
+                   "neost_reset", "neost_clock"],
+                  ["neost_ports", "neost_left_stick", "neost_autofire_rate"],
+                  ["neost_fast_floppy", "neost_fast_boot", "neost_drive_a", "neost_drive_b",
+                   "neost_disk_control_drive", "neost_autorun", "neost_gemdos_writes"]):
+        at = [keys.index(k) for k in group if k in keys]
+        assert len(at) == len(group), [k for k in group if k not in keys]
+        assert at == sorted(at), [keys[i] for i in sorted(at)]
+    return f"{len(keys)} options, groups in order"
 
 
 def case_tos_uk_order(module, work):
@@ -6211,13 +6247,17 @@ def main():
         os.environ["LIBRETRO_BENCH_ASAN"] = "1"      # cf. case_env_ignored
     results, failed = {}, 0
     for name in ([args.only] if args.only else CASES):
-        ok, detail = run_case(CASES[name], args.module.resolve(), asan=args.asan)
+        # Sous ASan, un cas va 3 à 5 fois moins vite : second_instance_media (deux instances,
+        # 4 000 trames) dépassait les 300 s du délai ordinaire.
+        ok, detail = run_case(CASES[name], args.module.resolve(), timeout=1200 if args.asan else 300, asan=args.asan)
         results[name] = {"ok": ok, "detail": detail}
         failed += not ok
         print(f"{'OK  ' if ok else 'FAIL'} {name:24s} {detail}")
     if args.json:
         args.json.write_text(json.dumps(results, indent=2))
-    print(f"\n{len(results) - failed}/{len(results)} passed")
+    # Un cas sauté (ROM absente, autre système) compte comme passé : le dire, nommément.
+    skipped = sorted(n for n, r in results.items() if r["ok"] and str(r["detail"]).startswith("skipped"))
+    print(f"\n{len(results) - failed}/{len(results)} passed" + (f", {len(skipped)} skipped: {', '.join(skipped)}" if skipped else ""))
     return 1 if failed else 0
 
 
