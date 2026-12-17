@@ -4673,6 +4673,36 @@ bool loadWithSavedWakeState(const uint8_t* data, std::size_t size) {
     return false;
 }
 
+// État refusé parce qu'il vient d'une autre ROM de TOS (EmuTOS intégré français de la
+// 0.7.8, autre pays installé…) : RetroArch ne dit que « échec ». Le dire au joueur, avec le
+// fichier installé qui le relirait s'il y en a un — l'option TOS le choisit. Seulement
+// pour une reprise demandée par le joueur : ni anticipation ni netplay.
+void explainForeignRom(const uint8_t* data, std::size_t size) {
+    unsigned ctx = RETRO_SAVESTATE_CONTEXT_NORMAL;
+    if (g_env(RETRO_ENVIRONMENT_GET_SAVESTATE_CONTEXT, &ctx) && ctx != RETRO_SAVESTATE_CONTEXT_NORMAL) return;
+    uint8_t mt;
+    uint32_t ram, rom;
+    uint16_t tos;
+    if (!Machine::stateWithMediaConfig(data, size, mt, ram, tos, rom) || rom == g_s.machine->romFingerprint()) return;
+    std::string match;
+    for (const auto& f : g_tosFiles) {
+        std::vector<uint8_t> image;
+        if (!readFile(firmwarePath(f), image)) continue;
+        // Même empreinte que Machine::romFingerprint (192 Ko décodés en $FC0000 au plus).
+        if (neost::crc32(image.data(), image.size()) == rom
+            || (image.size() > 0x30000u && neost::crc32(image.data(), 0x30000u) == rom)) {
+            match = f == "system:tos.img" ? "system/tos.img" : f;
+            break;
+        }
+    }
+    notify(match.empty()
+        ? neost::lr::L("State refused: it was saved with another TOS ROM",
+                       "État refusé : il a été pris avec une autre ROM de TOS")
+        : neost::lr::L("State saved with ", "État pris avec ") + match +
+              neost::lr::L(": choose it in the TOS option", " : le choisir dans l'option TOS"),
+        6000, RETRO_LOG_WARN);
+}
+
 RETRO_API bool retro_unserialize(const void* data, size_t size) {
     if (!g_s.machine || !data) return false;
     const MeasureCall measure(g_s.perf.restore);
@@ -4695,6 +4725,7 @@ RETRO_API bool retro_unserialize(const void* data, size_t size) {
         if (g_s.machine) logf(RETRO_LOG_WARN, "state refused: %s\n", g_s.machine->lastStateError().c_str());
         if (g_s.machine && g_s.machine->lastLoadReset())
             notify(neost::lr::L("State refused; the machine was reset", "État refusé ; la machine a redémarré"), 5000, RETRO_LOG_WARN);
+        else if (g_s.machine) explainForeignRom(raw, size);
         return false;
     }
     const auto* bytes = static_cast<const uint8_t*>(data);

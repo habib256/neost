@@ -29,7 +29,9 @@ l'ordre inverse. Version courante : **0.7.8**.
 - EmuTOS intégré du module en version britannique (50 Hz, QWERTY) pour le ST et le STE, au lieu de la
   française ; le choix automatique la préfère aussi aux autres pays quand le paquet complet est installé
   (un STE garde l'EmuTOS de 256 Ko quand celui de 512 Ko est aussi là).
-  Un état pris avec l'EmuTOS français intégré demande `etos192fr.img` ou `etos256fr.img`.
+  Un état pris avec l'EmuTOS français intégré demande `etos192fr.img` ou `etos256fr.img`,
+  choisi dans l'option TOS quand d'autres EmuTOS sont installés ; un état refusé pour sa ROM
+  le dit à l'écran, avec le fichier installé qui le relirait.
 - Brouillons : page pour libretro/docs et message de présentation (`packaging/libretro/`).
 
 ## 0.7.8 — MegaDemo : page web légère et tactile, wakestate du ST au choix (2026-12-17)

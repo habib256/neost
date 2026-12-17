@@ -5056,6 +5056,31 @@ def case_content_folder_updated(module, work):
     return notes[0]
 
 
+def case_state_other_tos(module, work):
+    """État pris avec un autre EmuTOS (le français intégré à la 0.7.8 : mêmes octets
+    qu'etos192fr.img) : refusé, et l'écran dit quel fichier installé le relirait."""
+    from libretro_frontend import Core
+    system, saves, media = sandbox(work)
+    c = Core(module, system, saves, {"neost_tos": "etos192fr.img", "neost_clock": "fixed"})
+    assert c.load(media / "diskA.st"), c.messages
+    c.run(300)
+    blob = c.save_state()
+    c.close()
+    c = Core(module, system, saves, {"neost_clock": "fixed"})
+    assert c.load(media / "diskA.st") and "EmuTOS UK" in c.messages[-1], c.messages
+    c.run(5)
+    assert not c.load_state(blob)
+    assert c.messages[-1] == "State saved with etos192fr.img: choose it in the TOS option", c.messages
+    c.close()
+    (system / "neost" / "etos192fr.img").unlink()
+    c = Core(module, system, saves, {"neost_clock": "fixed"})
+    assert c.load(media / "diskA.st")
+    c.run(5)
+    assert not c.load_state(blob)
+    assert c.messages[-1] == "State refused: it was saved with another TOS ROM", c.messages
+    return "etos192fr.img named; another ROM when none matches"
+
+
 def case_tos_uk_order(module, work):
     """Choix automatique, paquet EmuTOS 256 et 512 britanniques : le STE prend le 256 Ko,
     comme avec un seul pays installé (même version 2.06, l'ordre des noms départage)."""
