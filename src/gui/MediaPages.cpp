@@ -839,7 +839,7 @@ void drawDiskLibraryPage(App& A, ConfigUi& ui, const std::string& archiveCache, 
         ImGui::BeginDisabled(inB);
         if (ImGui::BeginChild("##setups", ImVec2(0, ImGui::GetTextLineHeightWithSpacing() * 8))) {
             for (const auto& [label, path] : choices) {
-                if (ImGui::Selectable(label.c_str())) {
+                if (theme::selectableText(label.c_str())) {     // nom de ROM : peut contenir « ## »
                     ui.reqMountA = helpDisk;
                     ui.reqTryRom = path;
                     ui.reqBootLibraryFloppy = true;

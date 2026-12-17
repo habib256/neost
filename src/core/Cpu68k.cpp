@@ -10,6 +10,8 @@
 // =============================================================================
 #include <algorithm>
 #include <unordered_map>
+#include <utility>
+#include <vector>
 #include "core/Cpu68k.hpp"
 #include "core/Pacing.hpp"
 #include "util/Unknowns.hpp"
@@ -134,8 +136,14 @@ struct CpuState {
     bool        stepOutReturning = false;
     uint32_t    stepOutSp = 0;
     uint16_t    stepOutStackBank = 0;
-    uint32_t    stepOverPc = 0, stepOverSp = 0;
+    uint32_t    stepOutRet = 0;            // long lu en (A7) au départ : l'adresse de retour, d'ordinaire
+    // Appels faits pendant le Step Out : emplacement de leur adresse de retour, pile (S, M).
+    // Un RTS qui dépile l'un d'eux est un retour imbriqué, même si A7 remonte au-delà
+    // du départ (le sous-programme avait dépilé sa propre adresse de retour).
+    std::vector<std::pair<uint32_t, uint16_t>> stepOutCalls;
+    uint32_t    stepOverPc = 0, stepOverSp = 0, stepOverCallPc = 0;
     bool        stepOverSupervisor = false;
+    uint64_t    stepOverArmed = ~0ull;     // instrSeq où l'appel suivi allait s'exécuter
     int         cpuMul       = 1;         // 68000 8/16 MHz, 68030 32 MHz
     int64_t dfbSlowUntil = 0; // horloges équivalentes de 50 MHz, resetblock et clockholdoff
     int64_t     cpuBias      = 0;         // biais de conversion (0 tant qu'on reste à 8 MHz)
@@ -489,10 +497,51 @@ public:
     moira::u16 executingOpcode_ = 0;
     void willExecute(const char*, moira::Instr instr, moira::Mode, moira::Size, moira::u16 opcode) override {
         executingOpcode_ = opcode;
-        if (g_cur->stepRun == CpuState::StepRun::Out)
-            g_cur->stepOutReturning = instr == moira::Instr::RTS
-                                  || instr == moira::Instr::RTD || instr == moira::Instr::RTR;
+        if (g_cur->stepRun == CpuState::StepRun::Out) noteStepOut(instr);
         if (g_cur->execHooks) announceInstruction(opcode);
+    }
+    // Step Out : un retour (RTS, RTD, RTR, RTE) compte s'il ne dépile pas l'adresse posée par
+    // un appel fait depuis le départ. Les adresses dépilées sans RTS (« bsr » qui lit son PC)
+    // sont oubliées au retour suivant.
+    void noteStepOut(moira::Instr instr) {
+        auto& calls = g_cur->stepOutCalls;
+        const uint16_t bank = getSR() & 0x3000;
+        const moira::u32 sp = getSP();
+        g_cur->stepOutReturning = false;
+        if (instr == moira::Instr::BSR || instr == moira::Instr::JSR) {
+            if (calls.size() >= 4096) calls.erase(calls.begin());     // récursion sans fin : borne
+            calls.emplace_back(sp - 4, bank);
+            return;
+        }
+        if (instr != moira::Instr::RTS && instr != moira::Instr::RTD && instr != moira::Instr::RTR
+            && instr != moira::Instr::RTE) return;
+        const moira::u32 slot = (instr == moira::Instr::RTR || instr == moira::Instr::RTE) ? sp + 2 : sp;
+        calls.erase(std::remove_if(calls.begin(), calls.end(),
+                                   [&](const auto& c) { return c.second == bank && c.first < slot; }), calls.end());
+        const auto inner = std::find(calls.begin(), calls.end(), std::make_pair(uint32_t(slot), bank));
+        if (inner != calls.end()) calls.erase(inner);
+        else g_cur->stepOutReturning = true;
+    }
+    // Step Out : une exception prise depuis le départ (TRAP, IRQ, faute…) est un appel. Son
+    // RTE dépile la trame posée ici (SR en (A7), PC en 2(A7)) : un retour imbriqué, même si
+    // le sous-programme avait dépilé sa propre adresse de retour et que A7 remonte au-delà
+    // du départ (l'arrêt tombait alors dans le sous-programme, après le RTE).
+    // Trame de groupe 0 du 68000 (erreur de bus, d'adresse) : 7 mots, SR en 8(A7), PC en
+    // 10(A7) ; son gestionnaire retire les 8 octets de tête avant le RTE.
+    // [B] MC68000 User's Manual (M68000UM/AD rév. 8) § 6.3.9.1, figure 6-7.
+    // Les trames du 68030 ont toutes SR en (A7) et PC en 2(A7) ; la trame jetable (format 1)
+    // d'une IRQ prise en mode maître est notée sur l'ISP, là où son RTE la dépile.
+    void didJumpToVector(int nr, moira::u32) override {
+        if (g_cur->stepRun != CpuState::StepRun::Out) return;
+        auto& calls = g_cur->stepOutCalls;
+        if (calls.size() >= 4096) calls.erase(calls.begin());
+        const bool group0 = getModel() == moira::CPUModel::M68000 && (nr == 2 || nr == 3);
+        calls.emplace_back(getSP() + (group0 ? 10 : 2), uint16_t(getSR() & 0x3000));
+    }
+    // A7 de la pile `bank` (bits S et M du SR), quel que soit le mode courant.
+    moira::u32 stackOfBank(uint16_t bank) const {
+        if (!(bank & 0x2000)) return getUSP();
+        return (bank & 0x1000) ? getMSP() : getISP();
     }
     void announceInstruction(moira::u16 opcode) {
         if (g_cur->traceEmitted) return;
@@ -2328,6 +2377,22 @@ int Cpu68k::run(int cycles) {
         if ((state_->stepRun != CpuState::StepRun::None || state_->moira->debugger.breakpoints.elements() != 0)
             && !state_->moira->isStopped()) {
             const uint32_t pc = state_->moira->getPC() & state_->bus->addressMask();
+            // Step Over d'un appel qui atterrit sur sa propre adresse de retour (« bsr » vers
+            // l'instruction suivante, qui dépile ensuite son PC) : arrêt dès l'arrivée, A7 plus
+            // bas de 4. Sans cela, la pile ne revenait jamais à son niveau et le pas ne finissait pas.
+            bool landed = false;
+            if (state_->stepRun == CpuState::StepRun::Over) {
+                const uint32_t sp = state_->moira->getSP();
+                const bool super = state_->moira->superNow() == state_->stepOverSupervisor;
+                landed = state_->stepOverArmed + 1 == state_->instrSeq && pc == state_->stepOverPc
+                      && sp == state_->stepOverSp - 4 && super;
+                if (pc == state_->stepOverCallPc && sp == state_->stepOverSp && super)
+                    state_->stepOverArmed = state_->instrSeq;
+            }
+            if (landed) {
+                cancelStepRun();
+                state_->bpHit = true; state_->bpAddr = pc; state_->endSlice = true; break;
+            }
             if (pc == state_->bpSkipPc) {
                 state_->bpSkipPc = 0xFFFFFFFFu;                 // laissé passer une fois
             } else {
@@ -2365,12 +2430,14 @@ int Cpu68k::run(int cycles) {
             struct ExecGuard { bool& f; ~ExecGuard() { f = false; } } execGuard{state_->inExecute};
             state_->moira->execute();                      // instruction, IRQ ou attente STOP
         }
-        // Seul le retour de la sous-routine initiale dépile au-delà de
-        // son A7. Un watchpoint déclenché par le retour garde la priorité.
-        if (state_->stepRun == CpuState::StepRun::Out && state_->stepOutReturning
-            && !state_->moira->isHalted()
-            && (state_->moira->getSR() & 0x3000) == state_->stepOutStackBank
-            && state_->moira->getSP() > state_->stepOutSp) {
+        // Seul le retour de la sous-routine initiale (ou de l'exception, par RTE) dépile
+        // au-delà de son A7, sur la pile du départ. Une arrivée à l'adresse de retour lue au
+        // départ, pile au-dessus, compte aussi (retour par JMP après avoir dépilé son PC).
+        // Un watchpoint déclenché par le retour garde la priorité.
+        if (state_->stepRun == CpuState::StepRun::Out && !state_->moira->isHalted()
+            && state_->moira->stackOfBank(state_->stepOutStackBank) > state_->stepOutSp
+            && (state_->stepOutReturning
+                || (state_->moira->getPC() & state_->bus->addressMask()) == state_->stepOutRet)) {
             cancelStepRun();
             if (!state_->bpHit) {
                 state_->bpHit = true;
@@ -2548,17 +2615,24 @@ bool Cpu68k::beginStepOver() {
     state_->stepOverPc = (pc + uint32_t(len)) & state_->bus->addressMask();
     state_->stepOverSp = cpu.getSP();
     state_->stepOverSupervisor = cpu.superNow();
+    state_->stepOverCallPc = pc & state_->bus->addressMask();
+    state_->stepOverArmed = ~0ull;
     state_->stepRun = CpuState::StepRun::Over;
     return true;
 }
 
 bool Cpu68k::beginStepOut() {
-    const auto& cpu = *state_->moira;
+    auto& cpu = *state_->moira;
     if (cpu.isStopped() || cpu.isHalted()) return false;
     clearBreakpointHit();
     skipBreakpointOnce();
     state_->stepOutSp = cpu.getSP();
     state_->stepOutStackBank = cpu.getSR() & 0x3000;   // S et M : USP, SSP/ISP ou MSP
+    state_->stepOutCalls.clear();
+    cpu.dasmLogical_ = true;                            // lecture sans effet de bord (adresse logique)
+    state_->stepOutRet = ((uint32_t(cpu.read16Dasm(state_->stepOutSp)) << 16)
+                          | cpu.read16Dasm(state_->stepOutSp + 2)) & state_->bus->addressMask();
+    cpu.dasmLogical_ = false;
     state_->stepRun = CpuState::StepRun::Out;
     return true;
 }

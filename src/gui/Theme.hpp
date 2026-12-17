@@ -35,5 +35,8 @@ void chip(const char* text, const ImVec4& color);       // pastille : niveau, é
 void led(bool on, const ImVec4& color);                 // voyant, suivi sur la même ligne
 void dimWrapped(const char* fmt, ...) IM_FMTARGS(1);    // prose secondaire, à la largeur de la fenêtre
 bool tooltip(const char* text);                         // sur le dernier élément, même grisé
+// Selectable d'un texte venu de l'utilisateur (symbole, nom de fichier) : ImGui prend « ## »
+// d'un libellé pour le début de l'identifiant et masque la suite. Texte alors tracé à part.
+bool selectableText(const char* text, bool selected = false);
 
 }  // namespace theme

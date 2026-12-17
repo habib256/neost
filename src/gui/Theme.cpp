@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cstdarg>
+#include <cstring>
 
 namespace theme {
 namespace {
@@ -165,5 +166,16 @@ bool tooltip(const char* text) {
         ImGui::EndTooltip();
     }
     return over;
+}
+
+bool selectableText(const char* text, bool selected) {
+    if (!std::strstr(text, "##")) return ImGui::Selectable(text, selected);
+    const ImVec2 at = ImGui::GetCursorScreenPos();
+    ImGui::PushID(text);
+    const bool clicked = ImGui::Selectable("##text", selected, ImGuiSelectableFlags_None,
+                                           ImVec2(0.0f, ImGui::CalcTextSize(text, nullptr, false).y));
+    ImGui::PopID();
+    ImGui::GetWindowDrawList()->AddText(at, ImGui::GetColorU32(ImGuiCol_Text), text);
+    return clicked;
 }
 }  // namespace theme

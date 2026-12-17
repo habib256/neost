@@ -651,7 +651,7 @@ void drawDebugger(App& A, Machine& machine) {
             std::snprintf(line, sizeof line, "%c %0*X%s  %s", isPc ? '>' : isView ? '*' : ' ', aw, addr, sym.c_str(), dis);
             if (isPc) ImGui::PushStyleColor(ImGuiCol_Text, theme::palette().ok);
             else if (isView) ImGui::PushStyleColor(ImGuiCol_Text, theme::palette().warn);
-            ImGui::Selectable(line, isPc);
+            theme::selectableText(line, isPc);       // un symbole peut contenir « ## »
             if (isPc || isView) ImGui::PopStyleColor();
             ImGui::PopFont();
             if (openLineMenu) ImGui::OpenPopup("line");
@@ -664,7 +664,9 @@ void drawDebugger(App& A, Machine& machine) {
                 if (ImGui::MenuItem(hasBp ? "Remove the breakpoint" : "Stop here every time")) {
                     if (hasBp) cpu.clearBreakpoint(addr); else cpu.setBreakpoint(addr);
                 }
-                if (ImGui::MenuItem("Breakpoint condition...")) editCondition(addr & machine.bus.addressMask());
+                // Sur une ligne sans point d'arrêt, la condition en pose un : le libellé le dit.
+                if (ImGui::MenuItem(hasBp ? "Breakpoint condition..." : "Stop here if..."))
+                    editCondition(addr & machine.bus.addressMask());
                 if (ImGui::MenuItem("Show in memory")) requestMemoryView(A, addr);
                 ImGui::EndPopup();
             }
@@ -780,6 +782,7 @@ void drawDebugger(App& A, Machine& machine) {
             ImGui::CloseCurrentPopup();
         }
         ImGui::EndDisabled();
+        theme::tooltip("The breakpoint stays and stops every time.");
         ImGui::SameLine();
         if (ImGui::Button("Cancel") || ImGui::IsKeyPressed(ImGuiKey_Escape)) ImGui::CloseCurrentPopup();
         if (invalidCondition) ImGui::TextColored(theme::palette().danger, "Expected 1 to 8 hex digits.");

@@ -467,8 +467,13 @@ void logState(App& A, HeatWindow& S, const std::string& tag) {
     int tbOver = 0, tbClip = 0;
     toolbarFaults(S, tbOver, tbClip);
     const double ccx = S.t.toCanvasX(S.viewW * 0.5), ccy = S.t.toCanvasY(S.viewH * 0.5);
-    int wr = 0, wwk = 0;
+    int wr = 0, wwk = 0, bpCond = 0;
     if (A.machine) {
+        for (int i = 0; i < A.machine->cpu.breakpointCount(); ++i) {
+            uint32_t a = 0;
+            Cpu68k::BreakCondition c{};
+            if (A.machine->cpu.breakpointByIndex(i, a) && A.machine->cpu.breakpointCondition(a, c)) ++bpCond;
+        }
         wr = A.machine->cpu.watchRangeCount();
         uint32_t lo = 0, hi = 0;
         uint8_t k = 0;
@@ -478,7 +483,7 @@ void logState(App& A, HeatWindow& S, const std::string& tag) {
                  "[heatmap] state %s: ui=%d frame=%ld zoom=%.4f sx=%.4f sy=%.4f pan=%.3f,%.3f fit=%d sel=%s hover=%s "
                  "ptr=%.1f,%.1f under=%.3f,%.3f centre=%.3f,%.3f range=%s nav=%zu/%d mini=%d corner=%d minimap=%d "
                  "insp=%d epoch=%llu frozen=%d pages=%zu maphover=%d wantkbd=%d stkeys=%ld stsc=$%02X acia=%u "
-                 "hex=$%06X mark=$%06X/%u dbg=%s view=$%06X bp=%d wp=%d wr=%d wrkind=%d captured=%d shown=%d "
+                 "hex=$%06X mark=$%06X/%u dbg=%s view=$%06X bp=%d bpcond=%d wp=%d wr=%d wrkind=%d captured=%d shown=%d "
                  "clip=%s docked=%d node=%08X wpos=%.0f,%.0f wsize=%.0fx%.0f viewsz=%.0fx%.0f attached=%d drawn=%d "
                  "tbover=%d tbclip=%d layout=%s opt=%s dbgcentral=%d popup=%d hottab=%d stwin=%d\n",
                  tag.c_str(), int(ImGui::GetStyle().FontScaleMain * 100.0f + 0.5f), A.emuFrame, S.t.zoom, S.t.sx, S.t.sy, S.t.panX, S.t.panY, S.atFit ? 1 : 0,
@@ -489,7 +494,7 @@ void logState(App& A, HeatWindow& S, const std::string& tag) {
                  live ? live->allocatedPages() : std::size_t(0), A.heatKeys.mapHovered ? 1 : 0,
                  io.WantCaptureKeyboard ? 1 : 0, A.stKeyMakes, unsigned(A.stLastScancode), acia, A.hexBase,
                  A.hexMarkLen ? A.hexMark : 0u, A.hexMarkLen, A.dbgFollowPc ? "pc" : "addr", A.dbgViewAddr,
-                 A.machine ? A.machine->cpu.breakpointCount() : 0, A.machine ? A.machine->cpu.watchpointCount() : 0,
+                 A.machine ? A.machine->cpu.breakpointCount() : 0, bpCond, A.machine ? A.machine->cpu.watchpointCount() : 0,
                  wr, wwk, A.mouseCaptured ? 1 : 0, A.showHeat ? 1 : 0, clip.c_str(), S.dock.docked ? 1 : 0,
                  S.dock.node, S.dock.x, S.dock.y, S.dock.w, S.dock.h, S.viewW, S.viewH,
                  S.session.attached() ? 1 : 0, S.drawnFrame == ImGui::GetFrameCount() ? 1 : 0, tbOver, tbClip,

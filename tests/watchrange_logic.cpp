@@ -245,30 +245,40 @@ void testListAndGuards() {
 
 // Coût : le test d'une plage ne dépend pas de sa taille. Boucle serrée lecture +
 // écriture à $30000, plage hors de portée (aucun arrêt) de 2 octets puis de 13,75 Mo.
-double timedFrames(uint32_t lo, uint32_t hi, int frames) {
+// Contrôle DÉTERMINISTE : une plage est UNE entrée (aucune garde par octet, qui en ferait
+// 14 M) et ne change rien à l'émulation. La durée n'est qu'affichée : comparée, elle a
+// rougi une fois sous charge (Mac partagé avec un build, 2026-12-16).
+struct CostRun { double ms; uint64_t cycles; uint32_t pc; int ranges, guards; };
+CostRun timedFrames(uint32_t lo, uint32_t hi, int frames) {
     const Prog p = loopProgram();
-    double best = 1e30;
+    CostRun r{1e30, 0, 0, 0, 0};
     for (int rep = 0; rep < 3; ++rep) {
         auto m = boot(p);
         if (hi >= lo) m->cpu.setWatchRange(lo, hi, Cpu68k::WatchReadWrite);
+        r.ranges = m->cpu.watchRangeCount();
+        r.guards = m->cpu.watchpointCount();
         const auto t0 = std::chrono::steady_clock::now();
         for (int i = 0; i < frames; ++i) m->runFrame();
         const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
         check(!m->cpu.breakpointHit(), "cost bench: the far range never stops");
-        best = std::min(best, ms);
+        r.ms = std::min(r.ms, ms);
+        r.cycles = uint64_t(m->sched.now());
+        r.pc = m->cpu.pc();
     }
-    return best;
+    return r;
 }
 
 void testCost() {
     const int frames = 40;
-    const double none = timedFrames(1, 0, frames);
-    const double small = timedFrames(0x100000, 0x100001, frames);
-    const double big = timedFrames(0x040000, 0xDFFFFF, frames);   // 13,75 Mo (ni ROM ni E/S)
+    const CostRun none = timedFrames(1, 0, frames);
+    const CostRun small = timedFrames(0x100000, 0x100001, frames);
+    const CostRun big = timedFrames(0x040000, 0xDFFFFF, frames);   // 13,75 Mo (ni ROM ni E/S)
     std::printf("[watchrange] cost, %d frames of a read/write loop: none %.1f ms, 2-byte range %.1f ms, "
-                "13.75 MB range %.1f ms\n", frames, none, small, big);
-    // Même coût, marge large pour le bruit de l'hôte — une garde par octet en ferait 14 M.
-    check(big < small * 1.5 + 2.0, "a 13.75 MB range costs what a 2-byte range costs");
+                "13.75 MB range %.1f ms (shown, not compared)\n", frames, none.ms, small.ms, big.ms);
+    check(none.ranges == 0 && small.ranges == 1 && big.ranges == 1, "a 13.75 MB range is one entry, like a 2-byte range");
+    check(none.guards == 0 && small.guards == 0 && big.guards == 0, "a range sets no per-byte guard");
+    check(small.cycles == none.cycles && big.cycles == none.cycles && small.pc == none.pc && big.pc == none.pc,
+          "a far range changes nothing in the emulation (same cycles, same PC)");
 }
 
 // Saisie commune au débogueur et à --watch (core/WatchSpec.hpp).
@@ -466,6 +476,19 @@ void testStepOver() {
     m->runFrame();
     check(m->cpu.breakpointHit() && m->cpu.pc() == 0x10008 && m->cpu.reg(15) == 0x8000,
           "step over: recursive BSR waits for the original stack");
+
+    // BSR vers l'instruction suivante, qui dépile son adresse (lecture du PC) : A7 ne
+    // revient jamais à $8000. Le pas s'arrête à l'arrivée, sur MOVEA, A7 = $7FFC.
+    Prog getPc;
+    getPc.bytes = {0x61,0x00,0x00,0x02, 0x20,0x5f, 0x70,0x07, 0x60,0xfe};
+    auto g = boot(getPc);
+    g->cpu.setBreakpoint(0x10000);
+    g->runFrame();
+    g->cpu.clearBreakpoint(0x10000);
+    check(g->cpu.beginStepOver(), "step over: armed for a BSR to the next instruction");
+    g->runFrame();
+    check(g->cpu.breakpointHit() && g->cpu.pc() == 0x10004 && g->cpu.reg(15) == 0x7ffc && g->cpu.reg(0) != 7,
+          "step over: a call landing on its return address stops there");
 }
 
 void testStepOut() {
@@ -504,6 +527,95 @@ void testStepOut() {
                   "step out: stack watchpoint on the final RTS retains priority");
         }
         check(cpu.hasBreakpoint(0x1000e), "step out: user breakpoint is kept");
+    }
+
+    // Le sous-programme dépile sa propre adresse de retour, appelle un second
+    // sous-programme (dont le RTS remonte A7 au-dessus du départ), puis revient par JMP (A0).
+    // L'arrêt est au retour chez l'appelant, pas après le RTS imbriqué.
+    Prog popThenCall;
+    popThenCall.bytes = {
+        0x4e,0xb9,0x00,0x01,0x00,0x0a, 0x70,0x07, 0x60,0xfe,
+        0x20,0x5f, 0x61,0x04, 0x4e,0xd0, 0x4e,0x71, 0x70,0x02, 0x4e,0x75
+    };
+    {
+        auto m = boot(popThenCall);
+        auto& cpu = m->cpu;
+        cpu.setBreakpoint(0x1000a);
+        m->runFrame();
+        cpu.clearBreakpoint(0x1000a);
+        check(cpu.breakpointHit() && cpu.reg(15) == 0x7ffc && cpu.beginStepOut(), "step out: armed before the pop");
+        m->runFrame();
+        check(cpu.breakpointHit() && cpu.pc() == 0x10006 && cpu.reg(0) == 2 && cpu.reg(15) == 0x8000,
+              "step out: a nested return after a pop is not the way out; JMP back to the caller is");
+    }
+
+    // Gestionnaire d'exception (TRAP #0) : RTE est le retour.
+    Prog trapHandler;
+    trapHandler.bytes = {
+        0x21,0xfc,0x00,0x01,0x00,0x0e,0x00,0x80, 0x4e,0x40, 0x70,0x07, 0x60,0xfe,
+        0x70,0x02, 0x4e,0x73
+    };
+    {
+        auto m = boot(trapHandler);
+        auto& cpu = m->cpu;
+        cpu.setBreakpoint(0x1000e);
+        m->runFrame();
+        cpu.clearBreakpoint(0x1000e);
+        check(cpu.breakpointHit() && cpu.pc() == 0x1000e && cpu.beginStepOut(), "step out: armed in a TRAP handler");
+        m->runFrame();
+        check(cpu.breakpointHit() && cpu.pc() == 0x1000a && cpu.reg(0) == 2 && cpu.reg(15) == 0x8000,
+              "step out: RTE returns from an exception handler");
+    }
+
+    // Le sous-programme dépile sa propre adresse de retour, puis prend une exception
+    // (TRAP #0, comme une IRQ) : le RTE de ce gestionnaire imbriqué remonte A7 au-dessus du
+    // départ sans être la sortie. L'arrêt est au retour chez l'appelant, par JMP (A0).
+    Prog popThenTrap;
+    popThenTrap.bytes = {
+        0x21,0xfc,0x00,0x01,0x00,0x1a,0x00,0x80,   // move.l #$1001a,$80.w
+        0x4e,0xb9,0x00,0x01,0x00,0x12,             // jsr $10012
+        0x70,0x07, 0x60,0xfe,                      // moveq #7,d0 ; bra.s *
+        0x20,0x5f, 0x4e,0x40, 0x70,0x02, 0x4e,0xd0, // movea.l (sp)+,a0 ; trap #0 ; moveq #2,d0 ; jmp (a0)
+        0x4e,0x73                                  // rte
+    };
+    {
+        auto m = boot(popThenTrap);
+        auto& cpu = m->cpu;
+        cpu.setBreakpoint(0x10012);
+        m->runFrame();
+        cpu.clearBreakpoint(0x10012);
+        check(cpu.breakpointHit() && cpu.reg(15) == 0x7ffc && cpu.beginStepOut(), "step out: armed before a pop and a TRAP");
+        m->runFrame();
+        check(cpu.breakpointHit() && cpu.pc() == 0x1000e && cpu.reg(0) == 2 && cpu.reg(15) == 0x8000,
+              "step out: the RTE of an exception taken after a pop is not the way out");
+    }
+
+    // Même scénario avec une erreur d'adresse du 68000 : sa trame de groupe 0 fait 7 mots,
+    // SR en 8(A7) et PC en 10(A7). Le gestionnaire retire les 8 octets de tête avant son RTE,
+    // qui dépile alors SR et PC au-dessus de l'emplacement d'une trame à 3 mots.
+    // [B] MC68000 User's Manual (M68000UM/AD rév. 8) § 6.3.9.1, figure 6-7 — trame de groupe 0.
+    Prog popThenAddressError;
+    popThenAddressError.bytes = {
+        0x21,0xfc,0x00,0x01,0x00,0x1c,0x00,0x0c,   // move.l #$1001c,$c.w
+        0x4e,0xb9,0x00,0x01,0x00,0x12,             // jsr $10012
+        0x70,0x07, 0x60,0xfe,                      // moveq #7,d0 ; bra.s *
+        0x20,0x5f, 0x32,0x38,0x00,0x01,            // movea.l (sp)+,a0 ; move.w $1.w,d1 (impair)
+        0x70,0x02, 0x4e,0xd0,                      // moveq #2,d0 ; jmp (a0)
+        0x50,0x8f,                                 // addq.l #8,sp
+        0x2f,0x7c,0x00,0x01,0x00,0x18,0x00,0x02,   // move.l #$10018,2(sp)
+        0x4e,0x73                                  // rte
+    };
+    {
+        auto m = boot(popThenAddressError);
+        auto& cpu = m->cpu;
+        cpu.setBreakpoint(0x10012);
+        m->runFrame();
+        cpu.clearBreakpoint(0x10012);
+        check(cpu.breakpointHit() && cpu.reg(15) == 0x7ffc && cpu.beginStepOut(),
+              "step out: armed before a pop and an address error");
+        m->runFrame();
+        check(cpu.breakpointHit() && cpu.pc() == 0x1000e && cpu.reg(0) == 2 && cpu.reg(15) == 0x8000,
+              "step out: the RTE of a 68000 group 0 handler after a pop is not the way out");
     }
 }
 
