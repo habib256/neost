@@ -42,7 +42,8 @@ l'ordre inverse. Version courante : **0.7.8**.
   contenu d'alors, comme une disquette ou un disque dur, mais ce que le jeu avait écrit est
   d'abord copié dans `saves/neost/undone/` (un message le dit) : un emplacement d'état ne
   détruit plus sans recours une sauvegarde de jeu. Sans dossier de sauvegardes, les
-  fichiers restent tels quels.
+  fichiers restent tels quels. La seconde instance de l'anticipation n'écrit plus non plus
+  dans la disquette ni dans le disque dur de la première.
 - Un état pris pendant le lancement d'un programme de liste (`#AUTO:`) se reprend dans une
   autre instance (seconde instance de l'anticipation, autre session, invité du netplay) :
   le programme démarre, au lieu d'un bureau vide et d'une machine qui divergeait.

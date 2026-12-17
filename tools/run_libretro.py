@@ -5287,6 +5287,78 @@ def case_gemdos_second_instance(module, work):
     return "the second instance's writes never reach the first"
 
 
+def case_second_instance_media(module, work):
+    """Seconde instance de l'anticipation avec une disquette et un disque dur : ses trames en
+    avance n'atteignent pas les copies privées, communes aux deux instances, ni en cours de
+    route (disquette) ni à sa destruction (calque du disque dur), même détruite la dernière.
+    Les copies finissent identiques à celles d'une session sans seconde instance."""
+    from libretro_frontend import Core
+    images = {}
+    for run in ("solo", "pair"):
+        system, saves, media = sandbox(work / run)
+        copy = work / run / "second" / module.name
+        copy.parent.mkdir()
+        shutil.copy(module, copy)
+        a, c = work / run / "a.prg", work / run / "c.prg"
+        write_prg(a, append_prg(3000, b"A:\\LOG"))
+        write_prg(c, append_prg(3000, b"C:\\LOG"))
+        write_floppy(media / "w.st", {"APPEND.PRG": a.read_bytes()})
+        (media / "w.m3u").write_text("#AUTO:A:\\APPEND.PRG\nw.st\n")
+        write_hard_disk(media / "Boot.hd", {"AUTO/APPEND.PRG": c.read_bytes()})
+        for content, frames in (("w.m3u", 1100), ("Boot.hd", 900)):
+            first = Core(module, system, saves, {"neost_clock": "fixed"})
+            second = Core(copy, system, saves, {"neost_clock": "fixed"}) if run == "pair" else None
+            assert first.load(media / content), first.messages
+            if second:
+                assert second.load(media / content)
+                first.savestate_context = second.savestate_context = 2   # RUNAHEAD_SAME_BINARY
+            for f in range(frames):
+                first.run(1)
+                if second and f > 150:
+                    assert second.load_state(first.save_state()), f
+                    second.run(3)
+            first.close()
+            if second:
+                second.close()
+        images[run] = [p.read_bytes() for p in sorted((saves / "neost").rglob("*"))
+                       if p.suffix in (".st", ".hd") and p.is_file()]
+    assert len(images["solo"]) == 2 and images["solo"][0].count(b"ABCD") > 2, [len(i) for i in images["solo"]]
+    for solo, pair in zip(images["solo"], images["pair"]):
+        assert solo == pair, f"LOG appends: {solo.count(b'ABCD')} alone, {pair.count(b'ABCD')} with a second instance"
+    # Une seconde instance qui devient la principale (elle produit un état, ou en reçoit un
+    # hors anticipation) rend de nouveau ses écritures à l'hôte, celles d'avant comprises :
+    # la disquette finit comme après 600 trames d'une instance seule.
+    system, saves, media = work / "pair" / "system", work / "pair" / "saves", work / "pair" / "media"
+    finals = {}
+    for promote in ("solo", "serialize", "load"):
+        shutil.rmtree(saves / "neost" / "disks")
+        first = Core(module, system, saves, {"neost_clock": "fixed"})
+        assert first.load(media / "w.m3u")
+        if promote == "solo":
+            first.run(600)
+            first.close()
+        else:
+            second = Core(work / "pair" / "second" / module.name, system, saves, {"neost_clock": "fixed"})
+            assert second.load(media / "w.m3u")
+            first.savestate_context = second.savestate_context = 2
+            first.run(200)
+            assert second.load_state(first.save_state())
+            first.close()
+            second.run(100)
+            second.savestate_context = 0
+            if promote == "serialize":
+                assert second.save_state()
+            else:
+                assert second.load_state(second.save_state())
+            second.run(300)
+            second.close()
+        disk, = (saves / "neost" / "disks").glob("img-*/w.st")
+        finals[promote] = disk.read_bytes()
+    for promote in ("serialize", "load"):
+        assert finals[promote] == finals["solo"], (promote, finals[promote].count(b"ABCD"), finals["solo"].count(b"ABCD"))
+    return "floppy and hard disk copies identical with or without a second instance; a promoted one writes again"
+
+
 def case_autostart_state_new_instance(module, work):
     """Un état pris pendant le démarrage d'un programme lancé par l'INF virtuel (liste
     « #AUTO: »), repris par une instance qui n'a pas démarré elle-même (seconde instance de

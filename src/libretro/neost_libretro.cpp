@@ -939,6 +939,9 @@ struct Session {
     // de cette reprise, 0 sinon.
     uint64_t secondaryMark = 0;
     std::string keptNotified;                    // dossier de copies de secours déjà annoncé
+    // Seconde instance de l'anticipation (états reçus en RUNAHEAD_SAME_BINARY sans en avoir
+    // produit) : rien de ce qu'elle écrit n'atteint l'hôte (applyLiveOptions).
+    bool secondary = false;
     // RAM publiée par SET_MEMORY_MAPS. Un redémarrage automatique remplace la Machine : sa
     // RAM est gardée jusqu'à la fin du contenu, un frontend qui ne relit pas la carte
     // republiée (ou une Machine qui ne se reconstruit pas) ne lit jamais de mémoire libérée.
@@ -1510,7 +1513,9 @@ void applyLiveOptions() {
     g_s.machine->setTtSpeaker(optionValue("neost_tt_output", "line") == "speaker");
     g_s.machine->setCdAudioRoute(Machine::cdAudioRouteNamed(optionValue("neost_cd_audio", "line")));
     Fdc& f = g_s.machine->fdc;
-    const bool keepWrites = !neost::lr::g_player.discardWrites;
+    // La seconde instance de l'anticipation n'écrit rien sur l'hôte : ses trames sont jetées,
+    // et ses disquettes et disques durs sont les copies privées de la première.
+    const bool keepWrites = !neost::lr::g_player.discardWrites && !g_s.secondary;
     f.setAcsiWriteOverlay(true, keepWrites);
     auto& scsiDisks = g_s.machine->bus.ttScsi.disks();
     auto& ideDisks = g_s.machine->ide.disks();
@@ -3318,7 +3323,7 @@ bool mountHardDisk(Machine& m, MachineType machine, const std::string& content, 
     const std::string copy = privateCopy(content, true);
     const auto& path = copy.empty() ? content : copy;
     Acsi& disks = port == Port::Ide ? m.ide.disks() : port == Port::Scsi ? m.bus.ttScsi.disks() : m.fdc.acsi();
-    disks.setWriteOverlay(true, !neost::lr::g_player.discardWrites);
+    disks.setWriteOverlay(true, !neost::lr::g_player.discardWrites && !g_s.secondary);
     if (port == Port::Ide) {
         // Ordre des octets (--ide-order du headless, ide_order= du GUI), posé au montage
         // seulement : changé à chaud, il retournerait le disque sous le système en marche.
@@ -4034,6 +4039,7 @@ bool checkBootFailed() {
 bool loadContentOrDrop(const char* path) {
     g_s.undo = {};
     g_s.serializedOnce = false;
+    g_s.secondary = false;
     g_s.diskControlOverride = -1;
     g_s.machine.reset();   // la Machine d'un contenu précédent rend ses disques avant
     g_s.publishedRam = nullptr;
@@ -4766,6 +4772,10 @@ RETRO_API bool retro_serialize(void* data, size_t size) {
     constexpr auto hostBytes = kAdapterBytes;
     if (!g_s.machine || !data || size <= hostBytes) return false;
     const MeasureCall measure(g_s.perf.save);
+    if (g_s.secondary) {             // l'instance produit des états : elle est la principale
+        g_s.secondary = false;
+        applyLiveOptions();
+    }
     // Anticipation à une instance : l'état ne quitte pas la session, la base du disque dur
     // (ce que les sessions d'avant y ont installé) n'y est que nommée. Ailleurs (retour
     // arrière, emplacements, netplay) elle suit, copiée droit dans le tampon du frontend.
@@ -4920,6 +4930,13 @@ RETRO_API bool retro_unserialize(const void* data, size_t size) {
                                           || ctx == RETRO_SAVESTATE_CONTEXT_RUNAHEAD_SAME_BINARY
                                           || ctx == RETRO_SAVESTATE_CONTEXT_ROLLBACK_NETPLAY
                                           || ctx == RETRO_SAVESTATE_CONTEXT_SAME_INSTANCE_MANAGED);
+    const bool secondary = knownCtx && ctx == RETRO_SAVESTATE_CONTEXT_RUNAHEAD_SAME_BINARY && !g_s.serializedOnce;
+    if (secondary != g_s.secondary) {
+        // Une instance qui reçoit un état autrement redevient principale : applyLiveOptions
+        // rend alors à l'hôte la disquette entière (Fdc::persistDisk) et, à la fin, le calque.
+        g_s.secondary = secondary;
+        applyLiveOptions();
+    }
     bool rolledBack = false;
     {
         uint64_t id = 0;

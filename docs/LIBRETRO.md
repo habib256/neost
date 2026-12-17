@@ -240,6 +240,16 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   les lisait. Cas `gemdos_runahead_writes` (ajout, relecture, Dcreate/Frename/Fattrib/
   Fdelete/Ddelete sous anticipation) et `gemdos_second_instance` (deux copies du module
   dans un processus) ; ils échouent sur le module d'avant.
+  **Disquettes et disques durs de la seconde instance** (2026-12-17) : elle monte les mêmes
+  copies privées que la première. Ses secteurs écrits en avance allaient droit dans la
+  disquette (174 ajouts seul, 175 avec elle) et son calque de disque dur dans la copie à sa
+  destruction. Dès son premier état reçu en `RUNAHEAD_SAME_BINARY` sans en avoir produit,
+  elle n'écrit plus rien sur l'hôte (`applyLiveOptions`, `g_s.secondary`). Si elle produit
+  ensuite un état, ou en reçoit un dans un autre contexte, elle redevient principale : la
+  disquette entière est rendue à l'hôte (`Fdc::persistDisk`), le calque le sera à la fin.
+  Cas `second_instance_media` (copies identiques avec ou sans seconde instance ; instance
+  promue = 600 trames d'une instance seule) : il échoue sur le module d'avant et sur une
+  variante où l'instance reste seconde.
   **Reprise demandée par le joueur** (2026-12-17) : RetroArch ne distingue pas un
   emplacement d'état du retour arrière, tous deux en contexte `NORMAL` ([D] RetroArch
   `tasks/task_save.c`, `content_deserialize_state` → `core_unserialize`, sans
