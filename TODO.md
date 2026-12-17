@@ -945,11 +945,10 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   `NEOST_LIBRETRO_ONLY`, `.info` contrôlé, EmuTOS britannique intégré, brouillons de la page
   libretro/docs et du message (`packaging/libretro/`). Restent : (1) décider `is_experimental`
   (`"true"` aujourd'hui) ; (2) faire tourner `.gitlab-ci.yml` sur git.libretro.com (miroir à demander à un
-  administrateur ; jamais exécuté) ; (3) jouer les cas `unicode_*` sous Windows (CI GitHub
-  `libretro-windows` ; ici, compilation MinGW seule) ; (4) passe ASan complète du banc (partielle
-  le 2026-12-17, cf. [docs/LIBRETRO.md](docs/LIBRETRO.md#construction-par-la-chaîne-de-libretro)) ; (5) licence des bruits du lecteur
-  livrés dans le zip (`roms/drivesound`, Steem SSE, Stefan jL) : aucune n'est écrite, cf.
-  `packaging/licenses/THIRD-PARTY.txt` ; les garder, demander une licence ou les retirer.
+  administrateur ; jamais exécuté) ; (3) passe ASan complète du banc (partielle
+  le 2026-12-17, cf. [docs/LIBRETRO.md](docs/LIBRETRO.md#construction-par-la-chaîne-de-libretro)).
+  Les bruits du lecteur (Steem SSE, Stefan jL) restent dans les paquets, crédités et sans modification
+  (auteur, 2026-12-17).
 - **Toucher sous retour arrière : cadrage hors de l'état** · P3 ⭘ — `applyPointer` convertit le
   toucher avec le cadre de la dernière trame montrée (`g_s.rx`…`rh`), absent de l'état et figé
   pendant les trames cachées. Après une reprise, le pointeur GEM peut tomber à quelques pixels de
