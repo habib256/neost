@@ -1133,6 +1133,14 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 - **Directions libretro** (2026-12-07) : croix et sticks indépendants sur les
   quatre manettes, affectations par jeu, joystick, souris, flèches, WASD et pavé
   numérique. Les touches directionnelles tenues reprennent avec l'état.
+- **Cœur libretro pour la chaîne de libretro** (2026-12-17) : `.gitlab-ci.yml` sur les modèles
+  CMake de libretro, `-DNEOST_LIBRETRO_ONLY=ON`, `.info` contrôlé, EmuTOS britannique intégré
+  pour ST et STE. Programmes et dossiers `.gem` montés depuis une copie privée ; écritures
+  GEMDOS suivies par un journal (`GemdosHd::setHostJournal`) que défont l'anticipation, le
+  retour arrière, le netplay et les reprises de la session (copie de secours dans
+  `saves/neost/undone/`, tout ou rien) ; racines de C: rebasées au chargement d'un état pris
+  ailleurs ; carte mémoire gardée valide après un redémarrage automatique. Détail et limites →
+  `docs/LIBRETRO.md`.
 - **Oracle différentiel NeoST↔Hatari** (`tools/drive_oracle.py`) : le même script
   d'entrées rejoué des deux côtés, images comparées, décalage de boot mesuré en deux
   passes. Repose sur `tools/hatari_neost_oracle.patch` (script joystick daté par VBL +
