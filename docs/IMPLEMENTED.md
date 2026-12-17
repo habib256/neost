@@ -1614,7 +1614,8 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   (`io/GemdosContent`, tenue à jour par blocs de 4 Kio sur les Fwrite). Réécrit à taille égale,
   un fichier garde taille et date : l'état d'une autre session, ou un fichier changé hors de
   l'invité puis redaté, est refusé ; le retour arrière et l'anticipation de la même session se
-  reprennent (le contenu, lui, ne remonte pas). Historique borné : 256 fichiers, 16 384 contenus
+  reprennent (le contenu, lui, ne remonte pas — sauf dans le module libretro, qui active le
+  journal des écritures, `GemdosHd::setHostJournal`, cf. docs/LIBRETRO.md). Historique borné : 256 fichiers, 16 384 contenus
   par fichier ; au-delà, l'état est refusé. Windows n'a pas de date de changement : un fichier
   redaté pendant la session y passe inaperçu. Test : `tests/gemdos_content_logic.cpp`.
 - **Mécanisme d'interception fidèle à Hatari** : une CARTOUCHE système (octets

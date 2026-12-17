@@ -503,6 +503,9 @@ public:
     static bool stateWakeState(const uint8_t* data, std::size_t n, int& ws);
     static bool stateWithMediaConfig(const uint8_t* data, std::size_t n, uint8_t& machine,
                                      uint32_t& ram, uint16_t& tos, uint32_t& rom, int* wakeState = nullptr);
+    // Identité d'un état avec médias, sans le vérifier : les CRC inscrits de l'état et des
+    // lecteurs, et sa longueur utile. Lecture des seuls champs, à chaque reprise.
+    static bool stateWithMediaIdentity(const uint8_t* data, std::size_t n, uint64_t& id);
     // Empreinte de la ROM en service, telle que l'en-tête d'un état la porte (0 sans ROM).
     uint32_t romFingerprint() const;
     // L'en-tête de l'état intérieur serait-il accepté, et la partie lecteurs intacte

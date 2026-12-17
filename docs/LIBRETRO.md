@@ -210,6 +210,25 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   joueur monte sa copie. `retro_serialize_size` réserve 4 Mo au calque (au-delà, l'état ne
   tient plus et le module le dit).
   Cas `hard_disk_state` (il échoue sur le module d'avant).
+- **Le lecteur GEMDOS** (C: d'un programme ou d'un dossier, 2026-12-17) écrit dans des
+  fichiers de l'hôte, hors de l'état. Avant, une reprise les laissait tels que les trames
+  défaites les avaient écrits, et la trame rejouée écrivait une seconde fois : sous
+  anticipation de deux trames, un ajout en fin de fichier était fait trois fois (600 octets
+  attendus, 1 788 écrits) et une relecture voyait le futur. Le module active le **journal**
+  de `GemdosHd` (`setHostJournal`) : entre deux états, l'état d'avant de chaque chemin touché
+  (contenu jusqu'à 4 Mio, droits, date, attributs) et les renommages. Chaque état produit
+  est associé à son point du journal par son identité (CRC inscrits,
+  `Machine::stateWithMediaIdentity`) ; le reprendre rend d'abord aux fichiers leur état
+  d'alors, puis charge l'état — refusé, les fichiers reviennent au présent. Vaut pour
+  l'anticipation, le retour arrière, le retour en arrière du netplay et les emplacements
+  d'états de la session ; un état d'une autre session ou d'un autre joueur laisse les
+  fichiers tels quels, comme avant. Borné (64 Mio, 65 536 points ; un fichier de plus de
+  4 Mio rend son intervalle irréversible). **Seconde instance** de l'anticipation (états
+  reçus en `RUNAHEAD_SAME_BINARY`, jamais produits par elle) : ses écritures sur le même
+  dossier C: sont défaites à la fin de chacune de ses trames, sinon l'instance principale
+  les lisait. Cas `gemdos_runahead_writes` (ajout, relecture, Dcreate/Frename/Fattrib/
+  Fdelete/Ddelete sous anticipation) et `gemdos_second_instance` (deux copies du module
+  dans un processus) ; ils échouent sur le module d'avant.
 - **La mémoire automatique** (2026-11-26, option Mémoire sur *Automatique*, défaut) : 1 Mo,
   et un programme qui écrit au-delà de la RAM depuis une instruction en RAM
   (`Bus::voidWrites`, écritures du TOS écartées) PUIS plante redémarre une fois avec 2 Mo

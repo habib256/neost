@@ -2804,6 +2804,17 @@ bool Machine::stateWithMediaConfig(const uint8_t* data, std::size_t n, uint8_t& 
     return true;
 }
 
+bool Machine::stateWithMediaIdentity(const uint8_t* data, std::size_t n, uint64_t& id) {
+    const uint8_t* st; const uint8_t* media; uint32_t len; std::size_t mediaLen;
+    std::string why;
+    if (!splitMediaState(data, n, st, len, media, mediaLen, why) || len < kStateHeaderSize) return false;
+    uint32_t stCrc, mediaCrc;
+    std::memcpy(&stCrc, st + kStateCrcOffset, 4);
+    std::memcpy(&mediaCrc, media + mediaLen, 4);
+    id = (uint64_t(stCrc) << 32 | mediaCrc) ^ (uint64_t(len) * 0x9E3779B97F4A7C15ULL);
+    return true;
+}
+
 bool Machine::stateWakeState(const uint8_t* data, std::size_t n, int& ws) {
     if (isStateWithMedia(data, n)) {
         uint8_t machine; uint32_t ram, rom; uint16_t tos;

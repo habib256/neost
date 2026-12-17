@@ -34,6 +34,11 @@ l'ordre inverse. Version courante : **0.7.8**.
   Un état pris avec l'EmuTOS français intégré demande `etos192fr.img` ou `etos256fr.img`,
   choisi dans l'option TOS quand d'autres EmuTOS sont installés ; un état refusé pour sa ROM
   le dit à l'écran, avec le fichier installé qui le relirait.
+- Les écritures d'un programme sur C: (dossier GEMDOS) suivent les états de la session :
+  l'anticipation, le retour arrière et le netplay ne les font plus deux ou trois fois (un
+  ajout en fin de fichier triplé sous anticipation de deux trames, une relecture qui voyait
+  le futur), et la seconde instance de l'anticipation n'écrit plus dans les fichiers de la
+  première.
 - Brouillons : page pour libretro/docs et message de présentation (`packaging/libretro/`).
 
 ## 0.7.8 — MegaDemo : page web légère et tactile, wakestate du ST au choix (2026-12-17)

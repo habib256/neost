@@ -4957,6 +4957,219 @@ def writer_folder(media, name="WRITER"):
     return d
 
 
+def gemdos_asm(build):
+    """Petit assembleur : `build(W, pcrel)` pose les mots, `pcrel(op, label)` un opcode
+    suivi d'un déplacement PC-relatif vers `label`. Rend les mots et la table des étiquettes
+    à remplir (dict nom → indice) par `build`."""
+    w, fix, labels = [], [], {}
+
+    def W(*xs):
+        w.extend(xs)
+
+    def pcrel(op, label):
+        W(op)
+        fix.append((len(w), label))
+        W(0)
+    build(W, pcrel, labels, w)
+    for at, label in fix:
+        w[at] = (2 * (labels[label] - at)) & 0xFFFF
+    return w
+
+
+def append_prg(times=150):
+    """Fcreate(« LOG »), puis `times` fois, une par trame : Fopen(LOG, 2), Fseek(0, h, 2),
+    Fwrite de 4 octets, Fclose, Vsync. Le fichier finit à 4 × `times` octets."""
+    def build(W, pcrel, labels, w):
+        W(0x3F3C, 0); pcrel(0x487A, "name"); W(0x3F3C, 0x3C, 0x4E41, 0x508F, 0x3600)       # Fcreate
+        W(0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F)                                            # Fclose
+        W(0x3E3C, times - 1)                                                               # move.w #n-1,d7
+        loop = len(w)
+        W(0x3F3C, 2); pcrel(0x487A, "name"); W(0x3F3C, 0x3D, 0x4E41, 0x508F, 0x3600)        # Fopen(name, 2)
+        W(0x3F3C, 2, 0x3F03, 0x2F3C, 0, 0, 0x3F3C, 0x42, 0x4E41, 0x4FEF, 10)                 # Fseek(0, h, 2)
+        pcrel(0x487A, "data"); W(0x2F3C, 0, 4, 0x3F03, 0x3F3C, 0x40, 0x4E41, 0x4FEF, 12)     # Fwrite
+        W(0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F)                                            # Fclose
+        W(0x3F3C, 37, 0x4E4E, 0x548F)                                                      # Vsync
+        W(0x51CF, (2 * (loop - len(w) - 1)) & 0xFFFF)                                      # dbra d7
+        W(0x60FE)
+        labels["name"] = len(w); W(0x4C4F, 0x4700)                                         # « LOG »
+        labels["data"] = len(w); W(0x4142, 0x4344)
+    return gemdos_asm(build)
+
+
+def readback_prg():
+    """Sans fin : écrit le compteur d7 dans « CNT », deux Vsync, le relit ; un écart compte
+    dans d6, recopié derrière la marque « MISM » (cf. readback_mismatches)."""
+    def build(W, pcrel, labels, w):
+        W(0x7E00, 0x7C00)                                                                  # d7 = d6 = 0
+        loop = len(w)
+        W(0x3F3C, 0); pcrel(0x487A, "name"); W(0x3F3C, 0x3C, 0x4E41, 0x508F, 0x3600)       # Fcreate
+        pcrel(0x41FA, "buf"); W(0x2087)                                                    # buf = d7
+        pcrel(0x487A, "buf"); W(0x2F3C, 0, 4, 0x3F03, 0x3F3C, 0x40, 0x4E41, 0x4FEF, 12)     # Fwrite
+        W(0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F)                                            # Fclose
+        W(0x3F3C, 37, 0x4E4E, 0x548F, 0x3F3C, 37, 0x4E4E, 0x548F)                           # Vsync × 2
+        W(0x3F3C, 0); pcrel(0x487A, "name"); W(0x3F3C, 0x3D, 0x4E41, 0x508F, 0x3600)        # Fopen
+        pcrel(0x487A, "rd"); W(0x2F3C, 0, 4, 0x3F03, 0x3F3C, 0x3F, 0x4E41, 0x4FEF, 12)      # Fread
+        W(0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F)                                            # Fclose
+        pcrel(0x203A, "rd"); W(0xB087, 0x6702, 0x5286)                                     # écart : d6 + 1
+        pcrel(0x41FA, "mism"); W(0x2086)
+        W(0x5287, 0x3F3C, 37, 0x4E4E, 0x548F)                                              # d7 + 1 ; Vsync
+        W(0x6000, (2 * (loop - len(w) - 1)) & 0xFFFF)                                      # bra.w
+        labels["name"] = len(w); W(0x434E, 0x5400)                                         # « CNT »
+        labels["buf"] = len(w); W(0, 0)
+        labels["rd"] = len(w); W(0, 0)
+        W(0x4D49, 0x534D)                                                                  # « MISM »
+        labels["mism"] = len(w); W(0, 0)
+    return gemdos_asm(build)
+
+
+def tree_prg(rounds=40):
+    """`rounds` fois, un appel par trame : Dcreate(D), Fcreate(D\\F) + Fwrite + Fclose,
+    Frename(D\\F, D\\G), Fattrib(D\\G, lecture seule) puis rendu, Fdelete(D\\G),
+    Ddelete(D), Fcreate(KEEP) + Fwrite du tour. Chaque refus compte dans d6, recopié derrière
+    « MISM » à la fin ; l'arbre final : KEEP seul."""
+    def build(W, pcrel, labels, w):
+        def check():
+            W(0x4A80, 0x6A02, 0x5286, 0x3F3C, 37, 0x4E4E, 0x548F)        # tst.l d0 ; bpl ; d6+1 ; Vsync
+
+        def create_write(name):
+            W(0x3F3C, 0); pcrel(0x487A, name); W(0x3F3C, 0x3C, 0x4E41, 0x508F, 0x3600)
+            check()
+            pcrel(0x41FA, "buf"); W(0x2087)
+            pcrel(0x487A, "buf"); W(0x2F3C, 0, 4, 0x3F03, 0x3F3C, 0x40, 0x4E41, 0x4FEF, 12)
+            check()
+            W(0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F)
+            check()
+        W(0x7C00, 0x3E3C, rounds - 1)                                     # d6 = 0 ; d7 = rounds - 1
+        loop = len(w)
+        pcrel(0x487A, "dir"); W(0x3F3C, 0x39, 0x4E41, 0x5C8F); check()    # Dcreate
+        create_write("f")
+        pcrel(0x487A, "g"); pcrel(0x487A, "f"); W(0x3F3C, 0, 0x3F3C, 0x56, 0x4E41, 0x4FEF, 12); check()   # Frename
+        for attr in (1, 0):
+            W(0x3F3C, attr, 0x3F3C, 1); pcrel(0x487A, "g"); W(0x3F3C, 0x43, 0x4E41, 0x4FEF, 10); check()  # Fattrib
+        pcrel(0x487A, "g"); W(0x3F3C, 0x41, 0x4E41, 0x5C8F); check()      # Fdelete
+        pcrel(0x487A, "dir"); W(0x3F3C, 0x3A, 0x4E41, 0x5C8F); check()    # Ddelete
+        create_write("keep")
+        W(0x51CF, (2 * (loop - len(w) - 1)) & 0xFFFF)                      # dbra d7
+        pcrel(0x41FA, "mism"); W(0x2086, 0x60FE)                           # résultat ; bra.s *
+        labels["dir"] = len(w); W(0x4400)                                  # « D »
+        labels["f"] = len(w); W(0x445C, 0x4600)                            # « D\F »
+        labels["g"] = len(w); W(0x445C, 0x4700)                            # « D\G »
+        labels["keep"] = len(w); W(0x4B45, 0x4550, 0)                      # « KEEP »
+        labels["buf"] = len(w); W(0, 0)
+        W(0x4D49, 0x534D)
+        labels["mism"] = len(w); W(0xFFFF, 0xFFFF)                         # -1 tant que pas fini
+    return gemdos_asm(build)
+
+
+def readback_mismatches(c):
+    ram = c.ram()
+    at = ram.find(b"MISM")
+    assert at >= 0, "readback program not found in RAM"
+    return int.from_bytes(ram[at + 4:at + 8], "big")
+
+
+def case_gemdos_runahead_writes(module, work):
+    """Anticipation, retour arrière : les écritures des trames défaites sur C: le sont aussi
+    (journal de GemdosHd). Un ajout en fin de fichier n'est fait qu'une fois, une relecture ne
+    voit jamais le futur, et un état repris rend au fichier sa taille d'alors."""
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    c.savestate_context = 1                     # RUNAHEAD_SAME_INSTANCE
+    d = media / "APPEND"
+    d.mkdir()
+    write_prg(d / "APPEND.PRG", append_prg())
+    assert c.load(d / "APPEND.PRG"), c.messages
+    for f in range(1100):
+        c.run(1)
+        if f > 150:
+            s = c.save_state()
+            c.run(2)
+            assert c.load_state(s), f
+    log, = (work / "saves" / "neost" / "programs").glob("img-*/APPEND/LOG")
+    assert log.stat().st_size == 600, f"LOG is {log.stat().st_size} bytes instead of 600 (frames replayed twice)"
+    c.lib.retro_unload_game()
+    # Retour arrière : un état pris à mi-course rend au fichier sa taille d'alors.
+    log.unlink()
+    assert c.load(d / "APPEND.PRG"), c.messages
+    c.run(260)
+    middle, size = c.save_state(), log.stat().st_size
+    c.run(300)
+    assert log.stat().st_size > size
+    c.savestate_context = 0
+    assert c.load_state(middle)
+    assert log.stat().st_size == size, (log.stat().st_size, size)
+    c.run(400)
+    assert log.stat().st_size == 600, log.stat().st_size
+    c.lib.retro_unload_game()
+    # Relecture : écrire, attendre deux trames, relire ; l'anticipation ne la change pas.
+    c.savestate_context = 1
+    r = media / "READBACK"
+    r.mkdir()
+    write_prg(r / "READBACK.PRG", readback_prg())
+    assert c.load(r / "READBACK.PRG"), c.messages
+    for f in range(900):
+        c.run(1)
+        if f > 150:
+            s = c.save_state()
+            c.run(2)
+            assert c.load_state(s), f
+    assert readback_mismatches(c) == 0, f"{readback_mismatches(c)} reads saw the future"
+    c.lib.retro_unload_game()
+    # Dossiers, renommage, attributs et destructions, sous anticipation : aucun refus, et
+    # l'arbre final de la session sans anticipation.
+    t = media / "TREE"
+    t.mkdir()
+    write_prg(t / "TREE.PRG", tree_prg())
+    assert c.load(t / "TREE.PRG"), c.messages
+    for f in range(1500):
+        c.run(1)
+        if f > 150:
+            s = c.save_state()
+            c.run(3)
+            assert c.load_state(s), f
+    copy, = [p.parent for p in (work / "saves" / "neost" / "programs").glob("img-*/TREE/TREE.PRG")]
+    tree = sorted(str(p.relative_to(copy)) for p in copy.rglob("*"))
+    assert readback_mismatches(c) == 0, f"{readback_mismatches(c)} GEMDOS calls refused under run-ahead"
+    assert tree == ["KEEP", "TREE.PRG"] and (copy / "KEEP").read_bytes() == bytes(4), (tree, (copy / "KEEP").read_bytes())
+    return "appends written once, reads never see the future, a state restores the file size"
+
+
+def case_gemdos_second_instance(module, work):
+    """Anticipation à deux instances (RetroArch « second instance ») : la seconde reçoit
+    les états de la première (contexte RUNAHEAD_SAME_BINARY) sur le même dossier C: ; ce
+    qu'elle y écrit en avance ne doit jamais atteindre la première."""
+    from libretro_frontend import Core
+    system, saves, media = sandbox(work)
+    copy = work / "second" / module.name
+    copy.parent.mkdir()
+    shutil.copy(module, copy)
+    for prg, name in ((readback_prg(), "READBACK"), (append_prg(), "APPEND"), (tree_prg(), "TREE")):
+        d = media / name
+        d.mkdir()
+        write_prg(d / f"{name}.PRG", prg)
+        first = Core(module, system, saves, {"neost_clock": "fixed"})
+        second = Core(copy, system, saves, {"neost_clock": "fixed"})
+        assert first.lib._handle != second.lib._handle, "the second copy shares the first's globals"
+        assert first.load(d / f"{name}.PRG") and second.load(d / f"{name}.PRG")
+        first.savestate_context = second.savestate_context = 2   # RUNAHEAD_SAME_BINARY
+        for f in range(1500 if name == "TREE" else 1100):
+            first.run(1)
+            if f > 150:
+                assert second.load_state(first.save_state()), f
+                second.run(3)
+        if name == "TREE":
+            copy, = [p.parent for p in (saves / "neost" / "programs").glob("img-*/TREE/TREE.PRG")]
+            tree = sorted(str(p.relative_to(copy)) for p in copy.rglob("*"))
+            assert readback_mismatches(first) == 0 and tree == ["KEEP", "TREE.PRG"], (readback_mismatches(first), tree)
+        elif name == "READBACK":
+            assert readback_mismatches(first) == 0, f"{readback_mismatches(first)} reads saw the second instance"
+        else:
+            log, = (saves / "neost" / "programs").glob("img-*/APPEND/LOG")
+            assert log.stat().st_size == 600, f"LOG is {log.stat().st_size} bytes instead of 600"
+        second.close()
+        first.close()
+    return "the second instance's writes never reach the first"
+
+
 def case_content_folder_untouched(module, work):
     """Un .PRG qui écrit : son dossier reste identique octet pour octet, le fichier va dans
     la copie privée (saves/neost/programs), retrouvée au chargement suivant."""

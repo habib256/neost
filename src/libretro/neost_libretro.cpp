@@ -39,6 +39,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
+#include <deque>
 #include <filesystem>
 #include <fstream>
 #include <iterator>
@@ -48,6 +49,7 @@
 #include <random>
 #include <string>
 #include <system_error>
+#include <unordered_map>
 #include <vector>
 
 #include "audio/DriveSoundMix.hpp"
@@ -925,6 +927,18 @@ struct Session {
     int64_t framesSinceLoad = 0;
     int desktopSeen = 0;
     std::vector<std::string> triedTos;
+    // Point du journal GEMDOS de chaque état produit (identité de l'état → point) : une
+    // reprise rend aux fichiers de C: leur contenu d'alors. Borné, les plus anciens oubliés.
+    std::unordered_map<uint64_t, uint64_t> journalMarks;
+    std::deque<uint64_t> journalOrder;
+    // Seconde instance de l'anticipation (RetroArch « second instance ») : elle reçoit les
+    // états de l'instance principale, sur le MÊME dossier C:. Ce qu'elle y écrit pendant
+    // ses trames d'avance est défait à la fin de chacune, sinon l'instance principale le
+    // lisait à sa trame suivante. Reconnue à une reprise d'un état qu'elle n'a pas produit,
+    // en contexte RUNAHEAD_SAME_BINARY, sans avoir jamais sauvé elle-même : point du journal
+    // de cette reprise, 0 sinon.
+    uint64_t secondaryMark = 0;
+    bool serializedOnce = false;
     std::string tosOverride;
     MachineType lastMachine = MachineType::St;
     int restarts = 0;                              // redémarrages sur une autre machine
@@ -3589,6 +3603,12 @@ bool loadContent(const char* path) {
     g_s.machine = std::make_unique<Machine>(ram, CpuCore::Moira, machine);
     g_s.haltCycles = 0;
     Machine& m = *g_s.machine;
+    // Les fichiers du lecteur GEMDOS suivent les reprises d'état de la session (cf.
+    // GemdosHd::setHostJournal, et retro_serialize / retro_unserialize).
+    m.gemdos.setHostJournal(true);
+    g_s.journalMarks.clear();
+    g_s.journalOrder.clear();
+    g_s.secondaryMark = 0;
     m.fdc.setDriveEnabled(0, driveA != "off");
     if (machineHasWakeState(machine) && g_s.stWake > 0) m.shifter.setWakeState(g_s.stWake);
     // Trame d'un seul tenant, sans coroutine (comme Android, le web et les builds ASan) :
@@ -3997,6 +4017,7 @@ bool checkBootFailed() {
 
 bool loadContentOrDrop(const char* path) {
     g_s.undo = {};
+    g_s.serializedOnce = false;
     g_s.diskControlOverride = -1;
     g_s.machine.reset();   // la Machine d'un contenu précédent rend ses disques avant
     g_s.hdBases.clear();
@@ -4409,6 +4430,9 @@ RETRO_API void retro_run(void) {
     presentAudio(heard);
     updateDriveLeds(*g_s.machine);
     if (hasBatteryNvram(*g_s.machine) && !g_ttNvramPending) ttNvramFromMachine(*g_s.machine);
+    // Seconde instance : ses écritures sur C: ne survivent pas à sa trame (cf. secondaryMark).
+    if (g_s.secondaryMark && g_s.machine->gemdos.hostJournalRollback(g_s.secondaryMark))
+        g_s.machine->gemdos.hostJournalSettle(true);
     if (measure) (shown ? g_s.perf.displayed : g_s.perf.hidden)
         .add(std::chrono::duration_cast<Microseconds>(PerfClock::now() - started).count());
 }
@@ -4671,6 +4695,22 @@ void restoreDiskControl(const uint8_t* data, std::size_t size) {
     g_s.driveBLabel = g_s.ejectedB ? std::string() : diskLabel(g_s.diskIndexB);
 }
 
+// Le journal GEMDOS (GemdosHd::setHostJournal) : chaque état produit est associé au point
+// du journal de son instant, par son identité (CRC inscrits). Un état d'une autre session
+// ou d'une autre instance n'y est pas : ses fichiers restent tels quels, comme avant.
+constexpr std::size_t kJournalStatesMax = 1u << 16;
+
+void rememberJournalMark(const uint8_t* state, std::size_t size) {
+    uint64_t id = 0;
+    const uint64_t mark = g_s.machine->gemdos.hostJournalMark();
+    if (!mark || !Machine::stateWithMediaIdentity(state, size, id)) return;
+    if (g_s.journalMarks.insert_or_assign(id, mark).second) g_s.journalOrder.push_back(id);
+    while (g_s.journalOrder.size() > kJournalStatesMax) {
+        g_s.journalMarks.erase(g_s.journalOrder.front());
+        g_s.journalOrder.pop_front();
+    }
+}
+
 RETRO_API size_t retro_serialize_size(void) {
     if (!g_s.machine) return 0;
     if (const std::size_t stateBytes = g_s.machine->measureStateWithMedia()) {
@@ -4748,6 +4788,9 @@ RETRO_API bool retro_serialize(void* data, size_t size) {
     tail[sizeof(kTrayTag) - 1] = g_s.ejected;
     const uint32_t index = g_s.diskIndex < diskCount() ? g_s.diskIndex : UINT32_MAX;
     std::memcpy(tail + sizeof(kTrayTag), &index, sizeof(index));
+    g_s.serializedOnce = true;
+    g_s.secondaryMark = 0;
+    rememberJournalMark(bytes, total);
     return true;
 }
 
@@ -4842,7 +4885,20 @@ RETRO_API bool retro_unserialize(const void* data, size_t size) {
         logf(RETRO_LOG_WARN, "state refused: different floppy drive connections\n");
         return false;
     }
-    if (!g_s.machine->loadStateWithMedia(raw, size)
+    // Un état de la session : les fichiers de C: reviennent d'abord à son instant (la
+    // reprise vérifie ceux qu'il tient ouverts), puis l'état se charge ; refusé, ils
+    // reviennent au présent.
+    // Tranché avant les autres essais, qui peuvent reconstruire la Machine.
+    bool rolledBack = false;
+    {
+        uint64_t id = 0;
+        const auto known = Machine::stateWithMediaIdentity(raw, size, id) ? g_s.journalMarks.find(id)
+                                                                        : g_s.journalMarks.end();
+        rolledBack = known != g_s.journalMarks.end() && g_s.machine->gemdos.hostJournalRollback(known->second);
+    }
+    const bool loaded = g_s.machine->loadStateWithMedia(raw, size);
+    if (rolledBack) g_s.machine->gemdos.hostJournalSettle(loaded);
+    if (!loaded
         && !loadWithSavedWakeState(raw, size)
         && !(undoRestartFor(raw, size) && g_s.machine->loadStateWithMedia(raw, size))
         && !loadWithListedCd(raw, size)
@@ -4891,6 +4947,10 @@ RETRO_API bool retro_unserialize(const void* data, size_t size) {
     readHostBlock(size >= kTrayBytes + kPacerBytes + kOskBytes + kInputBytes + kHostBytes
                       ? bytes + size - kTrayBytes - kPacerBytes - kOskBytes - kInputBytes - kHostBytes
                       : nullptr);
+    unsigned ctx = RETRO_SAVESTATE_CONTEXT_UNKNOWN;
+    g_s.secondaryMark = !rolledBack && !g_s.serializedOnce && g_env(RETRO_ENVIRONMENT_GET_SAVESTATE_CONTEXT, &ctx)
+                                && ctx == RETRO_SAVESTATE_CONTEXT_RUNAHEAD_SAME_BINARY
+                            ? g_s.machine->gemdos.hostJournalMark() : 0;
     return true;
 }
 
