@@ -5398,6 +5398,47 @@ def case_autostart_state_new_instance(module, work):
     return "same frames after a state taken while the desktop was reading the virtual INF"
 
 
+def twonames_prg():
+    """Fcreate « A\\x84.DAT » (« 1111 »), puis « A\\x94.DAT » (« 2222 »), relit le premier
+    derrière la marque « RESU ». Deux noms Atari distincts (Ä et ö du jeu de l'Atari)."""
+    def build(W, pcrel, labels, w):
+        for name, data in (("n1", "b1"), ("n2", "b2")):
+            W(0x3F3C, 0); pcrel(0x487A, name); W(0x3F3C, 0x3C, 0x4E41, 0x508F, 0x3600)     # Fcreate
+            pcrel(0x487A, data); W(0x2F3C, 0, 4, 0x3F03, 0x3F3C, 0x40, 0x4E41, 0x4FEF, 12)  # Fwrite
+            W(0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F)                                        # Fclose
+        W(0x3F3C, 0); pcrel(0x487A, "n1"); W(0x3F3C, 0x3D, 0x4E41, 0x508F, 0x3600)          # Fopen
+        pcrel(0x487A, "rd"); W(0x2F3C, 0, 4, 0x3F03, 0x3F3C, 0x3F, 0x4E41, 0x4FEF, 12)      # Fread
+        W(0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F, 0x60FE)
+        labels["n1"] = len(w); W(0x4184, 0x2E44, 0x4154, 0)                               # « A\x84.DAT »
+        labels["n2"] = len(w); W(0x4194, 0x2E44, 0x4154, 0)                               # « A\x94.DAT »
+        labels["b1"] = len(w); W(0x3131, 0x3131)
+        labels["b2"] = len(w); W(0x3232, 0x3232)
+        W(0x5245, 0x5355)                                                                  # « RESU »
+        labels["rd"] = len(w); W(0, 0)
+    return gemdos_asm(build)
+
+
+def case_gemdos_high_byte_names(module, work):
+    """Deux noms GEMDOS qui ne diffèrent que par un octet ≥ $80 désignent deux fichiers, ou
+    l'hôte refuse le nom (macOS : pas d'UTF-8 valide) ; jamais le même fichier. Sous Windows,
+    u8::widen rendait les deux en « A\uFFFD.DAT » (MultiByteToWideChar sans
+    MB_ERR_INVALID_CHARS) : la relecture du premier donnait « 2222 »."""
+    c, media = core(module, work)
+    d = media / "NAMES"
+    d.mkdir()
+    write_prg(d / "NAMES.PRG", twonames_prg())
+    assert c.load(d / "NAMES.PRG"), c.messages
+    c.run(900)
+    ram = c.ram()
+    at = ram.find(b"RESU")
+    assert at >= 0, "program not found in RAM"
+    got = ram[at + 4:at + 8]
+    copy, = (work / "saves" / "neost" / "programs").glob("img-*/NAMES")
+    names = sorted(p.name for p in copy.iterdir())
+    assert got in (b"1111", bytes(4)), f"the first name read {got!r}: both names hit one host file ({names})"
+    return f"read back {got!r}, host names {names}"
+
+
 def case_content_folder_untouched(module, work):
     """Un .PRG qui écrit : son dossier reste identique octet pour octet, le fichier va dans
     la copie privée (saves/neost/programs), retrouvée au chargement suivant."""

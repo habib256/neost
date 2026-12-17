@@ -24,7 +24,12 @@ namespace neost::u8 {
 #if defined(_WIN32)
 std::wstring widen(const std::string& utf8) {
     if (utf8.empty()) return {};
-    const int n = MultiByteToWideChar(CP_UTF8, 0, utf8.data(), int(utf8.size()), nullptr, 0);
+    // MB_ERR_INVALID_CHARS : sans lui, Windows (depuis Vista) remplace chaque séquence
+    // invalide par U+FFFD et n'échoue jamais ([B] Microsoft Learn, MultiByteToWideChar,
+    // « MB_ERR_INVALID_CHARS ») ; le repli ANSI ci-dessous était mort, et deux noms GEMDOS
+    // qui ne différaient que par un octet ≥ $80 (« A\x84 », « A\x94 ») ouvraient le même
+    // fichier hôte « A\uFFFD ».
+    const int n = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, utf8.data(), int(utf8.size()), nullptr, 0);
     if (n <= 0) {
         // Pas de l'UTF-8 valide : lu comme de l'ANSI, la conduite d'avant.
         const int a = MultiByteToWideChar(CP_ACP, 0, utf8.data(), int(utf8.size()), nullptr, 0);
@@ -33,7 +38,7 @@ std::wstring widen(const std::string& utf8) {
         return w;
     }
     std::wstring w(std::size_t(n), L'\0');
-    MultiByteToWideChar(CP_UTF8, 0, utf8.data(), int(utf8.size()), w.data(), n);
+    MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, utf8.data(), int(utf8.size()), w.data(), n);
     return w;
 }
 
