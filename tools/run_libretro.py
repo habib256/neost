@@ -5738,17 +5738,19 @@ def case_env_ignored(module, work):
     """Même émulation avec ou sans verrous NEOST_* dans l'environnement ; avec
     NEOST_LIBRETRO_ENV=1, les verrous reprennent effet (porte des bancs)."""
     ctx = mp.get_context("spawn")
-    # Sous --asan, l'enfant doit être lancé comme le cas lui-même (cf. asan_python) : le
-    # python3 d'un framework relançait Python.app sans DYLD_INSERT_LIBRARIES, le module
-    # avortait au chargement et le Pool relançait son processus sans fin (cas bloqué 1 500 s).
-    if "DYLD_INSERT_LIBRARIES" in os.environ or "LD_PRELOAD" in os.environ:
+    # Sous --asan, l'enfant doit recevoir le runtime comme le cas lui-même. dyld retire
+    # DYLD_INSERT_LIBRARIES de l'environnement du cas : l'enfant chargeait le module sans
+    # ASan (« Interceptors are not working »), mourait, et le Pool attendait sans fin (cas
+    # bloqué 1 500 s). Le banc marque --asan (LIBRETRO_BENCH_ASAN) ; l'attente est bornée.
+    if os.environ.get("LIBRETRO_BENCH_ASAN"):
         ctx.set_executable(asan_python())
+        os.environ.update(asan_env())
     got = {}
     for name, env in (("plain", {}), ("locked", ENV_LOCKS), ("allowed", {**ENV_LOCKS, "NEOST_LIBRETRO_ENV": "1"})):
         d = work / name
         d.mkdir()
         with ctx.Pool(1) as pool:
-            got[name] = pool.apply(_env_probe, (module, str(d), env))
+            got[name] = pool.apply_async(_env_probe, (module, str(d), env)).get(timeout=240)
     assert got["locked"] == got["plain"], "a NEOST_* lock changed the emulation in the module"
     assert got["allowed"] != got["plain"], "NEOST_LIBRETRO_ENV=1 did not let the locks through"
     return "locks ignored; NEOST_LIBRETRO_ENV=1 lets them through"
@@ -6054,6 +6056,7 @@ def main():
         return 2
     if args.asan:
         os.environ.update(asan_env())
+        os.environ["LIBRETRO_BENCH_ASAN"] = "1"      # cf. case_env_ignored
     results, failed = {}, 0
     for name in ([args.only] if args.only else CASES):
         ok, detail = run_case(CASES[name], args.module.resolve(), asan=args.asan)
