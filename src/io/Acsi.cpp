@@ -9,6 +9,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "io/Acsi.hpp"
+#include "util/Env.hpp"
 #include "util/Utf8Io.hpp"
 #include "util/ImageKey.hpp"
 #include "util/Log.hpp"
@@ -967,7 +968,7 @@ void Acsi::emulateCommand() {
     default:
         status_ = HD_STATUS_ERROR; dev.lastError = HD_REQSENS_OPCODE; dev.setLastBlockAddr = false; break;
     }
-    static const bool trace = getenv("NEOST_ACSI_TRACE") != nullptr;
+    static const bool trace = neost::env::get("NEOST_ACSI_TRACE") != nullptr;
     if (trace)
         neost::log::err("[acsi] t=%d op=0x%02X lba=%u cnt=%d -> status=%d len=%d%s\n",
                         target_, opcode_, lba(), count(), status_, dataLen_, dmaWrite_ ? " (write)" : "");

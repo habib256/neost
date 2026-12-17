@@ -8,6 +8,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "io/Scc.hpp"
+#include "util/Env.hpp"
 #include "util/Log.hpp"
 
 #include <cstdio>
@@ -150,7 +151,7 @@ void Scc::resetFull(bool hw) {
 }
 
 void Scc::reset() {
-    trace_ = getenv("NEOST_SCC_TRACE") != nullptr;
+    trace_ = neost::env::get("NEOST_SCC_TRACE") != nullptr;
     // Le canal est sauvé en bloc : effacer aussi son bourrage pour un état déterministe.
     std::memset(chn_, 0, sizeof(chn_));
     resetFull(true);

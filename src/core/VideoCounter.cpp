@@ -13,6 +13,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "core/ShifterInternal.hpp"
+#include "util/Env.hpp"
 #include "util/Unknowns.hpp"   // NEOST_F : passages dans les chemins [F]
 #include "util/Log.hpp"
 #include "core/VideoGlue.hpp"
@@ -446,7 +447,7 @@ uint32_t VideoCounter::read(int64_t fc, GlueView& glue, bool lineLenRead) const 
     // re-testée aux étalons : overscan_top et make_overscan_test restent verts.
     // DIAG (NEOST_VC_TRACE=1) : chaque lecture du compteur vidéo, datée au cycle
     // trame — à diff'er entre builds/против Hatari video_addr (calibrations LX/EL).
-    static const bool vcTrace = std::getenv("NEOST_VC_TRACE") != nullptr;
+    static const bool vcTrace = neost::env::get("NEOST_VC_TRACE") != nullptr;
     if (vcTrace) {
         neost::log::err("[VC] fc=%lld line=%d X=%d addr=%06X vcY=%d vcB=%06X"
                         " dispStart=%d disp2=%d la=%d ",

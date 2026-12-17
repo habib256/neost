@@ -27,6 +27,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "io/Fdc.hpp"
+#include "util/Env.hpp"
 #include "util/Utf8Io.hpp"
 #include "io/Ncr5380.hpp"
 #include "util/HostFile.hpp"
@@ -322,7 +323,7 @@ static bool decodeMsa(const std::vector<uint8_t>& raw, std::vector<uint8_t>& out
     // de milliers d'images DÉLIBÉRÉMENT corrompues, l'avertissement n'y apprend
     // rien. Un interrupteur explicite plutôt que rediriger stderr côté harnais —
     // on ne met JAMAIS en sourdine le flux où un sanitizer écrit son rapport.
-    static const bool quiet = std::getenv("NEOST_QUIET_PARSERS") != nullptr;
+    static const bool quiet = neost::env::get("NEOST_QUIET_PARSERS") != nullptr;
     bool rleWarned = quiet;
     const int spt   = (raw[2] << 8) | raw[3];
     const int sides = ((raw[4] << 8) | raw[5]) + 1;
@@ -655,7 +656,7 @@ bool Fdc::msaSelfTest() {
     // format), que writeBack met le fichier à jour dans son conteneur, et qu'un
     // remontage relit bien l'octet écrit.
     {
-        const char* td = std::getenv("TMPDIR");
+        const char* td = neost::env::get("TMPDIR");
         const std::string dir = (td && *td) ? std::string(td) : std::string("/tmp");
         const int spt = 9, sides = 2, tracks = 80;
         std::vector<uint8_t> src(std::size_t(spt) * 512u * sides * tracks);
@@ -1543,7 +1544,7 @@ int Fdc::spinWaitDelay() {
 //  IRQ / INTRQ (câblée sur GPIP5 + canal 7 du MFP, [D] fdc.c:2240-2242 @ f0736b24).
 // =============================================================================
 void Fdc::setIntrqLine(bool on) {
-    static const bool fdcDebug = getenv("NEOST_FDC_DEBUG") != nullptr;
+    static const bool fdcDebug = neost::env::get("NEOST_FDC_DEBUG") != nullptr;
     if (fdcDebug)
         neost::log::err("[fdc-irq] @%lldms intrq=%d (sig=%02x) pc=%06x\n",
                         (long long)(nowCyc() / 8021), on ? 1 : 0, irqSignal_, bus_.cpu ? bus_.cpu->pc() : 0u);
@@ -1631,7 +1632,7 @@ void Fdc::billDmaCycles(int n) {
 // les flushs elle est polluée par les seeks et les silences entre commandes, et
 // donne ~19000 cyc/flush — sans rapport avec un débit de rafale.
 void Fdc::noteFifoFlush() {
-    static const bool diag = std::getenv("NEOST_FDC_FLUSH_DIAG") != nullptr;
+    static const bool diag = neost::env::get("NEOST_FDC_FLUSH_DIAG") != nullptr;
     if (!diag || !sched_) return;
     static int64_t prev = -1, sum = 0; static long cnt = 0;
     const int64_t now = sched_->liveNow();
@@ -1773,7 +1774,7 @@ uint8_t Fdc::readSectorST(uint8_t track, uint8_t sector, uint8_t side, int* pSiz
     if (side >= dk.sides || sector == 0 || sector > dk.spt) return STR_RNF;
     const uint64_t off = lsnOffset(track, side, sector, dk.spt, dk.sides);
     if (off + 512u <= dk.image.size()) {
-        static const bool fdcDebug = getenv("NEOST_FDC_DEBUG") != nullptr;
+        static const bool fdcDebug = neost::env::get("NEOST_FDC_DEBUG") != nullptr;
         if (fdcDebug)
             neost::log::err("[fdc-rd] tr=%d sr=%d side=%d off=%llu data=%02x%02x%02x%02x\n",
                             track, sector, side, (unsigned long long)off, dk.image[off], dk.image[off+1],
@@ -3421,7 +3422,7 @@ void Fdc::executeCommand(uint8_t cmd) {
     cr_ = cmd;
     const uint8_t type = cmdType(cmd);
     // Trace FDC optionnelle (NEOST_FDC_DEBUG=1) : commande + piste/secteur/horloge.
-    static const bool fdcDebug = getenv("NEOST_FDC_DEBUG") != nullptr;
+    static const bool fdcDebug = neost::env::get("NEOST_FDC_DEBUG") != nullptr;
     if (fdcDebug)
         neost::log::err("[fdc] @%lldms cmd=%02x type=%d tr=%d sr=%d side=%d head=%d dmaCnt=%d motor=%d\n",
             (long long)(nowCyc() / 8021), cmd, type, tr_, sr_, side_,
@@ -3545,7 +3546,7 @@ void Fdc::onFdcEvent() {
     // Trace des TRANSITIONS d'état (NEOST_FDC_DEBUG=1) : une ligne par changement
     // de commande/sous-état — complète la trace des écritures de commande
     // (executeCommand) pour suivre spin-up, latence rotationnelle et transferts.
-    static const bool fdcDebug = getenv("NEOST_FDC_DEBUG") != nullptr;
+    static const bool fdcDebug = neost::env::get("NEOST_FDC_DEBUG") != nullptr;
     if (fdcDebug) {
         static int lastCmd = -1, lastState = -1;
         if (command_ != lastCmd || commandState_ != lastState) {
@@ -3566,7 +3567,7 @@ void Fdc::onFdcEvent() {
         if (delayIndexPaced_) fdcConvRem_ = -1;
         // SONDE (NEOST_FDC_LATE_DIAG=1) : retard de dispatch par rapport à
         // l'échéance, distinct de la cadence du flux et du coût du DMA RAM.
-        static const bool lateDiag = std::getenv("NEOST_FDC_LATE_DIAG") != nullptr;
+        static const bool lateDiag = neost::env::get("NEOST_FDC_LATE_DIAG") != nullptr;
         if (lateDiag) {
             const int64_t due = sched_->firingDue();
             if (due >= 0) {

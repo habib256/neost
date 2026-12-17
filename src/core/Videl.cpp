@@ -28,6 +28,7 @@
 //  voir packaging/licenses/THIRD-PARTY.txt.
 // =============================================================================
 #include "core/Videl.hpp"
+#include "util/Env.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -483,7 +484,7 @@ int Videl::startLine(int line) {
     l.flags = verticalFlags(line);
     lines_.push_back(l);
     // DIAG (NEOST_VIDEL_LINE_TRACE=1) : lignes latchées qui diffèrent de la trame.
-    static const bool dbg = std::getenv("NEOST_VIDEL_LINE_TRACE") != nullptr;
+    static const bool dbg = neost::env::get("NEOST_VIDEL_LINE_TRACE") != nullptr;
     if (dbg && !lineIsFrame(l))
         neost::log::err("[VLINE] line=%d cycles=%d (frame %d) de=%d-%d (frame %d-%d) pix=%d/%d hht=%03x vmd=%x vco=%x st=%d\n",
                      line, l.cycles, t.cyclesPerLine, l.deStart, l.deEnd, t.lineStartCycle, t.lineEndCycle,

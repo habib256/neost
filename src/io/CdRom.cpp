@@ -8,6 +8,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "io/CdRom.hpp"
+#include "util/Env.hpp"
 
 #include "core/StateArchive.hpp"
 #include "util/Log.hpp"
@@ -188,7 +189,7 @@ void CdRom::reply(const uint8_t* data, uint32_t len, uint32_t alloc) {
 
 void CdRom::execute(const uint8_t* cdb, unsigned len) {
     executeCommand(cdb, len);
-    static const bool trace = std::getenv("NEOST_CDROM_TRACE") != nullptr;
+    static const bool trace = neost::env::get("NEOST_CDROM_TRACE") != nullptr;
     if (trace) {
         neost::log::err("[cdrom] %s", transport_ == Transport::Scsi ? "scsi" : "atapi");
         for (unsigned i = 0; i < std::min<unsigned>(len, 12); ++i) neost::log::err(" %02X", cdb[i]);

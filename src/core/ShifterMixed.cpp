@@ -29,6 +29,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST. GPL v3.
 // =============================================================================
 #include "core/Shifter.hpp"
+#include "util/Env.hpp"
 #include "core/Bus.hpp"
 #include "core/ShifterInternal.hpp"
 #include <algorithm>
@@ -58,7 +59,7 @@ int64_t Shifter::renderLineStart(int sl) const {
 
 // Phase du diviseur du Shifter au début d'une ligne. Le STE, puce unique, n'en a qu'une.
 uint8_t Shifter::pixelClockPhase() const {
-    static const int state = [] { const char* s = std::getenv("NEOST_SHIFTER_STATE"); return s ? std::atoi(s) : 2; }();
+    static const int state = [] { const char* s = neost::env::get("NEOST_SHIFTER_STATE"); return s ? std::atoi(s) : 2; }();
     return machineIsSte(bus_.machine) || state == 1 ? 1 : 3;
 }
 
@@ -68,7 +69,7 @@ uint8_t Shifter::pixelClockPhase() const {
 // [F] Seuil : 24 cycles couvre toutes les démos relevées. Tranché par : la longueur de ces lignes sur un STE.
 bool Shifter::pixelModelFrame() const {
     if (!machineIsSte(bus_.machine) && !machineHasWakeState(bus_.machine)) return false;
-    static const bool enabled = [] { const char* s = std::getenv("NEOST_SHIFTER_MODEL"); return !s || std::atoi(s) != 0; }();
+    static const bool enabled = [] { const char* s = neost::env::get("NEOST_SHIFTER_MODEL"); return !s || std::atoi(s) != 0; }();
     if (!enabled || glue_.syncWrites.empty()) return false;
     constexpr int kMaxHighCycles = 24;
     int mode = frameStartRes_ & 3;

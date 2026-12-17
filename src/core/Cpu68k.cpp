@@ -13,6 +13,7 @@
 #include <utility>
 #include <vector>
 #include "core/Cpu68k.hpp"
+#include "util/Env.hpp"
 #include "core/Pacing.hpp"
 #include "util/Unknowns.hpp"
 #include "util/Log.hpp"
@@ -223,8 +224,8 @@ CpuState* g_cur = nullptr;
     // double-comptage avec les hacks de datation vidéo empiriques (mêmes que chipWait8) →
     // resté gated tant que l'oracle in-game ne le tranche pas. À activer/calibrer lors de
     // la refonte coordonnée (retrait des hacks + ajout des mécanismes fidèles ensemble).
-    bool    g_eclockOn    = []{ const char* s = std::getenv("NEOST_ECLOCK_ON"); return s && std::atoi(s) != 0; }();
-    int     g_eclockPhase = []{ const char* s = std::getenv("NEOST_ECLOCK_PHASE"); return s ? std::atoi(s) : 0; }();
+    bool    g_eclockOn    = []{ const char* s = neost::env::get("NEOST_ECLOCK_ON"); return s && std::atoi(s) != 0; }();
+    int     g_eclockPhase = []{ const char* s = neost::env::get("NEOST_ECLOCK_PHASE"); return s ? std::atoi(s) : 0; }();
     // DEEP convergence WinUAE (opt-in NEOST_IACK) : timing d'IACK FIDÈLE. Hatari applique
     // l'attente E-clock + un bloc « occupé » au CYCLE D'IACK (iack_cycle, [D] newcpu.c:2958-3019 @ f0736b24),
     // PAS avant l'empilement de trame. Moira appelle readIrqVector EXACTEMENT à l'IACK
@@ -236,8 +237,8 @@ CpuState* g_cur = nullptr;
     // rien (E-clock relocalisé). Corrige le résidu de PHASE d'entrée d'IRQ (HBL period, poll-beat).
     // DÉFAUT ON (2026-06-17) : RAM_SLOT+IACK ENSEMBLE déclenchent l'overscan beam-sync (dérive
     // du faisceau +78/ligne = Hatari, cf. [[ramslot-iack-enable-overscan]]). NEOST_IACK=0 désactive.
-    bool    g_iackOn      = []{ const char* s = std::getenv("NEOST_IACK"); return s ? std::atoi(s) != 0 : true; }();
-    int     g_iackVideo   = []{ const char* s = std::getenv("NEOST_IACK_VIDEO"); return s ? std::atoi(s) : 14; }();
+    bool    g_iackOn      = []{ const char* s = neost::env::get("NEOST_IACK"); return s ? std::atoi(s) != 0 : true; }();
+    int     g_iackVideo   = []{ const char* s = neost::env::get("NEOST_IACK_VIDEO"); return s ? std::atoi(s) : 14; }();
     // 12 = CPU_IACK_CYCLES_MFP_CE d'Hatari (« not measured »), bloc IACK complet (le
     // cœur d'Hatari ne fait pas de cycle bus d'IACK séparé) ; les 4 cycles internes
     // qui suivent sont ajoutés par iackSyncAfter. Du 2026-08-06 au 2026-10-22 la valeur
@@ -247,22 +248,22 @@ CpuState* g_cur = nullptr;
     // STOP corrigé, 12 reproduit Hatari sur chaque segment de la chaîne (sonde cartouche,
     // 3 997 chaînes : exception 60/60, stop→HBL {64,68,72}/{64,68,72}). La valeur
     // MATÉRIELLE (4 + attente DTACK du 68901) reste à mesurer (docs/MFP_IACK_MEASUREMENT.md).
-    int     g_iackMfp     = []{ const char* s = std::getenv("NEOST_IACK_MFP");   return s ? std::atoi(s) : 12; }();
+    int     g_iackMfp     = []{ const char* s = neost::env::get("NEOST_IACK_MFP");   return s ? std::atoi(s) : 12; }();
     // NEOST_IACK_SYNC (défaut ON) : dispatch des événements échus AU point d'IACK,
     // port du « CycInt_Process() + MFP_UpdateIRQ_All juste avant la séquence d'IACK »
     // d'Hatari ([D] newcpu.c:2938-2946 @ f0736b24 MFP, :2998-3003 vidéo). Mesuré : un événement est
     // réellement échu à 5,7-7 % des IACK (banc SHO in-game). =0 restaure l'ancien
     // modèle (élection du vecteur sur les seuls IPR posés à la frontière).
-    bool    g_iackSync    = []{ const char* s = std::getenv("NEOST_IACK_SYNC"); return s ? std::atoi(s) != 0 : true; }();
+    bool    g_iackSync    = []{ const char* s = neost::env::get("NEOST_IACK_SYNC"); return s ? std::atoi(s) != 0 : true; }();
     // Lead-in willInterrupt → IACK réel : SYNC(6)+write PClo(4)+SYNC(4)=14 cyc (MoiraExceptions
     // _cpp.h:533-537). On l'ajoute à la phase E-clock pour la calculer comme au cycle d'IACK,
     // bien que le setClock soit fait depuis willInterrupt (seul point fiable hors mid-accès).
-    int     g_iackLead    = []{ const char* s = std::getenv("NEOST_IACK_LEAD"); return s ? std::atoi(s) : 14; }();
+    int     g_iackLead    = []{ const char* s = neost::env::get("NEOST_IACK_LEAD"); return s ? std::atoi(s) : 14; }();
     // NEOST_IACK_AT (défaut ON) : E-clock + bloc IACK appliqués AU point d'IACK réel
     // (hooks iackSyncBefore/After dans execInterrupt<C68000>), en REMPLACEMENT des
     // SYNC(4)+SYNC(4) stock — fidèle Hatari iack_cycle. =0 → ancien modèle willInterrupt
     // (lead constant, sur-compte +8, phase E-clock détruite par l'alignement du push).
-    bool    g_iackAt      = []{ const char* s = std::getenv("NEOST_IACK_AT"); return s ? std::atoi(s) != 0 : true; }();
+    bool    g_iackAt      = []{ const char* s = neost::env::get("NEOST_IACK_AT"); return s ? std::atoi(s) != 0 : true; }();
     // Saut d'attente STOP (Cpu68k::run) : garder la phase du 68000. Le cœur vit sur une grille
     // de 2 cycles CLK qui ne bouge jamais :
     // [B] M68000UM Rev 8 (sha256 e41cbe7e) § 8 p. 8-1 sqq. : toutes les durées d'instruction et
@@ -280,7 +281,7 @@ CpuState* g_cur = nullptr;
     // IACK décalée rendait la file fausse et la trame sortait noire ou brouillée (86 trames
     // fautives sur 1 300-2 400 en TOS 1.02 UK, 0 après ; Hatari : 0). Mesure et recette :
     // docs/CLOSURE_CHANTIER.md § Cycle 7. NEOST_STOP_PHASE=0 restaure l'ancien saut (A/B).
-    bool    g_stopPhase   = []{ const char* s = std::getenv("NEOST_STOP_PHASE"); return s ? std::atoi(s) != 0 : true; }();
+    bool    g_stopPhase   = []{ const char* s = neost::env::get("NEOST_STOP_PHASE"); return s ? std::atoi(s) != 0 : true; }();
     // DEEP (opt-in NEOST_IPLDELAY) : règle cpuipldelay de WinUAE (ipl_fetch_next, [D] newcpu.c:4982 @ f0736b24).
     // Moira reconnaît l'IPL IMMÉDIATEMENT (POLL_IPL = reg.ipl = ipl) ; WinUAE DIFFÈRE la
     // reconnaissance d'une instruction si le pin IPL a changé < 4 cyc avant le point
@@ -288,26 +289,26 @@ CpuState* g_cur = nullptr;
     // DÉSIRÉ vers la broche Moira de 4 cyc (via sync()) : le POLL_IPL voit l'ancien niveau jusqu'à
     // +4 cyc → reconnaissance reportée à la frontière suivante. Corrige le multiset du beat
     // (poll-oracle {2,4,6}→{0,2,4,6} = Hatari) et vise le deadlock EL ($EE = attente IRQ mal datée).
-    bool    g_iplDelay    = []{ const char* s = std::getenv("NEOST_IPLDELAY"); return s && std::atoi(s) != 0; }();
-    int     g_iplDelayCyc = []{ const char* s = std::getenv("NEOST_IPLDELAY_CYC"); return s ? std::atoi(s) : 4; }();
+    bool    g_iplDelay    = []{ const char* s = neost::env::get("NEOST_IPLDELAY"); return s && std::atoi(s) != 0; }();
+    int     g_iplDelayCyc = []{ const char* s = neost::env::get("NEOST_IPLDELAY_CYC"); return s ? std::atoi(s) : 4; }();
     // DEEP (opt-in NEOST_IPLFETCH) : port FIDÈLE de WinUAE ipl_fetch_next (≠ g_iplDelay crude
     // ci-dessus). La broche change immédiatement (setIPL = update_ipl) mais l'ÉCHANTILLON
     // (POLL_IPL = pollIpl) garde l'ANCIENNE valeur si la broche a changé < 4 cyc avant
     // (valeur précédente si 2-4 cyc, différée si <2). Implémenté DANS Moira (pollIpl) →
     // s'applique au point d'échantillon exact de chaque instruction, pas en retardant la
     // broche de l'extérieur. Magnitude (4/2) ajustable. Ne PAS combiner avec g_iplDelay.
-    bool    g_iplFetch    = []{ const char* s = std::getenv("NEOST_IPLFETCH"); return s && std::atoi(s) != 0; }();
-    int     g_iplFetch4   = []{ const char* s = std::getenv("NEOST_IPLFETCH4"); return s ? std::atoi(s) : 4; }();
-    int     g_iplFetch2   = []{ const char* s = std::getenv("NEOST_IPLFETCH2"); return s ? std::atoi(s) : 2; }();
+    bool    g_iplFetch    = []{ const char* s = neost::env::get("NEOST_IPLFETCH"); return s && std::atoi(s) != 0; }();
+    int     g_iplFetch4   = []{ const char* s = neost::env::get("NEOST_IPLFETCH4"); return s ? std::atoi(s) : 4; }();
+    int     g_iplFetch2   = []{ const char* s = neost::env::get("NEOST_IPLFETCH2"); return s ? std::atoi(s) : 2; }();
     // DIAG handler-trace (cf. site d'appel Cpu68k::run) : dump cycle-exact d'une itération
     // du handler HBL d'EL en jeu, pour le diff Moira↔WinUAE.
-    const char* const g_htMode = std::getenv("NEOST_HTRACE");
+    const char* const g_htMode = neost::env::get("NEOST_HTRACE");
     const bool g_htraceOn = g_htMode != nullptr;
     // NEOST_HTRACE=bus030 ajoute les cycles physiques aux instructions sélectionnées.
     const bool g_htBus030 = g_htMode && std::strcmp(g_htMode, "bus030") == 0;
-    uint32_t g_htPc     = []{ const char* s = std::getenv("NEOST_HTRACE_PC");   return s ? (uint32_t)std::strtoul(s, nullptr, 16) : 0x3862u; }();
-    int      g_htSkip   = []{ const char* s = std::getenv("NEOST_HTRACE_SKIP"); return s ? std::atoi(s) : 2000; }();
-    int      g_htN      = []{ const char* s = std::getenv("NEOST_HTRACE_N");    return s ? std::atoi(s) : 400; }();
+    uint32_t g_htPc     = []{ const char* s = neost::env::get("NEOST_HTRACE_PC");   return s ? (uint32_t)std::strtoul(s, nullptr, 16) : 0x3862u; }();
+    int      g_htSkip   = []{ const char* s = neost::env::get("NEOST_HTRACE_SKIP"); return s ? std::atoi(s) : 2000; }();
+    int      g_htN      = []{ const char* s = neost::env::get("NEOST_HTRACE_N");    return s ? std::atoi(s) : 400; }();
     bool trace030Access() {
         return g_htBus030 && g_cur->htArmed && g_htN > 0 && g_cur->inExecute;
     }
@@ -323,8 +324,8 @@ CpuState* g_cur = nullptr;
     // décale la phase de la grille (calibration oracle si offset constant Moira↔WinUAE).
     // DÉFAUT ON (2026-06-17) : convergence cycle d'instruction (créneau bus RAM) + base de la
     // dérive faisceau beam-sync (cf. [[ramslot-iack-enable-overscan]]). NEOST_RAM_SLOT=0 désactive.
-    bool    g_ramSlot     = []{ const char* s = std::getenv("NEOST_RAM_SLOT"); return s ? std::atoi(s) != 0 : true; }();
-    int     g_ramSlotPhase= []{ const char* s = std::getenv("NEOST_RAM_SLOT_PHASE"); return s ? std::atoi(s) : 0; }();
+    bool    g_ramSlot     = []{ const char* s = neost::env::get("NEOST_RAM_SLOT"); return s ? std::atoi(s) != 0 : true; }();
+    int     g_ramSlotPhase= []{ const char* s = neost::env::get("NEOST_RAM_SLOT_PHASE"); return s ? std::atoi(s) : 0; }();
     // A34 (2026-08-28) — LE MODÈLE DE DISPATCH EST TRANCHÉ, il n'y en a plus qu'un.
     // Modèle BLOC : sync() n'avance QUE l'horloge ; le dispatch des événements se fait
     // par runTo à la frontière d'événement (cf. Machine::runFrame). PT=true (datation
@@ -343,7 +344,7 @@ CpuState* g_cur = nullptr;
     // franchissait la garde d'initialisation du singleton ET évaluait getClock() pour
     // l'argument, alors que le diagnostic est désactivé en exploitation. Ici, le test
     // se réduit à la lecture d'un global et les sites d'appel peuvent l'éviter en amont.
-    long    g_busDiagPage = []{ const char* s = std::getenv("NEOST_BUS_DIAG");
+    long    g_busDiagPage = []{ const char* s = neost::env::get("NEOST_BUS_DIAG");
                                 return s ? std::strtol(s, nullptr, 16) : -1L; }();
     inline void recomputePinNextDue(CpuState& s) {
         s.pinNextDue = s.hblPinDue;
@@ -742,7 +743,7 @@ public:
         // détection de machine en produit des dizaines par boot. On choisit le silence
         // par défaut plutôt qu'une liste blanche à maintenir : la faute est de toute
         // façon nommée là où elle compte, dans le message de halt.
-        static const bool trace = std::getenv("NEOST_FAULT_TRACE") != nullptr;
+        static const bool trace = neost::env::get("NEOST_FAULT_TRACE") != nullptr;
         if (trace)
             neost::log::err("[cpu] bus error %s at address $%08X, PC=$%0*X\n",
                             write ? "writing" : "reading",
@@ -1867,7 +1868,7 @@ public:
     // le timing des instructions reste intact.
     void willInterrupt(moira::u8 level) override {
         if (cpu32()) return;
-        static const bool blitDiag = std::getenv("NEOST_BLIT_START_DIAG") != nullptr;
+        static const bool blitDiag = neost::env::get("NEOST_BLIT_START_DIAG") != nullptr;
         if (blitDiag)
             neost::log::err("[BLIRQ] entry level=%u clock=%lld\n", unsigned(level),
                             (long long)(g_cur->sched ? g_cur->sched->liveNow() : busOfClock(getClock())));
@@ -1955,7 +1956,7 @@ public:
         // Mesuré sur le banc SHO : sans rebase, tout le raster glisse de ~16 cycles
         // (écritures palette {104..128} → {120..156}, réveil STOP {68,72,76} → {80..96}).
         if (g_iackSync && g_cur->sched && !g_cur->inReset && g_cur->cpuSelf) g_cur->cpuSelf->rebaseQuantumAndSync();
-        static const bool blitDiag = std::getenv("NEOST_BLIT_START_DIAG") != nullptr;
+        static const bool blitDiag = neost::env::get("NEOST_BLIT_START_DIAG") != nullptr;
         if (blitDiag)
             neost::log::err("[BLIRQ] iack level=%u clock=%lld\n", unsigned(level),
                             (long long)(g_cur->sched ? g_cur->sched->liveNow() : busOfClock(getClock())));
@@ -2167,7 +2168,7 @@ void Cpu68k::rebaseQuantumAndSync(bool rollFrames) {
     // DIAG (NEOST_IACK_DISP=1) : compte les IACK où un événement était RÉELLEMENT
     // échu dans la fenêtre frontière→IACK (le cas que ce dispatch corrige) —
     // sert à prouver que le chemin n'est pas mort et à mesurer sa fréquence.
-    static const bool diag = std::getenv("NEOST_IACK_DISP") != nullptr;
+    static const bool diag = neost::env::get("NEOST_IACK_DISP") != nullptr;
     if (diag) {
         static long total = 0, hits = 0;
         const int64_t nd = state_->sched->peekNextDue();
@@ -2331,7 +2332,7 @@ int Cpu68k::run(int cycles) {
     // l'ordonnanceur ne démarre). CONSTANT, absorbé au 1ᵉʳ rebase d'IACK, SANS RAPPORT
     // avec le blitter — ne pas chercher à le « corriger ».
     {
-        static const long qdiag = []{ const char* s = std::getenv("NEOST_QDELTA_DIAG");
+        static const long qdiag = []{ const char* s = neost::env::get("NEOST_QDELTA_DIAG");
                                       return s ? std::strtol(s, nullptr, 0) : -1; }();
         if (qdiag >= 0 && state_->sched) {
             const int64_t delta = quantumStartBus_ - state_->sched->now();
@@ -2922,7 +2923,7 @@ namespace {
 // par : un GLUE modélisé, ou une capture IPL/AS sur un ST.
 // [D] Hors STOP, la VBL du STE se prend au dispatch, contre fx68k + GSTMCU : l'intro de Vroom [cr Elite] se fige avec la
 // broche au cycle, elle passe sous Hatari. Le logiciel réel l'emporte sur le modèle tant qu'aucun relevé ne dit le contraire.
-int g_pinArmMask = []{ const char* s = std::getenv("NEOST_PIN_ARM");
+int g_pinArmMask = []{ const char* s = neost::env::get("NEOST_PIN_ARM");
                        return s ? std::atoi(s) : 3; }();
 bool pinsAtCycle(const CpuState& s) { return s.cpuMul == 1 && s.bus && s.bus->machine == MachineType::Ste; }
 }
@@ -2947,7 +2948,7 @@ void Cpu68k::updateIplNow() {
 // (cf. Cpu68k::run, rebase de quantumStartBus_) — corrigé, le commit VBL passe
 // (loader OK, lock moteur 100 %, étalons TOUS OK). Sans commit (bit à 0) :
 // broche pollée → reconnaissance UNE instruction plus tard (l'ancien modèle).
-namespace { int g_raiseCommit = []{ const char* s = std::getenv("NEOST_RAISE_COMMIT");
+namespace { int g_raiseCommit = []{ const char* s = neost::env::get("NEOST_RAISE_COMMIT");
                                     return s ? std::atoi(s) : 3; }();
 // NEOST_RAISE_WINDOW (opt-in expérimental, défaut 0 = commit inconditionnel) :
 // fenêtre d'échantillonnage IPL à la frontière (cyc bus). Modèle « WinUAE ipl_fetch » :
@@ -2957,7 +2958,7 @@ namespace { int g_raiseCommit = []{ const char* s = std::getenv("NEOST_RAISE_COM
 // 404/408/412/416 quasi identiques des deux côtés) — l'écart résiduel était l'IACK MFP
 // (cf. g_iackMfp = 16), PAS un différé. K>0 SUR-diffère (queue tardive excédentaire).
 // Gardé en A/B pour de futures divergences de frontière.
-int g_raiseWindow = []{ const char* s = std::getenv("NEOST_RAISE_WINDOW");
+int g_raiseWindow = []{ const char* s = neost::env::get("NEOST_RAISE_WINDOW");
                         return s ? std::atoi(s) : 0; }();
 // La fenêtre s'applique-t-elle à ce dispatch ? (hors STOP : réveil niveau-sensible
 // immédiat, validé exact à l'oracle — cf. stoppedState).
@@ -2968,7 +2969,7 @@ bool raiseWindowDefers() {
     const bool defer   = !stopped && g_raiseWindow > 0 && due >= 0
                       && g_cur->sched->now() - due < g_raiseWindow;
     // DIAG (NEOST_RAISE_DIAG=1) : marge frontière−échéance, état STOP et décision.
-    static const bool diag = std::getenv("NEOST_RAISE_DIAG") != nullptr;
+    static const bool diag = neost::env::get("NEOST_RAISE_DIAG") != nullptr;
     if (diag) neost::log::err("[RWD] due=%lld now=%lld stop=%d defer=%d\n",
                               (long long)due, (long long)(g_cur->sched->now()),
                               stopped ? 1 : 0, defer ? 1 : 0);

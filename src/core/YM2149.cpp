@@ -15,6 +15,7 @@
 #include <algorithm>
 #include <cstdio>
 #include "core/YM2149.hpp"
+#include "util/Env.hpp"
 #include "util/Log.hpp"
 
 #include <cmath>
@@ -111,7 +112,7 @@ const uint16_t kVolumeTableOriginal[16][16][16] =
 
 const std::array<float, 32768>& YM2149::dacTable() {
     static const std::array<float, 32768> table = [] {
-        const char* mixEnv = std::getenv("NEOST_YM_MIXING");
+        const char* mixEnv = neost::env::get("NEOST_YM_MIXING");
         std::array<float, 32768> t{};
 
         if (mixEnv && !std::strcmp(mixEnv, "model")) {
@@ -484,7 +485,7 @@ void YM2149::synthesizeFrame(float* out, uint32_t frames, uint32_t sampleRate, i
     // (250 kHz). C'est l'instrument qui a chiffré le défaut : sur Super Hang-On,
     // 897 instants par trame (44,9 kHz, un digidrum), 350 résolus par la grille hôte
     // contre 561 par la grille 250 kHz. Trace pure, sans effet sur l'émulation.
-    { static const bool dz = std::getenv("NEOST_YMEV_DIAG") != nullptr;
+    { static const bool dz = neost::env::get("NEOST_YMEV_DIAG") != nullptr;
       if (dz && !events_.empty()) {
         static long fr = 0; ++fr;
         int64_t lastCyc = -1; uint32_t lastH = 0xFFFFFFFFu, lastQ = 0xFFFFFFFFu;

@@ -17,6 +17,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "core/ShifterInternal.hpp"
+#include "util/Env.hpp"
 #include "util/Unknowns.hpp"   // NEOST_F : passages dans les chemins [F]
 #include "util/Log.hpp"
 #include "core/VideoGlue.hpp"
@@ -49,7 +50,7 @@ void Shifter::setWakeState(int ws) {
 int64_t Shifter::timerBFrameCycleForLine(int line, bool startOfLine) {
     if (nativeTiming()) return -1;
     const bool lineLen = lineLenAttrEnv();
-    static const bool dbg = std::getenv("NEOST_TBGRID_DIAG") != nullptr;
+    static const bool dbg = neost::env::get("NEOST_TBGRID_DIAG") != nullptr;
     if (!lineLen || frameMode_ == Mode::High || glue_.syncWrites.empty()
         || line < 0 || static_cast<std::size_t>(line) >= glue_.lineStart.size()) {
         if (dbg) neost::log::err("[TBG] line=%d -1 (ll=%d hi=%d sw=%zu sz=%zu)\n",
@@ -147,7 +148,7 @@ void VideoGlue::liveGlueCatchUp(int targetLine) {
                 // DIAG (NEOST_GLUE_DIAG) : chaque écriture appliquée à la Glue, avec
                 // sa datation ligne/cycle et le masque résultant — à diff'er contre
                 // Hatari `video_border_h` (les « detect ... » de Video_Update_Glue_State).
-                static const bool glueDiag = std::getenv("NEOST_GLUE_DIAG") != nullptr;
+                static const bool glueDiag = neost::env::get("NEOST_GLUE_DIAG") != nullptr;
                 // Une requête Timer B peut avoir préparé N+1 (startHBL) AVANT les
                 // dernières écritures de N. [D] Hatari video.c:3541-3600 @ f0736b24 :
                 // Video_StartHBL ne s'exécute qu'à la vraie HBL, donc APRÈS elles, avec
@@ -201,7 +202,7 @@ void VideoGlue::liveGlueCatchUp(int targetLine) {
         const int64_t prevStart = (liveLine >= 0 && lineLen) ? lineStart[liveLine] : 0;
         // DIAG (NEOST_LLEN_DUMP=1) : longueur RÉELLE de la ligne qui se termine —
         // à diff'er contre les « HBL n start= » d'Hatari (--trace video_hbl).
-        static const bool llenDump = std::getenv("NEOST_LLEN_DUMP") != nullptr;
+        static const bool llenDump = neost::env::get("NEOST_LLEN_DUMP") != nullptr;
         if (llenDump && lineLen && liveLine >= 0 && liveLen != cpl)
             neost::log::err("[LLD] line=%d len=%d\n", liveLine, liveLen);
         ++liveLine;
@@ -328,7 +329,7 @@ int Shifter::glueLineBytes(int scanline) const {
     if (bm & glue::RIGHT_OFF_FULL)     bytes += 22;      // BORDERBYTES_RIGHT_FULL
     // DIAG (NEOST_GLUE_DIAG) : décision Glue par ligne à tricks — à diff'er contre
     // la trace Hatari `video_res,video_sync` (detect remove/extend border).
-    static const bool glueDiag = std::getenv("NEOST_GLUE_DIAG") != nullptr;
+    static const bool glueDiag = neost::env::get("NEOST_GLUE_DIAG") != nullptr;
     if (glueDiag && bytes != 160)
         neost::log::err("[GLUE] line=%d mask=%03x de=%d..%d bytes=%d\n",
                         scanline, L.borderMask, L.displayStartCycle, L.displayEndCycle, bytes);
@@ -356,7 +357,7 @@ int64_t Shifter::datedResWriteCycle() const {
     // right-off manqué → delta $A2 → verdict 0 → opcode $19C0 illégal → crash).
     // Mesures : 60Hz into=2 : 38+2=40 = oracle ; 50Hz into=4 : 54+0=54 = oracle.
     // Chaîne causale complète → docs/CLOSURE_CHANTIER.md § Cycles 4-5.
-    static const int syncMode = [] { const char* s = std::getenv("NEOST_SYNC_MODE");
+    static const int syncMode = [] { const char* s = neost::env::get("NEOST_SYNC_MODE");
                                      return s ? std::atoi(s) : 1; }();
     if (syncMode == 1 && bus_.cpu) {
         fc += (bus_.cpu->cyclesIntoInstr() & 2) ? kSyncWriteOffsetCyc : 0;
@@ -365,7 +366,7 @@ int64_t Shifter::datedResWriteCycle() const {
     }
     // DEBUG (NEOST_SYNC_OFF) : offset ADDITIONNEL de datation des écritures freq/res —
     // sert à mesurer un écart systématique de datation CPU↔glue contre l'oracle.
-    static const int syncOff = [] { const char* s = std::getenv("NEOST_SYNC_OFF"); return s ? std::atoi(s) : 0; }();
+    static const int syncOff = [] { const char* s = neost::env::get("NEOST_SYNC_OFF"); return s ? std::atoi(s) : 0; }();
     fc += syncOff;
     if (fc < 0) fc = 0;
     return fc;
@@ -382,7 +383,7 @@ void Shifter::recordSyncWrite(bool isRes, uint8_t val) {
     // DEBUG (NEOST_SYNC_TRACE) : trace TOUTES les écritures freq/res (ligne/cycle) pour
     // diagnostiquer la détection des retraits de bordure (≠ NEOST_BORDER_TRACE qui n'émet
     // QUE si un trick est déjà armé). Cf. menu Cuddly : retrait bordure basse non détecté.
-    if (std::getenv("NEOST_SYNC_TRACE")) {
+    if (neost::env::get("NEOST_SYNC_TRACE")) {
         const int cpl = geometry().cyclesPerLine;
         neost::log::err("[SYNC] %s val=%02x line=%lld cyc=%lld pc=%06x\n",
             isRes ? "res " : "freq", val, static_cast<long long>(fc / cpl),
@@ -398,7 +399,7 @@ void Shifter::recordSyncWrite(bool isRes, uint8_t val) {
     // RÉFUTÉE. Le résidu EL = un stabilisateur nop-slide qui ne verrouille pas (videoCounter
     // read daté +10 vs Hatari) + hacks write(+16 ≥+14 loader)/read(+4) co-calibrés → refonte
     // coordonnée, pas la datation d'écriture seule.
-    if (std::getenv("NEOST_WRITE_DIAG") && bus_.cpu) {
+    if (neost::env::get("NEOST_WRITE_DIAG") && bus_.cpu) {
         const int cpl = geometry().cyclesPerLine;
         const int64_t fcRaw = liveFrameClock_();
         const int64_t into = bus_.cpu->cyclesIntoInstr();
@@ -481,7 +482,7 @@ void Shifter::writeShifterRes(uint8_t res) {
         if (inc != 0) vc_.setStopInc(inc);                // ≙ VideoRasterDelayedInc
         shifterStopLine_  = line;                        // lignes > line décalées
         shifterStopShift_ = shift;
-        if (std::getenv("NEOST_SYNC_TRACE"))
+        if (neost::env::get("NEOST_SYNC_TRACE"))
             neost::log::err("[SYNC] shifter stop line=%d cyc=%d..%d shift=%d inc=%d\n",
                             line, shifterResCyc_, lineCyc, shift, inc);
     }
@@ -940,7 +941,7 @@ void VideoGlue::updateGlueRes(int line, int lineCycles, int prevRes, int newRes)
     using namespace glue;
     const Timing& T = timing(*machine, wakeState);
     GlueLine& GL = lines[line];
-    static const bool medDiag = std::getenv("NEOST_MED_DIAG") != nullptr;
+    static const bool medDiag = neost::env::get("NEOST_MED_DIAG") != nullptr;
     if (medDiag && newRes == 1) {
         static long n = 0;
         if (++n % 200 == 0)
@@ -1041,7 +1042,7 @@ void VideoGlue::updateGlueRes(int line, int lineCycles, int prevRes, int newRes)
         GL.lateResolution = stabilized ? LateResolution::Stabilized : LateResolution::Other;
     }
     if (newRes == 2) { hiLine = line; hiCyc = lineCycles; }
-    static const int hiStab = [] { const char* s = std::getenv("NEOST_HISTAB"); return s ? std::atoi(s) : 3; }();
+    static const int hiStab = [] { const char* s = neost::env::get("NEOST_HISTAB"); return s ? std::atoi(s) : 3; }();
     if (prevRes == 2 && newRes == 0 && hiLine == line && hiCyc <= LINE_HI_STAB_OPEN && (GL.borderMask & LEFT_OFF)
         && lineCycles - hiCyc == LINE_HI_STAB_LEN && (hiStab & (machineIsSte(*machine) ? 2 : 1))) {
         NEOST_F("glue.hi_stab_window");
@@ -1158,7 +1159,7 @@ void VideoGlue::replayGlue() {
     // (port HBL_Pos/nCyclesPerLine), COHÉRENT avec le raccourcissement live
     // (Machine setHblShorten) : sans ça l'état glue ne refléterait pas les lignes
     // raccourcies. Hors V2 : attribution fixe `frameCycle/cpl` historique (inchangée).
-    static const bool v2 = std::getenv("NEOST_V2") != nullptr;
+    static const bool v2 = neost::env::get("NEOST_V2") != nullptr;
     // Longueurs de ligne PAR-LIGNE (NEOST_LINELEN_ATTR) : l'attribution suit la grille
     // RÉELLE — la longueur d'une ligne évolue au fil de ses PROPRES écritures
     // (dernier nCyclesPerLine posé par un « Freq_match », défaut cpl), comme la
@@ -1206,7 +1207,7 @@ void VideoGlue::replayGlue() {
             // courante. Le trace `[varline]` voisin compare deux modèles en
             // théorie ; celui-ci dit lequel a tourné — sans quoi on lit un
             // écart annoncé sans savoir s'il a le moindre effet.
-            static const bool attrTrace = std::getenv("NEOST_VARLINE_TRACE") != nullptr;
+            static const bool attrTrace = neost::env::get("NEOST_VARLINE_TRACE") != nullptr;
             if (attrTrace)
                 neost::log::err("[attr] lineLen=%d %s=%02x fc=%d -> L%d/c%d len=%d\n",
                                 lineLen ? 1 : 0, w.isRes ? "res" : "frq", w.val,
@@ -1250,7 +1251,7 @@ void VideoGlue::replayGlue() {
 
     // Stat Glue (gated NEOST_GLUE_STAT) : liste les écritures freq/res datées de la
     // trame (ligne, cycle, registre, valeur) — diagnostic « pourquoi pas de trick ».
-    if (!syncWrites.empty() && std::getenv("NEOST_GLUE_STAT")) {
+    if (!syncWrites.empty() && neost::env::get("NEOST_GLUE_STAT")) {
         neost::log::err("[gluestat] %zu writes:", syncWrites.size());
         for (std::size_t i = 0; i < syncWrites.size() && i < 24; ++i) {
             const SyncWrite& w = syncWrites[i];
@@ -1263,7 +1264,7 @@ void VideoGlue::replayGlue() {
 
     // Trace bordure (gated NEOST_BORDER_TRACE) : pour le diff oracle Hatari
     // (video_border_h/v). Émet les retraits détectés cette trame, format comparable.
-    if (bordersTrick && std::getenv("NEOST_BORDER_TRACE")) {
+    if (bordersTrick && neost::env::get("NEOST_BORDER_TRACE")) {
         if (vdeOn < baseStart)
             neost::log::err("detect remove top (nStartHBL=%d)\n", vdeOn);
         if (vdeOff > baseEnd)
@@ -1284,7 +1285,7 @@ void VideoGlue::replayGlue() {
     // et la compare à l'attribution FIXE (fc/cpl) utilisée actuellement. Ne change RIEN au
     // comportement ; sert à mesurer la divergence avant de porter le modèle. La longueur d'une
     // ligne est fixée par la freq au comparateur HBL (~cyc 502).
-    if (!syncWrites.empty() && std::getenv("NEOST_VARLINE_TRACE")) {
+    if (!syncWrites.empty() && neost::env::get("NEOST_VARLINE_TRACE")) {
         int res = (frame.mode == kMedium) ? 1 : (frame.mode == kHigh ? 2 : 0);
         int f50 = (frame.sync & 0x02) ? 1 : 0;
         int64_t cyc = 0; int vline = 0; std::size_t i = 0; int ndiff = 0, nshown = 0;

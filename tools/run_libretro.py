@@ -5014,6 +5014,111 @@ def case_first_contact(module, work):
     return c.messages[0]
 
 
+# Verrous NEOST_* du cœur : ignorés par le module (util/Env.hpp, libretro/EnvGate.cpp),
+# sauf NEOST_LIBRETRO_ENV=1. Un verrou de comportement posé dans l'environnement du
+# frontend désynchronisait deux joueurs en netplay.
+ENV_LOCKS = {"NEOST_WS": "1", "NEOST_YM_MIXING": "1", "NEOST_NO_SNAP": "1", "NEOST_SHIFTER_STATE": "1",
+             "NEOST_IACK_MFP": "16", "NEOST_RAM_SLOT": "0"}
+
+
+def _env_probe(module, work, env):
+    """Processus neuf (le cœur lit certains verrous au chargement) : 300 trames de la
+    disquette de démonstration, empreinte de l'image, du son et de la RAM."""
+    import hashlib
+    os.environ.update(env)
+    work = Path(work)
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    c.measure_audio = True
+    assert c.load(media / "diskA.st"), c.messages
+    c.run(300)
+    h = hashlib.sha1(bytes(c.frame[2]))
+    h.update(str(c.audio_energy).encode())
+    h.update(bytes(c.ram()))
+    c.close()
+    return h.hexdigest()
+
+
+def case_env_ignored(module, work):
+    """Même émulation avec ou sans verrous NEOST_* dans l'environnement ; avec
+    NEOST_LIBRETRO_ENV=1, les verrous reprennent effet (porte des bancs)."""
+    ctx = mp.get_context("spawn")
+    got = {}
+    for name, env in (("plain", {}), ("locked", ENV_LOCKS), ("allowed", {**ENV_LOCKS, "NEOST_LIBRETRO_ENV": "1"})):
+        d = work / name
+        d.mkdir()
+        with ctx.Pool(1) as pool:
+            got[name] = pool.apply(_env_probe, (module, str(d), env))
+    assert got["locked"] == got["plain"], "a NEOST_* lock changed the emulation in the module"
+    assert got["allowed"] != got["plain"], "NEOST_LIBRETRO_ENV=1 did not let the locks through"
+    return "locks ignored; NEOST_LIBRETRO_ENV=1 lets them through"
+
+
+def _fd_count():
+    for d in ("/dev/fd", "/proc/self/fd"):
+        if os.path.isdir(d):
+            return len(os.listdir(d))
+    return None
+
+
+def _live_heap_kb():
+    """Octets alloués et non rendus (pas la mémoire résidente, que l'allocateur garde) :
+    malloc_zone_statistics sous macOS, mallinfo2 de la glibc sous Linux ; None ailleurs."""
+    import ctypes as C
+    try:
+        if sys.platform == "darwin":
+            class Stats(C.Structure):
+                _fields_ = [("blocks", C.c_uint), ("in_use", C.c_size_t), ("max", C.c_size_t), ("alloc", C.c_size_t)]
+            st = Stats()
+            C.CDLL("/usr/lib/libSystem.B.dylib").malloc_zone_statistics(None, C.byref(st))
+            return st.in_use // 1024
+        if sys.platform.startswith("linux"):
+            class Info2(C.Structure):
+                _fields_ = [(n, C.c_size_t) for n in ("arena", "ordblks", "smblks", "hblks", "hblkhd", "usmblks",
+                                                     "fsmblks", "uordblks", "fordblks", "keepcost")]
+            libc = C.CDLL(None)
+            libc.mallinfo2.restype = Info2
+            info = libc.mallinfo2()
+            return (info.uordblks + info.hblkhd) // 1024
+    except (OSError, AttributeError):
+        return None
+    return None
+
+
+def case_load_unload_cycles(module, work):
+    """Chargements, déchargements, deinit et init répétés : ni descripteur de fichier ni
+    mémoire perdus (même nombre de descripteurs ; tas vivant stable après chauffe)."""
+    import zipfile
+    c, media = core(module, work)
+    with zipfile.ZipFile(media / "Two.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        z.write(media / "diskA.st", "Game (Disk 1 of 2).st")
+        z.write(media / "PDATS295.msa", "Game (Disk 2 of 2).msa")
+    write_hard_disk(media / "Games.hd", {"README.TXT": b"NeoST\r\n"})
+    contents = [media / "diskA.st", media / "two.m3u", media / "Two.zip", media / "BARS_L" / "BARS.TOS",
+                media / "Games.hd", None]
+
+    def cycle(n):
+        for _ in range(n):
+            for item in contents:
+                assert c.load(item), (item, c.messages[-1:])
+                c.run(20)
+                assert c.save_state()
+                c.lib.retro_unload_game()
+            c.lib.retro_deinit()
+            c.lib.retro_init()
+    cycle(3)
+    fds, heap = _fd_count(), _live_heap_kb()
+    cycle(12)
+    fds2, heap2 = _fd_count(), _live_heap_kb()
+    assert fds == fds2, f"file descriptors {fds} -> {fds2}"
+    # Une Machine pèse plusieurs Mio (RAM, tampons vidéo) : une fuite par chargement
+    # dépasserait de loin cette marge sur 72 chargements. Sous ASan, la quarantaine garde
+    # les blocs rendus : le tas vivant n'y dit rien.
+    asan = "ASAN_OPTIONS" in os.environ
+    if heap is not None and heap2 is not None and not asan:
+        assert heap2 - heap < 4096, f"live heap grew by {heap2 - heap} KiB over 72 loads"
+    return f"72 loads: {fds} fds before and after, live heap {heap} -> {heap2} KiB"
+
+
 # Cas limites à la frontière du frontend.
 def case_playlist_remove_pending_middle(module, work):
     c, media = core(module, work)

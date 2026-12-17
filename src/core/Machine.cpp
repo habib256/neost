@@ -13,6 +13,7 @@
 #include <atomic>
 #include <algorithm>
 #include "core/Machine.hpp"
+#include "util/Env.hpp"
 #include "util/Utf8Io.hpp"
 #include "util/Log.hpp"
 #include "util/Png.hpp"
@@ -158,8 +159,8 @@ namespace { // Décalage de la position d'IRQ HBL dans la ligne, relatif à cpl.
 // écarté à l'époque car il compensait une broche IPL levée en retard au dispatch
 // de bloc — corrigé depuis par le pré-armement (Cpu68k::armHblPinAt).
 int kHblOff(int ws) {
-    static const bool envSet = std::getenv("NEOST_HBL_OFF") != nullptr;
-    static const int  envVal = envSet ? std::atoi(std::getenv("NEOST_HBL_OFF")) : 0;
+    static const bool envSet = neost::env::get("NEOST_HBL_OFF") != nullptr;
+    static const int  envVal = envSet ? std::atoi(neost::env::get("NEOST_HBL_OFF")) : 0;
     if (envSet) return envVal;                             // A/B explicite : prime partout
     return ws == 1 ? -4 : 0;
 } }
@@ -192,7 +193,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     bus.dsp     = machineHasDsp(machine) ? &dsp : nullptr;
     bus.crossbar = machineHasCrossbar(machine) ? &xbar : nullptr;
     xbar.setTrace(&bus.falconTrace);
-    if (const char* value = std::getenv("NEOST_FALCON_TRACE")) {
+    if (const char* value = neost::env::get("NEOST_FALCON_TRACE")) {
         unsigned frames = 0, detail = 0;
         if (std::sscanf(value, "%u:%u", &frames, &detail) >= 1 && frames <= 100000)
             bus.falconTrace.configure(frames, detail);
@@ -201,7 +202,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     bus.dspHostChanged = [this] { armDspSlice(); };
     dsp.setHreqListener(&Machine::onDspHreq, this);
     // A/B du saut des boucles d'attente du DSP (NEOST_DSP_SPIN_SKIP=0 : pas à pas).
-    if (const char* e = std::getenv("NEOST_DSP_SPIN_SKIP")) dsp.setSpinSkip(std::atoi(e) != 0);
+    if (const char* e = neost::env::get("NEOST_DSP_SPIN_SKIP")) dsp.setSpinSkip(std::atoi(e) != 0);
     // Joypads STE ($FF9200/02) : seul le Mega STE expose les DIP switches motherboard
     // dans l'octet haut de $FF9200 (cf. StePads / IoMemTabMegaSTE_DIPSwitches_Read).
     bus.stePads.setMegaSte(machine == MachineType::MegaSte);
@@ -223,7 +224,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     // DEBUG (NEOST_WATCH=hex) : trace datée [WATCH] des écritures RAM dans
     // [base, base+0x300) — pendant NeoST du tracking Hatari
     // « b ($addr).w ! ($addr).w :trace » (chantier Closure, remplisseur de listes).
-    if (const char* w = std::getenv("NEOST_WATCH")) {
+    if (const char* w = neost::env::get("NEOST_WATCH")) {
         bus.watchBase_ = static_cast<uint32_t>(std::strtoul(w, nullptr, 16));
         bus.watchHook = [this](uint32_t addr, uint8_t v) {
             const int64_t fc = sched.liveNow() - frameStart_;
@@ -261,7 +262,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     // position hi-res 220 au lieu de cpl-4) et on décale les lignes SUIVANTES de
     // (cpl-224) via lineCarry_. Port de Hatari HBL_Pos/nCyclesPerLine ([D] video.c:2249 @ f0736b24,
     // Video_AddInterruptHBL 2849) : laisse dériver la phase du gestionnaire fullscreen.
-    v2_ = std::getenv("NEOST_V2") != nullptr;
+    v2_ = neost::env::get("NEOST_V2") != nullptr;
     // Longueurs de ligne PAR-LIGNE (port HBL_Pos/nCyclesPerLine de
     // Video_Update_Glue_State) — **ON par défaut depuis le tranchage WS3
     // (2026-07-08)** : validé étalons TOUS OK + Cuddly 190/250 vs oracle + A/B
@@ -285,7 +286,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
         cpu.armHblPinAt(lineStart + hblPos);
         curLineLen_ = cyclesLine;
         syncFrameEnd_();                      // la fin de trame suit la ligne en cours
-        if (std::getenv("NEOST_LINELEN_TRACE")) neost::log::err(
+        if (neost::env::get("NEOST_LINELEN_TRACE")) neost::log::err(
             "[LLEN] line=%d hblPos=%d len=%d carry=%lld\n", line, hblPos, cyclesLine,
             (long long)lineCarry_);
     });
@@ -302,7 +303,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
         constexpr int kLineLenHi = 224;                   // CYCLES_PER_LINE_71HZ
         sched.schedule(Scheduler::HBL, frameStart_ + lineStart + kHblPosHi);
         lineCarry_ += cpl_ - kLineLenHi;                  // lignes suivantes décalées plus tôt
-        if (std::getenv("NEOST_V2_TRACE")) { static long n=0; if (++n % 500 == 0)
+        if (neost::env::get("NEOST_V2_TRACE")) { static long n=0; if (++n % 500 == 0)
             neost::log::err("[v2] shorten #%ld line=%d cyc=%lld carry=%lld\n",
                             n, hblLine_, (long long)lineCyc, (long long)lineCarry_); }
     });
@@ -382,7 +383,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     // deviennent donc sans effet observable (Moira ne relit sa broche qu'à une frontière
     // d'instruction), et on les laisse en place — les retirer serait une seconde refonte.
     {
-        static const bool iplBatch = []{ const char* e = std::getenv("NEOST_IPL_BATCH");
+        static const bool iplBatch = []{ const char* e = neost::env::get("NEOST_IPL_BATCH");
                                          return e ? std::atoi(e) != 0 : true; }();
         if (iplBatch)
             sched.setDispatchHooks(
@@ -462,7 +463,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     powerOnDsp();                  // Falcon : DSP sous tension, tenu en reset par le PSG
     // Coroutine de runFrame (cf. parkedInInstruction) : sa pile (16 Mio réservés, engagés
     // à l'usage) est prise ici. NEOST_NO_FIBER=1 rend le comportement d'un seul tenant.
-    const char* noFiber = std::getenv("NEOST_NO_FIBER");
+    const char* noFiber = neost::env::get("NEOST_NO_FIBER");
     setFrameFiber(frameFiberDefault() && !(noFiber && *noFiber && *noFiber != '0'));
 }
 
@@ -1069,7 +1070,7 @@ void Machine::onTimerB() {
             return;
         }
     }
-    static const bool tbTrace = std::getenv("NEOST_TB_TRACE") != nullptr;
+    static const bool tbTrace = neost::env::get("NEOST_TB_TRACE") != nullptr;
     if (tbTrace) {
         const int64_t pos = sched.now() - frameStart_
                           - static_cast<int64_t>(tbLine_) * cpl_ + lineCarry_;
@@ -1099,7 +1100,7 @@ void Machine::onHbl() {
     if (isp1160.enabled()) isp1160.sync();
     // DIAG (NEOST_HBL_DIAG=1) : timestamp ABSOLU de l'événement HBL (= la frontière
     // de ligne où la broche IRQ monte) — ancre le repère ligne dans les traces cyc=.
-    static const long hblDiagN = []{ const char* s = std::getenv("NEOST_HBL_DIAG");
+    static const long hblDiagN = []{ const char* s = neost::env::get("NEOST_HBL_DIAG");
                                      return s ? std::atol(s) : 0L; }();
     if (hblDiagN) { static long n=0; if (++n % hblDiagN == 0)
         neost::log::err("[HBLD] line=%d sched=%lld live=%lld\n",
@@ -1201,7 +1202,7 @@ void Machine::onVbl() {
     if (bus.dsp) syncDsp();   // DSP sans observateur : rattrapé une fois par trame
     // DIAG beam-sync : dépassement (carry) du service VBL vs cycle théorique 64/68
     // = équivalent du pending_cyc d'Hatari (video_vbl). Compare la phase CPU↔faisceau.
-    static const bool vblTrace = std::getenv("NEOST_VBL_TRACE") != nullptr;
+    static const bool vblTrace = neost::env::get("NEOST_VBL_TRACE") != nullptr;
     if (vblTrace) {
         const int64_t evt = frameStart_ + (machineIsSte(machineType_) ? 68 : 64);
         neost::log::err("[vbl] over=%lld now=%lld\n",
@@ -1432,7 +1433,7 @@ void Machine::beginFrame_() {
         frameStart_ = now + ((4 - (now & 3)) & 3);
         frameStartInit_ = true;
     }
-    static const bool frameDiag = std::getenv("NEOST_FRAME_DIAG") != nullptr;
+    static const bool frameDiag = neost::env::get("NEOST_FRAME_DIAG") != nullptr;
     if (frameDiag)
         neost::log::err("[FRM] start=%lld mod4=%d lpf=%d cpl=%d\n",
                         (long long)frameStart_, (int)(frameStart_ & 3), lpf_, cpl_);
@@ -1813,7 +1814,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     // fichiers hôtes, `writeBack` les persiste au fil de l'eau).
     // NEOST_STATE_MAP=1 : trace l'offset de début de chaque composant (diagnostic
     // des divergences du test de déterminisme — l'offset fautif → la puce fautive).
-    const bool mapDbg = !ar.loading() && std::getenv("NEOST_STATE_MAP");
+    const bool mapDbg = !ar.loading() && neost::env::get("NEOST_STATE_MAP");
     auto mapAt = [&](const char* who, size_t off) {
         if (stateProbe) stateProbe(ar, who);
         if (mapDbg) neost::log::err("[state-map] %-8s @ %zu\n", who, off);

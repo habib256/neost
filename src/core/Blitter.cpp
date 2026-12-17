@@ -4,6 +4,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "core/Blitter.hpp"
+#include "util/Env.hpp"
 #include "util/Unknowns.hpp"   // NEOST_F : passages dans les chemins [F]
 #include "util/Log.hpp"
 #include <algorithm>
@@ -345,7 +346,7 @@ void Blitter::start() {
         midBlit_  = true;
         // Diag : NEOST_BLIT_TRACE=1 → un état des lieux par blit sur stderr (pendant
         // du « --trace blitter » d'Hatari ; cf. NEOST_PAL_TRACE pour la palette).
-        static const bool blitTrace = std::getenv("NEOST_BLIT_TRACE") != nullptr;
+        static const bool blitTrace = neost::env::get("NEOST_BLIT_TRACE") != nullptr;
         if (blitTrace) {
             auto r16 = [&](uint32_t o) { return unsigned((reg_[o] << 8) | reg_[o + 1]); };
             neost::log::err("[BLIT] src=%06X dst=%06X x=%u y=%u hop=%u lop=%u ctrl=%02X skew=%02X\n",
@@ -405,7 +406,7 @@ void Blitter::onSlice() {
     clearPreStartWindow();
     // Diagnostic des prises de bus : comparer les intervalles entre tranches
     // à Hatari, indépendamment de l'origine absolue liée au boot du TOS.
-    static const bool startDiag = std::getenv("NEOST_BLIT_START_DIAG") != nullptr;
+    static const bool startDiag = neost::env::get("NEOST_BLIT_START_DIAG") != nullptr;
     if (startDiag && sched_)
         neost::log::err("[BLSTART] %lld\n", (long long)sched_->liveNow());
     // Hatari invalide le cache AVANT les cycles d'arbitrage, même si un
@@ -416,7 +417,7 @@ void Blitter::onSlice() {
     inSlice_ = true;
     const bool done = runSlice(budget);
     inSlice_ = false;
-    static const bool endDiag = std::getenv("NEOST_BLIT_START_DIAG") != nullptr;
+    static const bool endDiag = neost::env::get("NEOST_BLIT_START_DIAG") != nullptr;
     if (endDiag && sched_)
         neost::log::err("[BLEND] %lld\n", (long long)sched_->liveNow());
     billCycles(kArbOut);                   // restitution au CPU
@@ -489,7 +490,7 @@ void Blitter::finishTransfer() {
     // « Bus accesses / Busy »). Les publier ensemble après restitution du
     // bus : runSlice a terminé les données, pas encore l'arbitrage.
     reg_[0x3C] &= uint8_t(~0xC0);   // BUSY et HOG effacés
-    static const bool diag = std::getenv("NEOST_BLIT_START_DIAG") != nullptr;
+    static const bool diag = neost::env::get("NEOST_BLIT_START_DIAG") != nullptr;
     if (diag && sched_)
         neost::log::err("[BLDONE] %lld\n", (long long)sched_->liveNow());
     if (bus_.mfp) bus_.mfp->setBlitterLine(true);

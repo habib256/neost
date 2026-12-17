@@ -22,6 +22,7 @@
 #include <cstdint>
 #include <cstdlib>   // getenv / atoi (verrou NEOST_WS)
 #include "core/MachineType.hpp"
+#include "util/Env.hpp"
 
 
 // =============================================================================
@@ -89,7 +90,7 @@ constexpr uint32_t VO_NO_DE        = 0x10;
 // (wakestate= de neost.cfg) pour toute la session, sans y être écrit.
 inline int envWakeState() {
     static const int v = [] {
-        const char* s = std::getenv("NEOST_WS");
+        const char* s = neost::env::get("NEOST_WS");
         const int n = s ? std::atoi(s) : 0;
         return (n >= 1 && n <= 4) ? n : 0;
     }();

@@ -11,6 +11,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "io/Ne2000.hpp"
+#include "util/Env.hpp"
 #include "util/Log.hpp"
 
 #include <algorithm>
@@ -77,7 +78,7 @@ constexpr uint8_t kTallyMax = 0xC0;
 } // namespace
 
 void Ne2000::trace(const char* what, unsigned a, unsigned b) const {
-    static const bool on = std::getenv("NEOST_ENEC_TRACE") != nullptr;
+    static const bool on = neost::env::get("NEOST_ENEC_TRACE") != nullptr;
     if (on) neost::log::err("[enec] %s %04x %04x\n", what, a, b);
 }
 

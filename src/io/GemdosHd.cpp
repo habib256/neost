@@ -15,6 +15,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "io/GemdosHd.hpp"
+#include "util/Env.hpp"
 #include "util/Utf8Io.hpp"
 #include "util/Log.hpp"
 #include "core/Bus.hpp"
@@ -412,7 +413,7 @@ bool GemdosHd::setDirectory(const std::string& hostDir) {
         neost::log::err("[gemdos] folder not found or not a folder: %s\n", hostDir.c_str());
         return false;
     }
-    trace_ = getenv("NEOST_GEMDOS_TRACE") != nullptr;
+    trace_ = neost::env::get("NEOST_GEMDOS_TRACE") != nullptr;
     // Le dossier monté doit être ABSOLU (comme Configuration_Apply chez Hatari, qui
     // applique File_CleanFileName PUIS File_MakeAbsoluteName avant GemDOS_InitDrives).
     // Gardé relatif, il ne pouvait jamais préfixer le chemin absolu que gemChDir
@@ -454,7 +455,7 @@ bool GemdosHd::setDirectory(const std::string& hostDir) {
 // AUSSI son chemin, sans quoi unmount() croirait plus tard qu'une cartouche
 // fichier est branchée et laisserait la cartouche système en place.
 void GemdosHd::installSystemCart() {
-    trace_ = getenv("NEOST_GEMDOS_TRACE") != nullptr;
+    trace_ = neost::env::get("NEOST_GEMDOS_TRACE") != nullptr;
     bus_.cart.assign(Cart_data, Cart_data + sizeof(Cart_data));
     bus_.clearCartPath();
     bus_.gemdos = this;
