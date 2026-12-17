@@ -2786,7 +2786,15 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
 - **Web : commandes tactiles** (2026-11-18) : souris (pavé, tap, tap à deux doigts, L/R tenus), joystick
   8 directions + FEU/ESPACE, clavier ST à l'écran (libellés selon le pays du TOS), repli plein écran
   immersif pour Safari sur iPhone, sélecteurs de fichier sur appareil tactile. Grammaire de l'APK.
-  Banc `check_web_jspi.mjs --only touch`. ⚠ Jamais essayé sur un vrai téléphone.
+  Refait le 2026-12-16 pour le téléphone : un seul mode à la fois (Mouse | Joystick | Keyboard,
+  gardé dans le navigateur), commandes autour de l'image et jamais dessus. Portrait : barre
+  (logo, modes, ✕), image pleine largeur, pupitre dessous ; paysage plein écran : image centrée à
+  pleine hauteur, commandes dans les marges. Joystick à pavé flottant, FIRE et bouton 2 (l'autre
+  ligne de bouton de l'IKBD : bouton gauche si le joystick est au port 1, droit s'il est au port 0)
+  et SPACE ; clavier compact à deux couches sur écran étroit. Tout ce qui est tenu se relâche au
+  changement de mode, de port, d'orientation et à la perte du focus.
+  Banc `check_web_jspi.mjs --only touch` (Chrome ; disposition seule sous Firefox). ⚠ Jamais
+  essayé sur un vrai téléphone.
 - **Web : save-states, ROM locale, capture** (2026-11-18) : *Save state* télécharge un `.state`, déposé
   sur l'écran il restaure (en-tête validé avant, refus motivé ; pendant un blit garé, sauvegarde refusée
   et restauration au déroulement de l'instruction). Une image TOS déposée (en-tête `$60` exigé) reste
@@ -2855,15 +2863,22 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   Le contenu des fichiers hôtes reste extérieur à l'état. Échecs de sauvegarde
   remontés au GUI et au serveur, ancien slot serveur conservé.
 - **Step Over** — disponible dans le débogueur en pause et dans **Tools**.
-  Sur BSR et JSR, l’exécution s’arrête avant l’instruction de retour lorsque
-  le pointeur de pile initial est retrouvé, y compris si l’appel est récursif.
-  Les breakpoints et watchpoints restent actifs. Sur une autre instruction,
-  le bouton fait un pas normal.
+  Sur BSR et JSR, l’exécution s’arrête sur l’instruction qui suit l’appel
+  lorsque le pointeur de pile initial est retrouvé, y compris si l’appel est
+  récursif ; un appel qui atterrit sur sa propre adresse de retour (`bsr`
+  vers l’instruction suivante) s’arrête à l’arrivée. Les breakpoints et
+  watchpoints restent actifs. Sur une autre instruction, le bouton fait un
+  pas normal.
 - **Step Out** — disponible dans les mêmes menus. Continue jusqu’à un
-  RTS, RTD ou RTR qui dépile au-delà de l’A7 initial sur la même pile.
-  Les retours des appels imbriqués et RTE laissent la recherche continuer.
-  Les points d’arrêt restent actifs. Un changement de pile ou un retour
-  réalisé par saut peut demander une pause manuelle.
+  RTS, RTD, RTR ou RTE qui dépile au-delà de l’A7 initial sur la même pile,
+  ou jusqu’à l’arrivée à l’adresse de retour lue au départ (retour par `JMP`).
+  Les retours des appels faits depuis le départ, et les RTE des exceptions
+  prises depuis (TRAP, interruptions, erreurs de bus et d’adresse du 68000,
+  dont la trame de sept mots porte le PC en 10(A7) — [B] M68000UM rév. 8
+  § 6.3.9.1), laissent la recherche continuer, même quand le sous-programme
+  a dépilé sa propre adresse de retour. Les points
+  d’arrêt restent actifs. Un changement de pile peut demander une pause
+  manuelle.
 - **Points d’arrêt conditionnels** — ouvrir **Breakpoint condition…** dans
   le menu contextuel du désassemblage, ou **Condition** dans la liste des
   points d’arrêt. Choisir D0–D7 ou A0–A7, une comparaison et une valeur

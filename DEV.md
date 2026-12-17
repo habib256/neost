@@ -186,6 +186,7 @@ et YM — l'écart d'1 Hz d'avant l'option, conservé pour ne déplacer aucune r
 | Option | Headless | `neost.cfg` / GUI | Effet |
 |---|---|---|---|
 | Quartz maître | `--quartz pal\|32042\|32216\|auto` | `quartz=` / Configuration › Machine | rapport CPU/MFP (`Mfp::setClock`), SCLK→bus (son DMA, FDC STE), IKBD, RTxC du SCC, ISP1160, cadence réelle des trames et audio. Ne bouge pas : géométrie vidéo, DMA disque, blitter (en cycles). `auto` = NTSC si l'en-tête TOS le dit (`os_conf` bit 0), 32216 sur STE/Mega STE et Falcon (U65, schéma rév. L f. 2), 32042 sur ST/Mega ST ; le TT prend toujours 32216. |
+| Wakestate vidéo (ST, Mega ST) | `--wakestate 1..4` | `wakestate=` (défaut 3, absent ou invalide = 3) / Configuration › Machine | positions de la Glue, IRQ HBL et VBL du STF (`Shifter::setWakeState`, `kWsInc`). Priorité : `--wakestate`, puis `NEOST_WS` (pour la session, jamais écrit dans `neost.cfg`), puis la clé. Posé avant chaque mise sous tension ; un état pris sous un autre wakestate l'impose au bureau pour la session (bits 6-7 de l'octet 13 de l'en-tête, format inchangé ; retour arrière vidé), comme libretro ; « Switch and load » garde le réglage configuré. La barre du bas affiche « WSn ». |
 | Phase MFP | `--mfp-phase-seed N` | — | front 0 de l'horloge des timers à `p/64` de cycle MFP du cycle CPU 0, `p` tiré de la graine ; 0 = grille historique. Ne joue qu'au **départ frais** d'un timer (`Mfp::firstEdgeSubAtOrAfter`). |
 
 Les deux vont dans l'octet 7 de la configuration de session des états (`Machine::sessionConfig`,
@@ -220,7 +221,7 @@ qu'elles sont déjà dues (`Module.neostParkBudget`, 4 par tour au plus). Une ex
 remonte d'une trame arrête la machine sans figer la page (`Module.neostHalted`, statut
 « Emulation stopped ») ; reset, ROM ou moniteur la relancent. Banc dans un vrai navigateur,
 hors paliers (un navigateur et le build Emscripten requis) : `node tools/check_web_jspi.mjs`
-(`--browser chrome|firefox`, `--only nominal,catchup,orders,fiber0,exception`, `CHROME=`,
+(`--browser chrome|firefox`, `--only nominal,catchup,orders,fiber0,exception,firstload,ondemand`, `CHROME=`,
 `FIREFOX=`, `NEOST_WASM_DIR=`). Il sert `wasm/` en local, pilote le navigateur sans écran
 (Chrome par CDP, Firefox par WebDriver BiDi, servi par Firefox lui-même : ni geckodriver
 ni Playwright) et instrumente la page par un script injecté
@@ -295,15 +296,33 @@ La cible `neost-web` écrit dans `wasm/` et génère le disque de démarrage Oce
 
 ```sh
 emcmake cmake -B build-web -DCMAKE_BUILD_TYPE=Release
-cmake --build build-web -j --target neost-web   # → wasm/index.{html,js,wasm,data} et wasm/ocean.img.gz
+cmake --build build-web -j --target neost-web   # → wasm/index.{html,js,wasm}, wasm/data/ et wasm/ocean.img.gz
 python3 -m http.server -d wasm 8000
 ```
 
-`-DNEOST_WEB_FREE_ONLY=ON` restreint le FS virtuel aux contenus libres (c'est ce que fait
-la CI). Sans lui (défaut, build local), la page reçoit en plus les fichiers à la **racine**
+Depuis la 0.7.8, plus d'`index.data` : ROM, disquettes, banque MIDI et bruits du lecteur
+sont copiés dans `wasm/data/` par `tools/stage_web_data.py` (cible `neost-web-data`, qui
+retire aussi de `wasm/data/` ce qui n'est plus dans la liste). Après le lien, le même
+script injecte dans `wasm/index.html` le manifeste (chemin du FS virtuel → URL versionnée
+`?v=`, taille, SHA-256, CRC-32, en-tête des ROM) et versionne `index.js` et `index.wasm`.
+La page appelle elle-même `main()` (`noInitialRun`) quand la ROM choisie par le cœur
+(`neost_pick_boot_rom`) et la disquette de démarrage sont arrivées ; le reste se
+télécharge au premier usage par `neostFiles.ensure` (écrit au même chemin, gardé pour la
+séance) : démos, autres ROM, Cubase, banque GM au premier octet MIDI (`neostMidiWanted`,
+puis `neost_midi_ready`), bruits du lecteur une seconde après le démarrage. Taille ou
+empreinte fausse : rien n'est écrit, la barre d'état le dit et propose **Retry**. Il faut
+donc un serveur HTTP, comme avant (`file://` ne charge pas le module).
+
+`-DNEOST_WEB_FREE_ONLY=ON` restreint les fichiers de la page aux contenus libres (c'est ce que fait
+la CI, qui refuse tout fichier de `wasm/data/` hors liste autorisée). Sans lui (défaut, build local), la page reçoit en plus les fichiers à la **racine**
 de `roms/` et de `disks/` que ses menus listent ; les sous-dossiers (`disks/st`,
 `disks/stx`, `disks/etalons`…) n'y sont pas, puisque les menus ne les verraient pas. La page hôte est `web/shell.html` ; `wasm/index.html` est l'artefact GÉNÉRÉ, pas
 la source. Une fois les archives FreeMiNT et fVDI mises en cache, la génération d’Ocean fonctionne hors ligne.
+
+Banc du premier chargement et des fichiers à la demande : `node tools/check_web_jspi.mjs
+--only firstload,ondemand` (budget de 2,5 Mo compressés avant « prêt », menus complets,
+une requête par fichier, échec puis Retry, fichier tronqué ou altéré refusé, MIDI tardif,
+chaque modèle) ; `--slow4g` ajoute la mesure en « Slow 4G » de Chrome (CDP).
 
 ⚠ **`wasm/` n'est PLUS dans le dépôt** (2026-08-23) : il est gitignoré. La démo en ligne
 est **construite et déployée par la CI** — le job `wasm` de `release.yml` dépose le bundle

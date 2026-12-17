@@ -286,7 +286,10 @@ armement) — mesure sur la course TOS 2.06 : `docs/CASE_STUDIES.md`.
 
 - **Wakeup states WS1-4** (`video.c:626`) : 4 jeux de timings ±1 cyc. La table est portée
   (`glue::wakestate()`, `kWsInc` dans `VideoGlue.hpp`, A/B par `NEOST_WS=1..4`) ; WS3 reste le
-  défaut, choix acté pour le mode cycle-exact.
+  défaut, choix acté pour le mode cycle-exact. Réglable aussi au bureau (Configuration › Machine,
+  `wakestate=` de `neost.cfg`) et en headless (`--wakestate N`) ; `run_wsdetect.py` mesure les quatre
+  longueurs (162, 54, 206, 204 octets) par la variable, et retrouve 162, 54 et 204 quand la valeur vient
+  de la clé ou de l'option (WS3, la valeur par défaut, n'y est pas reposée).
 - **Jitter HBL/VBL** : ⚠ `HblJitterArray/VblJitterArray` sont **morts** dans le Hatari courant
   (déclarés, jamais définis/référencés) — NE PAS porter. Le vrai jitter d'autovecteur = synchro
   **E-Clock** (`M68000_WaitEClock`), porté (`NEOST_IACK`).

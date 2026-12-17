@@ -54,8 +54,11 @@ macOS · Windows · Linux · Raspberry Pi · Android · WebAssembly · libretro 
 compiled to WebAssembly. Pick a model, mount a floppy, run one of the bundled demos in the
 machine it was made for — Falcon030 demos included — or drag your own `.st` or TOS image
 onto the screen. Save the whole machine to a file and drop it back later. On a phone or
-tablet the screen becomes a touchpad, with a touch joystick and an Atari ST keyboard. The
-page follows the current sources, so it may differ from the tagged release.
+tablet, pick a touchpad mouse, a joystick (pad, FIRE, a second button, SPACE) or an Atari ST
+keyboard: the controls sit around the picture, never on it, in portrait and landscape. The
+page starts after about 1.5 MB of compressed downloads; demos, other ROMs, the General MIDI
+bank and the drive sounds download when first needed, with their progress shown under the
+screen. The page follows the current sources, so it may differ from the tagged release.
 More: [the web page in detail](#the-web-page-in-detail).
 
 ### On your computer
@@ -248,6 +251,12 @@ and switches the keyboard and the floppy drive from one to the other.
 **Saved states** (File menu) keeps ten frozen machines, with a picture and a date for each.
 One saved on another model brings that model back. Screenshots and videos go to
 `screenshots/` and `recordings/`, next to `neost.cfg`.
+
+**Video wake state** (ST and Mega ST). An STF's video chips power up in one of four phase
+relations, and some demos depend on it. **Configuration → Machine → Video
+wake state** picks WS1 to WS4 (WS3 by default) for the next cold start; the status bar shows
+it. A state saved under another wake state uses that one for the session, without changing
+your setting. `neost-headless --wakestate N` does the same from the command line.
 
 **Mouse.** Click the screen to give the mouse to the Atari; middle click, or
 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>, takes it back. For desktop work,

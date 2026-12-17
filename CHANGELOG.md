@@ -6,10 +6,181 @@ l'ordre inverse. Version courante : **0.7.8**.
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
 
-## 0.7.8 — En préparation
+## 0.7.8 — MegaDemo : page web légère et tactile, wakestate du ST au choix (2026-12-17)
 
+- Page web légère : elle démarrait après 12,3 Mo compressés (`index.data` de 10,9 Mo : banque
+  MIDI 5,6 Mo, démos 3,7 Mo, six EmuTOS 0,9 Mo), elle démarre désormais après 1,54 Mo (ST ;
+  1,58 Mo STE, 1,62 Mo Falcon ; mesure du 2026-12-17) : le module, la ROM de la machine demandée et la disquette de
+  démarrage. Plus d'`index.data` : ROM, disquettes, banque GM et bruits du lecteur sont
+  servis dans `wasm/data/`, décrits par un
+  manifeste (taille, SHA-256, CRC-32, URL versionnée `?v=`) que `tools/stage_web_data.py`
+  injecte dans `index.html` ; `index.js` et `index.wasm` sont versionnés de même, pour que le
+  cache de GitHub Pages (max-age 600) ne mêle jamais deux constructions. La page appelle
+  `main()` elle-même quand la ROM choisie par le cœur (`neost_pick_boot_rom`, qui lit les
+  en-têtes du manifeste pour le TOS d'un modèle) et la disquette sont là. Les menus listent
+  tout, téléchargé ou non ; démos, Cubase, autres ROM, disquettes du menu, archives Falcon et
+  disque Ocean passent par le même chargeur, qui partage une demande déjà en cours, montre la
+  progression sous l'écran (jamais sur l'image du ST), refuse un fichier tronqué, une page
+  d'erreur ou un octet altéré, et propose **Retry** sans toucher à la machine. La banque GM
+  (5,7 Mo) n'arrive qu'au premier octet MIDI, sans arrêter la machine ni le son ; les réglages
+  de voie reçus entre-temps (programme, contrôleurs, plage du bend) s'appliquent à son arrivée,
+  sans les notes de l'attente (`GmSynth`, selftest « ouverture tardive »). Bruits du lecteur :
+  une seconde après le démarrage, actifs dès leur arrivée. Mesure (Chrome 159, serveur gzip,
+  cache coupé) : en « Slow 4G » de Chrome, la page est prête en 9,9 s au lieu de 69,9 s
+  et le bureau d'EmuTOS paraît en 15,4 s au lieu de 75,4 s ; la banque s'ouvre en 14 ms à son
+  arrivée. Banc `check_web_jspi.mjs --only firstload,ondemand` (budget de 2,5 Mo, menus complets, une requête par fichier, 503 puis Retry, fichiers altérés, MIDI
+  tardif entendu, chaque modèle démarre), lancé par le workflow Artefacts ; celui-ci refuse
+  aussi tout fichier de `wasm/data/` hors liste autorisée. Une demande remplacée pendant son
+  téléchargement ne passe plus (disquette lente arrivée après une autre insérée ensuite, qui la
+  remplaçait ; ROM abandonnée en échec qui affichait son Retry) ; un Retry réussi n'en reste plus
+  à « Retrying… » ; un fichier d'une autre construction resté dans le cache HTTP sous la même URL
+  versionnée (page en cache pendant une mise en ligne, retour arrière du site) est redemandé
+  une fois sans le cache. L'archive du disque dur d'une démo Falcon ou d'un lien de cours (`?hd=`) qui ne se
+  télécharge pas propose Retry à son tour (il fallait recharger la page), et des lecteurs gardés remontés n'en
+  effacent plus le message (`check_web_jspi.mjs --only hdui`). La banque MIDI, téléchargée seule au premier octet
+  MIDI, ne retire plus le Retry d'un autre fichier en échec, dont le message restait affiché sans bouton. Page ouverte en `file://`, ou dossier sans « / » final servi sans
+  redirection : un message dit quoi faire au lieu de « Emulator crashed » ou d'un chargement
+  sans fin.
+- Page web sur téléphone : les commandes tactiles ne recouvrent plus jamais l'image. Un seul
+  mode à la fois, choisi dans une barre **Mouse | Joystick | Keyboard** sous l'écran et gardé
+  dans le navigateur ; changer de mode relâche tout ce qui était tenu. En page normale, l'en-tête
+  se resserre et le pupitre est sous l'image ; le bouton **⛶ Full screen** est dans la barre.
+  En plein écran (ou repli immersif), le portrait met le logo, les modes et ✕ en haut, l'image
+  sur toute la largeur et le pupitre dessous ; le paysage centre l'image à pleine hauteur et
+  pose les commandes dans les marges (pavé ou L à gauche, FIRE, 2, SPACE ou R à droite), en
+  rétrécissant l'image si une marge serait trop étroite. Tourner le téléphone recalcule la
+  disposition, sans quitter le plein écran, et relâche les commandes tenues. Mouse : pavé
+  tactile et gros boutons L et R. Joystick : pavé flottant (un pouce posé hors du pavé le
+  recentre), FIRE, bouton **2** et SPACE ; 2 est l'autre ligne de bouton de l'IKBD, le bouton
+  gauche de la souris quand le joystick est au port 1, le droit au port 0 ([B] Falcon030 Service
+  Guide, brochage du port souris ; [C] ROM de l'IKBD $F186), un pouce posé entre FIRE et 2 presse
+  les deux. Keyboard : clavier compact à deux couches (10 colonnes, touches d'au moins 28 px de large dès
+  320 px et de 44 px de haut ; Esc, ⌫ et ⏎ sur la rangée du bas) sur écran étroit, clavier complet
+  ailleurs ; banc à 320 et 344 px, sur les deux couches, en page et en plein écran. Cibles de 44 px, zones sûres de l'encoche, 100dvh.
+  Sur ordinateur, rien ne change hors du pupitre ouvert, désormais sous l'écran et plus en bas de
+  la fenêtre. Rien de la page ne se pose plus sur l'image, bordures comprises : plus d'infobulle
+  (title) dans l'écran, le cadre du glisser-déposer passe autour de l'image (aucun en plein
+  écran), le logo du plein écran tactile disparaît avant que l'image rétrécisse pour lui. Banc `check_web_jspi.mjs --only touch` : 360×740, 412×915 et leurs paysages, page
+  normale, vrai plein écran et repli immersif, auto zoom coupé, recouvrement de l'image par
+  N'IMPORTE QUEL élément visible de la page, commandes dans la fenêtre par rectangles,
+  direction + FIRE + 2 ensemble, relâchements ; sous Firefox, la disposition seule. Le test
+  « clavier et joystick partagent Espace » devient « ouvrir le joystick ferme le clavier et
+  relâche son Espace ».
+  Appui tactile bref (moins d'une trame) sur FIRE, 2, L ou R : désormais tenu au moins deux
+  trames (`util/TouchHold.hpp`). En mode joystick, l'IKBD ne lit boutons et joystick qu'à sa
+  scrutation de 150000 cycles : le bouton 2 bref était perdu à chaque fois, FIRE une fois sur
+  douze à 60 Hz et une sur cinq à 71 Hz (selftest `touch-hold`). Quitter la fenêtre relâche
+  aussi L et R ; en paysage court, les modes passent en ligne au-dessus du clavier au lieu
+  d'être recouverts ; FIRE et 2 ne se chevauchent plus avec une encoche ; ✕ et le logo
+  suivent un texte agrandi. Deux touches du clavier tactile au même code (⏎ des deux couches) :
+  chaque doigt compte, la touche n'est relâchée qu'au départ du dernier (relâcher l'une
+  relâchait l'autre).
+- Entrée tenue à travers une reprise d'état, un retour arrière ou un reset (bureau, web,
+  Android) : un état pris bouton de souris enfoncé, rechargé bouton lâché, laissait le GEM tenir
+  le bouton jusqu'au prochain mouvement ; une touche tenue à la sauvegarde se répétait sans fin
+  (le TOS n'avait jamais son code de relâchement) ; sur la page web, un doigt posé pendant un reset
+  ou un changement de ROM n'était plus vu par l'IKBD, qui remet ses boutons à zéro. Le frontend
+  relève désormais ce que l'hôte tient avant de remplacer l'état et le rend ensuite à l'IKBD, un
+  événement par écart (`io/IkbdHeld.hpp`) ; la frappe de la borne ou de la page clavier Android en
+  attente de relâche garde ainsi son MAKE. Rien dans le cœur : l'exécution anticipée et le netplay
+  de libretro rejouent leur entrée trame par trame ; libretro, dont l'état garde le bouton envoyé, le relâche dès
+  la première trame (cas `mouse_released_after_state` de `run_libretro.py`). Selftest `ikbd-held`,
+  avec l'IKBD réel : bouton, touches, joystick et reset (12 contrôles rouges sans la règle).
+- Manette physique et joystick au clavier (bureau, web, Android) : ils sont lus une fois par tour
+  de boucle ; un appui vu par une seule lecture, ou une touche (flèches, Alt droit) enfoncée et
+  lâchée entre deux tours, pouvait ne jamais atteindre la scrutation de l'IKBD (150000 cycles) :
+  perdu à chaque fois quand aucune trame ne tournait avant la lecture suivante, une fois sur
+  douze en une trame à 60 Hz, une sur cinq à 71 Hz. Tout appui vu est tenu deux trames
+  (`JoyHold`, `util/TouchHold.hpp`) ; les touches du joystick au clavier (GLFW) et les boutons
+  et le stick de la manette Android (événements SDL) sont latchés à l'événement. Un appui que
+  l'hôte ne rapporte jamais reste perdu : GLFW et l'API Gamepad du navigateur ne donnent que
+  l'état des manettes, sans événement. Selftest `touch-hold`, 8 contrôles nouveaux. Un demi-tour
+  bref (gauche vue une lecture, puis droite) n'envoie plus gauche et droite ensemble pendant deux
+  trames : une direction pressée finit le maintien de son opposée, et une touche latchée dont
+  l'opposée est tenue ne s'ajoute pas (un vrai joystick ne ferme jamais deux contacts opposés) ;
+  selftest `touch-hold`, 3 contrôles rouges sans la règle. Le relâchement est tenu de même
+  (`Holds`) : maintenir le seul appui faisait d'un tir automatique de 25 Hz ou plus, ou de tout
+  tir en vitesse ralentie, un feu tenu en continu (un appui vu sur deux secondes ; 0.7.7 en
+  laissait passer une partie). Chaque changement reste deux trames, au plus un appui et un
+  relâchement en attente : plafond 12,5 appuis/s à 50 Hz, 15 à 60, 17,75 à 71, traîne ≤ 4
+  trames. Mêmes règles pour L, R et 2 de la page. Selftest `touch-hold`, 14 contrôles rouges sans.
+- Débogueur du bureau : Step Over d'un appel qui atterrit sur sa propre adresse de retour
+  (`bsr` vers l'instruction suivante, qui dépile ensuite son PC) ne finissait jamais : il
+  s'arrête à l'arrivée. Step Out ne prend plus pour la sortie le retour d'un appel fait depuis
+  son départ, même quand le sous-programme a dépilé sa propre adresse de retour avant (il
+  s'arrêtait trop tôt) ; il s'arrête aussi à l'arrivée à l'adresse de retour lue au départ
+  (retour par `JMP`), et au RTE d'un gestionnaire d'exception, qu'il ignorait ; le RTE d'une exception (TRAP,
+  interruption, erreur de bus ou d'adresse du 68000 dont la trame de sept mots est retirée avant le RTE) prise après
+  que le sous-programme a dépilé sa propre adresse de retour n'est plus pris pour la sortie (l'arrêt tombait dans le
+  sous-programme). Sur une ligne sans
+  point d'arrêt, le menu dit « Stop here if... » : la condition pose le point d'arrêt ; « Remove
+  condition » le garde, sans condition (bulle d'aide). Une ligne du désassembleur ou une ROM de
+  « This game won't start » dont le nom contient « ## » n'est plus tronquée (ImGui y voyait le
+  début de l'identifiant). Selftest `watchrange` (cinq cas nouveaux) ; parcours
+  `run_gui_windows` « debugger-condition » et « debugger-symbol-hash ».
+- Page web, C: et D: gardés dans le navigateur : un fichier que le ST récrit en place (Fopen puis
+  Fwrite, le TOS garde alors sa date) n'atteignait jamais IndexedDB, et la visite suivante rendait
+  l'ancien contenu ; la page écrit désormais tout fichier modifié, date gardée ou non. Deux onglets
+  ouverts ne s'effacent plus l'un l'autre : le premier garde les lecteurs, les suivants le disent à
+  côté de la case et ne gardent rien. Décocher puis recocher la case pendant une écriture
+  n'efface plus la base ni le programme du boot. Une archive .zip qui échoue à mi-copie laisse
+  les lecteurs intacts au lieu de les vider (et la cause s'affiche, au lieu de « undefined »).
+  Un lien de cours zippé comme dossier (« Course/C/ », « Course/D/ ») remplaçait D: même quand
+  l'étudiant choisissait de garder ses fichiers. Une archive chargée ou déposée qui remplacerait
+  un lecteur rempli demande d'abord, comme « Empty D: ». Banc `check_web_jspi.mjs --only hdkeep,hdui`.
+
+- Delirious Demos IV, écran *Vodka* : le plantage vient du disque, pas de NeoST. Le menu lit
+  exactement les 78 secteurs que son catalogue indique (piste 19, secteur 6, face 1) ; le fichier,
+  chiffré puis compacté par Atomik 3.5, annonce 39 912 octets, la bonne longueur. Rejoué hors
+  émulation sur les octets de l'image, le dépacteur du menu rend exactement les 13 autres fichiers
+  du disque A, mais déraille au troisième bloc de Vodka (secteurs T23 S3 à T24 S6 environ).
+  L'image est celle du TOSEC (CRC32 `dcc5d30d`, sans marque [b]) ; les copies no-fragments et
+  Fujiology sont les mêmes ; Hatari plante donc au même endroit. *Fulltrax* (disque B) : à deux
+  lecteurs, son chargeur relit le lecteur A en dur et tombe en `$400A`, comme le ferait un vrai
+  ST ; à un lecteur, disquette changée à la demande, il tourne si une touche autre qu'Espace a été
+  frappée pendant le chargement (TODO § 3.1). 20 Years STE Megademo : le changement de disquette
+  du menu mène à *Visual Unity*. [Études de cas](docs/CASE_STUDIES.md).
+- Snork (Futur Minds), écran *T.S.K.* : l'écran de pixels colorés puis noir vient du disque 2, pas de NeoST. Les secteurs chargés sont ceux de l'image ; rejoué hors émulation, le dépacteur du menu rend 17 des 18 fichiers du catalogue mais déraille au quatrième bloc de T.S.K. et écrase le lecteur de musique du menu, que la VBL exécute ensuite. Les copies connues sont les variantes TOSEC [a] ([études de cas](docs/CASE_STUDIES.md)). Overdrive (Phalanx), écran *Dragon* : bords du damier et bas de l'image relus dans la RAM, conformes à ce que la démo dessine ; aucun défaut établi, comparaison à Hatari et au fer au TODO.
+- Wakestate vidéo du ST et du Mega ST, comme Hatari : affiché dans la barre du bas (« WS3 »), juste après la fréquence
+  vidéo, absent des autres modèles ; et réglable dans Configuration › Machine (« Video wake state », WS1 à WS4, WS3 par
+  défaut ; grisé hors ST et Mega ST, valeur gardée), appliqué au redémarrage à froid comme sur le fer. Clé `wakestate=`
+  de `neost.cfg` (profils et réglages par jeu compris), option `--wakestate N` du headless, que `--from-cfg` reprend.
+  `NEOST_WS` l'emporte pour la session sans être écrit. Un état pris sous un autre wakestate est désormais repris au
+  bureau en l'adoptant pour la session (il était refusé), sans récrire la configuration ; une mise sous tension revient
+  au réglage, et vide alors le retour arrière pris sous l'autre (il butait sur « State refused »). Un STE demandé sous
+  un TOS de ST (qui tourne en ST) n'a plus le réglage grisé. Un état illisible dont le réglage ne diffère que par le
+  wakestate est refusé avec sa raison, au lieu de proposer « Switch and load » (qui récrivait `neost.cfg` et refaisait la
+  machine pour échouer de nouveau ; parcours « wakestate-broken-state »). « Switch and load » vers un autre modèle
+  garde le wakestate configuré : il prenait celui du réglage d'accompagnement de l'état et le récrivait dans `neost.cfg`
+  (parcours « wakestate-switch-keeps-setting »). `run_wsdetect.py` retrouve 162, 54 et 204 octets quand la
+  valeur vient de la clé ou de l'option ; parcours `run_gui_windows` « wakestate-st », « -ws1 », « -ste », « -config »,
+  « -ste-page », « -tos-st-page », « -state », « -rewind-reset », « -broken-state », « -switch-keeps-setting » ; selftest de la clé. Le journal de la barre suit le
+  segment tracé : le retirer du dessin fait rougir « wakestate-st ».
+- Lemmings : le niveau 2 (« Only floaters can survive this ») est joué jusqu'au bout avec des
+  Floaters, « You rescued 50% », code du niveau 3 ; nouveau parcours `lemmings_level2_floater`,
+  0,0 % contre Hatari à 10400, 11200 et 12000.
 - NeoST Megademo : démo ST et STE de dix minutes vingt, sources dans `neostmegademo/`. Elle
   ouvre le menu « Games and demos » de la page web, en ST 1 Mo sous EmuTOS 192 Ko FR.
+- NeoST Megademo, trois défauts de la démo (pas de NeoST), tels qu'un vrai ST les aurait :
+  Espace pendant la lecture d'une illustration rendait un bureau sans timer C (vecteur $114
+  laissé dans le programme terminé, `_hz_200` figé, double-clic mort) : le vecteur est rendu à
+  la sortie. La fin de chaque lecture coupait le timer C dans l'IERB sous IPL 3 ; pris au même
+  cycle, il laissait le MFP sans requête au cycle IACK : vecteur 24, programme terminé
+  vecteurs détournés, puis redémarrage ([B] MC68901 § 2.2.2 ; reproduit après un reset à chaud
+  pendant une lecture) : coupure sous IPL 7. La VBL lisait un octet de l'ACIA par trame : un
+  paquet de souris de 57 pixels ($39) quittait la démo, et Espace se perdait quand la souris ou
+  le joystick bougeait : souris et joysticks coupés par l'IKBD pendant la démo et rendus au
+  bureau, ACIA vidée à chaque VBL. Contrôle `neostmegademo/sortie.sh` (appelé par `verify.sh`),
+  rouge sur l'ancienne disquette ; banc de la course : 400 000 coupures du timer C, 168
+  vecteurs 24 sans masque, 0 avec. Rejouée en entier sur ST, STE, Mega ST et Mega STE, TOS
+  1.02 à 2.06 et EmuTOS, WS1 à WS4, lecteur B absent, disquette protégée, deux boucles.
+- Livraison : THIRD-PARTY.txt n'annonce plus shforstv, retirée de la page le 2026-12-12, et
+  décrit Doom shareware dans BadMooD, l'image FreeMiNT 040 et le disque Ocean ; le job wasm
+  vérifie que chaque disquette, archive Falcon et disque servi par la page y a son entrée.
+  `stage_web_data.py` ne vide plus `wasm/data/` quand `--data-dir` est donné par un autre
+  chemin, et un lien symbolique posé dans `wasm/data/` est retiré au lieu d'être suivi (sa cible,
+  hors de l'arbre, était effacée ou récrite). `rerun-runners.yml` ne relance qu'un job resté sans runner (aucune étape), jamais un
+  run remplacé par un plus récent ; `pi-borne.yml` déclare ses permissions.
 - CI : un job que GitHub n'a attribué à aucun runner (manque de runners macOS arm64) est
   relancé seul, deux fois au plus, par `.github/workflows/rerun-runners.yml`. Une vraie
   casse n'est jamais relancée.
@@ -36,7 +207,10 @@ l'ordre inverse. Version courante : **0.7.8**.
   démo elle-même tournait ; la capture tombe désormais sur le titre de BadMooD. Le workflow
   Artefacts lance désormais `hdkeep`, `hdui`, `gemdos` et `demos` sur le bundle livré.
 - La bibliothèque regroupe les disquettes identifiées d'une même édition. Le bouton
-  du lot déplie les autres disquettes, chacune avec ses propres actions.
+  du lot déplie les autres disquettes, chacune avec ses propres actions. Le regroupement ne
+  passe plus par `std::regex` : il gelait l'interface et l'émulation à chaque relevé de la
+  bibliothèque, toutes les deux secondes (22 ms pour 1 000 images, 190 ms pour 10 000 ; 26 ms
+  désormais). Selftest `media-ui` : mêmes lots que l'expression sur 6 000 noms tirés au hasard.
 - La campagne locale de démarrage compare les captures ST et STE avec Hatari.
   Huit démarrages de quatre jeux rejoignent le palier complet, avec des images repères.
 - Neuf séquences vidéo surveillent chacune 32 trames de suite, bordures comprises.
@@ -46,7 +220,9 @@ l'ordre inverse. Version courante : **0.7.8**.
 - Le palier `full` rejoue les parties disponibles contre Hatari. Il distingue les parcours
   exécutés des médias manquants et laisse les diagnostics hors du verdict.
 - Dans la bibliothèque, « This game won't start » propose des configurations ST et STE selon les
-  ROM disponibles. Le joueur peut mémoriser le choix pour la disquette ou l’oublier.
+  ROM disponibles. Le joueur peut mémoriser le choix pour la disquette ou l’oublier. La ROM
+  retenue se retrouve comme `rom=`, même quand NeoST est lancé depuis un autre dossier (le jeu
+  était sinon refusé, « Setup ROM unavailable ») ; parcours `run_gui_windows` « saved-game-setup ».
 - Douze sauvegardes EmuTOS des versions 0.7.5 à 0.7.7 couvrent le ST, le STE, le TT et le Falcon.
   Trois parcours vérifient les menus avec la ROM privée du HD6301.
 - Les parcours de menus bornés se font hors écran avec une sortie audio virtuelle.

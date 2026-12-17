@@ -14,10 +14,10 @@ pas faite.
 | **Vrai processeur du clavier** (`--ikbd-rom`) | P1 | Trois parcours automatisés au palier `full` | Jouer à la main pour juger la sensation de la souris |
 | **Vrai clavier ailleurs que sur le bureau** | P2 | GUI et headless seulement | Décider pour le web, libretro et Android |
 | **Nouvelle interface** | P1 | Dix-neuf parcours pilotés (`run_gui_windows.py`), sur macOS seulement | Un passage à la main sous Windows et Linux, en 100 %, 150 % et 200 % ; voir « Interface : vers la 1.0 » (§ 7) |
-| **Megademo Paradox « 20 ans du STE »** | P2 | Intro et menu justes ; s'arrête à la demande de disquette | La suite avec `--disk-at` ; sa vidéo de vrai STE manque au serveur de DHS |
-| **Snork** (basse et moyenne résolution mêlées) | P2 | Juste jusqu'au menu | Les écrans du menu : aucun n'a été ouvert |
-| **Overdrive / Dragon** | P3 | Le disque de Phalanx essayé ne montre aucun plein écran truqué | Trouver l'écran dont parle Steem (`glue.cpp:1740-1757`) |
-| **Delirious IV : Vodka et Fulltrax** | P2 | Plantent, comme sous Hatari | § 3.1, « Vodka et Fulltrax » |
+| **Megademo Paradox « 20 ans du STE »** | P2 | Intro et menu ; au changement de disquette (`--disk-at`, disque B), crédits puis *Visual Unity* tournent (2026-12-16, sans référence) ; vidéo n° 258 toujours absente du serveur de DHS | Les autres étoiles du menu (*Elite*…) ; une vidéo de vrai STE pour juger. Média : DHS `files_demo/20ste_dd.zip` (SHA-256 `016c7912…8f5f`) |
+| **Snork** (Futur Minds ; basse et moyenne résolution mêlées) | P3 ⏸ média | Menu en 3D (flèches pour se déplacer, Espace devant une flèche du décor pour changer d'univers) et dix écrans du disque 2 tournent. *T.S.K.* plante : son fichier est abîmé dans les copies connues ([C], [études de cas](docs/CASE_STUDIES.md)) | Le disque 2 TOSEC sans marque (CRC32 `9a1f6962`), à passer au même contrôle hors émulation ; ouvrir *DNT Crew I* (« DNT screen 1 » de Hatari). Média : Fujiology `ST/F/FUTURE_M/SNORK.ZIP` (SHA-256 `2f1c06d7…627e`, variantes TOSEC [a]) |
+| **Overdrive / Dragon** | P3 ⏸ référence | Écran Dragon atteint (2026-12-17) ; les autres écrans du disque jugés bons à l'œil par l'auteur. Ses bords du damier et ses dernières lignes, lus dans la RAM, suivent ce que la démo dessine : 25 groupes de 16 px par ligne de 230 octets (x = 12 à 411), puis la bordure basse ouverte montre une mémoire qu'elle n'écrit pas (45 lignes, la géométrie OSSC [A] de `docs/HARDWARE_SOURCES.md`). Aucun défaut de NeoST établi | Comparer à Hatari au même écran et à une vidéo de vrai STF (bas compris ; lien de Pouët 11351 non visionné) ; relire la note de Steem (`glue.cpp:1740-1757`), absente du dépôt. Média : no-fragments `MSA/P/PHALANX/OVERDRVE.MSA` (SHA-256 `756df4e6…f3a6`) |
+| **Delirious IV : Fulltrax** | P3 ⏸ matériel | Vodka : image abîmée, clos (CHANGELOG 0.7.8). Fulltrax tourne à un lecteur, disquette changée à la demande, si une touche autre qu'Espace a été frappée pendant le chargement | § 3.1, « Fulltrax quitte aussitôt » |
 | **`roms/tos106us.img`** | P3 | 192 Ko au lieu de 256 : image tronquée, signalée par la fenêtre ROMs | Un autre relevé |
 
 ### TT030
@@ -212,13 +212,18 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   bord gauche masqué (une à deux dizaines de colonnes) suivent le modèle du Shifter. Sur un vrai STE, la même logique
   donne le bon bord pour le retrait court (VibeCoding) ; pour la ligne de 230 octets elle n'est pas vérifiée. Tranché
   par : une capture de Tekila ou d'E605 où l'on voit la bordure gauche.
-- **Delirious Demos IV : Vodka et Fulltrax plantent** · P2 ⭘ · [F] — Tekila et La Miga Demo tournent. Vodka se décompresse
-  par-dessus son décompacteur (`$61A`, A5 descend jusqu'à `$61E`), Fulltrax saute en `$400A` sur des données ; même
-  arrêt avec 1, 2 et 4 Mo, et pour quatre angles de disquette (`--fdc-seed`). Hatari donne les deux écrans en défaut. Le
-  chargeur écrit le numéro de secteur après la commande de lecture ([D] Hatari `fdc.c:4715-4717 @ 36a8acf0`). Les deux
-  images connues (no-fragments, Fujiology) sont identiques piste par piste. Comparer les secteurs lus au catalogue du
-  disque, puis dater l'écriture de `$FF8604` face à l'en-tête trouvé. Chemin : Espace, double-clic sur DISQUE A, Espace,
-  puis sur la carte flèche gauche à 14040 (32 trames) et Espace à 14121 pour Vodka.
+- **Delirious Demos IV : Fulltrax quitte aussitôt** · P3 ⏸ matériel · [F] — Vodka est clos : ses octets sont abîmés dans
+  l'image ([études de cas](docs/CASE_STUDIES.md)). Fulltrax est l'entrée 11 du catalogue du menu, sur le disque B (TOSEC
+  « Disk 2 of 2 [STE] », CRC32 `cde54f62`) : un petit chargeur « LOADING FULLTRACKER » relit 180 secteurs puis dépacte en
+  `$4000`. À deux lecteurs (défaut de NeoST comme de Hatari), le menu le prend sur B, mais il sélectionne le lecteur A en
+  dur ([C] code du chargeur, routine `$47D6`, d2 = 2 → port A du PSG = %101) et relit le disque A : boucle d'exceptions
+  Line-A en `$400A`, comme ferait un vrai ST à deux lecteurs. À un lecteur (`--drive-b off`, disque B inséré à la demande),
+  il démarre puis repart : sa boucle lit `$FFFC02` sans tester RDRF et quitte sur `$B9` (Espace relâchée), que le RDR
+  garde depuis le choix au menu ; une autre touche frappée pendant le chargement suffit, l'écran tourne alors (titre,
+  défilements, musique 50 kHz). [B] MC6850 (Motorola, `extern/datasheets/MC6850.pdf`, SHA-256 `294a8b9f…4655`, p. 8,
+  § Receive Data Register Full) : le reset maître efface RDRF, rien n'est dit de la donnée ; [D] Hatari
+  `acia.c:671-700 @ 36a8acf0` (`ACIA_MasterReset`) ne la touche pas non plus. [F] Contenu du RDR à l'entrée de Fulltrax
+  sur le silicium. Tranché par : un vrai STE à un lecteur, Fulltrax choisi par Espace sans autre touche.
 - **STE : juger NeoST sur les vidéos de vrais Atari de la VideoDB de DHS** · P2 ⭘ · [A] rapporté — 252 captures
   ([`data/dhs_videodb_atari.tsv`](data/dhs_videodb_atari.tsv) : 148 ST, STE et Mega STE, 104 Falcon). Concordent le 2026-12-12 : *Death of the
   Left Border* et *{Closure}* (STE, au cinquième de pixel), *Pacemaker* (STE) et *Bad Taste* (Mega STE), scène par scène
@@ -403,6 +408,14 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
 - **Firmware IKBD, restes face à la ROM** · P3 ⭘ — `$19` suit la ROM depuis le 2026-11-12. Restent, pour le modèle
   par défaut : code 6301 custom (`Execute`), exécuté avec la ROM seulement ; délais de `$18` comptés sur la ROM, pas mesurés sur un IKBD ; [F] latence
   du tour de boucle de `$19` et valeur de `$9F` à l'entrée. Pour `$14`, remplacer l'émission immédiate et la scrutation espacée par l'anti-rebond sur les tics OCF de la ROM ([C] HD6301V1, `$F681–$F6C0`, `$FE67–$FE6C`, `$FA47–$FA58`) ; vérifier la latence et rejouer Utopos et Double Bubble.
+- **libretro : bouton tenu dans un état d'avant le bloc d'hôte** · P3 ⏸ décision — bureau, web et Android rendent à
+  l'IKBD l'entrée que l'hôte tient après une reprise ou un retour arrière (`io/IkbdHeld.hpp`). libretro n'en a pas
+  besoin pour ses propres états : le bloc d'hôte de l'état garde le bouton envoyé (`g_s.mouseL`,
+  `neost_libretro.cpp:4172`), et le relâchement part à la première trame (`:2484`), même résultat que sans
+  rechargement (cas `mouse_released_after_state` de `run_libretro.py`, passe 9 du 2026-12-17 ; rouge si le bloc
+  n'est pas relu). Reste un état sans bloc d'hôte (ancien format, `:4164`) : `g_s.mouseL` repart à faux, un bouton
+  enregistré enfoncé reste tenu jusqu'au prochain mouvement. Trancher : l'accepter, ou relire le bouton de l'IKBD
+  restauré à la place.
 - **IKBD : débordement SCI au reset** · P3 ⭘ — ajouter au banc un envoi `$80 $01 $11 $13` pendant la fenêtre d'initialisation et vérifier `$F1` puis la reprise des rapports sans pause. La ROM HD6301V1 [C] traite ORFE avant RDRF à `$FEE2–$FEF6` ; rejouer aussi Just Bugging (ACF) quand le média est disponible.
 - **ACIA MIDI** · P3 ⭘ — source RX hôte au câble 8N1 : le 7 bits + parité (strip D7, PE) est tranché par la fiche
   ([B] MC6850 p. 6 et 9) mais pas modélisé ; le format TX est figé au chargement du TSR (comme Hatari) alors
@@ -444,7 +457,7 @@ Dangerous II, Stardust, Spectrum 512 STE, Blood Money, Arkanoid, Wings of Death�
 
 | Titre | Prio | Symptôme | Piste |
 |-------|------|----------|-------|
-| **Lemmings** `[cr BBC][a]` | P3 ◐ | Menu, premier niveau terminé avec un Digger, bilan et présentation du niveau 2 gardés (`lemmings_first_level`, `lemmings_level1_complete`, 0,0 %). | Niveaux suivants (Floater au niveau 2). |
+| **Lemmings** `[cr BBC][a]` | P3 ◐ | Niveaux 1 (Digger) et 2 (Floater) terminés, bilans gardés (`lemmings_level1_complete`, `lemmings_level2_floater`, 0,0 % contre Hatari). | Niveaux suivants, si un rejeu raisonnable suffit. |
 | **Vroom** `[cr Elite]`, intro sous TOS 2.06 | P2 ⏸ matériel | Trame rayée transitoire, 20/1 000 trames, reproduite aussi par Hatari ; la sonde GSTMCU retrouve 230/184 octets. | Mesurer latence VBL et fréquence de la séquence sur STE réel avant tout recalage CPU/GLUE (`tools/probe_vroom_intro_glue.py`). |
 | **Switchblade** `[cr Replicants][t +2]` | P3 ⏸ relevé | Graine 8 débloquée par la cadence FDC/DMA ; seule la datation émulée change. | Relever la probabilité de collision sur un vrai ST. |
 | **Obsession** (démo v1.1, STE) | P3 ⏸ matériel | La trajectoire et le score divergent après le tir face à Hatari. | Même phase de départ au relâchement nominal. La trace `obsession_ste_launch` isole la fenêtre de divergence. Rejouer le tir sur un vrai STE pour départager. |
@@ -1017,6 +1030,14 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   compilés avec profil. Web (Emscripten) et Android (NDK clang) restent en `-O3` : leur
   entraînement demanderait un navigateur ou un appareil. Le LTO seul se passe d'entraînement et
   vaut −6 % sur ce Mac (clang) : l'essayer d'abord, en mesurant la taille du `.wasm` et de l'APK.
+- **Page web légère : Safari et site publié** · P3 ⭘ · 2026-12-16 — le chargement à la demande
+  (0.7.8, `wasm/data/`, `neostFiles`) passe `check_web_jspi.mjs --only firstload,ondemand` sous
+  Chrome et Firefox, en local. Restent : Safari (non pilotable sans « Allow remote automation »),
+  la compression réelle de GitHub Pages pour `.st`, `.msa`, `.wav` et `.sf2` (constat du
+  2026-12-16 : `index.data` en `application/octet-stream` était servi en gzip, les nouveaux
+  types non vérifiés avant publication) et une visite juste après un déploiement (page de
+  max-age 600 contre fichiers neufs : le chargeur doit dire « reload the page », jamais monter).
+  À lever : `curl -I` sur chaque type après la première publication, une visite dans Safari.
 - **Jagpad, palettes et adaptateur parallèle : témoins** · P2 ⭘ — les périphériques du lot
   d'entrées (2026-12-02) compilent et se règlent, mais aucun programme ne les exerce. La
   matrice du Jagpad (boutons, directions) et le câblage de l'adaptateur sont sourcés depuis
@@ -1056,8 +1077,6 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   RetroArch coupe alors l'anticipation.
 - **Profils d'entrée relus à chaud** · P3 ⭘ *(proposé)* — `system/neost/input_profiles.txt`
   n'est lu qu'au chargement du cœur.
-- **Android : bits joystick nommés** · P3 ⭘ *(proposé)* — `readPad` (`main_android.cpp`) compose
-  l'octet en littéraux ; `io/StJoyBits.hpp` les nomme désormais sans GLFW.
 
 ---
 
