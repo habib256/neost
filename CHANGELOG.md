@@ -43,6 +43,9 @@ l'ordre inverse. Version courante : **0.7.8**.
   d'abord copié dans `saves/neost/undone/` (un message le dit) : un emplacement d'état ne
   détruit plus sans recours une sauvegarde de jeu. Sans dossier de sauvegardes, les
   fichiers restent tels quels.
+- Un état pris pendant le lancement d'un programme de liste (`#AUTO:`) se reprend dans une
+  autre instance (seconde instance de l'anticipation, autre session, invité du netplay) :
+  le programme démarre, au lieu d'un bureau vide et d'une machine qui divergeait.
 - Brouillons : page pour libretro/docs et message de présentation (`packaging/libretro/`).
 
 ## 0.7.8 — MegaDemo : page web légère et tactile, wakestate du ST au choix (2026-12-17)

@@ -5001,7 +5001,7 @@ def gemdos_asm(build):
     return w
 
 
-def append_prg(times=150):
+def append_prg(times=150, name=b"LOG"):
     """Fcreate(« LOG »), puis `times` fois, une par trame : Fopen(LOG, 2), Fseek(0, h, 2),
     Fwrite de 4 octets, Fclose, Vsync. Le fichier finit à 4 × `times` octets."""
     def build(W, pcrel, labels, w):
@@ -5016,7 +5016,8 @@ def append_prg(times=150):
         W(0x3F3C, 37, 0x4E4E, 0x548F)                                                      # Vsync
         W(0x51CF, (2 * (loop - len(w) - 1)) & 0xFFFF)                                      # dbra d7
         W(0x60FE)
-        labels["name"] = len(w); W(0x4C4F, 0x4700)                                         # « LOG »
+        z = name + bytes(2 - len(name) % 2)                                                # nom, NUL compris
+        labels["name"] = len(w); W(*(int.from_bytes(z[i:i + 2], "big") for i in range(0, len(z), 2)))
         labels["data"] = len(w); W(0x4142, 0x4344)
     return gemdos_asm(build)
 
@@ -5284,6 +5285,34 @@ def case_gemdos_second_instance(module, work):
         second.close()
         first.close()
     return "the second instance's writes never reach the first"
+
+
+def case_autostart_state_new_instance(module, work):
+    """Un état pris pendant le démarrage d'un programme lancé par l'INF virtuel (liste
+    « #AUTO: »), repris par une instance qui n'a pas démarré elle-même (seconde instance de
+    l'anticipation, autre session, invité du netplay) : la machine suit la même trajectoire.
+    Avant, le nom de l'INF manquait à cette instance, le bureau ne le trouvait plus et le
+    programme n'était jamais lancé (divergence 20 trames après la reprise)."""
+    from libretro_frontend import Core
+    system, saves, media = sandbox(work)
+    copy = work / "second" / module.name
+    copy.parent.mkdir()
+    shutil.copy(module, copy)
+    a = work / "a.prg"
+    write_prg(a, append_prg(3000, b"A:\\LOG"))
+    write_floppy(media / "w.st", {"APPEND.PRG": a.read_bytes()})
+    (media / "w.m3u").write_text("#AUTO:A:\\APPEND.PRG\nw.st\n")
+    first = Core(module, system, saves, {"neost_clock": "fixed"})
+    second = Core(copy, system, saves, {"neost_clock": "fixed"})
+    assert first.load(media / "w.m3u") and second.load(media / "w.m3u")
+    first.run(200)
+    assert second.load_state(first.save_state())
+    for f in range(120):
+        first.run(1)
+        second.run(1)
+        assert first.ram() == second.ram(), f"diverged {f + 1} frames after the state"
+    assert second.save_state().count(b"ABCD") > 2, "the program never wrote"
+    return "same frames after a state taken while the desktop was reading the virtual INF"
 
 
 def case_content_folder_untouched(module, work):

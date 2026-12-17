@@ -3380,6 +3380,15 @@ static std::string setDeskResolution(const std::string& inf, const Bus& bus, boo
                   : setDeskOptions(inf, 1, {uint8_t(res)}, 0xF0);
 }
 
+namespace {
+// Nom de l'INF du bureau que lit ce TOS (cf. createInfOverride).
+const char* deskInfName(bool emuTos, uint16_t tos) {
+    if (emuTos) return "EMUDESK.INF";
+    if (tos >= 0x400 || (tos >= 0x200 && tos != 0x300)) return "NEWDESK.INF";
+    return "DESKTOP.INF";
+}
+}  // namespace
+
 void GemdosHd::createInfOverride() {
     clearInfOverride();
     const bool startProgram = !autoPrg_.empty() && (!autoFilter_ || autoFilter_(autoPrg_));
@@ -3391,11 +3400,9 @@ void GemdosHd::createInfOverride() {
         return;
     }
     const bool bootC = bootDrive_ == 2 && isDriveEmulated(2);
-    const char* contents;
-    if (emuTos)                             { infName_ = "EMUDESK.INF"; contents = kEmudeskInf; }
-    else if (tos >= 0x400)                  { infName_ = "NEWDESK.INF"; contents = kTos4deskInf; }
-    else if (tos >= 0x200 && tos != 0x300)  { infName_ = "NEWDESK.INF"; contents = kNewdeskInf; }
-    else                                    { infName_ = "DESKTOP.INF"; contents = kDesktopInf; }
+    infName_ = deskInfName(emuTos, tos);
+    const char* contents = emuTos ? kEmudeskInf : tos >= 0x400 ? kTos4deskInf
+                         : infName_ == "NEWDESK.INF" ? kNewdeskInf : kDesktopInf;
 
     // INF de l'utilisateur : sur le C: GEMDOS de boot (get_inf_file d'Hatari), ou, à
     // défaut, à la racine du lecteur GEMDOS du programme lancé, qui sera son lecteur
@@ -3796,6 +3803,10 @@ void GemdosHd::serialize(StateArchive& ar) {
         } else {
             clearInfOverride();
             if (infPending) {
+                // Le nom vient du TOS, pas de l'état : une instance qui n'a pas démarré
+                // elle-même (seconde instance, autre session, invité du netplay) ne l'avait
+                // pas, et le bureau ne trouvait plus l'INF (programme jamais lancé).
+                infName_ = deskInfName(romIsEmuTos(), bus_.tosVersion);
                 infFile_ = std::tmpfile();
                 if (!infFile_ || std::fwrite(infText.data(), 1, infText.size(), infFile_) != infText.size()
                     || std::fseek(infFile_, 0, SEEK_SET) != 0) {
