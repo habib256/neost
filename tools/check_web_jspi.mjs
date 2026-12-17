@@ -405,6 +405,10 @@ async function launchChrome(bin, profile) {
     '--no-first-run', '--no-default-browser-check', '--mute-audio',
     '--use-mock-keychain', '--password-store=basic',   // jamais le trousseau de l'utilisateur
     '--disable-background-timer-throttling', '--disable-renderer-backgrounding',
+    // Machine sans carte graphique (CI Linux) : WebGL par SwiftShader. Chrome ne s'y rabat plus
+    // de lui-même ; sur l'image ubuntu-26.04 du 2026-12-14, la page s'arrêtait à « window
+    // creation failed ». Ailleurs, la carte de l'hôte reste utilisée.
+    ...(process.platform === 'linux' ? ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : []),
     'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   let err = '';
   const port = await new Promise((res, rej) => {
