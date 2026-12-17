@@ -3085,7 +3085,7 @@ bool writeNew(const fs::path& path, const std::vector<uint8_t>& data) {
     for (unsigned suffix = 0; !f && suffix < 100; ++suffix) {
         stage = path;
         stage += ".part-" + std::to_string(suffix);
-        f = neost::u8::fopen(neost::u8::string(stage), "wbx");   // chemin UTF-8, _wfopen sous Windows
+        f = neost::u8::fopenNew(neost::u8::string(stage));   // chemin UTF-8, exclusif (cf. Utf8Io.hpp)
     }
     if (!f) return false;
     bool ok = std::fwrite(data.data(), 1, data.size(), f) == data.size();

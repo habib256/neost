@@ -5,6 +5,8 @@
 // =============================================================================
 #include "util/Utf8Io.hpp"
 
+#include <fcntl.h>
+
 #if defined(_WIN32)
 #ifndef NOMINMAX
 #define NOMINMAX
@@ -79,7 +81,22 @@ const char* Dir::next() {
     name_ = narrow(e->d_name);
     return name_.c_str();
 }
+std::FILE* fopenNew(const std::string& utf8) {
+    const int fd = ::_wopen(widen(utf8).c_str(), _O_CREAT | _O_EXCL | _O_WRONLY | _O_BINARY, _S_IREAD | _S_IWRITE);
+    if (fd < 0) return nullptr;
+    std::FILE* f = ::_fdopen(fd, "wb");
+    if (!f) ::_close(fd);
+    return f;
+}
 #else
+std::FILE* fopenNew(const std::string& utf8) {
+    const int fd = ::open(utf8.c_str(), O_CREAT | O_EXCL | O_WRONLY | O_CLOEXEC, 0666);
+    if (fd < 0) return nullptr;
+    std::FILE* f = ::fdopen(fd, "wb");
+    if (!f) ::close(fd);
+    return f;
+}
+
 Dir::Dir(const char* utf8) : handle_(::opendir(utf8)) {}
 Dir::~Dir() { if (handle_) ::closedir(static_cast<DIR*>(handle_)); }
 const char* Dir::next() {
