@@ -61,7 +61,7 @@ cp -R "$SRC/packaging/libretro/shaders" "$STAGE/shaders"
 
 # --- Dossier système : EmuTOS et bruits du lecteur ---------------------------
 # EmuTOS 512 Ko : le TOS libre des machines TT030 et Falcon030 du cœur (option neost_machine).
-for rom in etos192us.img etos192fr.img etos256us.img etos256fr.img etos512us.img etos512fr.img; do
+for rom in etos{192,256,512}{uk,us,fr}.img; do
     cp "$SRC/roms/$rom" "$STAGE/system/neost/"
 done
 mkdir -p "$STAGE/system/neost/drivesound"

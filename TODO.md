@@ -921,12 +921,10 @@ profils par jeu, triches, options du joueur, shaders GLSL et sortie RF. Jugé pa
 « Cœur libretro ») ; un zip par hôte sort de `release.yml` (jobs `libretro*`). État et
 règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libretro/README.md`.
 
-- **Proposer le cœur à libretro** · P2 ⏸ décision — prêt sur la branche `libretro-proposition`
-  (2026-12-17) : `.gitlab-ci.yml`, `NEOST_LIBRETRO_ONLY`, `.info` contrôlé, brouillons de la page
+- **Proposer le cœur à libretro** · P2 ⏸ décision — prêt depuis le 2026-12-17 : `.gitlab-ci.yml`,
+  `NEOST_LIBRETRO_ONLY`, `.info` contrôlé, EmuTOS britannique intégré, brouillons de la page
   libretro/docs et du message (`packaging/libretro/`). Restent : (1) décider `is_experimental`
-  (`"true"` aujourd'hui) et l'EmuTOS intégré du ST et du STE, français (AZERTY, bureau en
-  français) pour un public surtout anglophone — changer l'image change l'identité TOS des états
-  et du netplay ; (2) faire tourner `.gitlab-ci.yml` sur git.libretro.com (miroir à demander à un
+  (`"true"` aujourd'hui) ; (2) faire tourner `.gitlab-ci.yml` sur git.libretro.com (miroir à demander à un
   administrateur ; jamais exécuté) ; (3) jouer les cas `unicode_*` sous Windows (CI GitHub
   `libretro-windows` ; ici, compilation MinGW seule) ; (4) passe ASan complète du banc (partielle
   le 2026-12-17, cf. [docs/LIBRETRO.md](docs/LIBRETRO.md#construction-par-la-chaîne-de-libretro)).

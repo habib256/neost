@@ -187,8 +187,8 @@ struct EmbeddedTos {
     std::size_t size;
 };
 constexpr EmbeddedTos kEmbeddedTos[] = {
-    {"builtin:st", "EmuTOS 192 KB FR (ST)", etos192fr, sizeof etos192fr},
-    {"builtin:ste", "EmuTOS 256 KB FR (STE)", etos256fr, sizeof etos256fr},
+    {"builtin:st", "EmuTOS 192 KB UK (ST)", etos192uk, sizeof etos192uk},
+    {"builtin:ste", "EmuTOS 256 KB UK (STE)", etos256uk, sizeof etos256uk},
     {"builtin:030", "EmuTOS 512 KB US (TT/Falcon)", etos512us, sizeof etos512us},
 };
 
@@ -551,7 +551,7 @@ void buildOptions(int lang) {
               "The keys still send the scancodes for their Atari keyboard positions.",
               "Affiche les légendes d'une autre ROM si l'Atari utilise une table clavier différente. "
               "Les touches envoient les scancodes de leurs positions sur le clavier Atari."),
-            "input", {{"auto", T("Current TOS", "TOS en cours")}, {"builtin:st", T("French (built-in)", "Français (intégré)")},
+            "input", {{"auto", T("Current TOS", "TOS en cours")}, {"builtin:st", T("UK English (built-in)", "Anglais UK (intégré)")},
                       {"builtin:030", T("US English (built-in)", "Anglais US (intégré)")}}, "auto");
         std::size_t n = 3;
         for (const auto& name : g_tosFiles) d.values[n++] = {name.c_str(), name == "system:tos.img" ? "system/tos.img" : nullptr};
@@ -1692,7 +1692,13 @@ bool chooseTos(const std::string& contentPath, bool wantsSte, const std::vector<
     for (const auto& f : g_tosFiles) {
         neost::TosInfo t;
         const std::string p = firmwarePath(f);
-        if (neost::readTosInfo(p, t)) { files.push_back(p); infos.push_back(t); }
+        if (!neost::readTosInfo(p, t)) continue;
+        // À égalité, pickTosForMachine garde le premier : l'EmuTOS britannique (PAL, QWERTY)
+        // passe devant les autres pays, comme l'EmuTOS intégré. L'ordre alphabétique donnait
+        // le français, donc un clavier AZERTY, au paquet complet.
+        const bool first = t.emuTos && t.country == 3;
+        files.insert(first ? files.begin() : files.end(), p);
+        infos.insert(first ? infos.begin() : infos.end(), t);
     }
     const std::string tOpt = optionValue("neost_tos", "auto");
     // Un disque `.scsi` demande le TT, un disque `.ide` le Falcon, seuls ou dans une liste .m3u.
@@ -3785,7 +3791,14 @@ bool checkBootFailed() {
         const std::string p = firmwarePath(f);
         neost::TosInfo t;
         if (std::find(g_s.triedTos.begin(), g_s.triedTos.end(), p) != g_s.triedTos.end()) continue;
-        if (neost::readTosInfo(p, t)) { files.push_back(p); infos.push_back(t); }
+        if (!neost::readTosInfo(p, t)) continue;
+        // Le même EmuTOS dans une autre langue ne démarrera pas mieux : un redémarrage pour rien.
+        const bool translated = t.emuTos && std::any_of(g_s.triedTos.begin(), g_s.triedTos.end(),
+            [&](const std::string& tried) {
+                neost::TosInfo old;
+                return firmwareInfo(tried, old) && old.emuTos && old.ver == t.ver && old.ntsc == t.ntsc;
+            });
+        if (!translated) { files.push_back(p); infos.push_back(t); }
     }
     neost::TosInfo cur;
     const bool haveCur = firmwareInfo(g_s.tosPath, cur);

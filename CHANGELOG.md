@@ -23,6 +23,9 @@ l'ordre inverse. Version courante : **0.7.8**.
   libretro-core-info (licence SPDX, version contrôlée par `tools/check_libretro_info.py`),
   `libretro.h` de libretro-common 0dba3604, premier contact à la manette (L3 annoncé, ordre
   des options), verrous NEOST_* ignorés dans le module (netplay déterministe).
+- EmuTOS intégré du module en version britannique (50 Hz, QWERTY) pour le ST et le STE, au lieu de la
+  française ; le choix automatique la préfère aussi aux autres pays quand le paquet complet est installé.
+  Un état pris avec l'EmuTOS français intégré demande `etos192fr.img` ou `etos256fr.img`.
 - Brouillons : page pour libretro/docs et message de présentation (`packaging/libretro/`).
 
 ## 0.7.8 — MegaDemo : page web légère et tactile, wakestate du ST au choix (2026-12-17)

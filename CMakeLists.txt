@@ -292,7 +292,7 @@ if(NEOST_BUILD_LIBRETRO)
     add_custom_command(OUTPUT "${NEOST_EMBEDDED_TOS}"
         COMMAND "${CMAKE_COMMAND}" "-DROM_DIR=${CMAKE_CURRENT_SOURCE_DIR}/roms"
                 "-DOUTPUT=${NEOST_EMBEDDED_TOS}" -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/EmbedEmuTOS.cmake"
-        DEPENDS cmake/EmbedEmuTOS.cmake roms/etos192fr.img roms/etos256fr.img roms/etos512us.img
+        DEPENDS cmake/EmbedEmuTOS.cmake roms/etos192uk.img roms/etos256uk.img roms/etos512us.img
         VERBATIM)
     target_sources(neost_libretro PRIVATE "${NEOST_EMBEDDED_TOS}")
     set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS data/libretro/input_profiles.txt)

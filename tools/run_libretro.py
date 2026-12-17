@@ -28,7 +28,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-FREE_TOS = ["etos192us.img", "etos192fr.img", "etos256us.img", "etos256fr.img"]
+# Les mêmes pays que le paquet (package_libretro.sh).
+FREE_TOS = ["etos192uk.img", "etos192us.img", "etos192fr.img", "etos256uk.img", "etos256us.img", "etos256fr.img"]
 
 
 def default_module():
@@ -525,14 +526,15 @@ def case_embedded_firmware(module, work):
     """Un module seul démarre chaque profil et écrit les mêmes états que la ROM externe."""
     from libretro_frontend import Core
     absent_system, absent_saves = work / "absent-system", work / "absent-saves"
-    models = (("st", "Atari ST", "etos192fr.img"), ("megast", "Mega ST", "etos192fr.img"),
-              ("ste", "Atari STE", "etos256fr.img"), ("megaste", "Mega STE", "etos256fr.img"),
+    models = (("st", "Atari ST", "etos192uk.img"), ("megast", "Mega ST", "etos192uk.img"),
+              ("ste", "Atari STE", "etos256uk.img"), ("megaste", "Mega STE", "etos256uk.img"),
               ("tt", "Atari TT030", "etos512us.img"), ("falcon", "Atari Falcon030", "etos512us.img"))
     for model, label, name in models:
         c = Core(module, absent_system, absent_saves,
                  {"neost_machine": model, "neost_clock": "fixed"})
         assert c.load(None), c.messages
         assert label in c.messages[0] and "(built-in)" in c.messages[0], c.messages
+        assert ("EmuTOS US" if model in ("tt", "falcon") else "EmuTOS UK") in c.messages[0], c.messages
         c.run(120)
         state = c.save_state()
         assert state and c.load_state(state), model
@@ -552,6 +554,16 @@ def case_embedded_firmware(module, work):
             assert c.load(None) and "(built-in)" not in c.messages[0], c.messages
             assert c.load_state(state), model
             c.close()
+    # Le paquet pose tous les pays : le choix automatique reste le britannique (QWERTY, 50 Hz).
+    every = work / "every"
+    (every / "neost").mkdir(parents=True)
+    for name in FREE_TOS:
+        shutil.copy(ROOT / "roms" / name, every / "neost")
+    for model in ("st", "ste"):
+        c = Core(module, every, absent_saves, {"neost_machine": model, "neost_clock": "fixed"})
+        assert c.load(None) and "EmuTOS UK" in c.messages[0], c.messages
+        assert 50 < c.av[3] < 51, c.av
+        c.close()
     assert not absent_system.exists() and not absent_saves.exists()
     return "ST, Mega ST, STE, Mega STE, TT and Falcon boot without system files; external ROMs resume embedded-ROM states"
 
@@ -1325,7 +1337,7 @@ def case_blitter_megast_fallback(module, work):
     """Sans TOS pour STE dans le dossier système (EmuTOS 192 Ko seul), une faute du
     blitter redémarre en Mega ST, qui le porte aussi, au lieu d'échouer."""
     c, media = core(module, work, {"neost_embedded_tos": "disabled"})
-    for t in ("etos256us.img", "etos256fr.img"):
+    for t in ("etos256uk.img", "etos256us.img", "etos256fr.img"):
         (work / "system" / "neost" / t).unlink()
     write_prg(media / "BLIT.PRG", SUPER + READ_BLITTER + LOOP)
     assert c.load(media / "BLIT.PRG")
@@ -2740,7 +2752,8 @@ def case_tos_fallback(module, work):
     c.run(3000)
     restarts = [m for m in c.messages if "did not start with" in m]
     assert len(restarts) == 1, c.messages
-    assert "EmuTOS FR" in restarts[0] and "restarted with EmuTOS US" in restarts[0], restarts
+    # EmuTOS FR, même programme traduit et même fréquence, n'est pas essayé entre les deux.
+    assert "EmuTOS UK" in restarts[0] and "restarted with EmuTOS US" in restarts[0], restarts
     return restarts[0]
 
 
@@ -2961,18 +2974,19 @@ def case_osk_layout(module, work):
     us = show_and_type()
     c.lib.retro_unload_game()
     program = work / "media" / "OSKTYPE.PRG"
-    c.set_option("neost_osk_layout", "builtin:st")
-    assert c.load(program)
-    c.run(900)
-    fr = show_and_type()
-    assert fr != us, "French override did not change the keyboard image"
-    c.lib.retro_unload_game()
-    c.set_option("neost_osk_layout", "etos192fr.img")
-    assert c.load(program)
-    c.run(900)
-    assert show_and_type() == fr, "installed and built-in copies of the same ROM drew different layouts"
+    pictures = {}
+    for layout in ("builtin:st", "etos192uk.img", "etos192fr.img"):
+        c.set_option("neost_osk_layout", layout)
+        assert c.load(program)
+        c.run(900)
+        pictures[layout] = show_and_type()
+        c.lib.retro_unload_game()
+    assert pictures["etos192fr.img"] != us, "French override did not change the keyboard image"
+    assert pictures["builtin:st"] != pictures["etos192fr.img"], "the built-in UK legends are French"
+    assert pictures["builtin:st"] == pictures["etos192uk.img"], \
+        "installed and built-in copies of the same ROM drew different layouts"
     c.close()
-    return "French legends from built-in or installed ROM, unchanged Atari key codes"
+    return "UK legends from built-in or installed ROM, French from an installed one, unchanged Atari key codes"
 
 
 def osk_script():
@@ -4314,7 +4328,7 @@ def boot_failure_floppy(media):
 
 
 def case_tos_fallback_runahead(module, work):
-    """Repli de TOS sous anticipation, entre deux ROM de même version (EmuTOS FR et US,
+    """Repli de TOS sous anticipation, entre deux ROM de même version (EmuTOS UK et US,
     $0104) : l'état d'avant le redémarrage reconstruit l'ancienne machine et s'y charge."""
     import hashlib
     c, media = core(module, work, {"neost_clock": "fixed"})

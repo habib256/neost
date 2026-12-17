@@ -32,12 +32,14 @@ RetroArch's **Cores** directory and `neost_libretro.info` into **Core Info**
 ## TOS
 
 The core boots with built-in EmuTOS when the system directory has no compatible
-ROM. To use your own TOS images, place them in the **System/BIOS** directory
-under `neost/`. EmuTOS is free: `etos192us.img` or `etos192uk.img` for
-an ST, `etos256us.img` for an STE, `etos512us.img` or `etos512fr.img` for a
+ROM: the UK version (50 Hz, QWERTY keyboard) for the ST and STE models, the US
+version for the TT030 and Falcon030. To use your own TOS images, place them in the **System/BIOS** directory
+under `neost/`. EmuTOS is free: `etos192uk.img` or `etos192us.img` for
+an ST, `etos256uk.img` for an STE, `etos512us.img` or `etos512uk.img` for a
 TT030 or a Falcon030. Any Atari TOS image you own works too. With
 **Core Options → System → TOS** on *Automatic*, NeoST picks the TOS the machine
-shipped with when you have it (PAL before NTSC), otherwise EmuTOS. A real TOS
+shipped with when you have it (PAL before NTSC), otherwise EmuTOS (UK first).
+For an AZERTY keyboard, choose `etos192fr.img` or `etos256fr.img` there. A real TOS
 runs more games than EmuTOS: Stunt Car Racer, for one, needs it.
 
 On the colour ST models, a US TOS starts at 60 Hz and a European one at
@@ -305,7 +307,7 @@ press Select to cancel. You can use sticky Shift before typing.
 Use **Virtual keyboard minimum press** to hold short gamepad taps for more
 frames. The directional repeat delay and interval can be set independently.
 **Virtual keyboard legends** can follow the running TOS or use labels from
-another installed ROM or built-in French or US EmuTOS. Reload the content to
+another installed ROM or built-in UK or US EmuTOS. Reload the content to
 apply the choice. Choose the labels that match the key table used by the guest.
 
 **Devices.** Each port can be set in **Quick Menu → Controls**: joystick, Atari
