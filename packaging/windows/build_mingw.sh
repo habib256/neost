@@ -112,7 +112,8 @@ it in one piece (the emulator looks for roms\\ and disks\\ next to the executabl
   neost.exe            graphical interface
   neost-headless.exe   console build, deterministic (--help for the options)
   roms\\                EmuTOS — no proprietary ROM ships with NeoST
-  disks\\               a formatted floppy plus three demoscene productions
+  disks\\               a formatted floppy, three demoscene productions,
+                       Cubase Lite and the STinG network boot floppy
   licenses\\            GPL-3.0, GPL-2.0 and the third-party list
   neost.cfg            created on first launch, next to the executable
 
