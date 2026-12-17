@@ -16,13 +16,14 @@
 #include <string>
 
 #include "core/Machine.hpp"
+#include "util/Log.hpp"
 
 namespace neost::debugreport {
 namespace {
 
 struct Out {
     std::string s;
-    void operator()(const char* fmt, ...) __attribute__((format(printf, 2, 3))) {
+    void operator()(const char* fmt, ...) NEOST_PRINTF_FMT(2, 3) {   // cf. util/Log.hpp (MinGW)
         char buf[512];
         va_list ap;
         va_start(ap, fmt);

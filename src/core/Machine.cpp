@@ -500,7 +500,8 @@ uint64_t Machine::dspCycleAt(int64_t t) const {
     dspAtU_ = u; dspAtQ_ = q; dspAtR_ = r;
     const uint64_t x = uint64_t(r) * uint64_t(kDspOscHz);
 #if defined(__SIZEOF_INT128__)
-    uint64_t f = uint64_t((static_cast<unsigned __int128>(x) * dspAtInv_) >> 64);
+    __extension__ typedef unsigned __int128 U128;   // extension GCC/Clang (-Wpedantic)
+    uint64_t f = uint64_t((static_cast<U128>(x) * dspAtInv_) >> 64);
     if (x - f * uint64_t(hz) >= uint64_t(hz)) ++f;
 #else
     const uint64_t f = x / uint64_t(hz);   // MSVC, cibles 32 bits : la division
