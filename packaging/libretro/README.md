@@ -1,8 +1,7 @@
 # NeoST for RetroArch
 
-NeoST emulates the Atari ST, STE, Mega ST and Mega STE with a cycle-exact 68000
-and includes experimental TT030 and Falcon030 profiles. NeoST's CI builds
-and tests the core.
+NeoST emulates the Atari ST, STE, Mega ST and Mega STE with a cycle-exact 68000,
+and the TT030 and Falcon030 with a 68030. NeoST's CI builds and tests the core.
 
 ## Install
 
@@ -22,6 +21,9 @@ a Core**. [RetroArch core installation guide](https://docs.libretro.com/guides/d
 cmake -B build-libretro -DCMAKE_BUILD_TYPE=Release -DNEOST_LIBRETRO_ONLY=ON
 cmake --build build-libretro --target neost_libretro -j
 ```
+
+`NEOST_LIBRETRO_ONLY` configures the core alone (no SDL2, GLFW or network code); the
+libretro buildbot uses the same option through `.gitlab-ci.yml`.
 
 Copy `neost_libretro.dylib` (macOS), `.so` (Linux or Android) or `.dll` (Windows) into
 RetroArch's **Cores** directory and `neost_libretro.info` into **Core Info**
@@ -50,7 +52,7 @@ Select **Monochrome** for the 1280 × 960 ECL display. ST-RAM and TT-RAM
 are separate options. With 10 MiB of ST-RAM and 16 MiB of TT-RAM,
 TOS reports 26 MiB in total.
 
-For the Falcon030 (experimental), select **Atari Falcon030** under **Machine**.
+For the Falcon030, select **Atari Falcon030** under **Machine**.
 It can use built-in EmuTOS, TOS 4.02 or TOS 4.04. **Falcon030 colour monitor** chooses VGA, RGB or TV,
 **Monitor** still selects monochrome, and **Falcon030 sound heard** picks
 the headphone jack, the monitor or the internal speaker. Hard disk images

@@ -6,6 +6,25 @@ l'ordre inverse. Version courante : **0.7.8**.
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
 
+## 0.7.9 — En préparation
+
+- Cœur libretro prêt pour la chaîne de libretro : `.gitlab-ci.yml` sur les modèles CMake de
+  `libretro-infrastructure/ci-templates` (Windows, Linux x86_64 et aarch64, macOS x86_64 et
+  arm64, Android arm64, iOS et tvOS), option `NEOST_LIBRETRO_ONLY` (le cœur seul : ni SDL2,
+  ni GUI, ni réseau), C++20 de Moira demandé par CMake (`neost_moira`, même code), coroutine
+  plus créée pour rien. iOS et tvOS compilés ici, jamais lancés ; le `.gitlab-ci.yml` n'a pas
+  encore tourné sur git.libretro.com.
+- Chemins UTF-8 sous Windows dans tout le cœur et le module (`util/Utf8Io`) ; une archive à
+  nom non ASCII s'extrait de nouveau quand le frontend pose une locale UTF-8 (macOS compris),
+  et l'ordre des disquettes sœurs ne dépend plus de la locale.
+- Le module n'écrit plus dans le dossier du joueur : un `.prg` ou un dossier `.gem` est copié
+  une fois dans `saves/neost/programs/` (option *Program folder writes*).
+- Journaux à leur niveau (diagnostics du cœur en DEBUG), `.info` au format de
+  libretro-core-info (licence SPDX, version contrôlée par `tools/check_libretro_info.py`),
+  `libretro.h` de libretro-common 0dba3604, premier contact à la manette (L3 annoncé, ordre
+  des options), verrous NEOST_* ignorés dans le module (netplay déterministe).
+- Brouillons : page pour libretro/docs et message de présentation (`packaging/libretro/`).
+
 ## 0.7.8 — MegaDemo : page web légère et tactile, wakestate du ST au choix (2026-12-17)
 
 - Page web légère : elle démarrait après 12,3 Mo compressés (`index.data` de 10,9 Mo : banque

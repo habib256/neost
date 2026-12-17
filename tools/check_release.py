@@ -73,13 +73,25 @@ def main() -> int:
         return 2
     chlog_cur = m.group(1)
 
-    releases = REL_HEADING.findall(chlog)
+    # « ## x.y.z — En préparation » : la prochaine version, ouverte au-dessus de la courante
+    # avant son bump. Elle n'est pas une release : écartée des comparaisons, mais elle doit
+    # être unique, en tête et SUPÉRIEURE à la version de CMakeLists.txt.
+    pending = re.findall(r"^## (\d+\.\d+(?:\.\d+)?) — En préparation\s*$", chlog, re.M)
+    releases = [r for r in REL_HEADING.findall(chlog) if r not in pending]
     if not releases:
         print("✗ CHANGELOG.md : aucune en-tête de release « ## x.y.z — … »", file=sys.stderr)
         return 2
     top = releases[0]
 
     errors = []
+    if len(pending) > 1:
+        errors.append(f"plusieurs sections « En préparation » : {', '.join(pending)}")
+    if pending:
+        first = REL_HEADING.search(chlog)
+        if first and first.group(1) != pending[0]:
+            errors.append(f"la section « {pending[0]} — En préparation » doit précéder toutes les releases")
+        if parts(pending[0]) <= parts(cmake_ver):
+            errors.append(f"« {pending[0]} — En préparation » n'est pas au-delà de CMakeLists ({cmake_ver})")
     if cmake_ver != chlog_cur:
         errors.append(f"CMakeLists dit {cmake_ver}, le CHANGELOG dit « Version courante {chlog_cur} »")
     if cmake_ver != top:
