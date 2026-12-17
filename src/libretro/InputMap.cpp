@@ -11,6 +11,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "libretro/InputMap.hpp"
+#include "util/Log.hpp"
 #include "util/Utf8Io.hpp"
 
 #include <algorithm>
@@ -353,7 +354,7 @@ void parseProfiles(const std::string& text, const char* origin, std::vector<Prof
             const std::string title = trim(line.substr(1, line.size() - 2));
             if (title.empty()) {
                 cur = nullptr;
-                std::fprintf(stderr, "[NeoST] %s:%d: ignored unnamed profile\n", origin, n);
+                neost::log::err("[NeoST] %s:%d: ignored unnamed profile\n", origin, n);
                 continue;
             }
             out.emplace_back();
@@ -363,7 +364,7 @@ void parseProfiles(const std::string& text, const char* origin, std::vector<Prof
         }
         const auto eq = line.find('=');
         if (!cur || eq == std::string::npos) {
-            std::fprintf(stderr, "[NeoST] %s:%d: ignored line\n", origin, n);
+            neost::log::err("[NeoST] %s:%d: ignored line\n", origin, n);
             continue;
         }
         std::string key = trim(line.substr(0, eq)), val = trim(line.substr(eq + 1));
@@ -383,26 +384,26 @@ void parseProfiles(const std::string& text, const char* origin, std::vector<Prof
                 const char* end = digits.data() + digits.size();
                 const auto parsed = std::from_chars(digits.data(), end, crc, 16);
                 if (parsed.ec == std::errc{} && parsed.ptr == end) cur->crcs.push_back(crc);
-                else std::fprintf(stderr, "[NeoST] %s:%d: ignored invalid CRC-32 %s\n", origin, n, item.c_str());
+                else neost::log::err("[NeoST] %s:%d: ignored invalid CRC-32 %s\n", origin, n, item.c_str());
             }
         } else if (key == "ports") {
             if (val == "swapped") cur->ports = Options::Ports::Swapped;
             else if (val == "normal") cur->ports = Options::Ports::Normal;
             else if (val == "auto") cur->ports = Options::Ports::Auto;
-            else std::fprintf(stderr, "[NeoST] %s:%d: ignored invalid ports setting %s\n", origin, n, val.c_str());
+            else neost::log::err("[NeoST] %s:%d: ignored invalid ports setting %s\n", origin, n, val.c_str());
         } else if (key.size() == 7 && key.compare(0, 6, "device") == 0 && key[6] >= '1' && key[6] <= '4') {
             bool ok = false;
             const unsigned port = unsigned(key[6] - '1');
             const Dev d = devFromName(val, ok);
             if (ok && validOn(port, d)) { cur->device[port] = d; cur->hasDevice[port] = true; }
-            else std::fprintf(stderr, "[NeoST] %s:%d: device %s not available on player %u\n", origin, n, val.c_str(), port + 1);
+            else neost::log::err("[NeoST] %s:%d: device %s not available on player %u\n", origin, n, val.c_str(), port + 1);
         } else if (key.size() > 3 && key[0] == 'p' && key[1] >= '1' && key[1] <= '4' && key[2] == '.') {
             const unsigned port = unsigned(key[1] - '1');
             const std::string bname = key.substr(3);
             const auto* source = std::find(std::begin(kDirectionNames), std::end(kDirectionNames), bname);
             if (source != std::end(kDirectionNames)) {
                 if (const auto* route = findRoute(val)) cur->routes[port][source - kDirectionNames] = route->route;
-                else std::fprintf(stderr, "[NeoST] %s:%d: unknown direction mapping %s\n", origin, n, val.c_str());
+                else neost::log::err("[NeoST] %s:%d: unknown direction mapping %s\n", origin, n, val.c_str());
                 continue;
             }
             unsigned btn = kBindButtons;
@@ -412,13 +413,13 @@ void parseProfiles(const std::string& text, const char* origin, std::vector<Prof
             const std::string act = val.substr(0, sp);
             const ActionDef* a = findAction(act);
             if (port >= kBindPorts || btn == kBindButtons || !a) {
-                std::fprintf(stderr, "[NeoST] %s:%d: unknown binding %s = %s\n", origin, n, key.c_str(), act.c_str());
+                neost::log::err("[NeoST] %s:%d: unknown binding %s = %s\n", origin, n, key.c_str(), act.c_str());
                 continue;
             }
             cur->binds[port][btn] = Bind{a->act, a->arg};
             cur->labels[port][btn] = sp == std::string::npos ? std::string() : trim(val.substr(sp));
         } else if (key != "source" && key != "note") {
-            std::fprintf(stderr, "[NeoST] %s:%d: unknown key %s\n", origin, n, key.c_str());
+            neost::log::err("[NeoST] %s:%d: unknown key %s\n", origin, n, key.c_str());
         }
     }
 }

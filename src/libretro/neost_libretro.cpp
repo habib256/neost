@@ -25,6 +25,7 @@
 #include "util/Utf8Io.hpp"
 #include "libretro/Cheats.hpp"
 #include "libretro/InputMap.hpp"
+#include "libretro/LogLevel.hpp"
 #include "libretro/Osk.hpp"
 #include "libretro/PlayerOptions.hpp"
 
@@ -99,6 +100,18 @@ constexpr unsigned kMaxWidth = 832, kMaxHeight = 570;
 // Trames émulées au plus par retro_run quand le lecteur tourne (« Fast floppy »).
 constexpr int kFastFloppyFrames = 8;
 
+// Classes de caractères ASCII, sans la locale du processus. RetroArch (comme Python)
+// peut poser une locale UTF-8 : std::isalnum et std::tolower y classent alors chaque
+// OCTET d'un nom UTF-8 comme un caractère Latin-1 (0xC3 → « Ã »), coupant une séquence
+// en deux. Un nom d'archive non ASCII donnait ainsi un dossier au nom invalide que macOS
+// refuse de créer, et l'ordre des disquettes d'un dossier dépendait de la locale
+// (netplay). Les octets non ASCII restent tels quels, comme dans la locale « C ».
+bool asciiAlnum(char ch) {
+    const auto c = static_cast<unsigned char>(ch);
+    return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
+}
+char asciiLower(char c) { return c >= 'A' && c <= 'Z' ? char(c - 'A' + 'a') : c; }
+
 void logf(retro_log_level lvl, const char* fmt, ...) {
     char buf[1024];
     va_list ap;
@@ -110,9 +123,11 @@ void logf(retro_log_level lvl, const char* fmt, ...) {
 }
 
 // Journaux du cœur → retro_log_printf (règle 4). Les lignes du cœur portent déjà leur
-// préfixe ([fdc], [state]…) et leur fin de ligne.
+// préfixe ([fdc], [state]…) et leur fin de ligne ; leur niveau vient de libretro/LogLevel.hpp.
 void coreLogSink(const char* text, void*) {
-    if (g_log) g_log(RETRO_LOG_INFO, "%s", text);
+    static neost::lr::CoreLogLevel previous = neost::lr::CoreLogLevel::Debug;
+    previous = neost::lr::coreLogLevel(text, previous);
+    if (g_log) g_log(static_cast<retro_log_level>(previous), "%s", text);
     else std::fputs(text, stderr);
 }
 
@@ -135,18 +150,6 @@ void notify(const std::string& msg, unsigned ms = 3000, retro_log_level lvl = RE
         g_env(RETRO_ENVIRONMENT_SET_MESSAGE, &m);
     }
 }
-
-// Classes de caractères ASCII, sans la locale du processus. RetroArch (comme Python)
-// peut poser une locale UTF-8 : std::isalnum et std::tolower y classent alors chaque
-// OCTET d'un nom UTF-8 comme un caractère Latin-1 (0xC3 → « Ã »), coupant une séquence
-// en deux. Un nom d'archive non ASCII donnait ainsi un dossier au nom invalide que macOS
-// refuse de créer, et l'ordre des disquettes d'un dossier dépendait de la locale
-// (netplay). Les octets non ASCII restent tels quels, comme dans la locale « C ».
-bool asciiAlnum(char ch) {
-    const auto c = static_cast<unsigned char>(ch);
-    return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
-}
-char asciiLower(char c) { return c >= 'A' && c <= 'Z' ? char(c - 'A' + 'a') : c; }
 
 std::string lower(std::string s) {
     for (char& c : s) c = asciiLower(c);
@@ -2321,7 +2324,7 @@ bool undoRestartFor(const uint8_t* data, std::size_t size) {
     g_s.triedTos = back.triedTos;
     g_s.undo = {};
     const std::string content = g_s.content;
-    logf(RETRO_LOG_INFO, "state of the machine before the automatic restart: rebuilding it\n");
+    logf(RETRO_LOG_DEBUG, "state of the machine before the automatic restart: rebuilding it\n");
     if (!loadContent(content.empty() ? nullptr : content.c_str())) { g_s.machine.reset(); return false; }
     g_s.bootExpected = back.bootExpected;
     publishMemoryMap();
@@ -4631,7 +4634,7 @@ RETRO_API void retro_cheat_set(unsigned index, bool enabled, const char* code) {
     std::string err;
     const std::string text = code ? code : "";
     if (g_cheats.set(index, enabled, text, cheatBanks(), err)) {
-        if (enabled) logf(RETRO_LOG_INFO, "cheat %u on: %s\n", index, text.c_str());
+        if (enabled) logf(RETRO_LOG_DEBUG, "cheat %u on: %s\n", index, text.c_str());
         return;
     }
     notify(neost::lr::L("Cheat refused: ", "Triche refusée : ") + err, 5000, RETRO_LOG_WARN);

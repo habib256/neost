@@ -28,6 +28,7 @@
 #include "libretro/InputMap.hpp"
 #include "libretro/Cheats.hpp"
 #include "libretro/Osk.hpp"
+#include "libretro/LogLevel.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -388,6 +389,22 @@ int testLogSink() {
     neost::log::err("%s|\n", longText.c_str());
     neost::log::setSink(nullptr);
     check(got == "[test] value 42\n" + longText + "|\n", "sink receives formatted text");
+    // Niveaux libretro des lignes du cœur : diagnostics en DEBUG, échecs en WARN, suite
+    // d'un message au niveau de sa tête.
+    using neost::lr::CoreLogLevel;
+    using neost::lr::coreLogLevel;
+    check(coreLogLevel("[mfp] USART: 9600 baud, 8N1\n", CoreLogLevel::Warn) == CoreLogLevel::Debug,
+          "a routine core line is DEBUG");
+    check(coreLogLevel("[Bus] TOS loaded: etos192us.img\n", CoreLogLevel::Debug) == CoreLogLevel::Debug,
+          "TOS loaded is DEBUG");
+    check(coreLogLevel("[cpu] 68000 halted: double bus/address error\n", CoreLogLevel::Debug) == CoreLogLevel::Warn,
+          "a halted CPU is WARN");
+    check(coreLogLevel("[state] Rejected: other machine\n", CoreLogLevel::Debug) == CoreLogLevel::Warn,
+          "a rejected state is WARN, whatever the case");
+    check(coreLogLevel("      The emulated machine is frozen until reset.\n", CoreLogLevel::Warn) == CoreLogLevel::Warn,
+          "an indented line keeps the level of its head");
+    check(static_cast<int>(CoreLogLevel::Warn) == RETRO_LOG_WARN && static_cast<int>(CoreLogLevel::Debug) == RETRO_LOG_DEBUG,
+          "levels match retro_log_level");
     std::printf("[log-sink] %s\n", failures ? "FAIL" : "ok");
     return failures;
 }
