@@ -19,6 +19,7 @@ Bundled components
 |-----------------------------------|--------------------------|-------------------------|
 | EmuTOS (`roms/etos*.img`)         | free TOS, the default    | **GPLv2** — `GPL-2.0.txt` |
 | Moira (vendored, in the binary)   | cycle-exact 68000 core   | MIT — (c) Dirk W. Hoffmann |
+| libretro.h (`src/libretro/`, libretro-common @ 0dba3604, libretro core only) | libretro API header | MIT — (c) 2010-2024 The RetroArch team |
 | Dear ImGui (in the binary)        | interface                | MIT                     |
 | miniaudio (in the binary)         | audio output             | MIT-0 / public domain   |
 | GLFW 3.x (in the binary)          | window, input, GL context| zlib/libpng             |

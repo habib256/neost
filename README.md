@@ -546,6 +546,7 @@ part of the release test suite; they are not shipped in the packages.
 | Component | Role | Licence |
 |-----------|------|---------|
 | [Moira](https://github.com/dirkwhoffmann/Moira) (vendored) | cycle-exact 68000 core | MIT — © Dirk W. Hoffmann |
+| [libretro.h](https://github.com/libretro/libretro-common/blob/master/include/libretro.h) (`src/libretro/`, libretro-common @ 0dba3604, libretro core only) | libretro API header | MIT — © 2010-2024 The RetroArch team |
 | [Dear ImGui](https://github.com/ocornut/imgui) (submodule) | interface | MIT |
 | [miniaudio](https://miniaud.io/) (submodule) | audio output | MIT-0 / public domain |
 | [GLFW](https://www.glfw.org/) 3.x (built in, statically on macOS/Windows) | window, input, GL context | zlib/libpng |
