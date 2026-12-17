@@ -889,6 +889,13 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   créé sous FreeMiNT survit au redémarrage (le profil Workstation de la 0.7.7 remplace l'ancien item « Profil FreeMiNT
   prêt à démarrer sur le bureau »). → [Workstation](docs/WORKSTATION.md) · [Recette du banc](tools/run_os_judges.py)
 
+- **Bruits du lecteur au choix : Steem SSE ou MAME** · P2 ⭘ — garder les sons de Steem SSE (défaut) et ajouter ceux du
+  3"½ de MAME (`samples/floppy/35_*.wav`, CC0 1.0 selon
+  [`samples/LICENSE`](https://github.com/mamedev/mame/blob/master/samples/LICENSE), lu le 2026-12-17 @ `a2b4e547abd9`).
+  Réglage sur le bureau, la page web et libretro. Les deux jeux n'ont pas les mêmes fichiers : MAME a quatre durées de
+  déplacement de la tête et un arrêt du moteur ; `audio/DriveSoundMix` doit accepter les deux. Créditer chaque jeu dans
+  THIRD-PARTY.txt, et ne télécharger sur la page web que celui qui est choisi. Licence des sons de Steem SSE : MIT selon
+  l'auteur (2026-12-17), source écrite à retrouver avant de l'inscrire dans la notice.
 - **Disquette réseau sans carte réseau** · P2 ⭘ — `sting_ethernec.st`, livrée dans les paquets, reste sur « resolving... »
   puis échoue tant qu'EtherNEC et le NAT sont éteints (défaut), et rien ne le dit (constaté le 2026-12-17). À l'insertion,
   afficher « This disk needs the network card » avec un bouton qui branche EtherNEC et le NAT puis redémarre. Reconnaître
