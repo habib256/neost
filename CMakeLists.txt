@@ -655,7 +655,7 @@ if(WIN32)
     target_compile_definitions(neost-selftest PRIVATE NEOST_MIDI_WINMM=1)
     target_link_libraries(neost-selftest PRIVATE winmm)
 endif()
-set_source_files_properties(tests/selftest_logic.cpp
+set_source_files_properties(tests/selftest_logic.cpp src/util/Spectrum512.cpp tests/spectrum512_logic.cpp
     PROPERTIES COMPILE_OPTIONS "${NEOST_STRICT_OPTS}")
 
 # =============================================================================

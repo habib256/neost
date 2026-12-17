@@ -161,6 +161,15 @@ Projection
     lea 20(sp),sp
     tst.w d0
     bne.s .retour
+    ifd LENT
+    ; Essai d'un lecteur lent (show.sh avec OPTIONS=-DLENT=n) : n/200 s de plus par piste.
+    move.l $4ba.w,d0
+    add.l #LENT,d0
+.lent
+    cmp.l $4ba.w,d0
+    bhi.s .lent
+    moveq #0,d0
+    endc
     lea 4608(a5),a5
     addq.w #1,d7
     dbra d6,.piste
