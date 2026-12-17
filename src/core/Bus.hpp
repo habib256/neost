@@ -336,6 +336,13 @@ public:
     // cartouche comme peek8. Renvoie false sur un trou (banque vide, MMIO, espace non
     // décodé) : l'explorateur l'affiche alors comme tel au lieu d'un faux $FF.
     bool peekMapped8(uint32_t addr, uint8_t& v) const;
+    // Écriture de l'éditeur de dessin (gui/PaintEditor), pendant de peekMapped8 limité à
+    // la RAM : ST-RAM telle que la MMU la décode, puis TT-RAM ou RAM rapide. Jamais la
+    // ROM, la cartouche, un registre, la mémoire d'une carte graphique ni un trou : renvoie
+    // false et ne touche à rien. Aucun effet de bord (ni carte de chaleur, ni attente) ;
+    // les caches se vident à part, une fois par lot (core/PaintModel, BusPaintMemory).
+    bool pokeRam8(uint32_t addr, uint8_t v);
+    bool ramAt(uint32_t addr) const;          // pokeRam8 y écrirait
 
     // Recopie des vecteurs reset SSP/PC ($0-$7) depuis la ROM en RAM — port de
     // STMemory_SetDefaultConfig ([D] stMemory.c:230 @ f0736b24) : sur le vrai ST le GLUE mappe

@@ -469,6 +469,13 @@ public:
     // STABLE — PAS une détection au pixel. Le zoom kiosk s'en sert : cadre FIXE sur la
     // zone active par défaut, élargi à la zone LIVE uniquement quand ceci est vrai.
     bool bordersOpen() const { return glue_.bordersTrick || glue_.vOverscan != 0; }
+    // La dernière trame rendue a-t-elle changé une couleur PENDANT ses lignes affichées
+    // (raster, Spectrum 512) ? Lit les écritures palette datées de la trame (colorWrites_),
+    // rejouées depuis la palette de début de trame : une écriture qui pose la valeur déjà en
+    // place ne compte pas, ni celles des bordures haute et basse (gestionnaire de VBL).
+    // Lu par l'éditeur de dessin, qui ne peut montrer qu'une palette ; aucun coût ailleurs.
+    // Faux pour une image du TT ou du VIDEL (non suivies ici).
+    bool paletteChangedInDisplay() const;
     // Zone affichée par la Glue LIVE en coordonnées buffer (kiosk overscan).
     // En mode standard : == activeTop()/activeHeight(). En overscan haut (EL, LX…) :
     // glue_.startHBL < 63 → liveTop() < activeTop(), liveHeight() > activeHeight().
