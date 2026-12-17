@@ -17,7 +17,6 @@
 - **checkedWindowsHandle()** (7 connections) — `src/core/NfHostFs.win.hpp`
 - **reopenDirectory()** (7 connections) — `src/core/NfHostFs.win.hpp`
 - **windowsWrite()** (7 connections) — `src/core/NfHostFs.win.hpp`
-- **hostRollbackCreate()** (6 connections) — `src/core/NfHostFs.cpp`
 - **hostFdOpenDir()** (6 connections) — `src/core/NfHostFs.win.hpp`
 - **hostSpace()** (6 connections) — `src/core/NfHostFs.win.hpp`
 - **hostTimes()** (6 connections) — `src/core/NfHostFs.win.hpp`
@@ -29,30 +28,30 @@
 - **hostOpenRoot()** (5 connections) — `src/core/NfHostFs.win.hpp`
 - **hostRead()** (5 connections) — `src/core/NfHostFs.win.hpp`
 - **hostWriteAt()** (5 connections) — `src/core/NfHostFs.win.hpp`
+- **markForDeletion()** (5 connections) — `src/core/NfHostFs.win.hpp`
 - *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 113](Community_113.md) (13 shared connections)
-- [Community 79](Community_79.md) (12 shared connections)
-- [Community 829](Community_829.md) (8 shared connections)
+- [Community 113](Community_113.md) (14 shared connections)
+- [Community 79](Community_79.md) (10 shared connections)
+- [Community 829](Community_829.md) (7 shared connections)
 - [Community 201](Community_201.md) (7 shared connections)
 - [Community 634](Community_634.md) (2 shared connections)
+- [Community 655](Community_655.md) (2 shared connections)
+- [Community 769](Community_769.md) (2 shared connections)
 - [Community 164](Community_164.md) (1 shared connections)
 - [Community 44](Community_44.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 633](Community_633.md) (1 shared connections)
 - [Community 100](Community_100.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfHostFs.cpp`
 - `src/core/NfHostFs.win.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 146 (86%)
-- INFERRED: 24 (14%)
+- EXTRACTED: 144 (85%)
+- INFERRED: 25 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

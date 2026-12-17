@@ -1,29 +1,29 @@
 # Community 742
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
-- **.chaosRead()** (2 connections) — `src/io/Ikbd.hpp`
-- **.checkPressedKey()** (2 connections) — `src/io/Ikbd.hpp`
-- **.transbeauce2Read()** (2 connections) — `src/io/Ikbd.hpp`
+- **.resume()** (5 connections) — `src/core/EmuFiber.hpp`
+- **.switchToFiber()** (3 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::abort()** (2 connections) — `src/core/EmuFiber.cpp`
+- **function** (1 connections)
 
 ## Relationships
 
-- [Community 7](Community_7.md) (5 shared connections)
-- [Community 65](Community_65.md) (3 shared connections)
+- [Community 392](Community_392.md) (2 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (83%)
-- INFERRED: 2 (17%)
+- EXTRACTED: 5 (62%)
+- INFERRED: 3 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,32 +1,27 @@
 # Community 673
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **make_poll_test.py** (9 connections) — `tools/make_poll_test.py`
-- **w()** (4 connections) — `tools/make_poll_test.py`
-- **dbra()** (3 connections) — `tools/make_poll_test.py`
-- **lea_pc()** (3 connections) — `tools/make_poll_test.py`
-- **bra_s()** (2 connections) — `tools/make_poll_test.py`
-- **l()** (2 connections) — `tools/make_poll_test.py`
-- **label()** (2 connections) — `tools/make_poll_test.py`
-- **wsum()** (2 connections) — `tools/make_poll_test.py`
+- **retro_audio_sample_multi_callback** (5 connections) — `src/libretro/libretro.h`
+- **retro_audio_sample_batch_multi_float_t** (1 connections)
+- **retro_audio_sample_batch_multi_int16_t** (1 connections)
+- **batch_float** (1 connections) — `src/libretro/libretro.h`
+- **batch_int16** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_poll_test.py`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

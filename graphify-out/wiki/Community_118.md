@@ -1,57 +1,68 @@
 # Community 118
 
-> 33 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **VideoCounter** (38 connections) — `src/core/Shifter.hpp`
-- **Shifter::reset()** (8 connections) — `src/core/Shifter.cpp`
-- **PixelFeed** (6 connections) — `src/core/Shifter.hpp`
-- **WriteMode** (5 connections) — `src/core/Shifter.hpp`
-- **Splice** (3 connections) — `src/core/Shifter.hpp`
-- **Shifter::restartVideoCounter()** (3 connections) — `src/core/VideoCounter.cpp`
-- **.applyWrite()** (3 connections) — `src/core/Shifter.hpp`
-- **array** (3 connections)
-- **.clearPendingWrites()** (2 connections) — `src/core/Shifter.hpp`
-- **.clearStopInc()** (2 connections) — `src/core/Shifter.hpp`
-- **.resetAll()** (2 connections) — `src/core/Shifter.hpp`
-- **.restart()** (2 connections) — `src/core/Shifter.hpp`
-- **bytes** (1 connections) — `src/core/Shifter.hpp`
-- **count** (1 connections) — `src/core/Shifter.hpp`
-- **off** (1 connections) — `src/core/Shifter.hpp`
-- **on** (1 connections) — `src/core/Shifter.hpp`
-- **delayedAddr** (1 connections) — `src/core/Shifter.hpp`
-- **delayedOffset** (1 connections) — `src/core/Shifter.hpp`
-- **frameBase** (1 connections) — `src/core/Shifter.hpp`
-- **kAddrMask** (1 connections) — `src/core/Shifter.hpp`
-- **kMaxSplices** (1 connections) — `src/core/Shifter.hpp`
-- **lineBase** (1 connections) — `src/core/Shifter.hpp`
-- **lineY** (1 connections) — `src/core/Shifter.hpp`
-- **restartBase** (1 connections) — `src/core/Shifter.hpp`
-- **restartLine** (1 connections) — `src/core/Shifter.hpp`
-- *... and 8 more nodes in this community*
+- **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
+- **.portsApply()** (12 connections) — `src/core/Machine.hpp`
+- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
+- **testMfpGpipComposite()** (10 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **.pressButton()** (8 connections) — `src/io/PortDevices.hpp`
+- **Machine::beginFrame_()** (8 connections) — `src/core/Machine.cpp`
+- **.setPortBDac()** (8 connections) — `src/core/YM2149.hpp`
+- **Périphériques des ports — un par port : clés joystick / série, DAC Pro Sound, boutons (`--plug`, GUI Dongles)** (8 connections) — `docs/EXTENSIONS.md`
+- **.onVbl()** (7 connections) — `src/io/PortDevices.hpp`
+- **.setGpipReadHook()** (6 connections) — `src/io/Mfp.hpp`
+- **.setMonitorButton()** (6 connections) — `src/io/Mfp.hpp`
+- **.setRs232Ri()** (6 connections) — `src/io/Mfp.hpp`
+- **.onPortA()** (5 connections) — `src/io/PortDevices.hpp`
+- **.hostRxPending()** (5 connections) — `src/io/Mfp.hpp`
+- **.setRs232Dcd()** (5 connections) — `src/io/Mfp.hpp`
+- **mfp_gpip_composite_logic.cpp** (4 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **.rtcSecondCycles_()** (3 connections) — `src/core/Machine.hpp`
+- **.buttonPressed()** (3 connections) — `src/io/PortDevices.hpp`
+- **Mfp** (3 connections)
+- **Mfp** (3 connections)
+- **Page « Dongles » et adaptateurs de port : `PortDongle` (2026-08-23)** (3 connections) — `CHANGELOG.md`
+- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
+- **.rxRoom()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 803](Community_803.md) (10 shared connections)
-- [Community 46](Community_46.md) (5 shared connections)
-- [Community 5](Community_5.md) (5 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 396](Community_396.md) (2 shared connections)
-- [Community 272](Community_272.md) (1 shared connections)
-- [Community 219](Community_219.md) (1 shared connections)
-- [Community 502](Community_502.md) (1 shared connections)
+- [Community 6](Community_6.md) (16 shared connections)
+- [Community 820](Community_820.md) (15 shared connections)
+- [Community 9](Community_9.md) (10 shared connections)
+- [Community 592](Community_592.md) (9 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 28](Community_28.md) (3 shared connections)
+- [Community 466](Community_466.md) (2 shared connections)
+- [Community 769](Community_769.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 369](Community_369.md) (1 shared connections)
+- [Community 474](Community_474.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/VideoCounter.cpp`
+- `CHANGELOG.md`
+- `docs/EXTENSIONS.md`
+- `src/core/FalconTrace.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/PortDevices.hpp`
+- `src/net/HayesModem.cpp`
+- `tests/mfp_gpip_composite_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (83%)
-- INFERRED: 11 (17%)
+- EXTRACTED: 57 (50%)
+- INFERRED: 58 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

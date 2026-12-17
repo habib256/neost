@@ -1,13 +1,12 @@
 # Community 568
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
 - **CellRange** (13 connections) — `src/core/HeatMapView.hpp`
 - **summarizeRange()** (8 connections) — `src/core/HeatMapView.cpp`
 - **RangeSummary** (7 connections) — `src/core/HeatMapView.hpp`
-- **spanCells()** (6 connections) — `src/core/HeatMapView.cpp`
 - **.cells()** (3 connections) — `src/core/HeatMapView.hpp`
 - **hi** (1 connections) — `src/core/HeatMapView.hpp`
 - **lo** (1 connections) — `src/core/HeatMapView.hpp`
@@ -20,12 +19,12 @@
 
 ## Relationships
 
-- [Community 745](Community_745.md) (7 shared connections)
-- [Community 18](Community_18.md) (5 shared connections)
+- [Community 221](Community_221.md) (3 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 745](Community_745.md) (3 shared connections)
 - [Community 60](Community_60.md) (2 shared connections)
-- [Community 221](Community_221.md) (2 shared connections)
+- [Community 769](Community_769.md) (2 shared connections)
 - [Community 121](Community_121.md) (2 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
 
 ## Source Files
 
@@ -34,8 +33,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 24 (75%)
-- INFERRED: 8 (25%)
+- EXTRACTED: 22 (81%)
+- INFERRED: 5 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

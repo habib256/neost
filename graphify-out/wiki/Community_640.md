@@ -1,33 +1,30 @@
 # Community 640
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **testFdcSectorSizeSwitch()** (6 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **saveImage()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **sourceImage()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.equal()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **vector** (2 connections)
-- **path** (1 connections)
-- **count** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **AxisLabel** (8 connections) — `src/core/HeatMapView.hpp`
+- **focus** (1 connections) — `src/core/HeatMapView.hpp`
+- **moved** (1 connections) — `src/core/HeatMapView.hpp`
+- **row** (1 connections) — `src/core/HeatMapView.hpp`
+- **seg** (1 connections) — `src/core/HeatMapView.hpp`
+- **tick** (1 connections) — `src/core/HeatMapView.hpp`
+- **y** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 745](Community_745.md) (1 shared connections)
+- [Community 769](Community_769.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

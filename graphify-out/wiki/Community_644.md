@@ -1,31 +1,28 @@
 # Community 644
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
-- **vector** (1 connections)
-- **Bus** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **portA** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **portB** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **printed** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **psg** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **retro_video_screen_buffer** (7 connections) — `src/libretro/libretro.h`
+- **data** (1 connections) — `src/libretro/libretro.h`
+- **format** (1 connections) — `src/libretro/libretro.h`
+- **height** (1 connections) — `src/libretro/libretro.h`
+- **pitch** (1 connections) — `src/libretro/libretro.h`
+- **screen** (1 connections) — `src/libretro/libretro.h`
+- **width** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/psg_odd_write_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

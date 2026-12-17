@@ -1,61 +1,63 @@
 # Community 200
 
-> 60 nodes
+> 114 nodes
 
 ## Key Concepts
 
-- **GemdosHd.cpp** (111 connections) — `src/io/GemdosHd.cpp`
+- **GemdosHd.cpp** (113 connections) — `src/io/GemdosHd.cpp`
+- **string** (29 connections)
 - **.checkArea()** (19 connections) — `src/io/GemdosHd.hpp`
+- **.initDrives()** (12 connections) — `src/io/GemdosHd.hpp`
 - **ProcPaths** (11 connections) — `src/io/GemdosHd.hpp`
+- **.closeFileHandle()** (11 connections) — `src/io/GemdosHd.hpp`
 - **.readLong()** (11 connections) — `src/io/GemdosHd.hpp`
 - **.ensureEntry()** (10 connections) — `src/io/GemdosHd.hpp`
+- **ParentDirTime** (9 connections) — `src/io/GemdosHd.cpp`
 - **.chainEntry()** (8 connections) — `src/io/GemdosHd.hpp`
 - **.currentBasepage()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
+- **.atariNames()** (7 connections) — `src/io/GemdosHd.hpp`
 - **.procEntry()** (7 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::reapDead()** (7 connections) — `src/io/GemdosHd.cpp`
+- **GemdosHd::reset()** (7 connections) — `src/io/GemdosHd.cpp`
 - **ForcedHandle** (6 connections) — `src/io/GemdosHd.hpp`
 - **.effectiveState()** (6 connections) — `src/io/GemdosHd.hpp`
 - **.freezeChildren()** (6 connections) — `src/io/GemdosHd.hpp`
 - **.readByte()** (6 connections) — `src/io/GemdosHd.hpp`
 - **.setCurrentPath()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.setExtraAttr()** (6 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::currentDrive()** (6 connections) — `src/io/GemdosHd.cpp`
-- **.backingHandle()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.currentPath()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::flushCache()** (5 connections) — `src/io/GemdosHd.cpp`
-- **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
-- *... and 35 more nodes in this community*
+- **determineMaxPartitions()** (6 connections) — `src/io/GemdosHd.cpp`
+- **makeAbsoluteName()** (6 connections) — `src/io/GemdosHd.cpp`
+- *... and 89 more nodes in this community*
 
 ## Relationships
 
-- [Community 17](Community_17.md) (44 shared connections)
-- [Community 233](Community_233.md) (22 shared connections)
-- [Community 705](Community_705.md) (11 shared connections)
-- [Community 9](Community_9.md) (10 shared connections)
-- [Community 451](Community_451.md) (10 shared connections)
-- [Community 633](Community_633.md) (7 shared connections)
-- [Community 405](Community_405.md) (6 shared connections)
+- [Community 17](Community_17.md) (74 shared connections)
+- [Community 20](Community_20.md) (10 shared connections)
+- [Community 705](Community_705.md) (5 shared connections)
+- [Community 165](Community_165.md) (5 shared connections)
+- [Community 175](Community_175.md) (4 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
 - [Community 27](Community_27.md) (4 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 175](Community_175.md) (3 shared connections)
-- [Community 392](Community_392.md) (3 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
+- [Community 319](Community_319.md) (4 shared connections)
+- [Community 769](Community_769.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 459](Community_459.md) (3 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
 - `src/core/Bus.hpp`
 - `src/io/GemdosHd.cpp`
 - `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 187 (78%)
-- INFERRED: 53 (22%)
+- EXTRACTED: 278 (78%)
+- INFERRED: 80 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

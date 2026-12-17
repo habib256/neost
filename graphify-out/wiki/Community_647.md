@@ -1,29 +1,27 @@
 # Community 647
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Z7_C_IFACE_DECL()** (8 connections) — `extern/lzma/7zTypes.h`
-- **ISeekInStream** (1 connections)
-- **IByteIn** (1 connections)
-- **IByteOut** (1 connections)
-- **ICompressProgress** (1 connections)
-- **ILookInStream** (1 connections)
-- **ISeqInStream** (1 connections)
-- **ISeqOutStream** (1 connections)
+- **5. 🪜 Harnais et preuve — monter chaque verdict sur l'échelle** (6 connections) — `TODO.md`
+- **5.1 Juges du fer à brancher — sources A ou B en main, sans permission** (1 connections) — `TODO.md`
+- **5.2 Verdicts à monter d'échelon — étalons `snapshot`, `hatari`, `rtl`** (1 connections) — `TODO.md`
+- **5.3 Sources à obtenir — matériel, pièces jointes, documents, auteurs** (1 connections) — `TODO.md`
+- **5.4 Instruments du harnais** (1 connections) — `TODO.md`
+- **5.5 Tenue des grades — dette de preuve et méthode** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 164](Community_164.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zTypes.h`
+- `TODO.md`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

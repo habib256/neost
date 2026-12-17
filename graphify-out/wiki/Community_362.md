@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **Png.cpp** (21 connections) — `src/util/Png.cpp`
+- **Png.cpp** (22 connections) — `src/util/Png.cpp`
 - **BitWriter** (9 connections) — `src/util/Png.cpp`
 - **encode()** (8 connections) — `src/util/Png.cpp`
 - **deflateFixed()** (7 connections) — `src/util/Png.cpp`
@@ -29,10 +29,12 @@
 
 ## Relationships
 
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 769](Community_769.md) (2 shared connections)
 - [Community 538](Community_538.md) (1 shared connections)
-- [Community 633](Community_633.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
@@ -40,7 +42,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 54 (98%)
+- EXTRACTED: 55 (98%)
 - INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 

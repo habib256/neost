@@ -1,35 +1,29 @@
 # Community 619
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
-- **string** (7 connections)
-- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
-- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
-- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
-- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
-- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
-- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
-- **bytes** (1 connections) — `src/io/StxImage.hpp`
-- **present** (1 connections) — `src/io/StxImage.hpp`
+- **BreakCompare** (8 connections) — `src/core/Cpu68k.hpp`
+- **Equal** (1 connections) — `src/core/Cpu68k.hpp`
+- **Greater** (1 connections) — `src/core/Cpu68k.hpp`
+- **GreaterEqual** (1 connections) — `src/core/Cpu68k.hpp`
+- **Less** (1 connections) — `src/core/Cpu68k.hpp`
+- **LessEqual** (1 connections) — `src/core/Cpu68k.hpp`
+- **NotEqual** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (7 shared connections)
-- [Community 174](Community_174.md) (7 shared connections)
-- [Community 412](Community_412.md) (2 shared connections)
-- [Community 575](Community_575.md) (1 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (76%)
-- INFERRED: 8 (24%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

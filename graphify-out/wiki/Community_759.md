@@ -1,27 +1,25 @@
 # Community 759
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **MediaAction** (6 connections) — `src/libretro/Osk.hpp`
-- **Next** (1 connections) — `src/libretro/Osk.hpp`
-- **Previous** (1 connections) — `src/libretro/Osk.hpp`
-- **ToggleDrive** (1 connections) — `src/libretro/Osk.hpp`
-- **ToggleTray** (1 connections) — `src/libretro/Osk.hpp`
+- **Precomp** (4 connections) — `src/util/HostPath.cpp`
+- **base** (1 connections) — `src/util/HostPath.cpp`
+- **comb** (1 connections) — `src/util/HostPath.cpp`
+- **pre** (1 connections) — `src/util/HostPath.cpp`
 
 ## Relationships
 
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 75](Community_75.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/Osk.hpp`
+- `src/util/HostPath.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

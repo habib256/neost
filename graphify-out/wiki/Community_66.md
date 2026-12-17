@@ -1,10 +1,13 @@
 # Community 66
 
-> 86 nodes
+> 93 nodes
 
 ## Key Concepts
 
 - **CpuState** (102 connections) — `src/core/Cpu68k.cpp`
+- **StepRun** (5 connections) — `src/core/Cpu68k.cpp`
+- **A42 : un CPU halté le DIT enfin — et la réserve de No Cooper tombe (2026-08-30)** (3 connections) — `CHANGELOG.md`
+- **.lastFault()** (2 connections) — `src/core/Cpu68k.hpp`
 - **trapObserver** (2 connections) — `src/core/Cpu68k.cpp`
 - **pair** (1 connections)
 - **unique_ptr** (1 connections)
@@ -26,32 +29,27 @@
 - **bpAddr** (1 connections) — `src/core/Cpu68k.cpp`
 - **bpConditions** (1 connections) — `src/core/Cpu68k.cpp`
 - **bpHit** (1 connections) — `src/core/Cpu68k.cpp`
-- **bpRange** (1 connections) — `src/core/Cpu68k.cpp`
-- **bpRangeAccess** (1 connections) — `src/core/Cpu68k.cpp`
-- **bpRangeHi** (1 connections) — `src/core/Cpu68k.cpp`
-- *... and 61 more nodes in this community*
+- *... and 68 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (8 shared connections)
-- [Community 125](Community_125.md) (2 shared connections)
-- [Community 215](Community_215.md) (1 shared connections)
-- [Community 805](Community_805.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
-- [Community 474](Community_474.md) (1 shared connections)
+- [Community 27](Community_27.md) (11 shared connections)
+- [Community 125](Community_125.md) (3 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
 - [Community 617](Community_617.md) (1 shared connections)
-- [Community 831](Community_831.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 102 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 108 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

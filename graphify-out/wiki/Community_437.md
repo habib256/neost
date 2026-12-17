@@ -1,43 +1,33 @@
 # Community 437
 
-> 15 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **DockLayout.cpp** (18 connections) — `src/gui/DockLayout.cpp`
-- **renderDockSpace()** (6 connections) — `src/gui/DockLayout.cpp`
-- **App** (6 connections)
-- **keepOffStScreen()** (4 connections) — `src/gui/DockLayout.cpp`
-- **WinSettings_WriteAll()** (4 connections) — `src/gui/DockLayout.cpp`
-- **ImGuiSettingsHandler** (4 connections)
-- **ImGuiContext** (4 connections)
-- **applyDockLayout()** (3 connections) — `src/gui/DockLayout.cpp`
-- **registerWindowSettings()** (3 connections) — `src/gui/DockLayout.cpp`
-- **rememberFrontTabs()** (3 connections) — `src/gui/DockLayout.cpp`
-- **restoreFrontTabs()** (3 connections) — `src/gui/DockLayout.cpp`
-- **WinSettings_ApplyAll()** (3 connections) — `src/gui/DockLayout.cpp`
-- **WinSettings_ReadLine()** (3 connections) — `src/gui/DockLayout.cpp`
-- **WinSettings_ReadOpen()** (3 connections) — `src/gui/DockLayout.cpp`
-- **ImGuiTextBuffer** (1 connections)
+- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
+- **kindColor()** (4 connections) — `src/core/HeatMapView.cpp`
+- **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
+- **palette()** (3 connections) — `src/core/HeatMapView.cpp`
+- **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
+- **Rgb** (1 connections)
+- **bg** (1 connections) — `src/core/HeatMapView.cpp`
+- **bgOnly** (1 connections) — `src/core/HeatMapView.cpp`
+- **flash** (1 connections) — `src/core/HeatMapView.cpp`
+- **kind** (1 connections) — `src/core/HeatMapView.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (6 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 745](Community_745.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 633](Community_633.md) (1 shared connections)
+- [Community 745](Community_745.md) (4 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/DockLayout.cpp`
+- `src/core/HeatMapView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (85%)
-- INFERRED: 6 (15%)
+- EXTRACTED: 15 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

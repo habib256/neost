@@ -1,15 +1,18 @@
 # Community 527
 
-> 7 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **retro_video_views** (7 connections) — `src/libretro/libretro.h`
+- **retro_video_views** (10 connections) — `src/libretro/libretro.h`
 - **flags** (1 connections) — `src/libretro/libretro.h`
+- **num_screens** (1 connections) — `src/libretro/libretro.h`
 - **num_views** (1 connections) — `src/libretro/libretro.h`
 - **recommended_view_height** (1 connections) — `src/libretro/libretro.h`
 - **recommended_view_width** (1 connections) — `src/libretro/libretro.h`
 - **reference_space** (1 connections) — `src/libretro/libretro.h`
+- **screens** (1 connections) — `src/libretro/libretro.h`
+- **screens_left_out** (1 connections) — `src/libretro/libretro.h`
 - **views** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
@@ -22,7 +25,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

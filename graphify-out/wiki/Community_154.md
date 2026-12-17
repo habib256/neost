@@ -1,6 +1,6 @@
 # Community 154
 
-> 38 nodes
+> 36 nodes
 
 ## Key Concepts
 
@@ -8,15 +8,14 @@
 - **LegendCases** (14 connections) — `tools/check_atari_legend.py`
 - **import_demozoo.py** (14 connections) — `tools/import_demozoo.py`
 - **.export()** (13 connections) — `tools/check_atari_legend.py`
+- **gzip** (12 connections)
 - **csv** (11 connections)
 - **main()** (9 connections) — `tools/import_atari_legend.py`
-- **prepare_measurements.py** (9 connections) — `tools/prepare_measurements.py`
 - **make_catalogue()** (7 connections) — `tools/import_atari_legend.py`
 - **main()** (7 connections) — `tools/import_demozoo.py`
 - **read_export()** (6 connections) — `tools/import_atari_legend.py`
 - **recognise()** (5 connections) — `tools/import_atari_legend.py`
 - **read_export()** (5 connections) — `tools/import_demozoo.py`
-- **prepare()** (5 connections) — `tools/prepare_measurements.py`
 - **.test_zip_contains_second_mountable_disk()** (4 connections) — `tools/check_atari_legend.py`
 - **game_label()** (4 connections) — `tools/import_atari_legend.py`
 - **label()** (4 connections) — `tools/import_atari_legend.py`
@@ -29,19 +28,18 @@
 - **.test_uppercase_dump_format()** (3 connections) — `tools/check_atari_legend.py`
 - **read_values()** (3 connections) — `tools/import_atari_legend.py`
 - **sql_tokens()** (3 connections) — `tools/import_atari_legend.py`
-- *... and 13 more nodes in this community*
+- **.test_indented_tuple()** (2 connections) — `tools/check_atari_legend.py`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 32](Community_32.md) (19 shared connections)
-- [Community 42](Community_42.md) (5 shared connections)
-- [Community 327](Community_327.md) (4 shared connections)
-- [Community 38](Community_38.md) (4 shared connections)
-- [Community 204](Community_204.md) (3 shared connections)
+- [Community 32](Community_32.md) (18 shared connections)
+- [Community 38](Community_38.md) (12 shared connections)
 - [Community 401](Community_401.md) (2 shared connections)
-- [Community 633](Community_633.md) (2 shared connections)
+- [Community 769](Community_769.md) (2 shared connections)
 - [Community 565](Community_565.md) (2 shared connections)
-- [Community 228](Community_228.md) (2 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
 
 ## Source Files
 
@@ -49,11 +47,10 @@
 - `tools/check_demozoo.py`
 - `tools/import_atari_legend.py`
 - `tools/import_demozoo.py`
-- `tools/prepare_measurements.py`
 
 ## Audit Trail
 
-- EXTRACTED: 112 (99%)
+- EXTRACTED: 109 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

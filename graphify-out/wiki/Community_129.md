@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - **CdImage** (42 connections) — `src/io/CdImage.hpp`
-- **CdImage.cpp** (31 connections) — `src/io/CdImage.cpp`
+- **CdImage.cpp** (32 connections) — `src/io/CdImage.cpp`
 - **Track** (21 connections) — `src/io/CdImage.hpp`
 - **.insert()** (16 connections) — `src/io/CdRom.hpp`
 - **.openCue()** (10 connections) — `src/io/CdImage.hpp`
@@ -33,16 +33,18 @@
 
 ## Relationships
 
-- [Community 53](Community_53.md) (37 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 548](Community_548.md) (3 shared connections)
-- [Community 633](Community_633.md) (3 shared connections)
+- [Community 53](Community_53.md) (38 shared connections)
+- [Community 769](Community_769.md) (2 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 633](Community_633.md) (2 shared connections)
 - [Community 333](Community_333.md) (1 shared connections)
 - [Community 64](Community_64.md) (1 shared connections)
 - [Community 4](Community_4.md) (1 shared connections)
-- [Community 289](Community_289.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 304](Community_304.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 820](Community_820.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +54,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 137 (85%)
+- EXTRACTED: 138 (85%)
 - INFERRED: 25 (15%)
 - AMBIGUOUS: 0 (0%)
 

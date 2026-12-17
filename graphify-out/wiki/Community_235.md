@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **ArchiveDisks.cpp** (30 connections) — `src/util/ArchiveDisks.cpp`
+- **ArchiveDisks.cpp** (31 connections) — `src/util/ArchiveDisks.cpp`
 - **unpackArchive()** (25 connections) — `src/util/ArchiveDisks.cpp`
 - **string** (13 connections)
 - **unpackGemdos()** (10 connections) — `src/util/ArchiveDisks.cpp`
@@ -34,12 +34,13 @@
 ## Relationships
 
 - [Community 376](Community_376.md) (7 shared connections)
-- [Community 757](Community_757.md) (7 shared connections)
-- [Community 672](Community_672.md) (3 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 48](Community_48.md) (4 shared connections)
+- [Community 769](Community_769.md) (3 shared connections)
 - [Community 166](Community_166.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
 - [Community 633](Community_633.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 86 (87%)
+- EXTRACTED: 87 (87%)
 - INFERRED: 13 (13%)
 - AMBIGUOUS: 0 (0%)
 

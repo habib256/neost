@@ -1,53 +1,48 @@
 # Community 392
 
-> 15 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **stat** (8 connections) — `src/core/NfHostFs.cpp`
-- **Disque dur GEMDOS (émulation HD façon Hatari)** (7 connections) — `docs/IMPLEMENTED.md`
-- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
-- **Relecture adversariale pré-release (2026-08-01)** (5 connections) — `CHANGELOG.md`
-- **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Refermés** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.setAutoStart()** (4 connections) — `src/io/GemdosHd.hpp`
-- **fsfirst_match()** (4 connections) — `src/io/GemdosHd.cpp`
-- **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
-- **Fidélité matérielle, suite : recherches de dossiers GEMDOS et erreurs DTA (2026-10-19)** (2 connections) — `CHANGELOG.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
+- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
+- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **emscripten** (2 connections)
+- **mman** (1 connections)
+- **pthread** (1 connections)
+- **ucontext** (1 connections)
 
 ## Relationships
 
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 17](Community_17.md) (4 shared connections)
-- [Community 200](Community_200.md) (3 shared connections)
-- [Community 233](Community_233.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 533](Community_533.md) (2 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 705](Community_705.md) (1 shared connections)
-- [Community 241](Community_241.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 59](Community_59.md) (7 shared connections)
+- [Community 769](Community_769.md) (4 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 742](Community_742.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 790](Community_790.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 364](Community_364.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `src/core/NfHostFs.cpp`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (39%)
-- INFERRED: 27 (61%)
+- EXTRACTED: 38 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

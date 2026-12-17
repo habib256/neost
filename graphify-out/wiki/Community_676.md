@@ -1,28 +1,27 @@
 # Community 676
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **DacSample** (5 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::pendingDac()** (4 connections) — `src/core/Crossbar.cpp`
-- **vector** (1 connections)
-- **date** (1 connections) — `src/core/Crossbar.hpp`
-- **left** (1 connections) — `src/core/Crossbar.hpp`
-- **right** (1 connections) — `src/core/Crossbar.hpp`
+- **RomVerdict** (6 connections) — `src/core/FirmwareCatalog.hpp`
+- **Known** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **Unlisted** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **Unreadable** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **WrongSize** (1 connections) — `src/core/FirmwareCatalog.hpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (3 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
+- `src/core/FirmwareCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

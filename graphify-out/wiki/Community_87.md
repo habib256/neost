@@ -1,59 +1,62 @@
 # Community 87
 
-> 44 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **compare_screenshot.py** (30 connections) — `tools/compare_screenshot.py`
-- **run_cyprian_blitter.py** (27 connections) — `tools/run_cyprian_blitter.py`
-- **main()** (11 connections) — `tools/run_cyprian_blitter.py`
-- **compare()** (10 connections) — `tools/compare_screenshot.py`
-- **parse_p6()** (9 connections) — `tools/check_ppm_nonuniform.py`
-- **_load_image()** (9 connections) — `tools/compare_screenshot.py`
-- **photo_report()** (9 connections) — `tools/run_cyprian_blitter.py`
-- **load_member()** (7 connections) — `tools/run_cyprian_blitter.py`
-- **write_png()** (6 connections) — `tools/run_cyprian_blitter.py`
-- **_align_buffer()** (5 connections) — `tools/compare_screenshot.py`
-- **main()** (5 connections) — `tools/compare_screenshot.py`
-- **_read_png()** (5 connections) — `tools/compare_screenshot.py`
-- **capture()** (5 connections) — `tools/run_cyprian_blitter.py`
-- **fetch()** (5 connections) — `tools/run_cyprian_blitter.py`
-- **sha256()** (5 connections) — `tools/run_cyprian_blitter.py`
-- **Path** (5 connections)
-- **UnsupportedPng** (4 connections) — `tools/compare_screenshot.py`
-- **Path** (4 connections)
-- **.test_png_rejects_incomplete_capture()** (3 connections) — `tools/check_compare_titles.py`
-- **_crop()** (3 connections) — `tools/compare_screenshot.py`
-- **_downscale2()** (3 connections) — `tools/compare_screenshot.py`
-- **parse_zone()** (3 connections) — `tools/compare_screenshot.py`
-- **_print_report()** (3 connections) — `tools/compare_screenshot.py`
-- **.test_full_keeps_native_pixels_for_equal_dimensions()** (2 connections) — `tools/check_compare_titles.py`
-- **.test_ppm_rejects_multiple_captures()** (2 connections) — `tools/check_compare_titles.py`
-- *... and 19 more nodes in this community*
+- **MoiraALU_cpp.h** (42 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **i64** (27 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **NBIT()** (19 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **ZERO()** (17 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **CLIP()** (15 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::shift()** (8 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::execBitFieldEa()** (7 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
+- **Moira::addsub()** (6 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::bitfield()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::cmp()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::mulls()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::mullu()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::bcd()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divlu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divs()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::logic()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::muls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::mulu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::setMoveFlags()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::setUndefinedDIVSL()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::setUndefinedDIVUL()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **CARRY()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **MSBIT()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 32](Community_32.md) (25 shared connections)
-- [Community 38](Community_38.md) (11 shared connections)
-- [Community 42](Community_42.md) (8 shared connections)
-- [Community 39](Community_39.md) (4 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 228](Community_228.md) (1 shared connections)
+- [Community 2](Community_2.md) (24 shared connections)
+- [Community 112](Community_112.md) (16 shared connections)
+- [Community 98](Community_98.md) (10 shared connections)
+- [Community 16](Community_16.md) (7 shared connections)
+- [Community 26](Community_26.md) (5 shared connections)
+- [Community 350](Community_350.md) (4 shared connections)
+- [Community 215](Community_215.md) (4 shared connections)
+- [Community 284](Community_284.md) (3 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 125](Community_125.md) (2 shared connections)
+- [Community 145](Community_145.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/check_ppm_nonuniform.py`
-- `tools/compare_screenshot.py`
-- `tools/run_cyprian_blitter.py`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraALU_cpp.h`
+- `extern/moira/Moira/MoiraExec_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 129 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 141 (89%)
+- INFERRED: 17 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

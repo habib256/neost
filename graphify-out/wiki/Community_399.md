@@ -1,43 +1,35 @@
 # Community 399
 
-> 17 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Dsp56001::Core::write_memory()** (13 connections) — `src/io/Dsp56001.cpp`
-- **Dsp56001::Core::read_memory()** (9 connections) — `src/io/Dsp56001.cpp`
-- **Dsp56001::Core::sciIrq()** (4 connections) — `src/io/Dsp56001Sci.cpp`
-- **.dsp_set_interrupt_mask()** (3 connections) — `src/io/Dsp56001Core.hpp`
-- **.ssiClearSeqAccess()** (3 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_hostport_dspread()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_hostport_dspwrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_setPortCDataRegister()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_ssi_readRX()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_ssi_writeTSR()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_ssi_writeTX()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_setInterruptIPL()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.sciPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.sciRead()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.sciWrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.ssiPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.ssiReadSr()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **Atari - ST/STE/TT/Falcon (NeoST)** (13 connections) — `packaging/libretro/libretro-docs-neost.md`
+- **libretro-docs-neost.md** (1 connections) — `packaging/libretro/libretro-docs-neost.md`
+- **Background** (1 connections) — `packaging/libretro/libretro-docs-neost.md`
+- **BIOS** (1 connections) — `packaging/libretro/libretro-docs-neost.md`
+- **Controls** (1 connections) — `packaging/libretro/libretro-docs-neost.md`
+- **Core options** (1 connections) — `packaging/libretro/libretro-docs-neost.md`
+- **Directories** (1 connections) — `packaging/libretro/libretro-docs-neost.md`
+- **Extensions** (1 connections) — `packaging/libretro/libretro-docs-neost.md`
+- **External Links** (1 connections) — `packaging/libretro/libretro-docs-neost.md`
+- **Features** (1 connections) — `packaging/libretro/libretro-docs-neost.md`
+- **Geometry and timing** (1 connections) — `packaging/libretro/libretro-docs-neost.md`
+- **How to start the NeoST core** (1 connections) — `packaging/libretro/libretro-docs-neost.md`
+- **Requirements** (1 connections) — `packaging/libretro/libretro-docs-neost.md`
+- **User 1 - 4 device types** (1 connections) — `packaging/libretro/libretro-docs-neost.md`
 
 ## Relationships
 
-- [Community 31](Community_31.md) (17 shared connections)
-- [Community 77](Community_77.md) (5 shared connections)
-- [Community 119](Community_119.md) (1 shared connections)
-- [Community 386](Community_386.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `src/io/Dsp56001.cpp`
-- `src/io/Dsp56001Core.hpp`
-- `src/io/Dsp56001Sci.cpp`
+- `packaging/libretro/libretro-docs-neost.md`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

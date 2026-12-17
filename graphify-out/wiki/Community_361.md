@@ -1,6 +1,6 @@
 # Community 361
 
-> 25 nodes
+> 27 nodes
 
 ## Key Concepts
 
@@ -24,17 +24,17 @@
 - **.writeRaw()** (3 connections) — `src/io/IpfImage.cpp`
 - **.writeWeak()** (3 connections) — `src/io/IpfImage.cpp`
 - **.timingSet()** (3 connections) — `src/io/IpfImage.cpp`
+- **string** (2 connections)
+- **Info** (2 connections)
 - **map** (1 connections)
 - **err** (1 connections) — `src/io/IpfImage.cpp`
 - **info** (1 connections) — `src/io/IpfImage.cpp`
-- **pos** (1 connections) — `src/io/IpfImage.cpp`
-- **tinfos** (1 connections) — `src/io/IpfImage.cpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 610](Community_610.md) (12 shared connections)
+- [Community 610](Community_610.md) (13 shared connections)
 - [Community 238](Community_238.md) (4 shared connections)
-- [Community 444](Community_444.md) (1 shared connections)
 - [Community 426](Community_426.md) (1 shared connections)
 
 ## Source Files
@@ -43,7 +43,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 78 (100%)
+- EXTRACTED: 80 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

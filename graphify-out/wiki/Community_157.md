@@ -1,65 +1,61 @@
 # Community 157
 
-> 30 nodes
+> 39 nodes
 
 ## Key Concepts
 
-- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
-- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
-- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
-- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
-- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
-- **DmaSound::fifoRefill()** (10 connections) — `src/core/DmaSound.cpp`
-- **cpuFastLimit()** (10 connections) — `src/core/Bus.hpp`
-- **.ramCycleMask()** (9 connections) — `src/core/Bus.hpp`
-- **.ramCycleRead16()** (9 connections) — `src/core/Bus.hpp`
-- **.heatNoteRamCycle()** (8 connections) — `src/core/Bus.hpp`
-- **ramBanks()** (8 connections) — `src/core/Bus.cpp`
-- **.ramSpaceRead8()** (7 connections) — `src/core/Bus.hpp`
-- **.ramCycleRead8()** (7 connections) — `src/core/Bus.hpp`
-- **mmuBank0Size()** (7 connections) — `src/core/Bus.cpp`
-- **.videoRead16At()** (6 connections) — `src/core/Bus.hpp`
-- **Performance du cœur : ~2,4× sur la même machine, à sortie octet-identique (2026-08-02)** (6 connections) — `CHANGELOG.md`
-- **.ramCycleRead16Slow()** (5 connections) — `src/core/Bus.hpp`
+- **testBareBus()** (24 connections) — `tests/heatmap_logic.cpp`
+- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
+- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
+- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
+- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
+- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
+- **.epoch()** (8 connections) — `src/core/HeatMap.hpp`
+- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
+- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
+- **.setHeatSink()** (7 connections) — `src/core/Bus.hpp`
+- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
+- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
+- **.mmuFastLimitNow()** (5 connections) — `src/core/Bus.hpp`
+- **testHeatMap()** (5 connections) — `tests/heatmap_logic.cpp`
 - **.cpuFastLimitNow()** (4 connections) — `src/core/Bus.hpp`
-- **.mmuConfNow()** (4 connections) — `src/core/Bus.hpp`
-- **mmuFastLimit_** (4 connections) — `src/core/Bus.hpp`
-- **.ramCycleWrite8()** (4 connections) — `src/core/Bus.hpp`
-- **.read16FastRam()** (4 connections) — `src/core/Bus.hpp`
-- **mmuConfSize()** (4 connections) — `src/core/Bus.cpp`
-- **mmuXlatSTE()** (4 connections) — `src/core/Bus.cpp`
-- *... and 5 more nodes in this community*
+- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
+- **check()** (4 connections) — `tests/heatmap_logic.cpp`
+- **program()** (3 connections) — `tests/heatmap_logic.cpp`
+- **vector** (3 connections)
+- **R** (3 connections) — `tests/heatmap_logic.cpp`
+- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
+- **size_t** (2 connections)
+- **unique_ptr** (2 connections)
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 175](Community_175.md) (19 shared connections)
-- [Community 14](Community_14.md) (17 shared connections)
-- [Community 405](Community_405.md) (14 shared connections)
-- [Community 9](Community_9.md) (9 shared connections)
-- [Community 241](Community_241.md) (7 shared connections)
-- [Community 13](Community_13.md) (6 shared connections)
-- [Community 786](Community_786.md) (5 shared connections)
-- [Community 54](Community_54.md) (5 shared connections)
-- [Community 281](Community_281.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 46](Community_46.md) (3 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
+- [Community 121](Community_121.md) (10 shared connections)
+- [Community 9](Community_9.md) (8 shared connections)
+- [Community 18](Community_18.md) (7 shared connections)
+- [Community 221](Community_221.md) (5 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 633](Community_633.md) (2 shared connections)
+- [Community 468](Community_468.md) (1 shared connections)
+- [Community 745](Community_745.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/MAME_DIVERGENCES.md`
-- `docs/PERFORMANCE.md`
-- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/DmaSound.cpp`
+- `src/core/HeatMap.hpp`
+- `tests/heatmap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 69 (40%)
-- INFERRED: 103 (60%)
+- EXTRACTED: 74 (62%)
+- INFERRED: 46 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

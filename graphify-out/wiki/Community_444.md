@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **Info** (11 connections) — `src/io/IpfImage.hpp`
+- **Info** (9 connections) — `src/io/IpfImage.hpp`
 - **ctRaw** (1 connections) — `src/io/IpfImage.hpp`
 - **encoder** (1 connections) — `src/io/IpfImage.hpp`
 - **maxCylinder** (1 connections) — `src/io/IpfImage.hpp`
@@ -16,9 +16,7 @@
 
 ## Relationships
 
-- [Community 361](Community_361.md) (1 shared connections)
-- [Community 610](Community_610.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 769](Community_769.md) (1 shared connections)
 
 ## Source Files
 
@@ -26,7 +24,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

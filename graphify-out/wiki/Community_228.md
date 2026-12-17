@@ -1,63 +1,55 @@
 # Community 228
 
-> 73 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **run_falcon_demos.py** (35 connections) — `tools/run_falcon_demos.py`
-- **demo_corpus.py** (22 connections) — `tools/demo_corpus.py`
-- **workstation_media.py** (12 connections) — `tools/workstation_media.py`
-- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
-- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
-- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
-- **extract()** (8 connections) — `tools/demo_corpus.py`
-- **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
-- **fetch()** (7 connections) — `tools/demo_corpus.py`
-- **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
-- **case_relative_open()** (7 connections) — `tools/run_falcon_demos.py`
-- **fetch_corpus()** (7 connections) — `tools/run_falcon_demos.py`
-- **run()** (7 connections) — `tools/run_falcon_demos.py`
-- **run_title()** (7 connections) — `tools/run_falcon_demos.py`
-- **acquire_one()** (6 connections) — `tools/workstation_media.py`
-- **acquire()** (6 connections) — `tools/workstation_media.py`
-- **download()** (6 connections) — `tools/workstation_media.py`
-- **validate()** (6 connections) — `tools/workstation_media.py`
-- **urllib_request** (6 connections)
-- **download()** (5 connections) — `tools/demo_corpus.py`
-- **falcon_nvram_hex()** (5 connections) — `tools/run_falcon_demos.py`
-- **frame_hash()** (5 connections) — `tools/run_falcon_demos.py`
-- **main()** (5 connections) — `tools/run_falcon_demos.py`
-- **Archive** (4 connections) — `tools/workstation_media.py`
-- **fat12_root_files()** (4 connections) — `tools/demo_corpus.py`
-- *... and 48 more nodes in this community*
+- **SizeT** (19 connections) — `extern/lzma/7zTypes.h`
+- **Lzma2Dec.c** (14 connections) — `extern/lzma/Lzma2Dec.c`
+- **Lzma2Dec_DecodeToDic()** (13 connections) — `extern/lzma/Lzma2Dec.c`
+- **Lzma2Decode()** (10 connections) — `extern/lzma/Lzma2Dec.c`
+- **Byte** (9 connections)
+- **Lzma2Dec_AllocateProbs()** (8 connections) — `extern/lzma/Lzma2Dec.c`
+- **Lzma2Dec_DecodeToBuf()** (8 connections) — `extern/lzma/Lzma2Dec.c`
+- **CLzma2Dec** (7 connections)
+- **Lzma2Dec_Allocate()** (6 connections) — `extern/lzma/Lzma2Dec.c`
+- **Lzma2Dec_Parse()** (6 connections) — `extern/lzma/Lzma2Dec.c`
+- **Lzma2Dec_Init()** (5 connections) — `extern/lzma/Lzma2Dec.c`
+- **Lzma2Dec_UpdateState()** (5 connections) — `extern/lzma/Lzma2Dec.c`
+- **LzmaDec_UpdateWithUncompressed()** (5 connections) — `extern/lzma/Lzma2Dec.c`
+- **Delta.c** (5 connections) — `extern/lzma/Delta.c`
+- **Delta_Decode()** (3 connections) — `extern/lzma/Delta.c`
+- **Delta_Encode()** (3 connections) — `extern/lzma/Delta.c`
+- **Lzma2Dec_GetOldProps()** (3 connections) — `extern/lzma/Lzma2Dec.c`
+- **Byte** (3 connections)
+- **Delta.h** (3 connections) — `extern/lzma/Delta.h`
+- **ELzmaFinishMode** (3 connections)
+- **ELzmaStatus** (3 connections)
+- **Delta_Init()** (2 connections) — `extern/lzma/Delta.c`
+- **CLzmaDec** (1 connections)
 
 ## Relationships
 
-- [Community 32](Community_32.md) (21 shared connections)
-- [Community 646](Community_646.md) (10 shared connections)
-- [Community 327](Community_327.md) (7 shared connections)
-- [Community 38](Community_38.md) (7 shared connections)
-- [Community 39](Community_39.md) (5 shared connections)
-- [Community 565](Community_565.md) (5 shared connections)
-- [Community 42](Community_42.md) (4 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
-- [Community 154](Community_154.md) (2 shared connections)
-- [Community 254](Community_254.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
+- [Community 74](Community_74.md) (9 shared connections)
+- [Community 419](Community_419.md) (9 shared connections)
+- [Community 164](Community_164.md) (8 shared connections)
+- [Community 101](Community_101.md) (4 shared connections)
+- [Community 285](Community_285.md) (3 shared connections)
+- [Community 305](Community_305.md) (1 shared connections)
+- [Community 123](Community_123.md) (1 shared connections)
+- [Community 769](Community_769.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `tools/demo_corpus.py`
-- `tools/run_falcon_demos.py`
-- `tools/run_libretro.py`
-- `tools/workstation_media.py`
+- `extern/lzma/7zTypes.h`
+- `extern/lzma/Delta.c`
+- `extern/lzma/Delta.h`
+- `extern/lzma/Lzma2Dec.c`
 
 ## Audit Trail
 
-- EXTRACTED: 179 (95%)
-- INFERRED: 9 (5%)
+- EXTRACTED: 83 (92%)
+- INFERRED: 7 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

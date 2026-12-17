@@ -1,6 +1,6 @@
 # Community 68
 
-> 44 nodes
+> 45 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **EMSCRIPTEN_KEEPALIVE** (57 connections)
 - **whenUnparked()** (17 connections) — `src/web/main_web.cpp`
 - **neost_insert_cd()** (8 connections) — `src/web/main_web.cpp`
+- **neost_mount_hd()** (8 connections) — `src/web/main_web.cpp`
 - **neost_load_state()** (6 connections) — `src/web/main_web.cpp`
 - **Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30)** (6 connections) — `CHANGELOG.md`
 - **neost_load_tos()** (5 connections) — `src/web/main_web.cpp`
@@ -28,8 +29,7 @@
 - **neost_set_joy_deadzone()** (3 connections) — `src/web/main_web.cpp`
 - **neost_set_mono()** (3 connections) — `src/web/main_web.cpp`
 - **neost_set_volume()** (3 connections) — `src/web/main_web.cpp`
-- **neost_audio_close()** (2 connections) — `src/web/main_web.cpp`
-- *... and 19 more nodes in this community*
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
@@ -37,14 +37,14 @@
 - [Community 475](Community_475.md) (15 shared connections)
 - [Community 668](Community_668.md) (13 shared connections)
 - [Community 756](Community_756.md) (12 shared connections)
-- [Community 757](Community_757.md) (12 shared connections)
+- [Community 757](Community_757.md) (9 shared connections)
 - [Community 714](Community_714.md) (9 shared connections)
-- [Community 51](Community_51.md) (8 shared connections)
 - [Community 820](Community_820.md) (6 shared connections)
 - [Community 405](Community_405.md) (6 shared connections)
 - [Community 413](Community_413.md) (6 shared connections)
-- [Community 633](Community_633.md) (4 shared connections)
-- [Community 736](Community_736.md) (2 shared connections)
+- [Community 54](Community_54.md) (5 shared connections)
+- [Community 769](Community_769.md) (5 shared connections)
+- [Community 628](Community_628.md) (4 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 205 (93%)
-- INFERRED: 16 (7%)
+- EXTRACTED: 205 (91%)
+- INFERRED: 21 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

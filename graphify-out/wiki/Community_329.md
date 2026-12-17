@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **retro_core_option_v2_definition** (12 connections) — `src/libretro/libretro.h`
+- **retro_core_option_v2_definition** (13 connections) — `src/libretro/libretro.h`
 - **def()** (5 connections) — `src/libretro/PlayerOptions.cpp`
 - **retro_core_option_value** (4 connections) — `src/libretro/libretro.h`
 - **appendPlayerOptions()** (4 connections) — `src/libretro/PlayerOptions.cpp`
@@ -26,6 +26,7 @@
 - [Community 83](Community_83.md) (2 shared connections)
 - [Community 576](Community_576.md) (2 shared connections)
 - [Community 294](Community_294.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
 
 ## Source Files
 
@@ -34,7 +35,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
+- EXTRACTED: 22 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

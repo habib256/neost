@@ -1,12 +1,13 @@
 # Community 296
 
-> 26 nodes
+> 27 nodes
 
 ## Key Concepts
 
 - **Touch** (18 connections) — `src/android/main_android.cpp`
 - **handleTouch()** (9 connections) — `src/android/main_android.cpp`
 - **Finger** (6 connections) — `src/android/main_android.cpp`
+- **injectClick()** (5 connections) — `src/android/main_android.cpp`
 - **2026-11-18 — Web : commandes tactiles et plein écran sur iPhone** (4 connections) — `CHANGELOG.md`
 - **.slotOf()** (3 connections) — `src/android/main_android.cpp`
 - **SDL_FingerID** (3 connections)
@@ -28,14 +29,14 @@
 - **peak** (1 connections) — `src/android/main_android.cpp`
 - **remX** (1 connections) — `src/android/main_android.cpp`
 - **remY** (1 connections) — `src/android/main_android.cpp`
-- **startMs** (1 connections) — `src/android/main_android.cpp`
-- *... and 1 more nodes in this community*
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 70](Community_70.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 820](Community_820.md) (3 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
 - [Community 714](Community_714.md) (1 shared connections)
 
 ## Source Files
@@ -45,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 33 (89%)
-- INFERRED: 4 (11%)
+- EXTRACTED: 36 (88%)
+- INFERRED: 5 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

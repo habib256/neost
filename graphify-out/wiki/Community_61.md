@@ -1,11 +1,15 @@
 # Community 61
 
-> 46 nodes
+> 70 nodes
 
 ## Key Concepts
 
 - **run_falcon_video.py** (34 connections) — `tools/run_falcon_video.py`
+- **compare_screenshot.py** (30 connections) — `tools/compare_screenshot.py`
+- **_read_ppm()** (22 connections) — `tools/compare_screenshot.py`
 - **main()** (15 connections) — `tools/run_falcon_video.py`
+- **compare()** (10 connections) — `tools/compare_screenshot.py`
+- **_load_image()** (9 connections) — `tools/compare_screenshot.py`
 - **check_vscan()** (9 connections) — `tools/run_falcon_video.py`
 - **check_scan()** (8 connections) — `tools/run_falcon_video.py`
 - **program()** (8 connections) — `tools/run_falcon_video.py`
@@ -19,37 +23,33 @@
 - **vscan_program()** (7 connections) — `tools/run_falcon_video.py`
 - **find_active()** (6 connections) — `tools/run_falcon_video.py`
 - **index_at()** (6 connections) — `tools/run_falcon_video.py`
+- **_align_buffer()** (5 connections) — `tools/compare_screenshot.py`
+- **main()** (5 connections) — `tools/compare_screenshot.py`
+- **_read_png()** (5 connections) — `tools/compare_screenshot.py`
+- **UnsupportedPng** (4 connections) — `tools/compare_screenshot.py`
 - **raster_image()** (4 connections) — `tools/run_falcon_video.py`
 - **raster_index()** (4 connections) — `tools/run_falcon_video.py`
-- **want()** (3 connections) — `tools/run_falcon_video.py`
-- **at()** (3 connections) — `tools/run_falcon_video.py`
-- **image_row()** (3 connections) — `tools/run_falcon_video.py`
-- **uniform()** (3 connections) — `tools/run_falcon_video.py`
-- **expand6()** (3 connections) — `tools/run_falcon_video.py`
-- **run_hatari()** (3 connections) — `tools/run_falcon_video.py`
-- **run_neost()** (3 connections) — `tools/run_falcon_video.py`
-- **tc_at()** (3 connections) — `tools/run_falcon_video.py`
-- *... and 21 more nodes in this community*
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (7 shared connections)
-- [Community 32](Community_32.md) (7 shared connections)
-- [Community 38](Community_38.md) (6 shared connections)
-- [Community 646](Community_646.md) (3 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
-- [Community 244](Community_244.md) (2 shared connections)
+- [Community 38](Community_38.md) (18 shared connections)
+- [Community 32](Community_32.md) (15 shared connections)
+- [Community 696](Community_696.md) (9 shared connections)
+- [Community 557](Community_557.md) (6 shared connections)
+- [Community 646](Community_646.md) (6 shared connections)
+- [Community 244](Community_244.md) (5 shared connections)
 - [Community 30](Community_30.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
+- `tools/check_compare_titles.py`
+- `tools/compare_screenshot.py`
 - `tools/run_falcon_video.py`
 
 ## Audit Trail
 
-- EXTRACTED: 117 (99%)
+- EXTRACTED: 193 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

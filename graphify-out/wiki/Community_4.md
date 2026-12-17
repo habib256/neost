@@ -1,6 +1,6 @@
 # Community 4
 
-> 28 nodes
+> 27 nodes
 
 ## Key Concepts
 
@@ -26,22 +26,22 @@
 - **string_view** (4 connections)
 - **ConfigUi** (4 connections)
 - **pathEntryRow()** (3 connections) — `src/gui/MediaPages.cpp`
-- **forgetMediaPicture()** (3 connections) — `src/gui/StateSlots.cpp`
 - **vector** (2 connections)
 - **LibraryDirs** (2 connections) — `src/gui/MediaPages.cpp`
-- *... and 3 more nodes in this community*
+- **shared_ptr** (1 connections)
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (20 shared connections)
-- [Community 51](Community_51.md) (7 shared connections)
+- [Community 757](Community_757.md) (19 shared connections)
+- [Community 54](Community_54.md) (6 shared connections)
 - [Community 298](Community_298.md) (5 shared connections)
 - [Community 223](Community_223.md) (5 shared connections)
-- [Community 54](Community_54.md) (4 shared connections)
+- [Community 51](Community_51.md) (5 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
 - [Community 354](Community_354.md) (3 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
 - [Community 793](Community_793.md) (3 shared connections)
-- [Community 53](Community_53.md) (2 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
 - [Community 129](Community_129.md) (1 shared connections)
 - [Community 499](Community_499.md) (1 shared connections)
 - [Community 300](Community_300.md) (1 shared connections)
@@ -49,12 +49,11 @@
 ## Source Files
 
 - `src/gui/MediaPages.cpp`
-- `src/gui/StateSlots.cpp`
 - `src/gui/UiCommon.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 88 (77%)
+- EXTRACTED: 86 (77%)
 - INFERRED: 26 (23%)
 - AMBIGUOUS: 0 (0%)
 

@@ -4,42 +4,39 @@
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_transfer_logic.cpp`
-- **.data()** (3 connections) — `tests/acsi_transfer_logic.cpp`
-- **.ack()** (3 connections) — `tests/acsi_transfer_logic.cpp`
-- **.advance()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.start()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.irq()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.address()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **fdc** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **live** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **mfp** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **psg** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **sched** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **retro_link_interface** (20 connections) — `src/libretro/libretro.h`
+- **retro_link_advance_multi_t** (1 connections)
+- **retro_link_advance_t** (1 connections)
+- **retro_link_attach_t** (1 connections)
+- **retro_link_detach_t** (1 connections)
+- **retro_link_peek_t** (1 connections)
+- **retro_link_peers_t** (1 connections)
+- **retro_link_recv_t** (1 connections)
+- **retro_link_send_t** (1 connections)
+- **advance** (1 connections) — `src/libretro/libretro.h`
+- **advance_multi** (1 connections) — `src/libretro/libretro.h`
+- **attach** (1 connections) — `src/libretro/libretro.h`
+- **detach** (1 connections) — `src/libretro/libretro.h`
+- **flags** (1 connections) — `src/libretro/libretro.h`
+- **interface_version** (1 connections) — `src/libretro/libretro.h`
+- **peek** (1 connections) — `src/libretro/libretro.h`
+- **peers** (1 connections) — `src/libretro/libretro.h`
+- **ports** (1 connections) — `src/libretro/libretro.h`
+- **recv_msg** (1 connections) — `src/libretro/libretro.h`
+- **send_msg** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 382](Community_382.md) (5 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_transfer_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

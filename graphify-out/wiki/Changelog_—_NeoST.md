@@ -1,6 +1,6 @@
 # Changelog — NeoST
 
-> God node · 517 connections · `CHANGELOG.md`
+> God node · 518 connections · `CHANGELOG.md`
 
 **Community:** [Community 130](Community_130.md)
 
@@ -27,7 +27,7 @@
 - Bug hunt multi-agents (2026-07-29) `EXTRACTED`
 - Profils de réglages nommés (2026-08-10) `EXTRACTED`
 - Performance du cœur : ~2,4× sur la même machine, à sortie octet-identique (2026-08-02) `EXTRACTED`
-- *…and 497 more `contains` connection(s) not listed (lowest-degree first to go)*
+- *…and 498 more `contains` connection(s) not listed (lowest-degree first to go)*
 
 ---
 
