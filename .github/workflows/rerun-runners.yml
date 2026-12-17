@@ -31,23 +31,44 @@ jobs:
           RUN_ID: ${{ github.event.workflow_run.id }}
           ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
           NAME: ${{ github.event.workflow_run.name }}
+          WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          EVENT: ${{ github.event.workflow_run.event }}
         run: |
           set -eu
+          # « id runner étapes » par job en échec. Un job jamais attribué n'a ni runner
+          # (runner_id 0) ni étape (vu sur les runs 49649851003 et 49621950100, macos) ;
+          # l'annotation seule ne suffit pas : un job qui a tourné peut l'écrire lui-même
+          # (::error::…not acquired by Runner…) et se faire relancer.
           failed=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs?per_page=100" \
-                     -q '.jobs[] | select(.conclusion == "failure" or .conclusion == "cancelled") | .id')
+                     -q '.jobs[] | select(.conclusion == "failure" or .conclusion == "cancelled")
+                         | "\(.id) \(.runner_id // 0) \(.steps | length)"')
           if [ -z "$failed" ]; then
             echo "$NAME #$RUN_ID : aucun job en échec"
             exit 0
           fi
-          for id in $failed; do
+          while read -r id runner steps; do
+            if [ "$runner" != 0 ] || [ "$steps" != 0 ]; then
+              echo "job $id : a tourné (runner $runner, $steps étapes), échec réel, pas de relance"; exit 0
+            fi
             notes=$(gh api "repos/$GH_REPO/check-runs/$id/annotations" -q '.[].message')
             case "$notes" in
               *"not acquired by Runner"*) echo "job $id : sans runner" ;;
               *) echo "job $id : échec réel, pas de relance"; exit 0 ;;
             esac
-          done
+          done <<EOF_JOBS
+          $failed
+          EOF_JOBS
           # La pénurie de runners dure souvent quelques minutes : attendre avant de relancer.
           sleep 300
+          # Un run plus récent de la même branche le remplace : relancer l'ancien le
+          # remettrait dans le groupe de concurrence (cancel-in-progress) du nouveau.
+          newest=$(gh api "repos/$GH_REPO/actions/workflows/$WORKFLOW_ID/runs?branch=$(printf %s "$BRANCH" | jq -sRr @uri)&event=$EVENT&per_page=1" \
+                     -q '.workflow_runs[0].id')
+          if [ "$newest" != "$RUN_ID" ]; then
+            echo "$NAME #$RUN_ID : remplacé par le run $newest, pas de relance"
+            exit 0
+          fi
           gh run rerun "$RUN_ID" --failed
           {
             echo "### $NAME : jobs relancés"

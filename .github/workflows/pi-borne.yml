@@ -48,6 +48,11 @@ on:
       - 'packaging/raspberry/**'
       - '.github/workflows/pi-borne.yml'
 
+# Seul workflow sans bloc permissions : il héritait du réglage du dépôt (lecture le
+# 2026-12-17). Écrit ici pour ne plus en dépendre, comme release.yml et tests.yml.
+permissions:
+  contents: read
+
 jobs:
   borne:
     runs-on: ubuntu-24.04-arm
