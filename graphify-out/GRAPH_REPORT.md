@@ -1,7 +1,7 @@
 # Graph Report - neost  (2026-12-17)
 
 ## Corpus Check
-- 1051 files · ~2,751,848 words
+- 1051 files · ~2,752,227 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 140 file(s) not represented in the graph (top: .ppm 24, (none) 14, .gz 14)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `dfad855d`
+- Built from commit: `93dc29d9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
