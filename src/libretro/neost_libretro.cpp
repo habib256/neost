@@ -1145,9 +1145,10 @@ CarryReport carryGameFiles(const fs::path& previous, const fs::path& fresh) {
         std::getline(mark, line);   // chemin de l'original
         while (std::getline(mark, line)) {
             if (line.size() < 18 || line[16] != ' ') continue;
+            const std::string hex = line.substr(0, 16);   // `end` pointe dedans : vivante jusqu'au test
             char* end = nullptr;
-            const uint64_t h = std::strtoull(line.substr(0, 16).c_str(), &end, 16);
-            if (end && *end == '\0') manifest[line.substr(17)] = h;
+            const uint64_t h = std::strtoull(hex.c_str(), &end, 16);
+            if (end == hex.c_str() + hex.size()) manifest[line.substr(17)] = h;
         }
     }
     // Noms de la copie neuve, à la casse près : GEMDOS ignore la casse, un « SAVE.DAT » posé
