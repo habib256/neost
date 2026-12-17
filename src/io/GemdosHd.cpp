@@ -1416,8 +1416,16 @@ bool GemdosHd::journalKeep(const std::string& host) {
     std::error_code ec;
     const fs::path at = neost::u8::path(host);
     if (!fs::is_regular_file(at, ec)) return true;          // un dossier : son contenu est retenu à part
-    fs::path rel = at.lexically_relative(neost::u8::path(mountedDirectory_));
-    if (rel.empty() || *rel.begin() == "..") rel = at.filename();
+    // Chemin relatif au dossier monté sous sa forme PHYSIQUE, comme `host` (clampToSandbox) :
+    // monté par un lien (/var → /private/var sous macOS, /sdcard sous Android), la forme
+    // lexicale donnait « ../.. » ; le repli sur le seul nom confondait alors A\LOG et B\LOG,
+    // et la seconde, jugée déjà gardée, était effacée sans copie. Hors du montage (jamais
+    // vu) : rien n'est défait plutôt qu'une copie au mauvais nom.
+    const fs::path rel = at.lexically_relative(neost::u8::path(physicalCanon(mountedDirectory_)));
+    if (rel.empty() || *rel.begin() == "..") {
+        neost::log::err("[gemdos] cannot keep %s before taking it back: outside %s\n", host.c_str(), mountedDirectory_.c_str());
+        return false;
+    }
     const fs::path base = neost::u8::path(journalKeepDir_);
     const fs::path dst = base / rel;
     if (fs::exists(dst, ec)) return true;

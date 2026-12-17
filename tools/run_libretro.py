@@ -5261,6 +5261,61 @@ def case_gemdos_manual_load_keeps(module, work):
     return "a manual load keeps what it takes back in saves/neost/undone; run-ahead keeps nothing"
 
 
+def append_each_prg(times, names):
+    """Comme append_prg, sur chacun des fichiers `names` à chaque trame (« A »×4, « B »×4…)."""
+    def build(W, pcrel, labels, w):
+        for i in range(len(names)):
+            W(0x3F3C, 0); pcrel(0x487A, f"n{i}"); W(0x3F3C, 0x3C, 0x4E41, 0x508F, 0x3600)   # Fcreate
+            W(0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F)                                        # Fclose
+        W(0x3E3C, times - 1)
+        loop = len(w)
+        for i in range(len(names)):
+            W(0x3F3C, 2); pcrel(0x487A, f"n{i}"); W(0x3F3C, 0x3D, 0x4E41, 0x508F, 0x3600)    # Fopen(n, 2)
+            W(0x3F3C, 2, 0x3F03, 0x2F3C, 0, 0, 0x3F3C, 0x42, 0x4E41, 0x4FEF, 10)             # Fseek(0, h, 2)
+            pcrel(0x487A, f"d{i}"); W(0x2F3C, 0, 4, 0x3F03, 0x3F3C, 0x40, 0x4E41, 0x4FEF, 12) # Fwrite
+            W(0x3F03, 0x3F3C, 0x3E, 0x4E41, 0x588F)                                        # Fclose
+        W(0x3F3C, 37, 0x4E4E, 0x548F)                                                      # Vsync
+        W(0x51CF, (2 * (loop - len(w) - 1)) & 0xFFFF, 0x60FE)                              # dbra d7 ; bra.s *
+        for i, n in enumerate(names):
+            z = n + bytes(2 - len(n) % 2)
+            labels[f"n{i}"] = len(w); W(*(int.from_bytes(z[j:j + 2], "big") for j in range(0, len(z), 2)))
+            labels[f"d{i}"] = len(w); W(0x4141 + 0x101 * i, 0x4141 + 0x101 * i)
+    return gemdos_asm(build)
+
+
+def case_gemdos_keep_nested(module, work):
+    """Reprise d'un état : deux fichiers de même nom dans deux dossiers de C: (A\\LOG, B\\LOG)
+    sont gardés chacun sous son chemin, même quand les sauvegardes sont atteintes par un lien
+    symbolique (/var sous macOS, /sdcard sous Android). Avant, le chemin relatif au montage
+    passait par « .. », le repli sur le seul nom les confondait, et le second était effacé
+    sans copie."""
+    real = work / "real"
+    real.mkdir()
+    base = work / "link"
+    try:
+        base.symlink_to(real, target_is_directory=True)
+    except OSError:                     # Windows sans le droit des liens : sans lien
+        base = real
+    c, media = core(module, base, {"neost_clock": "fixed"})
+    c.savestate_context = 0
+    d = media / "TWO"
+    (d / "A").mkdir(parents=True)
+    (d / "B").mkdir()
+    write_prg(d / "TWO.PRG", append_each_prg(300, [b"A\\LOG", b"B\\LOG"]))
+    assert c.load(d / "TWO.PRG"), c.messages
+    c.run(260)
+    middle = c.save_state()
+    c.run(200)
+    copy, = (base / "saves" / "neost" / "programs").glob("img-*/TWO")
+    present = {n: (copy / n / "LOG").read_bytes() for n in "AB"}
+    assert c.load_state(middle)
+    assert all(len((copy / n / "LOG").read_bytes()) < len(present[n]) for n in "AB"), "nothing was taken back"
+    undone = base / "saves" / "neost" / "undone"
+    kept = {p.parent.name: p.read_bytes() for p in undone.rglob("LOG")}
+    assert kept == present, ({k: len(v) for k, v in kept.items()}, {k: len(v) for k, v in present.items()})
+    return "A\\LOG and B\\LOG kept apart through a symlinked save folder"
+
+
 def case_gemdos_second_instance(module, work):
     """Anticipation à deux instances (RetroArch « second instance ») : la seconde reçoit
     les états de la première (contexte RUNAHEAD_SAME_BINARY) sur le même dossier C: ; ce
