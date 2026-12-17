@@ -1171,6 +1171,14 @@ std::string privateFolder(const fs::path& original, std::string& why) {
         if (ec) { why = ec.message(); return {}; }
     }
     fs::create_directory(stage / original.filename(), ec);
+    // Chemin de l'original, à côté de la copie (hors de C:) : retrouver plus tard la copie
+    // précédente du MÊME dossier, et non d'un homonyme (« GAME » de deux jeux).
+    std::error_code noted;
+    const std::string source = fs::absolute(original, noted).lexically_normal().string();
+    if (!ec) {
+        std::ofstream mark(neost::u8::path(stage / ".neost-source"), std::ios::binary);
+        mark << source;
+    }
     for (const auto& rel : dirs) {
         if (ec) break;
         fs::create_directories(stage / original.filename() / neost::u8::path(rel), ec);
@@ -1203,7 +1211,7 @@ std::string privateFolder(const fs::path& original, std::string& why) {
     logf(RETRO_LOG_INFO, "C: is a private copy of %s in %s\n", original.string().c_str(), dst.string().c_str());
     // Le dossier du joueur a changé (programme mis à jour, fichier ajouté) : nouvelle
     // empreinte, nouvelle copie, et les sauvegardes du jeu restent dans l'ancienne. Le dire,
-    // avec la plus récente, plutôt que de les laisser derrière en silence.
+    // avec la plus récente du même original, plutôt que de les laisser derrière en silence.
     fs::path previous;
     fs::file_time_type newest{};
     for (auto it = fs::directory_iterator(base, cleanup); !cleanup && it != fs::directory_iterator(); it.increment(cleanup)) {
@@ -1211,6 +1219,9 @@ std::string privateFolder(const fs::path& original, std::string& why) {
         const fs::path other = it->path() / original.filename();
         const std::string n = it->path().filename().string();
         if (n == key || n.find(".tmp-") != std::string::npos || !fs::is_directory(other, e2)) continue;
+        std::ifstream mark(neost::u8::path(it->path() / ".neost-source"), std::ios::binary);
+        const std::string from((std::istreambuf_iterator<char>(mark)), std::istreambuf_iterator<char>());
+        if (from != source) continue;
         const auto when = fs::last_write_time(it->path(), e2);
         if (!e2 && (previous.empty() || when > newest)) { previous = other; newest = when; }
     }

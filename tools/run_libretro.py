@@ -5053,6 +5053,14 @@ def case_content_folder_updated(module, work):
     notes = [m for m in c.messages[seen:] if m.endswith(where)]
     assert notes, c.messages[seen:]
     assert old.read_bytes() == b"NEST"
+    c.lib.retro_unload_game()
+    # Un autre jeu dans un dossier du même nom n'est pas une mise à jour du premier.
+    (media / "elsewhere").mkdir()
+    other = writer_folder(media / "elsewhere")
+    (other / "OTHER.DAT").write_bytes(b"other game")
+    seen = len(c.messages)
+    assert c.load(other / "WRITER.PRG"), c.messages
+    assert not any("New copy" in m for m in c.messages[seen:]), c.messages[seen:]
     return notes[0]
 
 
