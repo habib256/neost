@@ -43,20 +43,28 @@ l'ordre inverse. Version courante : **0.7.8**.
   d'abord copié dans `saves/neost/undone/` (un message le dit) : un emplacement d'état ne
   détruit plus sans recours une sauvegarde de jeu. Sans dossier de sauvegardes, les
   fichiers restent tels quels. La seconde instance de l'anticipation n'écrit plus non plus
-  dans la disquette ni dans le disque dur de la première.
+  dans la disquette ni dans le disque dur de la première. La copie de secours garde le
+  chemin de chaque fichier, même quand les sauvegardes sont atteintes par un lien (Android,
+  macOS) : deux fichiers de même nom dans deux dossiers de C: ne se confondent plus, et le
+  second n'est plus perdu. Une reprise qui ne peut pas garder un fichier devenu trop gros
+  (plus de 4 Mio) ne défait plus rien, au lieu de laisser C: à moitié rendu.
 - Un état pris pendant le lancement d'un programme de liste (`#AUTO:`) se reprend dans une
   autre instance (seconde instance de l'anticipation, autre session, invité du netplay) :
   le programme démarre, au lieu d'un bureau vide et d'une machine qui divergeait.
 - Un programme sur C: se joue en netplay : l'état de l'hôte n'est plus refusé parce que
   l'invité range sa copie de C: ailleurs ; les états de la 0.7.8 pris avec un programme ou
-  un dossier se reprennent aussi.
+  un dossier se reprennent aussi. Si le C: de l'invité n'a pas le même contenu que celui de
+  l'hôte (un fichier de plus, une autre version du jeu), l'écran le dit : le jeu peut
+  diverger dès qu'il lit ces fichiers. Un dossier partitionné (sous-dossiers `C`, `D`) ne
+  reprend plus l'état d'un autre jeu partitionné.
 - Windows : l'extraction des archives et la recréation d'une disquette depuis un état
   n'utilisent plus le mode « x » de fopen, que seul l'UCRT comprend (la chaîne MXE de
   libretro lie msvcrt) ; deux noms de fichiers de C: qui ne diffèrent que par un caractère
   accentué de l'Atari ne désignent plus le même fichier ; module construit sans aucun
   avertissement sur MinGW, Android, iOS et tvOS.
 - Une copie privée interrompue (RetroArch tué pendant la copie d'un dossier) ne laisse plus
-  de dossier `.tmp-N` pour toujours dans les sauvegardes.
+  de dossier `.tmp-N` pour toujours dans les sauvegardes, ni une extraction d'archive
+  interrompue de fichier `.part-N` dans le C: du jeu.
 - Brouillons : page pour libretro/docs et message de présentation (`packaging/libretro/`).
 
 ## 0.7.8 — MegaDemo : page web légère et tactile, wakestate du ST au choix (2026-12-17)
