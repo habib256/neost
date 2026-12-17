@@ -28,9 +28,9 @@ for r in range(5,15):
             if u*u+v*v>=1:continue
             z=math.sqrt(1-u*u-v*v)
             light=(-.48*u-.65*v+.59*z)
-            color=8+min(6,max(0,int(2+light*5)))
-            if v>.35:color=10+int(4*v)
-            if z<.37:color=12
+            # Un seul dégradé, de l'ombre au reflet : les bandes horizontales du bas et le
+            # liseré clair coupaient l'ombre en deux (vu sur un vrai 1040 STE le 2026-12-17).
+            color=8+min(6,max(0,int(2.6+light*4.6)))
             if light>.92:color=15
             row[x]=color
         p=list(planes(row))

@@ -45,7 +45,8 @@ def inspect(root,model):
         def mask(im):
             r,g,b=im.crop(region).split()
             return ImageChops.subtract(r,b).point(lambda v:255 if v>60 else 0).histogram()[255]
-        if name=='flight':assert mask(a)>500
+        # Billes visibles : 389 à 1 321 pixels orangés depuis leur dégradé unique, 0 sans elles.
+        if name=='flight':assert mask(a)>300
         if name=='coral':assert mask(a)>500
         if name=='water':
             # Le dernier reflet doit rester dans la palette du lac jusqu'au bord droit.

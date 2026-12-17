@@ -174,6 +174,9 @@ l'ordre inverse. Version courante : **0.7.8**.
   rouge sur l'ancienne disquette ; banc de la course : 400 000 coupures du timer C, 168
   vecteurs 24 sans masque, 0 avec. Rejouée en entier sur ST, STE, Mega ST et Mega STE, TOS
   1.02 à 2.06 et EmuTOS, WS1 à WS4, lecteur B absent, disquette protégée, deux boucles.
+- NeoST Megademo, billes du cube : le bas de chaque bille était peint en bandes horizontales et son
+  bord en orange, ce qui coupait l'ombre en deux. Vu sur la vidéo d'un 1040 STE réel, et identique dans
+  NeoST : défaut du dessin (`finalgen.py`), remplacé par un seul dégradé.
 - Livraison : THIRD-PARTY.txt n'annonce plus shforstv, retirée de la page le 2026-12-12, et
   décrit Doom shareware dans BadMooD, l'image FreeMiNT 040 et le disque Ocean ; le job wasm
   vérifie que chaque disquette, archive Falcon et disque servi par la page y a son entrée.

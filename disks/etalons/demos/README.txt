@@ -44,7 +44,7 @@ no-fragments.atari.org MSA/O/OMEGA/OMEGA.MSA d7a6303b37e4839785a19535fefa54b34b9
 Reset après l'intro, flèches pour choisir un écran, Help pour le lancer. Plein écran : état de réveil 2 seulement.
 
 NeoST Megademo (2026), ajoutée le 2026-12-16 : construite par neostmegademo/build.sh, sources au
-même endroit. b7ceb1cafc82b64ea6d1c08b9b73db8a13f6ebb951e238205f4f48841487efb7.
+même endroit. 6f8b01e589a83f36fd80b5c0036bb5dc872058f6db861a2c2fff47243c4781c9.
 Dix minutes vingt, puis boucle ; Espace revient au bureau. Elle lit ses images sur des pistes fixes :
 garder l'image entière, ne pas recopier les fichiers.
 
