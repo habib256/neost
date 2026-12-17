@@ -62,8 +62,14 @@ def asan_env():
     else:
         lib = subprocess.run([cxx, "-print-file-name=libasan.so"], capture_output=True, text=True).stdout.strip()
         env["LD_PRELOAD"] = lib
-    env.setdefault("ASAN_OPTIONS", "detect_leaks=0:abort_on_error=1:halt_on_error=1:detect_container_overflow=0")
-    env.setdefault("UBSAN_OPTIONS", "print_stacktrace=1:halt_on_error=1")
+    # Sortie par un code distinctif, sans abort() : sous macOS, un SIGABRT ouvre chez
+    # l'utilisateur une fenêtre « Python a quitté de manière imprévue » et laisse un rapport
+    # de plantage (abort_on_error vaut 1 par défaut sous Darwin, pour UBSan aussi). Code 86 pour
+    # les deux (le runtime commun lit le dernier exitcode posé). Le cas
+    # échoue toujours : code de sortie non nul, lu par run_case et libretro_fuzz.
+    env.setdefault("ASAN_OPTIONS", "detect_leaks=0:abort_on_error=0:exitcode=86:halt_on_error=1:"
+                                   "detect_container_overflow=0")
+    env.setdefault("UBSAN_OPTIONS", "print_stacktrace=1:halt_on_error=1:abort_on_error=0:exitcode=86")
     return env
 
 
