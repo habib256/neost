@@ -996,6 +996,16 @@ async function main() {
         return logo.naturalWidth === 96 && logo.offsetWidth > 0 &&
                logo.offsetWidth === logo.offsetHeight && favicon.naturalWidth === 32;
       })()`), 'NeoST header logo and favicon load at their intended sizes');
+      // Le clic est intercepté (pas d'onglet dans le banc) : adresse, nouvel onglet, clavier rendu.
+      check(await cdp.ev(`(() => {
+        const logo = document.querySelector('header img.neost-logo').getBoundingClientRect();
+        const a = document.elementFromPoint(logo.left + logo.width / 2, logo.top + logo.height / 2).closest('a');
+        if (!a || a.href !== 'https://github.com/habib256/neost/releases/latest' ||
+            a.target !== '_blank' || a.relList.contains('noopener') === false) return false;
+        document.addEventListener('click', (e) => e.preventDefault(), { once: true });
+        a.focus(); a.click();
+        return document.activeElement !== a;
+      })()`), 'Header logo opens the latest release in a new tab and gives the keyboard back');
     }
     if (want('stt')) {
       await loadPage(cdp, base, '?machine=falcon&mem=4m', {});
