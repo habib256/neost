@@ -1,5 +1,6 @@
 // Clés Steinberg (port cartouche /ROM3). Cf. CartridgeKey.hpp pour le contexte.
 #include "io/CartridgeKey.hpp"
+#include "util/Utf8Io.hpp"
 #include "core/StateArchive.hpp"
 
 void CartridgeKey::reset() {
@@ -64,7 +65,7 @@ void CartridgeKey::rom4Listen(uint32_t addr, bool first) {
 }
 
 int CartridgeKey::replay(const char* path, char* err, std::size_t errLen) {
-    FILE* f = std::fopen(path, "r");
+    FILE* f = neost::u8::fopen(path, "r");
     if (!f) return -1;
     if (errLen) err[0] = 0;
     reset();

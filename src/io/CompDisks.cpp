@@ -5,6 +5,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "io/CompDisks.hpp"
+#include "util/Utf8Io.hpp"
 #include "util/Crc32.hpp"
 
 #include <algorithm>
@@ -74,7 +75,7 @@ std::string normalizedSuperGauStem(const std::string& stem) {
 }
 
 bool readText(const std::string& path, std::string& text) {
-    std::ifstream input(path, std::ios::binary);
+    std::ifstream input(neost::u8::path(path), std::ios::binary);
     if (!input) return false;
     std::ostringstream stream;
     stream << input.rdbuf();
@@ -335,7 +336,7 @@ bool CompDiskCatalog::loadLegendIndex(const std::string& path) {
 bool CompDiskCatalog::loadLocalIndex(const std::string& path, LocalIndex& index) {
     namespace fs = std::filesystem;
     LocalIndex parsed;
-    std::ifstream input(path);
+    std::ifstream input(neost::u8::path(path));
     std::string line;
     if (!std::getline(input, line)) return false;
     const std::string header = "disque\tgroupe\tnom (CompDisks)\tlogiciels\tsource\tremarque";
@@ -377,7 +378,7 @@ const CompDiskInfo* CompDiskCatalog::find(const std::string& imagePath) const {
 }
 
 bool CompDiskCatalog::loadFingerprints(const std::string& path) {
-    std::ifstream input(path);
+    std::ifstream input(neost::u8::path(path));
     std::string line;
     if (!std::getline(input, line)) return false;
     const std::string header = "extension\ttaille\tcrc32\tsource\tnom\tlogiciels";
@@ -422,7 +423,7 @@ const CompDiskInfo* CompDiskCatalog::findFingerprint(const std::string& imagePat
         && cached->second.size == size && cached->second.modified == modified) {
         checksum = cached->second.checksum;
     } else {
-        std::ifstream input(path, std::ios::binary);
+        std::ifstream input(neost::u8::path(path), std::ios::binary);
         std::vector<uint8_t> bytes(static_cast<std::size_t>(size));
         if (!input.read(reinterpret_cast<char*>(bytes.data()), static_cast<std::streamsize>(size))
             || input.peek() != std::char_traits<char>::eof() || input.bad()) return nullptr;

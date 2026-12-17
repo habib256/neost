@@ -4,6 +4,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "util/Png.hpp"
+#include "util/Utf8Io.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -251,7 +252,7 @@ bool encode(const uint32_t* argb, int w, int h, std::vector<uint8_t>& out) {
 bool write(const char* path, const uint32_t* argb, int w, int h) {
     std::vector<uint8_t> png;
     if (!path || !encode(argb, w, h, png)) return false;
-    std::FILE* f = std::fopen(path, "wb");
+    std::FILE* f = neost::u8::fopen(path, "wb");
     if (!f) return false;
     bool ok = std::fwrite(png.data(), 1, png.size(), f) == png.size();
     if (std::fclose(f) != 0) ok = false;   // disque plein : l'échec peut n'arriver qu'au flush

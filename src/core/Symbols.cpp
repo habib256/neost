@@ -1,5 +1,6 @@
 // Symbols.cpp — cf. Symbols.hpp. Parseurs nm-style + DRI/GST (exécutable TOS).
 #include "core/Symbols.hpp"
+#include "util/Utf8Io.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -30,7 +31,7 @@ void SymbolTable::finalize() {
 }
 
 bool SymbolTable::load(const std::string& path, uint32_t baseOffset, uint32_t addressMask) {
-    std::ifstream f(path, std::ios::binary);
+    std::ifstream f(neost::u8::path(path), std::ios::binary);
     if (!f) return false;
     // ⚠ On ne vide PAS ici : un parsing qui échoue détruirait une table valide sans que
     // l'appelant (la GUI ignore le retour) puisse le dire. On charge dans une table
@@ -54,7 +55,7 @@ bool SymbolTable::load(const std::string& path, uint32_t baseOffset, uint32_t ad
 // préfixe 0x) et le DERNIER token comme nom (le type au milieu, s'il existe, est ignoré).
 // Lignes vides ignorées. '#' ou ';' en début de token introduit un commentaire.
 bool SymbolTable::loadSymText(const std::string& path) {
-    std::ifstream f(path);
+    std::ifstream f(neost::u8::path(path));
     if (!f) return false;
     std::string line;
     size_t added = 0;
@@ -90,7 +91,7 @@ bool SymbolTable::loadSymText(const std::string& path) {
 // 8 o nom (complété d'espaces), 2 o type, 4 o valeur. Extension GST : quand
 // (type & 0x0048) == 0x0048, l'entrée SUIVANTE (14 o) prolonge le nom.
 bool SymbolTable::loadTosProgram(const std::string& path, uint32_t base) {
-    std::ifstream f(path, std::ios::binary | std::ios::ate);
+    std::ifstream f(neost::u8::path(path), std::ios::binary | std::ios::ate);
     if (!f) return false;
     const std::streamoff sz = f.tellg();
     if (sz < 28) return false;

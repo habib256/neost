@@ -16,6 +16,7 @@
 #include <cstdio>
 #include <cstring>
 #include <vector>
+#include "util/Utf8Io.hpp"
 
 namespace neost::unknowns {
 
@@ -50,7 +51,7 @@ inline const char* repoPath(const char* file) {
 // JSON minimal, un site par ligne. Les identifiants sont des littéraux du code
 // (snake_case, points) : rien à échapper.
 inline bool writeReport(const char* path) {
-    std::FILE* f = std::fopen(path, "w");
+    std::FILE* f = neost::u8::fopen(path, "w");
     if (!f) return false;
     std::fputs("{\"sites\": [", f);
     bool first = true;

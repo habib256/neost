@@ -11,6 +11,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "libretro/InputMap.hpp"
+#include "util/Utf8Io.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -299,8 +300,12 @@ Bind defaultBind(unsigned port, unsigned btn, Dev dev) {
 
 std::string normalizeName(const std::string& s) {
     std::string out;
-    for (char c : s)
-        if (std::isalnum(static_cast<unsigned char>(c))) out += char(std::tolower(static_cast<unsigned char>(c)));
+    // ASCII seul, sans la locale du frontend (cf. asciiAlnum, neost_libretro.cpp) : le
+    // même nom donne le même profil sur tous les hôtes d'une partie en réseau.
+    for (char c : s) {
+        if (c >= 'A' && c <= 'Z') out += char(c - 'A' + 'a');
+        else if ((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9')) out += c;
+    }
     return out;
 }
 
@@ -362,7 +367,7 @@ void parseProfiles(const std::string& text, const char* origin, std::vector<Prof
             continue;
         }
         std::string key = trim(line.substr(0, eq)), val = trim(line.substr(eq + 1));
-        for (char& c : key) c = char(std::tolower(static_cast<unsigned char>(c)));
+        for (char& c : key) if (c >= 'A' && c <= 'Z') c = char(c - 'A' + 'a');
         if (key == "match") {
             std::stringstream ss(val);
             std::string item;
@@ -429,7 +434,7 @@ std::optional<uint32_t> crc32File(const std::string& path) {
         }
         return values;
     }();
-    std::ifstream f(path, std::ios::binary);
+    std::ifstream f(neost::u8::path(path), std::ios::binary);
     if (!f) return std::nullopt;
     uint32_t crc = 0xFFFFFFFFu;
     char buf[65536];
@@ -763,7 +768,7 @@ void loadProfiles(const std::string& systemNeostDir) {
     // Le fichier du dossier système passe d'abord : l'utilisateur corrige la table livrée.
     if (!systemNeostDir.empty()) {
         const std::string path = systemNeostDir + "/input_profiles.txt";
-        std::ifstream f(path);
+        std::ifstream f(neost::u8::path(path));
         if (f) {
             const std::string text((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
             parseProfiles(text, path.c_str(), g_profiles);
@@ -948,8 +953,12 @@ Frame step(const PadState pads[kPorts]) {
             f.mouseL |= fire;
             break;
         case Dev::Parallel:
-            f.parallel = true;
-            f.par[p - 2] |= joy;
+            // Ports 3 et 4 seuls (setPortDevice) ; la borne rassure aussi GCC 16
+            // (-Wstringop-overflow, compilation MinGW du buildbot).
+            if (p >= 2 && p - 2 < std::size(f.par)) {
+                f.parallel = true;
+                f.par[p - 2] |= joy;
+            }
             break;
         default: break;
         }

@@ -10,6 +10,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "io/CdImage.hpp"
+#include "util/Utf8Io.hpp"
 
 #include "util/Log.hpp"
 
@@ -123,7 +124,7 @@ bool CdImage::openIso(const std::string& path) {
         return fail("invalid ISO image (empty, not a multiple of 2048 bytes, or 4 GB and over)");
     if (size / kUser > kMaxLba) return fail("ISO image longer than 99 minutes");
     File f;
-    f.fp = std::fopen(path.c_str(), "rb");
+    f.fp = neost::u8::fopen(path.c_str(), "rb");
     if (!f.fp) return fail("cannot open " + path);
     f.path = path;
     f.size = size;
@@ -141,7 +142,7 @@ bool CdImage::openIso(const std::string& path) {
 }
 
 bool CdImage::openCue(const std::string& path) {
-    std::ifstream in(path);
+    std::ifstream in(neost::u8::path(path));
     if (!in) return fail("cannot open " + path);
     const std::filesystem::path dir = std::filesystem::path(path).parent_path();
 
@@ -257,7 +258,7 @@ bool CdImage::openCue(const std::string& path) {
     for (const PFile& pf : pfiles) {
         File f;
         f.path = pf.path;
-        f.fp = std::fopen(pf.path.c_str(), "rb");
+        f.fp = neost::u8::fopen(pf.path.c_str(), "rb");
         if (!f.fp) return fail("cannot open " + pf.path);
         files_.push_back(f);
         File& g = files_.back();

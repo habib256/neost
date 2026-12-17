@@ -1,5 +1,6 @@
 // FirmwareCatalog — voir FirmwareCatalog.hpp.
 #include "core/FirmwareCatalog.hpp"
+#include "util/Utf8Io.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -88,7 +89,7 @@ RomImage inspectRom(const std::string& path) {
     RomImage r;
     r.path = path;
     r.name = std::filesystem::path(path).filename().string();
-    std::ifstream f(path, std::ios::binary);
+    std::ifstream f(neost::u8::path(path), std::ios::binary);
     const std::vector<char> data((std::istreambuf_iterator<char>(f)), {});
     const auto* bytes = reinterpret_cast<const uint8_t*>(data.data());
     if (!readTosInfo(bytes, data.size(), r.tos)) return r;

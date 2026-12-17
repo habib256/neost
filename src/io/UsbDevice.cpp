@@ -1,4 +1,5 @@
 #include "io/UsbDevice.hpp"
+#include "util/Utf8Io.hpp"
 #include <algorithm>
 #include <cstring>
 #include <limits>
@@ -46,8 +47,8 @@ bool UsbDevice::attach(Kind kind, const std::string& image, bool readOnly) {
     uint32_t blocks = 0;
     if (kind == Kind::Storage) {
         if (image.empty()) return false;
-        if (!readOnly) fp = std::fopen(image.c_str(), "r+b");
-        if (!fp) { fp = std::fopen(image.c_str(), "rb"); readOnly = true; }
+        if (!readOnly) fp = neost::u8::fopen(image.c_str(), "r+b");
+        if (!fp) { fp = neost::u8::fopen(image.c_str(), "rb"); readOnly = true; }
         if (!fp) return false;
         const bool seekOk = fseeko(fp, 0, SEEK_END) == 0;
         const auto size = ftello(fp);

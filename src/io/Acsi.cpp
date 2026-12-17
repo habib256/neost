@@ -9,6 +9,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "io/Acsi.hpp"
+#include "util/Utf8Io.hpp"
 #include "util/ImageKey.hpp"
 #include "util/Log.hpp"
 
@@ -91,8 +92,8 @@ bool Acsi::replaceImage(int target, std::string path) {
         return false;
     }
     bool ro = false;
-    FILE* fp = fopen(path.c_str(), "rb+");
-    if (!fp) { fp = fopen(path.c_str(), "rb"); ro = true; }
+    FILE* fp = neost::u8::fopen(path.c_str(), "rb+");
+    if (!fp) { fp = neost::u8::fopen(path.c_str(), "rb"); ro = true; }
     if (!fp) {
         neost::log::err("[acsi] cannot open: %s\n", path.c_str());
         return false;
@@ -146,7 +147,7 @@ bool Acsi::setOverlayOrigin(int target, const std::string& origin) {
     if (origin != d.path) {
         std::error_code ec;
         if (std::filesystem::file_size(origin, ec) != uint64_t(d.hdSize) * kSector || ec) return false;
-        FILE* f = fopen(origin.c_str(), "rb");
+        FILE* f = neost::u8::fopen(origin.c_str(), "rb");
         if (!f) return false;
         constexpr uint32_t kChunk = 2048;                        // secteurs : 1 Mo
         std::vector<uint8_t> a(std::size_t(kChunk) * kSector), b(a.size());

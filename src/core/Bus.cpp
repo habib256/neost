@@ -4,6 +4,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "core/Bus.hpp"
+#include "util/Utf8Io.hpp"
 #include "util/Unknowns.hpp"   // NEOST_F : passages dans les chemins [F]
 #include "util/Log.hpp"
 #include "core/Scheduler.hpp"
@@ -202,7 +203,7 @@ void Bus::peripheralReset() {
 }
 
 bool Bus::loadTos(const std::string& path, MachineType targetMachine) {
-    std::ifstream f(path, std::ios::binary | std::ios::ate);
+    std::ifstream f(neost::u8::path(path), std::ios::binary | std::ios::ate);
     if (!f) {
         neost::log::err("[Bus] TOS not found: %s\n", path.c_str());
         return false;
@@ -267,7 +268,7 @@ bool Bus::loadTosImage(std::vector<uint8_t> img, MachineType targetMachine, cons
 }
 
 bool Bus::loadCart(const std::string& path) {
-    std::ifstream f(path, std::ios::binary | std::ios::ate);
+    std::ifstream f(neost::u8::path(path), std::ios::binary | std::ios::ate);
     if (!f) {
         neost::log::err("[Bus] cartridge not found: %s\n", path.c_str());
         return false;

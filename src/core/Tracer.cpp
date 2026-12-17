@@ -4,6 +4,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "core/Tracer.hpp"
+#include "util/Utf8Io.hpp"
 #include "core/Cpu68k.hpp"
 #include <cstdlib>                      // std::getenv (cycle column opt-in)
 
@@ -13,7 +14,7 @@ bool Tracer::open(const std::string& path) {
         f_ = stdout;
         ownsFile_ = false;
     } else {
-        f_ = std::fopen(path.c_str(), "w");
+        f_ = neost::u8::fopen(path.c_str(), "w");
         ownsFile_ = (f_ != nullptr);
     }
     count_ = 0;

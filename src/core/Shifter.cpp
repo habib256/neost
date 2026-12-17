@@ -4,6 +4,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "core/ShifterInternal.hpp"
+#include "util/Utf8Io.hpp"
 #include "core/BitmapView.hpp"
 #include "util/Unknowns.hpp"   // NEOST_F : passages dans les chemins [F]
 #include "util/Log.hpp"
@@ -1101,7 +1102,7 @@ void Shifter::finishFrame() {
         // précédent (sinon les en-têtes « frame 0.. » de plusieurs sessions se
         // concaténaient et le diff multi-trames se synchronisait sur le run périmé).
         static bool palTraceFresh = true;
-        if (FILE* tf = std::fopen(palTrace, (palTraceAll && !palTraceFresh) ? "a" : "w")) {
+        if (FILE* tf = neost::u8::fopen(palTrace, (palTraceAll && !palTraceFresh) ? "a" : "w")) {
             palTraceFresh = false;
             if (palTraceAll) std::fprintf(tf, "frame %ld\n", palTraceFrame);
             const Geometry gg = geometry();
@@ -1392,7 +1393,7 @@ void Shifter::renderGlueFrame() {
     static const char* spcTrace = std::getenv("NEOST_SPEC512_TRACE");
     if (spcTrace && spec512Active_) {
         const Geometry gg = geometry();
-        if (FILE* tf = std::fopen(spcTrace, "w")) {
+        if (FILE* tf = neost::u8::fopen(spcTrace, "w")) {
             for (const auto& w : colorWrites_)
                 std::fprintf(tf, "line %d cyc=%d idx=%d col=%03x pc=%06x\n",
                              static_cast<int>(w.frameCycle / gg.cyclesPerLine),

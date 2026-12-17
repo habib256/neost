@@ -4,6 +4,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "io/GemdosContent.hpp"
+#include "util/Utf8Io.hpp"
 
 #include <algorithm>
 #include <cstring>
@@ -47,7 +48,7 @@ public:
     Reader(std::FILE* fp, const std::string& path) {
 #if defined(_WIN32)
         (void)fp;
-        own_ = std::fopen(path.c_str(), "rb");
+        own_ = neost::u8::fopen(path.c_str(), "rb");
 #else
         (void)path;
         fd_ = fp ? fileno(fp) : -1;
@@ -86,7 +87,7 @@ GemdosContent::Meta GemdosContent::metaOf(const std::string& path) {
     struct stat st {};
     std::error_code ec;
     const auto time = std::filesystem::last_write_time(path, ec);
-    if (ec || stat(path.c_str(), &st) != 0) return m;
+    if (ec || neost::u8::stat(path.c_str(), &st) != 0) return m;
     m.ok = true;
     m.dev = uint64_t(st.st_dev); m.ino = uint64_t(st.st_ino); m.size = int64_t(st.st_size);
     m.mtime = int64_t(time.time_since_epoch().count());

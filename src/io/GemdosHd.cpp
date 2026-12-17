@@ -15,6 +15,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "io/GemdosHd.hpp"
+#include "util/Utf8Io.hpp"
 #include "util/Log.hpp"
 #include "core/Bus.hpp"
 #include "util/HostPath.hpp"
@@ -75,15 +76,11 @@
 #ifndef S_IRWXU
 #define S_IRWXU (S_IRUSR | S_IWUSR | S_IXUSR)
 #endif
-// MinGW : mkdir() ne prend PAS de mode (Windows n'a pas de bits POSIX), et les
-// constantes de access() s'appellent autrement. On ramène les deux à la forme
-// POSIX pour que le corps du fichier reste écrit une seule fois.
-// ⚠ ORDRE : les en-têtes DOIVENT venir avant le #define — <direct.h> déclare
-// lui-même `int mkdir(const char*)`, et la macro le réécrirait en plein milieu
-// de sa propre déclaration (« macro 'mkdir' requires 2 arguments »).
-#include <direct.h>            // _mkdir, _rmdir, _getcwd, et son mkdir() 1 argument
+// MinGW : les constantes de access() s'appellent autrement ; on les ramène à la forme
+// POSIX. Les appels de fichiers passent par neost::u8 (util/Utf8Io.hpp), qui prend les
+// variantes larges du CRT (_wmkdir, _waccess…) : chemins UTF-8, et mkdir sans mode.
+#include <direct.h>            // _getcwd
 #include <io.h>                // _access
-#define mkdir(p, m) _mkdir(p)
 #ifndef F_OK
 #define F_OK 0
 #endif
@@ -231,14 +228,14 @@ time_t tos2Time(uint16_t tw, uint16_t dw) {
 uint8_t convertAttribute(mode_t mode, const char* path) {
     uint8_t a = 0;
     if (S_ISDIR(mode)) a |= FA_DIR;
-    if (!(mode & S_IWUSR) || access(path, W_OK) != 0) a |= FA_READONLY;
+    if (!(mode & S_IWUSR) || neost::u8::access(path, W_OK) != 0) a |= FA_READONLY;
     return a;
 }
 
 // Fichier hôte portant l'attribut GEMDOS « lecture seule » (pas un dossier, non inscriptible).
 static bool hostFileReadOnly(const std::string& host) {
     struct stat st;
-    if (stat(host.c_str(), &st) != 0 || S_ISDIR(st.st_mode)) return false;
+    if (neost::u8::stat(host.c_str(), &st) != 0 || S_ISDIR(st.st_mode)) return false;
     return (convertAttribute(st.st_mode, host.c_str()) & FA_READONLY) != 0;
 }
 
@@ -386,7 +383,7 @@ void addSlash(std::string& s) {
 }
 bool dirExists(const std::string& p) {
     struct stat b;
-    return stat(p.c_str(), &b) == 0 && S_ISDIR(b.st_mode);
+    return neost::u8::stat(p.c_str(), &b) == 0 && S_ISDIR(b.st_mode);
 }
 const char* baseName(const char* path) {
     const char* b = strrchr(path, PATHSEP);
@@ -586,12 +583,12 @@ static inline void setD0(Cpu68k& cpu, int32_t v) { cpu.setReg(0, (uint32_t)v); }
 //  Initialisation des lecteurs (port de GemDOS_InitDrives + helpers)
 // -----------------------------------------------------------------------------
 static bool hostDriveFolderExists(std::string& path, int drive) {
-    if (access(path.c_str(), F_OK) != 0) {           // essaye la lettre en minuscule
+    if (neost::u8::access(path.c_str(), F_OK) != 0) {           // essaye la lettre en minuscule
         if (!path.empty()) path.back() = (char)tolower((unsigned char)path.back());
     }
-    if (drive > 1 && access(path.c_str(), F_OK) == 0) {
+    if (drive > 1 && neost::u8::access(path.c_str(), F_OK) == 0) {
         struct stat st;
-        if (stat(path.c_str(), &st) == 0 && S_ISDIR(st.st_mode)) return true;
+        if (neost::u8::stat(path.c_str(), &st) == 0 && S_ISDIR(st.st_mode)) return true;
     }
     return false;
 }
@@ -599,14 +596,13 @@ static bool hostDriveFolderExists(std::string& path, int drive) {
 // Détermine le nombre max de partitions (GemDOS_DetermineMaxPartitions).
 static bool determineMaxPartitions(const std::string& dir, int& maxDrives) {
     maxDrives = 0;
-    DIR* d = opendir(dir.c_str());
+    neost::u8::Dir d(dir);
     if (!d) {
         neost::log::err("[gemdos] cannot access: %s\n", dir.c_str());
         return false;
     }
     int last = 0;
-    while (const auto* entry = readdir(d)) {
-        const char* name = entry->d_name;
+    while (const char* name = d.next()) {
         if (!name[0] || name[0] == '.') continue;
         const char letter = (char)toupper((unsigned char)name[0]);
         // Un fichier ordinaire d'une lettre fait partie d'un lecteur simple.
@@ -616,7 +612,6 @@ static bool determineMaxPartitions(const std::string& dir, int& maxDrives) {
         }
         last = std::max(last, letter - 'C' + 1);
     }
-    closedir(d);
     maxDrives = last ? last : 1;  // dossier vide ou ne contenant que des fichiers cachés
     return last > 0;
 }
@@ -746,11 +741,11 @@ int GemdosHd::closeFileHandle(int i, bool guestClose) {
         if (fh.written) setExtraAttr(fh.actualName, extraAttrOf(fh.actualName) | FA_ARCHIVE);
         if (fh.datimeSet && !hostTime_ && !writeProtect_) {
             struct stat st;
-            if (stat(fh.actualName.c_str(), &st) == 0) {
+            if (neost::u8::stat(fh.actualName.c_str(), &st) == 0) {
                 struct utimbuf tb;
                 tb.actime = st.st_atime;
                 tb.modtime = tos2Time(fh.datime[0], fh.datime[1]);
-                utime(fh.actualName.c_str(), &tb);
+                neost::u8::utime(fh.actualName.c_str(), &tb);
             }
         }
     }
@@ -1250,15 +1245,13 @@ void GemdosHd::renameHostEntry(const std::string& from, const std::string& to, u
 // -----------------------------------------------------------------------------
 std::vector<std::pair<std::string, std::string>> GemdosHd::atariNames(const std::string& dir) {
     std::vector<std::pair<std::string, std::string>> out;   // (hôte, Atari)
-    DIR* dp = opendir(dir.c_str());
+    neost::u8::Dir dp(dir);
     if (!dp) return out;
-    struct dirent* e;
-    while ((e = readdir(dp))) {
-        std::string n = neost::hostpath::precomposeUtf8(e->d_name);
+    while (const char* entry = dp.next()) {
+        std::string n = neost::hostpath::precomposeUtf8(entry);
         if (n == "." || n == "..") continue;
         out.emplace_back(n, host2atari(n));
     }
-    closedir(dp);
     auto upper = [](std::string s) { for (char& c : s) c = (char)toupper((unsigned char)c); return s; };
     // Nom hôte déjà valide en 8.3 (au sens de host2atari) d'abord, puis ordre des octets :
     // le résultat ne dépend pas de l'ordre de readdir, donc pas du système de fichiers.
@@ -1330,22 +1323,20 @@ int GemdosHd::fileName2HardDriveID(const std::string& name) {
 // -----------------------------------------------------------------------------
 std::string GemdosHd::matchHostDirEntry(const std::string& path, const std::string& name,
                                         bool pattern, bool onlyInvalid) {
-    DIR* dir = opendir(path.c_str());
+    neost::u8::Dir dir(path);
     if (!dir) return "";
     std::string match, folded;
     int nfolded = 0;
-    struct dirent* e;
-    while ((e = readdir(dir))) {
+    while (const char* entry = dir.next()) {
         // macOS rend les noms en forme DÉCOMPOSÉE (NFD) : on recompose AVANT de
         // comparer, et on retient le nom RECOMPOSÉ (≙ [D] gemdos.c:1201 @ f0736b24 et 1214, qui
         // convertit d_name sur place puis le strdup). Sans ça, un fichier accentué
         // du lecteur GEMDOS est introuvable depuis le TOS. Nul sur Linux.
-        const std::string dnBuf = neost::hostpath::precomposeUtf8(e->d_name);
+        const std::string dnBuf = neost::hostpath::precomposeUtf8(entry);
         const char* dn = dnBuf.c_str();
         if (pattern) { if (fsfirst_match(name.c_str(), dn, /*subdir=*/false, onlyInvalid)) { match = dn; break; } }
         else if (strcasecmp(name.c_str(), dn) == 0 && !nfolded++) folded = dn;
     }
-    closedir(dir);
     // Sans masque, un seul nom hôte égal à la casse près : c'est lui. Plusieurs (« abc.txt »
     // et « ABC.TXT » sur un système de fichiers sensible à la casse) : aucun ici, la passe
     // ALIAS d'addPathComponent tranche comme Fsfirst les a nommés (atariNames : le premier
@@ -1718,7 +1709,7 @@ bool GemdosHd::gemMkDir(uint32_t p) {
     std::string host; createHostFileName(drive, name, host);
     if (jokerTaken(name, host)) { setD0(cpu_, GEMDOS_EACCDN); return true; }
     const ParentDirTime keep(host, !hostTime_);
-    if (mkdir(host.c_str(), 0755) == 0) {
+    if (neost::u8::mkdir(host.c_str(), 0755) == 0) {
         // Date du dossier créé : l'heure GEMDOS de la machine émulée, comme un Fcreate
         // (cf. gemCreate, emulatedNow) — l'hôte posait la sienne. [C] EmuTOS fsdir.c
         // xmkdir @ 5679730f (entrée datée de current_time/current_date) ; TOS 1.00 à
@@ -1727,7 +1718,7 @@ bool GemdosHd::gemMkDir(uint32_t p) {
         time_t created;
         if (!hostTime_ && emulatedNow(created)) {
             struct utimbuf tb; tb.actime = created; tb.modtime = created;
-            utime(host.c_str(), &tb);
+            neost::u8::utime(host.c_str(), &tb);
         }
         setD0(cpu_, GEMDOS_EOK);
     }
@@ -1743,7 +1734,7 @@ bool GemdosHd::gemRmDir(uint32_t p) {
     if (writeProtect_) { setD0(cpu_, GEMDOS_EWRPRO); return true; }
     std::string host; createHostFileName(drive, name, host);
     const ParentDirTime keep(host, !hostTime_);
-    if (rmdir(host.c_str()) == 0) setD0(cpu_, GEMDOS_EOK);
+    if (neost::u8::rmdir(host.c_str()) == 0) setD0(cpu_, GEMDOS_EOK);
     else setD0(cpu_, errno2gemdos(errno, true));
     return true;
 }
@@ -1766,12 +1757,12 @@ bool GemdosHd::gemChDir(uint32_t p) {
 
     std::string host; createHostFileName(drive, name, host);
     cleanFileName(host);
-    if (access(host.c_str(), F_OK) != 0) { setD0(cpu_, GEMDOS_EPTHNF); return true; }
+    if (neost::u8::access(host.c_str(), F_OK) != 0) { setD0(cpu_, GEMDOS_EPTHNF); return true; }
     // Dsetpath sur un FICHIER : EPTHNF (−34). [C] TOS 1.04, 2.06 et EmuTOS exécutés ; on
     // rendait 0 et le « dossier » courant devenait un fichier (casse le test « est-ce un
     // dossier ? » par Dsetpath).
     { struct stat dst;
-      if (stat(host.c_str(), &dst) != 0 || !S_ISDIR(dst.st_mode)) { setD0(cpu_, GEMDOS_EPTHNF); return true; } }
+      if (neost::u8::stat(host.c_str(), &dst) != 0 || !S_ISDIR(dst.st_mode)) { setD0(cpu_, GEMDOS_EPTHNF); return true; } }
     addSlash(host);
     makeAbsoluteName(host);
 
@@ -1826,7 +1817,7 @@ bool GemdosHd::gemCreate(uint32_t p) {
     // réussi : un échec (dossier absent, droits) ne détruit rien.
     bool replaces = false;
     { struct stat st;
-      if (stat(host.c_str(), &st) == 0 && !S_ISDIR(st.st_mode) && !hostFileReadOnly(host)) {
+      if (neost::u8::stat(host.c_str(), &st) == 0 && !S_ISDIR(st.st_mode) && !hostFileReadOnly(host)) {
           if (openByOther(host)) { setD0(cpu_, GEMDOS_EACCDN); return true; }
           replaces = true;
       } }
@@ -1834,7 +1825,7 @@ bool GemdosHd::gemCreate(uint32_t p) {
     if (replaces) markDeleted(host);   // cf. gemFDelete : fermer avant de tronquer
 #endif
 
-    fileHandles_[idx].fp = fopen(host.c_str(), "wb+");
+    fileHandles_[idx].fp = neost::u8::fopen(host.c_str(), "wb+");
     if (fileHandles_[idx].fp) {
         content_.replaced(host);
 #if !defined(_WIN32)
@@ -1849,12 +1840,12 @@ bool GemdosHd::gemCreate(uint32_t p) {
         time_t created;
         if (!hostTime_ && emulatedNow(created)) {
             struct utimbuf tb; tb.actime = created; tb.modtime = created;
-            utime(host.c_str(), &tb);
+            neost::u8::utime(host.c_str(), &tb);
         }
         fileHandles_[idx].readOnly = false;
         if (mode & FA_READONLY) {
             fileHandles_[idx].readOnly = true;
-            chmod(host.c_str(), S_IRUSR | S_IRGRP | S_IROTH);
+            neost::u8::chmod(host.c_str(), S_IRUSR | S_IRGRP | S_IROTH);
         }
         fileHandles_[idx].used = true;
         std::strcpy(fileHandles_[idx].mode, "wb+");
@@ -1911,7 +1902,7 @@ bool GemdosHd::gemOpen(uint32_t p) {
     // fsopnclo.c ixopen @ 5679730f ; TOS 1.04, 1.62, 2.06 et EmuTOS exécutés, banc
     // A/B). fopen() rendait EISDIR → EACCDN, comme [D] Hatari : écart voulu.
     { struct stat st;
-      if (stat(host.c_str(), &st) == 0 && S_ISDIR(st.st_mode)) { setD0(cpu_, GEMDOS_EFILNF); return true; } }
+      if (neost::u8::stat(host.c_str(), &st) == 0 && S_ISDIR(st.st_mode)) { setD0(cpu_, GEMDOS_EFILNF); return true; } }
     // [C] TOS 1.04, TOS 2.06 et EmuTOS exécutés (même programme depuis une disquette .st, vrai GEMDOS) : ouvrir en écriture (mode 1
     //     ou 2) un fichier en lecture seule échoue À L'OUVERTURE par EACCDN. On rendait un
     //     handle dont chaque Fwrite échouait ensuite. Le lecteur protégé en bloc
@@ -1921,14 +1912,14 @@ bool GemdosHd::gemOpen(uint32_t p) {
     }
     const char* modeStr;
     if (writeProtect_ ||
-        (access(host.c_str(), F_OK) == 0 && access(host.c_str(), W_OK) != 0)) {
+        (neost::u8::access(host.c_str(), F_OK) == 0 && neost::u8::access(host.c_str(), W_OK) != 0)) {
         modeStr = "rb";
         fileHandles_[idx].readOnly = true;
     } else {
         modeStr = "rb+";
         fileHandles_[idx].readOnly = (mode == 0);
     }
-    fileHandles_[idx].fp = fopen(host.c_str(), modeStr);
+    fileHandles_[idx].fp = neost::u8::fopen(host.c_str(), modeStr);
 
     if (fileHandles_[idx].fp) {
         fileHandles_[idx].used = true;
@@ -2098,14 +2089,14 @@ bool GemdosHd::gemFDelete(uint32_t p) {
     // [C] EmuTOS fsopnclo.c ixunlink @ 5679730f ; TOS 1.04, 1.62, 2.06 et EmuTOS
     // exécutés (banc A/B). [D] Hatari rend l'errno d'unlink (EACCDN) : écart voulu.
     { struct stat st;
-      if (stat(host.c_str(), &st) == 0 && S_ISDIR(st.st_mode)) { setD0(cpu_, GEMDOS_EFILNF); return true; } }
+      if (neost::u8::stat(host.c_str(), &st) == 0 && S_ISDIR(st.st_mode)) { setD0(cpu_, GEMDOS_EFILNF); return true; } }
     if (openByOther(host)) { setD0(cpu_, GEMDOS_EACCDN); return true; }
     const ParentDirTime keep(host, !hostTime_);
 #if defined(_WIN32)
     markDeleted(host);                 // Windows ne détruit pas un fichier encore ouvert
-    const bool gone = unlink(host.c_str()) == 0;
+    const bool gone = neost::u8::unlink(host.c_str()) == 0;
 #else
-    const bool gone = unlink(host.c_str()) == 0;
+    const bool gone = neost::u8::unlink(host.c_str()) == 0;
     if (gone) markDeleted(host);
 #endif
     if (gone) { content_.replaced(host); setExtraAttr(host, 0); setD0(cpu_, GEMDOS_EOK); }
@@ -2156,7 +2147,7 @@ bool GemdosHd::gemFattrib(uint32_t p) {
     std::string host; createHostFileName(drive, name, host);
     if (isVolumeLabel(attrib)) { setD0(cpu_, GEMDOS_EFILNF); return true; }
     struct stat st;
-    if (stat(host.c_str(), &st) != 0) {
+    if (neost::u8::stat(host.c_str(), &st) != 0) {
         // Dossier absent : EFILNF chez Atari (TOS 1.04, 2.06 exécutés), EPTHNF chez
         // EmuTOS ([C] fsdir.c xchmod @ 5679730f, findit échoue ; exécuté).
         setD0(cpu_, romIsEmuTos() && filePathMissing(host) ? GEMDOS_EPTHNF : GEMDOS_EFILNF);
@@ -2178,7 +2169,7 @@ bool GemdosHd::gemFattrib(uint32_t p) {
     mode &= S_IRWXU | S_IRWXG | S_IRWXO;
     if (attrib & FA_READONLY) mode &= ~(mode_t)(S_IWUSR | S_IWGRP | S_IWOTH);
     else mode |= S_IWUSR;
-    if (chmod(host.c_str(), mode) == 0) {
+    if (neost::u8::chmod(host.c_str(), mode) == 0) {
         // Caché, système et archive : retenus pour la session (cf. extraAttr_).
         setExtraAttr(host, (uint8_t)attrib);
         setD0(cpu_, attrib);
@@ -2313,7 +2304,7 @@ GemdosHd::DtaResult GemdosHd::populateDTA(InternalDta& iDTA, const std::string& 
                                           const std::string& atari, uint32_t dtaGemdos) {
     std::string tempstr = iDTA.path + std::string(1, PATHSEP) + fname;
     struct stat st;
-    if (stat(tempstr.c_str(), &st) != 0)
+    if (neost::u8::stat(tempstr.c_str(), &st) != 0)
         return errno == ENOENT ? DtaResult::Skip : DtaResult::Error;
 
     int nFileAttr = convertAttribute(st.st_mode, tempstr.c_str());
@@ -2434,16 +2425,14 @@ bool GemdosHd::gemSFirst(uint32_t p) {
     }
     dtas_[useidx].path = dirPath;
 
-    DIR* dir = opendir(dirPath.c_str());
+    neost::u8::Dir dir(dirPath);
     if (!dir) { setD0(cpu_, GEMDOS_EPTHNF); return true; }
 
     std::string mask = baseName(host.c_str());
     std::vector<std::string> all;
-    struct dirent* e;
     // Recomposition NFD → NFC comme ci-dessus (≙ [D] gemdos.c:3182 @ f0736b24) : le listing Fsfirst
     // doit rendre le même nom que celui que matchHostDirEntry saura retrouver.
-    while ((e = readdir(dir))) all.push_back(neost::hostpath::precomposeUtf8(e->d_name));
-    closedir(dir);
+    while (const char* entry = dir.next()) all.push_back(neost::hostpath::precomposeUtf8(entry));
     std::sort(all.begin(), all.end());
 
     // fsfirst_dirname / GemDOS_SFirst : seuls les sous-dossiers possèdent
@@ -2494,11 +2483,11 @@ bool GemdosHd::gemRename(uint32_t p) {
         // [D] Hatari rend l'errno de rename (EXDEV → ERROR) ou laisse le TOS : écart voulu.
         if (newDrive != -1 && romIsEmuTos()) {          // EmuTOS : destination d'abord
             std::string newHost; createHostFileName(newDrive, newName, newHost);
-            if (access(newHost.c_str(), F_OK) == 0) { setD0(cpu_, GEMDOS_EACCDN); return true; }
+            if (neost::u8::access(newHost.c_str(), F_OK) == 0) { setD0(cpu_, GEMDOS_EACCDN); return true; }
         }
         if (oldDrive != -1) {
             std::string oldHost; createHostFileName(oldDrive, oldName, oldHost);
-            if (access(oldHost.c_str(), F_OK) != 0) {
+            if (neost::u8::access(oldHost.c_str(), F_OK) != 0) {
                 setD0(cpu_, filePathMissing(oldHost) ? GEMDOS_EPTHNF : GEMDOS_EFILNF); return true;
             }
             if (hostFileReadOnly(oldHost)) { setD0(cpu_, GEMDOS_EACCDN); return true; }
@@ -2513,22 +2502,22 @@ bool GemdosHd::gemRename(uint32_t p) {
     // EmuTOS teste la DESTINATION d'abord : existante → EACCDN, même si la source
     // manque ([C] EmuTOS fsdir.c xrename @ 5679730f ; exécuté). Atari TOS rend alors
     // EFILNF (TOS 1.04, 2.06 exécutés, banc A/B).
-    if (romIsEmuTos() && (access(newHost.c_str(), F_OK) == 0 || jokerTaken(newName, newHost))) {
+    if (romIsEmuTos() && (neost::u8::access(newHost.c_str(), F_OK) == 0 || jokerTaken(newName, newHost))) {
         setD0(cpu_, GEMDOS_EACCDN); return true;
     }
     // Source en lecture seule : EACCDN, comme Fdelete (même source [C]).
     if (hostFileReadOnly(oldHost)) { setD0(cpu_, GEMDOS_EACCDN); return true; }
-    const bool sourceExists = access(oldHost.c_str(), F_OK) == 0;
-    if (sourceExists && (access(newHost.c_str(), F_OK) == 0 || jokerTaken(newName, newHost)))
+    const bool sourceExists = neost::u8::access(oldHost.c_str(), F_OK) == 0;
+    if (sourceExists && (neost::u8::access(newHost.c_str(), F_OK) == 0 || jokerTaken(newName, newHost)))
         setD0(cpu_, GEMDOS_EACCDN);
     else if (sourceExists && filePathMissing(newHost))
         setD0(cpu_, GEMDOS_EPTHNF);   // [C] TOS 1.04, 2.06 et EmuTOS (banc A/B, $162)
     else {
         struct stat src {};
-        const bool isDir = stat(oldHost.c_str(), &src) == 0 && S_ISDIR(src.st_mode);
+        const bool isDir = neost::u8::stat(oldHost.c_str(), &src) == 0 && S_ISDIR(src.st_mode);
         const uint8_t bits = isDir ? 0 : extraAttrOf(oldHost);   // avant que la source disparaisse
         const ParentDirTime keepOld(oldHost, !hostTime_), keepNew(newHost, !hostTime_);
-        if (rename(oldHost.c_str(), newHost.c_str()) == 0) {
+        if (neost::u8::rename(oldHost.c_str(), newHost.c_str()) == 0) {
             content_.replacedAll();
             renameHostEntry(oldHost, newHost, bits, isDir);
             setD0(cpu_, GEMDOS_EOK);
@@ -2554,9 +2543,9 @@ bool GemdosHd::gemGSDToF(uint32_t p) {
         const GemdosContent::GuestEdit edit(content_, fileHandles_[handle].actualName);
         fflush(fileHandles_[handle].fp);
         tb.modtime = tos2Time(tw, dw);
-        if (stat(fileHandles_[handle].actualName.c_str(), &fs) != 0) { setD0(cpu_, GEMDOS_EACCDN); return true; }
+        if (neost::u8::stat(fileHandles_[handle].actualName.c_str(), &fs) != 0) { setD0(cpu_, GEMDOS_EACCDN); return true; }
         tb.actime = fs.st_atime;
-        if (utime(fileHandles_[handle].actualName.c_str(), &tb) == 0) {
+        if (neost::u8::utime(fileHandles_[handle].actualName.c_str(), &tb) == 0) {
             // Retenue jusqu'à la fermeture, où closeFileHandle la repose : un Fwrite
             // postérieur ne doit pas l'effacer (cf. FileHandle::datime).
             fileHandles_[handle].datimeSet = true;
@@ -2570,7 +2559,7 @@ bool GemdosHd::gemGSDToF(uint32_t p) {
     }
 
     struct stat fs;
-    if (stat(fileHandles_[handle].actualName.c_str(), &fs) == 0) {
+    if (neost::u8::stat(fileHandles_[handle].actualName.c_str(), &fs) == 0) {
         uint16_t tw, dw; dateTime2Tos(fs.st_mtime, tw, dw);
         if (fileHandles_[handle].datimeSet) { tw = fileHandles_[handle].datime[0]; dw = fileHandles_[handle].datime[1]; }
         if (checkArea(buffer, 4, false)) {
@@ -2621,7 +2610,7 @@ int GemdosHd::gemPexec(uint32_t p) {
     if (drive == -1) return false;
 
     std::string host; createHostFileName(drive, name, host);
-    FILE* fh = fopen(host.c_str(), "rb");
+    FILE* fh = neost::u8::fopen(host.c_str(), "rb");
     if (!fh) { setD0(cpu_, GEMDOS_EFILNF); return true; }
     uint8_t prgh[28];
     size_t len = fread(prgh, 1, sizeof(prgh), fh);
@@ -2645,7 +2634,7 @@ int GemdosHd::gemPexec(uint32_t p) {
 }
 
 int GemdosHd::loadAndReloc(const std::string& prgName, uint32_t baseaddr, bool fullBpSetup) {
-    FILE* fp = fopen(prgName.c_str(), "rb");
+    FILE* fp = neost::u8::fopen(prgName.c_str(), "rb");
     if (!fp) return GEMDOS_EFILNF;
     fseek(fp, 0, SEEK_END);
     long fileSize = ftell(fp);
@@ -3142,7 +3131,7 @@ void GemdosHd::createInfOverride() {
     if (infDrive >= 0) {
         std::string host;
         createHostFileName(infDrive, std::string(1, char('A' + infDrive)) + ":\\" + infName_, host);
-        if (FILE* f = std::fopen(host.c_str(), "rb")) {
+        if (FILE* f = neost::u8::fopen(host.c_str(), "rb")) {
             char buf[4096]; size_t n;
             while ((n = std::fread(buf, 1, sizeof buf, f)) > 0) inf.append(buf, n);
             std::fclose(f);
@@ -3428,9 +3417,9 @@ bool GemdosHd::handleOpcode(uint16_t opcode) {
 // droit d'écrire le temps de l'ouverture, rendu aussitôt. Sans cela l'état se sauvait et ne
 // se rechargeait jamais. Lecteur protégé (--gemdos-ro) : rien n'y sera écrit, lecture seule.
 FILE* GemdosHd::reopenForState(const std::string& host, bool write) {
-    FILE* fp = fopen(host.c_str(), write ? "rb+" : "rb");
+    FILE* fp = neost::u8::fopen(host.c_str(), write ? "rb+" : "rb");
     if (fp || !write || !hostFileReadOnly(host)) return fp;
-    if (writeProtect_) return fopen(host.c_str(), "rb");
+    if (writeProtect_) return neost::u8::fopen(host.c_str(), "rb");
     namespace fs = std::filesystem;
     const GemdosContent::GuestEdit edit(content_, host);
     std::error_code ec;
@@ -3438,7 +3427,7 @@ FILE* GemdosHd::reopenForState(const std::string& host, bool write) {
     if (ec) return nullptr;
     fs::permissions(host, fs::perms::owner_write, fs::perm_options::add, ec);
     if (ec) return nullptr;
-    fp = fopen(host.c_str(), "rb+");
+    fp = neost::u8::fopen(host.c_str(), "rb+");
     fs::permissions(host, before, ec);
     return fp;
 }
@@ -3481,7 +3470,7 @@ void GemdosHd::serialize(StateArchive& ar) {
         struct stat opened{}, named{};
         std::error_code ec;
         const auto time = fs::last_write_time(path, ec);
-        if (ec || fstat(fileno(fp), &opened) || stat(path.c_str(), &named)
+        if (ec || fstat(fileno(fp), &opened) || neost::u8::stat(path.c_str(), &named)
             || !S_ISREG(opened.st_mode) || opened.st_dev != named.st_dev
             || opened.st_ino != named.st_ino) return false;
         size = opened.st_size;

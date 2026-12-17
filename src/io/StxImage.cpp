@@ -6,6 +6,7 @@
 // =============================================================================
 #include <filesystem>
 #include "io/StxImage.hpp"
+#include "util/Utf8Io.hpp"
 #include "util/Unknowns.hpp"   // NEOST_F : passages dans les chemins [F]
 #include "util/HostFile.hpp"
 #include "util/Log.hpp"
@@ -982,7 +983,7 @@ bool StxImage::readCompanion(const std::string& path, CompanionContents& content
     // Stat avant ouverture : un répertoire ou un tube ne se lit pas comme un fichier.
     if (ec || !fs::is_regular_file(path, ec)) return false;
     contents.present = true;
-    std::ifstream f(path, std::ios::binary | std::ios::ate);
+    std::ifstream f(neost::u8::path(path), std::ios::binary | std::ios::ate);
     if (!f) return false;
     const std::streamsize n = f.tellg();
     constexpr std::streamsize kMaxWd1772 = 8 * 1024 * 1024;

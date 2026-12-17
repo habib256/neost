@@ -27,6 +27,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "io/Fdc.hpp"
+#include "util/Utf8Io.hpp"
 #include "io/Ncr5380.hpp"
 #include "util/HostFile.hpp"
 #include "util/Unknowns.hpp"   // NEOST_F : passages dans les chemins [F]
@@ -676,7 +677,7 @@ bool Fdc::msaSelfTest() {
                 file[0x08] = uint8_t(spt); file[0x0A] = 0; file[0x0C] = uint8_t(tracks - 1);
                 file.insert(file.end(), src.begin(), src.end());
             }
-            { std::ofstream o(path, std::ios::binary | std::ios::trunc);
+            { std::ofstream o(neost::u8::path(path), std::ios::binary | std::ios::trunc);
               o.write(reinterpret_cast<const char*>(file.data()), std::streamsize(file.size())); }
 
             // Sur le lecteur B, pour ne pas déranger un éventuel disque en A.
@@ -752,7 +753,7 @@ static bool shareFloppyCompanion(const std::string& image, const std::string& co
 std::string Fdc::imageCompanionPath(const std::string& path) {
     std::error_code ec;
     if (!std::filesystem::is_regular_file(path, ec)) return {};
-    std::ifstream file(path, std::ios::binary);
+    std::ifstream file(neost::u8::path(path), std::ios::binary);
     uint8_t header[12];
     file.read(reinterpret_cast<char*>(header), sizeof header);
     const auto size = static_cast<std::size_t>(file.gcount());
@@ -783,7 +784,7 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
         return false;
     }
     const bool wasPresent = dk.present();   // disque déjà monté → échange à chaud
-    std::ifstream f(path, std::ios::binary | std::ios::ate);
+    std::ifstream f(neost::u8::path(path), std::ios::binary | std::ios::ate);
     if (!f) { neost::log::err("[FDC] image not found: %s\n", path.c_str()); return false; }
     const std::streamsize n = f.tellg();
     // tellg() peut renvoyer -1 (taille indéterminable) OU 2^63-1 (répertoire sous
@@ -2073,7 +2074,7 @@ void Fdc::writeBack(FloppyDisk& dk, uint64_t off, uint64_t len) {
     // perdre ses champs non documentés ([D] dim.c:134-149 @ f0736b24). Cet en-tête du conteneur
     // reste distinct du BPB invité modifiable dans le secteur de boot.
     const uint64_t fileOff = off + (dk.imgFormat == FloppyDisk::FMT_DIM ? 32u : 0u);
-    std::fstream f(dk.path, std::ios::binary | std::ios::in | std::ios::out);
+    std::fstream f(neost::u8::path(dk.path), std::ios::binary | std::ios::in | std::ios::out);
     if (!f) {                        // image en lecture seule / FS virtuel non inscriptible
         neost::log::err("[FDC] %s: cannot open for writing — "
                                 "sector NOT persisted\n", dk.path.c_str());
@@ -2359,7 +2360,7 @@ uint8_t Fdc::writeTrackStx() {
 }
 
 static bool sttBackingUnchanged(const std::string& path, const std::vector<uint8_t>& expected) {
-    std::ifstream file(path, std::ios::binary | std::ios::ate);
+    std::ifstream file(neost::u8::path(path), std::ios::binary | std::ios::ate);
     if (!file || file.tellg() != std::streamoff(expected.size())) return false;
     std::vector<uint8_t> contents(expected.size());
     file.seekg(0);
@@ -4544,7 +4545,7 @@ bool Fdc::recreateMediaFile(const MediaCopy& copy, std::string* created) {
     fs::create_directories(p.parent_path(), ec);
     // Un fichier apparu depuis exists() appartient à son créateur. Il ne doit
     // être ni écrasé ici, ni effacé si le deuxième lecteur refuse l'état.
-    FILE* out = std::fopen(copy.path.c_str(), "wbx");
+    FILE* out = neost::u8::fopen(copy.path.c_str(), "wbx");
     if (!out) return fs::exists(p, ec);
     const bool written = std::fwrite(file.data(), 1, file.size(), out) == file.size();
     if (std::fclose(out) != 0 || !written) {
@@ -4583,11 +4584,11 @@ bool Fdc::mediaSelfTest() {
         return v;
     };
     auto writeFile = [](const std::string& path, const std::vector<uint8_t>& v) {
-        std::ofstream o(path, std::ios::binary | std::ios::trunc);
+        std::ofstream o(neost::u8::path(path), std::ios::binary | std::ios::trunc);
         o.write(reinterpret_cast<const char*>(v.data()), std::streamsize(v.size()));
     };
     auto readFile = [](const std::string& path) {
-        std::ifstream f(path, std::ios::binary);
+        std::ifstream f(neost::u8::path(path), std::ios::binary);
         return std::vector<uint8_t>(std::istreambuf_iterator<char>(f), {});
     };
     const std::vector<uint8_t> imageA = makeImage(0x11), imageB = makeImage(0x22);
@@ -4672,7 +4673,7 @@ bool Fdc::mediaSelfTest() {
         check(restoreMedia(1, *copyM) && dk.image == imageA, "restore .msa after a write");
         std::vector<uint8_t> back;
         {
-            std::ifstream f(pathM, std::ios::binary);
+            std::ifstream f(neost::u8::path(pathM), std::ios::binary);
             back.assign(std::istreambuf_iterator<char>(f), {});
         }
         std::vector<uint8_t> decoded;

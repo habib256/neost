@@ -9,6 +9,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "audio/DriveSoundMix.hpp"
+#include "util/Utf8Io.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -60,7 +61,7 @@ void joinLoop(std::vector<float>& pcm, uint32_t rate) {
 
 bool DriveSoundMix::readWav(const std::string& path, uint32_t rate, std::vector<float>& out) {
     out.clear();
-    std::ifstream f(path, std::ios::binary);
+    std::ifstream f(neost::u8::path(path), std::ios::binary);
     if (!f) return false;
     const std::vector<uint8_t> d((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
     if (d.size() < 12 || std::string(d.begin(), d.begin() + 4) != "RIFF" ||

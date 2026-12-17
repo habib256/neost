@@ -4834,6 +4834,91 @@ def case_hard_disk_standalone(module, work):
     return "state accepted over the same disk only"
 
 
+# Chemins non ASCII (accents, cyrillique, japonais). RetroArch passe des chemins UTF-8 ;
+# sous Windows le CRT étroit lit la page ANSI, d'où neost::u8 (util/Utf8Io.hpp). Joués
+# aussi par le job Windows de la CI (release.yml, libretro-windows).
+UNICODE_ROOT = "Jeux é ü 日本 Ж"
+
+
+def unicode_core(module, work):
+    """Dossiers system et saves sous un nom non ASCII, médias de même."""
+    from libretro_frontend import Core
+    root = work / UNICODE_ROOT
+    system, saves, media = sandbox(root)
+    return Core(module, system, str(saves)), media, root
+
+
+def case_unicode_floppy(module, work):
+    """Disquette à nom accentué et japonais : copie privée sous saves/ non ASCII, état repris."""
+    c, media, root = unicode_core(module, work)
+    floppy = media / "Disquette é 日本.st"
+    (media / "diskA.st").rename(floppy)
+    assert c.load(floppy), c.messages
+    c.run(200)
+    copy, = (root / "saves" / "neost" / "disks").glob("img-*/Disquette é 日本.st")
+    blob = c.save_state()
+    assert blob and c.load_state(blob)
+    return f"A: {copy.name}, {len(blob)} byte state"
+
+
+def case_unicode_playlist(module, work):
+    """Liste .m3u non ASCII qui nomme des disquettes non ASCII."""
+    c, media, _ = unicode_core(module, work)
+    (media / "diskA.st").rename(media / "Démarrage Ж.st")
+    (media / "PDATS295.msa").rename(media / "Données 日本.msa")
+    (media / "Liste ü.m3u").write_text("Démarrage Ж.st|Boot\nDonnées 日本.msa|Data\n", encoding="utf-8")
+    assert c.load(media / "Liste ü.m3u"), c.messages
+    assert c.disk.get_num_images() == 2, c.disk.get_num_images()
+    c.run(60)
+    assert c.disk.set_eject_state(True) and c.disk.set_image_index(1) and c.disk.set_eject_state(False)
+    c.run(10)
+    return c.messages[0]
+
+
+def case_unicode_archive(module, work):
+    """Archive .zip non ASCII, disquette non ASCII dedans : extraite sous saves/ non ASCII."""
+    import zipfile
+    c, media, root = unicode_core(module, work)
+    with zipfile.ZipFile(media / "Archive ö 日本.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        z.write(media / "diskA.st", "Jeu ñ Ж.st")
+    assert c.load(media / "Archive ö 日本.zip"), c.messages
+    c.run(60)
+    unpacked = list((root / "saves" / "neost" / "archives").glob("img-*/*/Jeu ñ Ж.st"))
+    assert unpacked, list((root / "saves" / "neost" / "archives").rglob("*"))
+    return c.messages[0]
+
+
+def case_unicode_hard_disk(module, work):
+    """Disque dur non ASCII : copie privée, écriture de l'Atari gardée, état repris."""
+    pattern = (b"NEOST-UTF8-DISK" * 35)[:512]
+    c, media, root = unicode_core(module, work)
+    write_prg(media / "HDW.PRG", hd_writer_prg(pattern))
+    disk = media / "Disque ø Ж.hd"
+    write_hard_disk(disk, {"AUTO/HDW.PRG": (media / "HDW.PRG").read_bytes()})
+    before = disk.read_bytes()
+    assert c.load(disk), c.messages
+    c.run(1400)
+    assert pattern in c.ram()
+    blob = c.save_state()
+    assert blob and c.load_state(blob)
+    c.lib.retro_unload_game()
+    copies = list((root / "saves" / "neost" / "harddisks").glob("by-image/Disque ø Ж.hd/img-*/img-*.hd"))
+    assert copies, list((root / "saves").rglob("*"))
+    assert disk.read_bytes() == before, "the original hard disk was written"
+    return f"{len(copies)} private copy, original intact"
+
+
+def case_unicode_program(module, work):
+    """Programme dans un dossier non ASCII : monté en C:, il démarre."""
+    c, media, _ = unicode_core(module, work)
+    folder = media / "Programme ñ 日本"
+    (media / "BARS_L").rename(folder)
+    assert c.load(folder / "BARS.TOS"), c.messages
+    c.run(900)
+    assert_bars(c)
+    return c.messages[0]
+
+
 # Cas limites à la frontière du frontend.
 def case_playlist_remove_pending_middle(module, work):
     c, media = core(module, work)

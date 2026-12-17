@@ -22,6 +22,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "libretro/libretro.h"
+#include "util/Utf8Io.hpp"
 #include "libretro/Cheats.hpp"
 #include "libretro/InputMap.hpp"
 #include "libretro/Osk.hpp"
@@ -135,8 +136,20 @@ void notify(const std::string& msg, unsigned ms = 3000, retro_log_level lvl = RE
     }
 }
 
+// Classes de caractères ASCII, sans la locale du processus. RetroArch (comme Python)
+// peut poser une locale UTF-8 : std::isalnum et std::tolower y classent alors chaque
+// OCTET d'un nom UTF-8 comme un caractère Latin-1 (0xC3 → « Ã »), coupant une séquence
+// en deux. Un nom d'archive non ASCII donnait ainsi un dossier au nom invalide que macOS
+// refuse de créer, et l'ordre des disquettes d'un dossier dépendait de la locale
+// (netplay). Les octets non ASCII restent tels quels, comme dans la locale « C ».
+bool asciiAlnum(char ch) {
+    const auto c = static_cast<unsigned char>(ch);
+    return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
+}
+char asciiLower(char c) { return c >= 'A' && c <= 'Z' ? char(c - 'A' + 'a') : c; }
+
 std::string lower(std::string s) {
-    for (char& c : s) c = char(std::tolower(static_cast<unsigned char>(c)));
+    for (char& c : s) c = asciiLower(c);
     return s;
 }
 
@@ -997,7 +1010,7 @@ bool writeSaveFloppy(const fs::path& path, const std::string& key) {
         disk[offset] = 0xF9;
         disk[offset + 1] = disk[offset + 2] = 0xFF;
     }
-    std::ofstream out(path, std::ios::binary);
+    std::ofstream out(neost::u8::path(path), std::ios::binary);
     out.write(reinterpret_cast<const char*>(disk.data()), disk.size());
     out.close();
     return bool(out);
@@ -1290,7 +1303,7 @@ bool rootHasProgram(const neost::FloppyCatalog& cat) {
     auto prog = [](const neost::FloppyEntry& e) {
         if (e.attr & 0x10) return false;
         std::string x = e.name.substr(e.name.rfind('.') == std::string::npos ? e.name.size() : e.name.rfind('.'));
-        for (char& c : x) c = char(std::tolower(static_cast<unsigned char>(c)));
+        for (char& c : x) c = asciiLower(c);
         return x == ".prg" || x == ".tos" || x == ".app" || x == ".ttp" || x == ".gtp";
     };
     for (const auto& e : cat.root) if (prog(e)) return true;
@@ -1372,7 +1385,7 @@ std::vector<Disk> siblingDisks(const std::string& path, unsigned& index) {
 // Un chemin par ligne, relatif au dossier de la liste ; « chemin|nom » donne un libellé.
 std::vector<Disk> readM3u(const std::string& path, const fs::path& archiveRoot, PlaylistBoot* boot) {
     std::vector<Disk> out;
-    std::ifstream in(path);
+    std::ifstream in(neost::u8::path(path));
     std::string line;
     const fs::path base = fs::path(path).parent_path();
     std::error_code archiveError;
@@ -1498,8 +1511,8 @@ bool parseMachine(const std::string& v, MachineType& out) {
 bool contentWantsSte(const std::string& path) {
     const std::string n = lower(fs::path(path).stem().string());
     for (std::size_t i = n.find("ste"); i != std::string::npos; i = n.find("ste", i + 1)) {
-        const bool before = i == 0 || !std::isalnum(static_cast<unsigned char>(n[i - 1]));
-        const bool after = i + 3 >= n.size() || !std::isalnum(static_cast<unsigned char>(n[i + 3]));
+        const bool before = i == 0 || !asciiAlnum(n[i - 1]);
+        const bool after = i + 3 >= n.size() || !asciiAlnum(n[i + 3]);
         if (before && after) return true;
     }
     return false;
@@ -2711,7 +2724,7 @@ void mediaMenuAction(neost::lr::MediaAction action) {
 constexpr std::size_t kArchiveMaxBytes = 64u << 20;
 
 bool readFile(const std::string& path, std::vector<uint8_t>& out) {
-    std::ifstream f(path, std::ios::binary);
+    std::ifstream f(neost::u8::path(path), std::ios::binary);
     if (!f) return false;
     out.assign(std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>());
     return true;
@@ -2729,12 +2742,7 @@ bool writeNew(const fs::path& path, const std::vector<uint8_t>& data) {
     for (unsigned suffix = 0; !f && suffix < 100; ++suffix) {
         stage = path;
         stage += ".part-" + std::to_string(suffix);
-#ifdef _WIN32
-        // Chemin large : sans page de code UTF-8, fopen n'ouvrirait pas un dossier accentué.
-        f = _wfopen(stage.c_str(), L"wbx");
-#else
-        f = std::fopen(stage.c_str(), "wbx");
-#endif
+        f = neost::u8::fopen(neost::u8::string(stage), "wbx");   // chemin UTF-8, _wfopen sous Windows
     }
     if (!f) return false;
     bool ok = std::fwrite(data.data(), 1, data.size(), f) == data.size();
@@ -2750,7 +2758,7 @@ bool writeNew(const fs::path& path, const std::vector<uint8_t>& data) {
 std::string archiveCacheName(const std::string& archive) {
     std::string n;
     for (char c : fs::path(archive).stem().string())
-        n += (std::isalnum(static_cast<unsigned char>(c)) || c == ' ' || c == '-' || c == '_' || c == '(' || c == ')'
+        n += (asciiAlnum(c) || c == ' ' || c == '-' || c == '_' || c == '(' || c == ')'
               || c == '[' || c == ']' || c == '.') ? c : '_';
     return n.empty() ? std::string("archive") : n;
 }

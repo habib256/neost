@@ -13,6 +13,7 @@
 #include <atomic>
 #include <algorithm>
 #include "core/Machine.hpp"
+#include "util/Utf8Io.hpp"
 #include "util/Log.hpp"
 #include "util/Png.hpp"
 #include "util/Crc32.hpp"
@@ -67,7 +68,7 @@ bool Machine::resolveQuartz(const std::string& spec, MachineType machine,
     }
     if (spec != "auto") return neost::pacing::parseQuartz(spec.c_str(), out);
     bool ntsc = false;
-    if (std::ifstream f{romPath, std::ios::binary}) {
+    if (std::ifstream f{neost::u8::path(romPath), std::ios::binary}) {
         uint8_t b[2] = {0, 1};
         f.seekg(0x1C);
         f.read(reinterpret_cast<char*>(b), 2);
@@ -138,7 +139,7 @@ MachineType Machine::adjustMachineForTosVersion(MachineType requested, uint16_t 
 }
 
 MachineType Machine::adjustMachineForTos(MachineType requested, const std::string& romPath) {
-    std::ifstream f(romPath, std::ios::binary);
+    std::ifstream f(neost::u8::path(romPath), std::ios::binary);
     if (!f) return requested;                 // introuvable → loadTos signalera l'erreur
     uint8_t b[2] = {0, 0};
     f.seekg(2);                               // version TOS : mot big-endian à l'offset 2
@@ -2607,7 +2608,7 @@ bool Machine::setPrinterPages(const std::string& dir) {
 
 bool Machine::setPrinterFile(const std::string& path) {
     if (path.empty()) return closePrinterFile();
-    std::FILE* next = std::fopen(path.c_str(), "ab");
+    std::FILE* next = neost::u8::fopen(path.c_str(), "ab");
     if (!next) return false;
     if (!closePrinterFile()) {
         std::fclose(next);
@@ -2929,7 +2930,7 @@ bool Machine::saveStateFile(const std::string& path) {
 
 bool Machine::readStateFile(const std::string& path, std::vector<uint8_t>& out) {
     lastStateError_.clear();
-    std::ifstream f(path, std::ios::binary | std::ios::ate);
+    std::ifstream f(neost::u8::path(path), std::ios::binary | std::ios::ate);
     if (!f) { lastStateError_ = "Cannot open state file"; return false; }
     const std::streamoff n = f.tellg();
     // La marge historique couvre la ST-RAM et les puces. La RAM rapide du TT

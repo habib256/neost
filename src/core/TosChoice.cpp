@@ -4,6 +4,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "core/TosChoice.hpp"
+#include "util/Utf8Io.hpp"
 
 #include <fstream>
 #include <system_error>
@@ -12,7 +13,7 @@
 namespace neost {
 
 bool readTosInfo(const std::string& path, TosInfo& out) {
-    std::ifstream f(path, std::ios::binary);
+    std::ifstream f(neost::u8::path(path), std::ios::binary);
     if (!f) return false;
     uint8_t h[0x30] = {};
     f.read(reinterpret_cast<char*>(h), sizeof h);

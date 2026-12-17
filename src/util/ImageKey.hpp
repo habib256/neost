@@ -7,6 +7,7 @@
 #include <filesystem>
 #include <fstream>
 #include <string>
+#include "util/Utf8Io.hpp"
 
 namespace neost {
 
@@ -28,7 +29,7 @@ inline uint64_t imageNameHash(const std::filesystem::path& path) {
 }
 
 inline std::string fileImageKey(const std::filesystem::path& path) {
-    std::ifstream file(path, std::ios::binary);
+    std::ifstream file(neost::u8::path(path), std::ios::binary);
     if (!file) return {};
     std::array<uint8_t, 65536> chunk;
     uint64_t h = imageNameHash(path);

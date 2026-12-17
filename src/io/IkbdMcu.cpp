@@ -14,6 +14,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST. GPL v3.
 // =============================================================================
 #include "io/Ikbd.hpp"
+#include "util/Utf8Io.hpp"
 #include "io/Hd6301.hpp"
 #include "io/Mfp.hpp"
 #include <algorithm>
@@ -120,7 +121,7 @@ bool Ikbd::setMcuRom(const uint8_t* data, std::size_t size) {
 }
 
 bool Ikbd::loadMcuRom(const std::string& path) {
-    std::ifstream f(path, std::ios::binary);
+    std::ifstream f(neost::u8::path(path), std::ios::binary);
     const std::vector<char> rom((std::istreambuf_iterator<char>(f)), {});
     return setMcuRom(reinterpret_cast<const uint8_t*>(rom.data()), rom.size());
 }
