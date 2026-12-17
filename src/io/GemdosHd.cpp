@@ -30,6 +30,7 @@
 #include <ctime>
 #include <algorithm>
 #include <atomic>
+#include <chrono>
 
 #include <dirent.h>
 #include <sys/stat.h>
@@ -1256,6 +1257,7 @@ std::atomic<uint64_t> g_journalMarks{0};
 
 void GemdosHd::journalClear() {
     journalFresh_.clear();
+    journalKeepEpisode_.clear();
     journal_.clear();
     journalUndone_.clear();
     journalPending_ = 0;
@@ -1404,8 +1406,10 @@ bool GemdosHd::journalRestore(const JournalEntry& e) {
 }
 
 // Copie de secours de `host` avant qu'une reprise `keep` ne l'efface, s'il tient un contenu
-// écrit par le programme (journalFresh_). La première copie d'une seconde reste : c'est la
-// plus récente (une reprise défait du plus récent au plus ancien). Faux si la copie échoue.
+// écrit par le programme (journalFresh_). Dans un épisode (cf. hostJournalRollback), la
+// première copie d'un chemin reste : c'est le présent (une reprise défait du plus récent au
+// plus ancien ; un retour arrière tenu ne rejoue ensuite que des versions plus anciennes).
+// Faux si la copie échoue ou dépasse la borne de l'épisode : rien n'est alors défait.
 bool GemdosHd::journalKeep(const std::string& host) {
     namespace fs = std::filesystem;
     if (journalKeepDir_.empty() || !journalFresh_.count(host)) return true;
@@ -1416,21 +1420,38 @@ bool GemdosHd::journalKeep(const std::string& host) {
     if (rel.empty() || *rel.begin() == "..") rel = at.filename();
     const fs::path base = neost::u8::path(journalKeepDir_);
     const fs::path dst = base / rel;
+    if (fs::exists(dst, ec)) return true;
+    const auto size = fs::file_size(at, ec);
+    if (ec || journalKeepBytes_ + size > kJournalKeepBytes) {
+        neost::log::err("[gemdos] cannot keep %s before taking it back: too much to keep\n", host.c_str());
+        return false;
+    }
     const bool fresh = !fs::exists(base, ec);
     fs::create_directories(dst.parent_path(), ec);
-    if (ec) return false;
-    if (!fs::exists(dst, ec) && !fs::copy_file(at, dst, ec)) {
+    if (ec || !fs::copy_file(at, dst, ec)) {
         neost::log::err("[gemdos] cannot keep %s before taking it back: %s\n", host.c_str(), ec.message().c_str());
         return false;
     }
+    journalKeepBytes_ += size;
     journalKept_ = journalKeepDir_;
     if (fresh) {
-        // Les plus anciennes reprises de ce dossier monté s'effacent au-delà de la borne.
-        std::vector<fs::path> runs;
-        for (const auto& d : fs::directory_iterator(base.parent_path(), ec))
-            if (d.is_directory(ec)) runs.push_back(d.path());
+        // Les plus anciens épisodes de ce dossier monté s'effacent au-delà des bornes (nombre,
+        // octets) ; jamais l'épisode en cours.
+        std::vector<std::pair<fs::path, std::uintmax_t>> runs;
+        std::uintmax_t total = 0;
+        for (const auto& d : fs::directory_iterator(base.parent_path(), ec)) {
+            if (!d.is_directory(ec) || d.path() == base) continue;
+            std::uintmax_t bytes = 0;
+            for (const auto& f : fs::recursive_directory_iterator(d.path(), ec))
+                if (f.is_regular_file(ec)) bytes += f.file_size(ec);
+            runs.emplace_back(d.path(), bytes);
+            total += bytes;
+        }
         std::sort(runs.begin(), runs.end());
-        for (std::size_t i = 0; i + kJournalKeepFolders < runs.size(); ++i) fs::remove_all(runs[i], ec);
+        for (std::size_t i = 0; i < runs.size() && (runs.size() - i >= kJournalKeepFolders || total > kJournalKeepBytes); ++i) {
+            fs::remove_all(runs[i].first, ec);
+            total -= runs[i].second;
+        }
     }
     return true;
 }
@@ -1440,18 +1461,26 @@ bool GemdosHd::hostJournalRollback(uint64_t mark, bool keep) {
     hostJournalSettle(true);
     journalKeepDir_.clear();
     if (keep) {
-        const std::time_t now = std::time(nullptr);
-        std::tm tm{};
+        // Épisode : les reprises `keep` à moins de kJournalKeepGap l'une de l'autre (un retour
+        // arrière tenu en fait une par trame) partagent un dossier, nommé à sa première.
+        const auto now = std::chrono::steady_clock::now();
+        if (journalKeepEpisode_.empty() || now - journalKeepLast_ > kJournalKeepGap) {
+            const std::time_t wall = std::time(nullptr);
+            std::tm tm{};
 #ifdef _WIN32
-        localtime_s(&tm, &now);
+            localtime_s(&tm, &wall);
 #else
-        localtime_r(&now, &tm);
+            localtime_r(&wall, &tm);
 #endif
-        char stamp[32];
-        std::strftime(stamp, sizeof(stamp), "%Y%m%d-%H%M%S", &tm);
-        std::filesystem::path mounted = neost::u8::path(mountedDirectory_);
-        if (!mounted.has_filename()) mounted = mounted.parent_path();
-        journalKeepDir_ = neost::u8::string(neost::u8::path(journalKeepRoot_) / mounted.filename() / stamp);
+            char stamp[32];
+            std::strftime(stamp, sizeof(stamp), "%Y%m%d-%H%M%S", &tm);
+            std::filesystem::path mounted = neost::u8::path(mountedDirectory_);
+            if (!mounted.has_filename()) mounted = mounted.parent_path();
+            journalKeepEpisode_ = neost::u8::string(neost::u8::path(journalKeepRoot_) / mounted.filename() / stamp);
+            journalKeepBytes_ = 0;
+        }
+        journalKeepLast_ = now;
+        journalKeepDir_ = journalKeepEpisode_;
     }
     std::size_t from = journal_.size();
     while (from > 0 && journal_[from - 1].mark != mark) --from;

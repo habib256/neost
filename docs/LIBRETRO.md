@@ -259,10 +259,16 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   défait donc toujours (même conduite que la disquette et le disque dur, dont l'état porte le
   contenu), mais copie d'abord chaque fichier qu'elle efface et que le programme avait
   écrit dans `saves/neost/undone/<dossier monté>/<AAAAMMJJ-HHMMSS>/<chemin>`, hors de C: ;
-  un message le dit. Seul le contenu venu du programme est copié : un retour arrière qui
-  traverse cent points ne garde que le présent, une fois. 32 reprises gardées par dossier
-  monté, les plus anciennes effacées. Si la copie échoue, rien n'est défait ; sans dossier de
-  sauvegardes, rien n'est défait non plus. Avec *Original folder*, la reprise touche le
+  un message le dit. Seul le contenu venu du programme est copié, et les reprises à moins de
+  deux secondes l'une de l'autre forment un **épisode**, un seul dossier où la première copie
+  d'un chemin reste : un retour arrière tenu une minute (une reprise et une trame rejouée par
+  trame de l'hôte, comme RetroArch) ne garde que le présent, une fois, et non les versions que
+  les trames rejouées récrivent (avant : un dossier par seconde, et la borne de nombre
+  effaçait le présent au bout de 32 secondes). Bornes : 32 épisodes et 256 Mio pour les
+  anciens d'un même dossier monté, effacés du plus ancien ; 256 Mio par épisode, au-delà la
+  reprise ne défait plus rien. Limite : deux reprises voulues à moins de deux secondes
+  partagent un épisode, la seconde ne copie pas un chemin déjà copié. Si la copie échoue,
+  rien n'est défait ; sans dossier de sauvegardes, rien n'est défait non plus. Avec *Original folder*, la reprise touche le
   dossier du joueur, la copie va dans les sauvegardes. Limite : un fichier de C: modifié sur
   l'hôte entre l'état et sa reprise n'est pas copié. Disquette et disque dur, eux, reviennent
   sans copie, l'état portant le disque entier (cf. plus haut). Cas `gemdos_manual_load_keeps`

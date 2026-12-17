@@ -5192,21 +5192,32 @@ def case_gemdos_manual_load_keeps(module, work):
         c.lib.retro_unload_game()
         shutil.rmtree(undone)
         log.unlink()
-    # Retour arrière pas à pas (un état par trame, repris à rebours) : le présent est
-    # gardé une fois, pas chacune des versions qu'il traverse.
+    # Retour arrière tenu quelques secondes (un état par trame, repris à rebours, une trame
+    # rejouée après chacun comme RetroArch) : le présent est gardé une fois, dans un seul
+    # dossier, pas chacune des versions que les trames rejouées écrivent de nouveau.
+    import time
     c.savestate_context = 0
     assert c.load(d / "APPEND.PRG"), c.messages
     c.run(200)
     states = []
-    for f in range(120):
+    for f in range(160):
         states.append(c.save_state())
         c.run(1)
     log, = (work / "saves" / "neost" / "programs").glob("img-*/APPEND/LOG")
     present = log.read_bytes()
     for st in reversed(states):
         assert c.load_state(st)
+        c.run(1)
+        time.sleep(0.02)
     kept = list(undone.glob("APPEND/*/LOG"))
     assert [k.read_bytes() for k in kept] == [present], [len(k.read_bytes()) for k in kept]
+    # Une reprise plus tard est un autre épisode : son propre dossier.
+    time.sleep(2.5)
+    c.run(100)
+    again = log.read_bytes()
+    assert c.load_state(states[0])
+    kept = sorted(undone.glob("APPEND/*/LOG"))
+    assert len(kept) == 2 and kept[-1].read_bytes() == again, [len(k.read_bytes()) for k in kept]
     c.lib.retro_unload_game()
     shutil.rmtree(undone)
     log.unlink(missing_ok=True)

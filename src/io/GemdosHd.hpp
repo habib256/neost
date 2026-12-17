@@ -24,6 +24,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #pragma once
+#include <chrono>
 #include <cstdint>
 #include <cstdio>
 #include <ctime>
@@ -364,8 +365,12 @@ private:
     // plusieurs points ne copie ainsi que le présent, une fois.
     std::set<std::string> journalFresh_, journalFreshBefore_;
     bool journalRewinding_ = false;          // restitution d'une reprise en cours
-    std::string journalKeepRoot_, journalKeepDir_, journalKept_;
-    static constexpr std::size_t kJournalKeepFolders = 32;   // reprises gardées par dossier monté
+    std::string journalKeepRoot_, journalKeepDir_, journalKept_, journalKeepEpisode_;
+    std::chrono::steady_clock::time_point journalKeepLast_{};
+    std::uintmax_t journalKeepBytes_ = 0;                     // copié dans l'épisode en cours
+    static constexpr std::chrono::seconds kJournalKeepGap{2};
+    static constexpr std::size_t kJournalKeepFolders = 32;   // épisodes gardés par dossier monté
+    static constexpr std::uintmax_t kJournalKeepBytes = 256u << 20;   // par épisode, et les anciens ensemble
     bool journalKeep(const std::string& host);
     void journalTouch(const std::string& host);
     void journalRename(const std::string& from, const std::string& to);
