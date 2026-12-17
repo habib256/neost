@@ -713,7 +713,7 @@ présente sur ce qu'il fait le jour où il paraît.
 ## L'image : zoom adaptatif et shaders
 
 Relevé du 2026-11-25. C'est là que le cœur doit dépasser les cœurs Hatari, et là que le cœur
-libretro de POM2 (`~/src/pom2/libretro`) sert d'étalon. POM2 n'a pas de zoom à résoudre : son
+libretro de [POM2](https://github.com/habib256/POM2), du même auteur, sert d’étalon. POM2 n'a pas de zoom à résoudre : son
 image est fixe (280 ou 560 × 192). Ses shaders, en revanche, sont le niveau à atteindre :
 
 - **cinq passes slang** (`pom2-cable`, `pom2-bloom-h`/`-v`, `pom2-glass`, `pom2-present`),
