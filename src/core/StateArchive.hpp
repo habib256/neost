@@ -116,6 +116,7 @@ public:
     // Transfère n octets bruts (save : append ; load : lit, borne vérifiée).
     void raw(void* p, size_t n) {
         if (n == 0) return;
+        if (!p) { ok_ = false; return; }   // n octets sans tampon : jamais voulu (et -Wnonnull de GCC 16)
         if (loading_) {
             if (n > static_cast<size_t>(inEnd_ - in_)) { ok_ = false; return; }
             std::memcpy(p, in_, n);

@@ -232,7 +232,9 @@ void UsbDevice::scsi(const uint8_t* cdb, unsigned cdbLength, uint32_t expected, 
     if (cdbLength < (op < 0x20 ? 6u : op < 0xA0 ? 10u : 12u)) fail(5,0x24);
     else switch (op) {
     case 0x00: case 0x1B: case 0x1E: break; // ready/start-stop/prevent-allow
-    case 0x35: if (std::fflush(disk_) != 0) fail(3,0x0C); break;
+    case 0x35:
+        if (std::fflush(disk_) != 0) fail(3,0x0C);
+        break;
     case 0x12: {
         if (cdb[1] & 1) { fail(5,0x24); break; }
         scsiReply_.assign(36,0); scsiReply_[1] = 0x80; scsiReply_[2] = 2; scsiReply_[3] = 2; scsiReply_[4] = 31;
