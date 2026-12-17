@@ -765,10 +765,6 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
 *Après la 0.6.5 : idées relevées le 2026-11-13 dans [BMAtariST v0.1.1](https://github.com/jhonnaker1/bmatarist/releases/tag/v0.1.1)
 (Hatari non modifié, bare metal sur Raspberry Pi avec Circle, GPL-3.0 comme NeoST).*
 
-- **Profil FreeMiNT prêt à démarrer sur le bureau** · P2 ⭘ — Reprendre le profil Falcon 040 de
-  la démo web. Préparer une image amorçable à partir de versions libres épinglées d'EmuTOS et
-  de FreeMiNT, lancer XaAES et TeraDesk, puis vérifier qu'un fichier créé survit au redémarrage
-  sur la copie de travail. → [Profil web](web/shell.html) · [Recette du banc](tools/run_os_judges.py)
 - **Disquettes `.zip`, `.7z` et `.gz` sur le web et Android** · P3 ⭘ — le GUI de bureau et la
   borne les montent depuis le 2026-11-26 (`util/ArchiveDisks`) ; la page web et l'APK n'en
   montent pas encore. Le web extrairait dans son FS (ou IDBFS, item suivant) ; Android
@@ -889,7 +885,9 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   THIRD-PARTY.txt, poids du paquet à mesurer). (2) Installation dans le dossier de données de l'utilisateur, gardée à la
   mise à jour de NeoST ; `App::openWorkstationPreset` ne cherche aujourd'hui qu'auprès des données de l'application. Jamais
   d'écrasement d'un bureau existant. (3) Bouton **Open existing...** pour choisir un dossier déjà installé, et s'en
-  souvenir. Clôture : le paquet macOS, Windows et Linux installe et démarre Ocean sur un compte neuf.
+  souvenir. Clôture : le paquet macOS, Windows et Linux installe et démarre Ocean sur un compte neuf, et un fichier
+  créé sous FreeMiNT survit au redémarrage (le profil Workstation de la 0.7.7 remplace l'ancien item « Profil FreeMiNT
+  prêt à démarrer sur le bureau »). → [Workstation](docs/WORKSTATION.md) · [Recette du banc](tools/run_os_judges.py)
 
 - **Disquette réseau sans carte réseau** · P2 ⭘ — `sting_ethernec.st`, livrée dans les paquets, reste sur « resolving... »
   puis échoue tant qu'EtherNEC et le NAT sont éteints (défaut), et rien ne le dit (constaté le 2026-12-17). À l'insertion,
