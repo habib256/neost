@@ -328,9 +328,9 @@ if(NEOST_BUILD_LIBRETRO)
         endif()
     endif()
     # Le .info à côté du module, sa version d'affichage prise à NEOST_VERSION_STR (la
-    # source garde « dev » pour tools/retroarch_try.sh).
+    # source porte la version du project(), tools/check_libretro_info.py y veille).
     file(READ src/libretro/neost_libretro.info NEOST_LIBRETRO_INFO)
-    string(REPLACE "display_version = \"dev\"" "display_version = \"${NEOST_VERSION_STR}\""
+    string(REGEX REPLACE "display_version = \"[^\"]*\"" "display_version = \"${NEOST_VERSION_STR}\""
         NEOST_LIBRETRO_INFO "${NEOST_LIBRETRO_INFO}")
     file(WRITE "${CMAKE_BINARY_DIR}/neost_libretro.info" "${NEOST_LIBRETRO_INFO}")
     set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS src/libretro/neost_libretro.info)
