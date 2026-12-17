@@ -8,64 +8,58 @@ l'ordre inverse. Version courante : **0.7.8**.
 
 ## 0.7.9 — En préparation
 
-- Cœur libretro prêt pour la chaîne de libretro : `.gitlab-ci.yml` sur les modèles CMake de
+Cœur libretro :
+
+- **Prêt pour la chaîne de libretro.** `.gitlab-ci.yml` sur les modèles CMake de
   `libretro-infrastructure/ci-templates` (Windows, Linux x86_64 et aarch64, macOS x86_64 et
-  arm64, Android arm64, iOS et tvOS), option `NEOST_LIBRETRO_ONLY` (le cœur seul : ni SDL2,
-  ni GUI, ni réseau), C++20 de Moira demandé par CMake (`neost_moira`, même code), coroutine
-  plus créée pour rien. iOS et tvOS compilés ici, jamais lancés ; le `.gitlab-ci.yml` n'a pas
-  encore tourné sur git.libretro.com.
-- Chemins UTF-8 sous Windows dans tout le cœur et le module (`util/Utf8Io`) ; une archive à
-  nom non ASCII s'extrait de nouveau quand le frontend pose une locale UTF-8 (macOS compris),
-  et l'ordre des disquettes sœurs ne dépend plus de la locale.
-- Le module n'écrit plus dans le dossier du joueur : un `.prg` ou un dossier `.gem` est copié
-  une fois dans `saves/neost/programs/` (option *Program folder writes*). La copie garde les
-  dossiers vides (un jeu qui sauvegarde dans un dossier livré vide) et les dates des fichiers ;
-  un dossier modifié par le joueur reçoit une nouvelle copie, où passent les fichiers que le
-  jeu a écrits dans l'ancienne (créés, ou modifiés là où la mise à jour n'a pas touché) ; un
-  fichier changé des deux côtés n'est jamais écrasé : il reste dans l'ancienne copie, et un
-  message dit où. Un programme en archive retrouve de même les dossiers vides de l'archive.
-- Journaux à leur niveau (diagnostics du cœur en DEBUG), `.info` au format de
-  libretro-core-info (licence SPDX, version contrôlée par `tools/check_libretro_info.py`),
-  `libretro.h` de libretro-common 0dba3604, premier contact à la manette (L3 annoncé, ordre
-  des options), verrous NEOST_* ignorés dans le module (netplay déterministe).
-- EmuTOS intégré du module en version britannique (50 Hz, QWERTY) pour le ST et le STE, au lieu de la
-  française ; le choix automatique la préfère aussi aux autres pays quand le paquet complet est installé
-  (un STE garde l'EmuTOS de 256 Ko quand celui de 512 Ko est aussi là).
-  Un état pris avec l'EmuTOS français intégré demande `etos192fr.img` ou `etos256fr.img`,
-  choisi dans l'option TOS quand d'autres EmuTOS sont installés ; un état refusé pour sa ROM
-  le dit à l'écran, avec le fichier installé qui le relirait.
-- Les écritures d'un programme sur C: (dossier GEMDOS) suivent les états de la session :
-  l'anticipation, le retour arrière et le netplay ne les font plus deux ou trois fois (un
-  ajout en fin de fichier triplé sous anticipation de deux trames, une relecture qui voyait
-  le futur), et la seconde instance de l'anticipation n'écrit plus dans les fichiers de la
-  première. Reprendre un état de la session pris avant une sauvegarde du jeu rend à C: son
-  contenu d'alors, comme une disquette ou un disque dur, mais ce que le jeu avait écrit est
-  d'abord copié dans `saves/neost/undone/` (un message le dit) : un emplacement d'état ne
-  détruit plus sans recours une sauvegarde de jeu. Sans dossier de sauvegardes, les
-  fichiers restent tels quels. La seconde instance de l'anticipation n'écrit plus non plus
-  dans la disquette ni dans le disque dur de la première. La copie de secours garde le
-  chemin de chaque fichier, même quand les sauvegardes sont atteintes par un lien (Android,
-  macOS) : deux fichiers de même nom dans deux dossiers de C: ne se confondent plus, et le
-  second n'est plus perdu. Une reprise qui ne peut pas garder un fichier devenu trop gros
-  (plus de 4 Mio) ne défait plus rien, au lieu de laisser C: à moitié rendu.
-- Un état pris pendant le lancement d'un programme de liste (`#AUTO:`) se reprend dans une
-  autre instance (seconde instance de l'anticipation, autre session, invité du netplay) :
-  le programme démarre, au lieu d'un bureau vide et d'une machine qui divergeait.
-- Un programme sur C: se joue en netplay : l'état de l'hôte n'est plus refusé parce que
-  l'invité range sa copie de C: ailleurs ; les états de la 0.7.8 pris avec un programme ou
-  un dossier se reprennent aussi. Si le C: de l'invité n'a pas le même contenu que celui de
-  l'hôte (un fichier de plus, une autre version du jeu), l'écran le dit : le jeu peut
-  diverger dès qu'il lit ces fichiers. Un dossier partitionné (sous-dossiers `C`, `D`) ne
-  reprend plus l'état d'un autre jeu partitionné.
-- Windows : l'extraction des archives et la recréation d'une disquette depuis un état
-  n'utilisent plus le mode « x » de fopen, que seul l'UCRT comprend (la chaîne MXE de
-  libretro lie msvcrt) ; deux noms de fichiers de C: qui ne diffèrent que par un caractère
-  accentué de l'Atari ne désignent plus le même fichier ; module construit sans aucun
-  avertissement sur MinGW, Android, iOS et tvOS.
-- Une copie privée interrompue (RetroArch tué pendant la copie d'un dossier) ne laisse plus
-  de dossier `.tmp-N` pour toujours dans les sauvegardes, ni une extraction d'archive
-  interrompue de fichier `.part-N` dans le C: du jeu.
-- Brouillons : page pour libretro/docs et message de présentation (`packaging/libretro/`).
+  arm64, Android arm64, iOS et tvOS) ; option `NEOST_LIBRETRO_ONLY` (le cœur seul : ni SDL2,
+  ni GUI, ni réseau) ; `.info` au format de libretro-core-info, contrôlé par
+  `tools/check_libretro_info.py` ; `libretro.h` de libretro-common 0dba3604. Construit sans
+  avertissement sur macOS, MinGW, Android, iOS et tvOS ; iOS et tvOS jamais lancés, et le
+  `.gitlab-ci.yml` n'a pas encore tourné sur git.libretro.com. Brouillons de la page
+  libretro/docs et du message de présentation dans `packaging/libretro/`.
+- **EmuTOS intégré en version britannique** (50 Hz, QWERTY) pour le ST et le STE, au lieu de
+  la française ; le choix automatique la préfère aussi parmi les EmuTOS installés. Un état
+  refusé pour sa ROM le dit à l'écran, avec le fichier qui le relirait (`etos192fr.img` ou
+  `etos256fr.img` pour un état pris avec l'EmuTOS intégré de la 0.7.8).
+- **Le dossier du joueur n'est jamais écrit.** Un `.prg` ou un dossier `.gem` est copié une
+  fois dans `saves/neost/programs/` (option *Program folder writes* pour écrire à côté du
+  programme), avec ses dossiers vides et ses dates. Un dossier mis à jour par le joueur reçoit
+  une nouvelle copie où passent les fichiers que le jeu avait écrits ; un fichier changé des
+  deux côtés n'est jamais écrasé et un message dit où il reste.
+- **Les fichiers écrits sur C: suivent les états.** L'anticipation, le retour arrière et le
+  netplay ne les écrivent plus deux ou trois fois, et la seconde instance de l'anticipation
+  n'écrit plus dans les fichiers, la disquette ni le disque dur de la première. Reprendre un
+  état de la session rend à C: son contenu d'alors, comme pour une disquette ; ce que le jeu
+  avait écrit est d'abord copié dans `saves/neost/undone/` et un message le dit. Une reprise
+  défait tout ou rien : si un fichier ne peut pas être gardé (plus de 4 Mio), C: reste tel
+  quel.
+- **Netplay et états d'un programme sur C:.** L'état de l'hôte n'est plus refusé parce que
+  l'invité range sa copie de C: ailleurs, et les états de la 0.7.8 pris avec un programme se
+  reprennent. Quand les deux copies de C: viennent de dossiers différents, l'écran le dit.
+  Les options qui décident d'une trame doivent être les mêmes chez les deux joueurs
+  (RetroArch ne les transmet pas).
+- **Un état pris pendant le lancement d'un programme** (`#AUTO:`) se reprend dans une autre
+  instance : le programme démarre, au lieu d'un bureau vide.
+- **Triches et succès après un redémarrage automatique** (STE, plus de mémoire) : la RAM
+  publiée par la carte mémoire reste valide ; un frontend qui gardait l'ancienne adresse
+  lisait de la mémoire libérée.
+- **Noms de fichiers.** Chemins UTF-8 sous Windows dans tout le cœur et le module ; une
+  archive à nom non ASCII s'extrait de nouveau quand le frontend pose une locale UTF-8, et
+  l'ordre des disquettes sœurs ne dépend plus de la locale. Sous Windows, deux noms de C: qui
+  ne diffèrent que par un caractère accentué de l'Atari ne désignent plus le même fichier, et
+  le mode « x » de `fopen`, que seul l'UCRT comprend, n'est plus utilisé.
+- **Restes de copies interrompues effacés** : dossiers `.tmp-N` d'une copie privée et
+  fichiers `.part-N` d'une extraction d'archive, au chargement suivant.
+- **Premier contact** : le message de démarrage annonce L3 (clavier, aide), les options
+  courantes passent en tête de leur catégorie, les variables `NEOST_*` de l'environnement
+  sont ignorées (deux joueurs du netplay émulent la même machine). Journaux à leur niveau :
+  diagnostics du cœur en DEBUG, échecs (« could not », « refused »…) en WARN.
+
+Publication :
+
+- `docs/release-notes/0.7.8.md` ajouté ; `check_release.py` vérifie que le bandeau du README
+  et les notes suivent la dernière release.
 
 ## 0.7.8 — MegaDemo : page web légère et tactile, wakestate du ST au choix (2026-12-17)
 
@@ -295,6 +289,8 @@ l'ordre inverse. Version courante : **0.7.8**.
   `run_all.py --headless` exclut tout lancement de l’interface.
 - Le palier rapide recense les grades et vérifie les révisions des nouvelles citations D.
   Le banc Steem SSE compare une mire ST et STE dans un workflow Windows distinct.
+
+[Notes de version en anglais](docs/release-notes/0.7.8.md)
 
 ## 0.7.7 — NeoST Workstation et audio STE (2026-12-14)
 
