@@ -2831,6 +2831,11 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   et restauration au déroulement de l'instruction). Une image TOS déposée (en-tête `$60` exigé) reste
   dans la page et rejoint le menu ROM. *Screenshot* : PNG de la vue affichée. Banc `check_web_jspi.mjs
   --only saves` (Chrome, Firefox). Idée reprise de la copie `ajfarrell75/atarist1`.
+- **Web : disquettes gardées dans le navigateur** (2026-12-19) : IDBFS monté sur `/uploads`, base à
+  part de celle de C:/D: ; l'image déposée et ce que l'Atari y écrit (`Fdc::writeBack`, compagnon
+  `.wd1772` des `.stx`) reviennent dans A: et B: à la visite suivante. Case « Keep my floppies in
+  this browser » (décochée = base effacée), bouton « Forget this floppy » (`neost_eject_disk`, puis
+  effacement), stockage plein dit dans la page. Banc `check_web_jspi.mjs --only fdkeep` (Chrome).
 - **Dongles sur les trois frontends** (2026-11-12) : pages du web et d'Android, format `dongles.cfg` partagé.
   **Anneau MIDI** réglable dans la page MIDI du GUI (`midi_net=`).
 - **Capture souris accessible sans bouton central (2026-08-15)** : clic molette ou

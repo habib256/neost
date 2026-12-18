@@ -331,6 +331,21 @@ Banc du premier chargement et des fichiers à la demande : `node tools/check_web
 une requête par fichier, échec puis Retry, fichier tronqué ou altéré refusé, MIDI tardif,
 chaque modèle) ; `--slow4g` ajoute la mesure en « Slow 4G » de Chrome (CDP).
 
+**Médias gardés dans le navigateur.** Deux montages IDBFS, chacun sa base IndexedDB et sa
+case : `/keep` (C:/D: sous `/keep/hd`, case « Keep C:/D: ») et `/uploads` (disquettes de
+l'utilisateur, case « Keep my floppies », depuis le 2026-12-19). Chaque base est relue à part
+avant `main()` (`IDBFS.syncfs(mount, true)`, jamais `FS.syncfs` qui relirait les deux), puis
+recopiée toutes les 2 s et à `pagehide` par `keepSyncOut` (ctime compris : un fichier récrit en
+place garde sa date). Les disquettes gardent leur chemin `/uploads/…` : états sauvés,
+`setMediaPathResolver` et compagnons `.wd1772` n'ont pas changé. Ce qui était dans A: et B:
+et les noms d'origine sont dans `localStorage` (`neost.floppyA`, `neost.floppyB`,
+`neost.floppyNames`), lus avant `main()` (le cœur annonce sa disquette de départ dès son
+lancement). Un verrou Web Locks par base : un seul onglet écrit ; la page qui se recharge
+retente 2 s (l'ancienne tient le verrou ~200 ms, mesuré sous Chrome 159). Refus du stockage
+(`QuotaExceededError`) : message dans la page avec `navigator.storage.estimate()`. Bancs
+`--only hdkeep` et `--only fdkeep` (le quota plein y est simulé en faisant échouer
+`IDBFS.reconcile`).
+
 ⚠ **`wasm/` n'est PLUS dans le dépôt** (2026-08-23) : il est gitignoré. La démo en ligne
 est **construite et déployée par la CI** — le job `wasm` de `release.yml` dépose le bundle
 en artefact Pages, le job `pages` le publie (`build_type=workflow`). Une seule

@@ -386,7 +386,10 @@ launches (`C:\DEVPAC\DEVPAC.PRG`). Nothing is uploaded. With **Keep C:/D: in thi
 browser** ticked (the default), the drives and the boot program are saved in the browser's
 storage (IndexedDB) and come back at the next visit; untick it on a shared computer, which
 also erases them. **⤓ Download C:/D: (.zip)** saves them as a file of your own, with
-everything the ST wrote, and **Load .zip…** brings that archive back. On the TT030 and Falcon030, the page also mounts a hard disk
+everything the ST wrote, and **Load .zip…** brings that archive back. Floppies work the same
+way: with **Keep my floppies in this browser** ticked (the default), the images you load or
+drop, and what the ST writes to them, come back in A: and B: at the next visit; **Forget this
+floppy** ejects and erases one, and unticking the box erases them all. On the TT030 and Falcon030, the page also mounts a hard disk
 image and a CD image.
 
 Drop a ZIP on the screen to insert its first floppy image in A:, or hold **Shift** to

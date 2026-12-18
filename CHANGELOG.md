@@ -186,6 +186,19 @@ Bureau :
   `neost.cfg` qui porte déjà une ligne `crt=` garde son réglage ; `--crt-preset off` les coupe
   pour un lancement.
 
+Page web :
+
+- **Les disquettes de l'utilisateur survivent au rechargement** (19 décembre 2026). Une
+  image déposée ou chargée dans A: ou B:, avec tout ce que l'Atari y écrit, est gardée dans
+  le stockage du navigateur (IndexedDB, base propre aux disquettes) et revient dans son
+  lecteur à la visite suivante ; rien n'est envoyé à un serveur. Case **Keep my floppies in
+  this browser** (cochée par défaut ; la décocher efface la base) et bouton **Forget this
+  floppy** (éjecte puis efface celle choisie). Un stockage plein ou refusé est dit dans la
+  page, avec l'espace annoncé par le navigateur. Au passage, le verrou « un seul onglet
+  garde » (disquettes et C:/D:) attend jusqu'à 2 s la page que l'on recharge : Chrome le lui
+  laissait encore 200 ms, et la page rechargée se croyait doublée par un autre onglet. Banc
+  `check_web_jspi.mjs --only fdkeep`.
+
 Cœur libretro :
 
 - **Prêt pour la chaîne de libretro.** `.gitlab-ci.yml` sur les modèles CMake de

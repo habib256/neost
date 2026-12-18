@@ -64,6 +64,9 @@
 //               gardée) aussi, deux onglets (le second ne garde rien), lien de cours qui
 //               remplirait un lecteur gardé (OK garde, Annuler remplace), case décochée
 //               puis recochée pendant une écriture, case décochée = base effacée ;
+//    fdkeep   : disquettes déposées gardées dans IndexedDB : copie de diskA.st déposée, écrite
+//               par le ST (A:\RESULT.TXT), remise dans A: après rechargement avec son écriture ;
+//               stockage plein (simulé) signalé ; « Forget this floppy » ; case décochée ;
 //    statedisk : état autonome — une disquette déposée revient d'un .state après un
 //               rechargement de la page, avec son contenu ; un .state nu reste accepté ;
 //    touch    : souris, joystick et clavier tactiles par de vrais événements tactiles
@@ -202,9 +205,10 @@ function resolutionProgram() {
   return Array.from(prg);
 }
 
-// Exécutable TOS absolu : Fcreate/Fwrite/Fclose sur D:\RESULT.TXT, puis Pterm0.
-// Les deux déplacements PC-relatifs visent les données placées après le code.
-function gemdosWriter() {
+// Exécutable TOS absolu : Fcreate/Fwrite/Fclose sur D:\RESULT.TXT (ou une autre lettre,
+// même longueur de chemin), puis Pterm0. Les deux déplacements PC-relatifs visent les
+// données placées après le code.
+function gemdosWriter(drive = 'D') {
   const code = [
     0x4267, 0x487a, 50, 0x3f3c, 0x003c, 0x4e41, 0x508f,  // Fcreate
     0x4a80, 0x6b20, 0x3e00,                              // si erreur, Pterm0
@@ -212,7 +216,7 @@ function gemdosWriter() {
     0x3f07, 0x3f3c, 0x003e, 0x4e41, 0x588f,               // Fclose
     0x4267, 0x4e41,                                       // Pterm0
   ];
-  const data = Buffer.from('D:\\RESULT.TXT\0OK!\r\n', 'ascii');
+  const data = Buffer.from(drive + ':\\RESULT.TXT\0OK!\r\n', 'ascii');
   const prg = Buffer.alloc(28 + 2 * code.length + data.length + 1);
   prg.writeUInt16BE(0x601a, 0);
   prg.writeUInt32BE(prg.length - 28, 2);             // taille du TEXT, paire
@@ -286,6 +290,14 @@ function probeSource(cfg) {
   // qu'un scénario ne démarre pas avec les lecteurs laissés par le précédent.
   if (cfg.hdKeep !== 'leave') {
     try { localStorage.setItem('neost.hdKeep', cfg.hdKeep ? '1' : '0'); } catch (e) {}
+  }
+  // Disquettes gardées : même règle (scénario fdkeep seulement).
+  if (cfg.fdKeep !== 'leave') {
+    try { localStorage.setItem('neost.fdKeep', cfg.fdKeep ? '1' : '0'); } catch (e) {}
+  }
+  // Clés de localStorage posées (valeur) ou retirées (null) avant le chargement.
+  for (const [k, v] of Object.entries(cfg.storage || {})) {
+    try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {}
   }
   if ('confirmAnswer' in cfg) window.confirm = () => cfg.confirmAnswer;
   if (cfg.falconTrace) {
@@ -1387,6 +1399,117 @@ async function main() {
       if (verbose) console.log(cdp.logs.join('\n'));
       check(logsHave(/parked instruction abandoned/) && ld && ld[0] === 1 && lateFrames === 0,
             'mid-blit load: applied once the parked instruction unwinds');
+    }
+    // Captures pleine page des scénarios ci-dessous (--shots DOSSIER).
+    const shotDir = argValue('--shots', '');
+    const pageShot = async (name) => {
+      if (!shotDir || browser !== 'chrome') return;
+      fs.mkdirSync(shotDir, { recursive: true });
+      // Page entière, réglages dépliés : l'écran du ST et les commandes du scénario.
+      await cdp.ev("(document.getElementById('more').open = true, 1)");
+      const m = (await cdp.send('Page.getLayoutMetrics')).result?.cssContentSize;
+      const r = await cdp.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true,
+        ...(m ? { clip: { x: 0, y: 0, width: m.width, height: Math.min(m.height, 4000), scale: 1 } } : {}) });
+      await cdp.ev("(document.getElementById('more').open = false, 1)");
+      if (r.result?.data) fs.writeFileSync(path.join(shotDir, name + '.png'), Buffer.from(r.result.data, 'base64'));
+    };
+    const waitLog = async (re, ms) => {
+      const end = Date.now() + ms;
+      let line;
+      while (!(line = cdp.logs.find((l) => re.test(l))) && Date.now() < end) await sleep(200);
+      return line || null;
+    };
+    const waitTrue = async (expr, ms = 20000) => {
+      const end = Date.now() + ms;
+      let v;
+      while (!(v = await cdp.ev(expr)) && Date.now() < end) await sleep(100);
+      return v;
+    };
+    if (want('fdkeep')) {
+      // Disquettes de l'utilisateur gardées dans IndexedDB (web/shell.html, « Disquettes de
+      // l'utilisateur gardées ») : une copie de diskA.st déposée sur l'écran, écrite par le
+      // ST (programme lancé depuis C: qui crée A:\RESULT.TXT), retrouvée dans A: après un
+      // rechargement avec son écriture ; « Forget this floppy » ; stockage refusé.
+      await loadPage(cdp, base, '?machine=st&mem=1m', { hdKeep: false, fdKeep: true });
+      await sleep(2500);                       // verrou de la base : la page précédente part
+      const late = cdp.logs.filter((l) => /lock taken after/.test(l));
+      if (late.length) console.log(`[web-jspi] fdkeep: ${late.join(' ; ')}`);
+      const mounted = await cdp.ev("[fdKeep.usable, fdKeep.failed, Module.FS.lookupPath('/uploads').node.mount.type === idbfs(), " +
+        "!document.getElementById('fdKeepRow').hidden && document.getElementById('fdKeep').checked]");
+      check(JSON.stringify(mounted) === '[true,false,true,true]',
+            'Kept floppies: IndexedDB mounted on /uploads, option shown and ticked by default');
+      // Copie EN MÉMOIRE de disks/diskA.st : l'original n'est que lu.
+      const diskA = fs.readFileSync(path.join(ROOT, 'disks', 'diskA.st'));
+      await cdp.ev(`(() => {
+        const dt = new DataTransfer();
+        dt.items.add(new File([Uint8Array.from(atob('${diskA.toString('base64')}'), ch => ch.charCodeAt(0))], 'mydisk.st'));
+        document.getElementById('bezel').dispatchEvent(new DragEvent('drop', { dataTransfer: dt, bubbles: true }));
+        return 1; })()`);
+      check(await waitTrue("driveA === '/uploads/mydisk.st'", 5000) === true, 'Kept floppies: the dropped copy is in A:');
+      const imgHas = (needle) => `(() => { if (!Module.FS.analyzePath('/uploads/mydisk.st').exists) return false;
+        const b = Module.FS.readFile('/uploads/mydisk.st'); const n = ${JSON.stringify(Array.from(Buffer.from(needle, 'ascii')))};
+        outer: for (let i = 0; i + n.length <= b.length; i++) { for (let j = 0; j < n.length; j++) if (b[i + j] !== n[j]) continue outer; return true; }
+        return false; })()`;
+      check(await cdp.ev(imgHas('RESULT  TXT')) === false, 'Kept floppies: no RESULT.TXT on the floppy before the test');
+      await cdp.ev(String.raw`(() => {
+        const auto = document.getElementById('hdAuto');
+        auto.value = 'C:\\TOOLS\\WRITEA.PRG'; auto.dispatchEvent(new Event('change'));
+        const f = new File([new Uint8Array(${JSON.stringify(gemdosWriter('A'))})], 'WRITEA.PRG');
+        Object.defineProperty(f, 'webkitRelativePath', { value: 'Tools/TOOLS/WRITEA.PRG' });
+        hdImport('C', [f]);
+        return 1; })()`);
+      const wroteA = await waitTrue(imgHas('RESULT  TXT') + " && " + imgHas('OK!\r\n'), 40000);
+      const savedA = await waitTrue('fdKeepSaved()', 10000);
+      console.log(`[web-jspi] fdkeep: ST wrote A:\\RESULT.TXT ${wroteA}, kept ${savedA}` +
+                  (savedA ? '' : ' ' + JSON.stringify(await cdp.ev("({ on: fdKeep.on, failed: fdKeep.failed, owner: fdKeep.owner, other: fdKeep.other, busy: fdSync.busy, info: document.getElementById('fdKeepInfo').textContent })"))));
+      check(wroteA === true && savedA === true, 'Kept floppies: what the ST writes to A: reaches IndexedDB');
+      await pageShot('fdkeep-1-written');
+
+      await loadPage(cdp, base, '?machine=st&mem=1m', { hdKeep: false, fdKeep: 'leave' });
+      await sleep(1500);
+      const back = await cdp.ev(`({ restored: fdKeep.restored.join(), a: driveA,
+        written: ${imgHas('RESULT  TXT')} && ${imgHas('OK!\r\n')},
+        option: Array.from(document.getElementById('diskSel').options).filter((o) => o.value === '/uploads/mydisk.st').map((o) => o.textContent).join(),
+        info: document.getElementById('fdKeepInfo').textContent, status: document.getElementById('status').textContent,
+        forget: !document.getElementById('btnFdForget').disabled })`);
+      console.log(`[web-jspi] fdkeep: next visit ${JSON.stringify(back)}`);
+      check(back.restored === '/uploads/mydisk.st' && back.a === '/uploads/mydisk.st' && back.written &&
+            back.option === 'mydisk.st (yours)' && /^Back in A: mydisk\.st/.test(back.info),
+            'Kept floppies: the next visit puts the floppy back in A:, with what the ST wrote');
+      await pageShot('fdkeep-2-reloaded');
+
+      // Stockage refusé (quota plein simulé : IDBFS.reconcile échoue) : la page le dit.
+      const quota = await cdp.ev(`(async () => {
+        const I = idbfs(), real = I.reconcile;
+        I.reconcile = (src, dst, cb) => cb(new DOMException('The quota has been exceeded.', 'QuotaExceededError'));
+        Module.FS.writeFile('/uploads/extra.st', new Uint8Array(737280));
+        fdSync.warned = false; fdSave(true);
+        await new Promise((r) => setTimeout(r, 800));
+        I.reconcile = real;
+        const t = document.getElementById('fdKeepInfo').textContent;
+        Module.FS.unlink('/uploads/extra.st'); fdSync.warned = false; fdKeepInfo(''); fdSave(true);
+        return t; })()`);
+      console.log(`[web-jspi] fdkeep: storage refused -> ${JSON.stringify(quota)}`);
+      check(/^Not saved: the storage this browser gives to this page is full/.test(quota),
+            'Kept floppies: a full storage is reported in the page');
+      await waitTrue('fdKeepSaved()', 10000);
+
+      // « Forget this floppy » : éjectée, effacée de la page puis de la base.
+      const forgot = await cdp.ev(`(() => { window.confirm = () => true;
+        document.getElementById('diskSel').value = '/uploads/mydisk.st';
+        document.getElementById('diskSel').dispatchEvent(new Event('change'));
+        document.getElementById('btnFdForget').click();
+        return [driveA, Module.FS.analyzePath('/uploads/mydisk.st').exists]; })()`);
+      await waitTrue('fdKeepSaved()', 10000);
+      await loadPage(cdp, base, '?machine=st&mem=1m', { hdKeep: false, fdKeep: 'leave' });
+      const after = await cdp.ev("[fdKeep.restored.length, driveA]");
+      console.log(`[web-jspi] fdkeep: forget ${JSON.stringify(forgot)}, next visit ${JSON.stringify(after)}`);
+      check(forgot[0] === '' && forgot[1] === false && after[0] === 0 && after[1] === '/disks/diskA.st',
+            'Kept floppies: Forget ejects and erases it; the next visit starts with the bundled floppy');
+      // Case décochée : base effacée.
+      await cdp.ev("(() => { const b = document.getElementById('fdKeep'); b.checked = false; b.dispatchEvent(new Event('change')); return 1; })()");
+      check(await waitTrue("document.getElementById('fdKeepInfo').textContent === 'Erased from this browser.'", 5000) === true,
+            'Kept floppies: unticking the option erases the base');
     }
     if (want('hdkeep')) {
       // C:/D: gardés dans IndexedDB (web/shell.html, « C: et D: gardés dans le navigateur ») :

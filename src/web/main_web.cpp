@@ -1110,6 +1110,14 @@ EMSCRIPTEN_KEEPALIVE int neost_mount_disk_b(const char* path) {
     return g_machine && path && g_machine->fdc.loadImage(path, 1);
 }
 
+// Éjecte la disquette du lecteur A (0) ou B (1), à chaud : la page s'en sert pour
+// « Forget this floppy » avant d'effacer l'image. A: vide est annoncé à la page.
+EMSCRIPTEN_KEEPALIVE void neost_eject_disk(int drive) {
+    if (!g_machine) return;
+    g_machine->fdc.eject(drive ? 1 : 0);
+    if (!drive) announceDriveA();
+}
+
 // Dossier du système de fichiers virtuel (Module.FS). Le montage et le reset
 // à froid sont indivisibles côté invité, même si une instruction est garée.
 // Renvoie 1 si l'ordre est appliqué ou différé, 0 si le montage est refusé
