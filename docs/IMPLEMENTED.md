@@ -2836,6 +2836,11 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   `.wd1772` des `.stx`) reviennent dans A: et B: à la visite suivante. Case « Keep my floppies in
   this browser » (décochée = base effacée), bouton « Forget this floppy » (`neost_eject_disk`, puis
   effacement), stockage plein dit dans la page. Banc `check_web_jspi.mjs --only fdkeep` (Chrome).
+- **Web : vrai processeur du clavier** (2026-12-19) : bloc « Keyboard processor » (simulé ou HD6301),
+  ROM fournie par l'utilisateur (sélecteur ou dépôt d'un fichier de 4 096 octets), reconnue par
+  `Ikbd::isMcuRom` (`neost_set_ikbd_rom`, `neost_remove_ikbd_rom`), refusée sinon avec retour au clavier
+  simulé ; gardée dans `localStorage` sur demande. Jamais livrée : `stage_web_data.py` écarte la ROM de
+  `wasm/data/`. Banc `check_web_jspi.mjs --only ikbdrom` ([LLE ou HLE](LLE_HLE.md#ce-qui-se-bascule)).
 - **Dongles sur les trois frontends** (2026-11-12) : pages du web et d'Android, format `dongles.cfg` partagé.
   **Anneau MIDI** réglable dans la page MIDI du GUI (`midi_net=`).
 - **Capture souris accessible sans bouton central (2026-08-15)** : clic molette ou

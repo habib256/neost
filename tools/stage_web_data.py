@@ -49,6 +49,20 @@ def digest(path):
     return h.hexdigest(), crc & 0xFFFFFFFF, head
 
 
+# ROM du processeur du clavier (HD6301V1) : privée, jamais servie, même posée dans roms/ (un
+# build local liste toute la racine de roms/). Reconnue comme dans le cœur (Ikbd::isMcuRom) :
+# 4 096 octets et ce CRC-32 ; la page la demande à l'utilisateur (web/shell.html).
+IKBD_ROM_SIZE = 4096
+IKBD_ROM_CRC = 0x0296915D
+
+
+def is_keyboard_rom(path):
+    if os.path.getsize(path) != IKBD_ROM_SIZE:
+        return False
+    with open(path, "rb") as f:
+        return zlib.crc32(f.read()) & 0xFFFFFFFF == IKBD_ROM_CRC
+
+
 def same_file(src, dst):
     try:
         a, b = os.stat(src), os.stat(dst)
@@ -95,6 +109,9 @@ def stage(args):
     for key, (src, rel, dst) in sorted(entries.items()):
         if not os.path.isfile(src):
             sys.exit(f"stage_web_data: fichier absent : {src}")
+        if is_keyboard_rom(src):
+            print(f"stage_web_data: {src} est la ROM du clavier : jamais servie (la page la demande)")
+            continue
         if dst:
             # Un lien sur le chemin (fichier ou dossier posé dans wasm/data/) est retiré avant
             # la copie : copy2 écrivait AU TRAVERS, dans le fichier de l'utilisateur hors de l'arbre.

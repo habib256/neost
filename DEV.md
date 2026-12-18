@@ -346,6 +346,11 @@ retente 2 s (l'ancienne tient le verrou ~200 ms, mesuré sous Chrome 159). Refus
 `--only hdkeep` et `--only fdkeep` (le quota plein y est simulé en faisant échouer
 `IDBFS.reconcile`).
 
+**ROM du clavier.** Jamais dans `wasm/data/` : `tools/stage_web_data.py` écarte tout fichier
+de 4 096 octets au CRC-32 de la ROM HD6301V1 (`Ikbd::isMcuRom`), même posé à la racine de
+`roms/` d'un build local. La page la demande à l'utilisateur (`neost_set_ikbd_rom`,
+[LLE ou HLE](docs/LLE_HLE.md#ce-qui-se-bascule)).
+
 ⚠ **`wasm/` n'est PLUS dans le dépôt** (2026-08-23) : il est gitignoré. La démo en ligne
 est **construite et déployée par la CI** — le job `wasm` de `release.yml` dépose le bundle
 en artefact Pages, le job `pages` le publie (`build_type=workflow`). Une seule

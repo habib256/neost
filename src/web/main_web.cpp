@@ -1308,6 +1308,45 @@ EMSCRIPTEN_KEEPALIVE void neost_ws_restart() {
     whenUnparked(coldBoot);
 }
 
+// --- Vrai processeur du clavier (HD6301) ----------------------------------------------
+// La ROM du clavier appartient à Atari : la page ne la livre jamais. L'utilisateur fournit
+// SON fichier ; la page l'écrit dans le FS de la page, appelle neost_set_ikbd_rom, puis
+// l'efface (le cœur garde sa copie). Reconnue comme au bureau et au headless : 4 096
+// octets et le CRC-32 de la seule version connue (Ikbd::isMcuRom). Le clavier redémarre ;
+// l'anneau du retour arrière est vidé (ses états portent l'autre réglage, refusés au
+// rechargement : « keyboard processor: same ROM setting required »).
+// Rend 1 si le vrai processeur tourne, 0 si le fichier est refusé (clavier inchangé).
+EMSCRIPTEN_KEEPALIVE int neost_set_ikbd_rom(const char* path) {
+    if (!g_machine || !path) return 0;
+    std::FILE* f = std::fopen(path, "rb");
+    if (!f) return 0;
+    std::vector<uint8_t> rom(8192);
+    const std::size_t n = std::fread(rom.data(), 1, rom.size(), f);
+    std::fclose(f);
+    rom.resize(n);
+    if (!Ikbd::isMcuRom(rom.data(), rom.size())) {
+        std::fprintf(stderr, "[web] keyboard ROM refused: %zu bytes, not the 4 KB HD6301V1 ROM of the Atari ST\n", n);
+        return 0;
+    }
+    whenUnparked([rom = std::move(rom)] {
+        g_machine->ikbd.removeMcu();
+        g_machine->ikbd.setMcuRom(rom.data(), rom.size());
+        g_rewind.clear();
+        std::fprintf(stderr, "[web] keyboard: real HD6301 processor (LLE)\n");
+    });
+    return 1;
+}
+// Retour au clavier simulé (HLE), clavier redémarré.
+EMSCRIPTEN_KEEPALIVE void neost_remove_ikbd_rom() {
+    if (!g_machine || !g_machine->ikbd.hasMcu()) return;
+    whenUnparked([] {
+        g_machine->ikbd.removeMcu();
+        g_rewind.clear();
+        std::fprintf(stderr, "[web] keyboard: simulated (HLE)\n");
+    });
+}
+EMSCRIPTEN_KEEPALIVE int neost_ikbd_lle() { return g_machine && g_machine->ikbd.hasMcu() ? 1 : 0; }
+
 // Éjecte la disquette du lecteur A (0) ou B (1), à chaud : la page s'en sert pour
 // « Forget this floppy » avant d'effacer l'image. A: vide est annoncé à la page.
 EMSCRIPTEN_KEEPALIVE void neost_eject_disk(int drive) {

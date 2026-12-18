@@ -206,6 +206,13 @@ Page web :
   Mac chargé, 30,6 s → 21,6 s jusqu'au bureau dans Chrome (mêmes 1774 trames). Fermer ou
   recharger l'onglet ne peut pas attendre l'arrêt : le navigateur demande seulement
   confirmation. Banc `check_web_jspi.mjs --only wsboot`.
+- **Vrai processeur du clavier dans la page** (19 décembre 2026). Bloc **Keyboard
+  processor** de « More settings » : clavier simulé ou HD6301 réel, avec la ROM que
+  l'utilisateur fournit (sélecteur **Keyboard ROM…** ou dépôt d'un fichier de 4 Ko sur
+  l'écran). Reconnue comme au bureau (taille et CRC-32) ou refusée, le clavier simulé restant
+  alors en place ; gardée dans le navigateur seulement si on le demande. La page ne livre
+  jamais cette ROM, et `tools/stage_web_data.py` refuse de la copier dans `wasm/data/`. Banc
+  `check_web_jspi.mjs --only ikbdrom`.
 
 Cœur libretro :
 

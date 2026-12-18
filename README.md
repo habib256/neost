@@ -391,7 +391,10 @@ also erases them. **⤓ Download C:/D: (.zip)** saves them as a file of your own
 everything the ST wrote, and **Load .zip…** brings that archive back. Floppies work the same
 way: with **Keep my floppies in this browser** ticked (the default), the images you load or
 drop, and what the ST writes to them, come back in A: and B: at the next visit; **Forget this
-floppy** ejects and erases one, and unticking the box erases them all. On the TT030 and Falcon030, the page also mounts a hard disk
+floppy** ejects and erases one, and unticking the box erases them all. **Keyboard
+processor** runs the real HD6301 keyboard chip from the 4 KB ROM you supply (Atari's, not
+included): pick it with **Keyboard ROM…** or drop it on the screen; a wrong file is refused
+and the simulated keyboard stays. On the TT030 and Falcon030, the page also mounts a hard disk
 image and a CD image.
 
 Drop a ZIP on the screen to insert its first floppy image in A:, or hold **Shift** to

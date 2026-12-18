@@ -69,6 +69,9 @@
 //               stockage plein (simulé) signalé ; « Forget this floppy » ; case décochée ;
 //    wsboot (sur demande) : Workstation Ocean, temps jusqu'au bureau à 100 % puis accéléré,
 //               bandeau, arrêt propre jusqu'à l'extinction, Start again, touche = rythme réel ;
+//    ikbdrom  : vrai processeur du clavier : aucune ROM servie, mauvais fichier refusé, ROM
+//               locale (NEOST_IKBD_ROM, roms/ikbd.rom ou extern/mistery) acceptée,
+//               souris par le HD6301, gardée puis oubliée ;
 //    statedisk : état autonome — une disquette déposée revient d'un .state après un
 //               rechargement de la page, avec son contenu ; un .state nu reste accepté ;
 //    touch    : souris, joystick et clavier tactiles par de vrais événements tactiles
@@ -1563,6 +1566,78 @@ async function main() {
       const real = await waitLog(/real speed from [\d.]+ s \(key or click\)/, 5000);
       console.log(`[web-jspi] wsboot: start again -> ${again} ; key -> ${real}`);
       check(!!again && !!real, 'Workstation: Start again boots fast; a key returns to real speed');
+    }
+    if (want('ikbdrom')) {
+      // Vrai processeur du clavier : la page ne livre aucune ROM ; un mauvais fichier est
+      // refusé (clavier simulé gardé) ; la ROM de l'utilisateur, si elle est présente ici
+      // (extern/mistery/ikbd/rom/IKBD.ROM, lue sans copie), fait tourner le HD6301.
+      await loadPage(cdp, base, '?machine=st&mem=1m', { storage: { 'neost.ikbdMode': null, 'neost.ikbdRom': null, 'neost.ikbdName': null } });
+      const romIn = (dir) => {
+        const hit = [];
+        const walk = (d) => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n); const st = fs.statSync(p);
+          if (st.isDirectory()) walk(p); else if (st.size === 4096 && zlib.crc32 && zlib.crc32(fs.readFileSync(p)) === 0x0296915D) hit.push(p); } };
+        walk(dir); return hit;
+      };
+      if (zlib.crc32) check(romIn(wasmDir).length === 0, 'Keyboard ROM: none in the served page');
+      check(await cdp.ev("document.getElementById('ikbdSel').value === 'hle' && Module.ccall('neost_ikbd_lle', 'number', [], []) === 0"),
+            'Keyboard ROM: simulated keyboard by default');
+      const dropRom = (bytes, name) => cdp.ev(`(() => {
+        const dt = new DataTransfer();
+        dt.items.add(new File([Uint8Array.from(atob('${Buffer.from(bytes).toString('base64')}'), ch => ch.charCodeAt(0))], '${name}'));
+        document.getElementById('bezel').dispatchEvent(new DragEvent('drop', { dataTransfer: dt, bubbles: true }));
+        return 1; })()`);
+      const fake = Buffer.alloc(4096, 0xA5);
+      await dropRom(fake, 'fake.rom');
+      await sleep(500);
+      const refused = await cdp.ev("[document.getElementById('ikbdInfo').textContent, Module.ccall('neost_ikbd_lle', 'number', [], []), document.getElementById('ikbdSel').value]");
+      console.log(`[web-jspi] ikbdrom: wrong file -> ${JSON.stringify(refused)}`);
+      check(/^Refused: fake\.rom \(4096 bytes\)/.test(refused[0]) && refused[1] === 0 && refused[2] === 'hle',
+            'Keyboard ROM: a wrong 4 KB file is refused, simulated keyboard kept');
+      const toLle = await cdp.ev(`(() => { const s = document.getElementById('ikbdSel'); s.value = 'lle'; s.dispatchEvent(new Event('change'));
+        return [s.value, document.getElementById('ikbdInfo').textContent]; })()`);
+      check(toLle[0] === 'hle' && /Pick your keyboard ROM first/.test(toLle[1]), 'Keyboard ROM: real mode without a ROM stays simulated');
+      await pageShot('ikbdrom-1-refused');
+      // ROM privée : lue sur place (variable NEOST_IKBD_ROM, sinon roms/ikbd.rom ou le
+      // sous-module MiSTery), jamais copiée dans la page servie.
+      const romPath = [process.env.NEOST_IKBD_ROM, path.join(ROOT, 'roms', 'ikbd.rom'),
+                       path.join(ROOT, 'extern', 'mistery', 'ikbd', 'rom', 'IKBD.ROM')].find((p) => p && fs.existsSync(p)) || '';
+      if (!romPath) {
+        console.log('[web-jspi]   Keyboard ROM: positive path SKIP (no local IKBD.ROM; set NEOST_IKBD_ROM)');
+        skipped.push('Keyboard ROM: positive path');
+      } else {
+        const rom = fs.readFileSync(romPath);
+        await cdp.ev("document.getElementById('ikbdKeep').checked = true, 1");
+        await dropRom(rom, 'IKBD.ROM');
+        const on = await waitTrue("Module.ccall('neost_ikbd_lle', 'number', [], []) === 1", 3000);
+        const info = await cdp.ev("document.getElementById('ikbdInfo').textContent");
+        console.log(`[web-jspi] ikbdrom: your ROM -> ${on} "${info}"`);
+        check(on === true && /^Real HD6301 keyboard processor running from IKBD\.ROM, kept in this browser/.test(info),
+              'Keyboard ROM: your ROM runs the real HD6301');
+        // La souris passe par le vrai processeur : le pointeur bouge sur le bureau d'EmuTOS.
+        await sleep(6000);
+        const shotHash = () => cdp.ev(`new Promise((res) => { const prev = window.neostOnScreenshot;
+          window.neostOnScreenshot = (px) => { window.neostOnScreenshot = prev; let h = 0;
+            for (let i = 0; i < px.length; i += 4) h = (Math.imul(h, 31) + px[i] + 7 * px[i + 1] + 13 * px[i + 2]) >>> 0; res(h); };
+          Module.ccall('neost_screenshot', null, [], []); })`);
+        const h0 = await shotHash();
+        for (let i = 0; i < 10; i++) { await cdp.ev("Module.ccall('neost_touch_mouse', null, ['number', 'number'], [40, 25]), 1"); await sleep(60); }
+        await sleep(500);
+        const h1 = await shotHash();
+        check(h0 !== h1, 'Keyboard ROM: the mouse moves the GEM pointer through the real HD6301');
+        await pageShot('ikbdrom-2-real');
+        // Visite suivante : la ROM gardée revient d'elle-même.
+        await loadPage(cdp, base, '?machine=st&mem=1m', {});
+        check(await waitTrue("Module.ccall('neost_ikbd_lle', 'number', [], []) === 1 && document.getElementById('ikbdSel').value === 'lle'", 3000) === true,
+              'Keyboard ROM: kept in this browser, the next visit runs the real HD6301');
+        // Case décochée : ROM effacée ; visite suivante : clavier simulé, et la page le dit.
+        await cdp.ev("(() => { const b = document.getElementById('ikbdKeep'); b.checked = false; b.dispatchEvent(new Event('change')); return 1; })()");
+        await loadPage(cdp, base, '?machine=st&mem=1m', {});
+        const fallback = await cdp.ev("[Module.ccall('neost_ikbd_lle', 'number', [], []), localStorage.getItem('neost.ikbdRom'), document.getElementById('ikbdInfo').textContent]");
+        console.log(`[web-jspi] ikbdrom: forgotten -> ${JSON.stringify(fallback)}`);
+        check(fallback[0] === 0 && fallback[1] === null && /needs your ROM again/.test(fallback[2]),
+              'Keyboard ROM: forgotten, the next visit falls back to the simulated keyboard');
+        await cdp.ev("localStorage.removeItem('neost.ikbdMode'), 1");
+      }
     }
     if (want('hdkeep')) {
       // C:/D: gardés dans IndexedDB (web/shell.html, « C: et D: gardés dans le navigateur ») :
