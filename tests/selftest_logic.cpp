@@ -864,14 +864,18 @@ struct FatImage {
         entry(img.data() + kRoot + 32 * slot++, name, ext, 0x20, c);
     }
     void autoFolder(const char* prg) { folder("AUTO", prg); }   // \AUTO avec un programme
-    void folder(const char* name, const char* prg) {             // dossier avec un programme
+    void folder(const char* name, const char* prg, const char* ext = "PRG") {   // dossier avec un fichier
         const int c = next++;
         fat(c, 0xFFF);
         entry(img.data() + kRoot + 32 * slot++, name, "", 0x10, c);
         uint8_t* d = img.data() + kData + (c - 2) * 2 * 512;
         entry(d, ".", "", 0x10, c);
         entry(d + 32, "..", "", 0x10, 0);
-        entry(d + 64, prg, "PRG", 0x20, next++);
+        entry(d + 64, prg, ext, 0x20, next++);
+    }
+    std::string netDriver() const {
+        neost::FloppyCatalog cat;
+        return catalog(cat) ? neost::etherNecDriverOnFloppy(cat) : "<no catalogue>";
     }
     void bootable() {   // somme des 256 mots big-endian = $1234
         uint16_t sum = 0;
@@ -1258,6 +1262,26 @@ static void testFloppyCatalog() {
       checkStr("deux programmes, nom de l'image « Ghost (1987) » → GHOST", f.pick("Ghost (1987)"), "A:\\GHOST.PRG"); }
     { FatImage f; f.file("TOOL", "TTP");
       checkStr("un .TTP attend des paramètres → rien", f.pick(), ""); }
+    // Pilote EtherNEC sur la disquette (« This disk needs the network card ») : le pilote,
+    // où qu'il soit, jamais le nom de l'image ; un nom voisin ne compte pas.
+    { FatImage f; f.autoFolder("STING"); f.folder("STING", "ENEC", "STX");
+      checkStr("STinG : ENEC.STX dans \\STING", f.netDriver(), "ENEC.STX"); }
+    { FatImage f; f.folder("MINT", "ENEC3", "XIF");
+      checkStr("MiNTnet : ENEC3.XIF", f.netDriver(), "ENEC3.XIF"); }
+    { FatImage f; f.file("ENEC", "XIF");
+      checkStr("MiNTnet : ENEC.XIF à la racine", f.netDriver(), "ENEC.XIF"); }
+    { FatImage f; f.folder("STING", "ENECX", "STX"); f.file("STING", "PRG");
+      checkStr("ENECX.STX n'est pas le pilote ; STING.PRG seul ne suffit pas", f.netDriver(), ""); }
+    { FatImage f; f.folder("ENEC", "GAME");
+      checkStr("un dossier nommé ENEC n'est pas un pilote", f.netDriver(), ""); }
+    using Advice = neost::NetCardAdvice;
+    checkBool("pilote, carte absente, port libre : proposer",
+              neost::netCardAdvice(true, false, false, false) == Advice::Offer, true);
+    checkBool("carte déjà là : se taire", neost::netCardAdvice(true, true, false, false) == Advice::None, true);
+    checkBool("refusé pour cette image : ne pas reposer la question",
+              neost::netCardAdvice(true, false, true, false) == Advice::None, true);
+    checkBool("port cartouche pris : le dire", neost::netCardAdvice(true, false, false, true) == Advice::PortTaken, true);
+    checkBool("pas de pilote : rien", neost::netCardAdvice(false, false, false, true) == Advice::None, true);
     { FatImage f; f.img[0x0B] = 0; f.img[0x0C] = 1;   // 256 octets par secteur
       checkStr("BPB incohérent → pas de catalogue", f.pick(), "<no catalogue>"); }
 }

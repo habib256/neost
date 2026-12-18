@@ -343,6 +343,52 @@ int testMediaState() {
         check(std::abs(spin[2 * 479] - 0.25f) < 0.001f
            && std::abs(spin[2 * 959] - 0.5f) < 0.001f,
               "spin gain reaches half at 5 ms and full at 10 ms");
+
+        // Deux jeux d'échantillons : Steem SSE (drive_*.wav) et MAME 3"½ (35_*.wav), reconnus aux
+        // noms des fichiers. Longueurs distinctes pour savoir lequel joue.
+        auto clip = [&](const fs::path& p, int frames) {
+            auto w = wav;
+            w.resize(44 + std::size_t(frames), 192);
+            const uint32_t riff = 36 + uint32_t(frames), data = uint32_t(frames);
+            for (int b = 0; b < 4; ++b) { w[4 + b] = uint8_t(riff >> (8 * b)); w[40 + b] = uint8_t(data >> (8 * b)); }
+            writeFile(p.string(), w);
+        };
+        const fs::path steem = dir / "steem", mame = dir / "mame";
+        fs::create_directories(steem, ec);
+        fs::create_directories(mame, ec);
+        clip(steem / "drive_spin.wav", 100); clip(steem / "drive_startup.wav", 110);
+        clip(steem / "drive_seek.wav", 120); clip(steem / "drive_click.wav", 130);
+        clip(mame / "35_spin_loaded.wav", 200); clip(mame / "35_spin_start_loaded.wav", 210);
+        clip(mame / "35_spin_end.wav", 2000); clip(mame / "35_step_1_1.wav", 230);
+        clip(mame / "35_seek_2ms.wav", 302); clip(mame / "35_seek_6ms.wav", 306);
+        clip(mame / "35_seek_12ms.wav", 312); clip(mame / "35_seek_20ms.wav", 320);
+        using Set = neost::DriveSoundMix::Set;
+        check(neost::DriveSoundMix::detect(steem.string()) == Set::Steem
+           && neost::DriveSoundMix::detect(mame.string()) == Set::Mame
+           && neost::DriveSoundMix::detect((dir / "none").string()) == Set::None, "drive sound sets are told apart");
+        check(neost::DriveSoundMix::fromName("mame") == Set::Mame && neost::DriveSoundMix::fromName("x") == Set::Steem
+           && std::string(neost::DriveSoundMix::folder(Set::Mame)) == "mame_35"
+           && std::string(neost::DriveSoundMix::folder(Set::Steem)) == "epson_smd480l", "set names and folders");
+        neost::DriveSoundMix two;
+        check(two.load(steem.string(), 48000) && two.set() == Set::Steem && two.seekFrames() == 120
+           && two.clickFrames() == 130 && two.stopFrames() == 0, "Steem SSE set: four sounds, no motor stop");
+        check(two.load(mame.string(), 48000) && two.set() == Set::Mame && two.clickFrames() == 230
+           && two.startupFrames() == 210 && two.stopFrames() == 2000 && two.seekFrames() == 306,
+              "MAME set: motor stop, and the 6 ms seek by default");
+        two.setSeekStepMs(3);
+        const bool fast = two.seekFrames() == 302;
+        two.setSeekStepMs(30);
+        check(fast && two.seekFrames() == 320, "MAME set: the seek closest to the step period");
+        // Moteur coupé : le ronron s'éteint en 10 ms, l'arrêt du moteur sonne au-delà.
+        two.setMotor(true);
+        std::vector<float> run(2 * 400, 0.0f);
+        two.mix(run.data(), 400, 1.0f);
+        two.setMotor(false);
+        std::vector<float> stop(2 * 1200, 0.0f);
+        two.mix(stop.data(), 1200, 1.0f);
+        check(stop[2 * 1000] > 0.4f, "MAME set: the motor stop plays after the spin has faded");
+        check(two.load(steem.string(), 48000) && two.set() == Set::Steem && two.stopFrames() == 0,
+              "back to Steem SSE: the MAME stop sound is gone");
     }
 
     fs::remove_all(dir, ec);

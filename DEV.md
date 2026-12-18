@@ -111,6 +111,8 @@ src/
     Theme.{hpp,cpp}         Couleurs, accents, échelle et briques communes (pastille, voyant, infobulle).
     Panels.{hpp,cpp}        Liste unique des fenêtres : menu Window, palette de commandes, dispositions.
     InfoWindows.hpp         Fenêtres ROMs, Emulation levels, Thank you, About, raccourcis ; palette.
+    TosInstall.cpp          TOS déposé : core/FirmwareCatalog::planRomInstall, copie dans le roms/ du
+                            dossier de configuration (cfgpath::userConfigDir), modèles proposés.
                             (RomsWindow.cpp, LevelsWindow.cpp, HelpWindows.cpp, Credits.hpp) ; accueil et
                             journal des messages (WelcomeWindow.cpp, MessagesWindow.cpp) ; frise du retour
                             arrière (RewindWindow.cpp, sur core/Rewind).
@@ -980,16 +982,36 @@ au dégel. Ce qui reste ouvert : `TODO.md`, items « Carte de chaleur ».
   bureau. Rien n'est écrit si l'on ne dessine pas ; fenêtre fermée, rien ne tourne
   (`paintScreenPreview` rend `nullptr` sur une liste vide).
 - **À l'arrêt.** La trame affichée n'est refaite que par `runFrame`. `paintScreenPreview` la
-  recopie (dans l'interface, pas dans le Shifter) et repeint chaque groupe de 16 pixels touché
-  depuis la pause, à `activeLeft() + x`, `activeTop() + y`, seulement si la trame montrait
-  pixel pour pixel son ancien contenu avec la palette du moment. Bordure ouverte, défilement
-  fin du STE, autre tampon ou raster : le groupe attend la reprise et la fenêtre le dit. La
+  recopie (dans l'interface, pas dans le Shifter) et note la valeur d'avant de chaque octet
+  écrit depuis la pause. Chaque ligne présentée (`ShownLine` : adresse lue, rangée, colonne du
+  premier pixel, fenêtre visible) qui contient un octet changé est repeinte seulement si la
+  trame montrait pixel pour pixel son ancien contenu avec la palette d'alors ; sinon elle
+  attend la reprise et la fenêtre le dit. Sur ST et STE, fenêtre ouverte, le journal de
+  l'inspecteur du faisceau est attaché (`AppLoop`, observation seule) : chaque ligne vient de
+  l'adresse qu'elle a lue (`VideoWriteLog::lines`), sa fenêtre et son défilement fin de
+  `Shifter::inspectLine`, le repère colonne ↔ cycle de `Shifter::pixelMap`, et la palette de
+  chaque colonne de `Shifter::rowPalettes` (écritures datées rejouées comme `renderGlueFrame`).
+  Ligne nominale : premier pixel au début du DE moins le défilement fin, gardé s'il concorde,
+  sinon la seule position concordante à 16 pixels près. Bordure ouverte : fenêtre de la GLUE
+  resserrée de 8 pixels, position unique exigée. Sans journal complet (fenêtre ouverte machine
+  déjà à l'arrêt), lignes déduites de la base et du pas. Parcours `paint-raster` (gomme sur
+  `spec512_bands.st`), `paint-ste-scroll` (`scroll_336.st`), `paint-overscan` (`overscan_top.st`). La
   copie tombe dès que l'horloge de la machine bouge (reprise, pas à pas) ou que `Machine::timeline`
   change.
-- **Adresse.** « Follow screen » lit `$FF8201/03/0D` et la résolution (`screenBitmapLayout`,
-  comme le Bitmap explorer) ; « Lock address » garde adresse, plans, largeur et hauteur. Un
+- **Adresse.** « Follow screen » prend la base latchée au début de la trame présentée
+  (`Shifter::shownFrameBase` : `vc_.frameBase`, `ttFrameBase_` sur TT ; `Videl::frameBase` sur
+  Falcon), pas le registre `$FF8201/03/0D`, qui peut déjà désigner le tampon de la trame
+  suivante ; la géométrie vient de `screenBitmapLayout` (ST, STE, TT) ou `videlBitmapLayout`
+  (Falcon), comme le Bitmap explorer ; « Lock address » garde adresse, plans, largeur et hauteur. Un
   tracé fige son image à son début ; un changement de résolution l'arrête là. La base qui
   change trois fois en 100 trames entre deux adresses est signalée comme double tampon.
+- **TT et Falcon.** Plans 1, 2, 4, 8 (palette `ttBitmapPalette` ou `videlBitmapPalette`, banque
+  comprise) et 16 bits RGB565 du Falcon (pas de palette : deux couleurs libres, `trueColors`). Le mode
+  « smear » du TT (bit 15 de `$FF8262`) est rendu dans la vue comme à l'écran ; l'aperçu à l'arrêt
+  s'y abstient. Import et export Degas, NEOchrome et Spectrum : ST et STE seulement (`PaintFiles`,
+  `stPalette`). Parcours `paint-tt-256`, `paint-falcon-256`, `paint-falcon-truecolor` de
+  `tools/run_gui_windows.py` : un programme lancé du lecteur GEMDOS (`--auto`) passe l'écran en
+  256 couleurs (EsetShift `$0700`, Vsetmode `$13`) ou en vrai-couleur (Vsetmode `$14`).
 - **Palette.** `Shifter::paletteChangedInDisplay` rejoue les écritures palette datées de la
   dernière trame (`colorWrites_`, depuis `frameStartPalette_`) et ne retient que celles qui
   changent une valeur pendant les lignes affichées ; l'avertissement dure 100 trames.

@@ -881,9 +881,11 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
 
 ### Prochains chantiers de l'interface *(auteur, 2026-12-17, dans cet ordre)*
 
-- **Paint editor, suite** · P2 ⭘ — TT et Falcon dans la fenêtre (palette TT ou VIDEL et aperçu
-  natif à l’arrêt). Suivre la base de la trame affichée pour le double tampon. À l’arrêt, restituer
-  les rasters, les bordures ouvertes et le défilement fin du STE. Le parcours d’import et
+- **Paint editor, suite** · P2 ◐ — TT et Falcon, base de la trame présentée, rasters, bordures et défilement
+  fin à l’arrêt : faits (0.7.9). Restent : l'aperçu en mode « smear » du TT et en pixels doublés du VIDEL ;
+  l'import et l'export sur TT et Falcon (palette TT ou VIDEL) ; à l’arrêt, une ligne à bordure ouverte et de
+  couleur unie (position non déterminable) et les lignes moyenne-dans-basse attendent la reprise ; l'aperçu
+  à l’arrêt d'une fenêtre ouverte machine déjà arrêtée n'a pas le journal du faisceau. Le parcours d’import et
   l’afficheur Spectrum sont décrits dans [DEV](DEV.md#éditeur-de-dessin-corepaintmodel-guipainteditor).
 - **NeoST Megademo : lectures du disque plus régulières** · P2 ⭘ — le TOS lit secteur par secteur ; quand la VBL
   de la démo retarde la commande suivante, le secteur attend un tour, et la période des secteurs, proche de celle de la
@@ -899,19 +901,16 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   parcours avec le `.dmg`, l'AppImage et le zip Windows produits par la CI, sur un compte neuf (le banc saute
   sans mtools, absent des runners). → [Workstation](docs/WORKSTATION.md#depuis-le-menu-des-modèles)
 
-- **Bruits du lecteur au choix : Steem SSE ou MAME** · P2 ⭘ — garder les sons de Steem SSE (défaut) et ajouter ceux du
-  3"½ de MAME (`samples/floppy/35_*.wav`, CC0 1.0 selon
-  [`samples/LICENSE`](https://github.com/mamedev/mame/blob/master/samples/LICENSE), lu le 2026-12-17 @ `a2b4e547abd9`).
-  Réglage sur le bureau, la page web et libretro. Les deux jeux n'ont pas les mêmes fichiers : MAME a quatre durées de
-  déplacement de la tête et un arrêt du moteur ; `audio/DriveSoundMix` doit accepter les deux. Créditer chaque jeu dans
-  THIRD-PARTY.txt, et ne télécharger sur la page web que celui qui est choisi. Licence des sons de Steem SSE : MIT selon
-  l'auteur (2026-12-17), source écrite à retrouver avant de l'inscrire dans la notice.
-- **Disquette réseau sans carte réseau** · P2 ⭘ — `sting_ethernec.st`, livrée dans les paquets, reste sur « resolving... »
-  puis échoue tant qu'EtherNEC et le NAT sont éteints (défaut), et rien ne le dit (constaté le 2026-12-17). À l'insertion,
-  afficher « This disk needs the network card » avec un bouton qui branche EtherNEC et le NAT puis redémarre. Reconnaître
-  le **pilote** présent sur la disquette (`ENEC.STX` et ses équivalents MiNTnet), jamais le nom du fichier ni du titre.
-  Ne rien activer sans clic ; le dire si le port cartouche est pris ; se taire si la carte est déjà là ; ne pas reposer la
-  question après un refus. Mettre aussi à jour la page de test, qui répond « 403 Forbidden » aujourd'hui.
+- **Bruits du lecteur au choix : restes** · P2 ◐ — bureau et libretro proposent Steem SSE (défaut) ou MAME
+  (0.7.9, `audio/DriveSoundMix`). Restent : le réglage sur la page web (`web/shell.html`, `drive.dir` et noms
+  `35_*.wav`, ne télécharger que le jeu choisi) ; le déplacement de tête de MAME selon la période des pas
+  du WD1772 (le FDC ne la transmet pas : 6 ms toujours) ; licence des sons de Steem SSE : MIT selon
+  l'auteur (2026-12-17), source écrite à retrouver avant de l'inscrire dans la notice ; un essai du module
+  libretro construit (seule la compilation du fichier a été vérifiée).
+- **Disquette réseau sans carte réseau : page de test** · P2 ⭘ — le bureau dit « This disk needs the network
+  card » et branche EtherNEC et NAT au clic (0.7.9, [extensions](docs/EXTENSIONS.md)). Restent : la page de test
+  distante, qui répond « 403 Forbidden » à `STGTEST.PRG` (requête sans `User-Agent`) ; un pilote MiNTnet rangé à
+  plus d'un niveau de dossiers (`\MINT\1-19-CUR\`) ; le même avis dans libretro, la page web et Android.
 
 ### Scène démo et outils de développement
 
@@ -932,9 +931,11 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   des descripteurs après chargement. Étudier le vecteur 8 pour les appels interdits et le pilote disque NF_SCSIDRV.
 - **Exemples par chaîne d'outils** · P3 ⭘ — vasm, gcc-m68k et rmac/rln : un projet minimal et une commande qui
   assemble, lance NeoST, s'arrête sur un symbole et lit une variable.
-- **Installer son TOS sans chercher** · P3 ⭘ *(proposé)* — les paquets livrent EmuTOS et aucun TOS d'Atari, sous droits :
-  « TOS intégré » ne sera pas annoncé. Guider plutôt l'utilisateur qui a son image : la déposer sur la fenêtre, la
-  reconnaître par son empreinte, la ranger dans `roms/` et proposer les modèles qui l'acceptent.
+- **Installer son TOS sans chercher : restes** · P3 ◐ — le dépôt sur la fenêtre reconnaît, range et propose
+  (0.7.9, `gui/TosInstall`). Restent : le sélecteur de ROM de la configuration et `pickTosForMachine` ne
+  parcourent que le `roms/` livré, pas celui de l'utilisateur (la fenêtre ROMs, si) ; le même geste sur
+  la page web, libretro et Android ; un TOS en `.rom` ou `.bin` d'une autre taille que celles d'une ROM
+  reste refusé. « TOS intégré » ne sera pas annoncé.
 - **Vidéo courte pour les annonces** · P3 ⭘ *(proposé)* — vingt secondes d'une démo STE ou Falcon difficile et du MIDI,
   produites par une commande reproductible. Vérifier d'abord l'autorisation des auteurs de la démo montrée.
 - **Retours de la scène démo** · P2 ⏸ auteur — l'avis technique qui compte sur ST et Falcon vient des codeurs bas niveau :

@@ -1894,7 +1894,7 @@ void drawBitmapExplorer(App& A, Machine& machine) {
     // La vue reste en lecture seule ; l'éditeur reprend la même adresse et le même format.
     if (ImGui::Button(ICON_FA_BRUSH " Open in Paint editor"))
         openPaintEditorAt(A, S.addr, S.planes, S.stride, S.height, S.follow);
-    theme::tooltip("Draw in this picture (ST and STE)");
+    theme::tooltip("Draw in this picture");
 
     // --- Défilement de l'adresse : boutons ; la molette agit sur l'image ------
     const int page = S.stride * S.height;

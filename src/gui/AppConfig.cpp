@@ -504,6 +504,7 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("audio_latency_ms=", 0) == 0)
         c.audioLatencyMs = clampAudioLatencyMs(configInt(line.substr(17), Config{}.audioLatencyMs));
     else if (line.rfind("drivesound=", 0) == 0) c.driveSound = (line.substr(11) == "1");
+    else if (line.rfind("drivesound_set=", 0) == 0) c.driveSoundSet = line.substr(15) == "mame" ? "mame" : "steem";
     else if (line.rfind("rewind=", 0) == 0) c.rewind = (line.substr(7) == "1");
     // showCart=/showHd= : clés d'anciennes fenêtres devenues des pages de la
     // Configuration. showDisk= reste accepté comme ancien nom de showFloppy=.
@@ -662,6 +663,7 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
       << "\nvolume=" << w.volume
       << "\naudio_latency_ms=" << w.audioLatencyMs
       << "\ndrivesound=" << (w.driveSound ? 1 : 0)
+      << "\ndrivesound_set=" << (w.driveSoundSet == "mame" ? "mame" : "steem")
       << "\nrewind=" << (w.rewind ? 1 : 0) << "\n";
     // Appareils MIDI hôtes : UNE ligne par liste. Toujours écrites, même vides —
     // c'est ce qui permet à un profil d'EFFACER le studio, là où une clé absente

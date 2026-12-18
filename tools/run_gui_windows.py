@@ -12,6 +12,7 @@ le retour, un accent change sans casser la trame.
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -386,8 +387,64 @@ CASES = {
                      + palette("reset button") + ["wait 20", "state paint-reset"],
                      ["[paint] stroke line:", "[paint] undo: ", "[paint] redo: ", "[paint] lock $",
                       "[paint] open at $", "History cleared"], []),
+    # TT et Falcon : un programme lancé du lecteur GEMDOS (VIDEO_PRG) passe l'écran en 256 couleurs
+    # ou en vrai-couleur et le remplit ; à l'arrêt, un trait tiré à la souris change la RAM et
+    # l'image montrée (aperçu natif). Vérifié par paint_native_checks.
+    # Le programme a changé de mode vers la 710e trame émulée (TT, EmuTOS 512 Ko) ; sous charge, une
+    # attente de l'interface couvre plus de trames émulées, d'où la marge de FRAMES.
+    **{name: (["wait 700"] + palette("open paint editor") + ["wait 20"]
+              + click("Paint editor>*##pause") + click("Paint editor>*##line")
+              # Pas de recherche au bouton du milieu : l'image 320 × 480 est étroite dans la fenêtre.
+              + ["item Paint editor>##canvas", "wait 2", "drag left 40 0 10", "wait 4", "state paint-native",
+                 "shot {shots}/" + name, "key ctrl+alt+p", "wait 10"],
+              ["[paint] stroke line:", "[paint] preview: 1 lines shown, 0 left"], [])
+       for name in ("paint-tt-256", "paint-falcon-256", "paint-falcon-truecolor")},
+    # À l'arrêt, un trait de crayon sur un écran au défilement fin du STE (scroll_336) et sur des
+    # bordures ouvertes (overscan_top) : les lignes touchées sont repeintes là où la trame les
+    # montre (journal du faisceau), aucune n'attend la reprise. Vérifié par paint_shift_checks.
+    **{name: (["key ctrl+alt+o", "wait 300"] + palette("open paint editor") + ["wait 20"]
+              + click("Paint editor>*##pause") + click("Paint editor>*##pencil")
+              + ["item Paint editor>##canvas", "wait 2", "drag left 20 50 10", "wait 4", "state paint-shift",
+                 "shot {shots}/" + name, "key ctrl+alt+p", "wait 10", "shot {shots}/" + name + "-running"],
+              ["[paint] stroke pencil:", "[paint] preview lines from the beam log"], [])
+       for name in ("paint-ste-scroll", "paint-overscan")},
+    # « This disk needs the network card » : la disquette STinG livrée porte ENEC.STX. Carte absente,
+    # le bureau le dit ; « Not now » ne repose plus la question pour cette image ; le bouton branche
+    # l'EtherNEC et le NAT puis redémarre ; port cartouche pris : dit, sans bouton.
+    "net-disk-decline": (["key ctrl+alt+o", "wait 30", "state net-offer", "shot {shots}/net-disk"]
+                         + click("This disk needs the network card>Not now") + ["wait 10", "state net-declined"],
+                         ["[netdisk] network card driver ENEC.STX on the floppy in A:", "[netdisk] declined for this disk"],
+                         ["[netdisk] EtherNEC and NAT requested"]),
+    "net-disk-plug": (["key ctrl+alt+o", "wait 30"]
+                      + click("This disk needs the network card>Plug in the network card and restart")
+                      + ["wait 30", "state net-plugged"],
+                      ["[netdisk] EtherNEC and NAT requested"], []),
+    "net-disk-port-taken": (["key ctrl+alt+o", "wait 30", "state net-port"]
+                            + click("This disk needs the network card>OK") + ["wait 10", "state net-port-noted"],
+                            ["[netdisk] port taken, noted"], ["[netdisk] EtherNEC and NAT requested"]),
+    # Bruits du lecteur : choisir le jeu de MAME dans la configuration recharge ses échantillons,
+    # revenir à Steem SSE recharge les siens.
+    "drive-sound-set": (palette("open configuration") + ["item Configuration>##cfgsearch", "wait 2", "click left", "wait 2",
+                                                         "key ctrl+a", "type floppy drive sound", "wait 4"]
+                        + click("Floppy drive sound") + click("Configuration>MAME##drivesoundset")
+                        + ["wait 4", "shot {shots}/drive-sound-set"] + click("Configuration>Steem SSE##drivesoundset"),
+                        ["[DriveSound] set mame loaded", "[DriveSound] set steem loaded"], []),
+    # TOS déposé sur la fenêtre (ici EmuTOS 192 Ko au dernier octet changé, par Ctrl+Alt+O) : reconnu, rangé dans le roms/ de
+    # l'utilisateur (dossier temporaire du harnais), puis proposé au ST ; le clic redémarre en ST.
+    # Déposé une seconde fois : déjà rangé, pas de copie.
+    "tos-install": (["wait 30", "key ctrl+alt+o", "wait 10", "state tos-offer", "shot {shots}/tos-install"]
+                    + click("Install a TOS>Not now") + ["key ctrl+alt+o", "wait 10"]
+                    + click("Install a TOS>ST") + ["wait 30"],
+                    ["[tos] dropped opened_a.img: EmuTOS 192 KB UK, unlisted checksum, copied to ",
+                     "[tos] dropped opened_a.img: EmuTOS 192 KB UK, unlisted checksum, already in ",
+                     "neost-harness/roms/opened_a.img on st", "live reconfigure"], ["apply refused"]),
     # Bandes Spectrum 512 : la palette change à chaque ligne, l'éditeur prévient.
-    "paint-raster": (["key ctrl+alt+o", "wait 400"] + palette("open paint editor") + ["wait 20", "state paint-raster"],
+    # Puis à l'arrêt, un trait : l'écran le montre avec la palette de chaque colonne (rasters).
+    "paint-raster": (["key ctrl+alt+o", "wait 400"] + palette("open paint editor") + ["wait 20", "state paint-raster"]
+                     # La gomme (couleur 0) : l'image entière porte l'index 1, que les rasters recolorent.
+                     + click("Paint editor>*##pause") + click("Paint editor>*##eraser")
+                     + ["item Paint editor>##canvas", "wait 2", "drag left 0 60 10", "wait 4", "state paint-raster-line",
+                        "shot {shots}/paint-raster", "key ctrl+alt+p", "wait 10"],
                      ["[open]"], []),
 }
 # Cas lancés sur une autre ROM ou avec une variable d'environnement.
@@ -397,13 +454,31 @@ CASE_ROM = {name: "roms/etos192uk.img" for name in ("wakestate-st", "wakestate-w
                                                     "debugger-dwarf")}
 CASE_ENV = {"wakestate-ws1": {"NEOST_WS": "1"}}
 # Disquette ouverte par Ctrl+Alt+O (disks/etalons/), cuddly_demos.msa sinon.
-CASE_DISK = {"paint-raster": "spec512_bands.st"}
+CASE_DISK = {"tos-install": "../../roms/etos192uk.img", "net-disk-decline": "../sting_ethernec.st", "net-disk-plug": "../sting_ethernec.st",
+             "net-disk-port-taken": "../sting_ethernec.st", "paint-raster": "spec512_bands.st", "paint-ste-scroll": "scroll_336.st", "paint-overscan": "overscan_top.st"}
 # Configuration lue au lieu de --no-config (le modèle par défaut est le ST, même sous EmuTOS 256 Ko).
-CASE_CFG = {"wakestate-ste": "machine=ste\nuiVersion=5\n", "wakestate-ste-page": "machine=ste\nuiVersion=5\n",
+CASE_CFG = {"net-disk-port-taken": f"machine=st\nuiVersion=5\ncart={ROOT / 'disks' / 'etalons' / 'selftest_cart.bin'}\n",
+            "paint-ste-scroll": "machine=ste\nuiVersion=5\n", "wakestate-ste": "machine=ste\nuiVersion=5\n", "wakestate-ste-page": "machine=ste\nuiVersion=5\n",
             "wakestate-tos-st-page": "machine=ste\nuiVersion=5\n",
             "wakestate-switch-keeps-setting": "machine=ste\nuiVersion=5\n"}
+# Programme du lecteur GEMDOS des parcours TT et Falcon : modèle, fonction XBIOS et son mot
+# (EsetShift $0700 = TT basse résolution, 8 plans ; Vsetmode $13 = VGA 320 × 480 en 8 plans,
+# $14 = la même en vrai-couleur), puis un motif de mots écrit dans Physbase, et une boucle.
+VIDEO_PRG = {"paint-tt-256": ("tt", 80, 0x0700), "paint-falcon-256": ("falcon", 88, 0x13),
+             "paint-falcon-truecolor": ("falcon", 88, 0x14)}
+
+
+def video_prg(func, arg):
+    code = (bytes.fromhex("3F3C%04X3F3C%04X4E4E588F" % (arg, func))      # XBIOS func(arg)
+            + bytes.fromhex("3F3C00024E4E548F2040")                       # Physbase → a0
+            + bytes.fromhex("243C00012C007200")                           # 76 800 mots, d1 = 0
+            + bytes.fromhex("30C106410841538266F6")                       # move.w d1,(a0)+ ; addi.w #$841,d1
+            + bytes.fromhex("60FE"))                                      # bra.s *
+    return struct.pack(">HIIIIIIH", 0x601A, len(code), 0, 0, 0, 0, 0, 0) + code + bytes(4)
+
+
 # Trames émulées, en temps réel : les parcours longs d'abord nommés, 420 pour les autres.
-FRAMES = {"paint-spectrum": 840, "paint-import": 800, "paint-editor": 900, "paint-raster": 700, "rewind-timeline": 700, "wakestate-state": 900, "wakestate-rewind-reset": 1300, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
+FRAMES = {"paint-ste-scroll": 700, "paint-overscan": 700, "paint-tt-256": 2000, "paint-falcon-256": 2000, "paint-falcon-truecolor": 2000, "paint-spectrum": 840, "paint-import": 800, "paint-editor": 900, "paint-raster": 700, "rewind-timeline": 700, "wakestate-state": 900, "wakestate-rewind-reset": 1300, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
           "record-video": 520, "game-setup": 650, "saved-game-setup": 520, "mounted-media-lock": 520,
           # Le rendu logiciel sous Xvfb peut présenter moins de trames que l’Atari en 4K.
           "interface-zoom": 1200}
@@ -454,6 +529,17 @@ def run(gui, name, commands, expected, forbidden):
         (Path(tmp) / "hash.sym").write_text("00000000 T a##b\n")
         cwd = ROOT
         disk_dir = Path(tmp)
+        if name in VIDEO_PRG:
+            model, func, arg = VIDEO_PRG[name]
+            gem = Path(tmp) / "gem"
+            gem.mkdir()
+            (gem / "T.PRG").write_bytes(video_prg(func, arg))
+            (Path(tmp) / "neost").mkdir()
+            (Path(tmp) / "neost" / "neost.cfg").write_text(
+                f"machine={model}\nrom={ROOT / 'roms' / 'etos512uk.img'}\ngemdos={gem}\nuiVersion=5\n")
+            args.remove("--no-config")
+            args[:2] = [str(Path(gui).resolve()), "--auto", "C:\\T.PRG"]
+            cwd = Path(tmp)
         if name == "workstation-model-menu":
             # Isoler la recherche des profils pour tester l'aide sans les installations locales.
             cwd = disk_dir
@@ -503,6 +589,11 @@ def run(gui, name, commands, expected, forbidden):
         if name == "saved-game-setup":
             (Path(tmp) / "neost").mkdir()
             (Path(tmp) / "neost" / "neost.cfg").write_text('library_boot="' + str(disk).replace("\\", "\\\\") + '" "roms/etos256uk.img"\n')
+        if name == "tos-install":
+            # Une image absente des dossiers roms/ : EmuTOS dont le dernier octet de remplissage change.
+            data = bytearray(disk.read_bytes())
+            data[-1] ^= 0x01
+            disk.write_bytes(bytes(data))
         if name == "paint-import":
             disk = ROOT / "neostmegademo/pilot.png"  # réponse au sélecteur d’images
         if name == "paint-spectrum":
@@ -560,6 +651,8 @@ def run(gui, name, commands, expected, forbidden):
                 errors.append(f"import {tag} : historique ou pause incorrects")
     if name == "paint-editor":
         errors += paint_checks(log)
+    if name in VIDEO_PRG:
+        errors += paint_native_checks(log, name)
     if name == "debugger-keys":
         errors += debugger_checks(log)
     if name == "beam-inspector" and log.count("[beam] stop (reached)") != 4:
@@ -587,6 +680,24 @@ def run(gui, name, commands, expected, forbidden):
             errors.append(f"plage d'écriture armée, désarmée, réarmée : {wr}")
     if name == "paint-raster" and paint_states(log).get("paint-raster", {}).get("palwarn") != "1":
         errors.append("rasters de palette non signalés")
+    if name.startswith("net-disk-"):
+        nd = dict(re.findall(r"\[netdisk\] state (\S+): (.*)", log))
+        want = {"net-disk-decline": {"net-offer": "advice=offer", "net-declined": "advice=none declined=1"},
+                "net-disk-plug": {"net-plugged": "advice=none declined=0 asked=1 card=1"},
+                "net-disk-port-taken": {"net-port": "advice=port-taken", "net-port-noted": "advice=none declined=1"}}[name]
+        for tag, text in want.items():
+            if text not in nd.get(tag, ""):
+                errors.append(f"{tag} : « {nd.get(tag)} » sans « {text} »")
+    if name in ("paint-ste-scroll", "paint-overscan"):
+        st = paint_states(log).get("paint-shift", {})
+        shown, left = (st.get("preview", "0/1").split("/") + ["1"])[:2]
+        if st.get("undo") != "1" or shown == "0" or left != "0":
+            errors.append(f"trait à l'arrêt : aperçu {st.get('preview')}, undo {st.get('undo')}")
+    if name == "paint-raster":
+        st = paint_states(log).get("paint-raster-line", {})
+        if st.get("undo") != "1" or st.get("shown") != st.get("argb") or st.get("preview", "0/1").split("/")[1] != "0":
+            errors.append(f"trait à l'arrêt sur les rasters : {st.get('shown')} au lieu de {st.get('argb')} "
+                          f"(aperçu {st.get('preview')}, undo {st.get('undo')})")
     print(("ÉCHEC " if errors else "OK    ") + name + "".join(f"\n      {e}" for e in errors[:6]))
     return not errors
 
@@ -687,6 +798,22 @@ def paint_states(log):
     for tag, rest in re.findall(r"\[paint\] state (\S+): (.*)", log):
         states[tag] = dict(kv.split("=", 1) for kv in rest.split() if "=" in kv)
     return states
+
+
+def paint_native_checks(log, name):
+    """TT et Falcon : 8 plans ou vrai-couleur, un trait posé, montré à l'arrêt tel que la RAM le dit."""
+    st = paint_states(log).get("paint-native")
+    if not st:
+        return ["état paint-native absent"]
+    want = "16" if name.endswith("truecolor") else "8"
+    e = []
+    if st["planes"] != want or st["machine"] != VIDEO_PRG[name][0]:
+        e.append(f"image de {st['planes']} plans sur {st['machine']}")
+    if st["undo"] != "1" or st["px"] != ("65535" if want == "16" else "1"):
+        e.append(f"trait absent : undo={st['undo']} px={st['px']}")
+    if st["shown"] != st["argb"] or st["preview"] != "1/0":
+        e.append(f"écran à l'arrêt : {st['shown']} au lieu de {st['argb']} (aperçu {st['preview']})")
+    return e
 
 
 def paint_checks(log):

@@ -67,6 +67,44 @@ Vitesse :
 
 Bureau :
 
+- **Paint editor sur TT et Falcon** (19 décembre 2026). La fenêtre dessine aussi sur TT et
+  Falcon, dans tous les formats de leur puce vidéo : 1, 2, 4 et 8 plans (256 couleurs du TT ou
+  du VIDEL, seize par rangée de pastilles) et vrai-couleur du Falcon (deux couleurs choisies
+  librement, 5-6-5 bits). Le registre de couleur affiché suit la machine ($FF8400 du TT, $FF9800
+  du Falcon). « Follow screen » suit la base latchée au début de la trame présentée, et non plus
+  le registre, qui peut déjà désigner le tampon suivant. À l'arrêt, l'écran montre les traits
+  (aperçu natif) ; une ligne que la trame ne montre pas telle quelle (mode « smear » du TT,
+  pixels doublés) attend la reprise, et la fenêtre le dit. L'import et l'export Degas ou
+  NEOchrome restent au ST et au STE (palette du Shifter).
+- **Installer son TOS sans chercher** (19 décembre 2026). Une image TOS déposée sur la
+  fenêtre (ou ouverte par Ctrl+Alt+O) est reconnue par son empreinte (somme connue, taille
+  attendue), rangée dans le dossier `roms/` du dossier de configuration de l'utilisateur
+  (jamais le paquet ni le dépôt), puis la fenêtre « Install a TOS » propose les modèles qui
+  l'acceptent ; un clic redémarre sur l'un d'eux. Une image abîmée est refusée avec sa
+  raison ; une image déjà rangée n'est pas copiée deux fois. La fenêtre ROMs liste aussi ce
+  dossier. Auparavant, un TOS déposé remplaçait la ROM et redémarrait aussitôt.
+- **Bruits du lecteur au choix : Steem SSE ou MAME** (19 décembre 2026). Configuration ›
+  Sound › Drive sounds : les échantillons de Steem SSE (vrai lecteur Epson SMD-480L, par
+  Stefan jL, défaut) ou ceux du lecteur 3"½ de MAME (CC0 1.0, `samples/floppy` @
+  a3d8e865c1e0), qui ajoutent l'arrêt du moteur. Changement à chaud, retenu par
+  `drivesound_set=`. Le cœur libretro a la même option (« Drive sound samples ») et lit
+  désormais le dossier `system/neost/drivesound/epson_smd480l` livré dans son paquet. La page
+  web garde les sons de Steem SSE.
+- **« This disk needs the network card »** (19 décembre 2026). Une disquette qui porte le pilote
+  de l'EtherNEC (`ENEC.STX` de STinG, `ENEC.XIF` ou `ENEC3.XIF` de MiNTnet), insérée sans la carte,
+  ouvre une fenêtre qui le dit, avec « Plug in the network card and restart » (EtherNEC et NAT,
+  retenus dans `neost.cfg`) et « Not now », qui ne repose plus la question pour cette image
+  jusqu'à la fin de la session. Port cartouche pris : la fenêtre le dit. Rien n'est activé sans
+  clic, rien n'est dit si la carte est déjà là. C'est le pilote qui compte, jamais le nom du
+  fichier ni du titre ; la disquette `sting_ethernec.st` livrée en profite.
+- **Paint editor : rasters, bordures ouvertes et défilement fin à l'arrêt** (19 décembre 2026,
+  ST, STE et Mega). L'aperçu de l'écran à l'arrêt repeint chaque ligne touchée là où la trame
+  l'a montrée, avec la palette de chaque colonne : rasters et Spectrum 512 (écritures palette
+  datées rejouées comme au rendu), bordures ouvertes et défilement fin du STE (adresse lue par
+  chaque ligne, d'après le journal de l'inspecteur du faisceau, attaché fenêtre ouverte). Une
+  ligne que la trame ne montre pas telle quelle attend toujours la reprise. Observation seule :
+  empreintes `--arch-hash-every` d'un démarrage ST, STE, TT et Falcon identiques.
+
 - **Carte de chaleur en grille de tuiles** (18 décembre 2026). La mémoire n'est plus une
   rangée de colonnes à la même échelle : chaque bloc d'1 Mio de ST-RAM et de TT-RAM devient
   une tuile (au-delà de 16 Mio de TT-RAM, des tuiles plus larges de 2, 4… Mio), rangée par

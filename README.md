@@ -128,8 +128,10 @@ NeoST boots **[EmuTOS](https://emutos.sourceforge.io/)** (GPL) out of the box, a
 packages and the web page carry nothing else: **no Atari TOS and no commercial game ships
 with NeoST**. Bring your own TOS dump if you own one — TOS 1.02 to 2.06 on the ST family,
 3.06 on the TT030, 4.02 and 4.04 on the Falcon030 — and NeoST picks the machine profile
-that fits the ROM. A model chosen in the toolbar uses its original TOS if it is in
-`roms/`, otherwise the EmuTOS of the right size.
+that fits the ROM. To install it, drop the image on the NeoST window: it is recognised by
+its checksum, kept in the `roms/` folder of your configuration folder (`~/.config/neost/roms`,
+`%APPDATA%\neost\roms`), and NeoST offers the models that accept it. A model chosen in the
+toolbar uses its original TOS if it is in `roms/`, otherwise the EmuTOS of the right size.
 
 The keyboard has its own processor and ROM. NeoST imitates it by default; with a dump of
 that 4 KB ROM in `roms/ikbd.rom`, *Machine → Emulation levels*
@@ -584,6 +586,8 @@ part of the release test suite; they are not shipped in the packages.
 | Built-in user-mode NAT (`extern/nat`, derived from [POM2](https://github.com/habib256/POM2)) | network for the NE2000 and the modem | GPL-3.0-or-later — © 2026 VERHILLE Arnaud |
 | [SDL2](https://libsdl.org/) 2.30.9 (**Android package only**) | window, GLES, audio, life cycle | zlib |
 | [EmuTOS](https://emutos.sourceforge.io/) (`roms/etos*`) | free TOS, the default | GPLv2 |
+| Floppy drive sounds of a real Epson SMD-480L, by Stefan jL, from [Steem SSE](https://sourceforge.net/projects/steemsse/) (`roms/drivesound/epson_smd480l`) | drive sounds, the default set | freeware, credit kept (see `THIRD-PARTY.txt`) |
+| 3.5-inch floppy drive samples of [MAME](https://github.com/mamedev/mame) (`roms/drivesound/mame_35`, `samples/floppy` @ a3d8e865c1e0) | drive sounds, the other set | CC0 1.0 |
 | IPF decoder adapted from [MAME](https://github.com/mamedev/mame) `ipf_dsk.cpp` (`src/io/IpfImage.cpp`) | reads SPS/CAPS floppy images | BSD-3-Clause — © Olivier Galibert |
 | DSP56001 core adapted from [Hatari](https://www.hatari-emu.org/) `dsp_cpu.c` / `dsp_core.c` (`src/io/Dsp56001*.cpp`) | Falcon030 DSP | GPLv2+ — © 2003-2008 ARAnyM developer team |
 | Falcon Crossbar parts adapted from [Hatari](https://www.hatari-emu.org/) `crossbar.c` (`src/core/Crossbar.cpp`) | Falcon030 sound matrix | GPLv2+ — © the Hatari developers |

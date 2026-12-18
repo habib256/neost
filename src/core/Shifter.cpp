@@ -2310,6 +2310,34 @@ neost::beaminspect::PixelMap Shifter::pixelMap() const {
     return m;
 }
 
+bool Shifter::rowPalettes(int row, std::vector<std::array<uint16_t, 16>>& out) const {
+    out.clear();
+    if (hasNativeFrame() || ttFrame_ || videlFrame_ || frameMode_ == Mode::High || row < 0 || row >= curH_)
+        return false;
+    const int W = curW_;
+    out.assign(static_cast<std::size_t>(W), frameStartPalette_);
+    if (colorWrites_.empty()) return true;
+    // Même repère que renderGlueFrame : colonne x = cycle visFirst + x / ppc de la ligne,
+    // écriture appliquée quand sa date (alignée, triée par le rendu) atteint ce cycle.
+    const Geometry g = geometry();
+    const int ppc = frameMode_ == Mode::Medium ? 2 : 1;
+    const int pan = bordered() && ppc == 1 ? diagnosticCapturePan() : 0;
+    const int visFirst = g.lineStartCycle - (bordered() ? kBorderLeftPx : 0) - pan;
+    const int align = spec512Active_ ? kSpec512AlignCyc : 0;
+    const int64_t lineFrom = renderLineStart(g.dispStartLine + (row - activeY_));
+    std::array<uint16_t, 16> pal = frameStartPalette_;
+    std::size_t cur = 0;
+    for (int x = 0; x < W; ++x) {
+        const int64_t limit = lineFrom + visFirst + x / ppc - align;
+        while (cur < colorWrites_.size() && colorWrites_[cur].frameCycle <= limit) {
+            if (colorWrites_[cur].index < pal.size()) pal[colorWrites_[cur].index] = colorWrites_[cur].colour;
+            ++cur;
+        }
+        out[static_cast<std::size_t>(x)] = pal;
+    }
+    return true;
+}
+
 bool Shifter::inspectLine(int line, neost::beaminspect::LineState& out) const {
     out = {};
     if (hasNativeFrame() || ttFrame_ || videlFrame_ || line < 0 || line >= static_cast<int>(glue_.lines.size())) return false;

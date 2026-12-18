@@ -2733,7 +2733,9 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   `$57` (« WW ») en 28-31, lecture seule ; le pilote la relit et charge lui-même les PAR.
   MAC par défaut `02:4E:53:54:00:01` (localement administrée, fixe pour le déterminisme).
   Backend `NetBackend` (boucle locale ; SLIRP/pcap = point d'extension). **Exclusif d'une
-  cartouche** ($FA0000). Auto-test fil : `--enec-selftest` (palier `fast`).
+  cartouche** ($FA0000). Auto-test fil : `--enec-selftest` (palier `fast`). Bureau (2026-12-19) : une
+  disquette qui porte le pilote (`ENEC.STX`, `ENEC.XIF`, `ENEC3.XIF`) affiche « This disk needs the network
+  card » carte absente, avec un bouton qui branche EtherNEC et NAT puis redémarre (`gui/NetDiskNotice`).
 - **UltraSatan — interface SD sur le bus ACSI** (`io/UltraSatan`, `--ultrasatan`, 2026-08-21) :
   le vrai boîtier de Jookie — **2 slots** = 2 cibles (IDs 0-1), INQUIRY `JOOKIE  UltraSatan`
   (RMB, n° de slot, v1.20), slot vide = **NOT READY / medium not present**, **horloge propre**
@@ -2772,15 +2774,22 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
 - **Explorateur de bitmaps** (2026-11-12, débogueur, `core/BitmapView`) : RAM en 1/2/4 plans, palette
   courante ou gris, zoom ×1-×8, suit l'écran (base vidéo, résolution, largeur STE) ; lecture sans effet de bord.
   Sur Falcon (2026-12-04), suit le VIDEL : 1/2/4/8 plans ou 16 bits RGB565, pas LWD + LOF, palette STE ou Falcon.
+- **TOS déposé sur la fenêtre** (2026-12-19, `gui/TosInstall`, `core/FirmwareCatalog::planRomInstall`) :
+  reconnu par son empreinte (somme connue de MAME, taille attendue), copié en `.img` dans le `roms/` du
+  dossier de configuration de l'utilisateur (suffixe si le nom est pris, pas de doublon), fenêtre « Install a
+  TOS » avec les modèles qui l'acceptent (`machinesForTos`) ; image abîmée refusée. La fenêtre ROMs parcourt
+  aussi ce dossier.
 - **Éditeur de dessin** (2026-12-18, *Tools › Paint editor*, `core/PaintModel`, `gui/PaintEditor`) : dessine
-  dans la RAM d'un ST, Mega ST, STE ou Mega STE, en 4, 2 ou 1 plan. Crayon et gomme (1 à 8 pixels), ligne,
+  dans la RAM d'un ST, Mega ST, STE, Mega STE, TT ou Falcon, en 1, 2, 4 ou 8 plans et en vrai-couleur
+  (Falcon). Crayon et gomme (1 à 8 pixels), ligne,
   rectangle, ellipse, motifs, texte, sélection, copie, collage et pipette ; deux couleurs (boutons gauche et droit) ; zoom et grille ;
   annuler et rétablir sans écraser un octet changé depuis par la machine ; adresse suivie ou verrouillée.
   L’import PNG, JPEG, BMP, Degas et NEOchrome écrit la RAM (`Bus::pokeRam8`) et la palette après
   validation. Spectrum 512 ST/STE avec aperçu, retouche, SPU, SPC et disquette AUTO. À l'arrêt, l'écran montre les
   traits (dernière trame repeinte si elle montrait l'ancien contenu). Double tampon et palette changée en
-  cours d'image signalés. Le modèle pose aussi 8 plans et 16 bits (testés) ; la fenêtre ne les ouvre pas
-  encore. Bitmap explorer : bouton *Open in Paint editor*. → [DEV § Éditeur de dessin](../DEV.md#éditeur-de-dessin-corepaintmodel-guipainteditor)
+  cours d'image signalés. TT et Falcon (2026-12-19) : palette du TT ou du VIDEL, base de la trame
+  présentée, aperçu natif à l'arrêt ; sur ST et STE, l'aperçu à l'arrêt restitue rasters, bordures ouvertes et
+  défilement fin (journal du faisceau, palette par colonne) ; import et export Degas ou NEOchrome au ST et au STE seulement. Bitmap explorer : bouton *Open in Paint editor*. → [DEV § Éditeur de dessin](../DEV.md#éditeur-de-dessin-corepaintmodel-guipainteditor)
 - **Vues des puces et du 68030** (2026-12-04, débogueur et headless, `core/DebugReport`) : texte
   sans effet de bord, le même dans la fenêtre *Chips* du GUI et `neost-headless --inspect-at N
   VUES` — 68030 (USP/ISP/MSP, VBR, CACR/CAAR, SFC/DFC), PMMU (TC, CRP/SRP, TT0/TT1, MMUSR, ATC,
@@ -3114,7 +3123,11 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
 - **Bruits du lecteur sur le bureau** (`drivesound=`) : les événements du FDC
   déclenchent des échantillons de `roms/drivesound/` sur une sortie hôte
   distincte de l'audio Atari. Le lecteur sélectionné doit contenir un média
-  pour jouer ces effets. Le réglage et le gain restent modifiables à chaud.
+  pour jouer ces effets. Le réglage et le gain restent modifiables à chaud. Deux jeux
+  (2026-12-19, `drivesound_set=`, `audio/DriveSoundMix::Set`) : Steem SSE (Epson SMD-480L,
+  défaut) ou MAME 3"½ (CC0 ; arrêt du moteur, quatre déplacements de tête, celui de 6 ms
+  joué) ; aussi l'option libretro `neost_drive_sound_set`. Le puits du FDC est branché même
+  sans sortie : `DriveSound::onEvent` n'empile rien tant qu'elle est coupée.
 - **`neost-headless`** : trace d'instructions façon MAME, registres, IRQ (`--irq`), capture
   PPM, injection clavier (`--keys`) / souris (`--walk-mouse`), bouclage (`--loopback`).
   C'est l'outil de débogage principal.

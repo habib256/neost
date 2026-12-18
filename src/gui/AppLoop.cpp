@@ -67,6 +67,8 @@
 #include "gui/ConfigWindow.hpp"   // fenêtre Configuration + fenêtre Disquettes
 #include "gui/CrtUi.hpp"          // presets et réglages des effets CRT
 #include "gui/DebugWindows.hpp"   // hexa, CPU, joystick, débogueur
+#include "gui/NetDiskNotice.hpp"
+#include "gui/TosInstall.hpp"
 #include "gui/PaintEditor.hpp"
 #include "gui/PaintFiles.hpp"
 #include "gui/DockLayout.hpp"     // ancrage + taille de la fenêtre hôte
@@ -462,8 +464,9 @@ static void runDueFrames(App& A) {
     const bool kioskPaused = A.kiosk && A.kioskDiskMenu && A.kioskPage != KIOSK_PAGE_KEYS;
     // La borne n'a pas de fenêtre Debugger, donc aucun moyen de reprendre : une pause
     // posée au bureau puis emportée par Ctrl+Alt+F gèlerait la borne pour de bon.
-    // Inspecteur du faisceau : journal des écritures attaché fenêtre ouverte seulement (observation).
-    machine.shifter.setWriteLog(A.showBeam && !A.kiosk ? &A.beamLog : nullptr);
+    // Inspecteur du faisceau et éditeur de dessin (adresse lue par chaque ligne, pour l'aperçu à
+    // l'arrêt) : journal des écritures attaché fenêtre ouverte seulement (observation).
+    machine.shifter.setWriteLog((A.showBeam || A.showPaint) && !A.kiosk ? &A.beamLog : nullptr);
     // Profileur : compteur attaché fenêtre ouverte et mesure en cours seulement (observation).
     if (A.profRunning && (!A.showProfiler || A.kiosk)) profilerStop(A, machine);
     machine.cpu.setProfiler(A.profRunning ? &A.profiler : nullptr);
@@ -1687,6 +1690,7 @@ static void syncConfigUi(App& A, Frame& F) {
     cfgUi.volume  = audio.masterVolume();
     cfgUi.driveSound = driveSoundOn;
     cfgUi.driveSoundAvail = driveSoundAvail;
+    cfgUi.driveSoundMame = cfg.driveSoundSet == "mame";
     cfgUi.rewind = A.rewind.enabled();
     cfgUi.modemListenPort = A.hayesModem ? A.hayesModem->listenPort() : 0;
     cfgUi.curGemdos = cfg.gemdos.empty() ? std::string() : A.resolvePath(cfg.gemdos);
@@ -2118,6 +2122,20 @@ static void consumeSessionRequests(App& A, Frame& F) {
     DriveSound& drive = *A.drive;
     bool& driveSoundOn = A.driveSoundOn;
     ConfigUi& cfgUi = *F.cfgUi;
+    if (cfgUi.reqDriveSoundSet >= 0) {
+        // Autre jeu d'échantillons : la sortie des bruits est rouverte sur son dossier.
+        const auto set = cfgUi.reqDriveSoundSet == 1 ? neost::DriveSoundMix::Set::Mame : neost::DriveSoundMix::Set::Steem;
+        cfg.driveSoundSet = neost::DriveSoundMix::name(set);
+        A.driveSoundAvail = drive.init(resolveData(std::string("roms/drivesound/") + neost::DriveSoundMix::folder(set),
+                                                   A.exeDir));
+        driveSoundOn = A.driveSoundAvail && cfg.driveSound;
+        cfgUi.driveSound = driveSoundOn;
+        drive.setEnabled(driveSoundOn);
+        if (neost::log::verbose())
+            std::fprintf(stderr, "[DriveSound] set %s %s\n", cfg.driveSoundSet.c_str(), A.driveSoundAvail ? "loaded" : "unavailable");
+        cfgUi.reqDriveSoundSet = -1;
+        cfgUi.cfgDirty = true;           // drivesound_set= persisté
+    }
     if (cfgUi.driveSound != driveSoundOn) {
         driveSoundOn = cfgUi.driveSound; drive.setEnabled(driveSoundOn);
         cfg.driveSound = driveSoundOn;   // persisté par cfgDirty (la case l'a levé)
@@ -2460,6 +2478,8 @@ static void drawSideWindows(App& A, Frame& F) {
     if (A.showBeam) drawBeamInspector(A, machine);
     if (A.showBitmap) drawBitmapExplorer(A, machine);
     if (A.showPaint) drawPaintEditor(A, machine);   // fermée : rien ne tourne
+    drawNetDiskNotice(A, machine, cfgUi);           // disquette au pilote EtherNEC, carte absente
+    drawTosInstall(A, cfgUi);                       // TOS déposé : rangé, modèles proposés
     if (A.showChips) drawChipsWindow(A, machine);
     drawHeatMapWindow(A, machine);       // rend la main aussitôt si fermée (cf. heatMapWindowSync)
     if (A.showCrt) {                     // fenêtre de réglages CRT
@@ -3333,10 +3353,10 @@ static void handleDrops(App& A, Frame& F) {
                 const bool romSize = neost::romprobe::tosRomSize(sz);   // règle partagée, testée
                 const std::uintmax_t fsz = fs::file_size(d, ec);
                 if (tosHdr && romSize) {
-                    cfg.rom = d; saveConfig(A, exeDir, cfg, &machine); reqRebuild = true;
-                    // La fenêtre Configuration ressème ses champs « en attente » : sans
-                    // ça, « Apply and restart » remettait l'ANCIENNE ROM par-dessus.
-                    A.cfgUiResync = true;
+                    // Reconnue par son empreinte, rangée dans le roms/ de l'utilisateur ; la
+                    // fenêtre « Install a TOS » propose les modèles qui l'acceptent (TosInstall).
+                    // Rien ne redémarre sans clic.
+                    installDroppedTos(A, d);
                 } else if (tosHdr) {
                     A.stateMsg = "Looks like a TOS image but its size (" + std::to_string(sz)
                                + " bytes) is not a ROM size: not mounted ("

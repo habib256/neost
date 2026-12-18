@@ -323,6 +323,58 @@ void testWideFormats() {
     check(c2.pixel(3, 1) == 0xF81F, "16 bits: read back");
 }
 
+// TT et Falcon : chaque mode de la vidéo du TT (ttBitmapLayout) et les profondeurs du VIDEL donnent une
+// surface de la largeur que la vue du dépôt décode ; les outils posent ce que BitmapView relit.
+// [B] Atari TT030 Hardware Reference Manual § V (modes) ; [B] Falcon030 Toolkit v1.1, Video.1
+// (RRRRRGGGGGGBBBBB, grand-boutiste).
+void testTtFalconFormats() {
+    for (unsigned res : {0u, 1u, 2u, 4u, 6u, 7u}) {
+        const neost::BitmapLayout l = neost::ttBitmapLayout(res);
+        const Surface s = makeSurface(0x10000, l.planes, l.strideBytes, l.height, 0xFFFFFFFF);
+        check(s.width == neost::bitmapWidthPx(l), "TT mode: editor and view agree on the width");
+    }
+    // TT basse résolution : 8 plans, 320 × 480 ; trait, rectangle tramé, remplissage.
+    ArrayMemory m(0x80000);
+    const Surface tt = makeSurface(0x100, 8, 320, 480, 0xFFFFFFFF);
+    Stroke st;
+    Canvas c(m, tt, st);
+    c.line(0, 0, 319, 0, 1, 0xC3);
+    bool ok = true;
+    for (int x = 0; x < 320; ++x) ok &= viewIndex(m, tt, x, 0) == 0xC3;
+    check(ok, "8 planes: a full line holds index 195 everywhere");
+    c.rect(10, 10, 41, 13, true, 1, 0x81, Pattern{{0xAA, 0x55, 0xAA, 0x55, 0xAA, 0x55, 0xAA, 0x55}});
+    check(viewIndex(m, tt, 10, 10) == 0x81 && viewIndex(m, tt, 11, 10) == 0 && viewIndex(m, tt, 11, 11) == 0x81,
+          "8 planes: checkerboard rectangle");
+    check(c.fill(200, 200, 0x7E) > 320 * 470, "8 planes: fill");
+    check(viewIndex(m, tt, 319, 479) == 0x7E && viewIndex(m, tt, 11, 10) == 0x7E && viewIndex(m, tt, 5, 0) == 0xC3,
+          "8 planes: fill reaches the corners and the edge of the pattern, not the line");
+    check(viewIndex(m, tt, 12, 11) == 0, "8 planes: a hole closed by the pattern stays");
+    History h;
+    const std::size_t edited = st.edits.size();
+    h.push(std::move(st));
+    check(edited > 0 && h.undo(m).restored == int(edited) && viewIndex(m, tt, 0, 0) == 0, "8 planes: undo");
+    check(h.redo(m).restored == int(edited) && viewIndex(m, tt, 0, 0) == 0xC3, "8 planes: redo");
+    // Falcon vrai-couleur : 320 × 200, un mot par pixel.
+    const Surface tc = makeSurface(0x40000, 16, 640, 200, 0xFFFFFF);
+    Stroke s2;
+    Canvas c2(m, tc, s2);
+    c2.ellipse({100, 50}, {140, 90}, true, 1, 0x07E0);
+    check(c2.pixel(120, 70) == 0x07E0 && c2.pixel(100, 50) == 0, "16 bits: filled ellipse, corner left alone");
+    check(c2.fill(0, 0, 0xF800) > 0 && c2.pixel(319, 199) == 0xF800 && c2.pixel(120, 70) == 0x07E0,
+          "16 bits: fill around the ellipse");
+    check(neost::bitmapPixelIndex(m.bytes.data() + 0x40000 + 70 * 640, 16, 120) == 0x07E0, "16 bits: the view reads it");
+    // Copie de 8 plans vers 16 bits : les index deviennent des mots ; retour : les bits bas.
+    const PixelBlock b = c.copy({0, 0}, {3, 0});
+    c2.paste({0, 199}, b);
+    check(c2.pixel(0, 199) == 0xC3, "8 to 16 bits: the index becomes the word");
+    const PixelBlock w = c2.copy({120, 70}, {120, 70});
+    c.paste({5, 5}, w);
+    check(viewIndex(m, tt, 5, 5) == (0x07E0 & 0xFF), "16 to 8 bits: low bits of the word");
+    // Falcon 2 plans en 640 × 480 sur 32 bits d'adresse (TT-RAM du TT : même règle).
+    const Surface f2 = makeSurface(0x01000000u, 2, 160, 2, 0xFFFFFFFF);
+    check(f2.base == 0x01000000u && wordAddress(f2, 17, 1) == 0x01000000u + 160 + 4, "32-bit address of a word");
+}
+
 void testReadOnly() {
     // ROM simulée : l'écriture est refusée, comptée, et la diffusion s'arrête.
     ArrayMemory m(0x10000, 0x8000);
@@ -386,6 +438,7 @@ int testPaintModel() {
     testUndo();
     testHistoryBound();
     testWideFormats();
+    testTtFalconFormats();
     testReadOnly();
     testBus();
     std::printf("[paint] %d checks, %d FAIL\n", g_checks, g_failures);

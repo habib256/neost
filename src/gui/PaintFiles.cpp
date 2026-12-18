@@ -14,6 +14,7 @@
 #include "gui/FileDialog.hpp"
 #include "gui/Panels.hpp"
 #include "gui/StateSlots.hpp"
+#include "gui/Theme.hpp"
 #include "gui/StScreenView.hpp"
 #include "util/HostFile.hpp"
 #include "util/Log.hpp"
@@ -384,14 +385,21 @@ std::string pollPaintFile(App& app) {
     }
     return std::exchange(files.boot,{});
 }
+// Palette du Shifter ($FF8240) : les formats Degas et NEOchrome la décrivent. Sur TT et
+// Falcon, la palette est ailleurs ; l'éditeur y dessine mais n'importe ni n'exporte.
+static bool stPalette(const App& app) {
+    const MachineType t=app.machine->machineType();
+    return t!=MachineType::Tt && t!=MachineType::Falcon;
+}
 bool drawPaintFiles(App& app,const Surface& target,bool drawing,Indexed& result) {
     auto& f=files;
     bool apply=false;
     ImGui::BeginDisabled(drawing);
     if (ImGui::Button("Import...")) f.choose=true;
     ImGui::SameLine();
-    ImGui::BeginDisabled(!validTarget(target));
+    ImGui::BeginDisabled(!validTarget(target) || !stPalette(app));
     if (ImGui::Button("Export...")) ImGui::OpenPopup("Export picture");
+    if (!stPalette(app)) theme::tooltip("Degas and NEOchrome pictures use the ST palette: ST and STE only");
     if (ImGui::BeginPopup("Export picture")) {
         if (ImGui::MenuItem("Degas")) exportRam(app,target,false);
         if (ImGui::MenuItem("NEOchrome",nullptr,false,target.planes==4)) exportRam(app,target,true);
@@ -427,11 +435,12 @@ bool drawPaintFiles(App& app,const Surface& target,bool drawing,Indexed& result)
         if (ready) {
             if (f.opt.spectrum) spectrumActions(app);
             else {
-                const bool fits=validTarget(target) && target.planes==f.opt.planes &&
+                const bool fits=validTarget(target) && stPalette(app) && target.planes==f.opt.planes &&
                     (!f.opt.ste || enhanced(*app.machine) || f.opt.planes==1);
                 ImGui::TextWrapped("Target $%06X, %d planes. Applying pauses the Atari and replaces pixels and palette.",
                                    unsigned(target.base),target.planes);
-                if (!fits) ImGui::TextWrapped("Match the current screen resolution and machine to apply.");
+                if (!stPalette(app)) ImGui::TextWrapped("Applying uses the ST palette: ST and STE only.");
+                else if (!fits) ImGui::TextWrapped("Match the current screen resolution and machine to apply.");
                 ImGui::BeginDisabled(!fits);
                 if (ImGui::Button("Apply to RAM")) {
                     result=f.view.indexed;

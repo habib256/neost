@@ -554,6 +554,14 @@ public:
     // définitif après le rejeu de fin de trame. Faux hors des lignes connues, TT et Falcon.
     bool inspectLine(int line, neost::beaminspect::LineState& out) const;
     const std::array<uint16_t, 16>& frameStartPaletteView() const { return frameStartPalette_; }
+    // Éditeur de dessin (gui/PaintEditor), lecture seule. Base de la trame présentée : latchée à
+    // son début (vc_.frameBase ; ttFrameBase_ sur TT), et non le registre $FF8201/03/0D, qui
+    // peut déjà désigner le tampon de la trame suivante (double tampon).
+    uint32_t shownFrameBase() const { return ttFrame_ ? ttFrameBase_ : vc_.frameBase; }
+    // Palette ($0RGB) de chaque colonne de la rangée `row` du tampon, rejouée comme
+    // renderGlueFrame la rejoue (écritures datées depuis frameStartPalette_, même cycle par
+    // colonne). Faux sur TT, Falcon, en haute résolution et hors du tampon.
+    bool rowPalettes(int row, std::vector<std::array<uint16_t, 16>>& out) const;
     void    beforeTtPaletteChange();
 
     // Wakeup state STF — TRANCHÉ WS3 (défaut oracle Hatari ; NEOST_WS=1..4 pour

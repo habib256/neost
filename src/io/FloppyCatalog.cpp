@@ -170,4 +170,28 @@ std::string pickAutoStartProgram(const FloppyCatalog& cat, const std::string& hi
     return only;
 }
 
+std::string etherNecDriverOnFloppy(const FloppyCatalog& cat) {
+    static const char* const kDrivers[] = {"ENEC.STX", "ENEC.XIF", "ENEC3.XIF"};
+    auto find = [](const std::vector<FloppyEntry>& dir) -> std::string {
+        for (const FloppyEntry& e : dir) {
+            if (e.attr & 0x18) continue;                    // dossier, étiquette de volume
+            for (const char* d : kDrivers)
+                if (e.name == d) return e.name;
+        }
+        return {};
+    };
+    std::string hit = find(cat.root);
+    if (hit.empty()) hit = find(cat.autoFolder);
+    for (const auto& folder : cat.folders) {
+        if (!hit.empty()) break;
+        hit = find(folder.second);
+    }
+    return hit;
+}
+
+NetCardAdvice netCardAdvice(bool driverFound, bool cardPresent, bool declined, bool cartridgePortTaken) {
+    if (!driverFound || cardPresent || declined) return NetCardAdvice::None;
+    return cartridgePortTaken ? NetCardAdvice::PortTaken : NetCardAdvice::Offer;
+}
+
 }  // namespace neost

@@ -65,7 +65,7 @@ for rom in etos{192,256,512}{uk,us,fr}.img; do
     cp "$SRC/roms/$rom" "$STAGE/system/neost/"
 done
 mkdir -p "$STAGE/system/neost/drivesound"
-cp -R "$SRC/roms/drivesound/epson_smd480l" "$STAGE/system/neost/drivesound/"
+cp -R "$SRC/roms/drivesound/epson_smd480l" "$SRC/roms/drivesound/mame_35" "$STAGE/system/neost/drivesound/"
 cp "$SRC/roms/drivesound/README.md" "$STAGE/system/neost/drivesound/"
 
 # --- Licences et notice -----------------------------------------------------

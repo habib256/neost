@@ -141,4 +141,42 @@ std::string romMachines(const TosInfo& t) {
         if (tosRunsMachine(t, m.type)) out += (out.empty() ? "" : ", ") + std::string(m.name);
     return out.empty() ? "-" : out;
 }
+std::vector<MachineType> machinesForTos(const TosInfo& t) {
+    std::vector<MachineType> out;
+    for (MachineType m : {MachineType::St, MachineType::Ste, MachineType::MegaSte, MachineType::Tt, MachineType::Falcon})
+        if (tosRunsMachine(t, m)) out.push_back(m);
+    return out;
+}
+
+RomInstall planRomInstall(const RomImage& dropped, const std::vector<RomImage>& present, const std::string& userRomsDir) {
+    namespace fs = std::filesystem;
+    RomInstall plan;
+    if (dropped.verdict == RomVerdict::Unreadable) { plan.why = "This file is not a TOS image."; return plan; }
+    if (dropped.verdict == RomVerdict::WrongSize) {
+        plan.why = "This TOS image is damaged: it should be " + std::to_string(expectedTosSize(dropped.tos.ver)) +
+                   " bytes long, the file has " + std::to_string(dropped.tos.size) + ".";
+        return plan;
+    }
+    plan.ok = true;
+    for (const RomImage& r : present)
+        if (r.crc == dropped.crc && r.tos.size == dropped.tos.size && r.verdict != RomVerdict::Unreadable) {
+            plan.target = r.path;
+            return plan;
+        }
+    std::string stem = fs::path(dropped.name).stem().string();
+    if (stem.empty()) stem = "tos";
+    const fs::path dir(userRomsDir);
+    std::error_code ec;
+    for (int n = 1; n < 1000; ++n) {
+        const fs::path candidate = dir / (stem + (n == 1 ? std::string() : "-" + std::to_string(n)) + ".img");
+        if (!fs::exists(candidate, ec)) { plan.copy = true; plan.target = candidate.string(); return plan; }
+        // Le nom est pris : par la même image (déjà rangée), ou par une autre.
+        const RomImage there = inspectRom(candidate.string());
+        if (there.crc == dropped.crc && there.tos.size == dropped.tos.size) { plan.target = candidate.string(); return plan; }
+    }
+    plan.ok = false;
+    plan.why = "No free name for this image in " + userRomsDir + ".";
+    return plan;
+}
+
 }  // namespace neost
