@@ -72,6 +72,18 @@ DSP, le Crossbar et l'image du VIDEL, dont la taille suit le mode vidéo : la bo
 `retro_serialize_size` réserve l'image la plus grande (2048 × 1024).
 [Guide Falcon030](FALCON_BRINGUP.md#interfaces)
 
+**Vrai processeur du clavier** (2026-12-19). Option `neost_ikbd` (catégorie Input) :
+*Simulated* (défaut) ou *Real (needs ikbd.rom)*. La ROM du HD6301 est celle du joueur, dans
+`system/neost/ikbd.rom` (ou `IKBD.ROM`), reconnue par `Ikbd::isMcuRom` ; absente ou refusée,
+un message le dit et le clavier simulé reste. L'option change à chaud (le clavier redémarre).
+L'état du 6301 fait partie de l'état sauvegardé (278 octets de plus, mesuré) sans changer la
+borne de `retro_serialize_size`. Un état de l'autre clavier se reprend en passant la machine
+dans son mode (`convertKeyboardForState`) : retour arrière, anticipation et netplay restent
+cohérents ; sans ROM, l'état du vrai processeur est refusé, la session intacte. Clavier
+virtuel, souris, toucher et manettes passent par la ROM. Cas `ikbd_rom_missing`,
+`ikbd_real_keyboard`, `ikbd_real_joystick`, `ikbd_real_mouse`, `ikbd_state_modes`,
+`ikbd_netplay` de `tools/run_libretro.py`, sautés sans ROM locale. [LLE ou HLE](LLE_HLE.md#ce-qui-se-bascule)
+
 Le module existe depuis le 2026-11-25 : `src/libretro/neost_libretro.cpp`, cible
 `neost_libretro`, bâtie seule par `-DNEOST_LIBRETRO_ONLY=ON` (ou par
 `-DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON` à côté du reste), n'exportant que les 25

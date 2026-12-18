@@ -76,6 +76,10 @@ cp "$SRC/packaging/libretro/README.md" "$STAGE/README.md"
 # --- Garde-fous -------------------------------------------------------------
 STRAY=$(find "$STAGE/system" -name '*.img' ! -name 'etos*')
 [ -z "$STRAY" ] || { echo "ERREUR : ROM non autorisée dans le paquet : $STRAY" >&2; exit 1; }
+# ROM du clavier (HD6301) : propriété d'Atari, posée par le joueur dans system/neost/ikbd.rom,
+# jamais livrée. Garde par le nom et par la taille de l'image (4 096 octets, .rom ou .bin).
+STRAY=$(find "$STAGE" -type f \( -iname 'ikbd*' -o \( -size 4096c \( -iname '*.rom' -o -iname '*.bin' \) \) \))
+[ -z "$STRAY" ] || { echo "ERREUR : ROM du clavier dans le paquet : $STRAY" >&2; exit 1; }
 grep -q "^display_version = \"$VERSION\"" "$STAGE/info/neost_libretro.info" \
     || { echo "ERREUR : version absente du .info" >&2; exit 1; }
 for p in NeoST.slangp NeoST.glslp; do

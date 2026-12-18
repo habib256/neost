@@ -537,6 +537,15 @@ void buildOptions(int lang) {
           "Couper les événements clavier de cet ordinateur. Le clavier virtuel, les raccourcis manette "
           "et le port de contrôleur clavier restent disponibles."),
         "input", {{"enabled", on}, {"disabled", off}}, "enabled"));
+    defs.push_back(def("neost_ikbd", T("Keyboard processor", "Processeur du clavier"),
+        T("Simulated: NeoST answers the keyboard commands itself. Real: runs the ROM of the keyboard's HD6301 "
+          "processor, which you supply as system/neost/ikbd.rom (4 KB, not included). Without it the simulated "
+          "keyboard stays. Changing it restarts the keyboard; save states keep the processor they were taken with.",
+          "Simulé : NeoST répond lui-même aux commandes du clavier. Réel : exécute la ROM du processeur HD6301 du "
+          "clavier, à fournir dans system/neost/ikbd.rom (4 Ko, non fournie). Sans elle, le clavier simulé reste. "
+          "Changer ce réglage redémarre le clavier ; un état sauvegardé garde le processeur avec lequel il a été pris."),
+        "input", {{"simulated", T("Simulated", "Simulé")}, {"real", T("Real (needs ikbd.rom)", "Réel (ikbd.rom requise)")}},
+        "simulated"));
     defs.push_back(def("neost_help_pause", T("Pause while help is shown", "Pause pendant l'aide"),
         T("Hold L3 for the help screen: joypad controls, mounted media, machine and TOS.",
           "Maintenir L3 pour l'écran d'aide : commandes de la manette, support monté, machine et TOS."),
@@ -746,6 +755,8 @@ bool effectiveNtsc(const neost::TosInfo& t) {
     return g_videoStd == VStd::Auto ? t.ntsc : g_videoStd == VStd::Ntsc;
 }
 
+void keyboardOptionRead(const std::string& value);
+
 void readRuntimeOptions() {
     const std::string f = optionValue("neost_framing", "adaptive");
     g_opt.framing = f == "active" ? RuntimeOptions::Framing::Active
@@ -795,6 +806,7 @@ void readRuntimeOptions() {
     if (neost::lr::readPlayerOptions(&optionValue)) g_aspectDirty = true;
     applyLiveOptions();
     diskControlDrive();
+    keyboardOptionRead(optionValue("neost_ikbd", "simulated"));
     neost::lr::oskSetPauseOnHelp(optionValue("neost_help_pause", "enabled") != "disabled");
     neost::lr::oskSetTiming(unsignedOption("neost_osk_press", "1"),
                            unsignedOption("neost_osk_repeat_delay", "18"),
@@ -871,6 +883,11 @@ struct Session {
     bool driveDoubleSided[2] = {true, true};
     std::string cartridgeOption;
     std::string oskLayout;
+    // Processeur du clavier : réglage lu (option neost_ikbd) et mode voulu pour la Machine.
+    // Le mode suit l'option quand elle change, et l'état repris quand il porte l'autre
+    // (convertKeyboardForState) : un retour arrière qui traverse le changement le défait.
+    std::string ikbdOption;
+    bool ikbdReal = false;
     neost::FrameMixBuffers mix;
     std::vector<int16_t> pcm;
     std::vector<uint16_t> video16;
@@ -978,6 +995,115 @@ struct Session {
     std::vector<Acsi::BasePtr> hdBases;            // disque dur : bases de la session (Acsi::rememberBases)
 } g_s;
 constexpr int kTimingGraceFrames = 120;
+
+// =============================================================================
+//  Vrai processeur du clavier (HD6301)
+// =============================================================================
+// La ROM du clavier appartient à Atari : le paquet ne la livre jamais (garde de
+// package_libretro.sh). Le joueur pose SON image dans system/neost/ikbd.rom ; elle est
+// reconnue comme au bureau, au headless et sur la page web : 4 096 octets et le CRC-32 de
+// la seule version connue (Ikbd::isMcuRom). Relue à chaque demande tant qu'elle manque :
+// un fichier posé pendant la session sert sans recharger le contenu.
+std::vector<uint8_t> g_ikbdRom;
+
+// Rend vrai si l'image est prête ; sinon `why` dit au joueur quoi faire.
+bool readIkbdRom(std::string& why) {
+    if (!g_ikbdRom.empty()) return true;
+    if (g_systemDir.empty()) {
+        why = neost::lr::L("Keyboard ROM not found: the frontend gives no system directory; simulated keyboard kept",
+                           "ROM du clavier introuvable : le frontend ne donne pas de dossier système ; clavier simulé gardé");
+        return false;
+    }
+    bool seen = false;
+    for (const char* name : {"ikbd.rom", "IKBD.ROM"}) {
+        std::vector<uint8_t> rom;
+        const std::string path = (fs::path(systemNeostDir()) / name).string();
+        std::FILE* f = neost::u8::fopen(path, "rb");
+        if (!f) continue;
+        seen = true;
+        rom.resize(8192);
+        rom.resize(std::fread(rom.data(), 1, rom.size(), f));
+        std::fclose(f);
+        if (Ikbd::isMcuRom(rom.data(), rom.size())) {
+            g_ikbdRom = std::move(rom);
+            return true;
+        }
+    }
+    why = seen ? neost::lr::L("system/neost/ikbd.rom is not the 4 KB HD6301V1 keyboard ROM of the Atari ST; "
+                              "simulated keyboard kept",
+                              "system/neost/ikbd.rom n'est pas la ROM HD6301V1 de 4 Ko du clavier de l'Atari ST ; "
+                              "clavier simulé gardé")
+               : neost::lr::L("Keyboard ROM not found: put the 4 KB HD6301V1 image in system/neost/ikbd.rom; "
+                              "simulated keyboard kept",
+                              "ROM du clavier introuvable : poser l'image HD6301V1 de 4 Ko dans system/neost/ikbd.rom ; "
+                              "clavier simulé gardé");
+    return false;
+}
+
+// Met la Machine dans le mode voulu (g_s.ikbdReal). Changer de mode redémarre le clavier,
+// comme au bureau. Sans ROM utilisable, le clavier simulé reste et le joueur le lit.
+// `announce` : dire le mode obtenu (chargement du contenu, changement d'option).
+void applyKeyboardProcessor(Machine& m, bool announce) {
+    if (!g_s.ikbdReal) {
+        if (!m.ikbd.hasMcu()) return;
+        m.ikbd.removeMcu();
+        logf(RETRO_LOG_INFO, "keyboard: simulated (HLE)\n");
+        if (announce) notify(neost::lr::L("Keyboard: simulated", "Clavier : simulé"), 2000);
+        return;
+    }
+    if (m.ikbd.hasMcu()) return;
+    std::string why;
+    if (!readIkbdRom(why) || !m.ikbd.setMcuRom(g_ikbdRom.data(), g_ikbdRom.size())) {
+        g_s.ikbdReal = false;
+        notify(why.empty() ? std::string("Keyboard processor refused; simulated keyboard kept") : why, 6000,
+               RETRO_LOG_WARN);
+        return;
+    }
+    logf(RETRO_LOG_INFO, "keyboard: real HD6301 processor (LLE)\n");
+    if (announce) notify(neost::lr::L("Keyboard: real HD6301 processor", "Clavier : vrai processeur HD6301"), 2000);
+}
+
+// Option lue (readRuntimeOptions) : appliquée quand elle CHANGE seulement. Un état repris
+// avec l'autre mode l'emporte jusqu'au prochain changement de l'option.
+void keyboardOptionRead(const std::string& value) {
+    if (value == g_s.ikbdOption) return;
+    g_s.ikbdOption = value;
+    g_s.ikbdReal = value == "real";
+    if (g_s.machine) applyKeyboardProcessor(*g_s.machine, true);
+}
+
+// État refusé parce qu'il a été pris avec l'autre processeur du clavier (Ikbd::serializeMcu :
+// « keyboard processor: same ROM setting required ») : la Machine passe dans le mode de
+// l'état, qui se recharge. Refusé encore (ou ROM absente pour un état du vrai processeur),
+// la session revient telle qu'elle était : mode et machine.
+bool convertKeyboardForState(const uint8_t* data, std::size_t size) {
+    if (!g_s.machine || g_s.machine->lastStateError().find("keyboard processor") == std::string::npos) return false;
+    Machine& m = *g_s.machine;
+    const bool wasReal = m.ikbd.hasMcu();
+    std::string why;
+    if (!wasReal && !readIkbdRom(why)) {
+        logf(RETRO_LOG_WARN, "state taken with the real keyboard processor, whose ROM is missing or refused\n");
+        unsigned ctx = RETRO_SAVESTATE_CONTEXT_NORMAL;
+        if (!g_env(RETRO_ENVIRONMENT_GET_SAVESTATE_CONTEXT, &ctx) || ctx == RETRO_SAVESTATE_CONTEXT_NORMAL
+            || ctx == RETRO_SAVESTATE_CONTEXT_ROLLBACK_NETPLAY)
+            notify(neost::lr::L("State refused: it needs the keyboard ROM (system/neost/ikbd.rom)",
+                                "État refusé : il demande la ROM du clavier (system/neost/ikbd.rom)"),
+                   6000, RETRO_LOG_WARN);
+        return false;
+    }
+    std::vector<uint8_t> before;
+    if (!m.saveState(before)) return false;
+    g_s.ikbdReal = !wasReal;
+    applyKeyboardProcessor(m, false);
+    if (m.ikbd.hasMcu() != !wasReal || !m.loadStateWithMedia(data, size)) {
+        g_s.ikbdReal = wasReal;
+        applyKeyboardProcessor(m, false);
+        m.loadState(before.data(), before.size());
+        return false;
+    }
+    logf(RETRO_LOG_INFO, "state taken with the %s keyboard: processor switched\n", wasReal ? "simulated" : "real");
+    return true;
+}
 
 // Copie privée d'une disquette dans le dossier des sauvegardes : l'original n'est
 // jamais écrit (docs/LIBRETRO.md, « Le reste du métier »). Les écritures STX/IPF vont
@@ -3769,6 +3895,8 @@ bool loadContent(const char* path) {
         m.gemdos.setDeskResolution(res);
     }
     m.armAudioClocks();
+    // Vrai processeur du clavier : posé après l'ordonnanceur, avant le démarrage (Ikbd::setMcuRom).
+    applyKeyboardProcessor(m, false);
     if (optionValue("neost_clock", "host") == "fixed") m.freezeHostClocks();
 
     g_s.playlist.clear();
@@ -4374,8 +4502,13 @@ RETRO_API bool retro_load_game(const retro_game_info* game) {
     g_s.driveDoubleSided[1] = optionValue("neost_drive_b_heads", "2") != "1";
     g_s.cartridgeOption = optionValue("neost_system_cartridge", "none");
     g_s.oskLayout = optionValue("neost_osk_layout", "auto");
+    g_ikbdRom.clear();   // relue pour chaque contenu : le fichier a pu changer
+    g_s.ikbdOption = optionValue("neost_ikbd", "simulated");
+    g_s.ikbdReal = g_s.ikbdOption == "real";
     g_cheats.reset();
     if (!loadContentOrDrop(game ? game->path : nullptr)) return false;
+    if (g_s.machine && g_s.machine->ikbd.hasMcu())
+        notify(neost::lr::L("Keyboard: real HD6301 processor", "Clavier : vrai processeur HD6301"), 2000);
     bool achievements = true;  // la RAM invitée est publiée par loadContentOrDrop
     g_env(RETRO_ENVIRONMENT_SET_SUPPORT_ACHIEVEMENTS, &achievements);
     return true;
@@ -5025,7 +5158,9 @@ RETRO_API bool retro_unserialize(const void* data, size_t size) {
         rolledBack = known != g_s.journalMarks.end()
                      && g_s.machine->gemdos.hostJournalRollback(known->second, !speculative);
     }
-    const bool loaded = g_s.machine->loadStateWithMedia(raw, size);
+    // Un état de l'autre processeur du clavier se reprend en changeant de mode, avant que le
+    // journal de C: ne tranche (les fichiers suivent l'état chargé).
+    const bool loaded = g_s.machine->loadStateWithMedia(raw, size) || convertKeyboardForState(raw, size);
     if (rolledBack) g_s.machine->gemdos.hostJournalSettle(loaded);
     if (rolledBack && loaded) {
         const std::string kept = g_s.machine->gemdos.takeHostJournalKept();

@@ -60,6 +60,18 @@ It can use built-in EmuTOS, TOS 4.02 or TOS 4.04. **Falcon030 colour monitor** c
 the headphone jack, the monitor or the internal speaker. Hard disk images
 go to the SCSI port; `.ide` images go to the IDE port.
 
+## Keyboard processor
+
+By default NeoST answers the keyboard's commands itself. **Input → Keyboard
+processor → Real** runs the program of the keyboard's own HD6301 processor
+instead, as on the machine: a few demos and games send it code of their own.
+It needs that processor's 4 KB ROM, which is not included: put your copy in
+`system/neost/ikbd.rom`. A missing or unknown file is reported on screen and the
+simulated keyboard stays. Changing the option restarts the keyboard. A save
+state keeps the keyboard it was taken with: loading it switches the keyboard to
+match, and a state of the real processor is refused when the ROM is missing.
+Both netplay players need the same setting and the same ROM.
+
 ## Drive sounds
 
 The zip puts the drive sounds in `system/neost/drivesound/epson_smd480l`: motor,
