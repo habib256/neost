@@ -9,6 +9,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "core/Machine.hpp"
+#include "core/Symbols.hpp"
 #include "headless/Observe.hpp"
 
 #include <functional>
@@ -26,6 +27,7 @@ struct Options {
     std::string       identityHead;  // version, machine, RAM, TOS
     std::string       identityTail;  // lecteur B, FDC rapide, commit, date de build
     int               slots = 64;    // emplacements d'état EN MÉMOIRE (~1,4 Mo pièce)
+    SymbolTable       symbols;       // --symbols : table de départ, « symbols » la remplace
 };
 
 // Boucle de commandes. Rend 0 sur « quit » ou fin de stdin.

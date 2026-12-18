@@ -34,20 +34,43 @@
 //    eject A|B                retire la disquette (lecteur vide)
 //    slots                    occupation des emplacements
 //    quit                     fin de session
+//  Débogage (cf. docs/SERVER.md § 5, « Commandes de débogage ») :
+//    break ADDR|SYM           point d'arrêt d'exécution (avant l'instruction)
+//    watch SPEC               surveillance mémoire (après l'accès) : ADDR|SYM[:r|w|rw], LO-HI[:r|w|rw]
+//    breaks / delete ID|all   liste, retrait (identifiants stables)
+//    cont [N]                 jusqu'à un arrêt, N trames au plus (3000 par défaut)
+//    step [N] / next / finish instruction(s), par-dessus un appel, jusqu'au retour
+//    regs                     registres du processeur
+//    poke ADDR HEX            écriture en RAM (jamais ROM ni registre)
+//    disasm [ADDR|SYM] [N]    désassemblage
+//    symbols FILE [BASE|auto] / sym NAME|ADDR   table de symboles
+//    heat on|off|clear|top N  carte de chaleur des accès mémoire
+//  « run » et « play » s'arrêtent aussi sur un point d'arrêt ; leur réponse porte
+//  alors « stop=… » AVANT les champs d'observation.
 //  « run », « play », « load » et « observe » répondent avec les champs
 //  d'observation (frame=, screen=, ram=, sondes) : UN aller-retour par rollout.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "headless/Server.hpp"
+#include "core/BreakList.hpp"
+#include "core/HeatMap.hpp"
+#include "core/HeatMapView.hpp"
+#include "core/PaintModel.hpp"
+#include "core/WatchSpec.hpp"
+#include "headless/HeatReport.hpp"
 #include "util/HostFile.hpp"
 #include "util/JoyScript.hpp"
+#include "util/Png.hpp"
 
+#include <algorithm>
 #include <cerrno>
 #include <csignal>
 #include <cstdio>
 #include <cstdlib>
+#include <fstream>
 #include <iostream>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -142,6 +165,164 @@ void applyJoy(Machine& m, uint8_t p0, uint8_t p1) {
     m.cpu.updateIpl();
 }
 
+
+// ---------------------------------------------------------------------------
+//  Débogage au tuyau. Le moteur est celui du débogueur du bureau : points d'arrêt
+//  et surveillances de Cpu68k, tenus par core/BreakList (comptes, raison de
+//  l'arrêt), pas à pas de Machine::stepInstruction, pas par-dessus et retour de
+//  Cpu68k::beginStepOver/beginStepOut. Rien de tout cela n'entre dans l'état
+//  sauvegardé : un « save » au milieu d'une trame arrêtée est celui du bureau.
+// ---------------------------------------------------------------------------
+
+// Budget par défaut de « cont », « next » et « finish » : une minute de temps ST
+// à 50 Hz. Un client qui veut attendre davantage le dit (« cont 100000 »).
+constexpr long kDefaultContFrames = 3000;
+constexpr long kMaxStepInstructions = 1000000;
+constexpr int  kMaxDisasm = 256;
+
+std::string hexN(uint32_t v, int digits) {
+    char b[16];
+    std::snprintf(b, sizeof b, "%0*X", digits, v);
+    return b;
+}
+
+// Pourquoi la dernière exécution s'est arrêtée, en jetons clé=valeur.
+struct StopInfo {
+    std::string tokens;     // « stop=break id=1 pc=… » ; vide : pas d'arrêt
+};
+
+struct Debugger {
+    neost::breaklist::List breaks;
+    std::vector<int> ids;          // identifiant STABLE de chaque entrée de `breaks`
+    int nextId = 1;
+    SymbolTable syms;
+    std::unique_ptr<HeatMap> heat;
+
+    int digits(const Machine& m) const { return m.bus.addressMask() > 0xFFFFFFu ? 8 : 6; }
+
+    bool resolve(const Machine& m, const std::string& t, uint32_t& out) const {
+        const bool ok = neost::watchspec::parseAddressOrSymbol(
+            t, [&](const std::string& n, uint32_t& a) { return syms.lookup(n, a); }, out);
+        if (ok) out &= m.bus.addressMask();
+        return ok;
+    }
+    std::string symToken(uint32_t addr) const {
+        uint32_t off = 0;
+        const std::string n = syms.nameFor(addr, &off);
+        if (n.empty()) return {};
+        return " sym=" + n + (off ? "+" + std::to_string(off) : std::string());
+    }
+    // Ajout dans la liste et identifiant stable (une entrée identique garde le sien).
+    int add(Machine& m, neost::breaklist::Kind k, uint32_t lo, uint32_t hi) {
+        using neost::breaklist::Kind;
+        breaks.reconcile(m.cpu);
+        ids.resize(breaks.entries().size(), 0);
+        if (k == Kind::Exec || k == Kind::Access) hi = lo;
+        else if (!m.cpu.normalizeWatchRange(lo, hi)) return -1;
+        const std::size_t before = breaks.entries().size();
+        if (!breaks.add(m.cpu, k, lo, hi)) return -1;
+        ids.resize(breaks.entries().size(), 0);
+        const int i = breaks.entries().size() > before ? int(breaks.entries().size()) - 1
+                                                       : breaks.find(k, lo, hi);
+        if (i < 0) return -1;
+        if (ids[std::size_t(i)] == 0) ids[std::size_t(i)] = nextId++;
+        return ids[std::size_t(i)];
+    }
+    int indexOf(int id) const {
+        for (std::size_t i = 0; i < ids.size(); ++i) if (ids[i] == id) return int(i);
+        return -1;
+    }
+    // La raison d'un arrêt du moteur ; `resume` : une entrée à laisser passer.
+    StopInfo describe(Machine& m, bool& resume) {
+        resume = false;
+        StopInfo s;
+        const int aw = digits(m);
+        ids.resize(breaks.entries().size(), 0);
+        const neost::breaklist::Stop st = breaks.onStop(m.cpu, aw);
+        ids.resize(breaks.entries().size(), 0);
+        if (st.known && st.resume) { resume = true; return s; }
+        const uint32_t pc = m.cpu.pc() & m.bus.addressMask();
+        const uint32_t at = m.cpu.breakpointHitAddr() & m.bus.addressMask();
+        std::string id = st.known && st.index >= 0 && std::size_t(st.index) < ids.size()
+                       ? " id=" + std::to_string(ids[std::size_t(st.index)]) : std::string();
+        if (!st.known) {                               // pas par-dessus, retour : arrêt provisoire
+            s.tokens = "stop=step pc=" + hexN(pc, aw) + symToken(pc);
+        } else if (!m.cpu.breakpointHitIsWatch()) {
+            s.tokens = "stop=break" + id + " pc=" + hexN(pc, aw) + symToken(pc);
+        } else {
+            uint32_t lo = 0, hi = 0;
+            uint8_t kind = 0, access = 0;
+            const char* acc = "any";
+            if (m.cpu.watchRangeHit(lo, hi, kind, &access))
+                acc = access == Cpu68k::WatchWrite ? "write" : "read";
+            s.tokens = "stop=watch" + id + " addr=" + hexN(at, aw) + symToken(at) + " access=" + acc
+                     + " pc=" + hexN(pc, aw) + symToken(pc);
+        }
+        return s;
+    }
+};
+
+// Le processeur est arrêté sur un point d'arrêt : repartir comme « Continue » (le
+// point d'arrêt de l'adresse courante passe une fois). Une course par-dessus restée
+// en suspens (budget épuisé) est oubliée.
+void resumeCpu(Machine& m) {
+    m.cpu.cancelStepRun();
+    if (m.cpu.breakpointHit()) m.cpu.clearBreakpointHit();
+}
+
+// Une trame, ou la fin de la trame interrompue. Rend vrai si la trame est finie ;
+// faux si le processeur s'est arrêté (stop rempli). Les entrées « laissées
+// passer » (compte de passages) repartent aussitôt, dans la même trame.
+bool frameOrStop(Machine& m, Debugger& dbg, StopInfo& stop) {
+    m.runFrame();
+    while (m.cpu.breakpointHit()) {
+        bool resume = false;
+        StopInfo s = dbg.describe(m, resume);
+        if (!resume) { m.cpu.heatFlush(); stop = s; return false; }
+        m.cpu.clearBreakpointHit();
+        m.runFrame();
+    }
+    return true;
+}
+
+// Adresse de chargement du programme qui tourne : OSHEADER ($4F2 → _sysbase),
+// os_run (+$28) pointe la variable qui tient la page de base courante ; la page de
+// base donne p_tbase (+8) et p_tlen (+$C).
+// [B] Atari ST/TT/Falcon Compendium (S. Sanders, 1992), « System Variables »
+//     _sysbase $4F2 et « OSHEADER » : os_run en +$28, TOS 1.02 et suivants ;
+//     « GEMDOS » : BASEPAGE p_tbase +8, p_tlen +$C. TOS 1.00 n'a pas ce champ
+//     (variable fixe en $602C sur les versions US/UK) : non pris en charge ici.
+//     Mesuré sous EmuTOS 192 Ko (banc run_server_equiv.py) ; non essayé sous un TOS d'Atari.
+bool runningTextBase(Machine& m, uint32_t& base, uint32_t& tlen, std::string& err) {
+    auto rd32 = [&](uint32_t a) {
+        uint32_t v = 0;
+        for (int k = 0; k < 4; ++k) v = (v << 8) | observe::read8(m, a + uint32_t(k));
+        return v;
+    };
+    auto rd16 = [&](uint32_t a) { return uint16_t((observe::read8(m, a) << 8) | observe::read8(m, a + 1)); };
+    const uint32_t sysbase = rd32(0x4F2);
+    if (sysbase == 0 || (sysbase & ~m.bus.addressMask()) != 0) {
+        err = "no OSHEADER at _sysbase ($4F2)";
+        return false;
+    }
+    if (rd16(sysbase + 2) < 0x0102) { err = "TOS older than 1.02 has no os_run"; return false; }
+    const uint32_t runVar = rd32(sysbase + 0x28);
+    const uint32_t bp = rd32(runVar) & m.bus.addressMask();
+    if (bp == 0) { err = "no running process"; return false; }
+    base = rd32(bp + 8) & m.bus.addressMask();
+    tlen = rd32(bp + 0x0C);
+    return true;
+}
+
+// Taille de TEXT d'un exécutable TOS ($601A), 0 s'il n'en est pas un.
+uint32_t prgTextSize(const std::string& path) {
+    std::ifstream f(path, std::ios::binary);
+    uint8_t h[6] = {};
+    if (!f.read(reinterpret_cast<char*>(h), 6)) return 0;
+    if (h[0] != 0x60 || h[1] != 0x1A) return 0;
+    return (uint32_t(h[2]) << 24) | (uint32_t(h[3]) << 16) | (uint32_t(h[4]) << 8) | h[5];
+}
+
 }  // namespace
 
 int run(Machine& machine, const Options& opts) {
@@ -154,6 +335,10 @@ int run(Machine& machine, const Options& opts) {
     // hachages RAM différents pour une paire save/load censée ne rien changer).
     uint8_t   joy0 = 0, joy1 = 0;
     machine.ikbd.hostJoystick(joy0, joy1);
+    Debugger dbg;
+    dbg.syms = opts.symbols;
+    // La carte de chaleur appartient au serveur : détachée avant sa destruction.
+    struct HeatDetach { Machine& m; ~HeatDetach() { m.attachHeatMap(nullptr); } } heatDetach{machine};
 
     std::fprintf(stderr, "[server] ready — %zu slots, %zu probes. Commands on stdin.\n",
                  slots.size(), set.probes.size());
@@ -203,8 +388,15 @@ int run(Machine& machine, const Options& opts) {
             long n = 0;
             if (!parseLong(a[0], n) || n < 0) { if (!reply("err run expects a non-negative frame count")) return 1; continue; }
             if (n > kMaxRunFrames) { if (!reply("err run: at most 10000000 frames per command")) return 1; continue; }
-            for (long i = 0; i < n; ++i) { machine.runFrame(); ++frame; }
-            if (!reply("ok " + fields())) return 1;
+            // Sans point d'arrêt, la boucle d'avant à l'identique (contrat d'équivalence
+            // avec --frames). Avec, la trame interrompue ne compte qu'une fois finie.
+            resumeCpu(machine);
+            StopInfo stop;
+            for (long i = 0; i < n; ++i) {
+                if (!frameOrStop(machine, dbg, stop)) break;
+                ++frame;
+            }
+            if (!reply("ok " + (stop.tokens.empty() ? std::string() : stop.tokens + " ") + fields())) return 1;
             continue;
         }
 
@@ -218,14 +410,18 @@ int run(Machine& machine, const Options& opts) {
             // boucle --frames écrit le port 0 à zéro pendant qu'il joue (setJoystick(0,
             // st)). « play » préservait le port 0 tenu par « joy » — divergence
             // serveur ↔ boucle dès qu'un port 0 est tenu. Même sémantique ici.
+            // Un arrêt interrompt le script : le reste n'est pas joué (« frame= » dit
+            // où il en était).
+            resumeCpu(machine);
+            StopInfo stop;
             for (const uint8_t mask : masks) {
                 joy0 = 0;
                 joy1 = mask;
                 applyJoy(machine, joy0, joy1);
-                machine.runFrame();
+                if (!frameOrStop(machine, dbg, stop)) break;
                 ++frame;
             }
-            if (!reply("ok " + fields())) return 1;
+            if (!reply("ok " + (stop.tokens.empty() ? std::string() : stop.tokens + " ") + fields())) return 1;
             continue;
         }
 
@@ -273,8 +469,9 @@ int run(Machine& machine, const Options& opts) {
 
         if (cmd == "peek") {
             uint32_t addr = 0;
-            if (!arity(a, 2, 2) || !joyscript::parseHexU32(a[0], addr)) {
-                if (!reply("err peek expects 'ADDR LEN' (address in hex)")) return 1;
+            // Un symbole chargé l'emporte (« counter »), sinon l'hexadécimal d'avant.
+            if (!arity(a, 2, 2) || !(dbg.syms.lookup(a[0], addr) || joyscript::parseHexU32(a[0], addr))) {
+                if (!reply("err peek expects 'ADDR|SYMBOL LEN' (address in hex)")) return 1;
                 continue;
             }
             long len = 0;
@@ -419,8 +616,12 @@ int run(Machine& machine, const Options& opts) {
                 if (!reply("err shot: destination conflicts with " + std::string(conflict))) return 1;
                 continue;
             }
-            if (!observe::writePpm(rest.c_str(), machine.shifter.pixels(),
-                                   machine.shifter.width(), machine.shifter.height())) {
+            // « .png » (casse indifférente) : PNG compressé, sinon PPM (P6) comme avant.
+            const bool png = neost::png::hasPngExtension(rest.c_str());
+            if (!(png ? neost::png::write(rest.c_str(), machine.shifter.pixels(),
+                                          machine.shifter.width(), machine.shifter.height())
+                      : observe::writePpm(rest.c_str(), machine.shifter.pixels(),
+                                          machine.shifter.width(), machine.shifter.height()))) {
                 if (!reply("err cannot write " + rest)) return 1;
                 continue;
             }
@@ -466,6 +667,357 @@ int run(Machine& machine, const Options& opts) {
             for (const auto& s : slots) if (s.used) { ++used; bytes += s.data.size(); }
             if (!reply("ok used=" + std::to_string(used) + "/" + std::to_string(slots.size())
                   + " bytes=" + std::to_string(bytes))) return 1;
+            continue;
+        }
+
+
+        // ------------------------------------------------------------- débogage
+        using neost::breaklist::Kind;
+        const int aw = dbg.digits(machine);
+        auto err = [&](const std::string& msg) { return reply("err " + msg); };
+
+        if (cmd == "break") {
+            uint32_t addr = 0;
+            if (a.size() != 1 || !dbg.resolve(machine, a[0], addr)) {
+                if (!err("break expects one address (hex) or a loaded symbol")) return 1;
+                continue;
+            }
+            const int id = dbg.add(machine, Kind::Exec, addr, addr);
+            if (id < 0) { if (!err("break: refused by the CPU core")) return 1; continue; }
+            if (!reply("ok id=" + std::to_string(id) + " kind=exec addr=" + hexN(addr, aw) + dbg.symToken(addr))) return 1;
+            continue;
+        }
+
+        if (cmd == "watch") {
+            // SPEC : la grammaire de --watch (ADDR, LO-HI, suffixe :r|w|rw), et un
+            // symbole à la place d'une adresse seule.
+            neost::watchspec::Spec sp;
+            bool ok = a.size() == 1 && neost::watchspec::parse(a[0], sp);
+            if (a.size() == 1 && !ok) {
+                std::string where = a[0], type;
+                const std::size_t c = where.find(':');
+                if (c != std::string::npos) { type = where.substr(c + 1); where = where.substr(0, c); }
+                uint32_t addr = 0;
+                if (where.find('-') == std::string::npos && dbg.resolve(machine, where, addr)) {
+                    ok = neost::watchspec::parse(hexN(addr, 8) + (type.empty() ? std::string() : ":" + type), sp);
+                }
+            }
+            if (!ok) {
+                if (!err("watch expects ADDR|SYMBOL[:r|w|rw] or LO-HI[:r|w|rw] (hex)")) return 1;
+                continue;
+            }
+            const Kind k = !sp.range ? Kind::Access : sp.kind == 1 ? Kind::Read : sp.kind == 2 ? Kind::Write : Kind::ReadWrite;
+            const uint32_t m = machine.bus.addressMask();
+            const int id = dbg.add(machine, k, sp.lo & m, sp.hi & m);
+            if (id < 0) {
+                if (!err("watch: range wraps around or leaves the address space; split it")) return 1;
+                continue;
+            }
+            const int i = dbg.indexOf(id);
+            const auto& e = dbg.breaks.entries()[std::size_t(i)];
+            if (!reply("ok id=" + std::to_string(id) + " kind=" + (k == Kind::Access ? "access" : k == Kind::Read ? "read"
+                       : k == Kind::Write ? "write" : "readwrite") + " lo=" + hexN(e.lo, aw) + " hi=" + hexN(e.hi, aw))) return 1;
+            continue;
+        }
+
+        if (cmd == "breaks") {
+            if (!a.empty()) { if (!err("breaks expects no arguments")) return 1; continue; }
+            dbg.breaks.reconcile(machine.cpu);
+            dbg.ids.resize(dbg.breaks.entries().size(), 0);
+            std::string out = "ok count=" + std::to_string(dbg.breaks.entries().size());
+            for (std::size_t i = 0; i < dbg.breaks.entries().size(); ++i) {
+                const auto& e = dbg.breaks.entries()[i];
+                if (dbg.ids[i] == 0) dbg.ids[i] = dbg.nextId++;
+                const char* kn = e.kind == Kind::Exec ? "exec" : e.kind == Kind::Access ? "access"
+                               : e.kind == Kind::Read ? "read" : e.kind == Kind::Write ? "write" : "readwrite";
+                out += " " + std::to_string(dbg.ids[i]) + "=" + kn + ":" + hexN(e.lo, aw)
+                     + (e.hi != e.lo ? "-" + hexN(e.hi, aw) : std::string()) + ":hits=" + std::to_string(e.hits);
+            }
+            if (!reply(out)) return 1;
+            continue;
+        }
+
+        if (cmd == "delete") {
+            long id = 0;
+            if (a.size() == 1 && a[0] == "all") {
+                dbg.breaks.clear(machine.cpu);
+                dbg.ids.clear();
+            } else if (a.size() == 1 && parseLong(a[0], id) && id > 0 && dbg.indexOf(int(id)) >= 0) {
+                const int i = dbg.indexOf(int(id));
+                dbg.breaks.remove(machine.cpu, i);
+                dbg.ids.erase(dbg.ids.begin() + i);
+            } else {
+                if (!err("delete expects a breakpoint id (see 'breaks') or 'all'")) return 1;
+                continue;
+            }
+            if (!reply("ok count=" + std::to_string(dbg.breaks.entries().size()))) return 1;
+            continue;
+        }
+
+        if (cmd == "cont") {
+            long n = kDefaultContFrames;
+            if (a.size() > 1 || (a.size() == 1 && (!parseLong(a[0], n) || n <= 0 || n > kMaxRunFrames))) {
+                if (!err("cont expects an optional frame budget, 1..10000000")) return 1;
+                continue;
+            }
+            StopInfo stop;
+            if (machine.cpu.halted()) {
+                stop.tokens = "stop=halted pc=" + hexN(machine.cpu.pc() & machine.bus.addressMask(), aw);
+            } else {
+                resumeCpu(machine);
+                for (long i = 0; i < n; ++i) {
+                    if (!frameOrStop(machine, dbg, stop)) break;
+                    ++frame;
+                    if (machine.cpu.halted()) {
+                        stop.tokens = "stop=halted pc=" + hexN(machine.cpu.pc() & machine.bus.addressMask(), aw);
+                        break;
+                    }
+                }
+                if (stop.tokens.empty())
+                    stop.tokens = "stop=frames pc=" + hexN(machine.cpu.pc() & machine.bus.addressMask(), aw)
+                                + dbg.symToken(machine.cpu.pc() & machine.bus.addressMask());
+            }
+            if (!reply("ok " + stop.tokens + " " + fields())) return 1;
+            continue;
+        }
+
+        if (cmd == "step" || cmd == "next" || cmd == "finish") {
+            long n = 1;
+            if (cmd == "step" ? (a.size() > 1 || (a.size() == 1 && (!parseLong(a[0], n) || n <= 0 || n > kMaxStepInstructions)))
+                              : !a.empty()) {
+                if (!err(cmd == "step" ? "step expects an optional instruction count, 1..1000000"
+                                       : cmd + " expects no arguments")) return 1;
+                continue;
+            }
+            // Instruction garée au milieu d'un blit à cheval sur deux trames : pas de pas.
+            if (machine.parkedInInstruction()) {
+                if (!err(cmd + ": the CPU is halted by a blitter transfer; use 'run 1'")) return 1;
+                continue;
+            }
+            if (machine.cpu.halted()) { if (!err(cmd + ": the CPU is halted (double bus fault)")) return 1; continue; }
+            StopInfo stop;
+            machine.cpu.cancelStepRun();
+            const bool armed = cmd == "next" ? machine.cpu.beginStepOver()
+                             : cmd == "finish" ? machine.cpu.beginStepOut() : false;
+            if (cmd == "finish" && !armed) {
+                if (!err("finish: unavailable while the CPU is stopped (STOP) or halted")) return 1;
+                continue;
+            }
+            if (armed) {
+                // Course jusqu'au retour (ou un point d'arrêt rencontré en route).
+                bool stopped = false;
+                for (long i = 0; i < kDefaultContFrames; ++i) {
+                    if (!frameOrStop(machine, dbg, stop)) { stopped = true; break; }
+                    ++frame;
+                }
+                if (!stopped) {
+                    machine.cpu.cancelStepRun();
+                    stop.tokens = "stop=frames pc=" + hexN(machine.cpu.pc() & machine.bus.addressMask(), aw);
+                }
+            } else {
+                // Pas d'instruction : la suivante s'exécute toujours, point d'arrêt ou non ;
+                // la trame que le pas termine est comptée.
+                for (long i = 0; i < n; ++i) {
+                    machine.stepInstruction();
+                    if (!machine.frameInProgress()) ++frame;
+                    if (machine.cpu.breakpointHit() && machine.cpu.breakpointHitIsWatch()) {
+                        bool resume = false;
+                        StopInfo s = dbg.describe(machine, resume);
+                        if (!resume) { stop = s; break; }
+                    }
+                }
+                machine.cpu.heatFlush();
+                if (stop.tokens.empty())
+                    stop.tokens = "stop=step pc=" + hexN(machine.cpu.pc() & machine.bus.addressMask(), aw)
+                                + dbg.symToken(machine.cpu.pc() & machine.bus.addressMask());
+            }
+            if (!reply("ok " + stop.tokens + " " + fields())) return 1;
+            continue;
+        }
+
+        if (cmd == "regs") {
+            if (!a.empty()) { if (!err("regs expects no arguments")) return 1; continue; }
+            const Cpu68k::ArchState st = machine.cpu.archState();
+            std::string out = "ok pc=" + hexN(machine.cpu.pc(), 8) + " sr=" + hexN(st.sr, 4);
+            for (int r = 0; r < 8; ++r) out += " d" + std::to_string(r) + "=" + hexN(st.d[r], 8);
+            for (int r = 0; r < 8; ++r) out += " a" + std::to_string(r) + "=" + hexN(st.a[r], 8);
+            out += " usp=" + hexN(st.usp, 8) + " ssp=" + hexN(st.ssp, 8);
+            if (const Cpu68k::Regs030 r3 = machine.cpu.regs030(); r3.cpu030)
+                out += " isp=" + hexN(r3.isp, 8) + " msp=" + hexN(r3.msp, 8) + " vbr=" + hexN(r3.vbr, 8)
+                     + " cacr=" + hexN(r3.cacr, 8);
+            out += std::string(" halted=") + (st.halted ? "1" : "0") + " stopped=" + (st.stopped ? "1" : "0")
+                 + " midframe=" + (machine.frameInProgress() ? "1" : "0");
+            if (!reply(out)) return 1;
+            continue;
+        }
+
+        if (cmd == "poke") {
+            uint32_t addr = 0;
+            if (a.size() != 2 || !dbg.resolve(machine, a[0], addr) || a[1].size() % 2 != 0
+                || a[1].empty() || a[1].size() > 2 * 4096) {
+                if (!err("poke expects 'ADDR|SYMBOL HEXBYTES' (1..4096 bytes, e.g. 4E71)")) return 1;
+                continue;
+            }
+            std::vector<uint8_t> bytes;
+            bool bad = false;
+            for (std::size_t k = 0; k < a[1].size(); k += 2) {
+                uint32_t v = 0;
+                if (!neost::watchspec::parseHex(a[1].substr(k, 2), v) || a[1][k] == '$') { bad = true; break; }
+                bytes.push_back(uint8_t(v));
+            }
+            if (bad) { if (!err("poke: bytes must be hex digits")) return 1; continue; }
+            // Tout ou rien : chaque octet doit tomber en RAM (jamais ROM, cartouche, registre).
+            const uint32_t m = machine.bus.addressMask();
+            std::size_t k = 0;
+            while (k < bytes.size() && machine.bus.ramAt((addr + uint32_t(k)) & m)) ++k;
+            if (k != bytes.size()) {
+                if (!err("poke: $" + hexN((addr + uint32_t(k)) & m, aw) + " is not RAM; nothing written")) return 1;
+                continue;
+            }
+            neost::paint::BusMemory mem(machine.bus, &machine.cpu);   // caches vidés avant écriture
+            for (k = 0; k < bytes.size(); ++k) mem.write((addr + uint32_t(k)) & m, bytes[k]);
+            if (!reply("ok bytes=" + std::to_string(bytes.size()))) return 1;
+            continue;
+        }
+
+        if (cmd == "disasm") {
+            uint32_t addr = machine.cpu.pc() & machine.bus.addressMask();
+            long n = 8;
+            if (a.size() > 2 || (a.size() >= 1 && !dbg.resolve(machine, a[0], addr))
+                || (a.size() == 2 && (!parseLong(a[1], n) || n <= 0 || n > kMaxDisasm))) {
+                if (!err("disasm expects '[ADDR|SYMBOL] [COUNT]' (count 1..256)")) return 1;
+                continue;
+            }
+            // Une instruction par élément, séparés par « | » : ADRESSE OCTETS [<symbole>] TEXTE.
+            std::string out = "ok ";
+            char text[256];
+            for (long i = 0; i < n; ++i) {
+                const int len = std::max(2, machine.cpu.disassemble(text, addr));
+                std::string bytes;
+                for (int k = 0; k < len && k < 22; ++k) bytes += hexN(observe::read8(machine, addr + uint32_t(k)), 2);
+                uint32_t off = 0;
+                const std::string name = dbg.syms.nameFor(addr, &off);
+                if (i) out += "|";
+                out += hexN(addr, aw) + " " + bytes + (name.empty() || off ? std::string() : " <" + name + ">")
+                     + " " + text;
+                addr = (addr + uint32_t(len)) & machine.bus.addressMask();
+            }
+            if (!reply(out)) return 1;
+            continue;
+        }
+
+        if (cmd == "symbols") {
+            // FICHIER [BASE|auto] : le dernier mot est une base s'il est « auto » ou
+            // hexadécimal ET que la ligne entière n'est pas un fichier existant.
+            std::string path = rest, baseTok;
+            const std::size_t sp = rest.find_last_of(" \t");
+            if (sp != std::string::npos) {
+                std::ifstream whole(rest);
+                if (!whole) { path = rest.substr(0, sp); baseTok = rest.substr(sp + 1);
+                              while (!path.empty() && (path.back() == ' ' || path.back() == '\t')) path.pop_back(); }
+            }
+            if (path.empty()) { if (!err("symbols expects 'FILE [BASE|auto]'")) return 1; continue; }
+            uint32_t base = 0;
+            const uint32_t tsize = prgTextSize(path);
+            if (baseTok == "auto") {
+                if (tsize == 0) { if (!err("symbols: 'auto' needs a TOS executable ($601A)")) return 1; continue; }
+                uint32_t tlen = 0;
+                std::string why;
+                if (!runningTextBase(machine, base, tlen, why)) { if (!err("symbols: " + why)) return 1; continue; }
+                if (tlen != tsize) {
+                    if (!err("symbols: the running process (TEXT " + std::to_string(tlen) + " bytes at $"
+                             + hexN(base, aw) + ") is not this program (TEXT " + std::to_string(tsize) + " bytes)")) return 1;
+                    continue;
+                }
+            } else if (!baseTok.empty() && !neost::watchspec::parseHex(baseTok, base)) {
+                if (!err("symbols: base must be hex or 'auto'")) return 1;
+                continue;
+            }
+            SymbolTable t;
+            if (!t.load(path, base, machine.bus.addressMask())) {
+                if (!err("symbols: cannot read a symbol table from " + path)) return 1;
+                continue;
+            }
+            dbg.syms = std::move(t);
+            if (!reply("ok count=" + std::to_string(dbg.syms.count()) + " base=" + hexN(base, aw))) return 1;
+            continue;
+        }
+
+        if (cmd == "sym") {
+            if (a.size() != 1) { if (!err("sym expects a symbol name or a hex address")) return 1; continue; }
+            uint32_t addr = 0;
+            if (dbg.syms.lookup(a[0], addr)) {
+                if (!reply("ok addr=" + hexN(addr, aw) + " name=" + a[0])) return 1;
+                continue;
+            }
+            if (!neost::watchspec::parseHex(a[0], addr)) { if (!err("sym: unknown symbol '" + a[0].substr(0, 64) + "'")) return 1; continue; }
+            addr &= machine.bus.addressMask();
+            uint32_t off = 0;
+            const std::string n = dbg.syms.nameFor(addr, &off);
+            if (!reply("ok addr=" + hexN(addr, aw) + " name=" + (n.empty() ? std::string("-")
+                       : n + (off ? "+" + std::to_string(off) : std::string())))) return 1;
+            continue;
+        }
+
+        if (cmd == "heat") {
+            const std::string sub = a.empty() ? std::string() : a[0];
+            if (sub == "on" && a.size() == 1) {
+                if (!dbg.heat) {
+                    dbg.heat = std::make_unique<HeatMap>();
+                    dbg.heat->setDetail(true);          // comptes par cellule : « heat top »
+                    machine.attachHeatMap(dbg.heat.get());
+                }
+                if (!reply("ok heat=on")) return 1;
+                continue;
+            }
+            if (sub == "off" && a.size() == 1) {
+                machine.attachHeatMap(nullptr);
+                dbg.heat.reset();
+                if (!reply("ok heat=off")) return 1;
+                continue;
+            }
+            if (sub == "clear" && a.size() == 1) {
+                if (dbg.heat) dbg.heat->clear();
+                if (!reply(dbg.heat ? "ok" : "err heat is off (use 'heat on')")) return 1;
+                continue;
+            }
+            long top = 10;
+            int only = -1;
+            if (sub == "top" && a.size() <= 3 && (a.size() < 2 || (parseLong(a[1], top) && top > 0 && top <= 1000))) {
+                if (a.size() == 3) {
+                    only = a[2] == "r" ? 0 : a[2] == "w" ? 1 : a[2] == "x" ? 2 : a[2] == "m" ? 3 : -2;
+                }
+                if (only == -2) { if (!err("heat top: kind must be r, w, x or m")) return 1; continue; }
+                if (!dbg.heat) { if (!err("heat is off (use 'heat on')")) return 1; continue; }
+                machine.cpu.heatFlush();
+                // Une cellule par élément, séparés par « | » : TYPE ADRESSE count=N [pc=… | src=…] [<symbole>].
+                static const char kLetter[HeatMap::kKinds] = { 'r', 'w', 'x', 'm' };
+                static const char* const kSource[] = { "none", "blitter", "disk", "sound", "host" };
+                std::string out = "ok";
+                bool first = true;
+                for (int k = 0; k < HeatMap::kKinds; ++k) {
+                    if (only >= 0 && k != only) continue;
+                    for (const auto& h : neost::heatview::hottest(*dbg.heat, k, int(top))) {
+                        const uint32_t off = h.cell << HeatMap::kCellShift;
+                        const uint32_t addr = neost::heatreport::displayAddress(machine.bus, h.region, off);
+                        out += first ? " " : "|";
+                        first = false;
+                        out += std::string(1, kLetter[k]) + " " + hexN(addr, aw) + " count=" + std::to_string(h.count);
+                        const auto kind = HeatMap::Kind(k);
+                        if (kind == HeatMap::Read || kind == HeatMap::Write) {
+                            const uint32_t pc = dbg.heat->lastPc(kind, h.region, off);
+                            out += " pc=" + hexN(pc, aw);
+                        } else if (kind == HeatMap::Master) {
+                            const auto src = unsigned(dbg.heat->masterSource(h.region, off));
+                            out += std::string(" src=") + (src < 5 ? kSource[src] : "?");
+                        }
+                        out += neost::heatreport::symbolSuffix(dbg.syms, addr);
+                    }
+                }
+                if (!reply(out)) return 1;
+                continue;
+            }
+            if (!err("heat expects 'on', 'off', 'clear' or 'top [N] [r|w|x|m]'")) return 1;
             continue;
         }
 

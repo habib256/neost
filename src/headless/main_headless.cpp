@@ -387,7 +387,8 @@ void usage() {
         "                    cell key for an external state-space explorer\n"
         "  --server          command loop on stdin/stdout instead of --frames:\n"
         "                    run/play/save/load/peek/observe with IN-MEMORY state\n"
-        "                    slots, for an external driver (see docs/SERVER.md)\n"
+        "                    slots, plus a debugger (break/watch/cont/step/regs/\n"
+        "                    disasm/symbols/heat), for an external driver (see docs/SERVER.md)\n"
         "  --server-slots N  number of in-memory state slots (default 64, max 4096)\n"
         "  --screenshot PPM  dump the final framebuffer in PPM format\n"
         "  --heatmap FILE    record memory accesses from the start and write a heat map of\n"
@@ -2768,12 +2769,13 @@ int main(int argc, char** argv) {
         // Points d'arrêt : leur unique lecteur est la boucle --frames. En serveur, un
         // hit GELAIT le CPU et le protocole continuait de répondre « ok frame=… » sur
         // une machine figée — mesuré : compteur 200 Hz arrêté à la trame 10, RC=0.
-        // --until-pc pose le même point d'arrêt temporaire.
+        // --until-pc pose le même point d'arrêt temporaire. Le serveur a ses propres
+        // commandes (break, watch, cont), qui savent rendre la main au client.
         if (!breakAddrs.empty() || !watchSpecs.empty() || !breakSyms.empty() || haveUntil || !dspBreaks.empty()
             || !inspectAt.empty()) {
             std::fprintf(stderr, "[server] --break/--watch/--break-sym/--until-pc/--dsp-break/--inspect-at are not "
-                                 "supported in server mode (a hit would freeze the CPU "
-                                 "silently); use the --frames loop\n");
+                                 "supported in server mode; use the server's break, watch and "
+                                 "cont commands (docs/SERVER.md)\n");
             return 2;
         }
         // Pompes hôte (modem, anneau MIDI, NE2000) : appelées UNIQUEMENT par la boucle
@@ -4215,6 +4217,7 @@ int main(int argc, char** argv) {
         };
         so.probes = probeSet;
         so.slots  = serverSlots;
+        so.symbols = symbols;   // --symbols : point de départ de « break SYMBOLE »
         // Les médias (disk=, diskb=) sont composés par le serveur À CHAQUE « hello » :
         // insert/eject les changent en cours de session.
         so.identityHead = std::string("neost=") +
