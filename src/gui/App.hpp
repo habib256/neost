@@ -434,6 +434,7 @@ struct App {
         bool     focusGoto = false;        // Ctrl+G : le champ « Go to » prend le clavier
         bool     machineStop = false;      // arrêt venu de la machine (point d'arrêt, NatFeats) : focus
         int      focusFrames = 0;          // trames restantes pour libérer le champ actif après un arrêt
+        std::vector<uint32_t> followStack; // Droite : lignes d'où l'on a suivi un saut (Gauche y revient)
     } dbg;
     // Ralenti : Ctrl+Alt+L bascule entre 100 % et la dernière autre vitesse.
     bool speedToggleReq = false;

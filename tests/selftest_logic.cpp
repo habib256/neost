@@ -242,6 +242,7 @@ int testWatchRanges(); // watchpoints de plage typés (patch Moira WatchRanges)
 int testDisasmNav(); // débogueur : remontée du listing 68000/68030, vue centrée, aller-retour
 int testDebuggerLogic(); // débogueur : touches au focus, position du faisceau (lecture seule)
 int testBreakList(); // débogueur : liste unique des points d'arrêt, Watch, opérandes de Moira
+int testOperandFlow(); // débogueur : adresse effective, branchement, cible à suivre
 int testPng(); // encodeur PNG (util/Png) relu par stb_image
 int testFdcSelection(); // sélection PSG et index vivant avant accès WD1772
 int testMmioFidelity(); // lectures octet blitter et registre de densité disque
@@ -7487,6 +7488,7 @@ int main() {
     if (const int failures = testDisasmNav()) g_fail += failures; else ++g_ok;
     if (const int failures = testDebuggerLogic()) g_fail += failures; else ++g_ok;
     if (const int failures = testBreakList()) g_fail += failures; else ++g_ok;
+    if (const int failures = testOperandFlow()) g_fail += failures; else ++g_ok;
     if (const int failures = testPng()) g_fail += failures; else ++g_ok;
     if (const int failures = testFdcSelection()) g_fail += failures; else ++g_ok;
     if (const int failures = testMmioFidelity()) g_fail += failures; else ++g_ok;

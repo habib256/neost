@@ -26,6 +26,16 @@ Bureau :
   instruction exécutée. La disposition Debug donne au débogueur une colonne de toute la
   hauteur, registres à côté du listing ; points d'arrêt, surveillances et symboles se partagent
   une barre sous le listing. Le bandeau « Paused » ne vole plus le focus en apparaissant.
+- **Suivre un saut, adresse effective, branchement pris ou non** (18 décembre 2026). Dans le
+  listing, Droite suit la cible de la ligne choisie (Bcc, BRA, BSR, DBcc, JMP, JSR ; sur RTS,
+  RTE et RTR l'adresse de retour lue sur la pile ; sinon l'adresse de son opérande mémoire),
+  Gauche revient d'un cran, Maj+Gauche montre l'appelant (l'adresse de retour au sommet de la
+  pile, sur le BSR ou JSR qui la précède). La ligne du PC dit l'adresse effective et la valeur
+  de chaque opérande mémoire ((An), (An)+, -(An), (d16,An), (d8,An,Xn), absolu, relatif au
+  PC, index complet du 68030 sans indirection), lue sans effet de bord ; dans la zone d'E/S,
+  l'adresse sans la valeur ; ce qui n'est pas lu (indirection mémoire du 68030) n'affiche
+  rien. Un branchement conditionnel y est « taken » ou « not taken » d'après le CCR (et Dn pour
+  DBcc). Étiquettes de symboles en gris ; les drapeaux à 1 du SR restent en couleur.
 - **Une seule liste de points d'arrêt, fenêtre Watch, clic droit partout** (18 décembre 2026).
   Exécution, lecture, écriture, lecture ou écriture (un octet ou une plage) et l'ancienne garde
   d'un octet sont dans la même liste, chacun avec sa case d'activation (désactiver sans

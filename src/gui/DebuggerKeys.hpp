@@ -14,10 +14,11 @@
 
 namespace neost::dbgkeys {
 
-enum class Key { Space, F5, F7, F8, Tab, Up, Down, PageUp, PageDown, G };
+enum class Key { Space, F5, F7, F8, Tab, Up, Down, PageUp, PageDown, G, Left, Right };
 enum class Action {
     None, StepInto, StepOver, StepOut, RunToCursor, BackToPc,
     CursorUp, CursorDown, PageUp, PageDown, GoTo,
+    Follow, FollowBack, Caller,
 };
 
 // `ctrl` : Ctrl, ou Cmd sur un Mac (ImGui échange les deux, io.ConfigMacOSXBehaviors).
@@ -41,6 +42,8 @@ inline Action actionFor(Key k, Mods m) {
         case Key::PageUp:   return plain ? Action::PageUp : Action::None;
         case Key::PageDown: return plain ? Action::PageDown : Action::None;
         case Key::G:        return m.ctrl && !m.shift ? Action::GoTo : Action::None;
+        case Key::Right:    return plain ? Action::Follow : Action::None;
+        case Key::Left:     return plain ? Action::FollowBack : m.shift && !m.ctrl ? Action::Caller : Action::None;
     }
     return Action::None;
 }
@@ -58,6 +61,9 @@ inline const char* keysFor(Action a) {
         case Action::PageUp:      return "Page Up";
         case Action::PageDown:    return "Page Down";
         case Action::GoTo:        return "Ctrl+G";
+        case Action::Follow:      return "Right";
+        case Action::FollowBack:  return "Left";
+        case Action::Caller:      return "Shift+Left";
         default:                  return "";
     }
 }
@@ -77,6 +83,9 @@ inline const Binding* bindings(std::size_t& n) {
         {"Up, Down", "select the line above or below"},
         {"Page Up, Down", "a screenful; the wheel scrolls line by line"},
         {"Ctrl+G", "go to an address or a symbol"},
+        {"Right", "follow the jump, call or operand of the selected line"},
+        {"Left", "back to where Right came from"},
+        {"Shift+Left", "the caller: return address on top of the stack"},
     };
     n = sizeof k / sizeof k[0];
     return k;

@@ -585,7 +585,88 @@ struct ListingSource {
         const int len = m.cpu.disassemble(text, a);
         return dn::fromDisassembly(text, len, m.bus.peek16(p), m.bus.peek16(p + 2));
     }
+    // Mots de l'instruction à `a` (11 au plus : 22 octets sur 68030), lus sans effet de bord.
+    int words(uint32_t a, uint16_t* out, int max) const {
+        int n = 0;
+        for (; n < max; ++n) {
+            uint32_t p = 0;
+            if (!physical(a + uint32_t(2 * n), p)) break;
+            out[n] = m.bus.peek16(p);
+        }
+        return n;
+    }
+    // Lecture d'un long sans effet de bord (pile des RTS, RTE ; valeur d'un opérande).
+    bool readBytes(uint32_t a, int n, uint32_t& v) const {
+        v = 0;
+        for (int i = 0; i < n; ++i) {
+            uint32_t p = a + uint32_t(i);
+            if (mmu && !m.cpu.translate(a + uint32_t(i), fc == 6 ? 5 : 1, false, p)) return false;   // données
+            uint8_t b = 0;
+            if (!m.bus.peekMapped8(p, b)) return false;
+            v = (v << 8) | b;
+        }
+        return true;
+    }
+    static bool readLong(void* ctx, uint32_t a, uint32_t& v) {
+        return static_cast<const ListingSource*>(ctx)->readBytes(a, 4, v);
+    }
 };
+
+// Registres du CPU pour la ligne du PC (core/M68kOperand).
+neost::m68kop::Regs regsOf(Machine& m) {
+    neost::m68kop::Regs r;
+    for (int i = 0; i < 8; ++i) { r.d[i] = m.cpu.reg(i); r.a[i] = m.cpu.reg(8 + i); }
+    r.sr = m.cpu.sr();
+    r.cpu030 = machineHas68030(m.machineType());
+    return r;
+}
+
+// Zone d'E/S : l'adresse se montre, jamais la valeur (une lecture y peut effacer un
+// drapeau, même si peek ne le fait pas). $FF8000-$FFFFFF des 24 bits bas, comme le décodage
+// du Bus (Bus.hpp, MMIO_BASE) ; port IDE du Falcon en $F00000.
+bool ioArea(uint32_t a) {
+    const uint32_t lo = a & 0xFFFFFFu;
+    return lo >= 0xFF8000u || (lo >= 0xF00000u && lo < 0xF10000u);
+}
+
+// Note de la ligne du PC : adresse effective et valeur de chaque opérande mémoire,
+// « taken » ou « not taken » d'un branchement conditionnel.
+std::string pcNote(const char* dis, uint32_t pc, Machine& m, const ListingSource& src) {
+    namespace mo = neost::m68kop;
+    const mo::Line line = mo::parse(dis);
+    if (!line.ok) return {};
+    uint16_t w[11];
+    const mo::Words words{pc, w, src.words(pc, w, 11)};
+    const mo::Regs r = regsOf(m);
+    const uint32_t mask = m.bus.addressMask();
+    std::string note;
+    char b[96];
+    const mo::Branch br = mo::branch(line, r, words, true, mask, &ListingSource::readLong, const_cast<ListingSource*>(&src));
+    if (br.is) {
+        if (br.taken) note += *br.taken ? "taken" : "not taken";
+        if (br.target && (line.mnemonic == "rts" || line.mnemonic == "rte" || line.mnemonic == "rtr"
+                          || line.mnemonic == "rtd" || line.mnemonic == "jmp" || line.mnemonic == "jsr")) {
+            std::snprintf(b, sizeof b, "%sto $%X", note.empty() ? "" : " ", *br.target);
+            note += b;
+        }
+        return note;
+    }
+    for (const mo::Operand& op : line.ops) {
+        const auto ea = mo::effectiveAddress(line, op, r, words, mask);
+        if (!ea) continue;
+        if (!note.empty()) note += ", ";
+        std::snprintf(b, sizeof b, "$%X", *ea);         // court : la ligne doit tenir
+        note += b;
+        uint32_t v = 0;
+        if (!mo::accessesOperand(line) || line.size == 0) continue;
+        if (ioArea(*ea)) { note += " (I/O)"; continue; }
+        if (src.readBytes(*ea, line.size, v)) {
+            std::snprintf(b, sizeof b, "=$%0*X", line.size * 2, v);
+            note += b;
+        }
+    }
+    return note;
+}
 
 // Où est le focus clavier de l'interface ? Libre = aucune fenêtre, l'écran de l'Atari ou
 // le débogueur lui-même : un arrêt peut alors amener le débogueur devant.
@@ -944,6 +1025,7 @@ void drawDebugger(App& A, Machine& machine) {
             {ImGuiKey_Tab, dk::Key::Tab, false},          {ImGuiKey_UpArrow, dk::Key::Up, true},
             {ImGuiKey_DownArrow, dk::Key::Down, true},    {ImGuiKey_PageUp, dk::Key::PageUp, true},
             {ImGuiKey_PageDown, dk::Key::PageDown, true}, {ImGuiKey_G, dk::Key::G, false},
+            {ImGuiKey_LeftArrow, dk::Key::Left, false},   {ImGuiKey_RightArrow, dk::Key::Right, false},
         };
         // Tab : ImGui a déjà demandé d'aller au premier champ ; sans cette annulation, le
         // premier Espace suivant s'y écrirait.
@@ -966,6 +1048,48 @@ void drawDebugger(App& A, Machine& machine) {
                 case dk::Action::PageUp:     A.dbgFollowPc = false; dn::page(D.view, L, -1); break;
                 case dk::Action::PageDown:   A.dbgFollowPc = false; dn::page(D.view, L, 1); break;
                 case dk::Action::GoTo:       D.focusGoto = true; break;
+                case dk::Action::Follow: {
+                    // Cible de la ligne choisie : saut, appel, retour (pile), opérande mémoire.
+                    namespace mo = neost::m68kop;
+                    char text[256];
+                    cpu.disassemble(text, D.view.cursor);
+                    uint16_t w[11];
+                    const mo::Words words{D.view.cursor, w, source.words(D.view.cursor, w, 11)};
+                    const bool atPc = A.dbgPaused && D.view.cursor == pc;
+                    if (const auto t = mo::followTarget(mo::parse(text), regsOf(machine), words, atPc, mask,
+                                                        &ListingSource::readLong, const_cast<ListingSource*>(&source))) {
+                        if (D.followStack.size() >= 256) D.followStack.erase(D.followStack.begin());
+                        D.followStack.push_back(D.view.cursor);
+                        A.dbgFollowPc = false;
+                        D.view.cursor = *t & ~1u;
+                        dn::center(D.view, L, D.view.cursor);
+                    }
+                    break;
+                }
+                case dk::Action::FollowBack:
+                    if (!D.followStack.empty()) {
+                        A.dbgFollowPc = false;
+                        D.view.cursor = D.followStack.back();
+                        D.followStack.pop_back();
+                        dn::center(D.view, L, D.view.cursor);
+                    }
+                    break;
+                case dk::Action::Caller: {
+                    // Adresse de retour au sommet de la pile, si elle est plausible : paire, lisible,
+                    // et l'instruction juste avant est un BSR ou un JSR (alors c'est elle qu'on montre).
+                    uint32_t ret = 0, phys = 0;
+                    if (!source.readBytes(cpu.reg(15), 4, ret) || (ret & 1) || !source.physical(ret & mask, phys)) break;
+                    ret &= mask;
+                    const uint32_t call = L.previous(ret).addr;
+                    char text[256];
+                    cpu.disassemble(text, call);
+                    const std::string mn = neost::m68kop::parse(text).mnemonic;
+                    D.followStack.push_back(D.view.cursor);
+                    A.dbgFollowPc = false;
+                    D.view.cursor = (mn == "bsr" || mn == "jsr") ? call : ret;
+                    dn::center(D.view, L, D.view.cursor);
+                    break;
+                }
                 case dk::Action::None:       break;
             }
             if (action != dk::Action::None && neost::log::verbose())
@@ -1083,6 +1207,7 @@ void drawDebugger(App& A, Machine& machine) {
             D.view.cursor = a & mask & ~1u;
             dn::center(D.view, L, D.view.cursor);
             viewBuf[0] = '\0';
+            if (neost::log::verbose()) std::fprintf(stderr, "[debugger] goto $%0*X\n", aw, D.view.cursor);
         }
     }
     theme::tooltip(tipWithKeys("Show the code at an address or a symbol", dk::Action::GoTo, tip, sizeof tip));
@@ -1161,13 +1286,29 @@ void drawDebugger(App& A, Machine& machine) {
                                       ImGui::GetColorU32(hasBp ? theme::palette().danger : theme::palette().ledOff));
             ImGui::SameLine(0.0f, 0.0f);
             char line[460];
+            // Adresse, étiquette en gris, instruction ; sur la ligne du PC à l'arrêt, la note
+            // (adresse effective et valeur, branchement pris ou non). Texte tracé à part :
+            // un symbole peut contenir « ## » (cf. theme::selectableText).
             const std::string sym = symLabel(addr);
-            std::snprintf(line, sizeof line, "%c %0*X%s  %s", isPc ? '>' : ' ', aw, addr, sym.c_str(), dis);
-            const bool colored = isPc || unsure;
-            if (isPc) ImGui::PushStyleColor(ImGuiCol_Text, theme::palette().ok);
-            else if (unsure) ImGui::PushStyleColor(ImGuiCol_Text, theme::palette().dim);
-            if (theme::selectableText(line, isCursor)) D.view.cursor = addr;
-            if (colored) ImGui::PopStyleColor();
+            const std::string note = isPc && A.dbgPaused && !insn.data ? pcNote(dis, pc, machine, source) : std::string();
+            std::snprintf(line, sizeof line, "%c %0*X", isPc ? '>' : ' ', aw, addr);
+            const ImVec2 p0 = ImGui::GetCursorScreenPos();
+            if (ImGui::Selectable("##text", isCursor, ImGuiSelectableFlags_None, ImVec2(0.0f, ImGui::GetTextLineHeight())))
+                D.view.cursor = addr;
+            {
+                const theme::Palette& tp = theme::palette();
+                const ImU32 main = ImGui::GetColorU32(isPc ? tp.ok : unsure ? tp.dim : ImGui::GetStyleColorVec4(ImGuiCol_Text));
+                float x = p0.x;
+                auto put = [&](const char* t, ImU32 col) {
+                    draw->AddText(ImVec2(x, p0.y), col, t);
+                    x += ImGui::CalcTextSize(t).x;
+                };
+                put(line, main);
+                if (!sym.empty()) put(sym.c_str(), ImGui::GetColorU32(ImGuiCol_TextDisabled));
+                put("  ", main);
+                put(dis, main);
+                if (!note.empty()) put(("  ; " + note).c_str(), ImGui::GetColorU32(tp.info));
+            }
             if (unsure && ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip))
                 ImGui::SetTooltip("Uncertain line: nothing above anchors the decoding here (data?).");
             ImGui::PopFont();

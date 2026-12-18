@@ -211,4 +211,147 @@ std::vector<uint32_t> staticAddresses(const Line& line, uint32_t mask) {
     return out;
 }
 
+namespace {
+uint32_t indexValue(const Operand& op, const Regs& r) {
+    const uint32_t raw = op.xreg < 8 ? r.d[op.xreg & 7] : r.a[op.xreg & 7];
+    const uint32_t x = op.xlong ? raw : uint32_t(int32_t(int16_t(uint16_t(raw))));
+    return r.cpu030 ? x * uint32_t(op.scale) : x;
+}
+// Mot d'extension bref d'un (d8,PC,Xn) : registre, taille, déplacement, bit 8 nul.
+std::optional<uint32_t> briefExtAddress(const Operand& op, const Words& w) {
+    for (int k = 1; k < w.n; ++k) {
+        const uint16_t e = w.w[k];
+        if ((e & 0x0100) || (e >> 12) != uint16_t(op.xreg) || bool(e & 0x0800) != op.xlong) continue;
+        if (int8_t(e & 0xFF) != int8_t(op.disp)) continue;
+        return w.addr + uint32_t(2 * k);
+    }
+    return std::nullopt;
+}
+}  // namespace
+
+std::optional<uint32_t> effectiveAddress(const Line& line, const Operand& op, const Regs& r, const Words& words,
+                                         uint32_t mask) {
+    using M = Operand::Mode;
+    switch (op.mode) {
+        case M::Ind:
+        case M::PostInc: return r.a[op.reg & 7] & mask;
+        case M::PreDec: {
+            const int sz = line.size ? line.size : 2;
+            const uint32_t dec = (sz == 1 && op.reg == 7) ? 2u : uint32_t(sz);
+            return (r.a[op.reg & 7] - dec) & mask;
+        }
+        case M::Disp:  return (r.a[op.reg & 7] + uint32_t(op.disp)) & mask;
+        case M::Index: {
+            // Déplacement hors de -128..127 : format complet du 68020+ (déplacement de base
+            // sur 16 ou 32 bits, sans indirection — l'indirection s'écrit « [...] » et n'est
+            // pas lue). Impossible sur 68000.
+            const bool brief = op.disp >= -128 && op.disp <= 127;
+            if (!brief && !r.cpu030) return std::nullopt;
+            return (r.a[op.reg & 7] + uint32_t(op.disp) + indexValue(op, r)) & mask;
+        }
+        case M::AbsW:
+        case M::AbsL:  return op.value & mask;
+        case M::PcDisp: return line.pcResolved ? std::optional<uint32_t>(*line.pcResolved & mask) : std::nullopt;
+        case M::PcIndex: {
+            if (op.disp < -128 || op.disp > 127) return std::nullopt;   // index complet du 68020 : non lu
+            const auto base = briefExtAddress(op, words);
+            if (!base) return std::nullopt;
+            return (*base + uint32_t(int32_t(int8_t(op.disp))) + indexValue(op, r)) & mask;
+        }
+        default: return std::nullopt;
+    }
+}
+
+bool accessesOperand(const Line& line) {
+    static const char* const kAddressOnly[] = {"lea", "pea", "jmp", "jsr", "movem", "chk2", "cmp2", "moves",
+                                               "bfchg", "bfclr", "bfexts", "bfextu", "bfffo", "bfins", "bfset", "bftst",
+                                               "cas", "cas2", "pflush", "pload", "ptest", "pmove"};
+    for (const char* m : kAddressOnly) if (line.mnemonic == m) return false;
+    return line.size != 0;
+}
+
+std::optional<bool> conditionTrue(const std::string& cc, uint16_t sr) {
+    const bool c = sr & 1, v = sr & 2, z = sr & 4, n = sr & 8;
+    if (cc == "t" || cc == "ra") return true;
+    if (cc == "f") return false;
+    if (cc == "hi") return !c && !z;
+    if (cc == "ls") return c || z;
+    if (cc == "cc" || cc == "hs") return !c;
+    if (cc == "cs" || cc == "lo") return c;
+    if (cc == "ne") return !z;
+    if (cc == "eq") return z;
+    if (cc == "vc") return !v;
+    if (cc == "vs") return v;
+    if (cc == "pl") return !n;
+    if (cc == "mi") return n;
+    if (cc == "ge") return n == v;
+    if (cc == "lt") return n != v;
+    if (cc == "gt") return !z && n == v;
+    if (cc == "le") return z || n != v;
+    return std::nullopt;
+}
+
+Branch branch(const Line& line, const Regs& r, const Words& words, bool atPc, uint32_t mask, ReadLong readLong,
+              void* ctx) {
+    Branch b;
+    if (!line.ok) return b;
+    const std::string& m = line.mnemonic;
+    auto targetOp = [&]() -> std::optional<uint32_t> {
+        for (const Operand& op : line.ops)
+            if (op.mode == Operand::Mode::Target) return op.value & mask;
+        return std::nullopt;
+    };
+    if (m == "bsr" || m == "bra") {
+        b.is = true; b.taken = true; b.target = targetOp();
+        return b;
+    }
+    if (m.size() >= 3 && m[0] == 'b' && conditionTrue(m.substr(1), 0).has_value() && line.ops.size() == 1) {
+        b.is = true; b.target = targetOp();
+        if (atPc) b.taken = conditionTrue(m.substr(1), r.sr);
+        return b;
+    }
+    if (m.size() >= 3 && m[0] == 'd' && m[1] == 'b' && conditionTrue(m.substr(2), 0).has_value() && line.ops.size() == 2
+        && line.ops[0].mode == Operand::Mode::DataReg) {
+        b.is = true; b.target = targetOp();
+        if (atPc) {
+            // [B] M68000PM/AD, DBcc : condition vraie → fin de boucle ; sinon Dn.w − 1, et
+            // saut tant qu'il ne vaut pas −1.
+            // DBRA s'écrit pour DBF : la condition n'est jamais vraie.
+            const std::string cc = m.substr(2) == "ra" ? "f" : m.substr(2);
+            const bool cond = *conditionTrue(cc, r.sr);
+            const uint16_t next = uint16_t(uint16_t(r.d[line.ops[0].reg & 7]) - 1);
+            b.taken = !cond && next != 0xFFFF;
+        }
+        return b;
+    }
+    if ((m == "jmp" || m == "jsr") && line.ops.size() == 1) {
+        b.is = true; b.taken = true;
+        const Operand& op = line.ops[0];
+        b.target = atPc ? effectiveAddress(line, op, r, words, mask) : staticAddress(line, op, mask);
+        return b;
+    }
+    if (m == "rts" || m == "rte" || m == "rtr" || m == "rtd") {
+        b.is = true; b.taken = true;
+        if (atPc && readLong) {
+            uint32_t ret = 0;
+            // RTS, RTD : le long au sommet de la pile ; RTE, RTR : après le mot SR/CCR.
+            const uint32_t at = (m == "rte" || m == "rtr") ? r.a[7] + 2 : r.a[7];
+            if (readLong(ctx, at & mask, ret)) b.target = ret & mask;
+        }
+        return b;
+    }
+    return b;
+}
+
+std::optional<uint32_t> followTarget(const Line& line, const Regs& r, const Words& words, bool atPc, uint32_t mask,
+                                     ReadLong readLong, void* ctx) {
+    const Branch b = branch(line, r, words, atPc, mask, readLong, ctx);
+    if (b.is) return b.target;
+    for (const Operand& op : line.ops) {
+        const auto a = atPc ? effectiveAddress(line, op, r, words, mask) : staticAddress(line, op, mask);
+        if (a) return a;
+    }
+    return std::nullopt;
+}
+
 }  // namespace neost::m68kop

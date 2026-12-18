@@ -634,7 +634,7 @@ add_executable(neost-selftest tests/selftest_logic.cpp
     tests/ikbd_clock_rate_logic.cpp
     tests/mfp_mode_change_logic.cpp
     tests/dmasound_state_bounds_logic.cpp
-    tests/mmu_logic.cpp tests/heatmap_logic.cpp tests/heatmapview_logic.cpp tests/watchrange_logic.cpp tests/disasm_nav_logic.cpp tests/debugger_logic.cpp tests/breaklist_logic.cpp tests/png_logic.cpp tests/fdc_selection_logic.cpp tests/mmio_fidelity_logic.cpp tests/shifter_pixels_logic.cpp tests/hd6301_logic.cpp tests/levels_logic.cpp tests/media_ui_logic.cpp
+    tests/mmu_logic.cpp tests/heatmap_logic.cpp tests/heatmapview_logic.cpp tests/watchrange_logic.cpp tests/disasm_nav_logic.cpp tests/debugger_logic.cpp tests/breaklist_logic.cpp tests/operand_flow_logic.cpp tests/png_logic.cpp tests/fdc_selection_logic.cpp tests/mmio_fidelity_logic.cpp tests/shifter_pixels_logic.cpp tests/hd6301_logic.cpp tests/levels_logic.cpp tests/media_ui_logic.cpp
     tests/ikbd_response_logic.cpp tests/fdc_timing_logic.cpp tests/ikbd_monitor_logic.cpp
     tests/ikbd_keycode_logic.cpp tests/ikbd_sci_framing_logic.cpp tests/mfp_break_rx_logic.cpp
     tests/ikbd_monitor_machine_logic.cpp tests/ikbd_autosend_logic.cpp tests/touch_hold_logic.cpp tests/ikbd_held_logic.cpp tests/dmasound_mono_logic.cpp tests/shifter_state_geometry_logic.cpp

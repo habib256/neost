@@ -67,4 +67,49 @@ std::optional<uint32_t> staticAddress(const Line& line, const Operand& op, uint3
 // Opérandes qui désignent une adresse mémoire connue sans registres, dans l'ordre.
 std::vector<uint32_t> staticAddresses(const Line& line, uint32_t addressMask);
 
+// --- Ligne du PC : adresse effective, branchement, cible à suivre ----------------------
+// Registres au moment de l'instruction (le PC n'a pas encore avancé).
+struct Regs {
+    uint32_t d[8] = {}, a[8] = {};   // a[7] : la pile active (USP, ISP ou MSP selon le SR)
+    uint16_t sr = 0;
+    bool     cpu030 = false;         // 68020+ : le facteur d'échelle de l'index compte
+};
+// Mots de l'instruction (opcode compris) : base d'un (d8,PC,Xn), retrouvée en cherchant son
+// mot d'extension bref (le texte de Moira ne la donne pas).
+struct Words {
+    uint32_t addr = 0;
+    const uint16_t* w = nullptr;
+    int n = 0;
+};
+
+// Adresse effective de l'opérande AVANT l'exécution de l'instruction : (An), (An)+, -(An)
+// (An − taille, 2 pour un octet sur A7), (d16,An), (d8,An,Xn), abs.W, abs.L, (d16,PC),
+// (d8,PC,Xn). Index sur 68000 : sans facteur d'échelle ([D] Moira
+// MoiraDataflow_cpp.h:112-133 et :161-179 @ 990e3d57, computeEA cas 6 et 10 hors
+// C68020 : `xi` sans décalage). Rien pour les autres modes.
+std::optional<uint32_t> effectiveAddress(const Line& line, const Operand& op, const Regs& r, const Words& words,
+                                         uint32_t addressMask);
+// L'instruction lit-elle ou écrit-elle la valeur à cette adresse (move, add, tst…) ? Non pour
+// lea, pea, jmp, jsr, movem (liste), chk2… : l'adresse seule a un sens.
+bool accessesOperand(const Line& line);
+
+// Condition `cc` (« eq », « ne », « ra », « f »…) sur le CCR ; rien si `cc` n'en est pas une.
+// [B] M68000PM/AD rev. 1, table 3-19 « Conditional Tests ».
+std::optional<bool> conditionTrue(const std::string& cc, uint16_t sr);
+
+struct Branch {
+    bool is = false;                  // Bcc, BRA, BSR, DBcc, JMP, JSR, RTS, RTE, RTR
+    std::optional<bool> taken;        // Bcc/DBcc : d'après le CCR (et Dn pour DBcc)
+    std::optional<uint32_t> target;   // où le PC ira si le saut a lieu
+};
+// `readLong` lit la pile sans effet de bord (RTS, RTE, RTR) ; rien si illisible.
+using ReadLong = bool (*)(void* ctx, uint32_t addr, uint32_t& out);
+// `atPc` : les registres valent pour cette ligne (ligne du PC) ; sinon seuls les sauts
+// à cible écrite (Bcc, abs, relatif au PC) sont suivis.
+Branch branch(const Line& line, const Regs& r, const Words& words, bool atPc, uint32_t addressMask,
+              ReadLong readLong = nullptr, void* ctx = nullptr);
+// Droite dans le listing : la cible du saut, sinon l'adresse du premier opérande mémoire.
+std::optional<uint32_t> followTarget(const Line& line, const Regs& r, const Words& words, bool atPc,
+                                     uint32_t addressMask, ReadLong readLong = nullptr, void* ctx = nullptr);
+
 }  // namespace neost::m68kop

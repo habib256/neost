@@ -135,6 +135,14 @@ CASES = {
                            + ["state bl-disabled"] + click("Debugger>##on") + ["state bl-enabled",
                               "key ctrl+alt+p", "wait 5"],
                            ["state bl-added", "state bl-disabled"], []),
+    # Droite suit la cible de la ligne choisie, Gauche y revient, Maj+Gauche montre l'appelant ;
+    # Ctrl+G va au champ « go to ». (Page Haut/Bas : touches absentes du harnais, cf. selftest.)
+    # En tête de la ROM ($E00000, EmuTOS 256 Ko), « bra.s » vers le code de démarrage.
+    "debugger-follow": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 5", "key shift+space", "wait 8",
+                        "key shift+left", "wait 3", "key ctrl+g", "wait 3", "type e00000", "key enter", "wait 3",
+                        "key right", "wait 3", "key left", "wait 3", "key ctrl+alt+p", "wait 5"],
+                        ["[debugger] key Shift+Left", "[debugger] key Ctrl+G", "[debugger] goto $E00000",
+                         "[debugger] key Right -> cursor=$E00030", "[debugger] key Left -> cursor=$E00000"], []),
     # Symbole contenant « ## » : la ligne du désassembleur ne sert pas de libellé ImGui
     # (ImGui y masquerait la suite). Le symbole à $0 vaut pour toutes les lignes.
     "debugger-symbol-hash": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 5", "reveal ##bplist", "wait 3"]

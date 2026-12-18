@@ -41,8 +41,11 @@ void testKeys() {
     check(actionFor(Key::Space, alt) == Action::None, "Alt+Espace : rien");
     std::size_t n = 0;
     const auto* b = neost::dbgkeys::bindings(n);
-    check(n == 8 && b[0].keys && std::strstr(b[0].keys, "Space"), "aide des raccourcis");
-    for (int a = int(Action::StepInto); a <= int(Action::GoTo); ++a)
+    check(actionFor(Key::Right, none) == Action::Follow && actionFor(Key::Left, none) == Action::FollowBack
+              && actionFor(Key::Left, shift) == Action::Caller && actionFor(Key::Right, shift) == Action::None,
+          "Droite suit, Gauche revient, Maj+Gauche l'appelant");
+    check(n == 11 && b[0].keys && std::strstr(b[0].keys, "Space"), "aide des raccourcis");
+    for (int a = int(Action::StepInto); a <= int(Action::Caller); ++a)
         check(neost::dbgkeys::keysFor(Action(a))[0] != '\0', "chaque action a son texte de touche");
 }
 

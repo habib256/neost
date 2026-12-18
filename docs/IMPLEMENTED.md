@@ -2924,6 +2924,14 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   suivante ; aller-retour molette et page exacts. Garde `neost-selftest` (`testDisasmNav`,
   EmuTOS exécuté sur ST et Falcon ; `testDebuggerLogic`) et parcours `debugger-keys` de
   `tools/run_gui_windows.py`.
+- **Suivre, adresse effective, branchement (2026-12-18, `core/M68kOperand`)** : adresse
+  effective avant l'instruction depuis le texte de Moira et les registres (index sans échelle
+  sur 68000, [D] Moira `MoiraDataflow_cpp.h:112-133` et `:161-179` @ 990e3d57, computeEA hors C68020 ; base d'un
+  (d8,PC,Xn) retrouvée par son mot d'extension bref), conditions [B] M68000PM/AD rev. 1
+  table 3-19, DBcc (Dn.w − 1 ≠ −1), cibles de Bcc/JMP/JSR/RTS/RTE/RTR ; valeur lue par
+  `Bus::peekMapped8`, jamais dans `$FF8000-$FFFFFF` ni le port IDE du Falcon. Droite, Gauche,
+  Maj+Gauche dans le débogueur. Garde `neost-selftest` (`testOperandFlow`, texte réel de Moira
+  sur 68000 et 68030) et parcours `debugger-follow`.
 - **Liste unique des points d'arrêt, fenêtre Watch (2026-12-18, `core/BreakList`,
   `core/WatchList`, `core/M68kOperand`)** : la liste ajoute au moteur de `Cpu68k` (points
   d'arrêt du PC, gardes d'un octet, plages `WatchRanges`) l'activation sans effacement, le
