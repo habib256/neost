@@ -36,6 +36,7 @@ Bundled components
 | Falcon VIDEL parts (`src/core/Videl.cpp`, in the binary) | Falcon030 video | **GPLv2 or later** — adapted from Hatari `videl.c`, (c) the Hatari developers |
 | DejaVu Sans (`fonts/`)            | UI font                  | DejaVu / Bitstream Vera free licence |
 | Font Awesome Free (`fonts/`)      | UI icons                 | CC BY 4.0 + SIL OFL 1.1 |
+| Rubik, Nunito (`neostmegademo/polices/`, source tree only) | lettering of the NeoST Megademo, drawn at build time | SIL OFL 1.1 |
 
 GLFW is statically linked on macOS (built from the 3.4 tag) and on Windows (MinGW-w64);
 the Linux AppImage carries `libglfw3.so` next to the binary, together with the system

@@ -9,7 +9,7 @@ The working version runs for ten minutes and twenty seconds. [PLAN.md](PLAN.md) 
 
 ## Build from this directory
 
-Use Python 3 with Pillow, a native C and C++ compiler (`cc`, `c++`), liblz4, mtools, m68k-elf GCC and binutils, and vasm with Motorola syntax. The reference build used Pillow 13.0.0, GCC 16.2.0 and vasm 1.9d. The lettering generator reads Arial Black from the macOS supplemental fonts directory. The font and Atari ROMs are external dependencies.
+Use Python 3 with Pillow, a native C and C++ compiler (`cc`, `c++`), liblz4, mtools, m68k-elf GCC and binutils, and vasm with Motorola syntax. The reference build used Pillow 13.0.0, GCC 16.2.0 and vasm 1.9d. The lettering generator reads two free fonts shipped in `polices/` under the SIL Open Font License 1.1: Rubik (title, The Rubik Project Authors) and Nunito (credits, The Nunito Project Authors). Atari ROMs are external dependencies.
 
 The local workspace has an ignored copy of the assembler in .local/. On another machine use VASM to select an installed executable or build the same revision separately.
 

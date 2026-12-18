@@ -14,6 +14,13 @@ def glyph(c,w,h,gold):
     big=w==32
     src=Image.new('L',(180,180))
     ImageDraw.Draw(src).text((4,4),c,font=font,fill=255,anchor='lt')
+    if c=='*':
+        # Étoile à six branches tracée ici : celle de la police s'empâte à cette taille.
+        from math import sin,cos,pi
+        src=Image.new('L',(180,180))
+        for k in range(3):
+            dx,dy=70*sin(k*pi/3),70*cos(k*pi/3)
+            ImageDraw.Draw(src).line((90-dx,90-dy,90+dx,90+dy),fill=255,width=24)
     shape=src.crop(src.getbbox())
     width=w-(5 if big else 3)
     height=h-(6 if big else 4)
