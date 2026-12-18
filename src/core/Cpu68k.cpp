@@ -1341,7 +1341,9 @@ public:
     //  · busDiag : le raccourci est fermé quand NEOST_BUS_DIAG est armé ;
     //  · cycle de bus : bus030Cycle sur le 68030, inchangé ; sur le 68040, card040Cycle
     //    sort aussitôt pour la région TtRam (aucune attente, aucun crochet du blitter) ;
-    //  · Bus : lecture ou écriture directe du tableau (Bus::fastRamSpan) ;
+    //  · Bus : lecture ou écriture directe du tableau (Bus::fastRamRead16…), ce que
+    //    Bus::read16 et consorts font sur cette plage sans leurs tests préalables ;
+    //    écriture par Bus::write* quand le crochet NEOST_WATCH est armé ;
     //  · latchDb, latchDb8 et udsDone dans le même ordre que leur chemin.
     // Les watchpoints sont testés par Moira avant ces fonctions : inchangés.
     // Adresse puis bus030 d'abord : une comparaison écarte la ST-RAM, la ROM et les E/S
@@ -1362,7 +1364,7 @@ public:
     moira::u8  read8 (moira::u32 a) const override {
         if (fastRamCpu(a, 1)) {
             fastRamCycle(a, 1, false);
-            const moira::u8 v = g_cur->bus->read8(a);
+            const moira::u8 v = g_cur->bus->fastRamRead8(a);
             latchDb8(v); udsDone(a, 1);
             return v;
         }
@@ -1383,7 +1385,7 @@ public:
         }
         if (fastRamCpu(a, 2)) {
             fastRamCycle(a, 2, false);
-            value = bus.read16(a);
+            value = bus.fastRamRead16(a);
             latchDb(value);
             udsDone(a, 2);
             return value;
@@ -1406,7 +1408,9 @@ public:
         if (fastRamCpu(a, 1)) {
             latchDb8(v);
             fastRamCycle(a, 1, true);
-            g_cur->bus->write8(a, v);
+            // NEOST_WATCH armé : Bus::write8 lui montre l'octet (même adresse, même valeur).
+            if (g_cur->bus->fastRamWritable()) g_cur->bus->fastRamWrite8(a, v);
+            else g_cur->bus->write8(a, v);
             udsDone(a, 1);
             return;
         }
@@ -1417,7 +1421,8 @@ public:
         if (fastRamCpu(a, 2)) {
             latchDb(v);
             fastRamCycle(a, 2, true);
-            g_cur->bus->write16(a, v);
+            if (g_cur->bus->fastRamWritable()) g_cur->bus->fastRamWrite16(a, v);
+            else g_cur->bus->write16(a, v);
             udsDone(a, 2);
             return;
         }
@@ -1427,14 +1432,14 @@ public:
     moira::u32 read32(moira::u32 addr) const override {
         if (fastRamCpu(addr, 4)) {
             if (g_cur->card040) {                // read32Card040 : card040Cycle vide en RAM rapide
-                const moira::u32 value = g_cur->bus->read32(addr);
+                const moira::u32 value = g_cur->bus->fastRamRead32(addr);
                 latchDb(moira::u16(value));
                 udsDone(addr, 2); udsDone(addr + 2, 2);
                 return value;
             }
             if (getModel() == moira::CPUModel::M68030) {
                 bus030Cycle(addr, 4, false);
-                const moira::u32 value = g_cur->bus->read32(addr);
+                const moira::u32 value = g_cur->bus->fastRamRead32(addr);
                 latchDb(moira::u16(value));
                 return value;
             }
@@ -1455,14 +1460,16 @@ public:
         if (fastRamCpu(addr, 4)) {
             if (g_cur->card040) {                // write32Card040 : card040Cycle vide en RAM rapide
                 latchDb(moira::u16(value));
-                g_cur->bus->write32(addr, value);
+                if (g_cur->bus->fastRamWritable()) g_cur->bus->fastRamWrite32(addr, value);
+                else g_cur->bus->write32(addr, value);
                 udsDone(addr, 2); udsDone(addr + 2, 2);
                 return;
             }
             if (getModel() == moira::CPUModel::M68030) {
                 latchDb(moira::u16(value));
                 bus030Cycle(addr, 4, true);
-                g_cur->bus->write32(addr, value);
+                if (g_cur->bus->fastRamWritable()) g_cur->bus->fastRamWrite32(addr, value);
+                else g_cur->bus->write32(addr, value);
                 return;
             }
         }

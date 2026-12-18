@@ -170,9 +170,10 @@ struct Trace {
     std::vector<uint16_t> db;
     std::vector<Cpu68k::ArchState> arch;
     std::vector<uint8_t> ram;
+    std::vector<std::pair<uint32_t, uint8_t>> watched;   // octets vus par NEOST_WATCH
 };
 
-Trace runCpu(MachineType type, bool fortyCard, bool closed) {
+Trace runCpu(MachineType type, bool fortyCard, bool closed, bool watch = false) {
     auto m = std::make_unique<Machine>(2u << 20, CpuCore::Moira, type);
     if (fortyCard) expect(m->setFalconCpu(FalconCpu::Mc68040, 32), "Falcon 68040");
     expect(m->setTtRamSize(4u << 20), "RAM rapide de 4 Mio");
@@ -185,6 +186,10 @@ Trace runCpu(MachineType type, bool fortyCard, bool closed) {
     HeatMap heat;
     if (closed) m->bus.setHeatSink(&heat);
     Trace t;
+    if (watch) {                                  // crochet sur les 768 premiers octets
+        m->bus.watchBase_ = kBase;
+        m->bus.watchHook = [&t](uint32_t addr, uint8_t v) { t.watched.emplace_back(addr, v); };
+    }
     for (int i = 0; i < 200 && m->cpu.pc() != stopPc; ++i) {
         const int64_t t0 = m->sched.now();
         m->stepInstruction();
@@ -195,6 +200,7 @@ Trace runCpu(MachineType type, bool fortyCard, bool closed) {
     expect(m->cpu.pc() == stopPc, "programme mené au bout", m->cpu.pc(), stopPc);
     expect(m->cpu.reg(7) >= 3, "erreurs de bus hors de la RAM", m->cpu.reg(7));
     if (closed) m->bus.setHeatSink(nullptr);
+    m->bus.watchHook = nullptr;
     t.ram = m->bus.ttRam;
     return t;
 }
@@ -213,6 +219,12 @@ void cpuLevel(MachineType type, bool fortyCard, const char* label) {
     for (std::size_t i = 0; arch && i < fast.arch.size(); ++i) arch = sameArch(fast.arch[i], slow.arch[i]);
     expect(arch, "état architectural instruction par instruction", long(fast.arch.size()), long(slow.arch.size()));
     expect(fast.ram == slow.ram, "contenu de la RAM rapide", 0, 0);
+    // NEOST_WATCH armé : chaque octet écrit en RAM rapide lui est montré, chemin court
+    // ou complet, dans le même ordre, et rien d'autre ne change.
+    const Trace fw = runCpu(type, fortyCard, false, true), sw = runCpu(type, fortyCard, true, true);
+    expect(!fw.watched.empty() && fw.watched == sw.watched, "NEOST_WATCH : mêmes octets vus",
+           long(fw.watched.size()), long(sw.watched.size()));
+    expect(fw.dt == fast.dt && fw.ram == fast.ram, "NEOST_WATCH : aucune autre différence", 0, 0);
 }
 } // namespace
 

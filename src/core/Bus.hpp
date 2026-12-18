@@ -287,6 +287,29 @@ public:
         const uint32_t off = addr - kTtRamBase;
         return off < size && n <= size - off;
     }
+    // Accès directs à la RAM rapide, pour un appelant qui vient d'obtenir fastRamSpan(addr, n)
+    // vrai (NeostMoira::fastRamCpu) : ce que read8/read16/read32/write8/write16/write32
+    // feraient sur cette plage, sans refaire leurs tests (ST-RAM, fenêtre ROM). Les
+    // écritures n'y passent que crochet NEOST_WATCH désarmé (cf. fastRamWritable).
+    uint8_t fastRamRead8(uint32_t addr) const { return ttRam[addr - kTtRamBase]; }
+    uint16_t fastRamRead16(uint32_t addr) const {
+        const uint8_t* p = &ttRam[addr - kTtRamBase];
+        return uint16_t((p[0] << 8) | p[1]);
+    }
+    uint32_t fastRamRead32(uint32_t addr) const {
+        const uint8_t* p = &ttRam[addr - kTtRamBase];
+        return (uint32_t(p[0]) << 24) | (uint32_t(p[1]) << 16) | (uint32_t(p[2]) << 8) | p[3];
+    }
+    bool fastRamWritable() const { return !watchHook; }
+    void fastRamWrite8(uint32_t addr, uint8_t v) { ttRam[addr - kTtRamBase] = v; }
+    void fastRamWrite16(uint32_t addr, uint16_t v) {
+        uint8_t* p = &ttRam[addr - kTtRamBase];
+        p[0] = uint8_t(v >> 8); p[1] = uint8_t(v);
+    }
+    void fastRamWrite32(uint32_t addr, uint32_t v) {
+        uint8_t* p = &ttRam[addr - kTtRamBase];
+        p[0] = uint8_t(v >> 24); p[1] = uint8_t(v >> 16); p[2] = uint8_t(v >> 8); p[3] = uint8_t(v);
+    }
     bool read16FastRam(uint32_t addr, uint16_t& word) {
         const uint32_t limit = cpuFastLimit();
         if (addr < 8 || addr >= limit || addr + 1 >= limit) return false;
