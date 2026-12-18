@@ -2,6 +2,10 @@
   "_doc": "A38 : registre des contrôles du palier fast. Pour chaque étape (libellé EXACT de run_all.py) : date de pose et DERNIER DÉCLENCHEMENT RÉEL — un défaut véritable arrêté, jamais un fil-piège ni une mutation volontaire. Un déclenchement réel se consigne ici dans le commit qui corrige le défaut. Règle de retrait : sans déclenchement réel depuis plus de review_after_days jours, le contrôle se rejustifie (pourquoi le garder ?) ou s'en va ; run_all.py --tier fast les liste, sans échouer.",
   "review_after_days": 180,
   "guards": {
+    "Pont MCP : programme lancé, arrêt sur symbole, variable lue, capture": {
+      "since": "2026-12-19",
+      "last_real_catch": null
+    },
     "Fichier .info du cœur libretro (module, version, licence SPDX)": {
       "since": "2026-12-17",
       "last_real_catch": null

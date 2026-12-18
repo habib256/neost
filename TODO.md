@@ -920,13 +920,6 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
 - **Carte mère vivante** · P2 ⭘ — afficher dans le [débogueur](src/gui/Panels.cpp) un schéma interactif de la machine.
   Animer les échanges observés sur le bus et ouvrir les registres d’une puce au clic. En pause, avancer événement par événement.
   Premier cas sur STE et Mega STE — suivre la fin d’un bloc DMA audio, le front sur TAI et le décompte du Timer A du MFP.
-- **Commandes de débogage dans `--server`** · P2 ⭘ — le serveur sait lancer, sauver, reprendre et observer
-  ([protocole](docs/SERVER.md#5-le-mode-serveur----server)). Ajouter : arrêt sur adresse ou symbole, pas à pas, registres,
-  lecture et écriture de la mémoire, désassemblage, carte de chaleur. Les briques existent en ligne de commande
-  (`--break-sym`, `--watch`, `--symbols`). Les deux items suivants s'appuient dessus.
-- **Serveur MCP** · P2 ⭘ — n'existe pas. Un pont au-dessus de `--server`, pour qu'un agent de programmation lance un
-  programme, s'arrête sur un symbole, lise la machine et prenne une capture. Aucune socket ouverte par défaut.
-  Clôture : un scénario complet rejoué au palier `fast`.
 - **Symboles DWARF** · P2 ⭘ — `--symbols` lit les tables `nm` et les symboles DRI et GST, pas le DWARF. Lire la
   correspondance adresse → fichier et ligne d'un ELF de gcc-m68k ou de vasm, puis l'afficher dans le débogueur, les
   traces et la carte de chaleur. Clôture : s'arrêter sur `fichier.c:ligne`.

@@ -10,7 +10,11 @@
 #    - les champs d'observation (frame, hachage d'écran, hachage RAM, sondes) ;
 #    - la capture d'écran, au bit près ;
 #    - la relecture par --load-state d'un état EXPORTÉ par le serveur ;
-#    - le round-trip save/load des emplacements EN MÉMOIRE.
+#    - le round-trip save/load des emplacements EN MÉMOIRE ;
+#    - les commandes de débogage : un arrêt sur adresse laisse la machine dans le
+#      MÊME état que la boucle --frames arrêtée par --break au même point, et
+#      s'arrêter puis repartir ne change rien à la suite (états au bit près) ;
+#    - un fuzz court : aucune ligne mal formée ne fait tomber le serveur.
 #
 #  Aucune ROM propriétaire, aucun jeu : EmuTOS + la disquette livrée, donc
 #  exécutable en CI. Câblé au palier `fast` de run_all.py.
@@ -19,6 +23,7 @@
 # =============================================================================
 import hashlib
 import os
+import random
 import shutil
 import struct
 import subprocess
@@ -26,6 +31,8 @@ import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from make_debug_prg import MAGIC, OFFSETS, build_prg  # noqa: E402
 HEADLESS = os.path.join(ROOT, "build", "neost-headless")
 ROM = os.path.join(ROOT, "roms", "etos192fr.img")
 DISK = os.path.join(ROOT, "disks", "diskA.st")
@@ -109,6 +116,128 @@ def run_server(commands, shot=None, extra=()):
     cmd = [HEADLESS, ROM] + COMMON + OBSERVE + list(extra) + ["--server"]
     script = "\n".join(commands) + "\nquit\n"
     return run_bin(cmd, stdin=script).splitlines()
+
+
+def debug_checks(tmp):
+    """Commandes de débogage, sur le programme fabriqué par make_debug_prg.py,
+    lancé depuis un lecteur GEMDOS hôte (--auto)."""
+    print("Débogage au tuyau")
+    gem = os.path.join(tmp, "gem")
+    os.mkdir(gem)
+    prg = os.path.join(gem, "DBGTEST.PRG")
+    with open(prg, "wb") as f:
+        f.write(build_prg())
+    media = ["--machine", "st", "--mem", "512k", "--no-disk", "--gemdos", gem, "--auto", "C:\\DBGTEST.PRG"]
+
+    def srv(commands):
+        cmd = [HEADLESS, ROM] + media + ["--server"]
+        return run_bin(cmd, stdin="\n".join(commands) + "\nquit\n").splitlines()
+
+    def fields(line):
+        return dict(t.split("=", 1) for t in line.split()[1:] if "=" in t)
+
+    # Le programme tourne-t-il, et où ? « symbols … auto » lit sa page de base.
+    rsp = srv(["run 25", "symbols %s auto" % prg] * 40)
+    loaded = [l for l in rsp if l.startswith("ok count=")]
+    check("symbols auto : programme trouvé et ses 5 symboles chargés",
+          bool(loaded) and fields(loaded[0]).get("count"), "5")
+    if not loaded:
+        return
+    base = int(fields(loaded[0])["base"], 16)
+    tick = base + OFFSETS["tick"]
+    counter = base + OFFSETS["counter"]
+    sym = "symbols %s %X" % (prg, base)
+
+    # 1. Arrêt sur adresse : même état que la boucle --frames arrêtée par --break.
+    srv_state = os.path.join(tmp, "srv_break.state")
+    cli_state = os.path.join(tmp, "cli_break.state")
+    rsp = srv(["break %X" % tick, "cont 3000", "save 0", "export 0 " + srv_state, "regs"])
+    stop = fields(rsp[1])
+    check("cont : arrêt sur le point d'arrêt", (stop.get("stop"), stop.get("pc")), ("break", "%06X" % tick))
+    check("regs : PC sur le point d'arrêt, au milieu d'une trame",
+          (fields(rsp[4]).get("pc"), fields(rsp[4]).get("midframe")), ("%08X" % tick, "1"))
+    run_bin([HEADLESS, ROM] + media + ["--frames", "3000", "--break", "%X" % tick, "--save-state", cli_state])
+    check("arrêt serveur == arrêt --break de la boucle --frames (état au bit près)",
+          md5(srv_state), md5(cli_state))
+
+    # 2. S'arrêter, repartir : la suite est celle d'une course sans arrêt.
+    a_state = os.path.join(tmp, "a.state")
+    b_state = os.path.join(tmp, "b.state")
+    ra = srv([sym, "break tick", "cont", "cont", "watch counter:w", "cont", "step 3", "next", "delete all",
+              "run 300", "save 0", "export 0 " + a_state])
+    obs_a = ra[9]                       # réponse de « run 300 »
+    hits = sum(1 for l in ra if " stop=" in " " + l)
+    check("trois arrêts puis reprise : réponses d'arrêt", hits >= 5, True)
+    end_frame = int(fields(obs_a)["frame"])
+    rb = srv(["run %d" % end_frame, "save 0", "export 0 " + b_state])
+    check("arrêts, pas et reprise : même observation qu'une course continue", rb[0], obs_a)
+    check("arrêts, pas et reprise : même état qu'une course continue", md5(a_state), md5(b_state))
+
+    # 3. Lire une variable entre deux arrêts : le compteur avance d'un tour.
+    rsp = srv([sym, "break tick", "cont", "peek counter 4", "cont", "peek counter 4", "peek magic 4",
+               "sym counter", "disasm tick 3"])
+    c1, c2 = int(rsp[3][3:], 16), int(rsp[5][3:], 16)
+    check("peek d'un symbole entre deux arrêts : +1 par tour", c2 - c1, 1)
+    check("peek de la variable 'magic'", rsp[6], "ok %08X" % MAGIC)
+    check("sym : adresse du symbole", fields(rsp[7]).get("addr"), "%06X" % counter)
+    dis = rsp[8][3:].split("|")
+    check("disasm : trois instructions, la première étiquetée <tick>",
+          (len(dis), "<tick>" in dis[0], "addq.l" in dis[1]), (3, True, True))
+
+    # 4. Pas à pas : instruction, par-dessus un appel, retour.
+    rsp = srv([sym, "break tick", "cont", "delete all", "step 2", "regs", "next", "regs", "break bump",
+               "cont", "finish"])
+    d7 = lambda l: int(fields(l)["d7"], 16)
+    check("step 2 : PC sur le bsr", fields(rsp[4]).get("pc"), "%06X" % (base + 8))
+    check("next : par-dessus l'appel (PC après le bsr, D7 + 1)",
+          (fields(rsp[6]).get("pc"), d7(rsp[7]) - d7(rsp[5])), ("%06X" % (base + 12), 1))
+    check("finish : retour de bump", (fields(rsp[10]).get("stop"), fields(rsp[10]).get("pc")),
+          ("step", "%06X" % (base + 12)))
+
+    # 5. Surveillance, écriture, carte de chaleur, liste.
+    rsp = srv([sym, "watch counter:w", "cont", "breaks", "delete 1", "breaks", "poke magic 11223344",
+               "peek magic 4", "poke FC0000 00", "peek FC0000 1", "heat top", "heat on", "run 3",
+               "heat top 2 x", "heat off"])
+    w = fields(rsp[2])
+    check("watch : arrêt après l'écriture du compteur",
+          (w.get("stop"), w.get("access"), w.get("addr")), ("watch", "write", "%06X" % counter))
+    check("breaks / delete", (rsp[3].startswith("ok count=1 1=write:"), rsp[5]), (True, "ok count=0"))
+    check("poke en RAM relu par peek", rsp[7], "ok 11223344")
+    check("poke en ROM refusé, ROM intacte",
+          (rsp[8].startswith("err poke:"), rsp[9] != "ok 00"), (True, True))
+    check("heat : refusée éteinte, cellules exécutées une fois allumée",
+          (rsp[10].startswith("err"), rsp[13].startswith("ok x ")), (True, True))
+
+    # 6. Capture PNG.
+    png = os.path.join(tmp, "dbg.png")
+    srv(["run 10", "shot " + png])
+    with open(png, "rb") as f:
+        check("shot .png : signature PNG", f.read(8), b"\x89PNG\r\n\x1a\n")
+
+
+def fuzz_checks():
+    """Lignes mal formées : une réponse ok/err par ligne, et le serveur survit."""
+    print("Fuzz des commandes de débogage")
+    rng = random.Random(20261219)
+    verbs = ["break", "watch", "breaks", "delete", "cont", "step", "next", "finish", "regs", "poke",
+             "disasm", "symbols", "sym", "heat", "peek", "run"]
+    junk = ["", "0", "-1", "$", "0x", "FFFFFFFF", "1FFFFFF", "zz", "all", "top", "on", "off", "clear",
+            "x", "r:w", "100-50", "0-FFFFFFFF", "FC0000:rw", "counter", "4E7", "4E71", "99999999999",
+            "/nonexistent auto", "auto", "3", "1000001", "on on", "top 0", "top 5 q", "\t", "é"]
+    lines = []
+    for _ in range(300):
+        v = rng.choice(verbs)
+        if v in ("cont", "run"):
+            lines.append(v + " " + rng.choice(["1", "2", "0", "-3", "x", ""]))
+            continue
+        lines.append((v + " " + " ".join(rng.choice(junk) for _ in range(rng.randint(0, 3)))).rstrip())
+    lines += ["step", "next", "finish", "cont 5", "heat on", "run 2", "heat top 3", "heat off"]
+    cmd = [HEADLESS, ROM] + COMMON + ["--server"]
+    r = subprocess.run(cmd, input="\n".join(lines) + "\nquit\n", capture_output=True, text=True)
+    out = r.stdout.splitlines()
+    ok_err = all(l == "ok" or l.startswith("ok ") or l.startswith("err ") for l in out)
+    check("fuzz : %d lignes, une réponse ok/err chacune, sortie propre" % len(lines),
+          (r.returncode, len(out), ok_err, out[-1] if out else None), (0, len(lines) + 1, True, "ok bye"))
 
 
 def main():
@@ -286,6 +415,9 @@ def main():
               result.returncode == 2 and "reserved probe name" in result.stderr, True)
         check("serveur refuse la sonde " + name,
               "err reserved probe name '" + name + "'" in run_server(["probe " + spec]), True)
+
+    debug_checks(tmp)
+    fuzz_checks()
 
     print("[server-equiv] %d OK, %d FAIL" % (ok, fail))
     # Ménage sur SUCCÈS seulement : chaque exécution laissait 2 Mo d'états dans

@@ -197,17 +197,22 @@ ROM n'est chargée qu'une fois, et les états tiennent dans des **emplacements e
 | `joy P1 [P0]` | état joystick **tenu** (masques hexa — `80` = feu, comme `--joy 80` et `--joy-at N 80` côté ligne de commande, désormais hexa aussi). Au démarrage du serveur, le tenu est celui que `--joy` ou `--load-state` a posé sur la machine, pas 0 |
 | `key make\|break SC` | touche, scancode ST en hexa (`39` = espace) |
 | `mouse DX DY BTN` | souris relative ; `BTN` bit 0 = gauche, bit 1 = droite |
-| `peek ADR LEN` | LEN octets (≤ 4096) en hexa, sans effet de bord — l'espace I/O `$FF8000+` se lit `$FF`, comme `--probe` |
+| `peek ADR LEN` | LEN octets (≤ 4096) en hexa, sans effet de bord — l'espace I/O `$FF8000+` se lit `$FF`, comme `--probe`. `ADR` peut être un symbole chargé |
 | `observe` | un échantillon **sans avancer d'une trame** |
 | `save N` / `load N` | emplacement d'état en mémoire (`--server-slots`, 64 par défaut). `load` reprend aussi l'état joystick **tenu au moment du `save`** : reprendre une cellule, c'est reprendre ses entrées |
 | `export N FICHIER` | grave un emplacement — le fichier est relisible par `--load-state` |
 | `import N FICHIER` | charge un fichier d'état dans un emplacement |
 | `probe SPEC` | ajoute une sonde à chaud (`NOM=ADR:LEN`) |
-| `shot FICHIER.ppm` | capture d'écran |
+| `shot FICHIER` | capture d'écran : PNG si le nom finit par `.png`, PPM sinon |
 | `slots` | occupation des emplacements |
 | `insert A\|B FICHIER` | change la disquette **à chaud** (.st/.msa/.dim/.stx), comme la main de l'utilisateur |
 | `eject A\|B` | retire la disquette (lecteur vide) |
 | `quit` | fin de session (la fin de stdin fait pareil) |
+| `break`, `watch`, `breaks`, `delete` | points d'arrêt et surveillances mémoire (§ 5, « Commandes de débogage ») |
+| `cont`, `step`, `next`, `finish` | courir jusqu'à un arrêt, pas à pas, par-dessus un appel, jusqu'au retour |
+| `regs`, `poke`, `disasm` | registres, écriture en RAM, désassemblage |
+| `symbols`, `sym` | table de symboles (exécutable TOS ou fichier `nm`) |
+| `heat` | carte de chaleur des accès mémoire |
 
 `run`, `play`, `load` et `observe` répondent avec **les champs d'observation** (`frame=`,
 `screen=`, `ram=`, sondes) : un rollout entier ne coûte qu'un aller-retour.
@@ -221,7 +226,8 @@ espaces, ne pas le découper en `clé=valeur` ; et `import` remet la datation de
 **Options refusées** (code 2, avant le boot) : ce que seule la boucle `--frames` applique —
 entrées datées (`--keys`, `--keys-at`, `--scancode-at`, `--key-down/up`, `--joy-at`,
 `--joy-script*`, `--mouse-at`, `--disk-at`, `--reset-at`, `--button-at`), `--loopback*`,
-`--walk-mouse`, arrêts (`--break`, `--watch`, `--break-sym`, `--until-pc`), empreintes
+`--walk-mouse`, arrêts (`--break`, `--watch`, `--break-sym`, `--until-pc` : le serveur a ses
+commandes `break`, `watch` et `cont`), empreintes
 périodiques (`--state-hash-every`, `--arch-hash-every`), `--trace-from`, et les pompes
 hôte réseau. Elles étaient ignorées en silence jusqu'au 2026-11-12 ; les sorties de fin
 de run (`--screenshot`, `--save-state`…) restent seulement signalées. Un média demandé et
@@ -265,6 +271,72 @@ fausserait toute l'archive d'un pilote, silencieusement, puisque les deux « mar
 quand le script s'épuise) : terminer par `.` pour relâcher. `load` repose l'état joystick
 que le client tient, sinon un `joy 80` suivi d'un `load` relâcherait le feu en silence.
 
+### Commandes de débogage
+
+Le moteur est celui du débogueur du bureau : points d'arrêt et surveillances du
+processeur, pas à pas en phase avec l'ordonnanceur, pas par-dessus et retour. Rien n'entre
+dans l'état sauvegardé : les points d'arrêt survivent à `load`, et un `save` pris sur un
+arrêt au milieu d'une trame se relit comme celui du bureau.
+
+| commande | réponse | sémantique et bornes |
+|---|---|---|
+| `break ADR\|SYM` | `ok id=<n> kind=exec addr=<hexa> [sym=…]` | arrêt **avant** l'instruction. `ADR` hexadécimal (`$`/`0x` facultatifs) ; un symbole chargé l'emporte (`fade` est un symbole s'il existe, sinon `$FADE`) |
+| `watch SPEC` | `ok id=<n> kind=access\|read\|write\|readwrite lo=… hi=…` | arrêt **après** l'accès. `SPEC` = grammaire de `--watch` : `ADR` (un octet, tout accès, prélectures comprises), `ADR:r\|w\|rw`, `LO-HI[:r\|w\|rw]` ; un symbole à la place d'`ADR` seul. Une plage qui reboucle est refusée |
+| `breaks` | `ok count=<n> <id>=<type>:<lo>[-<hi>]:hits=<n> …` | les identifiants sont **stables** : retirer l'un ne renumérote pas les autres |
+| `delete ID\|all` | `ok count=<restants>` | |
+| `cont [N]` | `ok stop=… <champs>` | court jusqu'à un arrêt, **N trames finies** au plus (3000 par défaut, 10 M au plus) |
+| `step [N]` | `ok stop=step pc=… <champs>` | N instructions (1 par défaut, 1 M au plus). Les points d'arrêt d'exécution sont ignorés pendant le pas (comme au bureau), une surveillance arrête |
+| `next` | `ok stop=… <champs>` | par-dessus un `BSR`/`JSR` (course jusqu'au retour, 3000 trames au plus) ; un pas simple sur toute autre instruction |
+| `finish` | `ok stop=… <champs>` | jusqu'au retour du sous-programme ou du traitant d'exception courant |
+| `regs` | `ok pc=… sr=… d0=…d7=… a0=…a7=… usp=… ssp=… [isp= msp= vbr= cacr=] halted=0\|1 stopped=0\|1 midframe=0\|1` | 8 chiffres hexa, 4 pour `sr` ; les registres du 68030 sur TT et Falcon. `midframe=1` : arrêté au milieu d'une trame |
+| `poke ADR\|SYM HEXA` | `ok bytes=<n>` | 1 à 4096 octets (`4E71`), **tout ou rien** : chaque octet doit tomber en RAM (ST-RAM telle que la MMU la décode, TT-RAM, RAM rapide), jamais ROM, cartouche ni registre. Caches du 68030 et du Mega STE vidés avant l'écriture |
+| `disasm [ADR\|SYM] [N]` | `ok <instr>\|<instr>…` | N instructions (8 par défaut, 256 au plus), depuis le PC par défaut. Chaque élément : `ADRESSE OCTETS [<symbole>] TEXTE`, séparés par `\|` (le texte contient des espaces, jamais de `\|`) |
+| `symbols FICHIER [BASE\|auto]` | `ok count=<n> base=<hexa>` | remplace la table (`--symbols` donne celle du départ). Fichier `nm` (adresses absolues) ou exécutable TOS (symboles DRI/GST décalés de `BASE`). `auto` : la base est l'adresse de TEXT du **processus courant**, vérifiée par la taille de TEXT (refus si un autre programme tourne) |
+| `sym NOM\|ADR` | `ok addr=<hexa> name=<nom>[+déc]` ou `name=-` | adresse d'un symbole, ou symbole le plus proche en dessous d'une adresse |
+| `heat on\|off\|clear` | `ok heat=on\|off` / `ok` | carte de chaleur des accès mémoire, attachée au serveur ; un `load` l'efface |
+| `heat top [N] [r\|w\|x\|m]` | `ok <cellule>\|<cellule>…` | les N cellules (mots de 16 bits, 10 par défaut, 1000 au plus) les plus sollicitées par type : `TYPE ADRESSE count=<n> [pc=<dernier PC>] [src=blitter\|disk\|sound\|host] [<symbole+déc>]` ; `r` lecture, `w` écriture, `x` exécution, `m` autre maître du bus |
+
+**Champs d'arrêt.** `cont`, `step`, `next` et `finish` répondent toujours par des jetons
+d'arrêt **suivis** des champs d'observation ; `run` et `play` aussi, mais **seulement** si un
+arrêt les a interrompus — sans point d'arrêt armé, leur réponse est celle d'avant, octet
+pour octet. Les jetons d'arrêt précèdent `frame=` (un nom de sonde ne peut donc pas les
+masquer) :
+
+| `stop=` | autres jetons | cause |
+|---|---|---|
+| `break` | `id=` `pc=` `[sym=]` | point d'arrêt d'exécution, PC **sur** l'instruction non exécutée |
+| `watch` | `id=` `addr=` `[sym=]` `access=read\|write\|any` `pc=` `[sym=]` | surveillance ; `addr` = donnée touchée, `pc` = instruction **suivante** |
+| `step` | `pc=` `[sym=]` | fin d'un pas, d'un `next` ou d'un `finish` |
+| `frames` | `pc=` `[sym=]` | budget de trames épuisé sans arrêt |
+| `halted` | `pc=` | processeur figé (double faute de bus) : `cont` refuse de courir |
+
+**Compteur de trames et arrêts.** `frame=` compte les trames **finies**. Un arrêt au milieu
+d'une trame ne la compte pas ; la commande suivante qui fait courir (`run 1` pour « avancer
+d'une trame », `cont`) la finit et la compte. Un pas qui franchit la fin de trame la compte
+aussi. Un `play` interrompu ne joue pas le reste du script.
+
+**Vérifié au palier `fast`** (`tools/run_server_equiv.py`, programme fabriqué par
+`tools/make_debug_prg.py`, lancé d'un lecteur GEMDOS hôte) : un arrêt `break` au tuyau laisse
+un état **identique au bit près** à celui de `--frames N --break ADR --save-state` ; trois
+arrêts, deux pas et un `next` suivis d'un `run` donnent le même état qu'une course continue
+du même nombre de trames (mutation vérifiée : compter la trame interrompue fait échouer
+la comparaison) ; 308 lignes mal formées reçoivent chacune `ok` ou `err` et le serveur
+sort proprement.
+
+```
+$ mkdir C && python3 tools/make_debug_prg.py C/DBGTEST.PRG      # le programme des bancs
+$ printf 'run 400\nsymbols C/DBGTEST.PRG auto\nbreak tick\ncont\npeek counter 4\nnext\ndisasm tick 2\nquit\n' \
+    | ./build/neost-headless roms/etos192us.img --no-disk --gemdos C --auto 'C:\DBGTEST.PRG' --server
+ok frame=400 screen=256a7fb572bbd7fb
+ok count=5 base=01381C
+ok id=1 kind=exec addr=01381E sym=tick
+ok stop=break id=1 pc=01381E sym=tick frame=400 screen=0d3eee80a321ad83
+ok 0000005E
+ok stop=step pc=013822 sym=tick+4 frame=400 screen=0d3eee80a321ad83
+ok 01381E 41FA0016 <tick> lea     ($16,PC), A0; ($13836)|013822 5290 addq.l  #1, (A0)
+ok bye
+```
+
 ### Spécification du protocole (pour écrire un client)
 
 **Transport.** Un processus `neost-headless … --server`. Commandes sur **stdin**, une par
@@ -295,14 +367,14 @@ Arité stricte : un argument de trop est une erreur.
 | `joy P1 [P0]` | `ok` | état tenu jusqu'au prochain `joy`/`play` ; bits haut 01 bas 02 gauche 04 droite 08 feu 80 |
 | `key make SC` / `key break SC` | `ok` | scancode ST hexa, 01..7F (`39` = espace) |
 | `mouse DX DY BTN` | `ok` | relatif, DX/DY ∈ [−32768, 32767], BTN 0..3 (bit 0 gauche, bit 1 droite) |
-| `peek ADR LEN` | `ok <2·LEN chiffres hexa>` | 1 ≤ LEN ≤ 4096 ; adresse 24 bits, reboucle ; **sans effet de bord**, l'espace I/O `$FF8000+` se lit `FF` |
+| `peek ADR LEN` | `ok <2·LEN chiffres hexa>` | 1 ≤ LEN ≤ 4096 ; adresse 24 bits, reboucle ; **sans effet de bord**, l'espace I/O `$FF8000+` se lit `FF`. Un symbole chargé l'emporte sur la lecture hexadécimale |
 | `observe` | `ok <champs>` | sans avancer |
 | `save N` | `ok bytes=<taille>` | emplacement 0 ≤ N < `--server-slots` (64 par défaut, max 4096) ; mémorise l'état, la trame **et le joystick tenu**. `err save: <motif>` sinon — notamment pendant un blit HOG à cheval sur la fin de trame (instruction garée, `The CPU is halted by a blitter transfer…`) : réessayer après quelques `run` |
 | `load N` | `ok <champs>` | restaure les trois ; `err load: <motif>` si vide ou refusé (CRC, version, ROM, machine…) — la machine reste intacte. Pendant une instruction garée, l'état entier est validé, puis l'instruction est **abandonnée** (comme un reset) et l'état chargé ; refusé, l'instruction continue |
 | `export N FICHIER` | `ok bytes=<taille>` | le fichier est relisible par `--load-state` et par `import`. Il remplace l'ancien fichier après écriture et fermeture complètes, comme `--save-state`. |
 | `import N FICHIER` | `ok bytes=<taille>` | magie, version et CRC vérifiés avant de remplacer l'emplacement. La compatibilité avec la session est vérifiée par `load`. La limite de lecture est de 64 Mio plus la RAM rapide configurée, comme pour `--load-state`. La trame devient **0** et le joystick tenu est repris de l'état lors du `load`. |
 | `probe NOM=ADR:LEN` | `ok` | ajoute une sonde (LEN 1, 2 ou 4) ; nom ≤ 64 caractères, unique |
-| `shot FICHIER.ppm` | `ok` | capture PPM (P6) |
+| `shot FICHIER` | `ok` | capture PNG si `FICHIER` finit par `.png` (casse indifférente), PPM (P6) sinon |
 | `slots` | `ok used=<n>/<max> bytes=<total>` | |
 | `insert A\|B FICHIER` | `ok drive=<A\|B> path=<FICHIER>` | aucune trame ne passe. Arme la fenêtre de changement de média d'Hatari (**WPRT forcé 18 VBL**), que le TOS lit pour remarquer l'échange (`Mediach`). `err` si l'image est illisible (le lecteur reste **tel quel**) ou si B est débranché (`--drive-b off`). ⚠ Laisser passer **≥ 40 trames** avant que le programme ne touche le lecteur : le TOS ne lit WPRT de A que toutes les 16 VBL, et un accès < 0,5 s après le précédent pendant que WPRT est haut lui fait conclure « pas de changement » (EmuTOS `flop_mediach`, comme Atari TOS). Les écritures suivent `--disk-ro` |
 | `eject A\|B` | `ok drive=<A\|B> path=-` | même fenêtre (WPRT forcé), puis lecteur vide (le TOS lit « Drive not ready ») |
@@ -557,3 +629,65 @@ Toute divergence ou plantage trouvé par ces outils doit être rapporté avec **
 et le script d'entrées** : c'est un cas de reproduction parfait, dans la monnaie que le
 projet utilise déjà. Ajouter la graine Hatari (`--seed`) et le décalage d'alignement
 affiché par l'oracle : sans eux, la comparaison n'est pas rejouable.
+
+## 12. Serveur MCP — `tools/neost_mcp.py`
+
+Un pont [MCP](https://modelcontextprotocol.io/specification/2025-06-18) (Model Context
+Protocol) au-dessus de `--server`, pour qu'un agent de programmation lance un programme
+Atari, s'arrête sur un symbole, lise registres et mémoire, désassemble, avance et prenne une
+capture.
+
+**Pourquoi un script.** Le serveur parle déjà un protocole stable et vérifié ; MCP n'en est
+qu'un habillage JSON-RPC. En Python, bibliothèque standard seule : ni analyseur JSON dans le
+cœur C++, ni dépendance tierce ; le pont copie les médias et encode la capture en base64
+sans toucher à l'émulation, et un plantage de l'émulateur ne tue pas la session MCP.
+
+**Transport.** stdio seulement : un message JSON-RPC 2.0 par ligne, journaux sur stderr.
+**Aucune socket** n'est ouverte, ni par le pont ni par le serveur. Révision suivie :
+2025-06-18 (cycle de vie `initialize` → `notifications/initialized`, `tools/list`,
+`tools/call`, contenus `text` et `image`, erreurs d'outil en `isError`, outil inconnu en
+erreur JSON-RPC −32602), relue sur la spécification publique le 2026-12-19. Le pont reprend
+la version que le client annonce si elle est l'une de 2024-11-05, 2025-03-26, 2025-06-18 ou
+2025-11-25, et répond 2025-06-18 sinon. Non pris en charge : pagination de `tools/list`
+(une seule page), `outputSchema` et `structuredContent`, annulation et progression.
+
+**Médias.** `start_machine` copie toute image disquette et tout dossier GEMDOS dans un
+dossier temporaire avant de les monter (l'émulateur écrit dans l'image montée) ; le
+programme donné par `program` est copié dans un lecteur C: privé et lancé par `--auto`, puis
+ses symboles sont chargés à son adresse réelle (`symbols … auto`). `stop_machine`, ou la fin
+de stdin, efface les copies. La ROM par défaut est l'EmuTOS livré de la machine choisie.
+
+| Outil | Rôle |
+|---|---|
+| `start_machine` | machine (`st`…`falcon`), ROM, RAM, disquette, dossier C:, programme à lancer, symboles |
+| `stop_machine`, `machine_info` | arrêt et nettoyage ; identité (`hello`) |
+| `set_breakpoint`, `set_watchpoint`, `list_breakpoints`, `delete_breakpoint` | points d'arrêt |
+| `continue`, `run_frames`, `step`, `step_over`, `step_out` | exécution ; la réponse dit pourquoi et où elle s'est arrêtée |
+| `read_registers`, `read_memory`, `write_memory`, `disassemble` | lecture et écriture de la machine |
+| `load_symbols`, `lookup_symbol` | symboles |
+| `screenshot` | capture PNG, rendue en contenu `image` |
+| `heatmap` | carte de chaleur : `on`, `top`, `clear`, `off` |
+| `press_key`, `save_state`, `load_state` | clavier, états en mémoire |
+
+Exemple de configuration d'un client MCP (la forme `mcpServers` est la plus répandue ; le
+nom de la clé et l'emplacement du fichier dépendent du client) :
+
+```json
+{
+  "mcpServers": {
+    "neost": {
+      "command": "python3",
+      "args": ["/chemin/vers/neost/tools/neost_mcp.py",
+               "--headless", "/chemin/vers/neost/build/neost-headless"]
+    }
+  }
+}
+```
+
+Puis, côté agent : `start_machine {"program": "/chemin/MONPROG.PRG"}` →
+`set_breakpoint {"location": "main"}` → `continue` → `read_registers` →
+`read_memory {"location": "score", "length": 2}` → `step_over` → `screenshot`.
+
+**Vérifié au palier `fast`** par `tools/run_mcp_bridge.py` : ce scénario complet, sur un
+programme fabriqué par le banc, plus les erreurs (outil inconnu, adresse refusée, écriture
+en ROM, méthode inconnue, ligne qui n'est pas du JSON) et la sortie propre en fin de stdin.

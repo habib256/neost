@@ -187,6 +187,11 @@ FAST = [
     # fenêtre de changement de média trop courte passait entre ses lectures de WPRT.
     ("check-server-media", "Serveur : disquette à chaud vue par le TOS, lecteur B débranché (_nflops = 1)",
      [sys.executable, str(TOOLS / "check_server_media.py")]),
+    # Pont MCP (tools/neost_mcp.py) : le scénario complet d'un agent de programmation —
+    # lancer un programme fabriqué par le banc, s'arrêter sur un symbole, lire une
+    # variable, avancer, capturer l'écran — et les erreurs du protocole.
+    ("mcp-bridge", "Pont MCP : programme lancé, arrêt sur symbole, variable lue, capture",
+     [sys.executable, str(TOOLS / "run_mcp_bridge.py")]),
     # Disquette livrée dans TOUS les paquets : elle avait été écrasée par un test
     # d'écriture secteur et n'était plus lisible sous TOS (issue #38), sans qu'aucun
     # palier ne relise jamais cette image.
