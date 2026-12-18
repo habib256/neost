@@ -268,6 +268,7 @@ int testTtDmaSoundClock(); // son DMA du TT cadencé par le quartz maître
 int testTtCiin(); // CIIN du 68030 : E/S jamais servies par le cache
 int testTtCback(); // CBACK du 68030 : rafale de remplissage depuis la TT-RAM seule
 int testBus030Cycles(); // cycles de bus du 68030 : port de 16 bits du Falcon, créneau de la ST-RAM du TT
+int testFastRamFastPath(); // raccourci de la RAM rapide : mêmes valeurs, cycles et fautes que le chemin complet
 int testFalconBlitterCpu030(); // blits HOG enchaînés par le 68030 : le CPU attend la fin du blit au premier cycle de bus
 int testTtScsiDmac(); // DMAC SCSI : b et z effacés à la lecture, DMA coupé
 int testTtRingIndicator(); // RI du port Modem 2 sur GPIP3 du MFP2
@@ -5098,6 +5099,33 @@ static void testPacing() {
         checkInt("réserve audio : suspension longue plafonnée", audio.runDue(10000, pal, 200), 4);
         checkInt("réserve audio : reprise sans dette", audio.runDue(10000, pal, 200), 1);
 
+        // runStep (boucle JSPI du web) : une trame par appel, l'hôte rappelle tant que
+        // dueNow(). Mêmes comptes que runDue, appel par appel.
+        FramePacer st;
+        int stepCalls = 0;
+        auto stepFrame = [&] { ++stepCalls; return int64_t(313 * 512); };
+        auto chainSteps = [&](double now, double cushion = 0.0) {
+            int n = 0;
+            do n += st.runStep(now, stepFrame, cushion); while (st.dueNow(now) && n < 100);
+            return n;
+        };
+        checkInt("runStep : 1re trame due", st.runStep(1000.0, stepFrame), 1);
+        checkBool("runStep : rien de plus au même instant", st.dueNow(1000.0), false);
+        checkInt("runStep : une trame par appel, même en retard", st.runStep(1060.0, stepFrame), 1);
+        checkBool("runStep : la suivante est déjà due", st.dueNow(1060.0), true);
+        checkInt("runStep : rattrapage enchaîné jusqu'à l'heure", chainSteps(1060.0), 2);
+        // Long sommeil : 4 trames enchaînées, le retard est abandonné, puis la trame
+        // courante — 4 + 1, comme runDue puis l'appel suivant.
+        checkInt("runStep : long sommeil, 4 puis la trame courante", chainSteps(11060.0), 5);
+        checkBool("runStep : échéance recalée sur maintenant",
+                  std::fabs(st.nextDueMs() - (11060.0 + frameMillis(313 * 512))) < 1e-9, true);
+        checkInt("runStep : total d'appels cohérent", stepCalls, 1 + 1 + 2 + 5);
+        FramePacer stAudio;
+        stAudio.resync(0.0);
+        int audioSteps = 0;
+        do audioSteps += stAudio.runStep(120, pal, 200); while (stAudio.dueNow(120) && audioSteps < 100);
+        checkInt("runStep : réserve audio, les 7 trames dues sans abandon", audioSteps, 7);
+
         // resync explicite (menu borne ouvert = machine en pause).
         FramePacer g;
         g.resync(500.0);
@@ -7517,6 +7545,7 @@ int main() {
     if (const int failures = testTtCiin()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtCback()) g_fail += failures; else ++g_ok;
     if (const int failures = testBus030Cycles()) g_fail += failures; else ++g_ok;
+    if (const int failures = testFastRamFastPath()) g_fail += failures; else ++g_ok;
     if (const int failures = testFalconBlitterCpu030()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtScsiDmac()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtRingIndicator()) g_fail += failures; else ++g_ok;
