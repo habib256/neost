@@ -1347,8 +1347,13 @@ std::string privateFolder(const fs::path& original, std::string& why) {
     // Le dossier du joueur a changé (programme mis à jour, fichier ajouté) : nouvelle
     // empreinte, nouvelle copie, et les sauvegardes du jeu restent dans l'ancienne. Le dire,
     // avec la plus récente du même original, plutôt que de les laisser derrière en silence.
+    // « La plus récente » se lit d'abord dans un rang écrit à la création (`.neost-gen`), puis
+    // dans la date du dossier pour les copies d'avant la 0.7.9 : la date seule a désigné
+    // l'avant-dernière copie sur un runner Windows (CI du 2026-12-18, cas
+    // content_folder_updated), et les sauvegardes les plus récentes restaient en arrière.
     fs::path previous;
     fs::file_time_type newest{};
+    unsigned long long rank = 0, top = 0;
     for (auto it = fs::directory_iterator(base, cleanup); !cleanup && it != fs::directory_iterator(); it.increment(cleanup)) {
         std::error_code e2;
         const fs::path other = it->path() / original.filename();
@@ -1357,9 +1362,15 @@ std::string privateFolder(const fs::path& original, std::string& why) {
         std::ifstream mark(neost::u8::path(it->path() / ".neost-source"), std::ios::binary);
         std::string from;
         if (!std::getline(mark, from) || from != source) continue;
-        const auto when = fs::last_write_time(it->path(), e2);
-        if (!e2 && (previous.empty() || when > newest)) { previous = other; newest = when; }
+        unsigned long long gen = 0;
+        { std::ifstream g(neost::u8::path(it->path() / ".neost-gen"), std::ios::binary); if (!(g >> gen)) gen = 0; }
+        top = std::max(top, gen);
+        fs::file_time_type when{};
+        const auto read = fs::last_write_time(it->path(), e2);
+        if (!e2) when = read;
+        if (previous.empty() || gen > rank || (gen == rank && when > newest)) { previous = other; newest = when; rank = gen; }
     }
+    { std::ofstream g(neost::u8::path(dir / ".neost-gen"), std::ios::binary); g << top + 1 << '\n'; }
     if (previous.empty()) return dst.string();
     const CarryReport carried = carryGameFiles(previous, dst);
     const std::string where = (fs::path("saves/neost") / previous.lexically_relative(neostSaveDir())).generic_string();

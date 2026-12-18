@@ -228,6 +228,11 @@ Cœur libretro :
   fichier de C: ouvert ou mis en lecture seule par le programme n'empêche plus une reprise
   d'état. Un nom de C: avec un caractère accentué de l'Atari reste refusé sous Windows et
   macOS (TODO). Le mode « x » de `fopen`, que seul l'UCRT comprend, n'est plus utilisé.
+- **Dossier mis à jour deux fois : la bonne copie précédente** (19 décembre 2026). Les fichiers
+  sauvegardés se reprennent de la copie privée la plus récente du même dossier ; elle était
+  désignée par la date du dossier, qui a montré l'avant-dernière sur un runner Windows (cas
+  `content_folder_updated`, un passage sur plusieurs). Chaque copie porte maintenant un rang
+  écrit à sa création (`.neost-gen`) ; la date ne départage plus que les copies antérieures.
 - **Restes de copies interrompues effacés** : dossiers `.tmp-N` d'une copie privée et
   fichiers `.part-N` d'une extraction d'archive, au chargement suivant.
 - **Premier contact** : le message de démarrage annonce L3 (clavier, aide), les options
