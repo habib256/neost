@@ -1,34 +1,29 @@
 # Community 711
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **HostFile.cpp** (12 connections) — `src/util/HostFile.cpp`
-- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
-- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
-- **string** (4 connections)
-- **probeWritableDirectory()** (3 connections) — `src/util/HostFile.cpp`
-- **ownerWritable()** (2 connections) — `src/util/HostFile.cpp`
-- **sameFile()** (2 connections) — `src/util/HostFile.cpp`
-- **error_code** (1 connections)
-- **size_t** (1 connections)
-- **path** (1 connections)
+- **ComposeStats** (8 connections) — `src/core/HeatMapView.hpp`
+- **missingDetail** (1 connections) — `src/core/HeatMapView.hpp`
+- **pagesSkipped** (1 connections) — `src/core/HeatMapView.hpp`
+- **pageVisits** (1 connections) — `src/core/HeatMapView.hpp`
+- **rowsComposed** (1 connections) — `src/core/HeatMapView.hpp`
+- **stampCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **valueCells** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 75](Community_75.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 416](Community_416.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/HostFile.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

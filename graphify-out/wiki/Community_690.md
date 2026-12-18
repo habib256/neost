@@ -1,44 +1,32 @@
 # Community 690
 
-> 10 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Limits** (24 connections) — `src/core/DisasmNav.hpp`
-- **.limits()** (2 connections) — `src/core/DisasmNav.hpp`
-- **limitsFor68000()** (2 connections) — `src/core/DisasmNav.cpp`
-- **limitsFor68030()** (2 connections) — `src/core/DisasmNav.cpp`
-- **hi** (1 connections) — `src/core/DisasmNav.hpp`
-- **knownReach** (1 connections) — `src/core/DisasmNav.hpp`
-- **lo** (1 connections) — `src/core/DisasmNav.hpp`
-- **maxLen** (1 connections) — `src/core/DisasmNav.hpp`
-- **minVotesInData** (1 connections) — `src/core/DisasmNav.hpp`
-- **window** (1 connections) — `src/core/DisasmNav.hpp`
+- **make_respulse_test.py** (9 connections) — `tools/make_respulse_test.py`
+- **w()** (4 connections) — `tools/make_respulse_test.py`
+- **dbra()** (3 connections) — `tools/make_respulse_test.py`
+- **lea_pc()** (3 connections) — `tools/make_respulse_test.py`
+- **bra_s()** (2 connections) — `tools/make_respulse_test.py`
+- **l()** (2 connections) — `tools/make_respulse_test.py`
+- **label()** (2 connections) — `tools/make_respulse_test.py`
+- **wsum()** (2 connections) — `tools/make_respulse_test.py`
 
 ## Relationships
 
-- [Community 298](Community_298.md) (4 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 369](Community_369.md) (1 shared connections)
-- [Community 497](Community_497.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 53](Community_53.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
-- [Community 191](Community_191.md) (1 shared connections)
-- [Community 756](Community_756.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 791](Community_791.md) (1 shared connections)
+- [Community 460](Community_460.md) (4 shared connections)
+- [Community 696](Community_696.md) (4 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DisasmNav.cpp`
-- `src/core/DisasmNav.hpp`
+- `tools/make_respulse_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

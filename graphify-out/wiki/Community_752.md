@@ -1,31 +1,27 @@
 # Community 752
 
-> 9 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Workstation** (10 connections) — `src/Workstation.hpp`
-- **string** (1 connections)
-- **clipboard** (1 connections) — `src/Workstation.hpp`
-- **ethernet** (1 connections) — `src/Workstation.hpp`
-- **hostfs** (1 connections) — `src/Workstation.hpp`
-- **hostfsWrite** (1 connections) — `src/Workstation.hpp`
-- **natfeats** (1 connections) — `src/Workstation.hpp`
-- **nova** (1 connections) — `src/Workstation.hpp`
-- **vdi** (1 connections) — `src/Workstation.hpp`
+- **RomVerdict** (6 connections) — `src/core/FirmwareCatalog.hpp`
+- **Known** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **Unlisted** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **Unreadable** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **WrongSize** (1 connections) — `src/core/FirmwareCatalog.hpp`
 
 ## Relationships
 
+- [Community 37](Community_37.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
-- [Community 575](Community_575.md) (1 shared connections)
 
 ## Source Files
 
-- `src/Workstation.hpp`
+- `src/core/FirmwareCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,34 +1,26 @@
 # Community 767
 
-> 13 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **OpenDest** (11 connections) — `src/audio/MidiOutHost.hpp`
-- **Dest** (5 connections) — `src/audio/MidiOutHost.hpp`
-- **string** (3 connections)
-- **.destinationCount()** (2 connections) — `src/audio/MidiOutHost.hpp`
-- **size_t** (2 connections)
-- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **configIndex** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **ep** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **retro_message_type** (5 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TYPE_NOTIFICATION** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TYPE_NOTIFICATION_ALT** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TYPE_PROGRESS** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TYPE_STATUS** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 44](Community_44.md) (7 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

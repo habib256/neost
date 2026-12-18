@@ -1,32 +1,24 @@
 # Community 809
 
-> 7 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
-- **string** (7 connections)
-- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
-- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
-- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
-- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
-- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
+- **previous_states/README.md** (2 connections) — `tests/previous_states/README.md`
+- **Reprise des versions publiées** (1 connections) — `tests/previous_states/README.md`
 
 ## Relationships
 
-- [Community 233](Community_233.md) (7 shared connections)
-- [Community 67](Community_67.md) (6 shared connections)
-- [Community 619](Community_619.md) (2 shared connections)
-- [Community 742](Community_742.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `tests/previous_states/README.md`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (72%)
-- INFERRED: 8 (28%)
+- EXTRACTED: 2 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

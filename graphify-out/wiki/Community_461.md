@@ -1,47 +1,48 @@
 # Community 461
 
-> 21 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **SoftFloatDecimal.hpp** (20 connections) — `src/io/SoftFloatDecimal.hpp`
-- **toDecimalRaw()** (18 connections) — `src/io/SoftFloatDecimal.hpp`
-- **fromDecimalRaw()** (13 connections) — `src/io/SoftFloatDecimal.hpp`
-- **Status** (11 connections)
-- **div128by128()** (9 connections) — `src/io/SoftFloatDecimal.hpp`
-- **getDecimalExponent()** (9 connections) — `src/io/SoftFloatDecimal.hpp`
-- **mul128by128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
-- **tentoint128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
-- **mul128by128round()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
-- **toPacked()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
-- **clz64()** (6 connections) — `src/io/SoftFloatX80.hpp`
-- **fromDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
-- **fromPacked()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
-- **toDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
-- **float128toint64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
-- **round128to64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
-- **shift128RightJamming()** (4 connections) — `src/io/SoftFloatX80.hpp`
-- **mul128To256()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
-- **setRoundingMode()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
-- **mul128By64To192()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
-- **tentointdec()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
+- **.write8()** (16 connections) — `src/core/Crossbar.hpp`
+- **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
+- **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
+- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.endOfFrame()** (6 connections) — `src/core/Crossbar.hpp`
+- **.recordFlush()** (6 connections) — `src/core/Crossbar.hpp`
+- **.hsDspShift()** (6 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::reset()** (6 connections) — `src/core/Crossbar.cpp`
+- **.stopRecord()** (5 connections) — `src/core/Crossbar.hpp`
+- **.startRecord()** (4 connections) — `src/core/Crossbar.hpp`
+- **.stopPlay()** (4 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::codecReset()** (3 connections) — `src/core/Crossbar.cpp`
+- **onSndint** (3 connections) — `src/core/Crossbar.hpp`
+- **onSoundint** (3 connections) — `src/core/Crossbar.hpp`
+- **.codecReset()** (2 connections) — `src/core/Crossbar.hpp`
+- **.reconfigure()** (2 connections) — `src/core/Crossbar.hpp`
+- **writeByte** (2 connections) — `src/core/Crossbar.hpp`
+- **Channel** (1 connections)
 
 ## Relationships
 
-- [Community 15](Community_15.md) (38 shared connections)
-- [Community 203](Community_203.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 676](Community_676.md) (1 shared connections)
+- [Community 133](Community_133.md) (18 shared connections)
+- [Community 179](Community_179.md) (18 shared connections)
+- [Community 197](Community_197.md) (2 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 448](Community_448.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 218](Community_218.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/SoftFloatDecimal.hpp`
-- `src/io/SoftFloatX80.hpp`
+- `src/core/Crossbar.cpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (67%)
-- INFERRED: 31 (33%)
+- EXTRACTED: 33 (49%)
+- INFERRED: 35 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

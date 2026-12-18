@@ -1,6 +1,6 @@
 # Community 820
 
-> 116 nodes
+> 114 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
 - **Device** (8 connections)
 - **Périphériques des ports — un par port : clés joystick / série, DAC Pro Sound, boutons (`--plug`, GUI Dongles)** (8 connections) — `docs/EXTENSIONS.md`
-- *... and 91 more nodes in this community*
+- *... and 89 more nodes in this community*
 
 ## Relationships
 
-- [Community 575](Community_575.md) (16 shared connections)
-- [Community 757](Community_757.md) (9 shared connections)
+- [Community 575](Community_575.md) (17 shared connections)
+- [Community 6](Community_6.md) (10 shared connections)
 - [Community 464](Community_464.md) (9 shared connections)
 - [Community 100](Community_100.md) (9 shared connections)
-- [Community 6](Community_6.md) (9 shared connections)
-- [Community 10](Community_10.md) (8 shared connections)
-- [Community 592](Community_592.md) (8 shared connections)
-- [Community 47](Community_47.md) (7 shared connections)
+- [Community 592](Community_592.md) (9 shared connections)
+- [Community 757](Community_757.md) (8 shared connections)
+- [Community 113](Community_113.md) (7 shared connections)
 - [Community 68](Community_68.md) (6 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
-- [Community 541](Community_541.md) (4 shared connections)
-- [Community 605](Community_605.md) (4 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 541](Community_541.md) (5 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 552](Community_552.md) (3 shared connections)
 
 ## Source Files
 
@@ -63,8 +63,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 266 (75%)
-- INFERRED: 87 (25%)
+- EXTRACTED: 265 (76%)
+- INFERRED: 84 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

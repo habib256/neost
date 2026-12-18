@@ -1,38 +1,29 @@
 # Community 761
 
-> 14 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **HostDir** (13 connections) — `src/core/NfHostFs.win.hpp`
-- **hostCloseDir()** (4 connections) — `src/core/NfHostFs.win.hpp`
-- **Entry** (3 connections) — `src/core/NfHostFs.win.hpp`
-- **.operator()()** (3 connections) — `src/core/NfHostFs.cpp`
-- **hostRewindDir()** (3 connections) — `src/core/NfHostFs.win.hpp`
-- **CloseDirectory** (2 connections) — `src/core/NfHostFs.cpp`
-- **HostDir** (2 connections) — `src/core/NfHostFs.cpp`
-- **array** (1 connections)
-- **buffer** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **cursor** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **d_name** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **fetch** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **handle** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **restart** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
+- **.sel()** (4 connections) — `src/io/StePads.hpp`
+- **.readDirections()** (3 connections) — `src/io/StePads.hpp`
+- **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
+- **.stickData()** (2 connections) — `src/io/StePads.hpp`
 
 ## Relationships
 
-- [Community 62](Community_62.md) (8 shared connections)
-- [Community 497](Community_497.md) (3 shared connections)
+- [Community 106](Community_106.md) (5 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfHostFs.cpp`
-- `src/core/NfHostFs.win.hpp`
+- `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (92%)
-- INFERRED: 2 (8%)
+- EXTRACTED: 9 (82%)
+- INFERRED: 2 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

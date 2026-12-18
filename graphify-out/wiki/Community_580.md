@@ -1,47 +1,37 @@
 # Community 580
 
-> 17 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Isp1160.cpp** (25 connections) — `src/io/Isp1160.cpp`
-- **.cartRead()** (7 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::dataPortRead()** (6 connections) — `src/io/Isp1160.cpp`
-- **.dataPortWrite()** (5 connections) — `src/io/Isp1160.hpp`
-- **.finishFifo()** (4 connections) — `src/io/Isp1160.hpp`
-- **.trace()** (4 connections) — `src/io/Isp1160.hpp`
-- **.writeReg()** (4 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::poll()** (4 connections) — `src/io/Isp1160.cpp`
-- **.portPower()** (3 connections) — `src/io/Isp1160.hpp`
-- **.readReg()** (3 connections) — `src/io/Isp1160.hpp`
-- **.softReset()** (3 connections) — `src/io/Isp1160.hpp`
-- **.is32()** (3 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::reset()** (3 connections) — `src/io/Isp1160.cpp`
-- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
-- **.updateIrq()** (2 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::softReset()** (2 connections) — `src/io/Isp1160.cpp`
-- **Isp1160::updateIrq()** (2 connections) — `src/io/Isp1160.cpp`
+- **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
+- **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
+- **.frame()** (4 connections) — `src/net/NatBackend.cpp`
+- **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
+- **.qname()** (3 connections) — `src/net/NatBackend.cpp`
+- **string** (3 connections)
+- **.rd16()** (2 connections) — `src/net/NatBackend.cpp`
+- **map** (1 connections)
+- **time_point** (1 connections)
+- **asked** (1 connections) — `src/net/NatBackend.cpp`
+- **on** (1 connections) — `src/net/NatBackend.cpp`
 
 ## Relationships
 
-- [Community 45](Community_45.md) (16 shared connections)
-- [Community 673](Community_673.md) (5 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 319](Community_319.md) (3 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 893](Community_893.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 69](Community_69.md) (4 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 575](Community_575.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Isp1160.cpp`
-- `src/io/Isp1160.hpp`
+- `src/net/NatBackend.cpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (84%)
-- INFERRED: 9 (16%)
+- EXTRACTED: 21 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,35 +1,41 @@
 # Community 650
 
-> 10 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **testStxSectorDam()** (9 connections) — `tests/stx_sector_dam_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **formattedTrack()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.equal()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **main()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **vector** (1 connections)
-- **count** (1 connections) — `tests/stx_sector_dam_logic.cpp`
-- **failures** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **machineSummary()** (10 connections) — `src/gui/MachineSummary.hpp`
+- **readTosInfo()** (9 connections) — `src/core/TosChoice.cpp`
+- **tosHeaderIsEmuTos()** (7 connections) — `src/core/MachineType.hpp`
+- **tosHeaderVersion()** (6 connections) — `src/core/MachineType.hpp`
+- **size_t** (1 connections)
+- **string** (1 connections)
+- **string** (1 connections)
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 405](Community_405.md) (6 shared connections)
-- [Community 605](Community_605.md) (2 shared connections)
-- [Community 158](Community_158.md) (2 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
+- [Community 575](Community_575.md) (4 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 207](Community_207.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_sector_dam_logic.cpp`
+- `src/core/MachineType.hpp`
+- `src/core/TosChoice.cpp`
+- `src/gui/MachineSummary.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 12 (44%)
+- INFERRED: 15 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

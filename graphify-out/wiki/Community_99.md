@@ -1,6 +1,6 @@
 # Community 99
 
-> 30 nodes
+> 34 nodes
 
 ## Key Concepts
 
@@ -9,8 +9,12 @@
 - **PerfCounters** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **MeasureCall** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **optional** (6 connections)
+- **retro_unload_game()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **reset** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **Principe** (4 connections) — `docs/LIBRETRO.md`
 - **.add()** (2 connections) — `src/libretro/neost_libretro.cpp`
 - **.MeasureCall()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_cheat_reset()** (2 connections) — `src/libretro/neost_libretro.cpp`
 - **count** (2 connections) — `src/libretro/neost_libretro.cpp`
 - **.~MeasureCall()** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **.mean()** (1 connections) — `src/libretro/neost_libretro.cpp`
@@ -25,29 +29,27 @@
 - **next** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **samples** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **total** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **driveA** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **driveAConnection** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **driveB** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 5 more nodes in this community*
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 76](Community_76.md) (7 shared connections)
+- [Community 76](Community_76.md) (11 shared connections)
 - [Community 48](Community_48.md) (3 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
 - [Community 207](Community_207.md) (1 shared connections)
-- [Community 823](Community_823.md) (1 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
 - [Community 401](Community_401.md) (1 shared connections)
+- [Community 823](Community_823.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/LIBRETRO.md`
 - `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 50 (93%)
+- INFERRED: 4 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

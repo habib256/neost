@@ -1,37 +1,44 @@
 # Community 556
 
-> 10 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **neost_web_parked_frame()** (7 connections) — `src/web/main_web.cpp`
-- **runDueFrames()** (7 connections) — `src/web/main_web.cpp`
-- **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
-- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
-- **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
-- **wsAfterFrame()** (4 connections) — `src/web/main_web.cpp`
-- **neost_web_park_due()** (3 connections) — `src/web/main_web.cpp`
-- **pollHostInput()** (3 connections) — `src/web/main_web.cpp`
-- **wsBeforeFrame()** (3 connections) — `src/web/main_web.cpp`
-- **mainLoop()** (2 connections) — `src/web/main_web.cpp`
+- **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
+- **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
+- **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
+- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
+- **put()** (8 connections) — `tests/gemdos_content_logic.cpp`
+- **path** (8 connections)
+- **.load()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **.save()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **eq()** (5 connections) — `tests/gemdos_content_logic.cpp`
+- **.trialLoader()** (4 connections) — `src/core/StateArchive.hpp`
+- **get()** (4 connections) — `tests/gemdos_content_logic.cpp`
+- **Bytes** (3 connections) — `tests/gemdos_content_logic.cpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (13 shared connections)
-- [Community 668](Community_668.md) (2 shared connections)
-- [Community 413](Community_413.md) (2 shared connections)
-- [Community 784](Community_784.md) (2 shared connections)
-- [Community 666](Community_666.md) (1 shared connections)
-- [Community 799](Community_799.md) (1 shared connections)
+- [Community 430](Community_430.md) (20 shared connections)
+- [Community 405](Community_405.md) (10 shared connections)
+- [Community 592](Community_592.md) (5 shared connections)
+- [Community 410](Community_410.md) (4 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 551](Community_551.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/core/StateArchive.hpp`
+- `tests/gemdos_content_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 67 (88%)
+- INFERRED: 9 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

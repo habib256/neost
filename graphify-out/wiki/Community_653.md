@@ -1,40 +1,33 @@
 # Community 653
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **MoiraInfo_cpp.h** (11 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::availabilityMask()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::isAvailable()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::isValidExt()** (5 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **.availabilityMask()** (3 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::getAddrMask()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Mode** (3 connections)
-- **Moira::getCacrMask()** (2 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasCPI()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasExternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasInternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasMMU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Scan** (8 connections) — `src/gui/RomsWindow.cpp`
+- **rescan()** (4 connections) — `src/gui/RomsWindow.cpp`
+- **string** (2 connections)
+- **vector** (1 connections)
+- **dir** (1 connections) — `src/gui/RomsWindow.cpp`
+- **done** (1 connections) — `src/gui/RomsWindow.cpp`
+- **keyboard** (1 connections) — `src/gui/RomsWindow.cpp`
+- **roms** (1 connections) — `src/gui/RomsWindow.cpp`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (8 shared connections)
-- [Community 0](Community_0.md) (3 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
-- [Community 112](Community_112.md) (1 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 575](Community_575.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraInfo_cpp.h`
+- `src/gui/RomsWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (87%)
-- INFERRED: 4 (13%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

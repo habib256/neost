@@ -1,65 +1,58 @@
 # Community 42
 
-> 74 nodes
+> 52 nodes
 
 ## Key Concepts
 
-- **MoiraDataflow_cpp.h** (73 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **dsack()** (16 connections) — `src/core/Cpu68k.cpp`
-- **.addrMask()** (14 connections) — `extern/moira/Moira/Moira.h`
-- **.getFC()** (14 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::readInstr()** (12 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::readBus()** (11 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::writeBus()** (11 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **didReachWatchpoint()** (11 connections) — `src/core/Cpu68k.cpp`
-- **willAccessBus()** (9 connections) — `extern/moira/Moira/MoiraInterface.h`
-- **portSize()** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **.instrStreamRead()** (8 connections) — `extern/moira/Moira/Moira.h`
-- **.watchAccessRead()** (8 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::makeFrame()** (8 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **.setFC()** (7 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::write()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **didAccessBus()** (6 connections) — `extern/moira/Moira/MoiraInterface.h`
-- **Mode** (6 connections)
-- **Watchpoints sur adresses normalisées, flux d'instructions strict (2026-11-30, chasse)** (6 connections) — `extern/moira/NEOST_VENDOR.md`
-- **.translate()** (5 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::read()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::readAcrossPages()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::writeAcrossPages()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::writeLongSplit()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **WRITE()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **.getIRD()** (4 connections) — `extern/moira/Moira/Moira.h`
-- *... and 49 more nodes in this community*
+- **GmSynth** (44 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth.cpp** (19 connections) — `src/audio/GmSynth.cpp`
+- **testGmSynth()** (13 connections) — `tests/selftest_logic.cpp`
+- **.open()** (7 connections) — `src/audio/GmSynth.hpp`
+- **.byteAt()** (6 connections) — `src/audio/GmSynth.hpp`
+- **.isOpen()** (6 connections) — `src/audio/GmSynth.hpp`
+- **Held** (5 connections) — `src/audio/GmSynth.hpp`
+- **.apply()** (5 connections) — `src/audio/GmSynth.hpp`
+- **.render()** (5 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth::available()** (5 connections) — `src/audio/GmSynth.cpp`
+- **.lastError()** (5 connections) — `src/audio/GmSynth.hpp`
+- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
+- **Event** (4 connections) — `src/audio/GmSynth.hpp`
+- **.hold()** (4 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth::panic()** (4 connections) — `src/audio/GmSynth.cpp`
+- **.soundFont()** (4 connections) — `src/audio/GmSynth.hpp`
+- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
+- **GmSynth::replayHeld()** (3 connections) — `src/audio/GmSynth.cpp`
+- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
+- **string** (3 connections)
+- **.replayHeld()** (2 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth::clearEvents()** (2 connections) — `src/audio/GmSynth.cpp`
+- **.heldControl()** (2 connections) — `src/audio/GmSynth.hpp`
+- **.heldProgram()** (2 connections) — `src/audio/GmSynth.hpp`
+- **path** (2 connections)
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (51 shared connections)
-- [Community 112](Community_112.md) (16 shared connections)
-- [Community 125](Community_125.md) (11 shared connections)
-- [Community 26](Community_26.md) (9 shared connections)
-- [Community 16](Community_16.md) (8 shared connections)
-- [Community 284](Community_284.md) (6 shared connections)
-- [Community 8](Community_8.md) (6 shared connections)
-- [Community 391](Community_391.md) (5 shared connections)
-- [Community 134](Community_134.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 549](Community_549.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 541](Community_541.md) (6 shared connections)
+- [Community 360](Community_360.md) (5 shared connections)
+- [Community 94](Community_94.md) (4 shared connections)
+- [Community 575](Community_575.md) (4 shared connections)
+- [Community 86](Community_86.md) (3 shared connections)
+- [Community 592](Community_592.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 771](Community_771.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraALU_cpp.h`
-- `extern/moira/Moira/MoiraDataflow_cpp.h`
-- `extern/moira/Moira/MoiraInterface.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/NEOST_VENDOR.md`
-- `src/core/Cpu68k.cpp`
+- `src/audio/GmSynth.cpp`
+- `src/audio/GmSynth.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 156 (61%)
-- INFERRED: 101 (39%)
+- EXTRACTED: 82 (74%)
+- INFERRED: 29 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

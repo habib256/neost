@@ -1,54 +1,60 @@
 # Community 174
 
-> 24 nodes
+> 88 nodes
 
 ## Key Concepts
 
 - **Spectrum512.cpp** (42 connections) — `src/util/Spectrum512.cpp`
+- **testSpectrum512()** (17 connections) — `tests/spectrum512_logic.cpp`
 - **convert()** (15 connections) — `src/util/Spectrum512.cpp`
+- **Candidates** (13 connections) — `src/util/Spectrum512.cpp`
+- **spectrum512_logic.cpp** (13 connections) — `tests/spectrum512_logic.cpp`
 - **Rgb** (12 connections) — `src/util/Spectrum512.cpp`
 - **choosePalette()** (12 connections) — `src/util/Spectrum512.cpp`
+- **SlotTable** (11 connections) — `src/util/Spectrum512.hpp`
+- **checkSte()** (11 connections) — `tests/spectrum512_logic.cpp`
+- **Picture** (10 connections)
 - **Point** (9 connections) — `src/util/Spectrum512.cpp`
+- **encodeSpc()** (9 connections) — `src/util/Spectrum512.cpp`
+- **render()** (9 connections) — `src/util/Spectrum512.cpp`
+- **makeDisk()** (9 connections) — `src/util/SpectrumDisk.cpp`
+- **vector** (9 connections)
+- **decodeSpc()** (8 connections) — `src/util/Spectrum512.cpp`
+- **encodeSpu()** (8 connections) — `src/util/Spectrum512.cpp`
+- **refineIndices()** (8 connections) — `src/util/Spectrum512.cpp`
+- **SpectrumDisk.cpp** (8 connections) — `src/util/SpectrumDisk.cpp`
 - **assign()** (7 connections) — `src/util/Spectrum512.cpp`
+- **decodeSpu()** (7 connections) — `src/util/Spectrum512.cpp`
 - **latticePoints()** (7 connections) — `src/util/Spectrum512.cpp`
 - **refineRegisters()** (7 connections) — `src/util/Spectrum512.cpp`
+- **main()** (7 connections) — `tools/spectrum512.cpp`
 - **quantize()** (6 connections) — `src/util/Spectrum512.cpp`
-- **toWord()** (6 connections) — `src/util/Spectrum512.cpp`
-- **dist()** (5 connections) — `src/util/Spectrum512.cpp`
-- **levelColor()** (5 connections) — `src/util/Spectrum512.cpp`
-- **scaledLevel()** (5 connections) — `src/util/Spectrum512.cpp`
-- **centroids()** (4 connections) — `src/util/Spectrum512.cpp`
-- **levelToByte()** (4 connections) — `src/util/Spectrum512.cpp`
-- **chromaDist()** (3 connections) — `src/util/Spectrum512.cpp`
-- **fixedSlot()** (3 connections) — `src/util/Spectrum512.cpp`
-- **quantizeLevel()** (3 connections) — `src/util/Spectrum512.cpp`
-- **packLevel()** (2 connections) — `src/util/Spectrum512.cpp`
-- **Options** (2 connections)
-- **color** (1 connections) — `src/util/Spectrum512.cpp`
-- **weight** (1 connections) — `src/util/Spectrum512.cpp`
-- **x** (1 connections) — `src/util/Spectrum512.cpp`
-- **v** (1 connections) — `src/util/Spectrum512.cpp`
+- *... and 63 more nodes in this community*
 
 ## Relationships
 
-- [Community 296](Community_296.md) (11 shared connections)
-- [Community 795](Community_795.md) (10 shared connections)
-- [Community 656](Community_656.md) (7 shared connections)
-- [Community 797](Community_797.md) (6 shared connections)
-- [Community 750](Community_750.md) (3 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 855](Community_855.md) (1 shared connections)
+- [Community 319](Community_319.md) (6 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 771](Community_771.md) (4 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 416](Community_416.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
 
 ## Source Files
 
 - `src/util/Spectrum512.cpp`
+- `src/util/Spectrum512.hpp`
+- `src/util/SpectrumDisk.cpp`
+- `tests/spectrum512_logic.cpp`
+- `tools/paint512/make_disk.cpp`
+- `tools/spectrum512.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 98 (96%)
-- INFERRED: 4 (4%)
+- EXTRACTED: 207 (89%)
+- INFERRED: 26 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

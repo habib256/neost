@@ -1,31 +1,25 @@
 # Community 785
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_log_level** (8 connections) — `src/libretro/libretro.h`
-- **osdAllows()** (2 connections) — `src/libretro/PlayerOptions.cpp`
-- **RETRO_LOG_DEBUG** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_LOG_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_LOG_ERROR** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_LOG_INFO** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_LOG_WARN** (1 connections) — `src/libretro/libretro.h`
+- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
+- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **saved** (1 connections) — `src/core/Bus.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 576](Community_576.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/PlayerOptions.cpp`
-- `src/libretro/libretro.h`
+- `src/core/Bus.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

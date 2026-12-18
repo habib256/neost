@@ -1,35 +1,29 @@
 # Community 700
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **ExtraView** (13 connections) — `src/gui/App.hpp`
-- **View** (2 connections)
-- **addr** (1 connections) — `src/gui/App.hpp`
-- **addrBuf** (1 connections) — `src/gui/App.hpp`
-- **error** (1 connections) — `src/gui/App.hpp`
-- **follow** (1 connections) — `src/gui/App.hpp`
-- **lastFollow** (1 connections) — `src/gui/App.hpp`
-- **memo** (1 connections) — `src/gui/App.hpp`
-- **view** (1 connections) — `src/gui/App.hpp`
-- **wheelRest** (1 connections) — `src/gui/App.hpp`
+- **AxisLabel** (8 connections) — `src/core/HeatMapView.hpp`
+- **focus** (1 connections) — `src/core/HeatMapView.hpp`
+- **moved** (1 connections) — `src/core/HeatMapView.hpp`
+- **row** (1 connections) — `src/core/HeatMapView.hpp`
+- **seg** (1 connections) — `src/core/HeatMapView.hpp`
+- **tick** (1 connections) — `src/core/HeatMapView.hpp`
+- **y** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 167](Community_167.md) (1 shared connections)
-- [Community 587](Community_587.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
+- [Community 745](Community_745.md) (1 shared connections)
+- [Community 416](Community_416.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,72 +1,69 @@
 # Community 40
 
-> 115 nodes
+> 73 nodes
 
 ## Key Concepts
 
-- **os** (122 connections)
-- **compare_screenshot.py** (31 connections) — `tools/compare_screenshot.py`
-- **run_cyprian_blitter.py** (27 connections) — `tools/run_cyprian_blitter.py`
-- **workstation.py** (27 connections) — `tools/workstation.py`
-- **check_workstation.py** (18 connections) — `tools/check_workstation.py`
-- **check_workstation_gui.py** (17 connections) — `tools/check_workstation_gui.py`
-- **stage_web_data.py** (17 connections) — `tools/stage_web_data.py`
-- **make_ref_traces.py** (14 connections) — `tools/make_ref_traces.py`
-- **zlib** (14 connections)
-- **install()** (12 connections) — `tools/workstation.py`
-- **workstation_wallpaper.py** (12 connections) — `tools/workstation_wallpaper.py`
-- **main()** (11 connections) — `tools/drive_oracle.py`
-- **main()** (11 connections) — `tools/run_cyprian_blitter.py`
-- **stage()** (11 connections) — `tools/stage_web_data.py`
-- **build_workstation_starter.py** (11 connections) — `tools/build_workstation_starter.py`
-- **compare()** (10 connections) — `tools/compare_screenshot.py`
-- **drive_oracle.py** (10 connections) — `tools/drive_oracle.py`
-- **parse_p6()** (9 connections) — `tools/check_ppm_nonuniform.py`
-- **_load_image()** (9 connections) — `tools/compare_screenshot.py`
-- **capture()** (9 connections) — `tools/make_ref_traces.py`
-- **photo_report()** (9 connections) — `tools/run_cyprian_blitter.py`
-- **configure()** (9 connections) — `tools/workstation.py`
-- **build_web_ocean.py** (9 connections) — `tools/build_web_ocean.py`
-- **main()** (8 connections) — `tools/build_web_ocean.py`
-- **main()** (8 connections) — `tools/build_workstation_starter.py`
-- *... and 90 more nodes in this community*
+- **Asm** (41 connections) — `tools/make_usatan_test.py`
+- **build_floppy()** (19 connections) — `tools/make_usatan_test.py`
+- **make_usatan_test.py** (19 connections) — `tools/make_usatan_test.py`
+- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
+- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
+- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
+- **make_netusbee_test.py** (11 connections) — `tools/make_netusbee_test.py`
+- **run_netusbee_boot.py** (11 connections) — `tools/run_netusbee_boot.py`
+- **main()** (10 connections) — `tools/check_server_media.py`
+- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
+- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
+- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
+- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
+- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
+- **.w()** (8 connections) — `tools/make_usatan_test.py`
+- **main()** (8 connections) — `tools/run_netusbee_boot.py`
+- **build()** (7 connections) — `tools/make_netusbee_test.py`
+- **build()** (7 connections) — `tools/make_usatan_hd.py`
+- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
+- **.l32()** (6 connections) — `tools/make_usatan_test.py`
+- **error()** (6 connections) — `tools/neost_mcp.py`
+- **Session** (5 connections) — `tools/check_server_media.py`
+- **cartridge()** (5 connections) — `tools/make_mfp_iack_probe.py`
+- **prg()** (5 connections) — `tools/make_mfp_iack_probe.py`
+- **build_prg()** (5 connections) — `tools/make_net_test.py`
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
-- [Community 672](Community_672.md) (50 shared connections)
-- [Community 23](Community_23.md) (49 shared connections)
-- [Community 49](Community_49.md) (28 shared connections)
-- [Community 3](Community_3.md) (24 shared connections)
-- [Community 557](Community_557.md) (17 shared connections)
-- [Community 327](Community_327.md) (15 shared connections)
-- [Community 696](Community_696.md) (11 shared connections)
-- [Community 61](Community_61.md) (10 shared connections)
-- [Community 39](Community_39.md) (9 shared connections)
-- [Community 244](Community_244.md) (8 shared connections)
-- [Community 30](Community_30.md) (7 shared connections)
-- [Community 65](Community_65.md) (6 shared connections)
+- [Community 696](Community_696.md) (20 shared connections)
+- [Community 3](Community_3.md) (19 shared connections)
+- [Community 23](Community_23.md) (12 shared connections)
+- [Community 87](Community_87.md) (5 shared connections)
+- [Community 672](Community_672.md) (4 shared connections)
+- [Community 327](Community_327.md) (4 shared connections)
+- [Community 30](Community_30.md) (3 shared connections)
+- [Community 557](Community_557.md) (3 shared connections)
+- [Community 204](Community_204.md) (3 shared connections)
+- [Community 252](Community_252.md) (3 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/audit_citations.py`
-- `tools/build_web_ocean.py`
-- `tools/build_workstation_starter.py`
-- `tools/check_compare_titles.py`
-- `tools/check_ppm_nonuniform.py`
-- `tools/check_workstation.py`
-- `tools/check_workstation_gui.py`
-- `tools/compare_screenshot.py`
-- `tools/drive_oracle.py`
-- `tools/make_ref_traces.py`
-- `tools/run_cyprian_blitter.py`
-- `tools/stage_web_data.py`
-- `tools/workstation.py`
-- `tools/workstation_wallpaper.py`
+- `tools/check_server_media.py`
+- `tools/make_gemdos_irq_test.py`
+- `tools/make_mfp_iack_probe.py`
+- `tools/make_net_test.py`
+- `tools/make_netusbee_test.py`
+- `tools/make_reloc_probe.py`
+- `tools/make_usatan_hd.py`
+- `tools/make_usatan_test.py`
+- `tools/neost_mcp.py`
+- `tools/run_nat_sting.py`
+- `tools/run_netusbee_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 488 (99%)
-- INFERRED: 7 (1%)
+- EXTRACTED: 217 (93%)
+- INFERRED: 17 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

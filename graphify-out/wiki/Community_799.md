@@ -1,32 +1,30 @@
 # Community 799
 
-> 7 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **wsNotify()** (8 connections) — `src/web/main_web.cpp`
-- **neost_ws_set_fast()** (4 connections) — `src/web/main_web.cpp`
-- **neost_ws_shutdown()** (4 connections) — `src/web/main_web.cpp`
-- **wsSetFast()** (4 connections) — `src/web/main_web.cpp`
-- **wsXaaesUp()** (4 connections) — `src/web/main_web.cpp`
-- **neost_ws_shutdown_answer()** (3 connections) — `src/web/main_web.cpp`
-- **wsGuestUp()** (2 connections) — `src/web/main_web.cpp`
+- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
+- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
+- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (10 shared connections)
-- [Community 556](Community_556.md) (1 shared connections)
-- [Community 666](Community_666.md) (1 shared connections)
-- [Community 413](Community_413.md) (1 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
+- [Community 632](Community_632.md) (2 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
+- [Community 360](Community_360.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/net/MidiRing.cpp`
+- `src/net/MidiRing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (55%)
+- INFERRED: 5 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,36 +1,31 @@
 # Community 636
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **.draw()** (12 connections) — `src/android/AndroidMenu.hpp`
-- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
-- **main()** (3 connections) — `tests/android_menu_preview.cpp`
-- **.refreshDrives()** (2 connections) — `src/android/AndroidMenu.hpp`
-- **dragScroll()** (2 connections) — `src/android/AndroidMenu.cpp`
-- **ImVec2** (1 connections)
-- **ImVec4** (1 connections)
+- **Stage** (10 connections) — `src/WorkstationBoot.hpp`
+- **.label()** (2 connections) — `src/WorkstationBoot.hpp`
+- **Desktop** (1 connections) — `src/WorkstationBoot.hpp`
+- **EmuTos** (1 connections) — `src/WorkstationBoot.hpp`
+- **FreeMint** (1 connections) — `src/WorkstationBoot.hpp`
+- **GaveUp** (1 connections) — `src/WorkstationBoot.hpp`
+- **Off** (1 connections) — `src/WorkstationBoot.hpp`
+- **Ready** (1 connections) — `src/WorkstationBoot.hpp`
+- **Xaaes** (1 connections) — `src/WorkstationBoot.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 820](Community_820.md) (3 shared connections)
-- [Community 92](Community_92.md) (3 shared connections)
-- [Community 364](Community_364.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 552](Community_552.md) (1 shared connections)
+- [Community 377](Community_377.md) (3 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.cpp`
-- `src/android/AndroidMenu.hpp`
-- `tests/android_menu_preview.cpp`
+- `src/WorkstationBoot.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (74%)
-- INFERRED: 5 (26%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

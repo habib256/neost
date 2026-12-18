@@ -1,47 +1,34 @@
 # Community 647
 
-> 14 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
-- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
-- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
-- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **emscripten** (2 connections)
-- **mman** (1 connections)
-- **pthread** (1 connections)
-- **ucontext** (1 connections)
+- **7zBuf.c** (5 connections) — `extern/lzma/7zBuf.c`
+- **7zBuf.h** (4 connections) — `extern/lzma/7zBuf.h`
+- **Buf_Create()** (3 connections) — `extern/lzma/7zBuf.c`
+- **Buf_Free()** (3 connections) — `extern/lzma/7zBuf.c`
+- **CBuf** (3 connections)
+- **Buf_Init()** (2 connections) — `extern/lzma/7zBuf.c`
+- **typedef()** (2 connections) — `extern/lzma/7zBuf.h`
+- **EXTERN_C_BEGIN** (1 connections)
 
 ## Relationships
 
-- [Community 59](Community_59.md) (7 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 64](Community_64.md) (2 shared connections)
-- [Community 868](Community_868.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 196](Community_196.md) (2 shared connections)
-- [Community 860](Community_860.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 631](Community_631.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 74](Community_74.md) (2 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 285](Community_285.md) (1 shared connections)
+- [Community 164](Community_164.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `extern/lzma/7zBuf.c`
+- `extern/lzma/7zBuf.h`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 14 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

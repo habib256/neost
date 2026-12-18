@@ -50,10 +50,10 @@
 - appInit() `INFERRED`
 - .serializeState() `INFERRED`
 - .reset() `INFERRED`
+- main() `INFERRED`
 - testTosImageLoad() `INFERRED`
 - runDueFrames() `INFERRED`
 - .hardReset() `INFERRED`
-- main() `INFERRED`
 - drawDebugger() `INFERRED`
 - .reconfigure() `INFERRED`
 - Machine::installSchedulerCallbacks() `INFERRED`

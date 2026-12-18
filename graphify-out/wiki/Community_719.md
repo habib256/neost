@@ -1,53 +1,53 @@
 # Community 719
 
-> 17 nodes
+> 16 nodes
 
 ## Key Concepts
 
 - **drawBeamInspector()** (20 connections) — `src/gui/BeamInspector.cpp`
+- **beamRunStep()** (10 connections) — `src/gui/BeamInspector.cpp`
 - **.resumeFromBreak()** (7 connections) — `src/io/Dsp56001.hpp`
-- **PixelFeed** (6 connections) — `src/core/Shifter.hpp`
 - **startRun()** (6 connections) — `src/gui/BeamInspector.cpp`
+- **.clearEvents()** (5 connections) — `src/core/DmaSound.hpp`
+- **.clearEvents()** (5 connections) — `src/core/YM2149.hpp`
 - **.frameInProgress()** (4 connections) — `src/core/Machine.hpp`
 - **crosshair()** (4 connections) — `src/gui/BeamInspector.cpp`
-- **array** (4 connections)
-- **.frameStartPaletteView()** (3 connections) — `src/core/Shifter.hpp`
+- **stColour()** (4 connections) — `src/gui/BeamInspector.cpp`
 - **App** (3 connections)
 - **resName()** (2 connections) — `src/gui/BeamInspector.cpp`
-- **bytes** (1 connections) — `src/core/Shifter.hpp`
-- **count** (1 connections) — `src/core/Shifter.hpp`
-- **off** (1 connections) — `src/core/Shifter.hpp`
-- **on** (1 connections) — `src/core/Shifter.hpp`
+- **Machine** (2 connections)
 - **ImDrawList** (1 connections)
 - **ImVec2** (1 connections)
+- **ImVec4** (1 connections)
 - **Target** (1 connections)
 
 ## Relationships
 
-- [Community 5](Community_5.md) (4 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 98](Community_98.md) (3 shared connections)
-- [Community 179](Community_179.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 505](Community_505.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 541](Community_541.md) (5 shared connections)
+- [Community 98](Community_98.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 163](Community_163.md) (2 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 881](Community_881.md) (1 shared connections)
 - [Community 185](Community_185.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
 
 ## Source Files
 
+- `src/core/DmaSound.hpp`
 - `src/core/Machine.hpp`
-- `src/core/Shifter.hpp`
+- `src/core/YM2149.hpp`
 - `src/gui/BeamInspector.cpp`
 - `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (56%)
-- INFERRED: 21 (44%)
+- EXTRACTED: 24 (41%)
+- INFERRED: 34 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

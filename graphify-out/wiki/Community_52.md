@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **write_prg()** (94 connections) — `tools/run_libretro.py`
+- **write_prg()** (96 connections) — `tools/run_libretro.py`
 - **write_hard_disk()** (20 connections) — `tools/run_libretro.py`
 - **hd_writer_prg()** (12 connections) — `tools/run_libretro.py`
 - **emutos512_core()** (11 connections) — `tools/run_libretro.py`
@@ -34,17 +34,17 @@
 ## Relationships
 
 - [Community 646](Community_646.md) (59 shared connections)
-- [Community 9](Community_9.md) (16 shared connections)
-- [Community 19](Community_19.md) (14 shared connections)
+- [Community 9](Community_9.md) (17 shared connections)
+- [Community 19](Community_19.md) (16 shared connections)
 - [Community 65](Community_65.md) (6 shared connections)
-- [Community 244](Community_244.md) (6 shared connections)
-- [Community 672](Community_672.md) (5 shared connections)
 - [Community 394](Community_394.md) (4 shared connections)
+- [Community 244](Community_244.md) (4 shared connections)
 - [Community 350](Community_350.md) (4 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 252](Community_252.md) (3 shared connections)
 - [Community 80](Community_80.md) (2 shared connections)
 - [Community 104](Community_104.md) (2 shared connections)
 - [Community 204](Community_204.md) (2 shared connections)
-- [Community 670](Community_670.md) (2 shared connections)
 
 ## Source Files
 
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 213 (100%)
+- EXTRACTED: 215 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

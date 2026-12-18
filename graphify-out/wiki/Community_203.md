@@ -1,53 +1,69 @@
 # Community 203
 
-> 55 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **** (60 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80** (39 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float_status** (37 connections) — `src/io/SoftFloatFpsp.hpp`
-- **packFloatx80()** (27 connections) — `src/io/SoftFloatFpsp.hpp`
-- **propagateFloatx80NaNOneArg()** (25 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Exp()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Frac()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Sign()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float_raise()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_etox()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_logn()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float64_to_floatx80()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_lognp1()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_sinh()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **resetPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **setPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float32_to_floatx80()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_add()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_etoxm1()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_mul()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_tan()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_acos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_asin()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_atan()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_cos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- *... and 30 more nodes in this community*
+- **machineIsSte()** (32 connections) — `src/core/MachineType.hpp`
+- **.geometry()** (28 connections) — `src/core/Shifter.hpp`
+- **Shifter::endVideoLine()** (19 connections) — `src/core/VideoCounter.cpp`
+- **.wakestate()** (19 connections) — `src/core/Shifter.hpp`
+- **lineLenAttrEnv()** (14 connections) — `src/core/ShifterInternal.hpp`
+- **liveFrameClock_** (10 connections) — `src/core/Shifter.hpp`
+- **.recordColorWrite()** (9 connections) — `src/core/Shifter.hpp`
+- **Shifter::fetchWindowFrom()** (6 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::recordSyncWrite()** (6 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::timerBFrameCycleForLine()** (6 connections) — `src/core/VideoGlue.cpp`
+- **.realLinePos()** (5 connections) — `src/core/Shifter.hpp`
+- **.resetGlue()** (5 connections) — `src/core/Shifter.hpp`
+- **.mmuFastLimitNow()** (5 connections) — `src/core/Bus.hpp`
+- **Shifter::outsideHorizontalDe()** (5 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::writeShifterRes()** (5 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::datedResWriteCycle()** (4 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::lineStoppedOver()** (4 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::pixelModelFrame()** (4 connections) — `src/core/ShifterMixed.cpp`
+- **Shifter::realLinePos()** (4 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::renderLineStart()** (4 connections) — `src/core/ShifterMixed.cpp`
+- **Shifter::syncCpuBus()** (4 connections) — `src/core/Shifter.cpp`
+- **.datedResWriteCycle()** (3 connections) — `src/core/Shifter.hpp`
+- **DmaSound::hasTaiShiftRegister()** (3 connections) — `src/core/DmaSound.cpp`
+- **.frame()** (3 connections) — `src/core/Shifter.hpp`
+- **Shifter::glueLineBytes()** (3 connections) — `src/core/VideoGlue.cpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 15](Community_15.md) (15 shared connections)
-- [Community 891](Community_891.md) (3 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 461](Community_461.md) (1 shared connections)
-- [Community 676](Community_676.md) (1 shared connections)
+- [Community 5](Community_5.md) (27 shared connections)
+- [Community 46](Community_46.md) (17 shared connections)
+- [Community 319](Community_319.md) (17 shared connections)
+- [Community 248](Community_248.md) (11 shared connections)
+- [Community 803](Community_803.md) (7 shared connections)
+- [Community 207](Community_207.md) (7 shared connections)
+- [Community 212](Community_212.md) (6 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 396](Community_396.md) (4 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
 
 ## Source Files
 
-- `src/io/SoftFloatFpsp.hpp`
+- `CHANGELOG.md`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.cpp`
+- `src/core/MachineType.hpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/ShifterInternal.hpp`
+- `src/core/ShifterMixed.cpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
+- `src/core/VideoWriteLog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 469 (97%)
-- INFERRED: 15 (3%)
+- EXTRACTED: 98 (52%)
+- INFERRED: 90 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

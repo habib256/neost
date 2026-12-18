@@ -1,33 +1,26 @@
 # Community 794
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **CdRequest** (10 connections) — `src/gui/ConfigWindow.hpp`
-- **.pending()** (2 connections) — `src/gui/ConfigWindow.hpp`
-- **string** (2 connections)
-- **drive** (1 connections) — `src/gui/ConfigWindow.hpp`
-- **eject** (1 connections) — `src/gui/ConfigWindow.hpp`
-- **force** (1 connections) — `src/gui/ConfigWindow.hpp`
-- **insert** (1 connections) — `src/gui/ConfigWindow.hpp`
+- **case_auto_insert_b()** (5 connections) — `tools/run_libretro.py`
+- **drive()** (2 connections) — `tools/run_libretro.py`
+- **swap_in_a()** (2 connections) — `tools/run_libretro.py`
+- **La disquette sœur va dans B lors de l'insertion en A et se restaure avec l'état.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 11](Community_11.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 575](Community_575.md) (1 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/ConfigWindow.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

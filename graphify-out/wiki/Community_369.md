@@ -4,57 +4,49 @@
 
 ## Key Concepts
 
-- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **MFloat80.cpp** (11 connections) — `extern/moira/Moira/FPU/MFloat80.cpp`
-- **.fromInt()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
-- **MFloat80.h** (5 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **Int** (4 connections) — `extern/moira/Moira/StrWriter.h`
-- **.toInt32()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.fromInteger()** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **.str()** (3 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **.Ims()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **.Int()** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **CrtParams** (22 connections) — `src/gui/CrtParams.h`
+- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
+- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
+- **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
 - **string** (1 connections)
-- **divisor** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **quotient** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **rem** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **small** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **unit** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **sz** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **barrel** (1 connections) — `src/gui/CrtParams.h`
+- **brightness** (1 connections) — `src/gui/CrtParams.h`
+- **centerLighting** (1 connections) — `src/gui/CrtParams.h`
+- **contrast** (1 connections) — `src/gui/CrtParams.h`
+- **hue** (1 connections) — `src/gui/CrtParams.h`
+- **luminanceGain** (1 connections) — `src/gui/CrtParams.h`
+- **persistence** (1 connections) — `src/gui/CrtParams.h`
+- **phosphorGamma** (1 connections) — `src/gui/CrtParams.h`
+- **saturation** (1 connections) — `src/gui/CrtParams.h`
+- **scanlines** (1 connections) — `src/gui/CrtParams.h`
+- **Aperture** (1 connections) — `src/gui/CrtParams.h`
+- **Dot** (1 connections) — `src/gui/CrtParams.h`
+- **Off** (1 connections) — `src/gui/CrtParams.h`
+- **Triad** (1 connections) — `src/gui/CrtParams.h`
+- **shadowMaskStrength** (1 connections) — `src/gui/CrtParams.h`
+- **sharpness** (1 connections) — `src/gui/CrtParams.h`
 
 ## Relationships
 
-- [Community 63](Community_63.md) (10 shared connections)
-- [Community 112](Community_112.md) (9 shared connections)
-- [Community 411](Community_411.md) (8 shared connections)
-- [Community 549](Community_549.md) (7 shared connections)
-- [Community 202](Community_202.md) (6 shared connections)
-- [Community 109](Community_109.md) (3 shared connections)
-- [Community 2](Community_2.md) (2 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
+- [Community 43](Community_43.md) (3 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 215](Community_215.md) (2 shared connections)
-- [Community 169](Community_169.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
+- [Community 823](Community_823.md) (1 shared connections)
+- [Community 575](Community_575.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.cpp`
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `extern/moira/Moira/FPU/FpuFormats.h`
-- `extern/moira/Moira/FPU/MFloat80.cpp`
-- `extern/moira/Moira/FPU/MFloat80.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/Moira/StrWriter.h`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/CrtParams.h`
+- `src/gui/CrtUi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (95%)
-- INFERRED: 4 (5%)
+- EXTRACTED: 28 (90%)
+- INFERRED: 3 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

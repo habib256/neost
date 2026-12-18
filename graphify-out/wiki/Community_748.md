@@ -1,34 +1,27 @@
 # Community 748
 
-> 9 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **resizeImage()** (11 connections) — `src/util/PaintImage.cpp`
-- **loadImage()** (7 connections) — `src/util/PaintImage.cpp`
-- **Image** (7 connections)
-- **validImage()** (5 connections) — `src/util/PaintImage.cpp`
-- **linearLevels()** (4 connections) — `src/util/PaintImage.cpp`
-- **validSize()** (4 connections) — `src/util/PaintImage.cpp`
-- **toSrgb()** (3 connections) — `src/util/PaintImage.cpp`
-- **array** (1 connections)
-- **string** (1 connections)
+- **retro_audio_sample_multi_callback** (5 connections) — `src/libretro/libretro.h`
+- **retro_audio_sample_batch_multi_float_t** (1 connections)
+- **retro_audio_sample_batch_multi_int16_t** (1 connections)
+- **batch_float** (1 connections) — `src/libretro/libretro.h`
+- **batch_int16** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 191](Community_191.md) (14 shared connections)
-- [Community 793](Community_793.md) (1 shared connections)
-- [Community 289](Community_289.md) (1 shared connections)
-- [Community 756](Community_756.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/PaintImage.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

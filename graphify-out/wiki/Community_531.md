@@ -1,59 +1,41 @@
 # Community 531
 
-> 23 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **inspect()** (16 connections) — `neostmegademo/check.py`
-- **check.py** (13 connections) — `neostmegademo/check.py`
-- **forge.py** (9 connections) — `neostmegademo/forge.py`
-- **shot()** (6 connections) — `neostmegademo/check.py`
-- **layout()** (6 connections) — `neostmegademo/forge.py`
-- **build()** (4 connections) — `neostmegademo/forge.py`
-- **glyph()** (4 connections) — `neostmegademo/forge.py`
-- **read()** (3 connections) — `neostmegademo/check.py`
-- **texture()** (3 connections) — `neostmegademo/check.py`
-- **rendu()** (3 connections) — `neostmegademo/check.py`
-- **accroche()** (2 connections) — `neostmegademo/check.py`
-- **label()** (2 connections) — `neostmegademo/check.py`
-- **ruban()** (2 connections) — `neostmegademo/check.py`
-- **strips()** (2 connections) — `neostmegademo/forge.py`
-- **menu()** (2 connections) — `tools/run_heatmap_gestures.py`
-- **0.7.9 — Paint editor, Workstation en un clic, cœur libretro prêt (2026-12-19)** (2 connections) — `CHANGELOG.md`
-- **Effets CRT : version GLSL choisie à l'exécution (débloque le Raspberry Pi) (2026-08-07)** (2 connections) — `CHANGELOG.md`
-- **erreur()** (1 connections) — `neostmegademo/check.py`
-- **mask()** (1 connections) — `neostmegademo/check.py`
-- **signature()** (1 connections) — `neostmegademo/check.py`
-- **Contrôles des deux machines, sur captures NeoST PAL espacées de 37 VBL.** (1 connections) — `neostmegademo/check.py`
-- **Image attendue d'une illustration : décodage de out/NOM.SPU par la règle du…** (1 connections) — `neostmegademo/check.py`
-- **Lettrage arcade biseauté sur quatre plans.** (1 connections) — `neostmegademo/forge.py`
+- **File** (20 connections) — `src/io/GemdosContent.hpp`
+- **deque** (1 connections)
+- **unordered_set** (1 connections)
+- **vector** (1 connections)
+- **File** (1 connections)
+- **anyDirty** (1 connections) — `src/io/GemdosContent.hpp`
+- **blocks** (1 connections) — `src/io/GemdosContent.hpp`
+- **dirty** (1 connections) — `src/io/GemdosContent.hpp`
+- **known** (1 connections) — `src/io/GemdosContent.hpp`
+- **last** (1 connections) — `src/io/GemdosContent.hpp`
+- **meta** (1 connections) — `src/io/GemdosContent.hpp`
+- **noticed** (1 connections) — `src/io/GemdosContent.hpp`
+- **order** (1 connections) — `src/io/GemdosContent.hpp`
+- **seen** (1 connections) — `src/io/GemdosContent.hpp`
+- **size** (1 connections) — `src/io/GemdosContent.hpp`
+- **sum** (1 connections) — `src/io/GemdosContent.hpp`
+- **used** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 23](Community_23.md) (5 shared connections)
-- [Community 359](Community_359.md) (3 shared connections)
-- [Community 729](Community_729.md) (2 shared connections)
-- [Community 670](Community_670.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 255](Community_255.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 721](Community_721.md) (1 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
-- [Community 193](Community_193.md) (1 shared connections)
+- [Community 551](Community_551.md) (2 shared connections)
+- [Community 656](Community_656.md) (1 shared connections)
+- [Community 410](Community_410.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `neostmegademo/check.py`
-- `neostmegademo/forge.py`
-- `tools/run_heatmap_gestures.py`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (85%)
-- INFERRED: 8 (15%)
+- EXTRACTED: 19 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

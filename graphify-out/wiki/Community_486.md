@@ -1,13 +1,15 @@
 # Community 486
 
-> 18 nodes
+> 20 nodes
 
 ## Key Concepts
 
 - **WorkstationShutdown** (22 connections) — `src/WorkstationBoot.hpp`
 - **drawStuck()** (9 connections) — `src/gui/WorkstationSession.cpp`
 - **workstationGuestExited()** (9 connections) — `src/gui/WorkstationSession.cpp`
+- **.active()** (5 connections) — `src/WorkstationBoot.hpp`
 - **.stuck()** (4 connections) — `src/WorkstationBoot.hpp`
+- **.afterFrame()** (3 connections) — `src/WorkstationBoot.hpp`
 - **.cancel()** (3 connections) — `src/WorkstationBoot.hpp`
 - **.keepWaiting()** (3 connections) — `src/WorkstationBoot.hpp`
 - **.stop()** (2 connections) — `src/WorkstationBoot.hpp`
@@ -25,14 +27,13 @@
 
 ## Relationships
 
-- [Community 613](Community_613.md) (8 shared connections)
+- [Community 613](Community_613.md) (6 shared connections)
+- [Community 377](Community_377.md) (5 shared connections)
 - [Community 757](Community_757.md) (3 shared connections)
-- [Community 377](Community_377.md) (2 shared connections)
 - [Community 783](Community_783.md) (1 shared connections)
 - [Community 437](Community_437.md) (1 shared connections)
 - [Community 720](Community_720.md) (1 shared connections)
-- [Community 890](Community_890.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
+- [Community 881](Community_881.md) (1 shared connections)
 
 ## Source Files
 
@@ -41,8 +42,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 30 (73%)
-- INFERRED: 11 (27%)
+- EXTRACTED: 31 (69%)
+- INFERRED: 14 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

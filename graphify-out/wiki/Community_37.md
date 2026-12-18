@@ -1,45 +1,46 @@
 # Community 37
 
-> 49 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **RomsWindow.cpp** (18 connections) — `src/gui/RomsWindow.cpp`
 - **RomImage** (17 connections) — `src/core/FirmwareCatalog.hpp`
-- **FirmwareCatalog.cpp** (17 connections) — `src/core/FirmwareCatalog.cpp`
-- **drawRomsWindow()** (13 connections) — `src/gui/RomsWindow.cpp`
 - **KnownTos** (8 connections) — `src/core/FirmwareCatalog.hpp`
-- **Scan** (8 connections) — `src/gui/RomsWindow.cpp`
 - **inspectRom()** (8 connections) — `src/core/FirmwareCatalog.cpp`
 - **testLevels()** (8 connections) — `tests/levels_logic.cpp`
-- **chosen()** (7 connections) — `src/gui/RomsWindow.cpp`
-- **RomVerdict** (6 connections) — `src/core/FirmwareCatalog.hpp`
 - **romLabel()** (6 connections) — `src/core/FirmwareCatalog.cpp`
-- **romMachines()** (6 connections) — `src/core/FirmwareCatalog.cpp`
 - **scanRoms()** (6 connections) — `src/core/FirmwareCatalog.cpp`
 - **expectedTosSize()** (5 connections) — `src/core/FirmwareCatalog.cpp`
 - **string** (5 connections)
-- **rescan()** (4 connections) — `src/gui/RomsWindow.cpp`
 - **verdictChip()** (4 connections) — `src/gui/RomsWindow.cpp`
 - **write()** (4 connections) — `tests/levels_logic.cpp`
 - **lower()** (3 connections) — `src/core/FirmwareCatalog.cpp`
 - **check()** (3 connections) — `tests/levels_logic.cpp`
 - **tosCountryName()** (2 connections) — `src/core/FirmwareCatalog.cpp`
-- **firmwareRow()** (2 connections) — `src/gui/RomsWindow.cpp`
-- **string** (2 connections)
 - **string** (2 connections)
 - **size_t** (1 connections)
-- *... and 24 more nodes in this community*
+- **vector** (1 connections)
+- **string** (1 connections)
+- **vector** (1 connections)
+- **country** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **crc** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **kib** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **version** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **crc** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **known** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **name** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (14 shared connections)
-- [Community 405](Community_405.md) (12 shared connections)
-- [Community 273](Community_273.md) (8 shared connections)
-- [Community 575](Community_575.md) (3 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
+- [Community 771](Community_771.md) (7 shared connections)
+- [Community 359](Community_359.md) (6 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 752](Community_752.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 650](Community_650.md) (1 shared connections)
 - [Community 588](Community_588.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 98 (85%)
-- INFERRED: 17 (15%)
+- EXTRACTED: 51 (86%)
+- INFERRED: 8 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,10 +1,12 @@
 # Community 665
 
-> 11 nodes
+> 20 nodes
 
 ## Key Concepts
 
 - **HostReg** (11 connections) — `src/io/Dsp56001.hpp`
+- **Run** (5 connections) — `src/io/Dsp56001.hpp`
+- **Space** (4 connections) — `src/io/Dsp56001.hpp`
 - **CVR** (1 connections) — `src/io/Dsp56001.hpp`
 - **ICR** (1 connections) — `src/io/Dsp56001.hpp`
 - **ISR** (1 connections) — `src/io/Dsp56001.hpp`
@@ -15,10 +17,17 @@
 - **TXH** (1 connections) — `src/io/Dsp56001.hpp`
 - **TXL** (1 connections) — `src/io/Dsp56001.hpp`
 - **TXM** (1 connections) — `src/io/Dsp56001.hpp`
+- **Normal** (1 connections) — `src/io/Dsp56001.hpp`
+- **Reset** (1 connections) — `src/io/Dsp56001.hpp`
+- **Stop** (1 connections) — `src/io/Dsp56001.hpp`
+- **Wait** (1 connections) — `src/io/Dsp56001.hpp`
+- **P** (1 connections) — `src/io/Dsp56001.hpp`
+- **X** (1 connections) — `src/io/Dsp56001.hpp`
+- **Y** (1 connections) — `src/io/Dsp56001.hpp`
 
 ## Relationships
 
-- [Community 179](Community_179.md) (1 shared connections)
+- [Community 163](Community_163.md) (3 shared connections)
 
 ## Source Files
 
@@ -26,7 +35,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 20 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

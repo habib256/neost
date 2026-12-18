@@ -1,53 +1,59 @@
 # Community 359
 
-> 24 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **showgen.py** (15 connections) — `neostmegademo/showgen.py`
-- **artwork.py** (14 connections) — `neostmegademo/artwork.py`
-- **construct()** (10 connections) — `neostmegademo/artwork.py`
-- **worlds.py** (7 connections) — `neostmegademo/worlds.py`
-- **rgb()** (6 connections) — `neostmegademo/artwork.py`
-- **lake()** (6 connections) — `neostmegademo/worlds.py`
-- **glyph()** (5 connections) — `neostmegademo/lettering.py`
-- **lettering.py** (5 connections) — `neostmegademo/lettering.py`
-- **convert()** (4 connections) — `neostmegademo/artwork.py`
-- **mini()** (4 connections) — `neostmegademo/artwork.py`
-- **letter()** (4 connections) — `neostmegademo/showgen.py`
-- **vortex()** (4 connections) — `neostmegademo/worlds.py`
-- **mark()** (3 connections) — `neostmegademo/artwork.py`
-- **droite()** (3 connections) — `neostmegademo/lettering.py`
-- **label()** (2 connections) — `neostmegademo/showgen.py`
-- **mot()** (1 connections) — `neostmegademo/artwork.py`
-- **planar()** (1 connections) — `neostmegademo/artwork.py`
-- **string()** (1 connections) — `neostmegademo/showgen.py`
-- **point()** (1 connections) — `neostmegademo/worlds.py`
-- **rect()** (1 connections) — `neostmegademo/worlds.py`
-- **Encodage de l'illustration et des six faces dans la palette ST commune.** (1 connections) — `neostmegademo/artwork.py`
-- **Alphabet du bandeau, sept lignes de six pixels décalées pour la chasse italique.** (1 connections) — `neostmegademo/lettering.py`
-- **Graphismes du spectacle. Les couleurs 1, 2 et 4 suivent les rasters.** (1 connections) — `neostmegademo/showgen.py`
-- **Pixels indexés des reliefs du lac et des parois du vortex.** (1 connections) — `neostmegademo/worlds.py`
+- **TosInfo** (20 connections) — `src/core/TosChoice.hpp`
+- **drawRomsWindow()** (13 connections) — `src/gui/RomsWindow.cpp`
+- **tosRunsMachine()** (12 connections) — `src/core/TosChoice.cpp`
+- **chosen()** (7 connections) — `src/gui/RomsWindow.cpp`
+- **romMachines()** (6 connections) — `src/core/FirmwareCatalog.cpp`
+- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
+- **pickMachineForTos()** (5 connections) — `src/core/TosChoice.cpp`
+- **Terminal sobre ; la page ROM choisit le modèle (2026-11-13)** (5 connections) — `CHANGELOG.md`
+- **refillThreshold()** (3 connections) — `src/core/Pacing.hpp`
+- **versionRank()** (3 connections) — `src/core/TosChoice.cpp`
+- **fadeStereo()** (2 connections) — `src/core/Pacing.hpp`
+- **firmwareRow()** (2 connections) — `src/gui/RomsWindow.cpp`
+- **vector** (1 connections)
+- **size_t** (1 connections)
+- **country** (1 connections) — `src/core/TosChoice.hpp`
+- **emuTos** (1 connections) — `src/core/TosChoice.hpp`
+- **ntsc** (1 connections) — `src/core/TosChoice.hpp`
+- **size** (1 connections) — `src/core/TosChoice.hpp`
+- **ver** (1 connections) — `src/core/TosChoice.hpp`
+- **App** (1 connections)
+- **ConfigUi** (1 connections)
 
 ## Relationships
 
-- [Community 531](Community_531.md) (3 shared connections)
-- [Community 327](Community_327.md) (3 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 193](Community_193.md) (2 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
+- [Community 207](Community_207.md) (7 shared connections)
+- [Community 37](Community_37.md) (6 shared connections)
+- [Community 273](Community_273.md) (5 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 459](Community_459.md) (4 shared connections)
+- [Community 575](Community_575.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 650](Community_650.md) (1 shared connections)
+- [Community 771](Community_771.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
 
 ## Source Files
 
-- `neostmegademo/artwork.py`
-- `neostmegademo/lettering.py`
-- `neostmegademo/showgen.py`
-- `neostmegademo/worlds.py`
+- `CHANGELOG.md`
+- `src/core/FirmwareCatalog.cpp`
+- `src/core/Pacing.hpp`
+- `src/core/TosChoice.cpp`
+- `src/core/TosChoice.hpp`
+- `src/gui/RomsWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 48 (72%)
+- INFERRED: 19 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

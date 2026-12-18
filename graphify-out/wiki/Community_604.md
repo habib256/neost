@@ -1,44 +1,38 @@
 # Community 604
 
-> 18 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **DebuggerUi** (22 connections) — `src/gui/App.hpp`
-- **array** (2 connections)
-- **centerReq** (1 connections) — `src/gui/App.hpp`
-- **focusFrames** (1 connections) — `src/gui/App.hpp`
-- **focusGoto** (1 connections) — `src/gui/App.hpp`
-- **followStack** (1 connections) — `src/gui/App.hpp`
-- **history** (1 connections) — `src/gui/App.hpp`
-- **historyN** (1 connections) — `src/gui/App.hpp`
-- **lastRun** (1 connections) — `src/gui/App.hpp`
-- **machineStop** (1 connections) — `src/gui/App.hpp`
-- **mark** (1 connections) — `src/gui/App.hpp`
-- **memo** (1 connections) — `src/gui/App.hpp`
-- **stopClock** (1 connections) — `src/gui/App.hpp`
-- **stopPc** (1 connections) — `src/gui/App.hpp`
-- **tool** (1 connections) — `src/gui/App.hpp`
-- **view** (1 connections) — `src/gui/App.hpp`
-- **wasPaused** (1 connections) — `src/gui/App.hpp`
-- **wheelRest** (1 connections) — `src/gui/App.hpp`
+- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **DateTime** (2 connections)
+- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **Rtc** (1 connections)
 
 ## Relationships
 
-- [Community 1](Community_1.md) (2 shared connections)
-- [Community 700](Community_700.md) (1 shared connections)
+- [Community 233](Community_233.md) (4 shared connections)
+- [Community 791](Community_791.md) (3 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 - [Community 587](Community_587.md) (1 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
+- `tests/rtc_long_elapsed_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (65%)
+- INFERRED: 9 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

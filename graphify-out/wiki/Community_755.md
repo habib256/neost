@@ -1,12 +1,13 @@
 # Community 755
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
 - **Bytes** (8 connections) — `tests/debugger_tools_logic.cpp`
 - **.u8()** (3 connections) — `tests/debugger_tools_logic.cpp`
 - **.u16()** (3 connections) — `tests/debugger_tools_logic.cpp`
+- **makeElf()** (3 connections) — `tests/debugger_tools_logic.cpp`
 - **.u32()** (2 connections) — `tests/debugger_tools_logic.cpp`
 - **.str()** (2 connections) — `tests/debugger_tools_logic.cpp`
 - **.put32()** (2 connections) — `tests/debugger_tools_logic.cpp`
@@ -16,8 +17,8 @@
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 222](Community_222.md) (1 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
 
 ## Source Files
 
@@ -25,7 +26,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

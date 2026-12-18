@@ -1,6 +1,6 @@
 # Community 704
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
@@ -13,6 +13,7 @@
 - **void()** (3 connections) — `extern/lzma/7zCrc.c`
 - **Z7_CRC_UPDATE_T1_FUNC_NAME()** (3 connections) — `extern/lzma/7zCrc.c`
 - **z7_GetFunc_CrcUpdate()** (2 connections) — `extern/lzma/7zCrc.c`
+- **arm_acle** (2 connections)
 - **CrcGenerateTable** (1 connections)
 - **Z7_CRC_UPDATE_FUNC** (1 connections)
 - **7zcrcemu** (1 connections)
@@ -23,10 +24,10 @@
 - [Community 263](Community_263.md) (3 shared connections)
 - [Community 136](Community_136.md) (2 shared connections)
 - [Community 101](Community_101.md) (2 shared connections)
-- [Community 282](Community_282.md) (1 shared connections)
 - [Community 285](Community_285.md) (1 shared connections)
 - [Community 164](Community_164.md) (1 shared connections)
 - [Community 376](Community_376.md) (1 shared connections)
+- [Community 282](Community_282.md) (1 shared connections)
 
 ## Source Files
 
@@ -35,7 +36,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 27 (93%)
+- EXTRACTED: 28 (93%)
 - INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 

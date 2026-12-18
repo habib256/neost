@@ -1,35 +1,29 @@
 # Community 778
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **JoyScript.hpp** (16 connections) — `src/util/JoyScript.hpp`
-- **parse()** (6 connections) — `src/util/JoyScript.hpp`
-- **parseHexU32()** (5 connections) — `src/util/JoyScript.hpp`
-- **bitFor()** (2 connections) — `src/util/JoyScript.hpp`
-- **hexDigit()** (2 connections) — `src/util/JoyScript.hpp`
-- **isBlank()** (2 connections) — `src/util/JoyScript.hpp`
-- **string** (2 connections)
-- **vector** (1 connections)
+- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
+- **_flopwr_twice_prg()** (3 connections) — `tools/run_libretro.py`
+- **until()** (1 connections) — `tools/run_libretro.py`
+- **Flopwr de `first` (piste 79, face 1, secteur 9) du lecteur `dev`, « ONE! » à…** (1 connections) — `tools/run_libretro.py`
+- **Écritures jetées puis gardées en cours de partie, en A puis en B : la copie…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (6 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
-- [Community 185](Community_185.md) (1 shared connections)
+- [Community 646](Community_646.md) (3 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/JoyScript.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

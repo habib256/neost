@@ -1,55 +1,57 @@
 # Community 69
 
-> 22 nodes
+> 47 nodes
 
 ## Key Concepts
 
-- **privateFolder()** (14 connections) — `src/libretro/neost_libretro.cpp`
-- **ImageKey.hpp** (14 connections) — `src/util/ImageKey.hpp`
-- **privateCopy()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **path** (12 connections)
-- **neostSaveDir()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
-- **resolveForeignDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **hashImageBytes()** (9 connections) — `src/util/ImageKey.hpp`
-- **insideSaveDir()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **makeStage()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **provisionSaveFloppy()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **carryGameFiles()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **imageKey()** (6 connections) — `src/util/ImageKey.hpp`
-- **imageNameHash()** (6 connections) — `src/util/ImageKey.hpp`
-- **writeSaveFloppy()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **contentHash()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **sweepStaleParts()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **2026-11-30 — libretro : reprise d'état sous Windows** (3 connections) — `CHANGELOG.md`
-- **path** (2 connections)
-- **string** (2 connections)
-- **error_code** (1 connections)
-- **size_t** (1 connections)
+- **NatBackend** (38 connections) — `src/net/NatBackend.hpp`
+- **NatBackend.cpp** (22 connections) — `src/net/NatBackend.cpp`
+- **main()** (8 connections) — `tests/nat_backend_test.cpp`
+- **Options** (6 connections) — `src/net/NatBackend.hpp`
+- **nat_backend_test.cpp** (6 connections) — `tests/nat_backend_test.cpp`
+- **.recv()** (4 connections) — `src/net/NatBackend.hpp`
+- **App::neBackend()** (4 connections) — `src/gui/App.cpp`
+- **impl_** (4 connections) — `src/net/NatBackend.hpp`
+- **.send()** (3 connections) — `src/net/NatBackend.hpp`
+- **string** (3 connections)
+- **NatBackend::close()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::isOpen()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::nicReset()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::poll()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::rxFrames()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::txFrames()** (2 connections) — `src/net/NatBackend.cpp`
+- **check()** (2 connections) — `tests/nat_backend_test.cpp`
+- **natallowlist** (2 connections)
+- **.available()** (1 connections) — `src/net/NatBackend.hpp`
+- **.close()** (1 connections) — `src/net/NatBackend.hpp`
+- **.isOpen()** (1 connections) — `src/net/NatBackend.hpp`
+- **.nicReset()** (1 connections) — `src/net/NatBackend.hpp`
+- **.poll()** (1 connections) — `src/net/NatBackend.hpp`
+- **.rxFrames()** (1 connections) — `src/net/NatBackend.hpp`
+- **.txFrames()** (1 connections) — `src/net/NatBackend.hpp`
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 48](Community_48.md) (27 shared connections)
-- [Community 76](Community_76.md) (18 shared connections)
-- [Community 235](Community_235.md) (5 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
+- [Community 100](Community_100.md) (11 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 580](Community_580.md) (4 shared connections)
 - [Community 405](Community_405.md) (3 shared connections)
-- [Community 207](Community_207.md) (1 shared connections)
-- [Community 401](Community_401.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/libretro/neost_libretro.cpp`
-- `src/util/ImageKey.hpp`
+- `src/gui/App.cpp`
+- `src/net/NatBackend.cpp`
+- `src/net/NatBackend.hpp`
+- `tests/nat_backend_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 90 (84%)
-- INFERRED: 17 (16%)
+- EXTRACTED: 77 (91%)
+- INFERRED: 8 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

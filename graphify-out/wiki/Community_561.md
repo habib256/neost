@@ -1,11 +1,20 @@
 # Community 561
 
-> 19 nodes
+> 28 nodes
 
 ## Key Concepts
 
 - **A. CONSTATS UTILES** (16 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- **WrittenTrack.cpp** (7 connections) — `src/io/WrittenTrack.cpp`
+- **decode()** (6 connections) — `src/io/WrittenTrack.cpp`
+- **parseReadback()** (5 connections) — `src/io/WrittenTrack.cpp`
+- **readback()** (5 connections) — `src/io/WrittenTrack.cpp`
 - **son_fdc_ikbd.md** (5 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
+- **vector** (4 connections)
+- **Sector** (4 connections)
+- **A4. READ TRACK : le premier $A1 d'une synchro ne se relit jamais $A1** (3 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
 - **A10. Mixage LMC1992 = 00 : trois comportements** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
 - **A11. Horloge du YM et du WD1772 sur STE : oscillateur à 8 010 613 Hz** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
 - **A12. Type I : délai avant exécution** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
@@ -20,23 +29,23 @@
 - **A7. Commande type I remplacée en plein SEEK (Awesome)** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
 - **A8. Bas de l'enveloppe du YM : pas E1 à E3 trop forts** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
 - **A9. Préchargement et compteur du DMA en écriture** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
-- **B. CONCORDANCES STEEM + NEOST CONTRE HATARI (déjà tranchées, renfort [D])** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
-- **C. DÉJÀ TRANCHÉ OU SANS SUITE** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
-- **Steem SSE 4.2.1 (r1514) ↔ NeoST ↔ Hatari 36a8acf0 — son, disquette, clavier (2026-12-12)** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
+- [Community 771](Community_771.md) (2 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 749](Community_749.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- `src/io/WrittenTrack.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 39 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

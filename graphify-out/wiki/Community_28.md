@@ -1,67 +1,61 @@
 # Community 28
 
-> 53 nodes
+> 83 nodes
 
 ## Key Concepts
 
-- **.read8()** (43 connections) — `src/core/Bus.hpp`
-- **.read16()** (33 connections) — `src/core/Bus.hpp`
-- **.peekMapped8()** (31 connections) — `src/core/Bus.hpp`
-- **.read8Slow()** (30 connections) — `src/core/Bus.hpp`
-- **.normalizeAddress()** (29 connections) — `src/core/Bus.hpp`
-- **testMmuMapping()** (26 connections) — `tests/mmu_logic.cpp`
-- **.wide32()** (24 connections) — `src/core/Bus.hpp`
-- **.busFault()** (23 connections) — `src/core/Bus.hpp`
-- **.peek8()** (22 connections) — `src/core/Bus.hpp`
-- **.read32()** (20 connections) — `src/core/Bus.hpp`
-- **.write8Slow()** (20 connections) — `src/core/Bus.hpp`
-- **testNova()** (19 connections) — `tests/nova_logic.cpp`
-- **.busFaultN()** (16 connections) — `src/core/Bus.hpp`
-- **.ramAt()** (14 connections) — `src/core/Bus.hpp`
-- **.stRamWindowEnd()** (14 connections) — `src/core/Bus.hpp`
-- **.busFaultNSlow()** (13 connections) — `src/core/Bus.hpp`
-- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
-- **10. NeoST Workstation : la RAM rapide du 68040 (2026-12-18)** (13 connections) — `docs/PERFORMANCE.md`
-- **.pokeRam8()** (12 connections) — `src/core/Bus.hpp`
-- **testMfpMmioDecode()** (12 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **.novaMemorySelect()** (11 connections) — `src/core/Bus.hpp`
-- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
-- **testBusMmioMirror()** (11 connections) — `tests/bus_mmio_mirror_logic.cpp`
-- **cpuFastLimit()** (10 connections) — `src/core/Bus.hpp`
-- **testFalconBlitterCpu030()** (10 connections) — `tests/falcon_blitter_cpu030_logic.cpp`
-- *... and 28 more nodes in this community*
+- **MMU030** (38 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **MmuContext** (33 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **MMU030.cpp** (25 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **AtcEntry** (13 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **.walk()** (13 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **.lookupLong()** (11 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **.translate()** (11 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **.lookupShort()** (10 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **MmuReg** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **.atcInsert()** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **.peek()** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **pageMask** (8 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **.atcFind()** (7 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **.status()** (7 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **MMU030.h** (7 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **.test()** (6 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **.nextAddrBits()** (6 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **.atcFlushPage()** (5 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **.load()** (5 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **.reset()** (5 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **.peekAddrBits()** (5 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **.remainingAddrBits()** (5 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **.stop()** (5 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
+- **optional** (5 connections)
+- **.atcFindFree()** (4 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- *... and 58 more nodes in this community*
 
 ## Relationships
 
-- [Community 735](Community_735.md) (47 shared connections)
-- [Community 14](Community_14.md) (44 shared connections)
-- [Community 20](Community_20.md) (44 shared connections)
-- [Community 592](Community_592.md) (26 shared connections)
-- [Community 98](Community_98.md) (15 shared connections)
-- [Community 27](Community_27.md) (13 shared connections)
-- [Community 405](Community_405.md) (11 shared connections)
-- [Community 81](Community_81.md) (9 shared connections)
-- [Community 605](Community_605.md) (8 shared connections)
-- [Community 555](Community_555.md) (7 shared connections)
-- [Community 221](Community_221.md) (7 shared connections)
-- [Community 118](Community_118.md) (6 shared connections)
+- [Community 2](Community_2.md) (22 shared connections)
+- [Community 16](Community_16.md) (12 shared connections)
+- [Community 284](Community_284.md) (9 shared connections)
+- [Community 549](Community_549.md) (2 shared connections)
+- [Community 391](Community_391.md) (2 shared connections)
+- [Community 770](Community_770.md) (2 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/PERFORMANCE.md`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.cpp`
-- `tests/bus_mmio_mirror_logic.cpp`
-- `tests/falcon_blitter_cpu030_logic.cpp`
-- `tests/mfp_mmio_decode_logic.cpp`
-- `tests/mmu_logic.cpp`
-- `tests/nova_logic.cpp`
+- `extern/moira/Moira/MMU/MMU.h`
+- `extern/moira/Moira/MMU/MMU030.cpp`
+- `extern/moira/Moira/MMU/MMU030.h`
+- `extern/moira/NEOST_VENDOR.md`
 
 ## Audit Trail
 
-- EXTRACTED: 124 (25%)
-- INFERRED: 367 (75%)
+- EXTRACTED: 166 (83%)
+- INFERRED: 35 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

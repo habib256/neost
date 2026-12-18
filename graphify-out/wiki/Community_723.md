@@ -1,38 +1,32 @@
 # Community 723
 
-> 12 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **SaveSector** (17 connections) — `src/io/StxImage.hpp`
-- **bitPos** (1 connections) — `src/io/StxImage.hpp`
-- **data** (1 connections) — `src/io/StxImage.hpp`
-- **dataMark** (1 connections) — `src/io/StxImage.hpp`
-- **idCrc** (1 connections) — `src/io/StxImage.hpp`
-- **idHead** (1 connections) — `src/io/StxImage.hpp`
-- **idSector** (1 connections) — `src/io/StxImage.hpp`
-- **idSize** (1 connections) — `src/io/StxImage.hpp`
-- **idTrack** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
-- **used** (1 connections) — `src/io/StxImage.hpp`
+- **PresetMonitor** (8 connections) — `src/core/MachinePresets.hpp`
+- **presetFalconMonitorId()** (2 connections) — `src/core/MachinePresets.cpp`
+- **Color** (1 connections) — `src/core/MachinePresets.hpp`
+- **Mono** (1 connections) — `src/core/MachinePresets.hpp`
+- **Rgb** (1 connections) — `src/core/MachinePresets.hpp`
+- **Tv** (1 connections) — `src/core/MachinePresets.hpp`
+- **Vga** (1 connections) — `src/core/MachinePresets.hpp`
 
 ## Relationships
 
-- [Community 619](Community_619.md) (2 shared connections)
-- [Community 742](Community_742.md) (1 shared connections)
-- [Community 749](Community_749.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 273](Community_273.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `src/core/MachinePresets.cpp`
+- `src/core/MachinePresets.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

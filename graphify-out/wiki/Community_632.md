@@ -1,35 +1,39 @@
 # Community 632
 
-> 11 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Rig** (13 connections) — `tests/touch_hold_logic.cpp`
-- **.fireSeen()** (1 connections) — `tests/touch_hold_logic.cpp`
+- **main()** (12 connections) — `tests/midi_ring_logic.cpp`
+- **hostileChecks()** (8 connections) — `tests/midi_ring_logic.cpp`
+- **.encode()** (6 connections) — `src/net/MidiRing.hpp`
+- **.tryPop()** (6 connections) — `src/net/MidiRing.hpp`
+- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
+- **.poll()** (5 connections) — `src/net/MidiRing.hpp`
+- **.open()** (4 connections) — `src/net/MidiRing.hpp`
+- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
 - **vector** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/touch_hold_logic.cpp`
-- **live** (1 connections) — `tests/touch_hold_logic.cpp`
-- **mfp** (1 connections) — `tests/touch_hold_logic.cpp`
-- **out** (1 connections) — `tests/touch_hold_logic.cpp`
-- **sched** (1 connections) — `tests/touch_hold_logic.cpp`
 
 ## Relationships
 
-- [Community 173](Community_173.md) (1 shared connections)
-- [Community 419](Community_419.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
+- [Community 41](Community_41.md) (7 shared connections)
+- [Community 196](Community_196.md) (5 shared connections)
+- [Community 113](Community_113.md) (4 shared connections)
+- [Community 698](Community_698.md) (3 shared connections)
+- [Community 799](Community_799.md) (2 shared connections)
+- [Community 419](Community_419.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/touch_hold_logic.cpp`
+- `src/net/MidiRing.cpp`
+- `src/net/MidiRing.hpp`
+- `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (43%)
+- INFERRED: 21 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

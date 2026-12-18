@@ -1,6 +1,6 @@
 # Community 39
 
-> 104 nodes
+> 105 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **platform** (7 connections)
 - **SystemInfo** (6 connections) — `tools/libretro_frontend.py`
 - **launcher()** (6 connections) — `tools/bench_badmood.py`
-- *... and 79 more nodes in this community*
+- *... and 80 more nodes in this community*
 
 ## Relationships
 
-- [Community 23](Community_23.md) (24 shared connections)
-- [Community 672](Community_672.md) (24 shared connections)
-- [Community 49](Community_49.md) (14 shared connections)
-- [Community 3](Community_3.md) (9 shared connections)
-- [Community 40](Community_40.md) (9 shared connections)
+- [Community 3](Community_3.md) (52 shared connections)
+- [Community 23](Community_23.md) (18 shared connections)
 - [Community 565](Community_565.md) (7 shared connections)
-- [Community 327](Community_327.md) (6 shared connections)
-- [Community 19](Community_19.md) (5 shared connections)
+- [Community 672](Community_672.md) (7 shared connections)
+- [Community 696](Community_696.md) (6 shared connections)
 - [Community 640](Community_640.md) (5 shared connections)
-- [Community 696](Community_696.md) (5 shared connections)
+- [Community 327](Community_327.md) (5 shared connections)
+- [Community 19](Community_19.md) (4 shared connections)
 - [Community 557](Community_557.md) (4 shared connections)
 - [Community 32](Community_32.md) (4 shared connections)
+- [Community 252](Community_252.md) (3 shared connections)
+- [Community 49](Community_49.md) (3 shared connections)
 
 ## Source Files
 
@@ -58,7 +58,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 329 (96%)
+- EXTRACTED: 331 (96%)
 - INFERRED: 13 (4%)
 - AMBIGUOUS: 0 (0%)
 

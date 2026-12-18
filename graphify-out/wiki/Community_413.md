@@ -1,6 +1,6 @@
 # Community 413
 
-> 16 nodes
+> 14 nodes
 
 ## Key Concepts
 
@@ -15,19 +15,16 @@
 - **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
 - **onMouseButton()** (4 connections) — `src/web/main_web.cpp`
 - **onPointerLockChange()** (4 connections) — `src/web/main_web.cpp`
-- **neost_key_event()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_mouse_capture()** (3 connections) — `src/web/main_web.cpp`
 - **GLFWwindow** (3 connections)
 - **EM_BOOL** (1 connections)
 - **EmscriptenPointerlockChangeEvent** (1 connections)
 
 ## Relationships
 
-- [Community 68](Community_68.md) (18 shared connections)
-- [Community 556](Community_556.md) (2 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
+- [Community 68](Community_68.md) (17 shared connections)
+- [Community 668](Community_668.md) (2 shared connections)
+- [Community 464](Community_464.md) (1 shared connections)
 - [Community 666](Community_666.md) (1 shared connections)
-- [Community 799](Community_799.md) (1 shared connections)
 
 ## Source Files
 
@@ -35,7 +32,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 44 (98%)
+- EXTRACTED: 40 (98%)
 - INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 

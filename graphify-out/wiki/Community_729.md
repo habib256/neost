@@ -1,36 +1,33 @@
 # Community 729
 
-> 11 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **lerp()** (9 connections) — `neostmegademo/faune3d.py`
-- **ciels()** (8 connections) — `neostmegademo/faune3d.py`
-- **solide()** (6 connections) — `neostmegademo/faune3d.py`
-- **sabot()** (5 connections) — `neostmegademo/faune3d.py`
-- **douce()** (4 connections) — `neostmegademo/faune3d.py`
-- **sommet()** (4 connections) — `neostmegademo/faune3d.py`
-- **forme()** (3 connections) — `neostmegademo/faune3d.py`
-- **degrade()** (2 connections) — `neostmegademo/faune3d.py`
-- **Cube de 3 x 3 cases par face, déformé d'une figure à la suivante.** (1 connections) — `neostmegademo/faune3d.py`
-- **Dégradés de la couleur zéro : 4 tableaux, 8 niveaux, 30 bandes et 2 mots.** (1 connections) — `neostmegademo/faune3d.py`
-- **Position du sabot relative à la hanche, angle du paturon, appui.** (1 connections) — `neostmegademo/faune3d.py`
+- **run()** (10 connections) — `tests/blitter_share_gap_logic.cpp`
+- **Slice** (5 connections) — `tests/blitter_share_gap_logic.cpp`
+- **testBlitterShareGap()** (3 connections) — `tests/blitter_share_gap_logic.cpp`
+- **vector** (1 connections)
+- **accesses** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **last** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **start** (1 connections) — `tests/blitter_share_gap_logic.cpp`
 
 ## Relationships
 
-- [Community 247](Community_247.md) (8 shared connections)
-- [Community 533](Community_533.md) (7 shared connections)
-- [Community 531](Community_531.md) (2 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 771](Community_771.md) (3 shared connections)
+- [Community 419](Community_419.md) (2 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
 
 ## Source Files
 
-- `neostmegademo/faune3d.py`
+- `tests/blitter_share_gap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 10 (67%)
+- INFERRED: 5 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

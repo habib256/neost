@@ -1,6 +1,6 @@
 # Community 170
 
-> 41 nodes
+> 39 nodes
 
 ## Key Concepts
 
@@ -24,26 +24,26 @@
 - **testRegisters()** (11 connections) — `tests/videl_logic.cpp`
 - **w16()** (11 connections) — `tests/videl_logic.cpp`
 - **.read8()** (10 connections) — `src/core/Videl.hpp`
-- **.serialize()** (10 connections) — `src/core/Videl.hpp`
 - **.pictureWidth()** (10 connections) — `src/core/Videl.hpp`
 - **checkMode()** (10 connections) — `tests/videl_logic.cpp`
 - **testFraming()** (10 connections) — `tests/videl_logic.cpp`
 - **w8()** (9 connections) — `tests/videl_logic.cpp`
-- *... and 16 more nodes in this community*
+- **.setMonitor()** (8 connections) — `src/core/Videl.hpp`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 82](Community_82.md) (27 shared connections)
-- [Community 127](Community_127.md) (21 shared connections)
-- [Community 714](Community_714.md) (11 shared connections)
-- [Community 605](Community_605.md) (8 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
+- [Community 82](Community_82.md) (26 shared connections)
+- [Community 127](Community_127.md) (20 shared connections)
+- [Community 592](Community_592.md) (10 shared connections)
+- [Community 714](Community_714.md) (8 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 373](Community_373.md) (3 shared connections)
 - [Community 357](Community_357.md) (3 shared connections)
+- [Community 212](Community_212.md) (3 shared connections)
 - [Community 710](Community_710.md) (3 shared connections)
-- [Community 496](Community_496.md) (2 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 771](Community_771.md) (3 shared connections)
 - [Community 5](Community_5.md) (2 shared connections)
 
 ## Source Files
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 143 (54%)
-- INFERRED: 121 (46%)
+- EXTRACTED: 140 (54%)
+- INFERRED: 117 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

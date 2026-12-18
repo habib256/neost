@@ -4,24 +4,23 @@
 
 ## Key Concepts
 
-- **Link** (6 connections) — `tests/dsp56001_logic.cpp`
-- **.dspSsiPlayRequest()** (1 connections) — `tests/dsp56001_logic.cpp`
-- **.dspSsiRecordFrame()** (1 connections) — `tests/dsp56001_logic.cpp`
-- **frames** (1 connections) — `tests/dsp56001_logic.cpp`
-- **play** (1 connections) — `tests/dsp56001_logic.cpp`
+- **retro_hw_render_context_negotiation_interface_type** (5 connections) — `src/libretro/libretro.h`
+- **RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_D3D11** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_D3D12** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_VULKAN** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 163](Community_163.md) (1 shared connections)
-- [Community 77](Community_77.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/dsp56001_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

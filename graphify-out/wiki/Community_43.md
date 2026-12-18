@@ -1,22 +1,15 @@
 # Community 43
 
-> 71 nodes
+> 46 nodes
 
 ## Key Concepts
 
 - **CrtEffectStack** (51 connections) — `src/gui/CrtEffectStack.h`
-- **CrtParams** (22 connections) — `src/gui/CrtParams.h`
-- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
 - **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
-- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
 - **.process()** (5 connections) — `src/gui/CrtEffectStack.h`
-- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
-- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
 - **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
 - **.createTextures()** (3 connections) — `src/gui/CrtEffectStack.h`
 - **.lastError()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
 - **string** (2 connections)
 - **App** (2 connections)
 - **.initialize()** (1 connections) — `src/gui/CrtEffectStack.h`
@@ -24,36 +17,40 @@
 - **.operator=()** (1 connections) — `src/gui/CrtEffectStack.h`
 - **.outputHeight()** (1 connections) — `src/gui/CrtEffectStack.h`
 - **.outputWidth()** (1 connections) — `src/gui/CrtEffectStack.h`
-- **string** (1 connections)
 - **errorMsg** (1 connections) — `src/gui/CrtEffectStack.h`
 - **failedH** (1 connections) — `src/gui/CrtEffectStack.h`
 - **failedW** (1 connections) — `src/gui/CrtEffectStack.h`
 - **fbo** (1 connections) — `src/gui/CrtEffectStack.h`
-- *... and 46 more nodes in this community*
+- **firstFrame** (1 connections) — `src/gui/CrtEffectStack.h`
+- **initialized** (1 connections) — `src/gui/CrtEffectStack.h`
+- **outH** (1 connections) — `src/gui/CrtEffectStack.h`
+- **outputTex** (1 connections) — `src/gui/CrtEffectStack.h`
+- **outW** (1 connections) — `src/gui/CrtEffectStack.h`
+- **params** (1 connections) — `src/gui/CrtEffectStack.h`
+- **pingPongIdx** (1 connections) — `src/gui/CrtEffectStack.h`
+- **program** (1 connections) — `src/gui/CrtEffectStack.h`
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (6 shared connections)
 - [Community 505](Community_505.md) (5 shared connections)
+- [Community 369](Community_369.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
 - [Community 150](Community_150.md) (3 shared connections)
-- [Community 1](Community_1.md) (2 shared connections)
-- [Community 434](Community_434.md) (2 shared connections)
-- [Community 575](Community_575.md) (2 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
-- [Community 823](Community_823.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
+- [Community 575](Community_575.md) (1 shared connections)
 - [Community 98](Community_98.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/CrtEffectStack.h`
-- `src/gui/CrtParams.h`
 - `src/gui/CrtUi.cpp`
-- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 89 (86%)
-- INFERRED: 15 (14%)
+- EXTRACTED: 58 (87%)
+- INFERRED: 9 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

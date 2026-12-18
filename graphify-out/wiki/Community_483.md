@@ -1,54 +1,56 @@
 # Community 483
 
-> 19 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **TtLan** (14 connections) — `src/headless/TtLan.hpp`
-- **TtLan.cpp** (14 connections) — `src/headless/TtLan.cpp`
-- **TtLan.hpp** (8 connections) — `src/headless/TtLan.hpp`
-- **.open()** (6 connections) — `src/headless/TtLan.hpp`
-- **.send()** (5 connections) — `src/headless/TtLan.hpp`
-- **.portALines()** (5 connections) — `src/core/YM2149.hpp`
-- **TtLan::poll()** (4 connections) — `src/headless/TtLan.cpp`
-- **Scc** (3 connections) — `src/headless/TtLan.hpp`
-- **YM2149** (3 connections) — `src/headless/TtLan.hpp`
-- **.lanSelected()** (3 connections) — `src/headless/TtLan.hpp`
-- **.TtLan()** (3 connections) — `src/headless/TtLan.hpp`
-- **TtLan::lanSelected()** (3 connections) — `src/headless/TtLan.cpp`
-- **endpoint()** (3 connections) — `src/headless/TtLan.cpp`
-- **.poll()** (1 connections) — `src/headless/TtLan.hpp`
-- **.operator=()** (1 connections) — `src/headless/TtLan.hpp`
-- **TtLan::~TtLan()** (1 connections) — `src/headless/TtLan.cpp`
-- **vector** (1 connections)
-- **sockaddr_in** (1 connections)
-- **socket_** (1 connections) — `src/headless/TtLan.hpp`
+- **Frontend & outillage** (39 connections) — `docs/IMPLEMENTED.md`
+- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
+- **resolveAssign()** (5 connections) — `src/io/JoystickInput.hpp`
+- **composeAux()** (4 connections) — `src/io/JoystickInput.hpp`
+- **neost_eject_disk()** (4 connections) — `src/web/main_web.cpp`
+- **Bus, bus error & cartouches de diagnostic** (4 connections) — `docs/IMPLEMENTED.md`
+- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
+- **.bordersOpen()** (3 connections) — `src/core/Shifter.hpp`
+- **readAux()** (3 connections) — `src/io/JoystickInput.hpp`
+- **Le zoom auto cadrait Enchanted Land sur 416 px de large pour une image de 320 (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **.supervisor()** (2 connections) — `src/core/Cpu68k.hpp`
+- **.beamPosition()** (2 connections) — `src/core/Machine.hpp`
+- **.paletteChangedMidLine()** (2 connections) — `src/core/Shifter.hpp`
+- **.pixelMap()** (2 connections) — `src/core/Shifter.hpp`
+- **FPU MC68881** (2 connections) — `docs/IMPLEMENTED.md`
+- **Rechargement du compteur pendant VSYNC (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
+- **Réveil STOP avec HBL préarmée (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (6 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 698](Community_698.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 225](Community_225.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
-- [Community 155](Community_155.md) (1 shared connections)
-- [Community 204](Community_204.md) (1 shared connections)
+- [Community 434](Community_434.md) (4 shared connections)
+- [Community 68](Community_68.md) (4 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 5](Community_5.md) (3 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 666](Community_666.md) (2 shared connections)
+- [Community 823](Community_823.md) (2 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 803](Community_803.md) (2 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 151](Community_151.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/YM2149.hpp`
-- `src/headless/TtLan.cpp`
-- `src/headless/TtLan.hpp`
+- `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/io/JoystickInput.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (80%)
-- INFERRED: 10 (20%)
+- EXTRACTED: 35 (43%)
+- INFERRED: 46 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

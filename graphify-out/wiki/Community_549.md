@@ -1,6 +1,6 @@
 # Community 549
 
-> 53 nodes
+> 80 nodes
 
 ## Key Concepts
 
@@ -11,40 +11,40 @@
 - **.fromPacked()** (20 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
 - **Wide.h** (20 connections) — `extern/moira/Moira/FPU/Wide.h`
 - **RoundingMode** (19 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **FpuFormats** (15 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **.toIeee()** (12 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **hi64()** (12 connections) — `extern/moira/Moira/FPU/Wide.h`
 - **lo64()** (12 connections) — `extern/moira/Moira/FPU/Wide.h`
 - **makeU128()** (12 connections) — `extern/moira/Moira/FPU/Wide.h`
+- **.toSingle()** (11 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **MFloat80.cpp** (11 connections) — `extern/moira/Moira/FPU/MFloat80.cpp`
 - **BinFloat** (10 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
 - **.u128()** (9 connections) — `extern/moira/Moira/FPU/Wide.h`
 - **round64()** (9 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
 - **roundMagnitude()** (9 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
 - **mul128To256()** (9 connections) — `extern/moira/Moira/FPU/Wide.h`
 - **bit** (9 connections)
-- **.fromDouble()** (8 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **.fromInt()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **.isSignalingNaN()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
 - **estimateDecimalExponent()** (8 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
 - **powerOfTen()** (8 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
-- **.roundingMode()** (6 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **split()** (6 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **mul()** (6 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
-- **roundInteger()** (6 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
-- **clz128()** (6 connections) — `extern/moira/Moira/FPU/Wide.h`
-- **digitCount()** (5 connections) — `extern/moira/Moira/FPU/FpuFormats.cpp`
-- *... and 28 more nodes in this community*
+- **FpuEnv.h** (8 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
-- [Community 411](Community_411.md) (42 shared connections)
-- [Community 63](Community_63.md) (12 shared connections)
-- [Community 202](Community_202.md) (10 shared connections)
-- [Community 169](Community_169.md) (10 shared connections)
-- [Community 112](Community_112.md) (10 shared connections)
-- [Community 369](Community_369.md) (7 shared connections)
-- [Community 2](Community_2.md) (7 shared connections)
-- [Community 215](Community_215.md) (6 shared connections)
-- [Community 8](Community_8.md) (5 shared connections)
+- [Community 411](Community_411.md) (40 shared connections)
+- [Community 202](Community_202.md) (26 shared connections)
+- [Community 63](Community_63.md) (24 shared connections)
+- [Community 169](Community_169.md) (18 shared connections)
+- [Community 215](Community_215.md) (12 shared connections)
+- [Community 2](Community_2.md) (12 shared connections)
+- [Community 112](Community_112.md) (11 shared connections)
+- [Community 770](Community_770.md) (6 shared connections)
+- [Community 8](Community_8.md) (4 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
 - [Community 16](Community_16.md) (3 shared connections)
-- [Community 638](Community_638.md) (2 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
 
 ## Source Files
 
@@ -52,16 +52,18 @@
 - `extern/moira/Moira/FPU/FpuEnv.h`
 - `extern/moira/Moira/FPU/FpuFormats.cpp`
 - `extern/moira/Moira/FPU/FpuFormats.h`
+- `extern/moira/Moira/FPU/MFloat80.cpp`
 - `extern/moira/Moira/FPU/MFloat80.h`
 - `extern/moira/Moira/FPU/Wide.h`
 - `extern/moira/Moira/Moira.cpp`
+- `extern/moira/Moira/MoiraDataflow_cpp.h`
 - `extern/moira/Moira/MoiraSerialization.h`
 - `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 218 (81%)
-- INFERRED: 50 (19%)
+- EXTRACTED: 290 (81%)
+- INFERRED: 70 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

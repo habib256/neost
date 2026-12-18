@@ -1,6 +1,6 @@
 # Community 448
 
-> 21 nodes
+> 20 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **.setFrame()** (3 connections) — `tests/crossbar_logic.cpp`
 - **.Bench()** (2 connections) — `tests/crossbar_logic.cpp`
 - **.w16()** (2 connections) — `tests/crossbar_logic.cpp`
-- **.run()** (2 connections) — `tests/crossbar_logic.cpp`
 - **.counter()** (2 connections) — `tests/crossbar_logic.cpp`
 - **function** (2 connections)
 - **vector** (1 connections)
@@ -28,11 +27,12 @@
 
 ## Relationships
 
-- [Community 133](Community_133.md) (5 shared connections)
+- [Community 133](Community_133.md) (3 shared connections)
+- [Community 197](Community_197.md) (2 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
 - [Community 26](Community_26.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
 - [Community 218](Community_218.md) (1 shared connections)
 
 ## Source Files
@@ -42,8 +42,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 26 (74%)
-- INFERRED: 9 (26%)
+- EXTRACTED: 26 (76%)
+- INFERRED: 8 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

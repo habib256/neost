@@ -1,56 +1,62 @@
 # Community 349
 
-> 26 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **media_ui_logic.cpp** (26 connections) — `tests/media_ui_logic.cpp`
-- **testAvi()** (10 connections) — `tests/media_ui_logic.cpp`
-- **testMediaUi()** (7 connections) — `tests/media_ui_logic.cpp`
-- **MediaTitle** (6 connections) — `src/util/MediaTitle.hpp`
-- **check()** (6 connections) — `tests/media_ui_logic.cpp`
-- **SettingEntry** (5 connections) — `src/gui/SettingsIndex.hpp`
-- **groupByRegex()** (5 connections) — `tests/media_ui_logic.cpp`
-- **MediaTitle.hpp** (5 connections) — `src/util/MediaTitle.hpp`
-- **settingMatches()** (4 connections) — `src/gui/SettingsIndex.hpp`
-- **mediaTitle()** (4 connections) — `src/util/MediaTitle.hpp`
-- **le32()** (4 connections) — `tests/media_ui_logic.cpp`
-- **tag()** (4 connections) — `tests/media_ui_logic.cpp`
-- **testLibraryGroupingOracle()** (4 connections) — `tests/media_ui_logic.cpp`
-- **testSettings()** (4 connections) — `tests/media_ui_logic.cpp`
-- **testTitles()** (4 connections) — `tests/media_ui_logic.cpp`
-- **testGameDisks()** (3 connections) — `tests/media_ui_logic.cpp`
-- **size_t** (3 connections)
-- **vector** (3 connections)
-- **string** (2 connections)
-- **string** (1 connections)
-- **label** (1 connections) — `src/gui/SettingsIndex.hpp`
-- **page** (1 connections) — `src/gui/SettingsIndex.hpp`
-- **words** (1 connections) — `src/gui/SettingsIndex.hpp`
-- **rest** (1 connections) — `src/util/MediaTitle.hpp`
-- **title** (1 connections) — `src/util/MediaTitle.hpp`
-- *... and 1 more nodes in this community*
+- **.start()** (8 connections) — `src/audio/Audio.hpp`
+- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
+- **.setLatencyMs()** (5 connections) — `src/audio/Audio.hpp`
+- **Mode kiosk — invariants d'implémentation (`gui/AppInit.cpp`, `gui/AppLoop.cpp`, `gui/KioskMenu.cpp`)** (5 connections) — `DEV.md`
+- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
+- **.effectiveLatencyMs()** (4 connections) — `src/audio/Audio.hpp`
+- **Borne Raspberry Pi : démarrage direct + latence audio réglable (2026-08-02)** (3 connections) — `CHANGELOG.md`
+- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
+- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
+- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
+- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
+- **.clear()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.reset()** (2 connections) — `src/core/Pacing.hpp`
+- **3. Réglages de la borne — `/etc/neost-kiosk.conf`** (2 connections) — `packaging/raspberry/README.md`
+- **Bluetooth (`install_kiosk.sh --bluetooth-audio`)** (2 connections) — `packaging/raspberry/README.md`
+- **Verrouillage pour une expo publique** (2 connections) — `packaging/raspberry/README.md`
+- **1. Ce que la borne enlève, et ce que ça rapporte** (1 connections) — `packaging/raspberry/README.md`
+- **2.a — Voie automatique : tout préparer sur la carte SD (recommandé)** (1 connections) — `packaging/raspberry/README.md`
+- **2.b — Voie manuelle** (1 connections) — `packaging/raspberry/README.md`
+- **5. Rattrapage — si la borne ne démarre plus** (1 connections) — `packaging/raspberry/README.md`
+- **Fichiers de ce dossier** (1 connections) — `packaging/raspberry/README.md`
+- **HDMI (défaut, `install_kiosk.sh` sans option)** (1 connections) — `packaging/raspberry/README.md`
+- **Le binaire compte autant que le système** (1 connections) — `packaging/raspberry/README.md`
+- **Survivre aux coupures de courant** (1 connections) — `packaging/raspberry/README.md`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (9 shared connections)
-- [Community 405](Community_405.md) (7 shared connections)
-- [Community 325](Community_325.md) (5 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 575](Community_575.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 193](Community_193.md) (1 shared connections)
+- [Community 94](Community_94.md) (4 shared connections)
+- [Community 575](Community_575.md) (4 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 462](Community_462.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 555](Community_555.md) (1 shared connections)
+- [Community 614](Community_614.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/SettingsIndex.hpp`
-- `src/util/MediaTitle.hpp`
-- `tests/media_ui_logic.cpp`
+- `CHANGELOG.md`
+- `DEV.md`
+- `packaging/raspberry/README.md`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (87%)
-- INFERRED: 9 (13%)
+- EXTRACTED: 27 (61%)
+- INFERRED: 17 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

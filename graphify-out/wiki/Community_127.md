@@ -1,11 +1,10 @@
 # Community 127
 
-> 66 nodes
+> 49 nodes
 
 ## Key Concepts
 
 - **Videl.cpp** (64 connections) — `src/core/Videl.cpp`
-- **LineTiming** (29 connections) — `src/core/Videl.hpp`
 - **LineMode** (14 connections) — `src/core/Videl.hpp`
 - **.renderPixels()** (12 connections) — `src/core/Videl.hpp`
 - **.renderRow()** (12 connections) — `src/core/Videl.hpp`
@@ -29,22 +28,23 @@
 - **.renderAll()** (6 connections) — `src/core/Videl.hpp`
 - **beam_** (6 connections) — `src/core/Videl.hpp`
 - **.beamInDe()** (5 connections) — `src/core/Videl.hpp`
-- *... and 41 more nodes in this community*
+- **.lineAddress()** (5 connections) — `src/core/Videl.hpp`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 82](Community_82.md) (45 shared connections)
-- [Community 170](Community_170.md) (21 shared connections)
-- [Community 496](Community_496.md) (7 shared connections)
+- [Community 82](Community_82.md) (42 shared connections)
+- [Community 170](Community_170.md) (20 shared connections)
+- [Community 510](Community_510.md) (9 shared connections)
+- [Community 373](Community_373.md) (8 shared connections)
+- [Community 319](Community_319.md) (4 shared connections)
 - [Community 714](Community_714.md) (3 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 319](Community_319.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
+- [Community 771](Community_771.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 - [Community 357](Community_357.md) (2 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 - [Community 140](Community_140.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 172 (74%)
-- INFERRED: 61 (26%)
+- EXTRACTED: 152 (72%)
+- INFERRED: 60 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

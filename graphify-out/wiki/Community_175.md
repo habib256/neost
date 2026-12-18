@@ -1,36 +1,42 @@
 # Community 175
 
-> 18 nodes
+> 66 nodes
 
 ## Key Concepts
 
 - **Operand** (23 connections) — `src/core/M68kOperand.hpp`
 - **M68kOperand.cpp** (19 connections) — `src/core/M68kOperand.cpp`
+- **Mode** (15 connections) — `src/core/M68kOperand.hpp`
+- **Branch** (14 connections) — `src/core/M68kOperand.hpp`
+- **Regs** (11 connections) — `src/core/M68kOperand.hpp`
+- **Line** (10 connections) — `src/core/M68kOperand.hpp`
+- **effectiveAddress()** (10 connections) — `src/core/M68kOperand.cpp`
+- **Words** (9 connections) — `src/core/M68kOperand.hpp`
+- **followTarget()** (9 connections) — `src/core/M68kOperand.cpp`
 - **indexReg()** (7 connections) — `src/core/M68kOperand.cpp`
+- **staticAddress()** (7 connections) — `src/core/M68kOperand.cpp`
 - **string** (7 connections)
+- **Line** (7 connections)
 - **lower()** (6 connections) — `src/core/M68kOperand.cpp`
 - **parse()** (6 connections) — `src/core/M68kOperand.cpp`
+- **briefExtAddress()** (5 connections) — `src/core/M68kOperand.cpp`
 - **number()** (5 connections) — `src/core/M68kOperand.cpp`
 - **regIndex()** (5 connections) — `src/core/M68kOperand.cpp`
+- **optional** (5 connections)
 - **conditionTrue()** (4 connections) — `src/core/M68kOperand.cpp`
+- **indexValue()** (4 connections) — `src/core/M68kOperand.cpp`
+- **staticAddresses()** (4 connections) — `src/core/M68kOperand.cpp`
 - **trim()** (4 connections) — `src/core/M68kOperand.cpp`
-- **Operand** (1 connections)
-- **disp** (1 connections) — `src/core/M68kOperand.hpp`
-- **reg** (1 connections) — `src/core/M68kOperand.hpp`
-- **scale** (1 connections) — `src/core/M68kOperand.hpp`
-- **text** (1 connections) — `src/core/M68kOperand.hpp`
-- **value** (1 connections) — `src/core/M68kOperand.hpp`
-- **xlong** (1 connections) — `src/core/M68kOperand.hpp`
-- **xreg** (1 connections) — `src/core/M68kOperand.hpp`
+- **ReadLong** (3 connections) — `src/core/M68kOperand.hpp`
+- **accessesOperand()** (2 connections) — `src/core/M68kOperand.cpp`
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [Community 131](Community_131.md) (11 shared connections)
-- [Community 824](Community_824.md) (6 shared connections)
-- [Community 564](Community_564.md) (2 shared connections)
-- [Community 287](Community_287.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 757](Community_757.md) (8 shared connections)
+- [Community 680](Community_680.md) (2 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
@@ -39,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 58 (100%)
+- EXTRACTED: 128 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

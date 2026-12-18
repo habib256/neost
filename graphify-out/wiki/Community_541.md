@@ -1,78 +1,78 @@
 # Community 541
 
-> 175 nodes
+> 188 nodes
 
 ## Key Concepts
 
-- **AppLoop.cpp** (134 connections) — `src/gui/AppLoop.cpp`
 - **Frame** (76 connections) — `src/gui/AppLoop.cpp`
+- **runDueFrames()** (62 connections) — `src/gui/AppLoop.cpp`
 - **App** (58 connections)
 - **saveConfig()** (43 connections) — `src/gui/App.cpp`
 - **appLoop()** (41 connections) — `src/gui/AppLoop.cpp`
 - **drawDesktopChrome()** (34 connections) — `src/gui/AppLoop.cpp`
+- **drawMenuBar()** (28 connections) — `src/gui/AppLoop.cpp`
 - **.mountedPath()** (26 connections) — `src/io/Fdc.hpp`
+- **applyRequests()** (26 connections) — `src/gui/AppLoop.cpp`
 - **drawStatusBar()** (26 connections) — `src/gui/AppLoop.cpp`
 - **appShutdown()** (23 connections) — `src/gui/AppLoop.cpp`
-- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
-- **InputCallbacks.cpp** (21 connections) — `src/gui/InputCallbacks.cpp`
+- **paletteCommands()** (22 connections) — `src/gui/AppLoop.cpp`
 - **runKioskMenu()** (20 connections) — `src/gui/AppLoop.cpp`
-- **.switchKioskMode()** (19 connections) — `src/gui/App.hpp`
-- **.wakestate()** (19 connections) — `src/core/Shifter.hpp`
 - **syncConfigUi()** (19 connections) — `src/gui/AppLoop.cpp`
 - **.colorMonitor()** (17 connections) — `src/io/Mfp.hpp`
 - **KioskNav** (16 connections) — `src/gui/AppLoop.cpp`
 - **.keyEvent()** (16 connections) — `src/core/Machine.hpp`
-- **toggleRecording()** (16 connections) — `src/gui/AppLoop.cpp`
 - **drawOverlays()** (15 connections) — `src/gui/AppLoop.cpp`
 - **drawToolbar()** (15 connections) — `src/gui/AppLoop.cpp`
 - **handleQuickState()** (15 connections) — `src/gui/AppLoop.cpp`
-- **loadAdoptingWakeState()** (14 connections) — `src/gui/AppLoop.cpp`
-- **machineHasWakeState()** (13 connections) — `src/core/MachineType.hpp`
+- **showPanel()** (14 connections) — `src/gui/Panels.cpp`
 - **loadQuickState()** (13 connections) — `src/gui/AppLoop.cpp`
-- *... and 150 more nodes in this community*
+- **consumeConfigRequests()** (12 connections) — `src/gui/AppLoop.cpp`
+- **consumeMachineRequests()** (12 connections) — `src/gui/AppLoop.cpp`
+- **consumeUsbNatRequests()** (12 connections) — `src/gui/AppLoop.cpp`
+- *... and 163 more nodes in this community*
 
 ## Relationships
 
-- [Community 575](Community_575.md) (96 shared connections)
-- [Community 757](Community_757.md) (78 shared connections)
-- [Community 392](Community_392.md) (27 shared connections)
-- [Community 94](Community_94.md) (18 shared connections)
-- [Community 223](Community_223.md) (17 shared connections)
-- [Community 1](Community_1.md) (16 shared connections)
+- [Community 575](Community_575.md) (78 shared connections)
+- [Community 757](Community_757.md) (73 shared connections)
+- [Community 47](Community_47.md) (21 shared connections)
+- [Community 1](Community_1.md) (20 shared connections)
+- [Community 392](Community_392.md) (20 shared connections)
 - [Community 10](Community_10.md) (16 shared connections)
-- [Community 100](Community_100.md) (13 shared connections)
-- [Community 47](Community_47.md) (13 shared connections)
-- [Community 360](Community_360.md) (10 shared connections)
-- [Community 405](Community_405.md) (10 shared connections)
-- [Community 505](Community_505.md) (9 shared connections)
+- [Community 614](Community_614.md) (16 shared connections)
+- [Community 223](Community_223.md) (15 shared connections)
+- [Community 98](Community_98.md) (14 shared connections)
+- [Community 207](Community_207.md) (12 shared connections)
+- [Community 100](Community_100.md) (10 shared connections)
+- [Community 645](Community_645.md) (10 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `extern/moira/Moira/FPU/FpuEnv.h`
 - `src/audio/Audio.hpp`
+- `src/audio/DriveSound.hpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiOutHost.hpp`
 - `src/core/Bus.hpp`
 - `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
 - `src/core/Rewind.hpp`
-- `src/core/Shifter.hpp`
 - `src/gui/App.cpp`
 - `src/gui/App.hpp`
 - `src/gui/AppLoop.cpp`
-- `src/gui/BeamInspector.hpp`
-- `src/gui/CodeWheel.hpp`
 - `src/gui/ConfigWindow.cpp`
 - `src/gui/HelpWindows.cpp`
 - `src/gui/InputCallbacks.cpp`
 - `src/gui/KioskMenu.cpp`
+- `src/gui/KioskMenu.hpp`
 - `src/gui/MediaPages.cpp`
 - `src/gui/MessagesWindow.cpp`
-- `src/gui/StateSlots.cpp`
+- `src/gui/PaintFiles.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 505 (54%)
-- INFERRED: 426 (46%)
+- EXTRACTED: 433 (48%)
+- INFERRED: 469 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---
