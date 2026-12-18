@@ -490,12 +490,17 @@ public:
             // normalizeAddress y est l'identité sur les deux machines. Le reste — $0-$7FF,
             // espace d'E/S, image $FFxxxxxx du TT, débordements — prend le chemin complet.
             // Gain mesuré : docs/PERFORMANCE.md § 7.
+            // RAM rapide d'abord, sans calculer la fin de la ST-RAM : une adresse >= $01000000
+            // ne peut pas satisfaire le test de la ST-RAM (fenêtre <= $F00000), ni une
+            // adresse plus basse celui de la RAM rapide. Même verdict, dans le même ordre.
             const uint32_t last = addr + n - 1;
             if (last >= addr) {
-                const uint32_t stEnd = std::min<uint32_t>(uint32_t(ram.size()), stRamWindowEnd());
-                if (addr >= stmap::VECTORS_END && last < stEnd) return false;
-                if (wide32() && addr >= kTtRamBase && last - kTtRamBase < ttRam.size())
-                    return false;
+                if (addr >= kTtRamBase) {
+                    if (wide32() && last - kTtRamBase < ttRam.size()) return false;
+                } else {
+                    const uint32_t stEnd = std::min<uint32_t>(uint32_t(ram.size()), stRamWindowEnd());
+                    if (addr >= stmap::VECTORS_END && last < stEnd) return false;
+                }
                 if (!write && addr >= romBase && last < romBase + romWindowSize()) return false;
             }
             return busFaultNSlow(addr, n, write);

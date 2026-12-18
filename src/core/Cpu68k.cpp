@@ -951,6 +951,12 @@ public:
     static constexpr int kDspBaseClocks = 5;
     static constexpr int kDspWriteContinuationClocks = 4;
     static bool falconDspHost(moira::u32 a) {
+        // Préfiltre sur l'adresse brute, avant normalizeAddress (appelé à chaque accès) :
+        // la normalisation rend soit l'adresse entière, soit ses 24 bits bas (repli 24 bits,
+        // image $FFxxxxxx, banques 0 et 15 du DFB1), soit une adresse >= $01000000 (RAM
+        // rapide du DFB1 et ses miroirs, registre $F1DFB0 de la carte). Un résultat dans
+        // $FFA200-$FFA207 exige donc ces mêmes 24 bits bas.
+        if ((a & 0x00FFFFF8u) != 0x00FFA200u) return false;
         return (g_cur->bus->normalizeAddress(a) & ~7u) == 0xFFA200u && g_cur->bus->machine == MachineType::Falcon;
     }
     bool calibratedDspWrite(moira::u32 a) const {
@@ -1210,19 +1216,20 @@ public:
     void bus030Cycle(moira::u32 a, int bytes, bool write) const {
         if (g_cur->card040) { card040Cycle(a, bytes); return; }
         auto* self = const_cast<NeostMoira*>(this);
-        if (g_cur->bus->falconDfb1() && bus030Region(a) == Bus030Region::TtRam) {
-            bus030Wait(a, bytes, write);
+        // Région calculée une fois par cycle : bus030Wait la recevait de nouveau.
+        const Bus030Region r = bus030Region(a);
+        if (g_cur->bus->falconDfb1() && r == Bus030Region::TtRam) {
+            bus030Wait(a, bytes, write, r);
             return;
         }
         self->blitterAccessBegin();
-        bus030Wait(a, bytes, write);
+        bus030Wait(a, bytes, write, r);
         self->blitterAccessEnd();
     }
-    void bus030Wait(moira::u32 a, int bytes, bool write) const {
+    void bus030Wait(moira::u32 a, int bytes, bool write, Bus030Region r) const {
         CpuState& s = *g_cur;
         const bool fetch = !write && instrStreamRead();
         const uint8_t kind = write ? 2 : fetch ? 3 : 1;
-        const Bus030Region r = bus030Region(a);
         const bool cont = s.b030Seq == s.instrSeq && s.b030Kind == kind && getClock() == s.b030Stamp
                        && s.b030Op == operandSeq;
         // Suite d'un opérande ou d'un mot long d'instructions sur port étroit : adresse qui suit.
