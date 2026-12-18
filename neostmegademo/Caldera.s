@@ -30,9 +30,17 @@ Amorced dc.w 0
 Magma
     movem.l Basalte,d0-d7
     movem.l d0-d7,$ffff8240.w
+    ; Battement des tuyères et des noyaux sans ajouter de motifs au cache.
+    move.w Temps,d0
+    lsr.w #1,d0
+    and.w #14,d0
+    move.w Feu(pc,d0.w),$ffff8258.w
+    move.w Jet(pc,d0.w),$ffff825e.w
     bra Fixe
-Basalte dc.w $001,$102,$213,$325,$436,$547,$657,$777
-    dc.w $411,$711,$741,$763,$776,$024,$057,$377
+Feu dc.w $752,$763,$774,$776,$777,$776,$774,$763
+Jet dc.w $267,$377,$477,$577,$677,$577,$477,$377
+Basalte dc.w $001,$000,$112,$223,$334,$455,$566,$777
+    dc.w $310,$621,$741,$763,$776,$025,$057,$477
 Arcade incbin "out/caldera.bin"
     even
     section data

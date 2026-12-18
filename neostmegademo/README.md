@@ -33,6 +33,16 @@ cp 'out/NeoST Megademo.st' "$work/demo.st"
 (cd .. && ./build/neost --no-config roms/tos104uk.img "$work/demo.st")
 ```
 
+To preview the vertical shooter on a loop after a full build, use the commands below. The second assembly restores the full show in `out/`. The preview keeps the music and scroll running across loops.
+
+```sh
+export VASM="${VASM:-$PWD/.local/vasmm68k_mot}"
+OPTIONS=-DESSAI_CALDEIRA=1 sh show.sh
+cp 'out/NeoST Megademo.st' out/Caldeira.st
+sh show.sh
+(cd .. && ./build/neost --no-config roms/tos104uk.img neostmegademo/out/Caldeira.st)
+```
+
 Tune the animals without an emulator. The native preview runs the same integer code as the 68000 version:
 
 ```sh

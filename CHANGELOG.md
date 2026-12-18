@@ -202,6 +202,11 @@ Cœur libretro :
 
 NeoST Megademo et Spectrum 512 :
 
+- **Caldeira, le tir vertical, redessiné** (`neostmegademo/caldera.py`, `Caldera.s`) : l'intercepteur
+  survole une fonderie au milieu de la lave, huit travées où alternent turbines de 48 × 48 pixels
+  et grilles de 32 × 32, pont aux tons sombres de l'acier. `OPTIONS=-DESSAI_CALDEIRA=1 sh show.sh`
+  rejoue cette scène en boucle pour la mettre au point. Programme de 243 586 octets ;
+  `verify.sh` vert sur ST et STE.
 - **Titre en lettres chromées, polices libres.** « NeoST Megademo » n'est plus la petite police
   du bandeau agrandie : Rubik gras, chrome par rangée, liseré sombre et ombre. Les remerciements
   passent d'Arial Black (police de macOS) à Nunito ; les deux polices, sous licence OFL 1.1, sont

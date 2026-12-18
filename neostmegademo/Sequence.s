@@ -1,5 +1,9 @@
 ; Scènes du spectacle hors du vol. Les 3 pages sont espacées de 156 blocs de 256.
+    ifd ESSAI_CALDEIRA
+Temps dc.w 20592
+    else
 Temps dc.w 0
+    endc
 Instant dc.w 0
 FaunePrete dc.w 0
 Autre
@@ -115,6 +119,14 @@ Horloge
     bsr Volets
     bra .ok
 .tic
+    ifd ESSAI_CALDEIRA
+    ; Reprendre le combat avant la transition photo, sans réinitialiser le cache.
+    cmp.w #21743,Temps
+    bne.s .avance
+    move.w #20592,Temps
+    bra .ok
+.avance
+    endc
     addq.w #1,Temps
     move.w Temps,d0
     ; L’horloge logique des tableaux reste indépendante des interludes.

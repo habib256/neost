@@ -104,6 +104,8 @@ Contrôle : 700 images environ, calculées aux mêmes dates par l’ancienne et 
 
 ### Caldeira
 
+L’intercepteur survole une fonderie au milieu de la lave. Les huit travées alternent turbines de 48 × 48 pixels et grilles de 32 × 32. Le pont utilise les tons sombres de l’acier. Les reflets blancs et cyan détachent le chasseur du sol et le cuivre dessine les deux chambres de combustion du vaisseau amiral. Dans Caldera.s, les tables Feu et Jet animent les deux encres lumineuses tous les quatre VBL, sans dupliquer les sprites.
+
 Cette séquence de 1 152 trames est une démonstration automatique. Le sol de 512 lignes défile de deux pixels par trame. caldera.py produit 24 tuiles de décor et 32 motifs originaux. Le 68000 les assemble dans la mémoire libérée par la route et prépare les masques de huit décalages par motif. Les sept ennemis de chaque vague suivent une file sinueuse, se croisent, tournent en orbite ou plongent avant de remonter. Les projectiles conservent leur point de départ. Le tir de riposte rejoint la cible à la date de l’impact. Éclairs, boules de feu et débris précèdent la destruction en chaîne du vaisseau amiral. Les tirs et explosions suivent une chorégraphie déterminée par l’horloge de la démo.
 
 ### Corniche et fontes

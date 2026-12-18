@@ -1,4 +1,4 @@
-"""Caldeira. Dalles de basalte, magma et vaisseaux dessinés pour la palette ST."""
+"""Caldeira. Fonderie, magma et vaisseaux dessinés pour la palette ST."""
 from PIL import Image,ImageDraw
 from random import Random
 from math import sin,cos,tau
@@ -14,86 +14,193 @@ def planes(im):
         row=[im.getpixel((x,y)) for x in range(16)]
         for p in range(4):yield sum(((c>>p)&1)<<(15-x) for x,c in enumerate(row))
 
-# Chaque coin de dalle peut émerger de la lave. Les motifs de rive sont
-# calculés dans le même repère sur les deux côtés d'une jointure.
+# La fonderie est assemblée sur une boucle de 32 rangées. Les surfaces
+# horizontales restent dans les tons 1 à 5 pour détacher les engins en vol.
 tiles=[]
-for code in range(16):
+def decoupe(im,liste):
+    for y in range(0,im.height,16):
+        for x in range(0,im.width,16):
+            liste.append(im.crop((x,y,x+16,y+16)))
+
+def cadre(d,x,y,w,h,haut,fond,bas):
+    d.rectangle((x,y,x+w-1,y+h-1),fond)
+    d.line((x,y+h-2,x,y,x+w-2,y),haut)
+    d.line((x+w-1,y,x+w-1,y+h-1,x,y+h-1),bas)
+
+def anneau(d,x,y,r,teintes):
+    for c in teintes:
+        d.ellipse((x-r,y-r,x+r,y+r),c)
+        r-=1
+
+# Turbine encastrée, pales courbes autour du moyeu de bronze.
+im,d=canvas(48,48)
+cadre(d,0,0,48,48,4,2,1)
+for x in (4,43):
+    for y in (4,43):
+        anneau(d,x,y,2,[1,4,2])
+anneau(d,23,23,23,[1,4,3,2,1,1])
+d.arc((1,1,45,45),192,306,5)
+for i in range(12):
+    a=tau*i/12
+    def point(r,b):
+        return 23+round(r*cos(a+b)),23+round(r*sin(a+b))
+    d.polygon([point(6,0),point(17,.28),point(17,.63),point(12,.53),point(6,.27)],3)
+    d.line((point(6,0),point(17,.28)),4)
+    d.point(point(20,0),1)
+anneau(d,23,23,8,[1,9,8,1,4,3,2,2,1])
+d.arc((16,16,30,30),190,285,11)
+decoupe(im,tiles)
+
+# Grilles de refroidissement.
+im,d=canvas(32,32)
+cadre(d,0,0,32,32,4,2,1)
+cadre(d,3,3,26,26,1,1,4)
+for y in range(5,28,4):
+    cadre(d,5,y,21,3,4,3,2)
+    d.line((6,y,10,y),5)
+d.line((15,4,15,27),2,2)
+decoupe(im,tiles)
+# Les plaques, les grilles et les turbines partagent le même joint en creux.
+im,d=canvas()
+cadre(d,0,0,16,16,3,2,1)
+for x,y in [(2,2),(12,12)]:
+    d.point((x,y),1)
+    d.point((x,y+1),4)
+tiles.append(im)
+
+# Conduites continues. Une bride toutes les quatre rangées.
+for k in range(2):
     im,d=canvas()
+    d.rectangle((0,0,15,15),1)
+    for x,c in enumerate([2,3,4,5,4,3,2,1,1,8,9,11,9,8,1]):
+        d.line((x+1,0,x+1,15),c)
+    if k:
+        cadre(d,0,5,16,6,5,3,1)
+        for x in (2,12):d.point((x,7),6)
+    tiles.append(im)
+
+# Les hachures suivent une phase continue, y compris au retour à la ligne 0.
+im,d=canvas()
+for x,c in enumerate([8,1,2,4,3,1,2,2,2,2,2,2,1,4,3,2]):
+    d.line((x,0,x,15),c)
+for y in range(16):
+    for x in range(6,12):
+        if (x+y)%8<4:d.point((x,y),9 if x>6 else 11)
+tiles.extend([im,im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)])
+
+# Un canal de lave de trois tuiles de large. Deux courants possibles
+# entre chaque paire de rives. Le déplacement et sa dérivée s’annulent
+# sur chaque bord de tuile : on peut combiner les variantes librement.
+for variante in (-1,1):
+    im,d=canvas(48,16)
     for y in range(16):
-        for x in range(16):
-            val=sum((code>>k&1)*(x if k&1 else 16-x)*(y if k&2 else 16-y) for k in range(4))
-            v=val+rng.randint(-9,9)
-            if v<80:c=rng.choice([9,10,10,10,10,10,11])
-            elif v<100:c=11
-            elif v<112:c=12
-            elif v<130:c=9
-            elif v<155:c=8
-            elif v<180:c=1
-            elif v<193:c=5
-            else:c=rng.choice([3,3,3,3,3,3,4])
-            im.putpixel((x,y),c)
-    tiles.append(im)
-for k in range(8):
-    im=tiles[15 if k<6 else 0].copy()
-    d=ImageDraw.Draw(im)
-    if k<6:
-        for i in range(1+k%3):
-            x,y=rng.randint(4,11),rng.randint(5,11)
-            r=rng.randint(2,5)
-            d.ellipse((x-r,y-r//2,x+r,y+r//2+2),1)
-            d.ellipse((x-r,y-r//2-1,x+r,y+r//2),4,outline=2)
-            d.line((x-r+1,y-r//2,x,y-r//2-1),5)
-    else:
-        d.ellipse((3,4,11,11),10,outline=9)
-        d.arc((4,4,10,9),185,310,12)
-        d.point((6,7),11)
-    tiles.append(im)
-def terrain(x,y):
-    a=tau*y/32
-    return abs(x-10-2.7*sin(a)-sin(3*a))<5.4+1.6*cos(a*2)+.55*sin(x*3+y*2) or (x in (1,18) and y%8 in (2,3))
+        for x in range(48):
+            bord=x%16 in (0,15) or y in (0,15)
+            vague=0 if bord else variante*(sin(tau*(x+.5)/32)*sin(tau*(y+.5)/32))**2
+            a=tau*x/48+vague*.52
+            b=tau*y/16+vague*1.6
+            v=sin(4*a+sin(b)*.7)+.65*cos(7*a+.6*sin(b+2*a))
+            v+=.38*sin(11*a+b)+(0 if bord else rng.uniform(-.35,.35))
+            if x<3 or x>44:v-=.8
+            im.putpixel((x,y),8 if v<-.8 else 9 if v<.36 else 10 if v<1.38 else 11)
+    decoupe(im,tiles)
+assert len(tiles)==24
+# Toute variante doit présenter exactement les mêmes pixels en périphérie.
+for i in range(18,21):
+    for x in range(16):
+        for p in ((x,0),(x,15),(0,x),(15,x)):
+            assert tiles[i].getpixel(p)==tiles[i+3].getpixel(p)
+
+def canal():
+    return [18+i+3*rng.randrange(2) for i in range(3)]
 grid=bytearray()
 for y in range(32):
-    for x in range(20):
-        k=sum(int(terrain(x+(i&1),y+(i>>1)))<<i for i in range(4))
-        if k==15 and rng.random()<.54:k=rng.randrange(16,22)
-        if k==0 and rng.random()<.23:k=rng.randrange(22,24)
-        grid.append(k)
+    tuyau=14+int(y%4==0)
+    grid.extend(canal()+[16,tuyau]+[13]*10
+                +[tuyau,17]+canal())
+# Varier les travées au fil du défilement. Les coordonnées sont relatives
+# à l’axe du pont, avec les conduites en -6 et +5.
+for rang,modules in enumerate([
+    [(-4,0),(2,9)],
+    [(-3,9),(0,9),(3,9)],
+    [(-4,0),(2,0)],
+    [(-1,9)],
+    [(-4,9),(1,0)],
+    [(-4,9),(3,9)],
+    [(-1,0)],
+    [(-3,9),(2,9)],
+]):
+    for x,base in modules:
+        n=3 if base==0 else 2
+        for j in range(n):
+            for i in range(n):
+                grid[20*(4*rang+j)+10+x+i]=base+n*j+i
+assert len(grid)==640 and set(grid)==set(range(24))
+# Jointures verticales des conduites, retour 31 → 0 compris.
+for y in range(32):
+    for x in (4,15):
+        haut=tiles[grid[20*(y-1)+x]]
+        bas=tiles[grid[20*y+x]]
+        assert haut.crop((0,15,16,16)).tobytes()==bas.crop((0,0,16,1)).tobytes()
+
 sprites=[]
-def split(im):
-    for y in range(0,im.height,16):
-        for x in range(0,im.width,16):sprites.append(im.crop((x,y,x+16,y+16)))
+def split(im):decoupe(im,sprites)
 def mirror(im):
     im.paste(im.crop((0,0,im.width//2,im.height)).transpose(Image.Transpose.FLIP_LEFT_RIGHT),(im.width//2,0))
     split(im)
-# Intercepteur bicolore, verrière et turbines.
-im,d=canvas(32,32)
-for x in [9,14]:
-    d.polygon([(x-2,22),(x+2,22),(x,31)],14)
-    d.line((x,21,x,28),7,2)
-d.polygon([(0,23),(1,12),(4,16),(11,12),(15,0),(15,25),(8,23)],1)
-d.polygon([(1,21),(2,15),(3,18),(12,10),(12,20)],14)
-d.polygon([(3,20),(11,13),(10,18)],7)
-d.polygon([(3,21),(11,18),(11,21)],13)
-d.rectangle((7,13,11,24),1)
-d.rectangle((8,13,10,22),6)
-d.line((8,14,8,21),7)
-d.rectangle((8,20,10,21),9)
-d.line((9,9,9,15),11)
-d.polygon([(12,21),(13,9),(15,2),(15,23)],7)
-d.polygon([(13,17),(14,10),(15,8),(15,17)],13)
-d.line((14,12,14,15),15)
-d.line((14,20,15,20),9)
-mirror(im)
-for c in [9,14]:
-    im,d=canvas()
-    d.polygon([(0,1),(4,4),(7,1),(7,15),(3,10),(0,12)],1)
-    d.polygon([(1,3),(5,6),(4,9),(1,10)],c)
-    d.line((1,3,1,7),7)
-    d.polygon([(4,6),(7,2),(7,13),(5,10)],c)
-    d.line((5,6,7,3),7)
-    d.rectangle((6,7,7,9),1)
-    d.line((6,8,7,8),11)
+# Demi-coques en indices hexadécimaux. Les filets noirs séparent le
+# blindage des nacelles, même au passage au-dessus du métal clair.
+def coque(lignes):
+    im,d=canvas(len(lignes[0])*2,len(lignes))
+    for y,ligne in enumerate(lignes):
+        assert len(ligne)==im.width//2
+        for x,c in enumerate(ligne):im.putpixel((x,y),int(c,16))
     mirror(im)
+
+coque([
+    '0000000000000001',
+    '0000000000000017',
+    '0000000000000017',
+    '0000000100000167',
+    '0000001700000157',
+    '0000001700001756',
+    '000000160000164d',
+    '00000117100174de',
+    '0010011610016de7',
+    '0010011410175df7',
+    '0171017610164dfe',
+    '0161177651763dee',
+    '01761765417643dd',
+    '0167177641765433',
+    '0156176541766677',
+    '01fe164321754556',
+    '017f174321763dde',
+    '1766176541764eef',
+    '17551776417657ff',
+    '1643176531655667',
+    '153d174321443456',
+    '14de143211331334',
+    '137f111111111222',
+    '17111dfffed10111',
+    '11000ef77fe00000',
+    '00000ef77fe00000',
+    '00000def7ed00000',
+    '000000ef7e000000',
+    '000000defe000000',
+    '0000000ee0000000',
+    '0000000de0000000',
+    '00000000d0000000'])
+# Scarabées de cuivre et chasseurs à ailes en faucille.
+coque([
+    '00100000','01710011','01b117bb','01a11ba9',
+    '1791b981','1b817817','1a81b81b','1981a817',
+    '1811981a','17161811','1b167bbb','1a119aaa',
+    '19001989','11000198','00000019','00000001'])
+coque([
+    '10000000','17100000','16710011','15671017',
+    '14561176','13451754','1143171e','1713171f',
+    '16111717','15161111','14176176','13116165',
+    '11001154','10000143','00000014','00000001'])
 for k in range(4):
     im,d=canvas()
     for i in range(14):
@@ -117,22 +224,38 @@ d.ellipse((4,4,11,11),9,outline=1)
 d.ellipse((5,5,9,9),11)
 d.point((7,7),7)
 split(im)
-# Bâtiment amiral à deux réacteurs rouges et double blindage.
+# Cuirassé à pinces. Deux chambres de combustion enchâssées dans les ailes.
 im,d=canvas(64,48)
-d.polygon([(0,4),(12,11),(22,7),(31,0),(31,46),(19,34),(12,37),(3,29)],1)
+d.polygon([(0,3),(15,9),(31,0),(31,47),(21,33),(10,39),(1,29)],1)
 for x in (2,6,10,14):
-    d.polygon([(x,x+5),(22,13),(22,25),(x+2,30)],5,outline=2)
-    d.line((x,x+5,x+2,28),6)
-d.rectangle((8,18,16,40),1)
-d.rectangle((10,20,14,37),6)
-d.line((11,20,11,37),7)
-for y in [24,26,28,34]:d.line((9,y,15,y),2)
-for r,c in [(10,1),(9,9),(8,8),(7,2),(6,6),(5,3),(4,9),(3,10),(2,11)]:
-    d.ellipse((15-r,15-r,15+r,15+r),c)
-d.polygon([(22,24),(26,6),(31,2),(31,44)],5,outline=1)
-d.line((24,23,29,7),7,2)
-d.polygon([(26,23),(31,14),(31,34)],8)
-d.line((28,23,31,20),11,2)
+    d.polygon([(x,x+3),(23,11),(22,25),(x+1,30)],4,outline=2)
+    d.line((x,x+3,x+1,26),6)
+    d.line((x+1,26,x+1,29),9)
+for x,y,h in [(4,20,17),(12,23,20)]:
+    cadre(d,x,y,8,h,1,1,1)
+    for i,c in enumerate([4,7,6,5,4,2]):
+        d.line((x+1+i,y+2,x+1+i,y+h-3),c)
+    for j in (5,8,11):d.line((x,y+j,x+7,y+j),1)
+    d.line((x+2,y+h-2,x+5,y+h-2),11)
+d.polygon([(18,17),(24,4),(31,0),(31,47),(22,35)],3,outline=1)
+d.line((20,17,25,5,31,2),6,2)
+for y in range(10,36,5):
+    d.line((22,y,31,y+5),1,3)
+    d.line((22,y,31,y+5),5)
+d.polygon([(25,21),(31,11),(31,44)],9,outline=1)
+d.line((26,21,31,13),12)
+d.line((26,22,31,39),8,2)
+d.polygon([(28,24),(31,18),(31,33)],1)
+d.line((29,24,31,21),11,2)
+d.line((31,23,31,28),12)
+anneau(d,13,16,12,[1,5,3,2,1,9,8,1,9,10,11,12])
+for r,c in [(11,7),(9,4),(7,12),(4,11)]:
+    d.arc((13-r,16-r,13+r,16+r),195,295,c)
+for i in range(8):
+    a=tau*i/8
+    x,y=13+round(10*cos(a)),16+round(10*sin(a))
+    d.point((x,y-1),6)
+    d.point((x,y),1)
 mirror(im)
 # Plasmas cerclés, fléchette, missile, éclats et éclair d’impact.
 for edge,core in [(13,15),(8,11)]:
