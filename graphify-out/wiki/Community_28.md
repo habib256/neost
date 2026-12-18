@@ -1,60 +1,65 @@
 # Community 28
 
-> 59 nodes
+> 118 nodes
 
 ## Key Concepts
 
 - **YM2149** (104 connections) — `src/core/YM2149.hpp`
-- **.rdPsg()** (4 connections) — `src/core/Bus.hpp`
-- **.read8()** (4 connections) — `src/core/YM2149.hpp`
-- **portALineSink_** (3 connections) — `src/core/YM2149.hpp`
-- **.setFalconClk2()** (2 connections) — `src/core/YM2149.hpp`
-- **cycleClock_** (2 connections) — `src/core/YM2149.hpp`
-- **portAsink_** (2 connections) — `src/core/YM2149.hpp`
-- **portBsink_** (2 connections) — `src/core/YM2149.hpp`
-- **portReadHook_** (2 connections) — `src/core/YM2149.hpp`
-- **printerSink_** (2 connections) — `src/core/YM2149.hpp`
-- **regWriteHook_** (2 connections) — `src/core/YM2149.hpp`
-- **.tapApplyRegs()** (1 connections) — `src/core/YM2149.hpp`
-- **.portBDac()** (1 connections) — `src/core/YM2149.hpp`
-- **array** (1 connections)
-- **vector** (1 connections)
-- **audioRegs_** (1 connections) — `src/core/YM2149.hpp`
-- **buf250_** (1 connections) — `src/core/YM2149.hpp`
-- **buf250Rd_** (1 connections) — `src/core/YM2149.hpp`
-- **buf250Wr_** (1 connections) — `src/core/YM2149.hpp`
-- **CLOCK_HZ** (1 connections) — `src/core/YM2149.hpp`
-- **dacGain_** (1 connections) — `src/core/YM2149.hpp`
-- **dacHpX1_** (1 connections) — `src/core/YM2149.hpp`
-- **dacHpY0_** (1 connections) — `src/core/YM2149.hpp`
-- **envCnt_** (1 connections) — `src/core/YM2149.hpp`
-- **envMask3_** (1 connections) — `src/core/YM2149.hpp`
-- *... and 34 more nodes in this community*
+- **.write8()** (44 connections) — `src/core/YM2149.hpp`
+- **YM2149.cpp** (32 connections) — `src/core/YM2149.cpp`
+- **Machine::wireCrossbar()** (23 connections) — `src/core/Machine.cpp`
+- **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
+- **.synthesizeFrame()** (14 connections) — `src/core/YM2149.hpp`
+- **.ym250Hz()** (9 connections) — `src/core/YM2149.hpp`
+- **render()** (9 connections) — `tests/ym_c10_noise_logic.cpp`
+- **ym_c10_noise_logic.cpp** (9 connections) — `tests/ym_c10_noise_logic.cpp`
+- **.doSamples250()** (8 connections) — `src/core/YM2149.hpp`
+- **.renderHost()** (7 connections) — `src/core/YM2149.hpp`
+- **.tapRaw()** (7 connections) — `src/core/YM2149.hpp`
+- **parallelPulse()** (7 connections) — `tests/ym_c10_noise_logic.cpp`
+- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
+- **.nextResampleWeightedN()** (6 connections) — `src/core/YM2149.hpp`
+- **.synthBlock()** (6 connections) — `src/core/YM2149.hpp`
+- **.synthesize()** (6 connections) — `src/core/YM2149.hpp`
+- **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
+- **.dacRaw()** (6 connections) — `src/core/YM2149.hpp`
+- **** (5 connections) — `src/core/YM2149.cpp`
+- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
+- **.ensureMargin()** (5 connections) — `src/core/YM2149.hpp`
+- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
+- **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- *... and 93 more nodes in this community*
 
 ## Relationships
 
-- [Community 381](Community_381.md) (18 shared connections)
-- [Community 9](Community_9.md) (10 shared connections)
-- [Community 797](Community_797.md) (8 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 551](Community_551.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 451](Community_451.md) (2 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
-- [Community 471](Community_471.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
+- [Community 9](Community_9.md) (26 shared connections)
+- [Community 797](Community_797.md) (13 shared connections)
+- [Community 405](Community_405.md) (11 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 13](Community_13.md) (5 shared connections)
+- [Community 451](Community_451.md) (4 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 820](Community_820.md) (3 shared connections)
+- [Community 400](Community_400.md) (3 shared connections)
+- [Community 133](Community_133.md) (3 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
+- `CHANGELOG.md`
+- `src/core/Machine.cpp`
+- `src/core/PsgAdcTap.hpp`
+- `src/core/YM2149.cpp`
 - `src/core/YM2149.hpp`
+- `src/io/Mfp.hpp`
+- `tests/ym_c10_noise_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 111 (94%)
-- INFERRED: 7 (6%)
+- EXTRACTED: 209 (65%)
+- INFERRED: 113 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

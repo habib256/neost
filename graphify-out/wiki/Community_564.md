@@ -1,25 +1,41 @@
 # Community 564
 
-> 4 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **.equal()** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **count** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **FpuFrameType** (9 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **FPU.h** (9 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **FPUModel** (7 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **FpuFormats.h** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **.getModel()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **BUSY** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **IDLE** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **NULL_FRAME** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **UNIMP** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **M68040** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **M68881** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **M68882** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
 
 ## Relationships
 
+- [Community 63](Community_63.md) (7 shared connections)
+- [Community 679](Community_679.md) (2 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
+- [Community 549](Community_549.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_large_bounds_logic.cpp`
+- `extern/moira/Moira/FPU/FPU.h`
+- `extern/moira/Moira/FPU/FpuFormats.h`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 27 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

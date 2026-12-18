@@ -1,26 +1,25 @@
 # Community 813
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **PinClock** (5 connections) — `src/io/Scc.hpp`
-- **.trxcClock()** (3 connections) — `src/io/Scc.hpp`
-- **div** (1 connections) — `src/io/Scc.hpp`
-- **hz** (1 connections) — `src/io/Scc.hpp`
+- **retro_message** (3 connections) — `src/libretro/libretro.h`
+- **frames** (1 connections) — `src/libretro/libretro.h`
+- **msg** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 85](Community_85.md) (4 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

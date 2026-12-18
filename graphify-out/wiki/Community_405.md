@@ -1,78 +1,78 @@
 # Community 405
 
-> 223 nodes
+> 222 nodes
 
 ## Key Concepts
 
-- **cstdio** (308 connections)
-- **vector** (263 connections)
-- **algorithm** (168 connections)
-- **Bus.cpp** (136 connections) — `src/core/Bus.cpp`
-- **cstring** (121 connections)
-- **Machine.cpp** (118 connections) — `src/core/Machine.cpp`
+- **cstdio** (310 connections)
+- **vector** (266 connections)
+- **algorithm** (170 connections)
+- **cstring** (124 connections)
 - **Bus.hpp** (111 connections) — `src/core/Bus.hpp`
 - **Mfp.hpp** (110 connections) — `src/io/Mfp.hpp`
-- **filesystem** (96 connections)
-- **cstdlib** (75 connections)
 - **Pacing.hpp** (68 connections) — `src/core/Pacing.hpp`
 - **StateArchive.hpp** (60 connections) — `src/core/StateArchive.hpp`
 - **Scheduler.hpp** (59 connections) — `src/core/Scheduler.hpp`
-- **Shifter.cpp** (57 connections) — `src/core/Shifter.cpp`
+- **Moira.cpp** (51 connections) — `extern/moira/Moira/Moira.cpp`
 - **Scc.hpp** (50 connections) — `src/io/Scc.hpp`
 - **YM2149.hpp** (48 connections) — `src/core/YM2149.hpp`
 - **Fdc.hpp** (48 connections) — `src/io/Fdc.hpp`
-- **Cpu68k.hpp** (38 connections) — `src/core/Cpu68k.hpp`
-- **VideoGlue.cpp** (38 connections) — `src/core/VideoGlue.cpp`
 - **Ikbd.hpp** (37 connections) — `src/io/Ikbd.hpp`
 - **functional** (37 connections)
-- **Blitter.cpp** (32 connections) — `src/core/Blitter.cpp`
+- **utility** (37 connections)
 - **NatFeats.cpp** (27 connections) — `src/core/NatFeats.cpp`
-- **Env.hpp** (27 connections) — `src/util/Env.hpp`
-- **Shifter.hpp** (25 connections) — `src/core/Shifter.hpp`
-- *... and 198 more nodes in this community*
+- **IkbdMcu.cpp** (26 connections) — `src/io/IkbdMcu.cpp`
+- **Isp1160.cpp** (25 connections) — `src/io/Isp1160.cpp`
+- **DmaSound.hpp** (22 connections) — `src/core/DmaSound.hpp`
+- **MidiAcia.hpp** (21 connections) — `src/io/MidiAcia.hpp`
+- **Rtc.hpp** (19 connections) — `src/io/Rtc.hpp`
+- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
+- **stx_sector_dam_logic.cpp** (18 connections) — `tests/stx_sector_dam_logic.cpp`
+- **initializer_list** (18 connections)
+- *... and 197 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (309 shared connections)
-- [Community 633](Community_633.md) (150 shared connections)
-- [Community 592](Community_592.md) (135 shared connections)
-- [Community 14](Community_14.md) (53 shared connections)
-- [Community 10](Community_10.md) (39 shared connections)
-- [Community 9](Community_9.md) (38 shared connections)
-- [Community 196](Community_196.md) (35 shared connections)
-- [Community 175](Community_175.md) (28 shared connections)
-- [Community 27](Community_27.md) (27 shared connections)
-- [Community 71](Community_71.md) (26 shared connections)
-- [Community 803](Community_803.md) (24 shared connections)
-- [Community 187](Community_187.md) (23 shared connections)
+- [Community 757](Community_757.md) (251 shared connections)
+- [Community 633](Community_633.md) (174 shared connections)
+- [Community 592](Community_592.md) (126 shared connections)
+- [Community 319](Community_319.md) (75 shared connections)
+- [Community 9](Community_9.md) (42 shared connections)
+- [Community 679](Community_679.md) (23 shared connections)
+- [Community 175](Community_175.md) (21 shared connections)
+- [Community 7](Community_7.md) (21 shared connections)
+- [Community 16](Community_16.md) (20 shared connections)
+- [Community 14](Community_14.md) (19 shared connections)
+- [Community 134](Community_134.md) (18 shared connections)
+- [Community 196](Community_196.md) (18 shared connections)
 
 ## Source Files
 
+- `extern/moira/Moira/Moira.cpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraConfig.h`
 - `extern/moira/Moira/MoiraCore68000.cpp`
 - `extern/moira/Moira/MoiraCore68010.cpp`
 - `extern/moira/Moira/MoiraCore68020.cpp`
 - `extern/moira/Moira/MoiraCore_cpp.h`
+- `extern/moira/Moira/MoiraDebugger.h`
+- `extern/moira/Moira/MoiraMacros.h`
+- `extern/moira/Moira/MoiraSerialization.h`
+- `src/audio/Audio.cpp`
+- `src/audio/DriveSound.cpp`
 - `src/core/AudioMix.cpp`
-- `src/core/Blitter.cpp`
 - `src/core/Blitter.hpp`
-- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
 - `src/core/Crossbar.hpp`
 - `src/core/DmaSound.hpp`
 - `src/core/FalconTrace.hpp`
-- `src/core/Machine.cpp`
-- `src/core/MmuGlue.hpp`
 - `src/core/NatFeats.cpp`
 - `src/core/NfVdi.hpp`
-- `src/core/Pacing.hpp`
-- `src/core/PsgAdcTap.hpp`
-- `src/core/Scheduler.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2757 (100%)
-- INFERRED: 6 (0%)
+- EXTRACTED: 2362 (100%)
+- INFERRED: 9 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

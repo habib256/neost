@@ -1,6 +1,6 @@
 # Community 66
 
-> 103 nodes
+> 102 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **StepRun** (5 connections) — `src/core/Cpu68k.cpp`
 - **A42 : un CPU halté le DIT enfin — et la réserve de No Cooper tombe (2026-08-30)** (3 connections) — `CHANGELOG.md`
 - **.lastFault()** (2 connections) — `src/core/Cpu68k.hpp`
-- **trapObserver** (2 connections) — `src/core/Cpu68k.cpp`
 - **pair** (1 connections)
 - **unique_ptr** (1 connections)
 - **unordered_map** (1 connections)
@@ -29,14 +28,14 @@
 - **blitterStartedInAccess** (1 connections) — `src/core/Cpu68k.cpp`
 - **bpAddr** (1 connections) — `src/core/Cpu68k.cpp`
 - **bpConditions** (1 connections) — `src/core/Cpu68k.cpp`
-- *... and 78 more nodes in this community*
+- **bpHit** (1 connections) — `src/core/Cpu68k.cpp`
+- *... and 77 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (12 shared connections)
+- [Community 27](Community_27.md) (13 shared connections)
 - [Community 125](Community_125.md) (2 shared connections)
-- [Community 112](Community_112.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 215](Community_215.md) (1 shared connections)
 - [Community 41](Community_41.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 
@@ -48,7 +47,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 118 (98%)
+- EXTRACTED: 117 (98%)
 - INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,50 +1,50 @@
 # Community 113
 
-> 72 nodes
+> 34 nodes
 
 ## Key Concepts
 
 - **NfHostFs.cpp** (71 connections) — `src/core/NfHostFs.cpp`
-- **state_** (42 connections) — `src/core/NfHostFs.hpp`
-- **.device()** (27 connections) — `src/core/NfHostFs.cpp`
-- **.xfs()** (24 connections) — `src/core/NfHostFs.cpp`
 - **.move()** (22 connections) — `src/core/NfHostFs.cpp`
-- **.list()** (21 connections) — `src/core/NfHostFs.cpp`
 - **.mutation()** (21 connections) — `src/core/NfHostFs.cpp`
-- **.ctrl()** (18 connections) — `src/core/NfHostFs.cpp`
-- **NfArgs** (16 connections)
 - **string** (15 connections)
 - **.openFile()** (13 connections) — `src/core/NfHostFs.cpp`
-- **.statPath()** (13 connections) — `src/core/NfHostFs.cpp`
 - **Fd** (12 connections) — `src/core/NfHostFs.cpp`
-- **.timestamps()** (11 connections) — `src/core/NfHostFs.cpp`
-- **.writeCookie()** (11 connections) — `src/core/NfHostFs.cpp`
-- **hostError()** (11 connections) — `src/core/NfHostFs.cpp`
-- **writeMem()** (11 connections) — `src/core/NfHostFs.cpp`
-- **.call()** (10 connections) — `src/core/NfHostFs.hpp`
-- **.writeStat()** (10 connections) — `src/core/NfHostFs.cpp`
-- **readMem()** (10 connections) — `src/core/NfHostFs.cpp`
 - **NativeHandle** (10 connections) — `src/core/NfHostFs.cpp`
-- **.childPath()** (9 connections) — `src/core/NfHostFs.cpp`
-- **.findChild()** (9 connections) — `src/core/NfHostFs.cpp`
-- **.init()** (9 connections) — `src/core/NfHostFs.cpp`
 - **.mount()** (9 connections) — `src/core/NfHostFs.hpp`
-- *... and 47 more nodes in this community*
+- **.parentOf()** (8 connections) — `src/core/NfHostFs.cpp`
+- **.openDirectory()** (7 connections) — `src/core/NfHostFs.cpp`
+- **toAtari()** (7 connections) — `src/core/NfHostFs.cpp`
+- **.detach()** (6 connections) — `src/core/NfHostFs.cpp`
+- **hostOpenAt()** (6 connections) — `src/core/NfHostFs.cpp`
+- **hostRollbackCreate()** (6 connections) — `src/core/NfHostFs.cpp`
+- **HostStat** (6 connections) — `src/core/NfHostFs.cpp`
+- **visible()** (5 connections) — `src/core/NfHostFs.cpp`
+- **string_view** (5 connections)
+- **.Fd()** (4 connections) — `src/core/NfHostFs.cpp`
+- **hostAfterAppend()** (4 connections) — `src/core/NfHostFs.cpp`
+- **hostOpenRoot()** (4 connections) — `src/core/NfHostFs.cpp`
+- **hostRenameAt()** (4 connections) — `src/core/NfHostFs.cpp`
+- **subtree()** (4 connections) — `src/core/NfHostFs.cpp`
+- **.operator=()** (3 connections) — `src/core/NfHostFs.cpp`
+- **.operator()()** (3 connections) — `src/core/NfHostFs.cpp`
+- **CloseDirectory** (2 connections) — `src/core/NfHostFs.cpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 62](Community_62.md) (29 shared connections)
-- [Community 256](Community_256.md) (11 shared connections)
-- [Community 757](Community_757.md) (10 shared connections)
-- [Community 683](Community_683.md) (9 shared connections)
-- [Community 537](Community_537.md) (7 shared connections)
-- [Community 2](Community_2.md) (5 shared connections)
-- [Community 504](Community_504.md) (5 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 196](Community_196.md) (3 shared connections)
-- [Community 398](Community_398.md) (1 shared connections)
+- [Community 354](Community_354.md) (50 shared connections)
+- [Community 363](Community_363.md) (14 shared connections)
+- [Community 62](Community_62.md) (14 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 633](Community_633.md) (5 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 256](Community_256.md) (4 shared connections)
+- [Community 683](Community_683.md) (4 shared connections)
+- [Community 537](Community_537.md) (3 shared connections)
+- [Community 2](Community_2.md) (2 shared connections)
+- [Community 504](Community_504.md) (2 shared connections)
 - [Community 459](Community_459.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 319 (92%)
-- INFERRED: 28 (8%)
+- EXTRACTED: 178 (93%)
+- INFERRED: 14 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

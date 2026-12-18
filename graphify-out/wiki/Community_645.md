@@ -1,38 +1,31 @@
 # Community 645
 
-> 14 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **.cr()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **.send()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **.count()** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **pair** (1 connections)
-- **vector** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **got** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **k** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **m** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **s** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **ParentDirTime** (9 connections) — `src/io/GemdosHd.cpp`
+- **.ParentDirTime()** (2 connections) — `src/io/GemdosHd.cpp`
+- **.~ParentDirTime()** (1 connections) — `src/io/GemdosHd.cpp`
+- **.operator=()** (1 connections) — `src/io/GemdosHd.cpp`
+- **file_time_type** (1 connections)
+- **path** (1 connections)
+- **dir_** (1 connections) — `src/io/GemdosHd.cpp`
+- **ok_** (1 connections) — `src/io/GemdosHd.cpp`
+- **time_** (1 connections) — `src/io/GemdosHd.cpp`
 
 ## Relationships
 
-- [Community 797](Community_797.md) (3 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
+- [Community 118](Community_118.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_sci_framing_logic.cpp`
+- `src/io/GemdosHd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

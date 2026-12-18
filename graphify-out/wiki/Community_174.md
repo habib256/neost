@@ -1,32 +1,55 @@
 # Community 174
 
-> 9 nodes
+> 56 nodes
 
 ## Key Concepts
 
-- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
-- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
-- **.floppy()** (2 connections) — `tests/state_lost_logic.cpp`
-- **string** (2 connections)
-- **.Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
-- **.~Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
-- **vector** (1 connections)
-- **path** (1 connections)
-- **dir** (1 connections) — `tests/state_lost_logic.cpp`
+- **Spectrum512.cpp** (27 connections) — `src/util/Spectrum512.cpp`
+- **testSpectrum512()** (13 connections) — `tests/spectrum512_logic.cpp`
+- **choosePalette()** (12 connections) — `src/util/Spectrum512.cpp`
+- **convert()** (12 connections) — `src/util/Spectrum512.cpp`
+- **Candidates** (11 connections) — `src/util/Spectrum512.cpp`
+- **Rgb** (11 connections) — `src/util/Spectrum512.cpp`
+- **SlotTable** (9 connections) — `src/util/Spectrum512.hpp`
+- **Point** (9 connections) — `src/util/Spectrum512.cpp`
+- **assign()** (7 connections) — `src/util/Spectrum512.cpp`
+- **latticePoints()** (7 connections) — `src/util/Spectrum512.cpp`
+- **main()** (7 connections) — `tools/spectrum512.cpp`
+- **render()** (6 connections) — `src/util/Spectrum512.cpp`
+- **vector** (6 connections)
+- **encodeSpu()** (5 connections) — `src/util/Spectrum512.cpp`
+- **formatTable()** (5 connections) — `src/util/Spectrum512.cpp`
+- **levelColor()** (5 connections) — `src/util/Spectrum512.cpp`
+- **levelToByte()** (5 connections) — `src/util/Spectrum512.cpp`
+- **quantize()** (5 connections) — `src/util/Spectrum512.cpp`
+- **toWord()** (5 connections) — `src/util/Spectrum512.cpp`
+- **Picture** (5 connections)
+- **Picture** (4 connections) — `src/util/Spectrum512.hpp`
+- **candidates()** (4 connections) — `src/util/Spectrum512.cpp`
+- **centroids()** (4 connections) — `src/util/Spectrum512.cpp`
+- **decodeSpu()** (4 connections) — `src/util/Spectrum512.cpp`
+- **dist()** (4 connections) — `src/util/Spectrum512.cpp`
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 633](Community_633.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 405](Community_405.md) (10 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/state_lost_logic.cpp`
+- `src/util/Spectrum512.cpp`
+- `src/util/Spectrum512.hpp`
+- `tests/spectrum512_logic.cpp`
+- `tools/spectrum512.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 120 (91%)
+- INFERRED: 12 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,40 +1,31 @@
 # Community 676
 
-> 11 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **7zAlloc.c** (10 connections) — `extern/lzma/7zAlloc.c`
-- **SzFree()** (4 connections) — `extern/lzma/7zAlloc.c`
-- **SzFreeTemp()** (4 connections) — `extern/lzma/7zAlloc.c`
-- **retro_memory_status** (3 connections) — `src/libretro/libretro.h`
-- **Print_Alloc()** (3 connections) — `extern/lzma/7zAlloc.c`
-- **Print_Free()** (3 connections) — `extern/lzma/7zAlloc.c`
-- **SzAlloc()** (3 connections) — `extern/lzma/7zAlloc.c`
-- **SzAllocTemp()** (3 connections) — `extern/lzma/7zAlloc.c`
-- **7zAlloc.h** (3 connections) — `extern/lzma/7zAlloc.h`
-- **free** (3 connections) — `src/libretro/libretro.h`
-- **total** (1 connections) — `src/libretro/libretro.h`
+- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **DateTime** (2 connections)
+- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **Rtc** (1 connections)
 
 ## Relationships
 
-- [Community 74](Community_74.md) (4 shared connections)
-- [Community 101](Community_101.md) (2 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 123](Community_123.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
-- [Community 377](Community_377.md) (1 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 177](Community_177.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zAlloc.c`
-- `extern/lzma/7zAlloc.h`
-- `src/libretro/libretro.h`
+- `tests/rtc_long_elapsed_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (92%)
-- INFERRED: 2 (8%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

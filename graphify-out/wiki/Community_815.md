@@ -1,25 +1,24 @@
 # Community 815
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **ArchiveEntry** (6 connections) — `src/util/ArchiveDisks.cpp`
-- **size_t** (1 connections)
-- **index** (1 connections) — `src/util/ArchiveDisks.cpp`
-- **rel** (1 connections) — `src/util/ArchiveDisks.cpp`
+- **retro_variable** (3 connections) — `src/libretro/libretro.h`
+- **key** (1 connections) — `src/libretro/libretro.h`
+- **value** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 235](Community_235.md) (3 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/ArchiveDisks.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

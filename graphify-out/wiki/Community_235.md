@@ -1,6 +1,6 @@
 # Community 235
 
-> 23 nodes
+> 31 nodes
 
 ## Key Concepts
 
@@ -11,7 +11,9 @@
 - **extOf()** (7 connections) — `src/util/ArchiveDisks.cpp`
 - **lowerOf()** (7 connections) — `src/util/ArchiveDisks.cpp`
 - **vector** (7 connections)
+- **ArchiveEntry** (6 connections) — `src/util/ArchiveDisks.cpp`
 - **path** (6 connections)
+- **ArchiveUse** (5 connections) — `src/util/ArchiveDisks.cpp`
 - **cacheGroup()** (5 connections) — `src/util/ArchiveDisks.cpp`
 - **unpackedFloppies()** (5 connections) — `src/util/ArchiveDisks.cpp`
 - **cachedUnpackDir()** (4 connections) — `src/util/ArchiveDisks.cpp`
@@ -25,20 +27,19 @@
 - **isFloppyArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
 - **isZipArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
 - **unpackGemdosZip()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **size_t** (1 connections)
 - **uintmax_t** (1 connections)
-- **Reader** (1 connections)
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 376](Community_376.md) (6 shared connections)
-- [Community 757](Community_757.md) (6 shared connections)
-- [Community 526](Community_526.md) (4 shared connections)
-- [Community 815](Community_815.md) (3 shared connections)
-- [Community 816](Community_816.md) (2 shared connections)
+- [Community 376](Community_376.md) (7 shared connections)
+- [Community 76](Community_76.md) (4 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 633](Community_633.md) (3 shared connections)
 - [Community 166](Community_166.md) (2 shared connections)
 - [Community 405](Community_405.md) (2 shared connections)
-- [Community 633](Community_633.md) (2 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 - [Community 377](Community_377.md) (1 shared connections)
 - [Community 459](Community_459.md) (1 shared connections)
 
@@ -48,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 81 (86%)
-- INFERRED: 13 (14%)
+- EXTRACTED: 87 (87%)
+- INFERRED: 13 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 242
 
-> 28 nodes
+> 29 nodes
 
 ## Key Concepts
 
@@ -29,12 +29,12 @@
 - **efface8()** (4 connections) — `neostmegademo/spectacle.c`
 - **etoile()** (4 connections) — `neostmegademo/spectacle.c`
 - **rase()** (4 connections) — `neostmegademo/spectacle.c`
-- *... and 3 more nodes in this community*
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
 - [Community 282](Community_282.md) (8 shared connections)
-- [Community 359](Community_359.md) (5 shared connections)
+- [Community 359](Community_359.md) (4 shared connections)
 - [Community 538](Community_538.md) (2 shared connections)
 - [Community 653](Community_653.md) (1 shared connections)
 

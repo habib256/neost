@@ -1,32 +1,45 @@
 # Community 573
 
-> 9 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Timecode** (9 connections) — `src/audio/MidiTimecode.hpp`
-- **fullFrame()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **quarterFrameData()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **rateCode()** (3 connections) — `src/audio/MidiTimecode.hpp`
-- **.operator==()** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **f** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **h** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **m** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **s** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **Workstation** (10 connections) — `src/Workstation.hpp`
+- **.setNovaEnabled()** (8 connections) — `src/core/Bus.hpp`
+- **.configure()** (8 connections) — `src/Workstation.hpp`
+- **string** (1 connections)
+- **Machine** (1 connections)
+- **Options** (1 connections)
+- **clipboard** (1 connections) — `src/Workstation.hpp`
+- **ethernet** (1 connections) — `src/Workstation.hpp`
+- **hostfs** (1 connections) — `src/Workstation.hpp`
+- **hostfsWrite** (1 connections) — `src/Workstation.hpp`
+- **natfeats** (1 connections) — `src/Workstation.hpp`
+- **nova** (1 connections) — `src/Workstation.hpp`
+- **vdi** (1 connections) — `src/Workstation.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 105](Community_105.md) (3 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiTimecode.hpp`
+- `src/Workstation.hpp`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (58%)
+- INFERRED: 10 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

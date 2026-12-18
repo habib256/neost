@@ -1,6 +1,6 @@
 # Community 73
 
-> 34 nodes
+> 35 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **P** (10 connections) — `tools/make_blitter_programs.py`
 - **gen()** (8 connections) — `tools/make_blitter_programs.py`
 - **.w()** (6 connections) — `tools/make_blitter_programs.py`
+- **build()** (5 connections) — `tools/make_blitter_programs.py`
 - **edit_during_pause()** (5 connections) — `tools/make_blitter_programs.py`
 - **gen()** (5 connections) — `tools/make_blitter_programs.py`
 - **mulu_during_start()** (5 connections) — `tools/make_blitter_programs.py`
@@ -28,15 +29,15 @@
 - **gap()** (4 connections) — `tools/make_blitter_programs.py`
 - **start_then()** (4 connections) — `tools/make_blitter_programs.py`
 - **pause_at()** (3 connections) — `tools/make_blitter_programs.py`
-- **.mark()** (2 connections) — `tools/make_blitter_programs.py`
-- *... and 9 more nodes in this community*
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 696](Community_696.md) (4 shared connections)
+- [Community 696](Community_696.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
 - [Community 32](Community_32.md) (2 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
+- [Community 807](Community_807.md) (1 shared connections)
 
 ## Source Files
 
@@ -44,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 90 (86%)
+- EXTRACTED: 93 (86%)
 - INFERRED: 15 (14%)
 - AMBIGUOUS: 0 (0%)
 

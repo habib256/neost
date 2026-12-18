@@ -1,33 +1,30 @@
 # Community 710
 
-> 9 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
-- **.atcLines()** (5 connections) — `src/core/Cpu68k.hpp`
-- **busError** (1 connections) — `src/core/Cpu68k.hpp`
-- **ci** (1 connections) — `src/core/Cpu68k.hpp`
-- **fc** (1 connections) — `src/core/Cpu68k.hpp`
-- **logical** (1 connections) — `src/core/Cpu68k.hpp`
-- **modified** (1 connections) — `src/core/Cpu68k.hpp`
-- **physical** (1 connections) — `src/core/Cpu68k.hpp`
-- **wp** (1 connections) — `src/core/Cpu68k.hpp`
+- **FrameGeometry** (10 connections) — `src/core/Shifter.hpp`
+- **ah** (1 connections) — `src/core/Shifter.hpp`
+- **h** (1 connections) — `src/core/Shifter.hpp`
+- **w** (1 connections) — `src/core/Shifter.hpp`
+- **x** (1 connections) — `src/core/Shifter.hpp`
+- **y** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
-- [Community 97](Community_97.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

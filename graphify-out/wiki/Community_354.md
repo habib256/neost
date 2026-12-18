@@ -1,70 +1,57 @@
 # Community 354
 
-> 29 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **.onSerialEvent()** (27 connections) — `src/io/Scc.hpp`
-- **.receiveByte()** (17 connections) — `src/io/Scc.hpp`
-- **testSccAutoEcho()** (17 connections) — `tests/scc_auto_echo_logic.cpp`
-- **.setLoopback()** (15 connections) — `src/io/Scc.hpp`
-- **testSccRxParity()** (15 connections) — `tests/scc_rx_parity_logic.cpp`
-- **testSccExtStatus()** (14 connections) — `tests/scc_ext_status_logic.cpp`
-- **.serialize()** (13 connections) — `src/io/Scc.hpp`
-- **.setScheduler()** (12 connections) — `src/io/Scc.hpp`
-- **testSccBreakStatus()** (10 connections) — `tests/scc_break_status_logic.cpp`
-- **testSccEomReset()** (10 connections) — `tests/scc_eom_reset_logic.cpp`
-- **.setSerialSink()** (9 connections) — `src/io/Scc.hpp`
-- **.irqActive()** (8 connections) — `src/io/Scc.hpp`
-- **testSccStatusModes()** (7 connections) — `tests/scc_status_modes_logic.cpp`
-- **.BrgEchoRig()** (6 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.BrgControlRig()** (6 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.EchoClockRig()** (6 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.StopRig()** (6 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.Rig()** (6 connections) — `tests/scc_serial_logic.cpp`
-- **.localLoopbackOnly()** (5 connections) — `src/io/Scc.hpp`
-- **scc_status_modes_logic.cpp** (4 connections) — `tests/scc_status_modes_logic.cpp`
-- **dmaRequestSink_** (4 connections) — `src/io/Scc.hpp`
-- **main()** (2 connections) — `tests/scc_auto_echo_logic.cpp`
-- **main()** (2 connections) — `tests/scc_break_status_logic.cpp`
-- **main()** (2 connections) — `tests/scc_eom_reset_logic.cpp`
-- **main()** (2 connections) — `tests/scc_ext_status_logic.cpp`
-- *... and 4 more nodes in this community*
+- **.device()** (27 connections) — `src/core/NfHostFs.cpp`
+- **.xfs()** (24 connections) — `src/core/NfHostFs.cpp`
+- **.list()** (21 connections) — `src/core/NfHostFs.cpp`
+- **.ctrl()** (18 connections) — `src/core/NfHostFs.cpp`
+- **NfArgs** (16 connections)
+- **.statPath()** (13 connections) — `src/core/NfHostFs.cpp`
+- **.timestamps()** (11 connections) — `src/core/NfHostFs.cpp`
+- **.writeCookie()** (11 connections) — `src/core/NfHostFs.cpp`
+- **hostError()** (11 connections) — `src/core/NfHostFs.cpp`
+- **writeMem()** (11 connections) — `src/core/NfHostFs.cpp`
+- **.call()** (10 connections) — `src/core/NfHostFs.hpp`
+- **.writeStat()** (10 connections) — `src/core/NfHostFs.cpp`
+- **readMem()** (10 connections) — `src/core/NfHostFs.cpp`
+- **.childPath()** (9 connections) — `src/core/NfHostFs.cpp`
+- **.findChild()** (9 connections) — `src/core/NfHostFs.cpp`
+- **.init()** (9 connections) — `src/core/NfHostFs.cpp`
+- **readName()** (9 connections) — `src/core/NfHostFs.cpp`
+- **writeName()** (8 connections) — `src/core/NfHostFs.cpp`
+- **get()** (7 connections) — `src/core/NfHostFs.cpp`
+- **put()** (7 connections) — `src/core/NfHostFs.cpp`
+- **writeLong()** (7 connections) — `src/core/NfHostFs.cpp`
+- **component()** (6 connections) — `src/core/NfHostFs.cpp`
+- **cookie** (5 connections) — `src/core/NfHostFs.cpp`
+- **.releaseCookie()** (4 connections) — `src/core/NfHostFs.cpp`
+- **clamp32()** (4 connections) — `src/core/NfHostFs.cpp`
 
 ## Relationships
 
-- [Community 85](Community_85.md) (40 shared connections)
-- [Community 592](Community_592.md) (19 shared connections)
-- [Community 405](Community_405.md) (12 shared connections)
-- [Community 193](Community_193.md) (10 shared connections)
-- [Community 290](Community_290.md) (8 shared connections)
-- [Community 797](Community_797.md) (8 shared connections)
-- [Community 9](Community_9.md) (6 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 360](Community_360.md) (3 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 661](Community_661.md) (2 shared connections)
-- [Community 640](Community_640.md) (2 shared connections)
+- [Community 113](Community_113.md) (50 shared connections)
+- [Community 363](Community_363.md) (18 shared connections)
+- [Community 62](Community_62.md) (10 shared connections)
+- [Community 256](Community_256.md) (5 shared connections)
+- [Community 683](Community_683.md) (4 shared connections)
+- [Community 2](Community_2.md) (3 shared connections)
+- [Community 504](Community_504.md) (3 shared connections)
+- [Community 621](Community_621.md) (2 shared connections)
+- [Community 537](Community_537.md) (1 shared connections)
+- [Community 398](Community_398.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `tests/scc_auto_echo_logic.cpp`
-- `tests/scc_break_status_logic.cpp`
-- `tests/scc_echo_brg_config_logic.cpp`
-- `tests/scc_echo_brg_control_logic.cpp`
-- `tests/scc_echo_tx_clock_logic.cpp`
-- `tests/scc_eom_reset_logic.cpp`
-- `tests/scc_ext_status_logic.cpp`
-- `tests/scc_rx_parity_logic.cpp`
-- `tests/scc_rx_stop_logic.cpp`
-- `tests/scc_serial_logic.cpp`
-- `tests/scc_status_modes_logic.cpp`
+- `src/core/NfHostFs.cpp`
+- `src/core/NfHostFs.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 59 (33%)
-- INFERRED: 120 (67%)
+- EXTRACTED: 171 (91%)
+- INFERRED: 16 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

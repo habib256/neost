@@ -1,6 +1,6 @@
 # Community 88
 
-> 25 nodes
+> 26 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,8 @@
 - **Cursor** (11 connections) — `src/core/NfVdi.hpp`
 - **.display()** (10 connections) — `src/core/NatFeats.hpp`
 - **testNfVdi()** (7 connections) — `tests/nfvdi_logic.cpp`
-- **.reset()** (4 connections) — `src/core/NfVdi.hpp`
+- **.pixels()** (6 connections) — `src/core/NfVdi.hpp`
+- **.argb()** (3 connections) — `src/core/NfVdi.hpp`
 - **.active()** (3 connections) — `src/core/NfVdi.hpp`
 - **.width()** (3 connections) — `src/core/NfVdi.hpp`
 - **.height()** (2 connections) — `src/core/NfVdi.hpp`
@@ -28,16 +29,16 @@
 - **native_** (1 connections) — `src/core/NfVdi.hpp`
 - **open_** (1 connections) — `src/core/NfVdi.hpp`
 - **palette_** (1 connections) — `src/core/NfVdi.hpp`
-- **rendered_** (1 connections) — `src/core/NfVdi.hpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 58](Community_58.md) (10 shared connections)
+- [Community 58](Community_58.md) (8 shared connections)
 - [Community 405](Community_405.md) (3 shared connections)
-- [Community 504](Community_504.md) (2 shared connections)
+- [Community 504](Community_504.md) (3 shared connections)
 - [Community 175](Community_175.md) (1 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
+- [Community 303](Community_303.md) (1 shared connections)
 - [Community 141](Community_141.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
 
@@ -49,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 34 (69%)
-- INFERRED: 15 (31%)
+- EXTRACTED: 37 (73%)
+- INFERRED: 14 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

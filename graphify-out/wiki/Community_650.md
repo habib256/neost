@@ -1,39 +1,39 @@
 # Community 650
 
-> 13 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Ext** (14 connections) — `src/io/Fpu.hpp`
-- **.genOp()** (14 connections) — `src/io/Fpu.hpp`
-- **.dToExt()** (5 connections) — `src/io/Fpu.hpp`
-- **.romConstant()** (5 connections) — `src/io/Fpu.hpp`
-- **.setCC()** (5 connections) — `src/io/Fpu.hpp`
-- **.toE()** (5 connections) — `src/io/Fpu.hpp`
-- **.toF()** (4 connections) — `src/io/Fpu.hpp`
-- **11. FPU 68881 — opérations et conversions (actualisé le 2026-10-18)** (4 connections) — `docs/HATARI_MAPPING.md`
-- **.extToD()** (3 connections) — `src/io/Fpu.hpp`
-- **.Ext()** (1 connections) — `src/io/Fpu.hpp`
-- **man** (1 connections) — `src/io/Fpu.hpp`
-- **pad_** (1 connections) — `src/io/Fpu.hpp`
-- **se** (1 connections) — `src/io/Fpu.hpp`
+- **main()** (12 connections) — `tests/midi_ring_logic.cpp`
+- **hostileChecks()** (8 connections) — `tests/midi_ring_logic.cpp`
+- **.encode()** (6 connections) — `src/net/MidiRing.hpp`
+- **.tryPop()** (6 connections) — `src/net/MidiRing.hpp`
+- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
+- **.poll()** (5 connections) — `src/net/MidiRing.hpp`
+- **.open()** (4 connections) — `src/net/MidiRing.hpp`
+- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 153](Community_153.md) (18 shared connections)
-- [Community 435](Community_435.md) (8 shared connections)
-- [Community 15](Community_15.md) (2 shared connections)
-- [Community 197](Community_197.md) (1 shared connections)
+- [Community 176](Community_176.md) (8 shared connections)
+- [Community 196](Community_196.md) (5 shared connections)
+- [Community 141](Community_141.md) (5 shared connections)
+- [Community 680](Community_680.md) (3 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 797](Community_797.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `src/io/Fpu.hpp`
+- `src/net/MidiRing.cpp`
+- `src/net/MidiRing.hpp`
+- `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (65%)
-- INFERRED: 16 (35%)
+- EXTRACTED: 16 (43%)
+- INFERRED: 21 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

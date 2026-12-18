@@ -1,6 +1,6 @@
 # Community 24
 
-> 52 nodes
+> 50 nodes
 
 ## Key Concepts
 
@@ -20,7 +20,6 @@
 - **GmSynth::panic()** (4 connections) — `src/audio/GmSynth.cpp`
 - **.soundFont()** (4 connections) — `src/audio/GmSynth.hpp`
 - **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
-- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
 - **GmSynth::replayHeld()** (3 connections) — `src/audio/GmSynth.cpp`
 - **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
 - **string** (3 connections)
@@ -28,32 +27,32 @@
 - **GmSynth::clearEvents()** (2 connections) — `src/audio/GmSynth.cpp`
 - **.heldControl()** (2 connections) — `src/audio/GmSynth.hpp`
 - **.heldProgram()** (2 connections) — `src/audio/GmSynth.hpp`
-- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
-- *... and 27 more nodes in this community*
+- **path** (2 connections)
+- **tsf** (2 connections)
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 195](Community_195.md) (11 shared connections)
-- [Community 607](Community_607.md) (3 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
+- [Community 141](Community_141.md) (8 shared connections)
+- [Community 541](Community_541.md) (5 shared connections)
+- [Community 607](Community_607.md) (4 shared connections)
+- [Community 162](Community_162.md) (3 shared connections)
 - [Community 9](Community_9.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
 
 ## Source Files
 
 - `src/audio/GmSynth.cpp`
 - `src/audio/GmSynth.hpp`
-- `src/audio/MidiMessageParser.hpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 83 (76%)
-- INFERRED: 26 (24%)
+- EXTRACTED: 82 (77%)
+- INFERRED: 25 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

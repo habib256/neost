@@ -1,6 +1,6 @@
 # Community 3
 
-> 86 nodes
+> 102 nodes
 
 ## Key Concepts
 
@@ -8,9 +8,9 @@
 - **P** (26 connections) — `tools/make_stcpu_rom.py`
 - **run_stcpu_lines.py** (22 connections) — `tools/run_stcpu_lines.py`
 - **run_stcpu_raster.py** (21 connections) — `tools/run_stcpu_raster.py`
+- **run_gstmcu_bench.py** (19 connections) — `tools/run_gstmcu_bench.py`
 - **run_stcpu_counter.py** (18 connections) — `tools/run_stcpu_counter.py`
 - **make_stcpu_rom.py** (17 connections) — `tools/make_stcpu_rom.py`
-- **concurrent_futures** (17 connections)
 - **movebi()** (16 connections) — `tools/make_stcpu_rom.py`
 - **audit_vbl_witness.py** (16 connections) — `tools/audit_vbl_witness.py`
 - **make_stcpu_raster.py** (14 connections) — `tools/make_stcpu_raster.py`
@@ -22,28 +22,28 @@
 - **capture()** (10 connections) — `tools/run_stcpu_shifter.py`
 - **main()** (9 connections) — `tools/run_stcpu_bench.py`
 - **main()** (9 connections) — `tools/run_stcpu_raster.py`
+- **test_stcpu_driver.py** (9 connections) — `tools/test_stcpu_driver.py`
 - **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
 - **build()** (8 connections) — `tools/make_stcpu_raster.py`
 - **verdict()** (8 connections) — `tools/run_stcpu_lines.py`
 - **read_ppm()** (8 connections) — `tools/run_stcpu_raster.py`
 - **build()** (7 connections) — `tools/build_stcpu_bench.py`
 - **one()** (7 connections) — `tools/run_stcpu_raster.py`
-- **probe_frame()** (7 connections) — `tools/run_stcpu_raster.py`
-- *... and 61 more nodes in this community*
+- *... and 77 more nodes in this community*
 
 ## Relationships
 
-- [Community 32](Community_32.md) (55 shared connections)
-- [Community 38](Community_38.md) (31 shared connections)
-- [Community 696](Community_696.md) (19 shared connections)
+- [Community 38](Community_38.md) (45 shared connections)
+- [Community 32](Community_32.md) (36 shared connections)
+- [Community 696](Community_696.md) (18 shared connections)
 - [Community 557](Community_557.md) (17 shared connections)
-- [Community 244](Community_244.md) (7 shared connections)
-- [Community 42](Community_42.md) (3 shared connections)
+- [Community 672](Community_672.md) (7 shared connections)
+- [Community 42](Community_42.md) (6 shared connections)
+- [Community 327](Community_327.md) (4 shared connections)
 - [Community 565](Community_565.md) (2 shared connections)
 - [Community 252](Community_252.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
+- [Community 792](Community_792.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,6 +53,7 @@
 - `tools/make_stcpu_raster.py`
 - `tools/make_stcpu_rom.py`
 - `tools/make_stcpu_snd.py`
+- `tools/run_gstmcu_bench.py`
 - `tools/run_stcpu_bench.py`
 - `tools/run_stcpu_counter.py`
 - `tools/run_stcpu_counter_write.py`
@@ -64,7 +65,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 318 (97%)
+- EXTRACTED: 347 (97%)
 - INFERRED: 9 (3%)
 - AMBIGUOUS: 0 (0%)
 

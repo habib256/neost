@@ -1,6 +1,6 @@
 # Community 121
 
-> 74 nodes
+> 81 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **drawHeatMapWindow()** (28 connections) — `src/gui/HeatMapWindow.cpp`
 - **heatCanvas()** (27 connections) — `src/gui/HeatMapCanvas.cpp`
 - **inspector()** (24 connections) — `src/gui/HeatMapWindow.cpp`
+- **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
 - **toolbar()** (19 connections) — `src/gui/HeatMapWindow.cpp`
 - **HeatWindow** (18 connections)
 - **statusLine()** (17 connections) — `src/gui/HeatMapWindow.cpp`
@@ -28,23 +29,22 @@
 - **keyboard()** (8 connections) — `src/gui/HeatMapWindow.cpp`
 - **HeatMapWindow.hpp** (8 connections) — `src/gui/HeatMapWindow.hpp`
 - **heatRegionName()** (7 connections) — `src/gui/HeatMapCanvas.cpp`
-- **clearMap()** (7 connections) — `src/gui/HeatMapWindow.cpp`
-- *... and 49 more nodes in this community*
+- *... and 56 more nodes in this community*
 
 ## Relationships
 
-- [Community 221](Community_221.md) (23 shared connections)
-- [Community 757](Community_757.md) (20 shared connections)
+- [Community 221](Community_221.md) (24 shared connections)
+- [Community 757](Community_757.md) (15 shared connections)
 - [Community 745](Community_745.md) (7 shared connections)
+- [Community 541](Community_541.md) (7 shared connections)
 - [Community 27](Community_27.md) (7 shared connections)
 - [Community 185](Community_185.md) (6 shared connections)
 - [Community 405](Community_405.md) (6 shared connections)
+- [Community 633](Community_633.md) (6 shared connections)
 - [Community 216](Community_216.md) (5 shared connections)
-- [Community 628](Community_628.md) (5 shared connections)
-- [Community 18](Community_18.md) (5 shared connections)
-- [Community 212](Community_212.md) (3 shared connections)
-- [Community 298](Community_298.md) (2 shared connections)
-- [Community 186](Community_186.md) (2 shared connections)
+- [Community 575](Community_575.md) (4 shared connections)
+- [Community 298](Community_298.md) (3 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
 
 ## Source Files
 
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 236 (73%)
-- INFERRED: 86 (27%)
+- EXTRACTED: 256 (75%)
+- INFERRED: 86 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

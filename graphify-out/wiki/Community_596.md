@@ -1,37 +1,34 @@
 # Community 596
 
-> 14 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **arcade()** (10 connections) — `neostmegademo/caldera.c`
-- **final()** (9 connections) — `neostmegademo/caldera.c`
-- **caldera.c** (9 connections) — `neostmegademo/caldera.c`
-- **salve()** (8 connections) — `neostmegademo/caldera.c`
-- **I** (8 connections)
-- **choc()** (7 connections) — `neostmegademo/caldera.c`
-- **pilote()** (6 connections) — `neostmegademo/caldera.c`
-- **U** (5 connections)
-- **amiral()** (4 connections) — `neostmegademo/caldera.c`
-- **init()** (4 connections) — `neostmegademo/caldera.c`
-- **objet()** (4 connections) — `neostmegademo/caldera.c`
-- **patrouille()** (4 connections) — `neostmegademo/caldera.c`
-- **Pos** (4 connections)
-- **Source** (2 connections)
+- **ArchState** (13 connections) — `src/core/Cpu68k.hpp`
+- **a** (1 connections) — `src/core/Cpu68k.hpp`
+- **busClock** (1 connections) — `src/core/Cpu68k.hpp`
+- **d** (1 connections) — `src/core/Cpu68k.hpp`
+- **halted** (1 connections) — `src/core/Cpu68k.hpp`
+- **irc** (1 connections) — `src/core/Cpu68k.hpp`
+- **ird** (1 connections) — `src/core/Cpu68k.hpp`
+- **pc0** (1 connections) — `src/core/Cpu68k.hpp`
+- **sr** (1 connections) — `src/core/Cpu68k.hpp`
+- **ssp** (1 connections) — `src/core/Cpu68k.hpp`
+- **stopped** (1 connections) — `src/core/Cpu68k.hpp`
+- **usp** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 391](Community_391.md) (6 shared connections)
-- [Community 282](Community_282.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 
 ## Source Files
 
-- `neostmegademo/caldera.c`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 53
 
-> 147 nodes
+> 143 nodes
 
 ## Key Concepts
 
@@ -15,8 +15,8 @@
 - **.cmdReadHeader()** (10 connections) — `src/io/CdRom.hpp`
 - **.ready()** (10 connections) — `src/io/CdRom.hpp`
 - **.reply()** (10 connections) — `src/io/CdRom.hpp`
+- **.serialize()** (10 connections) — `src/io/CdRom.hpp`
 - **testCdRom()** (10 connections) — `tests/cdrom_logic.cpp`
-- **fuzzUsb()** (10 connections) — `tests/fuzz_devices.cpp`
 - **.cmdPlay()** (9 connections) — `src/io/CdRom.hpp`
 - **.eject()** (9 connections) — `src/io/CdRom.hpp`
 - **be16()** (9 connections) — `src/io/CdRom.cpp`
@@ -29,36 +29,35 @@
 - **.audioFrame()** (7 connections) — `src/io/CdRom.hpp`
 - **.audioLbaAt()** (7 connections) — `src/io/CdRom.hpp`
 - **.cmdModeSense()** (7 connections) — `src/io/CdRom.hpp`
-- *... and 122 more nodes in this community*
+- *... and 118 more nodes in this community*
 
 ## Relationships
 
 - [Community 129](Community_129.md) (38 shared connections)
-- [Community 548](Community_548.md) (19 shared connections)
+- [Community 548](Community_548.md) (21 shared connections)
 - [Community 64](Community_64.md) (13 shared connections)
-- [Community 405](Community_405.md) (12 shared connections)
-- [Community 292](Community_292.md) (7 shared connections)
-- [Community 189](Community_189.md) (4 shared connections)
-- [Community 45](Community_45.md) (4 shared connections)
-- [Community 628](Community_628.md) (3 shared connections)
+- [Community 292](Community_292.md) (5 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 633](Community_633.md) (3 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
 - [Community 592](Community_592.md) (2 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 189](Community_189.md) (2 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/CdImage.hpp`
 - `src/io/CdRom.cpp`
 - `src/io/CdRom.hpp`
-- `src/io/Isp1160.hpp`
 - `tests/cdrom_logic.cpp`
 - `tests/fuzz_devices.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 281 (66%)
-- INFERRED: 146 (34%)
+- EXTRACTED: 273 (66%)
+- INFERRED: 142 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

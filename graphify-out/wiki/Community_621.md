@@ -1,46 +1,34 @@
 # Community 621
 
-> 15 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **CrtParams** (22 connections) — `src/gui/CrtParams.h`
-- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
-- **barrel** (1 connections) — `src/gui/CrtParams.h`
-- **brightness** (1 connections) — `src/gui/CrtParams.h`
-- **centerLighting** (1 connections) — `src/gui/CrtParams.h`
-- **contrast** (1 connections) — `src/gui/CrtParams.h`
-- **hue** (1 connections) — `src/gui/CrtParams.h`
-- **luminanceGain** (1 connections) — `src/gui/CrtParams.h`
-- **persistence** (1 connections) — `src/gui/CrtParams.h`
-- **phosphorGamma** (1 connections) — `src/gui/CrtParams.h`
-- **saturation** (1 connections) — `src/gui/CrtParams.h`
-- **scanlines** (1 connections) — `src/gui/CrtParams.h`
-- **shadowMaskStrength** (1 connections) — `src/gui/CrtParams.h`
-- **sharpness** (1 connections) — `src/gui/CrtParams.h`
+- **HostDir** (13 connections) — `src/core/NfHostFs.win.hpp`
+- **hostReadDir()** (5 connections) — `src/core/NfHostFs.win.hpp`
+- **Entry** (3 connections) — `src/core/NfHostFs.win.hpp`
+- **hostRewindDir()** (3 connections) — `src/core/NfHostFs.win.hpp`
+- **array** (1 connections)
+- **buffer** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **cursor** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **d_name** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **fetch** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **handle** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **restart** (1 connections) — `src/core/NfHostFs.win.hpp`
 
 ## Relationships
 
-- [Community 43](Community_43.md) (3 shared connections)
-- [Community 793](Community_793.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
-- [Community 748](Community_748.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
+- [Community 62](Community_62.md) (7 shared connections)
+- [Community 354](Community_354.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtEffectStack.h`
-- `src/gui/CrtParams.h`
+- `src/core/NfHostFs.win.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (88%)
-- INFERRED: 3 (12%)
+- EXTRACTED: 18 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

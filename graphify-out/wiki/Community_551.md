@@ -1,54 +1,48 @@
 # Community 551
 
-> 19 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
-- **.tapRaw()** (7 connections) — `src/core/YM2149.hpp`
-- **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
-- **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
-- **.tick250()** (3 connections) — `src/core/YM2149.hpp`
-- **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
-- **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
-- **YM2149** (1 connections)
-- **acc_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **accN_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **dc_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **kHpfPerStep** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **kMaxStepsPerSample** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **last_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **primed_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **step_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **ym_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **MediaScan.cpp** (20 connections) — `src/io/MediaScan.cpp`
+- **areSiblingImages()** (10 connections) — `src/io/MediaScan.cpp`
+- **string** (9 connections)
+- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
+- **sameGameOtherDisk()** (7 connections) — `src/io/MediaScan.cpp`
+- **gameDisks()** (6 connections) — `src/io/MediaScan.cpp`
+- **groupLibraryDisks()** (6 connections) — `src/io/MediaScan.cpp`
+- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
+- **lowerOf()** (5 connections) — `src/io/MediaScan.cpp`
+- **diskMarker()** (4 connections) — `src/io/MediaScan.cpp`
+- **size_t** (4 connections)
+- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
+- **diskIndexToken()** (3 connections) — `src/io/MediaScan.cpp`
+- **vector** (3 connections)
 
 ## Relationships
 
-- [Community 28](Community_28.md) (3 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 381](Community_381.md) (2 shared connections)
-- [Community 628](Community_628.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 268](Community_268.md) (1 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
-- [Community 400](Community_400.md) (1 shared connections)
+- [Community 757](Community_757.md) (7 shared connections)
+- [Community 298](Community_298.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 633](Community_633.md) (2 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
+- [Community 768](Community_768.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
+- [Community 806](Community_806.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
 - [Community 51](Community_51.md) (1 shared connections)
-- [Community 797](Community_797.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/PsgAdcTap.hpp`
-- `src/core/YM2149.hpp`
+- `src/android/AndroidMenu.cpp`
+- `src/io/MediaScan.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (63%)
-- INFERRED: 16 (37%)
+- EXTRACTED: 48 (84%)
+- INFERRED: 9 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

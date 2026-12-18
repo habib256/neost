@@ -1,60 +1,61 @@
 # Community 369
 
-> 26 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **HayesModem.cpp** (37 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
-- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
-- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
-- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
-- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
-- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
-- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
-- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
-- **.out()** (7 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
-- **string** (7 connections)
-- **dial_** (6 connections) — `src/net/HayesModem.hpp`
-- **.dropIncoming()** (6 connections) — `src/net/HayesModem.hpp`
-- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
-- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
-- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
-- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
-- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
-- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
-- *... and 1 more nodes in this community*
+- **.write8()** (20 connections) — `src/core/Shifter.hpp`
+- **Refermés** (12 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.finishFrame()** (8 connections) — `src/core/Shifter.hpp`
+- **.writeShifterRes()** (8 connections) — `src/core/Shifter.hpp`
+- **2. Vidéo (GLUE, MMU, Shifter) — `Shifter.cpp`, `VideoGlue.cpp`, `VideoCounter.cpp` ↔ `video.c`, `spec512.c`** (8 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.updateGlueRes()** (7 connections) — `src/core/Shifter.hpp`
+- **Écarts ouverts** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.recordSyncWrite()** (6 connections) — `src/core/Shifter.hpp`
+- **.renderGlueFrame()** (5 connections) — `src/core/Shifter.hpp`
+- **2. Vidéo / Shifter / Glue (video.c, spec512.c, conv_st.c)** (5 connections) — `docs/HATARI_MAPPING.md`
+- **Synchronisation CPU dans Vector Rally et Obsession** (5 connections) — `docs/LIBRETRO.md`
+- **.renderLineStart()** (4 connections) — `src/core/Shifter.hpp`
+- **.writeVideoCounterByte()** (4 connections) — `src/core/Shifter.hpp`
+- **Écarts voulus — ne pas réaligner** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.lineStoppedOver()** (3 connections) — `src/core/Shifter.hpp`
+- **Cycle 8 (2026-12-05) — STE, Mega STE et WS2 : la ligne stabilisée en haute résolution seule** (3 connections) — `docs/CLOSURE_CHANTIER.md`
+- **Fin de trame du Shifter dans Vector Rally** (3 connections) — `docs/LIBRETRO.md`
+- **.restartVideoCounter()** (2 connections) — `src/core/Shifter.hpp`
+- **.read()** (2 connections) — `src/core/Shifter.hpp`
+- **.baseWritten()** (2 connections) — `src/core/Shifter.hpp`
+- **hblShorten_** (2 connections) — `src/core/Shifter.hpp`
+- **2026-11-18 — Haute résolution sur moniteur couleur : trame noire** (2 connections) — `CHANGELOG.md`
+- **Faux positifs** (2 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 56](Community_56.md) (26 shared connections)
-- [Community 467](Community_467.md) (9 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 165](Community_165.md) (4 shared connections)
-- [Community 466](Community_466.md) (4 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 196](Community_196.md) (3 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
-- [Community 608](Community_608.md) (2 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
-- [Community 680](Community_680.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
+- [Community 5](Community_5.md) (13 shared connections)
+- [Community 803](Community_803.md) (9 shared connections)
+- [Community 46](Community_46.md) (7 shared connections)
+- [Community 396](Community_396.md) (5 shared connections)
+- [Community 248](Community_248.md) (4 shared connections)
+- [Community 298](Community_298.md) (4 shared connections)
+- [Community 424](Community_424.md) (2 shared connections)
+- [Community 272](Community_272.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 155](Community_155.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `CHANGELOG.md`
+- `docs/CLOSURE_CHANTIER.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/LIBRETRO.md`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 94 (72%)
-- INFERRED: 37 (28%)
+- EXTRACTED: 31 (33%)
+- INFERRED: 62 (67%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,27 +4,27 @@
 
 ## Key Concepts
 
-- **writeStx()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **testStxDataCrcWrite()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **crc16()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **main()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **initializer_list** (1 connections)
-- **path** (1 connections)
-- **vector** (1 connections)
+- **pose()** (5 connections) — `neostmegademo/bestiaire.py`
+- **bestiaire.py** (5 connections) — `neostmegademo/bestiaire.py`
+- **animation()** (2 connections) — `neostmegademo/bestiaire.py`
+- **aile()** (1 connections) — `neostmegademo/bestiaire.py`
+- **cercle()** (1 connections) — `neostmegademo/bestiaire.py`
+- **ligne()** (1 connections) — `neostmegademo/bestiaire.py`
+- **Dessins articulés, 320 points de contour par pose, coordonnées signées.** (1 connections) — `neostmegademo/bestiaire.py`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 65](Community_65.md) (1 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_data_crc_write_logic.cpp`
+- `neostmegademo/bestiaire.py`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (91%)
-- INFERRED: 1 (9%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

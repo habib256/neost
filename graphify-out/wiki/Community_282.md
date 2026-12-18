@@ -1,6 +1,6 @@
 # Community 282
 
-> 33 nodes
+> 34 nodes
 
 ## Key Concepts
 
@@ -29,16 +29,16 @@
 - **efface()** (5 connections) — `neostmegademo/faune.h`
 - **enseigne()** (5 connections) — `neostmegademo/faune.h`
 - **mul14()** (5 connections) — `neostmegademo/faune.h`
-- *... and 8 more nodes in this community*
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
 - [Community 242](Community_242.md) (8 shared connections)
-- [Community 359](Community_359.md) (3 shared connections)
 - [Community 653](Community_653.md) (2 shared connections)
-- [Community 596](Community_596.md) (2 shared connections)
+- [Community 391](Community_391.md) (2 shared connections)
 - [Community 459](Community_459.md) (1 shared connections)
 - [Community 111](Community_111.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 

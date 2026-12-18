@@ -1,48 +1,52 @@
 # Community 363
 
-> 22 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **live** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **state_** (42 connections) — `src/core/NfHostFs.hpp`
+- **.editable()** (9 connections) — `src/core/NfHostFs.cpp`
+- **File** (8 connections) — `src/core/NfHostFs.cpp`
+- **.truncate()** (7 connections) — `src/core/NfHostFs.cpp`
+- **.State()** (1 connections) — `src/core/NfHostFs.cpp`
+- **unordered_map** (1 connections)
+- **cookies** (1 connections) — `src/core/NfHostFs.cpp`
+- **dev** (1 connections) — `src/core/NfHostFs.cpp`
+- **devDriver** (1 connections) — `src/core/NfHostFs.cpp`
+- **dirs** (1 connections) — `src/core/NfHostFs.cpp`
+- **drive** (1 connections) — `src/core/NfHostFs.cpp`
+- **address** (1 connections) — `src/core/NfHostFs.cpp`
+- **append** (1 connections) — `src/core/NfHostFs.cpp`
+- **fd** (1 connections) — `src/core/NfHostFs.cpp`
+- **node** (1 connections) — `src/core/NfHostFs.cpp`
+- **position** (1 connections) — `src/core/NfHostFs.cpp`
+- **writable** (1 connections) — `src/core/NfHostFs.cpp`
+- **files** (1 connections) — `src/core/NfHostFs.cpp`
+- **flags** (1 connections) — `src/core/NfHostFs.cpp`
+- **fs** (1 connections) — `src/core/NfHostFs.cpp`
+- **label** (1 connections) — `src/core/NfHostFs.cpp`
+- **root** (1 connections) — `src/core/NfHostFs.cpp`
+- **timezone** (1 connections) — `src/core/NfHostFs.cpp`
+- **writable** (1 connections) — `src/core/NfHostFs.cpp`
 
 ## Relationships
 
-- [Community 382](Community_382.md) (5 shared connections)
-- [Community 592](Community_592.md) (3 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 797](Community_797.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 354](Community_354.md) (18 shared connections)
+- [Community 113](Community_113.md) (14 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
+- [Community 256](Community_256.md) (2 shared connections)
+- [Community 537](Community_537.md) (1 shared connections)
+- [Community 683](Community_683.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_track_id_location_logic.cpp`
+- `src/core/NfHostFs.cpp`
+- `src/core/NfHostFs.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (77%)
-- INFERRED: 9 (23%)
+- EXTRACTED: 60 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

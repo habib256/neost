@@ -1,13 +1,12 @@
 # Community 435
 
-> 24 nodes
+> 23 nodes
 
 ## Key Concepts
 
 - **Fpu** (55 connections) — `src/io/Fpu.hpp`
 - **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
 - **.trace()** (2 connections) — `src/io/Fpu.hpp`
-- **.stateValid()** (2 connections) — `src/io/Fpu.hpp`
 - **BASE** (1 connections) — `src/io/Fpu.hpp`
 - **buf_** (1 connections) — `src/io/Fpu.hpp`
 - **bufIn_** (1 connections) — `src/io/Fpu.hpp`
@@ -31,14 +30,13 @@
 
 ## Relationships
 
-- [Community 153](Community_153.md) (19 shared connections)
-- [Community 650](Community_650.md) (8 shared connections)
+- [Community 153](Community_153.md) (25 shared connections)
+- [Community 750](Community_750.md) (3 shared connections)
 - [Community 802](Community_802.md) (2 shared connections)
 - [Community 197](Community_197.md) (2 shared connections)
-- [Community 750](Community_750.md) (1 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 53 (91%)
-- INFERRED: 5 (9%)
+- EXTRACTED: 53 (93%)
+- INFERRED: 4 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

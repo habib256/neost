@@ -1,11 +1,12 @@
 # Community 281
 
-> 25 nodes
+> 26 nodes
 
 ## Key Concepts
 
 - **run()** (26 connections) — `src/headless/Server.cpp`
 - **Server.cpp** (18 connections) — `src/headless/Server.cpp`
+- **.setJoystick()** (9 connections) — `src/io/Ikbd.hpp`
 - **Slot** (8 connections) — `src/headless/Server.cpp`
 - **.setStePadInput()** (6 connections) — `src/core/Bus.hpp`
 - **.setJoysticks()** (6 connections) — `src/core/Machine.hpp`
@@ -28,33 +29,34 @@
 - **joy1** (1 connections) — `src/headless/Server.cpp`
 - **joyKnown** (1 connections) — `src/headless/Server.cpp`
 - **used** (1 connections) — `src/headless/Server.cpp`
-- **iostream** (1 connections)
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 541](Community_541.md) (4 shared connections)
-- [Community 48](Community_48.md) (3 shared connections)
-- [Community 223](Community_223.md) (3 shared connections)
+- [Community 541](Community_541.md) (6 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 7](Community_7.md) (4 shared connections)
+- [Community 303](Community_303.md) (3 shared connections)
 - [Community 352](Community_352.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 424](Community_424.md) (2 shared connections)
 - [Community 14](Community_14.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
-- [Community 196](Community_196.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
+- [Community 633](Community_633.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 
 ## Source Files
 
 - `src/core/Bus.hpp`
 - `src/core/Machine.hpp`
 - `src/headless/Server.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (62%)
-- INFERRED: 29 (38%)
+- EXTRACTED: 49 (59%)
+- INFERRED: 34 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

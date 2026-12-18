@@ -1,31 +1,27 @@
 # Community 736
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **ZipMember** (12 connections) — `src/util/Archive.hpp`
-- **.directory()** (1 connections) — `src/util/Archive.hpp`
-- **compressedSize** (1 connections) — `src/util/Archive.hpp`
-- **crc** (1 connections) — `src/util/Archive.hpp`
-- **localHeader** (1 connections) — `src/util/Archive.hpp`
-- **method** (1 connections) — `src/util/Archive.hpp`
-- **name** (1 connections) — `src/util/Archive.hpp`
-- **size** (1 connections) — `src/util/Archive.hpp`
+- **Options** (6 connections) — `src/util/Spectrum512.hpp`
+- **calm** (1 connections) — `src/util/Spectrum512.hpp`
+- **dither** (1 connections) — `src/util/Spectrum512.hpp`
+- **effort** (1 connections) — `src/util/Spectrum512.hpp`
+- **flat** (1 connections) — `src/util/Spectrum512.hpp`
+- **keep** (1 connections) — `src/util/Spectrum512.hpp`
 
 ## Relationships
 
-- [Community 166](Community_166.md) (2 shared connections)
-- [Community 376](Community_376.md) (2 shared connections)
-- [Community 377](Community_377.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Archive.hpp`
+- `src/util/Spectrum512.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

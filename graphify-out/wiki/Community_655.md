@@ -1,44 +1,31 @@
 # Community 655
 
-> 13 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **.write()** (11 connections) — `src/io/FalconNvram.hpp`
-- **.read()** (8 connections) — `src/io/FalconNvram.hpp`
-- **.internal()** (7 connections) — `src/io/FalconNvram.hpp`
-- **.userCopy()** (7 connections) — `src/io/FalconNvram.hpp`
-- **Rtc** (7 connections)
-- **.setInternal()** (6 connections) — `src/io/FalconNvram.hpp`
-- **DateTime** (5 connections)
-- **.rdFalconNvram()** (4 connections) — `src/core/Bus.hpp`
-- **.wrFalconNvram()** (4 connections) — `src/core/Bus.hpp`
-- **.restartSecond()** (3 connections) — `src/io/Rtc.hpp`
-- **.select()** (3 connections) — `src/io/FalconNvram.hpp`
-- **.secondCycles()** (3 connections) — `src/io/Rtc.hpp`
-- **.running()** (2 connections) — `src/io/FalconNvram.hpp`
+- **Panel** (10 connections) — `src/gui/Panels.hpp`
+- **App** (1 connections) — `src/gui/Panels.hpp`
+- **group** (1 connections) — `src/gui/Panels.hpp`
+- **icon** (1 connections) — `src/gui/Panels.hpp`
+- **id** (1 connections) — `src/gui/Panels.hpp`
+- **label** (1 connections) — `src/gui/Panels.hpp`
+- **tip** (1 connections) — `src/gui/Panels.hpp`
+- **window** (1 connections) — `src/gui/Panels.hpp`
 
 ## Relationships
 
-- [Community 609](Community_609.md) (9 shared connections)
-- [Community 116](Community_116.md) (7 shared connections)
-- [Community 177](Community_177.md) (7 shared connections)
-- [Community 592](Community_592.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 268](Community_268.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/FalconNvram.hpp`
-- `src/io/Rtc.hpp`
+- `src/gui/Panels.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (61%)
-- INFERRED: 20 (39%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

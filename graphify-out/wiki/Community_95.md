@@ -1,6 +1,6 @@
 # Community 95
 
-> 89 nodes
+> 87 nodes
 
 ## Key Concepts
 
@@ -14,7 +14,6 @@
 - **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
 - **function** (5 connections)
 - **.ctz64()** (4 connections) — `src/core/Scheduler.hpp`
-- **.runBlitterTo()** (4 connections) — `src/core/Scheduler.hpp`
 - **3.1 Ordonnanceur — du balayage linéaire au minimum tenu à jour** (4 connections) — `docs/PERFORMANCE.md`
 - **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
 - **Super Hang-On : le vrai coupable était `MFP_UpdateTimers` — que j'avais porté puis retiré le matin même (2026-09-02)** (3 connections) — `CHANGELOG.md`
@@ -27,23 +26,24 @@
 - **liveClock_** (2 connections) — `src/core/Scheduler.hpp`
 - **rollCb_** (2 connections) — `src/core/Scheduler.hpp`
 - **SRC_COUNT** (2 connections) — `src/core/Scheduler.hpp`
-- **A42 soldé : l'élection de l'IRQ MFP voit enfin tout le lot de dispatch (2026-09-03)** (2 connections) — `CHANGELOG.md`
 - **.Scheduler()** (1 connections) — `src/core/Scheduler.hpp`
-- *... and 64 more nodes in this community*
+- **array** (1 connections)
+- **armed_** (1 connections) — `src/core/Scheduler.hpp`
+- *... and 62 more nodes in this community*
 
 ## Relationships
 
-- [Community 592](Community_592.md) (21 shared connections)
-- [Community 6](Community_6.md) (17 shared connections)
+- [Community 592](Community_592.md) (19 shared connections)
+- [Community 424](Community_424.md) (14 shared connections)
 - [Community 797](Community_797.md) (6 shared connections)
-- [Community 71](Community_71.md) (4 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 71](Community_71.md) (5 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
 - [Community 140](Community_140.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
+- [Community 163](Community_163.md) (2 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
+- [Community 303](Community_303.md) (1 shared connections)
 - [Community 128](Community_128.md) (1 shared connections)
 
 ## Source Files
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 135 (84%)
-- INFERRED: 25 (16%)
+- EXTRACTED: 133 (85%)
+- INFERRED: 23 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

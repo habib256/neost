@@ -1,6 +1,6 @@
 # Community 133
 
-> 183 nodes
+> 171 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **.write8()** (16 connections) — `src/core/Crossbar.hpp`
 - **.dspRecvStart()** (14 connections) — `src/core/Crossbar.hpp`
 - **.deliver()** (13 connections) — `src/core/Crossbar.hpp`
+- **.runTo()** (13 connections) — `src/core/Crossbar.hpp`
 - **crossbarView()** (13 connections) — `src/core/DebugReport.cpp`
 - **.processSlot()** (12 connections) — `src/core/Crossbar.hpp`
 - **.event()** (12 connections) — `src/core/FalconTrace.hpp`
@@ -28,23 +29,22 @@
 - **.recordWord()** (7 connections) — `src/core/Crossbar.hpp`
 - **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
 - **.ssiTransmit()** (7 connections) — `src/io/Dsp56001.hpp`
-- **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
-- *... and 158 more nodes in this community*
+- *... and 146 more nodes in this community*
 
 ## Relationships
 
-- [Community 179](Community_179.md) (8 shared connections)
-- [Community 448](Community_448.md) (8 shared connections)
-- [Community 128](Community_128.md) (8 shared connections)
-- [Community 405](Community_405.md) (7 shared connections)
+- [Community 128](Community_128.md) (10 shared connections)
+- [Community 179](Community_179.md) (9 shared connections)
 - [Community 292](Community_292.md) (7 shared connections)
 - [Community 14](Community_14.md) (7 shared connections)
-- [Community 163](Community_163.md) (6 shared connections)
-- [Community 628](Community_628.md) (4 shared connections)
-- [Community 13](Community_13.md) (4 shared connections)
+- [Community 163](Community_163.md) (7 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 233](Community_233.md) (5 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 401](Community_401.md) (4 shared connections)
 - [Community 138](Community_138.md) (4 shared connections)
+- [Community 218](Community_218.md) (4 shared connections)
 - [Community 172](Community_172.md) (4 shared connections)
-- [Community 630](Community_630.md) (3 shared connections)
 
 ## Source Files
 
@@ -57,11 +57,12 @@
 - `src/core/DebugReport.cpp`
 - `src/core/FalconTrace.hpp`
 - `src/io/Dsp56001.hpp`
+- `tests/crossbar_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 302 (62%)
-- INFERRED: 182 (38%)
+- EXTRACTED: 294 (61%)
+- INFERRED: 188 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

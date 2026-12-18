@@ -1,17 +1,21 @@
 # Community 248
 
-> 33 nodes
+> 37 nodes
 
 ## Key Concepts
 
 - **VideoCounter** (38 connections) — `src/core/Shifter.hpp`
+- **Shifter::writeVideoCounterByte()** (12 connections) — `src/core/VideoCounter.cpp`
 - **Shifter::reset()** (8 connections) — `src/core/Shifter.cpp`
 - **PixelFeed** (6 connections) — `src/core/Shifter.hpp`
 - **WriteMode** (5 connections) — `src/core/Shifter.hpp`
 - **Splice** (3 connections) — `src/core/Shifter.hpp`
+- **.beamLineActive()** (3 connections) — `src/core/Shifter.hpp`
+- **.commitLinesBeforeBeam()** (3 connections) — `src/core/Shifter.hpp`
 - **Shifter::restartVideoCounter()** (3 connections) — `src/core/VideoCounter.cpp`
 - **.applyWrite()** (3 connections) — `src/core/Shifter.hpp`
 - **array** (3 connections)
+- **.addSplice()** (2 connections) — `src/core/Shifter.hpp`
 - **.clearPendingWrites()** (2 connections) — `src/core/Shifter.hpp`
 - **.clearStopInc()** (2 connections) — `src/core/Shifter.hpp`
 - **.resetAll()** (2 connections) — `src/core/Shifter.hpp`
@@ -25,22 +29,18 @@
 - **frameBase** (1 connections) — `src/core/Shifter.hpp`
 - **kAddrMask** (1 connections) — `src/core/Shifter.hpp`
 - **kMaxSplices** (1 connections) — `src/core/Shifter.hpp`
-- **lineBase** (1 connections) — `src/core/Shifter.hpp`
-- **lineY** (1 connections) — `src/core/Shifter.hpp`
-- **restartBase** (1 connections) — `src/core/Shifter.hpp`
-- **restartLine** (1 connections) — `src/core/Shifter.hpp`
-- *... and 8 more nodes in this community*
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 803](Community_803.md) (10 shared connections)
-- [Community 46](Community_46.md) (6 shared connections)
-- [Community 5](Community_5.md) (5 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
+- [Community 5](Community_5.md) (9 shared connections)
+- [Community 803](Community_803.md) (8 shared connections)
+- [Community 46](Community_46.md) (7 shared connections)
+- [Community 319](Community_319.md) (4 shared connections)
+- [Community 369](Community_369.md) (4 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
 - [Community 219](Community_219.md) (1 shared connections)
-- [Community 396](Community_396.md) (1 shared connections)
 - [Community 502](Community_502.md) (1 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 52 (83%)
-- INFERRED: 11 (17%)
+- EXTRACTED: 61 (79%)
+- INFERRED: 16 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

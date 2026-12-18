@@ -1,29 +1,27 @@
 # Community 807
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
-- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
-- **Machine** (2 connections)
-- **unique_ptr** (1 connections)
+- **case_mouse_source_tuning()** (5 connections) — `tools/run_libretro.py`
+- **move()** (3 connections) — `tools/run_libretro.py`
+- **cursor()** (2 connections) — `tools/run_libretro.py`
+- **Mesure le mouvement reçu par GEM sur les deux manettes et la souris hôte.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 633](Community_633.md) (3 shared connections)
-- [Community 153](Community_153.md) (2 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
+- [Community 73](Community_73.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/cpu_glue_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (86%)
+- INFERRED: 1 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

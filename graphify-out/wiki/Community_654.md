@@ -1,26 +1,34 @@
 # Community 654
 
-> 4 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **retro_vfs_authorized_location** (4 connections) — `src/libretro/libretro.h`
-- **flags** (1 connections) — `src/libretro/libretro.h`
-- **label** (1 connections) — `src/libretro/libretro.h`
-- **path** (1 connections) — `src/libretro/libretro.h`
+- **cpu_stop_irq_logic.cpp** (10 connections) — `tests/cpu_stop_irq_logic.cpp`
+- **Result** (5 connections) — `tests/cpu_stop_irq_logic.cpp`
+- **runProbe()** (4 connections) — `tests/cpu_stop_irq_logic.cpp`
+- **probeRom()** (3 connections) — `tests/cpu_stop_irq_logic.cpp`
+- **testCpuStopIrq()** (3 connections) — `tests/cpu_stop_irq_logic.cpp`
+- **array** (1 connections)
+- **vector** (1 connections)
+- **data** (1 connections) — `tests/cpu_stop_irq_logic.cpp`
+- **halted** (1 connections) — `tests/cpu_stop_irq_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 633](Community_633.md) (2 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/cpu_stop_irq_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

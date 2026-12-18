@@ -1,51 +1,68 @@
 # Community 233
 
-> 24 nodes
+> 39 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
-- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
-- **Blitter** (2 connections)
-- **Bus** (2 connections)
-- **Cpu68k** (2 connections)
-- **Scheduler** (2 connections)
-- **Mfp** (1 connections)
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeBeforeService** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **.reset()** (70 connections) — `src/core/Machine.hpp`
+- **.hardReset()** (60 connections) — `src/core/Machine.hpp`
+- **bus030_logic.cpp** (21 connections) — `tests/bus030_logic.cpp`
+- **stepTimes()** (19 connections) — `tests/bus030_logic.cpp`
+- **testBus030Cycles()** (18 connections) — `tests/bus030_logic.cpp`
+- **romWith()** (17 connections) — `tests/bus030_logic.cpp`
+- **.setTtRamSize()** (16 connections) — `src/core/Machine.hpp`
+- **expect()** (15 connections) — `tests/bus030_logic.cpp`
+- **testFalconDspStreamResume()** (12 connections) — `tests/bus030_logic.cpp`
+- **testFalconMoveCache()** (11 connections) — `tests/bus030_logic.cpp`
+- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (11 connections) — `docs/IMPLEMENTED.md`
+- **testTtSubroutineStack()** (10 connections) — `tests/bus030_logic.cpp`
+- **testFalconDspWordRead()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFieaCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFullFormatCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconOperands()** (9 connections) — `tests/bus030_logic.cpp`
+- **testTtImmediateRegister()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalcon()** (8 connections) — `tests/bus030_logic.cpp`
+- **testFalconCacheCase()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTt()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTtCompareDisplacement()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTtMovepStRam()** (8 connections) — `tests/bus030_logic.cpp`
+- **.resetNova()** (7 connections) — `src/core/Bus.hpp`
+- **testFalconDspWordWrite()** (7 connections) — `tests/bus030_logic.cpp`
+- **9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 797](Community_797.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 10](Community_10.md) (33 shared connections)
+- [Community 9](Community_9.md) (16 shared connections)
+- [Community 27](Community_27.md) (11 shared connections)
+- [Community 541](Community_541.md) (8 shared connections)
+- [Community 592](Community_592.md) (8 shared connections)
+- [Community 136](Community_136.md) (8 shared connections)
+- [Community 85](Community_85.md) (5 shared connections)
+- [Community 797](Community_797.md) (5 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
+- [Community 424](Community_424.md) (5 shared connections)
+- [Community 133](Community_133.md) (5 shared connections)
 
 ## Source Files
 
-- `tests/blitter_rmw_logic.cpp`
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
+- `extern/moira/NEOST_VENDOR.md`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/io/Nova.hpp`
+- `src/io/Scc.hpp`
+- `src/io/Scu.hpp`
+- `tests/bus030_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 114 (37%)
+- INFERRED: 192 (63%)
 - AMBIGUOUS: 0 (0%)
 
 ---

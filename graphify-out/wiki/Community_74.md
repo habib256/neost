@@ -1,10 +1,9 @@
 # Community 74
 
-> 25 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **ISzAllocPtr** (33 connections) — `extern/lzma/7zTypes.h`
 - **LzmaDec.c** (19 connections) — `extern/lzma/LzmaDec.c`
 - **CLzmaDec** (13 connections)
 - **LzmaDec_Allocate()** (10 connections) — `extern/lzma/LzmaDec.c`
@@ -32,27 +31,22 @@
 
 ## Relationships
 
-- [Community 228](Community_228.md) (13 shared connections)
-- [Community 285](Community_285.md) (9 shared connections)
-- [Community 419](Community_419.md) (7 shared connections)
-- [Community 442](Community_442.md) (6 shared connections)
-- [Community 676](Community_676.md) (4 shared connections)
-- [Community 305](Community_305.md) (3 shared connections)
-- [Community 724](Community_724.md) (2 shared connections)
+- [Community 228](Community_228.md) (9 shared connections)
+- [Community 285](Community_285.md) (7 shared connections)
+- [Community 164](Community_164.md) (6 shared connections)
+- [Community 419](Community_419.md) (4 shared connections)
 - [Community 263](Community_263.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
 - [Community 101](Community_101.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zTypes.h`
 - `extern/lzma/LzmaDec.c`
 
 ## Audit Trail
 
-- EXTRACTED: 107 (94%)
-- INFERRED: 7 (6%)
+- EXTRACTED: 81 (92%)
+- INFERRED: 7 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

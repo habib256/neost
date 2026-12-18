@@ -1,73 +1,69 @@
 # Community 628
 
-> 95 nodes
+> 72 nodes
 
 ## Key Concepts
 
-- **main_android.cpp** (62 connections) — `src/android/main_android.cpp`
-- **.machineType()** (57 connections) — `src/core/Machine.hpp`
 - **main()** (56 connections) — `src/android/main_android.cpp`
-- **TtScsi** (39 connections) — `src/io/TtScsi.hpp`
-- **Machine::wireCrossbar()** (23 connections) — `src/core/Machine.cpp`
+- **2026-12-04 — TT030 et Falcon030 : restes des lots** (19 connections) — `CHANGELOG.md`
 - **switchRom()** (16 connections) — `src/android/main_android.cpp`
+- **string** (14 connections)
 - **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
+- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
 - **string** (12 connections)
-- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
-- **.mount()** (11 connections) — `src/io/TtScsi.hpp`
 - **applyDrives()** (11 connections) — `src/android/main_android.cpp`
 - **.cdRomId()** (10 connections) — `src/io/Ncr5380.hpp`
-- **.cdRom()** (9 connections) — `src/io/FalconIde.hpp`
+- **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
+- **.changeScsiCdRom()** (9 connections) — `src/core/Machine.hpp`
 - **prepareData()** (9 connections) — `src/android/main_android.cpp`
+- **Types de machine & mémoire** (9 connections) — `docs/IMPLEMENTED.md`
+- **.connectScsiCdRom()** (8 connections) — `src/core/Machine.hpp`
 - **applyOutput()** (8 connections) — `src/android/main_android.cpp`
 - **loadDongles()** (8 connections) — `src/android/main_android.cpp`
 - **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
+- **printerApply()** (8 connections) — `src/gui/PrinterWindow.cpp`
+- **neost_insert_cd()** (8 connections) — `src/web/main_web.cpp`
 - **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
-- **.Tt()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.isCdRom()** (7 connections) — `src/io/FalconIde.hpp`
 - **.cdAudioRouteNamed()** (7 connections) — `src/core/Machine.hpp`
+- **.connectIdeCdRom()** (7 connections) — `src/core/Machine.hpp`
 - **.setFalconOutput()** (7 connections) — `src/core/Machine.hpp`
-- **Machine::wireCdRoms()** (7 connections) — `src/core/Machine.cpp`
 - **currentDongles()** (7 connections) — `src/android/main_android.cpp`
-- *... and 70 more nodes in this community*
+- **Machine** (7 connections)
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (23 shared connections)
-- [Community 10](Community_10.md) (18 shared connections)
-- [Community 757](Community_757.md) (17 shared connections)
-- [Community 548](Community_548.md) (13 shared connections)
-- [Community 47](Community_47.md) (11 shared connections)
-- [Community 405](Community_405.md) (11 shared connections)
-- [Community 172](Community_172.md) (11 shared connections)
-- [Community 51](Community_51.md) (11 shared connections)
-- [Community 76](Community_76.md) (10 shared connections)
-- [Community 820](Community_820.md) (9 shared connections)
-- [Community 20](Community_20.md) (6 shared connections)
-- [Community 64](Community_64.md) (6 shared connections)
+- [Community 541](Community_541.md) (36 shared connections)
+- [Community 757](Community_757.md) (33 shared connections)
+- [Community 10](Community_10.md) (31 shared connections)
+- [Community 820](Community_820.md) (8 shared connections)
+- [Community 48](Community_48.md) (6 shared connections)
+- [Community 47](Community_47.md) (6 shared connections)
+- [Community 40](Community_40.md) (3 shared connections)
+- [Community 64](Community_64.md) (3 shared connections)
+- [Community 548](Community_548.md) (3 shared connections)
+- [Community 172](Community_172.md) (3 shared connections)
+- [Community 499](Community_499.md) (3 shared connections)
+- [Community 183](Community_183.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
 - `src/android/main_android.cpp`
-- `src/core/Crossbar.hpp`
-- `src/core/DebugReport.cpp`
-- `src/core/Machine.cpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/Machine.hpp`
+- `src/core/VideoGlue.hpp`
 - `src/gui/App.cpp`
-- `src/io/CdRom.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/Ncr5380.cpp`
+- `src/gui/PrinterWindow.cpp`
 - `src/io/Ncr5380.hpp`
-- `src/io/TtScsi.cpp`
-- `src/io/TtScsi.hpp`
-- `tests/tt_scsi_overlay_logic.cpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 236 (53%)
-- INFERRED: 209 (47%)
+- EXTRACTED: 175 (56%)
+- INFERRED: 140 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

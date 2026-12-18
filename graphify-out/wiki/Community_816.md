@@ -1,25 +1,24 @@
 # Community 816
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **ArchiveUse** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **DetectMedia** (1 connections) — `src/util/ArchiveDisks.cpp`
-- **Floppies** (1 connections) — `src/util/ArchiveDisks.cpp`
-- **GemdosZip** (1 connections) — `src/util/ArchiveDisks.cpp`
+- **Checks** (3 connections) — `tests/spectrum512_logic.cpp`
+- **.that()** (1 connections) — `tests/spectrum512_logic.cpp`
+- **failures** (1 connections) — `tests/spectrum512_logic.cpp`
 
 ## Relationships
 
-- [Community 235](Community_235.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/ArchiveDisks.cpp`
+- `tests/spectrum512_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

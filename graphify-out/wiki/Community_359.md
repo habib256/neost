@@ -4,7 +4,6 @@
 
 ## Key Concepts
 
-- **Point** (11 connections) — `src/core/NfVdi.cpp`
 - **cube.c** (9 connections) — `neostmegademo/cube.c`
 - **bille()** (7 connections) — `neostmegademo/cube.c`
 - **cube()** (7 connections) — `neostmegademo/cube.c`
@@ -21,30 +20,29 @@
 - **sprite.h** (3 connections) — `neostmegademo/sprite.h`
 - **Bille** (2 connections)
 - **U** (2 connections)
+- **Point** (1 connections)
 - **I** (1 connections)
+- **Point** (1 connections)
 - **U** (1 connections)
 - **I** (1 connections)
+- **Point** (1 connections)
 - **U** (1 connections)
-- **x** (1 connections) — `src/core/NfVdi.cpp`
-- **y** (1 connections) — `src/core/NfVdi.cpp`
 
 ## Relationships
 
-- [Community 242](Community_242.md) (5 shared connections)
-- [Community 58](Community_58.md) (3 shared connections)
-- [Community 282](Community_282.md) (3 shared connections)
+- [Community 242](Community_242.md) (4 shared connections)
+- [Community 282](Community_282.md) (1 shared connections)
 
 ## Source Files
 
 - `neostmegademo/cube.c`
 - `neostmegademo/ligne.h`
 - `neostmegademo/sprite.h`
-- `src/core/NfVdi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 51 (91%)
-- INFERRED: 5 (9%)
+- EXTRACTED: 43 (90%)
+- INFERRED: 5 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

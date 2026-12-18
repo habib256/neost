@@ -1,6 +1,6 @@
 # Community 350
 
-> 30 nodes
+> 31 nodes
 
 ## Key Concepts
 
@@ -18,6 +18,7 @@
 - **W()** (3 connections) — `tools/run_libretro.py`
 - **readback_mismatches()** (3 connections) — `tools/run_libretro.py`
 - **build()** (3 connections) — `tools/run_libretro.py`
+- **build()** (2 connections) — `tools/run_libretro.py`
 - **pcrel()** (2 connections) — `tools/run_libretro.py`
 - **check()** (2 connections) — `tools/run_libretro.py`
 - **create_write()** (2 connections) — `tools/run_libretro.py`
@@ -28,14 +29,13 @@
 - **Sans fin : écrit le compteur d7 dans « CNT », deux Vsync, le relit ; un écart…** (1 connections) — `tools/run_libretro.py`
 - **`rounds` fois, un appel par trame : Dcreate(D), Fcreate(D\\F) + Fwrite +…** (1 connections) — `tools/run_libretro.py`
 - **Anticipation, retour arrière : les écritures des trames défaites sur C: le sont…** (1 connections) — `tools/run_libretro.py`
-- **Comme append_prg, sur chacun des fichiers `names` à chaque trame (« A »×4, « B…** (1 connections) — `tools/run_libretro.py`
-- *... and 5 more nodes in this community*
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
 - [Community 646](Community_646.md) (15 shared connections)
 - [Community 23](Community_23.md) (6 shared connections)
-- [Community 100](Community_100.md) (4 shared connections)
+- [Community 65](Community_65.md) (4 shared connections)
 - [Community 696](Community_696.md) (1 shared connections)
 - [Community 61](Community_61.md) (1 shared connections)
 
@@ -45,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 54 (86%)
-- INFERRED: 9 (14%)
+- EXTRACTED: 54 (84%)
+- INFERRED: 10 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,48 +1,39 @@
 # Community 333
 
-> 41 nodes
+> 18 nodes
 
 ## Key Concepts
 
 - **GemdosContent** (27 connections) — `src/io/GemdosContent.hpp`
-- **GemdosContent.cpp** (22 connections) — `src/io/GemdosContent.cpp`
-- **.hash()** (12 connections) — `src/io/GemdosContent.hpp`
 - **string** (10 connections)
-- **Reader** (9 connections) — `src/io/GemdosContent.cpp`
-- **.readAll()** (9 connections) — `src/io/GemdosContent.hpp`
 - **.metaOf()** (6 connections) — `src/io/GemdosContent.hpp`
-- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
 - **.saw()** (5 connections) — `src/io/GemdosContent.hpp`
 - **.wrote()** (5 connections) — `src/io/GemdosContent.hpp`
-- **blockHash()** (5 connections) — `src/io/GemdosContent.cpp`
 - **.firstNotice()** (4 connections) — `src/io/GemdosContent.hpp`
 - **.seen()** (4 connections) — `src/io/GemdosContent.hpp`
-- **.at()** (4 connections) — `src/io/GemdosContent.cpp`
 - **GemdosContent::GuestEdit::GuestEdit()** (4 connections) — `src/io/GemdosContent.cpp`
-- **FILE** (4 connections)
 - **file** (4 connections) — `src/io/CdImage.hpp`
-- **.Reader()** (3 connections) — `src/io/GemdosContent.cpp`
-- **.ok()** (3 connections) — `src/io/GemdosContent.cpp`
-- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
 - **blocksFor()** (3 connections) — `src/io/GemdosContent.cpp`
-- **mix()** (3 connections) — `src/io/GemdosContent.cpp`
-- **size_t** (3 connections)
-- **string** (3 connections)
-- **.bytesRead()** (2 connections) — `src/io/GemdosContent.hpp`
-- *... and 16 more nodes in this community*
+- **GemdosContent::replacedAll()** (2 connections) — `src/io/GemdosContent.cpp`
+- **.replacedAll()** (1 connections) — `src/io/GemdosContent.hpp`
+- **map** (1 connections)
+- **size_t** (1 connections)
+- **clock_** (1 connections) — `src/io/GemdosContent.hpp`
+- **files_** (1 connections) — `src/io/GemdosContent.hpp`
+- **kMaxContents** (1 connections) — `src/io/GemdosContent.hpp`
+- **kMaxFiles** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 410](Community_410.md) (5 shared connections)
-- [Community 430](Community_430.md) (5 shared connections)
-- [Community 558](Community_558.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
+- [Community 526](Community_526.md) (8 shared connections)
+- [Community 633](Community_633.md) (8 shared connections)
+- [Community 579](Community_579.md) (4 shared connections)
+- [Community 410](Community_410.md) (4 shared connections)
+- [Community 118](Community_118.md) (3 shared connections)
+- [Community 656](Community_656.md) (2 shared connections)
 - [Community 17](Community_17.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 - [Community 705](Community_705.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
 - [Community 129](Community_129.md) (1 shared connections)
 
 ## Source Files
@@ -53,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 89 (87%)
-- INFERRED: 13 (13%)
+- EXTRACTED: 48 (84%)
+- INFERRED: 9 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---
