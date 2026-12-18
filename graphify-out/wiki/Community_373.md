@@ -1,47 +1,53 @@
 # Community 373
 
-> 20 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **run_fx68k_bench.py** (22 connections) — `tools/run_fx68k_bench.py`
-- **main()** (14 connections) — `tools/run_fx68k_bench.py`
-- **build()** (8 connections) — `tools/make_fx68k_programs.py`
-- **ipl_sweep()** (7 connections) — `tools/run_fx68k_bench.py`
-- **compare()** (5 connections) — `tools/run_fx68k_bench.py`
-- **run_one()** (5 connections) — `tools/run_fx68k_bench.py`
-- **build_fx68k()** (4 connections) — `tools/run_fx68k_bench.py`
-- **parse()** (4 connections) — `tools/run_fx68k_bench.py`
-- **main()** (3 connections) — `tools/make_fx68k_programs.py`
-- **first_frame_write()** (3 connections) — `tools/run_fx68k_bench.py`
-- **cut()** (2 connections) — `tools/run_fx68k_bench.py`
-- **fmt()** (2 connections) — `tools/run_fx68k_bench.py`
-- **need_rebuild()** (2 connections) — `tools/run_fx68k_bench.py`
-- **signature()** (2 connections) — `tools/run_fx68k_bench.py`
-- **skip()** (2 connections) — `tools/run_fx68k_bench.py`
-- **variants()** (2 connections) — `tools/run_fx68k_bench.py`
-- **Path** (2 connections)
-- **Même suite d'accès, puis mêmes INTERVALLES entre accès consécutifs. Comparer…** (1 connections) — `tools/run_fx68k_bench.py`
-- **(PC empilé, date de la 1re écriture de trame), la date étant relative au 1er…** (1 connections) — `tools/run_fx68k_bench.py`
-- **Pour chaque instant T de montée de la broche : quelle frontière prend l'IRQ,…** (1 connections) — `tools/run_fx68k_bench.py`
+- **HLine** (21 connections) — `src/core/Videl.hpp`
+- **Timing** (21 connections) — `src/core/Videl.hpp`
+- **.divider()** (6 connections) — `src/core/Videl.hpp`
+- **.baseHz()** (4 connections) — `src/core/Videl.hpp`
+- **Videl::layout()** (4 connections) — `src/core/Videl.cpp`
+- **Layout** (1 connections)
+- **clk25** (1 connections) — `src/core/Videl.hpp`
+- **cpp** (1 connections) — `src/core/Videl.hpp`
+- **cycles** (1 connections) — `src/core/Videl.hpp`
+- **div** (1 connections) — `src/core/Videl.hpp`
+- **half** (1 connections) — `src/core/Videl.hpp`
+- **hbb** (1 connections) — `src/core/Videl.hpp`
+- **hbe** (1 connections) — `src/core/Videl.hpp`
+- **len** (1 connections) — `src/core/Videl.hpp`
+- **start** (1 connections) — `src/core/Videl.hpp`
+- **uc** (1 connections) — `src/core/Videl.hpp`
+- **units** (1 connections) — `src/core/Videl.hpp`
+- **valid** (1 connections) — `src/core/Videl.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/Videl.hpp`
+- **dbl** (1 connections) — `src/core/Videl.hpp`
+- **displayLines** (1 connections) — `src/core/Videl.hpp`
+- **dispStartLine** (1 connections) — `src/core/Videl.hpp`
+- **fieldHz** (1 connections) — `src/core/Videl.hpp`
+- **halfLines** (1 connections) — `src/core/Videl.hpp`
+- **interlace** (1 connections) — `src/core/Videl.hpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 107](Community_107.md) (6 shared connections)
-- [Community 32](Community_32.md) (5 shared connections)
-- [Community 672](Community_672.md) (4 shared connections)
-- [Community 42](Community_42.md) (3 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
+- [Community 127](Community_127.md) (7 shared connections)
+- [Community 82](Community_82.md) (6 shared connections)
+- [Community 316](Community_316.md) (1 shared connections)
+- [Community 170](Community_170.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_fx68k_programs.py`
-- `tools/run_fx68k_bench.py`
+- `src/core/Videl.cpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 56 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 41 (82%)
+- INFERRED: 9 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

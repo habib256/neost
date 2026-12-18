@@ -1,39 +1,65 @@
 # Community 474
 
-> 11 nodes
+> 58 nodes
 
 ## Key Concepts
 
-- **Checksummer** (6 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **Moira — copie vendorisée (fork NeoST)** (42 connections) — `extern/moira/NEOST_VENDOR.md`
+- **DataCycle** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **ByteReader** (9 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **ByteWriter** (8 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`** (6 connections) — `extern/moira/NEOST_VENDOR.md`
 - **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **Moira::checksum()** (4 connections) — `extern/moira/Moira/Moira.cpp`
-- **archiveBits()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **checkArchiveType()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.coreChecksum()** (5 connections) — `src/core/Cpu68k.hpp`
+- **.halt()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **9. 🔁 Validation du port et questions du 68000** (5 connections) — `TODO.md`
+- **.ByteReader()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.data()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.size()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **size_t** (4 connections)
+- **Questions du 68000** (4 connections) — `TODO.md`
+- **.checkForIrq()** (3 connections) — `extern/moira/Moira/Moira.h`
 - **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.checksum()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **value** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **runtime_error** (1 connections)
+- **vector** (3 connections)
+- **MC68030 : numéro du transfert d'opérande pour l'hôte (2026-12-05)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030 : trame de bus error autoportante et bit RM (2026-11-30)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Patch local : STOP niveau-sensible (2026-07-03)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- **.consumed()** (2 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **2026-11-30 — Moira amont : `67e7a468` → `57a7035f`** (2 connections) — `CHANGELOG.md`
+- **MC68030, immédiats vers registre de données (2026-12-11)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030 : MOVE et MOVEA au tableau du 68030 (2026-12-10)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030, recouvrement interne de MOVE.W (2026-12-10)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 98](Community_98.md) (4 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 16](Community_16.md) (3 shared connections)
-- [Community 284](Community_284.md) (2 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
+- [Community 233](Community_233.md) (7 shared connections)
+- [Community 16](Community_16.md) (6 shared connections)
+- [Community 284](Community_284.md) (5 shared connections)
+- [Community 391](Community_391.md) (5 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
+- [Community 833](Community_833.md) (3 shared connections)
+- [Community 732](Community_732.md) (3 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
+- [Community 2](Community_2.md) (2 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
+- [Community 134](Community_134.md) (2 shared connections)
+- [Community 125](Community_125.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.cpp`
+- `CHANGELOG.md`
+- `TODO.md`
+- `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraSerialization.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/NEOST_VENDOR.md`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (85%)
-- INFERRED: 4 (15%)
+- EXTRACTED: 89 (75%)
+- INFERRED: 30 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 48
 
-> 253 nodes
+> 262 nodes
 
 ## Key Concepts
 
@@ -13,6 +13,7 @@
 - **optionValue()** (24 connections) — `src/libretro/neost_libretro.cpp`
 - **applyLiveOptions()** (23 connections) — `src/libretro/neost_libretro.cpp`
 - **unpackArchive()** (22 connections) — `src/libretro/neost_libretro.cpp`
+- **Où en est le cœur** (20 connections) — `docs/LIBRETRO.md`
 - **mountDisk()** (19 connections) — `src/libretro/neost_libretro.cpp`
 - **retro_unserialize()** (19 connections) — `src/libretro/neost_libretro.cpp`
 - **adoptStateMachine()** (18 connections) — `src/libretro/neost_libretro.cpp`
@@ -28,42 +29,40 @@
 - **setupDriveB()** (15 connections) — `src/libretro/neost_libretro.cpp`
 - **floppyFile()** (14 connections) — `src/libretro/neost_libretro.cpp`
 - **insertCompanionDisk()** (14 connections) — `src/libretro/neost_libretro.cpp`
-- **privateFolder()** (14 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 228 more nodes in this community*
+- *... and 237 more nodes in this community*
 
 ## Relationships
 
-- [Community 505](Community_505.md) (47 shared connections)
-- [Community 51](Community_51.md) (33 shared connections)
-- [Community 10](Community_10.md) (24 shared connections)
-- [Community 541](Community_541.md) (21 shared connections)
-- [Community 757](Community_757.md) (19 shared connections)
-- [Community 99](Community_99.md) (14 shared connections)
-- [Community 12](Community_12.md) (13 shared connections)
-- [Community 49](Community_49.md) (13 shared connections)
-- [Community 678](Community_678.md) (12 shared connections)
-- [Community 499](Community_499.md) (9 shared connections)
-- [Community 819](Community_819.md) (8 shared connections)
+- [Community 10](Community_10.md) (41 shared connections)
+- [Community 505](Community_505.md) (35 shared connections)
+- [Community 51](Community_51.md) (32 shared connections)
+- [Community 541](Community_541.md) (30 shared connections)
+- [Community 757](Community_757.md) (27 shared connections)
+- [Community 12](Community_12.md) (15 shared connections)
+- [Community 499](Community_499.md) (11 shared connections)
+- [Community 99](Community_99.md) (9 shared connections)
+- [Community 14](Community_14.md) (8 shared connections)
+- [Community 678](Community_678.md) (8 shared connections)
 - [Community 239](Community_239.md) (7 shared connections)
+- [Community 103](Community_103.md) (6 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/LIBRETRO.md`
 - `docs/STEEM_DIVERGENCES.md`
-- `src/android/main_android.cpp`
-- `src/core/Machine.hpp`
+- `src/core/Bus.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/FalconIde.hpp`
 - `src/io/Fdc.hpp`
-- `src/io/GemdosHd.hpp`
-- `src/libretro/Osk.hpp`
 - `src/libretro/libretro.h`
 - `src/libretro/neost_libretro.cpp`
 - `src/util/ImageKey.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 928 (80%)
-- INFERRED: 228 (20%)
+- EXTRACTED: 936 (80%)
+- INFERRED: 241 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

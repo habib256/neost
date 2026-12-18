@@ -1,10 +1,11 @@
 # Community 87
 
-> 58 nodes
+> 60 nodes
 
 ## Key Concepts
 
 - **socket** (20 connections)
+- **check_net_helpers.py** (19 connections) — `tools/check_net_helpers.py`
 - **threading** (17 connections)
 - **net_gateway80.py** (14 connections) — `tools/net_gateway80.py`
 - **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
@@ -28,22 +29,22 @@
 - **upstream_host()** (5 connections) — `tools/net_gateway80.py`
 - **local_peer()** (5 connections) — `tools/net_localdns.py`
 - **ipaddress** (5 connections)
-- **.test_unknown_name_is_nxdomain()** (4 connections) — `tools/check_net_helpers.py`
-- *... and 33 more nodes in this community*
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [Community 32](Community_32.md) (18 shared connections)
-- [Community 696](Community_696.md) (9 shared connections)
+- [Community 696](Community_696.md) (14 shared connections)
+- [Community 32](Community_32.md) (11 shared connections)
 - [Community 204](Community_204.md) (7 shared connections)
+- [Community 672](Community_672.md) (5 shared connections)
+- [Community 196](Community_196.md) (5 shared connections)
 - [Community 565](Community_565.md) (4 shared connections)
-- [Community 197](Community_197.md) (4 shared connections)
-- [Community 252](Community_252.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 672](Community_672.md) (2 shared connections)
-- [Community 196](Community_196.md) (2 shared connections)
+- [Community 252](Community_252.md) (3 shared connections)
 - [Community 557](Community_557.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 244](Community_244.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,7 +56,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 151 (97%)
+- EXTRACTED: 162 (97%)
 - INFERRED: 5 (3%)
 - AMBIGUOUS: 0 (0%)
 

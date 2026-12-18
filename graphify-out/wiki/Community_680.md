@@ -1,31 +1,46 @@
 # Community 680
 
-> 7 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **DebugWindows.hpp** (11 connections) — `src/gui/DebugWindows.hpp`
-- **DebugWindows.hpp** (7 connections) — `src/gui/DebugWindows.hpp`
-- **App** (2 connections) — `src/gui/DebugWindows.hpp`
-- **Bus** (2 connections) — `src/gui/DebugWindows.hpp`
-- **Cpu68k** (2 connections) — `src/gui/DebugWindows.hpp`
-- **GLFWwindow** (2 connections) — `src/gui/DebugWindows.hpp`
-- **Machine** (2 connections) — `src/gui/DebugWindows.hpp`
+- **operand_flow_logic.cpp** (13 connections) — `tests/operand_flow_logic.cpp`
+- **Insn** (9 connections) — `tests/operand_flow_logic.cpp`
+- **place()** (8 connections) — `tests/operand_flow_logic.cpp`
+- **eaOf()** (6 connections) — `tests/operand_flow_logic.cpp`
+- **test68000()** (5 connections) — `tests/operand_flow_logic.cpp`
+- **test68030()** (5 connections) — `tests/operand_flow_logic.cpp`
+- **testOperandFlow()** (5 connections) — `tests/operand_flow_logic.cpp`
+- **check()** (3 connections) — `tests/operand_flow_logic.cpp`
+- **readStack()** (1 connections) — `tests/operand_flow_logic.cpp`
+- **initializer_list** (1 connections)
+- **optional** (1 connections)
+- **string** (1 connections)
+- **vector** (1 connections)
+- **Machine** (1 connections)
+- **addr** (1 connections) — `tests/operand_flow_logic.cpp`
+- **text** (1 connections) — `tests/operand_flow_logic.cpp`
+- **words** (1 connections) — `tests/operand_flow_logic.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 819](Community_819.md) (2 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 131](Community_131.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 678](Community_678.md) (2 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/DebugWindows.hpp`
+- `tests/operand_flow_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 33 (89%)
+- INFERRED: 4 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

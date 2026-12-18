@@ -1,67 +1,64 @@
 # Community 314
 
-> 92 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **.write8()** (90 connections) — `src/io/Fdc.hpp`
 - **.read8()** (64 connections) — `src/io/Fdc.hpp`
-- **Rig** (28 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
 - **Rig** (19 connections) — `tests/fdc_register_logic.cpp`
-- **FdcRig** (16 connections) — `tests/selftest_logic.cpp`
-- **FDC WD1772 et DMA** (14 connections) — `docs/MAME_DIVERGENCES.md`
+- **.stealBusCycles()** (10 connections) — `src/core/Bus.hpp`
+- **.billDmaCycles()** (10 connections) — `src/io/Fdc.hpp`
+- **.refreshDriveSide()** (9 connections) — `src/io/Fdc.hpp`
 - **3. FDC WD1772, DMA, STX, IPF — `Fdc.cpp`, `StxImage.cpp`, `WrittenTrack.cpp`, `IpfImage.cpp` ↔ `fdc.c`, `floppies/stx.c`, `msa.c`, `dim.c`, `ipf.c`** (8 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.falconScsiWrite()** (6 connections) — `src/io/Fdc.hpp`
-- **.refreshDriveSide()** (6 connections) — `src/io/Fdc.hpp`
-- **.registerWait()** (6 connections) — `src/io/Fdc.hpp`
-- **.reg()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.wrFdc()** (5 connections) — `src/core/Bus.hpp`
+- **.registerWait()** (7 connections) — `src/io/Fdc.hpp`
+- **Le palier P1 de l'audit est soldé : A16-A24, neuf corrections en une passe (2026-08-27)** (7 connections) — `CHANGELOG.md`
 - **.falconScsiRead()** (5 connections) — `src/io/Fdc.hpp`
 - **.syncFalconScsiIrq()** (5 connections) — `src/io/Fdc.hpp`
-- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.rdFdc()** (4 connections) — `src/core/Bus.hpp`
-- **.dmaResetFifo()** (4 connections) — `src/io/Fdc.hpp`
-- **.readReg()** (4 connections) — `src/io/Ncr5380.hpp`
-- **.mode()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.dmaStatusWord()** (3 connections) — `src/io/Fdc.hpp`
-- *... and 67 more nodes in this community*
+- **Bus prêté à un DMA, BR/BG (2026-11-11)** (4 connections) — `docs/FX68K_BENCH.md`
+- **.mode()** (3 connections) — `tests/fdc_register_logic.cpp`
+- **.data()** (3 connections) — `tests/fdc_register_logic.cpp`
+- **.address()** (3 connections) — `tests/fdc_register_logic.cpp`
+- **.command()** (3 connections) — `tests/fdc_register_logic.cpp`
+- **.busy()** (3 connections) — `tests/fdc_register_logic.cpp`
+- **La sélection de lecteur du PSG atteint enfin le FDC (`D-PSG`) (2026-08-25)** (3 connections) — `CHANGELOG.md`
+- **.indexState()** (2 connections) — `src/io/Fdc.hpp`
+- **.dmaStatus()** (2 connections) — `tests/fdc_register_logic.cpp`
+- **Bug hunt : les 67 disques du dépôt passés au headless (2026-08-25)** (2 connections) — `CHANGELOG.md`
+- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Scheduler** (1 connections)
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
 - [Community 12](Community_12.md) (21 shared connections)
-- [Community 461](Community_461.md) (10 shared connections)
-- [Community 592](Community_592.md) (10 shared connections)
-- [Community 9](Community_9.md) (10 shared connections)
-- [Community 481](Community_481.md) (6 shared connections)
-- [Community 287](Community_287.md) (5 shared connections)
-- [Community 359](Community_359.md) (5 shared connections)
-- [Community 143](Community_143.md) (5 shared connections)
-- [Community 353](Community_353.md) (5 shared connections)
-- [Community 242](Community_242.md) (5 shared connections)
-- [Community 382](Community_382.md) (5 shared connections)
-- [Community 293](Community_293.md) (5 shared connections)
+- [Community 382](Community_382.md) (9 shared connections)
+- [Community 592](Community_592.md) (7 shared connections)
+- [Community 71](Community_71.md) (4 shared connections)
+- [Community 481](Community_481.md) (4 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
+- [Community 499](Community_499.md) (2 shared connections)
+- [Community 287](Community_287.md) (2 shared connections)
+- [Community 628](Community_628.md) (2 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/FX68K_BENCH.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `docs/MAME_DIVERGENCES.md`
 - `src/core/Bus.hpp`
 - `src/io/Fdc.hpp`
-- `src/io/Ncr5380.hpp`
-- `tests/acsi_write_destination_logic.cpp`
 - `tests/fdc_register_logic.cpp`
-- `tests/selftest_logic.cpp`
-- `tests/stx_raw_track_wrap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 133 (42%)
-- INFERRED: 186 (58%)
+- EXTRACTED: 47 (32%)
+- INFERRED: 100 (68%)
 - AMBIGUOUS: 0 (0%)
 
 ---

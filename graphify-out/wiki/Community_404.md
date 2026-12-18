@@ -1,6 +1,6 @@
 # Community 404
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
@@ -15,12 +15,12 @@
 - **fromRom** (1 connections) — `src/libretro/Osk.cpp`
 - **iso** (1 connections) — `src/libretro/Osk.cpp`
 - **norm** (1 connections) — `src/libretro/Osk.cpp`
+- **shift** (1 connections) — `src/libretro/Osk.cpp`
 
 ## Relationships
 
-- [Community 586](Community_586.md) (12 shared connections)
-- [Community 328](Community_328.md) (5 shared connections)
-- [Community 112](Community_112.md) (1 shared connections)
+- [Community 586](Community_586.md) (10 shared connections)
+- [Community 328](Community_328.md) (7 shared connections)
 
 ## Source Files
 

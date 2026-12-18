@@ -1,28 +1,52 @@
 # Community 79
 
-> 5 nodes
+> 67 nodes
 
 ## Key Concepts
 
-- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
-- **_flopwr_twice_prg()** (3 connections) — `tools/run_libretro.py`
-- **until()** (1 connections) — `tools/run_libretro.py`
-- **Flopwr de `first` (piste 79, face 1, secteur 9) du lecteur `dev`, « ONE! » à…** (1 connections) — `tools/run_libretro.py`
-- **Écritures jetées puis gardées en cours de partie, en A puis en B : la copie…** (1 connections) — `tools/run_libretro.py`
+- **PaintState** (78 connections) — `src/gui/PaintEditor.cpp`
+- **array** (1 connections)
+- **map** (1 connections)
+- **optional** (1 connections)
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **GlScreen** (1 connections)
+- **argb** (1 connections) — `src/gui/PaintEditor.cpp`
+- **baseChanges** (1 connections) — `src/gui/PaintEditor.cpp`
+- **baseSeen** (1 connections) — `src/gui/PaintEditor.cpp`
+- **button** (1 connections) — `src/gui/PaintEditor.cpp`
+- **bytes** (1 connections) — `src/gui/PaintEditor.cpp`
+- **clipboard** (1 connections) — `src/gui/PaintEditor.cpp`
+- **colors** (1 connections) — `src/gui/PaintEditor.cpp`
+- **drawing** (1 connections) — `src/gui/PaintEditor.cpp`
+- **filled** (1 connections) — `src/gui/PaintEditor.cpp`
+- **fillStyle** (1 connections) — `src/gui/PaintEditor.cpp`
+- **follow** (1 connections) — `src/gui/PaintEditor.cpp`
+- **history** (1 connections) — `src/gui/PaintEditor.cpp`
+- **hoverX** (1 connections) — `src/gui/PaintEditor.cpp`
+- **hoverY** (1 connections) — `src/gui/PaintEditor.cpp`
+- **last** (1 connections) — `src/gui/PaintEditor.cpp`
+- **lockAddr** (1 connections) — `src/gui/PaintEditor.cpp`
+- **lockHeight** (1 connections) — `src/gui/PaintEditor.cpp`
+- **lockPlanes** (1 connections) — `src/gui/PaintEditor.cpp`
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (3 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
+- [Community 182](Community_182.md) (5 shared connections)
+- [Community 334](Community_334.md) (2 shared connections)
+- [Community 629](Community_629.md) (2 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 844](Community_844.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/gui/PaintEditor.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 78 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,19 +1,19 @@
 # Community 56
 
-> 101 nodes
+> 97 nodes
 
 ## Key Concepts
 
-- **HayesModem** (76 connections) — `src/net/HayesModem.hpp`
+- **HayesModem** (67 connections) — `src/net/HayesModem.hpp`
 - **HayesModem.cpp** (37 connections) — `src/net/HayesModem.cpp`
 - **main()** (19 connections) — `tests/hayes_modem_logic.cpp`
+- **ModemPort** (15 connections) — `src/net/HayesModem.hpp`
 - **SccModemPort** (14 connections) — `src/net/HayesModem.cpp`
 - **App::modemApply()** (13 connections) — `src/gui/App.cpp`
 - **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
 - **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
 - **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
 - **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::DialJob** (9 connections) — `src/net/HayesModem.cpp`
 - **.execute()** (9 connections) — `src/net/HayesModem.hpp`
 - **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
 - **.listen()** (8 connections) — `src/net/HayesModem.hpp`
@@ -29,22 +29,22 @@
 - **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
 - **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
 - **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
-- *... and 76 more nodes in this community*
+- *... and 72 more nodes in this community*
 
 ## Relationships
 
-- [Community 51](Community_51.md) (9 shared connections)
-- [Community 466](Community_466.md) (7 shared connections)
+- [Community 757](Community_757.md) (8 shared connections)
+- [Community 196](Community_196.md) (8 shared connections)
+- [Community 47](Community_47.md) (7 shared connections)
 - [Community 85](Community_85.md) (6 shared connections)
-- [Community 757](Community_757.md) (6 shared connections)
-- [Community 196](Community_196.md) (5 shared connections)
-- [Community 819](Community_819.md) (5 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 531](Community_531.md) (3 shared connections)
+- [Community 195](Community_195.md) (3 shared connections)
 - [Community 227](Community_227.md) (3 shared connections)
-- [Community 28](Community_28.md) (3 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 531](Community_531.md) (2 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
 - [Community 424](Community_424.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 827](Community_827.md) (2 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 190 (73%)
-- INFERRED: 69 (27%)
+- EXTRACTED: 187 (73%)
+- INFERRED: 68 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

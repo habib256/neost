@@ -1,55 +1,61 @@
 # Community 182
 
-> 26 nodes
+> 44 nodes
 
 ## Key Concepts
 
-- **MidiRing** (43 connections) — `src/net/MidiRing.hpp`
-- **.close()** (1 connections) — `src/net/MidiRing.hpp`
-- **.close()** (1 connections) — `src/net/MidiRing.hpp`
-- **.ok()** (1 connections) — `src/net/MidiRing.hpp`
-- **deque** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
-- **fd_** (1 connections) — `src/net/MidiRing.hpp`
-- **haveOldSession_** (1 connections) — `src/net/MidiRing.hpp`
-- **haveSrc_** (1 connections) — `src/net/MidiRing.hpp`
-- **jitter_** (1 connections) — `src/net/MidiRing.hpp`
-- **kDefaultListen** (1 connections) — `src/net/MidiRing.hpp`
-- **kHeader** (1 connections) — `src/net/MidiRing.hpp`
-- **kMaxPayload** (1 connections) — `src/net/MidiRing.hpp`
-- **kRelatchMs** (1 connections) — `src/net/MidiRing.hpp`
-- **lastRxMs_** (1 connections) — `src/net/MidiRing.hpp`
-- **lastSeq_** (1 connections) — `src/net/MidiRing.hpp`
-- **oldSession_** (1 connections) — `src/net/MidiRing.hpp`
-- **peerAddr_** (1 connections) — `src/net/MidiRing.hpp`
-- **peerAddrLen_** (1 connections) — `src/net/MidiRing.hpp`
-- **src_** (1 connections) — `src/net/MidiRing.hpp`
-- **srcSession_** (1 connections) — `src/net/MidiRing.hpp`
-- **tx_** (1 connections) — `src/net/MidiRing.hpp`
-- **txSeq_** (1 connections) — `src/net/MidiRing.hpp`
-- **txSession_** (1 connections) — `src/net/MidiRing.hpp`
-- *... and 1 more nodes in this community*
+- **PaintEditor.cpp** (68 connections) — `src/gui/PaintEditor.cpp`
+- **.addressMask()** (23 connections) — `src/core/Bus.hpp`
+- **drawPaintEditor()** (22 connections) — `src/gui/PaintEditor.cpp`
+- **Machine** (22 connections)
+- **Surface** (15 connections)
+- **drawCanvas()** (13 connections) — `src/gui/PaintEditor.cpp`
+- **drawBitmapExplorer()** (11 connections) — `src/gui/DebugWindows.cpp`
+- **beginStroke()** (11 connections) — `src/gui/PaintEditor.cpp`
+- **drawToolbar()** (11 connections) — `src/gui/PaintEditor.cpp`
+- **App** (11 connections)
+- **handleKeys()** (10 connections) — `src/gui/PaintEditor.cpp`
+- **previewShape()** (10 connections) — `src/gui/PaintEditor.cpp`
+- **applyPicture()** (9 connections) — `src/gui/PaintEditor.cpp`
+- **continueStroke()** (9 connections) — `src/gui/PaintEditor.cpp`
+- **readPicture()** (8 connections) — `src/gui/PaintEditor.cpp`
+- **say()** (8 connections) — `src/gui/PaintEditor.cpp`
+- **checkOwner()** (7 connections) — `src/gui/PaintEditor.cpp`
+- **currentSurface()** (7 connections) — `src/gui/PaintEditor.cpp`
+- **drawViewRow()** (7 connections) — `src/gui/PaintEditor.cpp`
+- **drawAddressRow()** (6 connections) — `src/gui/PaintEditor.cpp`
+- **drawNotices()** (6 connections) — `src/gui/PaintEditor.cpp`
+- **flow()** (6 connections) — `src/gui/PaintEditor.cpp`
+- **undoRedo()** (6 connections) — `src/gui/PaintEditor.cpp`
+- **cancelStroke()** (5 connections) — `src/gui/PaintEditor.cpp`
+- **commitStroke()** (5 connections) — `src/gui/PaintEditor.cpp`
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 655](Community_655.md) (7 shared connections)
-- [Community 825](Community_825.md) (3 shared connections)
-- [Community 706](Community_706.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 753](Community_753.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 819](Community_819.md) (1 shared connections)
+- [Community 757](Community_757.md) (17 shared connections)
+- [Community 485](Community_485.md) (11 shared connections)
+- [Community 505](Community_505.md) (9 shared connections)
+- [Community 186](Community_186.md) (8 shared connections)
+- [Community 175](Community_175.md) (7 shared connections)
+- [Community 629](Community_629.md) (7 shared connections)
+- [Community 678](Community_678.md) (5 shared connections)
+- [Community 541](Community_541.md) (5 shared connections)
+- [Community 686](Community_686.md) (5 shared connections)
+- [Community 79](Community_79.md) (5 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 195](Community_195.md) (2 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.hpp`
+- `src/core/Bus.hpp`
+- `src/gui/DebugWindows.cpp`
+- `src/gui/PaintEditor.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (88%)
-- INFERRED: 5 (12%)
+- EXTRACTED: 195 (79%)
+- INFERRED: 51 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

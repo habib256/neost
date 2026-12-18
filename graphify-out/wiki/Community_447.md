@@ -1,6 +1,6 @@
 # Community 447
 
-> 90 nodes
+> 89 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **Rig** (12 connections) — `tests/ikbd_acia_init_logic.cpp`
 - **Rig** (12 connections) — `tests/ikbd_acia_reset_logic.cpp`
 - **Rig** (12 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **.advance()** (4 connections) — `tests/ikbd_held_logic.cpp`
 - **.cmd()** (3 connections) — `tests/ikbd_pause_logic.cpp`
 - **.command()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
 - **.due()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
@@ -29,20 +28,19 @@
 - **.ready()** (2 connections) — `tests/ikbd_pause_logic.cpp`
 - **.data()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
 - **.data()** (2 connections) — `tests/ikbd_pause_logic.cpp`
-- *... and 65 more nodes in this community*
+- **.ready()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- *... and 64 more nodes in this community*
 
 ## Relationships
 
-- [Community 592](Community_592.md) (18 shared connections)
-- [Community 461](Community_461.md) (10 shared connections)
-- [Community 7](Community_7.md) (9 shared connections)
+- [Community 592](Community_592.md) (26 shared connections)
+- [Community 7](Community_7.md) (8 shared connections)
 - [Community 405](Community_405.md) (7 shared connections)
 - [Community 290](Community_290.md) (3 shared connections)
+- [Community 438](Community_438.md) (3 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
-- [Community 418](Community_418.md) (1 shared connections)
-- [Community 435](Community_435.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,7 +48,6 @@
 - `tests/ikbd_acia_format_logic.cpp`
 - `tests/ikbd_acia_init_logic.cpp`
 - `tests/ikbd_acia_reset_logic.cpp`
-- `tests/ikbd_held_logic.cpp`
 - `tests/ikbd_monitor_logic.cpp`
 - `tests/ikbd_mouse_monitor_logic.cpp`
 - `tests/ikbd_pause_logic.cpp`
@@ -58,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 101 (70%)
-- INFERRED: 43 (30%)
+- EXTRACTED: 99 (70%)
+- INFERRED: 42 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

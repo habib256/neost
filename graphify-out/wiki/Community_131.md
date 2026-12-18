@@ -1,61 +1,53 @@
 # Community 131
 
-> 33 nodes
+> 66 nodes
 
 ## Key Concepts
 
-- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
-- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
-- **.write8()** (11 connections) — `src/io/Rtc.hpp`
-- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
-- **.setClock()** (10 connections) — `src/io/Rtc.hpp`
-- **.read8()** (7 connections) — `src/io/Rtc.hpp`
-- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
-- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
-- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
-- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
-- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
-- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
-- **.rdRtc()** (3 connections) — `src/core/Bus.hpp`
-- **.wrRtc()** (3 connections) — `src/core/Bus.hpp`
-- **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
-- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_bank_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_timer_logic.cpp`
-- **address()** (2 connections) — `tests/rtc_write_only_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_write_only_logic.cpp`
-- **function** (2 connections)
-- *... and 8 more nodes in this community*
+- **Operand** (23 connections) — `src/core/M68kOperand.hpp`
+- **M68kOperand.cpp** (19 connections) — `src/core/M68kOperand.cpp`
+- **Mode** (15 connections) — `src/core/M68kOperand.hpp`
+- **Branch** (14 connections) — `src/core/M68kOperand.hpp`
+- **Regs** (11 connections) — `src/core/M68kOperand.hpp`
+- **Line** (10 connections) — `src/core/M68kOperand.hpp`
+- **effectiveAddress()** (10 connections) — `src/core/M68kOperand.cpp`
+- **Words** (9 connections) — `src/core/M68kOperand.hpp`
+- **followTarget()** (9 connections) — `src/core/M68kOperand.cpp`
+- **staticAddress()** (7 connections) — `src/core/M68kOperand.cpp`
+- **string** (7 connections)
+- **Line** (7 connections)
+- **indexReg()** (6 connections) — `src/core/M68kOperand.cpp`
+- **lower()** (6 connections) — `src/core/M68kOperand.cpp`
+- **parse()** (6 connections) — `src/core/M68kOperand.cpp`
+- **briefExtAddress()** (5 connections) — `src/core/M68kOperand.cpp`
+- **number()** (5 connections) — `src/core/M68kOperand.cpp`
+- **regIndex()** (5 connections) — `src/core/M68kOperand.cpp`
+- **optional** (5 connections)
+- **conditionTrue()** (4 connections) — `src/core/M68kOperand.cpp`
+- **indexValue()** (4 connections) — `src/core/M68kOperand.cpp`
+- **staticAddresses()** (4 connections) — `src/core/M68kOperand.cpp`
+- **trim()** (4 connections) — `src/core/M68kOperand.cpp`
+- **ReadLong** (3 connections) — `src/core/M68kOperand.hpp`
+- **.view()** (2 connections) — `tests/operand_flow_logic.cpp`
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [Community 177](Community_177.md) (19 shared connections)
-- [Community 290](Community_290.md) (14 shared connections)
-- [Community 405](Community_405.md) (8 shared connections)
-- [Community 20](Community_20.md) (6 shared connections)
-- [Community 819](Community_819.md) (5 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 676](Community_676.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 757](Community_757.md) (8 shared connections)
+- [Community 680](Community_680.md) (2 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
+- [Community 678](Community_678.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/Rtc.hpp`
-- `tests/rtc_bank_logic.cpp`
-- `tests/rtc_elapsed_differential_logic.cpp`
-- `tests/rtc_long_phase_logic.cpp`
-- `tests/rtc_timer_logic.cpp`
-- `tests/rtc_write_only_logic.cpp`
+- `src/core/M68kOperand.cpp`
+- `src/core/M68kOperand.hpp`
+- `tests/operand_flow_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (56%)
-- INFERRED: 47 (44%)
+- EXTRACTED: 128 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

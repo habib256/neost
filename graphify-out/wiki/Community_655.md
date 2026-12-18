@@ -1,41 +1,42 @@
 # Community 655
 
-> 9 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **main()** (12 connections) — `tests/midi_ring_logic.cpp`
-- **hostileChecks()** (8 connections) — `tests/midi_ring_logic.cpp`
-- **.encode()** (6 connections) — `src/net/MidiRing.hpp`
-- **.tryPop()** (6 connections) — `src/net/MidiRing.hpp`
-- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
-- **.poll()** (5 connections) — `src/net/MidiRing.hpp`
-- **.open()** (4 connections) — `src/net/MidiRing.hpp`
-- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
-- **vector** (1 connections)
+- **Entry** (12 connections) — `src/core/BreakList.hpp`
+- **Condition** (8 connections) — `src/core/BreakList.hpp`
+- **Kind** (7 connections) — `src/core/BreakList.hpp`
+- **on** (1 connections) — `src/core/BreakList.hpp`
+- **op** (1 connections) — `src/core/BreakList.hpp`
+- **reg** (1 connections) — `src/core/BreakList.hpp`
+- **value** (1 connections) — `src/core/BreakList.hpp`
+- **enabled** (1 connections) — `src/core/BreakList.hpp`
+- **hi** (1 connections) — `src/core/BreakList.hpp`
+- **hits** (1 connections) — `src/core/BreakList.hpp`
+- **kind** (1 connections) — `src/core/BreakList.hpp`
+- **lo** (1 connections) — `src/core/BreakList.hpp`
+- **pass** (1 connections) — `src/core/BreakList.hpp`
+- **Access** (1 connections) — `src/core/BreakList.hpp`
+- **Exec** (1 connections) — `src/core/BreakList.hpp`
+- **Read** (1 connections) — `src/core/BreakList.hpp`
+- **ReadWrite** (1 connections) — `src/core/BreakList.hpp`
+- **Write** (1 connections) — `src/core/BreakList.hpp`
 
 ## Relationships
 
-- [Community 182](Community_182.md) (7 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 51](Community_51.md) (3 shared connections)
-- [Community 706](Community_706.md) (3 shared connections)
-- [Community 825](Community_825.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
-- [Community 461](Community_461.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
+- [Community 186](Community_186.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.cpp`
-- `src/net/MidiRing.hpp`
-- `tests/midi_ring_logic.cpp`
+- `src/core/BreakList.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (43%)
-- INFERRED: 21 (57%)
+- EXTRACTED: 25 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

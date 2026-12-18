@@ -9,8 +9,8 @@
 - **encode()** (8 connections) — `src/util/Png.cpp`
 - **deflateFixed()** (7 connections) — `src/util/Png.cpp`
 - **vector** (7 connections)
-- **chunk()** (6 connections) — `src/util/Png.cpp`
 - **deflate()** (6 connections) — `src/util/Png.cpp`
+- **chunk()** (5 connections) — `src/util/Png.cpp`
 - **size_t** (5 connections)
 - **deflateStored()** (4 connections) — `src/util/Png.cpp`
 - **literal()** (4 connections) — `src/util/Png.cpp`
@@ -30,10 +30,9 @@
 ## Relationships
 
 - [Community 757](Community_757.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 282](Community_282.md) (1 shared connections)
+- [Community 678](Community_678.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 - [Community 319](Community_319.md) (1 shared connections)
-- [Community 678](Community_678.md) (1 shared connections)
 - [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
@@ -42,8 +41,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 55 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 55 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

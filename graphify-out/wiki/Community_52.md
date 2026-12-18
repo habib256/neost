@@ -1,6 +1,6 @@
 # Community 52
 
-> 56 nodes
+> 59 nodes
 
 ## Key Concepts
 
@@ -11,7 +11,7 @@
 - **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
 - **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
 - **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
-- **case_floppy_write_options()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
 - **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
 - **case_disk_control_state()** (6 connections) — `tools/run_libretro.py`
 - **case_autorun()** (5 connections) — `tools/run_libretro.py`
@@ -29,11 +29,11 @@
 - **case_fast_floppy()** (3 connections) — `tools/run_libretro.py`
 - **frames_to_title()** (3 connections) — `tools/run_libretro.py`
 - **floppy()** (3 connections) — `tools/run_libretro.py`
-- *... and 31 more nodes in this community*
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (42 shared connections)
+- [Community 646](Community_646.md) (44 shared connections)
 - [Community 100](Community_100.md) (14 shared connections)
 - [Community 23](Community_23.md) (5 shared connections)
 - [Community 557](Community_557.md) (4 shared connections)
@@ -53,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 152 (97%)
+- EXTRACTED: 155 (97%)
 - INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 

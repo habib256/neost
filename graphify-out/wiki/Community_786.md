@@ -1,31 +1,36 @@
 # Community 786
 
-> 6 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
-- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
-- **Machine** (2 connections)
-- **unique_ptr** (1 connections)
+- **fdc_sector_size_switch_logic.cpp** (15 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **testFdcSectorSizeSwitch()** (6 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **saveImage()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **sourceImage()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.equal()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **main()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **vector** (2 connections)
+- **path** (1 connections)
+- **count** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Relationships
 
-- [Community 678](Community_678.md) (4 shared connections)
-- [Community 153](Community_153.md) (3 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
+- [Community 405](Community_405.md) (7 shared connections)
+- [Community 678](Community_678.md) (2 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 382](Community_382.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/cpu_glue_logic.cpp`
+- `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (76%)
-- INFERRED: 4 (24%)
+- EXTRACTED: 25 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

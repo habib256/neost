@@ -1,44 +1,52 @@
 # Community 275
 
-> 14 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **.core()** (11 connections) — `src/io/Dsp56001.hpp`
-- **dsp_lockstep_neost.cpp** (8 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **Mem** (7 connections) — `tools/dsp_lockstep/snap.hpp`
-- **neostRead()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **neostReadMem()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **neostWrite()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **neostWriteMem()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **Dsp56001** (5 connections)
-- **neostBootRomPending()** (4 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **hatariReadMem()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **Core** (2 connections)
-- **Snap** (2 connections)
-- **ramext** (1 connections) — `tools/dsp_lockstep/snap.hpp`
-- **ramint** (1 connections) — `tools/dsp_lockstep/snap.hpp`
+- **WatchList.cpp** (15 connections) — `src/core/WatchList.cpp`
+- **List** (13 connections) — `src/core/WatchList.hpp`
+- **Format** (11 connections) — `src/core/WatchList.hpp`
+- **Item** (10 connections) — `src/core/WatchList.hpp`
+- **.add()** (7 connections) — `src/core/WatchList.hpp`
+- **read()** (7 connections) — `src/core/WatchList.cpp`
+- **.fromConfig()** (6 connections) — `src/core/WatchList.hpp`
+- **.onStop()** (6 connections) — `src/core/WatchList.hpp`
+- **string** (6 connections)
+- **List::toConfig()** (5 connections) — `src/core/WatchList.cpp`
+- **toConfig()** (5 connections) — `src/core/WatchList.cpp`
+- **.changed()** (4 connections) — `src/core/WatchList.hpp`
+- **.remove()** (4 connections) — `src/core/WatchList.hpp`
+- **.items()** (4 connections) — `src/core/WatchList.hpp`
+- **parseConfig()** (4 connections) — `src/core/WatchList.cpp`
+- **text()** (4 connections) — `src/core/WatchList.cpp`
+- **formatBytes()** (3 connections) — `src/core/WatchList.cpp`
+- **formatKey()** (3 connections) — `src/core/WatchList.cpp`
+- **Item** (3 connections)
+- **Peek** (3 connections) — `src/core/WatchList.hpp`
+- **Resolve** (3 connections) — `src/core/WatchList.hpp`
+- **formatName()** (2 connections) — `src/core/WatchList.cpp`
+- **optional** (2 connections)
+- **size_t** (2 connections)
+- **vector** (2 connections)
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 241](Community_241.md) (7 shared connections)
-- [Community 163](Community_163.md) (4 shared connections)
-- [Community 187](Community_187.md) (3 shared connections)
-- [Community 179](Community_179.md) (2 shared connections)
+- [Community 186](Community_186.md) (7 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 678](Community_678.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.hpp`
-- `tools/dsp_lockstep/dsp_lockstep.cpp`
-- `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- `tools/dsp_lockstep/snap.hpp`
+- `src/core/WatchList.cpp`
+- `src/core/WatchList.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (66%)
-- INFERRED: 14 (34%)
+- EXTRACTED: 72 (88%)
+- INFERRED: 10 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,26 +1,33 @@
 # Community 800
 
-> 2 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **.finishFrame()** (2 connections) — `src/core/Shifter.hpp`
-- **2026-11-18 — Haute résolution sur moniteur couleur : trame noire** (2 connections) — `CHANGELOG.md`
+- **BeamPos.hpp** (10 connections) — `src/core/BeamPos.hpp`
+- **BeamZone** (7 connections) — `src/core/BeamPos.hpp`
+- **beamZone()** (3 connections) — `src/core/BeamPos.hpp`
+- **beamZoneName()** (2 connections) — `src/core/BeamPos.hpp`
+- **composeInProgress()** (1 connections) — `src/core/BeamPos.hpp`
+- **Display** (1 connections) — `src/core/BeamPos.hpp`
+- **Horizontal** (1 connections) — `src/core/BeamPos.hpp`
+- **Unknown** (1 connections) — `src/core/BeamPos.hpp`
+- **Vertical** (1 connections) — `src/core/BeamPos.hpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 165](Community_165.md) (2 shared connections)
+- [Community 678](Community_678.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Shifter.hpp`
+- `src/core/BeamPos.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 17 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

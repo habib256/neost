@@ -1,30 +1,44 @@
 # Community 693
 
-> 7 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **After** (9 connections) — `src/io/Fpu.hpp`
-- **CtrlIn** (1 connections) — `src/io/Fpu.hpp`
-- **GenOp** (1 connections) — `src/io/Fpu.hpp`
-- **MovemIn** (1 connections) — `src/io/Fpu.hpp`
-- **MoveOutDone** (1 connections) — `src/io/Fpu.hpp`
-- **None** (1 connections) — `src/io/Fpu.hpp`
-- **RestoreIn** (1 connections) — `src/io/Fpu.hpp`
+- **drawPaintFiles()** (17 connections) — `src/gui/PaintFiles.cpp`
+- **load()** (9 connections) — `src/gui/PaintFiles.cpp`
+- **save()** (8 connections) — `src/gui/PaintFiles.cpp`
+- **App** (8 connections)
+- **saveIndexed()** (7 connections) — `src/gui/PaintFiles.cpp`
+- **enhanced()** (6 connections) — `src/gui/PaintFiles.cpp`
+- **exportRam()** (5 connections) — `src/gui/PaintFiles.cpp`
+- **spectrumActions()** (5 connections) — `src/gui/PaintFiles.cpp`
+- **Surface** (4 connections)
+- **.invalidate()** (3 connections) — `src/gui/PaintFiles.cpp`
+- **controls()** (3 connections) — `src/gui/PaintFiles.cpp`
+- **validTarget()** (3 connections) — `src/gui/PaintFiles.cpp`
+- **pollConversion()** (2 connections) — `src/gui/PaintFiles.cpp`
+- **Bytes** (2 connections) — `src/gui/PaintFiles.cpp`
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 153](Community_153.md) (2 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
+- [Community 757](Community_757.md) (11 shared connections)
+- [Community 621](Community_621.md) (5 shared connections)
+- [Community 289](Community_289.md) (3 shared connections)
+- [Community 753](Community_753.md) (3 shared connections)
+- [Community 191](Community_191.md) (2 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `src/gui/PaintFiles.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 48 (87%)
+- INFERRED: 7 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

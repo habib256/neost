@@ -1,38 +1,54 @@
 # Community 283
 
-> 17 nodes
+> 38 nodes
 
 ## Key Concepts
 
+- **Steem SSE 4.2.1 (SVN r1514) contre NeoST et Hatari : MFP, interruptions, 68000, blitter** (16 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
 - **Steem SSE 4.2.1 (SVN r1514) face à NeoST et Hatari 36a8acf0 — vidéo** (16 connections) — `docs/archive/steem-4.2.1/video.md`
+- **STEEM_DIVERGENCES.md** (11 connections) — `docs/STEEM_DIVERGENCES.md`
+- **Steem SSE, second témoin** (5 connections) — `docs/STEEM_DIVERGENCES.md`
+- **mfp_cpu_blitter.md** (2 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
 - **video.md** (2 connections) — `docs/archive/steem-4.2.1/video.md`
+- **10. Interruption parasite (vecteur `$60`)** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **11. Quartz du MFP différent sur STE** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **12. Départ et arrêt des timers, délai vers l'IRQ** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **13. HBL et VBL : date d'effacement de la requête** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **14. Retard de TAI par le 74LS164** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **1. YM2149 : `MOVEM` vers `$FF8800`, attentes manquantes dans NeoST** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **2. Timer B en comptage d'événements : TBI échantillonnée par le quartz du MFP** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **4. Lecture de TxDR : le sens de l'écart est établi** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **5. Prescaler changé timer en marche** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **6. Accès du blitter : attentes de DTACK et bus error** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **7. Tranche du blitter sous EXG : Steem rend la valeur réglable** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **8. STOP qui efface S : PC empilé** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **9. Bus error : 4 cycles de plus dans Steem** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **Écarté : déjà tranché, ou sans apport** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
 - **10. Haute résolution tenue jusqu'au cycle 16 (STF) : deux mots perdus, pas trois** (1 connections) — `docs/archive/steem-4.2.1/video.md`
 - **11. Même effet avec prefetch STE et R0 à 12** (1 connections) — `docs/archive/steem-4.2.1/video.md`
 - **12. Accords Steem-NeoST contre Hatari (écarts voulus renforcés, rien à changer)** (1 connections) — `docs/archive/steem-4.2.1/video.md`
 - **13. Concordants aux trois** (1 connections) — `docs/archive/steem-4.2.1/video.md`
 - **14. À noter, preuve faible** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **15. Déjà tranché ou déjà au TODO** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **1. Scroll STE avec prefetch sur une ligne à bordure gauche ouverte : 2 octets de plus, pas 8 (NeoST seul de son avis)** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **2. La LECTURE de $FF8265 (ou du mot $FF8264) change NOSCROLL** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **3. $FF8264 relu : Steem rend le décalage (4 bits) dans un mot, octet haut 0** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **4. Palette relue sur STF : bits 3, 7, 11 (et 12-15) = dernier mot du bus, avec trois programmes nommés** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **5. Hardscroll LO/MED/LO : Steem donne 0/4/8/12 px comme NeoST, contre 13/9/5/1 chez Hatari** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **6. Compteur vidéo écrit pendant DE (STE)** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **7. LINEWID perdu si l'écriture du compteur recouvre la fin de DE** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **8. Base vidéo écrite entre le début de trame et la VBL (cycles 0 à 64/68)** (1 connections) — `docs/archive/steem-4.2.1/video.md`
-- **9. VBL en monochrome : 64/68 cycles trop tard chez NeoST et Hatari** (1 connections) — `docs/archive/steem-4.2.1/video.md`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 232](Community_232.md) (5 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
+- [Community 161](Community_161.md) (1 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
+- [Community 561](Community_561.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/STEEM_DIVERGENCES.md`
+- `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
 - `docs/archive/steem-4.2.1/video.md`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
+- EXTRACTED: 47 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

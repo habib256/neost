@@ -1,41 +1,49 @@
 # Community 333
 
-> 19 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **DebugView** (19 connections) — `src/io/Ncr5380.hpp`
-- **array** (2 connections)
-- **arbitration** (1 connections) — `src/io/Ncr5380.hpp`
-- **busyError** (1 connections) — `src/io/Ncr5380.hpp`
-- **cdb** (1 connections) — `src/io/Ncr5380.hpp`
-- **endOfDma** (1 connections) — `src/io/Ncr5380.hpp`
-- **icr** (1 connections) — `src/io/Ncr5380.hpp`
-- **initiatorMask** (1 connections) — `src/io/Ncr5380.hpp`
-- **input** (1 connections) — `src/io/Ncr5380.hpp`
-- **irq** (1 connections) — `src/io/Ncr5380.hpp`
-- **mode** (1 connections) — `src/io/Ncr5380.hpp`
-- **offset** (1 connections) — `src/io/Ncr5380.hpp`
-- **opcode** (1 connections) — `src/io/Ncr5380.hpp`
-- **output** (1 connections) — `src/io/Ncr5380.hpp`
-- **phase** (1 connections) — `src/io/Ncr5380.hpp`
-- **selectEnable** (1 connections) — `src/io/Ncr5380.hpp`
-- **selecting** (1 connections) — `src/io/Ncr5380.hpp`
-- **target** (1 connections) — `src/io/Ncr5380.hpp`
-- **tcr** (1 connections) — `src/io/Ncr5380.hpp`
+- **Action** (17 connections) — `src/gui/DebuggerKeys.hpp`
+- **Key** (14 connections) — `src/gui/DebuggerKeys.hpp`
+- **Mods** (5 connections) — `src/gui/DebuggerKeys.hpp`
+- **actionFor()** (5 connections) — `src/gui/DebuggerKeys.hpp`
+- **keysFor()** (2 connections) — `src/gui/DebuggerKeys.hpp`
+- **BackToPc** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Caller** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **CursorDown** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **CursorUp** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Follow** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **FollowBack** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **GoTo** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **None** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **PageDown** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **PageUp** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **RunToCursor** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **StepInto** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **StepOut** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **StepOver** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Down** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **F5** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **F7** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **F8** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **G** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Left** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 548](Community_548.md) (2 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 678](Community_678.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ncr5380.hpp`
+- `src/gui/DebuggerKeys.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 38 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,10 +1,10 @@
 # Community 1
 
-> 280 nodes
+> 298 nodes
 
 ## Key Concepts
 
-- **App** (353 connections) — `src/gui/App.hpp`
+- **App** (378 connections) — `src/gui/App.hpp`
 - **Audio** (2 connections) — `src/gui/App.hpp`
 - **DriveSound** (2 connections) — `src/gui/App.hpp`
 - **GLFWwindow** (2 connections) — `src/gui/App.hpp`
@@ -29,22 +29,22 @@
 - **.leaveWorkstationPreset()** (1 connections) — `src/gui/App.hpp`
 - **.loadDongleTable()** (1 connections) — `src/gui/App.hpp`
 - **.midiInApply()** (1 connections) — `src/gui/App.hpp`
-- *... and 255 more nodes in this community*
+- *... and 273 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (24 shared connections)
+- [Community 541](Community_541.md) (30 shared connections)
 - [Community 757](Community_757.md) (18 shared connections)
 - [Community 575](Community_575.md) (8 shared connections)
-- [Community 183](Community_183.md) (5 shared connections)
-- [Community 701](Community_701.md) (3 shared connections)
-- [Community 820](Community_820.md) (3 shared connections)
-- [Community 281](Community_281.md) (3 shared connections)
-- [Community 21](Community_21.md) (2 shared connections)
+- [Community 701](Community_701.md) (5 shared connections)
+- [Community 45](Community_45.md) (4 shared connections)
+- [Community 392](Community_392.md) (3 shared connections)
 - [Community 195](Community_195.md) (2 shared connections)
-- [Community 220](Community_220.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 485](Community_485.md) (1 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 355 (96%)
+- EXTRACTED: 380 (96%)
 - INFERRED: 15 (4%)
 - AMBIGUOUS: 0 (0%)
 

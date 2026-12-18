@@ -1,28 +1,38 @@
 # Community 707
 
-> 6 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Relevés du port sur le commit de code `ea55549d`** (6 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Doubles fautes déjà présentes dans les deux cœurs** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Débit sur le poste macOS arm64** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Parcours Pacemaker sur STE** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Retours d'exception dans la collection** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Verdict du comparatif avec le parent** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Image** (10 connections) — `src/util/WorkstationStarter.hpp`
+- **Index** (9 connections) — `src/util/WorkstationStarter.hpp`
+- **string** (2 connections)
+- **vector** (1 connections)
+- **crc32** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **fvdiSha256** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **mintSha256** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **offset** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **resolution** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **size** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **theme** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **archive** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **archiveSize** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **images** (1 connections) — `src/util/WorkstationStarter.hpp`
 
 ## Relationships
 
-- [Community 671](Community_671.md) (1 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/MIGRATION_MOIRA_070.md`
+- `src/util/WorkstationStarter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

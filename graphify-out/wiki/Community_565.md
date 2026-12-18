@@ -1,77 +1,72 @@
 # Community 565
 
-> 170 nodes
+> 131 nodes
 
 ## Key Concepts
 
-- **re** (147 connections)
-- **check_headless_options.py** (31 connections) — `tools/check_headless_options.py`
+- **re** (153 connections)
 - **render_shaders.py** (25 connections) — `tools/render_shaders.py`
-- **main()** (19 connections) — `tools/check_headless_options.py`
-- **rc_of()** (18 connections) — `tools/check_headless_options.py`
-- **check()** (17 connections) — `tools/check_headless_options.py`
+- **run_gui_windows.py** (19 connections) — `tools/run_gui_windows.py`
 - **import_floppy_dats.py** (16 connections) — `tools/import_floppy_dats.py`
-- **inspect_badmood.py** (15 connections) — `tools/inspect_badmood.py`
 - **slang_to_glsl.py** (15 connections) — `tools/slang_to_glsl.py`
-- **make_icon.py** (13 connections) — `packaging/make_icon.py`
 - **check_doc_claims.py** (13 connections) — `tools/check_doc_claims.py`
 - **check_glsl.py** (13 connections) — `tools/check_glsl.py`
-- **lot_2026_11_12()** (11 connections) — `tools/check_headless_options.py`
 - **main()** (11 connections) — `tools/render_shaders.py`
-- **run_determinism.py** (11 connections) — `tools/run_determinism.py`
 - **main()** (10 connections) — `tools/check_glsl.py`
 - **main()** (10 connections) — `tools/import_floppy_dats.py`
+- **run()** (10 connections) — `tools/run_gui_windows.py`
 - **check_slang.py** (10 connections) — `tools/check_slang.py`
 - **undocumented()** (9 connections) — `tools/check_release.py`
-- **check_floppy_companion_destinations()** (8 connections) — `tools/check_headless_options.py`
-- **check_output_errors()** (8 connections) — `tools/check_headless_options.py`
-- **lot_2026_12_03()** (8 connections) — `tools/check_headless_options.py`
 - **readme_errors()** (8 connections) — `tools/check_release.py`
-- **inspect()** (8 connections) — `tools/inspect_badmood.py`
 - **expand()** (8 connections) — `tools/slang_to_glsl.py`
-- *... and 145 more nodes in this community*
+- **check_release.py** (8 connections) — `tools/check_release.py`
+- **main()** (7 connections) — `tools/check_slang.py`
+- **generate()** (7 connections) — `tools/slang_to_glsl.py`
+- **check_icon_glyphs.py** (7 connections) — `tools/check_icon_glyphs.py`
+- **escp_model_table.py** (7 connections) — `tools/escp_model_table.py`
+- **HoleCases** (6 connections) — `tools/check_release_cases.py`
+- **Pass** (6 connections) — `tools/slang_to_glsl.py`
+- **main()** (6 connections) — `tools/escp_model_table.py`
+- **read_preset()** (6 connections) — `tools/render_shaders.py`
+- **render_glsl()** (6 connections) — `tools/render_shaders.py`
+- *... and 106 more nodes in this community*
 
 ## Relationships
 
-- [Community 32](Community_32.md) (86 shared connections)
-- [Community 672](Community_672.md) (39 shared connections)
-- [Community 557](Community_557.md) (23 shared connections)
-- [Community 24](Community_24.md) (12 shared connections)
-- [Community 42](Community_42.md) (11 shared connections)
-- [Community 197](Community_197.md) (11 shared connections)
-- [Community 696](Community_696.md) (9 shared connections)
+- [Community 672](Community_672.md) (53 shared connections)
+- [Community 32](Community_32.md) (51 shared connections)
+- [Community 557](Community_557.md) (26 shared connections)
+- [Community 42](Community_42.md) (10 shared connections)
 - [Community 327](Community_327.md) (7 shared connections)
+- [Community 244](Community_244.md) (5 shared connections)
+- [Community 39](Community_39.md) (5 shared connections)
 - [Community 65](Community_65.md) (5 shared connections)
+- [Community 696](Community_696.md) (4 shared connections)
 - [Community 87](Community_87.md) (4 shared connections)
-- [Community 30](Community_30.md) (3 shared connections)
-- [Community 678](Community_678.md) (2 shared connections)
+- [Community 252](Community_252.md) (3 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
 
 ## Source Files
 
-- `packaging/make_icon.py`
-- `tools/check_doc_anchors.py`
 - `tools/check_doc_claims.py`
 - `tools/check_glsl.py`
-- `tools/check_headless_options.py`
 - `tools/check_icon_glyphs.py`
 - `tools/check_libretro_info.py`
 - `tools/check_licenses.py`
 - `tools/check_release.py`
 - `tools/check_release_cases.py`
 - `tools/check_slang.py`
+- `tools/classify_selftests.py`
 - `tools/escp_model_table.py`
 - `tools/import_floppy_dats.py`
-- `tools/inspect_badmood.py`
 - `tools/render_shaders.py`
-- `tools/run_determinism.py`
-- `tools/run_libretro.py`
-- `tools/run_previous_states.py`
+- `tools/run_gui_windows.py`
 - `tools/slang_to_glsl.py`
 
 ## Audit Trail
 
-- EXTRACTED: 568 (99%)
-- INFERRED: 5 (1%)
+- EXTRACTED: 430 (100%)
+- INFERRED: 2 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

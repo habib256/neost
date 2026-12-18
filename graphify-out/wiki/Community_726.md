@@ -1,28 +1,35 @@
 # Community 726
 
-> 6 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **retro_game_geometry** (7 connections) — `src/libretro/libretro.h`
-- **aspect_ratio** (1 connections) — `src/libretro/libretro.h`
-- **base_height** (1 connections) — `src/libretro/libretro.h`
-- **base_width** (1 connections) — `src/libretro/libretro.h`
-- **max_height** (1 connections) — `src/libretro/libretro.h`
-- **max_width** (1 connections) — `src/libretro/libretro.h`
+- **FileHandle** (14 connections) — `src/io/GemdosHd.hpp`
+- **FILE** (2 connections)
+- **actualName** (1 connections) — `src/io/GemdosHd.hpp`
+- **aliasOf** (1 connections) — `src/io/GemdosHd.hpp`
+- **basepage** (1 connections) — `src/io/GemdosHd.hpp`
+- **datime** (1 connections) — `src/io/GemdosHd.hpp`
+- **datimeSet** (1 connections) — `src/io/GemdosHd.hpp`
+- **deleted** (1 connections) — `src/io/GemdosHd.hpp`
+- **fp** (1 connections) — `src/io/GemdosHd.hpp`
+- **mode** (1 connections) — `src/io/GemdosHd.hpp`
+- **readOnly** (1 connections) — `src/io/GemdosHd.hpp`
+- **used** (1 connections) — `src/io/GemdosHd.hpp`
+- **written** (1 connections) — `src/io/GemdosHd.hpp`
 
 ## Relationships
 
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 17](Community_17.md) (2 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

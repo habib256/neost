@@ -1,28 +1,32 @@
 # Community 807
 
-> 2 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **.beginFrame_()** (3 connections) — `src/core/Machine.hpp`
-- **Reset à chaud : la trame reste sur la grille du bus (2026-11-13)** (3 connections) — `CHANGELOG.md`
+- **Stream** (16 connections) — `src/io/IpfImage.cpp`
+- **.wrap()** (4 connections) — `src/io/IpfImage.cpp`
+- **.cell()** (4 connections) — `src/io/IpfImage.cpp`
+- **.weak()** (3 connections) — `src/io/IpfImage.cpp`
+- **.byte()** (3 connections) — `src/io/IpfImage.cpp`
+- **.raw16()** (2 connections) — `src/io/IpfImage.cpp`
+- **.timeAt()** (2 connections) — `src/io/IpfImage.cpp`
+- **n** (1 connections) — `src/io/IpfImage.cpp`
+- **start** (1 connections) — `src/io/IpfImage.cpp`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 704](Community_704.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
+- [Community 610](Community_610.md) (6 shared connections)
+- [Community 426](Community_426.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Machine.hpp`
+- `src/io/IpfImage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (40%)
-- INFERRED: 3 (60%)
+- EXTRACTED: 22 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

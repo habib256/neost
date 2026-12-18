@@ -1,65 +1,45 @@
 # Community 628
 
-> 38 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **main()** (56 connections) — `src/android/main_android.cpp`
-- **2026-12-04 — TT030 et Falcon030 : restes des lots** (19 connections) — `CHANGELOG.md`
-- **switchRom()** (16 connections) — `src/android/main_android.cpp`
-- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
-- **string** (12 connections)
-- **prepareData()** (9 connections) — `src/android/main_android.cpp`
-- **applyOutput()** (8 connections) — `src/android/main_android.cpp`
-- **loadDongles()** (8 connections) — `src/android/main_android.cpp`
-- **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
-- **.setFalconOutput()** (7 connections) — `src/core/Machine.hpp`
-- **currentDongles()** (7 connections) — `src/android/main_android.cpp`
-- **Machine** (7 connections)
-- **saveDongles()** (6 connections) — `src/android/main_android.cpp`
-- **timing()** (6 connections) — `src/core/VideoGlue.hpp`
-- **.setTtSpeaker()** (5 connections) — `src/core/Machine.hpp`
-- **copyAsset()** (5 connections) — `src/android/main_android.cpp`
-- **injectClick()** (5 connections) — `src/android/main_android.cpp`
-- **readAsset()** (5 connections) — `src/android/main_android.cpp`
-- **readPad()** (5 connections) — `src/android/main_android.cpp`
-- **readSmallFile()** (5 connections) — `src/android/main_android.cpp`
-- **App::soundOutputApply()** (4 connections) — `src/gui/App.cpp`
-- **saveHw()** (4 connections) — `src/android/main_android.cpp`
-- **saveRomChoice()** (4 connections) — `src/android/main_android.cpp`
-- **.ciin()** (3 connections) — `src/core/Cpu68k.cpp`
-- **cancelPendingInput()** (3 connections) — `src/android/main_android.cpp`
-- *... and 13 more nodes in this community*
+- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
 
 ## Relationships
 
-- [Community 464](Community_464.md) (27 shared connections)
-- [Community 10](Community_10.md) (15 shared connections)
-- [Community 820](Community_820.md) (12 shared connections)
-- [Community 541](Community_541.md) (10 shared connections)
-- [Community 49](Community_49.md) (6 shared connections)
-- [Community 47](Community_47.md) (6 shared connections)
-- [Community 183](Community_183.md) (5 shared connections)
-- [Community 505](Community_505.md) (5 shared connections)
-- [Community 281](Community_281.md) (4 shared connections)
-- [Community 48](Community_48.md) (3 shared connections)
-- [Community 51](Community_51.md) (3 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 592](Community_592.md) (4 shared connections)
+- [Community 382](Community_382.md) (3 shared connections)
+- [Community 314](Community_314.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/main_android.cpp`
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Machine.hpp`
-- `src/core/VideoGlue.hpp`
-- `src/gui/App.cpp`
+- `tests/acsi_write_destination_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 109 (56%)
-- INFERRED: 85 (44%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

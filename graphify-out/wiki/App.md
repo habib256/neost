@@ -1,6 +1,6 @@
 # App
 
-> God node · 353 connections · `src/gui/App.hpp`
+> God node · 378 connections · `src/gui/App.hpp`
 
 **Community:** [Community 1](Community_1.md)
 
@@ -9,10 +9,14 @@
 ### contains
 - App.cpp `EXTRACTED`
 - App.hpp `EXTRACTED`
+- DebuggerUi `EXTRACTED`
 - WorkstationInstallJob `EXTRACTED`
+- DebugLaunchCli `EXTRACTED`
 - HeatKeyOwner `EXTRACTED`
 
 ### defines
+- window `EXTRACTED`
+- kiosk `EXTRACTED`
 - kioskLaunched `EXTRACTED`
 - kioskMonitor `EXTRACTED`
 - kioskSwitchReq `EXTRACTED`
@@ -31,15 +35,13 @@
 - nextDiskReq `EXTRACTED`
 - diskSource `EXTRACTED`
 - gameSet `EXTRACTED`
-- gameSetIndex `EXTRACTED`
-- arrowPresses `EXTRACTED`
-- *…and 220 more `defines` connection(s) not listed (lowest-degree first to go)*
+- *…and 236 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
 - App::applyConfig() `EXTRACTED`
 - App::midiOutApply() `EXTRACTED`
-- App::applyPeripherals() `EXTRACTED`
 - .switchKioskMode() `EXTRACTED`
+- App::applyPeripherals() `EXTRACTED`
 - .netUsbeeApply() `EXTRACTED`
 - .resolvePath() `EXTRACTED`
 - App::cdRomApply() `EXTRACTED`
@@ -69,17 +71,17 @@
 - CompDiskCatalog `EXTRACTED`
 - consumeProfileRequests() `INFERRED`
 - DesktopPointer `EXTRACTED`
-- applyRequests() `INFERRED`
 - drawMenuBar() `INFERRED`
+- applyRequests() `INFERRED`
 - SymbolTable `EXTRACTED`
 - CrtParams `EXTRACTED`
-- FramingLatch `EXTRACTED`
+- VideoWriteLog `EXTRACTED`
 - Model `EXTRACTED`
+- FramingLatch `EXTRACTED`
 - autoDongleSync() `EXTRACTED`
-- consumeMachineRequests() `INFERRED`
-- consumeStorageRequests() `INFERRED`
-- consumeUsbNatRequests() `INFERRED`
-- *…and 39 more `references` connection(s) not listed (lowest-degree first to go)*
+- Store `EXTRACTED`
+- Snapshot `EXTRACTED`
+- *…and 46 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

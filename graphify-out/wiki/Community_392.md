@@ -1,35 +1,55 @@
 # Community 392
 
-> 12 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **VideoGeometry** (10 connections) — `src/core/Shifter.hpp`
-- **Frame** (6 connections) — `src/core/Shifter.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
-- **displayLines** (1 connections) — `src/core/Shifter.hpp`
-- **dispStartLine** (1 connections) — `src/core/Shifter.hpp`
-- **lineEndCycle** (1 connections) — `src/core/Shifter.hpp`
-- **linesPerFrame** (1 connections) — `src/core/Shifter.hpp`
-- **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
-- **geo** (1 connections) — `src/core/Shifter.hpp`
-- **mode** (1 connections) — `src/core/Shifter.hpp`
-- **startRes** (1 connections) — `src/core/Shifter.hpp`
-- **sync** (1 connections) — `src/core/Shifter.hpp`
+- **UserLayouts.cpp** (23 connections) — `src/gui/UserLayouts.cpp`
+- **Store** (15 connections) — `src/gui/UserLayouts.hpp`
+- **Snapshot** (14 connections) — `src/gui/UserLayouts.hpp`
+- **string** (12 connections)
+- **Undo** (8 connections) — `src/gui/UserLayouts.hpp`
+- **.save()** (8 connections) — `src/gui/UserLayouts.hpp`
+- **.load()** (7 connections) — `src/gui/UserLayouts.hpp`
+- **parse()** (7 connections) — `src/gui/UserLayouts.cpp`
+- **trim()** (7 connections) — `src/gui/UserLayouts.cpp`
+- **validName()** (7 connections) — `src/gui/UserLayouts.cpp`
+- **.remove()** (6 connections) — `src/gui/UserLayouts.hpp`
+- **pathOf()** (6 connections) — `src/gui/UserLayouts.cpp`
+- **.swap()** (5 connections) — `src/gui/UserLayouts.hpp`
+- **Store::list()** (5 connections) — `src/gui/UserLayouts.cpp`
+- **serialize()** (5 connections) — `src/gui/UserLayouts.cpp`
+- **fileNameFor()** (4 connections) — `src/gui/UserLayouts.cpp`
+- **string** (4 connections)
+- **.setDirectory()** (3 connections) — `src/gui/UserLayouts.hpp`
+- **.remember()** (3 connections) — `src/gui/UserLayouts.hpp`
+- **cleanName()** (3 connections) — `src/gui/UserLayouts.cpp`
+- **.directory()** (2 connections) — `src/gui/UserLayouts.hpp`
+- **dropDanglingDockIds()** (2 connections) — `src/gui/UserLayouts.cpp`
+- **.list()** (1 connections) — `src/gui/UserLayouts.hpp`
+- **.usable()** (1 connections) — `src/gui/UserLayouts.hpp`
+- **optional** (1 connections)
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 819](Community_819.md) (2 shared connections)
-- [Community 396](Community_396.md) (2 shared connections)
+- [Community 621](Community_621.md) (11 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 678](Community_678.md) (4 shared connections)
+- [Community 1](Community_1.md) (3 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 690](Community_690.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `src/gui/UserLayouts.cpp`
+- `src/gui/UserLayouts.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 88 (91%)
+- INFERRED: 9 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

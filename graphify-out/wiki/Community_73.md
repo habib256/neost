@@ -1,6 +1,6 @@
 # Community 73
 
-> 56 nodes
+> 34 nodes
 
 ## Key Concepts
 
@@ -10,11 +10,7 @@
 - **setup()** (15 connections) — `tools/make_blitter_programs.py`
 - **wait_busy()** (15 connections) — `tools/make_blitter_programs.py`
 - **P** (10 connections) — `tools/make_blitter_programs.py`
-- **clavier()** (8 connections) — `neostmegademo/retouche.py`
-- **planete()** (8 connections) — `neostmegademo/retouche.py`
 - **gen()** (8 connections) — `tools/make_blitter_programs.py`
-- **pilot()** (7 connections) — `neostmegademo/retouche.py`
-- **cosmos()** (6 connections) — `neostmegademo/retouche.py`
 - **.w()** (6 connections) — `tools/make_blitter_programs.py`
 - **gen()** (6 connections) — `tools/make_blitter_programs.py`
 - **edit_during_pause()** (5 connections) — `tools/make_blitter_programs.py`
@@ -29,26 +25,28 @@
 - **gen()** (5 connections) — `tools/make_blitter_programs.py`
 - **two_blits()** (5 connections) — `tools/make_blitter_programs.py`
 - **write_hop_byte()** (5 connections) — `tools/make_blitter_programs.py`
-- *... and 31 more nodes in this community*
+- **gap()** (4 connections) — `tools/make_blitter_programs.py`
+- **start_then()** (4 connections) — `tools/make_blitter_programs.py`
+- **pause_at()** (3 connections) — `tools/make_blitter_programs.py`
+- **.mark()** (2 connections) — `tools/make_blitter_programs.py`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 32](Community_32.md) (8 shared connections)
-- [Community 478](Community_478.md) (3 shared connections)
-- [Community 743](Community_743.md) (1 shared connections)
-- [Community 814](Community_814.md) (1 shared connections)
+- [Community 478](Community_478.md) (4 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
 - [Community 696](Community_696.md) (1 shared connections)
-- [Community 672](Community_672.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
 
 ## Source Files
 
-- `neostmegademo/retouche.py`
 - `tools/make_blitter_programs.py`
 
 ## Audit Trail
 
-- EXTRACTED: 116 (83%)
-- INFERRED: 24 (17%)
+- EXTRACTED: 90 (85%)
+- INFERRED: 16 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

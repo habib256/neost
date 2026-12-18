@@ -1,6 +1,6 @@
 # Community 327
 
-> 129 nodes
+> 127 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **.check()** (8 connections) — `tools/test_timing_oracle.py`
 - **riviera.py** (8 connections) — `neostmegademo/riviera.py`
 - **main()** (7 connections) — `tools/run_timing_oracle.py`
-- *... and 104 more nodes in this community*
+- *... and 102 more nodes in this community*
 
 ## Relationships
 
-- [Community 32](Community_32.md) (33 shared connections)
-- [Community 204](Community_204.md) (21 shared connections)
-- [Community 696](Community_696.md) (10 shared connections)
-- [Community 24](Community_24.md) (9 shared connections)
+- [Community 32](Community_32.md) (29 shared connections)
+- [Community 204](Community_204.md) (19 shared connections)
+- [Community 557](Community_557.md) (13 shared connections)
+- [Community 696](Community_696.md) (12 shared connections)
 - [Community 565](Community_565.md) (7 shared connections)
-- [Community 557](Community_557.md) (5 shared connections)
-- [Community 672](Community_672.md) (4 shared connections)
+- [Community 672](Community_672.md) (6 shared connections)
 - [Community 193](Community_193.md) (4 shared connections)
-- [Community 42](Community_42.md) (4 shared connections)
-- [Community 478](Community_478.md) (3 shared connections)
-- [Community 197](Community_197.md) (3 shared connections)
+- [Community 478](Community_478.md) (4 shared connections)
+- [Community 321](Community_321.md) (3 shared connections)
+- [Community 42](Community_42.md) (3 shared connections)
 - [Community 247](Community_247.md) (2 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
 
 ## Source Files
 
@@ -54,7 +54,6 @@
 - `neostmegademo/flight_music.py`
 - `neostmegademo/riviera.py`
 - `neostmegademo/route.py`
-- `neostmegademo/show.sh`
 - `neostmegademo/terrain.py`
 - `tools/analyze_megaste_blitter_gap.py`
 - `tools/make_timing_probe.py`
@@ -66,8 +65,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 321 (97%)
-- INFERRED: 11 (3%)
+- EXTRACTED: 320 (97%)
+- INFERRED: 10 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

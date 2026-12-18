@@ -1,66 +1,65 @@
 # Community 94
 
-> 81 nodes
+> 79 nodes
 
 ## Key Concepts
 
-- **Audio** (64 connections) — `src/audio/Audio.hpp`
-- **.produceFrame()** (26 connections) — `src/audio/Audio.hpp`
-- **SampleRing** (17 connections) — `src/audio/SampleRing.hpp`
-- **FalconAudio** (15 connections) — `src/core/AudioMix.hpp`
-- **.render()** (7 connections) — `src/audio/Audio.hpp`
-- **StereoClock** (6 connections) — `src/audio/SampleRing.hpp`
-- **GmSynth** (4 connections) — `src/audio/Audio.hpp`
-- **Mt32Synth** (4 connections) — `src/audio/Audio.hpp`
+- **Audio** (62 connections) — `src/audio/Audio.hpp`
+- **FalconAudio** (14 connections) — `src/core/AudioMix.hpp`
+- **.start()** (8 connections) — `src/audio/Audio.hpp`
+- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
+- **.setLatencyMs()** (5 connections) — `src/audio/Audio.hpp`
+- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
 - **Audio::Audio()** (4 connections) — `src/audio/Audio.cpp`
+- **.effectiveLatencyMs()** (4 connections) — `src/audio/Audio.hpp`
+- **.setDmaGate()** (4 connections) — `src/audio/Audio.hpp`
 - **.setFalconSource()** (4 connections) — `src/audio/Audio.hpp`
 - **.setGm()** (4 connections) — `src/audio/Audio.hpp`
 - **.setMt32()** (4 connections) — `src/audio/Audio.hpp`
-- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.pullAdaptiveStereo()** (4 connections) — `src/audio/SampleRing.hpp`
 - **function** (4 connections)
+- **GmSynth** (3 connections) — `src/audio/Audio.hpp`
+- **Mt32Synth** (3 connections) — `src/audio/Audio.hpp`
 - **.setTap()** (3 connections) — `src/audio/Audio.hpp`
-- **.pull()** (3 connections) — `src/audio/SampleRing.hpp`
-- **.push()** (3 connections) — `src/audio/SampleRing.hpp`
-- **Le synthé GM intégré cesse d'être un privilège macOS (2026-08-30)** (3 connections) — `CHANGELOG.md`
+- **Borne Raspberry Pi : démarrage direct + latence audio réglable (2026-08-02)** (3 connections) — `CHANGELOG.md`
+- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
+- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
+- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
+- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
+- **Crossbar** (2 connections) — `src/core/AudioMix.hpp`
+- **DmaSound** (2 connections) — `src/audio/Audio.hpp`
+- **YM2149** (2 connections) — `src/audio/Audio.hpp`
 - **.stop()** (2 connections) — `src/audio/Audio.hpp`
-- **.portKindName()** (2 connections) — `src/audio/MidiOutHost.hpp`
-- **Audio::stop()** (2 connections) — `src/audio/Audio.cpp`
-- **.setGain()** (2 connections) — `src/audio/GmSynth.hpp`
-- **.setGain()** (2 connections) — `src/audio/Mt32Synth.hpp`
-- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
-- *... and 56 more nodes in this community*
+- *... and 54 more nodes in this community*
 
 ## Relationships
 
-- [Community 819](Community_819.md) (13 shared connections)
-- [Community 541](Community_541.md) (12 shared connections)
-- [Community 70](Community_70.md) (7 shared connections)
-- [Community 298](Community_298.md) (5 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 195](Community_195.md) (4 shared connections)
-- [Community 360](Community_360.md) (4 shared connections)
-- [Community 133](Community_133.md) (3 shared connections)
-- [Community 471](Community_471.md) (2 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
+- [Community 541](Community_541.md) (15 shared connections)
+- [Community 195](Community_195.md) (6 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 464](Community_464.md) (5 shared connections)
+- [Community 643](Community_643.md) (4 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 70](Community_70.md) (2 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 471](Community_471.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `packaging/raspberry/README.md`
 - `src/audio/Audio.cpp`
 - `src/audio/Audio.hpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/audio/Mt32Synth.hpp`
 - `src/audio/SampleRing.hpp`
 - `src/core/AudioMix.hpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 119 (75%)
-- INFERRED: 40 (25%)
+- EXTRACTED: 112 (83%)
+- INFERRED: 23 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,32 +1,45 @@
 # Community 719
 
-> 6 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **HeatMapWindow.hpp** (7 connections) — `src/gui/HeatMapWindow.hpp`
-- **HeatMapWindow.hpp** (5 connections) — `src/gui/HeatMapWindow.hpp`
-- **HeatWindowDeleter** (4 connections) — `src/gui/HeatMapWindow.hpp`
-- **App** (2 connections) — `src/gui/HeatMapWindow.hpp`
-- **HeatWindow** (2 connections) — `src/gui/HeatMapWindow.hpp`
-- **Machine** (2 connections) — `src/gui/HeatMapWindow.hpp`
+- **drawStScreen()** (13 connections) — `src/gui/StScreenView.cpp`
+- **drawStKiosk()** (11 connections) — `src/gui/StScreenView.cpp`
+- **ContentRegion** (10 connections) — `src/core/Framing.hpp`
+- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
+- **fitScreen()** (6 connections) — `src/gui/StScreenView.cpp`
+- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
+- **GlScreen** (4 connections)
+- **App** (3 connections)
+- **h** (1 connections) — `src/core/Framing.hpp`
+- **w** (1 connections) — `src/core/Framing.hpp`
+- **x** (1 connections) — `src/core/Framing.hpp`
+- **y** (1 connections) — `src/core/Framing.hpp`
+- **GLuint** (1 connections)
 
 ## Relationships
 
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 216](Community_216.md) (1 shared connections)
-- [Community 281](Community_281.md) (1 shared connections)
+- [Community 505](Community_505.md) (7 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
+- [Community 43](Community_43.md) (3 shared connections)
+- [Community 825](Community_825.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 764](Community_764.md) (1 shared connections)
+- [Community 668](Community_668.md) (1 shared connections)
+- [Community 806](Community_806.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapWindow.hpp`
+- `src/core/Framing.hpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 29 (64%)
+- INFERRED: 16 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

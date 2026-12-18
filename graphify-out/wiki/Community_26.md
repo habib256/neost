@@ -1,12 +1,14 @@
 # Community 26
 
-> 92 nodes
+> 85 nodes
 
 ## Key Concepts
 
 - **MoiraDataflow_cpp.h** (73 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **.getFC()** (15 connections) — `extern/moira/Moira/Moira.h`
+- **.addrMask()** (14 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::readInstr()** (12 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **.dsack()** (12 connections) — `src/core/Cpu68k.cpp`
 - **Moira::readBus()** (11 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::writeBus()** (11 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **.instrStreamRead()** (10 connections) — `extern/moira/Moira/Moira.h`
@@ -16,7 +18,7 @@
 - **Moira::makeFrame()** (8 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **.didReachWatchpoint()** (8 connections) — `src/core/Cpu68k.cpp`
 - **.setFC()** (7 connections) — `extern/moira/Moira/Moira.h`
-- **MoiraInterface.h** (7 connections) — `extern/moira/Moira/MoiraInterface.h`
+- **WriteBacks** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **Moira::write()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **didAccessBus()** (6 connections) — `extern/moira/Moira/MoiraInterface.h`
 - **isPrgMode()** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
@@ -27,24 +29,22 @@
 - **.getIRD()** (5 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::read()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::readAcrossPages()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::writeAcrossPages()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::writeLongSplit()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- *... and 67 more nodes in this community*
+- *... and 60 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (57 shared connections)
-- [Community 112](Community_112.md) (17 shared connections)
-- [Community 41](Community_41.md) (14 shared connections)
-- [Community 125](Community_125.md) (11 shared connections)
-- [Community 391](Community_391.md) (11 shared connections)
-- [Community 16](Community_16.md) (8 shared connections)
-- [Community 284](Community_284.md) (7 shared connections)
+- [Community 2](Community_2.md) (49 shared connections)
+- [Community 41](Community_41.md) (13 shared connections)
+- [Community 112](Community_112.md) (12 shared connections)
+- [Community 16](Community_16.md) (9 shared connections)
+- [Community 215](Community_215.md) (7 shared connections)
+- [Community 125](Community_125.md) (7 shared connections)
 - [Community 8](Community_8.md) (6 shared connections)
+- [Community 391](Community_391.md) (6 shared connections)
+- [Community 284](Community_284.md) (6 shared connections)
+- [Community 474](Community_474.md) (4 shared connections)
 - [Community 134](Community_134.md) (3 shared connections)
-- [Community 98](Community_98.md) (2 shared connections)
-- [Community 175](Community_175.md) (2 shared connections)
-- [Community 745](Community_745.md) (1 shared connections)
+- [Community 526](Community_526.md) (2 shared connections)
 
 ## Source Files
 
@@ -59,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 176 (62%)
-- INFERRED: 108 (38%)
+- EXTRACTED: 172 (62%)
+- INFERRED: 107 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

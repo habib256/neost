@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **FloppyCompatibility** (30 connections) — `src/gui/MediaPages.hpp`
+- **FloppyCompatibility** (29 connections) — `src/gui/MediaPages.hpp`
 - **optional** (1 connections)
 - **size_t** (1 connections)
 - **crc** (1 connections) — `src/gui/MediaPages.hpp`
@@ -30,10 +30,10 @@
 
 ## Relationships
 
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
+- [Community 4](Community_4.md) (4 shared connections)
 - [Community 51](Community_51.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
@@ -41,7 +41,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 30 (100%)
+- EXTRACTED: 29 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

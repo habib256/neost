@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - **LibraryDrive** (15 connections) — `src/gui/MediaPages.cpp`
-- **CdRequest** (11 connections) — `src/gui/ConfigWindow.hpp`
+- **CdRequest** (10 connections) — `src/gui/ConfigWindow.hpp`
 - **LibraryMedia** (10 connections) — `src/gui/MediaPages.cpp`
 - **.pending()** (2 connections) — `src/gui/ConfigWindow.hpp`
 - **string** (2 connections)
@@ -32,8 +32,8 @@
 
 ## Relationships
 
-- [Community 757](Community_757.md) (4 shared connections)
 - [Community 4](Community_4.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
 - [Community 541](Community_541.md) (2 shared connections)
 - [Community 11](Community_11.md) (2 shared connections)
 
@@ -44,7 +44,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 35 (97%)
+- EXTRACTED: 34 (97%)
 - INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 

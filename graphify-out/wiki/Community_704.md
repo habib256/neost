@@ -1,41 +1,43 @@
 # Community 704
 
-> 6 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (11 connections) — `docs/IMPLEMENTED.md`
-- **9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.processIack()** (3 connections) — `src/io/Scc.hpp`
-- **.syncState()** (3 connections) — `src/io/Scu.hpp`
-- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **7zCrc.c** (12 connections) — `extern/lzma/7zCrc.c`
+- **Z7_FASTCALL()** (6 connections) — `extern/lzma/7zCrc.c`
+- **7zCrc.h** (5 connections) — `extern/lzma/7zCrc.h`
+- **CrcCalc()** (4 connections) — `extern/lzma/7zCrc.c`
+- **CrcUpdate()** (4 connections) — `extern/lzma/7zCrc.c`
+- **UInt32** (4 connections)
+- **void()** (3 connections) — `extern/lzma/7zCrc.c`
+- **Z7_CRC_UPDATE_T1_FUNC_NAME()** (3 connections) — `extern/lzma/7zCrc.c`
+- **z7_GetFunc_CrcUpdate()** (2 connections) — `extern/lzma/7zCrc.c`
+- **arm_acle** (2 connections)
+- **CrcGenerateTable** (1 connections)
+- **Z7_CRC_UPDATE_FUNC** (1 connections)
+- **7zcrcemu** (1 connections)
+- **intrin** (1 connections)
 
 ## Relationships
 
-- [Community 85](Community_85.md) (3 shared connections)
-- [Community 233](Community_233.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 120](Community_120.md) (1 shared connections)
-- [Community 268](Community_268.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 807](Community_807.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 263](Community_263.md) (3 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 101](Community_101.md) (2 shared connections)
+- [Community 285](Community_285.md) (1 shared connections)
+- [Community 164](Community_164.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
+- [Community 282](Community_282.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `src/io/Scc.hpp`
-- `src/io/Scu.hpp`
+- `extern/lzma/7zCrc.c`
+- `extern/lzma/7zCrc.h`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (40%)
-- INFERRED: 12 (60%)
+- EXTRACTED: 28 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

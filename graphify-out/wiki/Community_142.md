@@ -1,52 +1,61 @@
 # Community 142
 
-> 29 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **Image** (11 connections) — `src/util/WorkstationStarter.hpp`
+- **WorkstationStarter.cpp** (26 connections) — `src/util/WorkstationStarter.cpp`
+- **HostFile.cpp** (12 connections) — `src/util/HostFile.cpp`
 - **install()** (9 connections) — `src/util/WorkstationStarter.cpp`
 - **readIndex()** (9 connections) — `src/util/WorkstationStarter.cpp`
 - **string** (9 connections)
-- **Index** (8 connections) — `src/util/WorkstationStarter.hpp`
+- **system_error** (7 connections)
 - **.find()** (6 connections) — `src/util/WorkstationStarter.hpp`
 - **fail()** (6 connections) — `src/util/WorkstationStarter.cpp`
 - **writeFile()** (6 connections) — `src/util/WorkstationStarter.cpp`
+- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
 - **readAll()** (5 connections) — `src/util/WorkstationStarter.cpp`
+- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
+- **string** (4 connections)
+- **probeWritableDirectory()** (3 connections) — `src/util/HostFile.cpp`
 - **parseU64()** (3 connections) — `src/util/WorkstationStarter.cpp`
 - **plainName()** (3 connections) — `src/util/WorkstationStarter.cpp`
 - **removeStaleTemporaries()** (3 connections) — `src/util/WorkstationStarter.cpp`
 - **trim()** (3 connections) — `src/util/WorkstationStarter.cpp`
 - **path** (3 connections)
+- **ownerWritable()** (2 connections) — `src/util/HostFile.cpp`
+- **sameFile()** (2 connections) — `src/util/HostFile.cpp`
 - **size_t** (2 connections)
 - **vector** (2 connections)
-- **string** (2 connections)
-- **vector** (1 connections)
-- **Index** (1 connections)
-- **crc32** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **fvdiSha256** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **mintSha256** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **offset** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **resolution** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **size** (1 connections) — `src/util/WorkstationStarter.hpp`
-- *... and 4 more nodes in this community*
+- **error_code** (1 connections)
+- **size_t** (1 connections)
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 678](Community_678.md) (10 shared connections)
-- [Community 74](Community_74.md) (4 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 290](Community_290.md) (2 shared connections)
+- [Community 678](Community_678.md) (8 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 74](Community_74.md) (5 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 459](Community_459.md) (2 shared connections)
+- [Community 707](Community_707.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 478](Community_478.md) (1 shared connections)
+- [Community 123](Community_123.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
+- `src/util/HostFile.cpp`
 - `src/util/WorkstationStarter.cpp`
 - `src/util/WorkstationStarter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (95%)
-- INFERRED: 3 (5%)
+- EXTRACTED: 83 (97%)
+- INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

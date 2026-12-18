@@ -1,61 +1,40 @@
 # Community 9
 
-> 71 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Fdc.cpp** (166 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateReadTrack()** (17 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateWriteTrack()** (17 connections) — `src/io/Fdc.cpp`
-- **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
-- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
-- **.readTrackStx()** (14 connections) — `src/io/Fdc.hpp`
-- **.writeSectorST()** (14 connections) — `src/io/Fdc.hpp`
-- **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
-- **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
-- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
-- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
-- **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
-- **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
-- **.updateFloppyDensity()** (12 connections) — `src/io/Fdc.hpp`
-- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
-- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
-- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
-- **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
-- **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
-- *... and 46 more nodes in this community*
+- **stxTrackWithSectorWrites()** (7 connections) — `src/io/Fdc.cpp`
+- **WrittenTrack.cpp** (7 connections) — `src/io/WrittenTrack.cpp`
+- **decode()** (6 connections) — `src/io/WrittenTrack.cpp`
+- **parseReadback()** (5 connections) — `src/io/WrittenTrack.cpp`
+- **readback()** (5 connections) — `src/io/WrittenTrack.cpp`
+- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
+- **vector** (4 connections)
+- **Sector** (4 connections)
+- **A4. READ TRACK : le premier $A1 d'une synchro ne se relit jamais $A1** (3 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
+- **Track** (1 connections)
 
 ## Relationships
 
-- [Community 12](Community_12.md) (111 shared connections)
-- [Community 499](Community_499.md) (52 shared connections)
-- [Community 481](Community_481.md) (14 shared connections)
-- [Community 314](Community_314.md) (10 shared connections)
-- [Community 405](Community_405.md) (8 shared connections)
-- [Community 57](Community_57.md) (6 shared connections)
-- [Community 292](Community_292.md) (6 shared connections)
-- [Community 394](Community_394.md) (4 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 819](Community_819.md) (4 shared connections)
-- [Community 175](Community_175.md) (3 shared connections)
-- [Community 574](Community_574.md) (3 shared connections)
+- [Community 12](Community_12.md) (3 shared connections)
+- [Community 750](Community_750.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 678](Community_678.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 561](Community_561.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
+- `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
 - `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `src/io/WrittenTrack.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 379 (78%)
-- INFERRED: 106 (22%)
+- EXTRACTED: 26 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

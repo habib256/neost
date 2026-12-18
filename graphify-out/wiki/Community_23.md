@@ -1,6 +1,6 @@
 # Community 23
 
-> 66 nodes
+> 67 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **.load()** (20 connections) — `tools/libretro_frontend.py`
 - **.run()** (20 connections) — `tools/libretro_frontend.py`
 - **sandbox()** (20 connections) — `tools/run_libretro.py`
+- **steem()** (15 connections) — `tools/run_steem.py`
 - **case_gemdos_second_instance()** (14 connections) — `tools/run_libretro.py`
 - **.close()** (13 connections) — `tools/libretro_frontend.py`
 - **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
@@ -28,34 +29,34 @@
 - **sysvars()** (7 connections) — `tools/run_libretro.py`
 - **free_program()** (7 connections) — `tools/run_libretro.py`
 - **.__init__()** (5 connections) — `tools/libretro_frontend.py`
-- **.ram()** (5 connections) — `tools/libretro_frontend.py`
-- *... and 41 more nodes in this community*
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
 - [Community 646](Community_646.md) (24 shared connections)
 - [Community 100](Community_100.md) (14 shared connections)
-- [Community 252](Community_252.md) (9 shared connections)
-- [Community 32](Community_32.md) (7 shared connections)
-- [Community 39](Community_39.md) (7 shared connections)
+- [Community 39](Community_39.md) (9 shared connections)
+- [Community 42](Community_42.md) (8 shared connections)
+- [Community 252](Community_252.md) (7 shared connections)
 - [Community 80](Community_80.md) (6 shared connections)
 - [Community 350](Community_350.md) (6 shared connections)
-- [Community 114](Community_114.md) (5 shared connections)
+- [Community 157](Community_157.md) (5 shared connections)
 - [Community 52](Community_52.md) (5 shared connections)
 - [Community 593](Community_593.md) (2 shared connections)
 - [Community 779](Community_779.md) (2 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
+- [Community 672](Community_672.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/libretro_corpus.py`
 - `tools/libretro_frontend.py`
 - `tools/run_libretro.py`
+- `tools/run_steem.py`
 
 ## Audit Trail
 
-- EXTRACTED: 157 (65%)
-- INFERRED: 84 (35%)
+- EXTRACTED: 163 (66%)
+- INFERRED: 85 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

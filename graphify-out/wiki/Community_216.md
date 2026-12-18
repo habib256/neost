@@ -4,9 +4,9 @@
 
 ## Key Concepts
 
-- **HeatMapHarness.cpp** (56 connections) — `src/gui/HeatMapHarness.cpp`
+- **HeatMapHarness.cpp** (57 connections) — `src/gui/HeatMapHarness.cpp`
 - **expand()** (25 connections) — `src/gui/HeatMapHarness.cpp`
-- **logState()** (16 connections) — `src/gui/HeatMapHarness.cpp`
+- **logState()** (17 connections) — `src/gui/HeatMapHarness.cpp`
 - **string** (11 connections)
 - **App** (11 connections)
 - **HeatWindow** (11 connections)
@@ -33,18 +33,17 @@
 
 ## Relationships
 
-- [Community 757](Community_757.md) (10 shared connections)
-- [Community 121](Community_121.md) (4 shared connections)
-- [Community 281](Community_281.md) (4 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 221](Community_221.md) (3 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 678](Community_678.md) (2 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
+- [Community 678](Community_678.md) (8 shared connections)
+- [Community 757](Community_757.md) (8 shared connections)
+- [Community 121](Community_121.md) (6 shared connections)
+- [Community 541](Community_541.md) (6 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 222](Community_222.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 - [Community 319](Community_319.md) (1 shared connections)
-- [Community 719](Community_719.md) (1 shared connections)
-- [Community 819](Community_819.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 139 (90%)
-- INFERRED: 15 (10%)
+- EXTRACTED: 140 (90%)
+- INFERRED: 16 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

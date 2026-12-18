@@ -1,30 +1,32 @@
 # Community 793
 
-> 3 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **.refreshDriveSide()** (5 connections) — `src/io/Fdc.hpp`
-- **La sélection de lecteur du PSG atteint enfin le FDC (`D-PSG`) (2026-08-25)** (3 connections) — `CHANGELOG.md`
-- **Bug hunt : les 67 disques du dépôt passés au headless (2026-08-25)** (2 connections) — `CHANGELOG.md`
+- **Mode** (7 connections) — `src/util/PaintImage.cpp`
+- **Span** (6 connections) — `src/util/PaintImage.cpp`
+- **.pixels()** (2 connections) — `src/util/PaintImage.cpp`
+- **size_t** (2 connections)
+- **height** (1 connections) — `src/util/PaintImage.cpp`
+- **planes** (1 connections) — `src/util/PaintImage.cpp`
+- **width** (1 connections) — `src/util/PaintImage.cpp`
+- **count** (1 connections) — `src/util/PaintImage.cpp`
+- **first** (1 connections) — `src/util/PaintImage.cpp`
+- **offset** (1 connections) — `src/util/PaintImage.cpp`
 
 ## Relationships
 
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 461](Community_461.md) (1 shared connections)
+- [Community 191](Community_191.md) (5 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Fdc.hpp`
+- `src/util/PaintImage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (50%)
-- INFERRED: 4 (50%)
+- EXTRACTED: 14 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

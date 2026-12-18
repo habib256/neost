@@ -1,6 +1,6 @@
 # Community 37
 
-> 40 nodes
+> 41 nodes
 
 ## Key Concepts
 
@@ -16,6 +16,7 @@
 - **scanRoms()** (6 connections) — `src/core/FirmwareCatalog.cpp`
 - **expectedTosSize()** (5 connections) — `src/core/FirmwareCatalog.cpp`
 - **string** (5 connections)
+- **verdictChip()** (4 connections) — `src/gui/RomsWindow.cpp`
 - **write()** (4 connections) — `tests/levels_logic.cpp`
 - **lower()** (3 connections) — `src/core/FirmwareCatalog.cpp`
 - **check()** (3 connections) — `tests/levels_logic.cpp`
@@ -28,13 +29,12 @@
 - **vector** (1 connections)
 - **country** (1 connections) — `src/core/FirmwareCatalog.hpp`
 - **crc** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **kib** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- *... and 15 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 51](Community_51.md) (10 shared connections)
-- [Community 757](Community_757.md) (8 shared connections)
+- [Community 757](Community_757.md) (9 shared connections)
+- [Community 51](Community_51.md) (9 shared connections)
 - [Community 678](Community_678.md) (6 shared connections)
 - [Community 588](Community_588.md) (1 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
@@ -49,7 +49,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 72 (88%)
+- EXTRACTED: 74 (88%)
 - INFERRED: 10 (12%)
 - AMBIGUOUS: 0 (0%)
 

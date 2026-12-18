@@ -1,40 +1,53 @@
 # Community 334
 
-> 17 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **Cond** (18 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **BF** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **BT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **CC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **CS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **EQ** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **GE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **GT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **HI** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **LE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **LS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **LT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MI** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **NE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **PL** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **VC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **VS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Stroke** (24 connections) — `src/core/PaintModel.hpp`
+- **PixelBlock** (9 connections) — `src/core/PaintModel.hpp`
+- **Result** (7 connections) — `src/core/PaintModel.hpp`
+- **.empty()** (7 connections) — `src/core/PaintModel.hpp`
+- **PaletteEdit** (6 connections) — `src/core/PaintModel.hpp`
+- **ByteEdit** (5 connections) — `src/core/PaintModel.hpp`
+- **Pattern** (4 connections) — `src/core/PaintModel.hpp`
+- **.canRedo()** (3 connections) — `src/core/PaintModel.hpp`
+- **.empty()** (3 connections) — `src/core/PaintModel.hpp`
+- **vector** (3 connections)
+- **Stroke::finish()** (2 connections) — `src/core/PaintModel.cpp`
+- **.refuse()** (2 connections) — `src/core/PaintModel.hpp`
+- **array** (2 connections)
+- **optional** (2 connections)
+- **.finish()** (1 connections) — `src/core/PaintModel.hpp`
+- **unordered_map** (1 connections)
+- **unordered_set** (1 connections)
+- **addr** (1 connections) — `src/core/PaintModel.hpp`
+- **after** (1 connections) — `src/core/PaintModel.hpp`
+- **before** (1 connections) — `src/core/PaintModel.hpp`
+- **done** (1 connections) — `src/core/PaintModel.hpp`
+- **kept** (1 connections) — `src/core/PaintModel.hpp`
+- **palette** (1 connections) — `src/core/PaintModel.hpp`
+- **restored** (1 connections) — `src/core/PaintModel.hpp`
+- **after** (1 connections) — `src/core/PaintModel.hpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 8](Community_8.md) (1 shared connections)
-- [Community 215](Community_215.md) (1 shared connections)
+- [Community 485](Community_485.md) (8 shared connections)
+- [Community 467](Community_467.md) (7 shared connections)
+- [Community 435](Community_435.md) (6 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraTypes.h`
+- `src/core/PaintModel.cpp`
+- `src/core/PaintModel.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 58 (92%)
+- INFERRED: 5 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -10,7 +10,7 @@
 ## Relationships
 
 - [Community 5](Community_5.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 505](Community_505.md) (1 shared connections)
 

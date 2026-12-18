@@ -7,7 +7,10 @@
 - **.read8()** (43 connections) — `src/io/Scc.hpp`
 - **.write8()** (39 connections) — `src/io/Scc.hpp`
 - **testSccSerial()** (19 connections) — `tests/scc_serial_logic.cpp`
+- **testSccAutoEcho()** (17 connections) — `tests/scc_auto_echo_logic.cpp`
+- **testSccRxParity()** (15 connections) — `tests/scc_rx_parity_logic.cpp`
 - **testSccExtStatus()** (14 connections) — `tests/scc_ext_status_logic.cpp`
+- **.serialize()** (13 connections) — `src/io/Scc.hpp`
 - **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
 - **testSccRxErrorIrq()** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
 - **Rig** (11 connections) — `tests/scc_serial_logic.cpp`
@@ -16,46 +19,43 @@
 - **testSccRxErrorMode()** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
 - **testSccBreakStatus()** (10 connections) — `tests/scc_break_status_logic.cpp`
 - **testSccEomReset()** (10 connections) — `tests/scc_eom_reset_logic.cpp`
-- **Bus::runTtSccDma()** (8 connections) — `src/core/Bus.cpp`
+- **.serializeSdlc()** (9 connections) — `src/io/Scc.hpp`
 - **.irqActive()** (8 connections) — `src/io/Scc.hpp`
-- **ExtendedRig** (7 connections) — `tests/scc_extended_read_logic.cpp`
 - **testSccStatusModes()** (7 connections) — `tests/scc_status_modes_logic.cpp`
 - **testSccSync()** (6 connections) — `tests/scc_sync_logic.cpp`
+- **scc_rx_error_mode_logic.cpp** (6 connections) — `tests/scc_rx_error_mode_logic.cpp`
 - **.write()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
 - **.command()** (5 connections) — `tests/scc_rx_error_irq_logic.cpp`
 - **.lockError()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
 - **.write()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
 - **.read()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_extended_read_logic.cpp`
-- **.pending()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
 - *... and 48 more nodes in this community*
 
 ## Relationships
 
-- [Community 85](Community_85.md) (29 shared connections)
-- [Community 405](Community_405.md) (22 shared connections)
-- [Community 290](Community_290.md) (20 shared connections)
-- [Community 76](Community_76.md) (9 shared connections)
-- [Community 592](Community_592.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
+- [Community 85](Community_85.md) (28 shared connections)
+- [Community 405](Community_405.md) (24 shared connections)
+- [Community 290](Community_290.md) (16 shared connections)
+- [Community 592](Community_592.md) (13 shared connections)
+- [Community 76](Community_76.md) (12 shared connections)
+- [Community 36](Community_36.md) (10 shared connections)
+- [Community 292](Community_292.md) (7 shared connections)
 - [Community 383](Community_383.md) (4 shared connections)
 - [Community 423](Community_423.md) (4 shared connections)
 - [Community 609](Community_609.md) (3 shared connections)
 - [Community 580](Community_580.md) (3 shared connections)
 - [Community 371](Community_371.md) (3 shared connections)
-- [Community 583](Community_583.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
 - `src/io/Scc.hpp`
+- `tests/scc_auto_echo_logic.cpp`
 - `tests/scc_break_status_logic.cpp`
 - `tests/scc_eom_reset_logic.cpp`
 - `tests/scc_ext_status_logic.cpp`
-- `tests/scc_extended_read_logic.cpp`
 - `tests/scc_rx_error_irq_logic.cpp`
 - `tests/scc_rx_error_mode_logic.cpp`
+- `tests/scc_rx_parity_logic.cpp`
 - `tests/scc_serial_logic.cpp`
 - `tests/scc_status_modes_logic.cpp`
 - `tests/scc_sync_logic.cpp`
@@ -63,8 +63,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 127 (52%)
-- INFERRED: 119 (48%)
+- EXTRACTED: 131 (47%)
+- INFERRED: 145 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

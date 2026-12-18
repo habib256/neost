@@ -1,30 +1,34 @@
 # Community 761
 
-> 7 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **case_halt_recovery()** (5 connections) — `tools/run_libretro.py`
-- **diagnostic_cartridge()** (5 connections) — `tools/run_libretro.py`
-- **case_megaste_coprocessor()** (4 connections) — `tools/run_libretro.py`
-- **restarts()** (1 connections) — `tools/run_libretro.py`
-- **ROM de diagnostic Atari, code superviseur à $FA0004.** (1 connections) — `tools/run_libretro.py`
-- **Un double bus fault arrête le MPU. STOP reste une instruction d'attente normale.** (1 connections) — `tools/run_libretro.py`
-- **Le CIR du 68881 répond à l'invité uniquement avec le socket peuplé.** (1 connections) — `tools/run_libretro.py`
+- **HostDir** (13 connections) — `src/core/NfHostFs.win.hpp`
+- **hostReadDir()** (5 connections) — `src/core/NfHostFs.win.hpp`
+- **Entry** (3 connections) — `src/core/NfHostFs.win.hpp`
+- **hostRewindDir()** (3 connections) — `src/core/NfHostFs.win.hpp`
+- **array** (1 connections)
+- **buffer** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **cursor** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **d_name** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **fetch** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **handle** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **restart** (1 connections) — `src/core/NfHostFs.win.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (5 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 62](Community_62.md) (7 shared connections)
+- [Community 497](Community_497.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/NfHostFs.win.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 18 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

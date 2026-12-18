@@ -1,63 +1,58 @@
 # Community 820
 
-> 130 nodes
+> 106 nodes
 
 ## Key Concepts
 
-- **PortDevices** (61 connections) — `src/io/PortDevices.hpp`
+- **PortDevices** (57 connections) — `src/io/PortDevices.hpp`
+- **main()** (56 connections) — `src/android/main_android.cpp`
 - **testPortDevices()** (25 connections) — `tests/selftest_logic.cpp`
 - **PortDevices.cpp** (25 connections) — `src/io/PortDevices.cpp`
-- **Model** (17 connections) — `src/io/CartridgeKey.hpp`
-- **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
+- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
 - **.at()** (16 connections) — `src/io/PortDevices.hpp`
-- **autoDongleSync()** (16 connections) — `src/gui/App.cpp`
+- **switchRom()** (16 connections) — `src/android/main_android.cpp`
 - **Device** (15 connections) — `src/io/PortDevices.hpp`
-- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
 - **.fits()** (13 connections) — `src/io/PortDevices.hpp`
-- **.plugPort()** (12 connections) — `src/core/Machine.hpp`
 - **.portsApply()** (12 connections) — `src/core/Machine.hpp`
-- **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
+- **string** (12 connections)
+- **.plugPort()** (11 connections) — `src/core/Machine.hpp`
 - **.id()** (9 connections) — `src/io/PortDevices.hpp`
 - **.label()** (9 connections) — `src/io/PortDevices.hpp`
-- **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
-- **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
-- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
+- **prepareData()** (9 connections) — `src/android/main_android.cpp`
 - **Port** (8 connections) — `src/io/PortDevices.hpp`
 - **.defaultPort()** (8 connections) — `src/io/PortDevices.hpp`
 - **.fromId()** (8 connections) — `src/io/PortDevices.hpp`
 - **.pressButton()** (8 connections) — `src/io/PortDevices.hpp`
-- **.setPortBDac()** (8 connections) — `src/core/YM2149.hpp`
-- **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
+- **.setLoopback()** (8 connections) — `src/io/MidiAcia.hpp`
+- **applyOutput()** (8 connections) — `src/android/main_android.cpp`
+- **loadDongles()** (8 connections) — `src/android/main_android.cpp`
+- **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
 - **Device** (8 connections)
-- *... and 105 more nodes in this community*
+- **.onVbl()** (7 connections) — `src/io/PortDevices.hpp`
+- *... and 81 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (14 shared connections)
-- [Community 541](Community_541.md) (14 shared connections)
-- [Community 51](Community_51.md) (13 shared connections)
-- [Community 757](Community_757.md) (12 shared connections)
-- [Community 628](Community_628.md) (12 shared connections)
-- [Community 183](Community_183.md) (12 shared connections)
-- [Community 6](Community_6.md) (12 shared connections)
-- [Community 290](Community_290.md) (7 shared connections)
+- [Community 541](Community_541.md) (36 shared connections)
+- [Community 464](Community_464.md) (27 shared connections)
+- [Community 10](Community_10.md) (20 shared connections)
+- [Community 47](Community_47.md) (12 shared connections)
+- [Community 51](Community_51.md) (9 shared connections)
+- [Community 690](Community_690.md) (9 shared connections)
+- [Community 6](Community_6.md) (8 shared connections)
 - [Community 68](Community_68.md) (6 shared connections)
-- [Community 292](Community_292.md) (6 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 1](Community_1.md) (3 shared connections)
+- [Community 45](Community_45.md) (6 shared connections)
+- [Community 233](Community_233.md) (5 shared connections)
+- [Community 183](Community_183.md) (5 shared connections)
+- [Community 28](Community_28.md) (5 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/EXTENSIONS.md`
-- `docs/HATARI_DIVERGENCES.md`
+- `src/android/main_android.cpp`
 - `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
-- `src/io/CartridgeKey.hpp`
-- `src/io/DongleTable.cpp`
-- `src/io/DongleTable.hpp`
 - `src/io/Mfp.hpp`
+- `src/io/MidiAcia.hpp`
 - `src/io/PortDevices.cpp`
 - `src/io/PortDevices.hpp`
 - `src/web/main_web.cpp`
@@ -65,8 +60,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 284 (74%)
-- INFERRED: 101 (26%)
+- EXTRACTED: 277 (68%)
+- INFERRED: 131 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

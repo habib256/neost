@@ -1,57 +1,61 @@
 # Community 165
 
-> 27 nodes
+> 66 nodes
 
 ## Key Concepts
 
-- **run_all.py** (22 connections) — `tools/run_all.py`
-- **main()** (8 connections) — `tools/run_all.py`
-- **.check_cases()** (7 connections) — `tools/check_suite_result.py`
-- **run_tier()** (6 connections) — `tools/run_all.py`
-- **CoverageTests** (5 connections) — `tools/check_suite_result.py`
-- **ReplayTests** (5 connections) — `tools/check_suite_result.py`
-- **run_step()** (5 connections) — `tools/run_all.py`
-- **git_hooks_dir()** (4 connections) — `tools/run_all.py`
-- **.invoke()** (4 connections) — `tools/check_suite_result.py`
-- **gui_available()** (4 connections) — `tools/run_all.py`
-- **report_guards()** (4 connections) — `tools/run_all.py`
-- **check_guard_registry()** (3 connections) — `tools/run_all.py`
-- **install_hook()** (3 connections) — `tools/run_all.py`
-- **Quatre bugs d'outillage que Windows a mis au jour** (3 connections) — `CHANGELOG.md`
-- **.test_all_skipped()** (2 connections) — `tools/check_suite_result.py`
-- **.test_failure_with_skip()** (2 connections) — `tools/check_suite_result.py`
-- **.test_partial()** (2 connections) — `tools/check_suite_result.py`
-- **.test_failure_commands_replay_only_the_failed_steps()** (2 connections) — `tools/check_suite_result.py`
-- **.test_gui_image_regenerates_its_input()** (2 connections) — `tools/check_suite_result.py`
-- **fast_tier_proprietary()** (2 connections) — `tools/run_all.py`
-- **run_one()** (1 connections) — `tools/check_suite_result.py`
-- **.test_ids_are_unique_and_safe_to_paste()** (1 connections) — `tools/check_suite_result.py`
-- **Path** (1 connections)
-- **None si le boot GUI peut tourner, sinon la raison du SKIP (recensée).** (1 connections) — `tools/run_all.py`
-- **Mur du palier, puis les contrôles à rejustifier (information, jamais un échec).** (1 connections) — `tools/run_all.py`
-- *... and 2 more nodes in this community*
+- **PixelMap** (20 connections) — `src/core/BeamInspect.hpp`
+- **BeamPosition** (20 connections) — `src/core/BeamPos.hpp`
+- **BeamInspect.cpp** (18 connections) — `src/core/BeamInspect.cpp`
+- **LineState** (11 connections) — `src/core/BeamInspect.hpp`
+- **VideoWrite** (9 connections) — `src/core/VideoWriteLog.hpp`
+- **Borders** (6 connections) — `src/core/BeamInspect.hpp`
+- **.inspectLine()** (6 connections) — `src/core/Shifter.hpp`
+- **addressAt()** (5 connections) — `src/core/BeamInspect.cpp`
+- **writesInLine()** (5 connections) — `src/core/BeamInspect.cpp`
+- **Target** (5 connections)
+- **bordersOf()** (4 connections) — `src/core/BeamInspect.cpp`
+- **nextLine()** (4 connections) — `src/core/BeamInspect.cpp`
+- **nextVbl()** (4 connections) — `src/core/BeamInspect.cpp`
+- **paletteAtLineStart()** (4 connections) — `src/core/BeamInspect.cpp`
+- **fineScroll()** (3 connections) — `src/core/BeamInspect.cpp`
+- **nextFrame()** (3 connections) — `src/core/BeamInspect.cpp`
+- **reached()** (3 connections) — `src/core/BeamInspect.cpp`
+- **sortedByCycle()** (3 connections) — `src/core/BeamInspect.cpp`
+- **targetAhead()** (3 connections) — `src/core/BeamInspect.cpp`
+- **vector** (3 connections)
+- **beamToPixel()** (2 connections) — `src/core/BeamInspect.cpp`
+- **pixelToBeam()** (2 connections) — `src/core/BeamInspect.cpp`
+- **registerName()** (2 connections) — `src/core/BeamInspect.cpp`
+- **array** (1 connections)
+- **pair** (1 connections)
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [Community 32](Community_32.md) (12 shared connections)
-- [Community 672](Community_672.md) (3 shared connections)
-- [Community 197](Community_197.md) (3 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 181](Community_181.md) (1 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
-- [Community 791](Community_791.md) (1 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 546](Community_546.md) (3 shared connections)
+- [Community 505](Community_505.md) (3 shared connections)
+- [Community 800](Community_800.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
+- [Community 678](Community_678.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `tools/check_suite_result.py`
-- `tools/run_all.py`
+- `src/core/BeamInspect.cpp`
+- `src/core/BeamInspect.hpp`
+- `src/core/BeamPos.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoWriteLog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (95%)
-- INFERRED: 3 (5%)
+- EXTRACTED: 101 (97%)
+- INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

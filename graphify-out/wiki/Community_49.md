@@ -1,73 +1,63 @@
 # Community 49
 
-> 69 nodes
+> 94 nodes
 
 ## Key Concepts
 
-- **TtScsi** (41 connections) — `src/io/TtScsi.hpp`
-- **Bus::peripheralReset()** (15 connections) — `src/core/Bus.cpp`
-- **string** (14 connections)
-- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
-- **.loadTos()** (12 connections) — `src/core/Bus.hpp`
-- **.mount()** (12 connections) — `src/io/TtScsi.hpp`
-- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
-- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
-- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
-- **.cdRomId()** (10 connections) — `src/io/Ncr5380.hpp`
-- **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
-- **.cdRom()** (9 connections) — `src/io/FalconIde.hpp`
-- **.changeScsiCdRom()** (9 connections) — `src/core/Machine.hpp`
-- **.connectScsiCdRom()** (8 connections) — `src/core/Machine.hpp`
-- **printerApply()** (8 connections) — `src/gui/PrinterWindow.cpp`
-- **neost_insert_cd()** (8 connections) — `src/web/main_web.cpp`
-- **neost_mount_hd()** (8 connections) — `src/web/main_web.cpp`
-- **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
-- **.isCdRom()** (7 connections) — `src/io/FalconIde.hpp`
-- **.cdAudioRouteNamed()** (7 connections) — `src/core/Machine.hpp`
-- **.loadCart()** (7 connections) — `src/core/Machine.hpp`
-- **Machine::wireCdRoms()** (7 connections) — `src/core/Machine.cpp`
-- **.unmount()** (7 connections) — `src/io/TtScsi.hpp`
-- **.loadCart()** (6 connections) — `src/core/Bus.hpp`
-- *... and 44 more nodes in this community*
+- **MeasurementCases** (47 connections) — `tools/check_compare_titles.py`
+- **compare_sound.py** (27 connections) — `tools/compare_sound.py`
+- **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
+- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
+- **compare()** (13 connections) — `tools/compare_sound.py`
+- **read_smf()** (10 connections) — `tools/midi_compare.py`
+- **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
+- **parse()** (10 connections) — `tools/midi_simplify.py`
+- **.smf()** (9 connections) — `tools/check_compare_titles.py`
+- **build()** (9 connections) — `tools/midi_simplify.py`
+- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
+- **compare()** (8 connections) — `tools/midi_compare.py`
+- **read_log()** (7 connections) — `tools/midi_compare.py`
+- **wr_vlq()** (7 connections) — `tools/midi_compare.py`
+- **main()** (7 connections) — `tools/midi_simplify.py`
+- **parse_mem()** (7 connections) — `tools/title_cmd.py`
+- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
+- **.assert_sound_option_rejected()** (6 connections) — `tools/check_compare_titles.py`
+- **.test_simplifier_keeps_default_tempo_before_first_change()** (6 connections) — `tools/check_compare_titles.py`
+- **envelope()** (6 connections) — `tools/compare_sound.py`
+- **smf_track_events()** (6 connections) — `tools/midi_compare.py`
+- **Path** (6 connections)
+- **check_sound_capture()** (5 connections) — `tools/check_compare_titles.py`
+- **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
+- **.test_simplifier_keeps_trailing_rest()** (5 connections) — `tools/check_compare_titles.py`
+- *... and 69 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (36 shared connections)
-- [Community 10](Community_10.md) (32 shared connections)
-- [Community 48](Community_48.md) (13 shared connections)
-- [Community 14](Community_14.md) (7 shared connections)
-- [Community 120](Community_120.md) (6 shared connections)
-- [Community 628](Community_628.md) (6 shared connections)
-- [Community 51](Community_51.md) (6 shared connections)
-- [Community 64](Community_64.md) (6 shared connections)
-- [Community 68](Community_68.md) (6 shared connections)
-- [Community 20](Community_20.md) (5 shared connections)
-- [Community 172](Community_172.md) (5 shared connections)
-- [Community 548](Community_548.md) (5 shared connections)
+- [Community 32](Community_32.md) (18 shared connections)
+- [Community 42](Community_42.md) (10 shared connections)
+- [Community 696](Community_696.md) (7 shared connections)
+- [Community 557](Community_557.md) (6 shared connections)
+- [Community 61](Community_61.md) (3 shared connections)
+- [Community 244](Community_244.md) (3 shared connections)
+- [Community 672](Community_672.md) (3 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 181](Community_181.md) (1 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/main_android.cpp`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/DebugReport.cpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/gui/PrinterWindow.cpp`
-- `src/io/CdRom.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Ncr5380.hpp`
-- `src/io/TtScsi.cpp`
-- `src/io/TtScsi.hpp`
-- `src/web/main_web.cpp`
+- `tools/check_compare_titles.py`
+- `tools/compare_sound.py`
+- `tools/midi_compare.py`
+- `tools/midi_simplify.py`
+- `tools/title_cmd.py`
 
 ## Audit Trail
 
-- EXTRACTED: 145 (52%)
-- INFERRED: 134 (48%)
+- EXTRACTED: 239 (96%)
+- INFERRED: 10 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

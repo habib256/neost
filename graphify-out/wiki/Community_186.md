@@ -1,55 +1,62 @@
 # Community 186
 
-> 27 nodes
+> 65 nodes
 
 ## Key Concepts
 
-- **BitmapExplorerState** (14 connections) — `src/gui/DebugWindows.cpp`
+- **drawDebugger()** (50 connections) — `src/gui/DebugWindows.cpp`
+- **BreakList.cpp** (22 connections) — `src/core/BreakList.cpp`
+- **List** (21 connections) — `src/core/BreakList.hpp`
+- **drawBreakpointTool()** (18 connections) — `src/gui/DebugWindows.cpp`
+- **.reconcile()** (17 connections) — `src/core/BreakList.hpp`
+- **drawWatchWindow()** (17 connections) — `src/gui/DebugWindows.cpp`
+- **breakMenu()** (14 connections) — `src/gui/DebugWindows.cpp`
+- **.onStop()** (13 connections) — `src/core/BreakList.hpp`
+- **App** (13 connections)
+- **.add()** (12 connections) — `src/core/BreakList.hpp`
+- **.arm()** (12 connections) — `src/core/BreakList.hpp`
+- **drawHexViewer()** (12 connections) — `src/gui/DebugWindows.cpp`
+- **Machine** (12 connections)
 - **drawJoystickWindow()** (11 connections) — `src/gui/DebugWindows.cpp`
+- **palette** (11 connections) — `src/gui/DebugWindows.cpp`
+- **.disarm()** (10 connections) — `src/core/BreakList.hpp`
+- **Cpu68k** (10 connections)
+- **.breakpointCondition()** (9 connections) — `src/core/Cpu68k.hpp`
 - **drawCpuState()** (9 connections) — `src/gui/DebugWindows.cpp`
+- **regsOf()** (9 connections) — `src/gui/DebugWindows.cpp`
+- **.setCondition()** (8 connections) — `src/core/BreakList.hpp`
+- **drawBeamAndCycles()** (8 connections) — `src/gui/DebugWindows.cpp`
 - **drawRegisters()** (8 connections) — `src/gui/DebugWindows.cpp`
-- **palette** (8 connections) — `src/gui/DebugWindows.cpp`
-- **App** (8 connections)
-- **cpuWindowTitle()** (5 connections) — `src/gui/DebugWindows.cpp`
-- **requestMemoryView()** (4 connections) — `src/gui/DebugWindows.cpp`
-- **drawJoyDirLed()** (3 connections) — `src/gui/DebugWindows.cpp`
-- **drawJoystickAxisBar()** (3 connections) — `src/gui/DebugWindows.cpp`
-- **drawStick()** (3 connections) — `src/gui/DebugWindows.cpp`
-- **Machine** (3 connections)
-- **padJustPressed()** (2 connections) — `src/gui/DebugWindows.cpp`
-- **Cpu68k** (2 connections)
-- **vector** (1 connections)
-- **addr** (1 connections) — `src/gui/DebugWindows.cpp`
-- **argb** (1 connections) — `src/gui/DebugWindows.cpp`
-- **bytes** (1 connections) — `src/gui/DebugWindows.cpp`
-- **follow** (1 connections) — `src/gui/DebugWindows.cpp`
-- **height** (1 connections) — `src/gui/DebugWindows.cpp`
-- **planes** (1 connections) — `src/gui/DebugWindows.cpp`
-- **stride** (1 connections) — `src/gui/DebugWindows.cpp`
-- **tex** (1 connections) — `src/gui/DebugWindows.cpp`
-- **valid** (1 connections) — `src/gui/DebugWindows.cpp`
-- **zoom** (1 connections) — `src/gui/DebugWindows.cpp`
-- *... and 2 more nodes in this community*
+- **drawSymbolTool()** (8 connections) — `src/gui/DebugWindows.cpp`
+- **pcNote()** (8 connections) — `src/gui/DebugWindows.cpp`
+- *... and 40 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (10 shared connections)
-- [Community 27](Community_27.md) (7 shared connections)
-- [Community 541](Community_541.md) (5 shared connections)
-- [Community 175](Community_175.md) (3 shared connections)
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 27](Community_27.md) (28 shared connections)
+- [Community 757](Community_757.md) (24 shared connections)
+- [Community 541](Community_541.md) (10 shared connections)
+- [Community 185](Community_185.md) (9 shared connections)
+- [Community 182](Community_182.md) (8 shared connections)
+- [Community 275](Community_275.md) (7 shared connections)
+- [Community 175](Community_175.md) (7 shared connections)
+- [Community 121](Community_121.md) (6 shared connections)
+- [Community 731](Community_731.md) (6 shared connections)
+- [Community 655](Community_655.md) (4 shared connections)
+- [Community 20](Community_20.md) (4 shared connections)
+- [Community 195](Community_195.md) (4 shared connections)
 
 ## Source Files
 
+- `src/core/BreakList.cpp`
+- `src/core/BreakList.hpp`
+- `src/core/Cpu68k.hpp`
 - `src/gui/DebugWindows.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (83%)
-- INFERRED: 11 (17%)
+- EXTRACTED: 189 (60%)
+- INFERRED: 127 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

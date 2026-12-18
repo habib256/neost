@@ -1,6 +1,6 @@
 # Community 70
 
-> 35 nodes
+> 33 nodes
 
 ## Key Concepts
 
@@ -13,7 +13,6 @@
 - **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
 - **.due()** (6 connections) — `src/core/Pacing.hpp`
 - **frameMillis()** (6 connections) — `src/core/Pacing.hpp`
-- **.resbReset()** (5 connections) — `src/core/DmaSound.hpp`
 - **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
 - **.nominalSamplesForFrame()** (4 connections) — `src/core/Pacing.hpp`
 - **.setSpeed()** (4 connections) — `src/core/Pacing.hpp`
@@ -24,39 +23,39 @@
 - **.maxCatchUp()** (3 connections) — `src/core/Pacing.hpp`
 - **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
 - **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
-- **2026-12-05 — DSP56001 : erreurs du SSI d'après le manuel, rustine d'Hatari retirée** (3 connections) — `CHANGELOG.md`
 - **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
 - **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
 - **.nextDueMs()** (2 connections) — `src/core/Pacing.hpp`
 - **guestAudioRate()** (2 connections) — `src/core/Pacing.hpp`
-- *... and 10 more nodes in this community*
+- **validMachineSpeed()** (2 connections) — `src/core/Pacing.hpp`
+- **Restes de la chasse : fiches, horloge GEMDOS, STX, Android ; format d'état v65 (2026-11-12)** (2 connections) — `CHANGELOG.md`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
 - [Community 405](Community_405.md) (9 shared connections)
-- [Community 94](Community_94.md) (7 shared connections)
-- [Community 290](Community_290.md) (4 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
+- [Community 36](Community_36.md) (5 shared connections)
+- [Community 195](Community_195.md) (3 shared connections)
 - [Community 245](Community_245.md) (3 shared connections)
+- [Community 643](Community_643.md) (3 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
 - [Community 51](Community_51.md) (2 shared connections)
 - [Community 505](Community_505.md) (2 shared connections)
-- [Community 628](Community_628.md) (2 shared connections)
+- [Community 820](Community_820.md) (2 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/DmaSound.hpp`
 - `src/core/Pacing.hpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 58 (59%)
-- INFERRED: 40 (41%)
+- EXTRACTED: 56 (61%)
+- INFERRED: 36 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

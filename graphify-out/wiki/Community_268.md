@@ -1,6 +1,6 @@
 # Community 268
 
-> 22 nodes
+> 23 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **14. TOS et configuration — `Machine.cpp` ↔ `tos.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
 - **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Annexe — où sont passées les anciennes sections** (2 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Écarts voulus — ne pas réaligner** (2 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Bilan par sous-système** (1 connections) — `docs/HATARI_DIVERGENCES.md`
@@ -30,17 +31,17 @@
 ## Relationships
 
 - [Community 71](Community_71.md) (3 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 7](Community_7.md) (2 shared connections)
 - [Community 15](Community_15.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
 - [Community 406](Community_406.md) (1 shared connections)
-- [Community 704](Community_704.md) (1 shared connections)
+- [Community 233](Community_233.md) (1 shared connections)
 - [Community 442](Community_442.md) (1 shared connections)
-- [Community 820](Community_820.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 - [Community 394](Community_394.md) (1 shared connections)
-- [Community 272](Community_272.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 38 (93%)
-- INFERRED: 3 (7%)
+- EXTRACTED: 38 (88%)
+- INFERRED: 5 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

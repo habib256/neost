@@ -1,19 +1,21 @@
 # Community 736
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Options** (6 connections) — `src/util/Spectrum512.hpp`
+- **Options** (8 connections) — `src/util/Spectrum512.hpp`
 - **calm** (1 connections) — `src/util/Spectrum512.hpp`
 - **dither** (1 connections) — `src/util/Spectrum512.hpp`
 - **effort** (1 connections) — `src/util/Spectrum512.hpp`
 - **flat** (1 connections) — `src/util/Spectrum512.hpp`
 - **keep** (1 connections) — `src/util/Spectrum512.hpp`
+- **optimize** (1 connections) — `src/util/Spectrum512.hpp`
+- **ste** (1 connections) — `src/util/Spectrum512.hpp`
 
 ## Relationships
 
-- [Community 819](Community_819.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
@@ -21,7 +23,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

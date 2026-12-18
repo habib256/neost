@@ -1,13 +1,12 @@
 # Machine
 
-> God node · 391 connections · `src/core/Machine.hpp`
+> God node · 361 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
 ## Connections by Relation
 
 ### contains
-- Machine.hpp `EXTRACTED`
 - Machine.hpp `EXTRACTED`
 - SessionConfig `EXTRACTED`
 - StateBases `EXTRACTED`
@@ -33,30 +32,30 @@
 - cpu `EXTRACTED`
 - nf `EXTRACTED`
 - gemdos `EXTRACTED`
-- *…and 64 more `defines` connection(s) not listed (lowest-degree first to go)*
+- *…and 65 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
 - .serializeState() `EXTRACTED`
 - .reset() `EXTRACTED`
-- .hardReset() `EXTRACTED`
 - .machineType() `EXTRACTED`
+- .hardReset() `EXTRACTED`
 - .reconfigure() `EXTRACTED`
 - Machine::installSchedulerCallbacks() `EXTRACTED`
 - .restartLostSession_() `EXTRACTED`
-- .stateMatchesSession_() `EXTRACTED`
 - Machine::onHbl() `EXTRACTED`
+- .stateMatchesSession_() `EXTRACTED`
 - Machine::wireCrossbar() `EXTRACTED`
 - .saveState() `EXTRACTED`
 - .loadStateBody_() `EXTRACTED`
 - .loadState() `EXTRACTED`
 - .loadStateWithMedia() `EXTRACTED`
 - .mouseEvent() `EXTRACTED`
-- .appendMediaState_() `EXTRACTED`
 - .parkedInInstruction() `EXTRACTED`
+- .appendMediaState_() `EXTRACTED`
 - .scheduleFrameEvents() `EXTRACTED`
+- .runFrame() `EXTRACTED`
 - .retargetTimerB() `EXTRACTED`
-- .setTtRamSize() `EXTRACTED`
-- *…and 194 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 165 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - loadContent() `INFERRED`
@@ -64,22 +63,22 @@
 - EscpPrinter `EXTRACTED`
 - testTosImageLoad() `INFERRED`
 - PortDevices `EXTRACTED`
-- CartridgeKey `EXTRACTED`
 - main() `INFERRED`
+- CartridgeKey `EXTRACTED`
 - runDueFrames() `INFERRED`
 - EmuFiber `EXTRACTED`
 - retro_run() `INFERRED`
 - run() `INFERRED`
 - testStateLost() `INFERRED`
 - PsgAdcTap `EXTRACTED`
+- drawBeamInspector() `INFERRED`
 - stepTimes() `INFERRED`
 - adoptStateMachine() `INFERRED`
-- FalconAudio `EXTRACTED`
 - testHostileStates() `INFERRED`
 - testDataCycle030() `INFERRED`
 - testDataCycleNested030() `INFERRED`
 - string `EXTRACTED`
-- *…and 69 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 68 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

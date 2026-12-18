@@ -15,7 +15,7 @@
 
 - [Community 646](Community_646.md) (4 shared connections)
 - [Community 100](Community_100.md) (1 shared connections)
-- [Community 73](Community_73.md) (1 shared connections)
+- [Community 478](Community_478.md) (1 shared connections)
 
 ## Source Files
 

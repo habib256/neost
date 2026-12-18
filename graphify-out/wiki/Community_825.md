@@ -1,30 +1,35 @@
 # Community 825
 
-> 3 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
-- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
-- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
+- **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
+- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
+- **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
+- **.lastError()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **string** (2 connections)
+- **App** (2 connections)
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 182](Community_182.md) (3 shared connections)
-- [Community 655](Community_655.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
+- [Community 43](Community_43.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
 - [Community 51](Community_51.md) (1 shared connections)
+- [Community 719](Community_719.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.cpp`
-- `src/net/MidiRing.hpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/CrtUi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (55%)
-- INFERRED: 5 (45%)
+- EXTRACTED: 12 (67%)
+- INFERRED: 6 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

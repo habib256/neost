@@ -34,14 +34,13 @@
 ## Relationships
 
 - [Community 391](Community_391.md) (6 shared connections)
-- [Community 101](Community_101.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 - [Community 459](Community_459.md) (1 shared connections)
 - [Community 111](Community_111.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 704](Community_704.md) (1 shared connections)
 - [Community 678](Community_678.md) (1 shared connections)
 - [Community 123](Community_123.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 359 (94%)
-- INFERRED: 21 (6%)
+- EXTRACTED: 359 (95%)
+- INFERRED: 20 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

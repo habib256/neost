@@ -18,7 +18,6 @@
 - **fail()** (7 connections) — `src/util/Archive.cpp`
 - **inflateRaw()** (5 connections) — `src/util/Archive.cpp`
 - **utf16ToUtf8()** (5 connections) — `src/util/Archive.cpp`
-- **2026-11-27 — Restes de la chasse : TAI au RESET, états forgés, web, fuzz des archives** (5 connections) — `CHANGELOG.md`
 - **isGzip()** (4 connections) — `src/util/Archive.cpp`
 - **isZip()** (4 connections) — `src/util/Archive.cpp`
 - **le16()** (4 connections) — `src/util/Archive.cpp`
@@ -29,6 +28,7 @@
 - **LookToRead2_CreateVTable()** (3 connections) — `extern/lzma/7zStream.c`
 - **decodePng()** (3 connections) — `src/util/Archive.cpp`
 - **is7z()** (3 connections) — `src/util/Archive.cpp`
+- **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
 - *... and 20 more nodes in this community*
 
 ## Relationships
@@ -37,29 +37,27 @@
 - [Community 164](Community_164.md) (6 shared connections)
 - [Community 166](Community_166.md) (4 shared connections)
 - [Community 757](Community_757.md) (4 shared connections)
-- [Community 285](Community_285.md) (2 shared connections)
 - [Community 122](Community_122.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
+- [Community 285](Community_285.md) (2 shared connections)
+- [Community 678](Community_678.md) (2 shared connections)
 - [Community 499](Community_499.md) (2 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 74](Community_74.md) (1 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 123](Community_123.md) (1 shared connections)
+- [Community 704](Community_704.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `DEV.md`
 - `extern/lzma/7zStream.c`
 - `extern/lzma/7zTypes.h`
-- `src/io/Mfp.hpp`
 - `src/util/Archive.cpp`
 - `src/util/Archive.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 110 (84%)
-- INFERRED: 21 (16%)
+- EXTRACTED: 108 (84%)
+- INFERRED: 20 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

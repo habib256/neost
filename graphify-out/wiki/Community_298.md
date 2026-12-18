@@ -1,61 +1,53 @@
 # Community 298
 
-> 24 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **.start()** (8 connections) — `src/audio/Audio.hpp`
-- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
-- **.setLatencyMs()** (5 connections) — `src/audio/Audio.hpp`
-- **Mode kiosk — invariants d'implémentation (`gui/AppInit.cpp`, `gui/AppLoop.cpp`, `gui/KioskMenu.cpp`)** (5 connections) — `DEV.md`
-- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
-- **.effectiveLatencyMs()** (4 connections) — `src/audio/Audio.hpp`
-- **Borne Raspberry Pi : démarrage direct + latence audio réglable (2026-08-02)** (3 connections) — `CHANGELOG.md`
-- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
-- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
-- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
-- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
-- **.clear()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.reset()** (2 connections) — `src/core/Pacing.hpp`
-- **3. Réglages de la borne — `/etc/neost-kiosk.conf`** (2 connections) — `packaging/raspberry/README.md`
-- **Bluetooth (`install_kiosk.sh --bluetooth-audio`)** (2 connections) — `packaging/raspberry/README.md`
-- **Verrouillage pour une expo publique** (2 connections) — `packaging/raspberry/README.md`
-- **1. Ce que la borne enlève, et ce que ça rapporte** (1 connections) — `packaging/raspberry/README.md`
-- **2.a — Voie automatique : tout préparer sur la carte SD (recommandé)** (1 connections) — `packaging/raspberry/README.md`
-- **2.b — Voie manuelle** (1 connections) — `packaging/raspberry/README.md`
-- **5. Rattrapage — si la borne ne démarre plus** (1 connections) — `packaging/raspberry/README.md`
-- **Fichiers de ce dossier** (1 connections) — `packaging/raspberry/README.md`
-- **HDMI (défaut, `install_kiosk.sh` sans option)** (1 connections) — `packaging/raspberry/README.md`
-- **Le binaire compte autant que le système** (1 connections) — `packaging/raspberry/README.md`
-- **Survivre aux coupures de courant** (1 connections) — `packaging/raspberry/README.md`
+- **DisasmNav.cpp** (28 connections) — `src/core/DisasmNav.cpp`
+- **Listing** (21 connections) — `src/core/DisasmNav.hpp`
+- **.previous()** (9 connections) — `src/core/DisasmNav.hpp`
+- **page()** (8 connections) — `src/core/DisasmNav.cpp`
+- **moveCursor()** (7 connections) — `src/core/DisasmNav.cpp`
+- **.addKnown()** (6 connections) — `src/core/DisasmNav.hpp`
+- **.back()** (6 connections) — `src/core/DisasmNav.hpp`
+- **rowOf()** (6 connections) — `src/core/DisasmNav.cpp`
+- **Listing** (6 connections)
+- **View** (6 connections)
+- **.at()** (5 connections) — `src/core/DisasmNav.hpp`
+- **.forward()** (5 connections) — `src/core/DisasmNav.hpp`
+- **center()** (5 connections) — `src/core/DisasmNav.cpp`
+- **insertSorted()** (5 connections) — `src/core/DisasmNav.cpp`
+- **scroll()** (5 connections) — `src/core/DisasmNav.cpp`
+- **.forceData()** (4 connections) — `src/core/DisasmNav.hpp`
+- **.lines()** (4 connections) — `src/core/DisasmNav.hpp`
+- **containsSorted()** (4 connections) — `src/core/DisasmNav.cpp`
+- **remember()** (4 connections) — `src/core/DisasmNav.cpp`
+- **.chainTo()** (3 connections) — `src/core/DisasmNav.hpp`
+- **.next()** (3 connections) — `src/core/DisasmNav.hpp`
+- **fromDisassembly()** (3 connections) — `src/core/DisasmNav.cpp`
+- **vector** (3 connections)
+- **plausible68k()** (2 connections) — `src/core/DisasmNav.cpp`
+- **Insn** (2 connections)
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (6 shared connections)
-- [Community 94](Community_94.md) (5 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 191](Community_191.md) (1 shared connections)
-- [Community 281](Community_281.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
+- [Community 587](Community_587.md) (6 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 678](Community_678.md) (3 shared connections)
+- [Community 840](Community_840.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `DEV.md`
-- `packaging/raspberry/README.md`
-- `src/audio/Audio.hpp`
-- `src/audio/SampleRing.hpp`
-- `src/core/Pacing.hpp`
+- `src/core/DisasmNav.cpp`
+- `src/core/DisasmNav.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (61%)
-- INFERRED: 17 (39%)
+- EXTRACTED: 77 (83%)
+- INFERRED: 16 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

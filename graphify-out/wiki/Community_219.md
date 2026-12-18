@@ -1,12 +1,13 @@
 # Community 219
 
-> 25 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **GlueView** (26 connections) — `src/core/Shifter.hpp`
+- **GlueView** (25 connections) — `src/core/Shifter.hpp`
 - **VideoCounter::read()** (20 connections) — `src/core/VideoCounter.cpp`
 - **Frame** (5 connections) — `src/core/Shifter.hpp`
+- **A32 : l'état du compteur vidéo n'est plus écrit que par ses méthodes (2026-11-11)** (3 connections) — `CHANGELOG.md`
 - **.blankLines()** (2 connections) — `src/core/Shifter.hpp`
 - **.catchUp()** (2 connections) — `src/core/Shifter.hpp`
 - **.hasSyncWrites()** (2 connections) — `src/core/Shifter.hpp`
@@ -28,27 +29,28 @@
 - **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
 - **displayLines** (1 connections) — `src/core/Shifter.hpp`
 - **hi** (1 connections) — `src/core/Shifter.hpp`
-- **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 819](Community_819.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
 - [Community 5](Community_5.md) (1 shared connections)
 - [Community 396](Community_396.md) (1 shared connections)
-- [Community 162](Community_162.md) (1 shared connections)
 - [Community 51](Community_51.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
 - [Community 248](Community_248.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 803](Community_803.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/core/Shifter.hpp`
 - `src/core/VideoCounter.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (59%)
-- INFERRED: 20 (41%)
+- EXTRACTED: 29 (58%)
+- INFERRED: 21 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

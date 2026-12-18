@@ -1,54 +1,60 @@
 # Community 485
 
-> 29 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **VideoRecorder** (36 connections) — `src/gui/VideoRecorder.hpp`
-- **.start()** (7 connections) — `src/gui/VideoRecorder.hpp`
-- **.failed()** (4 connections) — `src/gui/VideoRecorder.hpp`
-- **.stop()** (3 connections) — `src/gui/VideoRecorder.hpp`
-- **.file()** (3 connections) — `src/gui/VideoRecorder.hpp`
-- **VideoRecorder::stop()** (3 connections) — `src/gui/VideoRecorder.cpp`
-- **.bytes()** (2 connections) — `src/gui/VideoRecorder.hpp`
-- **.~VideoRecorder()** (2 connections) — `src/gui/VideoRecorder.hpp`
-- **string** (2 connections)
-- **.run()** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **string** (1 connections)
-- **atomic** (1 connections)
-- **condition_variable** (1 connections)
-- **deque** (1 connections)
-- **mutex** (1 connections)
-- **thread** (1 connections)
-- **base_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **den_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **framesDue_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **h_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **mutex_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **num_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **queue_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **quit_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **rate_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- *... and 4 more nodes in this community*
+- **PaintModel.cpp** (33 connections) — `src/core/PaintModel.cpp`
+- **Canvas** (18 connections) — `src/core/PaintModel.hpp`
+- **.setPixel()** (10 connections) — `src/core/PaintModel.hpp`
+- **.paste()** (9 connections) — `src/core/PaintModel.hpp`
+- **.ellipse()** (7 connections) — `src/core/PaintModel.hpp`
+- **.fill()** (7 connections) — `src/core/PaintModel.hpp`
+- **.paintSpan()** (7 connections) — `src/core/PaintModel.hpp`
+- **.pixel()** (7 connections) — `src/core/PaintModel.hpp`
+- **.writeBits()** (7 connections) — `src/core/PaintModel.hpp`
+- **linePoints()** (7 connections) — `src/core/PaintModel.cpp`
+- **ellipseSpans()** (6 connections) — `src/core/PaintModel.cpp`
+- **.brush()** (5 connections) — `src/core/PaintModel.hpp`
+- **.copy()** (5 connections) — `src/core/PaintModel.hpp`
+- **.line()** (5 connections) — `src/core/PaintModel.hpp`
+- **.rect()** (5 connections) — `src/core/PaintModel.hpp`
+- **wordAddress()** (5 connections) — `src/core/PaintModel.cpp`
+- **Point** (5 connections)
+- **.covers()** (4 connections) — `src/core/PaintModel.hpp`
+- **colorCount()** (4 connections) — `src/core/PaintModel.cpp`
+- **spectrumPen()** (4 connections) — `src/gui/PaintFiles.cpp`
+- **Pattern** (4 connections)
+- **.note()** (3 connections) — `src/core/PaintModel.hpp`
+- **vector** (2 connections)
+- **Span** (1 connections)
+- **s_** (1 connections) — `src/core/PaintModel.hpp`
 
 ## Relationships
 
-- [Community 541](Community_541.md) (8 shared connections)
-- [Community 325](Community_325.md) (4 shared connections)
+- [Community 182](Community_182.md) (11 shared connections)
+- [Community 467](Community_467.md) (9 shared connections)
+- [Community 334](Community_334.md) (8 shared connections)
+- [Community 435](Community_435.md) (8 shared connections)
+- [Community 629](Community_629.md) (3 shared connections)
 - [Community 757](Community_757.md) (3 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 645](Community_645.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 678](Community_678.md) (2 shared connections)
+- [Community 289](Community_289.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/VideoRecorder.cpp`
-- `src/gui/VideoRecorder.hpp`
+- `src/core/PaintModel.cpp`
+- `src/core/PaintModel.hpp`
+- `src/gui/PaintFiles.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (84%)
-- INFERRED: 8 (16%)
+- EXTRACTED: 76 (68%)
+- INFERRED: 36 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,17 +1,12 @@
 # Community 43
 
-> 46 nodes
+> 41 nodes
 
 ## Key Concepts
 
 - **CrtEffectStack** (51 connections) — `src/gui/CrtEffectStack.h`
-- **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
 - **.process()** (5 connections) — `src/gui/CrtEffectStack.h`
-- **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
 - **.createTextures()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **.lastError()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **string** (2 connections)
-- **App** (2 connections)
 - **.initialize()** (1 connections) — `src/gui/CrtEffectStack.h`
 - **.CrtEffectStack()** (1 connections) — `src/gui/CrtEffectStack.h`
 - **.operator=()** (1 connections) — `src/gui/CrtEffectStack.h`
@@ -29,28 +24,31 @@
 - **params** (1 connections) — `src/gui/CrtEffectStack.h`
 - **pingPongIdx** (1 connections) — `src/gui/CrtEffectStack.h`
 - **program** (1 connections) — `src/gui/CrtEffectStack.h`
-- *... and 21 more nodes in this community*
+- **ready** (1 connections) — `src/gui/CrtEffectStack.h`
+- **uBarrel** (1 connections) — `src/gui/CrtEffectStack.h`
+- **uBrightness** (1 connections) — `src/gui/CrtEffectStack.h`
+- **uCenterLighting** (1 connections) — `src/gui/CrtEffectStack.h`
+- **uContrast** (1 connections) — `src/gui/CrtEffectStack.h`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 200](Community_200.md) (4 shared connections)
-- [Community 505](Community_505.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
+- [Community 825](Community_825.md) (3 shared connections)
+- [Community 200](Community_200.md) (3 shared connections)
 - [Community 150](Community_150.md) (3 shared connections)
+- [Community 719](Community_719.md) (3 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/CrtEffectStack.h`
-- `src/gui/CrtUi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 58 (87%)
-- INFERRED: 9 (13%)
+- EXTRACTED: 51 (91%)
+- INFERRED: 5 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

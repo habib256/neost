@@ -1,37 +1,42 @@
 # Community 706
 
-> 7 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **.ingest()** (7 connections) — `src/net/MidiRing.hpp`
-- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
-- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
-- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
-- **string** (3 connections)
-- **Anneau MIDI réseau — MIDIMaze en ligne (`--midi-net H:P[:L]`)** (3 connections) — `docs/EXTENSIONS.md`
-- **be32()** (2 connections) — `src/net/MidiRing.cpp`
+- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
+- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
+- **App::loadDongleTable()** (4 connections) — `src/gui/App.cpp`
+- **vector** (2 connections)
+- **Device** (2 connections)
+- **string** (1 connections)
+- **cart** (1 connections) — `src/io/DongleTable.hpp`
+- **dev** (1 connections) — `src/io/DongleTable.hpp`
+- **key** (1 connections) — `src/io/DongleTable.hpp`
+- **pattern** (1 connections) — `src/io/DongleTable.hpp`
+- **port** (1 connections) — `src/io/DongleTable.hpp`
+- **dev** (1 connections) — `src/io/DongleTable.hpp`
+- **key** (1 connections) — `src/io/DongleTable.hpp`
+- **Port** (1 connections)
 
 ## Relationships
 
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 655](Community_655.md) (3 shared connections)
-- [Community 182](Community_182.md) (2 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 596](Community_596.md) (1 shared connections)
+- [Community 690](Community_690.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 777](Community_777.md) (2 shared connections)
+- [Community 820](Community_820.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/EXTENSIONS.md`
-- `src/net/MidiRing.cpp`
-- `src/net/MidiRing.hpp`
-- `tests/midi_ring_logic.cpp`
+- `src/gui/App.cpp`
+- `src/io/DongleTable.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (81%)
-- INFERRED: 4 (19%)
+- EXTRACTED: 25 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---
