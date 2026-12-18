@@ -66,6 +66,11 @@ Cœur libretro :
 
 NeoST Megademo et Spectrum 512 :
 
+- **Planètes à anneau et clavier du 1040 ST retouchés** (`neostmegademo/retouche.py`). Dans le
+  portrait du titre et « NeoST en orbite », l'anneau passait devant la planète sur tout son
+  tour : planète et anneau sont repeints par le calcul, moitié arrière cachée, ombres portées.
+  Le clavier dessiné était celui d'un PC : bloc Help, Undo, Insert, Clr Home et flèches,
+  pavé `( ) / *` et Enter, légendes corrigées.
 - **Les neuf illustrations refaites, 48 couleurs par ligne.** L'ancien convertisseur partageait
   ses palettes entre quatre lignes, découpait l'image en trois zones et interdisait presque
   toutes les couleurs près des bascules : pavés de couleur et carrés noirs. Écart moyen à
