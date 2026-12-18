@@ -19,6 +19,7 @@ class NatFeats;
 class Bus;
 class Tracer;
 class HeatMap;
+class Profiler;
 class Scheduler;
 class StateArchive;
 
@@ -64,6 +65,11 @@ public:
     void setHeatMap(HeatMap* h);
     // Valide l'instruction en attente de retraite (fin de run, avant de lire la carte).
     void heatFlush();
+    // Profileur du débogueur (core/Profiler.hpp, observation hors état) : chaque annonce
+    // d'instruction lui donne le PC et l'horloge du cœur. nullptr détache ; détacher valide
+    // l'instruction en attente (Profiler::flush).
+    void setProfiler(Profiler* p);
+    int64_t coreClock() const;      // horloge du cœur (cycles du CPU), lue sans l'avancer
     // Nouvelle chronologie (reset, reconfiguration, chargement d'état) : efface la
     // carte attachée (nouvelle époque) et oublie l'instruction en attente.
     void heatNewEpoch();

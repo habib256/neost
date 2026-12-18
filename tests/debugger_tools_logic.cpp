@@ -3,6 +3,8 @@
 #include "core/DebugExpr.hpp"
 #include "core/M68kAsm.hpp"
 #include "core/Machine.hpp"
+#include "core/Profiler.hpp"
+#include "core/Symbols.hpp"
 
 #include <cstdio>
 #include <cstring>
@@ -155,12 +157,66 @@ void testRoundTrip() {
     check(total > 130000 && mnemonics.size() >= 80, "couverture du jeu 68000");
     check(exact > total * 99 / 100, "octets identiques pour plus de 99 % des instructions");
 }
+// Profileur : regroupements, puis l'OBSERVATION — même machine avec et sans profileur,
+// mêmes empreintes et même état sauvegardé, sur chaque famille.
+void testProfilerPure() {
+    Profiler p;
+    p.onInstruction(0x1000, 100);
+    p.onInstruction(0x1004, 108);      // $1000 : 8 cycles
+    p.onInstruction(0x1000, 120);      // $1004 : 12
+    p.onInstruction(0x2010, 124);      // $1000 : 4
+    p.flush(140);                      // $2010 : 16
+    check(p.instructions() == 4 && p.cycles() == 40, "profileur : totaux");
+    const auto rows = p.byAddress(Profiler::Sort::Cycles);
+    check(rows.size() == 3 && rows[0].addr == 0x2010 && rows[0].cycles == 16, "profileur : tri par cycles");
+    check(rows[1].addr == 0x1000 && rows[1].count == 2 && rows[1].cycles == 12 && rows[2].addr == 0x1004,
+          "profileur : comptes par adresse (egalite : par adresse)");
+    const auto byCount = p.byAddress(Profiler::Sort::Count);
+    check(byCount[0].addr == 0x1000, "profileur : tri par executions");
+    SymbolTable none;
+    const auto blocks = p.byRoutine(none, Profiler::Sort::Cycles);
+    check(blocks.size() == 2 && blocks[0].addr == 0x1000 && blocks[0].cycles == 24 && blocks[0].lines == 2
+              && blocks[0].name == "$001000-$0010FF", "profileur : blocs de 256 octets sans symbole");
+    p.onInstruction(0x3000, 200);
+    p.forgetPending();
+    p.onInstruction(0x3000, 900);
+    p.flush(904);
+    check(p.entries().at(0x3000).cycles == 4, "profileur : instruction oubliee a un changement de chronologie");
+}
+
+void testProfilerObservation(MachineType type, uint32_t ram, const char* rom, int frames, const char* name) {
+    if (!std::filesystem::exists(rom)) { check(false, "ROM EmuTOS absente"); return; }
+    auto a = std::make_unique<Machine>(ram, CpuCore::Moira, type);
+    auto b = std::make_unique<Machine>(ram, CpuCore::Moira, type);
+    for (Machine* m : {a.get(), b.get()}) { m->bus.loadTos(rom); m->reset(); }
+    Profiler prof;
+    b->cpu.setProfiler(&prof);
+    for (int i = 0; i < frames; ++i) { a->runFrame(); b->runFrame(); }
+    for (int i = 0; i < 2000; ++i) { a->stepInstruction(); b->stepInstruction(); }
+    b->cpu.setProfiler(nullptr);
+    uint64_t ma = 0, ca = 0, mb = 0, cb = 0;
+    const bool ha = a->archHash(ma, ca), hb = b->archHash(mb, cb);
+    std::vector<uint8_t> sa, sb;
+    const bool oka = a->saveState(sa), okb = b->saveState(sb);
+    check(ha && hb && ma == mb && ca == cb, std::string(name) + " : empreintes identiques avec et sans profileur");
+    check(oka && okb && sa == sb, std::string(name) + " : etats sauvegardes identiques avec et sans profileur");
+    check(prof.instructions() > 10000 && prof.cycles() > prof.instructions() * 3,
+          std::string(name) + " : instructions et cycles comptes");
+    std::fprintf(stderr, "[debugger-tools] profiler %s: %llu instructions, %llu cycles, %zu addresses\n", name,
+                 static_cast<unsigned long long>(prof.instructions()), static_cast<unsigned long long>(prof.cycles()),
+                 prof.entries().size());
+}
 }  // namespace
 
 int testDebuggerTools() {
     testExpr();
     testHandWritten();
     testRoundTrip();
+    testProfilerPure();
+    testProfilerObservation(MachineType::St, 1u << 20, "roms/etos192uk.img", 120, "ST");
+    testProfilerObservation(MachineType::Ste, 1u << 20, "roms/etos256uk.img", 120, "STE");
+    testProfilerObservation(MachineType::Tt, 2u << 20, "roms/etos512uk.img", 30, "TT");
+    testProfilerObservation(MachineType::Falcon, 4u << 20, "roms/etos512uk.img", 30, "Falcon");
     std::printf("[debugger-tools] %d checks, %d FAIL\n", g_checks, g_fail);
     return g_fail;
 }

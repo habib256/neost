@@ -464,6 +464,9 @@ static void runDueFrames(App& A) {
     // posée au bureau puis emportée par Ctrl+Alt+F gèlerait la borne pour de bon.
     // Inspecteur du faisceau : journal des écritures attaché fenêtre ouverte seulement (observation).
     machine.shifter.setWriteLog(A.showBeam && !A.kiosk ? &A.beamLog : nullptr);
+    // Profileur : compteur attaché fenêtre ouverte et mesure en cours seulement (observation).
+    if (A.profRunning && (!A.showProfiler || A.kiosk)) profilerStop(A, machine);
+    machine.cpu.setProfiler(A.profRunning ? &A.profiler : nullptr);
     if (!A.dbgPaused) A.beamRun.reset();
     if (A.dbgPaused) machine.cpu.cancelStepRun();
     if (A.kiosk && A.dbgPaused) {
@@ -613,6 +616,7 @@ static void runDueFrames(App& A) {
             }
             A.rewind.onFrame(machine);
             ++A.emuFrame;
+            if (A.profRunning && A.profFramesLeft > 0 && --A.profFramesLeft == 0) profilerStop(A, machine);
             if (A.archHashEvery > 0 && A.emuFrame % A.archHashEvery == 0) {
                 // --arch-hash-every : même ligne que neost-headless (preuve d'équivalence d'un rythme).
                 uint64_t hm = 0, hc = 0;
@@ -1164,7 +1168,7 @@ static void drawMenuBar(App& A, Frame& F) {
             if (ImGui::MenuItem("Step Out", nullptr, false, A.dbgPaused)) A.dbgStepOut = true;
             if (ImGui::MenuItem("Step frame", nullptr, false, A.dbgPaused)) A.dbgStepFrame = true;
             ImGui::Separator();
-            for (const char* id : {"cpu", "memory", "bitmap", "paint", "chips", "beam", "heatmap"}) panel(id);
+            for (const char* id : {"cpu", "memory", "profiler", "bitmap", "paint", "chips", "beam", "heatmap"}) panel(id);
             ImGui::Separator();
             if (ImGui::MenuItem(ICON_FA_MEMORY " New memory view")) openExtraView(A, false);
             theme::tooltip("Another memory window, with its own address or followed expression (a7, [sp]...)");
@@ -2419,6 +2423,7 @@ static void drawSideWindows(App& A, Frame& F) {
 
     if (A.showHex)  drawHexViewer(A, machine.bus);
     if (A.showWatch) drawWatchWindow(A, machine);
+    if (A.showProfiler) drawProfilerWindow(A, machine);
     for (int i = 0; i < App::kExtraViews; ++i) {
         if (A.memViewOpen(i)) drawExtraMemoryView(A, machine, i);
         if (A.dasmViewOpen(i)) drawExtraDisasmView(A, machine, i);

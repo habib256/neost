@@ -96,6 +96,7 @@ inline constexpr char kShortcutsWindowTitle[] = ICON_FA_QUESTION " Keyboard shor
 inline constexpr char kAboutWindowTitle[]     = ICON_FA_INFO_CIRCLE " About NeoST###about";
 inline constexpr char kStatesWindowTitle[]    = ICON_FA_HISTORY " Saved states###states";
 inline constexpr char kRewindWindowTitle[]    = ICON_FA_HISTORY " Rewind###rewind";
+inline constexpr char kProfilerWindowTitle[]  = ICON_FA_BOLT " Profiler###profiler";
 inline constexpr char kMessagesWindowTitle[]  = ICON_FA_INFO_CIRCLE " Messages###messages";
 inline constexpr char kCodeWheelWindowTitle[] = ICON_FA_KEY " Code wheel###codewheel";
 inline constexpr char kWelcomeWindowTitle[]   = "Welcome###welcome";

@@ -50,6 +50,7 @@
 #include "core/Framing.hpp"
 #include "core/Symbols.hpp"       // SymbolTable (débogueur)
 #include "core/Rewind.hpp"        // anneau du retour arrière
+#include "core/Profiler.hpp"      // profileur du débogueur
 #include "gui/AppConfig.hpp"      // Config (neost.cfg)
 #include "gui/CrtEffectStack.h"   // CrtEffectStack, CrtParams
 #include "gui/VideoRecorder.hpp"
@@ -408,6 +409,12 @@ struct App {
     std::array<ExtraView, kExtraViews> memViews, dasmViews;
     bool showMem2 = false, showMem3 = false, showMem4 = false;
     bool showDasm2 = false, showDasm3 = false, showDasm4 = false;
+    // Profileur (gui/ProfilerWindow.cpp, core/Profiler) : attaché au CPU fenêtre ouverte et
+    // mesure en cours seulement ; profFramesLeft > 0 : « Profile one frame ». Hors état.
+    bool showProfiler = false;
+    Profiler profiler;
+    bool profRunning = false;
+    int  profFramesLeft = -1;
     bool& memViewOpen(int i) { return i == 0 ? showMem2 : i == 1 ? showMem3 : showMem4; }
     bool& dasmViewOpen(int i) { return i == 0 ? showDasm2 : i == 1 ? showDasm3 : showDasm4; }
     // Désassembleur : suit le PC, ou montre le code autour de dbgViewAddr (la ligne choisie).

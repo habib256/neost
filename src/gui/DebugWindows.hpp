@@ -48,6 +48,11 @@ void drawDebugger(App& A, Machine& machine);
 // Vues supplémentaires (« Memory 2-4 », « Disassembly 2-4 ») : `i` de 0 à App::kExtraViews-1.
 void drawExtraMemoryView(App& A, Machine& m, int i);
 void drawExtraDisasmView(App& A, Machine& machine, int i);
+// Profileur (ProfilerWindow.cpp) : fenêtre, départ (frames > 0 : ce nombre de trames, -1 :
+// jusqu'à Stop) et arrêt (détache le compteur, valide l'instruction en attente).
+void drawProfilerWindow(App& A, Machine& m);
+void profilerStart(App& A, int frames);
+void profilerStop(App& A, Machine& m);
 // Fenêtre Watch : valeurs d'adresses ou de symboles, jamais d'arrêt (core/WatchList).
 void drawWatchWindow(App& A, Machine& machine);
 // Clic droit commun (ligne, opérande, octet, cellule de la carte de chaleur) : Break on

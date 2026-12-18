@@ -56,6 +56,8 @@ const Panel kPanels[] = {
      "A third disassembly, with its own address or followed expression", &App::showDasm3},
     {"disasm4", ICON_FA_BUG, "Disassembly view 4", "Developer", "Disassembly 4",
      "A fourth disassembly, with its own address or followed expression", &App::showDasm4},
+    {"profiler", ICON_FA_BOLT, "Profiler", "Developer", kProfilerWindowTitle,
+     "Where the CPU spends its cycles: per address and per routine", &App::showProfiler},
     {"bitmap", ICON_FA_PALETTE, "Bitmap explorer", "Developer", ICON_FA_PALETTE " Bitmap explorer",
      "Finds pictures in memory, in the Atari's bit planes", &App::showBitmap},
     {"paint", ICON_FA_BRUSH, "Paint editor", "Developer", kPaintWindowTitle,
@@ -299,7 +301,7 @@ void applyLayout(App& A, const char* id) {
     A.showCfg    = studio;
     A.showDbg = A.showCpu = A.showHex = A.showWatch = debug;
     A.showKbd = studio;
-    A.showBitmap = A.showPaint = A.showChips = A.showHeat = A.showJoy = A.showPrinter = A.showCrt = A.showBeam = false;
+    A.showProfiler = A.showBitmap = A.showPaint = A.showChips = A.showHeat = A.showJoy = A.showPrinter = A.showCrt = A.showBeam = false;
     A.showRoms = A.showLevels = A.showShortcuts = A.showAbout = A.showThanks = false;
     A.showRewind = A.showStates = A.showMessages = A.showWelcome = false;
     A.showCodeWheel = false;

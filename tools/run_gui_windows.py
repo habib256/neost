@@ -230,6 +230,12 @@ CASES = {
                        + ["inwin Memory 2", "wait 4", "state views-back", "key ctrl+alt+p", "wait 5"],
                        ["[debugger] opened memory view 2", "[debugger] opened disassembly view 2",
                         "[layout] saved 'Views'", "[layout] applied 'Views'"], []),
+    # Profileur : une trame entière, puis un intervalle Start/Stop ; un clic sur la routine la plus chère
+    # montre son code dans le débogueur.
+    "profiler": (palette("debug layout") + ["wait 20"] + palette("open profiler") + click("Profiler>Profile one frame")
+                 + ["wait 20"] + click("Profiler>*Start") + ["wait 40"] + click("Profiler>*Stop")
+                 + ["wait 4", "shot {shots}/profiler"] + click("Profiler>*##p0") + ["wait 4"],
+                 ["[profiler] started for one frame", "[profiler] stopped: ", "[profiler] show $"], []),
     "choose-a-pad": (palette("open joysticks") + click("Joystick>Choose a pad for port 1") + click("Joystick>Cancel")
                      + ["item Joystick>Choose a pad for port 1", "wait 2"], [], []),
     # Deux disquettes « _a » et « _b » : la suivante, puis le retour à la première.
@@ -504,6 +510,11 @@ def run(gui, name, commands, expected, forbidden):
         errors.append(f"octets assemblés : {dbg_states(log).get('assembled')}")
     if name == "debugger-views":
         errors += views_checks(log)
+    if name == "profiler":
+        # Une trame PAL du ST : 160 256 cycles à 8 MHz (512 × 313), STOP compris.
+        runs = [(int(n), int(c)) for n, c in re.findall(r"\[profiler\] stopped: (\d+) instructions, (\d+) cycles", log)]
+        if len(runs) != 2 or not 150000 <= runs[0][1] <= 170000 or runs[1][0] <= runs[0][0]:
+            errors.append(f"(instructions, cycles) d'une trame puis de l'intervalle : {runs}")
     if name == "debugger-breaklist":
         wr = dict(re.findall(r"\[heatmap\] state (bl-\S+):.*? wr=(\d+)", log))
         if wr != {"bl-added": "1", "bl-disabled": "0", "bl-enabled": "1"}:
