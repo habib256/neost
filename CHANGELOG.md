@@ -66,6 +66,10 @@ Cœur libretro :
 
 NeoST Megademo et Spectrum 512 :
 
+- **Titre en lettres chromées, polices libres.** « NeoST Megademo » n'est plus la petite police
+  du bandeau agrandie : Rubik gras, chrome par rangée, liseré sombre et ombre. Les remerciements
+  passent d'Arial Black (police de macOS) à Nunito ; les deux polices, sous licence OFL 1.1, sont
+  jointes dans `neostmegademo/polices/`, et la démo se reconstruit sans Mac.
 - **Sortie des remerciements : plus de reste du bandeau.** Cet écran ouvre la bordure du bas et
   montre 47 lignes de plus ; les volets n'en fermaient que 200, et le bas du bandeau « NeoST »
   restait affiché pendant la lecture de l'image suivante. Ces lignes se ferment maintenant

@@ -566,6 +566,7 @@ part of the release test suite; they are not shipped in the packages.
 | Falcon Crossbar parts adapted from [Hatari](https://www.hatari-emu.org/) `crossbar.c` (`src/core/Crossbar.cpp`) | Falcon030 sound matrix | GPLv2+ — © the Hatari developers |
 | Falcon VIDEL parts adapted from [Hatari](https://www.hatari-emu.org/) `videl.c` (`src/core/Videl.cpp`) | Falcon030 video | GPLv2+ — © the Hatari developers |
 | DejaVu / Font Awesome | UI fonts | respective free licences |
+| Rubik / Nunito | lettering of the NeoST Megademo (`neostmegademo/polices/`) | SIL OFL 1.1 |
 
 **libmt32emu and the LGPL.** It is linked *statically*, which LGPL 2.1 allows as long as
 the recipient can rebuild against a modified library. NeoST ships its complete source —

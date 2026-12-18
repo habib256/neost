@@ -6,12 +6,21 @@ def glyph(c,w,h,gold):
     # Masque de haute résolution puis taille fixe au pixel, avec une chasse
     # réduite pour les hampes. Aucun fichier de police sur la disquette.
     from PIL import ImageFont
-    font=ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial Black.ttf',112)
+    # Nunito (licence OFL, polices/Nunito-OFL.txt), graisse 1000 : lue dans le dépôt.
+    font=ImageFont.truetype(str(Path(__file__).resolve().parent/'polices'/'Nunito-wght.ttf'),112)
+    font.set_variation_by_axes([1000])
     out=Image.new('P',(w,h))
     if c==' ':return out
     big=w==32
     src=Image.new('L',(180,180))
     ImageDraw.Draw(src).text((4,4),c,font=font,fill=255,anchor='lt')
+    if c=='*':
+        # Étoile à six branches tracée ici : celle de la police s'empâte à cette taille.
+        from math import sin,cos,pi
+        src=Image.new('L',(180,180))
+        for k in range(3):
+            dx,dy=70*sin(k*pi/3),70*cos(k*pi/3)
+            ImageDraw.Draw(src).line((90-dx,90-dy,90+dx,90+dy),fill=255,width=24)
     shape=src.crop(src.getbbox())
     width=w-(5 if big else 3)
     height=h-(6 if big else 4)

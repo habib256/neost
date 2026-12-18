@@ -120,7 +120,7 @@ Les planches tests/Corniche-ST.png et tests/Corniche-STE.png présentent les tro
 
 ## Construction et vérification
 
-La génération des fontes de remerciements requiert Arial Black installé dans /System/Library/Fonts/Supplemental sur macOS. forge.py en tire trois tailles bitmap puis dessine les biseaux, ombres violettes et reflets. Aucun fichier TTF n’est livré.
+Les fontes des remerciements viennent de Nunito et le titre de Rubik, deux polices libres (licence OFL 1.1) jointes dans `polices/`. forge.py en tire trois tailles bitmap puis dessine les biseaux, ombres violettes et reflets ; artwork.py dessine le titre chromé. L’étoile des remerciements est tracée par forge.py.
 
 Utiliser Python 3, Pillow pour la conversion graphique et les captures, liblz4, mtools, m68k-elf-gcc et binutils, et vasm en syntaxe Motorola. Le test utilise les exécutables et les ROM locales de NeoST.
 
