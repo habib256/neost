@@ -2,19 +2,30 @@
 from PIL import Image,ImageDraw
 from pathlib import Path
 from struct import pack
-from police import masque
 def glyph(c,w,h,gold):
-    # Dessin original de police.py : le même squelette à toutes les tailles.
-    # Aucun fichier de police sur la disquette ni sur la machine de construction.
+    # Masque de haute résolution puis taille fixe au pixel, avec une chasse
+    # réduite pour les hampes. Aucun fichier de police sur la disquette.
+    from PIL import ImageFont
+    # Nunito (licence OFL, polices/Nunito-OFL.txt), graisse 1000 : lue dans le dépôt.
+    font=ImageFont.truetype(str(Path(__file__).resolve().parent/'polices'/'Nunito-wght.ttf'),112)
+    font.set_variation_by_axes([1000])
     out=Image.new('P',(w,h))
     if c==' ':return out
     big=w==32
+    src=Image.new('L',(180,180))
+    ImageDraw.Draw(src).text((4,4),c,font=font,fill=255,anchor='lt')
+    shape=src.crop(src.getbbox())
     width=w-(5 if big else 3)
     height=h-(6 if big else 4)
-    y0=h-height-(4 if big else 3)
+    if c in 'I1.':width=round(width*(.45 if c=='I' else .67))
+    if c=='.':height=width//2
+    if c=='-':height=max(2,height//5)
+    if c in '+*':height=width=round(width*.8)
+    if c in 'aeonru':height=round(height*.79)
+    y0=(h-height-2)//2 if c in '-+*' else h-height-(4 if big else 3)
     x0=(w-width-2)//2
-    trait=6 if big else 4 if w>=20 else 3 if h>=19 else 2
-    body={(x+x0,y+y0) for x,y in masque(c,width,height,trait)}
+    mask=shape.resize((width,height),Image.Resampling.LANCZOS)
+    body={(x+x0,y+y0) for x in range(width) for y in range(height) if mask.getpixel((x,y))>=116}
     # Profondeur violette, double filet et reflet de l'horizon.
     for depth in range(4 if big else 2,0,-1):
         for x,y in body:
