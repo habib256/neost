@@ -244,6 +244,7 @@ int testDebuggerLogic(); // débogueur : touches au focus, position du faisceau 
 int testBreakList(); // débogueur : liste unique des points d'arrêt, Watch, opérandes de Moira
 int testDebugLaunch(); // bureau : --break/--load, dispositions personnelles
 int testBeamInspect(); // inspecteur du faisceau : pixel <-> faisceau, journal sans effet sur le timing
+int testDebuggerTools(); // débogueur : expressions, assembleur 68000 (aller-retour), profileur, DWARF, pas en arrière
 int testOperandFlow(); // débogueur : adresse effective, branchement, cible à suivre
 int testPng(); // encodeur PNG (util/Png) relu par stb_image
 int testFdcSelection(); // sélection PSG et index vivant avant accès WD1772
@@ -7520,6 +7521,7 @@ int main() {
     if (const int failures = testBreakList()) g_fail += failures; else ++g_ok;
     if (const int failures = testDebugLaunch()) g_fail += failures; else ++g_ok;
     if (const int failures = testBeamInspect()) g_fail += failures; else ++g_ok;
+    if (const int failures = testDebuggerTools()) g_fail += failures; else ++g_ok;
     if (const int failures = testOperandFlow()) g_fail += failures; else ++g_ok;
     if (const int failures = testPng()) g_fail += failures; else ++g_ok;
     if (const int failures = testFdcSelection()) g_fail += failures; else ++g_ok;

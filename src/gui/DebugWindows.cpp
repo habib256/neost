@@ -25,6 +25,8 @@
 #include "core/BitmapView.hpp"
 #include "core/DebugReport.hpp"
 #include "core/DisasmNav.hpp"
+#include "core/DebugExpr.hpp"
+#include "core/PaintModel.hpp"
 #include "core/M68kOperand.hpp"
 #include "core/Machine.hpp"
 #include "gui/App.hpp"
@@ -47,6 +49,55 @@ void requestDisassembly(App& A, uint32_t addr) {
     A.gotoDisasmReq = true;
     A.gotoDisasmAddr = addr;
     A.showDbg = true;
+}
+
+bool writeDebugBytes(App& A, Machine& m, uint32_t addr, const std::vector<uint8_t>& bytes, std::string& why) {
+    const uint32_t mask = m.bus.addressMask();
+    const int digits = mask > 0xFFFFFFu ? 8 : 6;
+    // Tout ou rien : un seul octet hors RAM et rien n'est écrit.
+    for (std::size_t i = 0; i < bytes.size(); ++i) {
+        const uint32_t a = (addr + uint32_t(i)) & mask;
+        if (!m.bus.ramAt(a)) {
+            char msg[128];
+            std::snprintf(msg, sizeof msg, "$%0*X is not RAM (ROM, cartridge, I/O or unmapped): nothing written",
+                          digits, a);
+            why = msg;
+            if (neost::log::verbose()) std::fprintf(stderr, "[debugger] write refused: %s\n", msg);
+            return false;
+        }
+    }
+    neost::paint::BusMemory mem(m.bus, &m.cpu);         // Bus::pokeRam8, caches vidés une fois
+    for (std::size_t i = 0; i < bytes.size(); ++i) mem.write((addr + uint32_t(i)) & mask, bytes[i]);
+    // Le CPU a déjà prélu l'instruction du PC (IRD, IRC) : relue si elle vient de changer.
+    const uint32_t pc = m.cpu.pc();
+    if (addr < pc + 4 && addr + uint32_t(bytes.size()) > pc) m.cpu.debugSetPc(pc);
+    A.dbg.memo.clear();                                  // le listing redécode ce qui a changé
+    if (neost::log::verbose())
+        std::fprintf(stderr, "[debugger] wrote %zu byte(s) at $%0*X\n", bytes.size(), digits, addr & mask);
+    return true;
+}
+
+neost::dbgexpr::Context debugExprContext(App& A, Machine& m) {
+    neost::dbgexpr::Context c;
+    Cpu68k& cpu = m.cpu;
+    c.reg = [&cpu](const std::string& n, uint32_t& v) {
+        const int i = neost::dbgexpr::registerIndex(n);
+        if (i < 0) return false;
+        v = i < 16 ? cpu.reg(i) : i == 16 ? cpu.pc() : i == 17 ? cpu.sr() : i == 18 ? cpu.usp() : cpu.ssp();
+        return true;
+    };
+    c.symbol = [&A](const std::string& n, uint32_t& v) { return A.symbols.lookup(n, v); };
+    Bus& bus = m.bus;
+    c.readLong = [&bus](uint32_t a, uint32_t& v) {
+        v = 0;
+        for (uint32_t i = 0; i < 4; ++i) {
+            uint8_t b = 0;
+            if (!bus.peekMapped8(a + i, b)) return false;
+            v = (v << 8) | b;
+        }
+        return true;
+    };
+    return c;
 }
 
 void drawHexViewer(App& A, Bus& bus) {
@@ -161,7 +212,42 @@ void drawHexViewer(App& A, Bus& bus) {
     A.hexBase = base;
     ImDrawList* dl = ImGui::GetWindowDrawList();
     static uint32_t byteMenuAddr = 0;
+    static bool editByteReq = false;
+    // Édition sur place : machine à l'arrêt seulement ; un clic sur un octet (colonne
+    // hexadécimale ou ASCII) ouvre la saisie, Entrée sur l'octet choisi aussi. Entrée valide
+    // et passe à l'octet suivant, Échap annule. Écriture en RAM seule (writeDebugBytes).
+    App::MemEditUi& E = A.hexEdit;
+    const bool canEdit = A.dbgPaused && A.machine;
+    if (!canEdit) E.active = false;
+    const bool winFocused = ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows);
+    if (canEdit && winFocused && E.hasCursor) ImGui::SetNextFrameWantCaptureKeyboard(true);
+    auto beginEdit = [&](uint32_t a, bool ascii) {
+        uint8_t v = 0;
+        E.active = true;
+        E.ascii = ascii;
+        E.addr = a & mask;
+        E.hasCursor = true;
+        E.cursor = E.addr;
+        E.focusReq = true;
+        if (neost::log::verbose()) std::fprintf(stderr, "[debugger] edit byte $%0*X%s\n", digits, E.addr, ascii ? " (ASCII)" : "");
+        const bool ok = peekCpu(E.addr, v);
+        if (ascii) std::snprintf(E.buf, sizeof E.buf, "%c", ok && v >= 0x20 && v < 0x7F ? char(v) : '\0');
+        else if (ok) std::snprintf(E.buf, sizeof E.buf, "%02X", v);
+        else E.buf[0] = '\0';
+    };
+    if (canEdit && !E.active && winFocused && E.hasCursor && !ImGui::GetIO().WantTextInput
+        && (ImGui::IsKeyPressed(ImGuiKey_Enter, false) || ImGui::IsKeyPressed(ImGuiKey_KeypadEnter, false)))
+        beginEdit(E.cursor, false);
+    // L'octet en saisie reste visible : la vue suit quand Entrée passe à la ligne suivante.
+    if (E.active && (E.addr < base || E.addr >= base + page)) {
+        base = std::min(E.addr & ~(kRowBytes - 1), (mask - (page - 1)) & ~(kRowBytes - 1));
+        A.hexBase = base;
+    }
     ImGui::PushFont(A.monoFont, 0.0f);
+    const float cw = ImGui::CalcTextSize("0").x, lineH = ImGui::GetTextLineHeight();
+    const float rowStep = ImGui::GetTextLineHeightWithSpacing();
+    const int hexFrom = digits + 1, asciiFrom = hexFrom + int(kRowBytes) * 3 + 2;
+    bool committed = false;
     for (uint32_t row = 0; row < kRows; ++row) {
         const uint32_t addr = base + row * kRowBytes;
         char line[160];
@@ -187,24 +273,90 @@ void drawHexViewer(App& A, Bus& bus) {
             // Fond sous les octets marqués : la largeur réelle du texte qui les précède.
             const float x0 = ImGui::CalcTextSize(line, line + markFrom).x;
             const float x1 = ImGui::CalcTextSize(line, line + markTo).x;
-            dl->AddRectFilled(ImVec2(at.x + x0 + 2.0f, at.y), ImVec2(at.x + x1 + 2.0f, at.y + ImGui::GetTextLineHeight()),
+            dl->AddRectFilled(ImVec2(at.x + x0 + 2.0f, at.y), ImVec2(at.x + x1 + 2.0f, at.y + lineH),
                               IM_COL32(150, 120, 20, 200), 2.0f);
         }
+        if (E.hasCursor && E.cursor - addr < kRowBytes && !E.active) {
+            // Octet choisi : un cadre sous ses deux chiffres et son caractère.
+            const int c = int(E.cursor - addr);
+            const ImU32 col = ImGui::GetColorU32(theme::palette().accent);
+            const float hx = at.x + cw * float(hexFrom + 3 * c + 1), ax = at.x + cw * float(asciiFrom + c);
+            dl->AddRect(ImVec2(hx - 1, at.y), ImVec2(hx + 2 * cw + 1, at.y + lineH), col, 2.0f);
+            dl->AddRect(ImVec2(ax - 1, at.y), ImVec2(ax + cw + 1, at.y + lineH), col, 2.0f);
+        }
         ImGui::TextUnformatted(line);
-        // Clic droit sur un octet (colonne hexadécimale ou ASCII) : menu commun du débogueur.
-        if (ImGui::IsItemHovered() && ImGui::IsMouseClicked(ImGuiMouseButton_Right) && A.machine) {
-            const float cw = ImGui::CalcTextSize("0").x;
-            const int c = int((ImGui::GetMousePos().x - at.x) / cw);
-            const int hexFrom = digits + 1, asciiFrom = hexFrom + int(kRowBytes) * 3 + 2;
-            int col = -1;
-            if (c >= hexFrom && c < hexFrom + int(kRowBytes) * 3) col = (c - hexFrom) / 3;
-            else if (c >= asciiFrom && c < asciiFrom + int(kRowBytes)) col = c - asciiFrom;
-            if (col >= 0) {
-                byteMenuAddr = addr + uint32_t(col);
-                ImGui::OpenPopup("hexbyte");
+        const ImVec2 next = ImGui::GetCursorScreenPos();
+        // Une cellule cliquable par octet (hexadécimal puis ASCII) : clic gauche = saisie,
+        // clic droit = menu commun du débogueur. Libellés « ##hxL_C » et « ##asL_C » (harnais).
+        for (uint32_t col = 0; col < kRowBytes; ++col) {
+            for (int part = 0; part < 2; ++part) {
+                const float x = part ? at.x + cw * float(asciiFrom + int(col)) : at.x + cw * float(hexFrom + 3 * int(col) + 1);
+                const float w = part ? cw : cw * 2;
+                char id[24];
+                std::snprintf(id, sizeof id, part ? "##as%u_%u" : "##hx%u_%u", row, col);
+                ImGui::SetCursorScreenPos(ImVec2(x, at.y));
+                ImGui::InvisibleButton(id, ImVec2(w, lineH));
+                const uint32_t a = (addr + col) & mask;
+                if (ImGui::IsItemClicked(ImGuiMouseButton_Left)) {
+                    E.hasCursor = true;
+                    E.cursor = a;
+                    if (canEdit) beginEdit(a, part == 1);
+                    else E.active = false;
+                }
+                if (ImGui::IsItemClicked(ImGuiMouseButton_Right) && A.machine) {
+                    byteMenuAddr = a;
+                    ImGui::OpenPopup("hexbyte");
+                }
+                if (ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip | ImGuiHoveredFlags_DelayNormal))
+                    ImGui::SetTooltip(canEdit ? "$%0*X: click to edit (Enter writes, Esc cancels)"
+                                              : "$%0*X: pause the machine to edit", digits, a);
             }
         }
+        // Saisie ouverte sur un octet de cette ligne : un champ posé sur la cellule.
+        if (E.active && E.addr - addr < kRowBytes) {
+            const int c = int(E.addr - addr);
+            const float x = E.ascii ? at.x + cw * float(asciiFrom + c) : at.x + cw * float(hexFrom + 3 * c + 1);
+            const float w = E.ascii ? cw + 4 : cw * 2 + 4;
+            dl->AddRectFilled(ImVec2(x - 2, at.y), ImVec2(x + w, at.y + lineH), ImGui::GetColorU32(ImGuiCol_WindowBg));
+            ImGui::SetCursorScreenPos(ImVec2(x - 2, at.y));
+            ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(1, 0));
+            ImGui::SetNextItemWidth(w);
+            if (std::exchange(E.focusReq, false)) ImGui::SetKeyboardFocusHere();
+            const ImGuiInputTextFlags f = ImGuiInputTextFlags_EnterReturnsTrue | ImGuiInputTextFlags_AutoSelectAll
+                                        | (E.ascii ? 0 : ImGuiInputTextFlags_CharsHexadecimal | ImGuiInputTextFlags_CharsUppercase);
+            const bool enter = ImGui::InputText("##hexedit", E.buf, E.ascii ? 2 : 3, f);
+            ImGui::PopStyleVar();
+            if (enter) {
+                committed = true;
+                if (neost::log::verbose()) std::fprintf(stderr, "[debugger] edit enter '%s'\n", E.buf);
+                uint32_t v = 0;
+                const bool parsed = E.ascii ? (E.buf[0] != '\0' && (v = uint8_t(E.buf[0]), true))
+                                            : neost::watchspec::parseHex(E.buf, v);
+                std::string why;
+                if (!parsed) {
+                    E.status = E.ascii ? "Type one character" : "Type one or two hex digits";
+                    E.statusError = true;
+                    E.focusReq = true;
+                } else if (writeDebugBytes(A, *A.machine, E.addr, {uint8_t(v)}, why)) {
+                    char msg[64];
+                    std::snprintf(msg, sizeof msg, "Wrote $%02X at $%0*X", v, digits, E.addr);
+                    E.status = msg;
+                    E.statusError = false;
+                    beginEdit(E.addr + 1, E.ascii);            // et l'octet suivant
+                } else {
+                    E.status = why;
+                    E.statusError = true;
+                    E.active = false;
+                }
+            } else if (ImGui::IsItemDeactivated() && !E.focusReq) {
+                E.active = false;                              // Échap, ou clic ailleurs
+                ImGui::SetWindowFocus(nullptr);
+            }
+        }
+        ImGui::SetCursorScreenPos(ImVec2(at.x, std::max(next.y, at.y + rowStep)));
     }
+    ImGui::Dummy(ImVec2(0, 0));
+    (void)committed;
     ImGui::PopFont();
     if (ImGui::BeginPopup("hexbyte")) {
         ImGui::TextDisabled("$%0*X", digits, byteMenuAddr);
@@ -222,24 +374,107 @@ void drawHexViewer(App& A, Bus& bus) {
             ImGui::EndMenu();
         }
         if (ImGui::MenuItem("Show in the listing")) requestDisassembly(A, byteMenuAddr);
+        if (ImGui::MenuItem("Edit this byte", "Enter", false, A.dbgPaused)) {
+            A.hexEdit.hasCursor = true;
+            A.hexEdit.cursor = byteMenuAddr;
+            A.hexEdit.active = false;
+            editByteReq = true;
+        }
         ImGui::EndPopup();
     }
+    if (editByteReq) {
+        editByteReq = false;
+        beginEdit(byteMenuAddr, false);
+    }
+    if (!E.status.empty())
+        ImGui::TextColored(E.statusError ? theme::palette().danger : theme::palette().dim, "%s", E.status.c_str());
+    else if (!canEdit)
+        ImGui::TextDisabled("Pause the machine to edit memory.");
     ImGui::End();
 }
 
 // Registres en chasse fixe ; à l'arrêt, ceux que le dernier pas a changés sont en couleur.
+// À l'arrêt, double-clic (ou Entrée sur la valeur choisie) : saisie d'une valeur ou d'une
+// expression (core/DebugExpr : « a0+$10 », un symbole, « [sp] »), Entrée écrit, Échap annule.
+// Index : 0-15 D0-A7, 16 PC, 17 SR, 18 USP, 19 SSP.
 static void drawRegisters(App& A, Cpu68k& cpu) {
-    static uint32_t before[18] = {}, now[18] = {};
-    uint32_t v[18];
+    static uint32_t before[20] = {}, now[20] = {};
+    static int editing = -1;                       // registre en saisie, -1 aucun
+    static char editBuf[64] = "";
+    static std::string editError;
+    static bool editFocus = false;
+    static ImGuiID editWin = 0;                    // fenêtre de la saisie (CPU ou débogueur)
+    const ImGuiID thisWin = ImGui::GetCurrentWindow()->ID;
+    uint32_t v[20];
     for (int i = 0; i < 16; ++i) v[i] = cpu.reg(i);
     v[16] = cpu.pc();
     v[17] = cpu.sr();
+    v[18] = cpu.usp();
+    v[19] = cpu.ssp();
     if (std::memcmp(v, now, sizeof v)) { std::memcpy(before, now, sizeof now); std::memcpy(now, v, sizeof v); }
+    static constexpr const char* kNames[20] = {"D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7",
+                                               "A0", "A1", "A2", "A3", "A4", "A5", "A6", "A7",
+                                               "PC", "SR", "USP", "SSP"};
+    const bool canEdit = A.dbgPaused && A.machine && !cpu.halted();
+    if (!canEdit) editing = -1;
+    auto commit = [&](int i) {
+        uint32_t value = 0;
+        if (!neost::dbgexpr::eval(editBuf, debugExprContext(A, *A.machine), value, &editError)) return false;
+        if (i < 16) cpu.setReg(i, value);
+        else if (i == 16) cpu.debugSetPc(value);
+        else if (i == 17) cpu.setSr(uint16_t(value));
+        else if (i == 18) cpu.setUsp(value);
+        else cpu.setSsp(value);
+        if (i == 16) {                                 // le listing suit le nouveau PC
+            A.dbgFollowPc = true;
+            A.dbg.centerReq = true;
+        }
+        if (neost::log::verbose())
+            std::fprintf(stderr, "[debugger] set %s=$%08X\n", kNames[i], value);
+        return true;
+    };
     auto show = [&](const char* name, int i, int digits) {
         ImGui::TextDisabled("%s", name);
         ImGui::SameLine();
-        if (A.dbgPaused && now[i] != before[i]) ImGui::TextColored(theme::palette().warn, "%0*X", digits, now[i]);
-        else ImGui::Text("%0*X", digits, now[i]);
+        ImGui::PushID(i);
+        if (editing == i && editWin == thisWin) {
+            ImGui::SetNextItemWidth(ImGui::CalcTextSize("00000000").x + 8.0f);
+            ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(1, 0));
+            if (std::exchange(editFocus, false)) ImGui::SetKeyboardFocusHere();
+            const bool enter = ImGui::InputText("##regedit", editBuf, sizeof editBuf,
+                                                ImGuiInputTextFlags_EnterReturnsTrue | ImGuiInputTextFlags_AutoSelectAll);
+            ImGui::PopStyleVar();
+            if (enter) {
+                if (commit(i)) { editing = -1; editError.clear(); ImGui::SetWindowFocus(nullptr); }
+                else editFocus = true;
+            } else if (ImGui::IsItemDeactivated() && !editFocus) {
+                editing = -1;
+                editError.clear();
+                ImGui::SetWindowFocus(nullptr);
+            }
+            if (!editError.empty() && ImGui::IsItemHovered()) ImGui::SetTooltip("%s", editError.c_str());
+        } else {
+            char text[24];
+            std::snprintf(text, sizeof text, "%0*X##r%s", digits, now[i], name);
+            const bool changed = A.dbgPaused && now[i] != before[i];
+            if (changed) ImGui::PushStyleColor(ImGuiCol_Text, theme::palette().warn);
+            const ImVec2 sz(ImGui::CalcTextSize("0").x * float(digits), 0.0f);
+            if (ImGui::Selectable(text, false, ImGuiSelectableFlags_AllowDoubleClick, sz)
+                && (ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left) || !ImGui::IsMouseClicked(ImGuiMouseButton_Left))
+                && canEdit) {
+                // Double-clic, ou Entrée (navigation clavier) sur la valeur.
+                editing = i;
+                editWin = thisWin;
+                editFocus = true;
+                editError.clear();
+                std::snprintf(editBuf, sizeof editBuf, "%0*X", digits, now[i]);
+            }
+            if (changed) ImGui::PopStyleColor();
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip | ImGuiHoveredFlags_DelayNormal))
+                ImGui::SetTooltip(canEdit ? "%s: double-click to edit (a value, a symbol or an expression such as a0+$10)"
+                                          : "%s: pause the machine to edit", name);
+        }
+        ImGui::PopID();
     };
     ImGui::PushFont(A.monoFont, 0.0f);
     show("PC", 16, 8);
@@ -263,6 +498,10 @@ static void drawRegisters(App& A, Cpu68k& cpu) {
         ImGui::SameLine();
         show(name, i + 8, 8);
     }
+    show("USP", 18, 8);
+    ImGui::SameLine();
+    show("SSP", 19, 8);
+    if (editing >= 0 && editWin == thisWin && !editError.empty()) ImGui::TextColored(theme::palette().danger, "%s", editError.c_str());
     ImGui::PopFont();
 }
 

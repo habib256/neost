@@ -1779,6 +1779,15 @@ public:
     // étages dans une trame de faute), l'adresse reçue est déjà physique : pas de traduction.
     mutable bool dasmLogical_ = false;
     mutable bool dasmWalking_ = false;
+    // Débogueur (Cpu68k::debugSetPc) : l'état qu'un jump() laisserait — PC sur le mot
+    // d'extension, IRD et IRC remplis — sans cycle de bus ni horloge avancée.
+    void debugRedirect(moira::u32 addr) {
+        iCache.flushLatch();
+        reg.pc0 = addr;
+        reg.pc = addr + 2;
+        queue.ird = read16Dasm(addr);
+        queue.irc = read16Dasm(addr + 2);
+    }
     moira::u16 read16Dasm(moira::u32 a) const override {
         if (dasmPatchAddr_ != kNoDasmPatch &&
             g_cur->bus->normalizeAddress(a) == g_cur->bus->normalizeAddress(dasmPatchAddr_))
@@ -3182,6 +3191,23 @@ void Cpu68k::setSr(uint16_t v) {
 
 uint32_t Cpu68k::usp() const {
     return state_->moira->getUSP();
+}
+
+void Cpu68k::debugSetPc(uint32_t addr) {
+    activate();   // read16Dasm passe par g_cur
+    state_->moira->debugRedirect(addr & state_->bus->addressMask() & ~1u);
+}
+
+uint32_t Cpu68k::ssp() const {
+    return state_->moira->getISP();
+}
+
+void Cpu68k::setUsp(uint32_t v) {
+    state_->moira->setUSP(v);
+}
+
+void Cpu68k::setSsp(uint32_t v) {
+    state_->moira->setISP(v);
 }
 
 void Cpu68k::setNatFeats(NatFeats* nf) { state_->nf = nf; }

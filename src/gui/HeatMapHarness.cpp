@@ -509,6 +509,19 @@ void logState(App& A, HeatWindow& S, const std::string& tag) {
                  A.stWindowHovered ? 1 : 0, S.layout.columns.size(), S.layout.shelves, A.breaks.entries().size(),
                  blKinds.c_str(), A.watches.items().size(), A.showWatch ? 1 : 0);
     if (A.showPaint) paintLogState(A, tag);   // éditeur de dessin ouvert : sa ligne aussi
+    if (A.machine) {                           // débogueur : registres et octets de la vue mémoire
+        Cpu68k& cpu = A.machine->cpu;
+        char mem[3 * 8 + 1] = "";
+        for (uint32_t i = 0; i < 8; ++i) {
+            uint8_t b = 0;
+            const bool ok = A.machine->bus.peekMapped8(A.hexBase + i, b);
+            std::snprintf(mem + 3 * i, 4, ok ? "%02X " : "-- ", b);
+        }
+        std::fprintf(stderr, "[heatmap] dbgstate %s: paused=%d pc=$%08X d0=$%08X a0=$%08X a7=$%08X sr=$%04X usp=$%08X "
+                             "mem=%s\n",
+                     tag.c_str(), A.dbgPaused ? 1 : 0, cpu.pc(), cpu.reg(0), cpu.reg(8), cpu.reg(15), cpu.sr(),
+                     cpu.usp(), mem);
+    }
 }
 
 // ---- Expansion d'une commande en étapes -------------------------------------------------------

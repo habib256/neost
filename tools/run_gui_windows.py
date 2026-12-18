@@ -183,6 +183,24 @@ CASES = {
                              + click("Debugger>*###symbols") + click("Debugger>##sympath") + ["type {symfile}", "wait 3"]
                              + click("Debugger>Load") + ["wait 4", "dump items", "key ctrl+alt+p", "wait 5"],
                              ["[heatmap] item '##text'"], ["a##b"]),
+    # Édition à l'arrêt : deux octets tapés en hexadécimal (Entrée passe au suivant), un en ASCII, un refus
+    # en ROM ; D0 reçoit une expression, le PC une adresse. Vérifié par edit_checks.
+    "debugger-edit": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 6"]
+                      + click("Memory (hex)>Base address") + ["key ctrl+a", "type 10000", "key enter", "wait 4"]
+                      + click("Memory (hex)>##hx0_0") + ["type AB", "key enter", "wait 3", "type CD", "key enter",
+                                                         "wait 3", "key escape", "wait 3"]
+                      + click("Memory (hex)>##as0_2") + ["type Z", "key enter", "wait 3", "key escape", "wait 3",
+                                                         "state mem-edited", "shot {shots}/edit-memory"]
+                      + ["item Debugger>*##rD0", "wait 2", "dclick left", "wait 4", "key ctrl+a", "type a0+$10",
+                         "key enter", "wait 4", "state reg-edited", "item Debugger>*##rPC", "wait 2", "dclick left",
+                         "wait 4", "key ctrl+a", "type 10000", "key enter", "wait 4", "state pc-edited",
+                         "shot {shots}/edit-registers"]
+                      + click("Memory (hex)>Base address") + ["key ctrl+a", "type e00000", "key enter", "wait 4"]
+                      + click("Memory (hex)>##hx0_0") + ["type 00", "key enter", "wait 3", "key escape", "wait 3",
+                                                         "key ctrl+alt+p", "wait 5"],
+                      ["[debugger] wrote 1 byte(s) at $010000", "[debugger] wrote 1 byte(s) at $010001",
+                       "[debugger] wrote 1 byte(s) at $010002", "[debugger] set D0=$", "[debugger] set PC=$00010000",
+                       "[debugger] write refused: $E00000 is not RAM"], []),
     "choose-a-pad": (palette("open joysticks") + click("Joystick>Choose a pad for port 1") + click("Joystick>Cancel")
                      + ["item Joystick>Choose a pad for port 1", "wait 2"], [], []),
     # Deux disquettes « _a » et « _b » : la suivante, puis le retour à la première.
@@ -306,6 +324,8 @@ FRAMES = {"paint-spectrum": 840, "paint-import": 800, "paint-editor": 900, "pain
           # Le rendu logiciel sous Xvfb peut présenter moins de trames que l’Atari en 4K.
           "interface-zoom": 1200}
 WORKERS = int(os.environ.get("NEOST_GUI_WORKERS", "4"))   # 1 sur une machine juste en mémoire
+# Captures des parcours du débogueur (« shot {shots}/nom ») : dossier jetable, à regarder.
+SHOTS = os.environ.get("NEOST_GUI_SHOTS", tempfile.gettempdir())
 # Échecs que le parcours provoque exprès.
 EXPECTED_FAILED = ("This slot is empty", "slot3.state : State refused")
 
@@ -332,7 +352,8 @@ def run(gui, name, commands, expected, forbidden):
                      "--load", f"my_vbl:{Path(tmp) / 'fx.bin'}", "--break", "my_vbl", "--stop"]
             start = "0"
         for command in commands + ["state journey-end"]:                    # une commande due attend la fin de la précédente
-            args += ["--heat-at", start, command.replace("{hostfs}", str(hostfs)).replace("{symfile}", str(Path(tmp) / "hash.sym"))]
+            args += ["--heat-at", start, command.replace("{hostfs}", str(hostfs)).replace("{symfile}", str(Path(tmp) / "hash.sym"))
+                     .replace("{shots}", SHOTS)]
         (Path(tmp) / "hash.sym").write_text("00000000 T a##b\n")
         cwd = ROOT
         disk_dir = Path(tmp)
@@ -448,6 +469,8 @@ def run(gui, name, commands, expected, forbidden):
         errors.append(f"courses du faisceau arrivées : {log.count('[beam] stop (reached)')} sur 4")
     if name == "watch-keyboard":
         errors += keyboard_checks(log)
+    if name == "debugger-edit":
+        errors += edit_checks(log)
     if name == "debugger-breaklist":
         wr = dict(re.findall(r"\[heatmap\] state (bl-\S+):.*? wr=(\d+)", log))
         if wr != {"bl-added": "1", "bl-disabled": "0", "bl-enabled": "1"}:
@@ -477,6 +500,26 @@ def debugger_checks(log):
         e.append(f"Tab ne ramène pas au PC : {tabs[-1:]} / {stops[-1:]}")
     elif int(tabs[-1][1], 16) >= int(tabs[-1][0], 16):
         e.append("PC non centré : aucune ligne au-dessus")
+    return e
+
+
+def dbg_states(log):
+    """Lignes « dbgstate » du harnais : registres et octets de la vue mémoire, par étiquette."""
+    return {tag: dict(re.findall(r"(\w+)=(\$?[0-9A-F-]+(?: [0-9A-F-]{2})*)", rest))
+            for tag, rest in re.findall(r"\[heatmap\] dbgstate (\S+): (.*)", log)}
+
+
+def edit_checks(log):
+    st = dbg_states(log)
+    e = []
+    mem = st.get("mem-edited", {}).get("mem", "")
+    if not mem.startswith("AB CD 5A"):
+        e.append(f"octets écrits : {mem!r} au lieu de AB CD 5A")
+    reg = st.get("reg-edited", {})
+    if reg and int(reg["d0"][1:], 16) != (int(reg["a0"][1:], 16) + 0x10) & 0xFFFFFFFF:
+        e.append(f"D0 ≠ A0+$10 : {reg}")
+    if st.get("pc-edited", {}).get("pc") != "$00010000":
+        e.append(f"PC non posé : {st.get('pc-edited')}")
     return e
 
 

@@ -376,6 +376,19 @@ struct App {
     // Vue mémoire : adresse de la première ligne et octets marqués par le dernier saut.
     uint32_t hexBase = 0;
     uint32_t hexMark = 0, hexMarkLen = 0;
+    // Édition sur place d'une vue mémoire (gui/DebugWindows.cpp), machine à l'arrêt :
+    // l'octet choisi (clic, Entrée l'édite), la saisie en cours, le dernier compte rendu.
+    struct MemEditUi {
+        bool     hasCursor = false;
+        uint32_t cursor = 0;
+        bool     active = false;           // saisie ouverte sur `addr`
+        bool     ascii = false;            // colonne ASCII (un caractère) ou hexadécimale
+        uint32_t addr = 0;
+        bool     focusReq = false;         // donner le clavier au champ à la prochaine trame
+        char     buf[8] = "";
+        std::string status;
+        bool     statusError = false;
+    } hexEdit;
     // Désassembleur : suit le PC, ou montre le code autour de dbgViewAddr (la ligne choisie).
     bool     dbgFollowPc = true;
     uint32_t dbgViewAddr = 0;

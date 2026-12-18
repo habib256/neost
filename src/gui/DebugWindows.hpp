@@ -12,12 +12,22 @@
 #include <cstdint>
 #include <functional>
 #include <string>
+#include <vector>
+
+#include "core/DebugExpr.hpp"
 
 struct App;
 struct GLFWwindow;
 class Bus;
 class Cpu68k;
 class Machine;
+
+// Écrit `bytes` en RAM à partir de `addr` (Bus::pokeRam8 par paint::BusMemory : ni ROM, ni
+// cartouche, ni registre ; caches vidés). Tout ou rien ; faux avec la raison en anglais.
+// Machine à l'arrêt : la file de prélecture du PC est relue si elle a changé.
+bool writeDebugBytes(App& A, Machine& m, uint32_t addr, const std::vector<uint8_t>& bytes, std::string& why);
+// Contexte des expressions du débogueur (core/DebugExpr) : registres, symboles, lectures.
+neost::dbgexpr::Context debugExprContext(App& A, Machine& m);
 
 // Vue mémoire : 16 lignes de 16 octets à partir d'une adresse CPU quelconque, lues
 // SANS effet de bord (Bus::peekMapped8 : RAM, ROM, cartouche, TT-RAM) ; un trou ou

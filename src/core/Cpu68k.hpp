@@ -305,6 +305,14 @@ public:
     void     setReg(int idx, uint32_t v);
     void     setSr(uint16_t v);
     uint32_t usp() const;          // pointeur de pile UTILISATEUR (regs.usp)
+    // --- Débogueur du bureau, machine à l'arrêt : registres saisis à la main ----------
+    // Aucun accès au bus, aucune horloge avancée : la file de prélecture (IRD, IRC) est
+    // relue par read16Dasm, comme la remplirait un saut (Moira::jump) sans ses cycles.
+    // Adresse impaire arrondie à la paire inférieure, comme jump.
+    void     debugSetPc(uint32_t addr);
+    uint32_t ssp() const;          // pile SUPERVISEUR (ISP du 68030)
+    void     setUsp(uint32_t v);
+    void     setSsp(uint32_t v);
 
     void setNatFeats(NatFeats* nf);
 
