@@ -1,32 +1,46 @@
 # Community 451
 
-> 9 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
-- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
-- **.floppy()** (2 connections) — `tests/state_lost_logic.cpp`
-- **string** (2 connections)
-- **.Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
-- **.~Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
-- **vector** (1 connections)
-- **path** (1 connections)
-- **dir** (1 connections) — `tests/state_lost_logic.cpp`
+- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
+- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.setAutoStart()** (4 connections) — `src/io/GemdosHd.hpp`
+- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
+- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **time_t** (3 connections)
+- **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
+- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
+- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 17](Community_17.md) (7 shared connections)
+- [Community 118](Community_118.md) (7 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
+- [Community 823](Community_823.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
+- [Community 268](Community_268.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/state_lost_logic.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (60%)
+- INFERRED: 14 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

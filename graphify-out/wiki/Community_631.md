@@ -1,41 +1,39 @@
 # Community 631
 
-> 13 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **makeDisk()** (9 connections) — `src/util/SpectrumDisk.cpp`
-- **SpectrumDisk.cpp** (8 connections) — `src/util/SpectrumDisk.cpp`
-- **make_disk.cpp** (5 connections) — `tools/paint512/make_disk.cpp`
-- **SpectrumDisk.hpp** (4 connections) — `src/util/SpectrumDisk.hpp`
-- **clusterOffset()** (3 connections) — `src/util/SpectrumDisk.cpp`
-- **putLe16()** (3 connections) — `src/util/SpectrumDisk.cpp`
-- **setEntry()** (3 connections) — `src/util/SpectrumDisk.cpp`
-- **main()** (3 connections) — `tools/paint512/make_disk.cpp`
-- **setFat()** (2 connections) — `src/util/SpectrumDisk.cpp`
-- **iostream** (2 connections)
-- **size_t** (1 connections)
-- **vector** (1 connections)
-- **Picture** (1 connections)
+- **Les extensions, une par une** (10 connections) — `docs/EXTENSIONS.md`
+- **Clé Steinberg — dongle Cubase sur le port cartouche (`--dongle`, GUI Dongles)** (4 connections) — `docs/EXTENSIONS.md`
+- **EtherNEC — NE2000 sur le port cartouche (`--ethernec`, GUI Network)** (2 connections) — `docs/EXTENSIONS.md`
+- **Modem Hayes sur RS-232 (`--modem`, GUI Network)** (2 connections) — `docs/EXTENSIONS.md`
+- **Recette de capture matérielle (à faire quand une clé et un logiciel sont réunis)** (2 connections) — `docs/EXTENSIONS.md`
+- **UltraSatan — interface SD/MMC sur le bus ACSI (`--ultrasatan`, GUI Hard disks)** (2 connections) — `docs/EXTENSIONS.md`
+- **NetUSBee — NE2000 + hôte USB ISP1160 sur le port cartouche (`--netusbee`, GUI Network)** (1 connections) — `docs/EXTENSIONS.md`
+- **Oracle : trace de référence et rejeu (`--key-log`, `--key-replay`)** (1 connections) — `docs/EXTENSIONS.md`
+- **Tests UltraSatan + NetUSBee** (1 connections) — `docs/EXTENSIONS.md`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 174](Community_174.md) (2 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 693](Community_693.md) (1 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
+- [Community 491](Community_491.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 820](Community_820.md) (1 shared connections)
+- [Community 419](Community_419.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/SpectrumDisk.cpp`
-- `src/util/SpectrumDisk.hpp`
-- `tools/paint512/make_disk.cpp`
+- `docs/EXTENSIONS.md`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (89%)
-- INFERRED: 3 (11%)
+- EXTRACTED: 12 (71%)
+- INFERRED: 5 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

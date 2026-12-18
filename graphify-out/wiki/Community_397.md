@@ -1,47 +1,43 @@
 # Community 397
 
-> 19 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **HeatMapHarness.cpp** (57 connections) — `src/gui/HeatMapHarness.cpp`
-- **GLFWwindow** (7 connections)
-- **optCode()** (4 connections) — `src/gui/HeatMapHarness.cpp`
-- **KeyChar** (3 connections) — `src/gui/HeatMapHarness.cpp`
-- **clipGet()** (2 connections) — `src/gui/HeatMapHarness.cpp`
-- **clipSet()** (2 connections) — `src/gui/HeatMapHarness.cpp`
-- **dropChar()** (2 connections) — `src/gui/HeatMapHarness.cpp`
-- **dropCursorEnter()** (2 connections) — `src/gui/HeatMapHarness.cpp`
-- **dropCursorPos()** (2 connections) — `src/gui/HeatMapHarness.cpp`
-- **dropFocus()** (2 connections) — `src/gui/HeatMapHarness.cpp`
-- **dropKey()** (2 connections) — `src/gui/HeatMapHarness.cpp`
-- **dropMouseButton()** (2 connections) — `src/gui/HeatMapHarness.cpp`
-- **dropScroll()** (2 connections) — `src/gui/HeatMapHarness.cpp`
-- **ImGuiContext** (2 connections)
-- **simulatedKeyName()** (1 connections) — `src/gui/HeatMapHarness.cpp`
-- **Options** (1 connections)
-- **ch** (1 connections) — `src/gui/HeatMapHarness.cpp`
-- **key** (1 connections) — `src/gui/HeatMapHarness.cpp`
-- **Step** (1 connections) — `src/gui/HeatMapHarness.cpp`
+- **Dsp56001::Core::write_memory()** (13 connections) — `src/io/Dsp56001.cpp`
+- **Dsp56001::Core::read_memory()** (9 connections) — `src/io/Dsp56001.cpp`
+- **Dsp56001::Core::sciIrq()** (4 connections) — `src/io/Dsp56001Sci.cpp`
+- **.dsp_set_interrupt_mask()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiClearSeqAccess()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_hostport_dspread()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_hostport_dspwrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_setPortCDataRegister()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_readRX()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_writeTSR()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_writeTX()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_setInterruptIPL()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciRead()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciWrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiReadSr()** (2 connections) — `src/io/Dsp56001Core.hpp`
 
 ## Relationships
 
-- [Community 216](Community_216.md) (25 shared connections)
-- [Community 757](Community_757.md) (10 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 797](Community_797.md) (1 shared connections)
-- [Community 575](Community_575.md) (1 shared connections)
+- [Community 31](Community_31.md) (17 shared connections)
+- [Community 77](Community_77.md) (5 shared connections)
+- [Community 119](Community_119.md) (1 shared connections)
+- [Community 386](Community_386.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapHarness.cpp`
+- `src/io/Dsp56001.cpp`
+- `src/io/Dsp56001Core.hpp`
+- `src/io/Dsp56001Sci.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 71 (100%)
+- EXTRACTED: 40 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

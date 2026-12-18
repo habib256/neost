@@ -1,45 +1,42 @@
 # Community 478
 
-> 17 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Operand** (23 connections) — `src/core/M68kOperand.hpp`
-- **M68kOperand.cpp** (19 connections) — `src/core/M68kOperand.cpp`
-- **string** (7 connections)
-- **indexReg()** (6 connections) — `src/core/M68kOperand.cpp`
-- **lower()** (6 connections) — `src/core/M68kOperand.cpp`
-- **parse()** (6 connections) — `src/core/M68kOperand.cpp`
-- **number()** (5 connections) — `src/core/M68kOperand.cpp`
-- **regIndex()** (5 connections) — `src/core/M68kOperand.cpp`
-- **conditionTrue()** (4 connections) — `src/core/M68kOperand.cpp`
-- **trim()** (4 connections) — `src/core/M68kOperand.cpp`
-- **disp** (1 connections) — `src/core/M68kOperand.hpp`
-- **reg** (1 connections) — `src/core/M68kOperand.hpp`
-- **scale** (1 connections) — `src/core/M68kOperand.hpp`
-- **text** (1 connections) — `src/core/M68kOperand.hpp`
-- **value** (1 connections) — `src/core/M68kOperand.hpp`
-- **xlong** (1 connections) — `src/core/M68kOperand.hpp`
-- **xreg** (1 connections) — `src/core/M68kOperand.hpp`
+- **DriveSoundMix** (23 connections) — `src/audio/DriveSoundMix.hpp`
+- **.loaded()** (2 connections) — `src/audio/DriveSoundMix.hpp`
+- **DriveSoundMix::reset()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- **.reset()** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **click_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **mixGain_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **motor_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **motorLevel_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **motorRamp_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **seek_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **spin_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **spinPos_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **startup_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **voices_** (1 connections) — `src/audio/DriveSoundMix.hpp`
 
 ## Relationships
 
-- [Community 131](Community_131.md) (13 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 697](Community_697.md) (2 shared connections)
-- [Community 771](Community_771.md) (2 shared connections)
-- [Community 552](Community_552.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
+- [Community 640](Community_640.md) (4 shared connections)
+- [Community 776](Community_776.md) (3 shared connections)
+- [Community 750](Community_750.md) (2 shared connections)
+- [Community 212](Community_212.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/M68kOperand.cpp`
-- `src/core/M68kOperand.hpp`
+- `src/audio/DriveSoundMix.cpp`
+- `src/audio/DriveSoundMix.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

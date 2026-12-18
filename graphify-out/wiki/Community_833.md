@@ -1,21 +1,20 @@
 # Community 833
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
-- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
-- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
-- **saved** (1 connections) — `src/core/Bus.cpp`
+- **Dsp56001::Core::dsp_update_rn_bitreverse()** (3 connections) — `src/io/Dsp56001Ops.cpp`
+- **reverse16()** (2 connections) — `src/io/Dsp56001Ops.cpp`
 
 ## Relationships
 
-- [Community 175](Community_175.md) (1 shared connections)
+- [Community 33](Community_33.md) (2 shared connections)
+- [Community 31](Community_31.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
+- `src/io/Dsp56001Ops.cpp`
 
 ## Audit Trail
 

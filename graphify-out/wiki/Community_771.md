@@ -1,33 +1,28 @@
 # Community 771
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Regs** (11 connections) — `src/core/M68kOperand.hpp`
-- **indexValue()** (4 connections) — `src/core/M68kOperand.cpp`
-- **a** (1 connections) — `src/core/M68kOperand.hpp`
-- **cpu030** (1 connections) — `src/core/M68kOperand.hpp`
-- **d** (1 connections) — `src/core/M68kOperand.hpp`
-- **sr** (1 connections) — `src/core/M68kOperand.hpp`
+- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
+- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
+- **midi_flush()** (1 connections) — `tools/libretro_frontend.py`
+- **midi_read()** (1 connections) — `tools/libretro_frontend.py`
+- **midi_write()** (1 connections) — `tools/libretro_frontend.py`
 
 ## Relationships
 
-- [Community 131](Community_131.md) (4 shared connections)
-- [Community 478](Community_478.md) (2 shared connections)
-- [Community 680](Community_680.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/M68kOperand.cpp`
-- `src/core/M68kOperand.hpp`
+- `tools/libretro_frontend.py`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 3 (50%)
+- INFERRED: 3 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,40 +1,38 @@
 # Community 636
 
-> 13 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Rig** (17 connections) — `tests/ikbd_held_logic.cpp`
-- **.save()** (4 connections) — `tests/ikbd_held_logic.cpp`
-- **vector** (3 connections)
-- **.has()** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **.lastMouseHeader()** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **out** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **MoiraSerialization.h** (13 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **archiveBits()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **checkArchiveType()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **type_traits** (3 connections)
+- **runtime_error** (1 connections)
 
 ## Relationships
 
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 419](Community_419.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
+- [Community 284](Community_284.md) (4 shared connections)
+- [Community 549](Community_549.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 391](Community_391.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 474](Community_474.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_held_logic.cpp`
+- `extern/moira/Moira/MoiraSerialization.h`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 26 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

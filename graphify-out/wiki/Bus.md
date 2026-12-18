@@ -1,6 +1,6 @@
 # Bus
 
-> God node · 333 connections · `src/core/Bus.hpp`
+> God node · 342 connections · `src/core/Bus.hpp`
 
 **Community:** [Community 14](Community_14.md)
 
@@ -20,6 +20,9 @@
 - watchHook `EXTRACTED`
 - dspSync `EXTRACTED`
 - dspHostChanged `EXTRACTED`
+- mmuCacheConf_ `EXTRACTED`
+- mmuCacheRam_ `EXTRACTED`
+- mmuCacheMachine_ `EXTRACTED`
 - kTtRamBase `EXTRACTED`
 - ttScsi `EXTRACTED`
 - falconTrace `EXTRACTED`
@@ -32,9 +35,6 @@
 - ikbd `EXTRACTED`
 - fdc `EXTRACTED`
 - dmasnd `EXTRACTED`
-- blitter `EXTRACTED`
-- blitterWinStart `EXTRACTED`
-- blitterWinEnd `EXTRACTED`
 - *…and 54 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
@@ -43,22 +43,22 @@
 - .write8() `EXTRACTED`
 - .read8() `EXTRACTED`
 - .read16() `EXTRACTED`
-- .normalizeAddress() `EXTRACTED`
 - .read8Slow() `EXTRACTED`
-- .peekMapped8() `EXTRACTED`
+- .normalizeAddress() `EXTRACTED`
 - .mmuTranslate() `EXTRACTED`
+- .peekMapped8() `EXTRACTED`
 - .videl() `EXTRACTED`
 - .addressMask() `EXTRACTED`
-- .busFault() `EXTRACTED`
 - .wide32() `EXTRACTED`
+- .busFault() `EXTRACTED`
 - .peek8() `EXTRACTED`
-- .write8Slow() `EXTRACTED`
 - .read32() `EXTRACTED`
+- .write8Slow() `EXTRACTED`
 - .dmaWrite8() `EXTRACTED`
+- .busFaultN() `EXTRACTED`
 - .mmioWrite8() `EXTRACTED`
 - .ttRtc() `EXTRACTED`
-- Bus::peripheralReset() `EXTRACTED`
-- *…and 183 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 192 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - main() `EXTRACTED`

@@ -1,13 +1,12 @@
 # Community 76
 
-> 43 nodes
+> 37 nodes
 
 ## Key Concepts
 
 - **applyLiveOptions()** (23 connections) — `src/libretro/neost_libretro.cpp`
 - **mountDisk()** (19 connections) — `src/libretro/neost_libretro.cpp`
 - **emptyTrayIndex()** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **applyInput()** (15 connections) — `src/libretro/neost_libretro.cpp`
 - **setupDriveB()** (15 connections) — `src/libretro/neost_libretro.cpp`
 - **insertCompanionDisk()** (14 connections) — `src/libretro/neost_libretro.cpp`
 - **diskControlDrive()** (13 connections) — `src/libretro/neost_libretro.cpp`
@@ -29,22 +28,23 @@
 - **.setDiskHostWriteBack()** (6 connections) — `src/io/Fdc.hpp`
 - **protectDrive()** (6 connections) — `src/libretro/neost_libretro.cpp`
 - **stepMediaMenu()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 18 more nodes in this community*
+- **toggleDiskControlDrive()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 48](Community_48.md) (66 shared connections)
-- [Community 823](Community_823.md) (10 shared connections)
+- [Community 784](Community_784.md) (43 shared connections)
+- [Community 48](Community_48.md) (29 shared connections)
+- [Community 823](Community_823.md) (9 shared connections)
 - [Community 12](Community_12.md) (8 shared connections)
 - [Community 499](Community_499.md) (7 shared connections)
-- [Community 394](Community_394.md) (6 shared connections)
-- [Community 207](Community_207.md) (6 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
 - [Community 541](Community_541.md) (3 shared connections)
-- [Community 223](Community_223.md) (2 shared connections)
-- [Community 784](Community_784.md) (2 shared connections)
-- [Community 195](Community_195.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 99](Community_99.md) (2 shared connections)
+- [Community 99](Community_99.md) (3 shared connections)
+- [Community 281](Community_281.md) (1 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
+- [Community 419](Community_419.md) (1 shared connections)
+- [Community 401](Community_401.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 188 (81%)
-- INFERRED: 43 (19%)
+- EXTRACTED: 172 (82%)
+- INFERRED: 37 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

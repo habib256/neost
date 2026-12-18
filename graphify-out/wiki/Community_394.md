@@ -1,50 +1,44 @@
 # Community 394
 
-> 21 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **privateFolder()** (14 connections) — `src/libretro/neost_libretro.cpp`
-- **privateCopy()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **path** (12 connections)
-- **neostSaveDir()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
-- **resolveForeignDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **hashImageBytes()** (9 connections) — `src/util/ImageKey.hpp`
-- **insideSaveDir()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **makeStage()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **provisionSaveFloppy()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **carryGameFiles()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **imageKey()** (6 connections) — `src/util/ImageKey.hpp`
-- **imageNameHash()** (6 connections) — `src/util/ImageKey.hpp`
-- **writeSaveFloppy()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **contentHash()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **writeNew()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **2026-11-30 — libretro : reprise d'état sous Windows** (3 connections) — `CHANGELOG.md`
-- **path** (2 connections)
-- **string** (2 connections)
-- **error_code** (1 connections)
-- **size_t** (1 connections)
+- **run_fx68k_bench.py** (22 connections) — `tools/run_fx68k_bench.py`
+- **main()** (14 connections) — `tools/run_fx68k_bench.py`
+- **ipl_sweep()** (7 connections) — `tools/run_fx68k_bench.py`
+- **compare()** (5 connections) — `tools/run_fx68k_bench.py`
+- **run_one()** (5 connections) — `tools/run_fx68k_bench.py`
+- **build_fx68k()** (4 connections) — `tools/run_fx68k_bench.py`
+- **parse()** (4 connections) — `tools/run_fx68k_bench.py`
+- **first_frame_write()** (3 connections) — `tools/run_fx68k_bench.py`
+- **cut()** (2 connections) — `tools/run_fx68k_bench.py`
+- **fmt()** (2 connections) — `tools/run_fx68k_bench.py`
+- **need_rebuild()** (2 connections) — `tools/run_fx68k_bench.py`
+- **signature()** (2 connections) — `tools/run_fx68k_bench.py`
+- **skip()** (2 connections) — `tools/run_fx68k_bench.py`
+- **variants()** (2 connections) — `tools/run_fx68k_bench.py`
+- **Path** (2 connections)
+- **Même suite d'accès, puis mêmes INTERVALLES entre accès consécutifs. Comparer…** (1 connections) — `tools/run_fx68k_bench.py`
+- **(PC empilé, date de la 1re écriture de trame), la date étant relative au 1er…** (1 connections) — `tools/run_fx68k_bench.py`
+- **Pour chaque instant T de montée de la broche : quelle frontière prend l'IRQ,…** (1 connections) — `tools/run_fx68k_bench.py`
 
 ## Relationships
 
-- [Community 48](Community_48.md) (40 shared connections)
-- [Community 76](Community_76.md) (6 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 235](Community_235.md) (4 shared connections)
-- [Community 207](Community_207.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 672](Community_672.md) (6 shared connections)
+- [Community 107](Community_107.md) (4 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
+- [Community 674](Community_674.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/libretro/neost_libretro.cpp`
-- `src/util/ImageKey.hpp`
+- `tools/run_fx68k_bench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 81 (83%)
-- INFERRED: 17 (17%)
+- EXTRACTED: 49 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

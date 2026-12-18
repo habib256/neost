@@ -1,41 +1,37 @@
 # Community 650
 
-> 11 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **HostFile.cpp** (12 connections) — `src/util/HostFile.cpp`
-- **system_error** (7 connections)
-- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
-- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
-- **string** (4 connections)
-- **probeWritableDirectory()** (3 connections) — `src/util/HostFile.cpp`
-- **ownerWritable()** (2 connections) — `src/util/HostFile.cpp`
-- **sameFile()** (2 connections) — `src/util/HostFile.cpp`
-- **error_code** (1 connections)
-- **size_t** (1 connections)
-- **path** (1 connections)
+- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
+- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
+- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.rom3Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.rom4Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.udsCycle()** (1 connections) — `src/core/CartDevice.hpp`
+- **.wantsUds()** (1 connections) — `src/core/CartDevice.hpp`
+- **.~CartDevice()** (1 connections) — `src/core/CartDevice.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 222](Community_222.md) (1 shared connections)
-- [Community 609](Community_609.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 183](Community_183.md) (3 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 233](Community_233.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/HostFile.cpp`
+- `src/core/Bus.hpp`
+- `src/core/CartDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (70%)
+- INFERRED: 7 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

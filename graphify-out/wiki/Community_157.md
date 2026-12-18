@@ -1,6 +1,6 @@
 # Community 157
 
-> 36 nodes
+> 38 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **case_input_autofire()** (7 connections) — `tools/run_libretro.py`
 - **case_input_devices()** (7 connections) — `tools/run_libretro.py`
 - **case_input_keys()** (7 connections) — `tools/run_libretro.py`
+- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
 - **case_input_direction_routes()** (6 connections) — `tools/run_libretro.py`
 - **case_input_ports()** (6 connections) — `tools/run_libretro.py`
 - **case_input_profile()** (6 connections) — `tools/run_libretro.py`
@@ -26,19 +27,17 @@
 - **show_performance()** (2 connections) — `tools/run_libretro.py`
 - **shift()** (1 connections) — `tools/run_libretro.py`
 - **text_mask()** (1 connections) — `tools/run_libretro.py`
+- **Disques compacts dans Disc Control : une liste .m3u de deux disques (`.cue`…** (1 connections) — `tools/run_libretro.py`
 - **Le BIOS doit voir Ctrl tant qu'au moins une des deux touches physiques reste…** (1 connections) — `tools/run_libretro.py`
-- **Le clavier et un bouton de manette tiennent la même touche Atari.** (1 connections) — `tools/run_libretro.py`
-- **Le Shift du clavier virtuel est indépendant de la touche physique.** (1 connections) — `tools/run_libretro.py`
-- *... and 11 more nodes in this community*
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (22 shared connections)
-- [Community 114](Community_114.md) (6 shared connections)
+- [Community 646](Community_646.md) (23 shared connections)
+- [Community 114](Community_114.md) (7 shared connections)
 - [Community 23](Community_23.md) (5 shared connections)
-- [Community 100](Community_100.md) (2 shared connections)
-- [Community 80](Community_80.md) (1 shared connections)
-- [Community 321](Community_321.md) (1 shared connections)
+- [Community 100](Community_100.md) (3 shared connections)
+- [Community 321](Community_321.md) (2 shared connections)
 
 ## Source Files
 
@@ -46,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 85 (98%)
+- EXTRACTED: 90 (98%)
 - INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 

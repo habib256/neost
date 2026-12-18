@@ -1,67 +1,66 @@
 # Community 186
 
-> 121 nodes
+> 52 nodes
 
 ## Key Concepts
 
-- **DebugWindows.cpp** (57 connections) — `src/gui/DebugWindows.cpp`
 - **drawDebugger()** (50 connections) — `src/gui/DebugWindows.cpp`
 - **.addressMask()** (24 connections) — `src/core/Bus.hpp`
-- **BreakList.cpp** (22 connections) — `src/core/BreakList.cpp`
-- **List** (21 connections) — `src/core/BreakList.hpp`
 - **drawSideWindows()** (20 connections) — `src/gui/AppLoop.cpp`
 - **breakMenu()** (18 connections) — `src/gui/DebugWindows.cpp`
 - **drawBreakpointTool()** (18 connections) — `src/gui/DebugWindows.cpp`
 - **drawWatchWindow()** (17 connections) — `src/gui/DebugWindows.cpp`
-- **BitmapExplorerState** (14 connections) — `src/gui/DebugWindows.cpp`
-- **.onStop()** (14 connections) — `src/core/BreakList.hpp`
-- **.add()** (13 connections) — `src/core/BreakList.hpp`
 - **App** (13 connections)
-- **Entry** (12 connections) — `src/core/BreakList.hpp`
 - **.lookup()** (12 connections) — `src/core/Symbols.hpp`
-- **.arm()** (12 connections) — `src/core/BreakList.hpp`
-- **applyDebugLaunch()** (12 connections) — `src/gui/AppInit.cpp`
+- **.peek16()** (12 connections) — `src/core/Bus.hpp`
 - **drawHexViewer()** (12 connections) — `src/gui/DebugWindows.cpp`
 - **Machine** (12 connections)
 - **ListingSource** (11 connections) — `src/gui/DebugWindows.cpp`
 - **drawBitmapExplorer()** (11 connections) — `src/gui/DebugWindows.cpp`
 - **drawJoystickWindow()** (11 connections) — `src/gui/DebugWindows.cpp`
 - **palette** (11 connections) — `src/gui/DebugWindows.cpp`
-- **.disarm()** (10 connections) — `src/core/BreakList.hpp`
-- **Cpu68k** (10 connections)
-- *... and 96 more nodes in this community*
+- **drawCpuState()** (9 connections) — `src/gui/DebugWindows.cpp`
+- **regsOf()** (9 connections) — `src/gui/DebugWindows.cpp`
+- **.add()** (8 connections) — `src/core/WatchList.hpp`
+- **.entries()** (8 connections) — `src/core/BreakList.hpp`
+- **drawBeamAndCycles()** (8 connections) — `src/gui/DebugWindows.cpp`
+- **drawRegisters()** (8 connections) — `src/gui/DebugWindows.cpp`
+- **drawSymbolTool()** (8 connections) — `src/gui/DebugWindows.cpp`
+- **pcNote()** (8 connections) — `src/gui/DebugWindows.cpp`
+- **requestDisassembly()** (8 connections) — `src/gui/DebugWindows.cpp`
+- **.translate()** (7 connections) — `src/core/Cpu68k.hpp`
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (46 shared connections)
 - [Community 757](Community_757.md) (26 shared connections)
-- [Community 541](Community_541.md) (16 shared connections)
-- [Community 121](Community_121.md) (14 shared connections)
-- [Community 185](Community_185.md) (8 shared connections)
-- [Community 195](Community_195.md) (8 shared connections)
-- [Community 405](Community_405.md) (8 shared connections)
-- [Community 175](Community_175.md) (7 shared connections)
+- [Community 9](Community_9.md) (20 shared connections)
+- [Community 27](Community_27.md) (12 shared connections)
+- [Community 175](Community_175.md) (10 shared connections)
+- [Community 541](Community_541.md) (10 shared connections)
+- [Community 121](Community_121.md) (9 shared connections)
+- [Community 275](Community_275.md) (8 shared connections)
+- [Community 185](Community_185.md) (7 shared connections)
 - [Community 182](Community_182.md) (7 shared connections)
-- [Community 434](Community_434.md) (5 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 36](Community_36.md) (4 shared connections)
+- [Community 216](Community_216.md) (5 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 94](Community_94.md) (4 shared connections)
 
 ## Source Files
 
-- `src/core/BreakList.cpp`
 - `src/core/BreakList.hpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
+- `src/core/NatFeats.hpp`
 - `src/core/Symbols.hpp`
 - `src/core/WatchList.hpp`
-- `src/gui/AppInit.cpp`
 - `src/gui/AppLoop.cpp`
 - `src/gui/DebugWindows.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 293 (62%)
-- INFERRED: 182 (38%)
+- EXTRACTED: 139 (48%)
+- INFERRED: 150 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

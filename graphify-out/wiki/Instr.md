@@ -1,6 +1,6 @@
 # Instr
 
-> God node · 460 connections · `extern/moira/Moira/MoiraTypes.h`
+> God node · 457 connections · `extern/moira/Moira/MoiraTypes.h`
 
 **Community:** [Community 0](Community_0.md)
 
@@ -33,8 +33,6 @@
 - MoiraTypes.h `EXTRACTED`
 
 ### references
-- .didExecute() `EXTRACTED`
-- .willExecute() `EXTRACTED`
 - Moira::dasmFMove() `EXTRACTED`
 - Moira::dasmFMovem() `EXTRACTED`
 - InstrInfo `EXTRACTED`
@@ -53,7 +51,9 @@
 - Moira::dasmPMove() `EXTRACTED`
 - Moira::dasmPTest() `EXTRACTED`
 - Moira::dasmAbcdEa() `EXTRACTED`
-- *…and 145 more `references` connection(s) not listed (lowest-degree first to go)*
+- Moira::dasmAbcdRg() `EXTRACTED`
+- Moira::dasmAdda() `EXTRACTED`
+- *…and 142 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

@@ -1,27 +1,26 @@
 # Community 770
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Source** (6 connections) — `src/core/HeatMap.hpp`
-- **Blitter** (1 connections) — `src/core/HeatMap.hpp`
-- **Disk** (1 connections) — `src/core/HeatMap.hpp`
-- **Host** (1 connections) — `src/core/HeatMap.hpp`
-- **None** (1 connections) — `src/core/HeatMap.hpp`
-- **Sound** (1 connections) — `src/core/HeatMap.hpp`
+- **retro_vr_hand** (5 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_HAND_COUNT** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_HAND_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_HAND_LEFT** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_HAND_RIGHT** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMap.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

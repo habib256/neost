@@ -1,41 +1,39 @@
 # Community 628
 
-> 13 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **retro_load_game()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
-- **retro_unload_game()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **reset** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **Principe** (4 connections) — `docs/LIBRETRO.md`
-- **audioRateOption()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_cheat_reset()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_load_game_special()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **setInputDescriptors()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **data** (1 connections) — `src/libretro/libretro.h`
-- **meta** (1 connections) — `src/libretro/libretro.h`
-- **path** (1 connections) — `src/libretro/libretro.h`
-- **size** (1 connections) — `src/libretro/libretro.h`
+- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Prochains travaux de précision** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Audit de cartographie Hatari ↔ NeoST — tables du 2026-07-08 (archive)** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **docs/HATARI_DIVERGENCES.md** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **DEV.md** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **✗ Candidats réfutés (mémo anti-faux-positifs)** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **CHANGELOG.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **docs/CYCLE_ACCURACY.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **TODO.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 
 ## Relationships
 
-- [Community 48](Community_48.md) (9 shared connections)
-- [Community 823](Community_823.md) (4 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 233](Community_233.md) (1 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 287](Community_287.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/LIBRETRO.md`
-- `src/libretro/libretro.h`
-- `src/libretro/neost_libretro.cpp`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (83%)
-- INFERRED: 5 (17%)
+- EXTRACTED: 14 (82%)
+- INFERRED: 3 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

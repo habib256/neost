@@ -1,35 +1,27 @@
 # Community 751
 
-> 10 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
-- **string** (7 connections)
-- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
-- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
-- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
-- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
-- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
-- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
-- **bytes** (1 connections) — `src/io/StxImage.hpp`
-- **present** (1 connections) — `src/io/StxImage.hpp`
+- **retro_fastforwarding_override** (5 connections) — `src/libretro/libretro.h`
+- **fastforward** (1 connections) — `src/libretro/libretro.h`
+- **inhibit_toggle** (1 connections) — `src/libretro/libretro.h`
+- **notification** (1 connections) — `src/libretro/libretro.h`
+- **ratio** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (7 shared connections)
-- [Community 299](Community_299.md) (7 shared connections)
-- [Community 574](Community_574.md) (2 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (76%)
-- INFERRED: 8 (24%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

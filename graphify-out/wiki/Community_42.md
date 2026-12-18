@@ -1,64 +1,60 @@
 # Community 42
 
-> 61 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **compare_titles.py** (36 connections) — `tools/compare_titles.py`
-- **run_ste_dma_audio.py** (28 connections) — `tools/run_ste_dma_audio.py`
-- **title_cmd.py** (22 connections) — `tools/title_cmd.py`
-- **main()** (12 connections) — `tools/check_compare_titles.py`
-- **one()** (12 connections) — `tools/compare_titles.py`
-- **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
-- **build_parser()** (11 connections) — `tools/title_cmd.py`
-- **test_replay()** (11 connections) — `tools/run_ste_dma_audio.py`
-- **hatari_shots()** (10 connections) — `tools/compare_titles.py`
-- **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
-- **neost_cmd()** (10 connections) — `tools/title_cmd.py`
-- **main()** (9 connections) — `tools/compare_titles.py`
-- **test_cartridge()** (9 connections) — `tools/run_ste_dma_audio.py`
-- **finish_args()** (8 connections) — `tools/title_cmd.py`
-- **best_match()** (8 connections) — `tools/compare_titles.py`
-- **neost_frames()** (8 connections) — `tools/compare_titles.py`
-- **read_neost_frames()** (8 connections) — `tools/compare_titles.py`
-- **main()** (8 connections) — `tools/trace_tos206_boot.py`
-- **Path** (8 connections)
-- **parse()** (7 connections) — `tools/title_cmd.py`
-- **parse_mem()** (7 connections) — `tools/title_cmd.py`
-- **swap_copy()** (6 connections) — `tools/title_cmd.py`
-- **pixel_difference()** (6 connections) — `tools/compare_titles.py`
-- **main()** (6 connections) — `tools/run_ste_dma_audio.py`
-- **describe_error()** (5 connections) — `tools/compare_titles.py`
-- *... and 36 more nodes in this community*
+- **testBareBus()** (24 connections) — `tests/heatmap_logic.cpp`
+- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
+- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
+- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
+- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
+- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
+- **.setHeatSink()** (8 connections) — `src/core/Bus.hpp`
+- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
+- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
+- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
+- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
+- **testHeatMap()** (5 connections) — `tests/heatmap_logic.cpp`
+- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
+- **check()** (4 connections) — `tests/heatmap_logic.cpp`
+- **program()** (3 connections) — `tests/heatmap_logic.cpp`
+- **vector** (3 connections)
+- **R** (3 connections) — `tests/heatmap_logic.cpp`
+- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
+- **size_t** (2 connections)
+- **unique_ptr** (2 connections)
+- **HeatMap** (2 connections)
+- **Kind** (2 connections)
+- **Machine** (2 connections)
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 32](Community_32.md) (29 shared connections)
-- [Community 672](Community_672.md) (13 shared connections)
-- [Community 676](Community_676.md) (9 shared connections)
-- [Community 557](Community_557.md) (9 shared connections)
-- [Community 327](Community_327.md) (8 shared connections)
-- [Community 49](Community_49.md) (6 shared connections)
-- [Community 197](Community_197.md) (6 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 204](Community_204.md) (4 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
-- [Community 181](Community_181.md) (1 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
+- [Community 20](Community_20.md) (10 shared connections)
+- [Community 121](Community_121.md) (10 shared connections)
+- [Community 18](Community_18.md) (7 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 468](Community_468.md) (2 shared connections)
+- [Community 221](Community_221.md) (2 shared connections)
+- [Community 406](Community_406.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 745](Community_745.md) (1 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/CASE_STUDIES.md`
-- `tools/check_compare_titles.py`
-- `tools/compare_titles.py`
-- `tools/run_ste_dma_audio.py`
-- `tools/title_cmd.py`
-- `tools/trace_tos206_boot.py`
+- `src/core/Bus.hpp`
+- `tests/heatmap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 222 (96%)
-- INFERRED: 9 (4%)
+- EXTRACTED: 70 (65%)
+- INFERRED: 38 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

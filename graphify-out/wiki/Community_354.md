@@ -1,42 +1,57 @@
 # Community 354
 
-> 15 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::isValidExtMMU()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPTest40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Mode** (1 connections)
+- **.getClock()** (20 connections) — `extern/moira/Moira/Moira.h`
+- **syncElapsed()** (11 connections) — `src/core/Cpu68k.cpp`
+- **IrqMode** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **readIrqVector()** (6 connections) — `src/core/Cpu68k.cpp`
+- **3. Les optimisations, et ce qu'elles paient** (6 connections) — `docs/PERFORMANCE.md`
+- **sync()** (5 connections) — `src/core/Cpu68k.cpp`
+- **syncWithBlitter()** (5 connections) — `src/core/Cpu68k.cpp`
+- **willAccessBus()** (5 connections) — `src/core/Cpu68k.cpp`
+- **.readIrqVector()** (4 connections) — `tools/moira_bare_bench.cpp`
+- **dfbBridgeWait()** (4 connections) — `src/core/Cpu68k.cpp`
+- **dfbMotherboardClocks()** (4 connections) — `src/core/Cpu68k.cpp`
+- **runBlitter()** (3 connections) — `src/core/Cpu68k.cpp`
+- **stoppedState()** (2 connections) — `src/core/Cpu68k.cpp`
+- **3.5 `busDiag` — un diagnostic éteint qui coûtait à chaque accès bus** (2 connections) — `docs/PERFORMANCE.md`
+- **AUTO** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **SPURIOUS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **UNINITIALIZED** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **USER** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **3.3 `busFaultN` — sortie anticipée pour la RAM ordinaire** (1 connections) — `docs/PERFORMANCE.md`
+- **3.4 Shifter — deux tables au lieu de deux boucles** (1 connections) — `docs/PERFORMANCE.md`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (18 shared connections)
-- [Community 112](Community_112.md) (4 shared connections)
+- [Community 27](Community_27.md) (17 shared connections)
 - [Community 284](Community_284.md) (3 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 125](Community_125.md) (2 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 448](Community_448.md) (2 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 215](Community_215.md) (1 shared connections)
 - [Community 16](Community_16.md) (1 shared connections)
-- [Community 0](Community_0.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 97](Community_97.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/PERFORMANCE.md`
 - `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `src/core/Cpu68k.cpp`
+- `tools/moira_bare_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (77%)
-- INFERRED: 10 (23%)
+- EXTRACTED: 43 (67%)
+- INFERRED: 21 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

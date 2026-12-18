@@ -1,42 +1,43 @@
 # Community 526
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **MoiraInfo_cpp.h** (11 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::availabilityMask()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::isAvailable()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::isValidExt()** (5 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **.availabilityMask()** (3 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::getAddrMask()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasFPU()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Mode** (3 connections)
-- **Moira::getCacrMask()** (2 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasCPI()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasExternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasInternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasMMU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **disasm_nav_logic.cpp** (14 connections) — `tests/disasm_nav_logic.cpp`
+- **testRealCode()** (10 connections) — `tests/disasm_nav_logic.cpp`
+- **testDisasmNav()** (5 connections) — `tests/disasm_nav_logic.cpp`
+- **Synth** (4 connections) — `tests/disasm_nav_logic.cpp`
+- **check()** (3 connections) — `tests/disasm_nav_logic.cpp`
+- **testSynthetic()** (3 connections) — `tests/disasm_nav_logic.cpp`
+- **Exec** (2 connections) — `tests/disasm_nav_logic.cpp`
+- **.operator()()** (2 connections) — `tests/disasm_nav_logic.cpp`
+- **initializer_list** (1 connections)
+- **map** (1 connections)
+- **size_t** (1 connections)
+- **Insn** (1 connections)
+- **len** (1 connections) — `tests/disasm_nav_logic.cpp`
+- **starts** (1 connections) — `tests/disasm_nav_logic.cpp`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (8 shared connections)
-- [Community 0](Community_0.md) (3 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 112](Community_112.md) (2 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 186](Community_186.md) (2 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraInfo_cpp.h`
+- `tests/disasm_nav_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (82%)
-- INFERRED: 6 (18%)
+- EXTRACTED: 26 (81%)
+- INFERRED: 6 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

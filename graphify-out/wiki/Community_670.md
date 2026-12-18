@@ -1,34 +1,38 @@
 # Community 670
 
-> 10 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Précision cycle — modèle, acquis, restant (oracle : Hatari)** (7 connections) — `docs/CYCLE_ACCURACY.md`
-- **2. Le modèle d'Hatari (l'architecture cible)** (6 connections) — `docs/CYCLE_ACCURACY.md`
-- **1. Pourquoi — le timing au cycle change le comportement** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **2.1 Une horloge globale, des compteurs par instruction (`cycles.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **2.2 Ordonnanceur d'événements datés (`cycInt.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **2.3 Unité interne CPU↔MFP (anti-arrondi)** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **2.4 Vidéo au cycle (`video.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **2.5 MFP (`mfp.c`) et FDC (`fdc.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **5. Décisions rouvertes (2026-11-03)** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **6. Méthode de validation** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **AviWriter.cpp** (13 connections) — `src/util/AviWriter.cpp`
+- **.put()** (8 connections) — `src/util/AviWriter.hpp`
+- **.u32()** (6 connections) — `src/util/AviWriter.hpp`
+- **.chunk()** (5 connections) — `src/util/AviWriter.hpp`
+- **.video()** (5 connections) — `src/util/AviWriter.hpp`
+- **AviWriter::close()** (5 connections) — `src/util/AviWriter.cpp`
+- **AviWriter::header()** (5 connections) — `src/util/AviWriter.cpp`
+- **.u16()** (4 connections) — `src/util/AviWriter.hpp`
+- **size_t** (4 connections)
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 562](Community_562.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
+- [Community 325](Community_325.md) (9 shared connections)
+- [Community 797](Community_797.md) (3 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/CYCLE_ACCURACY.md`
+- `src/util/AviWriter.cpp`
+- `src/util/AviWriter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (83%)
+- INFERRED: 6 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

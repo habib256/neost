@@ -1,45 +1,40 @@
 # Community 578
 
-> 15 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **LibraryEntry** (17 connections) — `src/gui/MediaPages.cpp`
-- **GameSetup** (11 connections) — `src/gui/MediaPages.hpp`
-- **optional** (2 connections)
+- **fuzzUsb()** (10 connections) — `tests/fuzz_devices.cpp`
+- **.attach()** (9 connections) — `src/io/Isp1160.hpp`
+- **.cartRead()** (7 connections) — `src/io/Isp1160.hpp`
+- **.keyEvent()** (4 connections) — `src/io/Isp1160.hpp`
+- **.mouseEvent()** (4 connections) — `src/io/Isp1160.hpp`
+- **.setClock()** (4 connections) — `src/io/Isp1160.hpp`
+- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
+- **main()** (3 connections) — `tests/fuzz_devices.cpp`
+- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
+- **function** (2 connections)
+- **path** (2 connections)
 - **string** (1 connections)
-- **label** (1 connections) — `src/gui/MediaPages.hpp`
-- **machine** (1 connections) — `src/gui/MediaPages.hpp`
-- **mem** (1 connections) — `src/gui/MediaPages.hpp`
-- **compatibility** (1 connections) — `src/gui/MediaPages.cpp`
-- **compilation** (1 connections) — `src/gui/MediaPages.cpp`
-- **key** (1 connections) — `src/gui/MediaPages.cpp`
-- **media** (1 connections) — `src/gui/MediaPages.cpp`
-- **mountedAlias** (1 connections) — `src/gui/MediaPages.cpp`
-- **rel** (1 connections) — `src/gui/MediaPages.cpp`
-- **title** (1 connections) — `src/gui/MediaPages.cpp`
-- **titleKey** (1 connections) — `src/gui/MediaPages.cpp`
+- **Kind** (1 connections)
 
 ## Relationships
 
-- [Community 4](Community_4.md) (5 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 720](Community_720.md) (1 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
-- [Community 300](Community_300.md) (1 shared connections)
+- [Community 45](Community_45.md) (10 shared connections)
+- [Community 183](Community_183.md) (7 shared connections)
+- [Community 319](Community_319.md) (6 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/MediaPages.cpp`
-- `src/gui/MediaPages.hpp`
+- `src/io/Isp1160.hpp`
+- `tests/fuzz_devices.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 21 (54%)
+- INFERRED: 18 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

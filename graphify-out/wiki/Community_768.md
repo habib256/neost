@@ -1,25 +1,26 @@
 # Community 768
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Result** (4 connections) — `src/gui/FileDialog.hpp`
-- **Cancelled** (1 connections) — `src/gui/FileDialog.hpp`
-- **Selected** (1 connections) — `src/gui/FileDialog.hpp`
-- **Unavailable** (1 connections) — `src/gui/FileDialog.hpp`
+- **retro_message_type** (5 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TYPE_NOTIFICATION** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TYPE_NOTIFICATION_ALT** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TYPE_PROGRESS** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TYPE_STATUS** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/FileDialog.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

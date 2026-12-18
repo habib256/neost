@@ -1,23 +1,22 @@
 # Community 750
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **SmallRam** (6 connections) — `tests/debug_launch_logic.cpp`
-- **.read()** (1 connections) — `tests/debug_launch_logic.cpp`
-- **.write()** (1 connections) — `tests/debug_launch_logic.cpp`
-- **map** (1 connections)
-- **paint::Memory** (1 connections)
-- **bytes** (1 connections) — `tests/debug_launch_logic.cpp`
+- **Voice** (5 connections) — `src/audio/DriveSoundMix.hpp`
+- **vector** (2 connections)
+- **gain** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **pcm** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **pos** (1 connections) — `src/audio/DriveSoundMix.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 478](Community_478.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/debug_launch_logic.cpp`
+- `src/audio/DriveSoundMix.hpp`
 
 ## Audit Trail
 

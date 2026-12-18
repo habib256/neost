@@ -1,69 +1,61 @@
 # Community 9
 
-> 90 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **Asm** (41 connections) — `tools/make_usatan_test.py`
-- **build_floppy()** (19 connections) — `tools/make_usatan_test.py`
-- **make_usatan_test.py** (19 connections) — `tools/make_usatan_test.py`
-- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
-- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
-- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
-- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
-- **make_netusbee_test.py** (11 connections) — `tools/make_netusbee_test.py`
-- **run_netusbee_boot.py** (11 connections) — `tools/run_netusbee_boot.py`
-- **main()** (10 connections) — `tools/check_server_media.py`
-- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
-- **main()** (9 connections) — `tools/run_nat_sting.py`
-- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
-- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
-- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
-- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
-- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
-- **.w()** (8 connections) — `tools/make_usatan_test.py`
-- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
-- **main()** (8 connections) — `tools/run_netusbee_boot.py`
-- **build()** (7 connections) — `tools/make_netusbee_test.py`
-- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
-- **build()** (7 connections) — `tools/make_usatan_hd.py`
-- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
-- **build_prg()** (6 connections) — `tools/make_sting_test.py`
-- *... and 65 more nodes in this community*
+- **BreakList.cpp** (22 connections) — `src/core/BreakList.cpp`
+- **List** (21 connections) — `src/core/BreakList.hpp`
+- **.onStop()** (14 connections) — `src/core/BreakList.hpp`
+- **.add()** (13 connections) — `src/core/BreakList.hpp`
+- **.arm()** (12 connections) — `src/core/BreakList.hpp`
+- **.disarm()** (10 connections) — `src/core/BreakList.hpp`
+- **Cpu68k** (10 connections)
+- **Condition** (8 connections) — `src/core/BreakList.hpp`
+- **.setCondition()** (8 connections) — `src/core/BreakList.hpp`
+- **.setBreakpointCondition()** (7 connections) — `src/core/Cpu68k.hpp`
+- **.find()** (7 connections) — `src/core/BreakList.hpp`
+- **.remove()** (7 connections) — `src/core/BreakList.hpp`
+- **.setEnabled()** (7 connections) — `src/core/BreakList.hpp`
+- **Stop** (6 connections) — `src/core/BreakList.hpp`
+- **.clear()** (6 connections) — `src/core/BreakList.hpp`
+- **.toggleExec()** (6 connections) — `src/core/BreakList.hpp`
+- **Kind** (6 connections)
+- **.watchRangeHit()** (5 connections) — `src/core/Cpu68k.hpp`
+- **.forgetStop()** (4 connections) — `src/core/BreakList.hpp`
+- **evalCondition()** (4 connections) — `src/core/BreakList.cpp`
+- **isRange()** (4 connections) — `src/core/BreakList.cpp`
+- **kindOfRange()** (4 connections) — `src/core/BreakList.cpp`
+- **.clearWatchpoint()** (3 connections) — `src/core/Cpu68k.hpp`
+- **.resetHits()** (3 connections) — `src/core/BreakList.hpp`
+- **.setPass()** (3 connections) — `src/core/BreakList.hpp`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 696](Community_696.md) (25 shared connections)
-- [Community 32](Community_32.md) (20 shared connections)
-- [Community 672](Community_672.md) (11 shared connections)
-- [Community 197](Community_197.md) (6 shared connections)
-- [Community 676](Community_676.md) (6 shared connections)
-- [Community 204](Community_204.md) (5 shared connections)
-- [Community 327](Community_327.md) (4 shared connections)
-- [Community 30](Community_30.md) (3 shared connections)
-- [Community 252](Community_252.md) (3 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
+- [Community 186](Community_186.md) (20 shared connections)
+- [Community 27](Community_27.md) (16 shared connections)
+- [Community 216](Community_216.md) (7 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 121](Community_121.md) (4 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 543](Community_543.md) (2 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 619](Community_619.md) (1 shared connections)
+- [Community 315](Community_315.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_server_media.py`
-- `tools/make_gemdos_irq_test.py`
-- `tools/make_mfp_iack_probe.py`
-- `tools/make_net_test.py`
-- `tools/make_netusbee_test.py`
-- `tools/make_reloc_probe.py`
-- `tools/make_sting_test.py`
-- `tools/make_usatan_hd.py`
-- `tools/make_usatan_test.py`
-- `tools/run_nat_sting.py`
-- `tools/run_netusbee_boot.py`
+- `src/core/BreakList.cpp`
+- `src/core/BreakList.hpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 262 (96%)
-- INFERRED: 12 (4%)
+- EXTRACTED: 95 (66%)
+- INFERRED: 50 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

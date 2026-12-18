@@ -1,29 +1,25 @@
 # Community 775
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **FrameGeometry** (10 connections) — `src/core/Shifter.hpp`
-- **ah** (1 connections) — `src/core/Shifter.hpp`
-- **h** (1 connections) — `src/core/Shifter.hpp`
-- **w** (1 connections) — `src/core/Shifter.hpp`
-- **x** (1 connections) — `src/core/Shifter.hpp`
-- **y** (1 connections) — `src/core/Shifter.hpp`
+- **Affichage TT-medium et TT-low** (4 connections) — `docs/TT_BRINGUP.md`
+- **Balayage TT, moniteur et palette** (1 connections) — `docs/TT_BRINGUP.md`
+- **Bureau GEM en TT-low** (1 connections) — `docs/TT_BRINGUP.md`
+- **Bureau GEM en TT-medium** (1 connections) — `docs/TT_BRINGUP.md`
 
 ## Relationships
 
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
+- [Community 286](Community_286.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `docs/TT_BRINGUP.md`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

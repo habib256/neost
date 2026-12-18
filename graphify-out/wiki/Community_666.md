@@ -1,29 +1,30 @@
 # Community 666
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **DateTime** (8 connections) — `src/io/Rtc.hpp`
-- **day** (1 connections) — `src/io/Rtc.hpp`
-- **hour** (1 connections) — `src/io/Rtc.hpp`
-- **min** (1 connections) — `src/io/Rtc.hpp`
-- **month** (1 connections) — `src/io/Rtc.hpp`
-- **sec** (1 connections) — `src/io/Rtc.hpp`
-- **wday** (1 connections) — `src/io/Rtc.hpp`
-- **year** (1 connections) — `src/io/Rtc.hpp`
+- **Item** (9 connections) — `src/gui/VideoRecorder.hpp`
+- **vector** (1 connections)
+- **frames** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **h** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **pcm** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **px** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **sx** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **sy** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **w** (1 connections) — `src/gui/VideoRecorder.hpp`
 
 ## Relationships
 
-- [Community 177](Community_177.md) (1 shared connections)
+- [Community 645](Community_645.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Rtc.hpp`
+- `src/gui/VideoRecorder.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

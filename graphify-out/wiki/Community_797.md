@@ -1,28 +1,31 @@
 # Community 797
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **KeyName** (5 connections) — `src/gui/HeatMapHarness.cpp`
-- **ImGuiKey** (3 connections)
-- **glfw** (1 connections) — `src/gui/HeatMapHarness.cpp`
-- **imgui** (1 connections) — `src/gui/HeatMapHarness.cpp`
-- **name** (1 connections) — `src/gui/HeatMapHarness.cpp`
+- **VideoRecorder::run()** (9 connections) — `src/gui/VideoRecorder.cpp`
+- **.audio()** (6 connections) — `src/util/AviWriter.hpp`
+- **.isOpen()** (3 connections) — `src/util/AviWriter.hpp`
+- **.bytes()** (2 connections) — `src/util/AviWriter.hpp`
 
 ## Relationships
 
-- [Community 216](Community_216.md) (2 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
+- [Community 325](Community_325.md) (5 shared connections)
+- [Community 670](Community_670.md) (3 shared connections)
+- [Community 645](Community_645.md) (2 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapHarness.cpp`
+- `src/gui/VideoRecorder.cpp`
+- `src/util/AviWriter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (50%)
+- INFERRED: 8 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

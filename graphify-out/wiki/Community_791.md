@@ -1,27 +1,25 @@
 # Community 791
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Dir** (6 connections) — `src/util/Utf8Io.hpp`
-- **.Dir()** (2 connections) — `src/util/Utf8Io.hpp`
-- **string** (2 connections)
-- **.next()** (1 connections) — `src/util/Utf8Io.hpp`
-- **.operator=()** (1 connections) — `src/util/Utf8Io.hpp`
-- **handle_** (1 connections) — `src/util/Utf8Io.hpp`
+- **WatchKind** (4 connections) — `src/core/Cpu68k.hpp`
+- **WatchRead** (1 connections) — `src/core/Cpu68k.hpp`
+- **WatchReadWrite** (1 connections) — `src/core/Cpu68k.hpp`
+- **WatchWrite** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 459](Community_459.md) (3 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Utf8Io.hpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

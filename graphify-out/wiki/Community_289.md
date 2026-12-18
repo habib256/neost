@@ -8,10 +8,10 @@
 - **View** (13 connections) — `src/gui/PaintFiles.cpp`
 - **convertImage()** (7 connections) — `src/gui/PaintFiles.cpp`
 - **Image** (3 connections)
-- **.pixels()** (2 connections) — `src/gui/PaintFiles.cpp`
 - **shared_ptr** (2 connections)
 - **vector** (2 connections)
 - **Picture** (2 connections)
+- **path** (2 connections) — `src/gui/PaintFiles.cpp`
 - **source** (2 connections) — `src/gui/PaintFiles.cpp`
 - **future** (1 connections)
 - **GlScreen** (1 connections)

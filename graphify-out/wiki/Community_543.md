@@ -4,35 +4,35 @@
 
 ## Key Concepts
 
-- **InterruptRig** (10 connections) — `tests/scc_mie_ius_logic.cpp`
-- **testSccMieIus()** (8 connections) — `tests/scc_mie_ius_logic.cpp`
-- **scc_mie_ius_logic.cpp** (6 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.control()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.master()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.receive()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.InterruptRig()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
-- **main()** (2 connections) — `tests/scc_mie_ius_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_mie_ius_logic.cpp`
+- **Entry** (12 connections) — `src/core/BreakList.hpp`
+- **Kind** (7 connections) — `src/core/BreakList.hpp`
+- **enabled** (1 connections) — `src/core/BreakList.hpp`
+- **hi** (1 connections) — `src/core/BreakList.hpp`
+- **hits** (1 connections) — `src/core/BreakList.hpp`
+- **kind** (1 connections) — `src/core/BreakList.hpp`
+- **lo** (1 connections) — `src/core/BreakList.hpp`
+- **pass** (1 connections) — `src/core/BreakList.hpp`
+- **Access** (1 connections) — `src/core/BreakList.hpp`
+- **Exec** (1 connections) — `src/core/BreakList.hpp`
+- **Read** (1 connections) — `src/core/BreakList.hpp`
+- **ReadWrite** (1 connections) — `src/core/BreakList.hpp`
+- **Write** (1 connections) — `src/core/BreakList.hpp`
 
 ## Relationships
 
-- [Community 85](Community_85.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_mie_ius_logic.cpp`
+- `src/core/BreakList.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (85%)
-- INFERRED: 5 (15%)
+- EXTRACTED: 18 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

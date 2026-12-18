@@ -1,6 +1,6 @@
 # Community 109
 
-> 121 nodes
+> 123 nodes
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - **Dn** (3 connections) — `extern/moira/Moira/StrWriter.h`
 - **An** (3 connections) — `extern/moira/Moira/StrWriter.h`
 - **Rn** (3 connections) — `extern/moira/Moira/StrWriter.h`
-- *... and 96 more nodes in this community*
+- *... and 98 more nodes in this community*
 
 ## Relationships
 
@@ -38,7 +38,7 @@
 - [Community 0](Community_0.md) (2 shared connections)
 - [Community 284](Community_284.md) (2 shared connections)
 - [Community 215](Community_215.md) (2 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 181 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 181 (99%)
+- INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

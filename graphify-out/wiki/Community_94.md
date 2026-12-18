@@ -1,65 +1,78 @@
 # Community 94
 
-> 79 nodes
+> 128 nodes
 
 ## Key Concepts
 
+- **appInit()** (109 connections) — `src/gui/AppInit.cpp`
 - **Audio** (62 connections) — `src/audio/Audio.hpp`
+- **runDueFrames()** (51 connections) — `src/gui/AppLoop.cpp`
+- **.produceFrame()** (26 connections) — `src/audio/Audio.hpp`
+- **.width()** (22 connections) — `src/core/Shifter.hpp`
+- **.height()** (20 connections) — `src/core/Shifter.hpp`
+- **syncConfigUi()** (19 connections) — `src/gui/AppLoop.cpp`
+- **.pixels()** (18 connections) — `src/core/Shifter.hpp`
+- **toggleRecording()** (16 connections) — `src/gui/AppLoop.cpp`
+- **.frameCycles()** (15 connections) — `src/core/Machine.hpp`
+- **beginDraw()** (15 connections) — `src/gui/AppLoop.cpp`
 - **FalconAudio** (14 connections) — `src/core/AudioMix.hpp`
+- **Machine::finalizeFrame_()** (14 connections) — `src/core/Machine.cpp`
+- **applyDebugLaunch()** (12 connections) — `src/gui/AppInit.cpp`
+- **.recording()** (10 connections) — `src/gui/VideoRecorder.hpp`
+- **beamRunStep()** (10 connections) — `src/gui/BeamInspector.cpp`
+- **autoMediaPicture()** (10 connections) — `src/gui/StateSlots.cpp`
+- **writeScreenPng()** (10 connections) — `src/gui/StateSlots.cpp`
 - **.start()** (8 connections) — `src/audio/Audio.hpp`
+- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
 - **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
-- **.setLatencyMs()** (5 connections) — `src/audio/Audio.hpp`
-- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
-- **Audio::Audio()** (4 connections) — `src/audio/Audio.cpp`
-- **.effectiveLatencyMs()** (4 connections) — `src/audio/Audio.hpp`
-- **.setDmaGate()** (4 connections) — `src/audio/Audio.hpp`
-- **.setFalconSource()** (4 connections) — `src/audio/Audio.hpp`
-- **.setGm()** (4 connections) — `src/audio/Audio.hpp`
-- **.setMt32()** (4 connections) — `src/audio/Audio.hpp`
-- **function** (4 connections)
-- **GmSynth** (3 connections) — `src/audio/Audio.hpp`
-- **Mt32Synth** (3 connections) — `src/audio/Audio.hpp`
-- **.setTap()** (3 connections) — `src/audio/Audio.hpp`
-- **Borne Raspberry Pi : démarrage direct + latence audio réglable (2026-08-02)** (3 connections) — `CHANGELOG.md`
-- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
-- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
-- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
-- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
-- **Crossbar** (2 connections) — `src/core/AudioMix.hpp`
-- **DmaSound** (2 connections) — `src/audio/Audio.hpp`
-- **YM2149** (2 connections) — `src/audio/Audio.hpp`
-- **.stop()** (2 connections) — `src/audio/Audio.hpp`
-- *... and 54 more nodes in this community*
+- **.falconAudio()** (7 connections) — `src/core/Machine.hpp`
+- **.loadDisk()** (6 connections) — `src/core/Machine.hpp`
+- **screenHash()** (6 connections) — `src/headless/Observe.hpp`
+- **.frame()** (5 connections) — `src/gui/VideoRecorder.hpp`
+- *... and 103 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (16 shared connections)
-- [Community 195](Community_195.md) (6 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 643](Community_643.md) (4 shared connections)
-- [Community 645](Community_645.md) (2 shared connections)
-- [Community 496](Community_496.md) (2 shared connections)
-- [Community 70](Community_70.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 471](Community_471.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 541](Community_541.md) (39 shared connections)
+- [Community 757](Community_757.md) (24 shared connections)
+- [Community 51](Community_51.md) (22 shared connections)
+- [Community 505](Community_505.md) (14 shared connections)
+- [Community 47](Community_47.md) (13 shared connections)
+- [Community 10](Community_10.md) (12 shared connections)
+- [Community 573](Community_573.md) (12 shared connections)
+- [Community 360](Community_360.md) (10 shared connections)
+- [Community 881](Community_881.md) (9 shared connections)
+- [Community 575](Community_575.md) (8 shared connections)
+- [Community 195](Community_195.md) (7 shared connections)
+- [Community 464](Community_464.md) (7 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `DEV.md`
 - `packaging/raspberry/README.md`
+- `src/android/main_android.cpp`
 - `src/audio/Audio.cpp`
 - `src/audio/Audio.hpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/audio/Mt32Synth.hpp`
 - `src/audio/SampleRing.hpp`
 - `src/core/AudioMix.hpp`
+- `src/core/DmaSound.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
 - `src/core/Pacing.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/YM2149.hpp`
+- `src/gui/AppInit.cpp`
+- `src/gui/AppLoop.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 112 (83%)
-- INFERRED: 23 (17%)
+- EXTRACTED: 205 (38%)
+- INFERRED: 334 (62%)
 - AMBIGUOUS: 0 (0%)
 
 ---

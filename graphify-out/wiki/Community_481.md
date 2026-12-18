@@ -1,54 +1,51 @@
 # Community 481
 
-> 17 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **.writeAcsi()** (18 connections) — `src/io/Fdc.hpp`
-- **Fdc::acsiDmaTransfer()** (17 connections) — `src/io/Fdc.cpp`
-- **testAcsiTransfer()** (10 connections) — `tests/acsi_transfer_logic.cpp`
-- **.dataLen()** (9 connections) — `src/io/Acsi.hpp`
-- **.status()** (9 connections) — `src/io/Acsi.hpp`
-- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.acsiDmaTransfer()** (4 connections) — `src/io/Fdc.hpp`
-- **.clearHdcIrq()** (4 connections) — `src/io/Fdc.hpp`
-- **.onAcsiIrq()** (3 connections) — `src/io/Fdc.hpp`
-- **.dmaError()** (3 connections) — `src/io/Acsi.hpp`
-- **.markDmaRangeError()** (3 connections) — `src/io/Acsi.hpp`
-- **SCSI du TT** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **main()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Machine::onHbl()** (24 connections) — `src/core/Machine.cpp`
+- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
+- **.lineStartAt_()** (9 connections) — `src/core/Machine.hpp`
+- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
+- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlGrid()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
+- **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
+- **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
+- **.videlVblAt()** (4 connections) — `src/core/Shifter.hpp`
+- **.videlLiveLines()** (3 connections) — `src/core/Shifter.hpp`
+- **.videlStartLine()** (3 connections) — `src/core/Shifter.hpp`
+- **.retimeVidelLine_()** (2 connections) — `src/core/Machine.hpp`
 
 ## Relationships
 
-- [Community 103](Community_103.md) (20 shared connections)
-- [Community 12](Community_12.md) (16 shared connections)
-- [Community 548](Community_548.md) (9 shared connections)
-- [Community 382](Community_382.md) (2 shared connections)
-- [Community 314](Community_314.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 253](Community_253.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 268](Community_268.md) (1 shared connections)
-- [Community 640](Community_640.md) (1 shared connections)
+- [Community 95](Community_95.md) (14 shared connections)
+- [Community 5](Community_5.md) (13 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
+- [Community 46](Community_46.md) (5 shared connections)
+- [Community 714](Community_714.md) (5 shared connections)
+- [Community 51](Community_51.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 287](Community_287.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 803](Community_803.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Acsi.hpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
-- `tests/acsi_transfer_logic.cpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (31%)
-- INFERRED: 54 (69%)
+- EXTRACTED: 44 (52%)
+- INFERRED: 40 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

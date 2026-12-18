@@ -1,35 +1,36 @@
 # Community 556
 
-> 10 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **.start()** (2 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **.due()** (2 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **Bus** (1 connections)
-- **DmaSound** (1 connections)
-- **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **live** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **scheduler** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **sound** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **BitmapExplorerState** (14 connections) — `src/gui/DebugWindows.cpp`
+- **vector** (1 connections)
+- **addr** (1 connections) — `src/gui/DebugWindows.cpp`
+- **argb** (1 connections) — `src/gui/DebugWindows.cpp`
+- **bytes** (1 connections) — `src/gui/DebugWindows.cpp`
+- **follow** (1 connections) — `src/gui/DebugWindows.cpp`
+- **height** (1 connections) — `src/gui/DebugWindows.cpp`
+- **planes** (1 connections) — `src/gui/DebugWindows.cpp`
+- **stride** (1 connections) — `src/gui/DebugWindows.cpp`
+- **tex** (1 connections) — `src/gui/DebugWindows.cpp`
+- **valid** (1 connections) — `src/gui/DebugWindows.cpp`
+- **zoom** (1 connections) — `src/gui/DebugWindows.cpp`
+- **GlScreen** (1 connections)
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 419](Community_419.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/dmasound_microwire_timing_logic.cpp`
+- `src/gui/DebugWindows.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 14 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

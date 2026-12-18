@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **Instr** (460 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Instr** (457 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **Ins** (4 connections) — `extern/moira/Moira/StrWriter.h`
 - **.Ins()** (2 connections) — `extern/moira/Moira/StrWriter.h`
 - **ABCD** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
@@ -34,14 +34,12 @@
 ## Relationships
 
 - [Community 2](Community_2.md) (150 shared connections)
-- [Community 526](Community_526.md) (3 shared connections)
+- [Community 8](Community_8.md) (5 shared connections)
 - [Community 109](Community_109.md) (2 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
 - [Community 63](Community_63.md) (2 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 125](Community_125.md) (2 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
 - [Community 112](Community_112.md) (1 shared connections)
-- [Community 354](Community_354.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 463 (100%)
+- EXTRACTED: 460 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,12 +1,12 @@
 # Community 2
 
-> 230 nodes
+> 235 nodes
 
 ## Key Concepts
 
-- **u32** (476 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **u16** (324 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Size** (183 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **u32** (451 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **u16** (313 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Size** (181 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **StrWriter** (160 connections) — `extern/moira/Moira/StrWriter.h`
 - **MoiraDasm_cpp.h** (140 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
 - **Op** (136 connections) — `src/core/NfHostFs.cpp`
@@ -17,6 +17,7 @@
 - **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::dasmFMove()** (10 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
 - **Moira::dasmFMovem()** (10 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
+- **read16Dasm()** (10 connections) — `src/core/Cpu68k.cpp`
 - **Moira::dasmBitFieldDn()** (9 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
 - **Moira::dasmCas()** (9 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
 - **Moira::dasmChk()** (9 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
@@ -28,23 +29,22 @@
 - **Moira::dasmMull()** (9 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
 - **Moira::dasmPFlush()** (9 connections) — `extern/moira/Moira/MoiraDasmMMU_cpp.h`
 - **Moira::dasmPLoad()** (9 connections) — `extern/moira/Moira/MoiraDasmMMU_cpp.h`
-- **Moira::dasmPMove()** (9 connections) — `extern/moira/Moira/MoiraDasmMMU_cpp.h`
-- *... and 205 more nodes in this community*
+- *... and 210 more nodes in this community*
 
 ## Relationships
 
 - [Community 0](Community_0.md) (150 shared connections)
-- [Community 112](Community_112.md) (116 shared connections)
-- [Community 16](Community_16.md) (70 shared connections)
-- [Community 125](Community_125.md) (52 shared connections)
-- [Community 26](Community_26.md) (52 shared connections)
-- [Community 284](Community_284.md) (50 shared connections)
+- [Community 112](Community_112.md) (123 shared connections)
+- [Community 26](Community_26.md) (57 shared connections)
+- [Community 284](Community_284.md) (52 shared connections)
+- [Community 16](Community_16.md) (38 shared connections)
 - [Community 109](Community_109.md) (36 shared connections)
 - [Community 134](Community_134.md) (36 shared connections)
-- [Community 391](Community_391.md) (30 shared connections)
-- [Community 63](Community_63.md) (20 shared connections)
-- [Community 354](Community_354.md) (18 shared connections)
-- [Community 8](Community_8.md) (14 shared connections)
+- [Community 125](Community_125.md) (34 shared connections)
+- [Community 391](Community_391.md) (31 shared connections)
+- [Community 8](Community_8.md) (29 shared connections)
+- [Community 63](Community_63.md) (22 shared connections)
+- [Community 102](Community_102.md) (14 shared connections)
 
 ## Source Files
 
@@ -61,8 +61,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 1661 (92%)
-- INFERRED: 139 (8%)
+- EXTRACTED: 1630 (92%)
+- INFERRED: 141 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

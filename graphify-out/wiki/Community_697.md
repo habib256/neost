@@ -1,33 +1,32 @@
 # Community 697
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Line** (10 connections) — `src/core/M68kOperand.hpp`
-- **optional** (2 connections)
-- **string** (2 connections)
-- **vector** (1 connections)
-- **mnemonic** (1 connections) — `src/core/M68kOperand.hpp`
-- **ok** (1 connections) — `src/core/M68kOperand.hpp`
-- **ops** (1 connections) — `src/core/M68kOperand.hpp`
-- **pcResolved** (1 connections) — `src/core/M68kOperand.hpp`
-- **size** (1 connections) — `src/core/M68kOperand.hpp`
+- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
+- **w()** (4 connections) — `tools/make_overscan_lr.py`
+- **dbra()** (3 connections) — `tools/make_overscan_lr.py`
+- **lea_pc()** (3 connections) — `tools/make_overscan_lr.py`
+- **bra_s()** (2 connections) — `tools/make_overscan_lr.py`
+- **l()** (2 connections) — `tools/make_overscan_lr.py`
+- **label()** (2 connections) — `tools/make_overscan_lr.py`
+- **wsum()** (2 connections) — `tools/make_overscan_lr.py`
 
 ## Relationships
 
-- [Community 478](Community_478.md) (2 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
+- [Community 460](Community_460.md) (4 shared connections)
+- [Community 696](Community_696.md) (4 shared connections)
+- [Community 674](Community_674.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/M68kOperand.hpp`
+- `tools/make_overscan_lr.py`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

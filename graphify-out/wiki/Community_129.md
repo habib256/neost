@@ -1,6 +1,6 @@
 # Community 129
 
-> 69 nodes
+> 70 nodes
 
 ## Key Concepts
 
@@ -29,20 +29,20 @@
 - **.catalog()** (3 connections) — `src/io/CdImage.hpp`
 - **.error()** (3 connections) — `src/io/CdImage.hpp`
 - **.rawStored()** (3 connections) — `src/io/CdImage.hpp`
-- *... and 44 more nodes in this community*
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
-- [Community 53](Community_53.md) (36 shared connections)
+- [Community 53](Community_53.md) (37 shared connections)
 - [Community 405](Community_405.md) (5 shared connections)
 - [Community 548](Community_548.md) (4 shared connections)
 - [Community 319](Community_319.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
 - [Community 410](Community_410.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
 - [Community 4](Community_4.md) (1 shared connections)
-- [Community 207](Community_207.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
-- [Community 304](Community_304.md) (1 shared connections)
+- [Community 185](Community_185.md) (1 shared connections)
 - [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 138 (85%)
-- INFERRED: 25 (15%)
+- EXTRACTED: 139 (84%)
+- INFERRED: 26 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

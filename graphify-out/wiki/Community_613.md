@@ -1,40 +1,46 @@
 # Community 613
 
-> 14 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **List** (13 connections) — `src/core/WatchList.hpp`
-- **Item** (10 connections) — `src/core/WatchList.hpp`
-- **.items()** (5 connections) — `src/core/WatchList.hpp`
-- **.changed()** (4 connections) — `src/core/WatchList.hpp`
-- **.remove()** (4 connections) — `src/core/WatchList.hpp`
-- **size_t** (2 connections)
-- **vector** (2 connections)
-- **.toConfig()** (1 connections) — `src/core/WatchList.hpp`
-- **optional** (1 connections)
-- **string** (1 connections)
-- **atStop** (1 connections) — `src/core/WatchList.hpp`
-- **beforeStop** (1 connections) — `src/core/WatchList.hpp`
-- **expr** (1 connections) — `src/core/WatchList.hpp`
-- **format** (1 connections) — `src/core/WatchList.hpp`
+- **main()** (19 connections) — `tests/hayes_modem_logic.cpp`
+- **.setConnectorForTest()** (4 connections) — `src/net/HayesModem.hpp`
+- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
+- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
+- **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
+- **.connected()** (2 connections) — `src/net/HayesModem.hpp`
+- **.dataMode()** (2 connections) — `src/net/HayesModem.hpp`
+- **.ringing()** (2 connections) — `src/net/HayesModem.hpp`
+- **expect()** (2 connections) — `tests/hayes_modem_logic.cpp`
+- **Connector** (1 connections)
 
 ## Relationships
 
-- [Community 275](Community_275.md) (6 shared connections)
-- [Community 186](Community_186.md) (4 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 216](Community_216.md) (1 shared connections)
+- [Community 56](Community_56.md) (5 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 222](Community_222.md) (2 shared connections)
+- [Community 424](Community_424.md) (2 shared connections)
+- [Community 423](Community_423.md) (2 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 227](Community_227.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 419](Community_419.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 720](Community_720.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/WatchList.hpp`
+- `src/io/Scc.hpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
+- `tests/hayes_modem_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (81%)
-- INFERRED: 6 (19%)
+- EXTRACTED: 17 (53%)
+- INFERRED: 15 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

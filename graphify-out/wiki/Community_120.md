@@ -1,50 +1,50 @@
 # Community 120
 
-> 52 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **DEV.md — Guide développeur NeoST** (18 connections) — `DEV.md`
 - **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **Bus::peripheralReset()** (15 connections) — `src/core/Bus.cpp`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
 - **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
-- **Éditeur de dessin (`core/PaintModel`, `gui/PaintEditor`)** (10 connections) — `DEV.md`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
 - **.mmioSlotFor()** (9 connections) — `src/core/Bus.hpp`
 - **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
 - **Architecture** (8 connections) — `DEV.md`
 - **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
 - **MmioSlot** (7 connections) — `src/core/Bus.hpp`
-- **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
-- **IoBlock** (6 connections) — `src/core/Bus.hpp`
+- **.write()** (7 connections) — `src/io/TtScsi.hpp`
 - **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
-- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
-- **MmioRange** (5 connections) — `src/core/Bus.hpp`
+- **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
+- **.read()** (6 connections) — `src/io/TtScsi.hpp`
 - **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
+- **.resetGlue()** (5 connections) — `src/core/Shifter.hpp`
 - **Bus::mmioTableSize()** (5 connections) — `src/core/Bus.cpp`
+- **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
 - **A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28)** (5 connections) — `CHANGELOG.md`
-- **.trap()** (4 connections) — `src/io/GemdosHd.hpp`
-- **Bus::Bus()** (4 connections) — `src/core/Bus.cpp`
-- **Bus::machineIoBlocks()** (4 connections) — `src/core/Bus.cpp`
 - **.mbit()** (4 connections) — `src/core/Bus.hpp`
 - **.mmioChipAt()** (4 connections) — `src/core/Bus.hpp`
+- **.reset()** (4 connections) — `src/io/TtScsi.hpp`
 - **ttBitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
 - **size_t** (4 connections)
-- **Disque dur GEMDOS (`GemdosHd`)** (4 connections) — `DEV.md`
-- *... and 27 more nodes in this community*
+- **Bus** (4 connections)
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 175](Community_175.md) (18 shared connections)
 - [Community 14](Community_14.md) (17 shared connections)
-- [Community 357](Community_357.md) (4 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 36](Community_36.md) (3 shared connections)
-- [Community 5](Community_5.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 124](Community_124.md) (2 shared connections)
-- [Community 546](Community_546.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 17](Community_17.md) (2 shared connections)
-- [Community 69](Community_69.md) (2 shared connections)
+- [Community 406](Community_406.md) (12 shared connections)
+- [Community 573](Community_573.md) (6 shared connections)
+- [Community 5](Community_5.md) (5 shared connections)
+- [Community 124](Community_124.md) (4 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
+- [Community 51](Community_51.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 357](Community_357.md) (3 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
 
 ## Source Files
 
@@ -55,13 +55,13 @@
 - `src/core/Bus.hpp`
 - `src/core/MmuGlue.hpp`
 - `src/core/Shifter.hpp`
-- `src/io/GemdosHd.hpp`
 - `src/io/TtRtc.hpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 87 (57%)
-- INFERRED: 66 (43%)
+- EXTRACTED: 72 (48%)
+- INFERRED: 79 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

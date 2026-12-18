@@ -1,6 +1,6 @@
 # Community 680
 
-> 17 nodes
+> 18 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **test68030()** (5 connections) — `tests/operand_flow_logic.cpp`
 - **testOperandFlow()** (5 connections) — `tests/operand_flow_logic.cpp`
 - **check()** (3 connections) — `tests/operand_flow_logic.cpp`
+- **.view()** (2 connections) — `tests/operand_flow_logic.cpp`
 - **readStack()** (1 connections) — `tests/operand_flow_logic.cpp`
 - **initializer_list** (1 connections)
 - **optional** (1 connections)
@@ -24,14 +25,13 @@
 
 ## Relationships
 
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
-- [Community 771](Community_771.md) (1 shared connections)
+- [Community 131](Community_131.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 - [Community 20](Community_20.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
 - [Community 36](Community_36.md) (1 shared connections)
 - [Community 434](Community_434.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
@@ -39,7 +39,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 33 (89%)
+- EXTRACTED: 34 (89%)
 - INFERRED: 4 (11%)
 - AMBIGUOUS: 0 (0%)
 

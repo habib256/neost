@@ -1,6 +1,6 @@
 # Community 785
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **roundTrip()** (4 connections) — `tests/png_logic.cpp`
 - **sample()** (4 connections) — `tests/png_logic.cpp`
 - **testDeflate()** (3 connections) — `tests/png_logic.cpp`
+- **stb_image** (3 connections)
 - **be32()** (2 connections) — `tests/png_logic.cpp`
 - **vector** (2 connections)
 
@@ -22,6 +23,7 @@
 - [Community 319](Community_319.md) (2 shared connections)
 - [Community 36](Community_36.md) (1 shared connections)
 - [Community 376](Community_376.md) (1 shared connections)
+- [Community 191](Community_191.md) (1 shared connections)
 
 ## Source Files
 
@@ -29,7 +31,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 31 (97%)
+- EXTRACTED: 33 (97%)
 - INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 

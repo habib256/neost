@@ -1,6 +1,6 @@
 # Community 15
 
-> 63 nodes
+> 61 nodes
 
 ## Key Concepts
 
@@ -29,34 +29,34 @@
 - **getMan()** (11 connections) — `src/io/SoftFloatX80.hpp`
 - **add()** (10 connections) — `src/io/SoftFloatX80.hpp`
 - **roundSigAndPack()** (10 connections) — `src/io/SoftFloatX80.hpp`
-- *... and 38 more nodes in this community*
+- *... and 36 more nodes in this community*
 
 ## Relationships
 
-- [Community 466](Community_466.md) (34 shared connections)
-- [Community 28](Community_28.md) (16 shared connections)
-- [Community 153](Community_153.md) (4 shared connections)
+- [Community 466](Community_466.md) (38 shared connections)
+- [Community 28](Community_28.md) (15 shared connections)
+- [Community 153](Community_153.md) (3 shared connections)
 - [Community 690](Community_690.md) (3 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
 - [Community 803](Community_803.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
+- [Community 181](Community_181.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
-- [Community 268](Community_268.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `src/io/SoftFloatDecimal.hpp`
+- `docs/IMPLEMENTED.md`
 - `src/io/SoftFloatX80.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 314 (85%)
-- INFERRED: 56 (15%)
+- EXTRACTED: 312 (86%)
+- INFERRED: 51 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

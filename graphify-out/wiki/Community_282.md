@@ -1,6 +1,6 @@
 # Community 282
 
-> 103 nodes
+> 117 nodes
 
 ## Key Concepts
 
@@ -18,23 +18,23 @@
 - **satellite()** (11 connections) — `neostmegademo/faune.h`
 - **lac()** (11 connections) — `neostmegademo/spectacle.c`
 - **morph()** (11 connections) — `neostmegademo/spectacle.c`
+- **arcade()** (10 connections) — `neostmegademo/caldera.c`
 - **projette()** (10 connections) — `neostmegademo/faune.h`
 - **page()** (10 connections) — `neostmegademo/spectacle.c`
 - **main()** (9 connections) — `neostmegademo/apercu.c`
+- **final()** (9 connections) — `neostmegademo/caldera.c`
 - **cadre()** (9 connections) — `neostmegademo/faune.h`
 - **regarde()** (9 connections) — `neostmegademo/faune.h`
 - **surfaces()** (9 connections) — `neostmegademo/faune.h`
 - **pilote()** (9 connections) — `neostmegademo/spectacle.c`
 - **apercu.c** (9 connections) — `neostmegademo/apercu.c`
-- **cube.c** (9 connections) — `neostmegademo/cube.c`
-- **matrice()** (8 connections) — `neostmegademo/faune.h`
-- **orbite()** (8 connections) — `neostmegademo/faune.h`
-- *... and 78 more nodes in this community*
+- **caldera.c** (9 connections) — `neostmegademo/caldera.c`
+- *... and 92 more nodes in this community*
 
 ## Relationships
 
+- [Community 391](Community_391.md) (6 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
-- [Community 391](Community_391.md) (2 shared connections)
 - [Community 459](Community_459.md) (1 shared connections)
 - [Community 111](Community_111.md) (1 shared connections)
 - [Community 704](Community_704.md) (1 shared connections)
@@ -45,6 +45,7 @@
 ## Source Files
 
 - `neostmegademo/apercu.c`
+- `neostmegademo/caldera.c`
 - `neostmegademo/cube.c`
 - `neostmegademo/faune.h`
 - `neostmegademo/ligne.h`
@@ -54,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 315 (94%)
-- INFERRED: 20 (6%)
+- EXTRACTED: 359 (95%)
+- INFERRED: 20 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

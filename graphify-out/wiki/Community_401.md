@@ -1,41 +1,46 @@
 # Community 401
 
-> 19 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **DebugView** (19 connections) — `src/io/Ncr5380.hpp`
-- **array** (2 connections)
-- **arbitration** (1 connections) — `src/io/Ncr5380.hpp`
-- **busyError** (1 connections) — `src/io/Ncr5380.hpp`
-- **cdb** (1 connections) — `src/io/Ncr5380.hpp`
-- **endOfDma** (1 connections) — `src/io/Ncr5380.hpp`
-- **icr** (1 connections) — `src/io/Ncr5380.hpp`
-- **initiatorMask** (1 connections) — `src/io/Ncr5380.hpp`
-- **input** (1 connections) — `src/io/Ncr5380.hpp`
-- **irq** (1 connections) — `src/io/Ncr5380.hpp`
-- **mode** (1 connections) — `src/io/Ncr5380.hpp`
-- **offset** (1 connections) — `src/io/Ncr5380.hpp`
-- **opcode** (1 connections) — `src/io/Ncr5380.hpp`
-- **output** (1 connections) — `src/io/Ncr5380.hpp`
-- **phase** (1 connections) — `src/io/Ncr5380.hpp`
-- **selectEnable** (1 connections) — `src/io/Ncr5380.hpp`
-- **selecting** (1 connections) — `src/io/Ncr5380.hpp`
-- **target** (1 connections) — `src/io/Ncr5380.hpp`
-- **tcr** (1 connections) — `src/io/Ncr5380.hpp`
+- **retro_init()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **size** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **systemNeostDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **orderOptions()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **hasBatteryNvram()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **buildOptions()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_get_memory_data()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_get_memory_size()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **Comparer les images** (3 connections) — `docs/STEEM_DIVERGENCES.md`
+- **registerDiskControl()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **Mire de timing** (2 connections) — `docs/STEEM_DIVERGENCES.md`
+- **retro_environment_t** (1 connections)
 
 ## Relationships
 
-- [Community 548](Community_548.md) (2 shared connections)
+- [Community 48](Community_48.md) (14 shared connections)
+- [Community 784](Community_784.md) (13 shared connections)
+- [Community 823](Community_823.md) (7 shared connections)
+- [Community 329](Community_329.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 99](Community_99.md) (1 shared connections)
+- [Community 207](Community_207.md) (1 shared connections)
+- [Community 561](Community_561.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ncr5380.hpp`
+- `docs/STEEM_DIVERGENCES.md`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 60 (94%)
+- INFERRED: 4 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

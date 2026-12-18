@@ -1,36 +1,34 @@
 # Community 552
 
-> 15 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Mode** (15 connections) — `src/core/M68kOperand.hpp`
-- **AbsL** (1 connections) — `src/core/M68kOperand.hpp`
-- **AbsW** (1 connections) — `src/core/M68kOperand.hpp`
-- **AddrReg** (1 connections) — `src/core/M68kOperand.hpp`
-- **DataReg** (1 connections) — `src/core/M68kOperand.hpp`
-- **Disp** (1 connections) — `src/core/M68kOperand.hpp`
-- **Imm** (1 connections) — `src/core/M68kOperand.hpp`
-- **Ind** (1 connections) — `src/core/M68kOperand.hpp`
-- **Index** (1 connections) — `src/core/M68kOperand.hpp`
-- **Other** (1 connections) — `src/core/M68kOperand.hpp`
-- **PcDisp** (1 connections) — `src/core/M68kOperand.hpp`
-- **PcIndex** (1 connections) — `src/core/M68kOperand.hpp`
-- **PostInc** (1 connections) — `src/core/M68kOperand.hpp`
-- **PreDec** (1 connections) — `src/core/M68kOperand.hpp`
-- **Target** (1 connections) — `src/core/M68kOperand.hpp`
+- **Key** (14 connections) — `src/gui/DebuggerKeys.hpp`
+- **Down** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **F5** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **F7** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **F8** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **G** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Left** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **PageDown** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **PageUp** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Right** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Space** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Tab** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Up** (1 connections) — `src/gui/DebuggerKeys.hpp`
 
 ## Relationships
 
-- [Community 478](Community_478.md) (1 shared connections)
+- [Community 333](Community_333.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/M68kOperand.hpp`
+- `src/gui/DebuggerKeys.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

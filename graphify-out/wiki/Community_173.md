@@ -1,19 +1,17 @@
 # Community 173
 
-> 32 nodes
+> 30 nodes
 
 ## Key Concepts
 
 - **testTouchHold()** (15 connections) — `tests/touch_hold_logic.cpp`
 - **State** (14 connections) — `src/util/TouchHold.hpp`
 - **Holds** (11 connections) — `src/util/TouchHold.hpp`
-- **touch_hold_logic.cpp** (11 connections) — `tests/touch_hold_logic.cpp`
 - **JoyHold** (10 connections) — `src/util/TouchHold.hpp`
 - **.sample()** (9 connections) — `src/util/TouchHold.hpp`
 - **.frameDone()** (8 connections) — `src/util/TouchHold.hpp`
 - **autofireSeen()** (8 connections) — `tests/touch_hold_logic.cpp`
 - **seenOf200()** (8 connections) — `tests/touch_hold_logic.cpp`
-- **TouchHold.hpp** (8 connections) — `src/util/TouchHold.hpp`
 - **.frameDone()** (6 connections) — `src/util/TouchHold.hpp`
 - **.value()** (5 connections) — `src/util/TouchHold.hpp`
 - **.buttons()** (5 connections) — `src/util/TouchHold.hpp`
@@ -29,18 +27,17 @@
 - **.tapStart()** (2 connections) — `src/util/TouchHold.hpp`
 - **host** (1 connections) — `src/util/TouchHold.hpp`
 - **minFrames** (1 connections) — `src/util/TouchHold.hpp`
-- *... and 7 more nodes in this community*
+- **out** (1 connections) — `src/util/TouchHold.hpp`
+- **pending** (1 connections) — `src/util/TouchHold.hpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (5 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
 - [Community 475](Community_475.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
 - [Community 36](Community_36.md) (1 shared connections)
-- [Community 664](Community_664.md) (1 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 52 (60%)
-- INFERRED: 35 (40%)
+- EXTRACTED: 41 (54%)
+- INFERRED: 35 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

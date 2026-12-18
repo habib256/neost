@@ -22,7 +22,7 @@
 - **.replaceImage()** (9 connections) — `src/io/Acsi.hpp`
 - **.attachUltraSatan()** (7 connections) — `src/io/Acsi.hpp`
 - **.count()** (7 connections) — `src/io/Acsi.hpp`
-- **.imageFingerprint()** (7 connections) — `src/io/Acsi.hpp`
+- **.readOverlays()** (7 connections) — `src/io/Acsi.hpp`
 - **.rebase()** (7 connections) — `src/io/Acsi.hpp`
 - **Acsi::cmdInquiry()** (7 connections) — `src/io/Acsi.cpp`
 - **Acsi::cmdReadSector()** (7 connections) — `src/io/Acsi.cpp`
@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Community 548](Community_548.md) (20 shared connections)
-- [Community 481](Community_481.md) (20 shared connections)
-- [Community 405](Community_405.md) (15 shared connections)
-- [Community 292](Community_292.md) (12 shared connections)
-- [Community 64](Community_64.md) (11 shared connections)
-- [Community 541](Community_541.md) (11 shared connections)
-- [Community 12](Community_12.md) (10 shared connections)
-- [Community 29](Community_29.md) (6 shared connections)
+- [Community 548](Community_548.md) (34 shared connections)
+- [Community 314](Community_314.md) (10 shared connections)
+- [Community 64](Community_64.md) (10 shared connections)
+- [Community 757](Community_757.md) (10 shared connections)
+- [Community 573](Community_573.md) (10 shared connections)
+- [Community 12](Community_12.md) (9 shared connections)
+- [Community 292](Community_292.md) (7 shared connections)
 - [Community 823](Community_823.md) (6 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 19](Community_19.md) (4 shared connections)
-- [Community 36](Community_36.md) (4 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 29](Community_29.md) (5 shared connections)
+- [Community 319](Community_319.md) (5 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
 
 ## Source Files
 
@@ -53,7 +53,6 @@
 - `src/gui/App.hpp`
 - `src/io/Acsi.cpp`
 - `src/io/Acsi.hpp`
-- `src/io/FalconIde.hpp`
 - `src/io/Fdc.hpp`
 - `src/io/Ncr5380.hpp`
 - `src/io/UltraSatan.hpp`
@@ -63,7 +62,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 319 (71%)
+- EXTRACTED: 318 (71%)
 - INFERRED: 132 (29%)
 - AMBIGUOUS: 0 (0%)
 

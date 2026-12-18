@@ -1,11 +1,10 @@
 # Community 81
 
-> 55 nodes
+> 30 nodes
 
 ## Key Concepts
 
 - **Nova** (25 connections) — `src/io/Nova.hpp`
-- **Registers** (25 connections) — `src/io/Nova.hpp`
 - **Nova.cpp** (20 connections) — `src/io/Nova.cpp`
 - **.render()** (10 connections) — `src/io/Nova.hpp`
 - **.peekMemory()** (7 connections) — `src/io/Nova.hpp`
@@ -29,7 +28,8 @@
 - **argb()** (2 connections) — `src/io/Nova.cpp`
 - **expand5()** (2 connections) — `src/io/Nova.cpp`
 - **expand6()** (2 connections) — `src/io/Nova.cpp`
-- *... and 30 more nodes in this community*
+- **array** (1 connections)
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
@@ -37,11 +37,11 @@
 - [Community 405](Community_405.md) (4 shared connections)
 - [Community 292](Community_292.md) (4 shared connections)
 - [Community 14](Community_14.md) (2 shared connections)
+- [Community 233](Community_233.md) (2 shared connections)
 - [Community 20](Community_20.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 640](Community_640.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 233](Community_233.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 78 (72%)
-- INFERRED: 30 (28%)
+- EXTRACTED: 54 (64%)
+- INFERRED: 30 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

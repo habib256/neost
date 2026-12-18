@@ -1,12 +1,13 @@
 # Community 638
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
 - **FpuFrameType** (9 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **FPU.h** (9 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **FPUModel** (7 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **FpuFormats.h** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
 - **.getModel()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **BUSY** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **IDLE** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
@@ -20,20 +21,21 @@
 ## Relationships
 
 - [Community 63](Community_63.md) (7 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
+- [Community 549](Community_549.md) (2 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
-- [Community 112](Community_112.md) (1 shared connections)
+- [Community 169](Community_169.md) (1 shared connections)
 
 ## Source Files
 
 - `extern/moira/Moira/FPU/FPU.h`
+- `extern/moira/Moira/FPU/FpuFormats.h`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (100%)
+- EXTRACTED: 27 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
