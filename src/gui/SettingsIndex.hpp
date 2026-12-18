@@ -55,6 +55,7 @@ inline constexpr SettingEntry kSettings[] = {
     {kCfgEmul, "Floppy access speed", "fast fdc turbo loading accelerate"},
     {kCfgEmul, "Machine state (save-state)", "snapshot quick save load"},
     {kCfgEmul, "Rewind (Ctrl+Alt+R)", "back in time undo history"},
+    {kCfgWorkstation, "Fast boot to the desktop", "workstation freemint start quick turbo boot"},
     {kCfgWorkstation, "NatFeats", "native logging debugger aranym workstation"},
     {kCfgWorkstation, "fVDI virtual display", "aranym high resolution graphics screen"},
     {kCfgWorkstation, "NOVA ET4000", "graphics vme tt mega ste"},

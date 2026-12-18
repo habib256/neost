@@ -8,11 +8,15 @@ util/ConfigPath place alors neost.cfg et les bureaux dans ce dossier, comme pour
   1. « 1440x900 ocean » dans la palette : le profil s'installe dans <config>/neost/workstations/Ocean
      et démarre jusqu'au bureau FreeMiNT, terminal compris (bash exécute wsboot.sh, XaAES lance
      TOSWIN2), avec NatFeats, presse-papiers, Ethernet, Shared sur P: et,
-     sans ROM Roland dans le paquet, le synthé General MIDI intégré.
+     sans ROM Roland dans le paquet, le synthé General MIDI intégré. Démarrage accéléré : le
+     bureau arrive en moins de temps réel que de temps émulé, le bandeau paraît puis s'efface,
+     l'aide s'ouvre. « Shut down workstation » (palette) arrête FreeMiNT : la machine s'éteint
+     et le bit « propre » de la FAT de C: est posé.
   2. Une sonde (programme TOS de ce banc, jamais livré) est ajoutée au disque installé : sous
-     FreeMiNT, elle crée C:\\PERSIST.TXT et envoie un datagramme par eth0. NeoST se ferme.
+     FreeMiNT, elle crée C:\\PERSIST.TXT et envoie un datagramme par eth0. Arrêt propre.
   3. La sonde retirée, NeoST relancé ouvre le même profil sans le réinstaller : C:\\PERSIST.TXT
-     est toujours là, le bureau revient.
+     est toujours là, le bureau revient. « Quit NeoST » pose la question ; « Shut down cleanly »
+     arrête FreeMiNT puis ferme NeoST, C: reste propre.
   4. Graphite, choisi à son tour, s'installe à côté et démarre en 1920 × 1080.
   5. Sans disque de départ : un dossier qui ne correspond pas n'est jamais remplacé, et
      « Open existing... » ouvre le profil installé.
@@ -40,6 +44,41 @@ PROBE_LINE = b"exec u:/c/persist.prg\r\n"
 
 def palette(text):
     return ["key ctrl+alt+k", "wait 4", f"type {text}", "wait 3", "key enter", "wait 6"]
+
+
+# Démarrage accéléré : environ 300 tours de boucle jusqu'au bureau (8 s) ; 700 laissent de la marge.
+DESKTOP_WAIT = "wait 700"
+
+
+def shut_down(shot=None):
+    """Arrêt propre par la palette : la machine s'éteint, NeoST se ferme 300 tours plus tard."""
+    steps = palette("shut down workstation")[:-1] + ["wait 2"]
+    if shot:
+        steps.append(f"shot {shot}_shutdown")
+    return steps + ["wait 60"] + ([f"shot {shot}_off"] if shot else [])
+
+
+def fat_clean(image):
+    """Bit 15 de FAT[1] sur C: : posé au démontage propre, retiré par FreeMiNT au montage
+    ([C] FreeMiNT 816d5f70, sys/fatfs.c:5672-5676 et 7830-7834). Partition à l'octet 1024."""
+    data = Path(image).read_bytes()
+    boot = data[1024:1024 + 512]
+    bps, reserved = struct.unpack("<H", boot[11:13])[0], struct.unpack("<H", boot[14:16])[0]
+    fat = 1024 + reserved * bps
+    return bool(struct.unpack("<H", data[fat + 2:fat + 4])[0] & 0x8000)
+
+
+def fast_boot(log):
+    """Le démarrage accéléré a eu lieu : bureau prêt plus vite que le temps émulé, bandeau vu puis retiré."""
+    import re
+    ready = re.search(r"desktop ready at frame (\d+): ([\d.]+) s emulated, ([\d.]+) s real \(fast boot\)", log)
+    if not ready or float(ready.group(3)) >= float(ready.group(2)):
+        raise ValueError(f"no fast boot to the desktop\n{log[-3000:]}")
+    shown, hidden = log.find("[workstation] boot banner shown"), log.find("[workstation] boot banner hidden")
+    if shown < 0 or hidden < shown:
+        raise ValueError("boot banner not shown then hidden")
+    print(f"PASS fast boot: desktop at frame {ready.group(1)}, {ready.group(3)} s real for "
+          f"{ready.group(2)} s emulated; banner shown then hidden")
 
 
 def probe_program():
@@ -166,9 +205,10 @@ def check(args, work):
     image = profile / "workstation.img"
     frames = args.frames
 
-    # 1. Installation à la sélection, démarrage et services.
-    log = launch(exe, config, palette("1440x900 ocean") + ["wait 200", "shot " + str(work / "install")],
-                 frames, work / "first.ppm")
+    # 1. Installation à la sélection, démarrage accéléré et services, puis arrêt propre.
+    log = launch(exe, config, palette("1440x900 ocean") + ["wait 120", "shot " + str(work / "banner"),
+                                                           DESKTOP_WAIT, "shot " + str(work / "install")]
+                 + shut_down(work / "ocean"), 20000)
     require(log, "[workstation] ws-ocean: installing into", "[workstation] ws-ocean installed in",
             "[workstation] ws-ocean started in the current window",
             "services: NatFeats, clipboard, Ethernet (NAT), HostFS P: (read/write), MIDI (built-in GM synth)")
@@ -179,7 +219,11 @@ def check(args, work):
         raise ValueError("Shared missing or an install folder left behind")
     if "source=package" not in (profile / "workstation.ini").read_text(encoding="ascii"):
         raise ValueError("unexpected manifest")
-    desktop(work / "first.ppm", (1440, 900))
+    fast_boot(log)
+    require(log, "[workstation] FreeMiNT shut down cleanly", "[main] --run-frames: Workstation powered off, quitting")
+    if not fat_clean(image):
+        raise ValueError("C: not marked clean after the shutdown")
+    print("PASS shut down from the palette: FreeMiNT halted, machine off, C: marked clean")
     if b"Launch shell" not in (mget(str(image), f"mint/{VERSION}/xaaes/xa_boot.log") or b""):
         raise ValueError("TeraDesk was not launched")
     print("PASS install from the starter disk, FreeMiNT desktop 1440x900, services on")
@@ -192,8 +236,11 @@ def check(args, work):
         raise ValueError("unexpected mint.cnf on the installed disk")
     mcopy(image, probe_program(), "persist.prg")
     mcopy(image, cnf.replace(GEM, PROBE_LINE + GEM), cnf_name)
-    log = launch(exe, config, palette("1440x900 ocean") + ["wait 200"], frames)
-    require(log, "[workstation] ws-ocean started in the current window", absent=("installing into",))
+    log = launch(exe, config, palette("1440x900 ocean") + [DESKTOP_WAIT] + shut_down(), 20000)
+    require(log, "[workstation] ws-ocean started in the current window", "[workstation] FreeMiNT shut down cleanly",
+            absent=("installing into",))
+    if not fat_clean(image):
+        raise ValueError("C: not marked clean after the second shutdown")
     created = mget(str(image), "PERSIST.TXT") or b""
     if not created.endswith(b"NEOST_PERSIST\r\n") or len(created) != 23:
         raise ValueError(f"the probe did not create C:\\PERSIST.TXT: {created!r}")
@@ -205,12 +252,17 @@ def check(args, work):
     # 3. Sonde retirée : NeoST relancé rouvre le profil, le fichier a survécu.
     mcopy(image, cnf, cnf_name)
     subprocess.run(["mdel", "-i", f"{image}@@1024", "::persist.prg"], env=MTOOLS_ENV, check=True)
-    log = launch(exe, config, palette("1440x900 ocean") + ["wait 200"], frames, work / "again.ppm")
-    require(log, "[workstation] ws-ocean started in the current window", absent=("installing into",))
+    log = launch(exe, config, palette("1440x900 ocean") + [DESKTOP_WAIT, "shot " + str(work / "again")]
+                 + palette("quit neost")[:-1] + ["wait 4", "shot " + str(work / "close"),
+                                                 "item NeoST Workstation is running>Shut down cleanly",
+                                                 "click left", "wait 600"], 20000)
+    require(log, "[workstation] ws-ocean started in the current window",
+            "[workstation] FreeMiNT shut down cleanly", absent=("installing into", "--run-frames: Workstation powered off"))
     if (mget(str(image), "PERSIST.TXT") or b"") != created:
         raise ValueError("C:\\PERSIST.TXT did not survive the restart")
-    desktop(work / "again.ppm", (1440, 900))
-    print("PASS C:\\PERSIST.TXT survives a restart of NeoST, desktop back")
+    if not fat_clean(image):
+        raise ValueError("C: not marked clean after Quit, Shut down cleanly")
+    print("PASS C:\\PERSIST.TXT survives a clean shutdown and a restart; Quit asks, shuts down cleanly, closes NeoST")
 
     # 4. Graphite par le menu, dans le même compte : second profil, 1920x1080.
     graphite = config / "neost" / "workstations" / "Graphite"

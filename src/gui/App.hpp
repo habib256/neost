@@ -59,6 +59,7 @@
 #include "io/FalconIde.hpp"       // FalconIde::ByteOrder (ide_order=)
 #include "io/PortDevices.hpp"     // PortDevices::Device/Port (auto-plug)
 #include "util/TouchHold.hpp"      // JoyHold (appui bref d'une manette)
+#include "WorkstationBoot.hpp"     // démarrage et arrêt de la Workstation, vus de l'hôte
 
 // Périphériques HÔTES : possédés par pointeur pour que cet en-tête n'entraîne pas
 // tout le cœur et toute la pile audio/réseau dans chaque fichier d'interface qui
@@ -256,6 +257,8 @@ struct App {
     std::string autoStart;                 // --auto PRG : programme lancé au boot (GEMDOS)
     bool        captureFailed = false;     // au moins une sortie PPM demandée a échoué
     long        emuFrame = 0;              // trames ÉMULÉES (croissant, sites nominaux)
+    long        archHashEvery = 0;         // --arch-hash-every N : empreinte de la machine toutes les N trames
+    int         fastBootOverride = -1;     // --fast-boot 0|1 : prime sur workstation_fast_boot= (-1 : neost.cfg)
     int         keyHold  = 2;
     std::vector<std::pair<long, std::vector<uint8_t>>> scanAt;
     std::vector<std::pair<long, uint8_t>> joyAt;
@@ -534,6 +537,26 @@ struct App {
     std::unique_ptr<Workstation> beforeWorkstationOptions;
     std::shared_ptr<void> workstationLock; // verrou du disque personnel
     std::unique_ptr<Workstation> workstation; // autorisations de la session
+    // Démarrage, aide et arrêt de la Workstation en cours (gui/WorkstationSession.cpp).
+    struct WorkstationRun {
+        neost::WorkstationBoot boot;
+        neost::WorkstationShutdown shutdown;
+        bool fast = false;                 // démarrage accéléré en cours : machine au rythme de l'hôte, son coupé
+        bool userInput = false;            // une touche ou un clic : rend aussitôt le rythme réel
+        std::chrono::steady_clock::time_point t0, shutT0;   // début du démarrage, de l'arrêt (temps réel)
+        bool banner = false;               // bandeau de démarrage affiché (journal : vu, puis retiré)
+        bool help = false;                 // message d'aide de l'arrivée au bureau, ouvert
+        bool helpShown = false;            // déjà montré par ce processus
+        enum class Then : uint8_t { None, Stay, Quit, Model };
+        Then ask = Then::None;             // question ouverte : fermeture ou changement de modèle
+        Then then = Then::None;            // ce qui suit l'arrêt demandé
+        int thenPreset = -1;               // modèle à ouvrir après l'arrêt
+        int resumePreset = -1;             // modèle à appliquer au tour suivant, sans reposer la question
+        bool closeConfirmed = false;       // fermeture déjà décidée : ne plus intercepter
+        bool poweredOff = false;           // l'invité s'est éteint : la machine ne tourne plus
+        bool restartReq = false;           // « Start again » : remise sous tension en fin de tour
+        int offTicks = 0;                  // tours de boucle machine éteinte (harnais --run-frames : sortie)
+    } ws;
     // ⚠ L'ORDRE de ces membres est un CONTRAT, pas une présentation : c'est l'ordre
     // de construction de l'ancien main(), et la destruction le déroule À L'ENVERS.
     // `audio` doit être détruit avant les synthés MIDI et `machine`, qu'il
@@ -639,6 +662,16 @@ struct App {
     // « Open existing... » : workstation.ini d'un bureau déjà installé, mémorisé dans neost.cfg.
     void chooseExistingWorkstation(const neost::MachinePreset& preset);
     bool leaveWorkstationPreset();
+    // Session Workstation : le suivi du démarrage repart (profil ouvert, reset, « Start again »).
+    void workstationBootBegin();
+    // FreeMiNT tourne (au-delà d'EmuTOS) et n'est pas éteint : fermer ou changer de modèle le couperait.
+    bool workstationGuestUp() const;
+    // Arrêt propre demandé à l'invité ; `then` : rester, quitter NeoST ou ouvrir thenPreset.
+    void workstationShutDown(WorkstationRun::Then then, int preset = -1);
+    // Réglage de la Workstation à garder dans neost.cfg, même pendant la session (cf. saveConfig).
+    void workstationPersist(void (*change)(neost::appconfig::Config&));
+    // Fermeture demandée (menu, palette, bouton de la fenêtre) : question si FreeMiNT tourne.
+    void requestQuit();
     void switchKioskMode(bool on);
     void toggleFullscreen();
 };
@@ -698,6 +731,15 @@ void saveConfig(App& A, const std::string& exeDir, neost::appconfig::Config& c,
 // Reprise d'un état depuis un fichier (--load-state), le wakestate de l'état adopté
 // comme pour les emplacements (gui/AppLoop.cpp). Faux : refusé, raison dans lastStateError.
 bool loadStateAdopting(App& A, const std::string& path);
+
+// ─── Session Workstation (gui/WorkstationSession.cpp) ───────────────────────
+void onWindowClose(GLFWwindow* w);                 // bouton de fermeture, Cmd+Q : question si FreeMiNT tourne
+bool workstationHoldModelChange(App& A, int preset);   // vrai : question posée, changement retenu
+bool workstationFastPacing(App& A);                // vrai : ce tour joue au rythme de l'hôte
+void workstationBeforeFrame(App& A);               // avant chaque trame émulée (touches de l'arrêt)
+void workstationAfterFrame(App& A);                // après chaque trame émulée (suivi, arrêt)
+bool workstationGuestExited(App& A);               // NF_SHUTDOWN pendant une session : vrai si pris en charge
+void drawWorkstationSession(App& A);               // bandeaux, questions, aide
 
 // ─── Le cycle de vie du frontend (chantier A9) ──────────────────────────────
 // appInit renvoie -1 pour « continuer », sinon le code de sortie du processus

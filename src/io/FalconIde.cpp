@@ -769,6 +769,7 @@ void FalconIde::startCommand(int unit, uint8_t cmd) {
     Unit& u = dev_[unit];
     // [B] ATA-1 § 6.3.10 p. 24 : l'écriture du registre Command efface l'interruption en
     // attente ; § 7.2.13 p. 33 : BSY posé dans les 400 ns.
+    ++commands_;
     u.irq = false;
     u.command = cmd;
     u.pendingError = 0;

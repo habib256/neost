@@ -1508,6 +1508,20 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
 
         if (!ui.workstationError.empty())
             ImGui::TextColored(theme::palette().warn, "%s", ui.workstationError.c_str());
+        theme::heading("NeoST Workstation");
+        bool fastBoot = cfg.workstationFastBoot;
+        if (ImGui::Checkbox("Fast boot to the desktop", &fastBoot))
+            A.workstationPersist(fastBoot ? +[](neost::appconfig::Config& c) { c.workstationFastBoot = true; }
+                                          : +[](neost::appconfig::Config& c) { c.workstationFastBoot = false; });
+        theme::dimWrapped("A Workstation model starts as fast as this computer allows, sound off, until its desktop "
+                          "is ready. A key or a click returns to real speed.");
+        if (A.workstationLock) {
+            ImGui::BeginDisabled(!A.workstationGuestUp() || A.ws.shutdown.active());
+            if (ImGui::Button(ICON_FA_POWER_OFF " Shut down Workstation"))
+                A.workstationShutDown(App::WorkstationRun::Then::Stay);
+            ImGui::EndDisabled();
+            theme::tooltip("FreeMiNT closes its programs and writes its disk, then the machine turns off.");
+        }
         theme::heading("Guest extensions");
         ImGui::Checkbox("NatFeats", &pending.natfeats);
         theme::dimWrapped("Native calls for guest logging, timing, exit and debugging. Native devices also use NatFeats.");

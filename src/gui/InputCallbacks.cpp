@@ -80,6 +80,7 @@ void onMouseButton(GLFWwindow* w, int button, int action, int /*mods*/) {
     // ST (trouvé par le harnais --heat-at, 2026-11-29). « Au-dessus de l'écran ST » =
     // toute la fenêtre de l'écran, marges et ligne d'aide comprises (stWindowHovered),
     // pas seulement l'image : les bandes autour de l'image ne capturaient plus.
+    if (action == GLFW_PRESS) A.ws.userInput = true;   // démarrage accéléré : la main revient au rythme réel
     if (button == GLFW_MOUSE_BUTTON_MIDDLE) {
         const bool overUi = ImGui::GetIO().WantCaptureMouse && !A.desktopPointer.hovered && !A.stWindowHovered;
         if (action == GLFW_PRESS && !A.kiosk && (A.mouseCaptured || !overUi)) A.mouseCaptureToggleReq = true;
@@ -116,6 +117,7 @@ void onMouseButton(GLFWwindow* w, int button, int action, int /*mods*/) {
 // transmises au ST (beaucoup de jeux/applications s'en servent).
 void onKey(GLFWwindow*, int key, int scancode, int action, int mods) {
     if (!A.ikbd) return;
+    if (action == GLFW_PRESS) A.ws.userInput = true;   // démarrage accéléré : la main revient au rythme réel
     static bool rewindChordHeld = false;
     // Le BREAK suit le MAKE de cette touche physique, même si le mode joystick,
     // le menu, le focus ou la disposition du clavier ont changé depuis l'appui.

@@ -321,6 +321,8 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("workstation_fvdi=", 0) == 0) c.workstationVdi = line.substr(17) == "1";
     else if (line.rfind("workstation_nova=", 0) == 0) c.workstationNova = line.substr(17) == "1";
     else if (line.rfind("workstation_hostfs=", 0) == 0) c.workstationHostFs = line.substr(19);
+    else if (line.rfind("workstation_fast_boot=", 0) == 0) c.workstationFastBoot = line.substr(22) != "0";
+    else if (line.rfind("workstation_help_shown=", 0) == 0) c.workstationHelpShown = line.substr(23) == "1";
     else if (line.rfind("workstation_dir_", 0) == 0) {
         const std::size_t eq = line.find('=');
         const std::string id = eq == std::string::npos ? std::string() : line.substr(16, eq - 16);
@@ -730,7 +732,9 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
         f << "workstation_natfeats=" << (w.workstationNatFeats ? 1 : 0)
           << "\nworkstation_fvdi=" << (w.workstationVdi ? 1 : 0)
           << "\nworkstation_nova=" << (w.workstationNova ? 1 : 0)
-          << "\nworkstation_hostfs=" << oneLine(w.workstationHostFs) << "\n";
+          << "\nworkstation_hostfs=" << oneLine(w.workstationHostFs)
+          << "\nworkstation_fast_boot=" << (w.workstationFastBoot ? 1 : 0)
+          << "\nworkstation_help_shown=" << (w.workstationHelpShown ? 1 : 0) << "\n";
         for (const auto& [id, dir] : w.workstationDirs)
             if (!dir.empty()) f << "workstation_dir_" << oneLine(id) << "=" << oneLine(dir) << "\n";
         f << "rtc=" << oneLine(w.rtc) << "\nrtc_saved=" << w.rtcSaved << "\n";

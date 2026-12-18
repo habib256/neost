@@ -466,6 +466,10 @@ int32_t NfVdi::mouse(NfArgs& a) {
 }
 
 int32_t NfVdi::call(uint32_t sub, NfArgs& a) {
+    ++activity_.calls;
+    if (sub == Mouse) ++activity_.mouse;
+    if (sub == OpenWk) ++activity_.opens;
+    if (sub == TextArea) ++activity_.texts;
     try {
         Surface screen;
         screen.pixels = &native_;

@@ -1100,6 +1100,7 @@ add_executable(neost
     src/gui/JoyMap.cpp
     src/gui/KioskMenu.cpp
     src/gui/StScreenView.cpp
+    src/gui/WorkstationSession.cpp
     src/gui/OpenGLShader.cpp
     src/gui/UiCommon.cpp
     src/gui/MediaPages.cpp
@@ -1169,7 +1170,7 @@ set_source_files_properties(src/main.cpp src/audio/DriveSound.cpp
     src/gui/DebugWindows.cpp src/gui/PaintEditor.cpp src/gui/PaintFiles.cpp src/util/PaintImage.cpp src/util/SpectrumDisk.cpp src/gui/ChipWindows.cpp src/gui/PrinterWindow.cpp src/gui/HeatMapWindow.cpp src/gui/HeatMapCanvas.cpp
     src/gui/HeatMapHarness.cpp src/gui/ImGuiProbe.cpp
     src/gui/DockLayout.cpp src/gui/UserLayouts.cpp src/gui/BeamInspector.cpp src/gui/InputCallbacks.cpp
-    src/gui/JoyMap.cpp src/gui/KioskMenu.cpp src/gui/StScreenView.cpp
+    src/gui/JoyMap.cpp src/gui/KioskMenu.cpp src/gui/StScreenView.cpp src/gui/WorkstationSession.cpp
     PROPERTIES COMPILE_OPTIONS "${NEOST_STRICT_OPTS}")
 
 if(WIN32)

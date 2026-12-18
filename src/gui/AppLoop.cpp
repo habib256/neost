@@ -486,8 +486,16 @@ static void runDueFrames(App& A) {
             A.dbgStepInstr = true;
         }
     }
-    if (kioskPaused || A.dbgPaused) {
+    // Workstation éteinte proprement : plus aucune trame (panneau « shut down »).
+    if (kioskPaused || A.dbgPaused || A.ws.poweredOff) {
         emuNext = clock::now();
+        // Harnais (--run-frames) : une machine éteinte ne compte plus de trames ; 300 tours
+        // laissent au script le temps de ses dernières captures, puis NeoST se ferme.
+        if (A.ws.poweredOff && A.runFrames > 0 && ++A.ws.offTicks == 300) {
+            std::fprintf(stderr, "[main] --run-frames: Workstation powered off, quitting\n");
+            A.ws.closeConfirmed = true;
+            glfwSetWindowShouldClose(window, GLFW_TRUE);
+        }
         // Débogueur en pause : pas-à-pas TRAME (avance une trame puis reste pausé).
         // clearBreakpointHit arme le skip-once → l'instruction du breakpoint passe.
         if (A.dbgPaused && A.dbgStepFrame) {
@@ -528,9 +536,18 @@ static void runDueFrames(App& A) {
         // l'oublie ensuite, la reprise ne la compte pas deux fois.
         machine.cpu.heatFlush();
     } else {
-        // Six trames au plus avant de rendre la main à l'interface.
+        // Six trames au plus avant de rendre la main à l'interface. Démarrage accéléré de la
+        // Workstation : autant de trames que l'hôte en joue en 30 ms, puis l'interface ; les
+        // mêmes trames qu'à 100 %, seul leur rythme change. Le son est produit comme à 100 %
+        // (le chemin muet du ralenti, vitesse < 25 %, change l'état sauvegardé : empreintes
+        // machine= différentes dès la trame 100, 2026-12-18), sous un volume maître nul ;
+        // l'anneau saturé jette le surplus.
+        const bool fast = workstationFastPacing(A);
+        const auto fastUntil = clock::now() + std::chrono::milliseconds(30);
+        const float volume = audio.masterVolume();
+        if (fast) audio.setMasterVolume(0.0f);
         int ran = 0;
-        while (clock::now() >= emuNext && ran < 6) {
+        while (fast ? A.ws.fast && clock::now() < fastUntil : clock::now() >= emuNext && ran < 6) {
 #ifdef NEOST_WITH_NET
             if (hayesModem) hayesModem->poll();   // TCP entrant → file RX du MFP
             // Anneau MIDI : émet la trame précédente, collecte l'amont dans le tampon
@@ -582,8 +599,10 @@ static void runDueFrames(App& A) {
                     else if (ph == A.keyHold) machine.keyEvent(sl[idx], false);
                 }
             }
+            workstationBeforeFrame(A);
             do machine.runFrame(); while (passBreak(A, machine));   // une trame (timing + décodage)
             A.joyHold[0].frameDone(); A.joyHold[1].frameDone();
+            workstationAfterFrame(A);
             if (machine.nf.exiting || machine.nf.debugger) break;
             audio.produceFrame(machine.frameCycles(), machine.sched.now(), A.machineSpeed);
             if (!audio.ok() && A.recorder.recording()) {   // sans périphérique, pas de prise (Audio::setTap) : image et silence
@@ -594,6 +613,14 @@ static void runDueFrames(App& A) {
             }
             A.rewind.onFrame(machine);
             ++A.emuFrame;
+            if (A.archHashEvery > 0 && A.emuFrame % A.archHashEvery == 0) {
+                // --arch-hash-every : même ligne que neost-headless (preuve d'équivalence d'un rythme).
+                uint64_t hm = 0, hc = 0;
+                if (machine.archHash(hm, hc))
+                    std::printf("arch-hash frame=%ld machine=%016llx cpu=%016llx\n", A.emuFrame,
+                                static_cast<unsigned long long>(hm), static_cast<unsigned long long>(hc));
+                std::fflush(stdout);
+            }
             if (A.rewindAt > 0 && A.emuFrame == A.rewindAt) A.rewindReq = true;
             // --run-frames : sortie AUTOMATIQUE après N trames émulées (chantier A8).
             // Le décompte est fait ICI, au site d'émulation nominal — le pas-à-pas du
@@ -665,7 +692,11 @@ static void runDueFrames(App& A) {
                 }
             }
         }
-        if (ran == 6) {
+        if (fast) {
+            audio.setMasterVolume(volume);
+            emuNext = clock::now();                    // rien à rattraper après une rafale
+        }
+        else if (ran == 6) {
             // Après un à-coup, garder les trames que le coussin du Falcon peut
             // encore couvrir. Les tours suivants les produiront : effacer déjà
             // leur échéance faisait perdre de la réserve à chaque à-coup.
@@ -886,7 +917,9 @@ static void beginDraw(App& A, Frame& F) {
         neost::displayScale(machine.shifter, screen.sx, screen.sy);
     }
 
-    if (machine.nf.exiting) {
+    // Session Workstation : FreeMiNT s'éteint (NF_SHUTDOWN) ; la machine reste là, éteinte,
+    // ou NeoST se ferme si c'était la suite demandée. Ailleurs, la sortie ferme NeoST.
+    if (machine.nf.exiting && !workstationGuestExited(A)) {
         A.nfStatus = machine.nf.exitCode;
         glfwSetWindowShouldClose(window, GLFW_TRUE);
     }
@@ -941,7 +974,6 @@ static void drawMenuBar(App& A, Frame& F) {
     Machine& machine = *A.machine;
     Config& cfg = A.cfg;
     const std::string& exeDir = A.exeDir;
-    GLFWwindow* const window = A.window;
     bool& reqReset = F.reqReset;
     bool& reqHardReset = F.reqHardReset;
     int& reqMonitor = F.reqMonitor;
@@ -984,7 +1016,7 @@ static void drawMenuBar(App& A, Frame& F) {
             theme::heading("Settings");
             settings(ICON_FA_STAR " Settings profiles...", kCfgProfiles);
             ImGui::Separator();
-            if (ImGui::MenuItem(ICON_FA_SIGN_OUT_ALT " Quit")) glfwSetWindowShouldClose(window, 1);
+            if (ImGui::MenuItem(ICON_FA_SIGN_OUT_ALT " Quit")) A.requestQuit();
             ImGui::EndMenu();
         }
         if (ImGui::BeginMenu("Machine")) {
@@ -998,6 +1030,12 @@ static void drawMenuBar(App& A, Frame& F) {
             if (ImGui::MenuItem(ICON_FA_REDO " Reset button (keeps memory)")) reqReset = true;
             if (ImGui::MenuItem(ICON_FA_POWER_OFF " Off and on again (clears memory)"))
                 reqHardReset = F.userHardReset = true;
+            if (A.workstationLock) {
+                if (ImGui::MenuItem(ICON_FA_POWER_OFF " Shut down Workstation", nullptr, false,
+                                    A.workstationGuestUp() && !A.ws.shutdown.active()))
+                    A.workstationShutDown(App::WorkstationRun::Then::Stay);
+                theme::tooltip("FreeMiNT closes its programs and writes its disk, then the machine turns off.");
+            }
             theme::heading("Hardware");
             if (ImGui::BeginMenu(ICON_FA_DESKTOP " Atari model")) {
                 std::size_t n = 0;
@@ -2411,6 +2449,10 @@ static std::vector<UiCommand> paletteCommands(App& A, Frame& F) {
     add("Machine", A.dbgPaused ? "Resume" : "Pause", "Ctrl+Alt+P", [&A] { toggleDesktopPause(A); });
     add("Machine", "Reset button (keeps memory)", "", [&F] { F.reqReset = true; });
     add("Machine", "Off and on again (clears memory)", "", [&F] { F.reqHardReset = F.userHardReset = true; });
+    if (A.workstationLock)
+        add("Machine", "Shut down Workstation", "", [&A] { A.workstationShutDown(App::WorkstationRun::Then::Stay); },
+            A.workstationGuestUp() && !A.ws.shutdown.active());
+    add("Machine", "Quit NeoST", "", [&A] { A.requestQuit(); });
     add("Machine", "Back one second", "Ctrl+Alt+R", [&A] { A.rewindReq = true; }, A.rewind.count() > 0);
     add("Machine", "Save state", "Ctrl+Alt+F5", [&A] { saveQuickState(A, "State saved"); });
     add("Machine", "Load state", "Ctrl+Alt+F7", [&A] { loadQuickState(A, "State restored"); });
@@ -3844,6 +3886,10 @@ static void applyRequests(App& A, Frame& F) {
     // Modèle choisi dans la barre d'outils : la configuration entière du modèle (RAM,
     // RAM rapide, processeur du Falcon, moniteur livré, TOS assorti), puis le même
     // rebuild que le bouton Apply de la page Machine.
+    // Workstation en marche : la question d'abord (arrêt propre, extinction, annulation) ;
+    // après l'arrêt ou l'extinction, le modèle retenu revient ici sans la reposer.
+    if (F.reqMachinePreset < 0 && A.ws.resumePreset >= 0) F.reqMachinePreset = std::exchange(A.ws.resumePreset, -1);
+    else if (F.reqMachinePreset >= 0 && workstationHoldModelChange(A, F.reqMachinePreset)) F.reqMachinePreset = -1;
     if (F.reqMachinePreset >= 0) {
         std::size_t n = 0;
         const neost::MachinePreset* all = neost::machinePresets(n);
@@ -3917,6 +3963,7 @@ static void applyRequests(App& A, Frame& F) {
     }
     // Mise sous tension : le wakestate redevient celui de la configuration (un état repris
     // avait pu en imposer un autre pour la session).
+    if (std::exchange(A.ws.restartReq, false)) reqHardReset = true;   // « Start again » de la Workstation éteinte
     if (reqHardReset) {
         // Les instantanés pris sous le wakestate repris seraient refusés (« State refused ») et
         // bloqueraient le retour arrière : vidés comme à l'adoption (loadAdoptingWakeState).
@@ -3926,6 +3973,7 @@ static void applyRequests(App& A, Frame& F) {
         machine.hardReset();               // power-cycle (RAM effacée, boot à froid)
     }
     if (reqReset)     machine.reset();     // reset « doux » (RAM conservée)
+    if ((reqHardReset || reqReset) && A.workstationLock) A.workstationBootBegin();   // FreeMiNT redémarre
     // Pas de BREAK différé (page Clavier de la borne) vers une machine qui redémarre.
     if (reqHardReset || reqReset || reqRebuild || reqMonitor >= 0) A.cancelKioskInject();
 }
@@ -4093,6 +4141,7 @@ void appLoop(App& A) {
 
         drawOverlays(A, F);
         drawWorkstationHelp(A);
+        drawWorkstationSession(A);
         // Carte de chaleur : attachée seulement si sa fenêtre vient d'être dessinée —
         // ici, quel que soit le mode (bureau, borne, plein écran), on constate le
         // contraire et on la détache.

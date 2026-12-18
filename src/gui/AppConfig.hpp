@@ -52,6 +52,9 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 // Préférences locales. Le chemin HostFS suggère un dossier dans l'interface.
                 bool workstationNatFeats = false, workstationVdi = false, workstationNova = false;
                 std::string workstationHostFs;
+                // Profil Workstation : démarrage accéléré jusqu'au bureau (workstation_fast_boot=),
+                // et message d'aide de l'arrivée au bureau déjà vu (workstation_help_shown=).
+                bool workstationFastBoot = true, workstationHelpShown = false;
                 // Bureau Workstation désigné par « Open existing... », par profil du menu
                 // (workstation_dir_ws-ocean=…) : cherché avant le dossier de données.
                 std::map<std::string, std::string> workstationDirs;

@@ -1142,6 +1142,7 @@ void App::startWorkstationProfile(const neost::MachinePreset& preset, const fs::
     stateMsg = preset.label;
     stateMsgFrames = 240;
     std::fprintf(stderr, "[workstation] %s started in the current window\n", preset.id);
+    workstationBootBegin();
     std::fprintf(stderr, "[workstation] services: NatFeats%s%s%s%s\n", workstation->clipboard ? ", clipboard" : "",
                  workstation->ethernet ? ", Ethernet (NAT)" : "",
                  workstation->hostfs.empty() ? "" : (workstation->hostfsWrite ? ", HostFS P: (read/write)" : ", HostFS P:"),
@@ -1172,6 +1173,10 @@ bool App::leaveWorkstationPreset() {
     workstationDisk.clear();
     workstationPreset.clear();
     workstationLock.reset();
+    ws.boot.stop();
+    ws.shutdown.cancel();
+    ws.fast = ws.help = ws.poweredOff = ws.closeConfirmed = false;
+    ws.ask = ws.then = WorkstationRun::Then::None;
     glfwSetWindowTitle(window, "NeoST");
     return true;
 }
