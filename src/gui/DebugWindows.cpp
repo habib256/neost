@@ -563,6 +563,19 @@ bool focusIsFree() {
     return !name || std::strncmp(name, "Atari ST Screen", 15) == 0 || std::strstr(name, "Debugger");
 }
 
+// 1234567 → « 1 234 567 » : un compte de cycles se lit d'un coup d'œil.
+std::string grouped(int64_t v) {
+    char raw[32];
+    std::snprintf(raw, sizeof raw, "%lld", static_cast<long long>(v < 0 ? -v : v));
+    std::string out;
+    const std::size_t n = std::strlen(raw);
+    for (std::size_t i = 0; i < n; ++i) {
+        if (i && (n - i) % 3 == 0) out += ' ';
+        out += raw[i];
+    }
+    return (v < 0 ? "-" : "") + out;
+}
+
 const char* tipWithKeys(const char* what, dk::Action a, char* buf, std::size_t n) {
     std::snprintf(buf, n, "%s (%s)", what, dk::keysFor(a));
     return buf;
@@ -573,6 +586,54 @@ void recordStop(App::DebuggerUi& D, uint32_t pc) {
     ++D.historyN;
 }
 }  // namespace
+
+// Position du faisceau et compteurs de cycles, sous les registres. Lecture seule
+// (Machine::beamPosition, Scheduler::now) : rien n'y touche au timing.
+static void drawBeamAndCycles(App& A, Machine& machine) {
+    App::DebuggerUi& D = A.dbg;
+    const neost::BeamPosition b = machine.beamPosition();
+    const theme::Palette& p = theme::palette();
+    ImGui::PushFont(A.monoFont, 0.0f);
+    if (!b.valid) {
+        ImGui::TextDisabled("Beam   no frame yet");
+    } else {
+        const neost::BeamZone z = neost::beamZone(b);
+        const ImVec4 col = z == neost::BeamZone::Display ? p.ok
+                         : z == neost::BeamZone::Horizontal ? p.info
+                         : z == neost::BeamZone::Vertical ? p.warn : p.dim;
+        if (b.hasCycle) ImGui::Text("Beam   line %3d  cycle %3d", b.line, b.cycle);
+        else            ImGui::Text("Beam   line %3d", b.line);
+        if (ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip)) {
+            if (b.hasCycle)
+                ImGui::SetTooltip("Where the video beam is in the frame: %d lines of %d CPU cycles\n"
+                                  "(512 at 50 Hz, 508 at 60 Hz, 224 in high resolution).\n"
+                                  "Display window: lines %d-%d, cycles %d-%d - nominal, without\n"
+                                  "border tricks. Line 0 is the vertical blank interrupt.",
+                                  b.linesPerFrame, b.cyclesPerLine, b.firstDisplayLine,
+                                  b.firstDisplayLine + b.displayLines - 1, b.deStart, b.deEnd - 1);
+            else
+                ImGui::SetTooltip("The line the machine has started (%d lines in this frame).\n"
+                                  "The cycle within the line is not shown on TT and Falcon:\n"
+                                  "part of their video timing is not measured yet.", b.linesPerFrame);
+        }
+        ImGui::TextColored(col, "       %s", neost::beamZoneName(z));
+        ImGui::Text("Frame  %s", grouped(int64_t(b.frames)).c_str());
+        theme::tooltip("Frames completed since the machine was started.");
+    }
+    const int64_t now = machine.sched.now();
+    ImGui::Text("Cycles %s", grouped(now).c_str());
+    theme::tooltip("Machine clock cycles at 8 MHz since the start. A CPU at 16 or 32 MHz runs\n"
+                   "2 or 4 of its own cycles in each.");
+    if (D.lastRun >= 0) ImGui::Text("Last   +%s", grouped(D.lastRun).c_str());
+    else                ImGui::TextDisabled("Last   -");
+    theme::tooltip("Cycles between the last two stops: one step, or the last run.");
+    ImGui::Text("Mark   +%s", grouped(now - D.mark).c_str());
+    theme::tooltip("Cycles since the mark. Reset it, run some code, read the cost here.");
+    ImGui::PopFont();
+    ImGui::SameLine();
+    if (ImGui::SmallButton("Reset##mark")) D.mark = now;
+    theme::tooltip("Set the mark at this cycle.");
+}
 
 // Sous le listing : points d'arrêt.
 static void drawBreakpointTool(App& A, Machine& machine, int aw, int& addrTooLong,
@@ -738,6 +799,7 @@ void drawDebugger(App& A, Machine& machine) {
     bool takeFocus = false;
     if (stop) {
         D.lastRun = D.stopClock >= 0 && clock >= D.stopClock ? clock - D.stopClock : -1;
+        if (D.stopClock < 0) D.mark = clock;   // premier arrêt : le repère part d'ici
         D.stopClock = clock;
         D.stopPc = pc;
         // Le PC est du code : s'il avait été lu comme une donnée en remontant, plus maintenant.
@@ -981,6 +1043,7 @@ void drawDebugger(App& A, Machine& machine) {
     const bool side = ImGui::GetContentRegionAvail().x > regsW + charW * 44;
     if (!side) {
         drawRegisters(A, cpu);
+        drawBeamAndCycles(A, machine);
     }
     const float viewH = std::max(em * 6, ImGui::GetContentRegionAvail().y - toolsH);
     if (ImGui::BeginChild("##disasm", ImVec2(side ? -regsW : 0.0f, viewH), ImGuiChildFlags_Borders,
@@ -1055,6 +1118,8 @@ void drawDebugger(App& A, Machine& machine) {
         ImGui::SameLine();
         if (ImGui::BeginChild("##regs", ImVec2(0, viewH))) {
             drawRegisters(A, cpu);
+            ImGui::Separator();
+            drawBeamAndCycles(A, machine);
         }
         ImGui::EndChild();
     }

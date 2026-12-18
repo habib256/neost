@@ -116,14 +116,15 @@ CASES = {
                            ["state condition-applied", "bp=1 bpcond=1", "bp=1 bpcond=0"], []),
     # Touches du débogueur : écran au premier plan, Espace, F7 et Tab vont à l'Atari ; à l'arrêt le
     # débogueur prend le focus, centre le PC, et les mêmes touches pilotent le pas à pas sans rien
-    # envoyer à l'Atari. Vérifié par debugger_checks.
+    # envoyer à l'Atari. Puis le ralenti (Ctrl+Alt+L) aller et retour. Vérifié par debugger_checks.
     "debugger-keys": (palette("debug layout") + ["wait 30", "stmargin", "wait 2", "click left", "wait 3",
                       "state screen-before", "key space", "wait 3", "key f7", "wait 3", "key tab", "wait 3",
                       "state screen-after", "key ctrl+alt+p", "wait 6", "state dbg-paused", "key space", "wait 4",
                       "key f8", "wait 4", "key shift+space", "wait 8", "key down", "wait 3", "key up", "wait 3",
-                      "key tab", "wait 3", "state dbg-keys", "key ctrl+alt+p", "wait 5"],
+                      "key tab", "wait 3", "state dbg-keys", "key ctrl+alt+l", "wait 4", "key ctrl+alt+l", "wait 4",
+                      "key ctrl+alt+p", "wait 5"],
                       ["[debugger] key Space or F7", "[debugger] key Ctrl+Space or F8", "[debugger] key Shift+Space",
-                       "[debugger] key Down", "[debugger] key Up", "[debugger] key Tab"],
+                       "[debugger] key Down", "[debugger] key Up", "[debugger] key Tab", "[speed] 10%", "[speed] 100%"],
                       []),
     # Symbole contenant « ## » : la ligne du désassembleur ne sert pas de libellé ImGui
     # (ImGui y masquerait la suite). Le symbole à $0 vaut pour toutes les lignes.

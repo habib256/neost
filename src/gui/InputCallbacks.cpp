@@ -168,6 +168,7 @@ void onKey(GLFWwindow*, int key, int scancode, int action, int mods) {
             case GLFW_KEY_N:
                 if (A.dbgPaused) A.dbgStepInstr = true;
                 return;
+            case GLFW_KEY_L: A.speedToggleReq = true; return;
             case GLFW_KEY_G:
                 if (!A.kiosk) A.mouseCaptureToggleReq = true;
                 return;

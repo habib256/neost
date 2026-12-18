@@ -26,6 +26,15 @@ Bureau :
   instruction exécutée. La disposition Debug donne au débogueur une colonne de toute la
   hauteur, registres à côté du listing ; points d'arrêt, surveillances et symboles se partagent
   une barre sous le listing. Le bandeau « Paused » ne vole plus le focus en apparaissant.
+- **Faisceau, cycles et ralenti dans le débogueur** (18 décembre 2026). Sous les registres :
+  ligne et cycle du faisceau dans la trame (512 cycles par ligne à 50 Hz, 508 à 60 Hz, 224 en
+  haute résolution), en couleur selon la zone (affichée, bordure gauche ou droite, bordure
+  haute ou basse), et le nombre de trames ; sur TT et Falcon la ligne seule. Compteur de
+  cycles total, cycles du dernier pas ou de la dernière exécution, et repère « Mark » remis à
+  zéro d'un bouton pour mesurer une portion de code. Lecture seule : les empreintes
+  `--arch-hash-every` d'un démarrage ST, TT et Falcon sont identiques avant et après.
+  Vitesses 1, 5 et 10 % ajoutées, son coupé sous 25 % ; Ctrl+Alt+L bascule entre 100 % et
+  la dernière autre vitesse.
 - **Paint editor** (18 décembre 2026). Dessin en mémoire sur ST et STE, ellipse, remplissage à
   motifs, texte, sélection et copie interne. Import de PNG, JPEG, BMP, Degas, NEOchrome et
   Spectrum 512 avec aperçu. Cadrage, réduction de palette et tramage réglables. Les imports

@@ -2924,6 +2924,14 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   suivante ; aller-retour molette et page exacts. Garde `neost-selftest` (`testDisasmNav`,
   EmuTOS exécuté sur ST et Falcon ; `testDebuggerLogic`) et parcours `debugger-keys` de
   `tools/run_gui_windows.py`.
+- **Faisceau et cycles dans le débogueur, ralenti (2026-12-18, `core/BeamPos.hpp`,
+  `Machine::beamPosition`)** : ligne et cycle de la grille de trame (même horloge que
+  `Shifter::beamPos`) ; 512/508/224 cycles par ligne, [D] Hatari `src/includes/video.h:47-48`
+  @ 36a8acf0 et [D] MiSTery `gstmcu/hdl/gstmcu.v:796-816` @ a00deb5 ; zone d'après la géométrie
+  nominale de la trame (bordures ouvertes non vues). TT et Falcon : ligne de la grille HBL
+  seule. Trames finies (compteur hors état), cycles à 8 MHz, dernier pas ou exécution, repère.
+  Aucun timing touché (empreintes identiques). Vitesses 1, 5, 10 % (`pacing::kMachineSpeeds`),
+  son muet sous `kMinAudibleSpeed` (25 %), Ctrl+Alt+L.
 - **Débogueur interactif — breakpoints, watchpoints, pas-à-pas, symboles (2026-07-11)** :
   réutilise le `Debugger` intégré de Moira (conteneur `Guards`). **Breakpoints PC**
   « break-before » (pré-check dans `Cpu68k::run`, coût nul si aucun ; skip-once à la

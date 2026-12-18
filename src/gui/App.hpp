@@ -421,6 +421,7 @@ struct App {
         int64_t  stopClock = -1;           // horloge (Scheduler::now) au dernier arrêt vu
         uint32_t stopPc = 0;
         int64_t  lastRun = -1;             // cycles entre les deux derniers arrêts (pas ou exécution)
+        int64_t  mark = 0;                 // horloge du repère (bouton Reset)
         std::array<uint32_t, 64> history{};   // PC des derniers arrêts : débuts sûrs pour remonter
         int      historyN = 0;
         float    wheelRest = 0.0f;         // reste de molette d'un trackpad
@@ -429,6 +430,9 @@ struct App {
         bool     machineStop = false;      // arrêt venu de la machine (point d'arrêt, NatFeats) : focus
         int      focusFrames = 0;          // trames restantes pour libérer le champ actif après un arrêt
     } dbg;
+    // Ralenti : Ctrl+Alt+L bascule entre 100 % et la dernière autre vitesse.
+    bool speedToggleReq = false;
+    int  lastOtherSpeed = 10;
 
     // ─── Ancrage (docking) ───────────────────────────────────────────────────
     // Les fenêtres de debug deviennent des ONGLETS d'une disposition persistante au

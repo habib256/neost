@@ -1453,7 +1453,37 @@ void Machine::beginFrame_() {
 // Finalisation d'une trame : rattrape les événements restants (CPU halté), décode les
 // lignes non encore rendues, puis re-rend spec512 si détecté. Idempotence : appelée une
 // fois quand frameEnd_ est atteint (ou à la fin d'un pas qui franchit la frontière).
+neost::BeamPosition Machine::beamPosition() const {
+    neost::BeamPosition b;
+    b.frames = framesDone_;
+    b.cyclesPerLine = cpl_;
+    b.linesPerFrame = lpf_;
+    b.firstDisplayLine = dispStart_;
+    b.displayLines = disp_;
+    b.valid = frameStartInit_ || frameInProgress_ || framesDone_ > 0;
+    if (!b.valid || cpl_ <= 0) return b;
+    if (machineType_ == MachineType::Tt || machineType_ == MachineType::Falcon) {
+        // Ligne commencée de la grille HBL (Falcon : longueurs du VIDEL). Entre deux trames,
+        // la suivante n'est pas encore amorcée : le faisceau est à sa ligne 0.
+        b.line = frameInProgress_ ? std::min(hblLine_, std::max(0, lpf_ - 1)) : 0;
+        return b;
+    }
+    // Même grille que Shifter::beamPos (horloge vive − début de trame). Hors trame
+    // (pause entre deux trames), l'horloge est au début de la suivante.
+    int64_t fc = sched.liveNow() - frameStart_;
+    if (!frameInProgress_ && fc >= frameCycles()) fc -= frameCycles();
+    if (fc < 0) fc = 0;
+    const Shifter::Geometry g = shifter.geometry();
+    b.hasCycle = true;
+    b.line = int(std::min<int64_t>(fc / cpl_, std::max(0, lpf_ - 1)));
+    b.cycle = int(fc % cpl_);
+    b.deStart = g.lineStartCycle;
+    b.deEnd = g.lineEndCycle;
+    return b;
+}
+
 void Machine::finalizeFrame_() {
+    ++framesDone_;   // compteur du débogueur, hors état et hors timing
     if (sched.now() < frameEnd_) sched.syncTo(frameEnd_);
     if (bus.crossbar) {
         // Trame audio du Falcon : contiguë à la précédente, jusqu'à la fin de celle-ci.

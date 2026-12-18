@@ -16,6 +16,7 @@
 #include <string>
 #include <vector>
 
+#include "core/BeamPos.hpp"
 #include "core/Bus.hpp"
 #include "core/Cpu68k.hpp"
 #include "core/NatFeats.hpp"
@@ -435,6 +436,8 @@ public:
     // Motif (en anglais, pour l'interface) du dernier refus d'en-tête ; vide si accepté.
     const std::string& lastStateError() const { return lastStateError_; }
     bool frameInProgress() const { return frameInProgress_; }   // trame commencée et pas finie (débogueur)
+    // Débogueur : position du faisceau et trames finies, en lecture seule (core/BeamPos.hpp).
+    neost::BeamPosition beamPosition() const;
     // Arrêt du débogueur : point d'arrêt ou de surveillance du 68000/68030, ou point
     // d'arrêt du DSP56001 (Falcon). La trame en cours reste résumable dans les deux cas.
     bool debugBreakHit() const { return cpu.breakpointHit() || (bus.dsp && dsp.breakHit()); }
@@ -871,6 +874,7 @@ private:
     bool canLoadNow_();              // faux : garée sans abandon sur place (web, cf. loadState)
     int  rolledFrames_  = 0;  // trames closes en cours d'instruction pendant ce runFrame (hors état)
     int  lastRunFrames_ = 0;  // cf. lastRunFrames() (hors état)
+    uint64_t framesDone_ = 0; // trames finalisées depuis la création (débogueur, hors état)
     void serializeState(StateArchive& ar, bool hostFiles = true);
     bool stateFormatOk_(const uint8_t* data, std::size_t n);
     bool stateMatchesSession_(const uint8_t* data, std::size_t n);

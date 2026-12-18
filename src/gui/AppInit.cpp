@@ -194,7 +194,7 @@ static int parseCommandLine(Workstation& ws, App& A, int argc, char** argv,
                 "                        C:\\ATABOOT.TTP), like neost-headless --auto\n"
                 "  --no-config           built-in defaults: neost.cfg is neither read nor written\n"
                 "                        (harness use)\n"
-                "  --speed PERCENT       whole-machine pace: 25, 50, 75, 100, 150, 200 or 400\n"
+                "  --speed PERCENT       whole-machine pace: 1, 5, 10, 25, 50, 75, 100, 150, 200 or 400\n"
                 "  --shot PATH           dump the ST framebuffer as PPM before that exit\n"
                 "  --shot-window P N C   dump the RENDERED WINDOW as PPM (P00000.ppm...),\n"
                 "                        C frames from emulated frame N (display debugging)\n"

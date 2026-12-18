@@ -268,6 +268,17 @@ static void toggleDesktopPause(App& A) {
 
 static void pollHotkeys(App& A) {
     if (std::exchange(A.pauseToggleReq, false)) toggleDesktopPause(A);
+    // Ralenti : 100 % ↔ la dernière autre vitesse choisie (10 % au départ).
+    if (A.machineSpeed != 100) A.lastOtherSpeed = A.machineSpeed;
+    if (std::exchange(A.speedToggleReq, false)) {
+        A.machineSpeed = A.machineSpeed == 100 ? A.lastOtherSpeed : 100;
+        A.emuNext = std::chrono::steady_clock::now();
+        char msg[48];
+        std::snprintf(msg, sizeof msg, "Speed %d %%", A.machineSpeed);
+        A.stateMsg = msg;
+        A.stateMsgFrames = 120;
+        if (neost::log::verbose()) std::fprintf(stderr, "[speed] %d%%\n", A.machineSpeed);
+    }
     Config& cfg = A.cfg;
     GLFWwindow* const window = A.window;
     // Sortie KIOSK. Deux moyens, toujours disponibles (sans menu ni bordure) :
@@ -1335,7 +1346,8 @@ static void drawToolbar(App& A, Frame& F) {
         ImGui::EndCombo();
     }
     if (ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip))
-        ImGui::SetTooltip("Speed of the whole machine, including peripherals");
+        ImGui::SetTooltip("Speed of the whole machine, including peripherals.\n"
+                          "Below 25%% the sound is muted. Ctrl+Alt+L: 100%% or the last other speed.");
     ImGui::SameLine();
 
     static float volBeforeMute = 1.0f;

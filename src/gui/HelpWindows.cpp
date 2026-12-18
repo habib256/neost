@@ -28,6 +28,7 @@ void drawShortcutsWindow(App& A) {
         {"Machine", "Ctrl+Alt+S", "take a picture of the screen"},
         {"Machine", "Ctrl+Alt+V", "start or stop recording a video"},
         {"Machine", "Ctrl+Alt+N", "next instruction, while paused"},
+        {"Machine", "Ctrl+Alt+L", "slow motion: switch between 100% and the last other speed (10% at first)"},
         {"Screen and mouse", "Alt+Enter", "full screen"},
         {"Screen and mouse", "Click", "on the Atari's screen: give it the mouse"},
         {"Screen and mouse", "Middle click", "take the mouse back, or give it to the Atari"},
