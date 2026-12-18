@@ -278,6 +278,13 @@
     #status.ok { color: var(--accent2); }
     /* Téléchargements en cours (fichiers de la page, cf. neostFiles) : hors de l'écran du ST. */
     #netStatus { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+    /* NeoST Workstation : progression du démarrage, arrêt propre (hors de l'écran du ST). */
+    #wsBar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 6px;
+             font-size: 0.8rem; color: var(--muted); }
+    #wsBar[hidden] { display: none; }
+    #wsText { color: var(--text); }
+    #wsProgress { width: 10rem; height: 0.7rem; }
+    #wsProgress[hidden] { display: none; }
     .badge {
       font-size: 0.72rem; color: var(--text); background: var(--panel2);
       border: 1px solid var(--border); border-radius: 999px; padding: 0.15rem 0.6rem;
@@ -403,6 +410,17 @@
       <button class="iconbtn" id="btnEnableAudio" hidden>Enable sound</button>
       <button class="iconbtn" id="btnMouseCapture" aria-pressed="false" disabled>Use Atari mouse</button>
       <button class="iconbtn" id="btnFullscreen" title="Full screen with Atari mouse control (Esc to return)">⛶ Full screen</button>
+    </div>
+    <div id="wsBar" role="status" hidden>
+      <span id="wsText"></span>
+      <progress id="wsProgress" max="4" value="0" hidden></progress>
+      <span id="wsHint"></span>
+      <button class="iconbtn" id="btnWsShutdown" title="Ask XaAES to halt the system, as Ctrl+Alt+H then OK would: FreeMiNT closes its programs, writes its disk and powers the machine off" disabled>Shut down Workstation</button>
+      <button class="iconbtn" id="btnWsRetry" hidden>Try again</button>
+      <button class="iconbtn" id="btnWsWait" hidden>Keep waiting</button>
+      <button class="iconbtn" id="btnWsCancel" hidden>Cancel</button>
+      <button class="iconbtn" id="btnWsStart" hidden>Start again</button>
+      <label title="Run the boot as fast as this browser can, sound off, up to the desktop. A key or a click returns to real speed."><input type="checkbox" id="wsFast"> Fast start</label>
     </div>
   </div>
 
@@ -615,7 +633,7 @@
       <li><b>Drag and drop</b>: drop a <code>.st</code> / <code>.msa</code> / <code>.dim</code> / <code>.stt</code> / <code>.stx</code> / <code>.ipf</code> image onto the screen to <b>insert</b> it in A: without a reset — that is how you swap to "disk 2" mid-game. Hold <kbd>Shift</kbd> while dropping to mount it <b>and reboot</b>.</li>
       <li><b>Your floppies</b>: with <b>Keep my floppies in this browser</b> ticked (the default), the floppies you load or drop, and what the ST writes to them (saved games…), are saved in this browser and come back in A: and B: at the next visit. Nothing is uploaded. <b>Forget this floppy</b> ejects the one selected in the list and erases it; unticking the box erases them all (do it on a shared computer). The browser may refuse the storage (full, private window): the page then says so. <b>⤓ Download A:</b> saves the floppy in A: with its writes (for <code>.stx</code>/<code>.ipf</code>, which are never rewritten, it saves the <code>.wd1772</code> file that holds the writes — Hatari reads it too).</li>
       <li><b>Hard disk (GEMDOS)</b>: <b>Folder as C:…</b> and <b>Folder as D:…</b> copy a folder of your computer into the page and show it to the ST as a hard disk — tools on C:, your work on D:, for example. <b>Empty D:</b> gives a blank D:. <b>Start at boot</b> names a program the desktop launches at each boot (<code>C:\DEVPAC\DEVPAC.PRG</code>). Each change reboots the ST. Nothing is uploaded. With <b>Keep C:/D: in this browser</b> ticked, the drives and the Start at boot program are saved in this browser and come back at the next visit; untick it on a shared computer, which also erases them. <b>⤓ Download C:/D: (.zip)</b> saves them, with what the ST wrote, as a file of your own; <b>Load .zip…</b> brings such an archive back. A teacher can also give a link that sets everything up: <code>index.html?machine=st&amp;mem=1m&amp;mono=1&amp;hd=course.zip&amp;boot=C:\DEVPAC\DEVPAC.PRG</code> loads <code>course.zip</code> (served next to the page, with <code>C/</code> and <code>D/</code> folders) and starts the program. If this browser kept a drive that the archive also fills, the page asks which copy to use. Pages that embed NeoST can do the same from JavaScript (README, "GEMDOS drives for pages embedding NeoST").</li>
-      <li><b>NeoST Workstation 800x600 Ocean</b> boots FreeMiNT, XaAES and TeraDesk on a temporary disk. No files are uploaded.</li>
+      <li><b>NeoST Workstation 800x600 Ocean</b> boots FreeMiNT, XaAES and TeraDesk on a temporary disk. No files are uploaded. The bar under the screen shows the boot steps; with <b>Fast start</b> ticked (the default) the boot runs as fast as the browser can, sound off, up to the desktop, and a key or a click returns to real speed. <b>Shut down Workstation</b> asks XaAES to halt the system (Ctrl+Alt+H, then OK), and <b>Start again</b> powers it back on. Closing or reloading the tab cannot wait for FreeMiNT: the browser only asks, and the disk of this page starts afresh at the next visit anyway.</li>
       <li><b>Model</b>: the Atari as it was sold — 520 ST, 1040 ST, Mega ST, 520 STE, 1040 STE, Mega STE, TT030, Falcon 030, Falcon030 + DFB1 (50 MHz, 64 MB of local RAM), and Falcon 040: a Falcon030 with a generic 68040 at 32 MHz and 64 MB of fast RAM. Each model sets the machine, the RAM, the processor and the monitor it came with, and reloads the page (<code>?profile=falcon040</code> in a link does the same). Choosing a different machine under <b>More settings → Machine</b> restarts it with the ROM for that machine.</li>
       <li><b>Machine &amp; RAM</b>: fixed when the machine is built → changing them reloads the page (URL parameters <code>?machine=</code> and <code>?mem=</code>, shareable). The TT030 and the Falcon030 start on EmuTOS 512 KB, and the Falcon030 has a monitor choice (<code>?monitor=vga|rgb|tv</code>; monochrome is the Screen button). You are asked first when a floppy of yours is in use.</li>
       <li><b>Sound</b>: the first click or key press anywhere on the page unlocks audio, including the built-in General MIDI synth. Its sound bank (6 MB) downloads the first time a program sends MIDI: notes played before it arrives are not heard.</li>
@@ -694,6 +712,87 @@
       session.leaving = true;
       return true;
     }
+    // ===== NeoST Workstation : progression du démarrage et arrêt propre ===========
+    // Le cœur suit le démarrage et l'arrêt (src/WorkstationBoot.hpp, commun au bureau) et
+    // prévient la page à chaque changement (window.neostWsState). Démarrage accéléré : choix
+    // « Fast start » (neost.wsFastBoot, oui par défaut). Fermer ou recharger l'onglet ne peut
+    // PAS attendre l'arrêt de FreeMiNT (beforeunload ne fait que demander) : le disque Ocean
+    // de la page est perdu au rechargement de toute façon, l'arrêt sert à finir proprement.
+    var ws = { state: null };
+    var WS_STEPS = ['', 'Starting EmuTOS', 'Loading FreeMiNT', 'Starting XaAES', 'Opening the desktop'];
+    function wsShow(id, on) { document.getElementById(id).hidden = !on; }
+    window.neostWsState = function (st) {
+      var prev = ws.state;
+      ws.state = st;
+      document.getElementById('wsBar').hidden = false;
+      var text = '', hint = '', P = st.shutdown;   // Phase : 0 Idle, 1 Keys, 2 Alert, 3 Confirm, 4 Waiting, 5 NoAlert, 6 NoAnswer
+      var booting = st.step > 0, shutting = P >= 1 && P <= 4, stuck = P === 5 || P === 6;
+      if (st.poweredOff) {
+        text = 'NeoST Workstation is shut down';
+        hint = st.clean ? 'FreeMiNT has finished and written its disk (in this page: a reload still starts from the original disk).'
+                        : 'FreeMiNT powered the machine off.';
+      } else if (shutting) {
+        text = 'Shutting down NeoST Workstation...';
+        hint = P === 4 ? 'FreeMiNT is closing its programs and writing its disk.' : 'Asking XaAES to halt the system.';
+      } else if (stuck) {
+        text = 'Workstation did not shut down';
+        hint = P === 5 ? 'XaAES did not show its Halt System question: look at the Atari screen, another dialog may be open.'
+                       : 'FreeMiNT has not finished after 30 seconds: a program may be waiting for an answer on the Atari screen.';
+      } else if (booting) {
+        text = 'Starting NeoST Workstation... ' + WS_STEPS[st.step] + ' (' + st.step + '/' + st.steps + ')';
+        hint = st.fast ? 'Fast start, sound off. A key or a click returns to real speed.'
+                       : 'The desktop appears in about half a minute.';
+      } else if (st.stage === 'ready') {
+        text = 'NeoST Workstation is ready';
+        hint = 'Before you close this tab, use Shut down Workstation.';
+      } else if (st.stage === 'no desktop seen') {
+        text = 'NeoST Workstation: no desktop seen';
+        hint = 'Real speed. Look at the Atari screen.';
+      }
+      document.getElementById('wsText').textContent = text;
+      document.getElementById('wsHint').textContent = hint;
+      var bar = document.getElementById('wsProgress');
+      bar.hidden = !booting || st.poweredOff;
+      bar.max = st.steps; bar.value = st.step;
+      var sd = document.getElementById('btnWsShutdown');
+      sd.hidden = st.poweredOff;
+      sd.disabled = !st.xaaes || shutting || stuck;
+      sd.title = st.xaaes ? sd.title.replace(/^Available once XaAES has started\. /, '')
+                          : 'Available once XaAES has started. ' + sd.title.replace(/^Available once XaAES has started\. /, '');
+      wsShow('btnWsRetry', P === 5);
+      wsShow('btnWsWait', P === 6);
+      wsShow('btnWsCancel', stuck);
+      wsShow('btnWsStart', st.poweredOff);
+      if (!prev || prev.step !== st.step || prev.shutdown !== st.shutdown || prev.poweredOff !== st.poweredOff)
+        console.log('[web] workstation: ' + (text || st.stage) + (hint ? ' — ' + hint : ''));
+    };
+    (function () {
+      var box = document.getElementById('wsFast');
+      try { box.checked = localStorage.getItem('neost.wsFastBoot') !== '0'; } catch (e) { box.checked = true; }
+      // Le cœur relit neost.wsFastBoot dans main(), avant la première trame.
+      box.addEventListener('change', function () {
+        try { localStorage.setItem('neost.wsFastBoot', box.checked ? '1' : '0'); } catch (e) {}
+        if (ready) Module.ccall('neost_ws_set_fast', null, ['number'], [box.checked ? 1 : 0]);
+        focusScreen();
+      });
+      document.getElementById('btnWsShutdown').addEventListener('click', function () {
+        if (!ready) return;
+        var r = Module.ccall('neost_ws_shutdown', 'number', [], []);
+        if (r === 0) Module.setStatus('The Workstation is still starting. Shut it down once its desktop is up.');
+        focusScreen();
+      });
+      [['btnWsCancel', 0], ['btnWsRetry', 1], ['btnWsWait', 2]].forEach(function (b) {
+        document.getElementById(b[0]).addEventListener('click', function () {
+          if (ready) Module.ccall('neost_ws_shutdown_answer', null, ['number'], [b[1]]);
+          focusScreen();
+        });
+      });
+      document.getElementById('btnWsStart').addEventListener('click', function () {
+        if (ready) Module.ccall('neost_ws_restart', null, [], []);
+        focusScreen();
+      });
+    })();
+
     var monoOn = false;
     var joyOn = false;
     var zoomOn = true;    // doit refléter g_autoZoom de main_web.cpp (ON par défaut)

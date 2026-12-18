@@ -67,6 +67,8 @@
 //    fdkeep   : disquettes déposées gardées dans IndexedDB : copie de diskA.st déposée, écrite
 //               par le ST (A:\RESULT.TXT), remise dans A: après rechargement avec son écriture ;
 //               stockage plein (simulé) signalé ; « Forget this floppy » ; case décochée ;
+//    wsboot (sur demande) : Workstation Ocean, temps jusqu'au bureau à 100 % puis accéléré,
+//               bandeau, arrêt propre jusqu'à l'extinction, Start again, touche = rythme réel ;
 //    statedisk : état autonome — une disquette déposée revient d'un .state après un
 //               rechargement de la page, avec son contenu ; un .state nu reste accepté ;
 //    touch    : souris, joystick et clavier tactiles par de vrais événements tactiles
@@ -1510,6 +1512,57 @@ async function main() {
       await cdp.ev("(() => { const b = document.getElementById('fdKeep'); b.checked = false; b.dispatchEvent(new Event('change')); return 1; })()");
       check(await waitTrue("document.getElementById('fdKeepInfo').textContent === 'Erased from this browser.'", 5000) === true,
             'Kept floppies: unticking the option erases the base');
+    }
+    if (only.includes('wsboot')) {
+      // NeoST Workstation dans la page : démarrage à 100 % puis accéléré (temps jusqu'au
+      // bureau, lus au journal du cœur), bandeau, arrêt propre mené à son terme, redémarrage,
+      // retour au rythme réel à la première touche.
+      const boot = async (fast) => {
+        await loadPage(cdp, base, '?profile=ws-ocean', { storage: { 'neost.wsFastBoot': fast ? '1' : '0' } });
+        const t0 = Date.now();
+        let seen = '', shot = false;
+        while (Date.now() - t0 < 420000) {
+          const t = await cdp.ev("document.getElementById('wsText').textContent + ' | ' + document.getElementById('wsHint').textContent");
+          if (/\(2\/4\)|\(3\/4\)/.test(t) && !shot && fast) { shot = true; seen = t; await pageShot('wsboot-1-banner'); }
+          if (!seen && /Starting NeoST Workstation/.test(t)) seen = t;
+          if (cdp.logs.some((l) => /desktop ready at frame/.test(l))) break;
+          await sleep(500);
+        }
+        const line = cdp.logs.find((l) => /desktop ready at frame/.test(l)) || '';
+        const m = /at frame (\d+): ([\d.]+) s emulated, ([\d.]+) s real/.exec(line);
+        console.log(`[web-jspi] wsboot ${fast ? 'fast' : '100 %'}: ${line} ; banner "${seen}"`);
+        return m ? { frames: +m[1], emulated: +m[2], real: +m[3], banner: seen } : null;
+      };
+      const slow = await boot(false);
+      const fast = await boot(true);
+      check(!!slow && !!fast, 'Workstation: desktop reached at real speed and with fast start');
+      if (slow && fast)
+        console.log(`[web-jspi] wsboot: to the desktop ${slow.real.toFixed(1)} s at 100 %, ${fast.real.toFixed(1)} s fast ` +
+                    `(${slow.frames} / ${fast.frames} frames)`);
+      check(!!fast && /^Starting NeoST Workstation\.\.\. (Loading FreeMiNT|Starting XaAES) \([23]\/4\) \| Fast start, sound off/.test(fast.banner),
+            'Workstation: the page shows the boot progress');
+      await sleep(1500);
+      await pageShot('wsboot-2-ready');
+      check(await cdp.ev("document.getElementById('wsText').textContent === 'NeoST Workstation is ready' && !document.getElementById('btnWsShutdown').disabled"),
+            'Workstation: ready, Shut down Workstation enabled');
+      await cdp.ev("document.getElementById('btnWsShutdown').click(), 1");
+      const done = await waitLog(/FreeMiNT shut down cleanly in/, 60000);
+      console.log(`[web-jspi] wsboot: ${done}`);
+      await sleep(500);
+      const off = await cdp.ev("[document.getElementById('wsText').textContent, document.getElementById('btnWsStart').hidden, document.getElementById('btnWsShutdown').hidden]");
+      await pageShot('wsboot-3-shut-down');
+      check(!!done && off[0] === 'NeoST Workstation is shut down' && off[1] === false && off[2] === true,
+            'Workstation: clean shutdown through XaAES, machine powered off, Start again offered');
+      // Plus aucune trame tant qu'elle est éteinte.
+      check(await cdp.ev("Module._neost_web_step_due(performance.now() + 1e6) === 0"), 'Workstation: no frame runs while powered off');
+      cdp.logs.length = 0;
+      await cdp.ev("document.getElementById('btnWsStart').click(), 1");
+      const again = await waitLog(/\[workstation\] boot: fast boot/, 5000);
+      await sleep(3000);
+      await cdp.ev("Module.ccall('neost_key_event', null, ['number', 'number'], [0x2A, 1]), Module.ccall('neost_key_event', null, ['number', 'number'], [0x2A, 0]), 1");
+      const real = await waitLog(/real speed from [\d.]+ s \(key or click\)/, 5000);
+      console.log(`[web-jspi] wsboot: start again -> ${again} ; key -> ${real}`);
+      check(!!again && !!real, 'Workstation: Start again boots fast; a key returns to real speed');
     }
     if (want('hdkeep')) {
       // C:/D: gardés dans IndexedDB (web/shell.html, « C: et D: gardés dans le navigateur ») :

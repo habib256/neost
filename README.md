@@ -179,7 +179,9 @@ check it if a European demo looks torn.
   picks a Workstation installed elsewhere. The packaged disk is the full profile, with the
   TOSWIN2 terminal, bash and the FreeMiNT tools, as the web page's FreeMiNT disk;
   `python3 tools/workstation.py install` builds the same disk from the source tree
-  (Python 3.10+, mtools). The Web version runs Ocean at 800 × 600 on a temporary disk.
+  (Python 3.10+, mtools). The Web version runs Ocean at 800 × 600 on a temporary disk, with
+  the same fast start to the desktop, boot steps under the screen and **Shut down
+  Workstation** button.
 - **Real operating systems are the judges** on the TT and the Falcon: FreeMiNT 1.19 with
   memory protection, XaAES and TeraDesk on both; the HDDRIVER 13.02 demo scanning SCSI
   and IDE; NetBSD 11.1 up to its installer and a shell on the TT. From the source tree,

@@ -46,6 +46,7 @@
 #include "io/JoystickInput.hpp"
 #include "util/MouseScale.hpp"
 #include "util/TouchHold.hpp"
+#include "WorkstationBoot.hpp"
 
 namespace {
 
@@ -128,6 +129,130 @@ void touchFrameDone() {
         g_machine->mouseEvent(0, 0, touchLeft(), touchRight());
     g_padHold[0].frameDone();
     g_padHold[1].frameDone();
+}
+
+// --- NeoST Workstation dans la page : démarrage accéléré et arrêt propre ----------
+// Le suivi (étapes EmuTOS → FreeMiNT → XaAES → bureau) et la séquence d'arrêt sont ceux
+// du bureau (src/WorkstationBoot.hpp, sources et grades). Seul le RYTHME change : la page
+// enchaîne les trames dues sans attendre l'horloge (neost_jspi_start_loop, Module.neostFast),
+// une par tâche, et le son est produit comme à 100 % puis jeté au lieu d'être mis en file.
+// La page est prévenue de chaque changement (window.neostWsState) et affiche la progression.
+struct WebWorkstation {
+    neost::WorkstationBoot boot;
+    neost::WorkstationShutdown shutdown;
+    bool fastWanted = true;     // réglage « Fast start » de la page (neost_ws_set_fast)
+    bool fast = false;          // démarrage accéléré en cours
+    bool userInput = false;     // touche ou clic pendant le démarrage : retour au rythme réel
+    bool poweredOff = false;    // FreeMiNT a éteint la machine (NF_SHUTDOWN)
+    bool clean = false;         // … après une demande de la page
+    double t0 = 0.0, shutT0 = 0.0;   // horloge de la page (ms) : début du démarrage, de l'arrêt
+} g_ws;
+
+bool wsGuestUp() {
+    return g_workstation && !g_ws.poweredOff && g_ws.boot.stage() != neost::WorkstationBoot::Stage::EmuTos;
+}
+bool wsXaaesUp() { return wsGuestUp() && g_ws.boot.stage() != neost::WorkstationBoot::Stage::FreeMint; }
+
+// Prévient la page : étape (0 = hors démarrage), libellé, accéléré, phase d'arrêt, éteinte.
+void wsNotify() {
+    if (!g_workstation) return;
+    EM_ASM({
+        Module.neostFast = !!$2;
+        if (window.neostWsState)
+            window.neostWsState({ step: $0, stage: UTF8ToString($1), fast: !!$2, shutdown: $3,
+                                  poweredOff: !!$4, clean: !!$5, xaaes: !!$6, steps: $7 });
+    }, g_ws.boot.step(), neost::WorkstationBoot::label(g_ws.boot.stage()), g_ws.fast ? 1 : 0,
+       int(g_ws.shutdown.phase()), g_ws.poweredOff ? 1 : 0, g_ws.clean ? 1 : 0, wsXaaesUp() ? 1 : 0,
+       neost::WorkstationBoot::kSteps);
+}
+
+void wsSetFast(bool on, const char* why) {
+    if (g_ws.fast == on) return;
+    g_ws.fast = on;
+    if (!on) std::fprintf(stderr, "[workstation] real speed from %.1f s (%s)\n",
+                          (emscripten_get_now() - g_ws.t0) / 1000.0, why);
+    wsNotify();
+}
+
+// Mise sous tension ou reset d'une Workstation : le suivi repart d'EmuTOS.
+void wsBootBegin() {
+    if (!g_workstation || !g_machine) return;
+    g_ws.boot.start(*g_machine);
+    g_ws.shutdown.cancel();
+    g_ws.poweredOff = g_ws.clean = false;
+    g_ws.userInput = false;
+    g_ws.fast = g_ws.fastWanted;
+    g_ws.t0 = emscripten_get_now();
+    std::fprintf(stderr, "[workstation] boot: %s\n",
+                 g_ws.fast ? "fast boot to the desktop, sound off until it is ready" : "real speed (fast boot off)");
+    wsNotify();
+}
+
+// Touche ou clic de l'utilisateur : la main revient au rythme réel tout de suite.
+void wsUserInput() {
+    if (g_ws.fast) {
+        g_ws.userInput = true;
+        wsSetFast(false, "key or click");
+    }
+}
+
+void wsBeforeFrame() {
+    if (g_workstation && g_ws.shutdown.active()) g_ws.shutdown.beforeFrame(*g_machine);
+}
+
+void wsAfterFrame() {
+    if (!g_workstation) return;
+    using Stage = neost::WorkstationBoot::Stage;
+    using Phase = neost::WorkstationShutdown::Phase;
+    const double realS = (emscripten_get_now() - g_ws.t0) / 1000.0;
+    if (g_ws.boot.onFrame(*g_machine)) {
+        const Stage st = g_ws.boot.stage();
+        if (st == Stage::Ready) {
+            std::fprintf(stderr, "[workstation] desktop ready at frame %ld: %.1f s emulated, %.1f s real%s\n",
+                         g_ws.boot.frames(), g_ws.boot.seconds(), realS, g_ws.fast ? " (fast boot)" : "");
+            g_ws.fast = false;
+        } else if (st == Stage::GaveUp) {
+            std::fprintf(stderr, "[workstation] no desktop seen after %.0f s emulated: real speed\n",
+                         g_ws.boot.seconds());
+            g_ws.fast = false;
+        } else {
+            std::fprintf(stderr, "[workstation] boot stage: %s (frame %ld, %.1f s real)\n",
+                         neost::WorkstationBoot::label(st), g_ws.boot.frames(), realS);
+        }
+        wsNotify();
+    }
+    if (g_ws.shutdown.active()) {
+        const Phase before = g_ws.shutdown.phase();
+        g_ws.shutdown.afterFrame(*g_machine);
+        const Phase now = g_ws.shutdown.phase();
+        if (now != before) {
+            if (now == Phase::Confirm)
+                std::fprintf(stderr, "[workstation] shutdown: XaAES asks to halt, answering OK\n");
+            else if (now == Phase::NoAlert)
+                std::fprintf(stderr, "[workstation] shutdown: no Halt System alert from XaAES\n");
+            else if (now == Phase::NoAnswer)
+                std::fprintf(stderr, "[workstation] shutdown: FreeMiNT did not finish in %.0f s\n",
+                             neost::WorkstationShutdown::kAnswerSeconds);
+            wsNotify();
+        }
+    }
+    // FreeMiNT a fini (NF_SHUTDOWN) : la machine reste là, éteinte ; la boucle ne joue plus
+    // de trame jusqu'à « Start again » (neost_ws_restart).
+    if (g_machine->nf.exiting) {
+        const bool asked = g_ws.shutdown.active() || g_ws.shutdown.stuck();
+        g_machine->nf.exiting = false;
+        g_ws.poweredOff = true;
+        g_ws.clean = asked;
+        g_ws.fast = false;
+        g_ws.boot.stop();
+        g_ws.shutdown.cancel();
+        if (asked)
+            std::fprintf(stderr, "[workstation] FreeMiNT shut down cleanly in %.1f s; machine powered off\n",
+                         (emscripten_get_now() - g_ws.shutT0) / 1000.0);
+        else
+            std::fprintf(stderr, "[workstation] FreeMiNT powered the machine off\n");
+        wsNotify();
+    }
 }
 
 // Remplace l'état de la machine (état rechargé, retour arrière, reset) sans changer ce que
@@ -437,6 +562,7 @@ void onKey(GLFWwindow* w, int key, int /*scancode*/, int action, int mods) {
         }
     }
     const uint8_t sc = neost::stkeys::scancodeFor(key, 0);
+    if (sc && action == GLFW_PRESS) wsUserInput();
     if (sc) g_machine->keyEvent(sc, action == GLFW_PRESS);
 }
 
@@ -447,6 +573,7 @@ void onMouseButton(GLFWwindow* w, int button, int action, int /*mods*/) {
         return;
     }
     if (!g_mouseCaptured) return;
+    if (action == GLFW_PRESS) wsUserInput();
     const bool l = glfwGetMouseButton(w, GLFW_MOUSE_BUTTON_LEFT)  == GLFW_PRESS;
     const bool r = glfwGetMouseButton(w, GLFW_MOUSE_BUTTON_RIGHT) == GLFW_PRESS;
     g_machine->mouseEvent(0, 0, l, r);
@@ -491,6 +618,12 @@ void produceAudioFrame() {
     if (!st) return;
 
     g_midiSynth.render(st, n, m.sched.now() - fc, fc);
+
+    // Démarrage accéléré de la Workstation : le son est produit comme à 100 % (même chaîne,
+    // même consommation des écritures horodatées), puis jeté : mis en file, il remplirait la
+    // file de la page plus vite qu'elle ne se vide, et le retard resterait après le bureau.
+    // Le volume passe à 0 pour que la rampe reparte du silence au retour du rythme réel.
+    if (g_ws.fast) { g_pacer.applyMasterVolume(st, n, 0.0f); return; }
 
     // Volume maître en RAMPE sur le bloc (un saut poserait une marche par bloc :
     // clic audible au mute et « zipper » en glissant le curseur), puis clamp.
@@ -608,6 +741,7 @@ void warmBoot() {
     // Un doigt encore posé (bouton, touche) est rendu à l'IKBD après son reset.
     keepingHeldInput([] { g_machine->reset(); return 0; });
     configureMegaCpu(*g_machine);
+    wsBootBegin();
 }
 
 void coldBoot() {
@@ -624,6 +758,7 @@ void coldBoot() {
     g_midiSynth.panic();
     keepingHeldInput([] { g_machine->hardReset(); return 0; });
     configureMegaCpu(*g_machine);
+    wsBootBegin();
 }
 
 void presentFrame();
@@ -687,8 +822,18 @@ int runDueFrames() {
     // Boucle JSPI (g_stepFrames) : une trame par tour, la page enchaîne les suivantes dans
     // des tâches séparées tant qu'elles sont dues (neost_web_step_due) ; cf. runStep.
     const double nowMs = emscripten_get_now();
+    // Workstation éteinte par FreeMiNT : plus rien ne tourne jusqu'à « Start again ».
+    if (g_ws.poweredOff) return 0;
+    // Démarrage accéléré : la trame est toujours due (la page enchaîne les tâches tant que
+    // Module.neostFast le dit) ; au retour au rythme réel, l'horloge repart de maintenant.
+    static bool wasFast = false;
+    if (g_ws.fast || wasFast) g_framePacer.resync(nowMs);
+    wasFast = g_ws.fast;
     auto one = [] {
+        if (g_ws.poweredOff) return g_machine->frameCycles();   // éteinte au cours de ce tour
+        wsBeforeFrame();
         g_machine->runFrame();
+        wsAfterFrame();
         touchFrameDone();
         // Instruction garée déroulée (ordre de la page reçu pendant un blit HOG) :
         // l'état est celui d'une instruction coupée, l'ordre différé le remplace.
@@ -799,8 +944,15 @@ EM_JS(void, neost_jspi_start_loop, (), {
     // débit de son (docs/PERFORMANCE.md § 10).
     const chain = new MessageChannel();
     chain.port1.onmessage = () => { chained = false; turn(); };
+    // Démarrage accéléré de la Workstation (Module.neostFast, posé par wsNotify) : chaque
+    // trame est due, les tâches s'enchaînent sans attendre l'horloge. Garde : pas plus de
+    // 100 ms sans tour rAF, pour que l'onglet affiche et reçoive les entrées (une touche
+    // ou un clic rend le rythme réel).
+    let rafAt = performance.now();
     function next() {
-        if (!chained && !dead && !Module.neostHalted && Module._neost_web_step_due(performance.now())) {
+        const now = performance.now();
+        if (Module.neostFast && now - rafAt > 100) return;
+        if (!chained && !dead && !Module.neostHalted && Module._neost_web_step_due(now)) {
             chained = true;
             chain.port2.postMessage(0);
         }
@@ -808,6 +960,7 @@ EM_JS(void, neost_jspi_start_loop, (), {
     Module.neostShowDue = true;
     function frame() {
         requestAnimationFrame(frame);
+        rafAt = performance.now();
         Module.neostShowDue = true;   // une image peut être affichée : le prochain tour la téléverse
         if (dead || Module.neostHalted) return;
         if (busy) {
@@ -959,6 +1112,8 @@ EMSCRIPTEN_KEEPALIVE void neost_web_tick() {
 // la suspension) : comme la fin du lambda de runDueFrames puis presentFrame. Le retour
 // arrière ne prend pas d'instantané d'une instruction garée (Rewind::onFrame l'ignore).
 EMSCRIPTEN_KEEPALIVE void neost_web_parked_frame() {
+    wsAfterFrame();
+    wsBeforeFrame();
     touchFrameDone();
     produceAudioFrame();
     g_framePacer.advance(g_machine->frameCycles());
@@ -968,7 +1123,8 @@ EMSCRIPTEN_KEEPALIVE void neost_web_parked_frame() {
 // Boucle JSPI : la trame suivante est-elle déjà due ? La page enchaîne alors un tour
 // dans une nouvelle tâche (cf. neost_jspi_start_loop). Sans effet sur la cadence.
 EMSCRIPTEN_KEEPALIVE int neost_web_step_due(double nowMs) {
-    return g_framePacer.dueNow(nowMs) ? 1 : 0;
+    if (g_ws.poweredOff) return 0;
+    return g_ws.fast || g_framePacer.dueNow(nowMs) ? 1 : 0;
 }
 
 // Instruction garée : la trame suivante est-elle due ? Les entrées sont relevées au
@@ -1108,6 +1264,48 @@ EMSCRIPTEN_KEEPALIVE int neost_eject_cd() {
 // Monte une image dans le lecteur B (secondaire) — pas de reset (B ne boote pas).
 EMSCRIPTEN_KEEPALIVE int neost_mount_disk_b(const char* path) {
     return g_machine && path && g_machine->fdc.loadImage(path, 1);
+}
+
+// --- NeoST Workstation (page) : réglage du démarrage accéléré, arrêt propre ---------
+// Réglage « Fast start » de la page, appliqué au démarrage en cours s'il n'a pas fini.
+EMSCRIPTEN_KEEPALIVE void neost_ws_set_fast(int on) {
+    g_ws.fastWanted = on != 0;
+    if (!on) wsSetFast(false, "fast start turned off");
+    else if (g_ws.boot.booting() && !g_ws.userInput && !g_ws.fast) {
+        g_ws.fast = true;
+        wsNotify();
+    }
+}
+// Demande l'arrêt à XaAES (Ctrl+Alt+H, puis O). Rend 1 si l'arrêt part, 0 si la Workstation
+// démarre encore (XaAES pas encore là) ou s'arrête déjà, -1 hors Workstation ou éteinte.
+EMSCRIPTEN_KEEPALIVE int neost_ws_shutdown() {
+    if (!g_workstation || g_ws.poweredOff) return -1;
+    if (!wsXaaesUp() || g_ws.shutdown.active()) return 0;
+    g_ws.fast = false;                         // l'invité peut poser une question : rythme réel
+    g_ws.shutdown.start();
+    g_ws.shutT0 = emscripten_get_now();
+    std::fprintf(stderr, "[workstation] shutdown requested: Ctrl+Alt+H to XaAES, then OK\n");
+    wsNotify();
+    return 1;
+}
+// Arrêt bloqué : 0 annule, 1 réessaie (alerte jamais vue), 2 attend encore (garde relancée).
+EMSCRIPTEN_KEEPALIVE void neost_ws_shutdown_answer(int what) {
+    if (!g_workstation) return;
+    if (what == 1) {
+        g_ws.shutdown.start();
+        g_ws.shutT0 = emscripten_get_now();
+    } else if (what == 2) {
+        g_ws.shutdown.keepWaiting();
+    } else {
+        g_ws.shutdown.cancel();
+    }
+    wsNotify();
+}
+// Machine éteinte par FreeMiNT : remise sous tension (démarrage à froid).
+EMSCRIPTEN_KEEPALIVE void neost_ws_restart() {
+    if (!g_workstation || !g_ws.poweredOff) return;
+    g_ws.poweredOff = false;
+    whenUnparked(coldBoot);
 }
 
 // Éjecte la disquette du lecteur A (0) ou B (1), à chaud : la page s'en sert pour
@@ -1468,6 +1666,7 @@ EMSCRIPTEN_KEEPALIVE void neost_touch_mouse(int dx, int dy) {
 // Boutons de souris TENUS par la page (glisser-déposer GEM, tir maintenu).
 EMSCRIPTEN_KEEPALIVE void neost_touch_buttons(int left, int right) {
     if (!g_machine) return;
+    if (left || right) wsUserInput();
     g_touch.buttons(left != 0, right != 0);
     g_machine->mouseEvent(0, 0, touchLeft(), touchRight());
 }
@@ -1477,6 +1676,7 @@ EMSCRIPTEN_KEEPALIVE void neost_touch_buttons(int left, int right) {
 // relâchement attendu ne viendrait jamais (constat de l'APK). Rend 1 si posé.
 EMSCRIPTEN_KEEPALIVE int neost_touch_tap(int right) {
     if (!g_machine || !g_touch.tapStart(right != 0)) return 0;
+    wsUserInput();
     g_machine->mouseEvent(0, 0, touchLeft(), touchRight());
     return 1;
 }
@@ -1485,6 +1685,7 @@ EMSCRIPTEN_KEEPALIVE int neost_touch_tap(int right) {
 // Par Machine::keyEvent, comme le clavier physique (un clavier USB NetUSBee suit).
 EMSCRIPTEN_KEEPALIVE void neost_key_event(int scancode, int down) {
     if (!g_machine || scancode <= 0 || scancode > 0x72) return;
+    if (down) wsUserInput();
     g_machine->keyEvent(uint8_t(scancode), down != 0);
 }
 
@@ -1768,6 +1969,11 @@ int main(int argc, char** argv) {
         // recopier l'image dans le tas qui contient déjà les deux RAM invitées.
         machine.nf.enableVdi();
         std::fprintf(stderr, "[web] Ocean workstation: IDE master %s, fVDI enabled\n", kWorkstationImage);
+        // Réglage « Fast start » de la page (localStorage, oui par défaut), lu avant le
+        // premier démarrage : warmBoot lance le suivi avec lui.
+        g_ws.fastWanted = EM_ASM_INT({
+            try { return localStorage.getItem('neost.wsFastBoot') !== '0' ? 1 : 0; } catch (e) { return 1; }
+        }) != 0;
     }
 
     // FDC RAPIDE par défaut en WASM (délais commande/transfert ÷10, ≙ --fastfdc du
