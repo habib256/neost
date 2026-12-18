@@ -1,12 +1,13 @@
 # Community 732
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
 - **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
 - **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
 - **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
+- **.sectorsCountView()** (4 connections) — `src/io/StxImage.hpp`
 - **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
 - **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
 - **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
@@ -14,19 +15,23 @@
 
 ## Relationships
 
-- [Community 405](Community_405.md) (5 shared connections)
 - [Community 757](Community_757.md) (4 shared connections)
-- [Community 694](Community_694.md) (1 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 152](Community_152.md) (2 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
+- [Community 819](Community_819.md) (1 shared connections)
+- [Community 678](Community_678.md) (1 shared connections)
 
 ## Source Files
 
+- `src/io/StxImage.hpp`
 - `tests/stx_writetrack_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (92%)
-- INFERRED: 2 (8%)
+- EXTRACTED: 24 (86%)
+- INFERRED: 4 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

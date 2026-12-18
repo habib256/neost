@@ -1,18 +1,18 @@
 # Community 140
 
-> 32 nodes
+> 34 nodes
 
 ## Key Concepts
 
 - **Cas tranchés — diagnostics de terrain** (34 connections) — `docs/CASE_STUDIES.md`
-- **.runFrame()** (18 connections) — `src/core/Machine.hpp`
+- **.runFrame()** (12 connections) — `src/core/Machine.hpp`
+- **Démos Falcon et TT (2026-12-04)** (6 connections) — `docs/CASE_STUDIES.md`
 - **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
 - **Random** (5 connections) — `src/util/Spectrum512.cpp`
 - **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (4 connections) — `docs/CASE_STUDIES.md`
-- **.stepInstruction()** (3 connections) — `src/core/Machine.hpp`
-- **A34 — un seul modèle d'exécution, et les 83 verrous du cœur sont enfin classés (2026-08-28)** (3 connections) — `CHANGELOG.md`
-- **Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **.stepInstruction()** (2 connections) — `src/core/Machine.hpp`
 - **Pirates : l'écart d'intro est un tirage au hasard (2026-11-04)** (2 connections) — `CHANGELOG.md`
+- **Fuzion CD Menus 77, 78, 84 : la priorité fixe du MFP suffit (2026-11-10)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A (2026-12-05)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Switchblade : une VBL du TOS acquitte le READ TRACK du chargeur (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Systematic Error : le masque Microwire écrit en plein décalage (2026-11-11)** (2 connections) — `docs/CASE_STUDIES.md`
@@ -29,22 +29,22 @@
 - **Ika : affichage du bus CPU** (1 connections) — `docs/CASE_STUDIES.md`
 - **Infinite Live : comparaison temporelle du scroll** (1 connections) — `docs/CASE_STUDIES.md`
 - **Le réflexe qui tranche le plus de cas : la RAM (puis la ROM)** (1 connections) — `docs/CASE_STUDIES.md`
-- *... and 7 more nodes in this community*
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
-- [Community 162](Community_162.md) (2 shared connections)
 - [Community 505](Community_505.md) (2 shared connections)
 - [Community 592](Community_592.md) (2 shared connections)
-- [Community 125](Community_125.md) (2 shared connections)
+- [Community 803](Community_803.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
 - [Community 174](Community_174.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 - [Community 71](Community_71.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 134](Community_134.md) (1 shared connections)
+- [Community 162](Community_162.md) (1 shared connections)
+- [Community 254](Community_254.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 36 (50%)
-- INFERRED: 36 (50%)
+- EXTRACTED: 37 (55%)
+- INFERRED: 30 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,35 +1,30 @@
 # Community 597
 
-> 14 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Entry** (16 connections) — `tests/videl_logic.cpp`
-- **hbb** (1 connections) — `tests/videl_logic.cpp`
-- **hbe** (1 connections) — `tests/videl_logic.cpp`
-- **hdb** (1 connections) — `tests/videl_logic.cpp`
-- **hde** (1 connections) — `tests/videl_logic.cpp`
-- **hht** (1 connections) — `tests/videl_logic.cpp`
-- **hss** (1 connections) — `tests/videl_logic.cpp`
-- **mode** (1 connections) — `tests/videl_logic.cpp`
-- **vbb** (1 connections) — `tests/videl_logic.cpp`
-- **vbe** (1 connections) — `tests/videl_logic.cpp`
-- **vdb** (1 connections) — `tests/videl_logic.cpp`
-- **vde** (1 connections) — `tests/videl_logic.cpp`
-- **vft** (1 connections) — `tests/videl_logic.cpp`
-- **vss** (1 connections) — `tests/videl_logic.cpp`
+- **ParentDirTime** (9 connections) — `src/io/GemdosHd.cpp`
+- **.ParentDirTime()** (2 connections) — `src/io/GemdosHd.cpp`
+- **.~ParentDirTime()** (1 connections) — `src/io/GemdosHd.cpp`
+- **.operator=()** (1 connections) — `src/io/GemdosHd.cpp`
+- **file_time_type** (1 connections)
+- **path** (1 connections)
+- **dir_** (1 connections) — `src/io/GemdosHd.cpp`
+- **ok_** (1 connections) — `src/io/GemdosHd.cpp`
+- **time_** (1 connections) — `src/io/GemdosHd.cpp`
 
 ## Relationships
 
-- [Community 170](Community_170.md) (3 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/videl_logic.cpp`
+- `src/io/GemdosHd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

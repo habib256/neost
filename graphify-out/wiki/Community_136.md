@@ -1,66 +1,61 @@
 # Community 136
 
-> 68 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **Moira — copie vendorisée (fork NeoST)** (42 connections) — `extern/moira/NEOST_VENDOR.md`
-- **DataCycle** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **ByteReader** (9 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **ByteWriter** (8 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **Import pour la 0.7.0** (8 connections) — `extern/moira/NEOST_VENDOR.md`
-- **WriteBacks** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`** (6 connections) — `extern/moira/NEOST_VENDOR.md`
-- **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.coreChecksum()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.halt()** (5 connections) — `extern/moira/Moira/Moira.h`
-- **.ByteReader()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.data()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.size()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **size_t** (4 connections)
-- **La porte** (4 connections) — `docs/CPU_SWAP_GATE.md`
-- **Questions du 68000** (4 connections) — `TODO.md`
-- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **vector** (3 connections)
-- **Porte d'échange du cœur 68000 (Moira de NeoST → Moira officiel)** (3 connections) — `docs/CPU_SWAP_GATE.md`
-- **MC68030 : BRA et remise du cache de données sur le calcul d'adresse (2026-12-04)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **MC68030 : numéro du transfert d'opérande pour l'hôte (2026-12-05)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **MC68030 : trame de bus error autoportante et bit RM (2026-11-30)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Mise à jour amont du 2026-12-09 : `6fe85982` → `8668f3d8`** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **.consumed()** (2 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **2026-11-30 — Moira amont : `67e7a468` → `57a7035f`** (2 connections) — `CHANGELOG.md`
-- *... and 43 more nodes in this community*
+- **7zDec.c** (21 connections) — `extern/lzma/7zDec.c`
+- **SzFolder_Decode2()** (14 connections) — `extern/lzma/7zDec.c`
+- **SzAr_DecodeFolder()** (11 connections) — `extern/lzma/7zDec.c`
+- **SzDecodeLzma()** (11 connections) — `extern/lzma/7zDec.c`
+- **SzDecodeLzma2()** (10 connections) — `extern/lzma/7zDec.c`
+- **Bcj2.h** (9 connections) — `extern/lzma/Bcj2.h`
+- **UInt64** (9 connections) — `extern/lzma/7zTypes.h`
+- **Byte** (7 connections)
+- **SzDecodeCopy()** (6 connections) — `extern/lzma/7zDec.c`
+- **ILookInStreamPtr** (6 connections)
+- **IS_MAIN_METHOD()** (5 connections) — `extern/lzma/7zDec.c`
+- **IS_SUPPORTED_CODER()** (5 connections) — `extern/lzma/7zDec.c`
+- **LzmaDec.h** (5 connections) — `extern/lzma/LzmaDec.h`
+- **Lzma2Dec.h** (5 connections) — `extern/lzma/Lzma2Dec.h`
+- **CheckSupportedFolder()** (4 connections) — `extern/lzma/7zDec.c`
+- **Bcj2.c** (4 connections) — `extern/lzma/Bcj2.c`
+- **ReadByte()** (3 connections) — `extern/lzma/7zDec.c`
+- **Bcj2Dec_Init()** (3 connections) — `extern/lzma/Bcj2.c`
+- **typedef()** (2 connections) — `extern/lzma/Lzma2Dec.h`
+- **CSzFolder** (2 connections)
+- **UInt32** (2 connections)
+- **CBcj2Dec** (2 connections) — `extern/lzma/Bcj2.h`
+- **ELzma2ParseStatus** (2 connections) — `extern/lzma/Lzma2Dec.h`
+- **CSzCoderInfo** (1 connections)
+- **CSzAr** (1 connections)
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 16](Community_16.md) (8 shared connections)
-- [Community 233](Community_233.md) (8 shared connections)
-- [Community 284](Community_284.md) (6 shared connections)
-- [Community 391](Community_391.md) (5 shared connections)
-- [Community 134](Community_134.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 474](Community_474.md) (3 shared connections)
-- [Community 217](Community_217.md) (3 shared connections)
-- [Community 2](Community_2.md) (2 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 232](Community_232.md) (2 shared connections)
+- [Community 164](Community_164.md) (12 shared connections)
+- [Community 207](Community_207.md) (9 shared connections)
+- [Community 74](Community_74.md) (8 shared connections)
+- [Community 101](Community_101.md) (7 shared connections)
+- [Community 305](Community_305.md) (5 shared connections)
+- [Community 263](Community_263.md) (2 shared connections)
+- [Community 285](Community_285.md) (2 shared connections)
+- [Community 678](Community_678.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `TODO.md`
-- `docs/CPU_SWAP_GATE.md`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraSerialization.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/NEOST_VENDOR.md`
-- `src/core/Cpu68k.hpp`
+- `extern/lzma/7zDec.c`
+- `extern/lzma/7zTypes.h`
+- `extern/lzma/Bcj2.c`
+- `extern/lzma/Bcj2.h`
+- `extern/lzma/Lzma2Dec.h`
+- `extern/lzma/LzmaDec.h`
 
 ## Audit Trail
 
-- EXTRACTED: 100 (75%)
-- INFERRED: 34 (25%)
+- EXTRACTED: 92 (90%)
+- INFERRED: 10 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

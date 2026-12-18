@@ -1,6 +1,6 @@
 # App
 
-> God node · 338 connections · `src/gui/App.hpp`
+> God node · 353 connections · `src/gui/App.hpp`
 
 **Community:** [Community 1](Community_1.md)
 
@@ -9,6 +9,7 @@
 ### contains
 - App.cpp `EXTRACTED`
 - App.hpp `EXTRACTED`
+- WorkstationInstallJob `EXTRACTED`
 - HeatKeyOwner `EXTRACTED`
 
 ### defines
@@ -32,7 +33,7 @@
 - gameSet `EXTRACTED`
 - gameSetIndex `EXTRACTED`
 - arrowPresses `EXTRACTED`
-- *…and 214 more `defines` connection(s) not listed (lowest-degree first to go)*
+- *…and 220 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
 - App::applyConfig() `EXTRACTED`
@@ -41,8 +42,9 @@
 - .switchKioskMode() `EXTRACTED`
 - .netUsbeeApply() `EXTRACTED`
 - .resolvePath() `EXTRACTED`
-- .openWorkstationPreset() `EXTRACTED`
 - App::cdRomApply() `EXTRACTED`
+- .startWorkstationProfile() `EXTRACTED`
+- .openWorkstationPreset() `EXTRACTED`
 - .natApply() `EXTRACTED`
 - .etherApply() `EXTRACTED`
 - .configureWorkstation() `EXTRACTED`
@@ -51,11 +53,10 @@
 - App::leaveWorkstationPreset() `EXTRACTED`
 - App::toggleFullscreen() `EXTRACTED`
 - App::hardwareOptionsApply() `EXTRACTED`
+- .chooseExistingWorkstation() `EXTRACTED`
 - App::midiInApply() `EXTRACTED`
 - .persistedDomains() `EXTRACTED`
-- App::midiRingApply() `EXTRACTED`
-- .addStateMsg() `EXTRACTED`
-- *…and 24 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 30 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - Config `EXTRACTED`
@@ -63,6 +64,7 @@
 - CrtEffectStack `EXTRACTED`
 - Rewind `EXTRACTED`
 - saveConfig() `EXTRACTED`
+- appLoop() `INFERRED`
 - VideoRecorder `EXTRACTED`
 - CompDiskCatalog `EXTRACTED`
 - consumeProfileRequests() `INFERRED`
@@ -71,14 +73,13 @@
 - drawMenuBar() `INFERRED`
 - SymbolTable `EXTRACTED`
 - CrtParams `EXTRACTED`
-- Model `EXTRACTED`
 - FramingLatch `EXTRACTED`
+- Model `EXTRACTED`
 - autoDongleSync() `EXTRACTED`
 - consumeMachineRequests() `INFERRED`
 - consumeStorageRequests() `INFERRED`
 - consumeUsbNatRequests() `INFERRED`
-- consumeMixMidiRequests() `INFERRED`
-- *…and 37 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 39 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

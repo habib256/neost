@@ -1,26 +1,26 @@
 # Community 806
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **retro_vfs_authorized_location** (4 connections) — `src/libretro/libretro.h`
-- **flags** (1 connections) — `src/libretro/libretro.h`
-- **label** (1 connections) — `src/libretro/libretro.h`
-- **path** (1 connections) — `src/libretro/libretro.h`
+- **.earliestEligible()** (2 connections) — `src/io/Mfp.hpp`
+- **A43, MFP : élection par priorité fixe, Fuzion à l'appui (2026-11-10)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `CHANGELOG.md`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 2 (67%)
+- INFERRED: 1 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,22 +4,23 @@
 
 ## Key Concepts
 
-- **KioskKey** (4 connections) — `src/gui/KioskMenu.hpp`
-- **kind** (1 connections) — `src/gui/KioskMenu.hpp`
-- **label** (1 connections) — `src/gui/KioskMenu.hpp`
-- **scancode** (1 connections) — `src/gui/KioskMenu.hpp`
+- **Checks** (5 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **failures** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/KioskMenu.hpp`
+- `tests/ikbd_sci_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

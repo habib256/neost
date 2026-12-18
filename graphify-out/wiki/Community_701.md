@@ -1,12 +1,22 @@
 # Community 701
 
-> 8 nodes
+> 18 nodes
 
 ## Key Concepts
 
+- **WorkstationInstallJob** (11 connections) — `src/gui/App.hpp`
 - **UiMessage** (9 connections) — `src/gui/App.hpp`
-- **string** (2 connections)
+- **string** (3 connections)
+- **.~WorkstationInstallJob()** (1 connections) — `src/gui/App.hpp`
+- **atomic** (1 connections)
+- **thread** (1 connections)
 - **time_t** (1 connections)
+- **destination** (1 connections) — `src/gui/App.hpp`
+- **done** (1 connections) — `src/gui/App.hpp`
+- **error** (1 connections) — `src/gui/App.hpp`
+- **ok** (1 connections) — `src/gui/App.hpp`
+- **preset** (1 connections) — `src/gui/App.hpp`
+- **worker** (1 connections) — `src/gui/App.hpp`
 - **count** (1 connections) — `src/gui/App.hpp`
 - **frames** (1 connections) — `src/gui/App.hpp`
 - **text** (1 connections) — `src/gui/App.hpp`
@@ -15,7 +25,7 @@
 
 ## Relationships
 
-- [Community 1](Community_1.md) (2 shared connections)
+- [Community 1](Community_1.md) (3 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
@@ -24,7 +34,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 21 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

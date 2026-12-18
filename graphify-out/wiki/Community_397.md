@@ -1,42 +1,41 @@
 # Community 397
 
-> 17 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **state_diff()** (14 connections) — `tools/run_libretro.py`
-- **case_state_audio_phase()** (5 connections) — `tools/run_libretro.py`
-- **case_state_input_edges()** (5 connections) — `tools/run_libretro.py`
-- **case_state_touch_replay()** (5 connections) — `tools/run_libretro.py`
-- **case_state_line_a_lookup()** (4 connections) — `tools/run_libretro.py`
-- **case_state_save_dir_form()** (4 connections) — `tools/run_libretro.py`
-- **state_tail()** (3 connections) — `tools/run_libretro.py`
-- **next_blocks()** (1 connections) — `tools/run_libretro.py`
-- **press()** (1 connections) — `tools/run_libretro.py`
-- **replay()** (1 connections) — `tools/run_libretro.py`
-- **Les entrées passent au ST par leurs fronts : un état porte ceux que…** (1 connections) — `tools/run_libretro.py`
-- **Dossier des sauvegardes sous une forme non normale (« …/saves/. » ici ; sous…** (1 connections) — `tools/run_libretro.py`
-- **Un toucher avant une reprise d'état ne change pas la trame rejouée : le…** (1 connections) — `tools/run_libretro.py`
-- **Le tableau Line-A du bureau se cherche dans la RAM à chaque appel : une copie…** (1 connections) — `tools/run_libretro.py`
-- **Tiroir et fraction d'échantillon portés en fin d'état.** (1 connections) — `tools/run_libretro.py`
-- **Ce qui diffère entre deux états : la machine (NSTM) ou la fin du tampon.** (1 connections) — `tools/run_libretro.py`
-- **La fraction d'échantillon au moment de la sauvegarde survit au retour arrière.** (1 connections) — `tools/run_libretro.py`
+- **Scope** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **Precision** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.serialize()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.serialize()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **.Scope()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.operator=()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **restoreFlags** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **savedFlags** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **savedLimits** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **savedMode** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **savedPrecision** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **DOUBLE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **EXTENDED** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **SINGLE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (12 shared connections)
-- [Community 114](Community_114.md) (3 shared connections)
-- [Community 80](Community_80.md) (2 shared connections)
-- [Community 157](Community_157.md) (1 shared connections)
+- [Community 63](Community_63.md) (5 shared connections)
+- [Community 549](Community_549.md) (3 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 564](Community_564.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `extern/moira/Moira/FPU/FPU.h`
+- `extern/moira/Moira/FPU/FpuEnv.h`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -23,10 +23,10 @@
 
 ## Relationships
 
-- [Community 98](Community_98.md) (12 shared connections)
-- [Community 63](Community_63.md) (6 shared connections)
-- [Community 202](Community_202.md) (5 shared connections)
-- [Community 549](Community_549.md) (3 shared connections)
+- [Community 98](Community_98.md) (11 shared connections)
+- [Community 202](Community_202.md) (6 shared connections)
+- [Community 63](Community_63.md) (5 shared connections)
+- [Community 549](Community_549.md) (4 shared connections)
 - [Community 369](Community_369.md) (1 shared connections)
 
 ## Source Files

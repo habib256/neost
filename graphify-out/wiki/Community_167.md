@@ -1,42 +1,47 @@
 # Community 167
 
-> 16 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **HLine** (21 connections) — `src/core/Videl.hpp`
-- **.visibleWindow()** (7 connections) — `src/core/Videl.hpp`
-- **.baseHz()** (4 connections) — `src/core/Videl.hpp`
-- **.unitToCycle()** (4 connections) — `src/core/Videl.hpp`
-- **clk25** (1 connections) — `src/core/Videl.hpp`
-- **cpp** (1 connections) — `src/core/Videl.hpp`
-- **cycles** (1 connections) — `src/core/Videl.hpp`
-- **div** (1 connections) — `src/core/Videl.hpp`
-- **half** (1 connections) — `src/core/Videl.hpp`
-- **hbb** (1 connections) — `src/core/Videl.hpp`
-- **hbe** (1 connections) — `src/core/Videl.hpp`
-- **len** (1 connections) — `src/core/Videl.hpp`
-- **start** (1 connections) — `src/core/Videl.hpp`
-- **uc** (1 connections) — `src/core/Videl.hpp`
-- **units** (1 connections) — `src/core/Videl.hpp`
-- **valid** (1 connections) — `src/core/Videl.hpp`
+- **Registers** (25 connections) — `src/io/Nova.hpp`
+- **array** (1 connections)
+- **attr** (1 connections) — `src/io/Nova.hpp`
+- **attrData** (1 connections) — `src/io/Nova.hpp`
+- **attrIndex** (1 connections) — `src/io/Nova.hpp`
+- **crtc** (1 connections) — `src/io/Nova.hpp`
+- **crtcIndex** (1 connections) — `src/io/Nova.hpp`
+- **dacCommand** (1 connections) — `src/io/Nova.hpp`
+- **dacMaskReads** (1 connections) — `src/io/Nova.hpp`
+- **dacRead** (1 connections) — `src/io/Nova.hpp`
+- **dacReading** (1 connections) — `src/io/Nova.hpp`
+- **dacWrite** (1 connections) — `src/io/Nova.hpp`
+- **feature** (1 connections) — `src/io/Nova.hpp`
+- **gdc** (1 connections) — `src/io/Nova.hpp`
+- **gdcIndex** (1 connections) — `src/io/Nova.hpp`
+- **key** (1 connections) — `src/io/Nova.hpp`
+- **latches** (1 connections) — `src/io/Nova.hpp`
+- **misc** (1 connections) — `src/io/Nova.hpp`
+- **modeControl** (1 connections) — `src/io/Nova.hpp`
+- **palette** (1 connections) — `src/io/Nova.hpp`
+- **pelMask** (1 connections) — `src/io/Nova.hpp`
+- **segment** (1 connections) — `src/io/Nova.hpp`
+- **seq** (1 connections) — `src/io/Nova.hpp`
+- **seqIndex** (1 connections) — `src/io/Nova.hpp`
+- **subsystem** (1 connections) — `src/io/Nova.hpp`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (6 shared connections)
-- [Community 52](Community_52.md) (4 shared connections)
-- [Community 289](Community_289.md) (2 shared connections)
-- [Community 418](Community_418.md) (1 shared connections)
-- [Community 170](Community_170.md) (1 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.hpp`
+- `src/io/Nova.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (77%)
-- INFERRED: 7 (23%)
+- EXTRACTED: 25 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,22 +1,18 @@
 # Community 27
 
-> 179 nodes
+> 203 nodes
 
 ## Key Concepts
 
-- **Cpu68k** (297 connections) — `src/core/Cpu68k.hpp`
+- **Cpu68k** (349 connections) — `src/core/Cpu68k.hpp`
 - **Cpu68k.cpp** (134 connections) — `src/core/Cpu68k.cpp`
 - **drawDebugger()** (33 connections) — `src/gui/DebugWindows.cpp`
 - **.addBusWaitCycles()** (15 connections) — `src/core/Cpu68k.hpp`
 - **neostUpdateIpl()** (14 connections) — `src/core/Cpu68k.cpp`
-- **ArchState** (13 connections) — `src/core/Cpu68k.hpp`
 - **.activate()** (13 connections) — `src/core/Cpu68k.hpp`
 - **.busClockNow()** (10 connections) — `src/core/Cpu68k.hpp`
 - **.disassemble()** (10 connections) — `src/core/Cpu68k.hpp`
 - **BreakCondition** (8 connections) — `src/core/Cpu68k.hpp`
-- **Machine::rollFrameInInstruction_()** (8 connections) — `src/core/Machine.cpp`
-- **Fault** (7 connections) — `src/core/Cpu68k.hpp`
-- **HeatAccess** (7 connections) — `src/core/Cpu68k.hpp`
 - **.setBusSpeed()** (7 connections) — `src/core/Cpu68k.hpp`
 - **Cpu68k::beginStepOver()** (7 connections) — `src/core/Cpu68k.cpp`
 - **Cpu68k::raiseHbl()** (7 connections) — `src/core/Cpu68k.cpp`
@@ -28,45 +24,44 @@
 - **.setWatchRange()** (6 connections) — `src/core/Cpu68k.hpp`
 - **Cpu68k::beginStepOut()** (6 connections) — `src/core/Cpu68k.cpp`
 - **pinsAtCycle()** (6 connections) — `src/core/Cpu68k.cpp`
+- **.addPsgWaitCycles()** (5 connections) — `src/core/Cpu68k.hpp`
 - **.cancelStepRun()** (5 connections) — `src/core/Cpu68k.hpp`
-- *... and 154 more nodes in this community*
+- **.clearBreakpoint()** (5 connections) — `src/core/Cpu68k.hpp`
+- **.clearWatchRange()** (5 connections) — `src/core/Cpu68k.hpp`
+- **.normalizeWatchRange()** (5 connections) — `src/core/Cpu68k.hpp`
+- *... and 178 more nodes in this community*
 
 ## Relationships
 
-- [Community 51](Community_51.md) (30 shared connections)
-- [Community 125](Community_125.md) (18 shared connections)
-- [Community 290](Community_290.md) (18 shared connections)
-- [Community 405](Community_405.md) (17 shared connections)
-- [Community 6](Community_6.md) (17 shared connections)
-- [Community 10](Community_10.md) (16 shared connections)
-- [Community 20](Community_20.md) (15 shared connections)
+- [Community 10](Community_10.md) (36 shared connections)
+- [Community 20](Community_20.md) (33 shared connections)
+- [Community 125](Community_125.md) (16 shared connections)
+- [Community 405](Community_405.md) (15 shared connections)
 - [Community 71](Community_71.md) (13 shared connections)
-- [Community 175](Community_175.md) (13 shared connections)
+- [Community 14](Community_14.md) (13 shared connections)
+- [Community 6](Community_6.md) (12 shared connections)
+- [Community 541](Community_541.md) (10 shared connections)
+- [Community 175](Community_175.md) (10 shared connections)
 - [Community 66](Community_66.md) (10 shared connections)
-- [Community 14](Community_14.md) (10 shared connections)
 - [Community 121](Community_121.md) (9 shared connections)
+- [Community 233](Community_233.md) (7 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `DEV.md`
-- `extern/moira/Moira/Moira.h`
-- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.cpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/EmuFiber.hpp`
-- `src/core/Machine.cpp`
-- `src/core/NatFeats.hpp`
-- `src/core/Tracer.hpp`
+- `src/core/Machine.hpp`
 - `src/gui/DebugWindows.cpp`
 - `src/io/Fdc.cpp`
 - `tests/fdc_force_interrupt_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 421 (64%)
-- INFERRED: 240 (36%)
+- EXTRACTED: 447 (65%)
+- INFERRED: 239 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

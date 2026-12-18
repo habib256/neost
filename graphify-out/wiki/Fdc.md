@@ -1,12 +1,13 @@
 # Fdc
 
-> God node · 325 connections · `src/io/Fdc.hpp`
+> God node · 373 connections · `src/io/Fdc.hpp`
 
 **Community:** [Community 12](Community_12.md)
 
 ## Connections by Relation
 
 ### contains
+- Fdc.hpp `EXTRACTED`
 - Fdc.hpp `EXTRACTED`
 - FloppyDisk `EXTRACTED`
 
@@ -54,7 +55,7 @@
 - .nowCyc() `EXTRACTED`
 - Fdc::updateWriteSectors() `EXTRACTED`
 - .updateStr() `EXTRACTED`
-- *…and 205 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 252 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - Acsi `EXTRACTED`

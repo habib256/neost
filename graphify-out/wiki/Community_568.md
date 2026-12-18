@@ -1,40 +1,36 @@
 # Community 568
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **CellRange** (13 connections) — `src/core/HeatMapView.hpp`
-- **summarizeRange()** (8 connections) — `src/core/HeatMapView.cpp`
-- **RangeSummary** (7 connections) — `src/core/HeatMapView.hpp`
-- **.cells()** (3 connections) — `src/core/HeatMapView.hpp`
-- **hi** (1 connections) — `src/core/HeatMapView.hpp`
-- **lo** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **valid** (1 connections) — `src/core/HeatMapView.hpp`
-- **anyTouched** (1 connections) — `src/core/HeatMapView.hpp`
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **counts** (1 connections) — `src/core/HeatMapView.hpp`
-- **touched** (1 connections) — `src/core/HeatMapView.hpp`
+- **KeyZone** (14 connections) — `src/audio/MidiZones.hpp`
+- **formatZones()** (5 connections) — `src/audio/MidiZones.hpp`
+- **parseZones()** (5 connections) — `src/audio/MidiZones.hpp`
+- **routeVoice()** (3 connections) — `src/audio/MidiZones.hpp`
+- **vector** (3 connections)
+- **string** (2 connections)
+- **.operator==()** (1 connections) — `src/audio/MidiZones.hpp`
+- **channel** (1 connections) — `src/audio/MidiZones.hpp`
+- **hi** (1 connections) — `src/audio/MidiZones.hpp`
+- **lo** (1 connections) — `src/audio/MidiZones.hpp`
+- **transpose** (1 connections) — `src/audio/MidiZones.hpp`
 
 ## Relationships
 
-- [Community 745](Community_745.md) (4 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 60](Community_60.md) (2 shared connections)
-- [Community 477](Community_477.md) (2 shared connections)
-- [Community 221](Community_221.md) (2 shared connections)
-- [Community 121](Community_121.md) (2 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 220](Community_220.md) (3 shared connections)
+- [Community 290](Community_290.md) (3 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `src/audio/MidiZones.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (81%)
-- INFERRED: 5 (19%)
+- EXTRACTED: 22 (92%)
+- INFERRED: 2 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,33 +1,39 @@
 # Community 531
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **HostReg** (11 connections) — `src/io/Dsp56001.hpp`
-- **CVR** (1 connections) — `src/io/Dsp56001.hpp`
-- **ICR** (1 connections) — `src/io/Dsp56001.hpp`
-- **ISR** (1 connections) — `src/io/Dsp56001.hpp`
-- **IVR** (1 connections) — `src/io/Dsp56001.hpp`
-- **RXH** (1 connections) — `src/io/Dsp56001.hpp`
-- **RXL** (1 connections) — `src/io/Dsp56001.hpp`
-- **RXM** (1 connections) — `src/io/Dsp56001.hpp`
-- **TXH** (1 connections) — `src/io/Dsp56001.hpp`
-- **TXL** (1 connections) — `src/io/Dsp56001.hpp`
-- **TXM** (1 connections) — `src/io/Dsp56001.hpp`
+- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
+- **.hostRxPending()** (5 connections) — `src/io/Mfp.hpp`
+- **.serialBaud()** (3 connections) — `src/io/Mfp.hpp`
+- **Mfp** (3 connections)
+- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
+- **.rxRoom()** (2 connections) — `src/net/HayesModem.cpp`
+- **.baud()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
+- **size_t** (2 connections)
+- **lines_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 179](Community_179.md) (1 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 592](Community_592.md) (3 shared connections)
+- [Community 56](Community_56.md) (2 shared connections)
+- [Community 820](Community_820.md) (2 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.hpp`
+- `src/io/Mfp.hpp`
+- `src/net/HayesModem.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (67%)
+- INFERRED: 8 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

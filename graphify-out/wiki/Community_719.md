@@ -1,32 +1,31 @@
 # Community 719
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **apercu.c** (9 connections) — `neostmegademo/apercu.c`
-- **etoile()** (5 connections) — `neostmegademo/apercu.c`
-- **point()** (5 connections) — `neostmegademo/apercu.c`
-- **trait()** (4 connections) — `neostmegademo/apercu.c`
-- **I** (4 connections)
-- **U** (3 connections)
-- **fois()** (2 connections) — `neostmegademo/apercu.c`
+- **HeatMapWindow.hpp** (7 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatMapWindow.hpp** (5 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatWindowDeleter** (4 connections) — `src/gui/HeatMapWindow.hpp`
+- **App** (2 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatWindow** (2 connections) — `src/gui/HeatMapWindow.hpp`
+- **Machine** (2 connections) — `src/gui/HeatMapWindow.hpp`
 
 ## Relationships
 
-- [Community 282](Community_282.md) (2 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
-- [Community 123](Community_123.md) (1 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
+- [Community 281](Community_281.md) (1 shared connections)
 
 ## Source Files
 
-- `neostmegademo/apercu.c`
+- `src/gui/HeatMapWindow.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

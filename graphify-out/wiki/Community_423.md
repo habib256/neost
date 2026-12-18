@@ -1,44 +1,39 @@
 # Community 423
 
-> 18 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
-- **main()** (8 connections) — `tools/run_glue_sweep.py`
-- **probe_vroom_intro_glue.py** (8 connections) — `tools/probe_vroom_intro_glue.py`
-- **main()** (7 connections) — `tools/probe_vroom_intro_glue.py`
-- **run_neost()** (5 connections) — `tools/run_glue_sweep.py`
-- **run_rtl()** (5 connections) — `tools/run_glue_sweep.py`
-- **one()** (4 connections) — `tools/run_glue_sweep.py`
-- **writes_of()** (4 connections) — `tools/run_glue_sweep.py`
-- **as_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
-- **logical_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
-- **line_pieces()** (3 connections) — `tools/run_glue_sweep.py`
-- **compare()** (2 connections) — `tools/run_glue_sweep.py`
-- **experiments()** (2 connections) — `tools/run_glue_sweep.py`
-- **rtl_plan_line()** (2 connections) — `tools/run_glue_sweep.py`
-- **Path** (1 connections)
-- **Sonde des deux séquences horizontales de l'intro Elite : NeoST et GSTMCU. Les…** (1 connections) — `tools/probe_vroom_intro_glue.py`
-- **Écritures en coordonnées de la GLUE : ligne, cycle, résolution ?, valeur.** (1 connections) — `tools/run_glue_sweep.py`
-- **Morceaux de DE (début, fin, octets) des deux lignes qui suivent, en cycles…** (1 connections) — `tools/run_glue_sweep.py`
+- **SdlcRig** (16 connections) — `tests/tt_sdlc_logic.cpp`
+- **.cmd()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **.send()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **.drain()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **.rr()** (4 connections) — `tests/tt_sdlc_logic.cpp`
+- **.wr()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **.tx()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **.pop()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **vector** (3 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **scc** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **sched** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **wire** (1 connections) — `tests/tt_sdlc_logic.cpp`
 
 ## Relationships
 
-- [Community 32](Community_32.md) (8 shared connections)
-- [Community 3](Community_3.md) (7 shared connections)
-- [Community 672](Community_672.md) (2 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
+- [Community 424](Community_424.md) (4 shared connections)
+- [Community 592](Community_592.md) (3 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/probe_vroom_intro_glue.py`
-- `tools/run_glue_sweep.py`
+- `tests/tt_sdlc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 27 (87%)
+- INFERRED: 4 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

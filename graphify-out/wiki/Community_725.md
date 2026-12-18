@@ -1,23 +1,23 @@
 # Community 725
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Monitor** (6 connections) — `src/core/Videl.hpp`
-- **Mono** (1 connections) — `src/core/Videl.hpp`
-- **Rgb** (1 connections) — `src/core/Videl.hpp`
-- **Tv** (1 connections) — `src/core/Videl.hpp`
-- **Vga** (1 connections) — `src/core/Videl.hpp`
+- **retro_av_enable_flags** (6 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_AUDIO** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_FAST_SAVESTATES** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_HARD_DISABLE_AUDIO** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_AV_ENABLE_VIDEO** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 170](Community_170.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 

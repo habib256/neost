@@ -1,10 +1,11 @@
 # Community 182
 
-> 25 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **MidiRing** (41 connections) — `src/net/MidiRing.hpp`
+- **MidiRing** (43 connections) — `src/net/MidiRing.hpp`
+- **.close()** (1 connections) — `src/net/MidiRing.hpp`
 - **.close()** (1 connections) — `src/net/MidiRing.hpp`
 - **.ok()** (1 connections) — `src/net/MidiRing.hpp`
 - **deque** (1 connections)
@@ -28,7 +29,7 @@
 - **tx_** (1 connections) — `src/net/MidiRing.hpp`
 - **txSeq_** (1 connections) — `src/net/MidiRing.hpp`
 - **txSession_** (1 connections) — `src/net/MidiRing.hpp`
-- **warnedMalformed_** (1 connections) — `src/net/MidiRing.hpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
@@ -39,6 +40,7 @@
 - [Community 753](Community_753.md) (1 shared connections)
 - [Community 196](Community_196.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
+- [Community 819](Community_819.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 36 (88%)
+- EXTRACTED: 38 (88%)
 - INFERRED: 5 (12%)
 - AMBIGUOUS: 0 (0%)
 

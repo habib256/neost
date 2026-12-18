@@ -1,6 +1,6 @@
 # Community 471
 
-> 32 nodes
+> 33 nodes
 
 ## Key Concepts
 
@@ -11,6 +11,7 @@
 - **RegEvent** (5 connections) — `src/core/YM2149.hpp`
 - **SyncWrite** (5 connections) — `src/core/Shifter.hpp`
 - **LateResolution** (5 connections) — `src/core/Shifter.hpp`
+- **.setDmaGate()** (4 connections) — `src/audio/Audio.hpp`
 - **capW** (1 connections) — `src/core/DmaSound.hpp`
 - **cycle** (1 connections) — `src/core/DmaSound.hpp`
 - **end** (1 connections) — `src/core/DmaSound.hpp`
@@ -28,17 +29,17 @@
 - **displayStartCycle** (1 connections) — `src/core/Shifter.hpp`
 - **lateResolution** (1 connections) — `src/core/Shifter.hpp`
 - **Other** (1 connections) — `src/core/Shifter.hpp`
-- **Stabilized** (1 connections) — `src/core/Shifter.hpp`
-- *... and 7 more nodes in this community*
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
 - [Community 396](Community_396.md) (3 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
 - [Community 13](Community_13.md) (1 shared connections)
 - [Community 5](Community_5.md) (1 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 - [Community 592](Community_592.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
 - [Community 574](Community_574.md) (1 shared connections)
@@ -46,14 +47,15 @@
 ## Source Files
 
 - `docs/IMPLEMENTED.md`
+- `src/audio/Audio.hpp`
 - `src/core/DmaSound.hpp`
 - `src/core/Shifter.hpp`
 - `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (79%)
-- INFERRED: 9 (21%)
+- EXTRACTED: 35 (78%)
+- INFERRED: 10 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

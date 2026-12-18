@@ -1,35 +1,35 @@
 # Community 538
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **FileHandle** (14 connections) — `src/io/GemdosHd.hpp`
-- **FILE** (2 connections)
-- **actualName** (1 connections) — `src/io/GemdosHd.hpp`
-- **aliasOf** (1 connections) — `src/io/GemdosHd.hpp`
-- **basepage** (1 connections) — `src/io/GemdosHd.hpp`
-- **datime** (1 connections) — `src/io/GemdosHd.hpp`
-- **datimeSet** (1 connections) — `src/io/GemdosHd.hpp`
-- **deleted** (1 connections) — `src/io/GemdosHd.hpp`
-- **fp** (1 connections) — `src/io/GemdosHd.hpp`
-- **mode** (1 connections) — `src/io/GemdosHd.hpp`
-- **readOnly** (1 connections) — `src/io/GemdosHd.hpp`
-- **used** (1 connections) — `src/io/GemdosHd.hpp`
-- **written** (1 connections) — `src/io/GemdosHd.hpp`
+- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ramForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **restarts** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **rom** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **tosOverride** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **triedTos** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **valid** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (2 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
+- [Community 48](Community_48.md) (4 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 17 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

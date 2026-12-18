@@ -1,38 +1,42 @@
 # Community 510
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **YmDump** (11 connections) — `src/headless/YmDump.hpp`
-- **.capture()** (5 connections) — `src/headless/YmDump.hpp`
-- **.shapeWrites()** (2 connections) — `src/core/YM2149.hpp`
-- **.YmDump()** (2 connections) — `src/headless/YmDump.hpp`
-- **.save()** (2 connections) — `src/headless/YmDump.hpp`
-- **YM2149** (2 connections)
-- **array** (1 connections)
-- **vector** (1 connections)
-- **changed_** (1 connections) — `src/headless/YmDump.hpp`
-- **clock_** (1 connections) — `src/headless/YmDump.hpp`
-- **frames_** (1 connections) — `src/headless/YmDump.hpp`
-- **rate_** (1 connections) — `src/headless/YmDump.hpp`
-- **writes_** (1 connections) — `src/headless/YmDump.hpp`
+- **NatBackend.cpp** (22 connections) — `src/net/NatBackend.cpp`
+- **impl_** (4 connections) — `src/net/NatBackend.hpp`
+- **NatBackend::close()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::isOpen()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::nicReset()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::poll()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::rxFrames()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::txFrames()** (2 connections) — `src/net/NatBackend.cpp`
+- **natallowlist** (2 connections)
+- **NatBackend::NatBackend()** (1 connections) — `src/net/NatBackend.cpp`
+- **trace** (1 connections) — `src/net/NatBackend.cpp`
+- **builtinnatbackend** (1 connections)
 
 ## Relationships
 
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
+- [Community 40](Community_40.md) (7 shared connections)
+- [Community 552](Community_552.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 551](Community_551.md) (3 shared connections)
+- [Community 678](Community_678.md) (1 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/YM2149.hpp`
-- `src/headless/YmDump.hpp`
+- `src/net/NatBackend.cpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 32 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

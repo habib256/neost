@@ -1,28 +1,29 @@
 # Community 726
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **makeMachine()** (5 connections) — `tests/libretro_frontier_logic.cpp`
-- **testMachineReconstruct()** (3 connections) — `tests/libretro_frontier_logic.cpp`
-- **unique_ptr** (1 connections)
-- **Machine** (1 connections)
+- **retro_game_geometry** (7 connections) — `src/libretro/libretro.h`
+- **aspect_ratio** (1 connections) — `src/libretro/libretro.h`
+- **base_height** (1 connections) — `src/libretro/libretro.h`
+- **base_width** (1 connections) — `src/libretro/libretro.h`
+- **max_height** (1 connections) — `src/libretro/libretro.h`
+- **max_width** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/libretro_frontier_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

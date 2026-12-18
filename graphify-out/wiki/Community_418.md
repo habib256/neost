@@ -1,42 +1,41 @@
 # Community 418
 
-> 16 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Timing** (21 connections) — `src/core/Videl.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/Videl.hpp`
-- **dbl** (1 connections) — `src/core/Videl.hpp`
-- **displayLines** (1 connections) — `src/core/Videl.hpp`
-- **dispStartLine** (1 connections) — `src/core/Videl.hpp`
-- **fieldHz** (1 connections) — `src/core/Videl.hpp`
-- **halfLines** (1 connections) — `src/core/Videl.hpp`
-- **interlace** (1 connections) — `src/core/Videl.hpp`
-- **lineEndCycle** (1 connections) — `src/core/Videl.hpp`
-- **lineHz** (1 connections) — `src/core/Videl.hpp`
-- **linesPerFrame** (1 connections) — `src/core/Videl.hpp`
-- **lineStartCycle** (1 connections) — `src/core/Videl.hpp`
-- **unitCycles** (1 connections) — `src/core/Videl.hpp`
-- **unitsPerLine** (1 connections) — `src/core/Videl.hpp`
-- **valid** (1 connections) — `src/core/Videl.hpp`
-- **Timing** (1 connections)
+- **Rig** (17 connections) — `tests/ikbd_response_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_response_logic.cpp`
+- **.ready()** (2 connections) — `tests/ikbd_response_logic.cpp`
+- **.due()** (2 connections) — `tests/ikbd_response_logic.cpp`
+- **.froggies()** (2 connections) — `tests/ikbd_response_logic.cpp`
+- **initializer_list** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_response_logic.cpp`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 316](Community_316.md) (1 shared connections)
-- [Community 170](Community_170.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
+- [Community 592](Community_592.md) (4 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.hpp`
+- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (90%)
-- INFERRED: 2 (10%)
+- EXTRACTED: 18 (78%)
+- INFERRED: 5 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

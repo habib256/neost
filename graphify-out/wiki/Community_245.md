@@ -1,53 +1,61 @@
 # Community 245
 
-> 37 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **Registers** (19 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **StatusRegister** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Restart** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira::disassembleSR()** (2 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
-- **caar** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **cacr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **dfc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **ipl** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **isp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **msp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pc0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **prev_pc0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **sfc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **sr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **usp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **vbr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **entrySsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **entryUsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **fault** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **framePC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **frameSp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **frameSr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pre** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- *... and 12 more nodes in this community*
+- **.scheduleFrameEvents()** (19 connections) — `src/core/Machine.hpp`
+- **Modèle d'horloge (`Machine::runFrame`)** (19 connections) — `DEV.md`
+- **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
+- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
+- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
+- **.armTbiEdge()** (9 connections) — `src/core/Machine.hpp`
+- **.onTbiPulseMode()** (9 connections) — `src/core/Machine.hpp`
+- **Machine::beginFrame_()** (8 connections) — `src/core/Machine.cpp`
+- **.tbiLevelAt()** (7 connections) — `src/core/Machine.hpp`
+- **.timerBEdgeCycle()** (7 connections) — `src/core/Machine.hpp`
+- **.timerBStartOfLine()** (6 connections) — `src/io/Mfp.hpp`
+- **.timerBPos()** (5 connections) — `src/core/Machine.hpp`
+- **.timerBPosLine()** (5 connections) — `src/core/Machine.hpp`
+- **.tbiTracked()** (5 connections) — `src/io/Mfp.hpp`
+- **.timerBLinePos()** (5 connections) — `src/core/Shifter.hpp`
+- **.rtcSecondCycles_()** (3 connections) — `src/core/Machine.hpp`
+- **.endTimeslice()** (2 connections) — `src/core/Cpu68k.hpp`
+- **.requestParkedAbort()** (2 connections) — `src/core/Machine.hpp`
+- **.setWakeState()** (2 connections) — `src/core/Shifter.hpp`
+- **.lastRunFrames()** (2 connections) — `src/core/Machine.hpp`
+- **.setTbiLevelQuiet()** (2 connections) — `src/io/Mfp.hpp`
+- **.begin()** (2 connections) — `src/core/FalconTrace.hpp`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (4 shared connections)
-- [Community 8](Community_8.md) (3 shared connections)
-- [Community 284](Community_284.md) (2 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 258](Community_258.md) (1 shared connections)
+- [Community 10](Community_10.md) (27 shared connections)
+- [Community 6](Community_6.md) (16 shared connections)
+- [Community 803](Community_803.md) (12 shared connections)
+- [Community 5](Community_5.md) (7 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 7](Community_7.md) (4 shared connections)
+- [Community 592](Community_592.md) (4 shared connections)
+- [Community 25](Community_25.md) (3 shared connections)
+- [Community 51](Community_51.md) (3 shared connections)
+- [Community 70](Community_70.md) (3 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraDasm_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `DEV.md`
+- `src/core/Cpu68k.hpp`
+- `src/core/FalconTrace.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 48 (38%)
+- INFERRED: 77 (62%)
 - AMBIGUOUS: 0 (0%)
 
 ---

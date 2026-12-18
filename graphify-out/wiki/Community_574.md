@@ -1,9 +1,10 @@
 # Community 574
 
-> 17 nodes
+> 27 nodes
 
 ## Key Concepts
 
+- **SaveSector** (17 connections) — `src/io/StxImage.hpp`
 - **.loadOverlayBytes()** (14 connections) — `src/io/StxImage.hpp`
 - **.findTrack()** (11 connections) — `src/io/StxImage.hpp`
 - **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
@@ -14,24 +15,32 @@
 - **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
 - **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
 - **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
-- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
 - **Sector** (4 connections)
 - **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
 - **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
 - **rd16be()** (2 connections) — `src/io/StxImage.cpp`
 - **rd32be()** (2 connections) — `src/io/StxImage.cpp`
-- **unique_ptr** (1 connections)
+- **bitPos** (1 connections) — `src/io/StxImage.hpp`
+- **data** (1 connections) — `src/io/StxImage.hpp`
+- **dataMark** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **side** (1 connections) — `src/io/StxImage.hpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 299](Community_299.md) (22 shared connections)
-- [Community 67](Community_67.md) (10 shared connections)
-- [Community 12](Community_12.md) (4 shared connections)
-- [Community 670](Community_670.md) (2 shared connections)
+- [Community 299](Community_299.md) (21 shared connections)
+- [Community 67](Community_67.md) (11 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
+- [Community 481](Community_481.md) (3 shared connections)
+- [Community 152](Community_152.md) (2 shared connections)
 - [Community 751](Community_751.md) (2 shared connections)
 - [Community 290](Community_290.md) (2 shared connections)
 - [Community 471](Community_471.md) (1 shared connections)
-- [Community 694](Community_694.md) (1 shared connections)
 
 ## Source Files
 
@@ -40,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 47 (65%)
-- INFERRED: 25 (35%)
+- EXTRACTED: 58 (69%)
+- INFERRED: 26 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

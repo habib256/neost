@@ -1,20 +1,17 @@
 # Community 357
 
-> 27 nodes
+> 24 nodes
 
 ## Key Concepts
 
 - **BitmapView.cpp** (16 connections) — `src/core/BitmapView.cpp`
-- **BitmapLayout** (10 connections) — `src/core/BitmapView.hpp`
+- **BitmapLayout** (11 connections) — `src/core/BitmapView.hpp`
 - **videlBitmapPalette()** (10 connections) — `src/core/BitmapView.cpp`
 - **bitmapPlanes()** (8 connections) — `src/core/BitmapView.cpp`
 - **videlBitmapLayout()** (8 connections) — `src/core/BitmapView.cpp`
-- **.reg16()** (6 connections) — `src/core/Videl.hpp`
 - **screenBitmapLayout()** (6 connections) — `src/core/BitmapView.cpp`
-- **.stCompatible()** (5 connections) — `src/core/Videl.hpp`
 - **decodeBitmap()** (5 connections) — `src/core/BitmapView.cpp`
 - **2026-12-04 — GUI, configuration et paquets du TT et du Falcon** (5 connections) — `CHANGELOG.md`
-- **.read8Const()** (4 connections) — `src/core/Videl.hpp`
 - **bitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
 - **bitmapWidthPx()** (4 connections) — `src/core/BitmapView.cpp`
 - **ttBitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
@@ -29,18 +26,16 @@
 - **size_t** (1 connections)
 - **height** (1 connections) — `src/core/BitmapView.hpp`
 - **planes** (1 connections) — `src/core/BitmapView.hpp`
-- *... and 2 more nodes in this community*
+- **strideBytes** (1 connections) — `src/core/BitmapView.hpp`
+- **Shifter** (1 connections)
 
 ## Relationships
 
-- [Community 82](Community_82.md) (6 shared connections)
-- [Community 170](Community_170.md) (3 shared connections)
+- [Community 819](Community_819.md) (6 shared connections)
+- [Community 82](Community_82.md) (5 shared connections)
 - [Community 14](Community_14.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 52](Community_52.md) (2 shared connections)
-- [Community 172](Community_172.md) (2 shared connections)
 - [Community 46](Community_46.md) (2 shared connections)
+- [Community 170](Community_170.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 628](Community_628.md) (1 shared connections)
 - [Community 225](Community_225.md) (1 shared connections)
@@ -55,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 53 (72%)
-- INFERRED: 21 (28%)
+- EXTRACTED: 49 (77%)
+- INFERRED: 15 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

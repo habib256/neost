@@ -12,9 +12,9 @@
 
 - [Community 182](Community_182.md) (3 shared connections)
 - [Community 655](Community_655.md) (2 shared connections)
-- [Community 196](Community_196.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 - [Community 195](Community_195.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 

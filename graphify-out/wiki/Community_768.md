@@ -1,30 +1,26 @@
 # Community 768
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
-- **delay()** (4 connections) — `tools/make_blankline_test.py`
-- **relative()** (4 connections) — `tools/make_blankline_test.py`
-- **label()** (3 connections) — `tools/make_blankline_test.py`
-- **w()** (3 connections) — `tools/make_blankline_test.py`
-- **Path** (1 connections)
+- **Result** (4 connections) — `src/gui/FileDialog.hpp`
+- **Cancelled** (1 connections) — `src/gui/FileDialog.hpp`
+- **Selected** (1 connections) — `src/gui/FileDialog.hpp`
+- **Unavailable** (1 connections) — `src/gui/FileDialog.hpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_blankline_test.py`
+- `src/gui/FileDialog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

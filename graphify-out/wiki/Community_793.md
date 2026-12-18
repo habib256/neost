@@ -1,28 +1,30 @@
 # Community 793
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **boot_disk()** (5 connections) — `tools/make_rtl_screen.py`
-- **delay()** (3 connections) — `tools/make_rtl_screen.py`
-- **w()** (3 connections) — `tools/make_rtl_screen.py`
-- **trick()** (2 connections) — `tools/make_rtl_screen.py`
+- **.refreshDriveSide()** (5 connections) — `src/io/Fdc.hpp`
+- **La sélection de lecteur du PSG atteint enfin le FDC (`D-PSG`) (2026-08-25)** (3 connections) — `CHANGELOG.md`
+- **Bug hunt : les 67 disques du dépôt passés au headless (2026-08-25)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 696](Community_696.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_rtl_screen.py`
+- `CHANGELOG.md`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (88%)
-- INFERRED: 1 (12%)
+- EXTRACTED: 4 (50%)
+- INFERRED: 4 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

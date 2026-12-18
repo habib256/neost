@@ -1,6 +1,6 @@
 # Community 332
 
-> 24 nodes
+> 26 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **.fuseau()** (8 connections) — `neostmegademo/faune3d.py`
 - **gemme()** (6 connections) — `neostmegademo/faune3d.py`
 - **.point()** (6 connections) — `neostmegademo/faune3d.py`
+- **solide()** (6 connections) — `neostmegademo/faune3d.py`
 - **.pastille()** (5 connections) — `neostmegademo/faune3d.py`
 - **angle()** (4 connections) — `neostmegademo/faune3d.py`
 - **corps()** (3 connections) — `neostmegademo/faune3d.py`
@@ -23,16 +24,16 @@
 - **anneau()** (1 connections) — `neostmegademo/faune3d.py`
 - **.__init__()** (1 connections) — `neostmegademo/faune3d.py`
 - **anneau()** (1 connections) — `neostmegademo/faune3d.py`
+- **Cube de 3 x 3 cases par face, déformé d'une figure à la suivante.** (1 connections) — `neostmegademo/faune3d.py`
 - **Sommets d'une pose. La topologie doit être identique à chaque pose.** (1 connections) — `neostmegademo/faune3d.py`
 - **Satellite de huit faces, élancé à la pose 0 et aplati à mi-cycle.** (1 connections) — `neostmegademo/faune3d.py`
 - **dehors : vecteur sortant, ou None pour garder l'ordre donné.** (1 connections) — `neostmegademo/faune3d.py`
 - **Point de quatre pixels, visible si le triangle du cadre l'est.** (1 connections) — `neostmegademo/faune3d.py`
-- **Volume tendu entre des anneaux (x,y,z,rayon vertical,rayon latéral). L'axe…** (1 connections) — `neostmegademo/faune3d.py`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 583](Community_583.md) (8 shared connections)
-- [Community 247](Community_247.md) (7 shared connections)
+- [Community 247](Community_247.md) (16 shared connections)
 
 ## Source Files
 
@@ -40,8 +41,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 43 (74%)
-- INFERRED: 15 (26%)
+- EXTRACTED: 47 (76%)
+- INFERRED: 15 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,49 +4,49 @@
 
 ## Key Concepts
 
-- **spectacle.c** (24 connections) — `neostmegademo/spectacle.c`
-- **U** (19 connections)
-- **I** (18 connections)
-- **Tables** (16 connections) — `src/util/Crc32.cpp`
-- **souvenir()** (14 connections) — `neostmegademo/spectacle.c`
-- **spectacle()** (14 connections) — `neostmegademo/spectacle.c`
-- **lac()** (11 connections) — `neostmegademo/spectacle.c`
-- **morph()** (11 connections) — `neostmegademo/spectacle.c`
-- **page()** (10 connections) — `neostmegademo/spectacle.c`
-- **pilote()** (9 connections) — `neostmegademo/spectacle.c`
-- **Memoire** (8 connections)
-- **lueurs()** (7 connections) — `neostmegademo/spectacle.c`
-- **tunnel()** (7 connections) — `neostmegademo/spectacle.c`
-- **etincelles()** (6 connections) — `neostmegademo/spectacle.c`
-- **generique()** (6 connections) — `neostmegademo/spectacle.c`
-- **pixel()** (6 connections) — `neostmegademo/spectacle.c`
-- **rangs()** (6 connections) — `neostmegademo/spectacle.c`
-- **texte()** (6 connections) — `neostmegademo/spectacle.c`
-- **bloc()** (5 connections) — `neostmegademo/spectacle.c`
-- **copie()** (5 connections) — `neostmegademo/spectacle.c`
-- **fois()** (5 connections) — `neostmegademo/spectacle.c`
-- **trait()** (5 connections) — `neostmegademo/spectacle.c`
-- **efface8()** (4 connections) — `neostmegademo/spectacle.c`
-- **etoile()** (4 connections) — `neostmegademo/spectacle.c`
-- **rase()** (4 connections) — `neostmegademo/spectacle.c`
+- **Image** (11 connections) — `src/util/WorkstationStarter.hpp`
+- **install()** (9 connections) — `src/util/WorkstationStarter.cpp`
+- **readIndex()** (9 connections) — `src/util/WorkstationStarter.cpp`
+- **string** (9 connections)
+- **Index** (8 connections) — `src/util/WorkstationStarter.hpp`
+- **.find()** (6 connections) — `src/util/WorkstationStarter.hpp`
+- **fail()** (6 connections) — `src/util/WorkstationStarter.cpp`
+- **writeFile()** (6 connections) — `src/util/WorkstationStarter.cpp`
+- **readAll()** (5 connections) — `src/util/WorkstationStarter.cpp`
+- **parseU64()** (3 connections) — `src/util/WorkstationStarter.cpp`
+- **plainName()** (3 connections) — `src/util/WorkstationStarter.cpp`
+- **removeStaleTemporaries()** (3 connections) — `src/util/WorkstationStarter.cpp`
+- **trim()** (3 connections) — `src/util/WorkstationStarter.cpp`
+- **path** (3 connections)
+- **size_t** (2 connections)
+- **vector** (2 connections)
+- **string** (2 connections)
+- **vector** (1 connections)
+- **Index** (1 connections)
+- **crc32** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **fvdiSha256** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **mintSha256** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **offset** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **resolution** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **size** (1 connections) — `src/util/WorkstationStarter.hpp`
 - *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 282](Community_282.md) (8 shared connections)
-- [Community 189](Community_189.md) (4 shared connections)
-- [Community 578](Community_578.md) (2 shared connections)
-- [Community 719](Community_719.md) (1 shared connections)
+- [Community 678](Community_678.md) (10 shared connections)
+- [Community 74](Community_74.md) (4 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 290](Community_290.md) (2 shared connections)
 
 ## Source Files
 
-- `neostmegademo/spectacle.c`
-- `src/util/Crc32.cpp`
+- `src/util/WorkstationStarter.cpp`
+- `src/util/WorkstationStarter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 120 (95%)
-- INFERRED: 6 (5%)
+- EXTRACTED: 57 (95%)
+- INFERRED: 3 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,40 +1,54 @@
 # Community 207
 
-> 15 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **ScreenGeometry** (11 connections) — `src/core/HeatMapView.hpp`
-- **ScreenSpot** (9 connections) — `src/core/HeatMapView.hpp`
-- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
-- **base** (1 connections) — `src/core/HeatMapView.hpp`
-- **fetchBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **lines** (1 connections) — `src/core/HeatMapView.hpp`
-- **planes** (1 connections) — `src/core/HeatMapView.hpp`
-- **shiftPx** (1 connections) — `src/core/HeatMapView.hpp`
-- **strideBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **block** (1 connections) — `src/core/HeatMapView.hpp`
-- **line** (1 connections) — `src/core/HeatMapView.hpp`
-- **plane** (1 connections) — `src/core/HeatMapView.hpp`
-- **shown** (1 connections) — `src/core/HeatMapView.hpp`
-- **skipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
+- **SizeT** (19 connections) — `extern/lzma/7zTypes.h`
+- **Lzma2Dec.c** (14 connections) — `extern/lzma/Lzma2Dec.c`
+- **Lzma2Dec_DecodeToDic()** (13 connections) — `extern/lzma/Lzma2Dec.c`
+- **Lzma2Decode()** (10 connections) — `extern/lzma/Lzma2Dec.c`
+- **Byte** (9 connections)
+- **Lzma2Dec_AllocateProbs()** (8 connections) — `extern/lzma/Lzma2Dec.c`
+- **Lzma2Dec_DecodeToBuf()** (8 connections) — `extern/lzma/Lzma2Dec.c`
+- **CLzma2Dec** (7 connections)
+- **Lzma2Dec_Allocate()** (6 connections) — `extern/lzma/Lzma2Dec.c`
+- **Lzma2Dec_Parse()** (6 connections) — `extern/lzma/Lzma2Dec.c`
+- **Lzma2Dec_Init()** (5 connections) — `extern/lzma/Lzma2Dec.c`
+- **Lzma2Dec_UpdateState()** (5 connections) — `extern/lzma/Lzma2Dec.c`
+- **LzmaDec_UpdateWithUncompressed()** (5 connections) — `extern/lzma/Lzma2Dec.c`
+- **Delta.c** (5 connections) — `extern/lzma/Delta.c`
+- **Delta_Decode()** (3 connections) — `extern/lzma/Delta.c`
+- **Delta_Encode()** (3 connections) — `extern/lzma/Delta.c`
+- **Lzma2Dec_GetOldProps()** (3 connections) — `extern/lzma/Lzma2Dec.c`
+- **Byte** (3 connections)
+- **Delta.h** (3 connections) — `extern/lzma/Delta.h`
+- **ELzmaFinishMode** (3 connections)
+- **ELzmaStatus** (3 connections)
+- **Delta_Init()** (2 connections) — `extern/lzma/Delta.c`
+- **CLzmaDec** (1 connections)
 
 ## Relationships
 
-- [Community 745](Community_745.md) (4 shared connections)
-- [Community 477](Community_477.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 74](Community_74.md) (12 shared connections)
+- [Community 136](Community_136.md) (9 shared connections)
+- [Community 164](Community_164.md) (8 shared connections)
+- [Community 101](Community_101.md) (4 shared connections)
+- [Community 305](Community_305.md) (1 shared connections)
+- [Community 123](Community_123.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `extern/lzma/7zTypes.h`
+- `extern/lzma/Delta.c`
+- `extern/lzma/Delta.h`
+- `extern/lzma/Lzma2Dec.c`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 83 (92%)
+- INFERRED: 7 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,15 +1,22 @@
 # Community 298
 
-> 17 nodes
+> 24 nodes
 
 ## Key Concepts
 
+- **.start()** (8 connections) — `src/audio/Audio.hpp`
 - **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
+- **.setLatencyMs()** (5 connections) — `src/audio/Audio.hpp`
+- **Mode kiosk — invariants d'implémentation (`gui/AppInit.cpp`, `gui/AppLoop.cpp`, `gui/KioskMenu.cpp`)** (5 connections) — `DEV.md`
 - **2. Installation** (5 connections) — `packaging/raspberry/README.md`
+- **.effectiveLatencyMs()** (4 connections) — `src/audio/Audio.hpp`
+- **Borne Raspberry Pi : démarrage direct + latence audio réglable (2026-08-02)** (3 connections) — `CHANGELOG.md`
 - **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
 - **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
 - **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
 - **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
+- **.clear()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.reset()** (2 connections) — `src/core/Pacing.hpp`
 - **3. Réglages de la borne — `/etc/neost-kiosk.conf`** (2 connections) — `packaging/raspberry/README.md`
 - **Bluetooth (`install_kiosk.sh --bluetooth-audio`)** (2 connections) — `packaging/raspberry/README.md`
 - **Verrouillage pour une expo publique** (2 connections) — `packaging/raspberry/README.md`
@@ -24,20 +31,31 @@
 
 ## Relationships
 
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
+- [Community 541](Community_541.md) (6 shared connections)
+- [Community 94](Community_94.md) (5 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 191](Community_191.md) (1 shared connections)
+- [Community 281](Community_281.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 151](Community_151.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `DEV.md`
 - `packaging/raspberry/README.md`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (74%)
-- INFERRED: 6 (26%)
+- EXTRACTED: 27 (61%)
+- INFERRED: 17 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

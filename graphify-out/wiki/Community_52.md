@@ -1,58 +1,60 @@
 # Community 52
 
-> 45 nodes
+> 56 nodes
 
 ## Key Concepts
 
-- **Videl.cpp** (64 connections) — `src/core/Videl.cpp`
-- **LineMode** (14 connections) — `src/core/Videl.hpp`
-- **.renderRow()** (12 connections) — `src/core/Videl.hpp`
-- **.renderPixels()** (11 connections) — `src/core/Videl.hpp`
-- **.currentMode()** (10 connections) — `src/core/Videl.hpp`
-- **.borderColor()** (9 connections) — `src/core/Videl.hpp`
-- **.lineFetch()** (8 connections) — `src/core/Videl.hpp`
-- **.lineSpan()** (8 connections) — `src/core/Videl.hpp`
-- **.ramWait16()** (8 connections) — `src/core/Videl.hpp`
-- **Videl::counter()** (8 connections) — `src/core/Videl.cpp`
-- **Videl::paintBorders()** (8 connections) — `src/core/Videl.cpp`
-- **.bppOf()** (7 connections) — `src/core/Videl.hpp`
-- **.lineIsFrame()** (7 connections) — `src/core/Videl.hpp`
-- **fill()** (7 connections) — `src/core/Videl.cpp`
-- **.lineAdvance()** (6 connections) — `src/core/Videl.hpp`
-- **.lineDisplayed()** (6 connections) — `src/core/Videl.hpp`
-- **.locate()** (6 connections) — `src/core/Videl.hpp`
-- **.pictureHorizontalSpan()** (6 connections) — `src/core/Videl.hpp`
-- **.renderAll()** (6 connections) — `src/core/Videl.hpp`
-- **beam_** (6 connections) — `src/core/Videl.hpp`
-- **.beamInDe()** (5 connections) — `src/core/Videl.hpp`
-- **.lineAddress()** (5 connections) — `src/core/Videl.hpp`
-- **.lineBordersAsFrame()** (5 connections) — `src/core/Videl.hpp`
-- **.paintBorderSpan()** (5 connections) — `src/core/Videl.hpp`
-- **Videl::logBorder()** (5 connections) — `src/core/Videl.cpp`
-- *... and 20 more nodes in this community*
+- **write_floppy()** (49 connections) — `tools/run_libretro.py`
+- **case_drive_overlay()** (12 connections) — `tools/run_libretro.py`
+- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_a_disconnect()** (8 connections) — `tools/run_libretro.py`
+- **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_write_options()** (7 connections) — `tools/run_libretro.py`
+- **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
+- **case_disk_control_state()** (6 connections) — `tools/run_libretro.py`
+- **case_autorun()** (5 connections) — `tools/run_libretro.py`
+- **case_autorun_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
+- **case_personal_save_floppy()** (5 connections) — `tools/run_libretro.py`
+- **case_playlist_hatarib()** (5 connections) — `tools/run_libretro.py`
+- **case_tos_fallback()** (5 connections) — `tools/run_libretro.py`
+- **case_touch_pointer()** (5 connections) — `tools/run_libretro.py`
+- **_floppy_probe_result()** (5 connections) — `tools/run_libretro.py`
+- **case_aspect_tv()** (4 connections) — `tools/run_libretro.py`
+- **case_netplay_join_after_restart()** (4 connections) — `tools/run_libretro.py`
+- **case_video_doubling()** (4 connections) — `tools/run_libretro.py`
+- **2026-11-25 — Libretro : disques durs, toucher, un invité rejoint l'hôte** (4 connections) — `CHANGELOG.md`
+- **case_fast_floppy()** (3 connections) — `tools/run_libretro.py`
+- **frames_to_title()** (3 connections) — `tools/run_libretro.py`
+- **floppy()** (3 connections) — `tools/run_libretro.py`
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 82](Community_82.md) (41 shared connections)
-- [Community 170](Community_170.md) (15 shared connections)
-- [Community 289](Community_289.md) (11 shared connections)
-- [Community 319](Community_319.md) (4 shared connections)
-- [Community 167](Community_167.md) (4 shared connections)
-- [Community 383](Community_383.md) (3 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 357](Community_357.md) (2 shared connections)
-- [Community 418](Community_418.md) (1 shared connections)
+- [Community 646](Community_646.md) (42 shared connections)
+- [Community 100](Community_100.md) (14 shared connections)
+- [Community 23](Community_23.md) (5 shared connections)
+- [Community 557](Community_557.md) (4 shared connections)
+- [Community 61](Community_61.md) (4 shared connections)
+- [Community 672](Community_672.md) (3 shared connections)
+- [Community 321](Community_321.md) (2 shared connections)
+- [Community 65](Community_65.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 204](Community_204.md) (2 shared connections)
+- [Community 117](Community_117.md) (2 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.cpp`
-- `src/core/Videl.hpp`
+- `CHANGELOG.md`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 145 (77%)
-- INFERRED: 44 (23%)
+- EXTRACTED: 152 (97%)
+- INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

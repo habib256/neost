@@ -1,31 +1,36 @@
 # Community 714
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Rig** (9 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **vector** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **mfp** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **scheduler** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **sent** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **Machine::stepInstruction()** (12 connections) — `src/core/Machine.cpp`
+- **Machine::runFrameBody_()** (11 connections) — `src/core/Machine.cpp`
+- **.endRun()** (5 connections) — `src/core/Scheduler.hpp`
+- **.beginFrame_()** (4 connections) — `src/core/Machine.hpp`
+- **.finalizeFrame_()** (4 connections) — `src/core/Machine.hpp`
+- **.beginRun()** (3 connections) — `src/core/Scheduler.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 10](Community_10.md) (9 shared connections)
+- [Community 592](Community_592.md) (6 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_internal_loopback_logic.cpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Scheduler.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (52%)
+- INFERRED: 15 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

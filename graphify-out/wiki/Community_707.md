@@ -1,33 +1,28 @@
 # Community 707
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **CoreLogLevel** (6 connections) — `src/libretro/LogLevel.hpp`
-- **LogLevel.hpp** (5 connections) — `src/libretro/LogLevel.hpp`
-- **coreLogLevel()** (3 connections) — `src/libretro/LogLevel.hpp`
-- **testLogSink()** (3 connections) — `tests/libretro_frontier_logic.cpp`
-- **Debug** (1 connections) — `src/libretro/LogLevel.hpp`
-- **Error** (1 connections) — `src/libretro/LogLevel.hpp`
-- **Info** (1 connections) — `src/libretro/LogLevel.hpp`
-- **Warn** (1 connections) — `src/libretro/LogLevel.hpp`
+- **Relevés du port sur le commit de code `ea55549d`** (6 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Doubles fautes déjà présentes dans les deux cœurs** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Débit sur le poste macOS arm64** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Parcours Pacemaker sur STE** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Retours d'exception dans la collection** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Verdict du comparatif avec le parent** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
+- [Community 671](Community_671.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/LogLevel.hpp`
-- `tests/libretro_frontier_logic.cpp`
+- `docs/MIGRATION_MOIRA_070.md`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,12 +1,13 @@
 # Machine
 
-> God node · 352 connections · `src/core/Machine.hpp`
+> God node · 391 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
 ## Connections by Relation
 
 ### contains
+- Machine.hpp `EXTRACTED`
 - Machine.hpp `EXTRACTED`
 - SessionConfig `EXTRACTED`
 - StateBases `EXTRACTED`
@@ -42,8 +43,8 @@
 - .reconfigure() `EXTRACTED`
 - Machine::installSchedulerCallbacks() `EXTRACTED`
 - .restartLostSession_() `EXTRACTED`
-- Machine::onHbl() `EXTRACTED`
 - .stateMatchesSession_() `EXTRACTED`
+- Machine::onHbl() `EXTRACTED`
 - Machine::wireCrossbar() `EXTRACTED`
 - .saveState() `EXTRACTED`
 - .loadStateBody_() `EXTRACTED`
@@ -53,9 +54,9 @@
 - .appendMediaState_() `EXTRACTED`
 - .parkedInInstruction() `EXTRACTED`
 - .scheduleFrameEvents() `EXTRACTED`
-- .runFrame() `EXTRACTED`
 - .retargetTimerB() `EXTRACTED`
-- *…and 162 more `method` connection(s) not listed (lowest-degree first to go)*
+- .setTtRamSize() `EXTRACTED`
+- *…and 194 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - loadContent() `INFERRED`
@@ -63,8 +64,8 @@
 - EscpPrinter `EXTRACTED`
 - testTosImageLoad() `INFERRED`
 - PortDevices `EXTRACTED`
-- main() `INFERRED`
 - CartridgeKey `EXTRACTED`
+- main() `INFERRED`
 - runDueFrames() `INFERRED`
 - EmuFiber `EXTRACTED`
 - retro_run() `INFERRED`
@@ -73,12 +74,12 @@
 - PsgAdcTap `EXTRACTED`
 - stepTimes() `INFERRED`
 - adoptStateMachine() `INFERRED`
+- FalconAudio `EXTRACTED`
 - testHostileStates() `INFERRED`
 - testDataCycle030() `INFERRED`
 - testDataCycleNested030() `INFERRED`
 - string `EXTRACTED`
-- FalconAudio `EXTRACTED`
-- *…and 63 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 69 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

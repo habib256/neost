@@ -36,10 +36,10 @@
 - [Community 121](Community_121.md) (6 shared connections)
 - [Community 221](Community_221.md) (2 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
 - [Community 290](Community_290.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 

@@ -1,61 +1,62 @@
 # Community 38
 
-> 41 nodes
+> 73 nodes
 
 ## Key Concepts
 
+- **GemdosHd.cpp** (125 connections) — `src/io/GemdosHd.cpp`
 - **string** (32 connections)
-- **.initDrives()** (12 connections) — `src/io/GemdosHd.hpp`
-- **ParentDirTime** (9 connections) — `src/io/GemdosHd.cpp`
+- **.journalRestore()** (13 connections) — `src/io/GemdosHd.hpp`
+- **.closeFileHandle()** (12 connections) — `src/io/GemdosHd.hpp`
 - **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
 - **.atariNames()** (7 connections) — `src/io/GemdosHd.hpp`
+- **.extraAttrOf()** (7 connections) — `src/io/GemdosHd.hpp`
+- **.journalTouch()** (7 connections) — `src/io/GemdosHd.hpp`
 - **.setExtraAttr()** (7 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::reset()** (7 connections) — `src/io/GemdosHd.cpp`
 - **physicalCanon()** (7 connections) — `src/io/GemdosHd.cpp`
 - **determineMaxPartitions()** (6 connections) — `src/io/GemdosHd.cpp`
 - **makeAbsoluteName()** (6 connections) — `src/io/GemdosHd.cpp`
-- **.clearAllFileHandles()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.fileName2HardDriveID()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.findDriveNumber()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.hostJournalSettle()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.journalKeep()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.journalRename()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.matchHostDirEntry()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.renameHostEntry()** (5 connections) — `src/io/GemdosHd.hpp`
+- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
+- **.hostJournalRollback()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.journalTrim()** (4 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
+- **GemdosHd::hostJournalMark()** (4 connections) — `src/io/GemdosHd.cpp`
 - **cleanFileName()** (4 connections) — `src/io/GemdosHd.cpp`
-- **dirExists()** (4 connections) — `src/io/GemdosHd.cpp`
-- **hostAttrWrite()** (4 connections) — `src/io/GemdosHd.cpp`
-- **A39 — le disque dur GEMDOS passe son premier audit, et reçoit son premier test (2026-08-28)** (4 connections) — `CHANGELOG.md`
-- **Retours 0.5.2 : HD GEMDOS sous Windows, disquette livrée (2026-08-16)** (4 connections) — `CHANGELOG.md`
-- **.addRemainingPath()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.clearAllInternalDTAs()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.initCurPaths()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.isDriveEmulated()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.markDeleted()** (3 connections) — `src/io/GemdosHd.hpp`
-- *... and 16 more nodes in this community*
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
-- [Community 118](Community_118.md) (28 shared connections)
-- [Community 17](Community_17.md) (17 shared connections)
-- [Community 212](Community_212.md) (8 shared connections)
-- [Community 48](Community_48.md) (4 shared connections)
-- [Community 442](Community_442.md) (3 shared connections)
+- [Community 17](Community_17.md) (44 shared connections)
+- [Community 118](Community_118.md) (29 shared connections)
+- [Community 705](Community_705.md) (12 shared connections)
+- [Community 442](Community_442.md) (7 shared connections)
+- [Community 20](Community_20.md) (7 shared connections)
+- [Community 678](Community_678.md) (7 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 819](Community_819.md) (4 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 592](Community_592.md) (3 shared connections)
+- [Community 459](Community_459.md) (3 shared connections)
 - [Community 130](Community_130.md) (3 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 705](Community_705.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `src/core/Bus.hpp`
 - `src/io/GemdosHd.cpp`
 - `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 101 (78%)
-- INFERRED: 28 (22%)
+- EXTRACTED: 232 (82%)
+- INFERRED: 50 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

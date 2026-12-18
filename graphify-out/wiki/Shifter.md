@@ -1,12 +1,13 @@
 # Shifter
 
-> God node · 313 connections · `src/core/Shifter.hpp`
+> God node · 334 connections · `src/core/Shifter.hpp`
 
 **Community:** [Community 5](Community_5.md)
 
 ## Connections by Relation
 
 ### contains
+- Shifter.hpp `EXTRACTED`
 - Shifter.hpp `EXTRACTED`
 - GlueProbe `EXTRACTED`
 - ColorWrite `EXTRACTED`
@@ -18,8 +19,6 @@
 - Mode `EXTRACTED`
 - beamClock_ `EXTRACTED`
 - hblShorten_ `EXTRACTED`
-- kFalconMaxWidth `EXTRACTED`
-- kFalconMaxHeight `EXTRACTED`
 - videoBase `EXTRACTED`
 - palette `EXTRACTED`
 - sync `EXTRACTED`
@@ -33,6 +32,8 @@
 - vc_ `EXTRACTED`
 - newHwScrollCount_ `EXTRACTED`
 - newHwScrollPrefetch_ `EXTRACTED`
+- newLineWidth_ `EXTRACTED`
+- kVideoAddrMask `EXTRACTED`
 - *…and 74 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### inherits
@@ -43,29 +44,29 @@
 - .geometry() `EXTRACTED`
 - Shifter::renderGlueFrame() `EXTRACTED`
 - .hasNativeFrame() `EXTRACTED`
-- .width() `EXTRACTED`
 - .write8() `EXTRACTED`
+- .width() `EXTRACTED`
 - .wakestate() `EXTRACTED`
 - .height() `EXTRACTED`
 - Shifter::endVideoLine() `EXTRACTED`
-- .pixels() `EXTRACTED`
 - .read8() `EXTRACTED`
-- .renderLine() `EXTRACTED`
+- .pixels() `EXTRACTED`
 - .serialize() `EXTRACTED`
-- Shifter::finishFrame() `EXTRACTED`
+- .renderLine() `EXTRACTED`
 - .presentVidelFrame() `EXTRACTED`
+- Shifter::finishFrame() `EXTRACTED`
 - .serializeVidelFrame() `EXTRACTED`
 - Shifter::writeVideoCounterByte() `EXTRACTED`
 - .resizeFor() `EXTRACTED`
 - .nativeTiming() `EXTRACTED`
 - Shifter::stepPixelModel() `EXTRACTED`
-- *…and 163 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 182 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - appInit() `INFERRED`
 - loadContent() `INFERRED`
-- VideoGlue `EXTRACTED`
 - .reset() `INFERRED`
+- VideoGlue `EXTRACTED`
 - .hardReset() `INFERRED`
 - Machine::installSchedulerCallbacks() `INFERRED`
 - App::applyConfig() `INFERRED`
@@ -82,7 +83,7 @@
 - Machine::onTimerB() `INFERRED`
 - loadWithSavedWakeState() `INFERRED`
 - .timerBEdgeCycle() `INFERRED`
-- *…and 11 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 12 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

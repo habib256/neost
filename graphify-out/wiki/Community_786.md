@@ -1,10 +1,11 @@
 # Community 786
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
 - **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
 - **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
 - **W** (3 connections) — `tests/cpu_glue_logic.cpp`
 - **Machine** (2 connections)
@@ -12,9 +13,10 @@
 
 ## Relationships
 
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 153](Community_153.md) (2 shared connections)
+- [Community 678](Community_678.md) (4 shared connections)
+- [Community 153](Community_153.md) (3 shared connections)
 - [Community 51](Community_51.md) (1 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
 
 ## Source Files
 
@@ -22,8 +24,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (76%)
+- INFERRED: 4 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **Utf8Io.hpp** (51 connections) — `src/util/Utf8Io.hpp`
+- **Utf8Io.hpp** (52 connections) — `src/util/Utf8Io.hpp`
 - **Utf8Io.cpp** (28 connections) — `src/util/Utf8Io.cpp`
 - **widen()** (17 connections) — `src/util/Utf8Io.cpp`
 - **HostFile.cpp** (12 connections) — `src/util/HostFile.cpp`
@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Community 757](Community_757.md) (11 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 196](Community_196.md) (4 shared connections)
-- [Community 319](Community_319.md) (4 shared connections)
-- [Community 118](Community_118.md) (3 shared connections)
+- [Community 678](Community_678.md) (9 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 38](Community_38.md) (3 shared connections)
+- [Community 819](Community_819.md) (2 shared connections)
+- [Community 352](Community_352.md) (2 shared connections)
 - [Community 32](Community_32.md) (2 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
 - [Community 282](Community_282.md) (1 shared connections)
 - [Community 75](Community_75.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
 - [Community 446](Community_446.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 141 (97%)
+- EXTRACTED: 142 (97%)
 - INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 

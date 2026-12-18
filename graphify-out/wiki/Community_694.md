@@ -1,42 +1,32 @@
 # Community 694
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
-- **vector** (7 connections)
-- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
-- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
-- **.sttBytes()** (2 connections) — `src/io/StxImage.hpp`
-- **data** (2 connections) — `src/io/StxImage.hpp`
-- **bytes** (1 connections) — `src/io/StxImage.hpp`
-- **present** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
+- **Options** (6 connections) — `src/net/NatBackend.hpp`
+- **.lastError()** (6 connections) — `src/net/NatBackend.hpp`
+- **string** (3 connections)
+- **allowDomains** (1 connections) — `src/net/NatBackend.hpp`
+- **allowHostLoopback** (1 connections) — `src/net/NatBackend.hpp`
+- **forwards** (1 connections) — `src/net/NatBackend.hpp`
+- **restricted** (1 connections) — `src/net/NatBackend.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 152](Community_152.md) (2 shared connections)
-- [Community 751](Community_751.md) (1 shared connections)
-- [Community 539](Community_539.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
-- [Community 732](Community_732.md) (1 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
-- [Community 670](Community_670.md) (1 shared connections)
-- [Community 299](Community_299.md) (1 shared connections)
+- [Community 40](Community_40.md) (3 shared connections)
+- [Community 183](Community_183.md) (2 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 552](Community_552.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (79%)
-- INFERRED: 5 (21%)
+- EXTRACTED: 9 (69%)
+- INFERRED: 4 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

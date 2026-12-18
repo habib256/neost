@@ -1,6 +1,6 @@
 # Community 66
 
-> 93 nodes
+> 94 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **A42 : un CPU halté le DIT enfin — et la réserve de No Cooper tombe (2026-08-30)** (3 connections) — `CHANGELOG.md`
 - **.lastFault()** (2 connections) — `src/core/Cpu68k.hpp`
 - **Scheduler** (2 connections)
+- **trapObserver** (2 connections) — `src/core/Cpu68k.cpp`
 - **pair** (1 connections)
 - **unique_ptr** (1 connections)
 - **unordered_map** (1 connections)
@@ -28,18 +29,17 @@
 - **blitterStartedInAccess** (1 connections) — `src/core/Cpu68k.cpp`
 - **bpAddr** (1 connections) — `src/core/Cpu68k.cpp`
 - **bpConditions** (1 connections) — `src/core/Cpu68k.cpp`
-- **bpHit** (1 connections) — `src/core/Cpu68k.cpp`
-- *... and 68 more nodes in this community*
+- *... and 69 more nodes in this community*
 
 ## Relationships
 
 - [Community 27](Community_27.md) (10 shared connections)
 - [Community 125](Community_125.md) (2 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
 - [Community 51](Community_51.md) (1 shared connections)
 - [Community 571](Community_571.md) (1 shared connections)
 - [Community 71](Community_71.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
@@ -50,7 +50,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 108 (98%)
+- EXTRACTED: 109 (98%)
 - INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 

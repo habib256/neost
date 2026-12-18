@@ -1,49 +1,42 @@
 # Community 383
 
-> 13 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **.videl()** (25 connections) — `src/core/Bus.hpp`
-- **.presentVidelFrame()** (13 connections) — `src/core/Shifter.hpp`
-- **.serializeVidelFrame()** (12 connections) — `src/core/Shifter.hpp`
-- **Shifter::videlFrameShown()** (10 connections) — `src/core/Shifter.cpp`
-- **pixelUnits()** (9 connections) — `src/core/Shifter.cpp`
-- **Shifter::finishVidelFrame()** (6 connections) — `src/core/Shifter.cpp`
-- **VidelPixelUnits** (4 connections) — `src/core/Shifter.cpp`
-- **.pictureHeight()** (4 connections) — `src/core/Videl.hpp`
-- **.hasPicture()** (3 connections) — `src/core/Videl.hpp`
-- **.framePixelCycles()** (2 connections) — `src/core/Videl.hpp`
-- **Videl** (1 connections)
-- **x** (1 connections) — `src/core/Shifter.cpp`
-- **y** (1 connections) — `src/core/Shifter.cpp`
+- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
+- **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.StopRig()** (6 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.transmit()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.status()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **main()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
+- **vector** (1 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **channel** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **output** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **scc** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_rx_stop_logic.cpp`
 
 ## Relationships
 
-- [Community 170](Community_170.md) (11 shared connections)
-- [Community 5](Community_5.md) (8 shared connections)
-- [Community 319](Community_319.md) (6 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
-- [Community 82](Community_82.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 52](Community_52.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
+- [Community 424](Community_424.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 290](Community_290.md) (3 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/Videl.hpp`
+- `tests/scc_rx_stop_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (36%)
-- INFERRED: 47 (64%)
+- EXTRACTED: 23 (72%)
+- INFERRED: 9 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,21 +1,20 @@
 # Community 133
 
-> 173 nodes
+> 180 nodes
 
 ## Key Concepts
 
-- **Crossbar** (185 connections) — `src/core/Crossbar.hpp`
+- **Crossbar** (197 connections) — `src/core/Crossbar.hpp`
 - **Crossbar.cpp** (60 connections) — `src/core/Crossbar.cpp`
+- **mixEmulatedFrame()** (21 connections) — `src/core/AudioMix.cpp`
 - **.slotDmaPlay()** (16 connections) — `src/core/Crossbar.hpp`
 - **.write8()** (16 connections) — `src/core/Crossbar.hpp`
 - **.dspRecvStart()** (14 connections) — `src/core/Crossbar.hpp`
 - **.deliver()** (13 connections) — `src/core/Crossbar.hpp`
 - **.runTo()** (13 connections) — `src/core/Crossbar.hpp`
-- **crossbarView()** (13 connections) — `src/core/DebugReport.cpp`
 - **.processSlot()** (12 connections) — `src/core/Crossbar.hpp`
 - **.event()** (12 connections) — `src/core/FalconTrace.hpp`
 - **.render()** (11 connections) — `src/core/Crossbar.hpp`
-- **.serialize()** (11 connections) — `src/core/Crossbar.hpp`
 - **.sourceNeedsClock()** (11 connections) — `src/core/Crossbar.hpp`
 - **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
 - **.slotDspXmit()** (10 connections) — `src/core/Crossbar.hpp`
@@ -29,39 +28,42 @@
 - **.playRefill()** (7 connections) — `src/core/Crossbar.hpp`
 - **.recordWord()** (7 connections) — `src/core/Crossbar.hpp`
 - **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
-- *... and 148 more nodes in this community*
+- **.ssiTransmit()** (7 connections) — `src/io/Dsp56001.hpp`
+- *... and 155 more nodes in this community*
 
 ## Relationships
 
-- [Community 138](Community_138.md) (15 shared connections)
-- [Community 163](Community_163.md) (13 shared connections)
-- [Community 179](Community_179.md) (8 shared connections)
-- [Community 51](Community_51.md) (8 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 94](Community_94.md) (4 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 218](Community_218.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 172](Community_172.md) (4 shared connections)
-- [Community 630](Community_630.md) (3 shared connections)
+- [Community 54](Community_54.md) (11 shared connections)
+- [Community 172](Community_172.md) (9 shared connections)
+- [Community 179](Community_179.md) (9 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 292](Community_292.md) (7 shared connections)
+- [Community 14](Community_14.md) (7 shared connections)
+- [Community 819](Community_819.md) (6 shared connections)
+- [Community 163](Community_163.md) (6 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 13](Community_13.md) (5 shared connections)
+- [Community 51](Community_51.md) (4 shared connections)
+- [Community 138](Community_138.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `TODO.md`
 - `docs/FALCON_BRINGUP.md`
-- `docs/PERFORMANCE.md`
+- `src/core/AudioMix.cpp`
 - `src/core/Bus.hpp`
 - `src/core/Crossbar.cpp`
 - `src/core/Crossbar.hpp`
-- `src/core/DebugReport.cpp`
+- `src/core/DmaSound.hpp`
 - `src/core/FalconTrace.hpp`
+- `src/core/YM2149.hpp`
 - `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 291 (60%)
-- INFERRED: 191 (40%)
+- EXTRACTED: 307 (62%)
+- INFERRED: 192 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,12 +1,13 @@
 # Bus
 
-> God node · 331 connections · `src/core/Bus.hpp`
+> God node · 349 connections · `src/core/Bus.hpp`
 
 **Community:** [Community 14](Community_14.md)
 
 ## Connections by Relation
 
 ### contains
+- Bus.hpp `EXTRACTED`
 - Bus.hpp `EXTRACTED`
 - MmioSlot `EXTRACTED`
 - IoBlock `EXTRACTED`
@@ -20,9 +21,6 @@
 - watchHook `EXTRACTED`
 - dspSync `EXTRACTED`
 - dspHostChanged `EXTRACTED`
-- kTtRamBase `EXTRACTED`
-- ttScsi `EXTRACTED`
-- falconTrace `EXTRACTED`
 - gameCart `EXTRACTED`
 - shifter `EXTRACTED`
 - psg `EXTRACTED`
@@ -35,6 +33,9 @@
 - blitter `EXTRACTED`
 - blitterWinStart `EXTRACTED`
 - blitterWinEnd `EXTRACTED`
+- blitterMasterAccess `EXTRACTED`
+- blitterCountCpu `EXTRACTED`
+- rtc `EXTRACTED`
 - *…and 54 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
@@ -44,21 +45,21 @@
 - .read8() `EXTRACTED`
 - .read16() `EXTRACTED`
 - .read8Slow() `EXTRACTED`
+- .videl() `EXTRACTED`
 - .normalizeAddress() `EXTRACTED`
 - .mmuTranslate() `EXTRACTED`
-- .videl() `EXTRACTED`
 - .busFault() `EXTRACTED`
 - .peek8() `EXTRACTED`
-- .wide32() `EXTRACTED`
 - .write8Slow() `EXTRACTED`
+- .wide32() `EXTRACTED`
 - .read32() `EXTRACTED`
 - .peekMapped8() `EXTRACTED`
-- .dmaWrite8() `EXTRACTED`
 - .mmioWrite8() `EXTRACTED`
+- .dmaWrite8() `EXTRACTED`
+- .busFaultN() `EXTRACTED`
 - .ttRtc() `EXTRACTED`
 - Bus::peripheralReset() `EXTRACTED`
-- .falconFastRam() `EXTRACTED`
-- *…and 181 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 196 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - main() `EXTRACTED`
@@ -66,14 +67,14 @@
 - .serializeState() `INFERRED`
 - .reset() `INFERRED`
 - testTosImageLoad() `INFERRED`
+- TtRtc `EXTRACTED`
 - .hardReset() `INFERRED`
 - StePads `EXTRACTED`
-- TtRtc `EXTRACTED`
 - .reconfigure() `INFERRED`
 - FalconNvram `EXTRACTED`
 - TtScsi `EXTRACTED`
-- drawStatusBar() `INFERRED`
 - testMmuMapping() `INFERRED`
+- drawStatusBar() `INFERRED`
 - .stateMatchesSession_() `INFERRED`
 - FalconTrace `EXTRACTED`
 - testFalconScsi() `INFERRED`
@@ -81,7 +82,7 @@
 - FalconCpu `EXTRACTED`
 - namedRanges() `INFERRED`
 - CartDevice `EXTRACTED`
-- *…and 30 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 32 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

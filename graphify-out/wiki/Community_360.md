@@ -1,10 +1,10 @@
 # Community 360
 
-> 53 nodes
+> 58 nodes
 
 ## Key Concepts
 
-- **GmSynth** (44 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth** (50 connections) — `src/audio/GmSynth.hpp`
 - **GmSynth.cpp** (19 connections) — `src/audio/GmSynth.cpp`
 - **testGmSynth()** (13 connections) — `tests/selftest_logic.cpp`
 - **.open()** (7 connections) — `src/audio/GmSynth.hpp`
@@ -29,19 +29,19 @@
 - **GmSynth::clearEvents()** (2 connections) — `src/audio/GmSynth.cpp`
 - **.heldControl()** (2 connections) — `src/audio/GmSynth.hpp`
 - **.heldProgram()** (2 connections) — `src/audio/GmSynth.hpp`
-- *... and 28 more nodes in this community*
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (8 shared connections)
-- [Community 195](Community_195.md) (6 shared connections)
+- [Community 541](Community_541.md) (9 shared connections)
+- [Community 195](Community_195.md) (5 shared connections)
 - [Community 757](Community_757.md) (4 shared connections)
 - [Community 94](Community_94.md) (4 shared connections)
+- [Community 86](Community_86.md) (3 shared connections)
 - [Community 290](Community_290.md) (3 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
+- [Community 678](Community_678.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 83 (73%)
-- INFERRED: 30 (27%)
+- EXTRACTED: 89 (75%)
+- INFERRED: 30 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

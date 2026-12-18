@@ -1,57 +1,44 @@
 # Community 354
 
-> 25 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **.device()** (27 connections) — `src/core/NfHostFs.cpp`
-- **.xfs()** (24 connections) — `src/core/NfHostFs.cpp`
-- **.list()** (21 connections) — `src/core/NfHostFs.cpp`
-- **.ctrl()** (18 connections) — `src/core/NfHostFs.cpp`
-- **NfArgs** (16 connections)
-- **.statPath()** (13 connections) — `src/core/NfHostFs.cpp`
-- **.timestamps()** (11 connections) — `src/core/NfHostFs.cpp`
-- **.writeCookie()** (11 connections) — `src/core/NfHostFs.cpp`
-- **hostError()** (11 connections) — `src/core/NfHostFs.cpp`
-- **writeMem()** (11 connections) — `src/core/NfHostFs.cpp`
-- **.call()** (10 connections) — `src/core/NfHostFs.hpp`
-- **.writeStat()** (10 connections) — `src/core/NfHostFs.cpp`
-- **readMem()** (10 connections) — `src/core/NfHostFs.cpp`
-- **.childPath()** (9 connections) — `src/core/NfHostFs.cpp`
-- **.findChild()** (9 connections) — `src/core/NfHostFs.cpp`
-- **.init()** (9 connections) — `src/core/NfHostFs.cpp`
-- **readName()** (9 connections) — `src/core/NfHostFs.cpp`
-- **writeName()** (8 connections) — `src/core/NfHostFs.cpp`
-- **get()** (7 connections) — `src/core/NfHostFs.cpp`
-- **put()** (7 connections) — `src/core/NfHostFs.cpp`
-- **writeLong()** (7 connections) — `src/core/NfHostFs.cpp`
-- **component()** (6 connections) — `src/core/NfHostFs.cpp`
-- **cookie** (5 connections) — `src/core/NfHostFs.cpp`
-- **.releaseCookie()** (4 connections) — `src/core/NfHostFs.cpp`
-- **clamp32()** (4 connections) — `src/core/NfHostFs.cpp`
+- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::isValidExtMMU()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPFlush40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPTest40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Mode** (1 connections)
 
 ## Relationships
 
-- [Community 113](Community_113.md) (50 shared connections)
-- [Community 363](Community_363.md) (18 shared connections)
-- [Community 62](Community_62.md) (10 shared connections)
-- [Community 256](Community_256.md) (5 shared connections)
-- [Community 683](Community_683.md) (4 shared connections)
-- [Community 2](Community_2.md) (3 shared connections)
-- [Community 504](Community_504.md) (3 shared connections)
-- [Community 621](Community_621.md) (2 shared connections)
-- [Community 537](Community_537.md) (1 shared connections)
-- [Community 398](Community_398.md) (1 shared connections)
+- [Community 2](Community_2.md) (19 shared connections)
+- [Community 112](Community_112.md) (4 shared connections)
+- [Community 284](Community_284.md) (3 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 0](Community_0.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfHostFs.cpp`
-- `src/core/NfHostFs.hpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraExecMMU_cpp.h`
 
 ## Audit Trail
 
-- EXTRACTED: 171 (91%)
-- INFERRED: 16 (9%)
+- EXTRACTED: 36 (69%)
+- INFERRED: 16 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

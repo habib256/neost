@@ -4,40 +4,39 @@
 
 ## Key Concepts
 
-- **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
-- **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
-- **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
-- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
-- **put()** (8 connections) — `tests/gemdos_content_logic.cpp`
-- **path** (8 connections)
-- **.load()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.save()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **eq()** (5 connections) — `tests/gemdos_content_logic.cpp`
-- **get()** (4 connections) — `tests/gemdos_content_logic.cpp`
-- **Bytes** (3 connections) — `tests/gemdos_content_logic.cpp`
+- **fuzzUsb()** (10 connections) — `tests/fuzz_devices.cpp`
+- **.attach()** (9 connections) — `src/io/Isp1160.hpp`
+- **.cartRead()** (7 connections) — `src/io/Isp1160.hpp`
+- **.keyEvent()** (4 connections) — `src/io/Isp1160.hpp`
+- **.mouseEvent()** (4 connections) — `src/io/Isp1160.hpp`
+- **.setClock()** (4 connections) — `src/io/Isp1160.hpp`
+- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
+- **main()** (3 connections) — `tests/fuzz_devices.cpp`
+- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
+- **function** (2 connections)
+- **path** (2 connections)
+- **string** (1 connections)
+- **Kind** (1 connections)
 
 ## Relationships
 
-- [Community 430](Community_430.md) (20 shared connections)
-- [Community 757](Community_757.md) (10 shared connections)
-- [Community 410](Community_410.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 290](Community_290.md) (2 shared connections)
-- [Community 273](Community_273.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 45](Community_45.md) (10 shared connections)
+- [Community 183](Community_183.md) (5 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 281](Community_281.md) (2 shared connections)
+- [Community 678](Community_678.md) (2 shared connections)
+- [Community 53](Community_53.md) (2 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_content_logic.cpp`
+- `src/io/Isp1160.hpp`
+- `tests/fuzz_devices.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (88%)
-- INFERRED: 9 (12%)
+- EXTRACTED: 21 (54%)
+- INFERRED: 18 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

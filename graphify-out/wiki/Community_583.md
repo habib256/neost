@@ -4,34 +4,32 @@
 
 ## Key Concepts
 
-- **lerp()** (9 connections) — `neostmegademo/faune3d.py`
-- **ciels()** (8 connections) — `neostmegademo/faune3d.py`
-- **solide()** (6 connections) — `neostmegademo/faune3d.py`
-- **sabot()** (5 connections) — `neostmegademo/faune3d.py`
-- **douce()** (4 connections) — `neostmegademo/faune3d.py`
-- **sommet()** (4 connections) — `neostmegademo/faune3d.py`
-- **forme()** (3 connections) — `neostmegademo/faune3d.py`
-- **degrade()** (2 connections) — `neostmegademo/faune3d.py`
-- **Cube de 3 x 3 cases par face, déformé d'une figure à la suivante.** (1 connections) — `neostmegademo/faune3d.py`
-- **Dégradés de la couleur zéro : 4 tableaux, 8 niveaux, 30 bandes et 2 mots.** (1 connections) — `neostmegademo/faune3d.py`
-- **Position du sabot relative à la hanche, angle du paturon, appui.** (1 connections) — `neostmegademo/faune3d.py`
+- **FirstResetRig** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **testSccFirstErrorReset()** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.FirstResetRig()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **main()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **Scc** (1 connections)
+- **channel** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **scc** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 332](Community_332.md) (8 shared connections)
-- [Community 247](Community_247.md) (7 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
-- [Community 672](Community_672.md) (1 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 424](Community_424.md) (3 shared connections)
+- [Community 290](Community_290.md) (3 shared connections)
 
 ## Source Files
 
-- `neostmegademo/faune3d.py`
+- `tests/scc_first_error_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 21 (84%)
+- INFERRED: 4 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---
