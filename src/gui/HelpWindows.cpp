@@ -71,6 +71,8 @@ void drawShortcutsWindow(App& A) {
         ImGui::TextUnformatted(b[i].what);
         ImGui::PopTextWrapPos();
     }
+    ImGui::TextDisabled("Right-click a line, its operand, a byte of Memory or a Watch line:");
+    ImGui::TextDisabled("break on execute, read or write, or add it to Watch.");
     ImGui::TextDisabled("Ctrl is Cmd on a Mac too. With the Debugger in front, no key goes to the Atari:");
     ImGui::TextDisabled("click the Atari screen to type into it again.");
     ImGui::End();

@@ -26,6 +26,21 @@ Bureau :
   instruction exécutée. La disposition Debug donne au débogueur une colonne de toute la
   hauteur, registres à côté du listing ; points d'arrêt, surveillances et symboles se partagent
   une barre sous le listing. Le bandeau « Paused » ne vole plus le focus en apparaissant.
+- **Une seule liste de points d'arrêt, fenêtre Watch, clic droit partout** (18 décembre 2026).
+  Exécution, lecture, écriture, lecture ou écriture (un octet ou une plage) et l'ancienne garde
+  d'un octet sont dans la même liste, chacun avec sa case d'activation (désactiver sans
+  effacer, la condition est gardée), son compteur de passages, « laisser passer N fois » et une
+  condition sur registre, lectures et écritures comprises. Le bandeau d'arrêt dit lequel a
+  déclenché et pourquoi (« Breakpoint 1: write to $000466 in $000466-$000469 (hit 2) »). Ce qui
+  est posé ailleurs (marge, carte de chaleur) y apparaît. Nouvelle fenêtre **Watch** : adresses
+  ou symboles en octet, mot, long ou binaire, valeur à l'arrêt, en couleur si elle a changé
+  depuis l'arrêt précédent ; elle n'arrête jamais la machine et sa liste est gardée dans
+  `neost.cfg` (`watch=`). Le même clic droit (Break on execute, read, write, Add to Watch) sur
+  une ligne du listing, sur son opérande quand son adresse ne dépend pas des registres
+  (absolue, relative au PC), sur un octet de la vue mémoire et sur une ligne de Watch.
+- **Écran à l'arrêt en milieu de trame** : un pas à pas sur ST montrait un écran uni (le fond
+  posé au début de chaque trame, déjà le cas en 0.7.8) ; il montre maintenant les lignes déjà
+  tracées par-dessus la dernière trame complète.
 - **Faisceau, cycles et ralenti dans le débogueur** (18 décembre 2026). Sous les registres :
   ligne et cycle du faisceau dans la trame (512 cycles par ligne à 50 Hz, 508 à 60 Hz, 224 en
   haute résolution), en couleur selon la zone (affichée, bordure gauche ou droite, bordure

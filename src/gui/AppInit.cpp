@@ -582,6 +582,7 @@ int appInit(App& A, int argc, char** argv) {
     A.showHex = cfg.showHex; A.showCpu = cfg.showCpu; A.showBitmap = cfg.showBitmap; A.showChips = cfg.showChips;
     A.showPaint = cfg.showPaint; A.paintZoom = cfg.paintZoom; A.paintGrid = cfg.paintGrid;
     A.showHeat = cfg.showHeat; A.heatOpts = cfg.heatOpts;
+    A.showWatch = cfg.showWatch; A.watches.fromConfig(cfg.watches);
     A.showJoy = cfg.showJoy; A.showCfg = cfg.showCfg; A.showFloppy = cfg.showFloppy;
     A.showKbd = cfg.showKbd;
     A.showPrinter = cfg.showPrinter; A.printerOn = cfg.printerFx80; A.printerModel = cfg.printerModel;

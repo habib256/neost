@@ -25,6 +25,8 @@
 #include "io/CompDisks.hpp"
 #include "util/DesktopPointer.hpp"
 #include "core/DisasmNav.hpp"
+#include "core/BreakList.hpp"
+#include "core/WatchList.hpp"
 
 #include <array>
 #include <atomic>
@@ -405,6 +407,9 @@ struct App {
 
     // ─── Débogueur (fenêtré) : breakpoints PC + pause/continue/step ──────────
     bool showDbg      = false;             // fenêtre « Débogueur » visible
+    bool showWatch    = false;             // fenêtre Watch (valeurs, n'arrête jamais)
+    neost::breaklist::List breaks;         // LA liste des points d'arrêt (core/BreakList)
+    neost::watchlist::List watches;        // la fenêtre Watch (core/WatchList), gardée dans neost.cfg
     bool dbgPaused    = false;             // émulation gelée (breakpoint atteint ou pause manuelle)
     bool dbgStepFrame = false;             // requête « avancer d'une trame » (traitée dans la boucle)
     bool dbgStepOver = false;

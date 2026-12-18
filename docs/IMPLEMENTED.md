@@ -2924,6 +2924,16 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   suivante ; aller-retour molette et page exacts. Garde `neost-selftest` (`testDisasmNav`,
   EmuTOS exécuté sur ST et Falcon ; `testDebuggerLogic`) et parcours `debugger-keys` de
   `tools/run_gui_windows.py`.
+- **Liste unique des points d'arrêt, fenêtre Watch (2026-12-18, `core/BreakList`,
+  `core/WatchList`, `core/M68kOperand`)** : la liste ajoute au moteur de `Cpu68k` (points
+  d'arrêt du PC, gardes d'un octet, plages `WatchRanges`) l'activation sans effacement, le
+  compteur, « laisser passer N fois » et une condition sur registre pour les lectures et
+  écritures ; `reconcile` reprend ce qui est posé directement dans le moteur ; la boucle du
+  bureau repart aussitôt d'un arrêt à laisser passer (`AppLoop.cpp`, `passBreak`). Watch : lecture
+  sans effet de bord (`Bus::peekMapped8`), `watch=TEXTE,FORMAT` dans `neost.cfg`. Opérandes lus
+  dans le texte de Moira (absolu, (d16,PC) résolu par son commentaire). Gardes
+  `neost-selftest` (`testBreakList`, 68000 réel sur ROM synthétique) et parcours
+  `debugger-breaklist`.
 - **Faisceau et cycles dans le débogueur, ralenti (2026-12-18, `core/BeamPos.hpp`,
   `Machine::beamPosition`)** : ligne et cycle de la grille de trame (même horloge que
   `Shifter::beamPos`) ; 512/508/224 cycles par ligne, [D] Hatari `src/includes/video.h:47-48`

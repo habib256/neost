@@ -44,6 +44,8 @@ const Panel kPanels[] = {
      "Draw straight into the Atari's memory, on the screen it shows", &App::showPaint},
     {"chips", ICON_FA_SERVER, "Chips", "Developer", ICON_FA_MICROCHIP " Chips",
      "Registers of the video, sound, timer and disk chips", &App::showChips},
+    {"watch", ICON_FA_SEARCH, "Watch", "Developer", "Watch",
+     "Values of chosen addresses, highlighted when they change; never stops the machine", &App::showWatch},
     {"heatmap", ICON_FA_FIRE, "Memory heatmap", "Developer", ICON_FA_FIRE " Memory Heatmap",
      "Every byte of memory, lit when it is read, written or executed", &App::showHeat},
     {"welcome", ICON_FA_HOME, "Welcome", "Help", kWelcomeWindowTitle,
@@ -84,7 +86,7 @@ void applyLayout(App& A, const char* id) {
     const bool debug = !std::strcmp(id, "debug"), studio = !std::strcmp(id, "studio");
     A.showFloppy = !debug;
     A.showCfg    = studio;
-    A.showDbg = A.showCpu = A.showHex = debug;
+    A.showDbg = A.showCpu = A.showHex = A.showWatch = debug;
     A.showKbd = studio;
     A.showBitmap = A.showPaint = A.showChips = A.showHeat = A.showJoy = A.showPrinter = A.showCrt = false;
     A.showRoms = A.showLevels = A.showShortcuts = A.showAbout = A.showThanks = false;

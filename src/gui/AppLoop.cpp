@@ -258,6 +258,18 @@ static void feedMouse(App& A) {
 
 // Entrées (3/5) : raccourcis de sortie, de zoom et de joystick clavier.
 // Même reprise que dans le débogueur, y compris après un arrêt CPU ou DSP.
+// Point d'arrêt de la liste à laisser passer (« N fois », condition d'une lecture ou
+// d'une écriture, core/BreakList) : compté, puis la trame reprend aussitôt, sans pause.
+// La borne laisse tout passer plus bas ; un arrêt provisoire (pas par-dessus, jusqu'au
+// curseur) ou du DSP n'est pas à la liste et s'arrête.
+static bool passBreak(App& A, Machine& machine) {
+    if (A.kiosk || !machine.cpu.breakpointHit() || machine.nf.exiting || machine.nf.debugger) return false;
+    const neost::breaklist::Stop s = A.breaks.onStop(machine.cpu, machine.bus.addressMask() > 0xFFFFFFu ? 8 : 6);
+    if (!s.resume || (machine.bus.dsp && machine.dsp.breakHit())) return false;
+    machine.cpu.clearBreakpointHit();      // arme le passage unique de l'adresse courante
+    return true;
+}
+
 static void toggleDesktopPause(App& A) {
     if (A.dbgPaused) {
         A.machine->cpu.clearBreakpointHit();
@@ -478,7 +490,7 @@ static void runDueFrames(App& A) {
             A.dbgStepFrame = false;
             machine.cpu.clearBreakpointHit();
             if (machine.bus.dsp) machine.dsp.resumeFromBreak();
-            machine.runFrame();
+            do machine.runFrame(); while (passBreak(A, machine));
             A.joyHold[0].frameDone(); A.joyHold[1].frameDone();
             audio.produceFrame(machine.frameCycles(), machine.sched.now(), A.machineSpeed);
         }
@@ -499,6 +511,7 @@ static void runDueFrames(App& A) {
                 A.stateMsgFrames = 180;
             } else {
                 machine.stepInstruction();
+                if (machine.cpu.breakpointHit()) (void)A.breaks.onStop(machine.cpu, machine.bus.addressMask() > 0xFFFFFFu ? 8 : 6);
                 machine.psg.clearEvents();
                 machine.dmasnd.clearEvents();
             }
@@ -563,7 +576,7 @@ static void runDueFrames(App& A) {
                     else if (ph == A.keyHold) machine.keyEvent(sl[idx], false);
                 }
             }
-            machine.runFrame();                          // une trame (timing + décodage)
+            do machine.runFrame(); while (passBreak(A, machine));   // une trame (timing + décodage)
             A.joyHold[0].frameDone(); A.joyHold[1].frameDone();
             if (machine.nf.exiting || machine.nf.debugger) break;
             audio.produceFrame(machine.frameCycles(), machine.sched.now(), A.machineSpeed);
@@ -2341,6 +2354,7 @@ static void drawSideWindows(App& A, Frame& F) {
     if (cfgUi.reqEjectB) { reqEjectB = true; cfgUi.reqEjectB = false; }
 
     if (A.showHex)  drawHexViewer(A, machine.bus);
+    if (A.showWatch) drawWatchWindow(A, machine);
     if (A.showCpu)  drawCpuState(A, machine.cpu, reqReset);
     if (A.showJoy)  drawJoystickWindow(A, window, A.lastJoy0, A.lastJoy1);
     if (A.showPrinter) drawPrinterWindow(A, machine);
@@ -4097,6 +4111,7 @@ void appShutdown(App& A) {
     cfg.showHex = A.showHex; cfg.showCpu = A.showCpu; cfg.showBitmap = A.showBitmap; cfg.showChips = A.showChips;
     cfg.showPaint = A.showPaint; cfg.paintZoom = A.paintZoom; cfg.paintGrid = A.paintGrid;
     cfg.showHeat = A.showHeat; cfg.heatOpts = A.heatOpts;
+    cfg.showWatch = A.showWatch; cfg.watches = A.watches.toConfig();
     cfg.showJoy = A.showJoy; cfg.showCfg = A.showCfg; cfg.showFloppy = A.showFloppy;
     cfg.showKbd = A.showKbd;
     cfg.showPrinter = A.showPrinter; cfg.printerFx80 = A.printerOn; cfg.printerModel = A.printerModel;

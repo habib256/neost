@@ -126,6 +126,15 @@ CASES = {
                       ["[debugger] key Space or F7", "[debugger] key Ctrl+Space or F8", "[debugger] key Shift+Space",
                        "[debugger] key Down", "[debugger] key Up", "[debugger] key Tab", "[speed] 10%", "[speed] 100%"],
                       []),
+    # Liste unique des points d'arrêt : clic droit sur une ligne, « Break on write », « Add to Watch » ;
+    # l'entrée désactivée quitte le moteur (wr=0) sans quitter la liste. Vérifié par breaklist_checks.
+    "debugger-breaklist": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 5",
+                           "item ##margin", "wait 2", "click right", "wait 3"] + click("*Break on write of")
+                           + ["item ##margin", "wait 2", "click right", "wait 3"] + click("*Add to Watch")
+                           + ["inwin Watch", "wait 2", "state bl-added"] + click("Debugger>##on")
+                           + ["state bl-disabled"] + click("Debugger>##on") + ["state bl-enabled",
+                              "key ctrl+alt+p", "wait 5"],
+                           ["state bl-added", "state bl-disabled"], []),
     # Symbole contenant « ## » : la ligne du désassembleur ne sert pas de libellé ImGui
     # (ImGui y masquerait la suite). Le symbole à $0 vaut pour toutes les lignes.
     "debugger-symbol-hash": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 5", "reveal ##bplist", "wait 3"]
@@ -378,6 +387,10 @@ def run(gui, name, commands, expected, forbidden):
         errors += paint_checks(log)
     if name == "debugger-keys":
         errors += debugger_checks(log)
+    if name == "debugger-breaklist":
+        wr = dict(re.findall(r"\[heatmap\] state (bl-\S+):.*? wr=(\d+)", log))
+        if wr != {"bl-added": "1", "bl-disabled": "0", "bl-enabled": "1"}:
+            errors.append(f"plage d'écriture armée, désarmée, réarmée : {wr}")
     if name == "paint-raster" and paint_states(log).get("paint-raster", {}).get("palwarn") != "1":
         errors.append("rasters de palette non signalés")
     print(("ÉCHEC " if errors else "OK    ") + name + "".join(f"\n      {e}" for e in errors[:6]))

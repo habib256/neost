@@ -1440,6 +1440,7 @@ void App::switchKioskMode(bool on) {
         cfg.showHex  = A.showHex;  cfg.showBitmap = A.showBitmap;  cfg.showChips = A.showChips;
         cfg.showPaint = A.showPaint; cfg.paintZoom = A.paintZoom; cfg.paintGrid = A.paintGrid;
         cfg.showHeat = A.showHeat; cfg.heatOpts = A.heatOpts;
+        cfg.showWatch = A.showWatch; cfg.watches = A.watches.toConfig();
         cfg.showCpu  = A.showCpu;  cfg.showJoy  = A.showJoy;  cfg.dock = A.dockOn;
         cfg.showKbd  = A.showKbd;
         cfg.showPrinter = A.showPrinter; cfg.printerFx80 = A.printerOn; cfg.printerModel = A.printerModel;
