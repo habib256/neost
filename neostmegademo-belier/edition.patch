@@ -1,0 +1,104 @@
+--- artwork.py
++++ artwork.py
+@@ -4,8 +4,7 @@
+ import math
+ from worlds import lake,vortex
+ from lettering import glyph
+-palette=[0x001,0x577,0x026,0x777,0x102,0x215,0x336,0x547,
+-         0x301,0x512,0x733,0x754,0x766,0x134,0x157,0x775]
++palette=[0x001,0x667,0x335,0x777,0x102,0x213,0x324,0x546,0x300,0x511,0x732,0x754,0x766,0x123,0x455,0x775]
+ def rgb(v):return tuple(((v>>s)&7)*34 for s in (8,4,0))
+ def convert(im):
+     pal=Image.new('P',(1,1))
+@@ -48,6 +47,7 @@
+             im.putpixel((x+u,y+v),col)
+     mot(pilot,'NeoST',10,16,28,124,[3,1,1,14,14,2,2,4,9,10,11,12,12,3],3,6)
+     mot(pilot,'Megademo',11,52,15,126,[15,15,15,11,11,10,10,9,9],3,8)
++    mark(pilot,'IRON DAWN',12,80,1,[3,1,7,9,10,11,15])
+     def planar(pic):
+         return [v for j in range(pic.height) for v in planes([pic.getpixel((x,j)) for x in range(pic.width)])]
+     save('pilote',planar(pilot))
+@@ -61,7 +61,9 @@
+     mark(title,'NeoST',1,41,4,[3,1,14,6,7,12,3])
+     mark(title,'Megademo',16,88,2,[3,15,12,11,10,11,12])
+     strips=bytearray()
+-    for face in [pilot.crop((137,0,317,180)),sunset.crop((74,0,254,180)),tube.crop((50,0,270,220)),title]:
++    # Limiter le grain de la miniature pour tenir dans les sept cylindres du cube.
++    profil=convert(Image.open('pilot.png').resize((320,180)).crop((137,0,317,180)).resize((80,40)))
++    for face in [profil,sunset.crop((74,0,254,180)),tube.crop((50,0,270,220)),title]:
+         for n in range(1,15):
+             small=face.resize((n*8,40),Image.Resampling.NEAREST)
+             for x in range(n):
+--- Sequence.s
++++ Sequence.s
+@@ -204,8 +204,8 @@
+     moveq #1,d0
+     rts
+ Palier dc.w 30
+-Acier dc.w $002,$114,$236,$357,$567,$667,$677,$777
+-Corail dc.w $201,$401,$612,$723,$744,$756,$776,$777
++Acier dc.w $001,$112,$223,$334,$445,$556,$667,$777
++Corail dc.w $100,$310,$520,$631,$742,$753,$775,$777
+ Eclat dc.w $467,$467,$567,$677,$777,$677,$567,$467
+ Fiesta dc.w $001,$577,$245,$777,$102,$214,$336,$457,$577,$777,$201,$412,$721,$753,$775,$777
+ ; Sur la dernière ligne PAL, encadrer la décision du GLUE par un passage à 60 Hz.
+@@ -399,13 +399,13 @@
+     dc.w $126,$257,$367,$677,$437,$557,$677,$777
+ Spirale
+     rept 2
+-    dc.w $001,$103,$214,$425,$636,$746,$777,$477,$157,$036,$024,$012
++    dc.w $001,$112,$224,$445,$667,$777,$775,$753,$631,$420,$210,$101
+     endr
+ Azur
+     rept 2
+-    dc.w $001,$013,$024,$045,$056,$277,$777,$575,$257,$136,$114,$002
++    dc.w $001,$012,$023,$034,$155,$477,$777,$665,$543,$432,$321,$111
+     endr
+-Peinture dc.w $001,$577,$026,$777,$102,$215,$336,$547,$301,$512,$733,$754,$766,$134,$157,$775
++Peinture dc.w $001,$667,$335,$777,$102,$213,$324,$546,$300,$511,$732,$754,$766,$123,$455,$775
+ BasCouleur
+     clr.b $fffffa1b.w
+     movem.l d0-d7,-(sp)
+@@ -413,7 +413,7 @@
+     movem.l d0-d7,$ffff8240.w
+     movem.l (sp)+,d0-d7
+     rte
+-Encre dc.w $001,$367,$616,$777,$135,$157,$377,$677,$424,$735,$746,$757,$743,$754,$775,$777
++Encre dc.w $001,$667,$420,$777,$223,$445,$667,$777,$310,$631,$753,$775,$742,$754,$776,$777
+     include "Caldera.s"
+     include "Route.s"
+     include "Forge.s"
+--- scroll.txt
++++ scroll.txt
+@@ -1 +1 @@
+-NeoST Megademo   *   A LOVE LETTER TO THE ATARI ST AND STE SCENE.   YOUR SCREENS TAUGHT US TO SEE BEYOND THE BORDER.   THESE ARE OUR REFERENCES...    +++    TO THE PIXEL ARTISTS WHO MADE SIXTEEN COLOURS LOOK INFINITE.    +++    TO THE CODERS WHO COUNTED CYCLES, THE CREWS WHO SHARED THEIR TRICKS AND EVERYONE STILL MAKING DEMOS ON THE ST AND STE   *   THANK YOU.    +++    NeoST   /   THE ATARI ST EMULATOR   *   PLAY NOW AT habib256.github.io/neost/   *   BROWSER, MAC, WINDOWS AND LINUX    +++    OUR HEROES TAKE CENTRE STAGE IN THE CREDITS.   THANK YOU FOR THE SPARK.   +++   NeoST   *   FREE AND OPEN SOURCE   *   FROM THE 520 ST TO THE FALCON 030    +++    INSIDE THIS DEMO   *   A 68000 AT 8 MHZ, ONE MEGABYTE, ONE FLOPPY AND NO BLITTER   *   FILLED AND SHADED 3D, SPECTRUM 512 PICTURES, OPEN BORDER AND THREE YM2149 VOICES    +++    AND NOW A WORD ABOUT TODAY...   ARTIFICIAL INTELLIGENCE IS CHANGING ALL OF COMPUTING, AND EVEN THE RETRO WORLD.   THIS DEMO WAS MADE WITH ITS HELP.   THERE IS NO WAY AROUND IT.   LIKE THE COMPUTER ITSELF, LIKE THE TELEPHONE, LIKE THE INTERNET, IT WILL REACH EVERYONE.   AGREE OR DISAGREE, IT IS SIMPLY THE NATURAL EVOLUTION OF TECHNOLOGY, IN A STRAIGHT LINE FROM THE INVENTION OF COMPUTING ITSELF...   AND FROM OUR FABULOUS ATARI MACHINES.   THE ADVENTURE CONTINUES.    +++
++NeoST Megademo   *   IRON DAWN   *   A TRIBUTE TO THE BITMAP BROTHERS.   FROM THE RAM GATE TO THE STARS, FOLLOW THE CUBE.   *   A LOVE LETTER TO THE ATARI ST AND STE SCENE.   YOUR SCREENS TAUGHT US TO SEE BEYOND THE BORDER.   THESE ARE OUR REFERENCES...    +++    TO THE PIXEL ARTISTS WHO MADE SIXTEEN COLOURS LOOK INFINITE.    +++    TO THE CODERS WHO COUNTED CYCLES, THE CREWS WHO SHARED THEIR TRICKS AND EVERYONE STILL MAKING DEMOS ON THE ST AND STE   *   THANK YOU.    +++    NeoST   /   THE ATARI ST EMULATOR   *   PLAY NOW AT habib256.github.io/neost/   *   BROWSER, MAC, WINDOWS AND LINUX    +++    OUR HEROES TAKE CENTRE STAGE IN THE CREDITS.   THANK YOU FOR THE SPARK.   +++   NeoST   *   FREE AND OPEN SOURCE   *   FROM THE 520 ST TO THE FALCON 030    +++    INSIDE THIS DEMO   *   A 68000 AT 8 MHZ, ONE MEGABYTE, ONE FLOPPY AND NO BLITTER   *   FILLED AND SHADED 3D, SPECTRUM 512 PICTURES, OPEN BORDER AND THREE YM2149 VOICES    +++    AND NOW A WORD ABOUT TODAY...   ARTIFICIAL INTELLIGENCE IS CHANGING ALL OF COMPUTING, AND EVEN THE RETRO WORLD.   THIS DEMO WAS MADE WITH ITS HELP.   THERE IS NO WAY AROUND IT.   LIKE THE COMPUTER ITSELF, LIKE THE TELEPHONE, LIKE THE INTERNET, IT WILL REACH EVERYONE.   AGREE OR DISAGREE, IT IS SIMPLY THE NATURAL EVOLUTION OF TECHNOLOGY, IN A STRAIGHT LINE FROM THE INVENTION OF COMPUTING ITSELF...   AND FROM OUR FABULOUS ATARI MACHINES.   THE ADVENTURE CONTINUES.    +++
+--- check.py
++++ check.py
+@@ -51,7 +51,9 @@
+         changed=ImageChops.difference(a.crop(region),b.crop(region)).getbbox()
+         if name.startswith('art') or name in ('vol','auto','cosmos'):
+             colors=len(a.crop((48,38,368,238)).getcolors(65536))
+-            assert colors>=120 and a.tobytes()==b.tobytes(),(model,name,colors)
++            # Chaque tableau a sa propre gamme, dont les 75 tons du guerrier.
++            gammes=dict(zip(ILLUSTRATIONS,(108,120,120,161,75,109,110,160,139)))
++            assert colors==gammes[name] and a.tobytes()==b.tobytes(),(model,name,colors)
+             assert shot(t+4).tobytes()==a.tobytes(),(model,name,'duration')
+             assert a.tobytes() not in vues,(model,name,'duplicate')
+             vues.add(a.tobytes())
+@@ -63,12 +65,9 @@
+             faux=sum(1 for i in range(0,len(vue),3) if vue[i:i+3]!=ATTENDU[nom][i:i+3])
+             assert faux==0,(model,name,faux,'pixels')
+             if name=='cosmos':
+-                # Partie gauche du boîtier, sur toute sa hauteur : un gris, à peine
+-                # bleuté comme l'original, sans point coloré (niveaux ST). Le liseré
+-                # cyan de l'original, au coin (72, 12) de l'image, reste hors cadre.
+-                for _,col in a.crop((121,52,133,129)).getcolors(65536):
+-                    r,g,b=(v//34 for v in col)
+-                    assert abs(r-g)<=1 and 0<=b-min(r,g)<=2,(model,'monitor',col)
++                # Dans cette édition, le moniteur est à droite et contient un cube cyan.
++                ecran=a.crop((268,54,343,114)).getcolors(65536)
++                assert sum(n for n,(r,g,b) in ecran if g>=136 and b>=136 and r<102)>200
+                 a.crop((48,38,368,238)).save('tests/1040-'+model+'.png')
+             print(model,name,colors,'colors')
+         else:assert changed,(model,name)
