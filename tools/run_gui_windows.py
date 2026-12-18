@@ -390,7 +390,9 @@ CASES = {
     # TT et Falcon : un programme lancé du lecteur GEMDOS (VIDEO_PRG) passe l'écran en 256 couleurs
     # ou en vrai-couleur et le remplit ; à l'arrêt, un trait tiré à la souris change la RAM et
     # l'image montrée (aperçu natif). Vérifié par paint_native_checks.
-    **{name: (["wait 900"] + palette("open paint editor") + ["wait 20"]
+    # Le programme a changé de mode vers la 710e trame émulée (TT, EmuTOS 512 Ko) ; sous charge, une
+    # attente de l'interface couvre plus de trames émulées, d'où la marge de FRAMES.
+    **{name: (["wait 700"] + palette("open paint editor") + ["wait 20"]
               + click("Paint editor>*##pause") + click("Paint editor>*##line")
               # Pas de recherche au bouton du milieu : l'image 320 × 480 est étroite dans la fenêtre.
               + ["item Paint editor>##canvas", "wait 2", "drag left 40 0 10", "wait 4", "state paint-native",
@@ -476,7 +478,7 @@ def video_prg(func, arg):
 
 
 # Trames émulées, en temps réel : les parcours longs d'abord nommés, 420 pour les autres.
-FRAMES = {"paint-ste-scroll": 700, "paint-overscan": 700, "paint-tt-256": 1100, "paint-falcon-256": 1100, "paint-falcon-truecolor": 1100, "paint-spectrum": 840, "paint-import": 800, "paint-editor": 900, "paint-raster": 700, "rewind-timeline": 700, "wakestate-state": 900, "wakestate-rewind-reset": 1300, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
+FRAMES = {"paint-ste-scroll": 700, "paint-overscan": 700, "paint-tt-256": 2000, "paint-falcon-256": 2000, "paint-falcon-truecolor": 2000, "paint-spectrum": 840, "paint-import": 800, "paint-editor": 900, "paint-raster": 700, "rewind-timeline": 700, "wakestate-state": 900, "wakestate-rewind-reset": 1300, "states-and-screenshot": 700, "state-from-another-machine": 700, "library-detail": 520,
           "record-video": 520, "game-setup": 650, "saved-game-setup": 520, "mounted-media-lock": 520,
           # Le rendu logiciel sous Xvfb peut présenter moins de trames que l’Atari en 4K.
           "interface-zoom": 1200}
