@@ -8,6 +8,21 @@ l'ordre inverse. Version courante : **0.7.8**.
 
 ## 0.7.9 — En préparation
 
+Vitesse :
+
+- **NeoST Workstation deux fois moins coûteuse** (18 décembre 2026). Les accès du 68040 à sa
+  RAM rapide (et ceux du 68030 à la TT-RAM) prennent un chemin direct quand tous leurs octets
+  y tombent : −49 % d'instructions retirées sur le bureau au repos, −51 % pendant le glisser
+  d'une fenêtre ; 105 → 182 trames/s au headless avec la première étape seule. Aucun cycle ni
+  octet d'état ne change : empreintes `--arch-hash-every` et `--state-hash-every` identiques
+  sur ST, STE, Mega STE, Falcon030, Falcon 68040, TT (EmuTOS, TOS 3.06, Linux) et sur la
+  Workstation ; test `fastram-fastpath` dans `neost-selftest`. Raccourci fermé quand la carte
+  de chaleur, `NEOST_BUS_DIAG` ou `NEOST_WATCH` observent. Détail : `docs/PERFORMANCE.md` § 10.
+- **Web : une image par tour d'affichage quand l'hôte peine.** Sous JSPI, la page joue une
+  trame par tâche et enchaîne les suivantes au lieu de 4 d'un bloc : le bureau de la
+  Workstation passe de 14 à 57 images par seconde dans Chrome, au même débit de son. Le wasm
+  coûte 17 ms par trame au lieu de 23,5 sur ce bureau (Mac chargé).
+
 Bureau :
 
 - **Paint editor** (18 décembre 2026). Dessin en mémoire sur ST et STE, ellipse, remplissage à
