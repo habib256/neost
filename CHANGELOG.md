@@ -6,7 +6,7 @@ l'ordre inverse. Version courante : **0.7.9**.
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
 
-## 0.7.9 — Paint editor, Workstation en un clic, cœur libretro prêt (2026-12-19)
+## 0.7.9 — Débogueur complet, Paint editor, Workstation en un clic, serveur MCP (2026-12-19)
 
 Débogueur :
 
