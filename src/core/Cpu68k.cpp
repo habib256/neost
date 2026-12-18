@@ -13,6 +13,7 @@
 #include <utility>
 #include <vector>
 #include "core/Cpu68k.hpp"
+#include "core/Profiler.hpp"
 #include "util/Env.hpp"
 #include "core/Pacing.hpp"
 #include "util/Unknowns.hpp"
@@ -87,6 +88,7 @@ struct CpuState {
     // execute, même si un gestionnaire en appelle un autre).
     bool        traceEmitted = false;
     HeatMap*    heat         = nullptr;   // carte de chaleur (nullptr = détachée)
+    Profiler*   profiler     = nullptr;   // profileur du débogueur (nullptr = détaché)
     std::unique_ptr<HeatExecState> heatExec;
     bool        megaSteAccessHit = false; // valeur choisie avant le cycle et la DMA
     bool        fpu68881     = false;     // TT/Falcon : MC68881 au lieu du MC68882 (setFpu68881)
@@ -549,6 +551,7 @@ public:
         g_cur->traceEmitted = true;
         if (g_cur->tracer) g_cur->tracer->onInstruction(getPC0());
         if (g_cur->heat) heatAnnounce(getPC0(), opcode);
+        if (g_cur->profiler) g_cur->profiler->onInstruction(getPC0(), getClock());
     }
     // Retraite : l'annonce de N+1 valide N (sauf effacement de la carte entre les
     // deux). Une instruction arrêtée sur un point d'arrêt n'est pas annoncée (le
@@ -1779,6 +1782,15 @@ public:
     // étages dans une trame de faute), l'adresse reçue est déjà physique : pas de traduction.
     mutable bool dasmLogical_ = false;
     mutable bool dasmWalking_ = false;
+    // Débogueur (Cpu68k::debugSetPc) : l'état qu'un jump() laisserait — PC sur le mot
+    // d'extension, IRD et IRC remplis — sans cycle de bus ni horloge avancée.
+    void debugRedirect(moira::u32 addr) {
+        iCache.flushLatch();
+        reg.pc0 = addr;
+        reg.pc = addr + 2;
+        queue.ird = read16Dasm(addr);
+        queue.irc = read16Dasm(addr + 2);
+    }
     moira::u16 read16Dasm(moira::u32 a) const override {
         if (dasmPatchAddr_ != kNoDasmPatch &&
             g_cur->bus->normalizeAddress(a) == g_cur->bus->normalizeAddress(dasmPatchAddr_))
@@ -2310,7 +2322,7 @@ void Cpu68k::setCore(CpuCore core) {
 
 void Cpu68k::setTracer(Tracer* t) {
     state_->tracer = t;
-    state_->execHooks = state_->tracer || state_->heat;
+    state_->execHooks = state_->tracer || state_->heat || state_->profiler;
     if (t) t->setCpu(this);    // le Tracer lit les registres via ce CPU
 }
 
@@ -2320,10 +2332,23 @@ void Cpu68k::setHeatMap(HeatMap* h) {
     if (h && !state_->heatExec) state_->heatExec = std::make_unique<HeatExecState>();
     if (!h) state_->heatExec.reset();
     else    state_->heatExec->pending = false;
-    state_->execHooks = state_->tracer || state_->heat;
+    state_->execHooks = state_->tracer || state_->heat || state_->profiler;
+}
+
+void Cpu68k::setProfiler(Profiler* p) {
+    if (state_->profiler == p) return;
+    if (state_->profiler) state_->profiler->flush(state_->moira->getClock());
+    state_->profiler = p;
+    if (p) p->forgetPending();
+    state_->execHooks = state_->tracer || state_->heat || state_->profiler;
+}
+
+int64_t Cpu68k::coreClock() const {
+    return state_->moira->getClock();
 }
 
 void Cpu68k::heatNewEpoch() {
+    if (state_->profiler) state_->profiler->forgetPending();   // nouvelle chronologie : horloge discontinue
     if (!state_->heat) return;
     if (state_->heatExec) state_->heatExec->pending = false;
     state_->heat->clear();
@@ -3182,6 +3207,23 @@ void Cpu68k::setSr(uint16_t v) {
 
 uint32_t Cpu68k::usp() const {
     return state_->moira->getUSP();
+}
+
+void Cpu68k::debugSetPc(uint32_t addr) {
+    activate();   // read16Dasm passe par g_cur
+    state_->moira->debugRedirect(addr & state_->bus->addressMask() & ~1u);
+}
+
+uint32_t Cpu68k::ssp() const {
+    return state_->moira->getISP();
+}
+
+void Cpu68k::setUsp(uint32_t v) {
+    state_->moira->setUSP(v);
+}
+
+void Cpu68k::setSsp(uint32_t v) {
+    state_->moira->setISP(v);
 }
 
 void Cpu68k::setNatFeats(NatFeats* nf) { state_->nf = nf; }

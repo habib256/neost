@@ -19,6 +19,7 @@ class NatFeats;
 class Bus;
 class Tracer;
 class HeatMap;
+class Profiler;
 class Scheduler;
 class StateArchive;
 
@@ -64,6 +65,11 @@ public:
     void setHeatMap(HeatMap* h);
     // Valide l'instruction en attente de retraite (fin de run, avant de lire la carte).
     void heatFlush();
+    // Profileur du débogueur (core/Profiler.hpp, observation hors état) : chaque annonce
+    // d'instruction lui donne le PC et l'horloge du cœur. nullptr détache ; détacher valide
+    // l'instruction en attente (Profiler::flush).
+    void setProfiler(Profiler* p);
+    int64_t coreClock() const;      // horloge du cœur (cycles du CPU), lue sans l'avancer
     // Nouvelle chronologie (reset, reconfiguration, chargement d'état) : efface la
     // carte attachée (nouvelle époque) et oublie l'instruction en attente.
     void heatNewEpoch();
@@ -305,6 +311,14 @@ public:
     void     setReg(int idx, uint32_t v);
     void     setSr(uint16_t v);
     uint32_t usp() const;          // pointeur de pile UTILISATEUR (regs.usp)
+    // --- Débogueur du bureau, machine à l'arrêt : registres saisis à la main ----------
+    // Aucun accès au bus, aucune horloge avancée : la file de prélecture (IRD, IRC) est
+    // relue par read16Dasm, comme la remplirait un saut (Moira::jump) sans ses cycles.
+    // Adresse impaire arrondie à la paire inférieure, comme jump.
+    void     debugSetPc(uint32_t addr);
+    uint32_t ssp() const;          // pile SUPERVISEUR (ISP du 68030)
+    void     setUsp(uint32_t v);
+    void     setSsp(uint32_t v);
 
     void setNatFeats(NatFeats* nf);
 

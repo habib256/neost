@@ -464,6 +464,9 @@ static void runDueFrames(App& A) {
     // posée au bureau puis emportée par Ctrl+Alt+F gèlerait la borne pour de bon.
     // Inspecteur du faisceau : journal des écritures attaché fenêtre ouverte seulement (observation).
     machine.shifter.setWriteLog(A.showBeam && !A.kiosk ? &A.beamLog : nullptr);
+    // Profileur : compteur attaché fenêtre ouverte et mesure en cours seulement (observation).
+    if (A.profRunning && (!A.showProfiler || A.kiosk)) profilerStop(A, machine);
+    machine.cpu.setProfiler(A.profRunning ? &A.profiler : nullptr);
     if (!A.dbgPaused) A.beamRun.reset();
     if (A.dbgPaused) machine.cpu.cancelStepRun();
     if (A.kiosk && A.dbgPaused) {
@@ -472,6 +475,9 @@ static void runDueFrames(App& A) {
         A.dbgPaused = false;
         A.dbgStepFrame = A.dbgStepInstr = A.dbgStepOver = A.dbgStepOut = false;
     }
+    // Step Back : ancrages débogueur ouvert seulement (un état par sortie de pause).
+    const bool stepBackOn = A.showDbg && !A.kiosk;
+    if (!stepBackOn && A.stepBack.depth()) A.stepBack.clear();
     const bool stepOut = std::exchange(A.dbgStepOut, false);
     const bool stepOver = std::exchange(A.dbgStepOver, false);
     if (A.dbgPaused && (stepOver || stepOut)) {
@@ -498,6 +504,22 @@ static void runDueFrames(App& A) {
         }
         // Débogueur en pause : pas-à-pas TRAME (avance une trame puis reste pausé).
         // clearBreakpointHit arme le skip-once → l'instruction du breakpoint passe.
+        A.sbWasPaused = A.dbgPaused;
+        if (A.dbgPaused && std::exchange(A.dbgStepBack, false)) {
+            std::string why;
+            uint64_t replayed = 0;
+            // Comme après un pas : les écritures PSG et DMA horodatées sont jetées (cf. plus bas).
+            const auto settle = [](Machine& m) { m.psg.clearEvents(); m.dmasnd.clearEvents(); };
+            if (A.stepBack.stepBack(machine, &why, &replayed, settle)) {
+                std::fprintf(stderr, "[debugger] step back to pc=$%06X (%llu instructions replayed, %zu pauses left)\n",
+                             machine.cpu.pc(), static_cast<unsigned long long>(replayed), A.stepBack.depth());
+            } else {
+                A.stateMsg = "Step Back: " + why;
+                A.stateMsgFrames = 240;
+                std::fprintf(stderr, "[debugger] step back refused: %s\n", why.c_str());
+            }
+        }
+        if (A.dbgPaused && stepBackOn && (A.dbgStepFrame || A.dbgStepInstr || A.beamRun)) A.stepBack.anchor(machine);
         if (A.dbgPaused && A.dbgStepFrame) {
             A.dbgStepFrame = false;
             machine.cpu.clearBreakpointHit();
@@ -542,6 +564,8 @@ static void runDueFrames(App& A) {
         // (le chemin muet du ralenti, vitesse < 25 %, change l'état sauvegardé : empreintes
         // machine= différentes dès la trame 100, 2026-12-18), sous un volume maître nul ;
         // l'anneau saturé jette le surplus.
+        if (stepBackOn && A.sbWasPaused) A.stepBack.anchor(machine);   // la machine repart d'une pause
+        A.sbWasPaused = false;
         const bool fast = workstationFastPacing(A);
         const auto fastUntil = clock::now() + std::chrono::milliseconds(30);
         const float volume = audio.masterVolume();
@@ -613,6 +637,7 @@ static void runDueFrames(App& A) {
             }
             A.rewind.onFrame(machine);
             ++A.emuFrame;
+            if (A.profRunning && A.profFramesLeft > 0 && --A.profFramesLeft == 0) profilerStop(A, machine);
             if (A.archHashEvery > 0 && A.emuFrame % A.archHashEvery == 0) {
                 // --arch-hash-every : même ligne que neost-headless (preuve d'équivalence d'un rythme).
                 uint64_t hm = 0, hc = 0;
@@ -1160,11 +1185,18 @@ static void drawMenuBar(App& A, Frame& F) {
             panel("debugger");
             if (ImGui::MenuItem(ICON_FA_STEP_FORWARD " Step instruction", "Ctrl+Alt+N", false, A.dbgPaused))
                 A.dbgStepInstr = true;
+            if (ImGui::MenuItem("Step Back", "Shift+F7", false, A.dbgPaused && A.stepBack.depth() > 0))
+                A.dbgStepBack = true;
             if (ImGui::MenuItem("Step Over", nullptr, false, A.dbgPaused)) A.dbgStepOver = true;
             if (ImGui::MenuItem("Step Out", nullptr, false, A.dbgPaused)) A.dbgStepOut = true;
             if (ImGui::MenuItem("Step frame", nullptr, false, A.dbgPaused)) A.dbgStepFrame = true;
             ImGui::Separator();
-            for (const char* id : {"cpu", "memory", "bitmap", "paint", "chips", "beam", "heatmap"}) panel(id);
+            for (const char* id : {"cpu", "memory", "profiler", "bitmap", "paint", "chips", "beam", "heatmap"}) panel(id);
+            ImGui::Separator();
+            if (ImGui::MenuItem(ICON_FA_MEMORY " New memory view")) openExtraView(A, false);
+            theme::tooltip("Another memory window, with its own address or followed expression (a7, [sp]...)");
+            if (ImGui::MenuItem(ICON_FA_BUG " New disassembly view")) openExtraView(A, true);
+            theme::tooltip("Another disassembly window, with its own address or followed expression");
             ImGui::EndMenu();
         }
         if (ImGui::BeginMenu("Cheats")) {
@@ -2414,6 +2446,11 @@ static void drawSideWindows(App& A, Frame& F) {
 
     if (A.showHex)  drawHexViewer(A, machine.bus);
     if (A.showWatch) drawWatchWindow(A, machine);
+    if (A.showProfiler) drawProfilerWindow(A, machine);
+    for (int i = 0; i < App::kExtraViews; ++i) {
+        if (A.memViewOpen(i)) drawExtraMemoryView(A, machine, i);
+        if (A.dasmViewOpen(i)) drawExtraDisasmView(A, machine, i);
+    }
     if (A.showCpu)  drawCpuState(A, machine.cpu, reqReset);
     if (A.showJoy)  drawJoystickWindow(A, window, A.lastJoy0, A.lastJoy1);
     if (A.showPrinter) drawPrinterWindow(A, machine);
@@ -2454,6 +2491,8 @@ static std::vector<UiCommand> paletteCommands(App& A, Frame& F) {
             A.workstationGuestUp() && !A.ws.shutdown.active());
     add("Machine", "Quit NeoST", "", [&A] { A.requestQuit(); });
     add("Machine", "Back one second", "Ctrl+Alt+R", [&A] { A.rewindReq = true; }, A.rewind.count() > 0);
+    add("Developer", "New memory view", "", [&A] { openExtraView(A, false); });
+    add("Developer", "New disassembly view", "", [&A] { openExtraView(A, true); });
     add("Machine", "Save state", "Ctrl+Alt+F5", [&A] { saveQuickState(A, "State saved"); });
     add("Machine", "Load state", "Ctrl+Alt+F7", [&A] { loadQuickState(A, "State restored"); });
     for (int i = 1; i < kStateSlots; ++i) {

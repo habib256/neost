@@ -12,12 +12,22 @@
 #include <cstdint>
 #include <functional>
 #include <string>
+#include <vector>
+
+#include "core/DebugExpr.hpp"
 
 struct App;
 struct GLFWwindow;
 class Bus;
 class Cpu68k;
 class Machine;
+
+// Écrit `bytes` en RAM à partir de `addr` (Bus::pokeRam8 par paint::BusMemory : ni ROM, ni
+// cartouche, ni registre ; caches vidés). Tout ou rien ; faux avec la raison en anglais.
+// Machine à l'arrêt : la file de prélecture du PC est relue si elle a changé.
+bool writeDebugBytes(App& A, Machine& m, uint32_t addr, const std::vector<uint8_t>& bytes, std::string& why);
+// Contexte des expressions du débogueur (core/DebugExpr) : registres, symboles, lectures.
+neost::dbgexpr::Context debugExprContext(App& A, Machine& m);
 
 // Vue mémoire : 16 lignes de 16 octets à partir d'une adresse CPU quelconque, lues
 // SANS effet de bord (Bus::peekMapped8 : RAM, ROM, cartouche, TT-RAM) ; un trou ou
@@ -35,6 +45,14 @@ const char* cpuWindowTitle(const Machine& m);
 void drawCpuState(App& A, Cpu68k& cpu, bool& reqReset);
 void drawJoystickWindow(App& A, GLFWwindow* win, uint8_t lastJoy0, uint8_t lastJoy1);
 void drawDebugger(App& A, Machine& machine);
+// Vues supplémentaires (« Memory 2-4 », « Disassembly 2-4 ») : `i` de 0 à App::kExtraViews-1.
+void drawExtraMemoryView(App& A, Machine& m, int i);
+void drawExtraDisasmView(App& A, Machine& machine, int i);
+// Profileur (ProfilerWindow.cpp) : fenêtre, départ (frames > 0 : ce nombre de trames, -1 :
+// jusqu'à Stop) et arrêt (détache le compteur, valide l'instruction en attente).
+void drawProfilerWindow(App& A, Machine& m);
+void profilerStart(App& A, int frames);
+void profilerStop(App& A, Machine& m);
 // Fenêtre Watch : valeurs d'adresses ou de symboles, jamais d'arrêt (core/WatchList).
 void drawWatchWindow(App& A, Machine& machine);
 // Clic droit commun (ligne, opérande, octet, cellule de la carte de chaleur) : Break on

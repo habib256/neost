@@ -22,6 +22,36 @@ ROOT = Path(__file__).resolve().parent.parent
 ROM = "roms/etos256fr.img"
 
 
+def dwarf_elf(base):
+    """ELF 68000 minimal : symbole « my_vbl » à BASE et des lignes DWARF 3 de « src/fx.c » (10 à BASE, 12 à BASE+8)."""
+    import struct
+    shstr = b"\0.shstrtab\0.strtab\0.symtab\0.debug_line\0"
+    strtab = b"\0my_vbl\0"
+    symtab = bytes(16) + struct.pack(">IIIBBH", 1, base, 10, 0x12, 0, 1)
+    header = bytes([2, 1, 0xFB, 14, 13, 0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1]) + b"src\0\0" + b"fx.c\0\x01\0\0\0"
+    program = (b"\0\x05\x02" + struct.pack(">I", base) + b"\x03\x09\x01"   # $BASE ligne 10
+               + b"\x02\x04\x03\x02\x01"                                    # +8 octets, ligne 12
+               + b"\x02\x01\0\x01\x01")                                     # fin à +10
+    body = struct.pack(">HI", 3, len(header)) + header + program
+    line = struct.pack(">I", len(body)) + body
+    head = bytes([0x7F, ord("E"), ord("L"), ord("F"), 1, 2, 1]) + bytes(9)
+    offs, data = [], b""
+    for blob in (shstr, strtab, symtab, line):
+        while (52 + len(data)) % 4:
+            data += b"\0"
+        offs.append(52 + len(data))
+        data += blob
+    while (52 + len(data)) % 4:
+        data += b"\0"
+    shoff = 52 + len(data)
+    elf = head + struct.pack(">HHIIIIIHHHHHH", 2, 4, 1, base, 0, shoff, 0, 52, 0, 0, 40, 5, 1) + data
+    def sh(name, typ, off, size, link, ent):
+        return struct.pack(">IIIIIIIIII", name, typ, 0, 0, off, size, link, 0, 1, ent)
+    elf += sh(0, 0, 0, 0, 0, 0) + sh(1, 3, offs[0], len(shstr), 0, 0) + sh(11, 3, offs[1], len(strtab), 0, 0)
+    elf += sh(19, 2, offs[2], len(symtab), 2, 16) + sh(27, 1, offs[3], len(line), 0, 0)
+    return elf
+
+
 def palette(text):
     """Ouvre la palette, tape, valide : Ctrl+Alt+K vient du rappel clavier du GUI."""
     return ["key ctrl+alt+k", "wait 4", f"type {text}", "wait 3", "key enter", "wait 6"]
@@ -183,6 +213,77 @@ CASES = {
                              + click("Debugger>*###symbols") + click("Debugger>##sympath") + ["type {symfile}", "wait 3"]
                              + click("Debugger>Load") + ["wait 4", "dump items", "key ctrl+alt+p", "wait 5"],
                              ["[heatmap] item '##text'"], ["a##b"]),
+    # Édition à l'arrêt : deux octets tapés en hexadécimal (Entrée passe au suivant), un en ASCII, un refus
+    # en ROM ; D0 reçoit une expression, le PC une adresse. Vérifié par edit_checks.
+    "debugger-edit": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 6"]
+                      + click("Memory (hex)>Base address") + ["key ctrl+a", "type 10000", "key enter", "wait 4"]
+                      + click("Memory (hex)>##hx0_0") + ["type AB", "key enter", "wait 3", "type CD", "key enter",
+                                                         "wait 3", "key escape", "wait 3"]
+                      + click("Memory (hex)>##as0_2") + ["type Z", "key enter", "wait 3", "key escape", "wait 3",
+                                                         "state mem-edited", "shot {shots}/edit-memory"]
+                      + ["item Debugger>*##rD0", "wait 2", "dclick left", "wait 4", "key ctrl+a", "type a0+$10",
+                         "key enter", "wait 4", "state reg-edited", "item Debugger>*##rPC", "wait 2", "dclick left",
+                         "wait 4", "key ctrl+a", "type 10000", "key enter", "wait 4", "state pc-edited",
+                         "shot {shots}/edit-registers"]
+                      + click("Memory (hex)>Base address") + ["key ctrl+a", "type e00000", "key enter", "wait 4"]
+                      + click("Memory (hex)>##hx0_0") + ["type 00", "key enter", "wait 3", "key escape", "wait 3",
+                                                         "key ctrl+alt+p", "wait 5"],
+                      ["[debugger] wrote 1 byte(s) at $010000", "[debugger] wrote 1 byte(s) at $010001",
+                       "[debugger] wrote 1 byte(s) at $010002", "[debugger] set D0=$", "[debugger] set PC=$00010000",
+                       "[debugger] write refused: $E00000 is not RAM"], []),
+    # Assembleur en ligne : à $10000, deux instructions (Entrée passe à la suivante), une erreur de syntaxe ;
+    # puis le menu de ligne en ROM, refusé. Vérifié par asm_checks (octets relus dans la vue mémoire).
+    "debugger-assemble": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 6"]
+                          + click("Memory (hex)>Base address") + ["key ctrl+a", "type 10000", "key enter", "wait 4"]
+                          + click("Debugger>##dasmgoto") + ["type 10000", "key enter", "wait 4", "key a", "wait 4",
+                             "key ctrl+a", "type move.w #$1234,d0", "key enter", "wait 4", "key ctrl+a", "type nop",
+                             "key enter", "wait 4", "key ctrl+a", "type frobnicate d0", "key enter", "wait 4",
+                             "state assembled", "shot {shots}/assemble", "key escape", "wait 4"]
+                          + click("Debugger>##dasmgoto") + ["type e00000", "key enter", "wait 4",
+                             "item ##margin", "wait 2", "click right", "wait 3"] + click("Assemble here...")
+                          + ["key ctrl+a", "type nop", "key enter", "wait 4", "key escape", "wait 4",
+                             "key ctrl+alt+p", "wait 5"],
+                          ["[debugger] assembled 4 byte(s) at $010000: move.w #$1234,d0",
+                           "[debugger] assembled 2 byte(s) at $010004: nop",
+                           "[debugger] assemble refused: Unknown or unsupported instruction: frobnicate",
+                           "[debugger] assemble refused: $E0"], []),
+    # Vues supplémentaires : une vue mémoire qui suit A7, un listing qui suit le PC, gardés par une disposition
+    # personnelle et rouverts par elle après la disposition « Play ». Vérifié par views_checks.
+    "debugger-views": (palette("debug layout") + ["wait 20"] + palette("new memory view")
+                       + click("Memory 2>##viewfollow") + ["type a7", "key enter", "wait 4"]
+                       + palette("new disassembly view") + click("Disassembly 2>##viewfollow")
+                       + ["type pc", "key enter", "wait 4", "key ctrl+alt+p", "wait 6", "state views-open",
+                          "shot {shots}/views"]
+                       + palette("save layout as") + ["inwin Save layout", "wait 2", "type Views", "wait 2",
+                                                      "key enter", "wait 6"]
+                       + palette("play layout") + ["wait 6", "state views-closed"] + palette("views")
+                       + ["inwin Memory 2", "wait 4", "state views-back", "key ctrl+alt+p", "wait 5"],
+                       ["[debugger] opened memory view 2", "[debugger] opened disassembly view 2",
+                        "[layout] saved 'Views'", "[layout] applied 'Views'"], []),
+    # Profileur : une trame entière, puis un intervalle Start/Stop ; un clic sur la routine la plus chère
+    # montre son code dans le débogueur.
+    "profiler": (palette("debug layout") + ["wait 20"] + palette("open profiler") + click("Profiler>Profile one frame")
+                 + ["wait 20"] + click("Profiler>*Start") + ["wait 40"] + click("Profiler>*Stop")
+                 + ["wait 4", "shot {shots}/profiler"] + click("Profiler>*##p0") + ["wait 4"],
+                 ["[profiler] started for one frame", "[profiler] stopped: ", "[profiler] show $"], []),
+    # Step Back : trois pas, trois pas en arrière (Maj+F7) ramènent l'état du départ ; puis une course de
+    # vingt trames et un pas en arrière rejoué depuis la pause. Reprise et pause par les boutons : Ctrl+Alt+P
+    # enverrait Ctrl et Alt à l'Atari, une entrée de l'hôte que le rejeu refuserait (à raison).
+    # Vérifié par stepback_checks.
+    "debugger-stepback": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 6", "state sb-start",
+                          "key space", "wait 4", "key space", "wait 4", "key space", "wait 4", "state sb-ahead",
+                          "key shift+f7", "wait 4", "key shift+f7", "wait 4", "key shift+f7", "wait 4", "state sb-back",
+                          "key shift+f7", "wait 4"] + click("Debugger>*Continue") + ["wait 20"]
+                          + click("Debugger>*Pause") + ["state sb-run"] + click("Debugger>Step Back") + ["wait 4", "state sb-run-back",
+                          "shot {shots}/stepback", "key ctrl+alt+p", "wait 5"],
+                          ["[debugger] step back refused: Nothing to step back to"], []),
+    # Symboles DWARF : un ELF fabriqué par le banc (my_vbl, src/fx.c lignes 10 et 12) ; --break fx.c:12 arrête
+    # sur la deuxième instruction de la routine injectée ; « fx.c:10 » s'ajoute dans la liste des points d'arrêt.
+    "debugger-dwarf": (["wait 10", "key ctrl+alt+p", "wait 20", "state dwarf-stop", "shot {shots}/dwarf"]
+                       + click("Debugger>##bpaddr") + ["type fx.c:10", "key enter", "wait 4", "state dwarf-bp"]
+                       + click("Debugger>Clear all") + ["key ctrl+alt+p", "wait 5"],
+                       ["[debugger] symbols: 1 loaded from", ", 3 source lines", "[debugger] breakpoint at $030008 (fx.c:12)",
+                        "[debugger] stop pc=$030008"], ["[debugger] state refused", "--break: unknown"]),
     "choose-a-pad": (palette("open joysticks") + click("Joystick>Choose a pad for port 1") + click("Joystick>Cancel")
                      + ["item Joystick>Choose a pad for port 1", "wait 2"], [], []),
     # Deux disquettes « _a » et « _b » : la suivante, puis le retour à la première.
@@ -292,7 +393,8 @@ CASES = {
 # Cas lancés sur une autre ROM ou avec une variable d'environnement.
 CASE_ROM = {name: "roms/etos192uk.img" for name in ("wakestate-st", "wakestate-ws1", "wakestate-config", "wakestate-state",
                                                     "wakestate-tos-st-page", "wakestate-rewind-reset",
-                                                    "wakestate-broken-state", "debugger-launch")}
+                                                    "wakestate-broken-state", "debugger-launch",
+                                                    "debugger-dwarf")}
 CASE_ENV = {"wakestate-ws1": {"NEOST_WS": "1"}}
 # Disquette ouverte par Ctrl+Alt+O (disks/etalons/), cuddly_demos.msa sinon.
 CASE_DISK = {"paint-raster": "spec512_bands.st"}
@@ -306,6 +408,8 @@ FRAMES = {"paint-spectrum": 840, "paint-import": 800, "paint-editor": 900, "pain
           # Le rendu logiciel sous Xvfb peut présenter moins de trames que l’Atari en 4K.
           "interface-zoom": 1200}
 WORKERS = int(os.environ.get("NEOST_GUI_WORKERS", "4"))   # 1 sur une machine juste en mémoire
+# Captures des parcours du débogueur (« shot {shots}/nom ») : dossier jetable, à regarder.
+SHOTS = os.environ.get("NEOST_GUI_SHOTS", tempfile.gettempdir())
 # Échecs que le parcours provoque exprès.
 EXPECTED_FAILED = ("This slot is empty", "slot3.state : State refused")
 
@@ -331,8 +435,22 @@ def run(gui, name, commands, expected, forbidden):
             args += ["--load-state", str(state), "--symbols", str(Path(tmp) / "fx.sym"), "--load", f"70:{Path(tmp) / 'vbl.bin'}",
                      "--load", f"my_vbl:{Path(tmp) / 'fx.bin'}", "--break", "my_vbl", "--stop"]
             start = "0"
+        if name == "debugger-dwarf":
+            # Même scène que debugger-launch, symboles et lignes lus dans un ELF.
+            cfg = Path(tmp) / "st.cfg"
+            cfg.write_text(f"machine=st\nmem=1m\nrom={ROOT / CASE_ROM[name]}\n")
+            state = Path(tmp) / "scene.state"
+            subprocess.run([str(Path(gui).resolve().parent / "neost-headless"), "--from-cfg", str(cfg), "--frames", "200",
+                            "--save-state", str(state)], capture_output=True, timeout=120)
+            (Path(tmp) / "fx.bin").write_bytes(bytes.fromhex("33fc0700ffff82404e73"))  # move.w #$700,$ffff8240 ; rte
+            (Path(tmp) / "vbl.bin").write_bytes(bytes.fromhex("00030000"))
+            (Path(tmp) / "fx.elf").write_bytes(dwarf_elf(0x30000))
+            args += ["--load-state", str(state), "--symbols", str(Path(tmp) / "fx.elf"), "--load", f"70:{Path(tmp) / 'vbl.bin'}",
+                     "--load", f"my_vbl:{Path(tmp) / 'fx.bin'}", "--break", "fx.c:12", "--stop"]
+            start = "0"
         for command in commands + ["state journey-end"]:                    # une commande due attend la fin de la précédente
-            args += ["--heat-at", start, command.replace("{hostfs}", str(hostfs)).replace("{symfile}", str(Path(tmp) / "hash.sym"))]
+            args += ["--heat-at", start, command.replace("{hostfs}", str(hostfs)).replace("{symfile}", str(Path(tmp) / "hash.sym"))
+                     .replace("{shots}", SHOTS)]
         (Path(tmp) / "hash.sym").write_text("00000000 T a##b\n")
         cwd = ROOT
         disk_dir = Path(tmp)
@@ -448,6 +566,21 @@ def run(gui, name, commands, expected, forbidden):
         errors.append(f"courses du faisceau arrivées : {log.count('[beam] stop (reached)')} sur 4")
     if name == "watch-keyboard":
         errors += keyboard_checks(log)
+    if name == "debugger-edit":
+        errors += edit_checks(log)
+    if name == "debugger-assemble" and not dbg_states(log).get("assembled", {}).get("mem", "").startswith("30 3C 12 34 4E 71"):
+        errors.append(f"octets assemblés : {dbg_states(log).get('assembled')}")
+    if name == "debugger-views":
+        errors += views_checks(log)
+    if name == "profiler":
+        # Une trame PAL du ST : 160 256 cycles à 8 MHz (512 × 313), STOP compris.
+        runs = [(int(n), int(c)) for n, c in re.findall(r"\[profiler\] stopped: (\d+) instructions, (\d+) cycles", log)]
+        if len(runs) != 2 or not 150000 <= runs[0][1] <= 170000 or runs[1][0] <= runs[0][0]:
+            errors.append(f"(instructions, cycles) d'une trame puis de l'intervalle : {runs}")
+    if name == "debugger-stepback":
+        errors += stepback_checks(log)
+    if name == "debugger-dwarf" and dict(re.findall(r"\[heatmap\] state (dwarf-\S+):.*? bp=(\d+)", log)).get("dwarf-bp") != "2":
+        errors.append("fx.c:10 non ajouté à la liste des points d'arrêt")
     if name == "debugger-breaklist":
         wr = dict(re.findall(r"\[heatmap\] state (bl-\S+):.*? wr=(\d+)", log))
         if wr != {"bl-added": "1", "bl-disabled": "0", "bl-enabled": "1"}:
@@ -477,6 +610,54 @@ def debugger_checks(log):
         e.append(f"Tab ne ramène pas au PC : {tabs[-1:]} / {stops[-1:]}")
     elif int(tabs[-1][1], 16) >= int(tabs[-1][0], 16):
         e.append("PC non centré : aucune ligne au-dessus")
+    return e
+
+
+def dbg_states(log):
+    """Lignes « dbgstate » du harnais : registres et octets de la vue mémoire, par étiquette."""
+    return {tag: dict(re.findall(r"(\w+)=(\$?[0-9A-F-]+(?: [0-9A-F-]{2})*)", rest))
+            for tag, rest in re.findall(r"\[heatmap\] dbgstate (\S+): (.*)", log)}
+
+
+def edit_checks(log):
+    st = dbg_states(log)
+    e = []
+    mem = st.get("mem-edited", {}).get("mem", "")
+    if not mem.startswith("AB CD 5A"):
+        e.append(f"octets écrits : {mem!r} au lieu de AB CD 5A")
+    reg = st.get("reg-edited", {})
+    if reg and int(reg["d0"][1:], 16) != (int(reg["a0"][1:], 16) + 0x10) & 0xFFFFFFFF:
+        e.append(f"D0 ≠ A0+$10 : {reg}")
+    if st.get("pc-edited", {}).get("pc") != "$00010000":
+        e.append(f"PC non posé : {st.get('pc-edited')}")
+    return e
+
+
+def views_checks(log):
+    """Vue mémoire sur A7, listing sur le PC ; fermées par « Play », rouvertes avec leur expression."""
+    st = {t: (a7, v) for t, a7, v in re.findall(r"\[heatmap\] dbgstate (\S+): .*? a7=\$([0-9A-F]+) .*? views=(\S+)", log)}
+    e = []
+    a7, v = st.get("views-open", ("", ""))
+    if f"m2@{int(a7 or '0', 16):X}:a7" not in v or "d2@" not in v or ":pc" not in v:
+        e.append(f"vues ouvertes : {v} (a7=${a7})")
+    if st.get("views-closed", ("", ""))[1] != "-":
+        e.append(f"« Play » n'a pas fermé les vues : {st.get('views-closed')}")
+    back = st.get("views-back", ("", ""))[1]
+    if ":a7" not in back or ":pc" not in back:
+        e.append(f"disposition rappelée sans ses vues : {back}")
+    return e
+
+
+def stepback_checks(log):
+    st = {t: rest for t, rest in re.findall(r"\[heatmap\] dbgstate (\S+): (.*?) views=", log)}
+    e = []
+    if not st.get("sb-start") or st.get("sb-start") != st.get("sb-back"):
+        e.append(f"trois pas en arrière ne rendent pas le départ : {st.get('sb-start')} / {st.get('sb-back')}")
+    if st.get("sb-start") == st.get("sb-ahead"):
+        e.append("les trois pas n'ont rien changé")
+    backs = re.findall(r"\[debugger\] step back to pc=\$\w+ \((\d+) instructions replayed", log)
+    if len(backs) != 4 or int(backs[-1]) < 100:
+        e.append(f"pas en arrière servis (le dernier rejoue la course) : {backs}")
     return e
 
 

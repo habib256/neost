@@ -509,6 +509,29 @@ void logState(App& A, HeatWindow& S, const std::string& tag) {
                  A.stWindowHovered ? 1 : 0, S.layout.columns.size(), S.layout.shelves, A.breaks.entries().size(),
                  blKinds.c_str(), A.watches.items().size(), A.showWatch ? 1 : 0);
     if (A.showPaint) paintLogState(A, tag);   // éditeur de dessin ouvert : sa ligne aussi
+    if (A.machine) {                           // débogueur : registres et octets de la vue mémoire
+        Cpu68k& cpu = A.machine->cpu;
+        char mem[3 * 8 + 1] = "";
+        for (uint32_t i = 0; i < 8; ++i) {
+            uint8_t b = 0;
+            const bool ok = A.machine->bus.peekMapped8(A.hexBase + i, b);
+            std::snprintf(mem + 3 * i, 4, ok ? "%02X " : "-- ", b);
+        }
+        std::string views;                     // vues supplémentaires ouvertes : m2@ADDR:EXPR d2@ADDR:EXPR
+        for (int k = 0; k < 2; ++k)
+            for (int i = 0; i < App::kExtraViews; ++i)
+                if (k ? A.dasmViewOpen(i) : A.memViewOpen(i)) {
+                    const App::ExtraView& v = k ? A.dasmViews[std::size_t(i)] : A.memViews[std::size_t(i)];
+                    char b[96];
+                    std::snprintf(b, sizeof b, "%s%c%d@%X:%s", views.empty() ? "" : ",", k ? 'd' : 'm', i + 2, v.addr,
+                                  v.follow[0] ? v.follow : "-");
+                    views += b;
+                }
+        std::fprintf(stderr, "[heatmap] dbgstate %s: paused=%d pc=$%08X d0=$%08X a0=$%08X a7=$%08X sr=$%04X usp=$%08X "
+                             "views=%s mem=%s\n",
+                     tag.c_str(), A.dbgPaused ? 1 : 0, cpu.pc(), cpu.reg(0), cpu.reg(8), cpu.reg(15), cpu.sr(),
+                     cpu.usp(), views.empty() ? "-" : views.c_str(), mem);
+    }
 }
 
 // ---- Expansion d'une commande en étapes -------------------------------------------------------

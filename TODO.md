@@ -842,8 +842,9 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   6. **Choix d'une manette par appui** : essayé sans manette branchée seulement.
   7. **Bibliothèque** : jaquettes locales, regroupement des disquettes d'un même titre.
   8. **Configuration** : paragraphes remplacés par des infobulles, valeurs par défaut visibles, réglage trouvé surligné.
-  9. **Débogueur** : pile d'appels. (Pas par-dessus un appel et jusqu'au retour, clavier au focus et PC centré :
-     faits, cf. CHANGELOG 0.7.9.)
+  9. **Débogueur** : pile d'appels ; édition de la mémoire dans les vues supplémentaires. (Pas par-dessus un appel
+     et jusqu'au retour, clavier au focus et PC centré : faits, cf. CHANGELOG 0.7.9 ; édition sur place, assembleur,
+     vues multiples, profileur, Step Back et lignes DWARF : faits, cf. CHANGELOG 0.7.9.)
   10. **Enregistrement** : environ 260 Mo par minute au pire ; un codec plus dense, et le bruit du lecteur.
   11. **Lisibilité** : thème clair, parcours complet au clavier, contrastes vérifiés.
 - **Passe d'usage interactif du GUI** · P2 ⏸ session humaine — le GUI n'est couvert que par une
@@ -920,9 +921,13 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
 - **Carte mère vivante** · P2 ⭘ — afficher dans le [débogueur](src/gui/Panels.cpp) un schéma interactif de la machine.
   Animer les échanges observés sur le bus et ouvrir les registres d’une puce au clic. En pause, avancer événement par événement.
   Premier cas sur STE et Mega STE — suivre la fin d’un bloc DMA audio, le front sur TAI et le décompte du Timer A du MFP.
-- **Symboles DWARF** · P2 ⭘ — `--symbols` lit les tables `nm` et les symboles DRI et GST, pas le DWARF. Lire la
-  correspondance adresse → fichier et ligne d'un ELF de gcc-m68k ou de vasm, puis l'afficher dans le débogueur, les
-  traces et la carte de chaleur. Clôture : s'arrêter sur `fichier.c:ligne`.
+- **Symboles DWARF : restes** · P3 ◐ — `--symbols prog.elf` lit .symtab et .debug_line (DWARF 2 à 5) ; le
+  débogueur montre `fichier.c:ligne` et s'y arrête (`core/ElfDebug`, CHANGELOG 0.7.9). Restent : les lignes dans les
+  traces (`--trace`) et la carte de chaleur, le DWARF 64 bits, .debug_info (variables, types) ; et un essai sur un
+  vrai ELF de gcc-m68k et de vasm, jamais fait (test sur un ELF fabriqué seulement).
+- **Step Back : restes** · P3 ⭘ — le rejeu refuse dès qu'une entrée de l'hôte a agi depuis la dernière pause, et
+  Ctrl+Alt+P en est une (Ctrl et Alt vont à l'Atari) : ne plus transmettre ces deux touches quand elles forment le
+  raccourci, ou enregistrer les entrées pour les rejouer. Pas d'ancrage avant la première pause.
 - **NatFeats (Native Features)** · P2 ◐ — [socle et pilotes](docs/WORKSTATION.md) testés sous EmuTOS et FreeMiNT.
   Vérifier le presse-papiers GLFW hors macOS sur un bureau isolé, le premier résultat natif du banc HostFS Windows et la reprise
   des descripteurs après chargement. Étudier le vecteur 8 pour les appels interdits et le pilote disque NF_SCSIDRV.

@@ -50,6 +50,8 @@
 #include "core/Framing.hpp"
 #include "core/Symbols.hpp"       // SymbolTable (débogueur)
 #include "core/Rewind.hpp"        // anneau du retour arrière
+#include "core/Profiler.hpp"      // profileur du débogueur
+#include "core/StepBack.hpp"      // « Step Back » du débogueur
 #include "gui/AppConfig.hpp"      // Config (neost.cfg)
 #include "gui/CrtEffectStack.h"   // CrtEffectStack, CrtParams
 #include "gui/VideoRecorder.hpp"
@@ -376,6 +378,46 @@ struct App {
     // Vue mémoire : adresse de la première ligne et octets marqués par le dernier saut.
     uint32_t hexBase = 0;
     uint32_t hexMark = 0, hexMarkLen = 0;
+    // Édition sur place d'une vue mémoire (gui/DebugWindows.cpp), machine à l'arrêt :
+    // l'octet choisi (clic, Entrée l'édite), la saisie en cours, le dernier compte rendu.
+    struct MemEditUi {
+        bool     hasCursor = false;
+        uint32_t cursor = 0;
+        bool     active = false;           // saisie ouverte sur `addr`
+        bool     ascii = false;            // colonne ASCII (un caractère) ou hexadécimale
+        uint32_t addr = 0;
+        bool     focusReq = false;         // donner le clavier au champ à la prochaine trame
+        char     buf[8] = "";
+        std::string status;
+        bool     statusError = false;
+    } hexEdit;
+    // Vues supplémentaires du débogueur (gui/DebugWindows.cpp, « New memory view » et « New
+    // disassembly view ») : trois vues mémoire et trois listings indépendants. Chacune a son
+    // adresse, et peut suivre une expression réévaluée à chaque trame (« a7 », « [sp] »).
+    // Gardées par les dispositions (ligne « view= » de gui/UserLayouts) ; ni dans neost.cfg
+    // ni dans l'état de la machine.
+    struct ExtraView {
+        uint32_t addr = 0;
+        char follow[64] = "";              // vide : adresse fixe
+        char addrBuf[64] = "";
+        std::string error;
+        uint32_t lastFollow = 0xFFFFFFFFu; // dernière valeur suivie : le listing recentre s'il change
+        neost::dasmnav::View view;
+        neost::dasmnav::Memo memo;
+        float wheelRest = 0.0f;
+    };
+    static constexpr int kExtraViews = 3;
+    std::array<ExtraView, kExtraViews> memViews, dasmViews;
+    bool showMem2 = false, showMem3 = false, showMem4 = false;
+    bool showDasm2 = false, showDasm3 = false, showDasm4 = false;
+    // Profileur (gui/ProfilerWindow.cpp, core/Profiler) : attaché au CPU fenêtre ouverte et
+    // mesure en cours seulement ; profFramesLeft > 0 : « Profile one frame ». Hors état.
+    bool showProfiler = false;
+    Profiler profiler;
+    bool profRunning = false;
+    int  profFramesLeft = -1;
+    bool& memViewOpen(int i) { return i == 0 ? showMem2 : i == 1 ? showMem3 : showMem4; }
+    bool& dasmViewOpen(int i) { return i == 0 ? showDasm2 : i == 1 ? showDasm3 : showDasm4; }
     // Désassembleur : suit le PC, ou montre le code autour de dbgViewAddr (la ligne choisie).
     bool     dbgFollowPc = true;
     uint32_t dbgViewAddr = 0;
@@ -436,6 +478,11 @@ struct App {
     bool dbgStepOver = false;
     bool dbgStepOut = false;
     bool dbgStepInstr = false;             // requête « avancer d'une instruction » (idem)
+    // « Step Back » (core/StepBack) : ancrage pris chaque fois que la machine quitte une pause,
+    // débogueur ouvert ; la requête est servie par la boucle, machine à l'arrêt. Hors état.
+    StepBack stepBack;
+    bool dbgStepBack = false;
+    bool sbWasPaused = false;
     SymbolTable symbols;                   // table de symboles (noms ↔ adresses)
     // Démarrage en débogage (--load-state, --symbols, --break, --load, --stop), appliqué
     // à la fin d'appInit, machine prête (core/DebugLaunch, gui/AppInit.cpp).
