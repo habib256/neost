@@ -4069,6 +4069,12 @@ void appLoop(App& A) {
         ImGui_ImplOpenGL2_NewFrame();
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
+        // Tab appartient à l'Atari tant qu'aucun champ n'est en saisie : ImGui en ferait
+        // un saut vers le premier champ de la fenêtre au premier plan (Watch, débogueur,
+        // inspecteur, configuration…) qui garderait ensuite le clavier, touches ordinaires
+        // et texte compris. Un champ ne prend le clavier que cliqué ; en saisie, Tab passe
+        // toujours au champ suivant. Trouvé par le parcours watch-keyboard (2026-12-18).
+        if (!ImGui::GetIO().WantTextInput && ImGui::IsKeyPressed(ImGuiKey_Tab, true)) ImGui::NavMoveRequestCancel();
         if (!A.kiosk && !A.fullscreen) {
             drawDesktopChrome(A, F);                               // plein écran : aucun chrome ImGui
             restoreFrontTabs(A);                                   // onglets d'avant le plein écran

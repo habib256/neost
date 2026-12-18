@@ -778,7 +778,10 @@ Débogueur arrêté (pause, pas, point d'arrêt, watchpoint) : la boucle du GUI 
 l'instruction en attente de retraite (`heatFlush`), une seule fois.
 
 **Clavier.** Les autres fenêtres du débogueur ne retiennent une touche que pendant une
-saisie (`WantCaptureKeyboard`, consulté par `onKey`). La carte décide **par touche, dans
+saisie (`WantCaptureKeyboard`, consulté par `onKey`), et un champ n'entre en saisie que
+cliqué : hors saisie, la boucle annule le saut de Tab vers le premier champ de la fenêtre au
+premier plan (`NavMoveRequestCancel` après `NewFrame`, `AppLoop.cpp`), sans quoi Watch,
+inspecteur ou configuration gardaient ensuite le clavier (parcours `watch-keyboard`). La carte décide **par touche, dans
 `onKey`**, au moment où elle arrive (`heatMapClaimsKey`) : pointeur sur la carte → C,
 flèches (Alt+←/→ compris), + / =, −, Home, Échap, Entrée sont à elle ; Ctrl+G est à
 elle si la fenêtre est survolée ou focalisée ; Échap ferme un menu ouvert de la

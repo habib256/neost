@@ -93,7 +93,8 @@ Bureau :
   est posé ailleurs (marge, carte de chaleur) y apparaît. Nouvelle fenêtre **Watch** : adresses
   ou symboles en octet, mot, long ou binaire, valeur à l'arrêt, en couleur si elle a changé
   depuis l'arrêt précédent ; elle n'arrête jamais la machine et sa liste est gardée dans
-  `neost.cfg` (`watch=`). Le même clic droit (Break on execute, read, write, Add to Watch) sur
+  `neost.cfg` (`watch=`) ; elle ne prend le clavier que si l'on clique dans son champ (Tab, sur
+  n'importe quelle fenêtre au premier plan, va à l'Atari au lieu d'y sauter). Le même clic droit (Break on execute, read, write, Add to Watch) sur
   une ligne du listing, sur son opérande quand son adresse ne dépend pas des registres
   (absolue, relative au PC), sur un octet de la vue mémoire et sur une ligne de Watch.
 - **Écran à l'arrêt en milieu de trame** : un pas à pas sur ST montrait un écran uni (le fond
