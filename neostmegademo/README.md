@@ -9,7 +9,7 @@ The working version runs for ten minutes and twenty seconds. [PLAN.md](PLAN.md) 
 
 ## Build from this directory
 
-Use Python 3 with Pillow, a native C compiler (`cc`), liblz4, mtools, m68k-elf GCC and binutils, and vasm with Motorola syntax. The reference build used Pillow 13.0.0, GCC 16.2.0 and vasm 1.9d. The lettering generator reads Arial Black from the macOS supplemental fonts directory. The font and Atari ROMs are external dependencies.
+Use Python 3 with Pillow, a native C and C++ compiler (`cc`, `c++`), liblz4, mtools, m68k-elf GCC and binutils, and vasm with Motorola syntax. The reference build used Pillow 13.0.0, GCC 16.2.0 and vasm 1.9d. The lettering generator reads Arial Black from the macOS supplemental fonts directory. The font and Atari ROMs are external dependencies.
 
 The local workspace has an ignored copy of the assembler in .local/. On another machine use VASM to select an installed executable or build the same revision separately.
 
@@ -61,7 +61,7 @@ Run `./verify.sh ..` with the parent NeoST headless build and local tos104uk.img
 | Vertical shooter | Caldera.s, caldera.c, blocs.s, caldera.py |
 | Lettering and credits | Bandeau.s, Forge.s, forge.py, lettering.py, scroll.txt, references.txt |
 | Music | Replay.s, flight_music.py |
-| Images and disk layout | gallery.py, show.sh, pack.py, unpack.s |
+| Images and disk layout | gallery.py (via ../src/util/Spectrum512 and ../tools/spectrum512.cpp), Ligne512.s, regle.py, show.sh, pack.py, unpack.s |
 | Build and regression tests | build.sh, compile.sh, verify.sh, check.py, sortie.sh |
 
 Keep this project separate from emulator code. Keep the photograph attribution in VERSION-10MIN.md.
