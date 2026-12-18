@@ -4,7 +4,7 @@
 
 Le profil associe le Falcon 68040 générique de NeoST à 32 MHz, 14 Mio de ST-RAM, 64 Mio de RAM rapide, EmuTOS 1.4 US, FreeMiNT 1.19, XaAES, TeraDesk, TOSWIN2 et fVDI en 32 bits. L’organisation reprend l’idée du [bureau FreeMiNT du FireBee](https://firebee.org/fb-bin/page?label=freemint_setup&lng=EN). Le processeur invité est un 68040. Ce noyau `mintara.prg` démarre sans protection mémoire PMMU.
 
-Dans le sélecteur de machines, le profil choisi redémarre la machine dans la fenêtre courante. Si le profil manque, NeoST propose de copier la commande d’installation.
+Dans le sélecteur de machines, le profil choisi redémarre la machine dans la fenêtre courante. S’il n’est pas encore installé, NeoST l’installe d’abord depuis le disque de départ du paquet, sans terminal ni réseau, puis le démarre.
 
 | Machine | Dossier | Disponibilité |
 | --- | --- | --- |
@@ -12,7 +12,43 @@ Dans le sélecteur de machines, le profil choisi redémarre la machine dans la f
 | NeoST Workstation 1920x1080 Graphite | `workstations/Graphite` | Application |
 | NeoST Workstation 800x600 Ocean | `ocean.img.gz` | Web |
 
-### Installer et démarrer
+### Depuis le menu des modèles
+
+**Recherche.** NeoST ouvre le premier profil complet dont le manifeste correspond au modèle : le dossier choisi par **Open existing...** (clé `workstation_dir_ws-ocean=` ou `workstation_dir_ws-graphite=` de `neost.cfg`), puis `workstations/<Ocean|Graphite>` dans le dossier de données de l’utilisateur, puis `workstations/` auprès de l’application (profils fabriqués par `tools/workstation.py` dans l’arbre des sources).
+
+**Dossier de données.** C’est le dossier de `neost.cfg` ([règle](../src/util/ConfigPath.hpp)), hors du paquet, donc gardé à la mise à jour de NeoST :
+
+| Paquet | Profil Ocean |
+| --- | --- |
+| macOS (`NeoST.app`) | `~/.config/neost/workstations/Ocean` (`$XDG_CONFIG_HOME/neost/…` s’il est posé) |
+| Linux (AppImage) | `~/.config/neost/workstations/Ocean`, même règle |
+| Windows (zip) | `workstations\Ocean` à côté du `neost.cfg` portable (dossier parent de `neost.exe` s’il est inscriptible), sinon `%APPDATA%\neost\workstations\Ocean` |
+| Arbre des sources | `workstations/Ocean` à la racine, comme `tools/workstation.py` |
+
+**Installation.** Le paquet livre `workstation/starter.lzma` et `starter.ini`. NeoST en tire l’image du thème (CRC-32 vérifié), copie EmuTOS 512 Ko US du paquet, écrit `workstation.ini` (`source=package`), `README.txt` et le dossier `Shared`. Tout s’écrit dans un dossier voisin `.neost-install-…`, renommé en dernier : une installation interrompue ne laisse jamais un profil pris pour valide (le reste est retiré après une heure). Un dossier existant n’est jamais remplacé : s’il ne correspond pas au modèle, la fenêtre *Install Workstation* le dit et propose **Open existing...**. Sans disque de départ (build local qui ne l’a pas fabriqué), la même fenêtre donne la commande d’installation.
+
+**Services.** Ouvert par le menu, le bureau démarre avec tout ce qui existe :
+
+| Service | État | Remarque |
+| --- | --- | --- |
+| NatFeats, fVDI 32 bits | actifs | |
+| Presse-papiers texte | actif | celui du bureau de l’ordinateur ; privé dans les parcours pilotés (`--run-frames`, `--heat-at`) |
+| Ethernet `eth0` | actif, NAT intégré | `mint.cnf` configure 10.0.2.15, passerelle 10.0.2.2, DNS 10.0.2.3 ; la boucle locale de l’hôte reste fermée |
+| `Shared` du profil sur P: | actif, **en écriture** | voir ci-dessous |
+| MIDI | sorties de NeoST | sans aucune sortie réglée (cas d’un compte neuf : le MT-32 n’a pas de ROM Roland dans les paquets), synthé General MIDI intégré |
+
+Le partage est le dossier `Shared` du profil, créé vide pour ce bureau : jamais le dossier personnel. Il est en écriture pour que les fichiers passent dans les deux sens ; un programme invité ne peut toucher qu’à ce dossier (HostFS ne suit pas les liens symboliques). **Computer → Workstation** retire un service pour la session, et la configuration d’avant la session revient en quittant la Workstation. Si le NAT ou le dossier ne s’ouvrent pas, NeoST démarre sans eux.
+
+**Contenu du disque de départ.** `tools/build_workstation_starter.py` installe Ocean et Graphite avec la variante `package` de `tools/workstation.py`, puis écrit les deux images bout à bout dans un flux LZMA « alone » (dictionnaire de 32 Mio) : 1,96 Mo pour 2 × 31 Mio. On garde les binaires de FreeMiNT construits depuis son dépôt (noyau, pilotes, XaAES, outils réseau), TeraDesk et fVDI, dont les sources épinglées sont publiées avec chaque version (`NeoST-<version>-workstation-sources.zip`, voir `packaging/workstation/SOURCES.txt`). bash, coreutils, ping, e2fsprogs et dosfstools du paquet FreeMiNT viennent d’autres projets ([`util.sh:426-447`](https://github.com/freemint/freemint/blob/816d5f704ba94bbfbeebcb526a99eb7b9593c9a1/.scripts/util.sh#L426-L447), [`bash.txt`](https://github.com/freemint/freemint/blob/816d5f704ba94bbfbeebcb526a99eb7b9593c9a1/.scripts/bash/bash.txt)) sans source exacte épinglée ; TOSWIN2, QED et COPS non plus. Ils restent hors du disque livré, qui n’a donc pas de shell : sans bash, `mint.cnf` règle le réseau par `exec u:/bin/ifconfig` et `route`, et XaAES prend toujours le presse-papiers de l’hôte (décoché pour la session, XaAES n’en a plus). Le disque fabriqué par `tools/workstation.py install` garde l’ensemble.
+
+```sh
+python3 tools/build_workstation_starter.py          # build/workstation/starter.{lzma,ini}
+python3 tools/check_workstation_install.py          # compte neuf simulé, environ 2 min
+```
+
+Le banc monte un paquet macOS factice et un `XDG_CONFIG_HOME` vide : la palette choisit Ocean, qui s’installe et démarre jusqu’au bureau ; une sonde TOS propre au banc, ajoutée au disque installé, crée `C:\PERSIST.TXT` sous FreeMiNT et envoie un datagramme UDP par `eth0` ; NeoST relancé rouvre le même profil, et le fichier est toujours là. Il vérifie aussi qu’un dossier étranger n’est pas remplacé et qu’**Open existing...** ouvre un profil installé. Il tourne au palier `full` (`workstation-install`) et se dit SKIP sans disque de départ ni mtools.
+
+### Installer et démarrer depuis les sources
 
 Depuis la racine du dépôt, disposer du binaire `build/neost`, de Python 3.10 ou plus récent et de mtools (sur macOS, `brew install mtools`). Le lanceur [NeoST Workstation.command](../NeoST%20Workstation.command) fonctionne par double-clic dans le Finder. Il installe Ocean si le dossier n’existe pas. En terminal, la variante `--graphite` installe et lance un second bureau indépendant.
 
@@ -71,7 +107,7 @@ python3 tools/check_workstation_gui.py --profile workstations/Ocean --frames 360
 
 ## Options de session
 
-Le bureau propose ces réglages dans **Computer → Workstation**. **Apply and restart** redémarre la machine. Par défaut, tout est désactivé. Le bureau mémorise les choix NatFeats et vidéo ainsi que le dernier chemin HostFS. Le montage, l’écriture, le réseau et le presse-papiers demandent une nouvelle activation à chaque session. On peut aussi passer les options en ligne de commande au bureau ou à `neost-headless`. Les services virtuels activent automatiquement le socle NatFeats. La [carte Nova](NOVA.md) fonctionne indépendamment.
+Le bureau propose ces réglages dans **Computer → Workstation**. **Apply and restart** redémarre la machine. Sur une machine Atari ordinaire et avec `--workstation DIR`, tout est désactivé par défaut ; un profil ouvert par le menu des modèles démarre avec ses services (voir plus haut). Le bureau mémorise les choix NatFeats et vidéo ainsi que le dernier chemin HostFS. Le montage, l’écriture, le réseau et le presse-papiers demandent une nouvelle activation à chaque session. On peut aussi passer les options en ligne de commande au bureau ou à `neost-headless`. Les services virtuels activent automatiquement le socle NatFeats. La [carte Nova](NOVA.md) fonctionne indépendamment.
 
 | Option | Effet | Logiciel invité |
 | --- | --- | --- |

@@ -8,7 +8,7 @@ Pour *quand* une chose est arrivée → [`../CHANGELOG.md`](../CHANGELOG.md).
 Pour ce qui reste → [`../TODO.md`](../TODO.md).
 
 **Station de travail** — [NatFeats, fVDI, presse-papiers texte, HostFS et Ethernet](WORKSTATION.md)
-dans **Computer → Workstation**. Le profil `--workstation DIR` démarre FreeMiNT, XaAES et TeraDesk sur disque IDE personnel. Le sélecteur propose Ocean en 1440 × 900 et Graphite en 1920 × 1080, en 32 bits. Le Web propose Ocean sur disque temporaire.
+dans **Computer → Workstation**. Le profil `--workstation DIR` démarre FreeMiNT, XaAES et TeraDesk sur disque IDE personnel. Le sélecteur propose Ocean en 1440 × 900 et Graphite en 1920 × 1080, en 32 bits : un paquet de bureau les installe depuis son disque de départ dans le dossier de données de l'utilisateur et les démarre avec NatFeats, presse-papiers, Ethernet, `Shared` sur P: et MIDI ; **Open existing...** ouvre un bureau installé ailleurs. Le Web propose Ocean sur disque temporaire.
 HostFS monte P: en lecture seule par défaut, avec écriture sur demande. La [Nova ET4000AX](NOVA.md) est une carte VME distincte du pilote graphique virtuel.
 
 **Une section par puce ou par sous-système** : Cœur & boot · Types de machine & mémoire ·

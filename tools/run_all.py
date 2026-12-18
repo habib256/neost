@@ -296,6 +296,13 @@ GUI_STEPS = [
     ("gui-windows", "GUI — fenêtres, palette de commandes et dispositions, à la souris et au clavier",
      [sys.executable, str(TOOLS / "run_gui_windows.py"), str(GUI)]),
 ]
+# Palier full seulement (~2 min) : la Workstation choisie dans le menu d'un paquet factice,
+# sur un compte neuf, s'installe depuis le disque de départ, démarre FreeMiNT, et un fichier
+# créé sous FreeMiNT survit au redémarrage. SKIP sans build/workstation ni mtools.
+GUI_FULL_STEPS = [
+    ("workstation-install", "Workstation : installation depuis le menu, services, persistance de C:",
+     [sys.executable, str(TOOLS / "check_workstation_install.py"), "--gui", str(GUI)]),
+]
 # Sorties qu'une étape DOIT recréer : effacées avant l'étape, exigées après. Sans cela,
 # un GUI qui sortait 0 sans rien capturer laissait l'étape suivante valider la capture
 # d'un run précédent.
@@ -680,7 +687,7 @@ def main() -> int:
         return install_hook(args.uninstall_hook)
 
     steps = list(FAST if args.tier == "fast" else FULL)
-    gui_steps = GUI_STEPS
+    gui_steps = GUI_STEPS + (GUI_FULL_STEPS if args.tier == "full" else [])
     if args.step is not None:
         candidates = steps + gui_steps
         if not any(step_id == args.step for step_id, _, _ in candidates):
