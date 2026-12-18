@@ -60,7 +60,7 @@ un vrai téléphone et sous Safari ; des pochettes dans la bibliothèque ; pour 
 | Décodeurs IPF et STX intégrés, sans `libcapsimage` | |
 | EmuTOS inclus, démarrage sans ROM | « TOS intégré » : aucun TOS d'Atari n'est livré |
 | Ports MIDI, synthé General MIDI intégré, MT-32 avec les ROM de l'utilisateur | |
-| Symboles DRI, GST et `nm`, points d'arrêt par nom, carte de chaleur, `--server` ; à partir de la 0.8.0, débogage au tuyau et pont MCP par stdio (`tools/neost_mcp.py`) | Symboles DWARF : NeoST n'en fournit pas. Le pont MCP avant la publication de la 0.8.0 |
+| Symboles DRI, GST et `nm`, points d'arrêt par nom, carte de chaleur, `--server` ; à partir de la 0.7.9, débogage au tuyau et pont MCP par stdio (`tools/neost_mcp.py`) | Symboles DWARF : NeoST n'en fournit pas. Le pont MCP avant la publication de la 0.8.0 |
 | Version jouable dans le navigateur, environ 1,5 Mo avant le premier écran, commandes tactiles | « Testée sur téléphone » ou « sur Safari » : essais faits sur ordinateur, tailles d'écran simulées |
 | Cœur libretro présent dans le dépôt | « Disponible dans RetroArch » : il n'a pas encore été proposé à l'équipe libretro |
 | Megademo : faite avec l'aide d'une IA ; des extraits filmés sur un 1040 STE réel de 1 Mo | « Testée sur un vrai ST » : aucun ST sans E, ni la démo entière, n'a été vu sur le fer |

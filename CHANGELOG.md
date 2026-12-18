@@ -6,7 +6,7 @@ l'ordre inverse. Version courante : **0.7.9**.
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
 
-## 0.8.0 — En préparation
+## 0.7.9 — Paint editor, Workstation en un clic, cœur libretro prêt (2026-12-19)
 
 Outils de développement :
 
@@ -25,8 +25,6 @@ Outils de développement :
   avancer, capturer l'écran. Les images disque et dossiers sont copiés avant montage.
   Scénario complet rejoué au palier `fast` (`tools/run_mcp_bridge.py`). Configuration d'un
   client : `docs/SERVER.md` § 12.
-
-## 0.7.9 — Paint editor, Workstation en un clic, cœur libretro prêt (2026-12-19)
 
 Vitesse :
 
