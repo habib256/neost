@@ -6191,6 +6191,262 @@ def case_playlist_retry_missing_floppy(module, work):
     return "a failed close preserves the pending selection for retry"
 
 
+# --- Vrai processeur du clavier (option neost_ikbd, docs/LLE_HLE.md) -----------------------
+# La ROM du HD6301 appartient à Atari : jamais dans le dépôt ni dans un paquet. Le banc la lit
+# sur place (roms/ikbd.rom de l'utilisateur, ignorée par Git, ou LIBRETRO_BENCH_IKBD_ROM) et
+# la copie dans le dossier système du bac à sable, effacé avec lui. Sans elle, les cas qui la
+# demandent sont sautés. Reconnue comme dans le cœur (Ikbd::isMcuRom) : 4 096 octets, CRC-32.
+IKBD_ROM_SIZE, IKBD_ROM_CRC = 4096, 0x0296915D
+
+
+def ikbd_rom():
+    import zlib
+    env = os.environ.get("LIBRETRO_BENCH_IKBD_ROM")
+    for p in ([Path(env)] if env else []) + [ROOT / "roms" / "ikbd.rom", ROOT / "roms" / "IKBD.ROM",
+                                              ROOT / "extern" / "mistery" / "IKBD.ROM"]:
+        if p.is_file() and p.stat().st_size == IKBD_ROM_SIZE:
+            data = p.read_bytes()
+            if zlib.crc32(data) & 0xFFFFFFFF == IKBD_ROM_CRC:
+                return data
+    return None
+
+
+IKBD_SKIP = "skipped: keyboard ROM absent (roms/ikbd.rom or LIBRETRO_BENCH_IKBD_ROM)"
+
+
+def put_ikbd_rom(work, data):
+    """Pose la ROM dans system/neost du bac à sable (créé par sandbox)."""
+    (work / "system" / "neost" / "ikbd.rom").write_bytes(data)
+
+
+def nstm_size(blob):
+    return int.from_bytes(blob[10:14], "little")
+
+
+def case_ikbd_rom_missing(module, work):
+    """Option « Keyboard processor: Real » sans ROM, puis avec un fichier qui n'est pas la ROM :
+    message à l'écran, clavier simulé gardé (état de même taille que le simulé), le bureau
+    démarre."""
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    assert c.load(media / "diskA.st")
+    c.run(5)
+    ref = nstm_size(c.save_state())
+    c.lib.retro_unload_game()
+    c.set_option("neost_ikbd", "real")
+    assert c.load(media / "diskA.st"), c.messages
+    c.run(5)
+    assert any("Keyboard ROM not found" in m for m in c.messages), c.messages
+    assert nstm_size(c.save_state()) == ref, ("the fallback state is not the simulated keyboard's", nstm_size(c.save_state()), ref)
+    c.lib.retro_unload_game()
+    (work / "system" / "neost" / "ikbd.rom").write_bytes(bytes(IKBD_ROM_SIZE))
+    c.messages.clear()
+    assert c.load(media / "diskA.st"), c.messages
+    c.run(5)
+    assert any("is not the 4 KB HD6301V1" in m for m in c.messages), c.messages
+    assert nstm_size(c.save_state()) == ref, (nstm_size(c.save_state()), ref)
+    # Option changée en cours de partie, sans ROM utilisable : même retour.
+    c.set_option("neost_ikbd", "simulated")
+    c.run(1)
+    c.messages.clear()
+    c.set_option("neost_ikbd", "real")
+    c.run(300)
+    assert any("is not the 4 KB HD6301V1" in m for m in c.messages), c.messages
+    assert not any("real HD6301" in m for m in c.messages), c.messages
+    return "missing and wrong ROM: message shown, simulated keyboard kept, at load and on option change"
+
+
+def case_ikbd_real_keyboard(module, work):
+    """Vrai 6301 : le clavier virtuel tape au programme témoin (Cconin) à travers la ROM du
+    clavier ; mêmes touches, même état et même image avec anticipation et trames cachées."""
+    rom = ikbd_rom()
+    if rom is None:
+        return IKBD_SKIP
+    from libretro_frontend import Core
+    system, saves, media = sandbox(work)
+    put_ikbd_rom(work, rom)
+    c = Core(module, system, str(saves), {"neost_tos": "etos192us.img", "neost_fast_floppy": "disabled",
+                                         "neost_clock": "fixed", "neost_ikbd": "real"}, 3, 0)
+    write_prg(media / "OSKTYPE.PRG", OSK_TYPE_PRG)
+    assert c.load(media / "OSKTYPE.PRG")
+    assert any("real HD6301" in m for m in c.messages), c.messages
+    c.run(900)
+    assert osk_typed(c) == b"", osk_typed(c)
+    start = c.save_state()
+    results = {}
+    for mode in ("direct", "runahead", "hidden"):
+        assert c.load_state(start)
+        c.av_enable = 0 if mode == "hidden" else 3
+        play(c, osk_script(), runahead=mode == "runahead")
+        c.av_enable = 3
+        c.run(1)
+        results[mode] = (osk_typed(c), osk_parts(c.save_state()), c.frame_hash())
+    d = results["direct"]
+    assert d[0] == OSK_EXPECTED, f"typed {d[0]!r}, expected {OSK_EXPECTED!r}"
+    for mode in ("runahead", "hidden"):
+        r = results[mode]
+        assert r[0] == d[0], f"{mode}: typed {r[0]!r}"
+        assert r[1] == d[1], f"{mode}: state differs: {state_diff(d[1][0], r[1][0])}"
+        assert r[2] == d[2], f"{mode}: picture differs"
+    return f"typed {d[0]!r} through the real keyboard processor; identical with run-ahead and hidden frames"
+
+
+def case_ikbd_real_joystick(module, work):
+    """Vrai 6301 : la commande $14 (événements joystick) passe par la ROM ; B du joueur 1 tire
+    sur le port 1, celui du joueur 2 sur le port 0."""
+    rom = ikbd_rom()
+    if rom is None:
+        return IKBD_SKIP
+    from libretro_frontend import Core
+    system, saves, media = sandbox(work)
+    put_ikbd_rom(work, rom)
+    c = Core(module, system, str(saves), {"neost_tos": "etos192us.img", "neost_fast_floppy": "disabled",
+                                         "neost_clock": "fixed", "neost_ikbd": "real"}, 3, 0)
+    write_prg(media / "JOYLOG.PRG", JOY_LOG_PRG)
+    assert c.load(media / "JOYLOG.PRG")
+    c.run(900)
+    assert joy_log(c) == [], joy_log(c)
+    press(c, 0, {"B"})
+    press(c, 0, {"A"})
+    press(c, 1, {"B"})
+    log = joy_log(c)
+    assert log == fire(1) + [(1, 0x01), (1, 0x00)] + fire(0), f"packets: {log}"
+    return f"{len(log)} joystick packets from the real keyboard processor, ports as in simulated mode"
+
+
+def case_ikbd_real_mouse(module, work):
+    """Vrai 6301 : la souris relative déplace le pointeur GEM (image changée), rejouée à
+    l'identique depuis un état ; le toucher (pointeur absolu) ouvre la fenêtre du lecteur A."""
+    rom = ikbd_rom()
+    if rom is None:
+        return IKBD_SKIP
+    c, media = core(module, work, {"neost_pointer": "enabled", "neost_ikbd": "real"})
+    put_ikbd_rom(work, rom)
+    disk = media / "Desktop.st"
+    write_floppy(disk, {"TEST.TXT": b"NeoST\r\n"})
+    assert c.load(disk)
+    assert any("real HD6301" in m for m in c.messages), c.messages
+    c.run(700)
+    start = c.save_state()
+
+    def moved(dx):
+        assert c.load_state(start)
+        out = []
+        for i in range(40):
+            c.mouse[0] = dx if i < 20 else 0
+            c.run(1)
+            out.append(c.frame_hash())
+        c.mouse[0] = 0
+        return out
+
+    still, right, again = moved(0), moved(4), moved(4)
+    assert still[-1] != right[-1], "the relative mouse did not move the GEM pointer"
+    assert right == again, "the mouse did not replay identically from the state"
+    assert c.load_state(start)
+
+    def white():
+        w, h, raw = c.frame
+        return sum(1 for y in range(60, 180) for x in range(60, 300)
+                   if raw[(y * w + x) * 4] > 200 and raw[(y * w + x) * 4 + 1] > 200 and raw[(y * w + x) * 4 + 2] > 200)
+    c.run(1)
+    before = white()
+    icon = (36 / 320, 30 / 200)
+    c.touch(*icon, hold=2, after=2)
+    c.touch(*icon, hold=2, after=120)
+    after = white()
+    assert after > before + 8000, f"white pixels {before} -> {after}: the window did not open"
+    return f"relative mouse moved the pointer and replayed; double tap opened drive A ({before} -> {after} white pixels)"
+
+
+def case_ikbd_state_modes(module, work):
+    """États et changement de mode : l'état du vrai 6301 est dans l'état sauvegardé (plus
+    long) ; la taille annoncée reste fixe ; un état pris dans un mode se reprend dans l'autre
+    (la machine change de mode) et rejoue exactement la suite prise d'origine ; sans ROM, un
+    état du vrai processeur est refusé sans toucher la session."""
+    rom = ikbd_rom()
+    if rom is None:
+        return IKBD_SKIP
+    c, media = core(module, work, {"neost_clock": "fixed", "neost_ikbd": "real"})
+    put_ikbd_rom(work, rom)
+    assert c.load(media / "diskA.st")
+    size = c.lib.retro_serialize_size()
+    c.run(400)
+
+    def follow():
+        out = []
+        for i in range(90):
+            c.mouse[0] = 2 if i % 9 == 0 else 0
+            c.pad[0] = {"B"} if (i // 15) % 2 else set()
+            c.run(1)
+            out.append((c.frame_hash(), hashlib.sha1(c.ram()).hexdigest()[:12]))
+        c.mouse[0], c.pad[0] = 0, set()
+        return out
+
+    real = c.save_state()
+    real_after = follow()
+    c.set_option("neost_ikbd", "simulated")
+    c.run(1)
+    assert any("Keyboard: simulated" in m for m in c.messages), c.messages
+    simulated = c.save_state()
+    simulated_after = follow()
+    assert nstm_size(real) > nstm_size(simulated), (nstm_size(real), nstm_size(simulated))
+    assert c.lib.retro_serialize_size() == size, "state size changed with the keyboard processor"
+    # Machine simulée, état du vrai processeur : repris, même suite.
+    assert c.load_state(real), "the real-keyboard state was refused in simulated mode"
+    assert follow() == real_after, "the converted state did not replay the original run"
+    # Machine maintenant réelle, état simulé : repris, même suite.
+    assert c.load_state(simulated), "the simulated state was refused in real mode"
+    assert follow() == simulated_after, "the converted state did not replay the original run"
+    assert c.lib.retro_serialize_size() == size
+    c.lib.retro_unload_game()
+    # Sans ROM : l'état du vrai processeur est refusé, la session reste telle quelle.
+    (work / "system" / "neost" / "ikbd.rom").unlink()
+    c.messages.clear()
+    assert c.load(media / "diskA.st")
+    c.run(30)
+    before = c.save_state()
+    assert not c.load_state(real), "a real-keyboard state was accepted without the ROM"
+    assert any("needs the keyboard ROM" in m for m in c.messages), c.messages
+    assert c.save_state() == before, "the refused state changed the session"
+    c.run(5)
+    return (f"real-keyboard state {nstm_size(real) - nstm_size(simulated)} bytes longer, size fixed at {size}; "
+            "both directions converted and replayed 90 frames exactly; refused cleanly without the ROM")
+
+
+def case_ikbd_netplay(module, work):
+    """Netplay : l'hôte joue avec le vrai 6301 ; l'invité, réglé en simulé mais avec la ROM,
+    reçoit l'état de l'hôte, passe au vrai processeur et le suit trame pour trame."""
+    rom = ikbd_rom()
+    if rom is None:
+        return IKBD_SKIP
+    host, media = core(module, work / "host", {"neost_clock": "fixed", "neost_ikbd": "real"})
+    put_ikbd_rom(work / "host", rom)
+    assert host.load(media / "diskA.st")
+    host.run(400)
+    blob = host.save_state()
+    assert blob
+    ahead = []
+    for i in range(120):
+        host.pad[0] = {"B"} if (i // 10) % 2 else set()
+        host.mouse[0] = 3 if i % 7 == 0 else 0
+        host.run(1)
+        ahead.append(hashlib.sha1(host.ram()).hexdigest())
+    host.lib.retro_unload_game()
+    shutil.rmtree(work / "host" / "saves")
+
+    guest, gmedia = core(module, work / "guest", {"neost_clock": "fixed"})
+    put_ikbd_rom(work / "guest", rom)
+    assert guest.load(gmedia / "diskA.st")
+    guest.run(30)
+    guest.savestate_context = 3                       # RETRO_SAVESTATE_CONTEXT_ROLLBACK_NETPLAY
+    assert guest.load_state(blob), "the guest refused the host's real-keyboard state"
+    for i, h in enumerate(ahead):
+        guest.pad[0] = {"B"} if (i // 10) % 2 else set()
+        guest.mouse[0] = 3 if i % 7 == 0 else 0
+        guest.run(1)
+        assert hashlib.sha1(guest.ram()).hexdigest() == h, f"guest diverged from the host at frame {i}"
+    return f"simulated guest took the host's real-keyboard state and matched it for {len(ahead)} frames"
+
+
 CASES = {n[5:]: f for n, f in sorted(globals().items()) if n.startswith("case_")}
 
 

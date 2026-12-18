@@ -2476,8 +2476,16 @@ bool Machine::loadStateBody_(const uint8_t* data, std::size_t n) {
         return false;
     }
     // Relit l'en-tête (déjà validé) puis restaure le reste.
+    // Garde qui a refusé l'état (StateArchive::check) : dite dans lastStateError, pour qu'un
+    // frontend distingue un état d'un autre réglage (« keyboard processor: same ROM setting
+    // required ») d'un fichier abîmé.
+    std::string rejected;
     auto read = [&](StateArchive ar) {
-        try { serializeState(ar, true); return ar.ok(); } catch (...) { return false; }
+        try {
+            serializeState(ar, true);
+            if (!ar.ok() && ar.rejected()) rejected = ar.rejected();
+            return ar.ok();
+        } catch (...) { return false; }
     };
     // Échec sans retour (copie de secours illisible, mémoire épuisée) : jamais une machine
     // à moitié restaurée, mais une machine remise sous tension, et dite telle.
@@ -2497,7 +2505,8 @@ bool Machine::loadStateBody_(const uint8_t* data, std::size_t n) {
         } catch (...) { back = false; }
         if (!back) return lost();
         neost::log::err("[state] truncated/inconsistent file — session state restored\n");
-        lastStateError_ = "State file is inconsistent";
+        lastStateError_ = rejected.empty() ? std::string("State file is inconsistent")
+                                           : "State file is inconsistent (" + rejected + ")";
         return false;
     };
     if (parkedInInstruction()) {

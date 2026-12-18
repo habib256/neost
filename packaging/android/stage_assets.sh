@@ -29,7 +29,7 @@ cp LICENSE "$DEST/GPL-3.0.txt"
 cp packaging/licenses/GPL-2.0.txt "$DEST/GPL-2.0.txt"
 cp packaging/licenses/THIRD-PARTY.txt "$DEST/THIRD-PARTY.txt"
 # Garde-fou : rien d'autre qu'EmuTOS, diskA et les licences ne doit se retrouver
-# dans l'APK.
+# dans l'APK (la ROM du clavier, ikbd.rom, comprise : l'utilisateur la fournit).
 BAD=$(find "$DEST" -type f ! -name 'etos*' ! -name 'diskA.st' \
        ! -name 'GPL-*.txt' ! -name 'THIRD-PARTY.txt' || true)
 if [ -n "$BAD" ]; then

@@ -95,6 +95,35 @@ est piégé (`SDL_HINT_ANDROID_TRAP_BACK_BUTTON`) : il **ouvre et ferme le menu*
 quitte jamais — on ne sort que par `QUIT`. Ne pas le confondre avec le `REWIND` du
 menu, qui recule la machine.
 
+### Vrai processeur du clavier
+
+Au bas de la page ROM, section **KEYBOARD** (2026-12-19) : *KEYBOARD PROCESSOR* bascule entre le
+clavier simulé (défaut) et le HD6301 réel, qui exécute la ROM de 4 Ko du clavier ; *LOAD KEYBOARD
+ROM...* (*REPLACE...* une fois fournie) ouvre le sélecteur de fichiers d'Android
+(`ACTION_OPEN_DOCUMENT`, aucune permission). Cette ROM appartient à Atari : l'APK ne la contient
+jamais (liste blanche de `stage_assets.sh`, contrôle du listing dans `build_apk.sh`).
+`NeoSTActivity` copie le fichier choisi (8 Ko au plus) dans `files/data/ikbd.rom.new` ; la boucle
+le reconnaît comme les autres frontends (4 096 octets et CRC-32, `Ikbd::isMcuRom`), le garde sous
+`files/data/ikbd.rom` (stockage privé, effacé avec l'application) ou le refuse et l'efface ; le
+résultat s'affiche sous la section. Le mode vit dans `files/data/keyboard.cfg` (`real` ou
+`simulated`) ; une ROM absente ou refusée au lancement ramène le clavier simulé. Changer de mode
+redémarre le clavier et vide l'anneau du retour arrière (ses instantanés portent l'autre réglage).
+Avec le vrai processeur, un appui et son relâchement reçus avant qu'une trame ait tourné gardent
+la touche enfoncée six trames (sinon la ROM, qui lit la matrice, ne la voyait pas).
+
+**Recette jouée le 2026-12-19** sur l'émulateur (APK debug de ce poste, JDK 17, ROM de l'auteur
+poussée dans `Download/` puis effacée) : un faux fichier de 4 Ko choisi au sélecteur est refusé
+(logcat « keyboard ROM refused », rien gardé, mode simulé) ; la vraie ROM est acceptée
+(`ikbd.rom` et `keyboard.cfg` = `real` dans le stockage privé, « keyboard: real HD6301 processor
+(LLE) ») ; RESTART à froid puis le bureau EmuTOS 192 US : la souris au doigt ouvre le menu File et
+sélectionne DISK A, la boîte NEW FOLDER reçoit `AQWZM12` tapé par `input keyevent` ; relance de
+l'application : le vrai processeur revient ; bascule en simulé puis retour au réel par *REPLACE*.
+Limite vue : `input keycombination -t 200 CTRL O` n'ouvre pas la fenêtre avec le vrai processeur
+(l'ouvre avec 1 000 ms, et en simulé avec 200 ms). Les deux touches arrivent ensemble ; la ROM les
+rapporte dans l'ordre de sa scrutation, O sans doute avant Ctrl. [F] Explication non vérifiée :
+à trancher en relevant les octets reçus par l'ACIA pendant l'accord. Une main qui presse Ctrl avant
+O n'est pas concernée. Manette et retour arrière en mode réel : non joués sur l'émulateur.
+
 ## Où mettre ses disquettes
 
 La ludothèque scanne **deux** dossiers :

@@ -19,8 +19,12 @@
 #include "core/Pacing.hpp"
 #include <SDL.h>
 #include <SDL_opengles2.h>
+#if defined(__ANDROID__)
+#include <jni.h>               // sélecteur de fichiers de la ROM du clavier (NeoSTActivity)
+#endif
 
 #include <algorithm>
+#include <array>
 #include <atomic>
 #include <cstdint>
 #include <cstdio>
@@ -648,6 +652,29 @@ uint8_t stScancodeForSdl(const SDL_Keysym& k) {
 constexpr int kMenuKey = SDL_NUM_SCANCODES;
 neost::stkeys::HeldKeys<kMenuKey + 1> g_heldKeys;
 
+// Vrai processeur du clavier : il lit la matrice des touches à son rythme, au lieu de
+// recevoir un MAKE et un BREAK comme le modèle. Un appui et son relâchement venus dans le
+// même tour de boucle (émulation plus lente que le temps réel : APK -O0 sur l'émulateur Android,
+// 2026-12-19 : les deux relâchements différés au journal) ne laissaient aucune trame où la
+// touche était enfoncée. Le BREAK attend alors six trames émulées. [F] Six trames : marge, la
+// cadence de scrutation de la ROM n'est pas relevée ici ; à trancher par le désassemblage de sa
+// boucle de scrutation. Frappe par `input keyevent` (appuis de quelques ms) reçue entière.
+constexpr int kBreakFrames = 6;
+struct DeferredBreak { uint8_t sc; int frames; };
+std::vector<DeferredBreak> g_deferredBreaks;
+std::array<bool, 128> g_makeUnseen{};   // MAKE posé, aucune trame émulée depuis
+
+void sendDeferredBreaks() {
+    for (auto it = g_deferredBreaks.begin(); it != g_deferredBreaks.end();) {
+        if (--it->frames <= 0) {
+            if (g_machine) g_machine->keyEvent(it->sc, false);
+            it = g_deferredBreaks.erase(it);
+        } else {
+            ++it;
+        }
+    }
+}
+
 // L'état de la machine vient d'être REMPLACÉ (RESTART, retour arrière) : la relâche
 // différée d'une frappe injectée n'a plus de sens. Envoyée quand même, elle livrait
 // un BREAK orphelin au TOS fraîchement redémarré (ou à l'instant restauré, où la
@@ -657,6 +684,8 @@ void cancelPendingInput() {
     g_injectClick    = false;
     g_injectL = g_injectR = false;
     g_heldKeys = {};
+    g_deferredBreaks.clear();   // même règle : pas de BREAK différé après le remplacement
+    g_makeUnseen.fill(false);
 }
 
 constexpr float kTouchSpeed   = 900.0f;   // pixels ST par unité d'écran normalisée
@@ -810,6 +839,72 @@ void loadDongles(const std::string& dataDir, Machine& m) {
     if (!txt.empty()) NEOLOG("dongles: %s", txt.c_str());
 }
 
+// --- Processeur du clavier : réglage persistant et ROM de l'utilisateur ---------
+// La ROM du HD6301 appartient à Atari : l'APK ne la contient jamais (garde de
+// stage_assets.sh et de build_apk.sh). L'utilisateur choisit SON fichier dans le
+// sélecteur du système (NeoSTActivity.pickKeyboardRom) ; la couche Java le copie dans
+// <données>/ikbd.rom.new, que la boucle reconnaît comme le bureau, le headless, la page
+// web et le module libretro (4 096 octets et le CRC-32 de la seule version connue,
+// Ikbd::isMcuRom), puis garde sous <données>/ikbd.rom (stockage privé de l'application).
+// Le mode vit dans <données>/keyboard.cfg (« real » ou « simulated »).
+constexpr const char* kKbdFile        = "keyboard.cfg";
+constexpr const char* kKbdRomFile     = "ikbd.rom";
+constexpr const char* kKbdRomIncoming = "ikbd.rom.new";
+
+bool g_kbdReal = false;      // mode demandé (keyboard.cfg) ; la machine dit s'il tourne
+
+void saveKeyboard(const std::string& dataDir, bool real) {
+    const std::string s = real ? "real\n" : "simulated\n";
+    if (!writeFileAtomic(dataDir + "/" + kKbdFile, std::vector<uint8_t>(s.begin(), s.end())))
+        NEOERR("keyboard setting not saved");
+}
+
+// Met la machine dans le mode demandé. Rend faux si le vrai processeur est demandé et que
+// la ROM manque ou est refusée : le clavier simulé reste.
+bool applyKeyboard(Machine& m, const std::string& dataDir) {
+    if (!g_kbdReal) {
+        if (m.ikbd.hasMcu()) { m.ikbd.removeMcu(); NEOLOG("keyboard: simulated (HLE)"); }
+        return true;
+    }
+    if (m.ikbd.hasMcu()) return true;
+    if (!m.ikbd.loadMcuRom(dataDir + "/" + kKbdRomFile)) return false;
+    NEOLOG("keyboard: real HD6301 processor (LLE)");
+    return true;
+}
+
+// Fichier rendu par le sélecteur : 1 accepté (copié sous ikbd.rom), -1 refusé, 0 rien.
+int takeIncomingKbdRom(const std::string& dataDir) {
+    const std::string in = dataDir + "/" + kKbdRomIncoming;
+    if (fileSize(in) < 0) return 0;
+    std::vector<uint8_t> rom;
+    if (SDL_RWops* f = SDL_RWFromFile(in.c_str(), "rb")) {
+        rom.resize(8192);
+        rom.resize(SDL_RWread(f, rom.data(), 1, rom.size()));
+        SDL_RWclose(f);
+    }
+    std::remove(in.c_str());
+    if (!Ikbd::isMcuRom(rom.data(), rom.size())) {
+        NEOERR("keyboard ROM refused: %zu bytes, not the 4 KB HD6301V1 ROM of the Atari ST", rom.size());
+        return -1;
+    }
+    return writeFileAtomic(dataDir + "/" + kKbdRomFile, rom) ? 1 : -1;
+}
+
+// Ouvre le sélecteur de fichiers du système (ACTION_OPEN_DOCUMENT), côté Java.
+void requestKbdRomPicker() {
+#if defined(__ANDROID__)
+    JNIEnv* env = static_cast<JNIEnv*>(SDL_AndroidGetJNIEnv());
+    jobject activity = static_cast<jobject>(SDL_AndroidGetActivity());
+    if (!env || !activity) { NEOERR("file picker unavailable"); return; }
+    jclass cls = env->GetObjectClass(activity);
+    jmethodID pick = cls ? env->GetMethodID(cls, "pickKeyboardRom", "()V") : nullptr;
+    if (pick) env->CallVoidMethod(activity, pick);
+    if (env->ExceptionCheck()) { env->ExceptionClear(); NEOERR("file picker failed"); }
+    if (cls) env->DeleteLocalRef(cls);
+    env->DeleteLocalRef(activity);
+#endif
+}
+
 // --- Réglages TT et Falcon : choix persistant (page ROM du menu) -------------
 // <données>/machine.cfg, format de AndroidRoms.hpp (parseAndroidHw) ; absent ou abîmé :
 // les défauts (4 Mio, VGA, sortie ligne ou casque), jamais d'erreur.
@@ -925,6 +1020,7 @@ void resetSessionGlobals() {
     g_touch   = Touch{};
     g_menu    = neost::AndroidMenu{};
     g_hw      = neost::AndroidHw{};      // relu de machine.cfg avant la ROM
+    g_kbdReal = false;                   // relu de keyboard.cfg
     g_uiScale = 1.0f;
     cancelPendingInput();
 }
@@ -1010,6 +1106,12 @@ int main(int argc, char* argv[]) {
     }
     g_menu.romCur = romIdx;
     loadDongles(dataDir, machine);     // page DONGLES : ce qui était branché la dernière fois
+    // Processeur du clavier (keyboard.cfg) : posé avant le démarrage à froid ci-dessous.
+    g_kbdReal = readSmallFile(dataDir + "/" + kKbdFile).rfind("real", 0) == 0;
+    if (!applyKeyboard(machine, dataDir)) {
+        g_menu.status = "Keyboard ROM missing or refused: simulated keyboard";
+        NEOERR("%s", g_menu.status.c_str());
+    }
     const std::string disk = dataDir + "/diskA.st";
     if (machine.loadDisk(disk)) g_menu.mounted = disk;
     else                        NEOLOG("pas de disquette (%s)", disk.c_str());
@@ -1144,16 +1246,29 @@ int main(int argc, char* argv[]) {
                 // l'IKBD n'émet qu'un MAKE par appui (comme le bureau et Hatari).
                 if (!uiHasInput && !e.key.repeat && e.key.keysym.scancode < SDL_NUM_SCANCODES) {
                     const uint8_t sc = stScancodeForSdl(e.key.keysym);
-                    if (g_heldKeys.press(e.key.keysym.scancode, sc))
+                    if (g_heldKeys.press(e.key.keysym.scancode, sc)) {
+                        // Relâchement encore différé de cette touche : elle reste enfoncée.
+                        g_deferredBreaks.erase(std::remove_if(g_deferredBreaks.begin(), g_deferredBreaks.end(),
+                                                              [sc](const DeferredBreak& d) { return d.sc == sc; }),
+                                               g_deferredBreaks.end());
                         machine.keyEvent(sc, true);
+                        g_makeUnseen[sc & 0x7F] = true;
+                    }
                 }
                 break;
             case SDL_KEYUP:
                 // Le BREAK suit son MAKE même menu ouvert (une touche tenue à
                 // l'ouverture ne doit pas rester collée côté ST).
                 if (e.key.keysym.scancode < SDL_NUM_SCANCODES) {
-                    if (const uint8_t sc = g_heldKeys.release(e.key.keysym.scancode))
-                        machine.keyEvent(sc, false);
+                    if (const uint8_t sc = g_heldKeys.release(e.key.keysym.scancode)) {
+                        // Un BREAK derrière un BREAK différé attend aussi : l'ordre des relâchements
+                        // est gardé (O lâché avant Ctrl dans Ctrl+O).
+                        if (machine.ikbd.hasMcu() && (g_makeUnseen[sc & 0x7F] || !g_deferredBreaks.empty())) {
+                            g_deferredBreaks.push_back({sc, g_deferredBreaks.empty() ? kBreakFrames : g_deferredBreaks.back().frames});
+                        } else {
+                            machine.keyEvent(sc, false);
+                        }
+                    }
                 }
                 break;
             default: break;
@@ -1180,6 +1295,7 @@ int main(int argc, char* argv[]) {
             const int want = g_menu.reqRom;
             g_menu.reqRom = -1;
             if (switchRom(machine, dataDir, want)) {
+                applyKeyboard(machine, dataDir);
                 g_menu.romCur = want;
                 g_menu.status.clear();
                 saveRomChoice(dataDir, want);
@@ -1214,6 +1330,7 @@ int main(int argc, char* argv[]) {
                 || cdCold;
             if (cold) {
                 if (switchRom(machine, dataDir, g_menu.romCur)) {
+                    applyKeyboard(machine, dataDir);
                     rewind.clear();
                     cancelPendingInput();
                     framePacer.resync(double(SDL_GetTicks64()));
@@ -1247,6 +1364,41 @@ int main(int argc, char* argv[]) {
             g_menu.reqPlugPort = g_menu.reqPlugDev = -1;
         }
         if (g_menu.reqPortButton) { g_menu.reqPortButton = false; machine.pressPortButton(); }
+        // Processeur du clavier. Changer de mode redémarre le clavier ; les instantanés du
+        // retour arrière portent l'autre réglage (refusés : « same ROM setting required »),
+        // l'anneau est vidé comme pour un changement de ROM.
+        if (g_menu.reqPickKbdRom) { g_menu.reqPickKbdRom = false; requestKbdRomPicker(); }
+        if (const int got = takeIncomingKbdRom(dataDir)) {
+            if (got > 0) {
+                machine.ikbd.removeMcu();            // une ROM neuve remplace l'ancienne
+                g_kbdReal = true;
+                g_menu.reqKeyboard = -1;
+                g_menu.status = applyKeyboard(machine, dataDir) ? "Keyboard: real HD6301 processor"
+                                                                : "Keyboard ROM not loadable";
+                g_kbdReal = machine.ikbd.hasMcu();
+                saveKeyboard(dataDir, g_kbdReal);
+                rewind.clear();
+                cancelPendingInput();
+            } else {
+                g_menu.status = "Not the 4 KB HD6301V1 keyboard ROM of the Atari ST";
+            }
+        }
+        if (g_menu.reqKeyboard >= 0) {
+            const bool want = g_menu.reqKeyboard == 1;
+            g_menu.reqKeyboard = -1;
+            if (want != machine.ikbd.hasMcu()) {
+                g_kbdReal = want;
+                if (applyKeyboard(machine, dataDir)) {
+                    g_menu.status = want ? "Keyboard: real HD6301 processor" : "Keyboard: simulated";
+                } else {
+                    g_kbdReal = false;
+                    g_menu.status = "Keyboard ROM missing or refused: simulated keyboard";
+                }
+                saveKeyboard(dataDir, g_kbdReal);
+                rewind.clear();
+                cancelPendingInput();
+            }
+        }
         if (g_menu.rewindOn != rewind.enabled()) rewind.setEnabled(g_menu.rewindOn);
         if (g_menu.reqRewind) {
             g_menu.reqRewind = false;
@@ -1298,6 +1450,8 @@ int main(int argc, char* argv[]) {
         } else {
             ran = framePacer.runDue(nowMs, [&] {
                 machine.runFrame();
+                g_makeUnseen.fill(false);
+                sendDeferredBreaks();
                 g_padHold.frameDone();
                 produceAudioFrame();                  // le son suit la trame
                 rewind.onFrame(machine);
@@ -1326,6 +1480,8 @@ int main(int argc, char* argv[]) {
         // Ce qui est branché (page DONGLES) : le menu ne voit pas la machine. Relu
         // à chaque rendu — un retour arrière restaure aussi les ports.
         g_menu.hw = g_hw;
+        g_menu.kbdReal = machine.ikbd.hasMcu();
+        g_menu.kbdRom = fileSize(dataDir + "/" + kKbdRomFile) == 4096;
         g_menu.cartKey = int(machine.dongle.model());
         for (int p = 0; p < int(PortDevices::Port::Count); ++p)
             g_menu.portDev[p] = int(machine.ports.at(PortDevices::Port(p)));

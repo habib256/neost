@@ -241,6 +241,15 @@ Page web :
 
 Cœur libretro :
 
+- **Vrai processeur du clavier** (19 décembre 2026). Option *Keyboard processor* (catégorie
+  Input) : *Simulated* ou *Real (needs ikbd.rom)*, avec la ROM du HD6301 que le joueur pose
+  dans `system/neost/ikbd.rom` (jamais livrée ; le paquet la refuse). Reconnue comme ailleurs
+  (4 Ko et CRC-32) ; absente ou refusée, un message le dit et le clavier simulé reste. L'état
+  du 6301 est dans l'état sauvegardé, dont la taille annoncée ne bouge pas ; un état pris avec
+  l'autre clavier se reprend en changeant de mode (retour arrière, anticipation, netplay), et
+  un état du vrai processeur sans la ROM est refusé avec un message, la partie intacte. Clavier
+  virtuel, souris, toucher et manettes passent par le 6301. Six cas `ikbd_*` de
+  `tools/run_libretro.py`.
 - **Prêt pour la chaîne de libretro.** `.gitlab-ci.yml` sur les modèles CMake de
   `libretro-infrastructure/ci-templates` (Windows, Linux x86_64 et aarch64, macOS x86_64 et
   arm64, Android arm64, iOS et tvOS) ; option `NEOST_LIBRETRO_ONLY` (le cœur seul : ni SDL2,
@@ -292,6 +301,17 @@ Cœur libretro :
   courantes passent en tête de leur catégorie, les variables `NEOST_*` de l'environnement
   sont ignorées (deux joueurs du netplay émulent la même machine). Journaux à leur niveau :
   diagnostics du cœur en DEBUG, échecs (« could not », « refused »…) en WARN.
+
+Android :
+
+- **Vrai processeur du clavier** (19 décembre 2026). Page ROM du menu, section KEYBOARD :
+  *KEYBOARD PROCESSOR* bascule entre simulé et HD6301 réel, *LOAD KEYBOARD ROM...* ouvre le
+  sélecteur de fichiers d'Android pour que l'utilisateur choisisse SA ROM, copiée dans le
+  stockage privé de l'application (`files/data/ikbd.rom`) si elle est reconnue (4 Ko et
+  CRC-32), refusée sinon. Le choix est gardé (`keyboard.cfg`) ; une ROM absente au lancement
+  ramène le clavier simulé. Changer de clavier vide l'anneau du retour arrière. L'APK ne
+  contient jamais cette ROM (`build_apk.sh` le vérifie). Joué sur l'émulateur Android (refus
+  d'un faux fichier, souris et frappe à travers le HD6301), pas encore sur un appareil.
 
 NeoST Megademo et Spectrum 512 :
 

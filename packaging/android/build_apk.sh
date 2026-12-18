@@ -64,4 +64,10 @@ for entry in lib/arm64-v8a/libneost.so lib/arm64-v8a/libSDL2.so assets/etos192us
     fi
 done
 
+# ROM du clavier (HD6301) : propriété d'Atari, fournie par l'utilisateur au sélecteur de
+# fichiers et gardée dans le stockage privé de l'application, jamais dans l'APK.
+if grep -qi 'ikbd' <<<"$LISTING"; then
+    echo "ERREUR : ROM du clavier dans $APK" >&2
+    exit 1
+fi
 echo "OK : $APK ($(du -h "$APK" | cut -f1))"
