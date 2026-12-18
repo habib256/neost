@@ -2922,7 +2922,9 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   stockée pour la palette) et adresse de départ de chaque ligne lue (`endVideoLine`). Adresse
   sous le pointeur seulement sur une ligne nominale. Course « jusqu'au faisceau » par
   `Machine::stepInstruction`, arrêtée par un point d'arrêt d'exécution armé ou une
-  surveillance. TT et Falcon : image et ligne. Gardes `neost-selftest` (`testBeamInspect` :
+  surveillance. À l'arrêt en milieu de trame, bordures ouvertes ou palette changée pendant les pixels
+  d'une ligne affichée (`Shifter::paletteChangedMidLine`, lecture seule : Spectrum 512), l'écran
+  montre la dernière trame complète. TT et Falcon : image et ligne. Gardes `neost-selftest` (`testBeamInspect` :
   logique pure, et machines ST, STE, TT, Falcon journalisées ou non, mêmes empreintes et même
   état sauvegardé) et parcours `beam-inspector`.
 - **Dispositions personnelles et démarrage en débogage (2026-12-18, `gui/UserLayouts`,

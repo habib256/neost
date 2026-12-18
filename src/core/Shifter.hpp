@@ -477,6 +477,13 @@ public:
     // Lu par l'éditeur de dessin, qui ne peut montrer qu'une palette ; aucun coût ailleurs.
     // Faux pour une image du TT ou du VIDEL (non suivies ici).
     bool paletteChangedInDisplay() const;
+    // La trame EN COURS a-t-elle déjà changé une couleur PENDANT les pixels d'une ligne
+    // affichée (entre le début et la fin du Display-Enable : Spectrum 512, color-cycling
+    // intra-ligne) ? Ces lignes ne sont justes qu'après le re-rendu de finishFrame ; en
+    // cours de trame, le tampon n'en a qu'une ébauche (palette figée par ligne). Un
+    // raster posé dans la bordure ou au HBL ne compte pas. Lecture seule (débogueur :
+    // image montrée à l'arrêt) ; faux pour le TT et le VIDEL.
+    bool paletteChangedMidLine() const;
     // Zone affichée par la Glue LIVE en coordonnées buffer (kiosk overscan).
     // En mode standard : == activeTop()/activeHeight(). En overscan haut (EL, LX…) :
     // glue_.startHBL < 63 → liveTop() < activeTop(), liveHeight() > activeHeight().

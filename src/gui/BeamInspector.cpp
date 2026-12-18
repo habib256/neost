@@ -143,6 +143,9 @@ void drawBeamInspector(App& A, Machine& m) {
 
     if (pm.valid && A.dbgPaused && m.frameInProgress() && m.shifter.snapBordersOpen())
         theme::dimWrapped("Open borders: the picture is the last complete frame; this one is drawn when it ends.");
+    else if (pm.valid && A.dbgPaused && m.frameInProgress() && m.shifter.paletteChangedMidLine())
+        theme::dimWrapped("Palette changed within the lines (Spectrum 512): the picture is the last complete frame; "
+                          "this one is drawn when it ends.");
     static int selLine = -1;
     if (followBeam && beam.valid && (A.dbgPaused || selLine < 0)) selLine = beam.line;
     if (!A.dbgPaused && followBeam && beam.valid) selLine = beam.line;

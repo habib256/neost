@@ -870,10 +870,13 @@ static void beginDraw(App& A, Frame& F) {
             last.assign(px, px + n);
             lastFrames = beam.frames;
         }
-        // Trame à bordures ouvertes (la précédente l'était) : ses lignes ne sont justes qu'après
-        // le rejeu de la GLUE en fin de trame ; en cours, le tampon n'en a qu'une ébauche. On
-        // montre alors la dernière trame complète (vu dans l'inspecteur du faisceau, 2026-12-18).
-        if (A.dbgPaused && machine.frameInProgress() && last.size() == n && machine.shifter.snapBordersOpen())
+        // Trame à bordures ouvertes (la précédente l'était), ou palette changée au milieu
+        // d'une ligne affichée (Spectrum 512) : ses lignes ne sont justes qu'après le rejeu de
+        // la GLUE ou le re-rendu de la palette en fin de trame ; en cours, le tampon n'en a
+        // qu'une ébauche. On montre alors la dernière trame complète (vu dans l'inspecteur du
+        // faisceau, 2026-12-18). Rien ne change en marche normale ni dans le timing.
+        if (A.dbgPaused && machine.frameInProgress() && last.size() == n
+            && (machine.shifter.snapBordersOpen() || machine.shifter.paletteChangedMidLine()))
             px = last.data();
         else if (A.dbgPaused && machine.frameInProgress() && last.size() == n
             && (shown.resize(n), neost::composeInProgress(px, last.data(), w, h, beam.drawnRows, shown.data())))

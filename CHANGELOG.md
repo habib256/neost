@@ -39,8 +39,10 @@ Bureau :
   `--arch-hash-every` d'un démarrage ST, STE, TT et Falcon sont identiques à celles d'avant ;
   une machine journalisée finit dans le même état qu'une autre (`neost-selftest`). TT et
   Falcon : l'image et la ligne seulement. À l'arrêt en milieu d'une trame à bordures ouvertes,
-  l'écran montre la dernière trame complète au lieu d'une ébauche (ses lignes ne sont justes
-  qu'au rejeu de la GLUE en fin de trame).
+  ou d'une trame dont la palette a changé au milieu des lignes affichées (Spectrum 512),
+  l'écran et l'inspecteur montrent la dernière trame complète au lieu d'une ébauche brouillée,
+  et l'inspecteur le dit (ses lignes ne sont justes qu'au rejeu de la GLUE ou au re-rendu de la
+  palette en fin de trame).
 - **Dispositions personnelles, démarrage en débogage** (18 décembre 2026). Window ▸ Layout
   enregistre la disposition de l'écran sous un nom (« Save layout as... » : fenêtres ouvertes,
   places et ancrages, taille de la fenêtre), la rappelle et la supprime ; elles vivent dans le

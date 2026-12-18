@@ -1206,6 +1206,23 @@ bool Shifter::paletteChangedInDisplay() const {
     return false;
 }
 
+bool Shifter::paletteChangedMidLine() const {
+    if (hasNativeFrame() || colorWrites_.empty()) return false;
+    const Geometry g = geometry();
+    if (g.cyclesPerLine <= 0) return false;
+    std::array<uint16_t, 16> pal = frameStartPalette_;
+    for (const ColorWrite& w : colorWrites_) {
+        uint16_t& cur = pal[w.index & 15];
+        const int64_t line = int64_t(w.frameCycle) / g.cyclesPerLine;
+        const int64_t inLine = int64_t(w.frameCycle) - line * g.cyclesPerLine;
+        if (cur != w.colour && line >= g.dispStartLine && line < int64_t(g.dispStartLine) + g.displayLines
+            && inLine > g.lineStartCycle && inLine < g.lineEndCycle)
+            return true;
+        cur = w.colour;
+    }
+    return false;
+}
+
 // Enregistre l'écriture palette du registre `index` (valeur déjà posée dans
 // palette[index]) avec son cycle live dans la trame, pour le re-rendu spec512.
 void Shifter::recordColorWrite(int index) {
