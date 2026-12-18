@@ -1,35 +1,44 @@
 # Community 411
 
-> 11 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Rig** (13 connections) — `tests/touch_hold_logic.cpp`
-- **.fireSeen()** (1 connections) — `tests/touch_hold_logic.cpp`
+- **CdImage.cpp** (32 connections) — `src/io/CdImage.cpp`
+- **.openCue()** (10 connections) — `src/io/CdImage.hpp`
+- **string** (9 connections)
+- **.open()** (8 connections) — `src/io/CdImage.hpp`
+- **.close()** (4 connections) — `src/io/CdImage.hpp`
+- **.fail()** (4 connections) — `src/io/CdImage.hpp`
+- **.openIso()** (4 connections) — `src/io/CdImage.hpp`
+- **parseMsf()** (4 connections) — `src/io/CdImage.cpp`
+- **parseNum()** (4 connections) — `src/io/CdImage.cpp`
+- **words()** (4 connections) — `src/io/CdImage.cpp`
+- **lower()** (3 connections) — `src/io/CdImage.cpp`
+- **upper()** (3 connections) — `src/io/CdImage.cpp`
+- **CdImage::~CdImage()** (2 connections) — `src/io/CdImage.cpp`
+- **le16()** (2 connections) — `src/io/CdImage.cpp`
+- **le32()** (2 connections) — `src/io/CdImage.cpp`
 - **vector** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/touch_hold_logic.cpp`
-- **live** (1 connections) — `tests/touch_hold_logic.cpp`
-- **mfp** (1 connections) — `tests/touch_hold_logic.cpp`
-- **out** (1 connections) — `tests/touch_hold_logic.cpp`
-- **sched** (1 connections) — `tests/touch_hold_logic.cpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
+- [Community 53](Community_53.md) (9 shared connections)
+- [Community 129](Community_129.md) (8 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/touch_hold_logic.cpp`
+- `src/io/CdImage.cpp`
+- `src/io/CdImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 55 (90%)
+- INFERRED: 6 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

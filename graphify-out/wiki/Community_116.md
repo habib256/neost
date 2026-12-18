@@ -1,6 +1,6 @@
 # Community 116
 
-> 51 nodes
+> 52 nodes
 
 ## Key Concepts
 
@@ -16,6 +16,7 @@
 - **.setInternal()** (6 connections) — `src/io/FalconNvram.hpp`
 - **charconv** (6 connections)
 - **DateTime** (5 connections)
+- **.rdFalconNvram()** (4 connections) — `src/core/Bus.hpp`
 - **.wrFalconNvram()** (4 connections) — `src/core/Bus.hpp`
 - **.loadBatteryImage()** (4 connections) — `src/io/FalconNvram.hpp`
 - **daysFromCivil()** (4 connections) — `src/io/FalconNvram.cpp`
@@ -28,23 +29,22 @@
 - **.select()** (3 connections) — `src/io/FalconNvram.hpp`
 - **.secondCycles()** (3 connections) — `src/io/Rtc.hpp`
 - **civilFromDays()** (3 connections) — `src/io/FalconNvram.cpp`
-- **sunday()** (3 connections) — `src/io/FalconNvram.cpp`
-- *... and 26 more nodes in this community*
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
 - [Community 177](Community_177.md) (9 shared connections)
-- [Community 9](Community_9.md) (8 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 290](Community_290.md) (6 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 233](Community_233.md) (1 shared connections)
+- [Community 268](Community_268.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 - [Community 731](Community_731.md) (1 shared connections)
 - [Community 185](Community_185.md) (1 shared connections)
-- [Community 300](Community_300.md) (1 shared connections)
-- [Community 124](Community_124.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 99 (79%)
-- INFERRED: 27 (21%)
+- EXTRACTED: 101 (78%)
+- INFERRED: 28 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,26 +1,37 @@
 # Community 700
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **count** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **failures** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **FdcSound** (13 connections) — `src/io/Fdc.hpp`
+- **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
+- **Index** (1 connections) — `src/io/Fdc.hpp`
+- **MotorOff** (1 connections) — `src/io/Fdc.hpp`
+- **MotorOn** (1 connections) — `src/io/Fdc.hpp`
+- **Seek** (1 connections) — `src/io/Fdc.hpp`
+- **Step** (1 connections) — `src/io/Fdc.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 784](Community_784.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_absent_track_logic.cpp`
+- `src/audio/DriveSound.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (81%)
+- INFERRED: 3 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

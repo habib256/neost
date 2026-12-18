@@ -1,37 +1,48 @@
 # Community 377
 
-> 11 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **png_logic.cpp** (18 connections) — `tests/png_logic.cpp`
-- **testStructure()** (6 connections) — `tests/png_logic.cpp`
-- **testEdges()** (5 connections) — `tests/png_logic.cpp`
-- **testPng()** (5 connections) — `tests/png_logic.cpp`
-- **check()** (4 connections) — `tests/png_logic.cpp`
-- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
-- **sample()** (4 connections) — `tests/png_logic.cpp`
-- **testDeflate()** (3 connections) — `tests/png_logic.cpp`
-- **be32()** (2 connections) — `tests/png_logic.cpp`
-- **vector** (2 connections)
-- **stb_image** (2 connections)
+- **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
+- **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
+- **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
+- **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
+- **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
+- **YM2149** (1 connections)
+- **acc_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **accN_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **dc_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **kHpfPerStep** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **kMaxStepsPerSample** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **last_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **primed_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **step_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **ym_** (1 connections) — `src/core/PsgAdcTap.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 28](Community_28.md) (3 shared connections)
+- [Community 233](Community_233.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 268](Community_268.md) (1 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/png_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/PsgAdcTap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 24 (69%)
+- INFERRED: 11 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 327
 
-> 109 nodes
+> 108 nodes
 
 ## Key Concepts
 
@@ -27,23 +27,24 @@
 - **.check()** (8 connections) — `tools/test_timing_oracle.py`
 - **main()** (7 connections) — `tools/run_timing_oracle.py`
 - **sha()** (7 connections) — `tools/run_timing_oracle.py`
-- **stx_image()** (6 connections) — `tools/timing_extended.py`
+- **make_timing_probe.py** (7 connections) — `tools/make_timing_probe.py`
 - **pose()** (5 connections) — `neostmegademo/bestiaire.py`
-- *... and 84 more nodes in this community*
+- *... and 83 more nodes in this community*
 
 ## Relationships
 
 - [Community 32](Community_32.md) (25 shared connections)
-- [Community 204](Community_204.md) (22 shared connections)
-- [Community 672](Community_672.md) (13 shared connections)
-- [Community 42](Community_42.md) (12 shared connections)
-- [Community 557](Community_557.md) (8 shared connections)
-- [Community 478](Community_478.md) (8 shared connections)
+- [Community 204](Community_204.md) (21 shared connections)
+- [Community 557](Community_557.md) (13 shared connections)
+- [Community 565](Community_565.md) (7 shared connections)
+- [Community 478](Community_478.md) (7 shared connections)
 - [Community 696](Community_696.md) (6 shared connections)
+- [Community 672](Community_672.md) (6 shared connections)
+- [Community 42](Community_42.md) (4 shared connections)
+- [Community 193](Community_193.md) (3 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
 - [Community 65](Community_65.md) (2 shared connections)
 - [Community 255](Community_255.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 332](Community_332.md) (1 shared connections)
 
 ## Source Files
 

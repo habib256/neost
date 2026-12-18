@@ -1,53 +1,60 @@
 # Community 120
 
-> 31 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **ColumnImage** (20 connections) — `src/core/HeatMapView.hpp`
-- **HeatCell** (9 connections) — `src/core/HeatMapView.hpp`
-- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
-- **glowImage()** (6 connections) — `src/core/HeatMapView.cpp`
-- **glowColor()** (5 connections) — `src/core/HeatMapView.cpp`
-- **kindColor()** (4 connections) — `src/core/HeatMapView.cpp`
-- **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
-- **glowBounds()** (3 connections) — `src/core/HeatMapView.cpp`
-- **palette()** (3 connections) — `src/core/HeatMapView.cpp`
-- **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
-- **Rgb** (1 connections)
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **column** (1 connections) — `src/core/HeatMapView.hpp`
-- **dirty0** (1 connections) — `src/core/HeatMapView.hpp`
-- **dirty1** (1 connections) — `src/core/HeatMapView.hpp`
-- **h** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooledX** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooledY** (1 connections) — `src/core/HeatMapView.hpp`
-- **px** (1 connections) — `src/core/HeatMapView.hpp`
-- **w** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
-- **x1** (1 connections) — `src/core/HeatMapView.hpp`
-- **y0** (1 connections) — `src/core/HeatMapView.hpp`
-- **y1** (1 connections) — `src/core/HeatMapView.hpp`
-- **bg** (1 connections) — `src/core/HeatMapView.hpp`
-- *... and 6 more nodes in this community*
+- **HayesModem.cpp** (37 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
+- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
+- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
+- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
+- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
+- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
+- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
+- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
+- **.out()** (7 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
+- **string** (7 connections)
+- **dial_** (6 connections) — `src/net/HayesModem.hpp`
+- **.dropIncoming()** (6 connections) — `src/net/HayesModem.hpp`
+- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
+- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
+- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
+- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
+- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
+- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
+- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 18](Community_18.md) (9 shared connections)
-- [Community 745](Community_745.md) (7 shared connections)
-- [Community 397](Community_397.md) (2 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 146](Community_146.md) (1 shared connections)
+- [Community 56](Community_56.md) (26 shared connections)
+- [Community 176](Community_176.md) (9 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 141](Community_141.md) (4 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 196](Community_196.md) (3 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
+- [Community 551](Community_551.md) (2 shared connections)
+- [Community 466](Community_466.md) (2 shared connections)
+- [Community 608](Community_608.md) (2 shared connections)
+- [Community 227](Community_227.md) (1 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (92%)
-- INFERRED: 4 (8%)
+- EXTRACTED: 98 (72%)
+- INFERRED: 38 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

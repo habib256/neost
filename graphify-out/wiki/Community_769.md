@@ -1,24 +1,26 @@
 # Community 769
 
-> 3 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **toHost()** (3 connections) — `src/core/NfCharset.hpp`
-- **string** (1 connections)
-- **string_view** (1 connections)
+- **Banc du blitter — NeoST contre `stBlitter.sv` et fx68k** (5 connections) — `docs/STBLITTER_BENCH.md`
+- **Ce que le banc a trouvé (2026-11-04)** (1 connections) — `docs/STBLITTER_BENCH.md`
+- **Ce qui manque** (1 connections) — `docs/STBLITTER_BENCH.md`
+- **Comment** (1 connections) — `docs/STBLITTER_BENCH.md`
+- **Pourquoi** (1 connections) — `docs/STBLITTER_BENCH.md`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfCharset.hpp`
+- `docs/STBLITTER_BENCH.md`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

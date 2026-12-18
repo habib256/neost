@@ -1,30 +1,39 @@
 # Community 580
 
-> 7 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **writeStx()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **testStxDataCrcWrite()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **crc16()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **main()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **initializer_list** (1 connections)
-- **path** (1 connections)
-- **vector** (1 connections)
+- **stxTrackWithSectorWrites()** (7 connections) — `src/io/Fdc.cpp`
+- **WrittenTrack.cpp** (7 connections) — `src/io/WrittenTrack.cpp`
+- **decode()** (6 connections) — `src/io/WrittenTrack.cpp`
+- **parseReadback()** (5 connections) — `src/io/WrittenTrack.cpp`
+- **readback()** (5 connections) — `src/io/WrittenTrack.cpp`
+- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
+- **vector** (4 connections)
+- **Sector** (4 connections)
+- **A4. READ TRACK : le premier $A1 d'une synchro ne se relit jamais $A1** (3 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
+- **Track** (1 connections)
 
 ## Relationships
 
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 12](Community_12.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 670](Community_670.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 561](Community_561.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_data_crc_write_logic.cpp`
+- `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- `src/io/Fdc.cpp`
+- `src/io/WrittenTrack.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (91%)
-- INFERRED: 1 (9%)
+- EXTRACTED: 26 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

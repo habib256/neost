@@ -1,23 +1,28 @@
 # Community 765
 
-> 2 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **AGENTS.md** (2 connections) — `AGENTS.md`
-- **NeoST — consignes pour agents** (1 connections) — `AGENTS.md`
+- **Rig** (7 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **.Rig()** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **Blitter** (1 connections)
+- **Bus** (1 connections)
+- **blitter** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **bus** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `AGENTS.md`
+- `tests/blitter_reset_retention_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

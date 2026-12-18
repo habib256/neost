@@ -1,53 +1,56 @@
 # Community 197
 
-> 18 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **Scu** (17 connections) — `src/io/Scu.hpp`
-- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
-- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
-- **.wrScu()** (4 connections) — `src/core/Bus.hpp`
-- **.rdScu()** (3 connections) — `src/core/Bus.hpp`
-- **.read8()** (3 connections) — `src/io/Scu.hpp`
-- **.write8()** (2 connections) — `src/io/Scu.hpp`
-- **tag** (1 connections) — `src/core/Bus.hpp`
-- **valid** (1 connections) — `src/core/Bus.hpp`
-- **value** (1 connections) — `src/core/Bus.hpp`
-- **gpr1** (1 connections) — `src/io/Scu.hpp`
-- **gpr2** (1 connections) — `src/io/Scu.hpp`
-- **sysInterrupter** (1 connections) — `src/io/Scu.hpp`
-- **sysIntMask** (1 connections) — `src/io/Scu.hpp`
-- **sysIntState** (1 connections) — `src/io/Scu.hpp`
-- **vmeInterrupter** (1 connections) — `src/io/Scu.hpp`
-- **vmeIntMask** (1 connections) — `src/io/Scu.hpp`
-- **vmeIntState** (1 connections) — `src/io/Scu.hpp`
+- **cpu_swap_gate.py** (29 connections) — `tools/cpu_swap_gate.py`
+- **main()** (11 connections) — `tools/cpu_swap_gate.py`
+- **Scenario** (7 connections) — `tools/cpu_swap_gate.py`
+- **scenarios()** (7 connections) — `tools/cpu_swap_gate.py`
+- **megaste_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
+- **replay_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
+- **collection_scenarios()** (5 connections) — `tools/cpu_swap_gate.py`
+- **run()** (5 connections) — `tools/cpu_swap_gate.py`
+- **assemble_at_speed()** (4 connections) — `tools/cpu_swap_gate.py`
+- **etalon_scenarios()** (4 connections) — `tools/cpu_swap_gate.py`
+- **build()** (4 connections) — `tools/cpu_swap_gate.py`
+- **__init__()** (3 connections) — `tools/cpu_swap_gate.py`
+- **compare()** (3 connections) — `tools/cpu_swap_gate.py`
+- **build()** (3 connections) — `tools/cpu_swap_gate.py`
+- **self_blit()** (3 connections) — `tools/cpu_swap_gate.py`
+- **suite_of()** (2 connections) — `tools/cpu_swap_gate.py`
+- **build()** (1 connections) — `tools/cpu_swap_gate.py`
+- **diag()** (1 connections) — `tools/cpu_swap_gate.py`
+- **build()** (1 connections) — `tools/cpu_swap_gate.py`
+- **Assemble une sonde pour le Mega STE : `move.b #$40,$FF8E0D` (SCU : MFP…** (1 connections) — `tools/cpu_swap_gate.py`
+- **Le blitter écrit sa RAM de demi-teinte ($FF8A00), le CPU la relit, puis le…** (1 connections) — `tools/cpu_swap_gate.py`
+- **(id, statut, empreintes). Statut : 'ok', ou 'skip: …', ou 'error: …'.** (1 connections) — `tools/cpu_swap_gate.py`
+- **None si accord ; sinon la description de la première divergence.** (1 connections) — `tools/cpu_swap_gate.py`
+- **typing** (1 connections)
 
 ## Relationships
 
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 578](Community_578.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
-- [Community 258](Community_258.md) (1 shared connections)
+- [Community 672](Community_672.md) (5 shared connections)
+- [Community 32](Community_32.md) (5 shared connections)
+- [Community 557](Community_557.md) (3 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 181](Community_181.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 65](Community_65.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Bus.hpp`
-- `src/io/Scu.hpp`
+- `tools/cpu_swap_gate.py`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (62%)
-- INFERRED: 15 (38%)
+- EXTRACTED: 58 (87%)
+- INFERRED: 9 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

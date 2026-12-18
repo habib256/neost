@@ -1,31 +1,32 @@
 # Community 693
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **make_disk()** (8 connections) — `tools/make_doublerez_test.py`
-- **lines()** (5 connections) — `tools/make_doublerez_test.py`
-- **relative()** (4 connections) — `tools/make_doublerez_test.py`
-- **w()** (4 connections) — `tools/make_doublerez_test.py`
-- **delay()** (3 connections) — `tools/make_doublerez_test.py`
-- **label()** (3 connections) — `tools/make_doublerez_test.py`
-- **Path** (1 connections)
+- **make_poll_test.py** (9 connections) — `tools/make_poll_test.py`
+- **w()** (4 connections) — `tools/make_poll_test.py`
+- **dbra()** (3 connections) — `tools/make_poll_test.py`
+- **lea_pc()** (3 connections) — `tools/make_poll_test.py`
+- **bra_s()** (2 connections) — `tools/make_poll_test.py`
+- **l()** (2 connections) — `tools/make_poll_test.py`
+- **label()** (2 connections) — `tools/make_poll_test.py`
+- **wsum()** (2 connections) — `tools/make_poll_test.py`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
+- [Community 460](Community_460.md) (4 shared connections)
+- [Community 696](Community_696.md) (4 shared connections)
 - [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_doublerez_test.py`
+- `tools/make_poll_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

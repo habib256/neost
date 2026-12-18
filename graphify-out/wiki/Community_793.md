@@ -4,23 +4,25 @@
 
 ## Key Concepts
 
-- **case_auto_insert_b()** (5 connections) — `tools/run_libretro.py`
-- **drive()** (2 connections) — `tools/run_libretro.py`
-- **swap_in_a()** (2 connections) — `tools/run_libretro.py`
-- **La disquette sœur va dans B lors de l'insertion en A et se restaure avec l'état.** (1 connections) — `tools/run_libretro.py`
+- **boot_disk()** (5 connections) — `tools/make_rtl_screen.py`
+- **delay()** (3 connections) — `tools/make_rtl_screen.py`
+- **w()** (3 connections) — `tools/make_rtl_screen.py`
+- **trick()** (2 connections) — `tools/make_rtl_screen.py`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tools/make_rtl_screen.py`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 7 (88%)
+- INFERRED: 1 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

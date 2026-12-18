@@ -1,11 +1,12 @@
 # Community 203
 
-> 22 nodes
+> 29 nodes
 
 ## Key Concepts
 
 - **ComposeParams** (21 connections) — `src/core/HeatMapView.hpp`
 - **LevelTable** (15 connections) — `src/core/HeatMapView.hpp`
+- **Layout** (10 connections) — `src/core/HeatMapView.hpp`
 - **.rebuilds()** (2 connections) — `src/core/HeatMapView.hpp`
 - **.trail()** (2 connections) — `src/core/HeatMapView.hpp`
 - **changed** (1 connections) — `src/core/HeatMapView.hpp`
@@ -21,18 +22,21 @@
 - **viewH** (1 connections) — `src/core/HeatMapView.hpp`
 - **viewW** (1 connections) — `src/core/HeatMapView.hpp`
 - **HeatMap** (1 connections)
+- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
+- **columns** (1 connections) — `src/core/HeatMapView.hpp`
+- **gutter** (1 connections) — `src/core/HeatMapView.hpp`
+- **height** (1 connections) — `src/core/HeatMapView.hpp`
+- **rowCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **width** (1 connections) — `src/core/HeatMapView.hpp`
 - **fade_** (1 connections) — `src/core/HeatMapView.hpp`
-- **frameCycles_** (1 connections) — `src/core/HeatMapView.hpp`
-- **kFloor** (1 connections) — `src/core/HeatMapView.hpp`
-- **kTrail** (1 connections) — `src/core/HeatMapView.hpp`
-- **table_** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
 - [Community 18](Community_18.md) (9 shared connections)
-- [Community 397](Community_397.md) (3 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 745](Community_745.md) (1 shared connections)
+- [Community 36](Community_36.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 745](Community_745.md) (2 shared connections)
 - [Community 60](Community_60.md) (1 shared connections)
 
 ## Source Files
@@ -41,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 35 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 44 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

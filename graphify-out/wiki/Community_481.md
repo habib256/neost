@@ -1,49 +1,47 @@
 # Community 481
 
-> 18 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **AndroidRoms.hpp** (24 connections) — `src/android/AndroidRoms.hpp`
-- **testAndroidRoms()** (20 connections) — `tests/selftest_logic.cpp`
-- **string** (10 connections)
-- **parseAndroidHw()** (7 connections) — `src/android/AndroidRoms.hpp`
-- **parseAndroidRomChoice()** (7 connections) — `src/android/AndroidRoms.hpp`
-- **androidRamBytes()** (5 connections) — `src/android/AndroidRoms.hpp`
-- **androidTrim()** (5 connections) — `src/android/AndroidRoms.hpp`
-- **androidCdExt()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidColorMonitor()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidHardDiskExt()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidRomIndex()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidTtRamBytes()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **formatAndroidHw()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **formatAndroidRomChoice()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidBlank()** (3 connections) — `src/android/AndroidRoms.hpp`
-- **androidIdIndex()** (3 connections) — `src/android/AndroidRoms.hpp`
-- **androidRomFirstOfFile()** (3 connections) — `src/android/AndroidRoms.hpp`
-- **size_t** (2 connections)
+- **.writeAcsi()** (18 connections) — `src/io/Fdc.hpp`
+- **Fdc::acsiDmaTransfer()** (17 connections) — `src/io/Fdc.cpp`
+- **.dataLen()** (9 connections) — `src/io/Acsi.hpp`
+- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.acsiDmaTransfer()** (4 connections) — `src/io/Fdc.hpp`
+- **.clearHdcIrq()** (4 connections) — `src/io/Fdc.hpp`
+- **.onAcsiIrq()** (3 connections) — `src/io/Fdc.hpp`
+- **.dmaError()** (3 connections) — `src/io/Acsi.hpp`
+- **SCSI du TT** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 543](Community_543.md) (7 shared connections)
-- [Community 9](Community_9.md) (7 shared connections)
-- [Community 757](Community_757.md) (6 shared connections)
-- [Community 303](Community_303.md) (5 shared connections)
-- [Community 768](Community_768.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 97](Community_97.md) (2 shared connections)
-- [Community 628](Community_628.md) (1 shared connections)
-- [Community 753](Community_753.md) (1 shared connections)
+- [Community 12](Community_12.md) (14 shared connections)
+- [Community 103](Community_103.md) (13 shared connections)
+- [Community 548](Community_548.md) (5 shared connections)
+- [Community 382](Community_382.md) (4 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
+- [Community 253](Community_253.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 268](Community_268.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidRoms.hpp`
-- `tests/selftest_logic.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Acsi.hpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (76%)
-- INFERRED: 18 (24%)
+- EXTRACTED: 19 (32%)
+- INFERRED: 40 (68%)
 - AMBIGUOUS: 0 (0%)
 
 ---

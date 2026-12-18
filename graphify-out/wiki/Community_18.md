@@ -1,6 +1,6 @@
 # Community 18
 
-> 70 nodes
+> 82 nodes
 
 ## Key Concepts
 
@@ -17,34 +17,34 @@
 - **testColdPages()** (18 connections) — `tests/heatmapview_logic.cpp`
 - **testMinimap()** (18 connections) — `tests/heatmapview_logic.cpp`
 - **.setManualClock()** (17 connections) — `src/core/HeatMap.hpp`
-- **centreOn()** (17 connections) — `src/core/HeatMapView.cpp`
 - **testHostEdgeCases()** (17 connections) — `tests/heatmapview_logic.cpp`
 - **params()** (16 connections) — `tests/heatmapview_logic.cpp`
+- **testSession()** (16 connections) — `tests/heatmapview_logic.cpp`
 - **.setDetail()** (15 connections) — `src/core/HeatMap.hpp`
 - **namedRanges()** (15 connections) — `src/core/HeatMapView.cpp`
 - **bench()** (15 connections) — `tests/heatmapview_logic.cpp`
 - **benchMachine()** (15 connections) — `tests/heatmapview_logic.cpp`
+- **testHotList()** (15 connections) — `tests/heatmapview_logic.cpp`
 - **testPartialCompose()** (15 connections) — `tests/heatmapview_logic.cpp`
 - **testRoundTrips()** (15 connections) — `tests/heatmapview_logic.cpp`
 - **describeBus()** (14 connections) — `src/core/HeatMapView.cpp`
-- **testLabelsAndMinimap()** (14 connections) — `tests/heatmapview_logic.cpp`
 - **testMachineIoBlocks()** (14 connections) — `tests/heatmapview_logic.cpp`
-- *... and 45 more nodes in this community*
+- *... and 57 more nodes in this community*
 
 ## Relationships
 
-- [Community 745](Community_745.md) (101 shared connections)
-- [Community 221](Community_221.md) (37 shared connections)
-- [Community 36](Community_36.md) (20 shared connections)
-- [Community 397](Community_397.md) (13 shared connections)
-- [Community 468](Community_468.md) (12 shared connections)
+- [Community 745](Community_745.md) (100 shared connections)
+- [Community 121](Community_121.md) (26 shared connections)
+- [Community 221](Community_221.md) (23 shared connections)
+- [Community 36](Community_36.md) (16 shared connections)
+- [Community 468](Community_468.md) (10 shared connections)
 - [Community 203](Community_203.md) (9 shared connections)
-- [Community 120](Community_120.md) (9 shared connections)
-- [Community 175](Community_175.md) (6 shared connections)
-- [Community 121](Community_121.md) (5 shared connections)
+- [Community 757](Community_757.md) (9 shared connections)
+- [Community 175](Community_175.md) (8 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 568](Community_568.md) (6 shared connections)
+- [Community 145](Community_145.md) (5 shared connections)
 - [Community 207](Community_207.md) (5 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 248 (48%)
-- INFERRED: 266 (52%)
+- EXTRACTED: 272 (49%)
+- INFERRED: 280 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

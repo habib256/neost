@@ -1,10 +1,11 @@
 # Community 609
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
 - **StKeysSymbolic.cpp** (7 connections) — `src/gui/StKeysSymbolic.cpp`
+- **testStKeysCountries()** (6 connections) — `tests/selftest_logic.cpp`
 - **StKeys.cpp** (6 connections) — `src/gui/StKeys.cpp`
 - **scancodeFor()** (5 connections) — `src/gui/StKeys.cpp`
 - **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
@@ -19,22 +20,22 @@
 
 ## Relationships
 
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 290](Community_290.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 - [Community 745](Community_745.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/StKeys.cpp`
 - `src/gui/StKeys.hpp`
 - `src/gui/StKeysSymbolic.cpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (76%)
-- INFERRED: 6 (24%)
+- EXTRACTED: 22 (79%)
+- INFERRED: 6 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

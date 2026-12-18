@@ -1,32 +1,53 @@
 # Community 193
 
-> 5 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **.SdlcRig()** (7 connections) — `tests/tt_sdlc_logic.cpp`
-- **function** (5 connections)
-- **.setSdlcSink()** (4 connections) — `src/io/Scc.hpp`
-- **.setTtClock()** (4 connections) — `src/io/Scc.hpp`
-- **.setDmaRequestSink()** (2 connections) — `src/io/Scc.hpp`
+- **showgen.py** (15 connections) — `neostmegademo/showgen.py`
+- **artwork.py** (14 connections) — `neostmegademo/artwork.py`
+- **construct()** (10 connections) — `neostmegademo/artwork.py`
+- **worlds.py** (7 connections) — `neostmegademo/worlds.py`
+- **rgb()** (6 connections) — `neostmegademo/artwork.py`
+- **lake()** (6 connections) — `neostmegademo/worlds.py`
+- **glyph()** (5 connections) — `neostmegademo/lettering.py`
+- **lettering.py** (5 connections) — `neostmegademo/lettering.py`
+- **convert()** (4 connections) — `neostmegademo/artwork.py`
+- **mini()** (4 connections) — `neostmegademo/artwork.py`
+- **letter()** (4 connections) — `neostmegademo/showgen.py`
+- **vortex()** (4 connections) — `neostmegademo/worlds.py`
+- **mark()** (3 connections) — `neostmegademo/artwork.py`
+- **droite()** (3 connections) — `neostmegademo/lettering.py`
+- **label()** (2 connections) — `neostmegademo/showgen.py`
+- **mot()** (1 connections) — `neostmegademo/artwork.py`
+- **planar()** (1 connections) — `neostmegademo/artwork.py`
+- **string()** (1 connections) — `neostmegademo/showgen.py`
+- **point()** (1 connections) — `neostmegademo/worlds.py`
+- **rect()** (1 connections) — `neostmegademo/worlds.py`
+- **Encodage de l'illustration et des six faces dans la palette ST commune.** (1 connections) — `neostmegademo/artwork.py`
+- **Alphabet du bandeau, sept lignes de six pixels décalées pour la chasse italique.** (1 connections) — `neostmegademo/lettering.py`
+- **Graphismes du spectacle. Les couleurs 1, 2 et 4 suivent les rasters.** (1 connections) — `neostmegademo/showgen.py`
+- **Pixels indexés des reliefs du lac et des parois du vortex.** (1 connections) — `neostmegademo/worlds.py`
 
 ## Relationships
 
-- [Community 85](Community_85.md) (5 shared connections)
-- [Community 592](Community_592.md) (3 shared connections)
-- [Community 290](Community_290.md) (2 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 478](Community_478.md) (4 shared connections)
+- [Community 327](Community_327.md) (3 shared connections)
+- [Community 437](Community_437.md) (2 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `tests/tt_sdlc_logic.cpp`
+- `neostmegademo/artwork.py`
+- `neostmegademo/lettering.py`
+- `neostmegademo/showgen.py`
+- `neostmegademo/worlds.py`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (59%)
-- INFERRED: 7 (41%)
+- EXTRACTED: 54 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

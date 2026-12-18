@@ -1,28 +1,33 @@
 # Community 678
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Source** (6 connections) — `src/core/HeatMap.hpp`
-- **Blitter** (1 connections) — `src/core/HeatMap.hpp`
-- **Disk** (1 connections) — `src/core/HeatMap.hpp`
-- **Host** (1 connections) — `src/core/HeatMap.hpp`
-- **None** (1 connections) — `src/core/HeatMap.hpp`
-- **Sound** (1 connections) — `src/core/HeatMap.hpp`
+- **Rig** (11 connections) — `tests/selftest_scc.cpp`
+- **.wr()** (3 connections) — `tests/selftest_scc.cpp`
+- **.command()** (2 connections) — `tests/selftest_scc.cpp`
+- **.arm()** (2 connections) — `tests/selftest_scc.cpp`
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **events** (1 connections) — `tests/selftest_scc.cpp`
+- **scc** (1 connections) — `tests/selftest_scc.cpp`
+- **sched** (1 connections) — `tests/selftest_scc.cpp`
 
 ## Relationships
 
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 290](Community_290.md) (3 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMap.hpp`
+- `tests/selftest_scc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (86%)
+- INFERRED: 2 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

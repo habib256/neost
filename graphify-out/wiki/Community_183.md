@@ -1,66 +1,71 @@
 # Community 183
 
-> 79 nodes
+> 85 nodes
 
 ## Key Concepts
 
 - **CartridgeKey** (55 connections) — `src/io/CartridgeKey.hpp`
-- **testCartridgeKey()** (18 connections) — `tests/selftest_logic.cpp`
-- **Model** (17 connections) — `src/io/CartridgeKey.hpp`
-- **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
-- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
+- **.restartLostSession_()** (40 connections) — `src/core/Machine.hpp`
+- **.loadStateBody_()** (22 connections) — `src/core/Machine.hpp`
+- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
+- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
+- **autoDongleSync()** (16 connections) — `src/gui/App.cpp`
+- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
+- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
+- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
+- **.falconNvram()** (14 connections) — `src/core/Bus.hpp`
 - **CartridgeKey.cpp** (13 connections) — `src/io/CartridgeKey.cpp`
-- **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
-- **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
-- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
-- **.serialize()** (8 connections) — `src/io/CartridgeKey.hpp`
-- **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
-- **sstream** (8 connections)
-- **.cartRead()** (7 connections) — `src/io/CartridgeKey.hpp`
-- **string** (7 connections)
-- **.replay()** (6 connections) — `src/io/CartridgeKey.hpp`
-- **.rom4Listen()** (6 connections) — `src/io/CartridgeKey.hpp`
-- **.udsCycle()** (6 connections) — `src/io/CartridgeKey.hpp`
-- **.clockN()** (5 connections) — `src/io/CartridgeKey.hpp`
-- **.setModel()** (5 connections) — `src/io/CartridgeKey.hpp`
-- **dongleFromId()** (5 connections) — `src/gui/App.cpp`
-- **cartKeyFromId()** (5 connections) — `src/io/DongleTable.cpp`
-- **ki()** (5 connections) — `src/io/DongleTable.cpp`
-- **lower()** (5 connections) — `src/io/DongleTable.cpp`
-- **matchDongleRules()** (5 connections) — `src/io/DongleTable.cpp`
-- **App::loadDongleTable()** (4 connections) — `src/gui/App.cpp`
-- *... and 54 more nodes in this community*
+- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
+- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
+- **.enabled()** (12 connections) — `src/io/Ne2000.hpp`
+- **consumeConfigRequests()** (12 connections) — `src/gui/AppLoop.cpp`
+- **consumeUsbNatRequests()** (12 connections) — `src/gui/AppLoop.cpp`
+- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
+- **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
+- **.plugPort()** (11 connections) — `src/core/Machine.hpp`
+- **consumeDongleRequests()** (11 connections) — `src/gui/AppLoop.cpp`
+- **.etherApply()** (10 connections) — `src/gui/App.hpp`
+- **.natApply()** (10 connections) — `src/gui/App.hpp`
+- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
+- **.enableEtherNec()** (9 connections) — `src/core/Machine.hpp`
+- **.netUsbeeEnabled()** (9 connections) — `src/core/Machine.hpp`
+- *... and 60 more nodes in this community*
 
 ## Relationships
 
-- [Community 820](Community_820.md) (13 shared connections)
-- [Community 757](Community_757.md) (8 shared connections)
-- [Community 40](Community_40.md) (8 shared connections)
-- [Community 9](Community_9.md) (6 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 628](Community_628.md) (3 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 768](Community_768.md) (2 shared connections)
-- [Community 68](Community_68.md) (2 shared connections)
-- [Community 1](Community_1.md) (2 shared connections)
+- [Community 541](Community_541.md) (31 shared connections)
+- [Community 820](Community_820.md) (26 shared connections)
+- [Community 10](Community_10.md) (22 shared connections)
+- [Community 51](Community_51.md) (19 shared connections)
+- [Community 757](Community_757.md) (17 shared connections)
+- [Community 292](Community_292.md) (17 shared connections)
+- [Community 290](Community_290.md) (15 shared connections)
+- [Community 40](Community_40.md) (11 shared connections)
+- [Community 233](Community_233.md) (9 shared connections)
+- [Community 1](Community_1.md) (9 shared connections)
+- [Community 89](Community_89.md) (8 shared connections)
+- [Community 20](Community_20.md) (7 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
 - `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/headless/main_headless.cpp`
 - `src/io/CartridgeKey.cpp`
 - `src/io/CartridgeKey.hpp`
-- `src/io/DongleTable.cpp`
-- `src/io/DongleTable.hpp`
-- `tests/selftest_logic.cpp`
+- `src/io/Isp1160.hpp`
+- `src/io/Ne2000.hpp`
+- `src/net/NatBackend.cpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 168 (81%)
-- INFERRED: 40 (19%)
+- EXTRACTED: 198 (45%)
+- INFERRED: 239 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

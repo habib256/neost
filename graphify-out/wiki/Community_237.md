@@ -1,6 +1,6 @@
 # Community 237
 
-> 34 nodes
+> 35 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
 - **1. Feuille de route du TT030 — mesures sur le fer** (6 connections) — `TODO.md`
 - **5. 🪜 Harnais et preuve — monter chaque verdict sur l'échelle** (6 connections) — `TODO.md`
+- **10. Suites du Falcon et travaux communs** (5 connections) — `TODO.md`
 - **Ordre de reprise au 15 décembre 2026** (4 connections) — `TODO.md`
 - **4. 🕹️ Logithèque — ce qui doit tourner comme sur la machine** (3 connections) — `TODO.md`
 - **6. 🔌 Extensions — matériel réel, OFF par défaut** (3 connections) — `TODO.md`
@@ -28,19 +29,20 @@
 - **5.4 Instruments du harnais** (1 connections) — `TODO.md`
 - **5.5 Tenue des grades — dette de preuve et méthode** (1 connections) — `TODO.md`
 - **Autres travaux du projet** (1 connections) — `TODO.md`
-- **Axes retenus par l'auteur *(2026-12-12)*** (1 connections) — `TODO.md`
-- *... and 9 more nodes in this community*
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
+- [Community 133](Community_133.md) (2 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
-- [Community 197](Community_197.md) (1 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 233](Community_233.md) (1 shared connections)
 - [Community 548](Community_548.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 268](Community_268.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 - [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
@@ -51,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 38 (90%)
-- INFERRED: 4 (10%)
+- EXTRACTED: 38 (83%)
+- INFERRED: 8 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,43 +1,60 @@
 # Community 145
 
-> 16 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **Num** (13 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **.Num()** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **.eq()** (8 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.le()** (7 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.lt()** (7 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **Kind** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **compare()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **.isNaN()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **.isFinite()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **exp** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **FINITE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **INF** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **NaN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **sig** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **sign** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **heatCanvas()** (27 connections) — `src/gui/HeatMapCanvas.cpp`
+- **CellRef** (17 connections) — `src/core/HeatMapView.hpp`
+- **Segment** (11 connections) — `src/core/HeatMapView.hpp`
+- **composeSet()** (10 connections) — `src/gui/HeatMapCanvas.cpp`
+- **heatJump()** (8 connections) — `src/gui/HeatMapCanvas.cpp`
+- **HeatWindow** (7 connections)
+- **heatHere()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
+- **heatZoomTo()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
+- **labelBox()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
+- **segmentOf()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
+- **heatGoSpot()** (4 connections) — `src/gui/HeatMapCanvas.cpp`
+- **uploadTexture()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **HeatMap** (2 connections)
+- **ImVec2** (2 connections)
+- **vector** (1 connections)
+- **cell** (1 connections) — `src/core/HeatMapView.hpp`
+- **column** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **cells** (1 connections) — `src/core/HeatMapView.hpp`
+- **firstCell** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **row0** (1 connections) — `src/core/HeatMapView.hpp`
+- **rows** (1 connections) — `src/core/HeatMapView.hpp`
+- **App** (1 connections)
+- **GLuint** (1 connections)
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 98](Community_98.md) (12 shared connections)
-- [Community 63](Community_63.md) (6 shared connections)
-- [Community 202](Community_202.md) (5 shared connections)
-- [Community 549](Community_549.md) (3 shared connections)
-- [Community 369](Community_369.md) (1 shared connections)
+- [Community 121](Community_121.md) (16 shared connections)
+- [Community 757](Community_757.md) (11 shared connections)
+- [Community 745](Community_745.md) (6 shared connections)
+- [Community 18](Community_18.md) (5 shared connections)
+- [Community 36](Community_36.md) (3 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 185](Community_185.md) (3 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
+- [Community 568](Community_568.md) (1 shared connections)
+- [Community 146](Community_146.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FpuEnv.cpp`
-- `extern/moira/Moira/FPU/FpuEnv.h`
+- `src/core/HeatMapView.hpp`
+- `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 70 (78%)
+- INFERRED: 20 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

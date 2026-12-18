@@ -1,37 +1,31 @@
 # Community 743
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **RELEASES_PASSEES.md** (8 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **0.6.3.md** (2 connections) — `docs/release-notes/0.6.3.md`
-- **0.6.4.md** (2 connections) — `docs/release-notes/0.6.4.md`
-- **0.6.5.md** (2 connections) — `docs/release-notes/0.6.5.md`
-- **0.7.0.md** (2 connections) — `docs/release-notes/0.7.0.md`
-- **0.7.2.md** (2 connections) — `docs/release-notes/0.7.2.md`
-- **NeoST 0.6.3 — NetUSBee USB and built-in networking** (1 connections) — `docs/release-notes/0.6.3.md`
-- **NeoST 0.6.4** (1 connections) — `docs/release-notes/0.6.4.md`
-- **NeoST 0.6.5** (1 connections) — `docs/release-notes/0.6.5.md`
+- **make_vblank_test.py** (8 connections) — `tools/make_vblank_test.py`
+- **w()** (5 connections) — `tools/make_vblank_test.py`
+- **delay()** (4 connections) — `tools/make_vblank_test.py`
+- **relative()** (4 connections) — `tools/make_vblank_test.py`
+- **bra()** (3 connections) — `tools/make_vblank_test.py`
+- **label()** (3 connections) — `tools/make_vblank_test.py`
+- **Disquette libre : retrait bas PAL et VBlank, ancrés par VBL/STOP. on :…** (1 connections) — `tools/make_vblank_test.py`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (4 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 696](Community_696.md) (2 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/RELEASES_PASSEES.md`
-- `docs/release-notes/0.6.3.md`
-- `docs/release-notes/0.6.4.md`
-- `docs/release-notes/0.6.5.md`
-- `docs/release-notes/0.7.0.md`
-- `docs/release-notes/0.7.2.md`
+- `tools/make_vblank_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (82%)
+- INFERRED: 3 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

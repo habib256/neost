@@ -4,28 +4,34 @@
 
 ## Key Concepts
 
-- **.read()** (6 connections) — `src/io/Hd6301.hpp`
-- **.advance()** (5 connections) — `src/io/Hd6301.hpp`
-- **.ioRead()** (4 connections) — `src/io/Hd6301.hpp`
-- **.pull()** (4 connections) — `src/io/Hd6301.hpp`
-- **.run()** (3 connections) — `src/io/Hd6301.hpp`
-- **.frc()** (3 connections) — `src/io/Hd6301.hpp`
-- **.pull16()** (3 connections) — `src/io/Hd6301.hpp`
-- **.startTx()** (2 connections) — `src/io/Hd6301.hpp`
+- **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **dsp_lockstep_neost.cpp** (8 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
+- **snap.hpp** (6 connections) — `tools/dsp_lockstep/snap.hpp`
+- **Dsp56001** (1 connections) — `tools/dsp_lockstep/snap.hpp`
+- **hostIrq()** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **dsp_core** (1 connections)
+- **dsp_cpu** (1 connections)
+- **opnames** (1 connections)
 
 ## Relationships
 
-- [Community 402](Community_402.md) (8 shared connections)
-- [Community 111](Community_111.md) (8 shared connections)
+- [Community 275](Community_275.md) (18 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 188](Community_188.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
+- [Community 260](Community_260.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Hd6301.hpp`
+- `tools/dsp_lockstep/dsp_lockstep.cpp`
+- `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
+- `tools/dsp_lockstep/snap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (70%)
-- INFERRED: 7 (30%)
+- EXTRACTED: 40 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

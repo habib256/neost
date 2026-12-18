@@ -1,6 +1,6 @@
 # Community 29
 
-> 54 nodes
+> 53 nodes
 
 ## Key Concepts
 
@@ -18,7 +18,6 @@
 - **.writeData()** (4 connections) — `src/io/UltraSatan.hpp`
 - **.inquiryName()** (4 connections) — `src/io/UltraSatan.hpp`
 - **DateTime** (4 connections)
-- **.buildInquiry()** (3 connections) — `src/io/UltraSatan.hpp`
 - **UltraSatan::initFromHostTime()** (3 connections) — `src/io/UltraSatan.cpp`
 - **.catchUp()** (2 connections) — `src/io/UltraSatan.hpp`
 - **UltraSatan::catchUp()** (2 connections) — `src/io/UltraSatan.cpp`
@@ -29,19 +28,18 @@
 - **.reset()** (2 connections) — `src/io/UltraSatan.hpp`
 - **.setClock()** (2 connections) — `src/io/UltraSatan.hpp`
 - **civilFromDays()** (2 connections) — `src/io/UltraSatan.cpp`
-- *... and 29 more nodes in this community*
+- **cmpn()** (2 connections) — `src/io/UltraSatan.cpp`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 319](Community_319.md) (13 shared connections)
+- [Community 405](Community_405.md) (13 shared connections)
 - [Community 103](Community_103.md) (5 shared connections)
 - [Community 292](Community_292.md) (3 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 290](Community_290.md) (2 shared connections)
 - [Community 7](Community_7.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 80 (83%)
-- INFERRED: 16 (17%)
+- EXTRACTED: 79 (84%)
+- INFERRED: 15 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

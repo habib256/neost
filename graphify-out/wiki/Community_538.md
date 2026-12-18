@@ -1,34 +1,36 @@
 # Community 538
 
-> 8 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **.asyncBaud()** (7 connections) — `src/io/Scc.hpp`
-- **.rtxcClock()** (6 connections) — `src/io/Scc.hpp`
-- **PinClock** (5 connections) — `src/io/Scc.hpp`
-- **.pclkHz()** (5 connections) — `src/io/Scc.hpp`
-- **.trxcClock()** (3 connections) — `src/io/Scc.hpp`
-- **ttClock_** (2 connections) — `src/io/Scc.hpp`
-- **div** (1 connections) — `src/io/Scc.hpp`
-- **hz** (1 connections) — `src/io/Scc.hpp`
+- **FileHandle** (14 connections) — `src/io/GemdosHd.hpp`
+- **FILE** (2 connections)
+- **actualName** (1 connections) — `src/io/GemdosHd.hpp`
+- **aliasOf** (1 connections) — `src/io/GemdosHd.hpp`
+- **basepage** (1 connections) — `src/io/GemdosHd.hpp`
+- **datime** (1 connections) — `src/io/GemdosHd.hpp`
+- **datimeSet** (1 connections) — `src/io/GemdosHd.hpp`
+- **deleted** (1 connections) — `src/io/GemdosHd.hpp`
+- **fp** (1 connections) — `src/io/GemdosHd.hpp`
+- **mode** (1 connections) — `src/io/GemdosHd.hpp`
+- **readOnly** (1 connections) — `src/io/GemdosHd.hpp`
+- **used** (1 connections) — `src/io/GemdosHd.hpp`
+- **written** (1 connections) — `src/io/GemdosHd.hpp`
 
 ## Relationships
 
-- [Community 85](Community_85.md) (12 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
+- [Community 17](Community_17.md) (2 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (57%)
-- INFERRED: 10 (43%)
+- EXTRACTED: 15 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

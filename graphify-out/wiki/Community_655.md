@@ -1,26 +1,27 @@
 # Community 655
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Panel** (10 connections) — `src/gui/Panels.hpp`
-- **App** (1 connections) — `src/gui/Panels.hpp`
-- **group** (1 connections) — `src/gui/Panels.hpp`
-- **icon** (1 connections) — `src/gui/Panels.hpp`
-- **id** (1 connections) — `src/gui/Panels.hpp`
-- **label** (1 connections) — `src/gui/Panels.hpp`
-- **tip** (1 connections) — `src/gui/Panels.hpp`
-- **window** (1 connections) — `src/gui/Panels.hpp`
+- **ScreenFit** (10 connections) — `src/gui/StScreenView.cpp`
+- **fullH** (1 connections) — `src/gui/StScreenView.cpp`
+- **fullW** (1 connections) — `src/gui/StScreenView.cpp`
+- **h** (1 connections) — `src/gui/StScreenView.cpp`
+- **u0** (1 connections) — `src/gui/StScreenView.cpp`
+- **u1** (1 connections) — `src/gui/StScreenView.cpp`
+- **v0** (1 connections) — `src/gui/StScreenView.cpp`
+- **v1** (1 connections) — `src/gui/StScreenView.cpp`
+- **w** (1 connections) — `src/gui/StScreenView.cpp`
 
 ## Relationships
 
-- [Community 541](Community_541.md) (2 shared connections)
+- [Community 470](Community_470.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/Panels.hpp`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 

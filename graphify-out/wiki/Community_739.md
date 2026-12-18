@@ -13,7 +13,7 @@
 
 - [Community 133](Community_133.md) (2 shared connections)
 - [Community 628](Community_628.md) (1 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
 
 ## Source Files
 

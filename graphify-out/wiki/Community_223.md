@@ -4,9 +4,9 @@
 
 ## Key Concepts
 
+- **StateSlots.cpp** (47 connections) — `src/gui/StateSlots.cpp`
 - **App** (16 connections)
 - **string** (15 connections)
-- **noteStateSaved()** (12 connections) — `src/gui/StateSlots.cpp`
 - **stateSlotPath()** (11 connections) — `src/gui/StateSlots.cpp`
 - **Card** (9 connections) — `src/gui/StateSlots.cpp`
 - **mediaPicturePath()** (8 connections) — `src/gui/StateSlots.cpp`
@@ -33,16 +33,16 @@
 
 ## Relationships
 
-- [Community 757](Community_757.md) (20 shared connections)
-- [Community 541](Community_541.md) (11 shared connections)
-- [Community 470](Community_470.md) (6 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 233](Community_233.md) (2 shared connections)
-- [Community 611](Community_611.md) (1 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 757](Community_757.md) (19 shared connections)
+- [Community 47](Community_47.md) (7 shared connections)
+- [Community 470](Community_470.md) (7 shared connections)
+- [Community 541](Community_541.md) (6 shared connections)
+- [Community 4](Community_4.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 - [Community 485](Community_485.md) (1 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 97 (83%)
-- INFERRED: 20 (17%)
+- EXTRACTED: 123 (90%)
+- INFERRED: 13 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

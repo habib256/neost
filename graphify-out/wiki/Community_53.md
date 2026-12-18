@@ -1,6 +1,6 @@
 # Community 53
 
-> 133 nodes
+> 141 nodes
 
 ## Key Concepts
 
@@ -23,30 +23,32 @@
 - **.cmdRead()** (8 connections) — `src/io/CdRom.hpp`
 - **.stopAudio()** (8 connections) — `src/io/CdRom.hpp`
 - **.tracks()** (8 connections) — `src/io/CdImage.hpp`
+- **.readRaw()** (7 connections) — `src/io/CdImage.hpp`
 - **.audioFrame()** (7 connections) — `src/io/CdRom.hpp`
 - **.audioLbaAt()** (7 connections) — `src/io/CdRom.hpp`
 - **.cmdModeSense()** (7 connections) — `src/io/CdRom.hpp`
 - **.cmdPlayTrackIndex()** (7 connections) — `src/io/CdRom.hpp`
-- **.putQ()** (7 connections) — `src/io/CdRom.hpp`
-- **.lbaToMsf()** (6 connections) — `src/io/CdImage.hpp`
-- *... and 108 more nodes in this community*
+- **.dataIn()** (7 connections) — `src/io/CdRom.hpp`
+- *... and 116 more nodes in this community*
 
 ## Relationships
 
-- [Community 129](Community_129.md) (37 shared connections)
-- [Community 548](Community_548.md) (14 shared connections)
-- [Community 64](Community_64.md) (10 shared connections)
-- [Community 292](Community_292.md) (10 shared connections)
-- [Community 405](Community_405.md) (7 shared connections)
-- [Community 4](Community_4.md) (5 shared connections)
-- [Community 319](Community_319.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 129](Community_129.md) (29 shared connections)
+- [Community 548](Community_548.md) (16 shared connections)
+- [Community 64](Community_64.md) (11 shared connections)
+- [Community 292](Community_292.md) (9 shared connections)
+- [Community 411](Community_411.md) (9 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 290](Community_290.md) (2 shared connections)
 - [Community 189](Community_189.md) (2 shared connections)
-- [Community 628](Community_628.md) (1 shared connections)
-- [Community 287](Community_287.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
 
 ## Source Files
 
+- `src/io/CdImage.cpp`
 - `src/io/CdImage.hpp`
 - `src/io/CdRom.cpp`
 - `src/io/CdRom.hpp`
@@ -54,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 261 (68%)
-- INFERRED: 121 (32%)
+- EXTRACTED: 269 (67%)
+- INFERRED: 131 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

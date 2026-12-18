@@ -1,33 +1,34 @@
 # Community 587
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Rig** (10 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **.run()** (3 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **scheduler** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **FirstResetRig** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **testSccFirstErrorReset()** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.FirstResetRig()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **main()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **Scc** (1 connections)
+- **channel** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **scc** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 592](Community_592.md) (2 shared connections)
-- [Community 686](Community_686.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 290](Community_290.md) (6 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_irq_timing_logic.cpp`
+- `tests/scc_first_error_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (83%)
-- INFERRED: 2 (17%)
+- EXTRACTED: 21 (84%)
+- INFERRED: 4 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

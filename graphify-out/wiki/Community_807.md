@@ -1,12 +1,12 @@
-# Community 816
+# Community 807
 
 > 3 nodes
 
 ## Key Concepts
 
-- **Checks** (3 connections) — `tests/spectrum512_logic.cpp`
-- **.that()** (1 connections) — `tests/spectrum512_logic.cpp`
-- **failures** (1 connections) — `tests/spectrum512_logic.cpp`
+- **SpreadTable** (3 connections) — `src/core/ShifterInternal.hpp`
+- **.SpreadTable()** (1 connections) — `src/core/ShifterInternal.hpp`
+- **v** (1 connections) — `src/core/ShifterInternal.hpp`
 
 ## Relationships
 
@@ -14,7 +14,7 @@
 
 ## Source Files
 
-- `tests/spectrum512_logic.cpp`
+- `src/core/ShifterInternal.hpp`
 
 ## Audit Trail
 

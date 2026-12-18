@@ -1,6 +1,6 @@
 # Community 588
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **levelName()** (4 connections) — `src/core/EmulationLevels.cpp`
 - **levelTitle()** (4 connections) — `src/core/EmulationLevels.cpp`
 - **levelHelp()** (3 connections) — `src/core/EmulationLevels.cpp`
+- **ConfigUi** (2 connections)
 - **size_t** (1 connections)
 - **App** (1 connections)
 - **ImVec4** (1 connections)
@@ -19,11 +20,11 @@
 ## Relationships
 
 - [Community 746](Community_746.md) (4 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
 - [Community 728](Community_728.md) (2 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 611](Community_611.md) (1 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
 
 ## Source Files
 
@@ -32,8 +33,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 22 (71%)
-- INFERRED: 9 (29%)
+- EXTRACTED: 23 (72%)
+- INFERRED: 9 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

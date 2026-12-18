@@ -34,29 +34,28 @@
 ## Relationships
 
 - [Community 128](Community_128.md) (39 shared connections)
-- [Community 179](Community_179.md) (31 shared connections)
+- [Community 179](Community_179.md) (32 shared connections)
 - [Community 292](Community_292.md) (13 shared connections)
-- [Community 592](Community_592.md) (12 shared connections)
-- [Community 275](Community_275.md) (11 shared connections)
-- [Community 9](Community_9.md) (10 shared connections)
+- [Community 275](Community_275.md) (12 shared connections)
+- [Community 290](Community_290.md) (11 shared connections)
 - [Community 77](Community_77.md) (9 shared connections)
-- [Community 405](Community_405.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
+- [Community 233](Community_233.md) (6 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
 - [Community 141](Community_141.md) (5 shared connections)
 - [Community 133](Community_133.md) (5 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
+- [Community 592](Community_592.md) (5 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
 
 ## Source Files
 
-- `src/core/Scheduler.hpp`
 - `src/core/StateArchive.hpp`
 - `src/io/Dsp56001.hpp`
 - `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 311 (57%)
-- INFERRED: 230 (43%)
+- EXTRACTED: 307 (56%)
+- INFERRED: 237 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,27 +1,31 @@
 # Community 707
 
-> 3 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Ikbd::Ikbd()** (3 connections) — `src/io/IkbdMcu.cpp`
-- **.initClockFromHostTime()** (2 connections) — `src/io/Ikbd.hpp`
-- **Mfp** (1 connections)
+- **CoreLogLevel** (6 connections) — `src/libretro/LogLevel.hpp`
+- **coreLogLevel()** (3 connections) — `src/libretro/LogLevel.hpp`
+- **testLogSink()** (3 connections) — `tests/libretro_frontier_logic.cpp`
+- **Debug** (1 connections) — `src/libretro/LogLevel.hpp`
+- **Error** (1 connections) — `src/libretro/LogLevel.hpp`
+- **Info** (1 connections) — `src/libretro/LogLevel.hpp`
+- **Warn** (1 connections) — `src/libretro/LogLevel.hpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
-- `src/io/IkbdMcu.cpp`
+- `src/libretro/LogLevel.hpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (75%)
-- INFERRED: 1 (25%)
+- EXTRACTED: 8 (80%)
+- INFERRED: 2 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

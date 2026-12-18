@@ -1,44 +1,51 @@
 # Community 287
 
-> 10 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **limits** (10 connections)
-- **rtc_long_phase_logic.cpp** (9 connections) — `tests/rtc_long_phase_logic.cpp`
-- **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **testRtcLongPhase()** (6 connections) — `tests/rtc_long_phase_logic.cpp`
-- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_long_phase_logic.cpp`
-- **rtcAddress()** (2 connections) — `tests/rtc_long_phase_logic.cpp`
-- **Rtc** (1 connections)
-- **clock** (1 connections) — `tests/rtc_long_phase_logic.cpp`
-- **rtc** (1 connections) — `tests/rtc_long_phase_logic.cpp`
+- **privateFolder()** (14 connections) — `src/libretro/neost_libretro.cpp`
+- **privateCopy()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **path** (12 connections)
+- **neostSaveDir()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
+- **resolveForeignDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **hashImageBytes()** (9 connections) — `src/util/ImageKey.hpp`
+- **insideSaveDir()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **makeStage()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **provisionSaveFloppy()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **carryGameFiles()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **imageKey()** (6 connections) — `src/util/ImageKey.hpp`
+- **imageNameHash()** (6 connections) — `src/util/ImageKey.hpp`
+- **writeSaveFloppy()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **contentHash()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **sweepStaleParts()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **2026-11-30 — libretro : reprise d'état sous Windows** (3 connections) — `CHANGELOG.md`
+- **path** (2 connections)
+- **string** (2 connections)
+- **error_code** (1 connections)
+- **size_t** (1 connections)
 
 ## Relationships
 
-- [Community 9](Community_9.md) (4 shared connections)
+- [Community 76](Community_76.md) (27 shared connections)
+- [Community 48](Community_48.md) (12 shared connections)
+- [Community 806](Community_806.md) (6 shared connections)
 - [Community 757](Community_757.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
-- [Community 676](Community_676.md) (2 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 53](Community_53.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 235](Community_235.md) (4 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/rtc_long_elapsed_logic.cpp`
-- `tests/rtc_long_phase_logic.cpp`
+- `CHANGELOG.md`
+- `src/libretro/neost_libretro.cpp`
+- `src/util/ImageKey.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 80 (82%)
+- INFERRED: 17 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

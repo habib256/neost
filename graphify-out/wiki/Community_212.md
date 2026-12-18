@@ -1,35 +1,49 @@
 # Community 212
 
-> 11 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **drawArrow()** (5 connections) — `src/gui/KeyboardWindow.cpp`
-- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
-- **Machine** (3 connections)
-- **isArrow()** (2 connections) — `src/gui/KeyboardWindow.cpp`
-- **Machine** (1 connections)
-- **ImDrawList** (1 connections)
-- **ImU32** (1 connections)
-- **ImVec2** (1 connections)
+- **FloppyCompatibility** (29 connections) — `src/gui/MediaPages.hpp`
+- **optional** (1 connections)
+- **size_t** (1 connections)
+- **crc** (1 connections) — `src/gui/MediaPages.hpp`
+- **faultAddress** (1 connections) — `src/gui/MediaPages.hpp`
+- **faultPc** (1 connections) — `src/gui/MediaPages.hpp`
+- **filename** (1 connections) — `src/gui/MediaPages.hpp`
+- **minimumRam** (1 connections) — `src/gui/MediaPages.hpp`
+- **problemCountry** (1 connections) — `src/gui/MediaPages.hpp`
+- **problemEmuTos** (1 connections) — `src/gui/MediaPages.hpp`
+- **problemMachine** (1 connections) — `src/gui/MediaPages.hpp`
+- **problemTos** (1 connections) — `src/gui/MediaPages.hpp`
+- **size** (1 connections) — `src/gui/MediaPages.hpp`
+- **symptom** (1 connections) — `src/gui/MediaPages.hpp`
+- **testedCountry** (1 connections) — `src/gui/MediaPages.hpp`
+- **testedDescription** (1 connections) — `src/gui/MediaPages.hpp`
+- **testedMachine** (1 connections) — `src/gui/MediaPages.hpp`
+- **testedMono** (1 connections) — `src/gui/MediaPages.hpp`
+- **testedRam** (1 connections) — `src/gui/MediaPages.hpp`
+- **testedRomFile** (1 connections) — `src/gui/MediaPages.hpp`
+- **testedTos** (1 connections) — `src/gui/MediaPages.hpp`
+- **title** (1 connections) — `src/gui/MediaPages.hpp`
+- **verifiedUntil** (1 connections) — `src/gui/MediaPages.hpp`
 
 ## Relationships
 
-- [Community 541](Community_541.md) (6 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
+- [Community 4](Community_4.md) (3 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/InputCallbacks.cpp`
-- `src/gui/KeyboardWindow.cpp`
+- `src/gui/MediaPages.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (69%)
-- INFERRED: 8 (31%)
+- EXTRACTED: 29 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

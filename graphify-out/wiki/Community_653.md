@@ -1,27 +1,37 @@
 # Community 653
 
-> 4 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **⚠ Configuration : PAL/NTSC et couverture de la suite** (4 connections) — `docs/TEST_SOFTWARE.md`
-- **Lignes masquées ST/STE (2026-10-19)** (2 connections) — `docs/TEST_SOFTWARE.md`
-- **Les images disquette ne sont plus modifiées par les runs (A14, 2026-08-28)** (1 connections) — `docs/TEST_SOFTWARE.md`
-- **ROM libres vs ROM propriétaires (depuis le 2026-08-19)** (1 connections) — `docs/TEST_SOFTWARE.md`
+- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
+- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
+- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.rom3Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.rom4Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.udsCycle()** (1 connections) — `src/core/CartDevice.hpp`
+- **.wantsUds()** (1 connections) — `src/core/CartDevice.hpp`
+- **.~CartDevice()** (1 connections) — `src/core/CartDevice.hpp`
 
 ## Relationships
 
-- [Community 254](Community_254.md) (1 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 183](Community_183.md) (3 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
+- [Community 233](Community_233.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/TEST_SOFTWARE.md`
+- `src/core/Bus.hpp`
+- `src/core/CartDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 16 (70%)
+- INFERRED: 7 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

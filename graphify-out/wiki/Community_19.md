@@ -1,67 +1,54 @@
 # Community 19
 
-> 86 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **Asm** (41 connections) — `tools/make_usatan_test.py`
-- **build_floppy()** (19 connections) — `tools/make_usatan_test.py`
-- **make_usatan_test.py** (19 connections) — `tools/make_usatan_test.py`
-- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
-- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
-- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
-- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
-- **main()** (10 connections) — `tools/check_server_media.py`
-- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
-- **main()** (9 connections) — `tools/run_nat_sting.py`
-- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
-- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
-- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
-- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
-- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
-- **.w()** (8 connections) — `tools/make_usatan_test.py`
-- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
-- **main()** (8 connections) — `tools/run_netusbee_boot.py`
-- **build()** (7 connections) — `tools/make_netusbee_test.py`
-- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
-- **build()** (7 connections) — `tools/make_usatan_hd.py`
-- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
-- **build_prg()** (6 connections) — `tools/make_sting_test.py`
-- **.l32()** (6 connections) — `tools/make_usatan_test.py`
-- **Session** (5 connections) — `tools/check_server_media.py`
-- *... and 61 more nodes in this community*
+- **Dev** (25 connections) — `src/io/Acsi.hpp`
+- **OverlayState** (12 connections) — `src/io/Acsi.hpp`
+- **DiskBase** (5 connections) — `src/io/Acsi.hpp`
+- **Performance** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **.rememberBases()** (4 connections) — `src/io/Acsi.hpp`
+- **vector** (4 connections)
+- **BasePtr** (4 connections)
+- **Overlay** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **string** (2 connections)
+- **FILE** (2 connections)
+- **map** (1 connections)
+- **base** (1 connections) — `src/io/Acsi.hpp`
+- **blockSize** (1 connections) — `src/io/Acsi.hpp`
+- **enabled** (1 connections) — `src/io/Acsi.hpp`
+- **fix** (1 connections) — `src/io/Acsi.hpp`
+- **fp** (1 connections) — `src/io/Acsi.hpp`
+- **hdSize** (1 connections) — `src/io/Acsi.hpp`
+- **lastBlockAddr** (1 connections) — `src/io/Acsi.hpp`
+- **lastError** (1 connections) — `src/io/Acsi.hpp`
+- **mountBase** (1 connections) — `src/io/Acsi.hpp`
+- **origin** (1 connections) — `src/io/Acsi.hpp`
+- **overlay** (1 connections) — `src/io/Acsi.hpp`
+- **overlayWriteBack** (1 connections) — `src/io/Acsi.hpp`
+- **path** (1 connections) — `src/io/Acsi.hpp`
+- **readOnly** (1 connections) — `src/io/Acsi.hpp`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 32](Community_32.md) (23 shared connections)
-- [Community 696](Community_696.md) (23 shared connections)
-- [Community 557](Community_557.md) (12 shared connections)
-- [Community 672](Community_672.md) (11 shared connections)
-- [Community 204](Community_204.md) (5 shared connections)
-- [Community 30](Community_30.md) (3 shared connections)
-- [Community 42](Community_42.md) (3 shared connections)
-- [Community 252](Community_252.md) (3 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 103](Community_103.md) (10 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 191](Community_191.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_server_media.py`
-- `tools/make_gemdos_irq_test.py`
-- `tools/make_mfp_iack_probe.py`
-- `tools/make_net_test.py`
-- `tools/make_netusbee_test.py`
-- `tools/make_reloc_probe.py`
-- `tools/make_sting_test.py`
-- `tools/make_usatan_hd.py`
-- `tools/make_usatan_test.py`
-- `tools/run_nat_sting.py`
-- `tools/run_netusbee_boot.py`
+- `src/io/Acsi.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 248 (95%)
-- INFERRED: 12 (5%)
+- EXTRACTED: 53 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

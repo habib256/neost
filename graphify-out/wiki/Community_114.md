@@ -1,11 +1,12 @@
 # Community 114
 
-> 43 nodes
+> 56 nodes
 
 ## Key Concepts
 
 - **osk_core()** (17 connections) — `tools/run_libretro.py`
 - **osk_typed()** (17 connections) — `tools/run_libretro.py`
+- **state_diff()** (14 connections) — `tools/run_libretro.py`
 - **osk_parts()** (11 connections) — `tools/run_libretro.py`
 - **play()** (10 connections) — `tools/run_libretro.py`
 - **case_osk_runahead()** (8 connections) — `tools/run_libretro.py`
@@ -19,24 +20,23 @@
 - **case_osk_closed_image()** (5 connections) — `tools/run_libretro.py`
 - **case_osk_help_pause()** (5 connections) — `tools/run_libretro.py`
 - **case_osk_media_menu()** (5 connections) — `tools/run_libretro.py`
+- **case_state_audio_phase()** (5 connections) — `tools/run_libretro.py`
+- **case_state_input_edges()** (5 connections) — `tools/run_libretro.py`
+- **case_state_touch_replay()** (5 connections) — `tools/run_libretro.py`
 - **case_keyboard_shared_make()** (4 connections) — `tools/run_libretro.py`
 - **case_mouse_released_after_state()** (4 connections) — `tools/run_libretro.py`
 - **case_osk_layout()** (4 connections) — `tools/run_libretro.py`
 - **show_and_type()** (4 connections) — `tools/run_libretro.py`
 - **case_osk_pointer()** (4 connections) — `tools/run_libretro.py`
 - **case_mouse_held_across_reset()** (3 connections) — `tools/run_libretro.py`
-- **after()** (2 connections) — `tools/run_libretro.py`
-- **block()** (2 connections) — `tools/run_libretro.py`
-- **hold()** (2 connections) — `tools/run_libretro.py`
-- **Un bouton et la touche hôte qui se recouvrent ne tapent qu'un seul caractère.** (1 connections) — `tools/run_libretro.py`
-- *... and 18 more nodes in this community*
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (24 shared connections)
-- [Community 157](Community_157.md) (6 shared connections)
-- [Community 360](Community_360.md) (3 shared connections)
+- [Community 646](Community_646.md) (34 shared connections)
+- [Community 157](Community_157.md) (7 shared connections)
 - [Community 100](Community_100.md) (2 shared connections)
+- [Community 80](Community_80.md) (2 shared connections)
 
 ## Source Files
 
@@ -44,7 +44,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 102 (100%)
+- EXTRACTED: 127 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

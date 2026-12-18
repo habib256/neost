@@ -1,44 +1,49 @@
 # Community 247
 
-> 20 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **undocumented()** (9 connections) — `tools/check_release.py`
-- **readme_errors()** (8 connections) — `tools/check_release.py`
-- **check_release.py** (8 connections) — `tools/check_release.py`
-- **HoleCases** (6 connections) — `tools/check_release_cases.py`
-- **ReadmeCases** (5 connections) — `tools/check_release_cases.py`
-- **main()** (5 connections) — `tools/check_release.py`
-- **check_release_cases.py** (5 connections) — `tools/check_release_cases.py`
-- **.test_longer_number_is_not_a_mention()** (2 connections) — `tools/check_release_cases.py`
-- **.test_mention_outside_the_section_does_not_count()** (2 connections) — `tools/check_release_cases.py`
-- **.test_named_hole_is_documented()** (2 connections) — `tools/check_release_cases.py`
-- **.test_other_hole_is_not_excused_by_the_section()** (2 connections) — `tools/check_release_cases.py`
-- **.test_without_section_every_hole_is_missing()** (2 connections) — `tools/check_release_cases.py`
-- **.test_banner_follows_the_last_release()** (2 connections) — `tools/check_release_cases.py`
-- **.test_missing_notes_and_wrong_date()** (2 connections) — `tools/check_release_cases.py`
-- **.test_no_banner()** (2 connections) — `tools/check_release_cases.py`
-- **.test_stale_banner_is_reported()** (2 connections) — `tools/check_release_cases.py`
-- **parts()** (2 connections) — `tools/check_release.py`
-- **Régressions de check_release.py : un numéro de version sauté doit être NOMMÉ…** (1 connections) — `tools/check_release_cases.py`
-- **Trous de numérotation que la section « Numéros de version sautés » ne nomme…** (1 connections) — `tools/check_release.py`
-- **Écarts du bandeau du README avec la dernière release du CHANGELOG. `date` est…** (1 connections) — `tools/check_release.py`
+- **faune3d.py** (30 connections) — `neostmegademo/faune3d.py`
+- **compile_animal()** (8 connections) — `neostmegademo/faune3d.py`
+- **oriente()** (6 connections) — `neostmegademo/faune3d.py`
+- **sens()** (6 connections) — `neostmegademo/faune3d.py`
+- **donnees()** (5 connections) — `neostmegademo/faune3d.py`
+- **dot()** (5 connections) — `neostmegademo/faune3d.py`
+- **sub()** (5 connections) — `neostmegademo/faune3d.py`
+- **sources()** (4 connections) — `neostmegademo/faune3d.py`
+- **unit()** (4 connections) — `neostmegademo/faune3d.py`
+- **construit()** (3 connections) — `neostmegademo/faune3d.py`
+- **cross()** (3 connections) — `neostmegademo/faune3d.py`
+- **octet()** (3 connections) — `neostmegademo/faune3d.py`
+- **os2()** (3 connections) — `neostmegademo/faune3d.py`
+- **proche()** (3 connections) — `neostmegademo/faune3d.py`
+- **add()** (1 connections) — `neostmegademo/faune3d.py`
+- **directions()** (1 connections) — `neostmegademo/faune3d.py`
+- **Aigle, cheval et papillon en volumes pleins. Seize poses par cycle. Repère du…** (1 connections) — `neostmegademo/faune3d.py`
+- **Ordonner les sommets et noter la normale sortante d'une pose.** (1 connections) — `neostmegademo/faune3d.py`
+- **Permutation pour chaque face, choisie une fois pour toutes les poses.** (1 connections) — `neostmegademo/faune3d.py`
+- **Bloc lu par prepare() dans faune.h : uniquement des octets.** (1 connections) — `neostmegademo/faune3d.py`
+- **Palettes et dégradés au format de l'assembleur.** (1 connections) — `neostmegademo/faune3d.py`
+- **Articulation intermédiaire de deux os de a vers c.** (1 connections) — `neostmegademo/faune3d.py`
 
 ## Relationships
 
-- [Community 672](Community_672.md) (4 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
+- [Community 332](Community_332.md) (7 shared connections)
+- [Community 583](Community_583.md) (7 shared connections)
+- [Community 672](Community_672.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
+- [Community 478](Community_478.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_release.py`
-- `tools/check_release_cases.py`
+- `neostmegademo/faune3d.py`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 56 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

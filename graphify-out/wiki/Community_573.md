@@ -1,14 +1,11 @@
 # Community 573
 
-> 12 nodes
+> 9 nodes
 
 ## Key Concepts
 
 - **Workstation** (10 connections) — `src/Workstation.hpp`
-- **.configure()** (8 connections) — `src/Workstation.hpp`
 - **string** (1 connections)
-- **Machine** (1 connections)
-- **Options** (1 connections)
 - **clipboard** (1 connections) — `src/Workstation.hpp`
 - **ethernet** (1 connections) — `src/Workstation.hpp`
 - **hostfs** (1 connections) — `src/Workstation.hpp`
@@ -20,11 +17,7 @@
 ## Relationships
 
 - [Community 757](Community_757.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
-- [Community 504](Community_504.md) (1 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
@@ -32,8 +25,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 12 (71%)
-- INFERRED: 5 (29%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

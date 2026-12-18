@@ -1,6 +1,6 @@
 # Community 26
 
-> 88 nodes
+> 85 nodes
 
 ## Key Concepts
 
@@ -22,23 +22,23 @@
 - **didAccessBus()** (6 connections) — `extern/moira/Moira/MoiraInterface.h`
 - **Mode** (6 connections)
 - **Ce que NeoST attend du cœur** (6 connections) — `docs/CPU_SWAP_GATE.md`
-- **Instruction garée (coroutine de `runFrame`)** (6 connections) — `docs/CPU_SWAP_GATE.md`
 - **Watchpoints sur adresses normalisées, flux d'instructions strict (2026-11-30, chasse)** (6 connections) — `extern/moira/NEOST_VENDOR.md`
+- **.execute()** (5 connections) — `extern/moira/Moira/Moira.h`
 - **.translate()** (5 connections) — `extern/moira/Moira/Moira.h`
-- **.getIRD()** (5 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::read()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::readAcrossPages()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::writeAcrossPages()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- *... and 63 more nodes in this community*
+- **Moira::writeLongSplit()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- *... and 60 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (52 shared connections)
-- [Community 112](Community_112.md) (16 shared connections)
-- [Community 16](Community_16.md) (10 shared connections)
+- [Community 2](Community_2.md) (51 shared connections)
+- [Community 112](Community_112.md) (13 shared connections)
 - [Community 41](Community_41.md) (10 shared connections)
+- [Community 16](Community_16.md) (9 shared connections)
 - [Community 125](Community_125.md) (9 shared connections)
-- [Community 8](Community_8.md) (6 shared connections)
+- [Community 8](Community_8.md) (8 shared connections)
 - [Community 284](Community_284.md) (6 shared connections)
 - [Community 391](Community_391.md) (5 shared connections)
 - [Community 136](Community_136.md) (5 shared connections)
@@ -58,12 +58,11 @@
 - `extern/moira/Moira/MoiraTypes.h`
 - `extern/moira/NEOST_VENDOR.md`
 - `src/core/Cpu68k.cpp`
-- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 171 (61%)
-- INFERRED: 111 (39%)
+- EXTRACTED: 168 (61%)
+- INFERRED: 106 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

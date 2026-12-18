@@ -4,56 +4,51 @@
 
 ## Key Concepts
 
-- **.firmwareEventTime()** (17 connections) — `src/io/Ikbd.hpp`
-- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
-- **.setJoystick()** (9 connections) — `src/io/Ikbd.hpp`
-- **.trace()** (9 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onRxDeliver()** (9 connections) — `src/io/Ikbd.cpp`
-- **.runMcu()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::onResetResponse()** (6 connections) — `src/io/Ikbd.cpp`
-- **.onLineIdle()** (5 connections) — `src/io/Ikbd.hpp`
-- **.raiseIfReady()** (5 connections) — `src/io/Ikbd.hpp`
-- **.restore()** (5 connections) — `tests/ikbd_held_logic.cpp`
-- **Ikbd::sciFramingError()** (5 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::startAutoSend()** (5 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::mcuLineLow()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::mcuMouse()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **.outputBlocked()** (4 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::receiveMcu()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **.receiveMcu()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::lineFree()** (3 connections) — `src/io/Ikbd.cpp`
-- **kbdTraceEnabled()** (3 connections) — `src/io/Ikbd.cpp`
-- **.mcuDelivered()** (2 connections) — `src/io/Ikbd.hpp`
-- **.onRxDeliver()** (2 connections) — `src/io/Ikbd.hpp`
-- **Held** (1 connections)
+- **LibraryEntry** (17 connections) — `src/gui/MediaPages.cpp`
+- **GameSetup** (11 connections) — `src/gui/MediaPages.hpp`
+- **CompDiskInfo** (10 connections) — `src/io/CompDisks.hpp`
+- **Key** (4 connections) — `src/io/CompDisks.hpp`
+- **string** (3 connections)
+- **optional** (2 connections)
+- **string** (1 connections)
+- **label** (1 connections) — `src/gui/MediaPages.hpp`
+- **machine** (1 connections) — `src/gui/MediaPages.hpp`
+- **mem** (1 connections) — `src/gui/MediaPages.hpp`
+- **compatibility** (1 connections) — `src/gui/MediaPages.cpp`
+- **compilation** (1 connections) — `src/gui/MediaPages.cpp`
+- **key** (1 connections) — `src/gui/MediaPages.cpp`
+- **media** (1 connections) — `src/gui/MediaPages.cpp`
+- **mountedAlias** (1 connections) — `src/gui/MediaPages.cpp`
+- **rel** (1 connections) — `src/gui/MediaPages.cpp`
+- **title** (1 connections) — `src/gui/MediaPages.cpp`
+- **titleKey** (1 connections) — `src/gui/MediaPages.cpp`
+- **letters** (1 connections) — `src/io/CompDisks.hpp`
+- **number** (1 connections) — `src/io/CompDisks.hpp`
+- **games** (1 connections) — `src/io/CompDisks.hpp`
+- **name** (1 connections) — `src/io/CompDisks.hpp`
+- **team** (1 connections) — `src/io/CompDisks.hpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (20 shared connections)
-- [Community 24](Community_24.md) (15 shared connections)
-- [Community 13](Community_13.md) (10 shared connections)
-- [Community 70](Community_70.md) (9 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 373](Community_373.md) (2 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
-- [Community 558](Community_558.md) (2 shared connections)
-- [Community 438](Community_438.md) (2 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
+- [Community 300](Community_300.md) (6 shared connections)
+- [Community 4](Community_4.md) (5 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 720](Community_720.md) (1 shared connections)
+- [Community 212](Community_212.md) (1 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/IkbdMcu.cpp`
-- `tests/ikbd_held_logic.cpp`
+- `src/gui/MediaPages.cpp`
+- `src/gui/MediaPages.hpp`
+- `src/io/CompDisks.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 67 (65%)
-- INFERRED: 36 (35%)
+- EXTRACTED: 41 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

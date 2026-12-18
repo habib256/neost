@@ -1,6 +1,6 @@
 # Community 174
 
-> 56 nodes
+> 60 nodes
 
 ## Key Concepts
 
@@ -17,6 +17,7 @@
 - **main()** (7 connections) — `tools/spectrum512.cpp`
 - **render()** (6 connections) — `src/util/Spectrum512.cpp`
 - **vector** (6 connections)
+- **Random** (5 connections) — `src/util/Spectrum512.cpp`
 - **encodeSpu()** (5 connections) — `src/util/Spectrum512.cpp`
 - **formatTable()** (5 connections) — `src/util/Spectrum512.cpp`
 - **levelColor()** (5 connections) — `src/util/Spectrum512.cpp`
@@ -28,19 +29,19 @@
 - **candidates()** (4 connections) — `src/util/Spectrum512.cpp`
 - **centroids()** (4 connections) — `src/util/Spectrum512.cpp`
 - **decodeSpu()** (4 connections) — `src/util/Spectrum512.cpp`
-- **dist()** (4 connections) — `src/util/Spectrum512.cpp`
-- *... and 31 more nodes in this community*
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (10 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 405](Community_405.md) (13 shared connections)
 - [Community 140](Community_140.md) (1 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/util/Spectrum512.cpp`
 - `src/util/Spectrum512.hpp`
 - `tests/spectrum512_logic.cpp`
@@ -48,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 120 (91%)
-- INFERRED: 12 (9%)
+- EXTRACTED: 123 (90%)
+- INFERRED: 14 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,78 +1,78 @@
 # Community 10
 
-> 285 nodes
+> 266 nodes
 
 ## Key Concepts
 
 - **Machine** (352 connections) — `src/core/Machine.hpp`
 - **Machine.cpp** (118 connections) — `src/core/Machine.cpp`
-- **.hardReset()** (60 connections) — `src/core/Machine.hpp`
-- **.reconfigure()** (52 connections) — `src/core/Machine.hpp`
-- **.restartLostSession_()** (40 connections) — `src/core/Machine.hpp`
+- **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
 - **Machine::Machine()** (26 connections) — `src/core/Machine.cpp`
 - **.stateMatchesSession_()** (24 connections) — `src/core/Machine.hpp`
-- **Machine::onHbl()** (24 connections) — `src/core/Machine.cpp`
 - **Machine::wireCrossbar()** (23 connections) — `src/core/Machine.cpp`
-- **.loadStateBody_()** (22 connections) — `src/core/Machine.hpp`
 - **.loadStateWithMedia()** (21 connections) — `src/core/Machine.hpp`
-- **.parkedInInstruction()** (19 connections) — `src/core/Machine.hpp`
-- **Modèle d'horloge (`Machine::runFrame`)** (19 connections) — `DEV.md`
+- **.appendMediaState_()** (20 connections) — `src/core/Machine.hpp`
+- **.scheduleFrameEvents()** (19 connections) — `src/core/Machine.hpp`
+- **.retargetTimerB()** (18 connections) — `src/core/Machine.hpp`
 - **size_t** (18 connections)
-- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
-- **machineHasDmaScsi()** (14 connections) — `src/core/MachineType.hpp`
+- **.runTo()** (13 connections) — `src/core/Crossbar.hpp`
 - **.setClocks()** (13 connections) — `src/core/Machine.hpp`
 - **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
-- **loadAdoptingWakeState()** (13 connections) — `src/gui/AppLoop.cpp`
-- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
+- **.appendState_()** (12 connections) — `src/core/Machine.hpp`
 - **.stateWithMediaConfig()** (12 connections) — `src/core/Machine.hpp`
-- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
-- **Machine::stepInstruction()** (12 connections) — `src/core/Machine.cpp`
-- **.enabled()** (12 connections) — `src/io/Ne2000.hpp`
+- **Quartz** (11 connections) — `src/core/Pacing.hpp`
 - **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
-- *... and 260 more nodes in this community*
+- **.resolveQuartz()** (11 connections) — `src/core/Machine.hpp`
+- **stateCrc32()** (11 connections) — `src/core/Machine.cpp`
+- **string** (11 connections)
+- **.desktopMouseMove()** (10 connections) — `src/core/Machine.hpp`
+- **.setPrinterFile()** (10 connections) — `src/core/Machine.hpp`
+- **Machine::runFrame()** (10 connections) — `src/core/Machine.cpp`
+- **.cdRomId()** (10 connections) — `src/io/Ncr5380.hpp`
+- *... and 241 more nodes in this community*
 
 ## Relationships
 
-- [Community 13](Community_13.md) (68 shared connections)
-- [Community 292](Community_292.md) (55 shared connections)
-- [Community 303](Community_303.md) (49 shared connections)
-- [Community 9](Community_9.md) (48 shared connections)
-- [Community 541](Community_541.md) (41 shared connections)
-- [Community 628](Community_628.md) (37 shared connections)
-- [Community 27](Community_27.md) (35 shared connections)
-- [Community 233](Community_233.md) (31 shared connections)
-- [Community 5](Community_5.md) (22 shared connections)
-- [Community 6](Community_6.md) (20 shared connections)
-- [Community 592](Community_592.md) (19 shared connections)
-- [Community 40](Community_40.md) (15 shared connections)
+- [Community 233](Community_233.md) (35 shared connections)
+- [Community 292](Community_292.md) (32 shared connections)
+- [Community 6](Community_6.md) (31 shared connections)
+- [Community 51](Community_51.md) (29 shared connections)
+- [Community 182](Community_182.md) (24 shared connections)
+- [Community 20](Community_20.md) (23 shared connections)
+- [Community 183](Community_183.md) (22 shared connections)
+- [Community 27](Community_27.md) (22 shared connections)
+- [Community 541](Community_541.md) (20 shared connections)
+- [Community 505](Community_505.md) (20 shared connections)
+- [Community 49](Community_49.md) (18 shared connections)
+- [Community 371](Community_371.md) (15 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `DEV.md`
-- `docs/CYCLE_ACCURACY.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `extern/moira/Moira/Moira.h`
+- `docs/PERFORMANCE.md`
+- `docs/TT_BRINGUP.md`
 - `src/core/Blitter.hpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
 - `src/core/EmuFiber.cpp`
 - `src/core/EmuFiber.hpp`
+- `src/core/FalconTrace.hpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
-- `src/core/PsgAdcTap.hpp`
-- `src/core/Scheduler.hpp`
+- `src/core/Pacing.hpp`
 - `src/core/Shifter.hpp`
-- `src/core/VideoCounter.cpp`
-- `src/core/VideoGlue.cpp`
+- `src/core/StateArchive.hpp`
+- `src/core/YM2149.hpp`
+- `src/gui/App.cpp`
+- `src/headless/TtLan.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 688 (54%)
-- INFERRED: 579 (46%)
+- EXTRACTED: 647 (61%)
+- INFERRED: 421 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

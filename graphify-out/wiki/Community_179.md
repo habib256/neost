@@ -15,7 +15,7 @@
 - **reportText()** (6 connections) — `src/gui/ChipWindows.cpp`
 - **.attachSsi()** (5 connections) — `src/io/Dsp56001.hpp`
 - **.disassemble()** (5 connections) — `src/io/Dsp56001.hpp`
-- **.resumeFromBreak()** (5 connections) — `src/io/Dsp56001.hpp`
+- **.ssiRxWordStart()** (5 connections) — `src/io/Dsp56001.hpp`
 - **Space** (4 connections) — `src/io/Dsp56001.hpp`
 - **.ssiMatrixDrives()** (4 connections) — `src/io/Dsp56001.hpp`
 - **.ssiNetworkSlots()** (4 connections) — `src/io/Dsp56001.hpp`
@@ -33,16 +33,16 @@
 
 ## Relationships
 
-- [Community 163](Community_163.md) (31 shared connections)
-- [Community 133](Community_133.md) (7 shared connections)
-- [Community 77](Community_77.md) (7 shared connections)
-- [Community 757](Community_757.md) (6 shared connections)
-- [Community 275](Community_275.md) (4 shared connections)
+- [Community 163](Community_163.md) (32 shared connections)
+- [Community 133](Community_133.md) (8 shared connections)
+- [Community 77](Community_77.md) (8 shared connections)
+- [Community 757](Community_757.md) (7 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 275](Community_275.md) (5 shared connections)
 - [Community 128](Community_128.md) (4 shared connections)
-- [Community 94](Community_94.md) (4 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
 - [Community 172](Community_172.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
 - [Community 141](Community_141.md) (2 shared connections)
 - [Community 541](Community_541.md) (2 shared connections)
 
@@ -56,7 +56,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 109 (71%)
+- EXTRACTED: 110 (71%)
 - INFERRED: 44 (29%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,78 +1,78 @@
 # Community 405
 
-> 261 nodes
+> 267 nodes
 
 ## Key Concepts
 
 - **cstdio** (310 connections)
 - **vector** (266 connections)
 - **algorithm** (170 connections)
-- **Bus.cpp** (136 connections) — `src/core/Bus.cpp`
 - **cstring** (124 connections)
 - **Bus.hpp** (111 connections) — `src/core/Bus.hpp`
-- **Machine.hpp** (111 connections) — `src/core/Machine.hpp`
 - **Mfp.hpp** (110 connections) — `src/io/Mfp.hpp`
-- **filesystem** (96 connections)
+- **cstdlib** (77 connections)
 - **Pacing.hpp** (68 connections) — `src/core/Pacing.hpp`
-- **memory** (62 connections)
 - **StateArchive.hpp** (60 connections) — `src/core/StateArchive.hpp`
 - **Scheduler.hpp** (59 connections) — `src/core/Scheduler.hpp`
-- **fstream** (59 connections)
+- **Log.hpp** (58 connections) — `src/util/Log.hpp`
+- **Shifter.cpp** (57 connections) — `src/core/Shifter.cpp`
 - **Scc.hpp** (50 connections) — `src/io/Scc.hpp`
 - **YM2149.hpp** (48 connections) — `src/core/YM2149.hpp`
 - **Fdc.hpp** (48 connections) — `src/io/Fdc.hpp`
 - **Cpu68k.hpp** (38 connections) — `src/core/Cpu68k.hpp`
+- **VideoGlue.cpp** (38 connections) — `src/core/VideoGlue.cpp`
 - **Ikbd.hpp** (37 connections) — `src/io/Ikbd.hpp`
-- **functional** (37 connections)
 - **utility** (37 connections)
+- **Ne2000.cpp** (35 connections) — `src/io/Ne2000.cpp`
+- **YM2149.cpp** (32 connections) — `src/core/YM2149.cpp`
 - **ipf_image_logic.cpp** (28 connections) — `tests/ipf_image_logic.cpp`
 - **NatFeats.cpp** (27 connections) — `src/core/NatFeats.cpp`
-- **IkbdMcu.cpp** (26 connections) — `src/io/IkbdMcu.cpp`
-- **Shifter.hpp** (25 connections) — `src/core/Shifter.hpp`
-- *... and 236 more nodes in this community*
+- **Env.hpp** (27 connections) — `src/util/Env.hpp`
+- **Isp1160.cpp** (25 connections) — `src/io/Isp1160.cpp`
+- *... and 242 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (397 shared connections)
-- [Community 592](Community_592.md) (144 shared connections)
-- [Community 9](Community_9.md) (81 shared connections)
-- [Community 319](Community_319.md) (79 shared connections)
-- [Community 14](Community_14.md) (45 shared connections)
-- [Community 290](Community_290.md) (36 shared connections)
-- [Community 196](Community_196.md) (35 shared connections)
-- [Community 679](Community_679.md) (34 shared connections)
-- [Community 175](Community_175.md) (28 shared connections)
-- [Community 171](Community_171.md) (24 shared connections)
-- [Community 292](Community_292.md) (23 shared connections)
-- [Community 27](Community_27.md) (21 shared connections)
+- [Community 757](Community_757.md) (482 shared connections)
+- [Community 290](Community_290.md) (157 shared connections)
+- [Community 592](Community_592.md) (51 shared connections)
+- [Community 14](Community_14.md) (44 shared connections)
+- [Community 196](Community_196.md) (28 shared connections)
+- [Community 89](Community_89.md) (27 shared connections)
+- [Community 28](Community_28.md) (26 shared connections)
+- [Community 5](Community_5.md) (22 shared connections)
+- [Community 27](Community_27.md) (22 shared connections)
+- [Community 12](Community_12.md) (20 shared connections)
+- [Community 103](Community_103.md) (20 shared connections)
+- [Community 46](Community_46.md) (19 shared connections)
 
 ## Source Files
 
+- `extern/moira/Moira/MoiraCore68000.cpp`
+- `extern/moira/Moira/MoiraCore68010.cpp`
+- `extern/moira/Moira/MoiraCore68020.cpp`
+- `extern/moira/Moira/MoiraCore_cpp.h`
 - `extern/moira/Moira/MoiraDebugger.h`
-- `extern/moira/Moira/MoiraSerialization.h`
+- `src/audio/Audio.cpp`
+- `src/audio/DriveSound.cpp`
+- `src/core/AudioMix.cpp`
 - `src/core/Blitter.hpp`
-- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
+- `src/core/CartDevice.hpp`
 - `src/core/Cpu68k.hpp`
 - `src/core/DmaSound.hpp`
-- `src/core/EmuFiber.hpp`
-- `src/core/Machine.hpp`
-- `src/core/MmuGlue.hpp`
+- `src/core/Framing.cpp`
 - `src/core/NatFeats.cpp`
 - `src/core/NfVdi.hpp`
 - `src/core/Pacing.hpp`
 - `src/core/PsgAdcTap.hpp`
 - `src/core/Scheduler.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/ShifterPixels.hpp`
-- `src/core/StateArchive.hpp`
-- `src/core/YM2149.hpp`
-- `src/headless/YmDump.hpp`
+- `src/core/Shifter.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2827 (99%)
-- INFERRED: 17 (1%)
+- EXTRACTED: 2632 (100%)
+- INFERRED: 9 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---
