@@ -1,28 +1,27 @@
 # Community 861
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Audio::Audio()** (4 connections) — `src/audio/Audio.cpp`
-- **.stop()** (2 connections) — `src/audio/Audio.hpp`
-- **DmaSound** (1 connections)
-- **YM2149** (1 connections)
+- **Source** (6 connections) — `src/core/Crossbar.hpp`
+- **Adc** (1 connections) — `src/core/Crossbar.hpp`
+- **DmaPlay** (1 connections) — `src/core/Crossbar.hpp`
+- **DspXmit** (1 connections) — `src/core/Crossbar.hpp`
+- **ExtIn** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.cpp`
-- `src/audio/Audio.hpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

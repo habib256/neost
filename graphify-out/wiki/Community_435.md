@@ -39,10 +39,10 @@
 - [Community 759](Community_759.md) (3 shared connections)
 - [Community 405](Community_405.md) (3 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 735](Community_735.md) (2 shared connections)
 - [Community 79](Community_79.md) (1 shared connections)
 - [Community 182](Community_182.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
 - [Community 592](Community_592.md) (1 shared connections)
 

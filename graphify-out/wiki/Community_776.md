@@ -4,29 +4,31 @@
 
 ## Key Concepts
 
-- **make_respulse_test.py** (9 connections) — `tools/make_respulse_test.py`
-- **w()** (4 connections) — `tools/make_respulse_test.py`
-- **dbra()** (3 connections) — `tools/make_respulse_test.py`
-- **lea_pc()** (3 connections) — `tools/make_respulse_test.py`
-- **bra_s()** (2 connections) — `tools/make_respulse_test.py`
-- **l()** (2 connections) — `tools/make_respulse_test.py`
-- **label()** (2 connections) — `tools/make_respulse_test.py`
-- **wsum()** (2 connections) — `tools/make_respulse_test.py`
+- **CoreLogLevel** (6 connections) — `src/libretro/LogLevel.hpp`
+- **LogLevel.hpp** (5 connections) — `src/libretro/LogLevel.hpp`
+- **coreLogLevel()** (3 connections) — `src/libretro/LogLevel.hpp`
+- **testLogSink()** (3 connections) — `tests/libretro_frontier_logic.cpp`
+- **Debug** (1 connections) — `src/libretro/LogLevel.hpp`
+- **Error** (1 connections) — `src/libretro/LogLevel.hpp`
+- **Info** (1 connections) — `src/libretro/LogLevel.hpp`
+- **Warn** (1 connections) — `src/libretro/LogLevel.hpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 696](Community_696.md) (4 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_respulse_test.py`
+- `src/libretro/LogLevel.hpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

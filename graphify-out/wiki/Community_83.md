@@ -1,21 +1,20 @@
 # Community 83
 
-> 158 nodes
+> 149 nodes
 
 ## Key Concepts
 
 - **libretro.h** (132 connections) — `src/libretro/libretro.h`
-- **retro_subsystem_rom_info** (8 connections) — `src/libretro/libretro.h`
 - **retro_audio_sample_multi_callback** (5 connections) — `src/libretro/libretro.h`
-- **retro_audio_callback** (5 connections) — `src/libretro/libretro.h`
-- **retro_fastforwarding_override** (5 connections) — `src/libretro/libretro.h`
-- **retro_camera_buffer** (5 connections) — `src/libretro/libretro.h`
-- **retro_vr_hand** (5 connections) — `src/libretro/libretro.h`
+- **retro_frame_time_callback** (5 connections) — `src/libretro/libretro.h`
+- **retro_hw_render_context_negotiation_interface_type** (5 connections) — `src/libretro/libretro.h`
+- **retro_message_type** (5 connections) — `src/libretro/libretro.h`
+- **retro_core_option_v2_category** (4 connections) — `src/libretro/libretro.h`
 - **retro_vfs_volume** (4 connections) — `src/libretro/libretro.h`
-- **retro_device_power** (4 connections) — `src/libretro/libretro.h`
-- **retro_savestate_lifetime** (4 connections) — `src/libretro/libretro.h`
+- **retro_vfs_authorized_location** (4 connections) — `src/libretro/libretro.h`
 - **retro_vr_eye_state** (4 connections) — `src/libretro/libretro.h`
-- **retro_vr_eye** (4 connections) — `src/libretro/libretro.h`
+- **retro_message_target** (4 connections) — `src/libretro/libretro.h`
+- **retro_rumble_effect** (4 connections) — `src/libretro/libretro.h`
 - **retro_vr_reference_space** (4 connections) — `src/libretro/libretro.h`
 - **retro_audio_sample_float_callback** (3 connections) — `src/libretro/libretro.h`
 - **retro_audio_buffer_status_callback** (3 connections) — `src/libretro/libretro.h`
@@ -29,7 +28,8 @@
 - **retro_vr_frame_state** (3 connections) — `src/libretro/libretro.h`
 - **retro_system_timing** (3 connections) — `src/libretro/libretro.h`
 - **retro_message** (3 connections) — `src/libretro/libretro.h`
-- *... and 133 more nodes in this community*
+- **retro_get_proc_address_interface** (3 connections) — `src/libretro/libretro.h`
+- *... and 124 more nodes in this community*
 
 ## Relationships
 
@@ -38,7 +38,7 @@
 - [Community 329](Community_329.md) (2 shared connections)
 - [Community 214](Community_214.md) (2 shared connections)
 - [Community 326](Community_326.md) (2 shared connections)
-- [Community 321](Community_321.md) (1 shared connections)
+- [Community 823](Community_823.md) (1 shared connections)
 - [Community 737](Community_737.md) (1 shared connections)
 - [Community 534](Community_534.md) (1 shared connections)
 - [Community 479](Community_479.md) (1 shared connections)
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 238 (100%)
+- EXTRACTED: 230 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

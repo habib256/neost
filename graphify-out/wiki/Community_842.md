@@ -1,28 +1,30 @@
 # Community 842
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Stop** (6 connections) — `src/core/BreakList.hpp`
-- **index** (1 connections) — `src/core/BreakList.hpp`
-- **known** (1 connections) — `src/core/BreakList.hpp`
-- **reason** (1 connections) — `src/core/BreakList.hpp`
-- **resume** (1 connections) — `src/core/BreakList.hpp`
+- **case_video_formats()** (7 connections) — `tools/run_libretro.py`
+- **_env()** (4 connections) — `tools/run_libretro.py`
+- **_env()** (2 connections) — `tools/run_libretro.py`
+- **frames()** (1 connections) — `tools/run_libretro.py`
+- **_video()** (1 connections) — `tools/run_libretro.py`
+- **Frontends 16 bits : pixels, pas de ligne et clavier virtuel, y compris sans…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BreakList.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

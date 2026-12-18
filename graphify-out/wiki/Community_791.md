@@ -1,30 +1,35 @@
 # Community 791
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **pose()** (5 connections) — `neostmegademo/bestiaire.py`
-- **bestiaire.py** (5 connections) — `neostmegademo/bestiaire.py`
-- **animation()** (2 connections) — `neostmegademo/bestiaire.py`
-- **aile()** (1 connections) — `neostmegademo/bestiaire.py`
-- **cercle()** (1 connections) — `neostmegademo/bestiaire.py`
-- **ligne()** (1 connections) — `neostmegademo/bestiaire.py`
-- **Dessins articulés, 320 points de contour par pose, coordonnées signées.** (1 connections) — `neostmegademo/bestiaire.py`
+- **rtc_long_phase_logic.cpp** (9 connections) — `tests/rtc_long_phase_logic.cpp`
+- **testRtcLongPhase()** (6 connections) — `tests/rtc_long_phase_logic.cpp`
+- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_long_phase_logic.cpp`
+- **rtcAddress()** (2 connections) — `tests/rtc_long_phase_logic.cpp`
+- **Rtc** (1 connections)
+- **clock** (1 connections) — `tests/rtc_long_phase_logic.cpp`
+- **rtc** (1 connections) — `tests/rtc_long_phase_logic.cpp`
 
 ## Relationships
 
-- [Community 327](Community_327.md) (1 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
+- [Community 605](Community_605.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 690](Community_690.md) (1 shared connections)
 
 ## Source Files
 
-- `neostmegademo/bestiaire.py`
+- `tests/rtc_long_phase_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

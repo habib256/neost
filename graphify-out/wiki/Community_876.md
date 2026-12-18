@@ -4,10 +4,10 @@
 
 ## Key Concepts
 
-- **retro_core_option_v2_category** (4 connections) — `src/libretro/libretro.h`
-- **desc** (1 connections) — `src/libretro/libretro.h`
-- **info** (1 connections) — `src/libretro/libretro.h`
-- **key** (1 connections) — `src/libretro/libretro.h`
+- **retro_savestate_lifetime** (4 connections) — `src/libretro/libretro.h`
+- **retro_savestate_release_t** (1 connections)
+- **release** (1 connections) — `src/libretro/libretro.h`
+- **version** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 

@@ -1,9 +1,10 @@
 # Community 836
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
+- **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
 - **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
 - **testGemdosDirectoryEntries()** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
 - **main()** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
@@ -13,8 +14,10 @@
 
 ## Relationships
 
-- [Community 405](Community_405.md) (3 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 - [Community 592](Community_592.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
@@ -22,8 +25,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 8 (89%)
-- INFERRED: 1 (11%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

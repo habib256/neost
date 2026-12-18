@@ -4,27 +4,28 @@
 
 ## Key Concepts
 
-- **Item** (9 connections) — `src/gui/VideoRecorder.hpp`
-- **vector** (1 connections)
-- **frames** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **h** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **pcm** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **px** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **sx** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **sy** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **w** (1 connections) — `src/gui/VideoRecorder.hpp`
+- **Workstation** (10 connections) — `src/Workstation.hpp`
+- **string** (1 connections)
+- **clipboard** (1 connections) — `src/Workstation.hpp`
+- **ethernet** (1 connections) — `src/Workstation.hpp`
+- **hostfs** (1 connections) — `src/Workstation.hpp`
+- **hostfsWrite** (1 connections) — `src/Workstation.hpp`
+- **natfeats** (1 connections) — `src/Workstation.hpp`
+- **nova** (1 connections) — `src/Workstation.hpp`
+- **vdi** (1 connections) — `src/Workstation.hpp`
 
 ## Relationships
 
-- [Community 645](Community_645.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 575](Community_575.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/VideoRecorder.hpp`
+- `src/Workstation.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

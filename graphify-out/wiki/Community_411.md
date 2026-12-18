@@ -1,6 +1,6 @@
 # Community 411
 
-> 63 nodes
+> 59 nodes
 
 ## Key Concepts
 
@@ -20,25 +20,25 @@
 - **.div()** (13 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.infinity()** (13 connections) — `extern/moira/Moira/FPU/MFloat80.h`
 - **zeroRemainder()** (13 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **.fsglmul()** (12 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **.roundToInt()** (12 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.toIeee()** (12 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.invalidOperation()** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.sqrt()** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.toDouble()** (11 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
 - **.toSingle()** (11 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **singleOverflow()** (10 connections) — `extern/moira/Moira/FPU/FPU.cpp`
 - **.fromDouble()** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- *... and 38 more nodes in this community*
+- **.fromFloat()** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.Num()** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [Community 63](Community_63.md) (93 shared connections)
-- [Community 549](Community_549.md) (41 shared connections)
-- [Community 202](Community_202.md) (40 shared connections)
-- [Community 169](Community_169.md) (37 shared connections)
-- [Community 2](Community_2.md) (15 shared connections)
-- [Community 369](Community_369.md) (9 shared connections)
+- [Community 63](Community_63.md) (87 shared connections)
+- [Community 549](Community_549.md) (42 shared connections)
+- [Community 202](Community_202.md) (39 shared connections)
+- [Community 169](Community_169.md) (33 shared connections)
+- [Community 2](Community_2.md) (13 shared connections)
+- [Community 369](Community_369.md) (8 shared connections)
 - [Community 638](Community_638.md) (2 shared connections)
 - [Community 112](Community_112.md) (2 shared connections)
 - [Community 284](Community_284.md) (2 shared connections)
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 252 (61%)
-- INFERRED: 162 (39%)
+- EXTRACTED: 240 (62%)
+- INFERRED: 149 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

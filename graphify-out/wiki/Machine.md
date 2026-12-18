@@ -43,13 +43,13 @@
 - Machine::installSchedulerCallbacks() `EXTRACTED`
 - .restartLostSession_() `EXTRACTED`
 - Machine::onHbl() `EXTRACTED`
-- .stateMatchesSession_() `EXTRACTED`
-- Machine::wireCrossbar() `EXTRACTED`
 - .stepInstruction() `EXTRACTED`
 - .saveState() `EXTRACTED`
-- .loadStateBody_() `EXTRACTED`
+- .stateMatchesSession_() `EXTRACTED`
+- Machine::wireCrossbar() `EXTRACTED`
 - .parkedInInstruction() `EXTRACTED`
 - .loadState() `EXTRACTED`
+- .loadStateBody_() `EXTRACTED`
 - .loadStateWithMedia() `EXTRACTED`
 - .mouseEvent() `EXTRACTED`
 - .appendMediaState_() `EXTRACTED`
@@ -63,9 +63,9 @@
 - MachineType `EXTRACTED`
 - EscpPrinter `EXTRACTED`
 - testTosImageLoad() `INFERRED`
+- runDueFrames() `INFERRED`
 - PortDevices `EXTRACTED`
 - main() `INFERRED`
-- runDueFrames() `INFERRED`
 - CartridgeKey `EXTRACTED`
 - EmuFiber `EXTRACTED`
 - retro_run() `INFERRED`

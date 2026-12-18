@@ -1,6 +1,6 @@
 # Community 134
 
-> 121 nodes
+> 119 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **Guards** (41 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **isize** (25 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **WatchRanges** (18 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.disassembleRange()** (9 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.watchpointMatches()** (9 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.guardNr()** (9 connections) — `extern/moira/Moira/MoiraDebugger.h`
@@ -29,22 +28,23 @@
 - **.logEntryAbs()** (6 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.loggedInstructions()** (6 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.softstopMatches()** (6 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- *... and 96 more nodes in this community*
+- **.isDisabledAt()** (6 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- *... and 94 more nodes in this community*
 
 ## Relationships
 
 - [Community 2](Community_2.md) (36 shared connections)
-- [Community 16](Community_16.md) (10 shared connections)
+- [Community 757](Community_757.md) (10 shared connections)
 - [Community 284](Community_284.md) (7 shared connections)
-- [Community 26](Community_26.md) (5 shared connections)
-- [Community 8](Community_8.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
+- [Community 16](Community_16.md) (5 shared connections)
+- [Community 8](Community_8.md) (5 shared connections)
+- [Community 42](Community_42.md) (3 shared connections)
 - [Community 112](Community_112.md) (2 shared connections)
-- [Community 739](Community_739.md) (2 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 - [Community 434](Community_434.md) (1 shared connections)
 - [Community 391](Community_391.md) (1 shared connections)
 - [Community 549](Community_549.md) (1 shared connections)
-- [Community 109](Community_109.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,7 +56,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 292 (87%)
+- EXTRACTED: 284 (87%)
 - INFERRED: 42 (13%)
 - AMBIGUOUS: 0 (0%)
 

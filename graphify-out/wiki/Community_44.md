@@ -1,6 +1,6 @@
 # Community 44
 
-> 98 nodes
+> 111 nodes
 
 ## Key Concepts
 
@@ -13,6 +13,7 @@
 - **.emit()** (7 connections) — `src/audio/MidiOutHost.hpp`
 - **.sendTo()** (7 connections) — `src/audio/MidiOutHost.hpp`
 - **MidiOutHost::destinations()** (7 connections) — `src/audio/MidiOutHost.cpp`
+- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
 - **.panicTo_()** (6 connections) — `src/audio/MidiOutHost.hpp`
 - **.parse()** (5 connections) — `src/audio/MidiOutHost.hpp`
 - **.reapSysEx_()** (5 connections) — `src/audio/MidiOutHost.hpp`
@@ -25,37 +26,39 @@
 - **displayName()** (5 connections) — `src/audio/MidiOutHost.cpp`
 - **uniqueId()** (5 connections) — `src/audio/MidiOutHost.cpp`
 - **vector** (5 connections)
-- **MidiOutHost::openDestinations()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- **MidiOutHost::openEndpoints()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- **MidiOutHost::openVirtualPort()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- **MidiOutHost::workerLoop()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- *... and 73 more nodes in this community*
+- **Bug hunt sur les travaux du 27-30 août : quatre bugs, quatre correctifs, quatre tests (2026-08-30)** (5 connections) — `CHANGELOG.md`
+- **.closeDestinations()** (4 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiInHost::readerLoop()** (4 connections) — `src/audio/MidiInHost.cpp`
+- *... and 86 more nodes in this community*
 
 ## Relationships
 
-- [Community 575](Community_575.md) (12 shared connections)
 - [Community 105](Community_105.md) (9 shared connections)
-- [Community 541](Community_541.md) (8 shared connections)
 - [Community 767](Community_767.md) (7 shared connections)
-- [Community 93](Community_93.md) (6 shared connections)
-- [Community 86](Community_86.md) (5 shared connections)
-- [Community 220](Community_220.md) (5 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 676](Community_676.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 575](Community_575.md) (7 shared connections)
+- [Community 220](Community_220.md) (6 shared connections)
+- [Community 360](Community_360.md) (5 shared connections)
+- [Community 541](Community_541.md) (5 shared connections)
+- [Community 94](Community_94.md) (4 shared connections)
+- [Community 93](Community_93.md) (4 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `extern/lzma/7zTypes.h`
+- `src/audio/MidiInHost.cpp`
 - `src/audio/MidiOutHost.cpp`
 - `src/audio/MidiOutHost.hpp`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 196 (84%)
-- INFERRED: 37 (16%)
+- EXTRACTED: 207 (82%)
+- INFERRED: 44 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -25,10 +25,11 @@
 
 - [Community 76](Community_76.md) (12 shared connections)
 - [Community 505](Community_505.md) (10 shared connections)
-- [Community 273](Community_273.md) (4 shared connections)
+- [Community 555](Community_555.md) (3 shared connections)
 - [Community 784](Community_784.md) (3 shared connections)
 - [Community 48](Community_48.md) (2 shared connections)
 - [Community 83](Community_83.md) (1 shared connections)
+- [Community 273](Community_273.md) (1 shared connections)
 - [Community 835](Community_835.md) (1 shared connections)
 - [Community 823](Community_823.md) (1 shared connections)
 

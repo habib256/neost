@@ -1,25 +1,26 @@
 # Community 871
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Rgb** (4 connections) — `src/core/HeatMapView.hpp`
-- **b** (1 connections) — `src/core/HeatMapView.hpp`
-- **g** (1 connections) — `src/core/HeatMapView.hpp`
-- **r** (1 connections) — `src/core/HeatMapView.hpp`
+- **retro_fastforwarding_override** (5 connections) — `src/libretro/libretro.h`
+- **fastforward** (1 connections) — `src/libretro/libretro.h`
+- **inhibit_toggle** (1 connections) — `src/libretro/libretro.h`
+- **notification** (1 connections) — `src/libretro/libretro.h`
+- **ratio** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

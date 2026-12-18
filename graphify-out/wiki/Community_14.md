@@ -1,71 +1,62 @@
 # Community 14
 
-> 224 nodes
+> 164 nodes
 
 ## Key Concepts
 
 - **Bus** (342 connections) — `src/core/Bus.hpp`
-- **Shifter::glueSelfTest()** (28 connections) — `src/core/VideoGlue.cpp`
-- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
-- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
-- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
 - **.rdDsp()** (9 connections) — `src/core/Bus.hpp`
-- **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
-- **.aciaOddByteIsChipCycle()** (8 connections) — `src/core/Bus.hpp`
 - **.wrDsp()** (8 connections) — `src/core/Bus.hpp`
-- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
-- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
 - **FalconMonitor** (7 connections) — `src/core/Bus.hpp`
-- **IoBlock** (6 connections) — `src/core/Bus.hpp`
-- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
 - **.wrCrossbar()** (6 connections) — `src/core/Bus.hpp`
 - **.wrVidel()** (6 connections) — `src/core/Bus.hpp`
-- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
-- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
-- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
-- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
-- **.write8()** (6 connections) — `src/core/Shifter.hpp`
 - **.active()** (6 connections) — `src/core/FalconTrace.hpp`
 - **HeatPause** (5 connections) — `src/core/Bus.hpp`
-- **MmioRange** (5 connections) — `src/core/Bus.hpp`
-- **.megaSteCacheable()** (5 connections) — `src/core/Bus.hpp`
-- *... and 199 more nodes in this community*
+- **.wrMsteCtl()** (5 connections) — `src/core/Bus.hpp`
+- **.heatSink()** (5 connections) — `src/core/Bus.hpp`
+- **.megaSteReset()** (5 connections) — `src/core/Bus.hpp`
+- **.renderNova()** (5 connections) — `src/core/Bus.hpp`
+- **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
+- **HeatHostScope** (4 connections) — `src/core/Bus.hpp`
+- **.megaSteCacheFlush()** (4 connections) — `src/core/Bus.hpp`
+- **Bus::falconMonitorType()** (4 connections) — `src/core/Bus.cpp`
+- **.mmuConfNow()** (4 connections) — `src/core/Bus.hpp`
+- **mmuFastLimit_** (4 connections) — `src/core/Bus.hpp`
+- **.setFalcon040()** (4 connections) — `src/core/Bus.hpp`
+- **.setFalconCpu()** (4 connections) — `src/core/Bus.hpp`
+- **.steCartRelocated()** (4 connections) — `src/core/Bus.hpp`
+- **.steCartWindow()** (4 connections) — `src/core/Bus.hpp`
+- **machineIsMega()** (4 connections) — `src/core/MachineType.hpp`
+- **.resetTtSccDma()** (3 connections) — `src/core/Bus.hpp`
+- **.lastVoidWrite()** (3 connections) — `src/core/Bus.hpp`
+- *... and 139 more nodes in this community*
 
 ## Relationships
 
-- [Community 28](Community_28.md) (122 shared connections)
+- [Community 735](Community_735.md) (70 shared connections)
+- [Community 28](Community_28.md) (44 shared connections)
 - [Community 405](Community_405.md) (17 shared connections)
-- [Community 575](Community_575.md) (17 shared connections)
-- [Community 27](Community_27.md) (15 shared connections)
-- [Community 10](Community_10.md) (10 shared connections)
-- [Community 248](Community_248.md) (10 shared connections)
-- [Community 46](Community_46.md) (10 shared connections)
-- [Community 5](Community_5.md) (8 shared connections)
+- [Community 575](Community_575.md) (16 shared connections)
+- [Community 27](Community_27.md) (8 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
+- [Community 555](Community_555.md) (7 shared connections)
 - [Community 133](Community_133.md) (7 shared connections)
-- [Community 273](Community_273.md) (6 shared connections)
-- [Community 419](Community_419.md) (6 shared connections)
-- [Community 541](Community_541.md) (6 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 48](Community_48.md) (6 shared connections)
+- [Community 412](Community_412.md) (5 shared connections)
+- [Community 714](Community_714.md) (5 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `DEV.md`
-- `src/core/BitmapView.cpp`
 - `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/CartDevice.hpp`
 - `src/core/FalconTrace.hpp`
-- `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
-- `src/core/MmuGlue.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/VideoGlue.cpp`
-- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 481 (76%)
-- INFERRED: 148 (24%)
+- EXTRACTED: 384 (84%)
+- INFERRED: 71 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,33 +1,40 @@
 # Community 653
 
-> 7 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
-- **neost_web_parked_frame()** (5 connections) — `src/web/main_web.cpp`
-- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
-- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
-- **touchRight()** (5 connections) — `src/web/main_web.cpp`
-- **neost_touch_buttons()** (4 connections) — `src/web/main_web.cpp`
-- **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
+- **MoiraInfo_cpp.h** (11 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::availabilityMask()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::isAvailable()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::isValidExt()** (5 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **.availabilityMask()** (3 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::getAddrMask()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Mode** (3 connections)
+- **Moira::getCacrMask()** (2 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasCPI()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasExternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasInternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasMMU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (11 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
-- [Community 784](Community_784.md) (1 shared connections)
-- [Community 668](Community_668.md) (1 shared connections)
-- [Community 556](Community_556.md) (1 shared connections)
+- [Community 2](Community_2.md) (8 shared connections)
+- [Community 0](Community_0.md) (3 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraInfo_cpp.h`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 27 (87%)
+- INFERRED: 4 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

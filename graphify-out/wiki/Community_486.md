@@ -1,26 +1,48 @@
 # Community 486
 
-> 4 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_transfer_logic.cpp`
-- **.expect()** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **count** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **WorkstationShutdown** (22 connections) — `src/WorkstationBoot.hpp`
+- **drawStuck()** (9 connections) — `src/gui/WorkstationSession.cpp`
+- **workstationGuestExited()** (9 connections) — `src/gui/WorkstationSession.cpp`
+- **.stuck()** (4 connections) — `src/WorkstationBoot.hpp`
+- **.cancel()** (3 connections) — `src/WorkstationBoot.hpp`
+- **.keepWaiting()** (3 connections) — `src/WorkstationBoot.hpp`
+- **.stop()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.start()** (2 connections) — `src/WorkstationBoot.hpp`
+- **.beforeFrame()** (1 connections) — `src/WorkstationBoot.hpp`
+- **.seconds()** (1 connections) — `src/WorkstationBoot.hpp`
+- **drawn_** (1 connections) — `src/WorkstationBoot.hpp`
+- **drawnBefore_** (1 connections) — `src/WorkstationBoot.hpp`
+- **first_** (1 connections) — `src/WorkstationBoot.hpp`
+- **frame_** (1 connections) — `src/WorkstationBoot.hpp`
+- **kAlertSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **kAnswerSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **kSettleSeconds** (1 connections) — `src/WorkstationBoot.hpp`
+- **quiet_** (1 connections) — `src/WorkstationBoot.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 613](Community_613.md) (8 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 377](Community_377.md) (2 shared connections)
+- [Community 783](Community_783.md) (1 shared connections)
+- [Community 437](Community_437.md) (1 shared connections)
+- [Community 720](Community_720.md) (1 shared connections)
+- [Community 890](Community_890.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_transfer_logic.cpp`
+- `src/WorkstationBoot.hpp`
+- `src/gui/WorkstationSession.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (73%)
+- INFERRED: 11 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

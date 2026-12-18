@@ -1,56 +1,50 @@
 # Community 333
 
-> 42 nodes
+> 43 nodes
 
 ## Key Concepts
 
-- **Action** (17 connections) — `src/gui/DebuggerKeys.hpp`
-- **debugger_logic.cpp** (13 connections) — `tests/debugger_logic.cpp`
+- **Action** (19 connections) — `src/gui/DebuggerKeys.hpp`
+- **Key** (15 connections) — `src/gui/DebuggerKeys.hpp`
 - **DebuggerKeys.hpp** (11 connections) — `src/gui/DebuggerKeys.hpp`
-- **BeamPos.hpp** (10 connections) — `src/core/BeamPos.hpp`
-- **BeamZone** (7 connections) — `src/core/BeamPos.hpp`
-- **testDebuggerLogic()** (6 connections) — `tests/debugger_logic.cpp`
 - **Mods** (5 connections) — `src/gui/DebuggerKeys.hpp`
 - **actionFor()** (5 connections) — `src/gui/DebuggerKeys.hpp`
 - **Binding** (4 connections) — `src/gui/DebuggerKeys.hpp`
-- **check()** (4 connections) — `tests/debugger_logic.cpp`
-- **testKeys()** (4 connections) — `tests/debugger_logic.cpp`
-- **beamZone()** (3 connections) — `src/core/BeamPos.hpp`
 - **bindings()** (3 connections) — `src/gui/DebuggerKeys.hpp`
-- **testMachineBeam()** (3 connections) — `tests/debugger_logic.cpp`
-- **testZones()** (3 connections) — `tests/debugger_logic.cpp`
-- **beamZoneName()** (2 connections) — `src/core/BeamPos.hpp`
 - **keysFor()** (2 connections) — `src/gui/DebuggerKeys.hpp`
-- **composeInProgress()** (1 connections) — `src/core/BeamPos.hpp`
 - **size_t** (1 connections)
-- **Display** (1 connections) — `src/core/BeamPos.hpp`
-- **Horizontal** (1 connections) — `src/core/BeamPos.hpp`
-- **Unknown** (1 connections) — `src/core/BeamPos.hpp`
-- **Vertical** (1 connections) — `src/core/BeamPos.hpp`
+- **Assemble** (1 connections) — `src/gui/DebuggerKeys.hpp`
 - **BackToPc** (1 connections) — `src/gui/DebuggerKeys.hpp`
 - **Caller** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- *... and 17 more nodes in this community*
+- **CursorDown** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **CursorUp** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Follow** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **FollowBack** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **GoTo** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **None** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **PageDown** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **PageUp** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **RunToCursor** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **StepBack** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **StepInto** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **StepOut** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **StepOver** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (8 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 165](Community_165.md) (2 shared connections)
-- [Community 690](Community_690.md) (2 shared connections)
-- [Community 739](Community_739.md) (2 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamPos.hpp`
 - `src/gui/DebuggerKeys.hpp`
-- `tests/debugger_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 70 (96%)
-- INFERRED: 3 (4%)
+- EXTRACTED: 51 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

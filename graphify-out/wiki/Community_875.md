@@ -4,28 +4,23 @@
 
 ## Key Concepts
 
-- **VideoRecorder::run()** (9 connections) — `src/gui/VideoRecorder.cpp`
-- **.audio()** (6 connections) — `src/util/AviWriter.hpp`
-- **.isOpen()** (3 connections) — `src/util/AviWriter.hpp`
-- **.bytes()** (2 connections) — `src/util/AviWriter.hpp`
+- **Pour le TT et le Falcon, le débit mémoire est le seul juge du fer** (4 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **CENTEK, GemBench et les notes de crossbar.c** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **CoreMark de Christian Zietz, le plus facile à lancer** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **NemBench 2.1, le plus riche** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
 
 ## Relationships
 
-- [Community 325](Community_325.md) (5 shared connections)
-- [Community 755](Community_755.md) (3 shared connections)
-- [Community 645](Community_645.md) (2 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 400](Community_400.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/VideoRecorder.cpp`
-- `src/util/AviWriter.hpp`
+- `docs/archive/recherche-2026-12-10/rapport.md`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (50%)
-- INFERRED: 8 (50%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

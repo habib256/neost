@@ -1,25 +1,28 @@
 # Community 863
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
-- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
-- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
-- **saved** (1 connections) — `src/core/Bus.cpp`
+- **Then** (7 connections) — `src/gui/App.hpp`
+- **Model** (1 connections) — `src/gui/App.hpp`
+- **None** (1 connections) — `src/gui/App.hpp`
+- **Quit** (1 connections) — `src/gui/App.hpp`
+- **Stay** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 437](Community_437.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 613](Community_613.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,28 +1,26 @@
 # Community 862
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **FrameMixBuffers** (7 connections) — `src/core/AudioMix.hpp`
-- **vector** (1 connections)
-- **st** (1 connections) — `src/core/AudioMix.hpp`
-- **ym** (1 connections) — `src/core/AudioMix.hpp`
+- **Kind** (5 connections) — `src/core/HeatMap.hpp`
+- **Exec** (1 connections) — `src/core/HeatMap.hpp`
+- **Master** (1 connections) — `src/core/HeatMap.hpp`
+- **Read** (1 connections) — `src/core/HeatMap.hpp`
+- **Write** (1 connections) — `src/core/HeatMap.hpp`
 
 ## Relationships
 
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/AudioMix.hpp`
+- `src/core/HeatMap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

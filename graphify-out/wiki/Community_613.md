@@ -1,42 +1,45 @@
 # Community 613
 
-> 18 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Entry** (12 connections) — `src/core/BreakList.hpp`
-- **Condition** (8 connections) — `src/core/BreakList.hpp`
-- **Kind** (7 connections) — `src/core/BreakList.hpp`
-- **on** (1 connections) — `src/core/BreakList.hpp`
-- **op** (1 connections) — `src/core/BreakList.hpp`
-- **reg** (1 connections) — `src/core/BreakList.hpp`
-- **value** (1 connections) — `src/core/BreakList.hpp`
-- **enabled** (1 connections) — `src/core/BreakList.hpp`
-- **hi** (1 connections) — `src/core/BreakList.hpp`
-- **hits** (1 connections) — `src/core/BreakList.hpp`
-- **kind** (1 connections) — `src/core/BreakList.hpp`
-- **lo** (1 connections) — `src/core/BreakList.hpp`
-- **pass** (1 connections) — `src/core/BreakList.hpp`
-- **Access** (1 connections) — `src/core/BreakList.hpp`
-- **Exec** (1 connections) — `src/core/BreakList.hpp`
-- **Read** (1 connections) — `src/core/BreakList.hpp`
-- **ReadWrite** (1 connections) — `src/core/BreakList.hpp`
-- **Write** (1 connections) — `src/core/BreakList.hpp`
+- **App** (15 connections)
+- **drawWorkstationSession()** (9 connections) — `src/gui/WorkstationSession.cpp`
+- **carryOn()** (7 connections) — `src/gui/WorkstationSession.cpp`
+- **drawQuestion()** (7 connections) — `src/gui/WorkstationSession.cpp`
+- **screenAnchor()** (6 connections) — `src/gui/WorkstationSession.cpp`
+- **.active()** (5 connections) — `src/WorkstationBoot.hpp`
+- **drawHelp()** (5 connections) — `src/gui/WorkstationSession.cpp`
+- **drawPoweredOff()** (5 connections) — `src/gui/WorkstationSession.cpp`
+- **drawShutdownBanner()** (4 connections) — `src/gui/WorkstationSession.cpp`
+- **workstationHoldModelChange()** (4 connections) — `src/gui/WorkstationSession.cpp`
+- **.afterFrame()** (3 connections) — `src/WorkstationBoot.hpp`
+- **workstationBeforeFrame()** (3 connections) — `src/gui/WorkstationSession.cpp`
+- **ImVec2** (1 connections)
 
 ## Relationships
 
-- [Community 186](Community_186.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 112](Community_112.md) (1 shared connections)
+- [Community 757](Community_757.md) (9 shared connections)
+- [Community 486](Community_486.md) (8 shared connections)
+- [Community 377](Community_377.md) (6 shared connections)
+- [Community 1](Community_1.md) (5 shared connections)
+- [Community 863](Community_863.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 575](Community_575.md) (1 shared connections)
+- [Community 890](Community_890.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BreakList.hpp`
+- `src/WorkstationBoot.hpp`
+- `src/gui/WorkstationSession.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 43 (80%)
+- INFERRED: 11 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

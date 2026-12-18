@@ -1,38 +1,38 @@
 # Community 734
 
-> 11 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
-- **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
-- **.frame()** (4 connections) — `src/net/NatBackend.cpp`
-- **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
-- **.qname()** (3 connections) — `src/net/NatBackend.cpp`
-- **string** (3 connections)
-- **.rd16()** (2 connections) — `src/net/NatBackend.cpp`
-- **map** (1 connections)
-- **time_point** (1 connections)
-- **asked** (1 connections) — `src/net/NatBackend.cpp`
-- **on** (1 connections) — `src/net/NatBackend.cpp`
+- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
+- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
+- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.rom3Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.rom4Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.udsCycle()** (1 connections) — `src/core/CartDevice.hpp`
+- **.wantsUds()** (1 connections) — `src/core/CartDevice.hpp`
+- **.~CartDevice()** (1 connections) — `src/core/CartDevice.hpp`
 
 ## Relationships
 
-- [Community 706](Community_706.md) (3 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
-- [Community 711](Community_711.md) (1 shared connections)
-- [Community 575](Community_575.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 100](Community_100.md) (3 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.cpp`
-- `src/net/NatBackend.hpp`
+- `src/core/Bus.hpp`
+- `src/core/CartDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (70%)
+- INFERRED: 7 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

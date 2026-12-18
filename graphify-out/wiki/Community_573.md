@@ -1,58 +1,42 @@
 # Community 573
 
-> 20 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **.produceFrame()** (26 connections) — `src/audio/Audio.hpp`
-- **AudioPacer** (15 connections) — `src/core/Pacing.hpp`
-- **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
-- **.nominalSamplesForFrame()** (4 connections) — `src/core/Pacing.hpp`
-- **A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)** (4 connections) — `CHANGELOG.md`
-- **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
-- **Le synthé GM intégré cesse d'être un privilège macOS (2026-08-30)** (3 connections) — `CHANGELOG.md`
-- **.portKindName()** (2 connections) — `src/audio/MidiOutHost.hpp`
-- **.setGain()** (2 connections) — `src/audio/GmSynth.hpp`
-- **.setGain()** (2 connections) — `src/audio/Mt32Synth.hpp`
-- **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
-- **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
-- **dmaGate_** (2 connections) — `src/audio/Audio.hpp`
-- **falconSource_** (2 connections) — `src/audio/Audio.hpp`
-- **tap_** (2 connections) — `src/audio/Audio.hpp`
-- **Son de la démo WASM : les samples redeviennent audibles (2026-08-11)** (2 connections) — `CHANGELOG.md`
-- **.carry()** (1 connections) — `src/core/Pacing.hpp`
-- **kMaxAdjust** (1 connections) — `src/core/Pacing.hpp`
-- **kServoDivisor** (1 connections) — `src/core/Pacing.hpp`
-- **volSmooth_** (1 connections) — `src/core/Pacing.hpp`
+- **makeDisk()** (9 connections) — `src/util/SpectrumDisk.cpp`
+- **SpectrumDisk.cpp** (8 connections) — `src/util/SpectrumDisk.cpp`
+- **make_disk.cpp** (5 connections) — `tools/paint512/make_disk.cpp`
+- **SpectrumDisk.hpp** (4 connections) — `src/util/SpectrumDisk.hpp`
+- **clusterOffset()** (3 connections) — `src/util/SpectrumDisk.cpp`
+- **putLe16()** (3 connections) — `src/util/SpectrumDisk.cpp`
+- **setEntry()** (3 connections) — `src/util/SpectrumDisk.cpp`
+- **main()** (3 connections) — `tools/paint512/make_disk.cpp`
+- **setFat()** (2 connections) — `src/util/SpectrumDisk.cpp`
+- **iostream** (2 connections)
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **Picture** (1 connections)
 
 ## Relationships
 
-- [Community 509](Community_509.md) (7 shared connections)
-- [Community 94](Community_94.md) (5 shared connections)
-- [Community 360](Community_360.md) (3 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 466](Community_466.md) (2 shared connections)
-- [Community 597](Community_597.md) (2 shared connections)
-- [Community 575](Community_575.md) (2 shared connections)
-- [Community 98](Community_98.md) (2 shared connections)
-- [Community 281](Community_281.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
+- [Community 797](Community_797.md) (1 shared connections)
+- [Community 693](Community_693.md) (1 shared connections)
+- [Community 185](Community_185.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/audio/Audio.hpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/audio/Mt32Synth.hpp`
-- `src/core/Pacing.hpp`
+- `src/util/SpectrumDisk.cpp`
+- `src/util/SpectrumDisk.hpp`
+- `tools/paint512/make_disk.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (45%)
-- INFERRED: 33 (55%)
+- EXTRACTED: 24 (89%)
+- INFERRED: 3 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

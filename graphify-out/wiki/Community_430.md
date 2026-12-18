@@ -1,15 +1,17 @@
 # Community 430
 
-> 41 nodes
+> 43 nodes
 
 ## Key Concepts
 
+- **gemdos_content_logic.cpp** (24 connections) — `tests/gemdos_content_logic.cpp`
 - **Rig** (23 connections) — `tests/gemdos_content_logic.cpp`
 - **.call()** (19 connections) — `tests/gemdos_content_logic.cpp`
 - **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
 - **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
 - **string** (11 connections)
 - **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
+- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
 - **.w()** (9 connections) — `tests/gemdos_content_logic.cpp`
 - **.l()** (9 connections) — `tests/gemdos_content_logic.cpp`
 - **.write()** (9 connections) — `tests/gemdos_content_logic.cpp`
@@ -27,20 +29,20 @@
 - **.load()** (6 connections) — `tests/gemdos_content_logic.cpp`
 - **.save()** (6 connections) — `tests/gemdos_content_logic.cpp`
 - **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.close()** (5 connections) — `tests/gemdos_content_logic.cpp`
-- *... and 16 more nodes in this community*
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 739](Community_739.md) (11 shared connections)
-- [Community 20](Community_20.md) (8 shared connections)
-- [Community 410](Community_410.md) (4 shared connections)
-- [Community 28](Community_28.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 20](Community_20.md) (10 shared connections)
+- [Community 405](Community_405.md) (7 shared connections)
+- [Community 410](Community_410.md) (5 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
 - [Community 592](Community_592.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 130 (91%)
-- INFERRED: 13 (9%)
+- EXTRACTED: 143 (89%)
+- INFERRED: 18 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

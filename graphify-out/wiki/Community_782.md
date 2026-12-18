@@ -19,12 +19,12 @@
 - [Community 77](Community_77.md) (1 shared connections)
 - [Community 179](Community_179.md) (1 shared connections)
 - [Community 163](Community_163.md) (1 shared connections)
-- [Community 95](Community_95.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
 - [Community 462](Community_462.md) (1 shared connections)
 - [Community 64](Community_64.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
 
 ## Source Files
 

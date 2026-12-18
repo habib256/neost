@@ -33,14 +33,13 @@
 
 ## Relationships
 
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
 - [Community 273](Community_273.md) (1 shared connections)
 - [Community 185](Community_185.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
 - [Community 592](Community_592.md) (1 shared connections)
-- [Community 739](Community_739.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 - [Community 416](Community_416.md) (1 shared connections)
 
 ## Source Files

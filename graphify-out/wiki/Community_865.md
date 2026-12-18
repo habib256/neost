@@ -1,25 +1,26 @@
 # Community 865
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **HeatAccess** (7 connections) — `src/core/Cpu68k.hpp`
-- **Data** (1 connections) — `src/core/Cpu68k.hpp`
-- **Fetch** (1 connections) — `src/core/Cpu68k.hpp`
-- **Outside** (1 connections) — `src/core/Cpu68k.hpp`
+- **** (5 connections) — `src/io/Ikbd.cpp`
+- **ACIA_IRQ** (1 connections) — `src/io/Ikbd.cpp`
+- **ACIA_OVRN** (1 connections) — `src/io/Ikbd.cpp`
+- **ACIA_RDRF** (1 connections) — `src/io/Ikbd.cpp`
+- **ACIA_TDRE** (1 connections) — `src/io/Ikbd.cpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `src/io/Ikbd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

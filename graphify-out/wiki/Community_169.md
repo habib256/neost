@@ -1,6 +1,6 @@
 # Community 169
 
-> 59 nodes
+> 58 nodes
 
 ## Key Concepts
 
@@ -29,14 +29,14 @@
 - **FpuEnv::tanh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 - **FpuEnv::tentox()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 - **FpuEnv::twotox()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- *... and 34 more nodes in this community*
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
 - [Community 202](Community_202.md) (58 shared connections)
-- [Community 63](Community_63.md) (46 shared connections)
-- [Community 411](Community_411.md) (37 shared connections)
-- [Community 549](Community_549.md) (9 shared connections)
+- [Community 63](Community_63.md) (49 shared connections)
+- [Community 411](Community_411.md) (33 shared connections)
+- [Community 549](Community_549.md) (10 shared connections)
 - [Community 284](Community_284.md) (2 shared connections)
 - [Community 638](Community_638.md) (2 shared connections)
 - [Community 215](Community_215.md) (2 shared connections)
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 195 (88%)
-- INFERRED: 26 (12%)
+- EXTRACTED: 195 (89%)
+- INFERRED: 25 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

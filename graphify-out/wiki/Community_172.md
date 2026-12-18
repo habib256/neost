@@ -8,7 +8,7 @@
 - **Out** (22 connections) — `src/core/DebugReport.cpp`
 - **report()** (19 connections) — `src/core/DebugReport.cpp`
 - **Machine** (17 connections)
-- **dspView()** (16 connections) — `src/core/DebugReport.cpp`
+- **videlView()** (11 connections) — `src/core/DebugReport.cpp`
 - **ideView()** (10 connections) — `src/core/DebugReport.cpp`
 - **mmuView()** (10 connections) — `src/core/DebugReport.cpp`
 - **rtcView()** (10 connections) — `src/core/DebugReport.cpp`
@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Community 163](Community_163.md) (7 shared connections)
-- [Community 541](Community_541.md) (6 shared connections)
-- [Community 133](Community_133.md) (5 shared connections)
-- [Community 575](Community_575.md) (5 shared connections)
-- [Community 464](Community_464.md) (4 shared connections)
-- [Community 357](Community_357.md) (4 shared connections)
+- [Community 575](Community_575.md) (13 shared connections)
+- [Community 268](Community_268.md) (5 shared connections)
+- [Community 133](Community_133.md) (4 shared connections)
+- [Community 179](Community_179.md) (4 shared connections)
 - [Community 64](Community_64.md) (4 shared connections)
 - [Community 85](Community_85.md) (4 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 179](Community_179.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 357](Community_357.md) (2 shared connections)
+- [Community 170](Community_170.md) (2 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 121 (72%)
-- INFERRED: 47 (28%)
+- EXTRACTED: 121 (74%)
+- INFERRED: 42 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

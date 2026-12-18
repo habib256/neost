@@ -1,51 +1,41 @@
 # Community 526
 
-> 23 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **run_fat32.py** (25 connections) — `tools/run_fat32.py`
-- **main()** (11 connections) — `tools/run_fat32.py`
-- **test_program()** (9 connections) — `tools/run_fat32.py`
-- **build_disk()** (7 connections) — `tools/run_fat32.py`
-- **mtools()** (7 connections) — `tools/run_fat32.py`
-- **driver()** (6 connections) — `tools/run_fat32.py`
-- **fsck()** (5 connections) — `tools/run_fat32.py`
-- **prg()** (5 connections) — `tools/run_fat32.py`
-- **run()** (4 connections) — `tools/run_fat32.py`
-- **skip()** (4 connections) — `tools/run_fat32.py`
-- **child_program()** (3 connections) — `tools/run_fat32.py`
-- **mbr()** (3 connections) — `tools/run_fat32.py`
-- **put()** (3 connections) — `tools/run_fat32.py`
-- **read_back()** (3 connections) — `tools/run_fat32.py`
-- **string()** (3 connections) — `tools/run_fat32.py`
-- **path()** (2 connections) — `tools/run_fat32.py`
-- **say()** (2 connections) — `tools/run_fat32.py`
-- **check()** (1 connections) — `tools/run_fat32.py`
-- **PRG sans relocation : le code n'adresse que relativement au PC.** (1 connections) — `tools/run_fat32.py`
-- **Pilote FAT32 de TOS (Anders Granlund) sous EmuTOS, sur disque ACSI, SCSI et…** (1 connections) — `tools/run_fat32.py`
-- **Compte rendu de FAT32TST.PRG, lu dans C:\\RESULT.TXT : (étape, d0) ou None.** (1 connections) — `tools/run_fat32.py`
-- **Contrôle du volume FAT32 extrait : fsck_msdos (macOS) ou fsck.fat (Linux).** (1 connections) — `tools/run_fat32.py`
-- **FAT32.PRG à l'épingle : fichier donné, cache de build/, sinon téléchargement.** (1 connections) — `tools/run_fat32.py`
+- **Column** (17 connections) — `src/core/HeatMapView.hpp`
+- **Segment** (11 connections) — `src/core/HeatMapView.hpp`
+- **.ram()** (1 connections) — `src/core/HeatMapView.hpp`
+- **rowCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **rows** (1 connections) — `src/core/HeatMapView.hpp`
+- **seg** (1 connections) — `src/core/HeatMapView.hpp`
+- **segs** (1 connections) — `src/core/HeatMapView.hpp`
+- **shelf** (1 connections) — `src/core/HeatMapView.hpp`
+- **x** (1 connections) — `src/core/HeatMapView.hpp`
+- **y** (1 connections) — `src/core/HeatMapView.hpp`
+- **cells** (1 connections) — `src/core/HeatMapView.hpp`
+- **firstCell** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **row0** (1 connections) — `src/core/HeatMapView.hpp`
+- **rows** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 49](Community_49.md) (5 shared connections)
-- [Community 672](Community_672.md) (5 shared connections)
-- [Community 696](Community_696.md) (4 shared connections)
-- [Community 23](Community_23.md) (4 shared connections)
-- [Community 252](Community_252.md) (3 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
+- [Community 745](Community_745.md) (7 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 674](Community_674.md) (2 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_fat32.py`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 65 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 27 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

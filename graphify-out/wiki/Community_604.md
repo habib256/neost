@@ -1,12 +1,11 @@
 # Community 604
 
-> 20 nodes
+> 18 nodes
 
 ## Key Concepts
 
 - **DebuggerUi** (22 connections) — `src/gui/App.hpp`
-- **recordStop()** (3 connections) — `src/gui/DebugWindows.cpp`
-- **array** (1 connections)
+- **array** (2 connections)
 - **centerReq** (1 connections) — `src/gui/App.hpp`
 - **focusFrames** (1 connections) — `src/gui/App.hpp`
 - **focusGoto** (1 connections) — `src/gui/App.hpp`
@@ -23,24 +22,22 @@
 - **view** (1 connections) — `src/gui/App.hpp`
 - **wasPaused** (1 connections) — `src/gui/App.hpp`
 - **wheelRest** (1 connections) — `src/gui/App.hpp`
-- **View** (1 connections)
 
 ## Relationships
 
+- [Community 1](Community_1.md) (2 shared connections)
+- [Community 700](Community_700.md) (1 shared connections)
 - [Community 587](Community_587.md) (1 shared connections)
 - [Community 167](Community_167.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/App.hpp`
-- `src/gui/DebugWindows.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (100%)
+- EXTRACTED: 23 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

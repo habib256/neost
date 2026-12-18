@@ -1,18 +1,18 @@
 # Community 71
 
-> 121 nodes
+> 139 nodes
 
 ## Key Concepts
 
 - **Blitter** (57 connections) — `src/core/Blitter.hpp`
 - **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
-- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
+- **Divergences NeoST ↔ Hatari — inventaire par sous-système** (21 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.reset()** (14 connections) — `src/core/Blitter.hpp`
 - **.Rig()** (14 connections) — `tests/blitter_rmw_logic.cpp`
 - **Refermés** (14 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.billCycles()** (13 connections) — `src/core/Blitter.hpp`
-- **Cartographie Hatari ↔ NeoST — audit de correspondance** (13 connections) — `docs/HATARI_MAPPING.md`
 - **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
+- **.MegaSteRig()** (12 connections) — `tests/blitter_rmw_logic.cpp`
 - **.onSlice()** (11 connections) — `src/core/Blitter.hpp`
 - **.write8()** (10 connections) — `src/core/Blitter.hpp`
 - **.setBlitterLine()** (10 connections) — `src/io/Mfp.hpp`
@@ -29,22 +29,22 @@
 - **.write32()** (8 connections) — `src/core/Blitter.hpp`
 - **Blitter::onSlice()** (8 connections) — `src/core/Blitter.cpp`
 - **Écarts voulus — ne pas réaligner** (8 connections) — `docs/HATARI_DIVERGENCES.md`
-- *... and 96 more nodes in this community*
+- *... and 114 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (28 shared connections)
-- [Community 605](Community_605.md) (18 shared connections)
-- [Community 6](Community_6.md) (15 shared connections)
-- [Community 27](Community_27.md) (15 shared connections)
-- [Community 95](Community_95.md) (12 shared connections)
-- [Community 592](Community_592.md) (8 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 28](Community_28.md) (6 shared connections)
-- [Community 20](Community_20.md) (6 shared connections)
-- [Community 419](Community_419.md) (5 shared connections)
+- [Community 405](Community_405.md) (26 shared connections)
+- [Community 6](Community_6.md) (19 shared connections)
+- [Community 27](Community_27.md) (16 shared connections)
+- [Community 592](Community_592.md) (9 shared connections)
+- [Community 20](Community_20.md) (9 shared connections)
+- [Community 605](Community_605.md) (9 shared connections)
+- [Community 7](Community_7.md) (6 shared connections)
+- [Community 419](Community_419.md) (6 shared connections)
+- [Community 292](Community_292.md) (5 shared connections)
+- [Community 664](Community_664.md) (5 shared connections)
 - [Community 130](Community_130.md) (5 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
 
 ## Source Files
 
@@ -53,6 +53,7 @@
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/HATARI_MAPPING.md`
 - `docs/IMPLEMENTED.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 - `src/core/Blitter.cpp`
 - `src/core/Blitter.hpp`
 - `src/core/Bus.hpp`
@@ -61,14 +62,14 @@
 - `src/core/Machine.hpp`
 - `src/core/Scheduler.hpp`
 - `src/io/Mfp.hpp`
-- `tests/blitter_reset_retention_logic.cpp`
+- `src/io/Scu.hpp`
 - `tests/blitter_rmw_logic.cpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 199 (52%)
-- INFERRED: 185 (48%)
+- EXTRACTED: 208 (54%)
+- INFERRED: 180 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

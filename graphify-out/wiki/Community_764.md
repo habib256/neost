@@ -1,6 +1,6 @@
 # Community 764
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **.blitTexFullscreen()** (5 connections) — `src/gui/StScreenView.hpp`
 - **.drawFullscreen()** (2 connections) — `src/gui/StScreenView.hpp`
 - **.init()** (2 connections) — `src/gui/StScreenView.hpp`
+- **.update()** (2 connections) — `src/gui/StScreenView.hpp`
 - **GLuint** (2 connections)
 - **h** (1 connections) — `src/gui/StScreenView.hpp`
 - **sx** (1 connections) — `src/gui/StScreenView.hpp`
@@ -28,8 +29,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 14 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 14 (82%)
+- INFERRED: 3 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

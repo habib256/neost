@@ -1,29 +1,31 @@
 # Community 700
 
-> 8 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **7zBuf.c** (5 connections) — `extern/lzma/7zBuf.c`
-- **7zBuf.h** (4 connections) — `extern/lzma/7zBuf.h`
-- **Buf_Create()** (3 connections) — `extern/lzma/7zBuf.c`
-- **Buf_Free()** (3 connections) — `extern/lzma/7zBuf.c`
-- **CBuf** (3 connections)
-- **Buf_Init()** (2 connections) — `extern/lzma/7zBuf.c`
-- **typedef()** (2 connections) — `extern/lzma/7zBuf.h`
-- **EXTERN_C_BEGIN** (1 connections)
+- **ExtraView** (13 connections) — `src/gui/App.hpp`
+- **View** (2 connections)
+- **addr** (1 connections) — `src/gui/App.hpp`
+- **addrBuf** (1 connections) — `src/gui/App.hpp`
+- **error** (1 connections) — `src/gui/App.hpp`
+- **follow** (1 connections) — `src/gui/App.hpp`
+- **lastFollow** (1 connections) — `src/gui/App.hpp`
+- **memo** (1 connections) — `src/gui/App.hpp`
+- **view** (1 connections) — `src/gui/App.hpp`
+- **wheelRest** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 74](Community_74.md) (2 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
-- [Community 285](Community_285.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 604](Community_604.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zBuf.c`
-- `extern/lzma/7zBuf.h`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 

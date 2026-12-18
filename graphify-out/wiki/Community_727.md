@@ -1,17 +1,17 @@
 # Community 727
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
 - **LLE ou HLE : à quel niveau NeoST émule chaque partie** (4 connections) — `docs/LLE_HLE.md`
-- **Ce qui se bascule** (1 connections) — `docs/LLE_HLE.md`
 - **Classer une partie** (1 connections) — `docs/LLE_HLE.md`
 - **L'échelle** (1 connections) — `docs/LLE_HLE.md`
 
 ## Relationships
 
 - [Community 232](Community_232.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 

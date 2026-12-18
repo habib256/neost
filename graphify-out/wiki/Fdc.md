@@ -51,9 +51,9 @@
 - .nextSectorID() `EXTRACTED`
 - Fdc::updateReadSectors() `EXTRACTED`
 - Fdc::updateReadAddress() `EXTRACTED`
+- .writeBack() `EXTRACTED`
 - .nowCyc() `EXTRACTED`
 - Fdc::updateWriteSectors() `EXTRACTED`
-- .updateStr() `EXTRACTED`
 - *…and 205 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references

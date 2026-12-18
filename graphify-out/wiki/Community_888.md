@@ -1,29 +1,25 @@
 # Community 888
 
-> 2 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **.onVbl()** (5 connections) — `src/core/Machine.hpp`
-- **Fidélité matérielle, suite : Mediach en VBL réels et reset PSG (2026-10-19)** (2 connections) — `CHANGELOG.md`
+- **NatFeats::NatFeats()** (3 connections) — `src/core/NatFeats.cpp`
+- **Bus** (1 connections)
+- **Cpu68k** (1 connections)
 
 ## Relationships
 
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Machine.hpp`
+- `src/core/NatFeats.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (50%)
-- INFERRED: 3 (50%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

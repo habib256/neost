@@ -1,40 +1,52 @@
 # Community 372
 
-> 14 nodes
+> 20 nodes
 
 ## Key Concepts
 
+- **NfVdiActivity** (10 connections) — `src/core/NfVdi.hpp`
 - **Station de travail NeoST** (8 connections) — `docs/WORKSTATION.md`
 - **Profil NeoST Workstation** (6 connections) — `docs/WORKSTATION.md`
+- **.vdiActivity()** (4 connections) — `src/core/NatFeats.hpp`
+- **.activity()** (3 connections) — `src/core/NfVdi.hpp`
 - **Démarrage accéléré, aide et arrêt propre** (3 connections) — `docs/WORKSTATION.md`
 - **.commandCount()** (2 connections) — `src/io/FalconIde.hpp`
 - **Provenance et vérification** (2 connections) — `docs/WORKSTATION.md`
+- **calls** (1 connections) — `src/core/NfVdi.hpp`
+- **mouse** (1 connections) — `src/core/NfVdi.hpp`
+- **opens** (1 connections) — `src/core/NfVdi.hpp`
+- **texts** (1 connections) — `src/core/NfVdi.hpp`
 - **Bureau FreeMiNT avec XaAES** (1 connections) — `docs/WORKSTATION.md`
 - **Contrat et limites** (1 connections) — `docs/WORKSTATION.md`
 - **Depuis le menu des modèles** (1 connections) — `docs/WORKSTATION.md`
 - **Démarrer GEM en couleur** (1 connections) — `docs/WORKSTATION.md`
 - **Installer et démarrer depuis les sources** (1 connections) — `docs/WORKSTATION.md`
-- **Ocean dans le navigateur** (1 connections) — `docs/WORKSTATION.md`
 - **Options de session** (1 connections) — `docs/WORKSTATION.md`
 - **Utiliser les services FreeMiNT** (1 connections) — `docs/WORKSTATION.md`
 - **Vérifier** (1 connections) — `docs/WORKSTATION.md`
 
 ## Relationships
 
+- [Community 88](Community_88.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 377](Community_377.md) (1 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
 - [Community 64](Community_64.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/WORKSTATION.md`
+- `src/core/NatFeats.hpp`
+- `src/core/NfVdi.hpp`
 - `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (82%)
-- INFERRED: 3 (18%)
+- EXTRACTED: 26 (87%)
+- INFERRED: 4 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

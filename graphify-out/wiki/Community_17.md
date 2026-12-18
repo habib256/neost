@@ -1,6 +1,6 @@
 # Community 17
 
-> 143 nodes
+> 142 nodes
 
 ## Key Concepts
 
@@ -18,7 +18,6 @@
 - **Bus** (2 connections) — `src/io/GemdosHd.hpp`
 - **Cpu68k** (2 connections) — `src/io/GemdosHd.hpp`
 - **.currentDrive()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.installSystemCart()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.setDeskResolution()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.areg()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.dreg()** (2 connections) — `src/io/GemdosHd.hpp`
@@ -29,22 +28,23 @@
 - **.captureConsole()** (1 connections) — `src/io/GemdosHd.hpp`
 - **.clampToSandbox()** (1 connections) — `src/io/GemdosHd.hpp`
 - **.clampToSandboxUnchecked()** (1 connections) — `src/io/GemdosHd.hpp`
-- *... and 118 more nodes in this community*
+- **.clearAutoStart()** (1 connections) — `src/io/GemdosHd.hpp`
+- *... and 117 more nodes in this community*
 
 ## Relationships
 
-- [Community 118](Community_118.md) (50 shared connections)
-- [Community 114](Community_114.md) (28 shared connections)
+- [Community 118](Community_118.md) (47 shared connections)
+- [Community 114](Community_114.md) (30 shared connections)
 - [Community 160](Community_160.md) (13 shared connections)
 - [Community 424](Community_424.md) (7 shared connections)
-- [Community 20](Community_20.md) (6 shared connections)
+- [Community 575](Community_575.md) (4 shared connections)
 - [Community 38](Community_38.md) (4 shared connections)
 - [Community 48](Community_48.md) (4 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
+- [Community 20](Community_20.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
 - [Community 697](Community_697.md) (2 shared connections)
-- [Community 552](Community_552.md) (2 shared connections)
-- [Community 575](Community_575.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 268 (94%)
-- INFERRED: 16 (6%)
+- EXTRACTED: 268 (95%)
+- INFERRED: 15 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

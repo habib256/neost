@@ -1,24 +1,22 @@
 # Community 565
 
-> 131 nodes
+> 133 nodes
 
 ## Key Concepts
 
-- **re** (154 connections)
+- **re** (157 connections)
 - **render_shaders.py** (25 connections) — `tools/render_shaders.py`
-- **run_gui_windows.py** (20 connections) — `tools/run_gui_windows.py`
+- **run_gui_windows.py** (25 connections) — `tools/run_gui_windows.py`
+- **run()** (16 connections) — `tools/run_gui_windows.py`
 - **import_floppy_dats.py** (16 connections) — `tools/import_floppy_dats.py`
-- **inspect_badmood.py** (15 connections) — `tools/inspect_badmood.py`
 - **slang_to_glsl.py** (15 connections) — `tools/slang_to_glsl.py`
 - **check_glsl.py** (13 connections) — `tools/check_glsl.py`
 - **main()** (11 connections) — `tools/render_shaders.py`
-- **run()** (11 connections) — `tools/run_gui_windows.py`
 - **main()** (10 connections) — `tools/check_glsl.py`
 - **main()** (10 connections) — `tools/import_floppy_dats.py`
 - **check_slang.py** (10 connections) — `tools/check_slang.py`
 - **undocumented()** (9 connections) — `tools/check_release.py`
 - **readme_errors()** (8 connections) — `tools/check_release.py`
-- **inspect()** (8 connections) — `tools/inspect_badmood.py`
 - **expand()** (8 connections) — `tools/slang_to_glsl.py`
 - **check_release.py** (8 connections) — `tools/check_release.py`
 - **main()** (7 connections) — `tools/check_slang.py`
@@ -29,22 +27,24 @@
 - **Pass** (6 connections) — `tools/slang_to_glsl.py`
 - **main()** (6 connections) — `tools/escp_model_table.py`
 - **read_preset()** (6 connections) — `tools/render_shaders.py`
-- *... and 106 more nodes in this community*
+- **render_glsl()** (6 connections) — `tools/render_shaders.py`
+- **slang_program()** (6 connections) — `tools/render_shaders.py`
+- *... and 108 more nodes in this community*
 
 ## Relationships
 
-- [Community 672](Community_672.md) (49 shared connections)
-- [Community 23](Community_23.md) (34 shared connections)
-- [Community 49](Community_49.md) (21 shared connections)
-- [Community 32](Community_32.md) (20 shared connections)
-- [Community 327](Community_327.md) (18 shared connections)
+- [Community 672](Community_672.md) (46 shared connections)
+- [Community 23](Community_23.md) (46 shared connections)
+- [Community 49](Community_49.md) (15 shared connections)
+- [Community 557](Community_557.md) (12 shared connections)
+- [Community 3](Community_3.md) (10 shared connections)
+- [Community 327](Community_327.md) (10 shared connections)
 - [Community 39](Community_39.md) (7 shared connections)
-- [Community 244](Community_244.md) (6 shared connections)
-- [Community 3](Community_3.md) (5 shared connections)
+- [Community 696](Community_696.md) (6 shared connections)
 - [Community 65](Community_65.md) (5 shared connections)
-- [Community 557](Community_557.md) (5 shared connections)
-- [Community 696](Community_696.md) (4 shared connections)
+- [Community 40](Community_40.md) (4 shared connections)
 - [Community 87](Community_87.md) (4 shared connections)
+- [Community 154](Community_154.md) (4 shared connections)
 
 ## Source Files
 
@@ -58,14 +58,13 @@
 - `tools/classify_selftests.py`
 - `tools/escp_model_table.py`
 - `tools/import_floppy_dats.py`
-- `tools/inspect_badmood.py`
 - `tools/render_shaders.py`
 - `tools/run_gui_windows.py`
 - `tools/slang_to_glsl.py`
 
 ## Audit Trail
 
-- EXTRACTED: 440 (100%)
+- EXTRACTED: 436 (100%)
 - INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 

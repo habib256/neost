@@ -1,6 +1,6 @@
 # Community 568
 
-> 29 nodes
+> 30 nodes
 
 ## Key Concepts
 
@@ -15,6 +15,7 @@
 - **vector** (3 connections)
 - **string** (2 connections)
 - **.operator==()** (1 connections) — `src/audio/MidiZones.hpp`
+- **Parser** (1 connections)
 - **closing** (1 connections) — `src/audio/MidiInHost.hpp`
 - **configIndex** (1 connections) — `src/audio/MidiInHost.hpp`
 - **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
@@ -28,8 +29,7 @@
 - **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
 - **name** (1 connections) — `src/audio/MidiInHost.hpp`
 - **uid** (1 connections) — `src/audio/MidiInHost.hpp`
-- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
-- *... and 4 more nodes in this community*
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
@@ -37,7 +37,6 @@
 - [Community 757](Community_757.md) (4 shared connections)
 - [Community 592](Community_592.md) (2 shared connections)
 - [Community 446](Community_446.md) (1 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
 
 ## Source Files
 

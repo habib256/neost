@@ -1,40 +1,45 @@
 # Community 470
 
-> 17 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Cond** (18 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **BF** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **BT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **CC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **CS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **EQ** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **GE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **GT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **HI** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **LE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **LS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **LT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MI** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **NE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **PL** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **VC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **VS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
 
 ## Relationships
 
-- [Community 8](Community_8.md) (1 shared connections)
-- [Community 215](Community_215.md) (1 shared connections)
+- [Community 206](Community_206.md) (5 shared connections)
+- [Community 419](Community_419.md) (2 shared connections)
+- [Community 605](Community_605.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraTypes.h`
+- `tests/acsi_write_destination_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

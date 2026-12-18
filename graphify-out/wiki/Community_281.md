@@ -1,52 +1,49 @@
 # Community 281
 
-> 27 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **Mt32Synth** (41 connections) — `src/audio/Mt32Synth.hpp`
-- **Event** (5 connections) — `src/audio/Mt32Synth.hpp`
-- **.model()** (3 connections) — `src/audio/Mt32Synth.hpp`
-- **string** (3 connections)
-- **vector** (2 connections)
-- **.available()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **.clearEvents()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **.close()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **.panic()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **data_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **error_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **cycle** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **msg** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **sysex** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **gain_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **got_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **inSysex_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **needed_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **outputRate_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **pending_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **romControl_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **romPcm_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **scratch_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **src_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **status_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- *... and 2 more nodes in this community*
+- **Reader** (15 connections) — `src/core/ElfDebug.cpp`
+- **Section** (9 connections) — `src/core/ElfDebug.cpp`
+- **ElfDebug.cpp** (9 connections) — `src/core/ElfDebug.cpp`
+- **lineUnit()** (8 connections) — `src/core/ElfDebug.cpp`
+- **read()** (7 connections) — `src/core/ElfDebug.cpp`
+- **.has()** (6 connections) — `src/core/ElfDebug.cpp`
+- **strAt()** (6 connections) — `src/core/ElfDebug.cpp`
+- **.un()** (5 connections) — `src/core/ElfDebug.cpp`
+- **string** (5 connections)
+- **size_t** (4 connections)
+- **.cstr()** (3 connections) — `src/core/ElfDebug.cpp`
+- **isElf()** (3 connections) — `src/core/ElfDebug.cpp`
+- **vector** (3 connections)
+- **.sleb()** (2 connections) — `src/core/ElfDebug.cpp`
+- **.u16()** (2 connections) — `src/core/ElfDebug.cpp`
+- **.u32()** (2 connections) — `src/core/ElfDebug.cpp`
+- **.uleb()** (2 connections) — `src/core/ElfDebug.cpp`
+- **.u8()** (2 connections) — `src/core/ElfDebug.cpp`
+- **Info** (2 connections)
+- **bad** (1 connections) — `src/core/ElfDebug.cpp`
+- **i** (1 connections) — `src/core/ElfDebug.cpp`
+- **little** (1 connections) — `src/core/ElfDebug.cpp`
+- **n** (1 connections) — `src/core/ElfDebug.cpp`
+- **p** (1 connections) — `src/core/ElfDebug.cpp`
+- **link** (1 connections) — `src/core/ElfDebug.cpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 332](Community_332.md) (7 shared connections)
-- [Community 575](Community_575.md) (7 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Mt32Synth.hpp`
+- `src/core/ElfDebug.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (85%)
-- INFERRED: 7 (15%)
+- EXTRACTED: 54 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

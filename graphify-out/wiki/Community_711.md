@@ -1,47 +1,35 @@
 # Community 711
 
-> 12 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **.natApply()** (10 connections) — `src/gui/App.hpp`
-- **main()** (8 connections) — `tests/nat_backend_test.cpp`
-- **.open()** (7 connections) — `src/net/NatBackend.hpp`
-- **NatBackend::available()** (6 connections) — `src/net/NatBackend.cpp`
-- **nat_backend_test.cpp** (6 connections) — `tests/nat_backend_test.cpp`
-- **.recv()** (4 connections) — `src/net/NatBackend.hpp`
-- **.send()** (3 connections) — `src/net/NatBackend.hpp`
-- **check()** (2 connections) — `tests/nat_backend_test.cpp`
-- **vector** (1 connections)
-- **Options** (1 connections)
-- **natpacket** (1 connections)
-- **socketcompat** (1 connections)
+- **HostFile.cpp** (12 connections) — `src/util/HostFile.cpp`
+- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
+- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
+- **string** (4 connections)
+- **probeWritableDirectory()** (3 connections) — `src/util/HostFile.cpp`
+- **ownerWritable()** (2 connections) — `src/util/HostFile.cpp`
+- **sameFile()** (2 connections) — `src/util/HostFile.cpp`
+- **error_code** (1 connections)
+- **size_t** (1 connections)
+- **path** (1 connections)
 
 ## Relationships
 
-- [Community 40](Community_40.md) (6 shared connections)
-- [Community 100](Community_100.md) (4 shared connections)
-- [Community 706](Community_706.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
-- [Community 811](Community_811.md) (2 shared connections)
-- [Community 734](Community_734.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 575](Community_575.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 75](Community_75.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
-- `src/net/NatBackend.cpp`
-- `src/net/NatBackend.hpp`
-- `tests/nat_backend_test.cpp`
+- `src/util/HostFile.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (65%)
-- INFERRED: 13 (35%)
+- EXTRACTED: 21 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

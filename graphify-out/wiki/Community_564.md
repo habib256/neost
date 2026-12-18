@@ -1,11 +1,10 @@
 # Community 564
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
 - **Line** (10 connections) — `src/core/M68kOperand.hpp`
-- **optional** (2 connections)
 - **string** (2 connections)
 - **vector** (1 connections)
 - **mnemonic** (1 connections) — `src/core/M68kOperand.hpp`
@@ -16,9 +15,8 @@
 
 ## Relationships
 
+- [Community 824](Community_824.md) (2 shared connections)
 - [Community 175](Community_175.md) (2 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
 
 ## Source Files
 
@@ -26,7 +24,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

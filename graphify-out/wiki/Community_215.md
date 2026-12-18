@@ -1,10 +1,11 @@
 # Community 215
 
-> 24 nodes
+> 41 nodes
 
 ## Key Concepts
 
 - **StrWriter::operator<<()** (20 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **Cond** (18 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **StrWriter_cpp.h** (16 connections) — `extern/moira/Moira/StrWriter_cpp.h`
 - **DasmNumberFormat** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **sprintx()** (9 connections) — `extern/moira/Moira/StrWriter_cpp.h`
@@ -24,25 +25,26 @@
 - **Sfc** (2 connections) — `extern/moira/Moira/StrWriter.h`
 - **.log10()** (2 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.log2()** (2 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **plainZero** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **prefix** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **radix** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **upperCase** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **BF** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **BT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **CC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **CS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
 - [Community 549](Community_549.md) (6 shared connections)
 - [Community 112](Community_112.md) (5 shared connections)
+- [Community 8](Community_8.md) (4 shared connections)
 - [Community 16](Community_16.md) (3 shared connections)
-- [Community 8](Community_8.md) (3 shared connections)
 - [Community 2](Community_2.md) (3 shared connections)
 - [Community 109](Community_109.md) (2 shared connections)
 - [Community 169](Community_169.md) (2 shared connections)
 - [Community 369](Community_369.md) (2 shared connections)
 - [Community 284](Community_284.md) (1 shared connections)
 - [Community 391](Community_391.md) (1 shared connections)
-- [Community 470](Community_470.md) (1 shared connections)
 - [Community 411](Community_411.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 69 (86%)
-- INFERRED: 11 (14%)
+- EXTRACTED: 86 (89%)
+- INFERRED: 11 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

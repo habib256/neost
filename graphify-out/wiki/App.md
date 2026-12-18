@@ -1,6 +1,6 @@
 # App
 
-> God node · 399 connections · `src/gui/App.hpp`
+> God node · 423 connections · `src/gui/App.hpp`
 
 **Community:** [Community 1](Community_1.md)
 
@@ -11,6 +11,8 @@
 - App.hpp `EXTRACTED`
 - DebuggerUi `EXTRACTED`
 - WorkstationRun `EXTRACTED`
+- ExtraView `EXTRACTED`
+- MemEditUi `EXTRACTED`
 - WorkstationInstallJob `EXTRACTED`
 - DebugLaunchCli `EXTRACTED`
 - HeatKeyOwner `EXTRACTED`
@@ -36,7 +38,7 @@
 - recorder `EXTRACTED`
 - nextDiskReq `EXTRACTED`
 - diskSource `EXTRACTED`
-- *…and 239 more `defines` connection(s) not listed (lowest-degree first to go)*
+- *…and 256 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
 - App::applyConfig() `EXTRACTED`
@@ -58,8 +60,8 @@
 - App::hardwareOptionsApply() `EXTRACTED`
 - .chooseExistingWorkstation() `EXTRACTED`
 - App::midiInApply() `EXTRACTED`
-- .persistedDomains() `EXTRACTED`
-- *…and 40 more `method` connection(s) not listed (lowest-degree first to go)*
+- .memViewOpen() `EXTRACTED`
+- *…and 42 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - Config `EXTRACTED`
@@ -72,17 +74,17 @@
 - VideoRecorder `EXTRACTED`
 - CompDiskCatalog `EXTRACTED`
 - consumeProfileRequests() `INFERRED`
+- drawMenuBar() `INFERRED`
 - DesktopPointer `EXTRACTED`
 - applyRequests() `INFERRED`
-- drawMenuBar() `INFERRED`
-- SymbolTable `EXTRACTED`
 - CrtParams `EXTRACTED`
 - paletteCommands() `INFERRED`
 - VideoWriteLog `EXTRACTED`
 - FramingLatch `EXTRACTED`
 - autoDongleSync() `EXTRACTED`
 - Store `EXTRACTED`
-- *…and 53 more `references` connection(s) not listed (lowest-degree first to go)*
+- Snapshot `EXTRACTED`
+- *…and 56 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

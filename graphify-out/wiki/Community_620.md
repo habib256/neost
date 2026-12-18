@@ -1,27 +1,40 @@
 # Community 620
 
-> 5 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **retro_frame_time_callback** (5 connections) — `src/libretro/libretro.h`
-- **retro_frame_time_callback_t** (1 connections)
-- **retro_usec_t** (1 connections)
-- **callback** (1 connections) — `src/libretro/libretro.h`
-- **reference** (1 connections) — `src/libretro/libretro.h`
+- **Rig** (17 connections) — `tests/ikbd_held_logic.cpp`
+- **.save()** (4 connections) — `tests/ikbd_held_logic.cpp`
+- **vector** (3 connections)
+- **.has()** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **.lastMouseHeader()** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **out** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_held_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 419](Community_419.md) (1 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/ikbd_held_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

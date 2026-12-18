@@ -1,6 +1,6 @@
 # Community 59
 
-> 21 nodes
+> 22 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **.switchToHost()** (3 connections) — `src/core/EmuFiber.hpp`
 - **EmuFiber::runJobs()** (3 connections) — `src/core/EmuFiber.cpp`
 - **EmuFiber::yield()** (3 connections) — `src/core/EmuFiber.cpp`
+- **.parked()** (2 connections) — `src/core/EmuFiber.hpp`
 - **.requestAbort()** (1 connections) — `src/core/EmuFiber.hpp`
 - **.runJobs()** (1 connections) — `src/core/EmuFiber.hpp`
 - **.supported()** (1 connections) — `src/core/EmuFiber.hpp`
@@ -28,14 +29,15 @@
 
 ## Relationships
 
-- [Community 10](Community_10.md) (7 shared connections)
 - [Community 647](Community_647.md) (7 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
 - [Community 868](Community_868.md) (2 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
 - [Community 631](Community_631.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 - [Community 884](Community_884.md) (1 shared connections)
 - [Community 71](Community_71.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
 
 ## Source Files
 
@@ -44,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 41 (93%)
-- INFERRED: 3 (7%)
+- EXTRACTED: 41 (91%)
+- INFERRED: 4 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

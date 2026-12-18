@@ -1,26 +1,28 @@
 # Community 828
 
-> 2 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **.traceClockNow()** (2 connections) — `src/core/Cpu68k.hpp`
-- **Horodatage MFP clarifié, sondes vidéo/FDC/blitter ajoutées (2026-10-19)** (2 connections) — `CHANGELOG.md`
+- **Rect** (8 connections) — `src/core/NfVdi.cpp`
+- **.contains()** (1 connections) — `src/core/NfVdi.cpp`
+- **bottom** (1 connections) — `src/core/NfVdi.cpp`
+- **left** (1 connections) — `src/core/NfVdi.cpp`
+- **right** (1 connections) — `src/core/NfVdi.cpp`
+- **top** (1 connections) — `src/core/NfVdi.cpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 58](Community_58.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Cpu68k.hpp`
+- `src/core/NfVdi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

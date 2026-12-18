@@ -4,27 +4,24 @@
 
 ## Key Concepts
 
-- **NamedRange** (10 connections) — `src/core/HeatMapView.hpp`
-- **hi** (1 connections) — `src/core/HeatMapView.hpp`
-- **lo** (1 connections) — `src/core/HeatMapView.hpp`
-- **name** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **tag** (1 connections) — `src/core/HeatMapView.hpp`
+- **SmallRam** (6 connections) — `tests/debug_launch_logic.cpp`
+- **.read()** (1 connections) — `tests/debug_launch_logic.cpp`
+- **.write()** (1 connections) — `tests/debug_launch_logic.cpp`
+- **map** (1 connections)
+- **paint::Memory** (1 connections)
+- **bytes** (1 connections) — `tests/debug_launch_logic.cpp`
 
 ## Relationships
 
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 221](Community_221.md) (1 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `tests/debug_launch_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

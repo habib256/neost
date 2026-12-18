@@ -1,35 +1,34 @@
 # Community 748
 
-> 10 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
-- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
-- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
-- **vector** (2 connections)
-- **Bus** (1 connections)
-- **DmaSound** (1 connections)
-- **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **resizeImage()** (11 connections) — `src/util/PaintImage.cpp`
+- **loadImage()** (7 connections) — `src/util/PaintImage.cpp`
+- **Image** (7 connections)
+- **validImage()** (5 connections) — `src/util/PaintImage.cpp`
+- **linearLevels()** (4 connections) — `src/util/PaintImage.cpp`
+- **validSize()** (4 connections) — `src/util/PaintImage.cpp`
+- **toSrgb()** (3 connections) — `src/util/PaintImage.cpp`
+- **array** (1 connections)
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 605](Community_605.md) (3 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 191](Community_191.md) (14 shared connections)
+- [Community 793](Community_793.md) (1 shared connections)
+- [Community 289](Community_289.md) (1 shared connections)
+- [Community 756](Community_756.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/dmasound_mono_logic.cpp`
+- `src/util/PaintImage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 28 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

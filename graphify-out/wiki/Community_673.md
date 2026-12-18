@@ -1,45 +1,39 @@
 # Community 673
 
-> 13 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Scu** (17 connections) — `src/io/Scu.hpp`
-- **.wrScu()** (4 connections) — `src/core/Bus.hpp`
-- **.rdScu()** (3 connections) — `src/core/Bus.hpp`
-- **.read8()** (3 connections) — `src/io/Scu.hpp`
-- **.write8()** (2 connections) — `src/io/Scu.hpp`
-- **gpr1** (1 connections) — `src/io/Scu.hpp`
-- **gpr2** (1 connections) — `src/io/Scu.hpp`
-- **sysInterrupter** (1 connections) — `src/io/Scu.hpp`
-- **sysIntMask** (1 connections) — `src/io/Scu.hpp`
-- **sysIntState** (1 connections) — `src/io/Scu.hpp`
-- **vmeInterrupter** (1 connections) — `src/io/Scu.hpp`
-- **vmeIntMask** (1 connections) — `src/io/Scu.hpp`
-- **vmeIntState** (1 connections) — `src/io/Scu.hpp`
+- **fuzzUsb()** (10 connections) — `tests/fuzz_devices.cpp`
+- **.attach()** (9 connections) — `src/io/Isp1160.hpp`
+- **.keyEvent()** (4 connections) — `src/io/Isp1160.hpp`
+- **.mouseEvent()** (4 connections) — `src/io/Isp1160.hpp`
+- **.setClock()** (4 connections) — `src/io/Isp1160.hpp`
+- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
+- **main()** (3 connections) — `tests/fuzz_devices.cpp`
+- **function** (2 connections)
+- **path** (2 connections)
+- **string** (1 connections)
+- **Kind** (1 connections)
 
 ## Relationships
 
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 419](Community_419.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 736](Community_736.md) (1 shared connections)
-- [Community 446](Community_446.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
+- [Community 45](Community_45.md) (7 shared connections)
+- [Community 580](Community_580.md) (5 shared connections)
+- [Community 100](Community_100.md) (4 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 53](Community_53.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/Scu.hpp`
+- `src/io/Isp1160.hpp`
+- `tests/fuzz_devices.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (76%)
-- INFERRED: 6 (24%)
+- EXTRACTED: 18 (55%)
+- INFERRED: 15 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

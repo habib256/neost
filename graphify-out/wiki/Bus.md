@@ -42,12 +42,12 @@
 - .write32() `EXTRACTED`
 - .write8() `EXTRACTED`
 - .read8() `EXTRACTED`
-- .read16() `EXTRACTED`
-- .read8Slow() `EXTRACTED`
 - .addressMask() `EXTRACTED`
+- .read16() `EXTRACTED`
+- .peekMapped8() `EXTRACTED`
+- .read8Slow() `EXTRACTED`
 - .normalizeAddress() `EXTRACTED`
 - .mmuTranslate() `EXTRACTED`
-- .peekMapped8() `EXTRACTED`
 - .videl() `EXTRACTED`
 - .wide32() `EXTRACTED`
 - .busFault() `EXTRACTED`

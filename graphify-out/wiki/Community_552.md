@@ -1,37 +1,47 @@
 # Community 552
 
-> 5 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (9 connections) — `docs/HATARI_MAPPING.md`
-- **.serialize()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.trap()** (4 connections) — `src/io/GemdosHd.hpp`
-- **IKBD — cadence commune et monitoring (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
-- **IKBD — PAUSE et octet SCI engagé (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
+- **MediaScan.cpp** (20 connections) — `src/io/MediaScan.cpp`
+- **areSiblingImages()** (10 connections) — `src/io/MediaScan.cpp`
+- **string** (9 connections)
+- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
+- **sameGameOtherDisk()** (7 connections) — `src/io/MediaScan.cpp`
+- **gameDisks()** (6 connections) — `src/io/MediaScan.cpp`
+- **groupLibraryDisks()** (6 connections) — `src/io/MediaScan.cpp`
+- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
+- **lowerOf()** (5 connections) — `src/io/MediaScan.cpp`
+- **unordered_set** (5 connections)
+- **diskMarker()** (4 connections) — `src/io/MediaScan.cpp`
+- **size_t** (4 connections)
+- **diskIndexToken()** (3 connections) — `src/io/MediaScan.cpp`
+- **vector** (3 connections)
 
 ## Relationships
 
-- [Community 17](Community_17.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 757](Community_757.md) (7 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 636](Community_636.md) (1 shared connections)
 - [Community 784](Community_784.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 446](Community_446.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 555](Community_555.md) (1 shared connections)
 - [Community 434](Community_434.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `src/io/GemdosHd.hpp`
+- `src/io/MediaScan.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (47%)
-- INFERRED: 8 (53%)
+- EXTRACTED: 50 (85%)
+- INFERRED: 9 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

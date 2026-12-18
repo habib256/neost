@@ -1,26 +1,35 @@
 # Community 778
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_acsi_logic.cpp`
-- **.expect()** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **count** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **JoyScript.hpp** (16 connections) — `src/util/JoyScript.hpp`
+- **parse()** (6 connections) — `src/util/JoyScript.hpp`
+- **parseHexU32()** (5 connections) — `src/util/JoyScript.hpp`
+- **bitFor()** (2 connections) — `src/util/JoyScript.hpp`
+- **hexDigit()** (2 connections) — `src/util/JoyScript.hpp`
+- **isBlank()** (2 connections) — `src/util/JoyScript.hpp`
+- **string** (2 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
+- [Community 352](Community_352.md) (1 shared connections)
+- [Community 185](Community_185.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_acsi_logic.cpp`
+- `src/util/JoyScript.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 23 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

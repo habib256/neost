@@ -1,48 +1,35 @@
 # Community 597
 
-> 19 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **SampleRing** (17 connections) — `src/audio/SampleRing.hpp`
-- **.render()** (7 connections) — `src/audio/Audio.hpp`
-- **StereoClock** (6 connections) — `src/audio/SampleRing.hpp`
-- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.pullAdaptiveStereo()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.pull()** (3 connections) — `src/audio/SampleRing.hpp`
-- **.push()** (3 connections) — `src/audio/SampleRing.hpp`
-- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
-- **atomic** (1 connections)
-- **vector** (1 connections)
-- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
-- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
-- **r_** (1 connections) — `src/audio/SampleRing.hpp`
-- **gain** (1 connections) — `src/audio/SampleRing.hpp`
-- **phase** (1 connections) — `src/audio/SampleRing.hpp`
-- **speed** (1 connections) — `src/audio/SampleRing.hpp`
-- **w_** (1 connections) — `src/audio/SampleRing.hpp`
+- **BitmapExplorerState** (14 connections) — `src/gui/DebugWindows.cpp`
+- **vector** (2 connections)
+- **addr** (1 connections) — `src/gui/DebugWindows.cpp`
+- **argb** (1 connections) — `src/gui/DebugWindows.cpp`
+- **bytes** (1 connections) — `src/gui/DebugWindows.cpp`
+- **follow** (1 connections) — `src/gui/DebugWindows.cpp`
+- **height** (1 connections) — `src/gui/DebugWindows.cpp`
+- **planes** (1 connections) — `src/gui/DebugWindows.cpp`
+- **stride** (1 connections) — `src/gui/DebugWindows.cpp`
+- **tex** (1 connections) — `src/gui/DebugWindows.cpp`
+- **valid** (1 connections) — `src/gui/DebugWindows.cpp`
+- **zoom** (1 connections) — `src/gui/DebugWindows.cpp`
+- **GlScreen** (1 connections)
 
 ## Relationships
 
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 509](Community_509.md) (3 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.hpp`
-- `src/audio/SampleRing.hpp`
+- `src/gui/DebugWindows.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (71%)
-- INFERRED: 10 (29%)
+- EXTRACTED: 15 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

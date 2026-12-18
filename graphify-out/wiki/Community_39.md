@@ -1,6 +1,6 @@
 # Community 39
 
-> 106 nodes
+> 104 nodes
 
 ## Key Concepts
 
@@ -29,26 +29,25 @@
 - **platform** (7 connections)
 - **SystemInfo** (6 connections) — `tools/libretro_frontend.py`
 - **launcher()** (6 connections) — `tools/bench_badmood.py`
-- *... and 81 more nodes in this community*
+- *... and 79 more nodes in this community*
 
 ## Relationships
 
+- [Community 23](Community_23.md) (24 shared connections)
 - [Community 672](Community_672.md) (24 shared connections)
-- [Community 49](Community_49.md) (23 shared connections)
-- [Community 32](Community_32.md) (16 shared connections)
-- [Community 23](Community_23.md) (12 shared connections)
-- [Community 244](Community_244.md) (11 shared connections)
-- [Community 327](Community_327.md) (10 shared connections)
+- [Community 49](Community_49.md) (14 shared connections)
+- [Community 3](Community_3.md) (9 shared connections)
+- [Community 40](Community_40.md) (9 shared connections)
 - [Community 565](Community_565.md) (7 shared connections)
-- [Community 696](Community_696.md) (6 shared connections)
+- [Community 327](Community_327.md) (6 shared connections)
 - [Community 19](Community_19.md) (5 shared connections)
 - [Community 640](Community_640.md) (5 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
+- [Community 696](Community_696.md) (5 shared connections)
+- [Community 557](Community_557.md) (4 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
 
 ## Source Files
 
-- `neostmegademo/gallery.py`
 - `tools/bench_badmood.py`
 - `tools/bench_badmood_dfb1.py`
 - `tools/libretro_bench.py`
@@ -59,7 +58,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 332 (96%)
+- EXTRACTED: 329 (96%)
 - INFERRED: 13 (4%)
 - AMBIGUOUS: 0 (0%)
 

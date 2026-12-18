@@ -1,52 +1,53 @@
 # Community 245
 
-> 23 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **LineTiming** (29 connections) — `src/core/Videl.hpp`
-- **.startLine()** (10 connections) — `src/core/Videl.hpp`
-- **.verticalFlags()** (7 connections) — `src/core/Videl.hpp`
-- **.visibleWindow()** (7 connections) — `src/core/Videl.hpp`
-- **VIDEL** (5 connections) — `docs/FALCON_BRINGUP.md`
-- **.unitToCycle()** (4 connections) — `src/core/Videl.hpp`
-- **.linePixel()** (3 connections) — `src/core/Videl.hpp`
-- **.linePixels()** (2 connections) — `src/core/Videl.hpp`
-- **clk25** (1 connections) — `src/core/Videl.hpp`
-- **cycles** (1 connections) — `src/core/Videl.hpp`
-- **deEnd** (1 connections) — `src/core/Videl.hpp`
-- **deStart** (1 connections) — `src/core/Videl.hpp`
-- **div** (1 connections) — `src/core/Videl.hpp`
-- **flags** (1 connections) — `src/core/Videl.hpp`
-- **hEnd** (1 connections) — `src/core/Videl.hpp`
-- **hStart** (1 connections) — `src/core/Videl.hpp`
-- **pixDen** (1 connections) — `src/core/Videl.hpp`
-- **pixels** (1 connections) — `src/core/Videl.hpp`
-- **pixNum** (1 connections) — `src/core/Videl.hpp`
-- **start** (1 connections) — `src/core/Videl.hpp`
-- **units** (1 connections) — `src/core/Videl.hpp`
-- **visEnd** (1 connections) — `src/core/Videl.hpp`
-- **visStart** (1 connections) — `src/core/Videl.hpp`
+- **FetchCases** (16 connections) — `tools/check_fetch_disk.py`
+- **fetch_disk.py** (16 connections) — `tools/fetch_disk.py`
+- **.fetch()** (10 connections) — `tools/check_fetch_disk.py`
+- **download()** (9 connections) — `tools/fetch_disk.py`
+- **main()** (6 connections) — `tools/fetch_disk.py`
+- **zip_of()** (5 connections) — `tools/check_fetch_disk.py`
+- **candidate_links()** (5 connections) — `tools/fetch_disk.py`
+- **find_download_links()** (5 connections) — `tools/fetch_disk.py`
+- **is_direct_link()** (4 connections) — `tools/fetch_disk.py`
+- **.test_existing_image_is_never_overwritten()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_member_paths_stay_in_the_destination()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_namesakes_in_one_archive_are_both_kept()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_oversized_member_is_not_extracted()** (3 connections) — `tools/check_fetch_disk.py`
+- **image_name()** (3 connections) — `tools/fetch_disk.py`
+- **is_http()** (3 connections) — `tools/fetch_disk.py`
+- **write_new()** (3 connections) — `tools/fetch_disk.py`
+- **.test_content_disposition_names_the_image()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_direct_image_does_not_overwrite()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_direct_link_with_query_is_direct()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_error_page_is_not_saved_as_a_disk()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_local_file_urls_are_refused()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_oversized_download_is_refused()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_page_links_keep_http_only()** (2 connections) — `tools/check_fetch_disk.py`
+- **urllib_parse** (2 connections)
+- **.setUp()** (1 connections) — `tools/check_fetch_disk.py`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 127](Community_127.md) (13 shared connections)
-- [Community 82](Community_82.md) (7 shared connections)
-- [Community 170](Community_170.md) (5 shared connections)
-- [Community 373](Community_373.md) (4 shared connections)
-- [Community 203](Community_203.md) (1 shared connections)
-- [Community 225](Community_225.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 23](Community_23.md) (8 shared connections)
+- [Community 40](Community_40.md) (3 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
+- [Community 65](Community_65.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/FALCON_BRINGUP.md`
-- `src/core/Videl.hpp`
+- `tools/check_fetch_disk.py`
+- `tools/fetch_disk.py`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (70%)
-- INFERRED: 17 (30%)
+- EXTRACTED: 68 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

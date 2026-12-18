@@ -1,19 +1,20 @@
 # Community 656
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
+- **Candidates** (13 connections) — `src/util/Spectrum512.cpp`
 - **SlotTable** (11 connections) — `src/util/Spectrum512.hpp`
-- **main()** (7 connections) — `tools/spectrum512.cpp`
-- **formatTable()** (5 connections) — `src/util/Spectrum512.cpp`
 - **Picture** (4 connections) — `src/util/Spectrum512.hpp`
-- **readPpm()** (3 connections) — `tools/spectrum512.cpp`
-- **readTable()** (3 connections) — `tools/spectrum512.cpp`
-- **writeFile()** (3 connections) — `tools/spectrum512.cpp`
+- **candidates()** (4 connections) — `src/util/Spectrum512.cpp`
 - **array** (2 connections)
-- **size_t** (1 connections)
-- **vector** (1 connections)
+- **array** (1 connections)
+- **count** (1 connections) — `src/util/Spectrum512.cpp`
+- **index** (1 connections) — `src/util/Spectrum512.cpp`
+- **slot** (1 connections) — `src/util/Spectrum512.cpp`
+- **window** (1 connections) — `src/util/Spectrum512.cpp`
+- **kWidth** (1 connections)
 - **kWidth** (1 connections)
 - **bitmap** (1 connections) — `src/util/Spectrum512.hpp`
 - **palette** (1 connections) — `src/util/Spectrum512.hpp`
@@ -21,20 +22,21 @@
 
 ## Relationships
 
-- [Community 174](Community_174.md) (8 shared connections)
-- [Community 405](Community_405.md) (6 shared connections)
+- [Community 174](Community_174.md) (7 shared connections)
+- [Community 795](Community_795.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 - [Community 296](Community_296.md) (2 shared connections)
+- [Community 750](Community_750.md) (2 shared connections)
 
 ## Source Files
 
 - `src/util/Spectrum512.cpp`
 - `src/util/Spectrum512.hpp`
-- `tools/spectrum512.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (87%)
-- INFERRED: 4 (13%)
+- EXTRACTED: 30 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

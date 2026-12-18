@@ -1,6 +1,6 @@
 # Community 220
 
-> 72 nodes
+> 74 nodes
 
 ## Key Concepts
 
@@ -18,8 +18,9 @@
 - **uniqueId()** (5 connections) — `src/audio/MidiInHost.cpp`
 - **.closeDevice()** (4 connections) — `src/audio/MidiInHost.hpp`
 - **App::midiLearnUids()** (4 connections) — `src/gui/App.cpp`
+- **.dropped()** (4 connections) — `src/audio/MidiInHost.hpp`
+- **MidiInHost::openEndpoints()** (4 connections) — `src/audio/MidiInHost.cpp`
 - **MidiInHost::openNames()** (4 connections) — `src/audio/MidiInHost.cpp`
-- **MidiInHost::readerLoop()** (4 connections) — `src/audio/MidiInHost.cpp`
 - **size_t** (4 connections)
 - **Device** (4 connections)
 - **.enqueue()** (3 connections) — `src/audio/MidiInHost.hpp`
@@ -27,24 +28,23 @@
 - **MidiInHost::close()** (3 connections) — `src/audio/MidiInHost.cpp`
 - **string** (3 connections)
 - **size_t** (3 connections)
-- **asoundlib** (3 connections)
-- **MIDIPacketList** (2 connections) — `src/audio/MidiInHost.hpp`
-- *... and 47 more nodes in this community*
+- **poll** (3 connections)
+- *... and 49 more nodes in this community*
 
 ## Relationships
 
 - [Community 568](Community_568.md) (8 shared connections)
-- [Community 541](Community_541.md) (7 shared connections)
+- [Community 47](Community_47.md) (7 shared connections)
+- [Community 44](Community_44.md) (6 shared connections)
 - [Community 757](Community_757.md) (5 shared connections)
-- [Community 44](Community_44.md) (5 shared connections)
-- [Community 93](Community_93.md) (4 shared connections)
-- [Community 592](Community_592.md) (4 shared connections)
+- [Community 592](Community_592.md) (5 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
 - [Community 86](Community_86.md) (3 shared connections)
-- [Community 41](Community_41.md) (3 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 739](Community_739.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
+- [Community 621](Community_621.md) (2 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 141 (86%)
-- INFERRED: 23 (14%)
+- EXTRACTED: 143 (85%)
+- INFERRED: 25 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

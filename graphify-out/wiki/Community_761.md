@@ -1,13 +1,16 @@
 # Community 761
 
-> 11 nodes
+> 14 nodes
 
 ## Key Concepts
 
 - **HostDir** (13 connections) — `src/core/NfHostFs.win.hpp`
-- **hostReadDir()** (5 connections) — `src/core/NfHostFs.win.hpp`
+- **hostCloseDir()** (4 connections) — `src/core/NfHostFs.win.hpp`
 - **Entry** (3 connections) — `src/core/NfHostFs.win.hpp`
+- **.operator()()** (3 connections) — `src/core/NfHostFs.cpp`
 - **hostRewindDir()** (3 connections) — `src/core/NfHostFs.win.hpp`
+- **CloseDirectory** (2 connections) — `src/core/NfHostFs.cpp`
+- **HostDir** (2 connections) — `src/core/NfHostFs.cpp`
 - **array** (1 connections)
 - **buffer** (1 connections) — `src/core/NfHostFs.win.hpp`
 - **cursor** (1 connections) — `src/core/NfHostFs.win.hpp`
@@ -18,17 +21,18 @@
 
 ## Relationships
 
-- [Community 62](Community_62.md) (7 shared connections)
-- [Community 497](Community_497.md) (2 shared connections)
+- [Community 62](Community_62.md) (8 shared connections)
+- [Community 497](Community_497.md) (3 shared connections)
 
 ## Source Files
 
+- `src/core/NfHostFs.cpp`
 - `src/core/NfHostFs.win.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (90%)
-- INFERRED: 2 (10%)
+- EXTRACTED: 22 (92%)
+- INFERRED: 2 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

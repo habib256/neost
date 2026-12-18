@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **retro_rumble_effect** (4 connections) — `src/libretro/libretro.h`
-- **RETRO_RUMBLE_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_RUMBLE_STRONG** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_RUMBLE_WEAK** (1 connections) — `src/libretro/libretro.h`
+- **KioskKey** (4 connections) — `src/gui/KioskMenu.hpp`
+- **kind** (1 connections) — `src/gui/KioskMenu.hpp`
+- **label** (1 connections) — `src/gui/KioskMenu.hpp`
+- **scancode** (1 connections) — `src/gui/KioskMenu.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/gui/KioskMenu.hpp`
 
 ## Audit Trail
 

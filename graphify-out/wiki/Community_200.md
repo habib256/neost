@@ -1,14 +1,16 @@
 # Community 200
 
-> 35 nodes
+> 47 nodes
 
 ## Key Concepts
 
 - **neost_mcp.py** (19 connections) — `tools/neost_mcp.py`
+- **run_selftests.py** (16 connections) — `tools/run_selftests.py`
 - **call_tool()** (13 connections) — `tools/neost_mcp.py`
 - **make_icon.py** (13 connections) — `packaging/make_icon.py`
 - **Machine** (10 connections) — `tools/neost_mcp.py`
 - **handle()** (8 connections) — `tools/neost_mcp.py`
+- **run_one()** (8 connections) — `tools/run_selftests.py`
 - **ToolError** (7 connections) — `tools/neost_mcp.py`
 - **log()** (7 connections) — `tools/neost_mcp.py`
 - **.start()** (7 connections) — `tools/neost_mcp.py`
@@ -18,44 +20,44 @@
 - **.cmd()** (5 connections) — `tools/neost_mcp.py`
 - **.stop()** (5 connections) — `tools/neost_mcp.py`
 - **parse_fields()** (5 connections) — `tools/neost_mcp.py`
+- **ensure_rom_asset()** (5 connections) — `tools/run_selftests.py`
+- **main()** (5 connections) — `tools/run_selftests.py`
+- **run_timed()** (5 connections) — `tools/run_selftests.py`
 - **render_tile()** (4 connections) — `packaging/make_icon.py`
 - **stop_text()** (4 connections) — `tools/neost_mcp.py`
+- **is_untracked()** (4 connections) — `tools/run_selftests.py`
+- **Le FPU arrondissait deux fois — et son banc de test ne voyait pas les tests qu'on lui ajoutait (2026-09-02)** (4 connections) — `CHANGELOG.md`
 - **base64** (4 connections)
 - **fuji_exposure()** (3 connections) — `packaging/make_icon.py`
-- **update_web_icons()** (3 connections) — `packaging/make_icon.py`
-- **.running()** (3 connections) — `tools/neost_mcp.py`
-- **one_word()** (3 connections) — `tools/neost_mcp.py`
-- **text()** (3 connections) — `tools/neost_mcp.py`
-- **background()** (2 connections) — `packaging/make_icon.py`
-- **bars_layer()** (2 connections) — `packaging/make_icon.py`
-- **tile_mask()** (2 connections) — `packaging/make_icon.py`
-- *... and 10 more nodes in this community*
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 49](Community_49.md) (5 shared connections)
-- [Community 23](Community_23.md) (5 shared connections)
-- [Community 672](Community_672.md) (4 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
+- [Community 23](Community_23.md) (14 shared connections)
+- [Community 672](Community_672.md) (7 shared connections)
+- [Community 49](Community_49.md) (6 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 565](Community_565.md) (3 shared connections)
+- [Community 696](Community_696.md) (2 shared connections)
 - [Community 327](Community_327.md) (1 shared connections)
 - [Community 557](Community_557.md) (1 shared connections)
 - [Community 30](Community_30.md) (1 shared connections)
-- [Community 181](Community_181.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `packaging/make_icon.py`
 - `tools/neost_mcp.py`
 - `tools/run_nat_sting.py`
+- `tools/run_selftests.py`
 
 ## Audit Trail
 
-- EXTRACTED: 81 (85%)
-- INFERRED: 14 (15%)
+- EXTRACTED: 114 (87%)
+- INFERRED: 17 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

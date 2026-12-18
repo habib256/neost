@@ -4,34 +4,29 @@
 
 ## Key Concepts
 
-- **AviWriter.cpp** (13 connections) — `src/util/AviWriter.cpp`
-- **.put()** (8 connections) — `src/util/AviWriter.hpp`
-- **.u32()** (6 connections) — `src/util/AviWriter.hpp`
-- **.chunk()** (5 connections) — `src/util/AviWriter.hpp`
-- **.video()** (5 connections) — `src/util/AviWriter.hpp`
-- **AviWriter::close()** (5 connections) — `src/util/AviWriter.cpp`
-- **AviWriter::header()** (5 connections) — `src/util/AviWriter.cpp`
-- **.u16()** (4 connections) — `src/util/AviWriter.hpp`
-- **size_t** (4 connections)
+- **Bytes** (8 connections) — `tests/debugger_tools_logic.cpp`
+- **.u8()** (3 connections) — `tests/debugger_tools_logic.cpp`
+- **.u16()** (3 connections) — `tests/debugger_tools_logic.cpp`
+- **.u32()** (2 connections) — `tests/debugger_tools_logic.cpp`
+- **.str()** (2 connections) — `tests/debugger_tools_logic.cpp`
+- **.put32()** (2 connections) — `tests/debugger_tools_logic.cpp`
+- **vector** (2 connections)
+- **size_t** (1 connections)
+- **v** (1 connections) — `tests/debugger_tools_logic.cpp`
 
 ## Relationships
 
-- [Community 325](Community_325.md) (9 shared connections)
-- [Community 875](Community_875.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
-- [Community 739](Community_739.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 222](Community_222.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/AviWriter.cpp`
-- `src/util/AviWriter.hpp`
+- `tests/debugger_tools_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (83%)
-- INFERRED: 6 (17%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

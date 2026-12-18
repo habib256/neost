@@ -1,14 +1,11 @@
 # Community 66
 
-> 101 nodes
+> 95 nodes
 
 ## Key Concepts
 
-- **CpuState** (102 connections) — `src/core/Cpu68k.cpp`
-- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
+- **CpuState** (104 connections) — `src/core/Cpu68k.cpp`
 - **StepRun** (5 connections) — `src/core/Cpu68k.cpp`
-- **.setFalconCpu()** (5 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::falconCpu()** (3 connections) — `src/core/Cpu68k.cpp`
 - **A42 : un CPU halté le DIT enfin — et la réserve de No Cooper tombe (2026-08-30)** (3 connections) — `CHANGELOG.md`
 - **.lastFault()** (2 connections) — `src/core/Cpu68k.hpp`
 - **Scheduler** (2 connections)
@@ -29,34 +26,33 @@
 - **blitterOverlap** (1 connections) — `src/core/Cpu68k.cpp`
 - **blitterRmw** (1 connections) — `src/core/Cpu68k.cpp`
 - **blitterStartedInAccess** (1 connections) — `src/core/Cpu68k.cpp`
-- *... and 76 more nodes in this community*
+- **bpAddr** (1 connections) — `src/core/Cpu68k.cpp`
+- **bpConditions** (1 connections) — `src/core/Cpu68k.cpp`
+- **bpHit** (1 connections) — `src/core/Cpu68k.cpp`
+- *... and 70 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (14 shared connections)
-- [Community 575](Community_575.md) (5 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 27](Community_27.md) (10 shared connections)
 - [Community 112](Community_112.md) (1 shared connections)
 - [Community 26](Community_26.md) (1 shared connections)
-- [Community 733](Community_733.md) (1 shared connections)
+- [Community 213](Community_213.md) (1 shared connections)
+- [Community 575](Community_575.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
 - [Community 738](Community_738.md) (1 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
-- [Community 273](Community_273.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
 - [Community 71](Community_71.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `src/core/Cpu68k.cpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/MachineType.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 127 (97%)
-- INFERRED: 4 (3%)
+- EXTRACTED: 110 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

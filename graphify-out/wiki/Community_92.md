@@ -1,10 +1,11 @@
 # Community 92
 
-> 38 nodes
+> 39 nodes
 
 ## Key Concepts
 
 - **AndroidMenu** (44 connections) — `src/android/AndroidMenu.hpp`
+- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
 - **.refresh()** (1 connections) — `src/android/AndroidMenu.hpp`
 - **string** (1 connections)
 - **vector** (1 connections)
@@ -28,24 +29,25 @@
 - **reqCartKey** (1 connections) — `src/android/AndroidMenu.hpp`
 - **reqClick** (1 connections) — `src/android/AndroidMenu.hpp`
 - **reqHw** (1 connections) — `src/android/AndroidMenu.hpp`
-- **reqKeyPress** (1 connections) — `src/android/AndroidMenu.hpp`
-- *... and 13 more nodes in this community*
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 636](Community_636.md) (4 shared connections)
+- [Community 636](Community_636.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 - [Community 609](Community_609.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
+- [Community 364](Community_364.md) (1 shared connections)
+- [Community 552](Community_552.md) (1 shared connections)
 
 ## Source Files
 
+- `src/android/AndroidMenu.cpp`
 - `src/android/AndroidMenu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 44 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---
