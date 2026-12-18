@@ -4,46 +4,39 @@
 
 ## Key Concepts
 
-- **frameScale()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **geometryFor()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **presentVideo()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **sendFrame()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **aspectFor()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **fillAvInfo()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **Rect** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
-- **presentPaused()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **FrameScale** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **effectiveNtsc()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **geometry** (1 connections) — `src/libretro/libretro.h`
-- **timing** (1 connections) — `src/libretro/libretro.h`
-- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **y** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Timing** (21 connections) — `src/core/Videl.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/Videl.hpp`
+- **dbl** (1 connections) — `src/core/Videl.hpp`
+- **displayLines** (1 connections) — `src/core/Videl.hpp`
+- **dispStartLine** (1 connections) — `src/core/Videl.hpp`
+- **fieldHz** (1 connections) — `src/core/Videl.hpp`
+- **halfLines** (1 connections) — `src/core/Videl.hpp`
+- **interlace** (1 connections) — `src/core/Videl.hpp`
+- **lineEndCycle** (1 connections) — `src/core/Videl.hpp`
+- **lineHz** (1 connections) — `src/core/Videl.hpp`
+- **linesPerFrame** (1 connections) — `src/core/Videl.hpp`
+- **lineStartCycle** (1 connections) — `src/core/Videl.hpp`
+- **unitCycles** (1 connections) — `src/core/Videl.hpp`
+- **unitsPerLine** (1 connections) — `src/core/Videl.hpp`
+- **valid** (1 connections) — `src/core/Videl.hpp`
+- **Timing** (1 connections)
 
 ## Relationships
 
-- [Community 48](Community_48.md) (11 shared connections)
-- [Community 470](Community_470.md) (10 shared connections)
-- [Community 175](Community_175.md) (3 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 298](Community_298.md) (2 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
-- [Community 724](Community_724.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 806](Community_806.md) (1 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
+- [Community 316](Community_316.md) (1 shared connections)
+- [Community 170](Community_170.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
-- `src/libretro/neost_libretro.cpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (81%)
-- INFERRED: 11 (19%)
+- EXTRACTED: 19 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

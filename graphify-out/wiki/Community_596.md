@@ -1,34 +1,38 @@
 # Community 596
 
-> 12 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **ArchState** (13 connections) — `src/core/Cpu68k.hpp`
-- **a** (1 connections) — `src/core/Cpu68k.hpp`
-- **busClock** (1 connections) — `src/core/Cpu68k.hpp`
-- **d** (1 connections) — `src/core/Cpu68k.hpp`
-- **halted** (1 connections) — `src/core/Cpu68k.hpp`
-- **irc** (1 connections) — `src/core/Cpu68k.hpp`
-- **ird** (1 connections) — `src/core/Cpu68k.hpp`
-- **pc0** (1 connections) — `src/core/Cpu68k.hpp`
-- **sr** (1 connections) — `src/core/Cpu68k.hpp`
-- **ssp** (1 connections) — `src/core/Cpu68k.hpp`
-- **stopped** (1 connections) — `src/core/Cpu68k.hpp`
-- **usp** (1 connections) — `src/core/Cpu68k.hpp`
+- **Les extensions, une par une** (10 connections) — `docs/EXTENSIONS.md`
+- **Clé Steinberg — dongle Cubase sur le port cartouche (`--dongle`, GUI Dongles)** (3 connections) — `docs/EXTENSIONS.md`
+- **EtherNEC — NE2000 sur le port cartouche (`--ethernec`, GUI Network)** (2 connections) — `docs/EXTENSIONS.md`
+- **Modem Hayes sur RS-232 (`--modem`, GUI Network)** (2 connections) — `docs/EXTENSIONS.md`
+- **Recette de capture matérielle (à faire quand une clé et un logiciel sont réunis)** (2 connections) — `docs/EXTENSIONS.md`
+- **UltraSatan — interface SD/MMC sur le bus ACSI (`--ultrasatan`, GUI Hard disks)** (2 connections) — `docs/EXTENSIONS.md`
+- **NetUSBee — NE2000 + hôte USB ISP1160 sur le port cartouche (`--netusbee`, GUI Network)** (1 connections) — `docs/EXTENSIONS.md`
+- **Oracle : trace de référence et rejeu (`--key-log`, `--key-replay`)** (1 connections) — `docs/EXTENSIONS.md`
+- **Tests UltraSatan + NetUSBee** (1 connections) — `docs/EXTENSIONS.md`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
+- [Community 706](Community_706.md) (1 shared connections)
+- [Community 820](Community_820.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `docs/EXTENSIONS.md`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (75%)
+- INFERRED: 4 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -2978,30 +2978,57 @@ static void drawOverlays(App& A, Frame& F) {
 }
 
 static void drawWorkstationHelp(App& A) {
+    const auto center = ImGui::GetMainViewport()->GetCenter();
+    constexpr auto flags = ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoSavedSettings;
+    if (A.workstationInstall) {
+        // Décompression et copie : une à deux secondes, l'émulation continue derrière.
+        if (const auto* preset = neost::findMachinePreset(A.workstationInstall->preset)) {
+            ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+            if (ImGui::Begin("Installing Workstation", nullptr, flags | ImGuiWindowFlags_NoCollapse)) {
+                ImGui::TextUnformatted(preset->label);
+                ImGui::TextUnformatted("Copying the starter disk into your user data folder...");
+                ImGui::TextDisabled("%s", A.workstationInstall->destination.c_str());
+            }
+            ImGui::End();
+        }
+        return;
+    }
     if (const auto* preset = neost::findMachinePreset(A.workstationHelpPreset)) {
-        const auto center = ImGui::GetMainViewport()->GetCenter();
         ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
         bool open = true;
-        constexpr auto flags = ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoSavedSettings;
         if (ImGui::Begin("Install Workstation", &open, flags)) {
             const bool ocean = std::strcmp(preset->id, "ws-ocean") == 0;
             const std::string command = std::string("python3 tools/workstation.py install --theme ") +
                                         (ocean ? "ocean" : "graphite") + " --profile workstations/" + preset->workstationDir;
+            const bool starter = !A.workstationStarterDir().empty();
             ImGui::TextUnformatted(preset->label);
             ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + ImGui::GetFontSize() * 40.f);
+            if (!A.workstationHelpError.empty())
+                ImGui::TextColored(theme::palette().warn, "%s", A.workstationHelpError.c_str());
             if (A.workstationHelpExisting) {
-                ImGui::TextWrapped("The existing folder does not match this preset. Move it before installing into this location.");
+                ImGui::TextWrapped("The existing folder does not match this preset. NeoST never replaces it: "
+                                   "move it, or open another installed Workstation.");
+            } else if (starter) {
+                ImGui::TextWrapped("The Workstation could not be installed from the starter disk.");
             } else {
-                ImGui::TextWrapped("This Workstation is not installed. Run this command from the NeoST source folder, then select it again.");
+                ImGui::TextWrapped("This NeoST has no starter disk. Open an installed Workstation, or run this "
+                                   "command from the NeoST source folder, then select it again.");
             }
-            ImGui::TextWrapped("%s", command.c_str());
+            if (!starter) ImGui::TextWrapped("%s", command.c_str());
             ImGui::PopTextWrapPos();
-            if (ImGui::Button("Copy install command")) ImGui::SetClipboardText(command.c_str());
+            if (ImGui::Button("Open existing...")) A.workstationChooseReq = preset->id;
+            if (!starter) {
+                ImGui::SameLine();
+                if (ImGui::Button("Copy install command")) ImGui::SetClipboardText(command.c_str());
+            }
             ImGui::SameLine();
             if (ImGui::Button("Close")) open = false;
         }
         ImGui::End();
-        if (!open) A.workstationHelpPreset.clear();
+        if (!open) {
+            A.workstationHelpPreset.clear();
+            A.workstationHelpError.clear();
+        }
     }
 }
 
@@ -4002,6 +4029,10 @@ void appLoop(App& A) {
                 F.cfgUi->reqStartFloppy = boot;
             }
         }
+        // Hors du rendu ImGui : le sélecteur de fichiers est modal, et l'ouverture refait la machine.
+        if (const auto* preset = neost::findMachinePreset(std::exchange(A.workstationChooseReq, std::string())))
+            A.chooseExistingWorkstation(*preset);
+        A.pollWorkstationInstall();
         handleCodeWheelFile(A);
         handleDrops(A, F);
         consumeStartRequest(A, F);

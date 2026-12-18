@@ -1,6 +1,6 @@
 # Community 120
 
-> 30 nodes
+> 25 nodes
 
 ## Key Concepts
 
@@ -19,7 +19,6 @@
 - **string** (7 connections)
 - **dial_** (6 connections) — `src/net/HayesModem.hpp`
 - **.dropIncoming()** (6 connections) — `src/net/HayesModem.hpp`
-- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
 - **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
 - **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
 - **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
@@ -27,24 +26,24 @@
 - **.answer()** (3 connections) — `src/net/HayesModem.hpp`
 - **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
 - **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
-- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
 - **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
-- *... and 5 more nodes in this community*
+- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::~HayesModem()** (3 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 56](Community_56.md) (26 shared connections)
+- [Community 56](Community_56.md) (25 shared connections)
 - [Community 176](Community_176.md) (9 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 141](Community_141.md) (4 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
+- [Community 757](Community_757.md) (7 shared connections)
+- [Community 466](Community_466.md) (5 shared connections)
+- [Community 141](Community_141.md) (3 shared connections)
 - [Community 196](Community_196.md) (3 shared connections)
-- [Community 85](Community_85.md) (3 shared connections)
-- [Community 551](Community_551.md) (2 shared connections)
-- [Community 466](Community_466.md) (2 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 - [Community 608](Community_608.md) (2 shared connections)
 - [Community 227](Community_227.md) (1 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 98 (72%)
-- INFERRED: 38 (28%)
+- EXTRACTED: 93 (73%)
+- INFERRED: 35 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

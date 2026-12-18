@@ -26,13 +26,16 @@
 #include "util/DesktopPointer.hpp"
 
 #include <array>
+#include <atomic>
 #include <chrono>
 #include <cstdint>
 #include <ctime>
 #include <deque>
+#include <filesystem>
 #include <map>
 #include <memory>
 #include <string>
+#include <thread>
 #include <utility>
 #include <vector>
 
@@ -459,6 +462,19 @@ struct App {
     std::string workstationPreset;        // identifiant du manifeste du profil ouvert
     std::string workstationHelpPreset;    // profil à installer
     bool workstationHelpExisting = false;
+    std::string workstationHelpError;     // échec de la dernière installation, en anglais
+    std::string workstationChooseReq;     // « Open existing... » demandé pour ce profil
+    // Installation depuis le disque de départ du paquet, sur un fil à part : la fenêtre
+    // reste vivante et affiche « Installing… ». Le destructeur attend la fin du fil.
+    struct WorkstationInstallJob {
+        std::string preset, destination;
+        std::thread worker;
+        std::atomic<bool> done{false};
+        bool ok = false;
+        std::string error;
+        ~WorkstationInstallJob() { if (worker.joinable()) worker.join(); }
+    };
+    std::unique_ptr<WorkstationInstallJob> workstationInstall;
     std::unique_ptr<neost::appconfig::Config> beforeWorkstation;
     std::unique_ptr<Workstation> beforeWorkstationOptions;
     std::shared_ptr<void> workstationLock; // verrou du disque personnel
@@ -561,6 +577,12 @@ struct App {
     void applyConfig();
     bool configureWorkstation(const Workstation& next);
     void openWorkstationPreset(const neost::MachinePreset& preset);
+    // Dossier du disque de départ livré (workstation/starter.ini), vide s'il manque.
+    std::string workstationStarterDir() const;
+    void pollWorkstationInstall();
+    void startWorkstationProfile(const neost::MachinePreset& preset, const std::filesystem::path& path);
+    // « Open existing... » : workstation.ini d'un bureau déjà installé, mémorisé dans neost.cfg.
+    void chooseExistingWorkstation(const neost::MachinePreset& preset);
     bool leaveWorkstationPreset();
     void switchKioskMode(bool on);
     void toggleFullscreen();

@@ -1,26 +1,37 @@
 # Community 656
 
-> 4 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
-- **Mfp** (1 connections)
-- **Rtc** (1 connections)
-- **Scheduler** (1 connections)
+- **AviWriter.cpp** (13 connections) — `src/util/AviWriter.cpp`
+- **.put()** (8 connections) — `src/util/AviWriter.hpp`
+- **.u32()** (6 connections) — `src/util/AviWriter.hpp`
+- **.chunk()** (5 connections) — `src/util/AviWriter.hpp`
+- **.video()** (5 connections) — `src/util/AviWriter.hpp`
+- **AviWriter::close()** (5 connections) — `src/util/AviWriter.cpp`
+- **AviWriter::header()** (5 connections) — `src/util/AviWriter.cpp`
+- **.u16()** (4 connections) — `src/util/AviWriter.hpp`
+- **size_t** (4 connections)
 
 ## Relationships
 
-- [Community 124](Community_124.md) (2 shared connections)
+- [Community 325](Community_325.md) (12 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/TtRtc.hpp`
+- `src/util/AviWriter.cpp`
+- `src/util/AviWriter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (83%)
+- INFERRED: 6 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

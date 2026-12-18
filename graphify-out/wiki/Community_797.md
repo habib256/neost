@@ -1,33 +1,29 @@
 # Community 797
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **run()** (10 connections) — `tests/blitter_share_gap_logic.cpp`
-- **Slice** (5 connections) — `tests/blitter_share_gap_logic.cpp`
-- **testBlitterShareGap()** (3 connections) — `tests/blitter_share_gap_logic.cpp`
-- **vector** (1 connections)
-- **accesses** (1 connections) — `tests/blitter_share_gap_logic.cpp`
-- **last** (1 connections) — `tests/blitter_share_gap_logic.cpp`
-- **start** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
+- **HeatMap** (2 connections)
+- **Machine** (1 connections)
+- **Options** (1 connections)
 
 ## Relationships
 
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 745](Community_745.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_share_gap_logic.cpp`
+- `src/headless/HeatReport.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (67%)
-- INFERRED: 5 (33%)
+- EXTRACTED: 5 (71%)
+- INFERRED: 2 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

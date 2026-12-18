@@ -29,10 +29,10 @@
 ## Relationships
 
 - [Community 52](Community_52.md) (11 shared connections)
-- [Community 82](Community_82.md) (5 shared connections)
-- [Community 167](Community_167.md) (4 shared connections)
+- [Community 82](Community_82.md) (7 shared connections)
 - [Community 170](Community_170.md) (4 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
+- [Community 167](Community_167.md) (2 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 - [Community 225](Community_225.md) (1 shared connections)
 - [Community 13](Community_13.md) (1 shared connections)
 

@@ -1,10 +1,11 @@
 # Community 707
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
 - **CoreLogLevel** (6 connections) — `src/libretro/LogLevel.hpp`
+- **LogLevel.hpp** (5 connections) — `src/libretro/LogLevel.hpp`
 - **coreLogLevel()** (3 connections) — `src/libretro/LogLevel.hpp`
 - **testLogSink()** (3 connections) — `tests/libretro_frontier_logic.cpp`
 - **Debug** (1 connections) — `src/libretro/LogLevel.hpp`
@@ -16,6 +17,7 @@
 
 - [Community 757](Community_757.md) (3 shared connections)
 - [Community 290](Community_290.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
 
 ## Source Files
 
@@ -24,8 +26,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 8 (80%)
-- INFERRED: 2 (20%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

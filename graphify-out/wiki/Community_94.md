@@ -1,6 +1,6 @@
 # Community 94
 
-> 98 nodes
+> 75 nodes
 
 ## Key Concepts
 
@@ -8,13 +8,8 @@
 - **.produceFrame()** (26 connections) — `src/audio/Audio.hpp`
 - **mixEmulatedFrame()** (21 connections) — `src/core/AudioMix.cpp`
 - **FalconAudio** (14 connections) — `src/core/AudioMix.hpp`
-- **.start()** (8 connections) — `src/audio/Audio.hpp`
-- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
 - **FrameMixBuffers** (7 connections) — `src/core/AudioMix.hpp`
-- **.setLatencyMs()** (5 connections) — `src/audio/Audio.hpp`
-- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
 - **Audio::Audio()** (4 connections) — `src/audio/Audio.cpp`
-- **.effectiveLatencyMs()** (4 connections) — `src/audio/Audio.hpp`
 - **.setDmaGate()** (4 connections) — `src/audio/Audio.hpp`
 - **.setFalconSource()** (4 connections) — `src/audio/Audio.hpp`
 - **.setGm()** (4 connections) — `src/audio/Audio.hpp`
@@ -25,47 +20,49 @@
 - **GmSynth** (3 connections) — `src/audio/Audio.hpp`
 - **Mt32Synth** (3 connections) — `src/audio/Audio.hpp`
 - **.setTap()** (3 connections) — `src/audio/Audio.hpp`
-- **Borne Raspberry Pi : démarrage direct + latence audio réglable (2026-08-02)** (3 connections) — `CHANGELOG.md`
 - **Le synthé GM intégré cesse d'être un privilège macOS (2026-08-30)** (3 connections) — `CHANGELOG.md`
-- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
-- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
-- *... and 73 more nodes in this community*
+- **Crossbar** (2 connections) — `src/core/AudioMix.hpp`
+- **DmaSound** (2 connections) — `src/audio/Audio.hpp`
+- **YM2149** (2 connections) — `src/audio/Audio.hpp`
+- **.stop()** (2 connections) — `src/audio/Audio.hpp`
+- **.portKindName()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **Audio::stop()** (2 connections) — `src/audio/Audio.cpp`
+- **.setGain()** (2 connections) — `src/audio/GmSynth.hpp`
+- **.setGain()** (2 connections) — `src/audio/Mt32Synth.hpp`
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [Community 51](Community_51.md) (11 shared connections)
-- [Community 757](Community_757.md) (8 shared connections)
-- [Community 195](Community_195.md) (8 shared connections)
-- [Community 541](Community_541.md) (8 shared connections)
-- [Community 364](Community_364.md) (6 shared connections)
-- [Community 13](Community_13.md) (6 shared connections)
-- [Community 70](Community_70.md) (5 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
+- [Community 541](Community_541.md) (19 shared connections)
+- [Community 757](Community_757.md) (11 shared connections)
+- [Community 70](Community_70.md) (9 shared connections)
+- [Community 13](Community_13.md) (5 shared connections)
+- [Community 360](Community_360.md) (4 shared connections)
 - [Community 133](Community_133.md) (4 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
-- [Community 485](Community_485.md) (2 shared connections)
+- [Community 195](Community_195.md) (3 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `packaging/raspberry/README.md`
 - `src/audio/Audio.cpp`
 - `src/audio/Audio.hpp`
 - `src/audio/GmSynth.hpp`
 - `src/audio/MidiOutHost.hpp`
 - `src/audio/Mt32Synth.hpp`
-- `src/audio/SampleRing.hpp`
 - `src/core/AudioMix.cpp`
 - `src/core/AudioMix.hpp`
 - `src/core/DmaSound.hpp`
-- `src/core/Pacing.hpp`
 - `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 131 (67%)
-- INFERRED: 64 (33%)
+- EXTRACTED: 108 (68%)
+- INFERRED: 51 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,71 +1,63 @@
 # Community 14
 
-> 245 nodes
+> 206 nodes
 
 ## Key Concepts
 
 - **Bus** (331 connections) — `src/core/Bus.hpp`
-- **Bus.cpp** (136 connections) — `src/core/Bus.cpp`
-- **.write8()** (20 connections) — `src/core/Shifter.hpp`
 - **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
-- **Bus::peripheralReset()** (15 connections) — `src/core/Bus.cpp`
-- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
 - **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
-- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
-- **machineHasBlitter()** (11 connections) — `src/core/MachineType.hpp`
-- **.ioAccessWidth()** (10 connections) — `src/core/Bus.hpp`
+- **cpuFastLimit()** (10 connections) — `src/core/Bus.hpp`
 - **.mmioSlotFor()** (9 connections) — `src/core/Bus.hpp`
-- **.rdDsp()** (9 connections) — `src/core/Bus.hpp`
-- **.loadTos()** (9 connections) — `src/core/Bus.hpp`
 - **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
 - **.aciaOddByteIsChipCycle()** (8 connections) — `src/core/Bus.hpp`
-- **.wrDsp()** (8 connections) — `src/core/Bus.hpp`
-- **.setTtGpipLine()** (8 connections) — `src/io/Mfp.hpp`
 - **MmioSlot** (7 connections) — `src/core/Bus.hpp`
 - **FalconMonitor** (7 connections) — `src/core/Bus.hpp`
-- **.write()** (7 connections) — `src/io/TtScsi.hpp`
 - **IoBlock** (6 connections) — `src/core/Bus.hpp`
-- **.loadCart()** (6 connections) — `src/core/Bus.hpp`
 - **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
 - **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
-- **.wrCrossbar()** (6 connections) — `src/core/Bus.hpp`
-- *... and 220 more nodes in this community*
+- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
+- **HeatPause** (5 connections) — `src/core/Bus.hpp`
+- **MmioRange** (5 connections) — `src/core/Bus.hpp`
+- **.megaSteCacheable()** (5 connections) — `src/core/Bus.hpp`
+- **.rdIkbd()** (5 connections) — `src/core/Bus.hpp`
+- **.rdMidi()** (5 connections) — `src/core/Bus.hpp`
+- **.rdScc()** (5 connections) — `src/core/Bus.hpp`
+- **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
+- **.wrIkbd()** (5 connections) — `src/core/Bus.hpp`
+- **.wrMidi()** (5 connections) — `src/core/Bus.hpp`
+- **.wrScc()** (5 connections) — `src/core/Bus.hpp`
+- **.wrShifter()** (5 connections) — `src/core/Bus.hpp`
+- **.heatSink()** (5 connections) — `src/core/Bus.hpp`
+- *... and 181 more nodes in this community*
 
 ## Relationships
 
-- [Community 175](Community_175.md) (96 shared connections)
-- [Community 405](Community_405.md) (44 shared connections)
-- [Community 20](Community_20.md) (21 shared connections)
-- [Community 27](Community_27.md) (19 shared connections)
-- [Community 51](Community_51.md) (16 shared connections)
-- [Community 406](Community_406.md) (13 shared connections)
-- [Community 233](Community_233.md) (11 shared connections)
-- [Community 5](Community_5.md) (9 shared connections)
-- [Community 140](Community_140.md) (8 shared connections)
-- [Community 290](Community_290.md) (8 shared connections)
-- [Community 803](Community_803.md) (8 shared connections)
-- [Community 757](Community_757.md) (8 shared connections)
+- [Community 175](Community_175.md) (59 shared connections)
+- [Community 405](Community_405.md) (53 shared connections)
+- [Community 51](Community_51.md) (32 shared connections)
+- [Community 20](Community_20.md) (15 shared connections)
+- [Community 27](Community_27.md) (10 shared connections)
+- [Community 138](Community_138.md) (8 shared connections)
+- [Community 628](Community_628.md) (6 shared connections)
+- [Community 406](Community_406.md) (6 shared connections)
+- [Community 48](Community_48.md) (6 shared connections)
+- [Community 541](Community_541.md) (5 shared connections)
+- [Community 481](Community_481.md) (5 shared connections)
+- [Community 290](Community_290.md) (5 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `DEV.md`
-- `src/core/BitmapView.cpp`
 - `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/FalconTrace.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/Shifter.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/Scu.hpp`
-- `src/io/TtRtc.cpp`
-- `src/io/TtScsi.hpp`
-- `tests/selftest_logic.cpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 575 (73%)
-- INFERRED: 217 (27%)
+- EXTRACTED: 430 (79%)
+- INFERRED: 117 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

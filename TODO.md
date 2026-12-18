@@ -891,15 +891,12 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   2026-12-18) et trois sur STE TOS 1.62 (2, 14 et 28 ; avant : 3, 25 et 25). Aucune avec EmuTOS ou TOS 2.06. Pistes :
   alléger la VBL pendant la lecture sans changer le bandeau, ou un chargeur à lecture multisecteur. À mesurer sur un
   vrai lecteur avant de choisir. → `neostmegademo/VERSION-10MIN.md` § Interludes Spectrum 512.
-- **Workstation installable depuis l'application** · P1 ⭘ — dans un paquet, la fenêtre *Install Workstation* demande une
-  commande du dossier source, avec Python et mtools : sans issue pour qui a téléchargé NeoST. (1) Bouton **Install** sans
-  terminal : un disque de départ livré dans le paquet, comme `ocean.img.gz` sur la page web (licences dans
-  THIRD-PARTY.txt, poids du paquet à mesurer). (2) Installation dans le dossier de données de l'utilisateur, gardée à la
-  mise à jour de NeoST ; `App::openWorkstationPreset` ne cherche aujourd'hui qu'auprès des données de l'application. Jamais
-  d'écrasement d'un bureau existant. (3) Bouton **Open existing...** pour choisir un dossier déjà installé, et s'en
-  souvenir. Clôture : le paquet macOS, Windows et Linux installe et démarre Ocean sur un compte neuf, et un fichier
-  créé sous FreeMiNT survit au redémarrage (le profil Workstation de la 0.7.7 remplace l'ancien item « Profil FreeMiNT
-  prêt à démarrer sur le bureau »). → [Workstation](docs/WORKSTATION.md) · [Recette du banc](tools/run_os_judges.py)
+- **Workstation installable depuis l'application : clôture sur les paquets réels** · P1 ⭘ — le menu des
+  modèles installe Ocean ou Graphite depuis `workstation/starter.lzma` et les démarre avec leurs services ;
+  `tools/check_workstation_install.py` le prouve sur macOS avec un paquet factice et un compte neuf (fichier
+  créé sous FreeMiNT retrouvé au redémarrage, bash et TOSWIN2 lancés, Graphite compris). Reste : le même
+  parcours avec le `.dmg`, l'AppImage et le zip Windows produits par la CI, sur un compte neuf (le banc saute
+  sans mtools, absent des runners). → [Workstation](docs/WORKSTATION.md#depuis-le-menu-des-modèles)
 
 - **Bruits du lecteur au choix : Steem SSE ou MAME** · P2 ⭘ — garder les sons de Steem SSE (défaut) et ajouter ceux du
   3"½ de MAME (`samples/floppy/35_*.wav`, CC0 1.0 selon

@@ -1,6 +1,6 @@
 # Community 153
 
-> 75 nodes
+> 72 nodes
 
 ## Key Concepts
 
@@ -19,7 +19,6 @@
 - **.read8()** (7 connections) — `src/io/Fpu.hpp`
 - **.sfStatus()** (7 connections) — `src/io/Fpu.hpp`
 - **.write8()** (7 connections) — `src/io/Fpu.hpp`
-- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
 - **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
 - **.armOut()** (6 connections) — `src/io/Fpu.hpp`
 - **.reset()** (6 connections) — `src/io/Fpu.hpp`
@@ -29,25 +28,27 @@
 - **.restoreHeader()** (5 connections) — `src/io/Fpu.hpp`
 - **.romConstant()** (5 connections) — `src/io/Fpu.hpp`
 - **.setCC()** (5 connections) — `src/io/Fpu.hpp`
-- *... and 50 more nodes in this community*
+- **.toE()** (5 connections) — `src/io/Fpu.hpp`
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (9 shared connections)
-- [Community 15](Community_15.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 140](Community_140.md) (3 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 15](Community_15.md) (4 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 233](Community_233.md) (2 shared connections)
+- [Community 191](Community_191.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 290](Community_290.md) (2 shared connections)
+- [Community 786](Community_786.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 258](Community_258.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 233](Community_233.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/HATARI_MAPPING.md`
 - `src/core/Bus.hpp`
 - `src/io/Fpu.cpp`
@@ -56,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 142 (71%)
-- INFERRED: 57 (29%)
+- EXTRACTED: 134 (69%)
+- INFERRED: 60 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

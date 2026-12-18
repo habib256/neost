@@ -1,28 +1,26 @@
 # Community 808
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **testNfHostFs()** (3 connections) — `tests/nfhostfs_logic.cpp`
-- **main()** (2 connections) — `tests/nfhostfs_main.cpp`
-- **nfhostfs_main.cpp** (2 connections) — `tests/nfhostfs_main.cpp`
+- **retro_vr_eye** (4 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_EYE_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_EYE_LEFT** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_EYE_RIGHT** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/nfhostfs_logic.cpp`
-- `tests/nfhostfs_main.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (60%)
-- INFERRED: 2 (40%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

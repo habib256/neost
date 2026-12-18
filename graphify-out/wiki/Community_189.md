@@ -1,42 +1,48 @@
 # Community 189
 
-> 13 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **fuzzUsb()** (10 connections) — `tests/fuzz_devices.cpp`
-- **.attach()** (9 connections) — `src/io/Isp1160.hpp`
-- **.cartRead()** (7 connections) — `src/io/Isp1160.hpp`
-- **.keyEvent()** (4 connections) — `src/io/Isp1160.hpp`
-- **.mouseEvent()** (4 connections) — `src/io/Isp1160.hpp`
-- **.setClock()** (4 connections) — `src/io/Isp1160.hpp`
-- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
-- **main()** (3 connections) — `tests/fuzz_devices.cpp`
-- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
-- **function** (2 connections)
-- **path** (2 connections)
-- **string** (1 connections)
-- **Kind** (1 connections)
+- **cube.c** (9 connections) — `neostmegademo/cube.c`
+- **bille()** (7 connections) — `neostmegademo/cube.c`
+- **cube()** (7 connections) — `neostmegademo/cube.c`
+- **physique()** (7 connections) — `neostmegademo/cube.c`
+- **fil()** (7 connections) — `neostmegademo/ligne.h`
+- **I** (7 connections)
+- **projection()** (6 connections) — `neostmegademo/cube.c`
+- **quotient()** (6 connections) — `neostmegademo/cube.c`
+- **dot()** (5 connections) — `neostmegademo/cube.c`
+- **produit()** (5 connections) — `neostmegademo/cube.c`
+- **sprite()** (5 connections) — `neostmegademo/sprite.h`
+- **L** (3 connections)
+- **ligne.h** (3 connections) — `neostmegademo/ligne.h`
+- **sprite.h** (3 connections) — `neostmegademo/sprite.h`
+- **Bille** (2 connections)
+- **U** (2 connections)
+- **Point** (1 connections)
+- **I** (1 connections)
+- **Point** (1 connections)
+- **U** (1 connections)
+- **I** (1 connections)
+- **Point** (1 connections)
+- **U** (1 connections)
 
 ## Relationships
 
-- [Community 45](Community_45.md) (10 shared connections)
-- [Community 183](Community_183.md) (5 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 53](Community_53.md) (2 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
+- [Community 142](Community_142.md) (4 shared connections)
+- [Community 282](Community_282.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Isp1160.hpp`
-- `tests/fuzz_devices.cpp`
+- `neostmegademo/cube.c`
+- `neostmegademo/ligne.h`
+- `neostmegademo/sprite.h`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (54%)
-- INFERRED: 18 (46%)
+- EXTRACTED: 43 (90%)
+- INFERRED: 5 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

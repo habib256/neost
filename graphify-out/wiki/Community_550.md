@@ -1,37 +1,43 @@
 # Community 550
 
-> 13 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **InterruptRig** (10 connections) — `tests/scc_mie_ius_logic.cpp`
-- **testSccMieIus()** (8 connections) — `tests/scc_mie_ius_logic.cpp`
-- **scc_mie_ius_logic.cpp** (6 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.control()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.master()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.receive()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.InterruptRig()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
-- **main()** (2 connections) — `tests/scc_mie_ius_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_mie_ius_logic.cpp`
+- **jobs** (17 connections) — `.github/workflows/release.yml`
+- **steps** (6 connections) — `.github/workflows/release.yml`
+- **linux-arm64** (5 connections) — `.github/workflows/release.yml`
+- **version** (4 connections) — `.github/workflows/release.yml`
+- **outputs** (2 connections) — `.github/workflows/release.yml`
+- **needs** (1 connections) — `.github/workflows/release.yml`
+- **runs-on** (1 connections) — `.github/workflows/release.yml`
+- **timeout-minutes** (1 connections) — `.github/workflows/release.yml`
+- **neost_version** (1 connections) — `.github/workflows/release.yml`
+- **runs-on** (1 connections) — `.github/workflows/release.yml`
 
 ## Relationships
 
-- [Community 290](Community_290.md) (6 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 144](Community_144.md) (5 shared connections)
+- [Community 520](Community_520.md) (3 shared connections)
+- [Community 269](Community_269.md) (2 shared connections)
+- [Community 148](Community_148.md) (2 shared connections)
+- [Community 208](Community_208.md) (1 shared connections)
+- [Community 773](Community_773.md) (1 shared connections)
+- [Community 637](Community_637.md) (1 shared connections)
+- [Community 209](Community_209.md) (1 shared connections)
+- [Community 469](Community_469.md) (1 shared connections)
+- [Community 265](Community_265.md) (1 shared connections)
+- [Community 198](Community_198.md) (1 shared connections)
+- [Community 615](Community_615.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_mie_ius_logic.cpp`
+- `.github/workflows/release.yml`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (85%)
-- INFERRED: 5 (15%)
+- EXTRACTED: 30 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

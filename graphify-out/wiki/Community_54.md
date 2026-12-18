@@ -1,65 +1,63 @@
 # Community 54
 
-> 37 nodes
+> 44 nodes
 
 ## Key Concepts
 
-- **drawConfigWindow()** (51 connections) — `src/gui/ConfigWindow.cpp`
-- **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
-- **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
-- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
-- **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
-- **size_t** (10 connections)
-- **machineHasScc()** (9 connections) — `src/core/MachineType.hpp`
-- **tosUnsupportedMachine()** (9 connections) — `src/core/MachineType.hpp`
-- **scanRoms()** (9 connections) — `src/gui/ConfigWindow.cpp`
-- **machineLabel()** (8 connections) — `src/gui/ConfigWindow.cpp`
-- **pickMachineForRom()** (8 connections) — `src/gui/ConfigWindow.cpp`
-- **string** (8 connections)
-- **2. Plan mémoire figé** (8 connections) — `docs/HYPOTHESES_ST.md`
-- **falconBootRezUi()** (7 connections) — `src/gui/ConfigWindow.cpp`
-- **machineForcedByTos()** (7 connections) — `src/gui/ConfigWindow.cpp`
-- **drawDiskLibraryWindow()** (6 connections) — `src/gui/ConfigWindow.cpp`
-- **pickRomForMachine()** (6 connections) — `src/gui/ConfigWindow.cpp`
-- **tosPaths()** (6 connections) — `src/gui/ConfigWindow.cpp`
-- **testRamDisplay()** (6 connections) — `tests/selftest_logic.cpp`
-- **string** (6 connections)
-- **ConfigUi** (6 connections)
-- **parseRamBytesOrZero()** (5 connections) — `src/core/MachineType.hpp`
-- **ramDisplayName()** (5 connections) — `src/core/MachineType.hpp`
-- **pickRomForPreset()** (5 connections) — `src/gui/ConfigWindow.cpp`
-- **sameRom()** (5 connections) — `src/gui/ConfigWindow.cpp`
-- *... and 12 more nodes in this community*
+- **MoiraALU_cpp.h** (42 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **i64** (27 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **NBIT()** (19 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **ZERO()** (17 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **CLIP()** (15 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::shift()** (8 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::addsub()** (6 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::readRteFrame68010()** (6 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
+- **Moira::bitfield()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::cmp()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::mulls()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::mullu()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::bcd()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::completesDataCycle()** (4 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **Moira::divls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divlu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divs()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::logic()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::muls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::mulu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::setMoveFlags()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **CLEAR()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::bit()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::readA()** (3 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (26 shared connections)
-- [Community 541](Community_541.md) (18 shared connections)
-- [Community 51](Community_51.md) (13 shared connections)
-- [Community 371](Community_371.md) (11 shared connections)
-- [Community 175](Community_175.md) (7 shared connections)
-- [Community 47](Community_47.md) (6 shared connections)
-- [Community 76](Community_76.md) (6 shared connections)
-- [Community 820](Community_820.md) (6 shared connections)
-- [Community 290](Community_290.md) (5 shared connections)
-- [Community 183](Community_183.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 141](Community_141.md) (4 shared connections)
+- [Community 2](Community_2.md) (31 shared connections)
+- [Community 112](Community_112.md) (16 shared connections)
+- [Community 98](Community_98.md) (11 shared connections)
+- [Community 16](Community_16.md) (7 shared connections)
+- [Community 26](Community_26.md) (6 shared connections)
+- [Community 369](Community_369.md) (4 shared connections)
+- [Community 215](Community_215.md) (4 shared connections)
+- [Community 8](Community_8.md) (3 shared connections)
+- [Community 284](Community_284.md) (2 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 125](Community_125.md) (2 shared connections)
+- [Community 549](Community_549.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `docs/HYPOTHESES_ST.md`
-- `src/audio/MidiOutHost.cpp`
-- `src/core/MachineType.hpp`
-- `src/gui/ConfigWindow.cpp`
-- `src/gui/MediaPages.cpp`
-- `tests/selftest_logic.cpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraALU_cpp.h`
+- `extern/moira/Moira/MoiraDataflow_cpp.h`
+- `extern/moira/Moira/MoiraExec_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 104 (50%)
-- INFERRED: 106 (50%)
+- EXTRACTED: 155 (90%)
+- INFERRED: 18 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

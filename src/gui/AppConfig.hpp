@@ -52,6 +52,9 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 // Préférences locales. Le chemin HostFS suggère un dossier dans l'interface.
                 bool workstationNatFeats = false, workstationVdi = false, workstationNova = false;
                 std::string workstationHostFs;
+                // Bureau Workstation désigné par « Open existing... », par profil du menu
+                // (workstation_dir_ws-ocean=…) : cherché avant le dossier de données.
+                std::map<std::string, std::string> workstationDirs;
                 bool gemdosRo = false; // HD GEMDOS protégé en écriture (EWRPRO, hôte intact)
                 std::string scsi;     // image SCSI cible 0 du TT
                 std::array<std::string, 7> scsiIds; // scsi1= … scsi6= : cibles 1 à 6 ([0] inutilisé)

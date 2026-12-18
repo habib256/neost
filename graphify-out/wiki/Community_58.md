@@ -1,6 +1,6 @@
 # Community 58
 
-> 52 nodes
+> 58 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **NfArgs** (17 connections)
 - **.put()** (10 connections) — `src/core/NfVdi.cpp`
 - **read()** (10 connections) — `src/core/NfVdi.cpp`
+- **Rect** (8 connections) — `src/core/NfVdi.cpp`
 - **.serialize()** (8 connections) — `src/core/NfVdi.hpp`
 - **.get()** (8 connections) — `src/core/NfVdi.cpp`
 - **decode()** (8 connections) — `src/core/NfVdi.cpp`
@@ -28,20 +29,19 @@
 - **.mouse()** (5 connections) — `src/core/NfVdi.hpp`
 - **writeValue()** (5 connections) — `src/core/NfVdi.cpp`
 - **.setResolution()** (4 connections) — `src/core/NfVdi.hpp`
-- **.row()** (4 connections) — `src/core/NfVdi.cpp`
-- *... and 27 more nodes in this community*
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 88](Community_88.md) (8 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 504](Community_504.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 761](Community_761.md) (3 shared connections)
+- [Community 88](Community_88.md) (9 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 504](Community_504.md) (3 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
 - [Community 660](Community_660.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 - [Community 159](Community_159.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,7 +50,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 152 (93%)
+- EXTRACTED: 157 (93%)
 - INFERRED: 11 (7%)
 - AMBIGUOUS: 0 (0%)
 

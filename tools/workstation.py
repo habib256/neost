@@ -79,7 +79,7 @@ def web_component(member):
             or (member.startswith(desk) and member[len(desk):].upper() not in {"DESKTOS.PRG", "DESK_CF.PRG"}))
 
 
-def configure(tree, mint, fvdi, theme, width, height, *, web=False):
+def configure(tree, mint, fvdi, theme, width, height, *, web=False, package=False):
     # Les deux archives sont épinglées et contrôlées AVANT extraction par acquire.
     system = tree / "mint" / VERSION
     with zipfile.ZipFile(mint) as package:
@@ -123,6 +123,10 @@ def configure(tree, mint, fvdi, theme, width, height, *, web=False):
         if data.count(gem) != 1:
             raise ValueError("Missing FreeMiNT AES launch entry")
         cnf.write_bytes(data.replace(gem, b"exec u:/bin/bash u:/c/wsboot.sh\r\n" + gem))
+        if package:
+            # Disque de départ des paquets : le profil complet, plus une présentation sur C:.
+            readme = (ROOT / "packaging/workstation/README.TXT").read_text(encoding="ascii")
+            (tree / "README.TXT").write_bytes(readme.replace("\n", "\r\n").encode("ascii"))
     with zipfile.ZipFile(fvdi) as package:
         (tree / "auto/fvdi.prg").write_bytes(package.read("fvdi/auto/fvdi.prg"))
         (tree / "gemsys").mkdir()
@@ -148,7 +152,7 @@ def configure(tree, mint, fvdi, theme, width, height, *, web=False):
     workstation_wallpaper.write(system, width, height, theme)
 
 
-def install(args, *, web=False):
+def install(args, *, web=False, package=False):
     from workstation_media import acquire
     destination = args.profile
     _, width, height = PROFILES[args.theme]
@@ -167,7 +171,7 @@ def install(args, *, web=False):
     with tempfile.TemporaryDirectory(dir=destination.parent, prefix=".neost-") as tmp:
         tree, profile = Path(tmp) / "tree", Path(tmp) / "profile"
         profile.mkdir()
-        configure(tree, mint, fvdi, args.theme, width, height, web=web)
+        configure(tree, mint, fvdi, args.theme, width, height, web=web, package=package)
         # make_hd_image trie AUTO. FVDI.PRG passe avant MINT-816.PRG.
         subprocess.run([sys.executable, ROOT / "tools/make_hd_image.py", tree,
                         profile / "workstation.img", "--size-mb", "31", "--no-driver",

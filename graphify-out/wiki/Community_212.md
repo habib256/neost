@@ -1,49 +1,53 @@
 # Community 212
 
-> 23 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **FloppyCompatibility** (29 connections) — `src/gui/MediaPages.hpp`
-- **optional** (1 connections)
-- **size_t** (1 connections)
-- **crc** (1 connections) — `src/gui/MediaPages.hpp`
-- **faultAddress** (1 connections) — `src/gui/MediaPages.hpp`
-- **faultPc** (1 connections) — `src/gui/MediaPages.hpp`
-- **filename** (1 connections) — `src/gui/MediaPages.hpp`
-- **minimumRam** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemCountry** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemEmuTos** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemMachine** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemTos** (1 connections) — `src/gui/MediaPages.hpp`
-- **size** (1 connections) — `src/gui/MediaPages.hpp`
-- **symptom** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedCountry** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedDescription** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedMachine** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedMono** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedRam** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedRomFile** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedTos** (1 connections) — `src/gui/MediaPages.hpp`
-- **title** (1 connections) — `src/gui/MediaPages.hpp`
-- **verifiedUntil** (1 connections) — `src/gui/MediaPages.hpp`
+- **.journalRestore()** (13 connections) — `src/io/GemdosHd.hpp`
+- **.closeFileHandle()** (12 connections) — `src/io/GemdosHd.hpp`
+- **.extraAttrOf()** (7 connections) — `src/io/GemdosHd.hpp`
+- **.journalTouch()** (7 connections) — `src/io/GemdosHd.hpp`
+- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.hostJournalSettle()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.journalRename()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.replaced()** (4 connections) — `src/io/GemdosContent.hpp`
+- **.hostJournalRollback()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.journalTrim()** (4 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
+- **GemdosHd::hostJournalMark()** (4 connections) — `src/io/GemdosHd.cpp`
+- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
+- **.replaceForcedTarget()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.unforceFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
+- **hostAttrRead()** (3 connections) — `src/io/GemdosHd.cpp`
+- **time_t** (3 connections)
+- **.closeInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.forgetInfHandles()** (2 connections) — `src/io/GemdosHd.hpp`
+- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
+- **errno2gemdos()** (2 connections) — `src/io/GemdosHd.cpp`
+- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
 
 ## Relationships
 
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 118](Community_118.md) (17 shared connections)
+- [Community 17](Community_17.md) (16 shared connections)
+- [Community 38](Community_38.md) (8 shared connections)
+- [Community 273](Community_273.md) (2 shared connections)
+- [Community 410](Community_410.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/MediaPages.hpp`
+- `src/io/GemdosContent.hpp`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 52 (70%)
+- INFERRED: 22 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -13,11 +13,11 @@
 
 ## Relationships
 
-- [Community 469](Community_469.md) (2 shared connections)
-- [Community 269](Community_269.md) (1 shared connections)
+- [Community 144](Community_144.md) (2 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 - [Community 637](Community_637.md) (1 shared connections)
 - [Community 210](Community_210.md) (1 shared connections)
-- [Community 144](Community_144.md) (1 shared connections)
+- [Community 520](Community_520.md) (1 shared connections)
 - [Community 148](Community_148.md) (1 shared connections)
 
 ## Source Files

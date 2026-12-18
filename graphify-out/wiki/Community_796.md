@@ -1,26 +1,26 @@
 # Community 796
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.operator()()** (3 connections) — `src/core/NfHostFs.cpp`
-- **CloseDirectory** (2 connections) — `src/core/NfHostFs.cpp`
-- **HostDir** (2 connections) — `src/core/NfHostFs.cpp`
+- **WatchKind** (4 connections) — `src/core/Cpu68k.hpp`
+- **WatchRead** (1 connections) — `src/core/Cpu68k.hpp`
+- **WatchReadWrite** (1 connections) — `src/core/Cpu68k.hpp`
+- **WatchWrite** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 354](Community_354.md) (2 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfHostFs.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

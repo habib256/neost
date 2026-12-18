@@ -1,52 +1,36 @@
 # Community 452
 
-> 21 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **retro_init()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **size** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **systemNeostDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **orderOptions()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **hasBatteryNvram()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **buildOptions()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_memory_data()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **unsignedOption()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_memory_size()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **Comparer les images** (3 connections) — `docs/STEEM_DIVERGENCES.md`
-- **registerDiskControl()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **Mire de timing** (2 connections) — `docs/STEEM_DIVERGENCES.md`
-- **retro_environment_t** (1 connections)
-- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Device** (15 connections) — `src/io/PortDevices.hpp`
+- **Bat2** (1 connections) — `src/io/PortDevices.hpp`
+- **Count** (1 connections) — `src/io/PortDevices.hpp`
+- **Cricket** (1 connections) — `src/io/PortDevices.hpp`
+- **JeanneDArc** (1 connections) — `src/io/PortDevices.hpp`
+- **LeaderBoard** (1 connections) — `src/io/PortDevices.hpp`
+- **Multiface** (1 connections) — `src/io/PortDevices.hpp`
+- **MusicMaster** (1 connections) — `src/io/PortDevices.hpp`
+- **None** (1 connections) — `src/io/PortDevices.hpp`
+- **ProSound** (1 connections) — `src/io/PortDevices.hpp`
+- **Rugby** (1 connections) — `src/io/PortDevices.hpp`
+- **Soccer** (1 connections) — `src/io/PortDevices.hpp`
+- **TenthFrame** (1 connections) — `src/io/PortDevices.hpp`
+- **Urc** (1 connections) — `src/io/PortDevices.hpp`
 
 ## Relationships
 
-- [Community 76](Community_76.md) (16 shared connections)
-- [Community 48](Community_48.md) (15 shared connections)
-- [Community 298](Community_298.md) (4 shared connections)
-- [Community 505](Community_505.md) (3 shared connections)
-- [Community 806](Community_806.md) (2 shared connections)
-- [Community 329](Community_329.md) (1 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
-- [Community 287](Community_287.md) (1 shared connections)
-- [Community 718](Community_718.md) (1 shared connections)
+- [Community 820](Community_820.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/STEEM_DIVERGENCES.md`
-- `src/libretro/neost_libretro.cpp`
+- `src/io/PortDevices.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 70 (95%)
-- INFERRED: 4 (5%)
+- EXTRACTED: 15 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

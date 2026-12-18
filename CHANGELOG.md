@@ -17,6 +17,21 @@ Bureau :
   export SPU ou SPC et création d’une disquette avec afficheur 68000. Le démarrage demande
   confirmation. Les captures ST et STE du banc sont identiques au décodage du fichier.
 
+- **NeoST Workstation en un clic depuis un paquet.** Choisir Ocean ou Graphite dans le menu
+  des modèles installe le profil, s'il manque, depuis le disque de départ livré
+  (`workstation/starter.lzma`, 3,69 Mo pour les deux thèmes) dans le dossier de données de
+  l'utilisateur (à côté de `neost.cfg`, hors du paquet), sans terminal ni réseau, puis le
+  démarre. Jamais d'écrasement ; une installation interrompue ne laisse pas de profil valide.
+  Les services sont actifs par défaut : NatFeats, presse-papiers, Ethernet par le NAT intégré,
+  dossier `Shared` du profil sur P: en écriture, MIDI (synthé GM intégré quand aucune sortie
+  n'est réglée). **Open existing...** désigne un bureau déjà installé (`workstation_dir_…=`
+  dans `neost.cfg`). Le disque livré est le profil complet, terminal compris (TOSWIN2,
+  bash, coreutils, ping, QED), soit les programmes que la page web sert déjà avec
+  `freemint-040.ide.gz`, avec TeraDesk et fVDI ; les sources de FreeMiNT, TeraDesk et fVDI
+  accompagnent chaque version (`NeoST-<version>-workstation-sources.zip`, 11,9 Mo). Banc
+  `tools/check_workstation_install.py` (palier full) : compte neuf, installation d'Ocean puis
+  de Graphite, bash et TOSWIN2 lancés, fichier créé sous FreeMiNT et retrouvé après
+  redémarrage.
 - **Effets CRT actifs au premier lancement** sur un ordinateur de bureau ; éteints sur un
   Raspberry Pi (reconnu par `/proc/device-tree/model`) et dans les runs pilotés des bancs. Un
   `neost.cfg` qui porte déjà une ligne `crt=` garde son réglage ; `--crt-preset off` les coupe
