@@ -1059,39 +1059,41 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
             if (ImGui::MenuItem("Show in disassembly", nullptr, false, code)) heatOpenCell(A, S, heat, c, 2);
             rec("Show in disassembly");
             ImGui::Separator();
-            // Points d'arrêt du débogueur (même API que la fenêtre Debugger).
-            Cpu68k& cpu = m.cpu;
-            const bool hasBp = cpu.hasBreakpoint(addr);
-            if (ImGui::MenuItem(hasBp ? "Remove PC breakpoint" : "PC breakpoint here", nullptr, false, code)) {
-                if (hasBp) cpu.clearBreakpoint(addr); else cpu.setBreakpoint(addr);
-            }
-            rec(hasBp ? "Remove PC breakpoint" : "PC breakpoint here");
-            // Surveillance : watchpoint de PLAGE du débogueur (lecture, écriture ou les
-            // deux), sur les deux octets de la cellule ou sur la plage sélectionnée.
-            // Visible et supprimable dans la liste du débogueur.
-            auto watchMenu = [&](const char* title, const hv::CellRange& r) {
-                const uint8_t kind = heatWatchKind(m, mem, r);
-                const bool open = ImGui::BeginMenu(title);
-                rec(title);
-                if (!open) return;
-                static const struct { const char* label; uint8_t kind; } kItems[] = {
-                    {"Read", Cpu68k::WatchRead}, {"Write", Cpu68k::WatchWrite}, {"Read or write", Cpu68k::WatchReadWrite}};
-                for (const auto& it : kItems) {
-                    if (ImGui::MenuItem(it.label, nullptr, kind == it.kind)) heatSetWatch(m, mem, r, it.kind);
-                    rec((std::string(title) + "/" + it.label).c_str());
-                }
-                ImGui::Separator();
-                if (ImGui::MenuItem("Remove", nullptr, false, kind != 0)) heatSetWatch(m, mem, r, 0);
-                rec((std::string(title) + "/Remove").c_str());
-                ImGui::EndMenu();
-            };
-            watchMenu("Watchpoint on this word", hv::spanCells(c, c));
-            // Plage sélectionnée (Maj + glisser) qui contient la cellule.
+            // Points d'arrêt et Watch : les MÊMES entrées que le clic droit du débogueur,
+            // posées dans sa liste unique (désactivation, compteur, laisser passer N,
+            // condition, raison de l'arrêt) et dans la fenêtre Watch. Le mot de la cellule.
+            breakMenu(A, m, addr, 2, code, rec);
+            // Plage sélectionnée (Maj + glisser) qui contient la cellule : lecture,
+            // écriture ou les deux sur toute la plage (une entrée par intervalle d'adresses
+            // CPU : la cartouche coupée en deux fenêtres en donne deux).
             if (S.range.valid && S.range.region == c.region && c.cell >= S.range.lo && c.cell <= S.range.hi) {
                 ImGui::Separator();
                 char lbl[64];
-                std::snprintf(lbl, sizeof lbl, "Watch the range (%u bytes)", S.range.cells() << HeatMap::kCellShift);
-                watchMenu(lbl, S.range);
+                std::snprintf(lbl, sizeof lbl, "The range (%u bytes)", S.range.cells() << HeatMap::kCellShift);
+                const bool open = ImGui::BeginMenu(lbl);
+                rec(lbl);
+                if (open) {
+                    const uint8_t kind = heatWatchKind(A, m, mem, S.range);
+                    static const struct { const char* label; uint8_t kind; } kItems[] = {
+                        {"Break on read", Cpu68k::WatchRead},
+                        {"Break on write", Cpu68k::WatchWrite},
+                        {"Break on read or write", Cpu68k::WatchReadWrite}};
+                    for (const auto& it : kItems) {
+                        // Comme dans le débogueur : l'entrée cochée se retire d'un clic.
+                        if (ImGui::MenuItem(it.label, nullptr, kind == it.kind))
+                            heatSetWatch(A, m, mem, S.range, kind == it.kind ? 0 : it.kind);
+                        rec(std::string(lbl) + "/" + it.label);
+                    }
+                    if (ImGui::MenuItem("Add to Watch")) {
+                        char expr[16];
+                        const uint32_t lo = hv::cellAddress(mem, S.range.region, S.range.lo);
+                        std::snprintf(expr, sizeof expr, "$%0*X", mem.addressDigits, lo);
+                        A.watches.add(expr, neost::watchlist::Format::Long);
+                        A.showWatch = true;
+                    }
+                    rec(std::string(lbl) + "/Add to Watch");
+                    ImGui::EndMenu();
+                }
                 if (ImGui::MenuItem("Clear the range", "Esc")) S.range = hv::CellRange{};
                 rec("Clear the range");
             }

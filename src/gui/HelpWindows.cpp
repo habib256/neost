@@ -71,7 +71,7 @@ void drawShortcutsWindow(App& A) {
         ImGui::TextUnformatted(b[i].what);
         ImGui::PopTextWrapPos();
     }
-    ImGui::TextDisabled("Right-click a line, its operand, a byte of Memory or a Watch line:");
+    ImGui::TextDisabled("Right-click a line, its operand, a byte of Memory, a Watch line or a heatmap cell:");
     ImGui::TextDisabled("break on execute, read or write, or add it to Watch.");
     ImGui::TextDisabled("Start on a session: neost --load-state FILE --symbols FILE --load ADDR:FILE");
     ImGui::TextDisabled("--break ADDR|SYMBOL --stop (neost --help). Window > Layout keeps your own layouts.");

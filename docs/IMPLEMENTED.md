@@ -2785,7 +2785,8 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   tuiles d'1 Mio rangée selon la forme de la fenêtre (2026-12-18) ; fraîcheur ou cumul, zoom jusqu'aux valeurs, régions et variables système nommées, repère vidéo, gel, minicarte,
   inspecteur (dernier lecteur/écrivain, les plus sollicitées), plage, sauts vers la vue mémoire et le
   désassembleur, export PNG (encodeur du cœur, `util/Png`) ou PPM, surveillance d'une cellule ou
-  d'une plage par watchpoint de plage. Branchée seulement tant que sa fenêtre est affichée ; ne change
+  d'une plage par watchpoint de plage, posée dans la liste unique du débogueur (`App::breaks`, clic droit
+  partagé `breakMenu`, 2026-12-18). Branchée seulement tant que sa fenêtre est affichée ; ne change
   pas la trajectoire de la machine. `neost-headless --heatmap`, `--heatmap-top`. → `DEV.md` § Carte de chaleur.
 - **Watchpoints de plage typés** (2026-11-30, débogueur et headless, patch Moira `WatchRanges`) :
   `[lo, hi]` de taille quelconque, arrêt après une lecture, une écriture ou les deux, un test

@@ -234,12 +234,12 @@ void heatNote(HeatWindow& S, const std::string& text, bool error = false);
 // (commande « tip »), qu'ImGui n'expose pas. heatLastTip : texte et trame ImGui.
 void heatTip(const char* fmt, ...) IM_FMTARGS(1);
 const std::string& heatLastTip(int& frame);
-// Surveillance d'une plage par les watchpoints de plage du débogueur (hv::watchSpans,
-// Cpu68k::setWatchRange) : kind = Cpu68k::WatchRead / WatchWrite / WatchReadWrite, 0
-// retire. Faux si la plage n'a pas d'adresse CPU.
-bool heatSetWatch(Machine& m, const hv::MemoryMap& mem, const hv::CellRange& r, uint8_t kind);
+// Surveillance d'une plage, posée dans la liste unique des points d'arrêt (App::breaks,
+// hv::watchSpans) : kind = Cpu68k::WatchRead / WatchWrite / WatchReadWrite, 0 retire.
+// Faux si la plage n'a pas d'adresse CPU.
+bool heatSetWatch(App& A, Machine& m, const hv::MemoryMap& mem, const hv::CellRange& r, uint8_t kind);
 // Type de surveillance posé sur toute la plage (0 : aucune, ou pas la même partout).
-uint8_t heatWatchKind(Machine& m, const hv::MemoryMap& mem, const hv::CellRange& r);
+uint8_t heatWatchKind(App& A, Machine& m, const hv::MemoryMap& mem, const hv::CellRange& r);
 // Harnais --heat-at : une commande d'état (HeatMapWindow.cpp) ; la file des commandes
 // et des gestes injectés, une étape par tour de boucle (HeatMapHarness.cpp).
 void heatRunCommand(App& A, HeatWindow& S, const std::string& cmd);

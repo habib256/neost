@@ -878,7 +878,8 @@ static void drawSymbolTool(App& A, Machine& machine) {
 
 // Clic droit commun : sur une ligne du listing, sur son opérande, sur un octet de la vue
 // mémoire. `size` : octets visés par une lecture ou une écriture (1, 2 ou 4).
-void breakMenu(App& A, Machine& machine, uint32_t addr, int size, bool code) {
+void breakMenu(App& A, Machine& machine, uint32_t addr, int size, bool code,
+               const std::function<void(const std::string&)>& rec) {
     namespace bl = neost::breaklist;
     Cpu68k& cpu = machine.cpu;
     A.breaks.reconcile(cpu);
@@ -891,7 +892,11 @@ void breakMenu(App& A, Machine& machine, uint32_t addr, int size, bool code) {
         return i >= 0 && A.breaks.entries()[std::size_t(i)].enabled && A.breaks.entries()[std::size_t(i)].kind == k;
     };
     char label[64];
-    if (code && ImGui::MenuItem("Break on execute", nullptr, has(bl::Kind::Exec))) A.breaks.toggleExec(cpu, addr);
+    auto note = [&rec](const char* l) { if (rec) rec(l); };
+    if (code) {
+        if (ImGui::MenuItem("Break on execute", nullptr, has(bl::Kind::Exec))) A.breaks.toggleExec(cpu, addr);
+        note("Break on execute");
+    }
     auto rangeItem = [&](const char* what, bl::Kind k) {
         if (hi == addr) std::snprintf(label, sizeof label, "Break on %s of $%0*X", what, aw, addr);
         else std::snprintf(label, sizeof label, "Break on %s of $%0*X-$%0*X", what, aw, addr, aw, hi);
@@ -899,6 +904,7 @@ void breakMenu(App& A, Machine& machine, uint32_t addr, int size, bool code) {
             if (has(k)) A.breaks.remove(cpu, A.breaks.find(k, addr, hi));
             else A.breaks.add(cpu, k, addr, hi);
         }
+        note(label);
     };
     rangeItem("read", bl::Kind::Read);
     rangeItem("write", bl::Kind::Write);
@@ -910,6 +916,7 @@ void breakMenu(App& A, Machine& machine, uint32_t addr, int size, bool code) {
                             : size == 2 ? neost::watchlist::Format::Word : neost::watchlist::Format::Byte);
         A.showWatch = true;
     }
+    note("Add to Watch");
 }
 
 void drawDebugger(App& A, Machine& machine) {

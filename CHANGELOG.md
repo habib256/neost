@@ -19,7 +19,10 @@ Bureau :
   de ligne propre qui l'amène à la hauteur des autres au lieu de laisser un grand vide. Fond
   à peine teinté par famille (ST-RAM, TT-RAM, périphériques), cadre fin, titre court jamais
   tronqué dans l'en-tête de l'étagère ; l'axe des adresses suit la tuile survolée ou
-  sélectionnée, dont le cadre s'éclaircit. Options de `neost.cfg` inchangées.
+  sélectionnée, dont le cadre s'éclaircit. Options de `neost.cfg` inchangées. Son clic droit
+  propose les entrées de celui du débogueur (Break on execute, read, write, read or write,
+  Add to Watch ; le sous-menu « The range » pour une plage) et pose dans sa liste unique et sa
+  fenêtre Watch, comme les boutons R / W / RW / Off de l'inspecteur de la carte.
 
 - **Inspecteur du faisceau** (18 décembre 2026, Developer ▸ Beam inspector, ST, STE et Mega).
   L'image de la trame telle que NeoST l'affiche, en onglet de l'écran, avec le faisceau en

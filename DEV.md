@@ -751,8 +751,12 @@ ou `App::gotoDisasmReq` ; la vue mémoire (`drawHexViewer`, toute adresse CPU lu
 `Bus::peekMapped8`, E/S « -- ») et le débogueur (« Follow PC » pour revenir) les
 consomment et s'ouvrent si besoin.
 
-**Surveillance.** « Watchpoint on this word » et « Watch the range » (menu
-contextuel), et les boutons R / W / RW / Off de l'inspecteur, posent un
+**Surveillance.** Le menu contextuel d'une cellule propose les entrées du clic droit
+du débogueur (`breakMenu` : « Break on execute », « Break on read / write / read or
+write » du mot, « Add to Watch ») ; celui d'une plage, son sous-menu « The range »
+(mêmes types sur toute la plage, « Add to Watch »). Comme les boutons R / W / RW / Off
+de l'inspecteur (`heatSetWatch`), tout passe par la **liste unique** `App::breaks`
+(désactivation, compteur, laisser passer N, condition, raison de l'arrêt), qui arme un
 **watchpoint de plage** du débogueur (`Cpu68k::setWatchRange`, liste `WatchRanges`
 du patch Moira, `extern/moira/NEOST_VENDOR.md`) : lecture, écriture ou les deux,
 taille quelconque, une comparaison d'intervalle par accès, arrêt après l'instruction

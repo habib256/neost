@@ -469,6 +469,11 @@ void logState(App& A, HeatWindow& S, const std::string& tag) {
     toolbarFaults(S, tbOver, tbClip);
     const double ccx = S.t.toCanvasX(S.viewW * 0.5), ccy = S.t.toCanvasY(S.viewH * 0.5);
     int wr = 0, wwk = 0, bpCond = 0;
+    // Liste unique du débogueur : le type de chaque entrée, dans l'ordre (x r w b a).
+    std::string blKinds;
+    if (A.machine) A.breaks.reconcile(A.machine->cpu);
+    for (const auto& e : A.breaks.entries()) blKinds += "xrwba"[int(e.kind)];
+    if (blKinds.empty()) blKinds = "-";
     if (A.machine) {
         for (int i = 0; i < A.machine->cpu.breakpointCount(); ++i) {
             uint32_t a = 0;
@@ -486,7 +491,8 @@ void logState(App& A, HeatWindow& S, const std::string& tag) {
                  "insp=%d epoch=%llu frozen=%d pages=%zu maphover=%d wantkbd=%d stkeys=%ld stsc=$%02X acia=%u "
                  "hex=$%06X mark=$%06X/%u dbg=%s view=$%06X bp=%d bpcond=%d wp=%d wr=%d wrkind=%d captured=%d shown=%d "
                  "clip=%s docked=%d node=%08X wpos=%.0f,%.0f wsize=%.0fx%.0f viewsz=%.0fx%.0f attached=%d drawn=%d "
-                 "tbover=%d tbclip=%d layout=%s opt=%s dbgcentral=%d popup=%d hottab=%d stwin=%d tiles=%zu shelves=%d\n",
+                 "tbover=%d tbclip=%d layout=%s opt=%s dbgcentral=%d popup=%d hottab=%d stwin=%d tiles=%zu shelves=%d "
+                 "bl=%zu blkind=%s watch=%zu watchwin=%d\n",
                  tag.c_str(), int(ImGui::GetStyle().FontScaleMain * 100.0f + 0.5f), A.emuFrame, S.t.zoom, S.t.sx, S.t.sy, S.t.panX, S.t.panY, S.atFit ? 1 : 0,
                  cellText(S.sel).c_str(), cellText(S.hover).c_str(), mx, my, S.t.toCanvasX(mx), S.t.toCanvasY(my),
                  ccx, ccy, range.c_str(), S.nav.backSize(), S.nav.canForward() ? 1 : 0, S.mini.shown ? 1 : 0,
@@ -500,7 +506,8 @@ void logState(App& A, HeatWindow& S, const std::string& tag) {
                  S.dock.node, S.dock.x, S.dock.y, S.dock.w, S.dock.h, S.viewW, S.viewH,
                  S.session.attached() ? 1 : 0, S.drawnFrame == ImGui::GetFrameCount() ? 1 : 0, tbOver, tbClip,
                  g_layoutName.c_str(), optCode(S.opt).c_str(), dbgCentral(A), S.popupOpen ? 1 : 0, S.hotTab,
-                 A.stWindowHovered ? 1 : 0, S.layout.columns.size(), S.layout.shelves);
+                 A.stWindowHovered ? 1 : 0, S.layout.columns.size(), S.layout.shelves, A.breaks.entries().size(),
+                 blKinds.c_str(), A.watches.items().size(), A.showWatch ? 1 : 0);
     if (A.showPaint) paintLogState(A, tag);   // éditeur de dessin ouvert : sa ligne aussi
 }
 
