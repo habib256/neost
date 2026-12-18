@@ -75,6 +75,18 @@ inline constexpr char kDiskLibraryWindowTitle[] = ICON_FA_COMPACT_DISC " Disk Li
 #define ICON_FA_COLUMNS       "\xef\x83\x9b"   // U+F0DB
 #define ICON_FA_LINK          "\xef\x83\x81"   // U+F0C1
 #define ICON_FA_BRUSH         "\xef\x87\xbc"   // U+F1FC
+// Éditeur de dessin (gui/PaintEditor) : ses outils.
+#define ICON_FA_PENCIL_ALT    "\xef\x8c\x83"   // U+F303
+#define ICON_FA_ERASER        "\xef\x84\xad"   // U+F12D
+#define ICON_FA_SLASH         "\xef\x9c\x95"   // U+F715 — ligne
+#define ICON_FA_VECTOR_SQUARE "\xef\x97\x8b"   // U+F5CB — rectangle
+#define ICON_FA_FILL_DRIP     "\xef\x95\xb6"   // U+F576 — remplissage
+#define ICON_FA_EYEDROPPER    "\xef\x87\xbb"   // U+F1FB — pipette
+#define ICON_FA_UNDO          "\xef\x83\xa2"   // U+F0E2
+#define ICON_FA_SEARCH_PLUS   "\xef\x80\x8e"   // U+F00E
+#define ICON_FA_SEARCH_MINUS  "\xef\x80\x90"   // U+F010
+#define ICON_FA_TH            "\xef\x80\x8a"   // U+F00A — grille
+#define ICON_FA_COMPRESS      "\xef\x81\xa6"   // U+F066 — ajuster à la fenêtre
 
 // Titres des fenêtres d'information : l'identifiant ImGui suit « ### » et ne change pas avec le texte.
 inline constexpr char kRomsWindowTitle[]      = ICON_FA_MICROCHIP " ROMs###roms";
@@ -87,6 +99,7 @@ inline constexpr char kMessagesWindowTitle[]  = ICON_FA_INFO_CIRCLE " Messages##
 inline constexpr char kCodeWheelWindowTitle[] = ICON_FA_KEY " Code wheel###codewheel";
 inline constexpr char kWelcomeWindowTitle[]   = "Welcome###welcome";
 inline constexpr char kThanksWindowTitle[]    = ICON_FA_HEART " Thank you###thanks";
+inline constexpr char kPaintWindowTitle[]     = ICON_FA_BRUSH " Paint editor###paint";
 
 // Première ouverture d'une fenêtre flottante : au milieu. Avant ImGui::Begin.
 void centerOnce();

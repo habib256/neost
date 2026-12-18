@@ -67,6 +67,8 @@
 #include "gui/ConfigWindow.hpp"   // fenêtre Configuration + fenêtre Disquettes
 #include "gui/CrtUi.hpp"          // presets et réglages des effets CRT
 #include "gui/DebugWindows.hpp"   // hexa, CPU, joystick, débogueur
+#include "gui/PaintEditor.hpp"
+#include "gui/PaintFiles.hpp"
 #include "gui/DockLayout.hpp"     // ancrage + taille de la fenêtre hôte
 #include "gui/PrinterWindow.hpp"  // imprimante FX-80 et sa feuille
 #include "gui/InputCallbacks.hpp" // callbacks GLFW clavier/souris
@@ -812,6 +814,10 @@ static void beginDraw(App& A, Frame& F) {
     if (pixels) {
         screen.update(pixels, width, height);
         screen.sx = screen.sy = 1;
+    } else if (const uint32_t* painted = paintScreenPreview(A, machine, width, height)) {
+        // À l'arrêt, les traits de l'éditeur de dessin sur la dernière trame (gui/PaintEditor).
+        screen.update(painted, width, height);
+        neost::displayScale(machine.shifter, screen.sx, screen.sy);
     } else {
         screen.update(machine.shifter.pixels(), machine.shifter.width(), machine.shifter.height());
         neost::displayScale(machine.shifter, screen.sx, screen.sy);
@@ -1056,7 +1062,7 @@ static void drawMenuBar(App& A, Frame& F) {
             if (ImGui::MenuItem("Step Out", nullptr, false, A.dbgPaused)) A.dbgStepOut = true;
             if (ImGui::MenuItem("Step frame", nullptr, false, A.dbgPaused)) A.dbgStepFrame = true;
             ImGui::Separator();
-            for (const char* id : {"cpu", "memory", "bitmap", "chips", "heatmap"}) panel(id);
+            for (const char* id : {"cpu", "memory", "bitmap", "paint", "chips", "heatmap"}) panel(id);
             ImGui::EndMenu();
         }
         if (ImGui::BeginMenu("Cheats")) {
@@ -2310,6 +2316,7 @@ static void drawSideWindows(App& A, Frame& F) {
     else            keyboardWindowReleaseAll(machine);   // fenêtre masquée : rien d'enfoncé
     if (A.showDbg)  drawDebugger(A, machine);
     if (A.showBitmap) drawBitmapExplorer(A, machine);
+    if (A.showPaint) drawPaintEditor(A, machine);   // fermée : rien ne tourne
     if (A.showChips) drawChipsWindow(A, machine);
     drawHeatMapWindow(A, machine);       // rend la main aussitôt si fermée (cf. heatMapWindowSync)
     if (A.showCrt) {                     // fenêtre de réglages CRT
@@ -3109,7 +3116,9 @@ static void handleDrops(App& A, Frame& F) {
             if (fs::is_directory(d, ec)) { reqMountGemdos = d; continue; }
             std::string ext = fs::path(d).extension().string();
             for (auto& ch : ext) ch = (char)std::tolower((unsigned char)ch);
-            if (neost::romprobe::isFloppyImageExtension(ext)) {
+            if (paintFileExtension(ext)) {
+                requestPaintFile(A, d);
+            } else if (neost::romprobe::isFloppyImageExtension(ext)) {
                 addFloppy(d);
             } else if (neost::archive::isArchiveName(d)) {
                 // Les disquettes passent en A/B. Un ZIP de programmes fournit
@@ -3986,6 +3995,13 @@ void appLoop(App& A) {
         offerKeyboardJoystick(A);
         A.hadFocus = hostWindowFocused(window);
         handleOpenFile(A, F);
+        if (!A.kiosk) {
+            const std::string boot = pollPaintFile(A);
+            if (!boot.empty()) {
+                if (A.dbgPaused) toggleDesktopPause(A);
+                F.cfgUi->reqStartFloppy = boot;
+            }
+        }
         handleCodeWheelFile(A);
         handleDrops(A, F);
         consumeStartRequest(A, F);
@@ -4014,6 +4030,7 @@ void appShutdown(App& A) {
     cfg.cart = machine.bus.mountedCartPath();
     cfg.mono = !machine.mfp.colorMonitor();
     cfg.showHex = A.showHex; cfg.showCpu = A.showCpu; cfg.showBitmap = A.showBitmap; cfg.showChips = A.showChips;
+    cfg.showPaint = A.showPaint; cfg.paintZoom = A.paintZoom; cfg.paintGrid = A.paintGrid;
     cfg.showHeat = A.showHeat; cfg.heatOpts = A.heatOpts;
     cfg.showJoy = A.showJoy; cfg.showCfg = A.showCfg; cfg.showFloppy = A.showFloppy;
     cfg.showKbd = A.showKbd;

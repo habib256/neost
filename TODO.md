@@ -880,24 +880,10 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
 
 ### Prochains chantiers de l'interface *(auteur, 2026-12-17, dans cet ordre)*
 
-- **Paint editor** · P1 ⭘ — fenêtre *Tools › Paint editor* : dessiner directement dans la RAM de l'Atari. Première version
-  sur ST et STE, trois résolutions : crayon, gomme, ligne, rectangle, remplissage, pipette, annuler et rétablir, zoom,
-  grille, palette du moment, pause, adresse verrouillable, avertissement si les couleurs changent en cours d'image.
-  *Bitmap explorer* reste en lecture seule, avec un bouton qui ouvre l'éditeur à son adresse. Ensuite : TT et Falcon,
-  copier-coller, motifs, texte, fichiers Degas et NEOchrome.
-- **Paint editor : importer des images, Spectrum 512 compris** · P1 ⭘ — après la première version de l'éditeur.
-  (1) Import normal : PNG, JPEG, BMP, par bouton ou glisser-déposer ; cadrage, réduction, tramage ; 16, 4 ou 2 couleurs
-  selon la résolution, palette du ST (512) ou du STE (4 096) ; aperçu avant d'écrire la RAM et la palette.
-  (2) Conversion Spectrum 512 : le convertisseur existe, `src/util/Spectrum512` (48 couleurs par ligne, règle de
-  `tools/run_spec512_truth.py` ou table d'un autre afficheur, `.SPU`, tramage réglable, autotest), utilisé par la
-  NeoST Megademo depuis le 2026-12-18. Reste : le brancher dans l'éditeur, l'option 4 096 couleurs du STE, le `.SPC`.
-  **Aucun pavé ni carré** : jamais de palette partagée entre lignes, ni de zone de couleurs interdites autour d'une
-  bascule. Contrôle : écart à l'original après léger flou, et aucune rupture aux positions des bascules.
-  (3) Affichage : la RAM ne suffit pas, un programme doit changer la palette au cycle près. Fabriquer une disquette
-  amorçable avec l'image et un afficheur écrit pour NeoST (repris de `neostmegademo/Ligne512.s`, règle du format mesurée), et la démarrer dans la
-  machine après confirmation. Dans l'éditeur, montrer le décodage.
-  (4) Plus tard : retoucher l'image avec la contrainte des palettes. Clôture : image convertie, affichée par le vrai
-  programme dans NeoST sur ST et STE, 0 pixel d'écart avec le décodage.
+- **Paint editor, suite** · P2 ⭘ — TT et Falcon dans la fenêtre (palette TT ou VIDEL et aperçu
+  natif à l’arrêt). Suivre la base de la trame affichée pour le double tampon. À l’arrêt, restituer
+  les rasters, les bordures ouvertes et le défilement fin du STE. Le parcours d’import et
+  l’afficheur Spectrum sont décrits dans [DEV](DEV.md#éditeur-de-dessin-corepaintmodel-guipainteditor).
 - **NeoST Megademo : lectures du disque plus régulières** · P2 ⭘ — le TOS lit secteur par secteur ; quand la VBL
   de la démo retarde la commande suivante, le secteur attend un tour, et la période des secteurs, proche de celle de la
   trame, groupe ces pertes. Dans NeoST (ST, TOS 1.04), dix pistes prennent de 250 à 360 trames ; à la première boucle,

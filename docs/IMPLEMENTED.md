@@ -2760,6 +2760,15 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
 - **Explorateur de bitmaps** (2026-11-12, débogueur, `core/BitmapView`) : RAM en 1/2/4 plans, palette
   courante ou gris, zoom ×1-×8, suit l'écran (base vidéo, résolution, largeur STE) ; lecture sans effet de bord.
   Sur Falcon (2026-12-04), suit le VIDEL : 1/2/4/8 plans ou 16 bits RGB565, pas LWD + LOF, palette STE ou Falcon.
+- **Éditeur de dessin** (2026-12-18, *Tools › Paint editor*, `core/PaintModel`, `gui/PaintEditor`) : dessine
+  dans la RAM d'un ST, Mega ST, STE ou Mega STE, en 4, 2 ou 1 plan. Crayon et gomme (1 à 8 pixels), ligne,
+  rectangle, ellipse, motifs, texte, sélection, copie, collage et pipette ; deux couleurs (boutons gauche et droit) ; zoom et grille ;
+  annuler et rétablir sans écraser un octet changé depuis par la machine ; adresse suivie ou verrouillée.
+  L’import PNG, JPEG, BMP, Degas et NEOchrome écrit la RAM (`Bus::pokeRam8`) et la palette après
+  validation. Spectrum 512 ST/STE avec aperçu, retouche, SPU, SPC et disquette AUTO. À l'arrêt, l'écran montre les
+  traits (dernière trame repeinte si elle montrait l'ancien contenu). Double tampon et palette changée en
+  cours d'image signalés. Le modèle pose aussi 8 plans et 16 bits (testés) ; la fenêtre ne les ouvre pas
+  encore. Bitmap explorer : bouton *Open in Paint editor*. → [DEV § Éditeur de dessin](../DEV.md#éditeur-de-dessin-corepaintmodel-guipainteditor)
 - **Vues des puces et du 68030** (2026-12-04, débogueur et headless, `core/DebugReport`) : texte
   sans effet de bord, le même dans la fenêtre *Chips* du GUI et `neost-headless --inspect-at N
   VUES` — 68030 (USP/ISP/MSP, VBR, CACR/CAAR, SFC/DFC), PMMU (TC, CRP/SRP, TT0/TT1, MMUSR, ATC,

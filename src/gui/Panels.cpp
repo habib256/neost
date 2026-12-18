@@ -40,6 +40,8 @@ const Panel kPanels[] = {
      "Hexadecimal view of the Atari's memory", &App::showHex},
     {"bitmap", ICON_FA_PALETTE, "Bitmap explorer", "Developer", ICON_FA_PALETTE " Bitmap explorer",
      "Finds pictures in memory, in the Atari's bit planes", &App::showBitmap},
+    {"paint", ICON_FA_BRUSH, "Paint editor", "Developer", kPaintWindowTitle,
+     "Draw straight into the Atari's memory, on the screen it shows", &App::showPaint},
     {"chips", ICON_FA_SERVER, "Chips", "Developer", ICON_FA_MICROCHIP " Chips",
      "Registers of the video, sound, timer and disk chips", &App::showChips},
     {"heatmap", ICON_FA_FIRE, "Memory heatmap", "Developer", ICON_FA_FIRE " Memory Heatmap",
@@ -84,7 +86,7 @@ void applyLayout(App& A, const char* id) {
     A.showCfg    = studio;
     A.showDbg = A.showCpu = A.showHex = debug;
     A.showKbd = studio;
-    A.showBitmap = A.showChips = A.showHeat = A.showJoy = A.showPrinter = A.showCrt = false;
+    A.showBitmap = A.showPaint = A.showChips = A.showHeat = A.showJoy = A.showPrinter = A.showCrt = false;
     A.showRoms = A.showLevels = A.showShortcuts = A.showAbout = A.showThanks = false;
     A.showRewind = A.showStates = A.showMessages = A.showWelcome = false;
     A.showCodeWheel = false;

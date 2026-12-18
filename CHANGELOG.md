@@ -10,6 +10,13 @@ l'ordre inverse. Version courante : **0.7.8**.
 
 Bureau :
 
+- **Paint editor** (18 décembre 2026). Dessin en mémoire sur ST et STE, ellipse, remplissage à
+  motifs, texte, sélection et copie interne. Import de PNG, JPEG, BMP, Degas, NEOchrome et
+  Spectrum 512 avec aperçu. Cadrage, réduction de palette et tramage réglables. Les imports
+  classiques s’annulent avec leur palette. En Spectrum, retouche aux couleurs accessibles,
+  export SPU ou SPC et création d’une disquette avec afficheur 68000. Le démarrage demande
+  confirmation. Les captures ST et STE du banc sont identiques au décodage du fichier.
+
 - **Effets CRT actifs au premier lancement** sur un ordinateur de bureau ; éteints sur un
   Raspberry Pi (reconnu par `/proc/device-tree/model`) et dans les runs pilotés des bancs. Un
   `neost.cfg` qui porte déjà une ligne `crt=` garde son réglage ; `--crt-preset off` les coupe

@@ -2411,6 +2411,7 @@ bool Machine::canLoadNow_() {
 // par loadState et loadStateWithMedia, qui la valide AVANT de remonter les disquettes
 // — la refaire doublait le CRC de l'état à chaque reprise.
 bool Machine::loadStateBody_(const uint8_t* data, std::size_t n) {
+    ++timeline_;   // même refusé, l'état a pu toucher la mémoire avant le rejeu de secours
     // Filet de sécurité : un load qui échoue à MI-restauration (ok_=false — champ
     // hors bornes détecté par un ar.check(), taille incohérente — ou exception
     // d'allocation) laisserait la machine à moitié mutée. On fige l'état courant

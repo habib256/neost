@@ -1189,6 +1189,22 @@ void Shifter::applyShifterBusAlignment() {
     }
 }
 
+bool Shifter::paletteChangedInDisplay() const {
+    if (hasNativeFrame() || colorWrites_.empty()) return false;
+    const Geometry g = geometry();
+    // Cycles de trame (0 = VBL, cf. setLiveFrameClock) du début de la première ligne
+    // affichée à la fin de la dernière.
+    const int64_t from = int64_t(g.dispStartLine) * g.cyclesPerLine + g.lineStartCycle;
+    const int64_t to = int64_t(g.dispStartLine + g.displayLines - 1) * g.cyclesPerLine + g.lineEndCycle;
+    std::array<uint16_t, 16> pal = frameStartPalette_;
+    for (const ColorWrite& w : colorWrites_) {
+        uint16_t& cur = pal[w.index & 15];
+        if (w.frameCycle >= from && w.frameCycle < to && cur != w.colour) return true;
+        cur = w.colour;
+    }
+    return false;
+}
+
 // Enregistre l'écriture palette du registre `index` (valeur déjà posée dans
 // palette[index]) avec son cycle live dans la trame, pour le re-rendu spec512.
 void Shifter::recordColorWrite(int index) {

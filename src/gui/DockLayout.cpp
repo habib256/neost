@@ -97,6 +97,7 @@ void applyDockLayout(App& A) {
     // onglet du bon groupe plus tard, au lieu de flotter par-dessus l'écran.
     ImGui::DockBuilderDockWindow(ICON_FA_COG " Configuration", right);
     ImGui::DockBuilderDockWindow(kDiskLibraryWindowTitle, right);
+    ImGui::DockBuilderDockWindow(kPaintWindowTitle, right);      // l'écran reste au centre, en vue
     ImGui::DockBuilderDockWindow("CPU 68000",     debug ? right : rlow);
     if (studio) ImGui::DockBuilderDockWindow("Keyboard", bottom);
     ImGui::DockBuilderDockWindow("Memory (hex)", rlow);

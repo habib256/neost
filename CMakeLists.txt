@@ -181,6 +181,7 @@ add_library(neost_core STATIC
     src/core/TosChoice.cpp src/core/FirmwareCatalog.cpp src/core/EmulationLevels.cpp    # TOS assorti à la machine choisie (page Machine)
     src/core/MachinePresets.cpp  # modèles vendus (barre d'outils, page web)
     src/core/BitmapView.cpp   # explorateur de bitmaps : RAM en plans ST → ARGB
+    src/core/PaintModel.cpp   # éditeur de dessin : pixels posés en RAM, annuler et rétablir
     src/core/DebugReport.cpp  # vues texte du débogueur (68030, PMMU, FPU, puces TT/Falcon)
     src/util/HostPath.cpp
     src/util/HostFile.cpp    # réécriture atomique d'un fichier de l'utilisateur (.msa, .wd1772)
@@ -347,7 +348,7 @@ set_source_files_properties(
     src/io/FalconNvram.cpp src/io/TtRtc.cpp
     src/core/VideoCounter.cpp src/core/ShifterMixed.cpp src/core/YM2149.cpp src/core/DmaSound.cpp src/core/Crossbar.cpp src/core/Videl.cpp
     src/core/Blitter.cpp
-    src/core/Machine.cpp src/core/EmuFiber.cpp src/core/Rewind.cpp src/core/Tracer.cpp src/core/Symbols.cpp src/io/Mfp.cpp src/io/Ikbd.cpp src/io/IkbdMcu.cpp src/io/Hd6301.cpp src/io/Fdc.cpp src/io/StxImage.cpp src/io/WrittenTrack.cpp src/io/IpfImage.cpp src/io/Rtc.cpp src/io/MidiAcia.cpp src/io/Fpu.cpp src/io/GemdosHd.cpp src/io/GemdosContent.cpp src/io/Acsi.cpp src/io/Ncr5380.cpp src/io/TtScsi.cpp src/io/FalconIde.cpp src/io/CdRom.cpp src/io/CdImage.cpp src/io/EscpPrinter.cpp src/io/Scc.cpp src/io/MediaScan.cpp src/io/CompDisks.cpp src/io/FloppyCatalog.cpp src/audio/DriveSoundMix.cpp src/io/Ne2000.cpp src/io/UltraSatan.cpp src/io/Isp1160.cpp src/io/CartridgeKey.cpp src/io/PortDevices.cpp src/io/DongleTable.cpp src/core/Framing.cpp src/core/TosChoice.cpp src/core/MachinePresets.cpp src/core/BitmapView.cpp src/core/HeatMapView.cpp src/util/HostPath.cpp src/util/HostFile.cpp src/util/Utf8Io.cpp src/util/Env.cpp src/util/Crc32.cpp src/util/Png.cpp src/util/AviWriter.cpp src/util/ArchiveDisks.cpp src/util/Log.cpp src/util/ConfigPath.cpp src/util/RomProbe.cpp src/gui/AppConfig.cpp src/core/DebugReport.cpp
+    src/core/Machine.cpp src/core/EmuFiber.cpp src/core/Rewind.cpp src/core/Tracer.cpp src/core/Symbols.cpp src/io/Mfp.cpp src/io/Ikbd.cpp src/io/IkbdMcu.cpp src/io/Hd6301.cpp src/io/Fdc.cpp src/io/StxImage.cpp src/io/WrittenTrack.cpp src/io/IpfImage.cpp src/io/Rtc.cpp src/io/MidiAcia.cpp src/io/Fpu.cpp src/io/GemdosHd.cpp src/io/GemdosContent.cpp src/io/Acsi.cpp src/io/Ncr5380.cpp src/io/TtScsi.cpp src/io/FalconIde.cpp src/io/CdRom.cpp src/io/CdImage.cpp src/io/EscpPrinter.cpp src/io/Scc.cpp src/io/MediaScan.cpp src/io/CompDisks.cpp src/io/FloppyCatalog.cpp src/audio/DriveSoundMix.cpp src/io/Ne2000.cpp src/io/UltraSatan.cpp src/io/Isp1160.cpp src/io/CartridgeKey.cpp src/io/PortDevices.cpp src/io/DongleTable.cpp src/core/Framing.cpp src/core/TosChoice.cpp src/core/MachinePresets.cpp src/core/BitmapView.cpp src/core/PaintModel.cpp src/core/HeatMapView.cpp src/util/HostPath.cpp src/util/HostFile.cpp src/util/Utf8Io.cpp src/util/Env.cpp src/util/Crc32.cpp src/util/Png.cpp src/util/AviWriter.cpp src/util/ArchiveDisks.cpp src/util/Log.cpp src/util/ConfigPath.cpp src/util/RomProbe.cpp src/gui/AppConfig.cpp src/core/DebugReport.cpp
     PROPERTIES COMPILE_OPTIONS "${NEOST_STRICT_OPTS}")
 
 # =============================================================================
@@ -634,6 +635,7 @@ add_executable(neost-selftest tests/selftest_logic.cpp
     tests/ikbd_response_logic.cpp tests/fdc_timing_logic.cpp tests/ikbd_monitor_logic.cpp
     tests/ikbd_keycode_logic.cpp tests/ikbd_sci_framing_logic.cpp tests/mfp_break_rx_logic.cpp
     tests/ikbd_monitor_machine_logic.cpp tests/ikbd_autosend_logic.cpp tests/touch_hold_logic.cpp tests/ikbd_held_logic.cpp tests/dmasound_mono_logic.cpp tests/shifter_state_geometry_logic.cpp
+    tests/paint_model_logic.cpp tests/paint_image_logic.cpp src/util/PaintImage.cpp
     tests/host_frontend_logic.cpp src/audio/MidiInHost.cpp
     tests/stkeyboard_layout_logic.cpp src/gui/StKeyboardLayout.cpp
     src/audio/GmSynth.cpp src/gui/AppConfig.cpp src/gui/StKeysSymbolic.cpp
@@ -1077,6 +1079,8 @@ add_executable(neost
     src/gui/Theme.cpp src/gui/Panels.cpp src/gui/RomsWindow.cpp src/gui/LevelsWindow.cpp src/gui/HelpWindows.cpp
     src/gui/WelcomeWindow.cpp src/gui/MessagesWindow.cpp src/gui/StateSlots.cpp src/gui/FileDialog.cpp src/gui/VideoRecorder.cpp src/gui/RewindWindow.cpp src/gui/CodeWheel.cpp
     src/gui/DebugWindows.cpp
+    src/gui/PaintFiles.cpp src/util/PaintImage.cpp src/util/Spectrum512.cpp src/util/SpectrumDisk.cpp
+    src/gui/PaintEditor.cpp   # fenêtre Paint editor : dessiner dans la RAM
     src/gui/ChipWindows.cpp   # fenêtre Chips : vues des puces (DSP, VIDEL, PMMU, NVRAM…)
     src/gui/PrinterWindow.cpp # fenêtre Printer : FX-80 et aperçu de la feuille
     src/gui/HeatMapWindow.cpp
@@ -1154,7 +1158,7 @@ set_source_files_properties(src/main.cpp src/audio/DriveSound.cpp
     src/gui/ConfigWindow.cpp src/gui/CrtUi.cpp
     src/gui/Theme.cpp src/gui/Panels.cpp src/gui/RomsWindow.cpp src/gui/LevelsWindow.cpp src/gui/HelpWindows.cpp
     src/gui/WelcomeWindow.cpp src/gui/MessagesWindow.cpp src/gui/StateSlots.cpp src/gui/FileDialog.cpp src/gui/VideoRecorder.cpp src/gui/RewindWindow.cpp src/gui/CodeWheel.cpp
-    src/gui/DebugWindows.cpp src/gui/ChipWindows.cpp src/gui/PrinterWindow.cpp src/gui/HeatMapWindow.cpp src/gui/HeatMapCanvas.cpp
+    src/gui/DebugWindows.cpp src/gui/PaintEditor.cpp src/gui/PaintFiles.cpp src/util/PaintImage.cpp src/util/SpectrumDisk.cpp src/gui/ChipWindows.cpp src/gui/PrinterWindow.cpp src/gui/HeatMapWindow.cpp src/gui/HeatMapCanvas.cpp
     src/gui/HeatMapHarness.cpp src/gui/ImGuiProbe.cpp
     src/gui/DockLayout.cpp src/gui/InputCallbacks.cpp
     src/gui/JoyMap.cpp src/gui/KioskMenu.cpp src/gui/StScreenView.cpp

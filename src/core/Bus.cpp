@@ -1313,6 +1313,29 @@ bool Bus::peekMapped8(uint32_t addr, uint8_t& v) const {
     return false;
 }
 
+bool Bus::pokeRam8(uint32_t addr, uint8_t v) {
+    addr = normalizeAddress(addr);
+    if (novaMemorySelect(addr) || dfbRegister(addr)) return false;
+    if (wide32() && addr >= kTtRamBase) {
+        const uint32_t off = addr - kTtRamBase;
+        if (off >= ttRam.size()) return false;
+        ttRam[off] = v;
+        return true;
+    }
+    if (addr >= stRamWindowEnd()) return false;
+    const int64_t phys = mmuTranslate(addr);
+    if (phys < 0) return false;
+    ram[static_cast<std::size_t>(phys)] = v;
+    return true;
+}
+
+bool Bus::ramAt(uint32_t addr) const {
+    addr = normalizeAddress(addr);
+    if (novaMemorySelect(addr) || dfbRegister(addr)) return false;
+    if (wide32() && addr >= kTtRamBase) return addr - kTtRamBase < ttRam.size();
+    return addr < stRamWindowEnd() && mmuTranslate(addr) >= 0;
+}
+
 // Vecteurs reset $0-$7 : recopie ROM → RAM (STMemory_SetDefaultConfig). Écrit la
 // RAM physique directement — l'écriture CPU y fauterait (miroir ROM, cf. busFaultN).
 // Le CPU ne lit plus cette copie (read8Slow sert la ROM) ; la vidéo et les DMA,

@@ -98,6 +98,7 @@
 #include "core/Machine.hpp"
 #include "gui/App.hpp"
 #include "gui/ImGuiProbe.hpp"
+#include "gui/PaintEditor.hpp"
 #include "gui/InputCallbacks.hpp"
 #include "gui/StKeys.hpp"
 
@@ -500,6 +501,7 @@ void logState(App& A, HeatWindow& S, const std::string& tag) {
                  S.session.attached() ? 1 : 0, S.drawnFrame == ImGui::GetFrameCount() ? 1 : 0, tbOver, tbClip,
                  g_layoutName.c_str(), optCode(S.opt).c_str(), dbgCentral(A), S.popupOpen ? 1 : 0, S.hotTab,
                  A.stWindowHovered ? 1 : 0);
+    if (A.showPaint) paintLogState(A, tag);   // éditeur de dessin ouvert : sa ligne aussi
 }
 
 // ---- Expansion d'une commande en étapes -------------------------------------------------------

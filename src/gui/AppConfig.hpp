@@ -185,6 +185,9 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 bool rewind = false;     // retour arrière : anneau d'états en mémoire (cf. core/Rewind.hpp)
                 bool showHex = false, showCpu = false;
                 bool showBitmap = false;       // explorateur de bitmaps (débogueur)
+                bool showPaint = false;        // éditeur de dessin (gui/PaintEditor)
+                int  paintZoom = 0;            // son zoom : 0 = ajusté à la fenêtre, sinon 1 à 32
+                bool paintGrid = true;         // sa grille aux forts zooms
                 bool showChips = false;        // fenêtre Chips (vues des puces, débogueur)
                 bool showHeat = false;         // carte de chaleur des accès mémoire (débogueur)
                 std::string heatOpts;          // ses options (core/HeatMapView optionsText), vide = défaut

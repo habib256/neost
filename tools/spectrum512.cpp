@@ -1,7 +1,7 @@
 // =============================================================================
 //  spectrum512.cpp — outil en ligne de commande du convertisseur Spectrum 512.
 //
-//  Usage : spectrum512 [--dither N] [--effort N] [--calm N] [--flat N] [--keep N] [--table FICHIER]
+//  Usage : spectrum512 [--optimize] [--dither N] [--effort N] [--calm N] [--flat N] [--keep N] [--table FICHIER]
 //                      ENTRÉE.ppm SORTIE.spu [RENDU.ppm]
 //    ENTRÉE   PPM binaire (P6) de 320 × 199, 8 bits par composante.
 //    SORTIE   fichier .SPU de 51 104 octets.
@@ -61,15 +61,18 @@ static bool writeFile(const char* path, const void* data, std::size_t size, cons
 
 int main(int argc, char** argv) {
     Options opt;
+    bool explicitKeep = false;
     SlotTable table = formatTable();
     std::vector<const char*> files;
     for (int i = 1; i < argc; ++i) {
         const std::string a = argv[i];
-        if (i + 1 < argc && a == "--dither") opt.dither = std::atoi(argv[++i]);
+        if (a == "--optimize") opt.optimize = true;
+        else if (a == "--ste") opt.ste = true;
+        else if (i + 1 < argc && a == "--dither") opt.dither = std::atoi(argv[++i]);
         else if (i + 1 < argc && a == "--effort") opt.effort = std::atoi(argv[++i]);
         else if (i + 1 < argc && a == "--calm") opt.calm = std::atoi(argv[++i]);
         else if (i + 1 < argc && a == "--flat") opt.flat = std::atoi(argv[++i]);
-        else if (i + 1 < argc && a == "--keep") opt.keep = std::atoi(argv[++i]);
+        else if (i + 1 < argc && a == "--keep") { opt.keep = std::atoi(argv[++i]); explicitKeep = true; }
         else if (i + 1 < argc && a == "--table") {
             if (!readTable(argv[++i], table)) {
                 std::fprintf(stderr, "spectrum512: bad table %s\n", argv[i]);
@@ -77,8 +80,9 @@ int main(int argc, char** argv) {
             }
         } else files.push_back(argv[i]);
     }
+    if (opt.optimize && !explicitKeep) opt.keep = 0;
     if (files.size() < 2 || files.size() > 3) {
-        std::fprintf(stderr, "usage: spectrum512 [--dither N] [--effort N] [--calm N] [--flat N] [--keep N] [--table FILE] in.ppm out.spu [render.ppm]\n");
+        std::fprintf(stderr, "usage: spectrum512 [--ste] [--optimize] [--dither N] [--effort N] [--calm N] [--flat N] [--keep N] [--table FILE] in.ppm out.spu [render.ppm]\n");
         return 2;
     }
     std::vector<uint8_t> rgb;

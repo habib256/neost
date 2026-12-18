@@ -174,6 +174,7 @@ public:
     // en vol — sinon il continuerait de corrompre la RAM PENDANT le boot),
     // IKBD_Reset (→ $F1 différé) et recopie des vecteurs reset $0-$7 en RAM.
     void reset() {
+        ++timeline_;
         abortParked_();   // une instruction garée (blit HOG) est coupée par le reset
         nf.reset();
         bus.resetNova(false);
@@ -217,6 +218,7 @@ public:
     // « memvalid » de TOS — il refait alors un boot COMPLET (re-détection mémoire,
     // re-init OS) au lieu du boot à chaud d'un simple reset. Puis reset matériel.
     void hardReset() {
+        ++timeline_;
         abortParked_();
         nf.reset();
         bus.resetNova();
@@ -274,6 +276,7 @@ public:
     // RAM rapide est retirée en revenant au 68030.
     bool setFalconCpu(FalconCpu c, int mhz = 16);
     void reconfigure(std::size_t ramBytes, CpuCore cpuCore, MachineType machine) {
+        ++timeline_;
         abortParked_();
         cpu.heatNewEpoch();
         ramBytes = machineRamBytes(machine, ramBytes);
@@ -451,6 +454,10 @@ public:
     // `machine` hache l'archive du save-state privée de son en-tête (version de format)
     // et de la section CPU ; `cpu` hache Cpu68k::archState(). FNV-1a 64 bits.
     bool archHash(uint64_t& machine, uint64_t& cpu);
+    // Change à chaque reset, mise sous tension, reconfiguration et reprise d'état (retour
+    // arrière compris) : une mémoire qui n'est plus celle d'avant. L'éditeur de dessin y
+    // oublie son historique. Hors état sauvegardé, sans effet sur l'émulation.
+    uint64_t timeline() const { return timeline_; }
     // Variantes fichier. readStateFile contrôle l'intégrité avant de rendre le
     // tampon ; la configuration et le corps sont confrontés lors du chargement.
     bool saveStateFile(const std::string& path);
@@ -911,6 +918,7 @@ private:
     MachineType machineType_ = MachineType::Ste;   // profil matériel (figé au boot)
 
     int64_t frameStart_ = 0;  // cycle (horloge continue) du début de la trame courante
+    uint64_t timeline_ = 0;   // cf. timeline()
     bool    frameStartInit_ = false;  // FIX1 : frameStart_ ancré au VBL THÉORIQUE (avance de
                                       // lpf_*cpl_) après la 1re trame, au lieu de sched.now()
     // Trame RÉSUMABLE (débogueur) : au breakpoint on rend la main SANS finaliser la trame

@@ -235,6 +235,8 @@ int testFdcRegisters(); // retenues d'adresse DMA et reset FIFO
 int testMmuMapping(); // trou MMU STF et distinction reset chaud/froid
 int testHeatMap(); // carte de chaleur : cellules, maîtres, Exec à la retraite, neutralité
 int testHeatMapView(); // carte de chaleur : niveaux, réduction, palette, disposition, repère vidéo
+int testPaintImage();
+int testPaintModel(); // éditeur de dessin : plans, bords, remplissage, annuler, ROM et trous, cache Mega STE
 int testWatchRanges(); // watchpoints de plage typés (patch Moira WatchRanges)
 int testPng(); // encodeur PNG (util/Png) relu par stb_image
 int testFdcSelection(); // sélection PSG et index vivant avant accès WD1772
@@ -7400,6 +7402,8 @@ int main() {
     if (const int failures = testMmuMapping()) g_fail += failures; else ++g_ok;
     if (const int failures = testHeatMap()) g_fail += failures; else ++g_ok;
     if (const int failures = testHeatMapView()) g_fail += failures; else ++g_ok;
+    if (const int failures = testPaintImage()) g_fail += failures; else ++g_ok;
+    if (const int failures = testPaintModel()) g_fail += failures; else ++g_ok;
     if (const int failures = testWatchRanges()) g_fail += failures; else ++g_ok;
     if (const int failures = testPng()) g_fail += failures; else ++g_ok;
     if (const int failures = testFdcSelection()) g_fail += failures; else ++g_ok;

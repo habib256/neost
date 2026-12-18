@@ -203,6 +203,14 @@ single-stepping, symbols (`.sym` or straight out of a TOS executable), annotated
 disassembly, live registers and chip state, and a **memory heatmap** of what the CPU
 reads, writes and runs and what the blitter and DMA touch.
 
+**Paint editor.** Open *Tools › Paint editor* or drop a PNG, JPEG, BMP, Degas, NEOchrome
+or Spectrum 512 picture on NeoST. Crop, zoom and adjust dithering in the preview.
+*Apply to RAM* pauses the ST or STE and writes the pixels and palette as one undoable edit.
+Use the pencil, shapes, patterned fills, text and rectangular selection to edit in memory.
+In Spectrum mode, sample with the right button and paint with the closest available colour.
+Save a picture or create a bootable disk in the pictures folder. *Boot picture* asks before
+replacing drive A and restarting the emulated machine.
+
 **Deterministic and scriptable.** `neost-headless` replays a boot identically, with
 traces and screenshots. Its `--server` mode lets an external program — a test harness, an
 MCP server — drive the machine over stdin/stdout, with memory probes
