@@ -2912,6 +2912,18 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   inaccessible interrompt même un joker. La recherche utilise les mêmes
   lectures sans effet de bord que l’affichage. Inspiration pour les masques
   et la recherche successive, [memfind du fork Hatari de krona2k](https://github.com/krona2k/hatari_hrdb_gdb/blob/1af594f8edbe5978658306425a999522099c15ea/src/debug/remotedebug.c#L1173).
+- **Inspecteur du faisceau (2026-12-18, `core/BeamInspect`, `core/VideoWriteLog.hpp`,
+  `gui/BeamInspector`)** : rien de compté en double ; il lit la grille de
+  `Machine::beamPosition`, la géométrie du tampon (`Shifter::pixelMap`, même `visFirst` que
+  `renderGlueFrame`), l'état des lignes de la GLUE (`Shifter::inspectLine` : masque de bordures,
+  fenêtre DE, instantané du défilement fin) et un journal attaché fenêtre ouverte seulement :
+  écritures `$FF8200-$FF82FF` (cycle de la trame après l'écriture, PC de l'instruction, couleur
+  stockée pour la palette) et adresse de départ de chaque ligne lue (`endVideoLine`). Adresse
+  sous le pointeur seulement sur une ligne nominale. Course « jusqu'au faisceau » par
+  `Machine::stepInstruction`, arrêtée par un point d'arrêt d'exécution armé ou une
+  surveillance. TT et Falcon : image et ligne. Gardes `neost-selftest` (`testBeamInspect` :
+  logique pure, et machines ST, STE, TT, Falcon journalisées ou non, mêmes empreintes et même
+  état sauvegardé) et parcours `beam-inspector`.
 - **Dispositions personnelles et démarrage en débogage (2026-12-18, `gui/UserLayouts`,
   `core/DebugLaunch`)** : une disposition = fenêtres ouvertes (`gui/Panels`) + texte
   `SaveIniSettingsToMemory` d'ImGui, dans `<dossier de neost.cfg>/layouts/*.layout`, posée

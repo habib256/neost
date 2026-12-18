@@ -10,6 +10,21 @@ l'ordre inverse. Version courante : **0.7.8**.
 
 Bureau :
 
+- **Inspecteur du faisceau** (18 décembre 2026, Developer ▸ Beam inspector, ST, STE et Mega).
+  L'image de la trame telle que NeoST l'affiche, en onglet de l'écran, avec le faisceau en
+  croix à deux tons ; sous le pointeur, les coordonnées, la ligne et le cycle, l'adresse vidéo
+  lue et ses mots (sur une ligne sans bordure ouverte ni défilement fin ; sinon l'adresse de
+  départ de la ligne). Ligne par ligne : résolution, bordures ouvertes (gauche, droite, haut,
+  bas, d'après le modèle de la GLUE), défilement fin du STE, octets lus, palette au début de la
+  ligne et les écritures vers le Shifter et la GLUE pendant la ligne, avec leur cycle et le PC ;
+  un clic sur une écriture montre ce PC dans le débogueur. Clic droit sur l'image : « Run to this
+  beam position » ; boutons Next line, Next frame, Next VBL. L'inspecteur observe : le journal
+  des écritures ne s'attache au Shifter que fenêtre ouverte, et les empreintes
+  `--arch-hash-every` d'un démarrage ST, STE, TT et Falcon sont identiques à celles d'avant ;
+  une machine journalisée finit dans le même état qu'une autre (`neost-selftest`). TT et
+  Falcon : l'image et la ligne seulement. À l'arrêt en milieu d'une trame à bordures ouvertes,
+  l'écran montre la dernière trame complète au lieu d'une ébauche (ses lignes ne sont justes
+  qu'au rejeu de la GLUE en fin de trame).
 - **Dispositions personnelles, démarrage en débogage** (18 décembre 2026). Window ▸ Layout
   enregistre la disposition de l'écran sous un nom (« Save layout as... » : fenêtres ouvertes,
   places et ancrages, taille de la fenêtre), la rappelle et la supprime ; elles vivent dans le

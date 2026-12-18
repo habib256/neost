@@ -666,6 +666,19 @@ layout (aussi dans la palette, Ctrl+Alt+K). Fichiers `layouts/<nom>.layout` à c
 `name=`, une ligne `panel=` par fenêtre ouverte, puis `[imgui]` et le texte d'ImGui
 (`gui/UserLayouts`).
 
+### Inspecteur du faisceau (`gui/BeamInspector`, `core/BeamInspect`)
+
+Developer ▸ Beam inspector, en onglet de l'écran ST. Il OBSERVE : `Shifter::setWriteLog` n'attache
+le journal (`core/VideoWriteLog.hpp`) que fenêtre ouverte (`AppLoop.cpp`, `runDueFrames`) ; fermé,
+un test de pointeur nul par écriture de registre vidéo. Le journal lit l'horloge vive et le PC,
+n'avance rien ; `testBeamInspect` le vérifie sur ST, STE, TT et Falcon (empreintes et état
+sauvegardé identiques avec et sans journal). Pixel ↔ faisceau : convention du tracé
+(`renderGlueFrame`), pas le retard mesuré du Shifter. Les lignes au-delà du faisceau gardent
+l'état de la trame précédente (grisées). « Run to this beam position », Next line/frame/VBL :
+pas d'instruction à l'arrêt (`beamRunStep`, au plus 250 000 par trame de l'interface), arrêt sur
+un point d'arrêt d'exécution armé (sans sa condition) ou une surveillance. Journal verbeux :
+`[beam] … -> frame F line L cycle C`, `[beam] stop (reached) …`.
+
 ## Carte de chaleur des accès mémoire (`core/HeatMap`, `core/HeatMapView`, `gui/HeatMapWindow`)
 
 Outil d'observation : qui touche quelle cellule de la mémoire, comment et quand. Il n'est

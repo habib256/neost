@@ -100,6 +100,7 @@ using namespace neost::appconfig;
 #include "imgui_impl_opengl2.h"
 #include "gui/InfoWindows.hpp"
 #include "gui/Panels.hpp"
+#include "gui/BeamInspector.hpp"   // fenêtre Beam inspector
 #include "gui/StateSlots.hpp"
 #include "gui/SettingsIndex.hpp"
 #include "gui/FileDialog.hpp"
@@ -461,6 +462,9 @@ static void runDueFrames(App& A) {
     const bool kioskPaused = A.kiosk && A.kioskDiskMenu && A.kioskPage != KIOSK_PAGE_KEYS;
     // La borne n'a pas de fenêtre Debugger, donc aucun moyen de reprendre : une pause
     // posée au bureau puis emportée par Ctrl+Alt+F gèlerait la borne pour de bon.
+    // Inspecteur du faisceau : journal des écritures attaché fenêtre ouverte seulement (observation).
+    machine.shifter.setWriteLog(A.showBeam && !A.kiosk ? &A.beamLog : nullptr);
+    if (!A.dbgPaused) A.beamRun.reset();
     if (A.dbgPaused) machine.cpu.cancelStepRun();
     if (A.kiosk && A.dbgPaused) {
         machine.cpu.clearBreakpointHit();   // skip-once : l'instruction du point d'arrêt passe
@@ -516,6 +520,8 @@ static void runDueFrames(App& A) {
                 machine.dmasnd.clearEvents();
             }
         }
+        // Inspecteur du faisceau : course vers un point du faisceau, par pas d'instruction.
+        if (A.dbgPaused && A.beamRun) beamRunStep(A, machine);
         // Carte de chaleur : l'émulation est arrêtée (pause, pas, point d'arrêt ou
         // watchpoint) — la dernière instruction exécutée attendait sa retraite (l'annonce
         // de la suivante) pour être marquée Exec. Validée ici, une fois : heatFlush
@@ -859,14 +865,20 @@ static void beginDraw(App& A, Frame& F) {
         const int w = machine.shifter.width(), h = machine.shifter.height();
         const std::size_t n = std::size_t(std::max(w, 0)) * std::size_t(std::max(h, 0));
         const neost::BeamPosition beam = machine.beamPosition();
-        if (A.showDbg && !machine.frameInProgress() && (beam.frames != lastFrames || last.size() != n)) {
+        const bool keep = A.showDbg || A.showBeam;   // débogueur ou inspecteur du faisceau ouvert
+        if (keep && !machine.frameInProgress() && (beam.frames != lastFrames || last.size() != n)) {
             last.assign(px, px + n);
             lastFrames = beam.frames;
         }
-        if (A.dbgPaused && machine.frameInProgress() && last.size() == n
+        // Trame à bordures ouvertes (la précédente l'était) : ses lignes ne sont justes qu'après
+        // le rejeu de la GLUE en fin de trame ; en cours, le tampon n'en a qu'une ébauche. On
+        // montre alors la dernière trame complète (vu dans l'inspecteur du faisceau, 2026-12-18).
+        if (A.dbgPaused && machine.frameInProgress() && last.size() == n && machine.shifter.snapBordersOpen())
+            px = last.data();
+        else if (A.dbgPaused && machine.frameInProgress() && last.size() == n
             && (shown.resize(n), neost::composeInProgress(px, last.data(), w, h, beam.drawnRows, shown.data())))
             px = shown.data();
-        if (!A.showDbg && !last.empty()) { last.clear(); last.shrink_to_fit(); lastFrames = ~uint64_t(0); }
+        if (!keep && !last.empty()) { last.clear(); last.shrink_to_fit(); lastFrames = ~uint64_t(0); }
         screen.update(px, w, h);
         neost::displayScale(machine.shifter, screen.sx, screen.sy);
     }
@@ -1111,7 +1123,7 @@ static void drawMenuBar(App& A, Frame& F) {
             if (ImGui::MenuItem("Step Out", nullptr, false, A.dbgPaused)) A.dbgStepOut = true;
             if (ImGui::MenuItem("Step frame", nullptr, false, A.dbgPaused)) A.dbgStepFrame = true;
             ImGui::Separator();
-            for (const char* id : {"cpu", "memory", "bitmap", "paint", "chips", "heatmap"}) panel(id);
+            for (const char* id : {"cpu", "memory", "bitmap", "paint", "chips", "beam", "heatmap"}) panel(id);
             ImGui::EndMenu();
         }
         if (ImGui::BeginMenu("Cheats")) {
@@ -2367,6 +2379,7 @@ static void drawSideWindows(App& A, Frame& F) {
     if (A.showKbd)  drawKeyboardWindow(&A.showKbd, machine);
     else            keyboardWindowReleaseAll(machine);   // fenêtre masquée : rien d'enfoncé
     if (A.showDbg)  drawDebugger(A, machine);
+    if (A.showBeam) drawBeamInspector(A, machine);
     if (A.showBitmap) drawBitmapExplorer(A, machine);
     if (A.showPaint) drawPaintEditor(A, machine);   // fermée : rien ne tourne
     if (A.showChips) drawChipsWindow(A, machine);

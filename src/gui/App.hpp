@@ -28,6 +28,8 @@
 #include "core/BreakList.hpp"
 #include "core/WatchList.hpp"
 #include "gui/UserLayouts.hpp"     // dispositions personnelles, « Previous layout »
+#include "core/BeamInspect.hpp"    // inspecteur du faisceau : cible « jusqu'à ce point »
+#include "core/VideoWriteLog.hpp"  // inspecteur du faisceau : écritures de la trame
 
 #include <array>
 #include <atomic>
@@ -419,6 +421,11 @@ struct App {
     // ─── Débogueur (fenêtré) : breakpoints PC + pause/continue/step ──────────
     bool showDbg      = false;             // fenêtre « Débogueur » visible
     bool showWatch    = false;             // fenêtre Watch (valeurs, n'arrête jamais)
+    // Inspecteur du faisceau (gui/BeamInspector) : journal attaché au Shifter fenêtre ouverte
+    // seulement ; course à l'arrêt vers un point du faisceau. Ni dans neost.cfg ni dans l'état.
+    bool showBeam     = false;
+    neost::VideoWriteLog beamLog;
+    std::optional<neost::beaminspect::Target> beamRun;
     neost::breaklist::List breaks;         // LA liste des points d'arrêt (core/BreakList)
     neost::watchlist::List watches;        // la fenêtre Watch (core/WatchList), gardée dans neost.cfg
     bool dbgPaused    = false;             // émulation gelée (breakpoint atteint ou pause manuelle)

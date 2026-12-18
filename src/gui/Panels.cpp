@@ -52,6 +52,8 @@ const Panel kPanels[] = {
      "Registers of the video, sound, timer and disk chips", &App::showChips},
     {"watch", ICON_FA_SEARCH, "Watch", "Developer", "Watch",
      "Values of chosen addresses, highlighted when they change; never stops the machine", &App::showWatch},
+    {"beam", ICON_FA_CROSSHAIRS, "Beam inspector", "Developer", ICON_FA_CROSSHAIRS " Beam inspector",
+     "The frame, the beam, and line by line the borders, palette and video writes", &App::showBeam},
     {"heatmap", ICON_FA_FIRE, "Memory heatmap", "Developer", ICON_FA_FIRE " Memory Heatmap",
      "Every byte of memory, lit when it is read, written or executed", &App::showHeat},
     {"welcome", ICON_FA_HOME, "Welcome", "Help", kWelcomeWindowTitle,
@@ -240,7 +242,7 @@ void applyLayout(App& A, const char* id) {
     A.showCfg    = studio;
     A.showDbg = A.showCpu = A.showHex = A.showWatch = debug;
     A.showKbd = studio;
-    A.showBitmap = A.showPaint = A.showChips = A.showHeat = A.showJoy = A.showPrinter = A.showCrt = false;
+    A.showBitmap = A.showPaint = A.showChips = A.showHeat = A.showJoy = A.showPrinter = A.showCrt = A.showBeam = false;
     A.showRoms = A.showLevels = A.showShortcuts = A.showAbout = A.showThanks = false;
     A.showRewind = A.showStates = A.showMessages = A.showWelcome = false;
     A.showCodeWheel = false;

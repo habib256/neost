@@ -353,6 +353,7 @@ void Shifter::resetGlue(bool mono) {
 // du décodage). La géométrie de la trame (cycles/ligne, lignes/trame) découle de
 // ce couple — cf. geometry() — et est lue par Machine juste après cet appel.
 void Shifter::beginFrame() {
+    if (writeLog_) writeLog_->beginFrame();   // inspecteur ouvert : journal de la trame qui commence
     ttFrame_ = bus_.machine == MachineType::Tt;
     if (ttFrame_) { beginTtFrame(); return; }
     videlFrame_ = bus_.machine == MachineType::Falcon;
@@ -2256,7 +2257,56 @@ uint8_t Shifter::read8(uint32_t addr) {
     return 0xFF;
 }
 
-void Shifter::write8(uint32_t addr, uint8_t v) {
+// Inspecteur du faisceau : l'écriture vient d'être traitée (attente de bus comprise). On lit
+// l'horloge vive, le PC et le registre ; rien n'est avancé ni modifié dans la machine.
+void Shifter::logWrite(uint32_t addr, uint8_t v) {
+    const int64_t fc = liveFrameClock_ ? liveFrameClock_() : -1;
+    const int32_t cycle = fc >= 0 && fc <= INT32_MAX ? static_cast<int32_t>(fc) : -1;
+    const uint32_t pc = bus_.cpu ? bus_.cpu->pc() : 0;
+    if (addr >= 0xFF8240 && addr < 0xFF8260) {
+        const int i = static_cast<int>(addr - 0xFF8240) / 2;
+        writeLog_->record(cycle, 0xFF8240u + uint32_t(2 * i), palette[static_cast<std::size_t>(i)], pc);
+    } else {
+        writeLog_->record(cycle, addr, v, pc);
+    }
+}
+
+neost::beaminspect::PixelMap Shifter::pixelMap() const {
+    neost::beaminspect::PixelMap m;
+    if (hasNativeFrame() || ttFrame_ || videlFrame_) return m;
+    const Geometry g = geometry();
+    const int ppc = frameMode_ == Mode::Medium ? 2 : frameMode_ == Mode::High ? 4 : 1;
+    const int pan = bordered() && ppc == 1 ? diagnosticCapturePan() : 0;
+    m.valid = true;
+    m.width = curW_;
+    m.height = curH_;
+    m.topRow = activeY_;
+    m.firstLine = g.dispStartLine;
+    m.visFirstCycle = g.lineStartCycle - (bordered() ? kBorderLeftPx : 0) - pan;   // ≙ renderGlueFrame
+    m.pixelsPerCycle = ppc;
+    m.cyclesPerLine = g.cyclesPerLine;
+    m.linesPerFrame = g.linesPerFrame;
+    m.deStartCycle = g.lineStartCycle;
+    m.deEndCycle = g.lineEndCycle;
+    m.displayLines = g.displayLines;
+    m.bytesPer16Pixels = frameMode_ == Mode::Medium ? 4 : frameMode_ == Mode::High ? 2 : 8;
+    return m;
+}
+
+bool Shifter::inspectLine(int line, neost::beaminspect::LineState& out) const {
+    out = {};
+    if (hasNativeFrame() || ttFrame_ || videlFrame_ || line < 0 || line >= static_cast<int>(glue_.lines.size())) return false;
+    const GlueLine& gl = glue_.lines[static_cast<std::size_t>(line)];
+    out.known = true;
+    out.deStart = gl.displayStartCycle;
+    out.deEnd = gl.displayEndCycle;
+    out.borderMask = gl.borderMask;
+    out.scrollSnap = line < static_cast<int>(lineScrollSnap_.size()) ? lineScrollSnap_[static_cast<std::size_t>(line)] : 0;
+    out.displayed = line >= glue_.vdeOn && line < glue_.vdeOff && !(gl.borderMask & glue::NO_DE);
+    return true;
+}
+
+void Shifter::write8Impl(uint32_t addr, uint8_t v) {
     // Adresse de base vidéo : octets haut ($FF8201) et milieu ($FF8203). Le bit
     // bas est fixé à 0 (le ST aligne le framebuffer sur 256 octets).
     const bool ste = machineIsSte(bus_.machine);

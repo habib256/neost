@@ -70,6 +70,15 @@ CASES = {
                          "[debugger] loaded 4 bytes at $000070", "[debugger] loaded 10 bytes at $030000",
                          "[debugger] breakpoint at $030000 (my_vbl)", "[debugger] started paused at pc=$",
                          "[debugger] stop pc=$030000"], ["[debugger] state refused"]),
+    # Inspecteur du faisceau : à l'arrêt, ligne suivante, trame suivante, VBL, puis « Run to this beam position »
+    # par le clic droit sur l'image ; chaque course s'arrête au point visé.
+    "beam-inspector": (palette("beam inspector") + ["wait 20", "key ctrl+alt+p", "wait 6"]
+                       + click("Beam inspector>Next line") + click("Beam inspector>Next frame")
+                       + click("Beam inspector>Next VBL")
+                       + ["inwin Beam inspector 0.3 0.5", "wait 3", "click right", "wait 4"]
+                       + click("Run to this beam position") + ["key ctrl+alt+p", "wait 5"],
+                       ["[beam] next line ->", "[beam] next frame ->", "[beam] next vbl ->", "[beam] run to ->"],
+                       ["[beam] stop (breakpoint", "[beam] stop (watchpoint", "Beam run stopped"]),
     "accent-and-thanks": (palette("accent amber") + palette("open thank") + ["item thanks>##roll", "wait 2",
                                                                             "click left", "wait 4"], [], []),
     "configuration-interface": (palette("interface accent") + click("Configuration>Red (Fuji)")
@@ -425,6 +434,8 @@ def run(gui, name, commands, expected, forbidden):
         errors += paint_checks(log)
     if name == "debugger-keys":
         errors += debugger_checks(log)
+    if name == "beam-inspector" and log.count("[beam] stop (reached)") != 4:
+        errors.append(f"courses du faisceau arrivées : {log.count('[beam] stop (reached)')} sur 4")
     if name == "debugger-breaklist":
         wr = dict(re.findall(r"\[heatmap\] state (bl-\S+):.*? wr=(\d+)", log))
         if wr != {"bl-added": "1", "bl-disabled": "0", "bl-enabled": "1"}:

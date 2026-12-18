@@ -106,6 +106,8 @@ void applyDockLayout(App& A) {
     if (studio) ImGui::DockBuilderDockWindow("Keyboard", bottom);
     ImGui::DockBuilderDockWindow("Memory (hex)", debug ? bottom : rlow);
     ImGui::DockBuilderDockWindow("Watch",        debug ? bottom : rlow);
+    // Inspecteur du faisceau : en onglet de l'écran ST, dont il montre l'image, en grand.
+    ImGui::DockBuilderDockWindow(ICON_FA_CROSSHAIRS " Beam inspector", centre);
     ImGui::DockBuilderDockWindow("Joystick",      rlow);
     ImGui::DockBuilderDockWindow("CRT Effects",    rlow);
     ImGui::DockBuilderDockWindow(ICON_FA_BUG " Debugger",      debug ? right : bottom);

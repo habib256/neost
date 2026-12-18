@@ -10,6 +10,7 @@
 // =============================================================================
 #pragma once
 #include "core/ShifterPixels.hpp"
+#include "core/BeamInspect.hpp"   // inspecteur du faisceau : géométrie, état des lignes (observation)
 #include <algorithm>
 #include <cstdint>
 #include <array>
@@ -527,7 +528,25 @@ public:
 
     // Interface MMIO ($FF8200-$FF8260) appelée par le Bus.
     uint8_t read8(uint32_t addr);
-    void    write8(uint32_t addr, uint8_t v);
+    void    write8(uint32_t addr, uint8_t v) {
+        if (!writeLog_) { write8Impl(addr, v); return; }
+        write8Impl(addr, v);
+        logWrite(addr, v);
+    }
+
+    // Inspecteur du faisceau (gui « Beam inspector ») : OBSERVATION seule, rien du timing.
+    // Journal attaché fenêtre ouverte, nul sinon (core/VideoWriteLog.hpp).
+    void setWriteLog(neost::VideoWriteLog* log) {
+        if (log == writeLog_) return;
+        writeLog_ = log;
+        if (log) log->attached();
+    }
+    // Tampon ↔ faisceau tel que renderGlueFrame trace (ST, STE, Mega) ; invalide sur TT et Falcon.
+    neost::beaminspect::PixelMap pixelMap() const;
+    // État de la ligne dans la machine GLUE : à jour jusqu'au faisceau en cours de trame,
+    // définitif après le rejeu de fin de trame. Faux hors des lignes connues, TT et Falcon.
+    bool inspectLine(int line, neost::beaminspect::LineState& out) const;
+    const std::array<uint16_t, 16>& frameStartPaletteView() const { return frameStartPalette_; }
     void    beforeTtPaletteChange();
 
     // Wakeup state STF — TRANCHÉ WS3 (défaut oracle Hatari ; NEOST_WS=1..4 pour
@@ -807,6 +826,9 @@ private:
     // les cycles enregistrés sont déjà alignés). Indispensable au timing cycle-exact des
     // démos (spec512, boucles d'auto-synchro fullscreen).
     void syncCpuBus();
+    void write8Impl(uint32_t addr, uint8_t v);
+    void logWrite(uint32_t addr, uint8_t v);
+    neost::VideoWriteLog* writeLog_ = nullptr;   // inspecteur ouvert : journal des écritures (observation)
 
 
     // --- Retrait de bordures : MACHINE GLUE (port Hatari Video_Update_Glue_State +

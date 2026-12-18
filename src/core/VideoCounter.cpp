@@ -73,6 +73,7 @@ void Shifter::endVideoLine() {
     if (commitAnchor_ < 0) commitAnchor_ = commitAnchor();   // latch au 1er commit
     const int sl  = commitAnchor_ + vc_.lineY;
     const int bpl = glueLineBytes(sl);
+    if (writeLog_) writeLog_->noteLine(sl, vc_.lineBase & kVideoAddrMask, bpl);   // inspecteur : observation
     // Capture les octets que le shifter vient de lire sur CETTE ligne (échantillon
     // daté au faisceau, cf. lineSnap_) : bpl + marge d'arrondi au groupe de 16 px
     // du décodage fenêtré (+ avance scroll STE). En basse résolution PAL sur ST/STE,

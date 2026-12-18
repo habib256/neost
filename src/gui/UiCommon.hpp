@@ -83,6 +83,7 @@ inline constexpr char kDiskLibraryWindowTitle[] = ICON_FA_COMPACT_DISC " Disk Li
 #define ICON_FA_FILL_DRIP     "\xef\x95\xb6"   // U+F576 — remplissage
 #define ICON_FA_EYEDROPPER    "\xef\x87\xbb"   // U+F1FB — pipette
 #define ICON_FA_UNDO          "\xef\x83\xa2"   // U+F0E2
+#define ICON_FA_CROSSHAIRS    "\xef\x81\x9b"   // U+F05B
 #define ICON_FA_SEARCH_PLUS   "\xef\x80\x8e"   // U+F00E
 #define ICON_FA_SEARCH_MINUS  "\xef\x80\x90"   // U+F010
 #define ICON_FA_TH            "\xef\x80\x8a"   // U+F00A — grille
