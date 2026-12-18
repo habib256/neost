@@ -1,52 +1,44 @@
 # Community 242
 
-> 29 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **spectacle.c** (24 connections) — `neostmegademo/spectacle.c`
-- **U** (19 connections)
-- **I** (18 connections)
-- **Tables** (16 connections) — `src/util/Crc32.cpp`
-- **souvenir()** (14 connections) — `neostmegademo/spectacle.c`
-- **spectacle()** (14 connections) — `neostmegademo/spectacle.c`
-- **lac()** (11 connections) — `neostmegademo/spectacle.c`
-- **morph()** (11 connections) — `neostmegademo/spectacle.c`
-- **page()** (10 connections) — `neostmegademo/spectacle.c`
-- **pilote()** (9 connections) — `neostmegademo/spectacle.c`
-- **Memoire** (8 connections)
-- **lueurs()** (7 connections) — `neostmegademo/spectacle.c`
-- **tunnel()** (7 connections) — `neostmegademo/spectacle.c`
-- **etincelles()** (6 connections) — `neostmegademo/spectacle.c`
-- **generique()** (6 connections) — `neostmegademo/spectacle.c`
-- **pixel()** (6 connections) — `neostmegademo/spectacle.c`
-- **rangs()** (6 connections) — `neostmegademo/spectacle.c`
-- **texte()** (6 connections) — `neostmegademo/spectacle.c`
-- **bloc()** (5 connections) — `neostmegademo/spectacle.c`
-- **copie()** (5 connections) — `neostmegademo/spectacle.c`
-- **fois()** (5 connections) — `neostmegademo/spectacle.c`
-- **trait()** (5 connections) — `neostmegademo/spectacle.c`
-- **efface8()** (4 connections) — `neostmegademo/spectacle.c`
-- **etoile()** (4 connections) — `neostmegademo/spectacle.c`
-- **rase()** (4 connections) — `neostmegademo/spectacle.c`
-- *... and 4 more nodes in this community*
+- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
+- **.prepare()** (4 connections) — `tests/acsi_transfer_logic.cpp`
+- **.data()** (3 connections) — `tests/acsi_transfer_logic.cpp`
+- **.ack()** (3 connections) — `tests/acsi_transfer_logic.cpp`
+- **.advance()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **.start()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **.irq()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **.address()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **fdc** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **live** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **mfp** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **psg** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **sched** (1 connections) — `tests/acsi_transfer_logic.cpp`
 
 ## Relationships
 
-- [Community 282](Community_282.md) (8 shared connections)
-- [Community 359](Community_359.md) (4 shared connections)
-- [Community 538](Community_538.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 382](Community_382.md) (5 shared connections)
+- [Community 592](Community_592.md) (4 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `neostmegademo/spectacle.c`
-- `src/util/Crc32.cpp`
+- `tests/acsi_transfer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 120 (95%)
-- INFERRED: 6 (5%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

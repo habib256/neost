@@ -1,42 +1,30 @@
 # Community 627
 
-> 15 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Rig** (17 connections) — `tests/ikbd_held_logic.cpp`
-- **.load()** (5 connections) — `tests/ikbd_held_logic.cpp`
-- **.advance()** (4 connections) — `tests/ikbd_held_logic.cpp`
-- **.save()** (4 connections) — `tests/ikbd_held_logic.cpp`
-- **vector** (3 connections)
-- **.has()** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **.lastMouseHeader()** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **out** (1 connections) — `tests/ikbd_held_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_held_logic.cpp`
+- **.write()** (5 connections) — `src/io/Hd6301.hpp`
+- **.push()** (5 connections) — `src/io/Hd6301.hpp`
+- **.push16()** (4 connections) — `src/io/Hd6301.hpp`
+- **.ioWrite()** (3 connections) — `src/io/Hd6301.hpp`
+- **Hd6301::stackAll()** (3 connections) — `src/io/Hd6301.cpp`
+- **.write16()** (3 connections) — `src/io/Hd6301.hpp`
 
 ## Relationships
 
-- [Community 592](Community_592.md) (5 shared connections)
-- [Community 797](Community_797.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
+- [Community 402](Community_402.md) (6 shared connections)
+- [Community 111](Community_111.md) (5 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_held_logic.cpp`
+- `src/io/Hd6301.cpp`
+- `src/io/Hd6301.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (81%)
-- INFERRED: 5 (19%)
+- EXTRACTED: 11 (65%)
+- INFERRED: 6 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - **media_ui_logic.cpp** (26 connections) — `tests/media_ui_logic.cpp`
-- **testAvi()** (10 connections) — `tests/media_ui_logic.cpp`
+- **unordered_map** (8 connections)
 - **testMediaUi()** (7 connections) — `tests/media_ui_logic.cpp`
 - **MediaTitle** (6 connections) — `src/util/MediaTitle.hpp`
 - **check()** (6 connections) — `tests/media_ui_logic.cpp`
@@ -33,15 +33,18 @@
 
 ## Relationships
 
-- [Community 757](Community_757.md) (10 shared connections)
+- [Community 757](Community_757.md) (11 shared connections)
+- [Community 405](Community_405.md) (7 shared connections)
 - [Community 325](Community_325.md) (5 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 633](Community_633.md) (2 shared connections)
-- [Community 474](Community_474.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
+- [Community 679](Community_679.md) (1 shared connections)
+- [Community 478](Community_478.md) (1 shared connections)
 - [Community 221](Community_221.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 62 (86%)
-- INFERRED: 10 (14%)
+- EXTRACTED: 69 (93%)
+- INFERRED: 5 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

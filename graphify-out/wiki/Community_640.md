@@ -1,44 +1,27 @@
 # Community 640
 
-> 16 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.EchoClockRig()** (6 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **Kind** (5 connections) — `src/core/HeatMap.hpp`
+- **Exec** (1 connections) — `src/core/HeatMap.hpp`
+- **Master** (1 connections) — `src/core/HeatMap.hpp`
+- **Read** (1 connections) — `src/core/HeatMap.hpp`
+- **Write** (1 connections) — `src/core/HeatMap.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 290](Community_290.md) (3 shared connections)
-- [Community 193](Community_193.md) (2 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
-- [Community 797](Community_797.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_tx_clock_logic.cpp`
+- `src/core/HeatMap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (75%)
-- INFERRED: 8 (25%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

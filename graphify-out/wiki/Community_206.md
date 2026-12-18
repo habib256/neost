@@ -1,56 +1,47 @@
 # Community 206
 
-> 21 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **inspect()** (16 connections) — `neostmegademo/check.py`
-- **check.py** (13 connections) — `neostmegademo/check.py`
-- **forge.py** (9 connections) — `neostmegademo/forge.py`
-- **layout()** (6 connections) — `neostmegademo/forge.py`
-- **shot()** (5 connections) — `neostmegademo/check.py`
-- **build()** (4 connections) — `neostmegademo/forge.py`
-- **glyph()** (4 connections) — `neostmegademo/forge.py`
-- **read()** (3 connections) — `neostmegademo/check.py`
-- **texture()** (3 connections) — `neostmegademo/check.py`
-- **rendu()** (3 connections) — `neostmegademo/check.py`
-- **accroche()** (2 connections) — `neostmegademo/check.py`
-- **label()** (2 connections) — `neostmegademo/check.py`
-- **ruban()** (2 connections) — `neostmegademo/check.py`
-- **strips()** (2 connections) — `neostmegademo/forge.py`
-- **Effets CRT : version GLSL choisie à l'exécution (débloque le Raspberry Pi) (2026-08-07)** (2 connections) — `CHANGELOG.md`
-- **erreur()** (1 connections) — `neostmegademo/check.py`
-- **mask()** (1 connections) — `neostmegademo/check.py`
-- **signature()** (1 connections) — `neostmegademo/check.py`
-- **Contrôles des deux machines, sur captures NeoST PAL espacées de 37 VBL.** (1 connections) — `neostmegademo/check.py`
-- **Image attendue d'une illustration : décodage de out/NOM.SPU par la règle du…** (1 connections) — `neostmegademo/check.py`
-- **Lettrage arcade biseauté sur quatre plans.** (1 connections) — `neostmegademo/forge.py`
+- **Rig** (23 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **live** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
 
 ## Relationships
 
-- [Community 478](Community_478.md) (3 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
-- [Community 578](Community_578.md) (2 shared connections)
-- [Community 462](Community_462.md) (2 shared connections)
-- [Community 252](Community_252.md) (2 shared connections)
-- [Community 696](Community_696.md) (2 shared connections)
-- [Community 255](Community_255.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 628](Community_628.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 721](Community_721.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 382](Community_382.md) (5 shared connections)
+- [Community 592](Community_592.md) (4 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `neostmegademo/check.py`
-- `neostmegademo/forge.py`
+- `tests/fdc_track_id_location_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (86%)
-- INFERRED: 7 (14%)
+- EXTRACTED: 30 (77%)
+- INFERRED: 9 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

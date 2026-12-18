@@ -1,43 +1,27 @@
 # Community 647
 
-> 15 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
-- **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.StopRig()** (6 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.transmit()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.status()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **main()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
-- **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **channel** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **output** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **scc** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **retro_message_type** (5 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TYPE_NOTIFICATION** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TYPE_NOTIFICATION_ALT** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TYPE_PROGRESS** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TYPE_STATUS** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 290](Community_290.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 193](Community_193.md) (2 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
-- [Community 797](Community_797.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_rx_stop_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (72%)
-- INFERRED: 9 (28%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

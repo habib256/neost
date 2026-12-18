@@ -1,41 +1,34 @@
 # Community 497
 
-> 13 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **ConfigPath.cpp** (10 connections) — `src/util/ConfigPath.cpp`
-- **Probe** (9 connections) — `src/util/ConfigPath.hpp`
-- **resolve()** (6 connections) — `src/util/ConfigPath.cpp`
-- **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
-- **profilesDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
-- **string** (4 connections)
-- **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
-- **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
-- **function** (1 connections)
-- **string** (1 connections)
-- **dirWritable** (1 connections) — `src/util/ConfigPath.hpp`
-- **env** (1 connections) — `src/util/ConfigPath.hpp`
-- **exists** (1 connections) — `src/util/ConfigPath.hpp`
+- **SystemVariable** (7 connections) — `src/core/HeatMapView.hpp`
+- **systemVariables()** (5 connections) — `src/core/HeatMapView.cpp`
+- **testSystemVariables()** (5 connections) — `tests/heatmapview_logic.cpp`
+- **systemVariableAt()** (4 connections) — `src/core/HeatMapView.cpp`
+- **addr** (1 connections) — `src/core/HeatMapView.hpp`
+- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **name** (1 connections) — `src/core/HeatMapView.hpp`
+- **what** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 75](Community_75.md) (3 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 633](Community_633.md) (1 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
+- [Community 745](Community_745.md) (3 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/ConfigPath.cpp`
-- `src/util/ConfigPath.hpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
+- `tests/heatmapview_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 14 (88%)
+- INFERRED: 2 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

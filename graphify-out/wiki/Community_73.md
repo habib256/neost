@@ -1,6 +1,6 @@
 # Community 73
 
-> 35 nodes
+> 56 nodes
 
 ## Key Concepts
 
@@ -10,13 +10,16 @@
 - **setup()** (15 connections) — `tools/make_blitter_programs.py`
 - **wait_busy()** (15 connections) — `tools/make_blitter_programs.py`
 - **P** (10 connections) — `tools/make_blitter_programs.py`
+- **clavier()** (8 connections) — `neostmegademo/retouche.py`
+- **planete()** (8 connections) — `neostmegademo/retouche.py`
 - **gen()** (8 connections) — `tools/make_blitter_programs.py`
+- **pilot()** (7 connections) — `neostmegademo/retouche.py`
+- **cosmos()** (6 connections) — `neostmegademo/retouche.py`
 - **.w()** (6 connections) — `tools/make_blitter_programs.py`
-- **build()** (5 connections) — `tools/make_blitter_programs.py`
+- **gen()** (6 connections) — `tools/make_blitter_programs.py`
 - **edit_during_pause()** (5 connections) — `tools/make_blitter_programs.py`
 - **gen()** (5 connections) — `tools/make_blitter_programs.py`
 - **mulu_during_start()** (5 connections) — `tools/make_blitter_programs.py`
-- **gen()** (5 connections) — `tools/make_blitter_programs.py`
 - **pause_resume()** (5 connections) — `tools/make_blitter_programs.py`
 - **read_live()** (5 connections) — `tools/make_blitter_programs.py`
 - **restart_done()** (5 connections) — `tools/make_blitter_programs.py`
@@ -26,27 +29,25 @@
 - **gen()** (5 connections) — `tools/make_blitter_programs.py`
 - **two_blits()** (5 connections) — `tools/make_blitter_programs.py`
 - **write_hop_byte()** (5 connections) — `tools/make_blitter_programs.py`
-- **gap()** (4 connections) — `tools/make_blitter_programs.py`
-- **start_then()** (4 connections) — `tools/make_blitter_programs.py`
-- **pause_at()** (3 connections) — `tools/make_blitter_programs.py`
-- *... and 10 more nodes in this community*
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 696](Community_696.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 807](Community_807.md) (1 shared connections)
+- [Community 32](Community_32.md) (8 shared connections)
+- [Community 478](Community_478.md) (4 shared connections)
+- [Community 636](Community_636.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
 
 ## Source Files
 
+- `neostmegademo/retouche.py`
 - `tools/make_blitter_programs.py`
 
 ## Audit Trail
 
-- EXTRACTED: 93 (86%)
-- INFERRED: 15 (14%)
+- EXTRACTED: 116 (83%)
+- INFERRED: 24 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

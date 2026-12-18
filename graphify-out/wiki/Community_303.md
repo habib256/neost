@@ -1,66 +1,71 @@
 # Community 303
 
-> 26 nodes
+> 68 nodes
 
 ## Key Concepts
 
+- **loadContent()** (100 connections) — `src/libretro/neost_libretro.cpp`
+- **MachineType** (84 connections) — `src/core/MachineType.hpp`
+- **.machineType()** (57 connections) — `src/core/Machine.hpp`
 - **machineHas68030()** (48 connections) — `src/core/MachineType.hpp`
-- **.width()** (20 connections) — `src/core/Shifter.hpp`
-- **.height()** (18 connections) — `src/core/Shifter.hpp`
-- **.pixels()** (16 connections) — `src/core/Shifter.hpp`
-- **Machine::finalizeFrame_()** (14 connections) — `src/core/Machine.cpp`
-- **frameRect()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **beginDraw()** (10 connections) — `src/gui/AppLoop.cpp`
-- **autoMediaPicture()** (10 connections) — `src/gui/StateSlots.cpp`
-- **writeScreenPng()** (10 connections) — `src/gui/StateSlots.cpp`
-- **frameScale()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **geometryFor()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **presentVideo()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **sendFrame()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **aspectFor()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **screenHash()** (6 connections) — `src/headless/Observe.hpp`
-- **fillAvInfo()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **Rect** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
-- **presentPaused()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **FrameScale** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **effectiveNtsc()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **geometry** (1 connections) — `src/libretro/libretro.h`
-- **timing** (1 connections) — `src/libretro/libretro.h`
-- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 1 more nodes in this community*
+- **notify()** (30 connections) — `src/libretro/neost_libretro.cpp`
+- **mountHardDisk()** (26 connections) — `src/libretro/neost_libretro.cpp`
+- **optionValue()** (24 connections) — `src/libretro/neost_libretro.cpp`
+- **adoptStateMachine()** (18 connections) — `src/libretro/neost_libretro.cpp`
+- **checkMissingHardware()** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **chooseTos()** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **logf()** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
+- **.adjustMachineForTos()** (14 connections) — `src/core/Machine.hpp`
+- **checkBootFailed()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **size_t** (13 connections)
+- **checkMissingMemory()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **mountCd()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **Quartz** (11 connections) — `src/core/Pacing.hpp`
+- **.resolveQuartz()** (11 connections) — `src/core/Machine.hpp`
+- **.switchTos()** (11 connections) — `src/core/Machine.hpp`
+- **firmwarePath()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **tosLabel()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **.adjustMachineForTosVersion()** (9 connections) — `src/core/Machine.hpp`
+- **fallbackFirmware()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 43 more nodes in this community*
 
 ## Relationships
 
-- [Community 48](Community_48.md) (13 shared connections)
-- [Community 541](Community_541.md) (13 shared connections)
-- [Community 470](Community_470.md) (12 shared connections)
-- [Community 175](Community_175.md) (7 shared connections)
-- [Community 223](Community_223.md) (7 shared connections)
-- [Community 371](Community_371.md) (6 shared connections)
-- [Community 5](Community_5.md) (5 shared connections)
-- [Community 298](Community_298.md) (5 shared connections)
-- [Community 141](Community_141.md) (4 shared connections)
-- [Community 76](Community_76.md) (4 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 628](Community_628.md) (3 shared connections)
+- [Community 76](Community_76.md) (56 shared connections)
+- [Community 48](Community_48.md) (55 shared connections)
+- [Community 10](Community_10.md) (49 shared connections)
+- [Community 541](Community_541.md) (37 shared connections)
+- [Community 628](Community_628.md) (19 shared connections)
+- [Community 806](Community_806.md) (18 shared connections)
+- [Community 165](Community_165.md) (14 shared connections)
+- [Community 298](Community_298.md) (13 shared connections)
+- [Community 505](Community_505.md) (13 shared connections)
+- [Community 14](Community_14.md) (11 shared connections)
+- [Community 9](Community_9.md) (10 shared connections)
+- [Community 175](Community_175.md) (9 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.cpp`
+- `CHANGELOG.md`
+- `docs/HATARI_AUTOMATION.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
-- `src/core/Shifter.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/StateSlots.cpp`
-- `src/headless/Observe.hpp`
-- `src/libretro/libretro.h`
+- `src/core/Pacing.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/DebugWindows.cpp`
+- `src/io/Fdc.hpp`
 - `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 78 (41%)
-- INFERRED: 113 (59%)
+- EXTRACTED: 399 (64%)
+- INFERRED: 226 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

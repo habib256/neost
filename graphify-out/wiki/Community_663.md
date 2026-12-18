@@ -1,10 +1,20 @@
 # Community 663
 
-> 6 nodes
+> 16 nodes
 
 ## Key Concepts
 
+- **.setDestinations()** (15 connections) — `src/audio/MidiOutHost.hpp`
 - **SysExJob** (7 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::destinations()** (7 connections) — `src/audio/MidiOutHost.cpp`
+- **displayName()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **uniqueId()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **vector** (5 connections)
+- **MidiOutHost::openDestinations()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **string** (2 connections)
+- **Dest** (2 connections)
+- **MIDIObjectRef** (2 connections)
+- **size_t** (1 connections)
 - **HMIDIOUT** (1 connections)
 - **MIDIHDR** (1 connections)
 - **buf** (1 connections) — `src/audio/MidiOutHost.cpp`
@@ -13,16 +23,21 @@
 
 ## Relationships
 
-- [Community 44](Community_44.md) (2 shared connections)
+- [Community 44](Community_44.md) (14 shared connections)
+- [Community 93](Community_93.md) (3 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
 - `src/audio/MidiOutHost.cpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 32 (80%)
+- INFERRED: 8 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

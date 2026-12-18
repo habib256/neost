@@ -1,29 +1,26 @@
 # Community 690
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **pose()** (5 connections) — `neostmegademo/bestiaire.py`
-- **bestiaire.py** (5 connections) — `neostmegademo/bestiaire.py`
-- **animation()** (2 connections) — `neostmegademo/bestiaire.py`
-- **aile()** (1 connections) — `neostmegademo/bestiaire.py`
-- **cercle()** (1 connections) — `neostmegademo/bestiaire.py`
-- **ligne()** (1 connections) — `neostmegademo/bestiaire.py`
-- **Dessins articulés, 320 points de contour par pose, coordonnées signées.** (1 connections) — `neostmegademo/bestiaire.py`
+- **How** (5 connections) — `tests/state_lost_logic.cpp`
+- **Eat** (1 connections) — `tests/state_lost_logic.cpp`
+- **Fail** (1 connections) — `tests/state_lost_logic.cpp`
+- **Throw** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 65](Community_65.md) (1 shared connections)
-- [Community 696](Community_696.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `neostmegademo/bestiaire.py`
+- `tests/state_lost_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

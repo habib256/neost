@@ -1,11 +1,10 @@
 # Community 89
 
-> 81 nodes
+> 82 nodes
 
 ## Key Concepts
 
 - **Ne2000** (91 connections) — `src/io/Ne2000.hpp`
-- **Ne2000.cpp** (35 connections) — `src/io/Ne2000.cpp`
 - **.deliverFrame()** (8 connections) — `src/io/Ne2000.hpp`
 - **.readReg()** (7 connections) — `src/io/Ne2000.hpp`
 - **.setIsr()** (7 connections) — `src/io/Ne2000.hpp`
@@ -29,31 +28,31 @@
 - **.page2Read()** (3 connections) — `src/io/Ne2000.hpp`
 - **.page3Read()** (3 connections) — `src/io/Ne2000.hpp`
 - **.powerUpConfig()** (3 connections) — `src/io/Ne2000.hpp`
-- *... and 56 more nodes in this community*
+- **.setMac()** (3 connections) — `src/io/Ne2000.hpp`
+- *... and 57 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (6 shared connections)
-- [Community 40](Community_40.md) (4 shared connections)
-- [Community 291](Community_291.md) (4 shared connections)
-- [Community 540](Community_540.md) (4 shared connections)
-- [Community 319](Community_319.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 233](Community_233.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
+- [Community 319](Community_319.md) (25 shared connections)
+- [Community 40](Community_40.md) (7 shared connections)
+- [Community 291](Community_291.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 504](Community_504.md) (2 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
 - [Community 175](Community_175.md) (1 shared connections)
-- [Community 504](Community_504.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/Ne2000.cpp`
 - `src/io/Ne2000.hpp`
+- `src/net/NetBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 138 (83%)
-- INFERRED: 28 (17%)
+- EXTRACTED: 129 (81%)
+- INFERRED: 30 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

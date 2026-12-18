@@ -1,38 +1,30 @@
 # Community 604
 
-> 13 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **YmDump** (11 connections) — `src/headless/YmDump.hpp`
-- **.capture()** (5 connections) — `src/headless/YmDump.hpp`
-- **.shapeWrites()** (2 connections) — `src/core/YM2149.hpp`
-- **.YmDump()** (2 connections) — `src/headless/YmDump.hpp`
-- **.save()** (2 connections) — `src/headless/YmDump.hpp`
-- **YM2149** (2 connections)
-- **array** (1 connections)
-- **vector** (1 connections)
-- **changed_** (1 connections) — `src/headless/YmDump.hpp`
-- **clock_** (1 connections) — `src/headless/YmDump.hpp`
-- **frames_** (1 connections) — `src/headless/YmDump.hpp`
-- **rate_** (1 connections) — `src/headless/YmDump.hpp`
-- **writes_** (1 connections) — `src/headless/YmDump.hpp`
+- **case_halt_recovery()** (5 connections) — `tools/run_libretro.py`
+- **diagnostic_cartridge()** (5 connections) — `tools/run_libretro.py`
+- **case_megaste_coprocessor()** (4 connections) — `tools/run_libretro.py`
+- **restarts()** (1 connections) — `tools/run_libretro.py`
+- **ROM de diagnostic Atari, code superviseur à $FA0004.** (1 connections) — `tools/run_libretro.py`
+- **Un double bus fault arrête le MPU. STOP reste une instruction d'attente normale.** (1 connections) — `tools/run_libretro.py`
+- **Le CIR du 68881 répond à l'invité uniquement avec le socket peuplé.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 646](Community_646.md) (5 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/YM2149.hpp`
-- `src/headless/YmDump.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

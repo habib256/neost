@@ -1,32 +1,33 @@
 # Community 415
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **HostReg** (11 connections) — `src/io/Dsp56001.hpp`
-- **CVR** (1 connections) — `src/io/Dsp56001.hpp`
-- **ICR** (1 connections) — `src/io/Dsp56001.hpp`
-- **ISR** (1 connections) — `src/io/Dsp56001.hpp`
-- **IVR** (1 connections) — `src/io/Dsp56001.hpp`
-- **RXH** (1 connections) — `src/io/Dsp56001.hpp`
-- **RXL** (1 connections) — `src/io/Dsp56001.hpp`
-- **RXM** (1 connections) — `src/io/Dsp56001.hpp`
-- **TXH** (1 connections) — `src/io/Dsp56001.hpp`
-- **TXL** (1 connections) — `src/io/Dsp56001.hpp`
-- **TXM** (1 connections) — `src/io/Dsp56001.hpp`
+- **MidiTimecode.hpp** (16 connections) — `src/audio/MidiTimecode.hpp`
+- **Timecode** (9 connections) — `src/audio/MidiTimecode.hpp`
+- **fullFrame()** (4 connections) — `src/audio/MidiTimecode.hpp`
+- **quarterFrameData()** (4 connections) — `src/audio/MidiTimecode.hpp`
+- **rateCode()** (3 connections) — `src/audio/MidiTimecode.hpp`
+- **.operator==()** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **f** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **h** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **m** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **s** (1 connections) — `src/audio/MidiTimecode.hpp`
 
 ## Relationships
 
-- [Community 179](Community_179.md) (1 shared connections)
+- [Community 105](Community_105.md) (7 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.hpp`
+- `src/audio/MidiTimecode.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 28 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

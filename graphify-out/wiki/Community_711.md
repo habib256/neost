@@ -1,32 +1,26 @@
 # Community 711
 
-> 9 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Stream** (16 connections) — `src/io/IpfImage.cpp`
-- **.wrap()** (4 connections) — `src/io/IpfImage.cpp`
-- **.cell()** (4 connections) — `src/io/IpfImage.cpp`
-- **.weak()** (3 connections) — `src/io/IpfImage.cpp`
-- **.byte()** (3 connections) — `src/io/IpfImage.cpp`
-- **.raw16()** (2 connections) — `src/io/IpfImage.cpp`
-- **.timeAt()** (2 connections) — `src/io/IpfImage.cpp`
-- **n** (1 connections) — `src/io/IpfImage.cpp`
-- **start** (1 connections) — `src/io/IpfImage.cpp`
+- **scc_auto_enables_logic.cpp** (4 connections) — `tests/scc_auto_enables_logic.cpp`
+- **testSccAutoEnables()** (3 connections) — `tests/scc_auto_enables_logic.cpp`
+- **main()** (2 connections) — `tests/scc_auto_enables_logic.cpp`
 
 ## Relationships
 
-- [Community 610](Community_610.md) (6 shared connections)
-- [Community 426](Community_426.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/IpfImage.cpp`
+- `tests/scc_auto_enables_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (83%)
+- INFERRED: 1 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

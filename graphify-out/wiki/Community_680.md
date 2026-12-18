@@ -1,37 +1,26 @@
 # Community 680
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.ingest()** (7 connections) — `src/net/MidiRing.hpp`
-- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
-- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
-- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
-- **string** (3 connections)
-- **Anneau MIDI réseau — MIDIMaze en ligne (`--midi-net H:P[:L]`)** (3 connections) — `docs/EXTENSIONS.md`
-- **be32()** (2 connections) — `src/net/MidiRing.cpp`
+- **Checks** (4 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **.equal()** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **count** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **failures** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
 
 ## Relationships
 
-- [Community 196](Community_196.md) (5 shared connections)
-- [Community 650](Community_650.md) (3 shared connections)
-- [Community 176](Community_176.md) (2 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 704](Community_704.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/EXTENSIONS.md`
-- `src/net/MidiRing.cpp`
-- `src/net/MidiRing.hpp`
-- `tests/midi_ring_logic.cpp`
+- `tests/gemdos_drive_mapping_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (81%)
-- INFERRED: 4 (19%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

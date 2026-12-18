@@ -1,22 +1,19 @@
 # Community 252
 
-> 89 nodes
+> 78 nodes
 
 ## Key Concepts
 
 - **run_steem.py** (35 connections) — `tools/run_steem.py`
 - **run_fat32.py** (25 connections) — `tools/run_fat32.py`
-- **pil** (16 connections)
+- **steem()** (15 connections) — `tools/run_steem.py`
 - **steem_timing.py** (14 connections) — `tools/steem_timing.py`
 - **Asm** (12 connections) — `tools/steem_timing.py`
 - **main()** (11 connections) — `tools/run_fat32.py`
 - **main()** (11 connections) — `tools/run_steem.py`
-- **caldera.py** (11 connections) — `neostmegademo/caldera.py`
 - **test_program()** (9 connections) — `tools/run_fat32.py`
 - **probe()** (9 connections) — `tools/run_steem.py`
-- **apercu.py** (9 connections) — `neostmegademo/apercu.py`
 - **dismiss_dialogs()** (8 connections) — `tools/run_steem.py`
-- **riviera.py** (8 connections) — `neostmegademo/riviera.py`
 - **build_disk()** (7 connections) — `tools/run_fat32.py`
 - **mtools()** (7 connections) — `tools/run_fat32.py`
 - **scan()** (7 connections) — `tools/run_steem.py`
@@ -29,37 +26,38 @@
 - **neost()** (5 connections) — `tools/run_steem.py`
 - **report_timing()** (5 connections) — `tools/run_steem.py`
 - **watchdog()** (5 connections) — `tools/run_steem.py`
-- *... and 64 more nodes in this community*
+- **run()** (4 connections) — `tools/run_fat32.py`
+- **skip()** (4 connections) — `tools/run_fat32.py`
+- **compare()** (4 connections) — `tools/run_steem.py`
+- *... and 53 more nodes in this community*
 
 ## Relationships
 
-- [Community 38](Community_38.md) (17 shared connections)
-- [Community 32](Community_32.md) (14 shared connections)
-- [Community 696](Community_696.md) (10 shared connections)
-- [Community 23](Community_23.md) (6 shared connections)
-- [Community 65](Community_65.md) (6 shared connections)
-- [Community 672](Community_672.md) (5 shared connections)
-- [Community 557](Community_557.md) (4 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
+- [Community 672](Community_672.md) (11 shared connections)
+- [Community 557](Community_557.md) (10 shared connections)
+- [Community 23](Community_23.md) (8 shared connections)
+- [Community 32](Community_32.md) (8 shared connections)
+- [Community 696](Community_696.md) (7 shared connections)
+- [Community 39](Community_39.md) (4 shared connections)
+- [Community 42](Community_42.md) (4 shared connections)
+- [Community 87](Community_87.md) (4 shared connections)
 - [Community 19](Community_19.md) (3 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 478](Community_478.md) (2 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
-- `neostmegademo/apercu.py`
-- `neostmegademo/caldera.py`
-- `neostmegademo/riviera.py`
 - `tools/check_compare_titles.py`
+- `tools/libretro_frontend.py`
 - `tools/run_fat32.py`
 - `tools/run_steem.py`
 - `tools/steem_timing.py`
 
 ## Audit Trail
 
-- EXTRACTED: 223 (97%)
-- INFERRED: 8 (3%)
+- EXTRACTED: 191 (94%)
+- INFERRED: 12 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

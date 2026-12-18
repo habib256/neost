@@ -1,11 +1,12 @@
 # Community 325
 
-> 40 nodes
+> 41 nodes
 
 ## Key Concepts
 
 - **AviWriter** (35 connections) — `src/util/AviWriter.hpp`
 - **AviWriter.cpp** (13 connections) — `src/util/AviWriter.cpp`
+- **testAvi()** (10 connections) — `tests/media_ui_logic.cpp`
 - **VideoRecorder::run()** (9 connections) — `src/gui/VideoRecorder.cpp`
 - **.open()** (8 connections) — `src/util/AviWriter.hpp`
 - **.put()** (8 connections) — `src/util/AviWriter.hpp`
@@ -28,8 +29,7 @@
 - **.operator=()** (1 connections) — `src/util/AviWriter.hpp`
 - **string** (1 connections)
 - **FILE** (1 connections)
-- **vector** (1 connections)
-- *... and 15 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
@@ -44,11 +44,12 @@
 - `src/gui/VideoRecorder.cpp`
 - `src/util/AviWriter.cpp`
 - `src/util/AviWriter.hpp`
+- `tests/media_ui_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (76%)
-- INFERRED: 20 (24%)
+- EXTRACTED: 69 (78%)
+- INFERRED: 20 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,30 +1,24 @@
 # Community 726
 
-> 6 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
-- **retro_load_game_special()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **data** (1 connections) — `src/libretro/libretro.h`
-- **meta** (1 connections) — `src/libretro/libretro.h`
-- **path** (1 connections) — `src/libretro/libretro.h`
-- **size** (1 connections) — `src/libretro/libretro.h`
+- **LogCapture** (3 connections) — `tests/state_lost_logic.cpp`
+- **.LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
+- **.~LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 48](Community_48.md) (2 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 806](Community_806.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
-- `src/libretro/neost_libretro.cpp`
+- `tests/state_lost_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

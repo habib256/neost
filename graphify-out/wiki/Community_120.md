@@ -1,18 +1,20 @@
 # Community 120
 
-> 41 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **ComposeParams** (21 connections) — `src/core/HeatMapView.hpp`
 - **ColumnImage** (20 connections) — `src/core/HeatMapView.hpp`
-- **Layout** (10 connections) — `src/core/HeatMapView.hpp`
-- **vector** (9 connections)
-- **Axis** (7 connections) — `src/core/HeatMapView.hpp`
-- **bounds** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooled** (1 connections) — `src/core/HeatMapView.hpp`
-- **s0** (1 connections) — `src/core/HeatMapView.hpp`
-- **s1** (1 connections) — `src/core/HeatMapView.hpp`
+- **HeatCell** (9 connections) — `src/core/HeatMapView.hpp`
+- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
+- **glowImage()** (6 connections) — `src/core/HeatMapView.cpp`
+- **glowColor()** (5 connections) — `src/core/HeatMapView.cpp`
+- **kindColor()** (4 connections) — `src/core/HeatMapView.cpp`
+- **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
+- **glowBounds()** (3 connections) — `src/core/HeatMapView.cpp`
+- **palette()** (3 connections) — `src/core/HeatMapView.cpp`
+- **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
+- **Rgb** (1 connections)
 - **cells** (1 connections) — `src/core/HeatMapView.hpp`
 - **column** (1 connections) — `src/core/HeatMapView.hpp`
 - **dirty0** (1 connections) — `src/core/HeatMapView.hpp`
@@ -26,28 +28,26 @@
 - **x1** (1 connections) — `src/core/HeatMapView.hpp`
 - **y0** (1 connections) — `src/core/HeatMapView.hpp`
 - **y1** (1 connections) — `src/core/HeatMapView.hpp`
-- **changed** (1 connections) — `src/core/HeatMapView.hpp`
-- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
-- **heat** (1 connections) — `src/core/HeatMapView.hpp`
-- *... and 16 more nodes in this community*
+- **bg** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 18](Community_18.md) (7 shared connections)
-- [Community 745](Community_745.md) (5 shared connections)
-- [Community 397](Community_397.md) (4 shared connections)
-- [Community 146](Community_146.md) (2 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 575](Community_575.md) (1 shared connections)
+- [Community 18](Community_18.md) (9 shared connections)
+- [Community 745](Community_745.md) (7 shared connections)
+- [Community 397](Community_397.md) (2 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 146](Community_146.md) (1 shared connections)
 
 ## Source Files
 
+- `src/core/HeatMapView.cpp`
 - `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 48 (92%)
+- INFERRED: 4 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

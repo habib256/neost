@@ -1,65 +1,67 @@
 # Community 679
 
-> 41 nodes
+> 43 nodes
 
 ## Key Concepts
 
-- **MoiraTypes.h** (71 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **stx_absent_track_logic.cpp** (23 connections) — `tests/stx_absent_track_logic.cpp`
-- **StxImage.hpp** (15 connections) — `src/io/StxImage.hpp`
+- **libretro_frontier_logic.cpp** (31 connections) — `tests/libretro_frontier_logic.cpp`
+- **iterator** (26 connections)
+- **stx_read_address_crc_logic.cpp** (21 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
 - **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
-- **optional** (12 connections)
-- **testStxAbsentTrack()** (8 connections) — `tests/stx_absent_track_logic.cpp`
-- **MMU040.h** (8 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **testStxReadAddressCrc()** (7 connections) — `tests/stx_read_address_crc_logic.cpp`
 - **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
-- **MMU030.h** (7 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **Compatibility** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **cassert** (7 connections)
+- **CoreLogLevel** (6 connections) — `src/libretro/LogLevel.hpp`
+- **writeImage()** (6 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **makeMachine()** (5 connections) — `tests/libretro_frontier_logic.cpp`
 - **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
-- **Cache.h** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
-- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **Core** (4 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **CpuSpaceType** (4 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **formatFlux()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **hatariCompatibleExtraBlocks()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **sectorIs()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **LogLevel.hpp** (5 connections) — `src/libretro/LogLevel.hpp`
+- **.sectorsCountView()** (4 connections) — `src/io/StxImage.hpp`
+- **idBytes()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **put16()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **put32()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **readAddress()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
 - **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
-- **AddrSpace** (3 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pattern()** (3 connections) — `tests/stx_absent_track_logic.cpp`
+- **coreLogLevel()** (3 connections) — `src/libretro/LogLevel.hpp`
+- **testLogSink()** (3 connections) — `tests/libretro_frontier_logic.cpp`
+- **testMachineReconstruct()** (3 connections) — `tests/libretro_frontier_logic.cpp`
+- **checksum()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
 - **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **vector** (3 connections)
-- **vector** (3 connections)
-- *... and 16 more nodes in this community*
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (23 shared connections)
-- [Community 112](Community_112.md) (15 shared connections)
-- [Community 757](Community_757.md) (13 shared connections)
-- [Community 284](Community_284.md) (10 shared connections)
-- [Community 16](Community_16.md) (6 shared connections)
-- [Community 41](Community_41.md) (5 shared connections)
-- [Community 215](Community_215.md) (4 shared connections)
-- [Community 8](Community_8.md) (4 shared connections)
-- [Community 633](Community_633.md) (4 shared connections)
-- [Community 104](Community_104.md) (3 shared connections)
-- [Community 391](Community_391.md) (3 shared connections)
-- [Community 2](Community_2.md) (3 shared connections)
+- [Community 405](Community_405.md) (34 shared connections)
+- [Community 757](Community_757.md) (16 shared connections)
+- [Community 47](Community_47.md) (5 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 16](Community_16.md) (4 shared connections)
+- [Community 194](Community_194.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 294](Community_294.md) (2 shared connections)
+- [Community 112](Community_112.md) (2 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Cache/Cache.h`
-- `extern/moira/Moira/MMU/MMU030.h`
-- `extern/moira/Moira/MMU/MMU040.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/Moira/MoiraCore68000.cpp`
+- `extern/moira/Moira/MoiraCore68010.cpp`
+- `extern/moira/Moira/MoiraCore68020.cpp`
+- `extern/moira/Moira/MoiraCore_cpp.h`
 - `src/io/StxImage.hpp`
-- `tests/stx_absent_track_logic.cpp`
+- `src/libretro/LogLevel.hpp`
+- `tests/libretro_frontier_logic.cpp`
+- `tests/stx_read_address_crc_logic.cpp`
 - `tests/stx_writetrack_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 183 (98%)
-- INFERRED: 3 (2%)
+- EXTRACTED: 155 (95%)
+- INFERRED: 8 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,55 +1,54 @@
 # Community 176
 
-> 27 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **MidiRing** (41 connections) — `src/net/MidiRing.hpp`
-- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
-- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
-- **.close()** (1 connections) — `src/net/MidiRing.hpp`
-- **.ok()** (1 connections) — `src/net/MidiRing.hpp`
-- **deque** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
-- **fd_** (1 connections) — `src/net/MidiRing.hpp`
-- **haveOldSession_** (1 connections) — `src/net/MidiRing.hpp`
-- **haveSrc_** (1 connections) — `src/net/MidiRing.hpp`
-- **jitter_** (1 connections) — `src/net/MidiRing.hpp`
-- **kDefaultListen** (1 connections) — `src/net/MidiRing.hpp`
-- **kHeader** (1 connections) — `src/net/MidiRing.hpp`
-- **kMaxPayload** (1 connections) — `src/net/MidiRing.hpp`
-- **kRelatchMs** (1 connections) — `src/net/MidiRing.hpp`
-- **lastRxMs_** (1 connections) — `src/net/MidiRing.hpp`
-- **lastSeq_** (1 connections) — `src/net/MidiRing.hpp`
-- **oldSession_** (1 connections) — `src/net/MidiRing.hpp`
-- **peerAddr_** (1 connections) — `src/net/MidiRing.hpp`
-- **peerAddrLen_** (1 connections) — `src/net/MidiRing.hpp`
-- **src_** (1 connections) — `src/net/MidiRing.hpp`
-- **srcSession_** (1 connections) — `src/net/MidiRing.hpp`
-- **tx_** (1 connections) — `src/net/MidiRing.hpp`
-- **txSeq_** (1 connections) — `src/net/MidiRing.hpp`
-- *... and 2 more nodes in this community*
+- **ModemPort** (15 connections) — `src/net/HayesModem.hpp`
+- **SccModemPort** (14 connections) — `src/net/HayesModem.cpp`
+- **makeSccModemPort()** (8 connections) — `src/net/HayesModem.cpp`
+- **.setRi()** (4 connections) — `src/net/HayesModem.cpp`
+- **.SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
+- **.~SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
+- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
+- **.dtr()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::dropIncoming()** (3 connections) — `src/net/HayesModem.cpp`
+- **.dtrAsserted()** (3 connections) — `src/io/Scc.hpp`
+- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
+- **function** (3 connections)
+- **Scc** (3 connections)
+- **ring_** (3 connections) — `src/net/HayesModem.cpp`
+- **.setDcd()** (2 connections) — `src/net/HayesModem.hpp`
+- **unique_ptr** (2 connections)
+- **.baud()** (1 connections) — `src/net/HayesModem.hpp`
+- **.rxRoom()** (1 connections) — `src/net/HayesModem.hpp`
+- **.toSt()** (1 connections) — `src/net/HayesModem.hpp`
+- **.dtr()** (1 connections) — `src/net/HayesModem.hpp`
+- **.setRi()** (1 connections) — `src/net/HayesModem.hpp`
+- **.~ModemPort()** (1 connections) — `src/net/HayesModem.hpp`
+- **ch_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 650](Community_650.md) (8 shared connections)
-- [Community 141](Community_141.md) (3 shared connections)
-- [Community 196](Community_196.md) (2 shared connections)
-- [Community 680](Community_680.md) (2 shared connections)
-- [Community 700](Community_700.md) (1 shared connections)
+- [Community 56](Community_56.md) (18 shared connections)
+- [Community 85](Community_85.md) (4 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.cpp`
-- `src/net/MidiRing.hpp`
+- `src/io/Scc.hpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (84%)
-- INFERRED: 7 (16%)
+- EXTRACTED: 46 (82%)
+- INFERRED: 10 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,45 +1,34 @@
 # Community 474
 
-> 15 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **LibraryEntry** (17 connections) — `src/gui/MediaPages.cpp`
-- **GameSetup** (11 connections) — `src/gui/MediaPages.hpp`
-- **optional** (2 connections)
-- **string** (1 connections)
-- **label** (1 connections) — `src/gui/MediaPages.hpp`
-- **machine** (1 connections) — `src/gui/MediaPages.hpp`
-- **mem** (1 connections) — `src/gui/MediaPages.hpp`
-- **compatibility** (1 connections) — `src/gui/MediaPages.cpp`
-- **compilation** (1 connections) — `src/gui/MediaPages.cpp`
-- **key** (1 connections) — `src/gui/MediaPages.cpp`
-- **media** (1 connections) — `src/gui/MediaPages.cpp`
-- **mountedAlias** (1 connections) — `src/gui/MediaPages.cpp`
-- **rel** (1 connections) — `src/gui/MediaPages.cpp`
-- **title** (1 connections) — `src/gui/MediaPages.cpp`
-- **titleKey** (1 connections) — `src/gui/MediaPages.cpp`
+- **Checksummer** (6 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **Moira::checksum()** (4 connections) — `extern/moira/Moira/Moira.cpp`
+- **archiveBits()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **checkArchiveType()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.checksum()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **value** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
 
 ## Relationships
 
-- [Community 4](Community_4.md) (5 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 411](Community_411.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
-- [Community 300](Community_300.md) (1 shared connections)
+- [Community 98](Community_98.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 136](Community_136.md) (3 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/MediaPages.cpp`
-- `src/gui/MediaPages.hpp`
+- `extern/moira/Moira/Moira.cpp`
+- `extern/moira/Moira/MoiraSerialization.h`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 18 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

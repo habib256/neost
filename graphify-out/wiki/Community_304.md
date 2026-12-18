@@ -1,6 +1,6 @@
 # Community 304
 
-> 48 nodes
+> 41 nodes
 
 ## Key Concepts
 
@@ -13,12 +13,10 @@
 - **handleCodeWheelFile()** (6 connections) — `src/gui/CodeWheel.cpp`
 - **readLocalFile()** (6 connections) — `src/gui/CodeWheel.cpp`
 - **readWheel()** (6 connections) — `src/gui/CodeWheel.cpp`
-- **FileDialog.hpp** (6 connections) — `src/gui/FileDialog.hpp`
 - **loadArtwork()** (5 connections) — `src/gui/CodeWheel.cpp`
 - **positionCombo()** (5 connections) — `src/gui/CodeWheel.cpp`
 - **releaseArtwork()** (5 connections) — `src/gui/CodeWheel.cpp`
 - **string** (5 connections)
-- **Result** (4 connections) — `src/gui/FileDialog.hpp`
 - **positionFor()** (4 connections) — `src/gui/CodeWheel.cpp`
 - **radial()** (4 connections) — `src/gui/CodeWheel.cpp`
 - **ringControls()** (4 connections) — `src/gui/CodeWheel.cpp`
@@ -29,27 +27,26 @@
 - **CodeWheel.hpp** (3 connections) — `src/gui/CodeWheel.hpp`
 - **ImVec2** (3 connections)
 - **path** (3 connections)
-- *... and 23 more nodes in this community*
+- **App** (2 connections)
+- **ImDrawList** (2 connections)
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (10 shared connections)
-- [Community 541](Community_541.md) (4 shared connections)
-- [Community 633](Community_633.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 185](Community_185.md) (1 shared connections)
-- [Community 377](Community_377.md) (1 shared connections)
+- [Community 757](Community_757.md) (11 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 611](Community_611.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/CodeWheel.cpp`
 - `src/gui/CodeWheel.hpp`
-- `src/gui/FileDialog.hpp`
-- `src/gui/FileDialog_mac.mm`
 
 ## Audit Trail
 
-- EXTRACTED: 105 (96%)
+- EXTRACTED: 96 (96%)
 - INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 

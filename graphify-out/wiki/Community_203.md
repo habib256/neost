@@ -4,45 +4,45 @@
 
 ## Key Concepts
 
-- **faune3d.py** (30 connections) — `neostmegademo/faune3d.py`
-- **compile_animal()** (8 connections) — `neostmegademo/faune3d.py`
-- **oriente()** (6 connections) — `neostmegademo/faune3d.py`
-- **sens()** (6 connections) — `neostmegademo/faune3d.py`
-- **donnees()** (5 connections) — `neostmegademo/faune3d.py`
-- **dot()** (5 connections) — `neostmegademo/faune3d.py`
-- **sub()** (5 connections) — `neostmegademo/faune3d.py`
-- **sources()** (4 connections) — `neostmegademo/faune3d.py`
-- **unit()** (4 connections) — `neostmegademo/faune3d.py`
-- **construit()** (3 connections) — `neostmegademo/faune3d.py`
-- **cross()** (3 connections) — `neostmegademo/faune3d.py`
-- **octet()** (3 connections) — `neostmegademo/faune3d.py`
-- **os2()** (3 connections) — `neostmegademo/faune3d.py`
-- **proche()** (3 connections) — `neostmegademo/faune3d.py`
-- **add()** (1 connections) — `neostmegademo/faune3d.py`
-- **directions()** (1 connections) — `neostmegademo/faune3d.py`
-- **Aigle, cheval et papillon en volumes pleins. Seize poses par cycle. Repère du…** (1 connections) — `neostmegademo/faune3d.py`
-- **Ordonner les sommets et noter la normale sortante d'une pose.** (1 connections) — `neostmegademo/faune3d.py`
-- **Permutation pour chaque face, choisie une fois pour toutes les poses.** (1 connections) — `neostmegademo/faune3d.py`
-- **Bloc lu par prepare() dans faune.h : uniquement des octets.** (1 connections) — `neostmegademo/faune3d.py`
-- **Palettes et dégradés au format de l'assembleur.** (1 connections) — `neostmegademo/faune3d.py`
-- **Articulation intermédiaire de deux os de a vers c.** (1 connections) — `neostmegademo/faune3d.py`
+- **ComposeParams** (21 connections) — `src/core/HeatMapView.hpp`
+- **LevelTable** (15 connections) — `src/core/HeatMapView.hpp`
+- **.rebuilds()** (2 connections) — `src/core/HeatMapView.hpp`
+- **.trail()** (2 connections) — `src/core/HeatMapView.hpp`
+- **changed** (1 connections) — `src/core/HeatMapView.hpp`
+- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
+- **heat** (1 connections) — `src/core/HeatMapView.hpp`
+- **layout** (1 connections) — `src/core/HeatMapView.hpp`
+- **levels** (1 connections) — `src/core/HeatMapView.hpp`
+- **map** (1 connections) — `src/core/HeatMapView.hpp`
+- **maxCount** (1 connections) — `src/core/HeatMapView.hpp`
+- **now** (1 connections) — `src/core/HeatMapView.hpp`
+- **show** (1 connections) — `src/core/HeatMapView.hpp`
+- **t** (1 connections) — `src/core/HeatMapView.hpp`
+- **viewH** (1 connections) — `src/core/HeatMapView.hpp`
+- **viewW** (1 connections) — `src/core/HeatMapView.hpp`
+- **HeatMap** (1 connections)
+- **fade_** (1 connections) — `src/core/HeatMapView.hpp`
+- **frameCycles_** (1 connections) — `src/core/HeatMapView.hpp`
+- **kFloor** (1 connections) — `src/core/HeatMapView.hpp`
+- **kTrail** (1 connections) — `src/core/HeatMapView.hpp`
+- **table_** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 332](Community_332.md) (7 shared connections)
-- [Community 578](Community_578.md) (7 shared connections)
-- [Community 696](Community_696.md) (2 shared connections)
-- [Community 252](Community_252.md) (1 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
+- [Community 18](Community_18.md) (9 shared connections)
+- [Community 397](Community_397.md) (3 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 745](Community_745.md) (1 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
 
 ## Source Files
 
-- `neostmegademo/faune3d.py`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 56 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 35 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 19
 
-> 90 nodes
+> 86 nodes
 
 ## Key Concepts
 
@@ -11,8 +11,6 @@
 - **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
 - **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
 - **check_server_media.py** (12 connections) — `tools/check_server_media.py`
-- **make_netusbee_test.py** (11 connections) — `tools/make_netusbee_test.py`
-- **run_netusbee_boot.py** (11 connections) — `tools/run_netusbee_boot.py`
 - **main()** (10 connections) — `tools/check_server_media.py`
 - **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
 - **main()** (9 connections) — `tools/run_nat_sting.py`
@@ -29,22 +27,22 @@
 - **build()** (7 connections) — `tools/make_usatan_hd.py`
 - **build_prg()** (7 connections) — `tools/make_usatan_test.py`
 - **build_prg()** (6 connections) — `tools/make_sting_test.py`
-- *... and 65 more nodes in this community*
+- **.l32()** (6 connections) — `tools/make_usatan_test.py`
+- **Session** (5 connections) — `tools/check_server_media.py`
+- *... and 61 more nodes in this community*
 
 ## Relationships
 
-- [Community 696](Community_696.md) (25 shared connections)
-- [Community 32](Community_32.md) (20 shared connections)
-- [Community 38](Community_38.md) (15 shared connections)
-- [Community 672](Community_672.md) (6 shared connections)
-- [Community 557](Community_557.md) (4 shared connections)
-- [Community 327](Community_327.md) (4 shared connections)
+- [Community 32](Community_32.md) (23 shared connections)
+- [Community 696](Community_696.md) (23 shared connections)
+- [Community 557](Community_557.md) (12 shared connections)
+- [Community 672](Community_672.md) (11 shared connections)
+- [Community 204](Community_204.md) (5 shared connections)
 - [Community 30](Community_30.md) (3 shared connections)
-- [Community 204](Community_204.md) (3 shared connections)
+- [Community 42](Community_42.md) (3 shared connections)
 - [Community 252](Community_252.md) (3 shared connections)
 - [Community 87](Community_87.md) (2 shared connections)
-- [Community 196](Community_196.md) (2 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
@@ -62,8 +60,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 262 (96%)
-- INFERRED: 12 (4%)
+- EXTRACTED: 248 (95%)
+- INFERRED: 12 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,56 +1,47 @@
 # Community 381
 
-> 22 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **CompDisks.cpp** (28 connections) — `src/io/CompDisks.cpp`
-- **string** (22 connections)
-- **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
-- **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
-- **.find()** (9 connections) — `src/io/CompDisks.hpp`
-- **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
-- **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
-- **.load()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadSupplement()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadFromText()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLegendIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLocalIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadFingerprints()** (5 connections) — `src/io/CompDisks.hpp`
-- **.loadLgdIndex()** (5 connections) — `src/io/CompDisks.hpp`
-- **lowerAscii()** (5 connections) — `src/io/CompDisks.cpp`
-- **normalizedStem()** (5 connections) — `src/io/CompDisks.cpp`
-- **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
-- **stemOf()** (5 connections) — `src/io/CompDisks.cpp`
-- **diskLetters()** (4 connections) — `src/io/CompDisks.cpp`
-- **normalizedSuperGauStem()** (4 connections) — `src/io/CompDisks.cpp`
-- **readText()** (4 connections) — `src/io/CompDisks.cpp`
-- **LocalIndex** (1 connections)
+- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
+- **Hypothèses ST dans le code — ce que le TT et le Falcon remettent en cause** (10 connections) — `docs/HYPOTHESES_ST.md`
+- **Cœur libretro** (6 connections) — `TODO.md`
+- **MissingHw** (4 connections) — `src/core/MachineType.hpp`
+- **3. Types de machine** (4 connections) — `docs/HYPOTHESES_ST.md`
+- **5. Vidéo, par classe** (4 connections) — `docs/HYPOTHESES_ST.md`
+- **1. Masques d'adresse 24 bits** (3 connections) — `docs/HYPOTHESES_ST.md`
+- **Chiffrage** (2 connections) — `docs/HYPOTHESES_ST.md`
+- **chip** (1 connections) — `src/core/MachineType.hpp`
+- **needs** (1 connections) — `src/core/MachineType.hpp`
+- **4. Le 68000, hors du cœur** (1 connections) — `docs/HYPOTHESES_ST.md`
+- **6. Divers** (1 connections) — `docs/HYPOTHESES_ST.md`
 
 ## Relationships
 
-- [Community 300](Community_300.md) (15 shared connections)
-- [Community 467](Community_467.md) (11 shared connections)
-- [Community 541](Community_541.md) (6 shared connections)
-- [Community 9](Community_9.md) (5 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 633](Community_633.md) (2 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 185](Community_185.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 303](Community_303.md) (4 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 298](Community_298.md) (2 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 219](Community_219.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.cpp`
-- `src/io/CompDisks.hpp`
-- `tests/selftest_logic.cpp`
+- `TODO.md`
+- `docs/HYPOTHESES_ST.md`
+- `src/core/MachineType.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (81%)
-- INFERRED: 21 (19%)
+- EXTRACTED: 17 (47%)
+- INFERRED: 19 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

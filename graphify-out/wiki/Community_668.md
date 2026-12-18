@@ -1,6 +1,6 @@
 # Community 668
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **VideoFrame** (7 connections) — `src/web/main_web.cpp`
 - **currentVideo()** (7 connections) — `src/web/main_web.cpp`
 - **deliverScreenshot()** (5 connections) — `src/web/main_web.cpp`
+- **neost_web_parked_frame()** (5 connections) — `src/web/main_web.cpp`
 - **displaySize()** (3 connections) — `src/web/main_web.cpp`
 - **neost_screenshot()** (3 connections) — `src/web/main_web.cpp`
 - **syncCanvasSize()** (3 connections) — `src/web/main_web.cpp`
@@ -21,8 +22,10 @@
 
 ## Relationships
 
-- [Community 68](Community_68.md) (11 shared connections)
-- [Community 533](Community_533.md) (2 shared connections)
+- [Community 68](Community_68.md) (13 shared connections)
+- [Community 533](Community_533.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 401](Community_401.md) (1 shared connections)
 - [Community 470](Community_470.md) (1 shared connections)
 
 ## Source Files
@@ -31,7 +34,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 32 (97%)
+- EXTRACTED: 36 (97%)
 - INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 

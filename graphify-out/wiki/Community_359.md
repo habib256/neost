@@ -1,48 +1,55 @@
 # Community 359
 
-> 23 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **cube.c** (9 connections) — `neostmegademo/cube.c`
-- **bille()** (7 connections) — `neostmegademo/cube.c`
-- **cube()** (7 connections) — `neostmegademo/cube.c`
-- **physique()** (7 connections) — `neostmegademo/cube.c`
-- **fil()** (7 connections) — `neostmegademo/ligne.h`
-- **I** (7 connections)
-- **projection()** (6 connections) — `neostmegademo/cube.c`
-- **quotient()** (6 connections) — `neostmegademo/cube.c`
-- **dot()** (5 connections) — `neostmegademo/cube.c`
-- **produit()** (5 connections) — `neostmegademo/cube.c`
-- **sprite()** (5 connections) — `neostmegademo/sprite.h`
-- **L** (3 connections)
-- **ligne.h** (3 connections) — `neostmegademo/ligne.h`
-- **sprite.h** (3 connections) — `neostmegademo/sprite.h`
-- **Bille** (2 connections)
-- **U** (2 connections)
-- **Point** (1 connections)
-- **I** (1 connections)
-- **Point** (1 connections)
-- **U** (1 connections)
-- **I** (1 connections)
-- **Point** (1 connections)
-- **U** (1 connections)
+- **Fdc::onFdcEvent()** (17 connections) — `src/io/Fdc.cpp`
+- **Refermés** (11 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (11 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
+- **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
+- **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
+- **.indexCheckUpdate()** (5 connections) — `src/io/Fdc.hpp`
+- **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
+- **.rdFalconNvram()** (4 connections) — `src/core/Bus.hpp`
+- **.updateWriteSectors()** (3 connections) — `src/io/Fdc.hpp`
+- **.updateWriteTrack()** (3 connections) — `src/io/Fdc.hpp`
+- **.setPclkHz()** (3 connections) — `src/io/Scc.hpp`
+- **.updateReadSectors()** (2 connections) — `src/io/Fdc.hpp`
+- **.updateReadTrack()** (2 connections) — `src/io/Fdc.hpp`
+- **.updateRestore()** (2 connections) — `src/io/Fdc.hpp`
+- **.updateSeek()** (2 connections) — `src/io/Fdc.hpp`
+- **.updateStep()** (2 connections) — `src/io/Fdc.hpp`
 
 ## Relationships
 
-- [Community 242](Community_242.md) (4 shared connections)
-- [Community 282](Community_282.md) (1 shared connections)
+- [Community 12](Community_12.md) (18 shared connections)
+- [Community 499](Community_499.md) (5 shared connections)
+- [Community 382](Community_382.md) (4 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
+- [Community 241](Community_241.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `neostmegademo/cube.c`
-- `neostmegademo/ligne.h`
-- `neostmegademo/sprite.h`
+- `TODO.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Bus.hpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (90%)
-- INFERRED: 5 (10%)
+- EXTRACTED: 39 (55%)
+- INFERRED: 32 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

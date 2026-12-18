@@ -1,61 +1,63 @@
 # Community 127
 
-> 44 nodes
+> 59 nodes
 
 ## Key Concepts
 
-- **iterator** (26 connections)
+- **DriveSound** (28 connections) — `src/audio/DriveSound.hpp`
 - **DriveSoundMix** (23 connections) — `src/audio/DriveSoundMix.hpp`
-- **stx_read_address_crc_logic.cpp** (21 connections) — `tests/stx_read_address_crc_logic.cpp`
 - **DriveSoundMix.cpp** (16 connections) — `src/audio/DriveSoundMix.cpp`
+- **FdcSound** (13 connections) — `src/io/Fdc.hpp`
 - **.load()** (9 connections) — `src/audio/DriveSoundMix.hpp`
 - **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
-- **testStxReadAddressCrc()** (7 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **writeImage()** (6 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.init()** (6 connections) — `src/audio/DriveSound.hpp`
 - **Voice** (5 connections) — `src/audio/DriveSoundMix.hpp`
-- **idBytes()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **put16()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **put32()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **readAddress()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.render()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.shutdown()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.onEvent()** (5 connections) — `src/audio/DriveSoundMix.hpp`
+- **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
+- **.mix()** (4 connections) — `src/audio/DriveSoundMix.hpp`
+- **.setMotor()** (4 connections) — `src/audio/DriveSoundMix.hpp`
 - **joinLoop()** (3 connections) — `src/audio/DriveSoundMix.cpp`
 - **shapeClip()** (3 connections) — `src/audio/DriveSoundMix.cpp`
-- **checksum()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
 - **vector** (3 connections)
-- **vector** (3 connections)
-- **.equal()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
+- **.~DriveSound()** (2 connections) — `src/audio/DriveSound.hpp`
 - **.loaded()** (2 connections) — `src/audio/DriveSoundMix.hpp`
 - **DriveSoundMix::reset()** (2 connections) — `src/audio/DriveSoundMix.cpp`
 - **le16()** (2 connections) — `src/audio/DriveSoundMix.cpp`
 - **le32()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **main()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
-- *... and 19 more nodes in this community*
+- **string** (2 connections)
+- **vector** (2 connections)
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (12 shared connections)
-- [Community 757](Community_757.md) (7 shared connections)
-- [Community 47](Community_47.md) (7 shared connections)
-- [Community 633](Community_633.md) (4 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
-- [Community 194](Community_194.md) (2 shared connections)
-- [Community 679](Community_679.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
+- [Community 757](Community_757.md) (4 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
+- [Community 319](Community_319.md) (4 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
+- `src/audio/DriveSound.cpp`
+- `src/audio/DriveSound.hpp`
 - `src/audio/DriveSoundMix.cpp`
 - `src/audio/DriveSoundMix.hpp`
-- `tests/stx_read_address_crc_logic.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 116 (96%)
-- INFERRED: 5 (4%)
+- EXTRACTED: 94 (84%)
+- INFERRED: 18 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,11 +1,10 @@
 # Community 573
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
 - **Workstation** (10 connections) — `src/Workstation.hpp`
-- **.setNovaEnabled()** (8 connections) — `src/core/Bus.hpp`
 - **.configure()** (8 connections) — `src/Workstation.hpp`
 - **string** (1 connections)
 - **Machine** (1 connections)
@@ -20,26 +19,21 @@
 
 ## Relationships
 
-- [Community 541](Community_541.md) (3 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 - [Community 141](Community_141.md) (1 shared connections)
+- [Community 303](Community_303.md) (1 shared connections)
 - [Community 504](Community_504.md) (1 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
 
 ## Source Files
 
 - `src/Workstation.hpp`
-- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (58%)
-- INFERRED: 10 (42%)
+- EXTRACTED: 12 (71%)
+- INFERRED: 5 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

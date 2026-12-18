@@ -1,6 +1,6 @@
 # Community 610
 
-> 27 nodes
+> 25 nodes
 
 ## Key Concepts
 
@@ -26,25 +26,22 @@
 - **set32le()** (4 connections) — `src/io/IpfImage.cpp`
 - **hasCapsHeader()** (3 connections) — `src/io/IpfImage.cpp`
 - **size** (3 connections) — `src/io/IpfImage.cpp`
-- **string** (2 connections)
-- **Info** (2 connections)
 - **begin** (1 connections) — `src/io/IpfImage.cpp`
-- *... and 2 more nodes in this community*
+- **crc** (1 connections) — `src/io/IpfImage.cpp`
+- **end** (1 connections) — `src/io/IpfImage.cpp`
 
 ## Relationships
 
 - [Community 361](Community_361.md) (13 shared connections)
-- [Community 711](Community_711.md) (6 shared connections)
-- [Community 426](Community_426.md) (5 shared connections)
+- [Community 426](Community_426.md) (11 shared connections)
 - [Community 366](Community_366.md) (5 shared connections)
 - [Community 757](Community_757.md) (4 shared connections)
 - [Community 657](Community_657.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
 - [Community 238](Community_238.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
 - [Community 267](Community_267.md) (1 shared connections)
 - [Community 376](Community_376.md) (1 shared connections)
 - [Community 241](Community_241.md) (1 shared connections)
-- [Community 679](Community_679.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +49,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 108 (98%)
+- EXTRACTED: 106 (98%)
 - INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 

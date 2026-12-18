@@ -1,6 +1,6 @@
 # Community 448
 
-> 17 nodes
+> 19 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,9 @@
 - **.w8()** (4 connections) — `tests/crossbar_logic.cpp`
 - **.r8()** (4 connections) — `tests/crossbar_logic.cpp`
 - **.setFrame()** (3 connections) — `tests/crossbar_logic.cpp`
+- **.Bench()** (2 connections) — `tests/crossbar_logic.cpp`
 - **.w16()** (2 connections) — `tests/crossbar_logic.cpp`
+- **.run()** (2 connections) — `tests/crossbar_logic.cpp`
 - **.counter()** (2 connections) — `tests/crossbar_logic.cpp`
 - **vector** (1 connections)
 - **armed** (1 connections) — `tests/crossbar_logic.cpp`
@@ -34,8 +36,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 23 (92%)
-- INFERRED: 2 (8%)
+- EXTRACTED: 23 (85%)
+- INFERRED: 4 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

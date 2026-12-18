@@ -1,77 +1,70 @@
 # Community 141
 
-> 78 nodes
+> 100 nodes
 
 ## Key Concepts
 
 - **main()** (102 connections) — `src/headless/main_headless.cpp`
-- **runDueFrames()** (45 connections) — `src/gui/AppLoop.cpp`
-- **DriveSound** (28 connections) — `src/audio/DriveSound.hpp`
+- **MidiRing** (41 connections) — `src/net/MidiRing.hpp`
 - **Tracer** (23 connections) — `src/core/Tracer.hpp`
-- **App::midiOutApply()** (21 connections) — `src/gui/App.cpp`
-- **syncConfigUi()** (19 connections) — `src/gui/AppLoop.cpp`
-- **FdcSound** (13 connections) — `src/io/Fdc.hpp`
-- **serialLoopbackSelfTest()** (7 connections) — `src/headless/main_headless.cpp`
-- **.init()** (6 connections) — `src/audio/DriveSound.hpp`
+- **main()** (12 connections) — `tests/midi_ring_logic.cpp`
+- **YmDump** (11 connections) — `src/headless/YmDump.hpp`
+- **hostileChecks()** (8 connections) — `tests/midi_ring_logic.cpp`
+- **Stats** (7 connections) — `src/net/MidiRing.hpp`
+- **.ingest()** (7 connections) — `src/net/MidiRing.hpp`
+- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
+- **.setMidiSinkTimed()** (7 connections) — `src/io/MidiAcia.hpp`
+- **.encode()** (6 connections) — `src/net/MidiRing.hpp`
 - **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
-- **.selectedFloppyInserted()** (6 connections) — `src/io/Fdc.hpp`
-- **.isOpen()** (6 connections) — `src/audio/GmSynth.hpp`
-- **.addStateMsg()** (5 connections) — `src/gui/App.hpp`
-- **.shutdown()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.tryPop()** (6 connections) — `src/net/MidiRing.hpp`
+- **argKeys()** (6 connections) — `src/headless/main_headless.cpp`
+- **stScancode()** (6 connections) — `src/headless/main_headless.cpp`
+- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
+- **.poll()** (5 connections) — `src/net/MidiRing.hpp`
 - **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **MidiOutHost::synthAvailable()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **.isOpen()** (5 connections) — `src/audio/Mt32Synth.hpp`
+- **App::midiRingApply()** (5 connections) — `src/gui/App.cpp`
+- **.capture()** (5 connections) — `src/headless/YmDump.hpp`
 - **argInt()** (5 connections) — `src/headless/main_headless.cpp`
-- **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
+- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
+- **.open()** (4 connections) — `src/net/MidiRing.hpp`
 - **.close()** (4 connections) — `src/core/Tracer.hpp`
-- **.listenPort()** (4 connections) — `src/net/HayesModem.hpp`
-- **.delivered()** (4 connections) — `src/audio/MidiInHost.hpp`
-- **.dropped()** (4 connections) — `src/audio/MidiInHost.hpp`
-- **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
-- **.lastError()** (4 connections) — `src/audio/Mt32Synth.hpp`
-- *... and 53 more nodes in this community*
+- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
+- *... and 75 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (32 shared connections)
-- [Community 757](Community_757.md) (18 shared connections)
-- [Community 47](Community_47.md) (11 shared connections)
-- [Community 56](Community_56.md) (10 shared connections)
-- [Community 44](Community_44.md) (9 shared connections)
-- [Community 24](Community_24.md) (8 shared connections)
-- [Community 220](Community_220.md) (8 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 195](Community_195.md) (7 shared connections)
+- [Community 196](Community_196.md) (15 shared connections)
+- [Community 757](Community_757.md) (14 shared connections)
+- [Community 541](Community_541.md) (7 shared connections)
 - [Community 820](Community_820.md) (7 shared connections)
-- [Community 40](Community_40.md) (6 shared connections)
-- [Community 650](Community_650.md) (5 shared connections)
+- [Community 56](Community_56.md) (7 shared connections)
+- [Community 47](Community_47.md) (6 shared connections)
+- [Community 220](Community_220.md) (5 shared connections)
+- [Community 303](Community_303.md) (5 shared connections)
+- [Community 40](Community_40.md) (5 shared connections)
+- [Community 163](Community_163.md) (5 shared connections)
+- [Community 195](Community_195.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/audio/DriveSound.cpp`
-- `src/audio/DriveSound.hpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiOutHost.cpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/audio/Mt32Synth.hpp`
 - `src/core/Machine.hpp`
 - `src/core/Tracer.cpp`
 - `src/core/Tracer.hpp`
+- `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/headless/Observe.hpp`
+- `src/headless/YmDump.hpp`
 - `src/headless/main_headless.cpp`
-- `src/io/Fdc.hpp`
-- `src/net/HayesModem.hpp`
+- `src/io/MidiAcia.hpp`
+- `src/net/MidiRing.cpp`
 - `src/net/MidiRing.hpp`
+- `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 156 (48%)
-- INFERRED: 170 (52%)
+- EXTRACTED: 172 (63%)
+- INFERRED: 103 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

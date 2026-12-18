@@ -1,6 +1,6 @@
 # Community 183
 
-> 75 nodes
+> 79 nodes
 
 ## Key Concepts
 
@@ -13,7 +13,9 @@
 - **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
 - **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
 - **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
+- **.serialize()** (8 connections) — `src/io/CartridgeKey.hpp`
 - **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
+- **sstream** (8 connections)
 - **.cartRead()** (7 connections) — `src/io/CartridgeKey.hpp`
 - **string** (7 connections)
 - **.replay()** (6 connections) — `src/io/CartridgeKey.hpp`
@@ -27,28 +29,27 @@
 - **lower()** (5 connections) — `src/io/DongleTable.cpp`
 - **matchDongleRules()** (5 connections) — `src/io/DongleTable.cpp`
 - **App::loadDongleTable()** (4 connections) — `src/gui/App.cpp`
-- **cartKeyId()** (4 connections) — `src/io/DongleTable.cpp`
-- **cartKeyLabel()** (4 connections) — `src/io/DongleTable.cpp`
-- *... and 50 more nodes in this community*
+- *... and 54 more nodes in this community*
 
 ## Relationships
 
-- [Community 820](Community_820.md) (12 shared connections)
-- [Community 40](Community_40.md) (9 shared connections)
+- [Community 820](Community_820.md) (13 shared connections)
 - [Community 757](Community_757.md) (8 shared connections)
+- [Community 40](Community_40.md) (8 shared connections)
+- [Community 9](Community_9.md) (6 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
 - [Community 292](Community_292.md) (4 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
 - [Community 628](Community_628.md) (3 shared connections)
 - [Community 541](Community_541.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
 - [Community 768](Community_768.md) (2 shared connections)
 - [Community 68](Community_68.md) (2 shared connections)
 - [Community 1](Community_1.md) (2 shared connections)
-- [Community 592](Community_592.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
 - `src/gui/App.cpp`
 - `src/io/CartridgeKey.cpp`
 - `src/io/CartridgeKey.hpp`
@@ -58,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 159 (82%)
-- INFERRED: 36 (18%)
+- EXTRACTED: 168 (81%)
+- INFERRED: 40 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

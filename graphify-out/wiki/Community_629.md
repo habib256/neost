@@ -18,11 +18,10 @@
 
 ## Relationships
 
+- [Community 470](Community_470.md) (2 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
-- [Community 470](Community_470.md) (1 shared connections)
 - [Community 745](Community_745.md) (1 shared connections)
 - [Community 541](Community_541.md) (1 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
 
 ## Source Files
 

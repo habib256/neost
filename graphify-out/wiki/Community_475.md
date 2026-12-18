@@ -1,9 +1,10 @@
 # Community 475
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
+- **falconCpuName()** (7 connections) — `src/core/MachineType.hpp`
 - **pickBootRom()** (6 connections) — `src/web/main_web.cpp`
 - **presetQuery()** (6 connections) — `src/web/main_web.cpp`
 - **neost_pick_boot_rom()** (5 connections) — `src/web/main_web.cpp`
@@ -16,23 +17,27 @@
 ## Relationships
 
 - [Community 68](Community_68.md) (8 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 303](Community_303.md) (2 shared connections)
 - [Community 173](Community_173.md) (2 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
-- [Community 197](Community_197.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `DEV.md`
+- `src/core/MachineType.hpp`
 - `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (67%)
-- INFERRED: 8 (33%)
+- EXTRACTED: 18 (60%)
+- INFERRED: 12 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

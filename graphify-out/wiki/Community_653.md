@@ -1,33 +1,27 @@
 # Community 653
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **apercu.c** (9 connections) — `neostmegademo/apercu.c`
-- **etoile()** (5 connections) — `neostmegademo/apercu.c`
-- **point()** (5 connections) — `neostmegademo/apercu.c`
-- **trait()** (4 connections) — `neostmegademo/apercu.c`
-- **I** (4 connections)
-- **U** (3 connections)
-- **fois()** (2 connections) — `neostmegademo/apercu.c`
+- **⚠ Configuration : PAL/NTSC et couverture de la suite** (4 connections) — `docs/TEST_SOFTWARE.md`
+- **Lignes masquées ST/STE (2026-10-19)** (2 connections) — `docs/TEST_SOFTWARE.md`
+- **Les images disquette ne sont plus modifiées par les runs (A14, 2026-08-28)** (1 connections) — `docs/TEST_SOFTWARE.md`
+- **ROM libres vs ROM propriétaires (depuis le 2026-08-19)** (1 connections) — `docs/TEST_SOFTWARE.md`
 
 ## Relationships
 
-- [Community 282](Community_282.md) (2 shared connections)
-- [Community 242](Community_242.md) (1 shared connections)
-- [Community 123](Community_123.md) (1 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 254](Community_254.md) (1 shared connections)
+- [Community 303](Community_303.md) (1 shared connections)
 
 ## Source Files
 
-- `neostmegademo/apercu.c`
+- `docs/TEST_SOFTWARE.md`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 4 (80%)
+- INFERRED: 1 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

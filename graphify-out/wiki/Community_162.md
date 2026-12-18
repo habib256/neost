@@ -1,65 +1,60 @@
 # Community 162
 
-> 42 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **.produceFrame()** (26 connections) — `src/audio/Audio.hpp`
-- **testPacing()** (21 connections) — `tests/selftest_logic.cpp`
-- **AudioPacer** (15 connections) — `src/core/Pacing.hpp`
-- **FramePacer** (13 connections) — `src/core/Pacing.hpp`
-- **Chasse aux P3 ; format d'état v67 (2026-11-12)** (8 connections) — `CHANGELOG.md`
-- **.resync()** (7 connections) — `src/core/Pacing.hpp`
-- **.runDue()** (7 connections) — `src/core/Pacing.hpp`
-- **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
-- **.due()** (6 connections) — `src/core/Pacing.hpp`
-- **frameMillis()** (6 connections) — `src/core/Pacing.hpp`
-- **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
-- **.nominalSamplesForFrame()** (4 connections) — `src/core/Pacing.hpp`
-- **.setSpeed()** (4 connections) — `src/core/Pacing.hpp`
-- **cpuHzInt()** (4 connections) — `src/core/Pacing.hpp`
-- **A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)** (4 connections) — `CHANGELOG.md`
-- **.push()** (3 connections) — `src/audio/SampleRing.hpp`
-- **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
-- **.advance()** (3 connections) — `src/core/Pacing.hpp`
-- **.maxCatchUp()** (3 connections) — `src/core/Pacing.hpp`
-- **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
-- **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
-- **Le synthé GM intégré cesse d'être un privilège macOS (2026-08-30)** (3 connections) — `CHANGELOG.md`
-- **.portKindName()** (2 connections) — `src/audio/MidiOutHost.hpp`
-- **.setGain()** (2 connections) — `src/audio/GmSynth.hpp`
-- **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
-- *... and 17 more nodes in this community*
+- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
+- **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
+- **libretro_netplay.py** (14 connections) — `tools/libretro_netplay.py`
+- **run_one()** (10 connections) — `tools/libretro_corpus.py`
+- **default_module()** (10 connections) — `tools/run_libretro.py`
+- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
+- **main()** (8 connections) — `tools/libretro_netplay.py`
+- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
+- **main()** (7 connections) — `tools/libretro_corpus.py`
+- **worker()** (7 connections) — `tools/libretro_sync_campaign.py`
+- **multiprocessing** (7 connections)
+- **play()** (5 connections) — `tools/libretro_netplay.py`
+- **apply()** (5 connections) — `tools/libretro_sync_campaign.py`
+- **h()** (5 connections) — `tools/libretro_sync_campaign.py`
+- **run_runahead()** (5 connections) — `tools/libretro_sync_campaign.py`
+- **make_core()** (4 connections) — `tools/libretro_sync_campaign.py`
+- **run_plain()** (4 connections) — `tools/libretro_sync_campaign.py`
+- **.write_ppm()** (3 connections) — `tools/libretro_frontend.py`
+- **inputs()** (3 connections) — `tools/libretro_netplay.py`
+- **inputs()** (3 connections) — `tools/libretro_sync_campaign.py`
+- **classify()** (2 connections) — `tools/libretro_corpus.py`
+- **contact_sheet()** (2 connections) — `tools/libretro_corpus.py`
+- **Campagne de compatibilité du cœur libretro sur une collection de disquettes.…** (1 connections) — `tools/libretro_corpus.py`
+- **Banc netplay du cœur libretro : deux joueurs, deux processus, mêmes entrées.…** (1 connections) — `tools/libretro_netplay.py`
+- **Script d'entrées, fonction de la seule trame : joystick, souris, clic.** (1 connections) — `tools/libretro_netplay.py`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (10 shared connections)
-- [Community 9](Community_9.md) (6 shared connections)
-- [Community 94](Community_94.md) (5 shared connections)
-- [Community 130](Community_130.md) (5 shared connections)
-- [Community 247](Community_247.md) (4 shared connections)
-- [Community 141](Community_141.md) (3 shared connections)
-- [Community 195](Community_195.md) (3 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
-- [Community 424](Community_424.md) (3 shared connections)
-- [Community 370](Community_370.md) (2 shared connections)
-- [Community 401](Community_401.md) (2 shared connections)
-- [Community 505](Community_505.md) (2 shared connections)
+- [Community 32](Community_32.md) (15 shared connections)
+- [Community 557](Community_557.md) (12 shared connections)
+- [Community 672](Community_672.md) (11 shared connections)
+- [Community 23](Community_23.md) (8 shared connections)
+- [Community 42](Community_42.md) (6 shared connections)
+- [Community 646](Community_646.md) (6 shared connections)
+- [Community 39](Community_39.md) (4 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
+- [Community 80](Community_80.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/audio/Audio.hpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/audio/SampleRing.hpp`
-- `src/core/Pacing.hpp`
-- `tests/selftest_logic.cpp`
+- `tools/libretro_corpus.py`
+- `tools/libretro_frontend.py`
+- `tools/libretro_netplay.py`
+- `tools/libretro_sync_campaign.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 66 (53%)
-- INFERRED: 58 (47%)
+- EXTRACTED: 107 (94%)
+- INFERRED: 7 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

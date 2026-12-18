@@ -21,10 +21,10 @@
 ## Relationships
 
 - [Community 63](Community_63.md) (7 shared connections)
-- [Community 679](Community_679.md) (2 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
 - [Community 98](Community_98.md) (2 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 - [Community 112](Community_112.md) (1 shared connections)
 - [Community 549](Community_549.md) (1 shared connections)
 

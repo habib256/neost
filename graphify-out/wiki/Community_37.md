@@ -1,13 +1,17 @@
 # Community 37
 
-> 49 nodes
+> 76 nodes
 
 ## Key Concepts
 
+- **TosInfo** (20 connections) — `src/core/TosChoice.hpp`
 - **RomsWindow.cpp** (18 connections) — `src/gui/RomsWindow.cpp`
 - **RomImage** (17 connections) — `src/core/FirmwareCatalog.hpp`
 - **FirmwareCatalog.cpp** (17 connections) — `src/core/FirmwareCatalog.cpp`
 - **drawRomsWindow()** (13 connections) — `src/gui/RomsWindow.cpp`
+- **tosRunsMachine()** (12 connections) — `src/core/TosChoice.cpp`
+- **HostFile.cpp** (12 connections) — `src/util/HostFile.cpp`
+- **TosChoice.cpp** (10 connections) — `src/core/TosChoice.cpp`
 - **KnownTos** (8 connections) — `src/core/FirmwareCatalog.hpp`
 - **Scan** (8 connections) — `src/gui/RomsWindow.cpp`
 - **inspectRom()** (8 connections) — `src/core/FirmwareCatalog.cpp`
@@ -17,43 +21,47 @@
 - **romLabel()** (6 connections) — `src/core/FirmwareCatalog.cpp`
 - **romMachines()** (6 connections) — `src/core/FirmwareCatalog.cpp`
 - **scanRoms()** (6 connections) — `src/core/FirmwareCatalog.cpp`
+- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
+- **system_error** (6 connections)
 - **expectedTosSize()** (5 connections) — `src/core/FirmwareCatalog.cpp`
+- **pickMachineForTos()** (5 connections) — `src/core/TosChoice.cpp`
+- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
 - **string** (5 connections)
+- **Terminal sobre ; la page ROM choisit le modèle (2026-11-13)** (5 connections) — `CHANGELOG.md`
 - **rescan()** (4 connections) — `src/gui/RomsWindow.cpp`
-- **verdictChip()** (4 connections) — `src/gui/RomsWindow.cpp`
-- **write()** (4 connections) — `tests/levels_logic.cpp`
-- **lower()** (3 connections) — `src/core/FirmwareCatalog.cpp`
-- **check()** (3 connections) — `tests/levels_logic.cpp`
-- **tosCountryName()** (2 connections) — `src/core/FirmwareCatalog.cpp`
-- **firmwareRow()** (2 connections) — `src/gui/RomsWindow.cpp`
-- **string** (2 connections)
-- **string** (2 connections)
-- **size_t** (1 connections)
-- *... and 24 more nodes in this community*
+- *... and 51 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (17 shared connections)
-- [Community 371](Community_371.md) (8 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 633](Community_633.md) (4 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
+- [Community 757](Community_757.md) (24 shared connections)
+- [Community 405](Community_405.md) (14 shared connections)
+- [Community 303](Community_303.md) (7 shared connections)
+- [Community 273](Community_273.md) (5 shared connections)
+- [Community 165](Community_165.md) (4 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
+- [Community 459](Community_459.md) (3 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 611](Community_611.md) (1 shared connections)
 - [Community 588](Community_588.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/core/FirmwareCatalog.cpp`
 - `src/core/FirmwareCatalog.hpp`
+- `src/core/Pacing.hpp`
+- `src/core/TosChoice.cpp`
+- `src/core/TosChoice.hpp`
 - `src/gui/RomsWindow.cpp`
+- `src/util/HostFile.cpp`
 - `tests/levels_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 98 (85%)
-- INFERRED: 17 (15%)
+- EXTRACTED: 161 (86%)
+- INFERRED: 26 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,14 +1,12 @@
 # Community 646
 
-> 174 nodes
+> 148 nodes
 
 ## Key Concepts
 
 - **run_libretro.py** (269 connections) — `tools/run_libretro.py`
 - **core()** (137 connections) — `tools/run_libretro.py`
-- **default_module()** (10 connections) — `tools/run_libretro.py`
 - **writer_folder()** (9 connections) — `tools/run_libretro.py`
-- **case_floppy_write_options()** (7 connections) — `tools/run_libretro.py`
 - **asan_env()** (6 connections) — `tools/run_libretro.py`
 - **asan_python()** (6 connections) — `tools/run_libretro.py`
 - **_be32()** (6 connections) — `tools/run_libretro.py`
@@ -27,24 +25,26 @@
 - **case_content_gem_folder()** (5 connections) — `tools/run_libretro.py`
 - **case_ctr_floppy()** (5 connections) — `tools/run_libretro.py`
 - **case_env_ignored()** (5 connections) — `tools/run_libretro.py`
-- **case_halt_recovery()** (5 connections) — `tools/run_libretro.py`
+- **case_mouse_source_tuning()** (5 connections) — `tools/run_libretro.py`
 - **case_touch_mouse_handoff()** (5 connections) — `tools/run_libretro.py`
-- *... and 149 more nodes in this community*
+- **case_blitter_ste()** (4 connections) — `tools/run_libretro.py`
+- **case_content_folder_original_option()** (4 connections) — `tools/run_libretro.py`
+- *... and 123 more nodes in this community*
 
 ## Relationships
 
-- [Community 79](Community_79.md) (48 shared connections)
-- [Community 65](Community_65.md) (34 shared connections)
-- [Community 100](Community_100.md) (32 shared connections)
+- [Community 100](Community_100.md) (67 shared connections)
+- [Community 79](Community_79.md) (37 shared connections)
 - [Community 23](Community_23.md) (24 shared connections)
-- [Community 80](Community_80.md) (24 shared connections)
 - [Community 114](Community_114.md) (24 shared connections)
-- [Community 157](Community_157.md) (21 shared connections)
+- [Community 157](Community_157.md) (22 shared connections)
+- [Community 779](Community_779.md) (19 shared connections)
 - [Community 350](Community_350.md) (15 shared connections)
+- [Community 360](Community_360.md) (12 shared connections)
 - [Community 593](Community_593.md) (10 shared connections)
-- [Community 531](Community_531.md) (7 shared connections)
-- [Community 327](Community_327.md) (5 shared connections)
-- [Community 32](Community_32.md) (5 shared connections)
+- [Community 80](Community_80.md) (9 shared connections)
+- [Community 162](Community_162.md) (6 shared connections)
+- [Community 604](Community_604.md) (5 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 562 (100%)
-- INFERRED: 2 (0%)
+- EXTRACTED: 527 (99%)
+- INFERRED: 3 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

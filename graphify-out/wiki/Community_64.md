@@ -1,6 +1,6 @@
 # Community 64
 
-> 99 nodes
+> 105 nodes
 
 ## Key Concepts
 
@@ -24,26 +24,26 @@
 - **.setResetLine()** (8 connections) — `src/io/FalconIde.hpp`
 - **.startCommand()** (8 connections) — `src/io/FalconIde.hpp`
 - **.writeCycle()** (8 connections) — `src/io/FalconIde.hpp`
+- **.imageFingerprint()** (7 connections) — `src/io/Acsi.hpp`
 - **.readSectors()** (7 connections) — `src/io/Acsi.hpp`
 - **.abort()** (7 connections) — `src/io/FalconIde.hpp`
 - **.currentGeometry()** (7 connections) — `src/io/FalconIde.hpp`
 - **.readCycle()** (7 connections) — `src/io/FalconIde.hpp`
-- **.reschedule()** (7 connections) — `src/io/FalconIde.hpp`
-- *... and 74 more nodes in this community*
+- *... and 80 more nodes in this community*
 
 ## Relationships
 
-- [Community 53](Community_53.md) (13 shared connections)
-- [Community 541](Community_541.md) (13 shared connections)
-- [Community 103](Community_103.md) (10 shared connections)
-- [Community 548](Community_548.md) (10 shared connections)
-- [Community 292](Community_292.md) (8 shared connections)
+- [Community 292](Community_292.md) (13 shared connections)
+- [Community 103](Community_103.md) (12 shared connections)
+- [Community 541](Community_541.md) (12 shared connections)
+- [Community 405](Community_405.md) (11 shared connections)
+- [Community 53](Community_53.md) (10 shared connections)
+- [Community 628](Community_628.md) (7 shared connections)
 - [Community 147](Community_147.md) (7 shared connections)
-- [Community 405](Community_405.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 424](Community_424.md) (6 shared connections)
+- [Community 13](Community_13.md) (6 shared connections)
+- [Community 548](Community_548.md) (6 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
 - [Community 217](Community_217.md) (4 shared connections)
-- [Community 633](Community_633.md) (4 shared connections)
 - [Community 172](Community_172.md) (4 shared connections)
 
 ## Source Files
@@ -53,11 +53,13 @@
 - `src/io/CdRom.hpp`
 - `src/io/FalconIde.cpp`
 - `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 225 (62%)
-- INFERRED: 139 (38%)
+- EXTRACTED: 230 (61%)
+- INFERRED: 145 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---
