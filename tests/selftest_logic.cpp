@@ -22,6 +22,7 @@
 #include "util/HostPath.hpp"
 #include "util/JoyScript.hpp"
 #include "util/ConfigPath.hpp"
+#include "util/WorkstationStarter.hpp"
 #include "util/RomProbe.hpp"
 #include "util/Crc32.hpp"
 #include <fstream>
@@ -5380,6 +5381,81 @@ static void testFixBools() {
 //  Premier argument positionnel du GUI : TOS, disquette, ou refus (util/RomProbe).
 //  Jusqu'au 2026-11-12, `neost jeu.st` chargeait la disquette dans la fenêtre ROM
 //  (Bus::loadTos accepte 1 octet à 1 Mo) et la persistait en rom=.
+// -----------------------------------------------------------------------------
+//  Workstation installée depuis le disque de départ d'un paquet (util/WorkstationStarter).
+//  Flux LZMA « alone » de deux disques de 1 Kio (0x11…, puis 0x22… et 0x33…), produit par
+//  lzma.compress(FORMAT_ALONE, dict 64 Kio) de Python, comme tools/build_workstation_starter.py.
+// -----------------------------------------------------------------------------
+static void testWorkstationStarter() {
+    std::printf("Workstation — disque de départ, installation sans écrasement\n");
+    namespace fs = std::filesystem;
+    using namespace neost::wsstarter;
+    checkStr("bureaux à côté de neost.cfg",
+             neost::cfgpath::workstationsDirFor("/home/u/.config/neost/neost.cfg", neost::hostpath::Style::Posix),
+             "/home/u/.config/neost/workstations");
+    checkStr("bureaux à côté de neost.cfg (Windows)",
+             neost::cfgpath::workstationsDirFor("C:\\Users\\u\\AppData\\Roaming\\neost\\neost.cfg",
+                                                neost::hostpath::Style::Windows),
+             "C:/Users/u/AppData/Roaming/neost/workstations");
+
+    const fs::path base = fs::temp_directory_path() / "neost-selftest-wsstarter";
+    std::error_code ec;
+    fs::remove_all(base, ec);
+    fs::create_directories(base / "starter", ec);
+    const char* hex = "5d00000100ffffffffffffffff0008effbbffea3b0defaa5ebfffe1b043d1754fbbffffc837000";
+    std::string packed;
+    for (const char* h = hex; h[0] && h[1]; h += 2) packed.push_back(char(std::stoi(std::string(h, 2), nullptr, 16)));
+    { std::ofstream(base / "starter" / "starter.lzma", std::ios::binary) << packed; }
+    const auto writeIndex = [&](const char* crc) {
+        std::ofstream(base / "starter" / "starter.ini")
+            << "[starter]\nformat=1\narchive=starter.lzma\narchive_size=" << packed.size()
+            << "\n\n[ocean]\noffset=0\nsize=1024\ncrc32=728b916c\nresolution=1440x900\nmint_sha256=m\nfvdi_sha256=f\n"
+            << "\n[graphite]\noffset=1024\nsize=1024\ncrc32=" << crc << "\nresolution=1920x1080\n";
+    };
+    writeIndex("9dee529e");
+    Index index;
+    std::string err;
+    checkBool("index lu", readIndex((base / "starter" / "starter.ini").string(), index, &err), true);
+    checkBool("deux disques", index.images.size() == 2 && index.find("graphite") && !index.find("x"), true);
+    std::vector<uint8_t> out;
+    checkBool("second disque décodé", lzmaAloneRange((base / "starter" / "starter.lzma").string(), 1024, 1024, out, &err),
+              true);
+    checkBool("octets du second disque", out.size() == 1024 && out[0] == 0x22 && out[511] == 0x22 && out[512] == 0x33,
+              true);
+    checkBool("au-delà du flux : refusé",
+              lzmaAloneRange((base / "starter" / "starter.lzma").string(), 2000, 1024, out, &err), false);
+
+    const std::string rom = "roms/etos512us.img";
+    if (!fs::is_regular_file(rom, ec)) {
+        std::printf("  (installation non testée : %s absent du dossier courant)\n", rom.c_str());
+        fs::remove_all(base, ec);
+        return;
+    }
+    const fs::path dest = base / "data" / "workstations" / "Ocean";
+    checkBool("installation", install((base / "starter").string(), "ocean", rom, dest.string(), &err), true);
+    checkBool("profil complet", fs::is_regular_file(dest / "workstation.img", ec) &&
+              fs::file_size(dest / "workstation.img", ec) == 1024 && fs::is_regular_file(dest / "etos512us.img", ec) &&
+              fs::is_directory(dest / "Shared", ec) && fs::is_regular_file(dest / "workstation.ini", ec), true);
+    std::ifstream manifest(dest / "workstation.ini");
+    std::string first, second;
+    std::getline(manifest, first);
+    std::getline(manifest, second);
+    checkBool("manifeste lisible par prepareWorkstation", first == "[workstation]" && second == "format=1", true);
+    { std::ofstream(dest / "Shared" / "mine.txt") << "keep"; }
+    checkBool("jamais d'écrasement", install((base / "starter").string(), "ocean", rom, dest.string(), &err), false);
+    checkBool("le bureau existant est intact", fs::is_regular_file(dest / "Shared" / "mine.txt", ec), true);
+    writeIndex("00000000");
+    const fs::path bad = base / "data" / "workstations" / "Graphite";
+    checkBool("CRC faux : refusé", install((base / "starter").string(), "graphite", rom, bad.string(), &err), false);
+    bool leftover = fs::exists(bad, ec);
+    for (const auto& entry : fs::directory_iterator(base / "data" / "workstations", ec))
+        if (entry.path().filename().string().rfind(".neost-install-", 0) == 0) leftover = true;
+    checkBool("aucun profil à moitié écrit", leftover, false);
+    checkBool("thème absent : refusé", install((base / "starter").string(), "sepia", rom, (base / "x").string(), &err),
+              false);
+    fs::remove_all(base, ec);
+}
+
 // ---------------------------------------------------------------------------
 // Les ROM système de l'APK Android (src/android/AndroidRoms.hpp) : la table que
 // parcourent le déballage, la page ROM du menu et la lecture du choix enregistré.
@@ -7472,6 +7548,7 @@ int main() {
     testBitmapView();
     testConfigPath();
     testConfigWriteCreatesDir();
+    testWorkstationStarter();
     testRomProbe();
     testAndroidRoms();
     testFixBools();

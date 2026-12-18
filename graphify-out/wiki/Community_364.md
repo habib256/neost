@@ -1,46 +1,44 @@
 # Community 364
 
-> 19 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **SampleRing** (17 connections) — `src/audio/SampleRing.hpp`
-- **.render()** (7 connections) — `src/audio/Audio.hpp`
-- **StereoClock** (6 connections) — `src/audio/SampleRing.hpp`
-- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.pullAdaptiveStereo()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.pull()** (3 connections) — `src/audio/SampleRing.hpp`
-- **.push()** (3 connections) — `src/audio/SampleRing.hpp`
-- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
-- **atomic** (1 connections)
-- **vector** (1 connections)
-- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
-- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
-- **r_** (1 connections) — `src/audio/SampleRing.hpp`
-- **gain** (1 connections) — `src/audio/SampleRing.hpp`
-- **phase** (1 connections) — `src/audio/SampleRing.hpp`
-- **speed** (1 connections) — `src/audio/SampleRing.hpp`
-- **w_** (1 connections) — `src/audio/SampleRing.hpp`
+- **Dsp56001::Core::write_memory()** (13 connections) — `src/io/Dsp56001.cpp`
+- **Dsp56001::Core::read_memory()** (9 connections) — `src/io/Dsp56001.cpp`
+- **Dsp56001::Core::sciIrq()** (4 connections) — `src/io/Dsp56001Sci.cpp`
+- **.dsp_set_interrupt_mask()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiClearSeqAccess()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_hostport_dspread()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_hostport_dspwrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_setPortCDataRegister()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_readRX()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_writeTSR()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_writeTX()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_setInterruptIPL()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciRead()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciWrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiReadSr()** (2 connections) — `src/io/Dsp56001Core.hpp`
 
 ## Relationships
 
-- [Community 94](Community_94.md) (6 shared connections)
-- [Community 70](Community_70.md) (3 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 31](Community_31.md) (17 shared connections)
+- [Community 77](Community_77.md) (5 shared connections)
+- [Community 119](Community_119.md) (1 shared connections)
+- [Community 386](Community_386.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.hpp`
-- `src/audio/SampleRing.hpp`
+- `src/io/Dsp56001.cpp`
+- `src/io/Dsp56001Core.hpp`
+- `src/io/Dsp56001Sci.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (71%)
-- INFERRED: 10 (29%)
+- EXTRACTED: 40 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

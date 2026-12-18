@@ -1,25 +1,27 @@
 # Community 763
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **.equal()** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **count** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **failures** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **Source** (6 connections) — `src/core/HeatMap.hpp`
+- **Blitter** (1 connections) — `src/core/HeatMap.hpp`
+- **Disk** (1 connections) — `src/core/HeatMap.hpp`
+- **Host** (1 connections) — `src/core/HeatMap.hpp`
+- **None** (1 connections) — `src/core/HeatMap.hpp`
+- **Sound** (1 connections) — `src/core/HeatMap.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_mmio_decode_logic.cpp`
+- `src/core/HeatMap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

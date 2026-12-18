@@ -1,43 +1,27 @@
 # Community 776
 
-> 15 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **libretro_frontend.py** (17 connections) — `tools/libretro_frontend.py`
-- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
-- **read_controller_info()** (4 connections) — `tools/libretro_frontend.py`
-- **read_option_defs()** (4 connections) — `tools/libretro_frontend.py`
-- **._env()** (3 connections) — `tools/libretro_frontend.py`
-- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
-- **DiskControlExt** (1 connections) — `tools/libretro_frontend.py`
-- **Timing** (1 connections) — `tools/libretro_frontend.py`
-- **Variable** (1 connections) — `tools/libretro_frontend.py`
-- **midi_flush()** (1 connections) — `tools/libretro_frontend.py`
-- **midi_read()** (1 connections) — `tools/libretro_frontend.py`
-- **midi_write()** (1 connections) — `tools/libretro_frontend.py`
-- **Frontend libretro minimal, sans fenêtre, pour éprouver neost_libretro. Charge…** (1 connections) — `tools/libretro_frontend.py`
-- **retro_core_options_v2 → {clé: [valeurs]} (retro_core_option_v2_definition : six…** (1 connections) — `tools/libretro_frontend.py`
-- **retro_controller_info[] (terminé par types NULL) → {port: [(libellé, id)]}.** (1 connections) — `tools/libretro_frontend.py`
+- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
+- **mapHovered** (1 connections) — `src/gui/App.hpp`
+- **popupOpen** (1 connections) — `src/gui/App.hpp`
+- **windowFocused** (1 connections) — `src/gui/App.hpp`
+- **windowHovered** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 39](Community_39.md) (5 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 80](Community_80.md) (2 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 252](Community_252.md) (1 shared connections)
-- [Community 562](Community_562.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_frontend.py`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (90%)
-- INFERRED: 3 (10%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

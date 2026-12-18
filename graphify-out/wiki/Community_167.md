@@ -1,21 +1,13 @@
 # Community 167
 
-> 39 nodes
+> 16 nodes
 
 ## Key Concepts
 
 - **HLine** (21 connections) — `src/core/Videl.hpp`
-- **Timing** (21 connections) — `src/core/Videl.hpp`
-- **VIDEL — `Videl.cpp` ↔ `falcon/videl.c` @ a03cd7c3 (ne pas réaligner)** (10 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.visibleWindow()** (7 connections) — `src/core/Videl.hpp`
-- **.divider()** (6 connections) — `src/core/Videl.hpp`
-- **.cyclesPerPixel()** (5 connections) — `src/core/Videl.hpp`
-- **.vblAtLine()** (5 connections) — `src/core/Videl.hpp`
 - **.baseHz()** (4 connections) — `src/core/Videl.hpp`
-- **.counter()** (4 connections) — `src/core/Videl.hpp`
 - **.unitToCycle()** (4 connections) — `src/core/Videl.hpp`
-- **Videl::layout()** (4 connections) — `src/core/Videl.cpp`
-- **Layout** (1 connections)
 - **clk25** (1 connections) — `src/core/Videl.hpp`
 - **cpp** (1 connections) — `src/core/Videl.hpp`
 - **cycles** (1 connections) — `src/core/Videl.hpp`
@@ -28,33 +20,23 @@
 - **uc** (1 connections) — `src/core/Videl.hpp`
 - **units** (1 connections) — `src/core/Videl.hpp`
 - **valid** (1 connections) — `src/core/Videl.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/Videl.hpp`
-- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 82](Community_82.md) (10 shared connections)
-- [Community 52](Community_52.md) (8 shared connections)
-- [Community 170](Community_170.md) (4 shared connections)
-- [Community 289](Community_289.md) (4 shared connections)
-- [Community 316](Community_316.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 268](Community_268.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
-- [Community 628](Community_628.md) (1 shared connections)
+- [Community 82](Community_82.md) (6 shared connections)
+- [Community 52](Community_52.md) (4 shared connections)
+- [Community 289](Community_289.md) (2 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
+- [Community 170](Community_170.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/core/Videl.cpp`
 - `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (68%)
-- INFERRED: 24 (32%)
+- EXTRACTED: 24 (77%)
+- INFERRED: 7 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

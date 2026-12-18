@@ -4,57 +4,57 @@
 
 ## Key Concepts
 
-- **heatCanvas()** (27 connections) — `src/gui/HeatMapCanvas.cpp`
-- **CellRef** (17 connections) — `src/core/HeatMapView.hpp`
-- **Segment** (11 connections) — `src/core/HeatMapView.hpp`
-- **composeSet()** (10 connections) — `src/gui/HeatMapCanvas.cpp`
-- **heatJump()** (8 connections) — `src/gui/HeatMapCanvas.cpp`
-- **HeatWindow** (7 connections)
-- **heatHere()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
-- **heatZoomTo()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
-- **labelBox()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
-- **segmentOf()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
-- **heatGoSpot()** (4 connections) — `src/gui/HeatMapCanvas.cpp`
-- **uploadTexture()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **HeatMap** (2 connections)
-- **ImVec2** (2 connections)
-- **vector** (1 connections)
-- **cell** (1 connections) — `src/core/HeatMapView.hpp`
-- **column** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **firstCell** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **row0** (1 connections) — `src/core/HeatMapView.hpp`
-- **rows** (1 connections) — `src/core/HeatMapView.hpp`
-- **App** (1 connections)
-- **GLuint** (1 connections)
+- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
+- **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
+- **libretro_netplay.py** (14 connections) — `tools/libretro_netplay.py`
+- **run_one()** (10 connections) — `tools/libretro_corpus.py`
+- **default_module()** (10 connections) — `tools/run_libretro.py`
+- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
+- **main()** (8 connections) — `tools/libretro_netplay.py`
+- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
+- **main()** (7 connections) — `tools/libretro_corpus.py`
+- **worker()** (7 connections) — `tools/libretro_sync_campaign.py`
+- **multiprocessing** (7 connections)
+- **play()** (5 connections) — `tools/libretro_netplay.py`
+- **apply()** (5 connections) — `tools/libretro_sync_campaign.py`
+- **h()** (5 connections) — `tools/libretro_sync_campaign.py`
+- **run_runahead()** (5 connections) — `tools/libretro_sync_campaign.py`
+- **make_core()** (4 connections) — `tools/libretro_sync_campaign.py`
+- **run_plain()** (4 connections) — `tools/libretro_sync_campaign.py`
+- **.write_ppm()** (3 connections) — `tools/libretro_frontend.py`
+- **inputs()** (3 connections) — `tools/libretro_netplay.py`
+- **inputs()** (3 connections) — `tools/libretro_sync_campaign.py`
+- **classify()** (2 connections) — `tools/libretro_corpus.py`
+- **contact_sheet()** (2 connections) — `tools/libretro_corpus.py`
+- **Campagne de compatibilité du cœur libretro sur une collection de disquettes.…** (1 connections) — `tools/libretro_corpus.py`
+- **Banc netplay du cœur libretro : deux joueurs, deux processus, mêmes entrées.…** (1 connections) — `tools/libretro_netplay.py`
+- **Script d'entrées, fonction de la seule trame : joystick, souris, clic.** (1 connections) — `tools/libretro_netplay.py`
 - *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 121](Community_121.md) (16 shared connections)
-- [Community 757](Community_757.md) (11 shared connections)
-- [Community 745](Community_745.md) (6 shared connections)
-- [Community 18](Community_18.md) (5 shared connections)
-- [Community 36](Community_36.md) (3 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 185](Community_185.md) (3 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
-- [Community 568](Community_568.md) (1 shared connections)
-- [Community 146](Community_146.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 32](Community_32.md) (15 shared connections)
+- [Community 3](Community_3.md) (14 shared connections)
+- [Community 672](Community_672.md) (11 shared connections)
+- [Community 23](Community_23.md) (8 shared connections)
+- [Community 646](Community_646.md) (4 shared connections)
+- [Community 327](Community_327.md) (4 shared connections)
+- [Community 39](Community_39.md) (4 shared connections)
+- [Community 80](Community_80.md) (3 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
-- `src/gui/HeatMapCanvas.cpp`
+- `tools/libretro_corpus.py`
+- `tools/libretro_frontend.py`
+- `tools/libretro_netplay.py`
+- `tools/libretro_sync_campaign.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 70 (78%)
-- INFERRED: 20 (22%)
+- EXTRACTED: 107 (94%)
+- INFERRED: 7 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

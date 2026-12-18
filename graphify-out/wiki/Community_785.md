@@ -1,27 +1,26 @@
 # Community 785
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **ExportType** (6 connections) — `src/core/HeatMapView.hpp`
-- **Png** (1 connections) — `src/core/HeatMapView.hpp`
-- **Ppm** (1 connections) — `src/core/HeatMapView.hpp`
-- **Unknown** (1 connections) — `src/core/HeatMapView.hpp`
+- **Entry** (5 connections) — `src/util/AviWriter.hpp`
+- **flags** (1 connections) — `src/util/AviWriter.hpp`
+- **id** (1 connections) — `src/util/AviWriter.hpp`
+- **offset** (1 connections) — `src/util/AviWriter.hpp`
+- **size** (1 connections) — `src/util/AviWriter.hpp`
 
 ## Relationships
 
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 745](Community_745.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 325](Community_325.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/util/AviWriter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

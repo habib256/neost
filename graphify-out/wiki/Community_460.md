@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **.code()** (75 connections) — `tools/run_falcon_dsp.py`
+- **.code()** (77 connections) — `tools/run_falcon_dsp.py`
 - **make_freqswitch_test.py** (9 connections) — `tools/make_freqswitch_test.py`
 - **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
 - **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
@@ -39,6 +39,7 @@
 - [Community 108](Community_108.md) (4 shared connections)
 - [Community 693](Community_693.md) (4 shared connections)
 - [Community 743](Community_743.md) (3 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
 - [Community 768](Community_768.md) (2 shared connections)
 - [Community 793](Community_793.md) (1 shared connections)
 - [Community 740](Community_740.md) (1 shared connections)
@@ -55,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 83 (53%)
-- INFERRED: 74 (47%)
+- EXTRACTED: 83 (52%)
+- INFERRED: 76 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

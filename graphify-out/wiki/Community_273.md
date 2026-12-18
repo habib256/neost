@@ -1,48 +1,48 @@
 # Community 273
 
-> 23 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **MachinePreset** (19 connections) — `src/core/MachinePresets.hpp`
-- **PresetMonitor** (8 connections) — `src/core/MachinePresets.hpp`
-- **isWorkstationPreset()** (3 connections) — `src/core/MachinePresets.hpp`
-- **presetFalconMonitorId()** (2 connections) — `src/core/MachinePresets.cpp`
-- **emuTosOnly** (1 connections) — `src/core/MachinePresets.hpp`
-- **falconBootMode** (1 connections) — `src/core/MachinePresets.hpp`
-- **falconCpu** (1 connections) — `src/core/MachinePresets.hpp`
-- **falconMhz** (1 connections) — `src/core/MachinePresets.hpp`
-- **fastRamMiB** (1 connections) — `src/core/MachinePresets.hpp`
-- **fpu** (1 connections) — `src/core/MachinePresets.hpp`
-- **fpuModel** (1 connections) — `src/core/MachinePresets.hpp`
-- **id** (1 connections) — `src/core/MachinePresets.hpp`
-- **label** (1 connections) — `src/core/MachinePresets.hpp`
-- **machine** (1 connections) — `src/core/MachinePresets.hpp`
-- **mem** (1 connections) — `src/core/MachinePresets.hpp`
-- **monitor** (1 connections) — `src/core/MachinePresets.hpp`
-- **note** (1 connections) — `src/core/MachinePresets.hpp`
-- **workstationDir** (1 connections) — `src/core/MachinePresets.hpp`
-- **Color** (1 connections) — `src/core/MachinePresets.hpp`
-- **Mono** (1 connections) — `src/core/MachinePresets.hpp`
-- **Rgb** (1 connections) — `src/core/MachinePresets.hpp`
-- **Tv** (1 connections) — `src/core/MachinePresets.hpp`
-- **Vga** (1 connections) — `src/core/MachinePresets.hpp`
+- **GemdosContent** (27 connections) — `src/io/GemdosContent.hpp`
+- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
+- **.seen()** (4 connections) — `src/io/GemdosContent.hpp`
+- **.clear()** (4 connections) — `src/io/GemdosContent.hpp`
+- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
+- **string** (3 connections)
+- **.bytesRead()** (2 connections) — `src/io/GemdosContent.hpp`
+- **GemdosContent::replacedAll()** (2 connections) — `src/io/GemdosContent.cpp`
+- **.replacedAll()** (1 connections) — `src/io/GemdosContent.hpp`
+- **.GuestEdit()** (1 connections) — `src/io/GemdosContent.hpp`
+- **.operator=()** (1 connections) — `src/io/GemdosContent.hpp`
+- **map** (1 connections)
+- **size_t** (1 connections)
+- **clock_** (1 connections) — `src/io/GemdosContent.hpp`
+- **files_** (1 connections) — `src/io/GemdosContent.hpp`
+- **path_** (1 connections) — `src/io/GemdosContent.hpp`
+- **kMaxContents** (1 connections) — `src/io/GemdosContent.hpp`
+- **kMaxFiles** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 371](Community_371.md) (3 shared connections)
+- [Community 410](Community_410.md) (8 shared connections)
 - [Community 757](Community_757.md) (3 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
+- [Community 212](Community_212.md) (2 shared connections)
+- [Community 381](Community_381.md) (2 shared connections)
+- [Community 467](Community_467.md) (2 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 704](Community_704.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/MachinePresets.cpp`
-- `src/core/MachinePresets.hpp`
+- `src/io/GemdosContent.cpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 35 (88%)
+- INFERRED: 5 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

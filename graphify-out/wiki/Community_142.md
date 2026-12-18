@@ -1,48 +1,52 @@
 # Community 142
 
-> 23 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **Rig** (26 connections) — `tests/fdc_media_change_logic.cpp`
-- **.reg()** (6 connections) — `tests/fdc_media_change_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_media_change_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.select()** (3 connections) — `tests/fdc_media_change_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_media_change_logic.cpp`
-- **.pending()** (2 connections) — `tests/fdc_media_change_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_media_change_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_media_change_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **live** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **pulses** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **spectacle.c** (24 connections) — `neostmegademo/spectacle.c`
+- **U** (19 connections)
+- **I** (18 connections)
+- **Tables** (16 connections) — `src/util/Crc32.cpp`
+- **souvenir()** (14 connections) — `neostmegademo/spectacle.c`
+- **spectacle()** (14 connections) — `neostmegademo/spectacle.c`
+- **lac()** (11 connections) — `neostmegademo/spectacle.c`
+- **morph()** (11 connections) — `neostmegademo/spectacle.c`
+- **page()** (10 connections) — `neostmegademo/spectacle.c`
+- **pilote()** (9 connections) — `neostmegademo/spectacle.c`
+- **Memoire** (8 connections)
+- **lueurs()** (7 connections) — `neostmegademo/spectacle.c`
+- **tunnel()** (7 connections) — `neostmegademo/spectacle.c`
+- **etincelles()** (6 connections) — `neostmegademo/spectacle.c`
+- **generique()** (6 connections) — `neostmegademo/spectacle.c`
+- **pixel()** (6 connections) — `neostmegademo/spectacle.c`
+- **rangs()** (6 connections) — `neostmegademo/spectacle.c`
+- **texte()** (6 connections) — `neostmegademo/spectacle.c`
+- **bloc()** (5 connections) — `neostmegademo/spectacle.c`
+- **copie()** (5 connections) — `neostmegademo/spectacle.c`
+- **fois()** (5 connections) — `neostmegademo/spectacle.c`
+- **trait()** (5 connections) — `neostmegademo/spectacle.c`
+- **efface8()** (4 connections) — `neostmegademo/spectacle.c`
+- **etoile()** (4 connections) — `neostmegademo/spectacle.c`
+- **rase()** (4 connections) — `neostmegademo/spectacle.c`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 592](Community_592.md) (6 shared connections)
-- [Community 382](Community_382.md) (5 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 282](Community_282.md) (8 shared connections)
+- [Community 189](Community_189.md) (4 shared connections)
+- [Community 578](Community_578.md) (2 shared connections)
+- [Community 719](Community_719.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_media_change_logic.cpp`
+- `neostmegademo/spectacle.c`
+- `src/util/Crc32.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (79%)
-- INFERRED: 9 (21%)
+- EXTRACTED: 120 (95%)
+- INFERRED: 6 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

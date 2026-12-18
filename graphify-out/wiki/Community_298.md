@@ -1,69 +1,43 @@
 # Community 298
 
-> 48 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **retro_run()** (34 connections) — `src/libretro/neost_libretro.cpp`
-- **Où en est le cœur** (20 connections) — `docs/LIBRETRO.md`
-- **Machine** (16 connections)
-- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
-- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
-- **Hypothèses ST dans le code — ce que le TT et le Falcon remettent en cause** (10 connections) — `docs/HYPOTHESES_ST.md`
-- **Face à hatariB (2026-12-03)** (10 connections) — `docs/LIBRETRO.md`
-- **applyPointer()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **.setOverlayOrigin()** (8 connections) — `src/io/Acsi.hpp`
-- **.persistDisk()** (8 connections) — `src/io/Fdc.hpp`
-- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **.stateWithMediaIdentity()** (7 connections) — `src/core/Machine.hpp`
-- **.motorOn()** (7 connections) — `src/io/Fdc.hpp`
-- **.falconAudio()** (7 connections) — `src/core/Machine.hpp`
-- **ttNvramFromMachine()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **.desktopMousePosition()** (6 connections) — `src/core/Machine.hpp`
-- **.setMediaPathResolver()** (6 connections) — `src/io/Fdc.hpp`
-- **Cœur libretro** (6 connections) — `TODO.md`
-- **.setForceWriteProtect()** (5 connections) — `src/io/Fdc.hpp`
-- **produceAudioFrame()** (5 connections) — `src/android/main_android.cpp`
-- **bootPhase()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **ttNvramToMachine()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **updateDriveLeds()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **2026-11-25 — Libretro : le cœur `neost_libretro`** (5 connections) — `CHANGELOG.md`
-- *... and 23 more nodes in this community*
+- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
+- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
+- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
+- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
+- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
+- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
+- **3. Réglages de la borne — `/etc/neost-kiosk.conf`** (2 connections) — `packaging/raspberry/README.md`
+- **Bluetooth (`install_kiosk.sh --bluetooth-audio`)** (2 connections) — `packaging/raspberry/README.md`
+- **Verrouillage pour une expo publique** (2 connections) — `packaging/raspberry/README.md`
+- **1. Ce que la borne enlève, et ce que ça rapporte** (1 connections) — `packaging/raspberry/README.md`
+- **2.a — Voie automatique : tout préparer sur la carte SD (recommandé)** (1 connections) — `packaging/raspberry/README.md`
+- **2.b — Voie manuelle** (1 connections) — `packaging/raspberry/README.md`
+- **5. Rattrapage — si la borne ne démarre plus** (1 connections) — `packaging/raspberry/README.md`
+- **Fichiers de ce dossier** (1 connections) — `packaging/raspberry/README.md`
+- **HDMI (défaut, `install_kiosk.sh` sans option)** (1 connections) — `packaging/raspberry/README.md`
+- **Le binaire compte autant que le système** (1 connections) — `packaging/raspberry/README.md`
+- **Survivre aux coupures de courant** (1 connections) — `packaging/raspberry/README.md`
 
 ## Relationships
 
-- [Community 48](Community_48.md) (23 shared connections)
-- [Community 76](Community_76.md) (20 shared connections)
-- [Community 10](Community_10.md) (12 shared connections)
-- [Community 12](Community_12.md) (8 shared connections)
-- [Community 806](Community_806.md) (7 shared connections)
-- [Community 505](Community_505.md) (6 shared connections)
-- [Community 499](Community_499.md) (5 shared connections)
-- [Community 103](Community_103.md) (4 shared connections)
-- [Community 51](Community_51.md) (4 shared connections)
-- [Community 470](Community_470.md) (4 shared connections)
-- [Community 452](Community_452.md) (4 shared connections)
-- [Community 46](Community_46.md) (4 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `TODO.md`
-- `docs/HYPOTHESES_ST.md`
-- `docs/LIBRETRO.md`
-- `src/android/main_android.cpp`
-- `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/io/Acsi.hpp`
-- `src/io/Fdc.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `packaging/raspberry/README.md`
 
 ## Audit Trail
 
-- EXTRACTED: 113 (51%)
-- INFERRED: 109 (49%)
+- EXTRACTED: 17 (74%)
+- INFERRED: 6 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---
