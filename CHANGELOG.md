@@ -76,6 +76,13 @@ Bureau :
   (aperçu natif) ; une ligne que la trame ne montre pas telle quelle (mode « smear » du TT,
   pixels doublés) attend la reprise, et la fenêtre le dit. L'import et l'export Degas ou
   NEOchrome restent au ST et au STE (palette du Shifter).
+- **« This disk needs the network card »** (19 décembre 2026). Une disquette qui porte le pilote
+  de l'EtherNEC (`ENEC.STX` de STinG, `ENEC.XIF` ou `ENEC3.XIF` de MiNTnet), insérée sans la carte,
+  ouvre une fenêtre qui le dit, avec « Plug in the network card and restart » (EtherNEC et NAT,
+  retenus dans `neost.cfg`) et « Not now », qui ne repose plus la question pour cette image
+  jusqu'à la fin de la session. Port cartouche pris : la fenêtre le dit. Rien n'est activé sans
+  clic, rien n'est dit si la carte est déjà là. C'est le pilote qui compte, jamais le nom du
+  fichier ni du titre ; la disquette `sting_ethernec.st` livrée en profite.
 - **Paint editor : rasters, bordures ouvertes et défilement fin à l'arrêt** (19 décembre 2026,
   ST, STE et Mega). L'aperçu de l'écran à l'arrêt repeint chaque ligne touchée là où la trame
   l'a montrée, avec la palette de chaque colonne : rasters et Spectrum 512 (écritures palette

@@ -406,6 +406,20 @@ CASES = {
                  "shot {shots}/" + name, "key ctrl+alt+p", "wait 10", "shot {shots}/" + name + "-running"],
               ["[paint] stroke pencil:", "[paint] preview lines from the beam log"], [])
        for name in ("paint-ste-scroll", "paint-overscan")},
+    # « This disk needs the network card » : la disquette STinG livrée porte ENEC.STX. Carte absente,
+    # le bureau le dit ; « Not now » ne repose plus la question pour cette image ; le bouton branche
+    # l'EtherNEC et le NAT puis redémarre ; port cartouche pris : dit, sans bouton.
+    "net-disk-decline": (["key ctrl+alt+o", "wait 30", "state net-offer", "shot {shots}/net-disk"]
+                         + click("This disk needs the network card>Not now") + ["wait 10", "state net-declined"],
+                         ["[netdisk] network card driver ENEC.STX on the floppy in A:", "[netdisk] declined for this disk"],
+                         ["[netdisk] EtherNEC and NAT requested"]),
+    "net-disk-plug": (["key ctrl+alt+o", "wait 30"]
+                      + click("This disk needs the network card>Plug in the network card and restart")
+                      + ["wait 30", "state net-plugged"],
+                      ["[netdisk] EtherNEC and NAT requested"], []),
+    "net-disk-port-taken": (["key ctrl+alt+o", "wait 30", "state net-port"]
+                            + click("This disk needs the network card>OK") + ["wait 10", "state net-port-noted"],
+                            ["[netdisk] port taken, noted"], ["[netdisk] EtherNEC and NAT requested"]),
     # Bandes Spectrum 512 : la palette change à chaque ligne, l'éditeur prévient.
     # Puis à l'arrêt, un trait : l'écran le montre avec la palette de chaque colonne (rasters).
     "paint-raster": (["key ctrl+alt+o", "wait 400"] + palette("open paint editor") + ["wait 20", "state paint-raster"]
@@ -422,9 +436,11 @@ CASE_ROM = {name: "roms/etos192uk.img" for name in ("wakestate-st", "wakestate-w
                                                     "debugger-dwarf")}
 CASE_ENV = {"wakestate-ws1": {"NEOST_WS": "1"}}
 # Disquette ouverte par Ctrl+Alt+O (disks/etalons/), cuddly_demos.msa sinon.
-CASE_DISK = {"paint-raster": "spec512_bands.st", "paint-ste-scroll": "scroll_336.st", "paint-overscan": "overscan_top.st"}
+CASE_DISK = {"net-disk-decline": "../sting_ethernec.st", "net-disk-plug": "../sting_ethernec.st",
+             "net-disk-port-taken": "../sting_ethernec.st", "paint-raster": "spec512_bands.st", "paint-ste-scroll": "scroll_336.st", "paint-overscan": "overscan_top.st"}
 # Configuration lue au lieu de --no-config (le modèle par défaut est le ST, même sous EmuTOS 256 Ko).
-CASE_CFG = {"paint-ste-scroll": "machine=ste\nuiVersion=5\n", "wakestate-ste": "machine=ste\nuiVersion=5\n", "wakestate-ste-page": "machine=ste\nuiVersion=5\n",
+CASE_CFG = {"net-disk-port-taken": f"machine=st\nuiVersion=5\ncart={ROOT / 'disks' / 'etalons' / 'selftest_cart.bin'}\n",
+            "paint-ste-scroll": "machine=ste\nuiVersion=5\n", "wakestate-ste": "machine=ste\nuiVersion=5\n", "wakestate-ste-page": "machine=ste\nuiVersion=5\n",
             "wakestate-tos-st-page": "machine=ste\nuiVersion=5\n",
             "wakestate-switch-keeps-setting": "machine=ste\nuiVersion=5\n"}
 # Programme du lecteur GEMDOS des parcours TT et Falcon : modèle, fonction XBIOS et son mot
@@ -641,6 +657,14 @@ def run(gui, name, commands, expected, forbidden):
             errors.append(f"plage d'écriture armée, désarmée, réarmée : {wr}")
     if name == "paint-raster" and paint_states(log).get("paint-raster", {}).get("palwarn") != "1":
         errors.append("rasters de palette non signalés")
+    if name.startswith("net-disk-"):
+        nd = dict(re.findall(r"\[netdisk\] state (\S+): (.*)", log))
+        want = {"net-disk-decline": {"net-offer": "advice=offer", "net-declined": "advice=none declined=1"},
+                "net-disk-plug": {"net-plugged": "advice=none declined=0 asked=1 card=1"},
+                "net-disk-port-taken": {"net-port": "advice=port-taken", "net-port-noted": "advice=none declined=1"}}[name]
+        for tag, text in want.items():
+            if text not in nd.get(tag, ""):
+                errors.append(f"{tag} : « {nd.get(tag)} » sans « {text} »")
     if name in ("paint-ste-scroll", "paint-overscan"):
         st = paint_states(log).get("paint-shift", {})
         shown, left = (st.get("preview", "0/1").split("/") + ["1"])[:2]

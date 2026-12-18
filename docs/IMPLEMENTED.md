@@ -2733,7 +2733,9 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   `$57` (« WW ») en 28-31, lecture seule ; le pilote la relit et charge lui-même les PAR.
   MAC par défaut `02:4E:53:54:00:01` (localement administrée, fixe pour le déterminisme).
   Backend `NetBackend` (boucle locale ; SLIRP/pcap = point d'extension). **Exclusif d'une
-  cartouche** ($FA0000). Auto-test fil : `--enec-selftest` (palier `fast`).
+  cartouche** ($FA0000). Auto-test fil : `--enec-selftest` (palier `fast`). Bureau (2026-12-19) : une
+  disquette qui porte le pilote (`ENEC.STX`, `ENEC.XIF`, `ENEC3.XIF`) affiche « This disk needs the network
+  card » carte absente, avec un bouton qui branche EtherNEC et NAT puis redémarre (`gui/NetDiskNotice`).
 - **UltraSatan — interface SD sur le bus ACSI** (`io/UltraSatan`, `--ultrasatan`, 2026-08-21) :
   le vrai boîtier de Jookie — **2 slots** = 2 cibles (IDs 0-1), INQUIRY `JOOKIE  UltraSatan`
   (RMB, n° de slot, v1.20), slot vide = **NOT READY / medium not present**, **horloge propre**

@@ -225,6 +225,19 @@ licences dans `licenses/THIRD-PARTY.txt`. Brancher l'EtherNEC et le NAT (page **
 ce disque et redémarrer : STinG se charge en AUTO, `STGTEST.PRG` configure le port et prouve la pile
 (DNS puis GET HTTP, affichés à l'écran et recopiés sur RS-232).
 
+**« This disk needs the network card » (bureau, 2026-12-19, `gui/NetDiskNotice`).** Quand l'image
+montée en A: change, le bureau relit son catalogue FAT12 (`io/FloppyCatalog`, par les secteurs
+logiques du FDC, sans effet sur la machine) et cherche le **pilote** de l'EtherNEC : `ENEC.STX`
+(STinG) ou `ENEC.XIF`, `ENEC3.XIF` (MiNTnet), à la racine, dans `\AUTO` ou dans un dossier de la
+racine — jamais le nom de l'image ni du titre (`etherNecDriverOnFloppy`). Carte absente, une
+fenêtre le dit ; « Plug in the network card and restart » pose les requêtes de la page Network
+(EtherNEC, qui redémarre la machine quand elle change, puis NAT) ; « Not now » vaut pour cette
+image jusqu'à la fin de la session ; port cartouche pris (cartouche, clé Steinberg) : la fenêtre
+le dit, sans bouton. Rien si la carte (EtherNEC ou NetUSBee) est déjà là. Règle pure
+`netCardAdvice`, testée par `neost-selftest` ; parcours `net-disk-decline`, `net-disk-plug`,
+`net-disk-port-taken` de `tools/run_gui_windows.py`. Un pilote placé plus profond que le premier
+niveau de dossiers (ex. `\MINT\1-19-CUR\`) n'est pas vu.
+
 ## EtherNEC — NE2000 sur le port cartouche (`--ethernec`, GUI Network)
 
 Émulation de la carte réseau NE2000 vue par le port ROM (montage

@@ -909,12 +909,10 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   déplacement de la tête et un arrêt du moteur ; `audio/DriveSoundMix` doit accepter les deux. Créditer chaque jeu dans
   THIRD-PARTY.txt, et ne télécharger sur la page web que celui qui est choisi. Licence des sons de Steem SSE : MIT selon
   l'auteur (2026-12-17), source écrite à retrouver avant de l'inscrire dans la notice.
-- **Disquette réseau sans carte réseau** · P2 ⭘ — `sting_ethernec.st`, livrée dans les paquets, reste sur « resolving... »
-  puis échoue tant qu'EtherNEC et le NAT sont éteints (défaut), et rien ne le dit (constaté le 2026-12-17). À l'insertion,
-  afficher « This disk needs the network card » avec un bouton qui branche EtherNEC et le NAT puis redémarre. Reconnaître
-  le **pilote** présent sur la disquette (`ENEC.STX` et ses équivalents MiNTnet), jamais le nom du fichier ni du titre.
-  Ne rien activer sans clic ; le dire si le port cartouche est pris ; se taire si la carte est déjà là ; ne pas reposer la
-  question après un refus. Mettre aussi à jour la page de test, qui répond « 403 Forbidden » aujourd'hui.
+- **Disquette réseau sans carte réseau : page de test** · P2 ⭘ — le bureau dit « This disk needs the network
+  card » et branche EtherNEC et NAT au clic (0.7.9, [extensions](docs/EXTENSIONS.md)). Restent : la page de test
+  distante, qui répond « 403 Forbidden » à `STGTEST.PRG` (requête sans `User-Agent`) ; un pilote MiNTnet rangé à
+  plus d'un niveau de dossiers (`\MINT\1-19-CUR\`) ; le même avis dans libretro, la page web et Android.
 
 ### Scène démo et outils de développement
 

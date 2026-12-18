@@ -67,6 +67,7 @@
 #include "gui/ConfigWindow.hpp"   // fenêtre Configuration + fenêtre Disquettes
 #include "gui/CrtUi.hpp"          // presets et réglages des effets CRT
 #include "gui/DebugWindows.hpp"   // hexa, CPU, joystick, débogueur
+#include "gui/NetDiskNotice.hpp"
 #include "gui/PaintEditor.hpp"
 #include "gui/PaintFiles.hpp"
 #include "gui/DockLayout.hpp"     // ancrage + taille de la fenêtre hôte
@@ -2461,6 +2462,7 @@ static void drawSideWindows(App& A, Frame& F) {
     if (A.showBeam) drawBeamInspector(A, machine);
     if (A.showBitmap) drawBitmapExplorer(A, machine);
     if (A.showPaint) drawPaintEditor(A, machine);   // fermée : rien ne tourne
+    drawNetDiskNotice(A, machine, cfgUi);           // disquette au pilote EtherNEC, carte absente
     if (A.showChips) drawChipsWindow(A, machine);
     drawHeatMapWindow(A, machine);       // rend la main aussitôt si fermée (cf. heatMapWindowSync)
     if (A.showCrt) {                     // fenêtre de réglages CRT

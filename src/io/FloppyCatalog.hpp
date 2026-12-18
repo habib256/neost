@@ -57,4 +57,16 @@ bool readFloppyCatalog(const SectorReader& read, FloppyCatalog& out);
 //    (« A:\RICK_DAN.GER\RICKLOAD.TOS »).
 std::string pickAutoStartProgram(const FloppyCatalog& cat, const std::string& hint = std::string());
 
+// Pilote de carte réseau NE2000 sur le port cartouche (EtherNEC) présent sur la disquette :
+// « ENEC.STX » (STinG, dossier quelconque du catalogue) ou « ENEC.XIF », « ENEC3.XIF »
+// (MiNTnet, FreeMiNT) ; vide sinon. Le pilote seul compte, jamais le nom de l'image ni du
+// titre : une disquette qui porte un pilote EtherNEC ne parle au réseau que par cette carte.
+std::string etherNecDriverOnFloppy(const FloppyCatalog& cat);
+
+// Ce que le bureau propose quand une disquette porte ce pilote. Rien si la carte est déjà
+// là (EtherNEC ou NetUSBee, même NE2000) ou si l'utilisateur a déjà dit non pour cette
+// image ; le port cartouche pris (cartouche, clé) est dit au lieu de proposer la carte.
+enum class NetCardAdvice { None, Offer, PortTaken };
+NetCardAdvice netCardAdvice(bool driverFound, bool cardPresent, bool declined, bool cartridgePortTaken);
+
 }  // namespace neost

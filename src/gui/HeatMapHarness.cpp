@@ -98,6 +98,7 @@
 #include "core/Machine.hpp"
 #include "gui/App.hpp"
 #include "gui/ImGuiProbe.hpp"
+#include "gui/NetDiskNotice.hpp"
 #include "gui/PaintEditor.hpp"
 #include "gui/InputCallbacks.hpp"
 #include "gui/StKeys.hpp"
@@ -509,6 +510,7 @@ void logState(App& A, HeatWindow& S, const std::string& tag) {
                  A.stWindowHovered ? 1 : 0, S.layout.columns.size(), S.layout.shelves, A.breaks.entries().size(),
                  blKinds.c_str(), A.watches.items().size(), A.showWatch ? 1 : 0);
     if (A.showPaint) paintLogState(A, tag);   // éditeur de dessin ouvert : sa ligne aussi
+    netDiskLogState(tag);                     // « This disk needs the network card »
     if (A.machine) {                           // débogueur : registres et octets de la vue mémoire
         Cpu68k& cpu = A.machine->cpu;
         char mem[3 * 8 + 1] = "";
