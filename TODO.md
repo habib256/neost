@@ -12,7 +12,7 @@ pas faite.
 | Sujet | Prio | État au 2026-12-15 | Ce qui manque |
 | --- | --- | --- | --- |
 | **Vrai processeur du clavier** (`--ikbd-rom`) | P1 | Trois parcours automatisés au palier `full` | Jouer à la main pour juger la sensation de la souris |
-| **Vrai clavier ailleurs que sur le bureau** | P2 | GUI et headless seulement | Décider pour le web, libretro et Android |
+| **Vrai clavier ailleurs que sur le bureau** | P2 | GUI, headless et page web (ROM de l'utilisateur, 2026-12-19) | Décider pour libretro et Android |
 | **Nouvelle interface** | P1 | Dix-neuf parcours pilotés (`run_gui_windows.py`), sur macOS seulement | Un passage à la main sous Windows et Linux, en 100 %, 150 % et 200 % ; voir « Interface : vers la 1.0 » (§ 7) |
 | **Megademo Paradox « 20 ans du STE »** | P2 | Intro et menu ; au changement de disquette (`--disk-at`, disque B), crédits puis *Visual Unity* tournent (2026-12-16, sans référence) ; vidéo n° 258 toujours absente du serveur de DHS | Les autres étoiles du menu (*Elite*…) ; une vidéo de vrai STE pour juger. Média : DHS `files_demo/20ste_dd.zip` (SHA-256 `016c7912…8f5f`) |
 | **Snork** (Futur Minds ; basse et moyenne résolution mêlées) | P3 ⏸ média | Menu en 3D (flèches pour se déplacer, Espace devant une flèche du décor pour changer d'univers) et dix écrans du disque 2 tournent. *T.S.K.* plante : son fichier est abîmé dans les copies connues ([C], [études de cas](docs/CASE_STUDIES.md)) | Le disque 2 TOSEC sans marque (CRC32 `9a1f6962`), à passer au même contrôle hors émulation ; ouvrir *DNT Crew I* (« DNT screen 1 » de Hatari). Média : Fujiology `ST/F/FUTURE_M/SNORK.ZIP` (SHA-256 `2f1c06d7…627e`, variantes TOSEC [a]) |
@@ -44,7 +44,7 @@ Dans cet ordre. Les critères et dépendances de chaque chantier figurent dans s
 | --- | --- | --- | --- | --- |
 | 1 | **Preuve croisée à plusieurs émulateurs** | Steem SSE apporte un témoin indépendant de Hatari. | Valider le premier passage Windows, puis étendre les mires. | § 5.1 « Steem SSE, second témoin » |
 | 2 | **Station de travail : TT, Mega STE, FreeMiNT** | GEM en 1024 × 768 × 32 via fVDI et en 16 ou 256 couleurs sur Nova. | Qualifier le redessin et le changement de mode sous XaAES. | § 6 « Cartes graphiques VME » |
-| 3 | **Accès sans installation : web et libretro** | C: et D: survivent au rechargement depuis le 2026-12-15 ; les disquettes déposées, non. | Les disquettes déposées dans le navigateur ; puis RetroArch sur des appareils. | § 7 « Web : les disquettes déposées survivent au rechargement » · « Le module dans un vrai RetroArch » |
+| 3 | **Accès sans installation : web et libretro** | C:, D: (2026-12-15) et les disquettes de l'utilisateur (2026-12-19) survivent au rechargement, sous Chrome. | Essais à la main hors Chrome ; puis RetroArch sur des appareils. | § 7 « Web : médias gardés, essais à la main » · « Le module dans un vrai RetroArch » |
 
 Propositions encore ouvertes, hors de ces axes : démos du Falcon comme juges (§ 10, attend une capture), kit de
 mesure pour les possesseurs (§ 5.3), horloge vidéo externe du Falcon (§ 10).
@@ -773,13 +773,12 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
 
 - **Disquettes `.zip`, `.7z` et `.gz` sur le web et Android** · P3 ⭘ — le GUI de bureau et la
   borne les montent depuis le 2026-11-26 (`util/ArchiveDisks`) ; la page web et l'APK n'en
-  montent pas encore. Le web extrairait dans son FS (ou IDBFS, item suivant) ; Android
+  montent pas encore. Le web extrairait dans son FS (ou `/uploads`, gardé dans IDBFS) ; Android
   passerait `archiveCacheRoot` à `scanDiskImages` comme la borne.
-- **Web : les disquettes déposées survivent au rechargement** · P2 ⭘ *(proposé)* — C: et D:
-  sont gardés dans IndexedDB depuis le 2026-12-15 (`/keep`, IDBFS). Les disquettes de
-  `/uploads` et ce que le ST y écrit vivent encore dans la page seule : même mécanique, avec
-  la case « Keep » et sa base à effacer. Essai à la main restant pour C:/D: : Safari et
-  Firefox (le banc `hdkeep` tourne sous Chrome), quota plein, navigation privée.
+- **Web : médias gardés, essais à la main** · P2 ⭘ — C:/D: (`/keep`, 2026-12-15) et les
+  disquettes de l'utilisateur (`/uploads`, 2026-12-19) sont gardés dans IndexedDB ; les bancs
+  `hdkeep` et `fdkeep` tournent sous Chrome sans écran. Restent Safari et Firefox, un vrai
+  quota plein (le banc le simule) et la navigation privée (refus attendu, message à voir).
 - **Retour du cours d'assembleur (issue #45)** · P2 ⏸ retour — Devpac 3 et MonST sous
   EmuTOS en C:/D: dans la page publique : ni testés par nous (logiciels commerciaux), ni
   confirmés par l'enseignant. Ne pas en faire une réussite avant son retour. Le 2026-11-24 :

@@ -278,6 +278,13 @@
     #status.ok { color: var(--accent2); }
     /* Téléchargements en cours (fichiers de la page, cf. neostFiles) : hors de l'écran du ST. */
     #netStatus { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+    /* NeoST Workstation : progression du démarrage, arrêt propre (hors de l'écran du ST). */
+    #wsBar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 6px;
+             font-size: 0.8rem; color: var(--muted); }
+    #wsBar[hidden] { display: none; }
+    #wsText { color: var(--text); }
+    #wsProgress { width: 10rem; height: 0.7rem; }
+    #wsProgress[hidden] { display: none; }
     .badge {
       font-size: 0.72rem; color: var(--text); background: var(--panel2);
       border: 1px solid var(--border); border-radius: 999px; padding: 0.15rem 0.6rem;
@@ -404,6 +411,17 @@
       <button class="iconbtn" id="btnMouseCapture" aria-pressed="false" disabled>Use Atari mouse</button>
       <button class="iconbtn" id="btnFullscreen" title="Full screen with Atari mouse control (Esc to return)">⛶ Full screen</button>
     </div>
+    <div id="wsBar" role="status" hidden>
+      <span id="wsText"></span>
+      <progress id="wsProgress" max="4" value="0" hidden></progress>
+      <span id="wsHint"></span>
+      <button class="iconbtn" id="btnWsShutdown" title="Ask XaAES to halt the system, as Ctrl+Alt+H then OK would: FreeMiNT closes its programs, writes its disk and powers the machine off" disabled>Shut down Workstation</button>
+      <button class="iconbtn" id="btnWsRetry" hidden>Try again</button>
+      <button class="iconbtn" id="btnWsWait" hidden>Keep waiting</button>
+      <button class="iconbtn" id="btnWsCancel" hidden>Cancel</button>
+      <button class="iconbtn" id="btnWsStart" hidden>Start again</button>
+      <label title="Run the boot as fast as this browser can, sound off, up to the desktop. A key or a click returns to real speed."><input type="checkbox" id="wsFast"> Fast start</label>
+    </div>
   </div>
 
   <div id="play">
@@ -477,6 +495,21 @@
     </fieldset>
 
     <fieldset>
+      <legend>Keyboard processor</legend>
+      <div class="row">
+        <select id="ikbdSel" title="Simulated: NeoST imitates the keyboard's commands (works everywhere). Real HD6301: runs the 4 KB ROM of the keyboard processor, which you must supply (Atari's, not included). The keyboard restarts.">
+          <option value="hle">Keyboard: simulated</option>
+          <option value="lle">Keyboard: real HD6301 (your ROM)</option>
+        </select>
+        <label class="file" for="fileIkbdRom" title="Pick the 4 KB ROM image of the Atari ST keyboard processor (HD6301V1). It stays in this browser: nothing is uploaded.">Keyboard ROM…</label>
+        <input type="file" id="fileIkbdRom" accept=".rom,.bin,.img">
+        <label style="font-size:0.78rem" title="Keep the keyboard ROM in this browser and use it again at the next visit. Untick it to erase it.">
+          <input type="checkbox" id="ikbdKeep"> Remember the ROM in this browser</label>
+      </div>
+      <div class="keyhint" id="ikbdInfo">The keyboard ROM is Atari's and is not included: drop your own 4 KB image here, or pick it with Keyboard ROM….</div>
+    </fieldset>
+
+    <fieldset>
       <legend>Floppies</legend>
       <div class="row">
         <select id="diskSel" aria-label="Bundled floppy image"></select>
@@ -489,7 +522,13 @@
         <label class="file" for="fileInsertB">Load file into B:…</label>
         <input type="file" id="fileInsertB" accept=".st,.msa,.dim,.stt,.stx,.ipf,.ctr">
         <button id="btnMount" class="primary" title="Restart with the floppy currently in drive A:">Boot from A:</button>
-        <button id="btnDownloadA" disabled title="Save the floppy in drive A: to your computer, with everything the ST wrote to it. Writes only live in this page: they are lost when it is closed or reloaded.">⤓ Download A:</button>
+        <button id="btnDownloadA" disabled title="Save the floppy in drive A: to your computer, with everything the ST wrote to it. Unless Keep my floppies in this browser is ticked, writes only live in this page: they are lost when it is closed or reloaded.">⤓ Download A:</button>
+      </div>
+      <div class="row" id="fdKeepRow" hidden style="margin-top:0.45rem">
+        <label style="font-size:0.78rem" title="Save the floppies you load or drop, with everything the ST writes to them, in this browser, and put them back in A: and B: at the next visit. Nothing is uploaded. Untick it on a shared computer: this also erases what this browser kept.">
+          <input type="checkbox" id="fdKeep"> Keep my floppies in this browser</label>
+        <button id="btnFdForget" disabled title="Eject the selected floppy of yours (if it is in A: or B:) and erase it from this page and from this browser">Forget this floppy</button>
+        <span id="fdKeepInfo" style="font-size:0.78rem;color:var(--muted)"></span>
       </div>
     </fieldset>
 
@@ -607,9 +646,9 @@
       <li><b>Touch screens</b>: pick <b>Mouse</b>, <b>Joystick</b> or <b>Keyboard</b> in the bar under the screen — one at a time (the choice is remembered), and the controls sit below the picture, never on it. <b>Mouse</b> (the default on phones and tablets): drag on the picture or on the touchpad to move, tap to click, tap with two fingers for a right click; hold <b>L</b> or <b>R</b> to keep a button down (dragging in GEM). <b>Joystick</b>: put your left thumb anywhere in the left area and slide (eight directions; the pad comes under your thumb); <b>FIRE</b> and <b>2</b> on the right, both pressed when your thumb sits between them, and <b>SPACE</b> above. FIRE is the fire button of the port picked in <b>More settings → Joystick &amp; touch</b>; <b>2</b> is the ST's other button line: the left mouse button (port 0 fire) when the joystick is on port 1, the right mouse button (port 1 fire) when it is on port 0. <b>Keyboard</b>: Atari ST keys sent as they are; <b>Shift</b>, <b>Ctrl</b> and <b>Alt</b> stay down until the next key (tap again to release). On a narrow screen it has two layers: <b>Fn</b> shows F1–F10, Help, Undo, Tab, the arrows and the punctuation, <b>ABC</b> comes back. Letters are labelled for the TOS language (AZERTY under a French TOS, QWERTZ under a German one). <b>⛶ Full screen</b> gives the picture the whole width in portrait, and the whole height in landscape with the controls on both sides; turn the phone at any time, and <b>✕</b> leaves. On a touch device, the floppy file pickers in <b>More settings → Floppies</b> and the <b>Open state / TOS…</b> button replace dropping a file.</li>
       <li><b>Screenshot</b>: saves what the screen shows — the cropped picture when Auto zoom is on — as a PNG, low resolution pixels doubled to keep the screen's shape.</li>
       <li><b>Drag and drop</b>: drop a <code>.st</code> / <code>.msa</code> / <code>.dim</code> / <code>.stt</code> / <code>.stx</code> / <code>.ipf</code> image onto the screen to <b>insert</b> it in A: without a reset — that is how you swap to "disk 2" mid-game. Hold <kbd>Shift</kbd> while dropping to mount it <b>and reboot</b>.</li>
-      <li><b>Your floppies live in this page only</b>: what the ST writes to them (saved games…) is lost when the page is closed or reloaded. <b>⤓ Download A:</b> saves the floppy in A: with its writes (for <code>.stx</code>/<code>.ipf</code>, which are never rewritten, it saves the <code>.wd1772</code> file that holds the writes — Hatari reads it too).</li>
+      <li><b>Your floppies</b>: with <b>Keep my floppies in this browser</b> ticked (the default), the floppies you load or drop, and what the ST writes to them (saved games…), are saved in this browser and come back in A: and B: at the next visit. Nothing is uploaded. <b>Forget this floppy</b> ejects the one selected in the list and erases it; unticking the box erases them all (do it on a shared computer). The browser may refuse the storage (full, private window): the page then says so. <b>⤓ Download A:</b> saves the floppy in A: with its writes (for <code>.stx</code>/<code>.ipf</code>, which are never rewritten, it saves the <code>.wd1772</code> file that holds the writes — Hatari reads it too).</li>
       <li><b>Hard disk (GEMDOS)</b>: <b>Folder as C:…</b> and <b>Folder as D:…</b> copy a folder of your computer into the page and show it to the ST as a hard disk — tools on C:, your work on D:, for example. <b>Empty D:</b> gives a blank D:. <b>Start at boot</b> names a program the desktop launches at each boot (<code>C:\DEVPAC\DEVPAC.PRG</code>). Each change reboots the ST. Nothing is uploaded. With <b>Keep C:/D: in this browser</b> ticked, the drives and the Start at boot program are saved in this browser and come back at the next visit; untick it on a shared computer, which also erases them. <b>⤓ Download C:/D: (.zip)</b> saves them, with what the ST wrote, as a file of your own; <b>Load .zip…</b> brings such an archive back. A teacher can also give a link that sets everything up: <code>index.html?machine=st&amp;mem=1m&amp;mono=1&amp;hd=course.zip&amp;boot=C:\DEVPAC\DEVPAC.PRG</code> loads <code>course.zip</code> (served next to the page, with <code>C/</code> and <code>D/</code> folders) and starts the program. If this browser kept a drive that the archive also fills, the page asks which copy to use. Pages that embed NeoST can do the same from JavaScript (README, "GEMDOS drives for pages embedding NeoST").</li>
-      <li><b>NeoST Workstation 800x600 Ocean</b> boots FreeMiNT, XaAES and TeraDesk on a temporary disk. No files are uploaded.</li>
+      <li><b>NeoST Workstation 800x600 Ocean</b> boots FreeMiNT, XaAES and TeraDesk on a temporary disk. No files are uploaded. The bar under the screen shows the boot steps; with <b>Fast start</b> ticked (the default) the boot runs as fast as the browser can, sound off, up to the desktop, and a key or a click returns to real speed. <b>Shut down Workstation</b> asks XaAES to halt the system (Ctrl+Alt+H, then OK), and <b>Start again</b> powers it back on. Closing or reloading the tab cannot wait for FreeMiNT: the browser only asks, and the disk of this page starts afresh at the next visit anyway.</li>
       <li><b>Model</b>: the Atari as it was sold — 520 ST, 1040 ST, Mega ST, 520 STE, 1040 STE, Mega STE, TT030, Falcon 030, Falcon030 + DFB1 (50 MHz, 64 MB of local RAM), and Falcon 040: a Falcon030 with a generic 68040 at 32 MHz and 64 MB of fast RAM. Each model sets the machine, the RAM, the processor and the monitor it came with, and reloads the page (<code>?profile=falcon040</code> in a link does the same). Choosing a different machine under <b>More settings → Machine</b> restarts it with the ROM for that machine.</li>
       <li><b>Machine &amp; RAM</b>: fixed when the machine is built → changing them reloads the page (URL parameters <code>?machine=</code> and <code>?mem=</code>, shareable). The TT030 and the Falcon030 start on EmuTOS 512 KB, and the Falcon030 has a monitor choice (<code>?monitor=vga|rgb|tv</code>; monochrome is the Screen button). You are asked first when a floppy of yours is in use.</li>
       <li><b>Sound</b>: the first click or key press anywhere on the page unlocks audio, including the built-in General MIDI synth. Its sound bank (6 MB) downloads the first time a program sends MIDI: notes played before it arrives are not heard.</li>
@@ -663,6 +702,7 @@
     var session = { live: false, userDisk: false, userRom: false, userHd: false, leaving: false };
     window.addEventListener('beforeunload', function (e) {
       if (typeof hdSave === 'function') hdSave();
+      if (typeof fdSave === 'function') fdSave();
       if (session.leaving || !(session.live || session.userDisk || session.userRom || session.userHd)) return;
       e.preventDefault();
       e.returnValue = '';                 // requis par Chrome et Safari
@@ -672,20 +712,213 @@
     // Une ROM déposée vit aussi dans MEMFS seulement (session.userRom) : on prévient.
     function confirmReload(what) {
       var lost = [];
-      if (session.userDisk) lost.push('the floppies you dropped, and everything the ST wrote to them');
+      var diskLost = session.userDisk && !fdKeepSaved();
+      if (diskLost) lost.push('the floppies you dropped, and everything the ST wrote to them');
       if (session.userRom)  lost.push('the TOS image you dropped (drop it again after the reload)');
       if (session.userHd && !hdKeepSaved())
         lost.push('the C:/D: hard disk folders, and everything the ST wrote to them');
       if (lost.length &&
           !window.confirm('Changing the ' + what + ' reloads the page: ' + lost.join(', and ') +
                           ' will be gone.\n\n' +
-                          (session.userDisk ? 'Use "Download A:" first to keep the floppy. ' : '') +
+                          (diskLost ? 'Use "Download A:" first to keep the floppy. ' : '') +
                           (session.userHd && !hdKeepSaved() ? 'Use "Download C:/D:" first to keep the hard disk. ' : '') +
                           'Reload anyway?'))
         return false;
       session.leaving = true;
       return true;
     }
+    // ===== Vrai processeur du clavier (HD6301) =====================================
+    // La ROM du clavier est celle d'Atari : jamais livrée avec la page. L'utilisateur donne
+    // SON fichier (sélecteur, ou dépôt d'un fichier de 4 Ko sur l'écran) ; le cœur le
+    // reconnaît comme le bureau (taille et CRC-32, Ikbd::isMcuRom) ou le refuse, et le
+    // clavier simulé reste alors en place. Gardé dans localStorage (neost.ikbdRom, base64)
+    // seulement si la case « Remember » est cochée ; neost.ikbdMode = lle | hle.
+    var ikbd = { rom: null, name: '' };
+    function ikbdInfo(text) { document.getElementById('ikbdInfo').textContent = text; }
+    function ikbdShowMode() {
+      var lle = ready && Module.ccall('neost_ikbd_lle', 'number', [], []) === 1;
+      document.getElementById('ikbdSel').value = lle ? 'lle' : 'hle';
+      return lle;
+    }
+    function ikbdB64(bytes) {
+      var s = '';
+      for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+      return btoa(s);
+    }
+    function ikbdFromB64(text) {
+      var s = atob(text), a = new Uint8Array(s.length);
+      for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+      return a;
+    }
+    // Essaie la ROM sur le cœur. Rend true si le vrai processeur tourne.
+    function ikbdApply(bytes, name, quiet) {
+      if (!ready) return false;
+      var path = '/tmp/ikbd-user.rom';
+      var ok = false;
+      try {
+        try { Module.FS.mkdir('/tmp'); } catch (e) {}
+        Module.FS.writeFile(path, bytes);
+        ok = Module.ccall('neost_set_ikbd_rom', 'number', ['string'], [path]) === 1;
+      } catch (e) { console.warn('[web] keyboard ROM:', e); }
+      finally { try { Module.FS.unlink(path); } catch (e) {} }
+      if (!ok) {
+        ikbdInfo('Refused: ' + name + ' (' + bytes.length + ' bytes) is not the 4 KB HD6301V1 keyboard ROM of the Atari ST. ' +
+                 'The simulated keyboard stays.');
+        if (!quiet) Module.setStatus('Keyboard ROM refused: ' + name + ' — simulated keyboard kept.');
+        ikbdShowMode();
+        return false;
+      }
+      ikbd.rom = bytes; ikbd.name = name;
+      try { localStorage.setItem('neost.ikbdMode', 'lle'); } catch (e) {}
+      if (document.getElementById('ikbdKeep').checked) ikbdRemember();
+      ikbdInfo('Real HD6301 keyboard processor running from ' + name +
+               (document.getElementById('ikbdKeep').checked ? ', kept in this browser.' : ' (this page only).'));
+      if (!quiet) setStatusOk('Keyboard: real HD6301 processor (' + name + '). The keyboard restarted.');
+      document.getElementById('ikbdSel').value = 'lle';
+      return true;
+    }
+    function ikbdRemember() {
+      if (!ikbd.rom) return;
+      try {
+        localStorage.setItem('neost.ikbdRom', ikbdB64(ikbd.rom));
+        localStorage.setItem('neost.ikbdName', ikbd.name);
+      } catch (e) {
+        keepRefused(e, 'the keyboard ROM', 'It is used in this page only.', ikbdInfo);
+      }
+    }
+    function ikbdForget() {
+      ['neost.ikbdRom', 'neost.ikbdName'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+    }
+    function ikbdUseSimulated(why) {
+      if (ready) Module.ccall('neost_remove_ikbd_rom', null, [], []);
+      try { localStorage.setItem('neost.ikbdMode', 'hle'); } catch (e) {}
+      document.getElementById('ikbdSel').value = 'hle';
+      ikbdInfo(why || 'Simulated keyboard.');
+    }
+    function loadIkbdRomFile(file) {
+      if (!file || !ready) return;
+      if (file.size > 64 * 1024) {
+        ikbdInfo('Refused: ' + file.name + ' is too large for the keyboard ROM (4 KB). The simulated keyboard stays.');
+        return;
+      }
+      readLocalFile(file, function (data) { ikbdApply(data, file.name); });
+    }
+    // Au démarrage de la page : la ROM gardée, si le vrai processeur était choisi.
+    function ikbdRestore() {
+      var mode = 'hle', saved = null, name = '';
+      try {
+        mode = localStorage.getItem('neost.ikbdMode') || 'hle';
+        saved = localStorage.getItem('neost.ikbdRom');
+        name = localStorage.getItem('neost.ikbdName') || 'the keyboard ROM';
+      } catch (e) {}
+      document.getElementById('ikbdKeep').checked = !!saved;
+      if (mode !== 'lle') return;
+      if (!saved) { ikbdUseSimulated('Simulated keyboard: the real one needs your ROM again (Keyboard ROM…).'); return; }
+      var bytes = null;
+      try { bytes = ikbdFromB64(saved); } catch (e) {}
+      if (!bytes || !ikbdApply(bytes, name, true)) {
+        ikbdForget();
+        ikbdUseSimulated('Simulated keyboard: the ROM kept in this browser was not usable and has been erased.');
+      }
+    }
+    (function () {
+      document.getElementById('ikbdSel').addEventListener('change', function () {
+        if (this.value === 'hle') ikbdUseSimulated('Simulated keyboard. The keyboard restarted.');
+        else if (ikbd.rom) ikbdApply(ikbd.rom, ikbd.name);
+        else {
+          this.value = 'hle';
+          ikbdInfo('Pick your keyboard ROM first (Keyboard ROM…): 4 KB, HD6301V1. The simulated keyboard stays.');
+          document.getElementById('fileIkbdRom').click();
+        }
+        focusScreen();
+      });
+      document.getElementById('ikbdKeep').addEventListener('change', function () {
+        if (this.checked) ikbdRemember(); else ikbdForget();
+        focusScreen();
+      });
+    })();
+
+    // ===== NeoST Workstation : progression du démarrage et arrêt propre ===========
+    // Le cœur suit le démarrage et l'arrêt (src/WorkstationBoot.hpp, commun au bureau) et
+    // prévient la page à chaque changement (window.neostWsState). Démarrage accéléré : choix
+    // « Fast start » (neost.wsFastBoot, oui par défaut). Fermer ou recharger l'onglet ne peut
+    // PAS attendre l'arrêt de FreeMiNT (beforeunload ne fait que demander) : le disque Ocean
+    // de la page est perdu au rechargement de toute façon, l'arrêt sert à finir proprement.
+    var ws = { state: null };
+    var WS_STEPS = ['', 'Starting EmuTOS', 'Loading FreeMiNT', 'Starting XaAES', 'Opening the desktop'];
+    function wsShow(id, on) { document.getElementById(id).hidden = !on; }
+    window.neostWsState = function (st) {
+      var prev = ws.state;
+      ws.state = st;
+      document.getElementById('wsBar').hidden = false;
+      var text = '', hint = '', P = st.shutdown;   // Phase : 0 Idle, 1 Keys, 2 Alert, 3 Confirm, 4 Waiting, 5 NoAlert, 6 NoAnswer
+      var booting = st.step > 0, shutting = P >= 1 && P <= 4, stuck = P === 5 || P === 6;
+      if (st.poweredOff) {
+        text = 'NeoST Workstation is shut down';
+        hint = st.clean ? 'FreeMiNT has finished and written its disk (in this page: a reload still starts from the original disk).'
+                        : 'FreeMiNT powered the machine off.';
+      } else if (shutting) {
+        text = 'Shutting down NeoST Workstation...';
+        hint = P === 4 ? 'FreeMiNT is closing its programs and writing its disk.' : 'Asking XaAES to halt the system.';
+      } else if (stuck) {
+        text = 'Workstation did not shut down';
+        hint = P === 5 ? 'XaAES did not show its Halt System question: look at the Atari screen, another dialog may be open.'
+                       : 'FreeMiNT has not finished after 30 seconds: a program may be waiting for an answer on the Atari screen.';
+      } else if (booting) {
+        text = 'Starting NeoST Workstation... ' + WS_STEPS[st.step] + ' (' + st.step + '/' + st.steps + ')';
+        hint = st.fast ? 'Fast start, sound off. A key or a click returns to real speed.'
+                       : 'The desktop appears in about half a minute.';
+      } else if (st.stage === 'ready') {
+        text = 'NeoST Workstation is ready';
+        hint = 'Before you close this tab, use Shut down Workstation.';
+      } else if (st.stage === 'no desktop seen') {
+        text = 'NeoST Workstation: no desktop seen';
+        hint = 'Real speed. Look at the Atari screen.';
+      }
+      document.getElementById('wsText').textContent = text;
+      document.getElementById('wsHint').textContent = hint;
+      var bar = document.getElementById('wsProgress');
+      bar.hidden = !booting || st.poweredOff;
+      bar.max = st.steps; bar.value = st.step;
+      var sd = document.getElementById('btnWsShutdown');
+      sd.hidden = st.poweredOff;
+      sd.disabled = !st.xaaes || shutting || stuck;
+      sd.title = st.xaaes ? sd.title.replace(/^Available once XaAES has started\. /, '')
+                          : 'Available once XaAES has started. ' + sd.title.replace(/^Available once XaAES has started\. /, '');
+      wsShow('btnWsRetry', P === 5);
+      wsShow('btnWsWait', P === 6);
+      wsShow('btnWsCancel', stuck);
+      wsShow('btnWsStart', st.poweredOff);
+      if (!prev || prev.step !== st.step || prev.shutdown !== st.shutdown || prev.poweredOff !== st.poweredOff)
+        console.log('[web] workstation: ' + (text || st.stage) + (hint ? ' — ' + hint : ''));
+    };
+    (function () {
+      var box = document.getElementById('wsFast');
+      try { box.checked = localStorage.getItem('neost.wsFastBoot') !== '0'; } catch (e) { box.checked = true; }
+      // Le cœur relit neost.wsFastBoot dans main(), avant la première trame.
+      box.addEventListener('change', function () {
+        try { localStorage.setItem('neost.wsFastBoot', box.checked ? '1' : '0'); } catch (e) {}
+        if (ready) Module.ccall('neost_ws_set_fast', null, ['number'], [box.checked ? 1 : 0]);
+        focusScreen();
+      });
+      document.getElementById('btnWsShutdown').addEventListener('click', function () {
+        if (!ready) return;
+        var r = Module.ccall('neost_ws_shutdown', 'number', [], []);
+        if (r === 0) Module.setStatus('The Workstation is still starting. Shut it down once its desktop is up.');
+        focusScreen();
+      });
+      [['btnWsCancel', 0], ['btnWsRetry', 1], ['btnWsWait', 2]].forEach(function (b) {
+        document.getElementById(b[0]).addEventListener('click', function () {
+          if (ready) Module.ccall('neost_ws_shutdown_answer', null, ['number'], [b[1]]);
+          focusScreen();
+        });
+      });
+      document.getElementById('btnWsStart').addEventListener('click', function () {
+        if (ready) Module.ccall('neost_ws_restart', null, [], []);
+        focusScreen();
+      });
+    })();
+
     var monoOn = false;
     var joyOn = false;
     var zoomOn = true;    // doit refléter g_autoZoom de main_web.cpp (ON par défaut)
@@ -1129,18 +1362,29 @@
     // ne reprennent pas la main après lui (leur copie est plus ancienne que la sienne).
     // Sans Web Locks (navigateur ancien) : comme avant.
     var HD_KEEP_OTHER = 'Another NeoST tab keeps C:/D: in this browser: what the ST writes here is not kept.';
-    if (hdKeep.usable && navigator.locks) {
-      hdKeep.owner = false;
-      navigator.locks.request('neost-hdkeep', { ifAvailable: true }, function (lock) {
-        if (!lock) {
-          hdKeep.other = true;
-          hdKeepInfo(HD_KEEP_OTHER);
-          return;
-        }
-        hdKeep.owner = true;
-        return new Promise(function () {});     // tenu jusqu'à la fermeture de la page
-      }).catch(function (err) { console.warn('[web] Web Locks:', err); hdKeep.owner = true; });
+    // Verrou d'une base gardée. La page que l'on recharge peut le tenir encore un instant
+    // pendant qu'elle part (mesuré dans Chrome sans écran, 2026-12-19 : la page suivante
+    // voyait « un autre onglet » et ne gardait plus rien) : nouvel essai toutes les 200 ms
+    // pendant 2 s, puis seulement « un autre onglet ».
+    function keepLock(name, state, onOther) {
+      if (!navigator.locks) return;
+      state.owner = false;
+      var tries = 0;
+      (function attempt() {
+        navigator.locks.request(name, { ifAvailable: true }, function (lock) {
+          if (!lock) {
+            if (++tries < 10) { setTimeout(attempt, 200); return; }
+            state.other = true;
+            onOther();
+            return;
+          }
+          state.owner = true;
+          if (tries) console.log('[web] ' + name + ' lock taken after ' + tries * 200 + ' ms');
+          return new Promise(function () {});     // tenu jusqu'à la fermeture de la page
+        }).catch(function (err) { console.warn('[web] Web Locks:', err); state.owner = true; });
+      })();
     }
+    if (hdKeep.usable) keepLock('neost-hdkeep', hdKeep, function () { hdKeepInfo(HD_KEEP_OTHER); });
     // IDBFS exporté par le module (EXPORTED_RUNTIME_METHODS) ; FS.filesystems avant
     // Emscripten 6.0.13, qui l'a retiré : la CI en 7.0.0 ne gardait rien, sans erreur visible.
     function idbfs() { return Module.IDBFS || (Module.FS.filesystems && Module.FS.filesystems.IDBFS); }
@@ -1159,7 +1403,9 @@
       }
       if (!hdKeep.on) return;
       Module.addRunDependency('hdkeep');
-      FS.syncfs(true, function (err) {
+      // Relecture de CETTE base seulement : FS.syncfs relirait aussi celle des disquettes
+      // (/uploads), qui a son propre choix.
+      idbfs().syncfs(FS.lookupPath(HD_KEEP_MOUNT).node.mount, true, function (err) {
         if (err) {
           console.warn('[web] Cannot read the drives kept in this browser:', err);
           hdKeep.failed = true;
@@ -1179,6 +1425,178 @@
         Module.removeRunDependency('hdkeep');
       });
     });
+
+    // ===== Disquettes de l'utilisateur gardées dans le navigateur (IndexedDB) =====
+    // Même mécanique que C:/D: : IDBFS monté sur /uploads lui-même (base « /uploads »,
+    // distincte de celle de /keep). Les chemins des disquettes ne changent donc pas : états
+    // sauvés, résolution des médias (main_web.cpp, setMediaPathResolver), compagnons
+    // .wd1772 des .stx. Le cœur récrit chaque secteur écrit dans le fichier monté
+    // (Fdc::writeBack) ; la page recopie les changements dans la base toutes les 2 s, et
+    // quand l'onglet est caché ou fermé. Ce qui était dans A: et B: (neost.floppyA/B) et le
+    // nom d'origine des fichiers (neost.floppyNames) restent dans localStorage. Choix :
+    // neost.fdKeep, oui par défaut. Ni les démos ni Ocean (comme C:/D:). Rien ne quitte
+    // le navigateur.
+    var FD_MOUNT = '/uploads';
+    var fdKeep = { usable: !demo && !ocean && typeof indexedDB !== 'undefined',
+                   on: false, failed: false, owner: true, other: false, restored: [],
+                   bootA: '', bootB: '', names: {} };
+    var fdSync = { busy: false, again: false, stamp: null, warned: false, ctimes: {} };
+    try { fdKeep.on = fdKeep.usable && localStorage.getItem('neost.fdKeep') !== '0'; }
+    catch (e) { fdKeep.on = fdKeep.usable; }
+    var FD_KEEP_OTHER = 'Another NeoST tab keeps the floppies in this browser: what the ST writes here is not kept.';
+    if (fdKeep.usable) keepLock('neost-fdkeep', fdKeep, function () { fdKeepInfo(FD_KEEP_OTHER); });
+    if (fdKeep.usable) (Module.preRun = Module.preRun || []).push(function () {
+      var FS = Module.FS;
+      try {
+        if (!idbfs()) throw new Error('IDBFS not linked');
+        FS.mkdir(FD_MOUNT);
+        FS.mount(idbfs(), {}, FD_MOUNT);
+      } catch (err) {
+        // /uploads reste un dossier de la page : les disquettes marchent, sans être gardées.
+        console.warn('[web] IDBFS unavailable for the floppies:', err);
+        fdKeep.failed = true;
+        fdKeepUnavailable();
+        return;
+      }
+      if (!fdKeep.on) return;
+      Module.addRunDependency('fdkeep');
+      idbfs().syncfs(FS.lookupPath(FD_MOUNT).node.mount, true, function (err) {
+        if (err) {
+          console.warn('[web] Cannot read the floppies kept in this browser:', err);
+          fdKeep.failed = true;
+          fdKeepUnavailable();
+        } else {
+          fdKeep.restored = fdList();
+          fdSync.stamp = fsSignature(FD_MOUNT);
+          try {
+            idbfs().getLocalSet(FS.lookupPath(FD_MOUNT).node.mount, function (e, local) {
+              if (!e) fdSync.ctimes = hdCtimes(local);
+            });
+          } catch (e) {}
+          // Lus AVANT main() : le cœur annonce sa disquette de départ dès son lancement
+          // (neostOnDriveA), ce qui ne doit pas effacer ce que la visite précédente a laissé.
+          try {
+            fdKeep.names = JSON.parse(localStorage.getItem('neost.floppyNames') || '{}') || {};
+            var a = localStorage.getItem('neost.floppyA') || '', b = localStorage.getItem('neost.floppyB') || '';
+            fdKeep.bootA = fdKeep.restored.indexOf(a) >= 0 ? a : '';
+            fdKeep.bootB = fdKeep.restored.indexOf(b) >= 0 ? b : '';
+          } catch (e) {}
+          // A: remonté avant la première trame : la machine attend (neostOnReady la libère).
+          if (fdKeep.bootA) Module.neostBootPending = true;
+        }
+        Module.removeRunDependency('fdkeep');
+      });
+    });
+    // Disquettes présentes sous /uploads (sans les compagnons .wd1772).
+    function fdList() {
+      try {
+        return Module.FS.readdir(FD_MOUNT).filter(function (n) {
+          return floppyExtension.test(n);
+        }).sort().map(function (n) { return FD_MOUNT + '/' + n; });
+      } catch (e) { return []; }
+    }
+    function fdKeepActive() { return fdKeep.usable && fdKeep.on && !fdKeep.failed && fdKeep.owner; }
+    function fdKeepSaved() { return fdKeepActive() && !fdSync.busy && fsSignature(FD_MOUNT) === fdSync.stamp; }
+    function fdKeepInfo(text) { var el = document.getElementById('fdKeepInfo'); if (el) el.textContent = text; }
+    function fdKeepUnavailable() {
+      var box = document.getElementById('fdKeep');
+      if (box) box.disabled = true;
+      fdKeepInfo('This browser cannot keep them (storage unavailable): use ⤓ Download A:.');
+    }
+    // Disque plein ou refusé : le message dit lequel, avec l'espace que le navigateur annonce.
+    function keepRefused(err, what, fallback, show) {
+      var full = err && (err.name === 'QuotaExceededError' || /quota/i.test(String(err)));
+      var text = 'Not saved: ' + (full ? 'the storage this browser gives to this page is full'
+                                       : 'the browser refused the storage (blocked or private window)') +
+                 '. ' + fallback;
+      show(text);
+      if (full && navigator.storage && navigator.storage.estimate)
+        navigator.storage.estimate().then(function (e) {
+          if (e && e.quota) show(text + ' (' + Math.round((e.usage || 0) / 1048576) + ' of ' +
+                                 Math.round(e.quota / 1048576) + ' MB used)');
+        }).catch(function () {});
+      console.warn('[web] Cannot keep ' + what + ' in this browser:', err);
+    }
+    // Ce qui est dans A: et B:, et les noms d'origine : relus à la visite suivante.
+    function fdRemember() {
+      if (!ready || !fdKeepActive()) return;
+      try {
+        var b = fdKeep.driveB || '';
+        if (/^\/uploads\//.test(driveA)) localStorage.setItem('neost.floppyA', driveA);
+        else localStorage.removeItem('neost.floppyA');
+        if (/^\/uploads\//.test(b)) localStorage.setItem('neost.floppyB', b);
+        else localStorage.removeItem('neost.floppyB');
+        var names = {};
+        fdList().forEach(function (p) { if (uploadNames[p]) names[p] = uploadNames[p]; });
+        localStorage.setItem('neost.floppyNames', JSON.stringify(names));
+      } catch (e) {}
+    }
+    function fdSave(force) {
+      if (!ready || !fdKeepActive()) return;
+      fdRemember();
+      if (fdSync.busy) { fdSync.again = true; return; }
+      var sig = fsSignature(FD_MOUNT);
+      if (!force && sig === fdSync.stamp) return;
+      fdSync.busy = true;
+      keepSyncOut(FD_MOUNT, fdSync, function (err) {
+        fdSync.busy = false;
+        if (err) {
+          if (!fdSync.warned) {
+            fdSync.warned = true;
+            keepRefused(err, 'the floppies', 'Use ⤓ Download A:.', fdKeepInfo);
+          }
+        } else {
+          fdSync.stamp = sig;
+          if (fdSync.warned) { fdSync.warned = false; fdKeepInfo(''); }
+        }
+        if (fdSync.again) { fdSync.again = false; fdSave(); }
+      });
+    }
+    // Efface la base des disquettes : la page garde les siennes, la prochaine visite non.
+    function fdForgetAll() {
+      if (fdKeep.on) return;                    // case recochée avant que l'effacement ne passe
+      if (fdSync.busy) { setTimeout(fdForgetAll, 100); return; }
+      ['neost.floppyA', 'neost.floppyB', 'neost.floppyNames'].forEach(function (k) {
+        try { localStorage.removeItem(k); } catch (e) {}
+      });
+      var IDBFS = idbfs(), store = IDBFS.DB_STORE_NAME || 'FILE_DATA';
+      function failed(err) {
+        console.warn('[web] Cannot erase the kept floppies:', err);
+        fdKeepInfo('Could not erase them from this browser: clear this site\'s data in the browser settings.');
+      }
+      try {
+        IDBFS.getDB(FD_MOUNT, function (err, db) {
+          if (err) { failed(err); return; }
+          try {
+            var tx = db.transaction([store], 'readwrite');
+            tx.objectStore(store).clear();
+            tx.oncomplete = function () {
+              fdSync.stamp = null;
+              if (!fdKeep.on) fdKeepInfo('Erased from this browser.');
+            };
+            tx.onerror = function () { failed(tx.error); };
+          } catch (e) { failed(e); }
+        });
+      } catch (e) { failed(e); }
+    }
+    // Remet les disquettes gardées dans la liste, puis dans A: (avant la première trame :
+    // la machine démarre dessus, comme à la visite précédente) et dans B:.
+    function fdRestore() {
+      if (!fdKeep.restored.length) return;
+      Object.keys(fdKeep.names).forEach(function (p) { uploadNames[p] = fdKeep.names[p]; });
+      fdKeep.restored.forEach(listUploadedDisk);
+      var back = [];
+      if (fdKeep.bootA && callMount(fdKeep.bootA, true)) back.push('A: ' + (uploadNames[fdKeep.bootA] || fdKeep.bootA.split('/').pop()));
+      if (fdKeep.bootB && callMountB(fdKeep.bootB)) {
+        fdKeep.driveB = fdKeep.bootB;
+        back.push('B: ' + (uploadNames[fdKeep.bootB] || fdKeep.bootB.split('/').pop()));
+      }
+      var n = fdKeep.restored.length;
+      var text = (back.length ? 'Back in ' + back.join(', ') + '. ' : '') +
+                 n + ' floppy image' + (n > 1 ? 's' : '') + ' of yours restored from this browser.';
+      if (!fdKeep.other) fdKeepInfo(text);
+      setStatusOk(text);
+    }
 
     // JSPI (JavaScript Promise Integration) : un blit HOG de plusieurs secondes rend
     // la main à chaque trame au lieu de figer l'onglet (cf. src/web/main_web.cpp,
@@ -1351,6 +1769,9 @@
       if (window.neostApplyJoyDeadzone) neostApplyJoyDeadzone();   // zone morte du curseur
       initDongles();     // page Dongles : peuple les listes, rebranche le choix gardé
       if (window.neostKbdRelabel) neostKbdRelabel();   // clavier à l'écran : pays du TOS
+      ikbdRestore();     // vrai processeur du clavier, si choisi et gardé
+      fdRestore();       // disquettes gardées : liste, puis A: et B: avant la première trame
+      fdForgetButton();
       hdFromUrl().finally(function () { Module.neostBootPending = false; });
       neostReadyResolve();
       window.dispatchEvent(new Event('neost-ready'));
@@ -1821,7 +2242,15 @@
                                    [p, reset ? 1 : 0]) === 1;
     }
     function callMountB(p) {
-      return ready && Module.ccall('neost_mount_disk_b', 'number', ['string'], [p]) === 1;
+      var ok = ready && Module.ccall('neost_mount_disk_b', 'number', ['string'], [p]) === 1;
+      if (ok) { fdKeep.driveB = p; fdRemember(); }
+      return ok;
+    }
+    // Éjecte A: (0) ou B: (1) ; le cœur annonce A: vide (neostOnDriveA).
+    function callEject(drive) {
+      if (!ready) return;
+      Module.ccall('neost_eject_disk', null, ['number'], [drive]);
+      if (drive === 1) { fdKeep.driveB = ''; fdRemember(); }
     }
     // Rend true si la ROM est chargée ; false = machine inchangée (ancienne ROM).
     function callLoadTos(p) {
@@ -2020,7 +2449,39 @@
       }, claim('B'));
       focusScreen();
     });
-    document.getElementById('diskSel').addEventListener('change', focusScreen);
+    document.getElementById('diskSel').addEventListener('change', function () { fdForgetButton(); focusScreen(); });
+
+    // « Forget this floppy » : une disquette de l'utilisateur (/uploads) quitte le lecteur,
+    // la page et, à la prochaine écriture de la base, le navigateur.
+    function fdForgetButton() {
+      var b = document.getElementById('btnFdForget');
+      if (b) b.disabled = !/^\/uploads\//.test(document.getElementById('diskSel').value);
+    }
+    function fdForget(path) {
+      if (!ready || !/^\/uploads\//.test(path)) return false;
+      var name = uploadNames[path] || path.split('/').pop();
+      if (!window.confirm('Forget ' + name + '? It leaves its drive and is erased from this page' +
+                          (fdKeepActive() ? ' and from this browser' : '') + ', with everything the ST wrote to it.'))
+        return false;
+      if (driveA === path) callEject(0);
+      if (fdKeep.driveB === path) callEject(1);
+      [path, path.replace(/\.[^.\/]+$/, '') + '.wd1772'].forEach(function (f) {
+        if (/\.(stx|ipf|ctr)$/i.test(path) || f === path)
+          try { if (Module.FS.analyzePath(f).exists) Module.FS.unlink(f); } catch (e) {}
+      });
+      delete uploadNames[path];
+      var sel = document.getElementById('diskSel');
+      Array.prototype.slice.call(sel.options).forEach(function (o) { if (o.value === path) sel.removeChild(o); });
+      fdForgetButton();
+      fdSave(true);
+      session.userDisk = fdList().length > 0;
+      setStatusOk('Forgot ' + name + (fdKeepActive() ? ': erased from this page and this browser.' : '.'));
+      return true;
+    }
+    document.getElementById('btnFdForget').addEventListener('click', function () {
+      fdForget(document.getElementById('diskSel').value);
+      focusScreen();
+    });
 
     // Zoom adaptatif : ON par défaut côté cœur (g_autoZoom), le bouton ne fait que
     // le refléter et permettre de revenir au buffer entier.
@@ -2161,7 +2622,7 @@
       session.userDisk = true;
       var sel = document.getElementById('diskSel');
       if (!Array.prototype.some.call(sel.options, function (o) { return o.value === path; }))
-        sel.add(new Option(path.split('/').pop() + ' (yours)', path));
+        sel.add(new Option((uploadNames[path] || path.split('/').pop()) + ' (yours)', path));
     }
     window.neostOnDriveA = function (p) {
       driveA = p || '';
@@ -2174,6 +2635,7 @@
       }
       var b = document.getElementById('btnDownloadA');
       if (b) b.disabled = !driveA;
+      fdRemember();
     };
 
     // « Download A: » exporte l'image COURANTE du lecteur A, écritures comprises.
@@ -2266,7 +2728,13 @@
             else Module.setStatus('Cannot mount ' + label + ' in drive B.');
           } else mounted = withReset ? mountWithAutoTos(path, label) : insertDiskA(path, label);
           Promise.resolve(mounted).then(function (ok) {
-            if (ok) uploadNames[path] = file.name;
+            if (ok) {
+              uploadNames[path] = file.name;
+              listUploadedDisk(path);
+              document.getElementById('diskSel').value = path;
+              fdForgetButton();
+              fdSave(true);
+            }
             else if (Module.FS.analyzePath(path).exists) Module.FS.unlink(path);
           });
           focusScreen();
@@ -2484,7 +2952,9 @@
     }
     // Empreinte des lecteurs : chemins, tailles et dates. Elle évite une écriture dans la
     // base quand rien n'a bougé, et dit au départ de la page si tout est déjà gardé.
-    function hdSignature() {
+    function hdSignature() { return fsSignature(HD_ROOT); }
+    // Même empreinte pour un dossier gardé quelconque (lecteurs, disquettes).
+    function fsSignature(root) {
       var h = 0x811c9dc5, n = 0, bytes = 0, times = 0;
       function mix(str) {
         for (var i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 0x01000193) >>> 0;
@@ -2503,7 +2973,7 @@
           times = (times + (+st.mtime || 0) + (+st.ctime || 0)) % 4294967296;
         });
       }
-      walk(HD_ROOT);
+      walk(root);
       return n + ':' + bytes + ':' + times + ':' + h;
     }
     var hdSync = { busy: false, again: false, stamp: null, warned: false, ctimes: {} };
@@ -2520,19 +2990,22 @@
     // cf. GemdosHd::gemWrite) : son nouveau contenu n'atteignait jamais la base. Le ctime,
     // que toute écriture avance et qu'utime ne rétablit pas, désigne ces fichiers : leur
     // entrée dans la base est tenue pour absente, et IDBFS les récrit.
-    function hdSyncOut(done) {
+    function hdSyncOut(done) { keepSyncOut(HD_KEEP_MOUNT, hdSync, done); }
+    // Pour un point de montage IDBFS quelconque ; `sync.ctimes` : ctime des fichiers que la
+    // base a reçus (lecteurs C:/D:, disquettes).
+    function keepSyncOut(mountPath, sync, done) {
       var IDBFS = idbfs(), mount;
-      try { mount = Module.FS.lookupPath(HD_KEEP_MOUNT).node.mount; } catch (e) { done(e); return; }
+      try { mount = Module.FS.lookupPath(mountPath).node.mount; } catch (e) { done(e); return; }
       IDBFS.getRemoteSet(mount, function (err, remote) {
         if (err) { done(err); return; }
         IDBFS.getLocalSet(mount, function (err2, local) {
           if (err2) { done(err2); return; }
           var ctimes = hdCtimes(local);
           Object.keys(ctimes).forEach(function (p) {
-            if (p in hdSync.ctimes && hdSync.ctimes[p] !== ctimes[p]) delete remote.entries[p];
+            if (p in sync.ctimes && sync.ctimes[p] !== ctimes[p]) delete remote.entries[p];
           });
           IDBFS.reconcile(local, remote, function (err3) {
-            if (!err3) hdSync.ctimes = ctimes;
+            if (!err3) sync.ctimes = ctimes;
             done(err3);
           });
         });
@@ -2556,10 +3029,9 @@
       hdSyncOut(function (err) {
         hdSync.busy = false;
         if (err) {
-          console.warn('[web] Cannot keep C:/D: in this browser:', err);
           if (!hdSync.warned) {
             hdSync.warned = true;
-            hdKeepInfo('Not saved: the browser refused the storage (full or blocked). Use ⤓ Download C:/D:.');
+            keepRefused(err, 'C:/D:', 'Use ⤓ Download C:/D:.', hdKeepInfo);
           }
         } else {
           hdSync.stamp = sig;
@@ -2622,6 +3094,26 @@
       setInterval(hdSave, 2000);
       document.addEventListener('visibilitychange', function () { if (document.hidden) hdSave(); });
       window.addEventListener('pagehide', function () { hdSave(); });
+    })();
+    (function () {
+      var box = document.getElementById('fdKeep');
+      document.getElementById('fdKeepRow').hidden = false;      // « Forget » sert aussi sans la base
+      document.getElementById('fdKeep').parentNode.hidden = !fdKeep.usable;
+      box.checked = fdKeep.on;
+      box.addEventListener('change', function () {
+        if (!ready) { this.checked = fdKeep.on; return; }
+        fdKeep.on = this.checked;
+        try { localStorage.setItem('neost.fdKeep', fdKeep.on ? '1' : '0'); } catch (e) {}
+        if (fdKeep.on) {
+          fdKeep.failed = false;
+          fdSave(true);
+          fdKeepInfo(fdKeep.other ? FD_KEEP_OTHER : fdList().length ? 'Saved in this browser.' : '');
+        } else fdForgetAll();
+        focusScreen();
+      });
+      setInterval(fdSave, 2000);
+      document.addEventListener('visibilitychange', function () { if (document.hidden) fdSave(); });
+      window.addEventListener('pagehide', function () { fdSave(); });
     })();
     // Programme lancé au boot (champ « Start at boot ») : vide = aucun. Le cœur valide le
     // chemin GEMDOS et garde l'ancien sur refus ; l'effet vient au boot suivant.
@@ -3035,6 +3527,8 @@
       if (!file || !ready) return;
       if (/\.zip$/i.test(file.name)) loadLocalZip(file, {autoStart: true, allowFloppy: true, reset: withReset});
       else if (floppyExtension.test(file.name)) mountLocalFile(file, withReset);
+      // 4 096 octets : la ROM du processeur du clavier, jamais un TOS (≥ 64 Ko).
+      else if (/\.(img|rom|tos|bin)$/i.test(file.name) && file.size === 4096) loadIkbdRomFile(file);
       else if (/\.(img|rom|tos|bin)$/i.test(file.name)) loadLocalRom(file);
       else if (/\.state$/i.test(file.name)) loadLocalState(file);
       else Module.setStatus('Unrecognized file: ' + file.name +
@@ -3185,7 +3679,8 @@
 
     var isTouchDevice = window.matchMedia && matchMedia('(pointer: coarse)').matches;
     if (isTouchDevice) document.documentElement.classList.add('touch');
-    [['fileInsertB', function (f) { mountLocalFile(f, false, true); }],
+    [['fileIkbdRom', loadIkbdRomFile],
+     ['fileInsertB', function (f) { mountLocalFile(f, false, true); }],
      ['fileInsert', function (f) { mountLocalFile(f, false); }],
      ['fileOpen', function (f) { dropLocalFile(f, false); }]].forEach(function (p) {
       document.getElementById(p[0]).addEventListener('change', function () {

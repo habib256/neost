@@ -210,6 +210,35 @@ Bureau :
   `neost.cfg` qui porte déjà une ligne `crt=` garde son réglage ; `--crt-preset off` les coupe
   pour un lancement.
 
+Page web :
+
+- **Les disquettes de l'utilisateur survivent au rechargement** (19 décembre 2026). Une
+  image déposée ou chargée dans A: ou B:, avec tout ce que l'Atari y écrit, est gardée dans
+  le stockage du navigateur (IndexedDB, base propre aux disquettes) et revient dans son
+  lecteur à la visite suivante ; rien n'est envoyé à un serveur. Case **Keep my floppies in
+  this browser** (cochée par défaut ; la décocher efface la base) et bouton **Forget this
+  floppy** (éjecte puis efface celle choisie). Un stockage plein ou refusé est dit dans la
+  page, avec l'espace annoncé par le navigateur. Au passage, le verrou « un seul onglet
+  garde » (disquettes et C:/D:) attend jusqu'à 2 s la page que l'on recharge : Chrome le lui
+  laissait encore 200 ms, et la page rechargée se croyait doublée par un autre onglet. Banc
+  `check_web_jspi.mjs --only fdkeep`.
+- **Workstation dans la page : démarrage accéléré et arrêt propre** (19 décembre 2026). Même
+  suivi que le bureau (`src/WorkstationBoot.hpp`) : étapes sous l'écran (« Starting NeoST
+  Workstation... Loading FreeMiNT (2/4) »), case **Fast start** (son coupé, une touche ou un
+  clic rend le rythme réel), bouton **Shut down Workstation** (Ctrl+Alt+H puis OK dans
+  XaAES), machine éteinte puis **Start again**. La boucle web joue une trame par tâche : sur un
+  Mac chargé, 30 à 35 s → 22 s jusqu'au bureau dans Chrome en trois passes sur quatre (mêmes
+  1774 trames ; la quatrième, hôte saturé, n'a rien gagné). Fermer ou
+  recharger l'onglet ne peut pas attendre l'arrêt : le navigateur demande seulement
+  confirmation. Banc `check_web_jspi.mjs --only wsboot`.
+- **Vrai processeur du clavier dans la page** (19 décembre 2026). Bloc **Keyboard
+  processor** de « More settings » : clavier simulé ou HD6301 réel, avec la ROM que
+  l'utilisateur fournit (sélecteur **Keyboard ROM…** ou dépôt d'un fichier de 4 Ko sur
+  l'écran). Reconnue comme au bureau (taille et CRC-32) ou refusée, le clavier simulé restant
+  alors en place ; gardée dans le navigateur seulement si on le demande. La page ne livre
+  jamais cette ROM, et `tools/stage_web_data.py` refuse de la copier dans `wasm/data/`. Banc
+  `check_web_jspi.mjs --only ikbdrom`.
+
 Cœur libretro :
 
 - **Prêt pour la chaîne de libretro.** `.gitlab-ci.yml` sur les modèles CMake de

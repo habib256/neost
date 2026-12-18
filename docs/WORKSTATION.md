@@ -75,7 +75,7 @@ Sources [C] FreeMiNT 816d5f70 : `xaaes/src.km/k_keybd.c:835-856` (Ctrl+Alt+H), `
 
 **Journal.** Quatre messages des invités sont normaux sur ce profil ; NeoST ajoute sous chacun une ligne `[natfeats] (expected on this profile: …)`, le texte de l'invité restant intact : `NF_CONFIG not available` (EmuTOS), `BOOTSTRAP natfeat not available` (FreeMiNT), `Font directory specified without FreeType support!` (fVDI), `PMMU is requested but not present` (noyau `mintara.prg` sans protection mémoire). Toute autre ligne passe sans commentaire.
 
-**Limites.** Le démarrage accéléré, le bandeau, l'aide et l'arrêt propre existent dans l'application de bureau ; la page web garde son rythme et sa zone de progression. L'arrêt passe par le clavier de XaAES : un bureau occupé par une autre alerte, ou une disposition qui ne place pas O à la touche `$18`, le fait échouer proprement (message, puis choix).
+**Limites.** L'aide à l'arrivée n'existe que dans l'application de bureau ; la page web a le démarrage accéléré, les étapes et l'arrêt propre (§ « Ocean dans le navigateur »). L'arrêt passe par le clavier de XaAES : un bureau occupé par une autre alerte, ou une disposition qui ne place pas O à la touche `$18`, le fait échouer proprement (message, puis choix).
 
 ### Installer et démarrer depuis les sources
 
@@ -119,7 +119,17 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory wasm
 
 Ouvrir [Ocean](http://127.0.0.1:8000/?profile=ws-ocean) ou le choisir dans le menu. Le site et le ZIP Web livrent `ocean.img.gz`, chargé uniquement quand Ocean démarre. Le disque public démarre FreeMiNT, XaAES et TeraDesk avec fVDI en 800 × 600 sur 32 bits. Ouvrir `README.TXT` sur C: pour lire la présentation et retrouver les liens vers leurs sources. Le navigateur travaille sur une copie en mémoire. **Recharger la page efface les modifications.** Les services de partage de l’application native restent désactivés et le Web tourne à la cadence de la machine choisie. Les sources du disque et le correctif fVDI accompagnent le paquet dans `ocean-sources/`.
 
-Le banc `node tools/check_web_jspi.mjs --only ocean,profiles` vérifie le sélecteur et le fond de bureau jusqu’à la dernière ligne avec le paquet local.
+**Démarrage accéléré et arrêt dans la page** (2026-12-19). Même suivi que le bureau (`src/WorkstationBoot.hpp`, commun aux frontends), branché dans `src/web/main_web.cpp` ; la page affiche sous l’écran « Starting NeoST Workstation... Loading FreeMiNT (2/4) » avec une barre d’étapes, puis « NeoST Workstation is ready ». Case **Fast start** (`neost.wsFastBoot` de `localStorage`, cochée par défaut, relue par le cœur avant la première trame). La boucle web ne joue qu’une trame par tâche (`FramePacer::runStep`, [PERFORMANCE § 10](PERFORMANCE.md#10-neost-workstation--la-ram-rapide-du-68040-2026-12-18)) : en accéléré, chaque trame est due et les tâches s’enchaînent par `MessageChannel` sans attendre l’horloge, avec une garde de 100 ms sans tour `requestAnimationFrame` pour que l’onglet affiche et reçoive les entrées. Le son est produit comme à 100 %, puis jeté au lieu d’être mis en file (la file de la page se serait remplie plus vite qu’elle ne se vide). Une touche, un clic, un tap ou une touche du clavier à l’écran rend le rythme réel.
+
+| Mesure (Chrome 159 sans écran, Mac M1 de 8 Go partagé avec d’autres builds, charge 4 à 7, quatre passes, 2026-12-19) | Ocean 800 × 600 |
+| --- | --- |
+| Lancement → bureau, Fast start décoché (rythme d’avant) | 30,6 ; 35,5 ; 32,4 ; 30,0 s (1774 trames, 29,6 s émulées) |
+| Lancement → bureau, Fast start | 21,6 ; 38,2 ; 22,2 ; 22,1 s (1774 trames) |
+| Demande d’arrêt → extinction, bureau au repos | 0,6 ; 1,4 s |
+
+Le gain dépend de l’hôte : sur ce Mac une trame de la Workstation coûte ~17 ms de wasm pour 16,7 ms de temps réel, l’accéléré ne gagne que ce que le rythme réel laissait inoccupé (attente de l’échéance, téléversement de chaque image). La passe à 38,2 s tournait à la fin d’une longue série du banc, l’hôte saturé : l’accéléré n’y a rien gagné, sans cause établie ([F] à remesurer sur un hôte calme). Le bouton **Shut down Workstation** (actif une fois XaAES lancé) joue la même séquence que le bureau ; la machine éteinte ne joue plus de trame et **Start again** la redémarre à froid. Alerte jamais vue ou FreeMiNT trop long : **Try again**, **Keep waiting**, **Cancel**. **Limite du navigateur** : fermer ou recharger l’onglet ne peut pas attendre l’arrêt (`beforeunload` permet seulement de demander confirmation, et rien d’asynchrone ne s’y termine) ; la page demande confirmation comme pour toute session en cours. Le disque Ocean de la page étant une copie en mémoire, un rechargement repart de toute façon du disque d’origine : l’arrêt propre sert ici à finir la session comme sur la machine, pas à sauver le disque.
+
+Le banc `node tools/check_web_jspi.mjs --only ocean,profiles` vérifie le sélecteur et le fond de bureau jusqu’à la dernière ligne avec le paquet local ; `--only wsboot` mesure le temps jusqu’au bureau avec et sans Fast start, lit les étapes affichées, mène l’arrêt jusqu’à l’extinction, puis **Start again** et le retour au rythme réel sur une touche.
 
 ### Provenance et vérification
 

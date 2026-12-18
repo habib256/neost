@@ -26,8 +26,20 @@ logiciel voit la différence.
 
 | Choix | Bas niveau | Haut niveau | Ce que l'on gagne en bas | Ce que l'on perd |
 | --- | --- | --- | --- | --- |
-| Clavier | L0, `roms/ikbd.rom` | H1, par défaut | les programmes envoyés au 6301 tournent ; vraies latences | il faut la ROM ; environ 0,1 ms par trame |
+| Clavier | L0, `roms/ikbd.rom` (page web : le fichier de l'utilisateur) | H1, par défaut | les programmes envoyés au 6301 tournent ; vraies latences | il faut la ROM ; environ 0,1 ms par trame |
 | Lecteur de disquette | L1, par défaut | H1, « Fast FDC » | protections et chargeurs qui chronomètrent le disque | l'attente d'un vrai lecteur |
+
+**Où se bascule le clavier.** Bureau : **Emulation levels** et `real_keyboard=` de `neost.cfg` (ROM dans `roms/`).
+Headless : `--ikbd-rom FICHIER`. Page web (2026-12-19) : bloc **Keyboard processor** de « More settings » — liste
+*simulated* / *real HD6301*, sélecteur **Keyboard ROM…**, ou dépôt sur l'écran d'un fichier de 4 096 octets. La page ne
+livre jamais la ROM : l'utilisateur fournit la sienne, le cœur la reconnaît comme ailleurs (taille et CRC-32,
+`Ikbd::isMcuRom`) ou la refuse, et le clavier simulé reste alors en place, avec le motif dans la page. Gardée dans
+`localStorage` seulement si **Remember the ROM in this browser** est coché ; décocher l'efface. Une ROM gardée
+illisible ou absente au retour : clavier simulé, et la page le dit. Changer de clavier vide l'anneau du retour arrière
+(ses états portent l'autre réglage). `tools/stage_web_data.py` écarte de `wasm/data/` tout fichier qui est cette ROM,
+même posé à la racine de `roms/` d'un build local. Banc `check_web_jspi.mjs --only ikbdrom` (refus d'un faux fichier de
+4 Ko, ROM locale acceptée, pointeur GEM déplacé par la souris à travers le HD6301, ROM gardée puis oubliée). Libretro
+et Android n'ont pas encore ce choix.
 
 ## Classer une partie
 

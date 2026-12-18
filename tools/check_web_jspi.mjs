@@ -64,6 +64,14 @@
 //               gardée) aussi, deux onglets (le second ne garde rien), lien de cours qui
 //               remplirait un lecteur gardé (OK garde, Annuler remplace), case décochée
 //               puis recochée pendant une écriture, case décochée = base effacée ;
+//    fdkeep   : disquettes déposées gardées dans IndexedDB : copie de diskA.st déposée, écrite
+//               par le ST (A:\RESULT.TXT), remise dans A: après rechargement avec son écriture ;
+//               stockage plein (simulé) signalé ; « Forget this floppy » ; case décochée ;
+//    wsboot (sur demande) : Workstation Ocean, temps jusqu'au bureau à 100 % puis accéléré,
+//               bandeau, arrêt propre jusqu'à l'extinction, Start again, touche = rythme réel ;
+//    ikbdrom  : vrai processeur du clavier : aucune ROM servie, mauvais fichier refusé, ROM
+//               locale (NEOST_IKBD_ROM, roms/ikbd.rom ou extern/mistery) acceptée,
+//               souris par le HD6301, gardée puis oubliée ;
 //    statedisk : état autonome — une disquette déposée revient d'un .state après un
 //               rechargement de la page, avec son contenu ; un .state nu reste accepté ;
 //    touch    : souris, joystick et clavier tactiles par de vrais événements tactiles
@@ -202,9 +210,10 @@ function resolutionProgram() {
   return Array.from(prg);
 }
 
-// Exécutable TOS absolu : Fcreate/Fwrite/Fclose sur D:\RESULT.TXT, puis Pterm0.
-// Les deux déplacements PC-relatifs visent les données placées après le code.
-function gemdosWriter() {
+// Exécutable TOS absolu : Fcreate/Fwrite/Fclose sur D:\RESULT.TXT (ou une autre lettre,
+// même longueur de chemin), puis Pterm0. Les deux déplacements PC-relatifs visent les
+// données placées après le code.
+function gemdosWriter(drive = 'D') {
   const code = [
     0x4267, 0x487a, 50, 0x3f3c, 0x003c, 0x4e41, 0x508f,  // Fcreate
     0x4a80, 0x6b20, 0x3e00,                              // si erreur, Pterm0
@@ -212,7 +221,7 @@ function gemdosWriter() {
     0x3f07, 0x3f3c, 0x003e, 0x4e41, 0x588f,               // Fclose
     0x4267, 0x4e41,                                       // Pterm0
   ];
-  const data = Buffer.from('D:\\RESULT.TXT\0OK!\r\n', 'ascii');
+  const data = Buffer.from(drive + ':\\RESULT.TXT\0OK!\r\n', 'ascii');
   const prg = Buffer.alloc(28 + 2 * code.length + data.length + 1);
   prg.writeUInt16BE(0x601a, 0);
   prg.writeUInt32BE(prg.length - 28, 2);             // taille du TEXT, paire
@@ -286,6 +295,14 @@ function probeSource(cfg) {
   // qu'un scénario ne démarre pas avec les lecteurs laissés par le précédent.
   if (cfg.hdKeep !== 'leave') {
     try { localStorage.setItem('neost.hdKeep', cfg.hdKeep ? '1' : '0'); } catch (e) {}
+  }
+  // Disquettes gardées : même règle (scénario fdkeep seulement).
+  if (cfg.fdKeep !== 'leave') {
+    try { localStorage.setItem('neost.fdKeep', cfg.fdKeep ? '1' : '0'); } catch (e) {}
+  }
+  // Clés de localStorage posées (valeur) ou retirées (null) avant le chargement.
+  for (const [k, v] of Object.entries(cfg.storage || {})) {
+    try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {}
   }
   if ('confirmAnswer' in cfg) window.confirm = () => cfg.confirmAnswer;
   if (cfg.falconTrace) {
@@ -1387,6 +1404,240 @@ async function main() {
       if (verbose) console.log(cdp.logs.join('\n'));
       check(logsHave(/parked instruction abandoned/) && ld && ld[0] === 1 && lateFrames === 0,
             'mid-blit load: applied once the parked instruction unwinds');
+    }
+    // Captures pleine page des scénarios ci-dessous (--shots DOSSIER).
+    const shotDir = argValue('--shots', '');
+    const pageShot = async (name) => {
+      if (!shotDir || browser !== 'chrome') return;
+      fs.mkdirSync(shotDir, { recursive: true });
+      // Page entière, réglages dépliés : l'écran du ST et les commandes du scénario.
+      await cdp.ev("(document.getElementById('more').open = true, 1)");
+      const m = (await cdp.send('Page.getLayoutMetrics')).result?.cssContentSize;
+      const r = await cdp.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true,
+        ...(m ? { clip: { x: 0, y: 0, width: m.width, height: Math.min(m.height, 4000), scale: 1 } } : {}) });
+      await cdp.ev("(document.getElementById('more').open = false, 1)");
+      if (r.result?.data) fs.writeFileSync(path.join(shotDir, name + '.png'), Buffer.from(r.result.data, 'base64'));
+    };
+    const waitLog = async (re, ms) => {
+      const end = Date.now() + ms;
+      let line;
+      while (!(line = cdp.logs.find((l) => re.test(l))) && Date.now() < end) await sleep(200);
+      return line || null;
+    };
+    const waitTrue = async (expr, ms = 20000) => {
+      const end = Date.now() + ms;
+      let v;
+      while (!(v = await cdp.ev(expr)) && Date.now() < end) await sleep(100);
+      return v;
+    };
+    if (want('fdkeep')) {
+      // Disquettes de l'utilisateur gardées dans IndexedDB (web/shell.html, « Disquettes de
+      // l'utilisateur gardées ») : une copie de diskA.st déposée sur l'écran, écrite par le
+      // ST (programme lancé depuis C: qui crée A:\RESULT.TXT), retrouvée dans A: après un
+      // rechargement avec son écriture ; « Forget this floppy » ; stockage refusé.
+      await loadPage(cdp, base, '?machine=st&mem=1m', { hdKeep: false, fdKeep: true });
+      await sleep(2500);                       // verrou de la base : la page précédente part
+      const late = cdp.logs.filter((l) => /lock taken after/.test(l));
+      if (late.length) console.log(`[web-jspi] fdkeep: ${late.join(' ; ')}`);
+      const mounted = await cdp.ev("[fdKeep.usable, fdKeep.failed, Module.FS.lookupPath('/uploads').node.mount.type === idbfs(), " +
+        "!document.getElementById('fdKeepRow').hidden && document.getElementById('fdKeep').checked]");
+      check(JSON.stringify(mounted) === '[true,false,true,true]',
+            'Kept floppies: IndexedDB mounted on /uploads, option shown and ticked by default');
+      // Copie EN MÉMOIRE de disks/diskA.st : l'original n'est que lu.
+      const diskA = fs.readFileSync(path.join(ROOT, 'disks', 'diskA.st'));
+      await cdp.ev(`(() => {
+        const dt = new DataTransfer();
+        dt.items.add(new File([Uint8Array.from(atob('${diskA.toString('base64')}'), ch => ch.charCodeAt(0))], 'mydisk.st'));
+        document.getElementById('bezel').dispatchEvent(new DragEvent('drop', { dataTransfer: dt, bubbles: true }));
+        return 1; })()`);
+      check(await waitTrue("driveA === '/uploads/mydisk.st'", 5000) === true, 'Kept floppies: the dropped copy is in A:');
+      const imgHas = (needle) => `(() => { if (!Module.FS.analyzePath('/uploads/mydisk.st').exists) return false;
+        const b = Module.FS.readFile('/uploads/mydisk.st'); const n = ${JSON.stringify(Array.from(Buffer.from(needle, 'ascii')))};
+        outer: for (let i = 0; i + n.length <= b.length; i++) { for (let j = 0; j < n.length; j++) if (b[i + j] !== n[j]) continue outer; return true; }
+        return false; })()`;
+      check(await cdp.ev(imgHas('RESULT  TXT')) === false, 'Kept floppies: no RESULT.TXT on the floppy before the test');
+      await cdp.ev(String.raw`(() => {
+        const auto = document.getElementById('hdAuto');
+        auto.value = 'C:\\TOOLS\\WRITEA.PRG'; auto.dispatchEvent(new Event('change'));
+        const f = new File([new Uint8Array(${JSON.stringify(gemdosWriter('A'))})], 'WRITEA.PRG');
+        Object.defineProperty(f, 'webkitRelativePath', { value: 'Tools/TOOLS/WRITEA.PRG' });
+        hdImport('C', [f]);
+        return 1; })()`);
+      const wroteA = await waitTrue(imgHas('RESULT  TXT') + " && " + imgHas('OK!\r\n'), 40000);
+      const savedA = await waitTrue('fdKeepSaved()', 10000);
+      console.log(`[web-jspi] fdkeep: ST wrote A:\\RESULT.TXT ${wroteA}, kept ${savedA}` +
+                  (savedA ? '' : ' ' + JSON.stringify(await cdp.ev("({ on: fdKeep.on, failed: fdKeep.failed, owner: fdKeep.owner, other: fdKeep.other, busy: fdSync.busy, info: document.getElementById('fdKeepInfo').textContent })"))));
+      check(wroteA === true && savedA === true, 'Kept floppies: what the ST writes to A: reaches IndexedDB');
+      await pageShot('fdkeep-1-written');
+
+      await loadPage(cdp, base, '?machine=st&mem=1m', { hdKeep: false, fdKeep: 'leave' });
+      await sleep(1500);
+      const back = await cdp.ev(`({ restored: fdKeep.restored.join(), a: driveA,
+        written: ${imgHas('RESULT  TXT')} && ${imgHas('OK!\r\n')},
+        option: Array.from(document.getElementById('diskSel').options).filter((o) => o.value === '/uploads/mydisk.st').map((o) => o.textContent).join(),
+        info: document.getElementById('fdKeepInfo').textContent, status: document.getElementById('status').textContent,
+        forget: !document.getElementById('btnFdForget').disabled })`);
+      console.log(`[web-jspi] fdkeep: next visit ${JSON.stringify(back)}`);
+      check(back.restored === '/uploads/mydisk.st' && back.a === '/uploads/mydisk.st' && back.written &&
+            back.option === 'mydisk.st (yours)' && /^Back in A: mydisk\.st/.test(back.info),
+            'Kept floppies: the next visit puts the floppy back in A:, with what the ST wrote');
+      await pageShot('fdkeep-2-reloaded');
+
+      // Stockage refusé (quota plein simulé : IDBFS.reconcile échoue) : la page le dit.
+      const quota = await cdp.ev(`(async () => {
+        const I = idbfs(), real = I.reconcile;
+        I.reconcile = (src, dst, cb) => cb(new DOMException('The quota has been exceeded.', 'QuotaExceededError'));
+        Module.FS.writeFile('/uploads/extra.st', new Uint8Array(737280));
+        fdSync.warned = false; fdSave(true);
+        await new Promise((r) => setTimeout(r, 800));
+        I.reconcile = real;
+        const t = document.getElementById('fdKeepInfo').textContent;
+        Module.FS.unlink('/uploads/extra.st'); fdSync.warned = false; fdKeepInfo(''); fdSave(true);
+        return t; })()`);
+      console.log(`[web-jspi] fdkeep: storage refused -> ${JSON.stringify(quota)}`);
+      check(/^Not saved: the storage this browser gives to this page is full/.test(quota),
+            'Kept floppies: a full storage is reported in the page');
+      await waitTrue('fdKeepSaved()', 10000);
+
+      // « Forget this floppy » : éjectée, effacée de la page puis de la base.
+      const forgot = await cdp.ev(`(() => { window.confirm = () => true;
+        document.getElementById('diskSel').value = '/uploads/mydisk.st';
+        document.getElementById('diskSel').dispatchEvent(new Event('change'));
+        document.getElementById('btnFdForget').click();
+        return [driveA, Module.FS.analyzePath('/uploads/mydisk.st').exists]; })()`);
+      await waitTrue('fdKeepSaved()', 10000);
+      await loadPage(cdp, base, '?machine=st&mem=1m', { hdKeep: false, fdKeep: 'leave' });
+      const after = await cdp.ev("[fdKeep.restored.length, driveA]");
+      console.log(`[web-jspi] fdkeep: forget ${JSON.stringify(forgot)}, next visit ${JSON.stringify(after)}`);
+      check(forgot[0] === '' && forgot[1] === false && after[0] === 0 && after[1] === '/disks/diskA.st',
+            'Kept floppies: Forget ejects and erases it; the next visit starts with the bundled floppy');
+      // Case décochée : base effacée.
+      await cdp.ev("(() => { const b = document.getElementById('fdKeep'); b.checked = false; b.dispatchEvent(new Event('change')); return 1; })()");
+      check(await waitTrue("document.getElementById('fdKeepInfo').textContent === 'Erased from this browser.'", 5000) === true,
+            'Kept floppies: unticking the option erases the base');
+    }
+    if (only.includes('wsboot')) {
+      // NeoST Workstation dans la page : démarrage à 100 % puis accéléré (temps jusqu'au
+      // bureau, lus au journal du cœur), bandeau, arrêt propre mené à son terme, redémarrage,
+      // retour au rythme réel à la première touche.
+      const boot = async (fast) => {
+        await loadPage(cdp, base, '?profile=ws-ocean', { storage: { 'neost.wsFastBoot': fast ? '1' : '0' } });
+        const t0 = Date.now();
+        let seen = '', shot = false;
+        while (Date.now() - t0 < 420000) {
+          const t = await cdp.ev("document.getElementById('wsText').textContent + ' | ' + document.getElementById('wsHint').textContent");
+          if (/\(2\/4\)|\(3\/4\)/.test(t) && !shot && fast) { shot = true; seen = t; await pageShot('wsboot-1-banner'); }
+          if (!seen && /Starting NeoST Workstation/.test(t)) seen = t;
+          if (cdp.logs.some((l) => /desktop ready at frame/.test(l))) break;
+          await sleep(500);
+        }
+        const line = cdp.logs.find((l) => /desktop ready at frame/.test(l)) || '';
+        const m = /at frame (\d+): ([\d.]+) s emulated, ([\d.]+) s real/.exec(line);
+        console.log(`[web-jspi] wsboot ${fast ? 'fast' : '100 %'}: ${line} ; banner "${seen}"`);
+        return m ? { frames: +m[1], emulated: +m[2], real: +m[3], banner: seen } : null;
+      };
+      const slow = await boot(false);
+      const fast = await boot(true);
+      check(!!slow && !!fast, 'Workstation: desktop reached at real speed and with fast start');
+      if (slow && fast)
+        console.log(`[web-jspi] wsboot: to the desktop ${slow.real.toFixed(1)} s at 100 %, ${fast.real.toFixed(1)} s fast ` +
+                    `(${slow.frames} / ${fast.frames} frames)`);
+      check(!!fast && /^Starting NeoST Workstation\.\.\. (Loading FreeMiNT|Starting XaAES) \([23]\/4\) \| Fast start, sound off/.test(fast.banner),
+            'Workstation: the page shows the boot progress');
+      await sleep(1500);
+      await pageShot('wsboot-2-ready');
+      check(await cdp.ev("document.getElementById('wsText').textContent === 'NeoST Workstation is ready' && !document.getElementById('btnWsShutdown').disabled"),
+            'Workstation: ready, Shut down Workstation enabled');
+      await cdp.ev("document.getElementById('btnWsShutdown').click(), 1");
+      const done = await waitLog(/FreeMiNT shut down cleanly in/, 60000);
+      console.log(`[web-jspi] wsboot: ${done}`);
+      await sleep(500);
+      const off = await cdp.ev("[document.getElementById('wsText').textContent, document.getElementById('btnWsStart').hidden, document.getElementById('btnWsShutdown').hidden]");
+      await pageShot('wsboot-3-shut-down');
+      check(!!done && off[0] === 'NeoST Workstation is shut down' && off[1] === false && off[2] === true,
+            'Workstation: clean shutdown through XaAES, machine powered off, Start again offered');
+      // Plus aucune trame tant qu'elle est éteinte.
+      check(await cdp.ev("Module._neost_web_step_due(performance.now() + 1e6) === 0"), 'Workstation: no frame runs while powered off');
+      cdp.logs.length = 0;
+      await cdp.ev("document.getElementById('btnWsStart').click(), 1");
+      const again = await waitLog(/\[workstation\] boot: fast boot/, 5000);
+      await sleep(3000);
+      await cdp.ev("Module.ccall('neost_key_event', null, ['number', 'number'], [0x2A, 1]), Module.ccall('neost_key_event', null, ['number', 'number'], [0x2A, 0]), 1");
+      const real = await waitLog(/real speed from [\d.]+ s \(key or click\)/, 5000);
+      console.log(`[web-jspi] wsboot: start again -> ${again} ; key -> ${real}`);
+      check(!!again && !!real, 'Workstation: Start again boots fast; a key returns to real speed');
+    }
+    if (want('ikbdrom')) {
+      // Vrai processeur du clavier : la page ne livre aucune ROM ; un mauvais fichier est
+      // refusé (clavier simulé gardé) ; la ROM de l'utilisateur, si elle est présente ici
+      // (extern/mistery/ikbd/rom/IKBD.ROM, lue sans copie), fait tourner le HD6301.
+      await loadPage(cdp, base, '?machine=st&mem=1m', { storage: { 'neost.ikbdMode': null, 'neost.ikbdRom': null, 'neost.ikbdName': null } });
+      const romIn = (dir) => {
+        const hit = [];
+        const walk = (d) => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n); const st = fs.statSync(p);
+          if (st.isDirectory()) walk(p); else if (st.size === 4096 && zlib.crc32 && zlib.crc32(fs.readFileSync(p)) === 0x0296915D) hit.push(p); } };
+        walk(dir); return hit;
+      };
+      if (zlib.crc32) check(romIn(wasmDir).length === 0, 'Keyboard ROM: none in the served page');
+      check(await cdp.ev("document.getElementById('ikbdSel').value === 'hle' && Module.ccall('neost_ikbd_lle', 'number', [], []) === 0"),
+            'Keyboard ROM: simulated keyboard by default');
+      const dropRom = (bytes, name) => cdp.ev(`(() => {
+        const dt = new DataTransfer();
+        dt.items.add(new File([Uint8Array.from(atob('${Buffer.from(bytes).toString('base64')}'), ch => ch.charCodeAt(0))], '${name}'));
+        document.getElementById('bezel').dispatchEvent(new DragEvent('drop', { dataTransfer: dt, bubbles: true }));
+        return 1; })()`);
+      const fake = Buffer.alloc(4096, 0xA5);
+      await dropRom(fake, 'fake.rom');
+      await sleep(500);
+      const refused = await cdp.ev("[document.getElementById('ikbdInfo').textContent, Module.ccall('neost_ikbd_lle', 'number', [], []), document.getElementById('ikbdSel').value]");
+      console.log(`[web-jspi] ikbdrom: wrong file -> ${JSON.stringify(refused)}`);
+      check(/^Refused: fake\.rom \(4096 bytes\)/.test(refused[0]) && refused[1] === 0 && refused[2] === 'hle',
+            'Keyboard ROM: a wrong 4 KB file is refused, simulated keyboard kept');
+      const toLle = await cdp.ev(`(() => { const s = document.getElementById('ikbdSel'); s.value = 'lle'; s.dispatchEvent(new Event('change'));
+        return [s.value, document.getElementById('ikbdInfo').textContent]; })()`);
+      check(toLle[0] === 'hle' && /Pick your keyboard ROM first/.test(toLle[1]), 'Keyboard ROM: real mode without a ROM stays simulated');
+      await pageShot('ikbdrom-1-refused');
+      // ROM privée : lue sur place (variable NEOST_IKBD_ROM, sinon roms/ikbd.rom ou le
+      // sous-module MiSTery), jamais copiée dans la page servie.
+      const romPath = [process.env.NEOST_IKBD_ROM, path.join(ROOT, 'roms', 'ikbd.rom'),
+                       path.join(ROOT, 'extern', 'mistery', 'ikbd', 'rom', 'IKBD.ROM')].find((p) => p && fs.existsSync(p)) || '';
+      if (!romPath) {
+        console.log('[web-jspi]   Keyboard ROM: positive path SKIP (no local IKBD.ROM; set NEOST_IKBD_ROM)');
+        skipped.push('Keyboard ROM: positive path');
+      } else {
+        const rom = fs.readFileSync(romPath);
+        await cdp.ev("document.getElementById('ikbdKeep').checked = true, 1");
+        await dropRom(rom, 'IKBD.ROM');
+        const on = await waitTrue("Module.ccall('neost_ikbd_lle', 'number', [], []) === 1", 3000);
+        const info = await cdp.ev("document.getElementById('ikbdInfo').textContent");
+        console.log(`[web-jspi] ikbdrom: your ROM -> ${on} "${info}"`);
+        check(on === true && /^Real HD6301 keyboard processor running from IKBD\.ROM, kept in this browser/.test(info),
+              'Keyboard ROM: your ROM runs the real HD6301');
+        // La souris passe par le vrai processeur : le pointeur bouge sur le bureau d'EmuTOS.
+        await sleep(6000);
+        const shotHash = () => cdp.ev(`new Promise((res) => { const prev = window.neostOnScreenshot;
+          window.neostOnScreenshot = (px) => { window.neostOnScreenshot = prev; let h = 0;
+            for (let i = 0; i < px.length; i += 4) h = (Math.imul(h, 31) + px[i] + 7 * px[i + 1] + 13 * px[i + 2]) >>> 0; res(h); };
+          Module.ccall('neost_screenshot', null, [], []); })`);
+        const h0 = await shotHash();
+        for (let i = 0; i < 10; i++) { await cdp.ev("Module.ccall('neost_touch_mouse', null, ['number', 'number'], [40, 25]), 1"); await sleep(60); }
+        await sleep(500);
+        const h1 = await shotHash();
+        check(h0 !== h1, 'Keyboard ROM: the mouse moves the GEM pointer through the real HD6301');
+        await pageShot('ikbdrom-2-real');
+        // Visite suivante : la ROM gardée revient d'elle-même.
+        await loadPage(cdp, base, '?machine=st&mem=1m', {});
+        check(await waitTrue("Module.ccall('neost_ikbd_lle', 'number', [], []) === 1 && document.getElementById('ikbdSel').value === 'lle'", 3000) === true,
+              'Keyboard ROM: kept in this browser, the next visit runs the real HD6301');
+        // Case décochée : ROM effacée ; visite suivante : clavier simulé, et la page le dit.
+        await cdp.ev("(() => { const b = document.getElementById('ikbdKeep'); b.checked = false; b.dispatchEvent(new Event('change')); return 1; })()");
+        await loadPage(cdp, base, '?machine=st&mem=1m', {});
+        const fallback = await cdp.ev("[Module.ccall('neost_ikbd_lle', 'number', [], []), localStorage.getItem('neost.ikbdRom'), document.getElementById('ikbdInfo').textContent]");
+        console.log(`[web-jspi] ikbdrom: forgotten -> ${JSON.stringify(fallback)}`);
+        check(fallback[0] === 0 && fallback[1] === null && /needs your ROM again/.test(fallback[2]),
+              'Keyboard ROM: forgotten, the next visit falls back to the simulated keyboard');
+        await cdp.ev("localStorage.removeItem('neost.ikbdMode'), 1");
+      }
     }
     if (want('hdkeep')) {
       // C:/D: gardés dans IndexedDB (web/shell.html, « C: et D: gardés dans le navigateur ») :

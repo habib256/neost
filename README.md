@@ -179,7 +179,9 @@ check it if a European demo looks torn.
   picks a Workstation installed elsewhere. The packaged disk is the full profile, with the
   TOSWIN2 terminal, bash and the FreeMiNT tools, as the web page's FreeMiNT disk;
   `python3 tools/workstation.py install` builds the same disk from the source tree
-  (Python 3.10+, mtools). The Web version runs Ocean at 800 × 600 on a temporary disk.
+  (Python 3.10+, mtools). The Web version runs Ocean at 800 × 600 on a temporary disk, with
+  the same fast start to the desktop, boot steps under the screen and **Shut down
+  Workstation** button.
 - **Real operating systems are the judges** on the TT and the Falcon: FreeMiNT 1.19 with
   memory protection, XaAES and TeraDesk on both; the HDDRIVER 13.02 demo scanning SCSI
   and IDE; NetBSD 11.1 up to its installer and a shell on the TT. From the source tree,
@@ -386,7 +388,13 @@ launches (`C:\DEVPAC\DEVPAC.PRG`). Nothing is uploaded. With **Keep C:/D: in thi
 browser** ticked (the default), the drives and the boot program are saved in the browser's
 storage (IndexedDB) and come back at the next visit; untick it on a shared computer, which
 also erases them. **⤓ Download C:/D: (.zip)** saves them as a file of your own, with
-everything the ST wrote, and **Load .zip…** brings that archive back. On the TT030 and Falcon030, the page also mounts a hard disk
+everything the ST wrote, and **Load .zip…** brings that archive back. Floppies work the same
+way: with **Keep my floppies in this browser** ticked (the default), the images you load or
+drop, and what the ST writes to them, come back in A: and B: at the next visit; **Forget this
+floppy** ejects and erases one, and unticking the box erases them all. **Keyboard
+processor** runs the real HD6301 keyboard chip from the 4 KB ROM you supply (Atari's, not
+included): pick it with **Keyboard ROM…** or drop it on the screen; a wrong file is refused
+and the simulated keyboard stays. On the TT030 and Falcon030, the page also mounts a hard disk
 image and a CD image.
 
 Drop a ZIP on the screen to insert its first floppy image in A:, or hold **Shift** to
