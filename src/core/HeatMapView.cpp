@@ -492,18 +492,26 @@ Layout makeLayout(const MemoryMap& map, const Options& o, double aspect, double 
         c.rows = c.seg[0].rows;
         tiles.push_back(c);
     };
-    const uint32_t ramBytes = map[Region::StRam].bytes;
-    for (unsigned bank = 0; bank < 16 && bank * kStRamBlockBytes < ramBytes; ++bank) {
-        if (!(o.stRamBanks & (1u << bank))) continue;
-        const uint32_t first = bank * kStRamBlockBytes;
-        single(Region::StRam, first, std::min(kStRamBlockBytes, ramBytes - first), W);
-    }
     // TT-RAM : des blocs de k Mio (k puissance de deux) larges de k lignes d'option,
     // donc de la hauteur d'une tuile d'1 Mio ; au plus kMaxTtTiles tuiles.
     const uint32_t ttBytes = map[Region::TtRam].bytes;
-    if (o.showTtRam && ttBytes) {
-        uint64_t k = 1;
-        while ((uint64_t(ttBytes) + k * kStRamBlockBytes - 1) / (k * kStRamBlockBytes) > kMaxTtTiles) k *= 2;
+    const bool showTt = o.showTtRam && ttBytes;
+    uint64_t k = 1;
+    while (showTt && (uint64_t(ttBytes) + k * kStRamBlockBytes - 1) / (k * kStRamBlockBytes) > kMaxTtTiles) k *= 2;
+    // ST-RAM : des blocs d'1 Mio ; à côté de blocs de TT-RAM de k > 1 Mio, des blocs de
+    // k Mio aussi (même largeur ; un bloc partiel est moins haut), sans quoi dix tuiles
+    // étroites se mêleraient à des tuiles k fois plus larges (TT 10 Mo + 64 Mo). Un
+    // bloc groupé est montré si l'un de ses Mio l'est (option stRamBanks).
+    const uint32_t ramBytes = map[Region::StRam].bytes;
+    const uint32_t stBlock = uint32_t(k) * kStRamBlockBytes;
+    for (uint32_t first = 0; first < ramBytes; first += stBlock) {
+        const unsigned bank = first / kStRamBlockBytes;
+        if (bank >= 16) break;
+        const uint64_t banks = ((uint64_t(1) << std::min<uint64_t>(k, 16)) - 1u) << bank;
+        if (!(uint64_t(o.stRamBanks) & banks)) continue;
+        single(Region::StRam, first, std::min(stBlock, ramBytes - first), int(k) * W);
+    }
+    if (showTt) {
         const uint64_t block = k * kStRamBlockBytes;
         for (uint64_t first = 0; first < ttBytes; first += block)
             single(Region::TtRam, uint32_t(first), uint32_t(std::min<uint64_t>(block, ttBytes - first)), int(k) * W);

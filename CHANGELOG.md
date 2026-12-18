@@ -15,7 +15,9 @@ Bureau :
   une tuile (au-delà de 16 Mio de TT-RAM, des tuiles plus larges de 2, 4… Mio), rangée par
   adresse en étagères dont le nombre suit la forme de la fenêtre. Le TT 4 Mo + 16 Mo n'est
   plus écrasé en bas de la vue par sa TT-RAM, les 14 Mo du Falcon tiennent sur deux étagères
-  au lieu de quatorze colonnes filiformes, et la tuile ROM / cartouche / E/S prend une largeur
+  au lieu de quatorze colonnes filiformes ; à côté de grosses TT-RAM (TT 10 Mo + 64 Mo : tuiles de
+  4 Mio), la ST-RAM est groupée en tuiles de même largeur, titrées par adresse, et les étagères
+  sont régulières. La tuile ROM / cartouche / E/S prend une largeur
   de ligne propre qui l'amène à la hauteur des autres au lieu de laisser un grand vide. Fond
   à peine teinté par famille (ST-RAM, TT-RAM, périphériques), cadre fin, titre court jamais
   tronqué dans l'en-tête de l'étagère ; l'axe des adresses suit la tuile survolée ou

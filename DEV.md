@@ -695,7 +695,8 @@ la même cellule), TT-RAM ou Fast RAM du Falcon 68040, ROM TOS, cartouche et E/S
 (`$FF8000`, plus le port IDE du Falcon à `$F00000`). La vue range la mémoire en
 **grille de tuiles** (`hv::makeLayout`) : une tuile par bloc de 1 Mio de ST-RAM, une par
 bloc de TT-RAM (1 Mio, ou k Mio sur k lignes de large au-delà de 16 Mio : au plus 16
-tuiles), puis la tuile ROM / cartouche / E/S, dont la largeur de ligne propre approche la
+tuiles ; la ST-RAM est alors groupée par blocs de k Mio aussi, de même largeur, un bloc
+partiel étant moins haut, et montrée si l'un de ses Mio l'est), puis la tuile ROM / cartouche / E/S, dont la largeur de ligne propre approche la
 hauteur d'une tuile d'1 Mio. Les tuiles se suivent par adresse, de gauche à droite puis
 d'étagère en étagère dans le sens de l'axe ; le nombre d'étagères est celui qui donne la
 plus grande échelle isotrope dans la forme de la vue (rangées à nouveau quand la fenêtre
