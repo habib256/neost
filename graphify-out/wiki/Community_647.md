@@ -1,35 +1,48 @@
 # Community 647
 
-> 10 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **testStxDeletedTrack()** (7 connections) — `tests/stx_deleted_track_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_deleted_track_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
-- **formattedTrack()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **main()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **vector** (1 connections)
-- **count** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **failures** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
+- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
+- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **emscripten** (2 connections)
+- **mman** (1 connections)
+- **pthread** (1 connections)
+- **ucontext** (1 connections)
 
 ## Relationships
 
-- [Community 405](Community_405.md) (6 shared connections)
-- [Community 605](Community_605.md) (2 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 264](Community_264.md) (1 shared connections)
+- [Community 59](Community_59.md) (7 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 868](Community_868.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 459](Community_459.md) (2 shared connections)
+- [Community 860](Community_860.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
+- [Community 631](Community_631.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_deleted_track_logic.cpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 38 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

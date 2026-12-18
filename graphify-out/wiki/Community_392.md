@@ -1,6 +1,6 @@
 # Community 392
 
-> 64 nodes
+> 69 nodes
 
 ## Key Concepts
 
@@ -11,6 +11,7 @@
 - **showPanel()** (13 connections) — `src/gui/Panels.cpp`
 - **App** (13 connections)
 - **string** (12 connections)
+- **centerOnce()** (11 connections) — `src/gui/UiCommon.cpp`
 - **Panel** (10 connections) — `src/gui/Panels.hpp`
 - **startUserLayouts()** (10 connections) — `src/gui/Panels.cpp`
 - **Undo** (8 connections) — `src/gui/UserLayouts.hpp`
@@ -28,36 +29,37 @@
 - **validName()** (7 connections) — `src/gui/UserLayouts.cpp`
 - **.remove()** (6 connections) — `src/gui/UserLayouts.hpp`
 - **captureLayout()** (6 connections) — `src/gui/Panels.cpp`
-- **drawLayoutDialogs()** (6 connections) — `src/gui/Panels.cpp`
-- *... and 39 more nodes in this community*
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (19 shared connections)
-- [Community 757](Community_757.md) (16 shared connections)
-- [Community 405](Community_405.md) (6 shared connections)
+- [Community 541](Community_541.md) (23 shared connections)
+- [Community 757](Community_757.md) (19 shared connections)
+- [Community 405](Community_405.md) (5 shared connections)
+- [Community 739](Community_739.md) (5 shared connections)
 - [Community 1](Community_1.md) (3 shared connections)
 - [Community 575](Community_575.md) (2 shared connections)
-- [Community 611](Community_611.md) (2 shared connections)
 - [Community 693](Community_693.md) (2 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
 - [Community 182](Community_182.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
+- [Community 588](Community_588.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
 
 ## Source Files
 
+- `src/gui/HelpWindows.cpp`
 - `src/gui/Panels.cpp`
 - `src/gui/Panels.hpp`
+- `src/gui/UiCommon.cpp`
 - `src/gui/UserLayouts.cpp`
 - `src/gui/UserLayouts.hpp`
 - `src/gui/WelcomeWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 166 (82%)
-- INFERRED: 36 (18%)
+- EXTRACTED: 174 (78%)
+- INFERRED: 48 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,47 +1,57 @@
 # Community 466
 
-> 21 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **SoftFloatDecimal.hpp** (20 connections) — `src/io/SoftFloatDecimal.hpp`
-- **toDecimalRaw()** (18 connections) — `src/io/SoftFloatDecimal.hpp`
-- **fromDecimalRaw()** (13 connections) — `src/io/SoftFloatDecimal.hpp`
-- **Status** (11 connections)
-- **div128by128()** (9 connections) — `src/io/SoftFloatDecimal.hpp`
-- **getDecimalExponent()** (9 connections) — `src/io/SoftFloatDecimal.hpp`
-- **mul128by128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
-- **tentoint128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
-- **mul128by128round()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
-- **toPacked()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
-- **clz64()** (6 connections) — `src/io/SoftFloatX80.hpp`
-- **fromDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
-- **fromPacked()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
-- **toDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
-- **float128toint64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
-- **round128to64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
-- **shift128RightJamming()** (4 connections) — `src/io/SoftFloatX80.hpp`
-- **mul128To256()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
-- **setRoundingMode()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
-- **mul128By64To192()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
-- **tentointdec()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
+- **.start()** (8 connections) — `src/audio/Audio.hpp`
+- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
+- **.setLatencyMs()** (5 connections) — `src/audio/Audio.hpp`
+- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
+- **.effectiveLatencyMs()** (4 connections) — `src/audio/Audio.hpp`
+- **Borne Raspberry Pi : démarrage direct + latence audio réglable (2026-08-02)** (3 connections) — `CHANGELOG.md`
+- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
+- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
+- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
+- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
+- **.clear()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.reset()** (2 connections) — `src/core/Pacing.hpp`
+- **3. Réglages de la borne — `/etc/neost-kiosk.conf`** (2 connections) — `packaging/raspberry/README.md`
+- **Bluetooth (`install_kiosk.sh --bluetooth-audio`)** (2 connections) — `packaging/raspberry/README.md`
+- **Verrouillage pour une expo publique** (2 connections) — `packaging/raspberry/README.md`
+- **1. Ce que la borne enlève, et ce que ça rapporte** (1 connections) — `packaging/raspberry/README.md`
+- **2.a — Voie automatique : tout préparer sur la carte SD (recommandé)** (1 connections) — `packaging/raspberry/README.md`
+- **2.b — Voie manuelle** (1 connections) — `packaging/raspberry/README.md`
+- **5. Rattrapage — si la borne ne démarre plus** (1 connections) — `packaging/raspberry/README.md`
+- **Fichiers de ce dossier** (1 connections) — `packaging/raspberry/README.md`
+- **HDMI (défaut, `install_kiosk.sh` sans option)** (1 connections) — `packaging/raspberry/README.md`
+- **Le binaire compte autant que le système** (1 connections) — `packaging/raspberry/README.md`
+- **Survivre aux coupures de courant** (1 connections) — `packaging/raspberry/README.md`
 
 ## Relationships
 
-- [Community 15](Community_15.md) (38 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 690](Community_690.md) (1 shared connections)
+- [Community 575](Community_575.md) (4 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 597](Community_597.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/SoftFloatDecimal.hpp`
-- `src/io/SoftFloatX80.hpp`
+- `CHANGELOG.md`
+- `packaging/raspberry/README.md`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (67%)
-- INFERRED: 31 (33%)
+- EXTRACTED: 26 (65%)
+- INFERRED: 14 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

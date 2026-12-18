@@ -1,47 +1,60 @@
 # Community 233
 
-> 25 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **Registers** (25 connections) — `src/io/Nova.hpp`
-- **array** (1 connections)
-- **attr** (1 connections) — `src/io/Nova.hpp`
-- **attrData** (1 connections) — `src/io/Nova.hpp`
-- **attrIndex** (1 connections) — `src/io/Nova.hpp`
-- **crtc** (1 connections) — `src/io/Nova.hpp`
-- **crtcIndex** (1 connections) — `src/io/Nova.hpp`
-- **dacCommand** (1 connections) — `src/io/Nova.hpp`
-- **dacMaskReads** (1 connections) — `src/io/Nova.hpp`
-- **dacRead** (1 connections) — `src/io/Nova.hpp`
-- **dacReading** (1 connections) — `src/io/Nova.hpp`
-- **dacWrite** (1 connections) — `src/io/Nova.hpp`
-- **feature** (1 connections) — `src/io/Nova.hpp`
-- **gdc** (1 connections) — `src/io/Nova.hpp`
-- **gdcIndex** (1 connections) — `src/io/Nova.hpp`
-- **key** (1 connections) — `src/io/Nova.hpp`
-- **latches** (1 connections) — `src/io/Nova.hpp`
-- **misc** (1 connections) — `src/io/Nova.hpp`
-- **modeControl** (1 connections) — `src/io/Nova.hpp`
-- **palette** (1 connections) — `src/io/Nova.hpp`
-- **pelMask** (1 connections) — `src/io/Nova.hpp`
-- **segment** (1 connections) — `src/io/Nova.hpp`
-- **seq** (1 connections) — `src/io/Nova.hpp`
-- **seqIndex** (1 connections) — `src/io/Nova.hpp`
-- **subsystem** (1 connections) — `src/io/Nova.hpp`
+- **StxImage.cpp** (58 connections) — `src/io/StxImage.cpp`
+- **.parse()** (12 connections) — `src/io/StxImage.hpp`
+- **vector** (12 connections)
+- **.replaceSttTrack()** (10 connections) — `src/io/StxImage.hpp`
+- **.writeSttSector()** (10 connections) — `src/io/StxImage.hpp`
+- **.hasSttSignature()** (8 connections) — `src/io/StxImage.hpp`
+- **SttField** (7 connections) — `src/io/StxImage.cpp`
+- **.writeSttTrack()** (7 connections) — `src/io/StxImage.hpp`
+- **.isStt()** (6 connections) — `src/io/StxImage.hpp`
+- **rd16le()** (6 connections) — `src/io/StxImage.cpp`
+- **sttRecord()** (6 connections) — `src/io/StxImage.cpp`
+- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
+- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
+- **StxImage::parseStt()** (5 connections) — `src/io/StxImage.cpp`
+- **crc16()** (5 connections) — `src/io/StxImage.cpp`
+- **sttDataField()** (5 connections) — `src/io/StxImage.cpp`
+- **sttTrackFromTable()** (5 connections) — `src/io/StxImage.cpp`
+- **data** (5 connections) — `src/io/StxImage.cpp`
+- **StxImage::sides()** (4 connections) — `src/io/StxImage.cpp`
+- **StxImage::tracksPerSide()** (4 connections) — `src/io/StxImage.cpp`
+- **put16le()** (4 connections) — `src/io/StxImage.cpp`
+- **rd32le()** (4 connections) — `src/io/StxImage.cpp`
+- **sttMatches()** (4 connections) — `src/io/StxImage.cpp`
+- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
+- **put32le()** (3 connections) — `src/io/StxImage.cpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 81](Community_81.md) (1 shared connections)
+- [Community 619](Community_619.md) (22 shared connections)
+- [Community 67](Community_67.md) (10 shared connections)
+- [Community 809](Community_809.md) (7 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 739](Community_739.md) (3 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
+- [Community 462](Community_462.md) (1 shared connections)
+- [Community 742](Community_742.md) (1 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Nova.hpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 117 (87%)
+- INFERRED: 17 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

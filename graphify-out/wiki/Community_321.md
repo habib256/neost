@@ -1,53 +1,58 @@
 # Community 321
 
-> 25 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **asan_env()** (6 connections) — `tools/run_libretro.py`
-- **asan_python()** (6 connections) — `tools/run_libretro.py`
-- **_be32()** (6 connections) — `tools/run_libretro.py`
-- **case_playlist_hardware()** (6 connections) — `tools/run_libretro.py`
-- **_cheat()** (6 connections) — `tools/run_libretro.py`
-- **main()** (5 connections) — `tools/libretro_fuzz.py`
-- **case_cheats()** (5 connections) — `tools/run_libretro.py`
-- **case_cheats_unload()** (5 connections) — `tools/run_libretro.py`
-- **case_env_ignored()** (5 connections) — `tools/run_libretro.py`
-- **case_french_messages()** (4 connections) — `tools/run_libretro.py`
-- **case_osd_errors_only()** (4 connections) — `tools/run_libretro.py`
-- **case_ram_sizes()** (4 connections) — `tools/run_libretro.py`
-- **_env_probe()** (4 connections) — `tools/run_libretro.py`
-- **main()** (4 connections) — `tools/run_libretro.py`
-- **case_cheats_spaced_operators()** (3 connections) — `tools/run_libretro.py`
-- **Les tailles physiques du ST et les banques mixtes se publient et se reprennent.** (1 connections) — `tools/run_libretro.py`
-- **Le profil matériel d'une M3U voyage dans une archive et reste local au contenu.** (1 connections) — `tools/run_libretro.py`
-- **Triches : écrites avant chaque trame émulée, conditionnelles, refusées si…** (1 connections) — `tools/run_libretro.py`
-- **RetroArch en français : les messages à l'écran du cœur passent en français.** (1 connections) — `tools/run_libretro.py`
-- **Option « On-screen messages » sur Erreurs : le résumé du démarrage ne s'affiche…** (1 connections) — `tools/run_libretro.py`
-- **Les triches d'un contenu ne survivent ni à son déchargement ni à retro_deinit.** (1 connections) — `tools/run_libretro.py`
-- **L'interpréteur à lancer sous ASan (module bâti avec -fsanitize=address). Sous…** (1 connections) — `tools/run_libretro.py`
-- **L'environnement d'un enfant sous ASan : runtime du compilateur injecté au…** (1 connections) — `tools/run_libretro.py`
-- **Processus neuf (le cœur lit certains verrous au chargement) : 300 trames de la…** (1 connections) — `tools/run_libretro.py`
-- **Même émulation avec ou sans verrous NEOST_* dans l'environnement ; avec…** (1 connections) — `tools/run_libretro.py`
+- **PerfWindow** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **PerfCounters** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_load_game()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
+- **retro_unload_game()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **reset** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **Principe** (4 connections) — `docs/LIBRETRO.md`
+- **audioRateOption()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **.add()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_cheat_reset()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_load_game_special()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **setInputDescriptors()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **count** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **.mean()** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **.peak()** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **data** (1 connections) — `src/libretro/libretro.h`
+- **meta** (1 connections) — `src/libretro/libretro.h`
+- **path** (1 connections) — `src/libretro/libretro.h`
+- **size** (1 connections) — `src/libretro/libretro.h`
+- **displayed** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **hidden** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **restore** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **save** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **next** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **samples** (1 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (22 shared connections)
-- [Community 80](Community_80.md) (3 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 672](Community_672.md) (2 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
+- [Community 76](Community_76.md) (10 shared connections)
+- [Community 48](Community_48.md) (4 shared connections)
+- [Community 823](Community_823.md) (2 shared connections)
+- [Community 784](Community_784.md) (2 shared connections)
+- [Community 207](Community_207.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 99](Community_99.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 401](Community_401.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_fuzz.py`
-- `tools/run_libretro.py`
+- `docs/LIBRETRO.md`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 44 (90%)
+- INFERRED: 5 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

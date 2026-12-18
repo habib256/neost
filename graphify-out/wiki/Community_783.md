@@ -1,36 +1,33 @@
 # Community 783
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
-- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
-- **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
-- **.lastError()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **string** (2 connections)
-- **App** (2 connections)
-- **string** (1 connections)
+- **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
+- **.claimsFpu()** (2 connections) — `src/core/Bus.hpp`
+- **3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache** (2 connections) — `TODO.md`
+- **3.1 GLUE, MMU, Shifter — vidéo et bus** (1 connections) — `TODO.md`
+- **3.2 MFP 68901** (1 connections) — `TODO.md`
+- **3.3 Blitter** (1 connections) — `TODO.md`
+- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (1 connections) — `TODO.md`
+- **3.8 TOS, GEMDOS, cartouche** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 43](Community_43.md) (3 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 543](Community_543.md) (1 shared connections)
-- [Community 575](Community_575.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 571](Community_571.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 462](Community_462.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtEffectStack.h`
-- `src/gui/CrtUi.cpp`
+- `TODO.md`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (67%)
-- INFERRED: 6 (33%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

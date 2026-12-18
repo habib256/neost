@@ -1,11 +1,10 @@
 # Community 223
 
-> 43 nodes
+> 42 nodes
 
 ## Key Concepts
 
 - **StateSlots.cpp** (48 connections) — `src/gui/StateSlots.cpp`
-- **.pixels()** (18 connections) — `src/core/Shifter.hpp`
 - **App** (17 connections)
 - **string** (16 connections)
 - **noteStateSaved()** (12 connections) — `src/gui/StateSlots.cpp`
@@ -29,32 +28,32 @@
 - **pngTexture()** (5 connections) — `src/gui/StateSlots.cpp`
 - **stateNeedsOtherSetup()** (5 connections) — `src/gui/StateSlots.cpp`
 - **timeText()** (5 connections) — `src/gui/StateSlots.cpp`
-- *... and 18 more nodes in this community*
+- **userFolder()** (5 connections) — `src/gui/StateSlots.cpp`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (18 shared connections)
-- [Community 757](Community_757.md) (16 shared connections)
-- [Community 881](Community_881.md) (6 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
+- [Community 541](Community_541.md) (16 shared connections)
+- [Community 757](Community_757.md) (15 shared connections)
+- [Community 505](Community_505.md) (7 shared connections)
 - [Community 4](Community_4.md) (4 shared connections)
-- [Community 505](Community_505.md) (2 shared connections)
-- [Community 182](Community_182.md) (2 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 575](Community_575.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 739](Community_739.md) (3 shared connections)
+- [Community 392](Community_392.md) (2 shared connections)
+- [Community 575](Community_575.md) (2 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 693](Community_693.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
+- [Community 571](Community_571.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
 - `src/gui/StateSlots.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 132 (74%)
-- INFERRED: 47 (26%)
+- EXTRACTED: 130 (80%)
+- INFERRED: 33 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

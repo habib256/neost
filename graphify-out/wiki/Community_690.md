@@ -1,35 +1,34 @@
 # Community 690
 
-> 10 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **fpu_decimal_oracle.cpp** (14 connections) — `tests/fpu_decimal_oracle.cpp`
-- **check()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **main()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **packedOutput()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **raw()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **oracleStatus()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
-- **packedInput()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
-- **flags()** (4 connections) — `tests/fpu_decimal_oracle.cpp`
-- **random64()** (2 connections) — `tests/fpu_decimal_oracle.cpp`
-- **softfloat** (1 connections)
+- **Key** (14 connections) — `src/gui/DebuggerKeys.hpp`
+- **Down** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **F5** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **F7** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **F8** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **G** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Left** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **PageDown** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **PageUp** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Right** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Space** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Tab** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Up** (1 connections) — `src/gui/DebuggerKeys.hpp`
 
 ## Relationships
 
-- [Community 15](Community_15.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
+- [Community 333](Community_333.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/fpu_decimal_oracle.cpp`
+- `src/gui/DebuggerKeys.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,12 +1,16 @@
 # Community 219
 
-> 25 nodes
+> 32 nodes
 
 ## Key Concepts
 
 - **GlueView** (25 connections) — `src/core/Shifter.hpp`
 - **VideoCounter::read()** (20 connections) — `src/core/VideoCounter.cpp`
+- **.videoCounter()** (9 connections) — `src/core/Shifter.hpp`
 - **Frame** (5 connections) — `src/core/Shifter.hpp`
+- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
+- **7. CHANTIER RESTANT (plus de deadlock, mais EL scramble en jeu)** (4 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- **A32 : l'état du compteur vidéo n'est plus écrit que par ses méthodes (2026-11-11)** (3 connections) — `CHANGELOG.md`
 - **.blankLines()** (2 connections) — `src/core/Shifter.hpp`
 - **.catchUp()** (2 connections) — `src/core/Shifter.hpp`
 - **.hasSyncWrites()** (2 connections) — `src/core/Shifter.hpp`
@@ -25,29 +29,34 @@
 - **.vdeEnd()** (2 connections) — `src/core/Shifter.hpp`
 - **.vdeStart()** (2 connections) — `src/core/Shifter.hpp`
 - **.~GlueView()** (1 connections) — `src/core/Shifter.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
-- **displayLines** (1 connections) — `src/core/Shifter.hpp`
-- **hi** (1 connections) — `src/core/Shifter.hpp`
-- **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 248](Community_248.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 396](Community_396.md) (1 shared connections)
-- [Community 784](Community_784.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
+- [Community 248](Community_248.md) (3 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 272](Community_272.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
+- `docs/MOIRA_WINUAE_CONVERGENCE.md`
 - `src/core/Shifter.hpp`
 - `src/core/VideoCounter.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (58%)
-- INFERRED: 20 (42%)
+- EXTRACTED: 35 (55%)
+- INFERRED: 29 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

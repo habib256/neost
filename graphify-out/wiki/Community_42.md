@@ -1,65 +1,58 @@
 # Community 42
 
-> 57 nodes
+> 72 nodes
 
 ## Key Concepts
 
-- **Machine.cpp** (119 connections) — `src/core/Machine.cpp`
-- **.stateMatchesSession_()** (24 connections) — `src/core/Machine.hpp`
-- **.loadStateBody_()** (22 connections) — `src/core/Machine.hpp`
-- **.saveState()** (22 connections) — `src/core/Machine.hpp`
-- **.loadState()** (21 connections) — `src/core/Machine.hpp`
-- **.loadStateWithMedia()** (21 connections) — `src/core/Machine.hpp`
-- **size_t** (18 connections)
-- **.setTtRamSize()** (16 connections) — `src/core/Machine.hpp`
-- **.adjustMachineForTos()** (14 connections) — `src/core/Machine.hpp`
-- **.stateWithMediaConfig()** (12 connections) — `src/core/Machine.hpp`
-- **.switchTos()** (11 connections) — `src/core/Machine.hpp`
-- **stateCrc32()** (11 connections) — `src/core/Machine.cpp`
-- **string** (11 connections)
-- **.abortParked_()** (10 connections) — `src/core/Machine.hpp`
-- **.setPrinterFile()** (10 connections) — `src/core/Machine.hpp`
-- **.adjustMachineForTosVersion()** (9 connections) — `src/core/Machine.hpp`
-- **.stateHeaderOk()** (9 connections) — `src/core/Machine.hpp`
-- **.loadStateFile()** (8 connections) — `src/core/Machine.hpp`
-- **.readStateFile()** (8 connections) — `src/core/Machine.hpp`
-- **.switchTosImage()** (8 connections) — `src/core/Machine.hpp`
-- **.disks()** (8 connections) — `src/io/FalconIde.hpp`
-- **.syncPrinterLine_()** (8 connections) — `src/core/Machine.hpp`
-- **.finishTosSwitch_()** (7 connections) — `src/core/Machine.hpp`
-- **.setPrinterPages()** (7 connections) — `src/core/Machine.hpp`
-- **.stateFormatOk_()** (7 connections) — `src/core/Machine.hpp`
-- *... and 32 more nodes in this community*
+- **MeasurementCases** (47 connections) — `tools/check_compare_titles.py`
+- **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
+- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
+- **read_smf()** (10 connections) — `tools/midi_compare.py`
+- **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
+- **parse()** (10 connections) — `tools/midi_simplify.py`
+- **.smf()** (9 connections) — `tools/check_compare_titles.py`
+- **build()** (9 connections) — `tools/midi_simplify.py`
+- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
+- **compare()** (8 connections) — `tools/midi_compare.py`
+- **read_log()** (7 connections) — `tools/midi_compare.py`
+- **wr_vlq()** (7 connections) — `tools/midi_compare.py`
+- **main()** (7 connections) — `tools/midi_simplify.py`
+- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
+- **.assert_sound_option_rejected()** (6 connections) — `tools/check_compare_titles.py`
+- **.test_simplifier_keeps_default_tempo_before_first_change()** (6 connections) — `tools/check_compare_titles.py`
+- **smf_track_events()** (6 connections) — `tools/midi_compare.py`
+- **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
+- **.test_simplifier_keeps_trailing_rest()** (5 connections) — `tools/check_compare_titles.py`
+- **main()** (5 connections) — `tools/midi_compare.py`
+- **rd_vlq()** (5 connections) — `tools/midi_compare.py`
+- **smf_tracks()** (5 connections) — `tools/midi_compare.py`
+- **to_smf()** (5 connections) — `tools/midi_compare.py`
+- **clamp_tempo()** (5 connections) — `tools/midi_simplify.py`
+- **short_name()** (5 connections) — `tools/midi_simplify.py`
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (42 shared connections)
-- [Community 499](Community_499.md) (18 shared connections)
-- [Community 541](Community_541.md) (17 shared connections)
-- [Community 575](Community_575.md) (16 shared connections)
-- [Community 292](Community_292.md) (14 shared connections)
-- [Community 592](Community_592.md) (12 shared connections)
-- [Community 51](Community_51.md) (9 shared connections)
-- [Community 48](Community_48.md) (9 shared connections)
-- [Community 27](Community_27.md) (9 shared connections)
-- [Community 102](Community_102.md) (8 shared connections)
-- [Community 197](Community_197.md) (8 shared connections)
-- [Community 47](Community_47.md) (7 shared connections)
+- [Community 49](Community_49.md) (23 shared connections)
+- [Community 696](Community_696.md) (7 shared connections)
+- [Community 61](Community_61.md) (3 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
+- [Community 23](Community_23.md) (3 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
+- [Community 181](Community_181.md) (1 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Mfp.hpp`
-- `tests/gemdos_snapshot_logic.cpp`
+- `tools/check_compare_titles.py`
+- `tools/midi_compare.py`
+- `tools/midi_simplify.py`
 
 ## Audit Trail
 
-- EXTRACTED: 264 (61%)
-- INFERRED: 167 (39%)
+- EXTRACTED: 182 (97%)
+- INFERRED: 6 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

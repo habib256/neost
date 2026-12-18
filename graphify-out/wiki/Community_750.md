@@ -1,29 +1,34 @@
 # Community 750
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Phase** (8 connections) — `src/WorkstationBoot.hpp`
-- **Alert** (1 connections) — `src/WorkstationBoot.hpp`
-- **Confirm** (1 connections) — `src/WorkstationBoot.hpp`
-- **Idle** (1 connections) — `src/WorkstationBoot.hpp`
-- **Keys** (1 connections) — `src/WorkstationBoot.hpp`
-- **NoAlert** (1 connections) — `src/WorkstationBoot.hpp`
-- **NoAnswer** (1 connections) — `src/WorkstationBoot.hpp`
-- **Waiting** (1 connections) — `src/WorkstationBoot.hpp`
+- **FalconAudio** (14 connections) — `src/core/AudioMix.hpp`
+- **Crossbar** (2 connections) — `src/core/AudioMix.hpp`
+- **function** (1 connections)
+- **audioIn** (1 connections) — `src/core/AudioMix.hpp`
+- **crossbar** (1 connections) — `src/core/AudioMix.hpp`
+- **lineIn** (1 connections) — `src/core/AudioMix.hpp`
+- **output** (1 connections) — `src/core/AudioMix.hpp`
+- **t0** (1 connections) — `src/core/AudioMix.hpp`
+- **t1** (1 connections) — `src/core/AudioMix.hpp`
 
 ## Relationships
 
-- [Community 377](Community_377.md) (1 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
+- [Community 784](Community_784.md) (1 shared connections)
 
 ## Source Files
 
-- `src/WorkstationBoot.hpp`
+- `src/core/AudioMix.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

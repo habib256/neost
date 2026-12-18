@@ -1,46 +1,48 @@
 # Community 472
 
-> 17 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **WorkstationBoot** (21 connections) — `src/WorkstationBoot.hpp`
-- **workstationAfterFrame()** (11 connections) — `src/gui/WorkstationSession.cpp`
-- **drawBootBanner()** (8 connections) — `src/gui/WorkstationSession.cpp`
-- **.booting()** (5 connections) — `src/WorkstationBoot.hpp`
-- **.onFrame()** (3 connections) — `src/WorkstationBoot.hpp`
-- **.step()** (3 connections) — `src/WorkstationBoot.hpp`
-- **stepLabel()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **.frames()** (2 connections) — `src/WorkstationBoot.hpp`
-- **.remember()** (2 connections) — `src/WorkstationBoot.hpp`
-- **.seconds()** (2 connections) — `src/WorkstationBoot.hpp`
-- **.start()** (2 connections) — `src/WorkstationBoot.hpp`
-- **kGuardSeconds** (1 connections) — `src/WorkstationBoot.hpp`
-- **kQuietSeconds** (1 connections) — `src/WorkstationBoot.hpp`
-- **kSteps** (1 connections) — `src/WorkstationBoot.hpp`
-- **last_** (1 connections) — `src/WorkstationBoot.hpp`
-- **lastIde_** (1 connections) — `src/WorkstationBoot.hpp`
-- **quiet_** (1 connections) — `src/WorkstationBoot.hpp`
+- **MachinePreset** (19 connections) — `src/core/MachinePresets.hpp`
+- **PresetMonitor** (8 connections) — `src/core/MachinePresets.hpp`
+- **isWorkstationPreset()** (3 connections) — `src/core/MachinePresets.hpp`
+- **presetFalconMonitorId()** (2 connections) — `src/core/MachinePresets.cpp`
+- **emuTosOnly** (1 connections) — `src/core/MachinePresets.hpp`
+- **falconBootMode** (1 connections) — `src/core/MachinePresets.hpp`
+- **falconCpu** (1 connections) — `src/core/MachinePresets.hpp`
+- **falconMhz** (1 connections) — `src/core/MachinePresets.hpp`
+- **fastRamMiB** (1 connections) — `src/core/MachinePresets.hpp`
+- **fpu** (1 connections) — `src/core/MachinePresets.hpp`
+- **fpuModel** (1 connections) — `src/core/MachinePresets.hpp`
+- **id** (1 connections) — `src/core/MachinePresets.hpp`
+- **label** (1 connections) — `src/core/MachinePresets.hpp`
+- **machine** (1 connections) — `src/core/MachinePresets.hpp`
+- **mem** (1 connections) — `src/core/MachinePresets.hpp`
+- **monitor** (1 connections) — `src/core/MachinePresets.hpp`
+- **note** (1 connections) — `src/core/MachinePresets.hpp`
+- **workstationDir** (1 connections) — `src/core/MachinePresets.hpp`
+- **Color** (1 connections) — `src/core/MachinePresets.hpp`
+- **Mono** (1 connections) — `src/core/MachinePresets.hpp`
+- **Rgb** (1 connections) — `src/core/MachinePresets.hpp`
+- **Tv** (1 connections) — `src/core/MachinePresets.hpp`
+- **Vga** (1 connections) — `src/core/MachinePresets.hpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (9 shared connections)
-- [Community 377](Community_377.md) (4 shared connections)
-- [Community 697](Community_697.md) (3 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
-- [Community 372](Community_372.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
+- [Community 273](Community_273.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
 
 ## Source Files
 
-- `src/WorkstationBoot.hpp`
-- `src/gui/WorkstationSession.cpp`
+- `src/core/MachinePresets.cpp`
+- `src/core/MachinePresets.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (73%)
-- INFERRED: 12 (27%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

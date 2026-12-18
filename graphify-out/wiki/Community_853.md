@@ -1,25 +1,26 @@
 # Community 853
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **retro_vfs_volume** (4 connections) — `src/libretro/libretro.h`
-- **flags** (1 connections) — `src/libretro/libretro.h`
-- **kind** (1 connections) — `src/libretro/libretro.h`
-- **mount** (1 connections) — `src/libretro/libretro.h`
+- **Entry** (5 connections) — `src/util/AviWriter.hpp`
+- **flags** (1 connections) — `src/util/AviWriter.hpp`
+- **id** (1 connections) — `src/util/AviWriter.hpp`
+- **offset** (1 connections) — `src/util/AviWriter.hpp`
+- **size** (1 connections) — `src/util/AviWriter.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 325](Community_325.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/util/AviWriter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

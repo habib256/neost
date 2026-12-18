@@ -6,7 +6,7 @@
 
 - **Session** (15 connections) — `src/core/HeatSession.hpp`
 - **.frame()** (11 connections) — `src/core/HeatSession.hpp`
-- **.attachHeatMap()** (8 connections) — `src/core/Machine.hpp`
+- **.attachHeatMap()** (9 connections) — `src/core/Machine.hpp`
 - **Presence** (5 connections) — `src/core/HeatSession.hpp`
 - **.map()** (5 connections) — `src/core/HeatSession.hpp`
 - **.detach()** (4 connections) — `src/core/HeatSession.hpp`
@@ -29,10 +29,12 @@
 ## Relationships
 
 - [Community 18](Community_18.md) (10 shared connections)
-- [Community 221](Community_221.md) (3 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
+- [Community 221](Community_221.md) (2 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
+- [Community 383](Community_383.md) (1 shared connections)
+- [Community 185](Community_185.md) (1 shared connections)
 
 ## Source Files
 
@@ -41,8 +43,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 28 (64%)
-- INFERRED: 16 (36%)
+- EXTRACTED: 28 (62%)
+- INFERRED: 17 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

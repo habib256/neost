@@ -1,29 +1,30 @@
 # Community 825
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **7. Synthèse** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **7.2 Scénarios — lots ordonnés (effort relatif = estimation, pas une mesure)** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **7.1 Ce qui est établi (avec source)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **7.3 Recommandation (estimation de l'auteur)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **7.4 Ce qui n'a pas pu être vérifié** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **FrameGeometry** (10 connections) — `src/core/Shifter.hpp`
+- **ah** (1 connections) — `src/core/Shifter.hpp`
+- **h** (1 connections) — `src/core/Shifter.hpp`
+- **w** (1 connections) — `src/core/Shifter.hpp`
+- **x** (1 connections) — `src/core/Shifter.hpp`
+- **y** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 97](Community_97.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (71%)
-- INFERRED: 2 (29%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,33 +1,32 @@
 # Community 790
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Rig** (8 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.Rig()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.vbl()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.video()** (2 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **unique_ptr** (1 connections)
-- **Machine** (1 connections)
-- **machine** (1 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
+- **w()** (4 connections) — `tools/make_overscan_lr.py`
+- **dbra()** (3 connections) — `tools/make_overscan_lr.py`
+- **lea_pc()** (3 connections) — `tools/make_overscan_lr.py`
+- **bra_s()** (2 connections) — `tools/make_overscan_lr.py`
+- **l()** (2 connections) — `tools/make_overscan_lr.py`
+- **label()** (2 connections) — `tools/make_overscan_lr.py`
+- **wsum()** (2 connections) — `tools/make_overscan_lr.py`
 
 ## Relationships
 
-- [Community 605](Community_605.md) (3 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 460](Community_460.md) (4 shared connections)
+- [Community 696](Community_696.md) (4 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/machine_fdc_media_vbl_logic.cpp`
+- `tools/make_overscan_lr.py`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (64%)
-- INFERRED: 5 (36%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

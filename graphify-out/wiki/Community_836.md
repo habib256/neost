@@ -1,27 +1,29 @@
 # Community 836
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **** (5 connections) — `src/io/Ikbd.cpp`
-- **ACIA_IRQ** (1 connections) — `src/io/Ikbd.cpp`
-- **ACIA_OVRN** (1 connections) — `src/io/Ikbd.cpp`
-- **ACIA_RDRF** (1 connections) — `src/io/Ikbd.cpp`
-- **ACIA_TDRE** (1 connections) — `src/io/Ikbd.cpp`
+- **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **testGemdosDirectoryEntries()** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **main()** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **count** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **.equal()** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **failures** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
+- `tests/gemdos_directory_entries_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (89%)
+- INFERRED: 1 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

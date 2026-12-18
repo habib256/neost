@@ -4,27 +4,30 @@
 
 ## Key Concepts
 
-- **case_video_formats()** (7 connections) — `tools/run_libretro.py`
-- **_env()** (4 connections) — `tools/run_libretro.py`
-- **_env()** (2 connections) — `tools/run_libretro.py`
-- **frames()** (1 connections) — `tools/run_libretro.py`
-- **_video()** (1 connections) — `tools/run_libretro.py`
-- **Frontends 16 bits : pixels, pas de ligne et clavier virtuel, y compris sans…** (1 connections) — `tools/run_libretro.py`
+- **Regs** (11 connections) — `src/core/M68kOperand.hpp`
+- **indexValue()** (4 connections) — `src/core/M68kOperand.cpp`
+- **a** (1 connections) — `src/core/M68kOperand.hpp`
+- **cpu030** (1 connections) — `src/core/M68kOperand.hpp`
+- **d** (1 connections) — `src/core/M68kOperand.hpp`
+- **sr** (1 connections) — `src/core/M68kOperand.hpp`
 
 ## Relationships
 
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
+- [Community 131](Community_131.md) (4 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
+- [Community 680](Community_680.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/M68kOperand.cpp`
+- `src/core/M68kOperand.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 14 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,29 +1,46 @@
 # Community 518
 
-> 8 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **retro_subsystem_rom_info** (8 connections) — `src/libretro/libretro.h`
-- **block_extract** (1 connections) — `src/libretro/libretro.h`
-- **desc** (1 connections) — `src/libretro/libretro.h`
-- **memory** (1 connections) — `src/libretro/libretro.h`
-- **need_fullpath** (1 connections) — `src/libretro/libretro.h`
-- **num_memory** (1 connections) — `src/libretro/libretro.h`
-- **required** (1 connections) — `src/libretro/libretro.h`
-- **valid_extensions** (1 connections) — `src/libretro/libretro.h`
+- **RuntimeOptions** (19 connections) — `src/libretro/neost_libretro.cpp`
+- **FloppyIndicators** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **VideoDouble** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **driveSound** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **driveVolume** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **fastFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Activity** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Off** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Status** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **haltResetRepeat** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **haltResetSeconds** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **highPass** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **hostKeyboard** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **hostMouse** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **lowPass** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **midiOut** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mouseHostGain** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mousePadGain** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mouseStick** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **overscanMargin** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Both** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Medium** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Off** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
+- [Community 145](Community_145.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

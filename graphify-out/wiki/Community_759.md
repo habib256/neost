@@ -1,28 +1,31 @@
 # Community 759
 
-> 5 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **6. Inventaire de synthèse** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Cited Findings** (2 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **ArrayMemory** (9 connections) — `tests/paint_model_logic.cpp`
+- **.ArrayMemory()** (2 connections) — `tests/paint_model_logic.cpp`
+- **.write()** (2 connections) — `tests/paint_model_logic.cpp`
+- **.read()** (1 connections) — `tests/paint_model_logic.cpp`
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **bytes** (1 connections) — `tests/paint_model_logic.cpp`
+- **romFrom** (1 connections) — `tests/paint_model_logic.cpp`
+- **Memory** (1 connections)
 
 ## Relationships
 
-- [Community 692](Community_692.md) (1 shared connections)
-- [Community 400](Community_400.md) (1 shared connections)
+- [Community 435](Community_435.md) (3 shared connections)
 
 ## Source Files
 
-- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- `tests/paint_model_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,24 +1,25 @@
 # Community 877
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **PrecSave** (5 connections) — `src/io/SoftFloatFpsp.hpp`
-- **mode** (1 connections) — `src/io/SoftFloatFpsp.hpp`
-- **prec** (1 connections) — `src/io/SoftFloatFpsp.hpp`
+- **retro_message_target** (4 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TARGET_ALL** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TARGET_LOG** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TARGET_OSD** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 28](Community_28.md) (3 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/SoftFloatFpsp.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

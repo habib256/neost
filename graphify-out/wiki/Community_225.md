@@ -1,63 +1,55 @@
 # Community 225
 
-> 35 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **mixEmulatedFrame()** (21 connections) — `src/core/AudioMix.cpp`
 - **Falcon030** (18 connections) — `docs/FALCON_BRINGUP.md`
-- **.render()** (11 connections) — `src/core/Crossbar.hpp`
-- **FrameMixBuffers** (7 connections) — `src/core/AudioMix.hpp`
-- **Output** (7 connections) — `src/core/Crossbar.hpp`
-- **.applyHeadphoneResponse()** (5 connections) — `src/core/Crossbar.hpp`
-- **.discardAudio()** (5 connections) — `src/core/Crossbar.hpp`
+- **testFalconHostBusCycles()** (13 connections) — `tests/dsp56001_logic.cpp`
 - **Cycles de bus du 68030** (4 connections) — `docs/FALCON_BRINGUP.md`
 - **Falcon à 68040 générique** (4 connections) — `docs/FALCON_BRINGUP.md`
-- **.codecMuted()** (3 connections) — `src/core/Crossbar.hpp`
-- **2026-12-04 — Falcon030 : socle, disquette HD, COMBEL, DSP56001 et Crossbar dans la machine** (2 connections) — `CHANGELOG.md`
-- **Page Sound : mixeur par source + choix MT-32 / CM-32L (2026-08-21)** (2 connections) — `CHANGELOG.md`
+- **Port hôte vu du 68030** (3 connections) — `docs/FALCON_BRINGUP.md`
 - **Audio CD** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Démarrer jusqu’au bureau** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Lecteur de CD-ROM** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Matériel et limites du jalon** (2 connections) — `docs/FALCON_BRINGUP.md`
-- **vector** (1 connections)
-- **DmaSound** (1 connections)
-- **YM2149** (1 connections)
-- **st** (1 connections) — `src/core/AudioMix.hpp`
-- **ym** (1 connections) — `src/core/AudioMix.hpp`
-- **Headphone** (1 connections) — `src/core/Crossbar.hpp`
-- **Monitor** (1 connections) — `src/core/Crossbar.hpp`
-- **Speaker** (1 connections) — `src/core/Crossbar.hpp`
+- **Sauvegardes d’état** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Ce que montre le banc (2026-12-05)** (1 connections) — `docs/FALCON_BRINGUP.md`
-- *... and 10 more nodes in this community*
+- **Critères de clôture du premier jalon** (1 connections) — `docs/FALCON_BRINGUP.md`
+- **Diagnostiquer un défaut intermittent dans Lockup** (1 connections) — `docs/FALCON_BRINGUP.md`
+- **Disque IDE** (1 connections) — `docs/FALCON_BRINGUP.md`
+- **Disque SCSI** (1 connections) — `docs/FALCON_BRINGUP.md`
+- **EmuTOS 512 Kio** (1 connections) — `docs/FALCON_BRINGUP.md`
+- **Falcon030 avec DFB1 à 50 MHz** (1 connections) — `docs/FALCON_BRINGUP.md`
+- **Reproduire l’identification par TOS** (1 connections) — `docs/FALCON_BRINGUP.md`
+- **Systèmes et pilotes réels** (1 connections) — `docs/FALCON_BRINGUP.md`
+- **TOS 4.04 d'origine sur le 68040** (1 connections) — `docs/FALCON_BRINGUP.md`
+- **Écarts connus, gardés** (1 connections) — `docs/FALCON_BRINGUP.md`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (11 shared connections)
-- [Community 13](Community_13.md) (4 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
+- [Community 163](Community_163.md) (3 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
 - [Community 54](Community_54.md) (2 shared connections)
-- [Community 197](Community_197.md) (2 shared connections)
-- [Community 195](Community_195.md) (2 shared connections)
-- [Community 823](Community_823.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `docs/FALCON_BRINGUP.md`
-- `src/core/AudioMix.cpp`
-- `src/core/AudioMix.hpp`
-- `src/core/Crossbar.hpp`
+- `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 51 (64%)
-- INFERRED: 29 (36%)
+- EXTRACTED: 27 (63%)
+- INFERRED: 16 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

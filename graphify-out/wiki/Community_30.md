@@ -7,8 +7,8 @@
 - **run_bus030_bench.py** (20 connections) — `tools/run_bus030_bench.py`
 - **gen.py** (17 connections) — `tools/gemdos_ab/gen.py`
 - **run_gemdos_ab.py** (17 connections) — `tools/run_gemdos_ab.py`
+- **main()** (15 connections) — `tools/run_gemdos_ab.py`
 - **run_gemdos_clock.py** (15 connections) — `tools/run_gemdos_clock.py`
-- **main()** (14 connections) — `tools/run_gemdos_ab.py`
 - **mk_main()** (13 connections) — `tools/gemdos_ab/cases_main.py`
 - **mk_host()** (11 connections) — `tools/gemdos_ab/cases_host.py`
 - **mk_rel()** (11 connections) — `tools/gemdos_ab/cases_host.py`
@@ -36,10 +36,11 @@
 - [Community 672](Community_672.md) (10 shared connections)
 - [Community 696](Community_696.md) (9 shared connections)
 - [Community 23](Community_23.md) (9 shared connections)
-- [Community 557](Community_557.md) (8 shared connections)
+- [Community 49](Community_49.md) (8 shared connections)
 - [Community 244](Community_244.md) (8 shared connections)
 - [Community 565](Community_565.md) (3 shared connections)
 - [Community 204](Community_204.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
@@ -54,7 +55,7 @@
 ## Audit Trail
 
 - EXTRACTED: 165 (80%)
-- INFERRED: 41 (20%)
+- INFERRED: 42 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

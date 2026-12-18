@@ -1,28 +1,28 @@
 # Community 842
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **.writeReg()** (4 connections) — `src/io/Isp1160.hpp`
-- **.portPower()** (3 connections) — `src/io/Isp1160.hpp`
-- **.softReset()** (3 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::reset()** (3 connections) — `src/io/Isp1160.cpp`
+- **Stop** (6 connections) — `src/core/BreakList.hpp`
+- **index** (1 connections) — `src/core/BreakList.hpp`
+- **known** (1 connections) — `src/core/BreakList.hpp`
+- **reason** (1 connections) — `src/core/BreakList.hpp`
+- **resume** (1 connections) — `src/core/BreakList.hpp`
 
 ## Relationships
 
-- [Community 45](Community_45.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Isp1160.cpp`
-- `src/io/Isp1160.hpp`
+- `src/core/BreakList.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (80%)
-- INFERRED: 2 (20%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

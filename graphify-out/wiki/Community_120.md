@@ -1,6 +1,6 @@
 # Community 120
 
-> 38 nodes
+> 26 nodes
 
 ## Key Concepts
 
@@ -14,30 +14,30 @@
 - **case_input_profile()** (6 connections) — `tools/run_libretro.py`
 - **case_performance_counters()** (6 connections) — `tools/run_libretro.py`
 - **joy_log()** (6 connections) — `tools/run_libretro.py`
-- **keyboard_modifiers()** (6 connections) — `tools/run_libretro.py`
-- **osk_flags()** (6 connections) — `tools/run_libretro.py`
 - **case_input_generic_analog()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_media_menu()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_shared_key()** (5 connections) — `tools/run_libretro.py`
 - **descriptor()** (5 connections) — `tools/run_libretro.py`
-- **case_keyboard_shared_sources()** (4 connections) — `tools/run_libretro.py`
 - **fire()** (4 connections) — `tools/run_libretro.py`
-- **case_keyboard_alias()** (3 connections) — `tools/run_libretro.py`
 - **case_playlist_hotkey_single_image()** (3 connections) — `tools/run_libretro.py`
 - **show_performance()** (2 connections) — `tools/run_libretro.py`
-- **shift()** (1 connections) — `tools/run_libretro.py`
 - **text_mask()** (1 connections) — `tools/run_libretro.py`
-- **Le BIOS doit voir Ctrl tant qu'au moins une des deux touches physiques reste…** (1 connections) — `tools/run_libretro.py`
-- **Le clavier et un bouton de manette tiennent la même touche Atari.** (1 connections) — `tools/run_libretro.py`
-- *... and 13 more nodes in this community*
+- **Les mesures du frontend restent hors des états et séparent les appels cachés.** (1 connections) — `tools/run_libretro.py`
+- **Paquets joystick reçus par le programme témoin : [(port du ST, octet)], dans…** (1 connections) — `tools/run_libretro.py`
+- **EmuTOS US, programme témoin lancé depuis C:. `profile` : texte d'un…** (1 connections) — `tools/run_libretro.py`
+- **Joueur 1 → port 1 du ST (B tir, A haut), joueur 2 → port 0 ; l'option des ports…** (1 connections) — `tools/run_libretro.py`
+- **Tir automatique : B tenu donne une alternance au rythme de l'option ; identique…** (1 connections) — `tools/run_libretro.py`
+- **Touches liées (Cconin du programme témoin) : Start = Espace par défaut, R réglé…** (1 connections) — `tools/run_libretro.py`
+- **Les routes des quatre joueurs atteignent le clavier invité et tiennent sous…** (1 connections) — `tools/run_libretro.py`
+- **Profil du dossier système reconnu au nom du contenu : annonce, ports échangés,…** (1 connections) — `tools/run_libretro.py`
+- **Périphériques par port : la souris Atari au joueur 1 déplace le pointeur (pas…** (1 connections) — `tools/run_libretro.py`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (24 shared connections)
-- [Community 104](Community_104.md) (6 shared connections)
-- [Community 19](Community_19.md) (5 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
+- [Community 646](Community_646.md) (18 shared connections)
+- [Community 104](Community_104.md) (5 shared connections)
+- [Community 19](Community_19.md) (4 shared connections)
 - [Community 80](Community_80.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
 - [Community 394](Community_394.md) (1 shared connections)
 
 ## Source Files
@@ -46,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 89 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 67 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

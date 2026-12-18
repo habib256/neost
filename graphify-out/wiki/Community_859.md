@@ -4,25 +4,24 @@
 
 ## Key Concepts
 
-- **makeMachine()** (5 connections) — `tests/libretro_frontier_logic.cpp`
-- **testMachineReconstruct()** (3 connections) — `tests/libretro_frontier_logic.cpp`
-- **unique_ptr** (1 connections)
-- **Machine** (1 connections)
+- **glowBlendOff()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **glowBlendOn()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **ImDrawList** (3 connections)
+- **ImDrawCmd** (2 connections)
 
 ## Relationships
 
 - [Community 757](Community_757.md) (2 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/libretro_frontier_logic.cpp`
+- `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 171
 
-> 36 nodes
+> 28 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **path** (11 connections)
 - **sameFileCases()** (9 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **sttCases()** (9 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **Options** (8 connections) — `src/util/Spectrum512.hpp`
 - **refusedSwapCases()** (8 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **acsiStateCases()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **dimCases()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
@@ -29,28 +28,27 @@
 - **path** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **.TempDir()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **.equal()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- *... and 11 more nodes in this community*
+- **unique_ptr** (1 connections)
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 405](Community_405.md) (12 shared connections)
-- [Community 605](Community_605.md) (4 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 12](Community_12.md) (3 shared connections)
+- [Community 405](Community_405.md) (11 shared connections)
+- [Community 592](Community_592.md) (6 shared connections)
+- [Community 51](Community_51.md) (4 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
+- [Community 739](Community_739.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 - [Community 122](Community_122.md) (1 shared connections)
 - [Community 428](Community_428.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Spectrum512.hpp`
 - `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 112 (97%)
+- EXTRACTED: 104 (97%)
 - INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 

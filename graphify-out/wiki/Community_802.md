@@ -4,28 +4,33 @@
 
 ## Key Concepts
 
-- **make_blitter_test.py** (8 connections) — `tools/make_blitter_test.py`
-- **dbra()** (3 connections) — `tools/make_blitter_test.py`
-- **w()** (3 connections) — `tools/make_blitter_test.py`
-- **bra_s()** (2 connections) — `tools/make_blitter_test.py`
-- **l()** (2 connections) — `tools/make_blitter_test.py`
-- **label()** (2 connections) — `tools/make_blitter_test.py`
-- **wsum()** (2 connections) — `tools/make_blitter_test.py`
+- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **.reset()** (6 connections) — `src/io/Fpu.hpp`
+- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
+- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
+- **Machine** (2 connections)
+- **unique_ptr** (1 connections)
 
 ## Relationships
 
-- [Community 696](Community_696.md) (4 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 153](Community_153.md) (4 shared connections)
+- [Community 739](Community_739.md) (4 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 419](Community_419.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 273](Community_273.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_blitter_test.py`
+- `src/io/Fpu.hpp`
+- `tests/cpu_glue_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (80%)
-- INFERRED: 3 (20%)
+- EXTRACTED: 16 (73%)
+- INFERRED: 6 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

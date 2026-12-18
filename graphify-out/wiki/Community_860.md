@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
-- **.equal()** (1 connections) — `tests/rtc_write_only_logic.cpp`
-- **count** (1 connections) — `tests/rtc_write_only_logic.cpp`
-- **failures** (1 connections) — `tests/rtc_write_only_logic.cpp`
+- **EM_JS()** (4 connections) — `src/core/EmuFiber.cpp`
+- **Module** (1 connections)
+- **neost_jspi_park** (1 connections)
+- **neost_jspi_release** (1 connections)
 
 ## Relationships
 
-- [Community 809](Community_809.md) (1 shared connections)
+- [Community 647](Community_647.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/rtc_write_only_logic.cpp`
+- `src/core/EmuFiber.cpp`
 
 ## Audit Trail
 

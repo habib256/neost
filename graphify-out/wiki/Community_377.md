@@ -1,38 +1,44 @@
 # Community 377
 
-> 20 nodes
+> 69 nodes
 
 ## Key Concepts
 
 - **WorkstationShutdown** (21 connections) — `src/WorkstationBoot.hpp`
+- **WorkstationBoot** (21 connections) — `src/WorkstationBoot.hpp`
+- **App** (15 connections)
+- **workstationAfterFrame()** (11 connections) — `src/gui/WorkstationSession.cpp`
+- **Stage** (10 connections) — `src/WorkstationBoot.hpp`
 - **drawStuck()** (9 connections) — `src/gui/WorkstationSession.cpp`
+- **drawWorkstationSession()** (9 connections) — `src/gui/WorkstationSession.cpp`
 - **workstationGuestExited()** (9 connections) — `src/gui/WorkstationSession.cpp`
+- **Phase** (8 connections) — `src/WorkstationBoot.hpp`
+- **drawBootBanner()** (8 connections) — `src/gui/WorkstationSession.cpp`
+- **carryOn()** (7 connections) — `src/gui/WorkstationSession.cpp`
+- **drawQuestion()** (7 connections) — `src/gui/WorkstationSession.cpp`
+- **screenAnchor()** (6 connections) — `src/gui/WorkstationSession.cpp`
+- **.booting()** (5 connections) — `src/WorkstationBoot.hpp`
 - **.active()** (5 connections) — `src/WorkstationBoot.hpp`
+- **drawHelp()** (5 connections) — `src/gui/WorkstationSession.cpp`
+- **drawPoweredOff()** (5 connections) — `src/gui/WorkstationSession.cpp`
+- **since()** (5 connections) — `src/gui/WorkstationSession.cpp`
+- **workstationFastPacing()** (5 connections) — `src/gui/WorkstationSession.cpp`
+- **xaaesUp()** (5 connections) — `src/gui/WorkstationSession.cpp`
 - **.stuck()** (4 connections) — `src/WorkstationBoot.hpp`
-- **.afterFrame()** (3 connections) — `src/WorkstationBoot.hpp`
-- **.cancel()** (3 connections) — `src/WorkstationBoot.hpp`
-- **.keepWaiting()** (3 connections) — `src/WorkstationBoot.hpp`
-- **.stop()** (2 connections) — `src/WorkstationBoot.hpp`
-- **.start()** (2 connections) — `src/WorkstationBoot.hpp`
-- **.beforeFrame()** (1 connections) — `src/WorkstationBoot.hpp`
-- **.seconds()** (1 connections) — `src/WorkstationBoot.hpp`
-- **drawn_** (1 connections) — `src/WorkstationBoot.hpp`
-- **drawnBefore_** (1 connections) — `src/WorkstationBoot.hpp`
-- **first_** (1 connections) — `src/WorkstationBoot.hpp`
-- **frame_** (1 connections) — `src/WorkstationBoot.hpp`
-- **kAlertSeconds** (1 connections) — `src/WorkstationBoot.hpp`
-- **kAnswerSeconds** (1 connections) — `src/WorkstationBoot.hpp`
-- **kSettleSeconds** (1 connections) — `src/WorkstationBoot.hpp`
-- **quiet_** (1 connections) — `src/WorkstationBoot.hpp`
+- **drawShutdownBanner()** (4 connections) — `src/gui/WorkstationSession.cpp`
+- **workstationHoldModelChange()** (4 connections) — `src/gui/WorkstationSession.cpp`
+- **.onFrame()** (3 connections) — `src/WorkstationBoot.hpp`
+- **.step()** (3 connections) — `src/WorkstationBoot.hpp`
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [Community 359](Community_359.md) (9 shared connections)
-- [Community 472](Community_472.md) (4 shared connections)
-- [Community 750](Community_750.md) (1 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 757](Community_757.md) (19 shared connections)
+- [Community 1](Community_1.md) (5 shared connections)
+- [Community 541](Community_541.md) (5 shared connections)
+- [Community 437](Community_437.md) (3 shared connections)
+- [Community 88](Community_88.md) (2 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
@@ -41,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 30 (68%)
-- INFERRED: 14 (32%)
+- EXTRACTED: 113 (78%)
+- INFERRED: 32 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

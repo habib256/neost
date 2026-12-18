@@ -1,33 +1,47 @@
 # Community 736
 
-> 8 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Isp1160::dataPortRead()** (6 connections) — `src/io/Isp1160.cpp`
-- **.dataPortWrite()** (5 connections) — `src/io/Isp1160.hpp`
-- **.finishFifo()** (4 connections) — `src/io/Isp1160.hpp`
-- **.trace()** (4 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::poll()** (4 connections) — `src/io/Isp1160.cpp`
-- **.readReg()** (3 connections) — `src/io/Isp1160.hpp`
-- **.is32()** (3 connections) — `src/io/Isp1160.hpp`
-- **.updateIrq()** (2 connections) — `src/io/Isp1160.hpp`
+- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
+- **.fixBools()** (8 connections) — `src/core/StateArchive.hpp`
+- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
+- **.fixSerializedBools()** (4 connections) — `src/io/Fpu.hpp`
+- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
+- **tag** (1 connections) — `src/core/Bus.hpp`
+- **valid** (1 connections) — `src/core/Bus.hpp`
+- **value** (1 connections) — `src/core/Bus.hpp`
+- **StateArchive** (1 connections)
+- **StateArchive** (1 connections)
 
 ## Relationships
 
-- [Community 45](Community_45.md) (8 shared connections)
-- [Community 405](Community_405.md) (6 shared connections)
-- [Community 580](Community_580.md) (1 shared connections)
+- [Community 499](Community_499.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 106](Community_106.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 170](Community_170.md) (1 shared connections)
+- [Community 698](Community_698.md) (1 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 258](Community_258.md) (1 shared connections)
+- [Community 673](Community_673.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Isp1160.cpp`
-- `src/io/Isp1160.hpp`
+- `CHANGELOG.md`
+- `src/core/Bus.hpp`
+- `src/core/StateArchive.hpp`
+- `src/io/Fpu.hpp`
+- `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (87%)
-- INFERRED: 3 (13%)
+- EXTRACTED: 10 (37%)
+- INFERRED: 17 (63%)
 - AMBIGUOUS: 0 (0%)
 
 ---

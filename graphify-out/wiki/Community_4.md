@@ -1,6 +1,6 @@
 # Community 4
 
-> 87 nodes
+> 91 nodes
 
 ## Key Concepts
 
@@ -11,54 +11,53 @@
 - **scanLibrary()** (15 connections) — `src/gui/MediaPages.cpp`
 - **machineHasDmaScsi()** (14 connections) — `src/core/MachineType.hpp`
 - **string** (14 connections)
-- **.changeCdRom()** (12 connections) — `src/io/Ncr5380.hpp`
 - **drawHardDiskPage()** (12 connections) — `src/gui/MediaPages.cpp`
 - **GameSetup** (11 connections) — `src/gui/MediaPages.hpp`
+- **CdRequest** (10 connections) — `src/gui/ConfigWindow.hpp`
 - **LibraryMedia** (10 connections) — `src/gui/MediaPages.cpp`
-- **findFloppyCompatibility()** (9 connections) — `src/gui/MediaPages.cpp`
 - **path** (9 connections) — `src/gui/MediaPages.cpp`
 - **floppyProfileRom()** (7 connections) — `src/gui/MediaPages.cpp`
 - **libraryDrives()** (7 connections) — `src/gui/MediaPages.cpp`
-- **.hasImage()** (6 connections) — `src/io/CdRom.hpp`
-- **.removalPrevented()** (6 connections) — `src/io/CdRom.hpp`
 - **drawCartPage()** (6 connections) — `src/gui/MediaPages.cpp`
 - **drawFloppyCompatibility()** (6 connections) — `src/gui/MediaPages.cpp`
 - **floppySearchKey()** (6 connections) — `src/gui/MediaPages.cpp`
 - **libraryMountMatches()** (6 connections) — `src/gui/MediaPages.cpp`
+- **drawNetworkPage()** (5 connections) — `src/gui/MediaPages.cpp`
 - **libraryPath()** (5 connections) — `src/gui/MediaPages.cpp`
 - **IconButton()** (5 connections) — `src/gui/UiCommon.cpp`
 - **cartridgeExtension()** (4 connections) — `src/gui/MediaPages.cpp`
 - **cdImageExtension()** (4 connections) — `src/gui/MediaPages.cpp`
-- *... and 62 more nodes in this community*
+- **hardDiskDriveLetters()** (4 connections) — `src/gui/MediaPages.cpp`
+- **hardDiskImageExtension()** (4 connections) — `src/gui/MediaPages.cpp`
+- *... and 66 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (26 shared connections)
-- [Community 541](Community_541.md) (19 shared connections)
-- [Community 548](Community_548.md) (6 shared connections)
-- [Community 575](Community_575.md) (5 shared connections)
-- [Community 53](Community_53.md) (5 shared connections)
+- [Community 757](Community_757.md) (27 shared connections)
+- [Community 541](Community_541.md) (18 shared connections)
+- [Community 575](Community_575.md) (8 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
 - [Community 223](Community_223.md) (4 shared connections)
 - [Community 273](Community_273.md) (3 shared connections)
 - [Community 300](Community_300.md) (3 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 64](Community_64.md) (2 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
+- [Community 11](Community_11.md) (2 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
+- [Community 464](Community_464.md) (1 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/MachineType.hpp`
+- `src/gui/ConfigWindow.hpp`
 - `src/gui/MediaPages.cpp`
 - `src/gui/MediaPages.hpp`
 - `src/gui/UiCommon.cpp`
-- `src/io/CdRom.hpp`
-- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 160 (75%)
-- INFERRED: 53 (25%)
+- EXTRACTED: 165 (81%)
+- INFERRED: 39 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

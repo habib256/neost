@@ -1,43 +1,51 @@
 # Community 526
 
-> 15 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **debugger_logic.cpp** (13 connections) — `tests/debugger_logic.cpp`
-- **BeamPos.hpp** (10 connections) — `src/core/BeamPos.hpp`
-- **BeamZone** (7 connections) — `src/core/BeamPos.hpp`
-- **testDebuggerLogic()** (6 connections) — `tests/debugger_logic.cpp`
-- **check()** (4 connections) — `tests/debugger_logic.cpp`
-- **testKeys()** (4 connections) — `tests/debugger_logic.cpp`
-- **beamZone()** (3 connections) — `src/core/BeamPos.hpp`
-- **testMachineBeam()** (3 connections) — `tests/debugger_logic.cpp`
-- **testZones()** (3 connections) — `tests/debugger_logic.cpp`
-- **beamZoneName()** (2 connections) — `src/core/BeamPos.hpp`
-- **composeInProgress()** (1 connections) — `src/core/BeamPos.hpp`
-- **Display** (1 connections) — `src/core/BeamPos.hpp`
-- **Horizontal** (1 connections) — `src/core/BeamPos.hpp`
-- **Unknown** (1 connections) — `src/core/BeamPos.hpp`
-- **Vertical** (1 connections) — `src/core/BeamPos.hpp`
+- **run_fat32.py** (25 connections) — `tools/run_fat32.py`
+- **main()** (11 connections) — `tools/run_fat32.py`
+- **test_program()** (9 connections) — `tools/run_fat32.py`
+- **build_disk()** (7 connections) — `tools/run_fat32.py`
+- **mtools()** (7 connections) — `tools/run_fat32.py`
+- **driver()** (6 connections) — `tools/run_fat32.py`
+- **fsck()** (5 connections) — `tools/run_fat32.py`
+- **prg()** (5 connections) — `tools/run_fat32.py`
+- **run()** (4 connections) — `tools/run_fat32.py`
+- **skip()** (4 connections) — `tools/run_fat32.py`
+- **child_program()** (3 connections) — `tools/run_fat32.py`
+- **mbr()** (3 connections) — `tools/run_fat32.py`
+- **put()** (3 connections) — `tools/run_fat32.py`
+- **read_back()** (3 connections) — `tools/run_fat32.py`
+- **string()** (3 connections) — `tools/run_fat32.py`
+- **path()** (2 connections) — `tools/run_fat32.py`
+- **say()** (2 connections) — `tools/run_fat32.py`
+- **check()** (1 connections) — `tools/run_fat32.py`
+- **PRG sans relocation : le code n'adresse que relativement au PC.** (1 connections) — `tools/run_fat32.py`
+- **Pilote FAT32 de TOS (Anders Granlund) sous EmuTOS, sur disque ACSI, SCSI et…** (1 connections) — `tools/run_fat32.py`
+- **Compte rendu de FAT32TST.PRG, lu dans C:\\RESULT.TXT : (étape, d0) ou None.** (1 connections) — `tools/run_fat32.py`
+- **Contrôle du volume FAT32 extrait : fsck_msdos (macOS) ou fsck.fat (Linux).** (1 connections) — `tools/run_fat32.py`
+- **FAT32.PRG à l'épingle : fichier donné, cache de build/, sinon téléchargement.** (1 connections) — `tools/run_fat32.py`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (6 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 165](Community_165.md) (2 shared connections)
-- [Community 333](Community_333.md) (2 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
+- [Community 49](Community_49.md) (5 shared connections)
+- [Community 672](Community_672.md) (5 shared connections)
+- [Community 696](Community_696.md) (4 shared connections)
+- [Community 23](Community_23.md) (4 shared connections)
+- [Community 252](Community_252.md) (3 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamPos.hpp`
-- `tests/debugger_logic.cpp`
+- `tools/run_fat32.py`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (92%)
-- INFERRED: 3 (8%)
+- EXTRACTED: 65 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 26
 
-> 159 nodes
+> 157 nodes
 
 ## Key Concepts
 
@@ -28,23 +28,23 @@
 - **5.c Ce que NeoST a dû patcher pour le 68030 et ce qui serait à refaire** (8 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **Import pour la 0.7.0** (8 connections) — `extern/moira/NEOST_VENDOR.md`
 - **.setFC()** (7 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::completeBusError()** (7 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- *... and 134 more nodes in this community*
+- **Ce que NeoST attend du cœur** (7 connections) — `docs/CPU_SWAP_GATE.md`
+- *... and 132 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (60 shared connections)
-- [Community 125](Community_125.md) (18 shared connections)
-- [Community 16](Community_16.md) (17 shared connections)
+- [Community 2](Community_2.md) (59 shared connections)
+- [Community 125](Community_125.md) (17 shared connections)
+- [Community 16](Community_16.md) (16 shared connections)
+- [Community 112](Community_112.md) (16 shared connections)
+- [Community 391](Community_391.md) (14 shared connections)
 - [Community 27](Community_27.md) (12 shared connections)
-- [Community 391](Community_391.md) (12 shared connections)
-- [Community 112](Community_112.md) (12 shared connections)
-- [Community 284](Community_284.md) (12 shared connections)
+- [Community 284](Community_284.md) (11 shared connections)
 - [Community 292](Community_292.md) (10 shared connections)
-- [Community 8](Community_8.md) (9 shared connections)
+- [Community 8](Community_8.md) (8 shared connections)
 - [Community 102](Community_102.md) (8 shared connections)
-- [Community 24](Community_24.md) (6 shared connections)
-- [Community 411](Community_411.md) (4 shared connections)
+- [Community 134](Community_134.md) (5 shared connections)
+- [Community 130](Community_130.md) (4 shared connections)
 
 ## Source Files
 
@@ -59,7 +59,6 @@
 - `extern/moira/Moira/MoiraALU_cpp.h`
 - `extern/moira/Moira/MoiraDataflow_cpp.h`
 - `extern/moira/Moira/MoiraInterface.h`
-- `extern/moira/Moira/MoiraSerialization.h`
 - `extern/moira/Moira/MoiraTypes.h`
 - `extern/moira/NEOST_VENDOR.md`
 - `src/core/Cpu68k.cpp`
@@ -67,8 +66,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 270 (57%)
-- INFERRED: 205 (43%)
+- EXTRACTED: 263 (57%)
+- INFERRED: 199 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

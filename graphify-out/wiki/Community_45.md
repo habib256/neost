@@ -1,15 +1,14 @@
 # Community 45
 
-> 52 nodes
+> 51 nodes
 
 ## Key Concepts
 
 - **Isp1160** (83 connections) — `src/io/Isp1160.hpp`
+- **.setClock()** (4 connections) — `src/io/Isp1160.hpp`
 - **Isp1160::sync()** (3 connections) — `src/io/Isp1160.cpp`
 - **.poll()** (2 connections) — `src/io/Isp1160.hpp`
-- **.irqAsserted()** (2 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::softReset()** (2 connections) — `src/io/Isp1160.cpp`
-- **Isp1160::updateIrq()** (2 connections) — `src/io/Isp1160.cpp`
+- **function** (2 connections)
 - **.reset()** (1 connections) — `src/io/Isp1160.hpp`
 - **vector** (1 connections)
 - **atl_** (1 connections) — `src/io/Isp1160.hpp`
@@ -29,21 +28,20 @@
 - **dmacfg_** (1 connections) — `src/io/Isp1160.hpp`
 - **fifoRemaining_** (1 connections) — `src/io/Isp1160.hpp`
 - **fmintvl_** (1 connections) — `src/io/Isp1160.hpp`
-- *... and 27 more nodes in this community*
+- **fmnum_** (1 connections) — `src/io/Isp1160.hpp`
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 580](Community_580.md) (9 shared connections)
-- [Community 736](Community_736.md) (8 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 842](Community_842.md) (4 shared connections)
-- [Community 40](Community_40.md) (4 shared connections)
+- [Community 580](Community_580.md) (23 shared connections)
+- [Community 100](Community_100.md) (5 shared connections)
 - [Community 541](Community_541.md) (2 shared connections)
 - [Community 22](Community_22.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 - [Community 378](Community_378.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
 - [Community 203](Community_203.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 419](Community_419.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 82 (93%)
-- INFERRED: 6 (7%)
+- EXTRACTED: 81 (92%)
+- INFERRED: 7 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

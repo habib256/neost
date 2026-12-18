@@ -1,74 +1,71 @@
 # Community 14
 
-> 315 nodes
+> 224 nodes
 
 ## Key Concepts
 
 - **Bus** (342 connections) — `src/core/Bus.hpp`
-- **Bus.cpp** (138 connections) — `src/core/Bus.cpp`
-- **.read8Slow()** (30 connections) — `src/core/Bus.hpp`
-- **.normalizeAddress()** (29 connections) — `src/core/Bus.hpp`
-- **.mmuTranslate()** (28 connections) — `src/core/Bus.hpp`
-- **.peekMapped8()** (28 connections) — `src/core/Bus.hpp`
-- **.wide32()** (24 connections) — `src/core/Bus.hpp`
-- **.busFault()** (23 connections) — `src/core/Bus.hpp`
-- **.peek8()** (22 connections) — `src/core/Bus.hpp`
-- **.write8Slow()** (20 connections) — `src/core/Bus.hpp`
+- **Shifter::glueSelfTest()** (28 connections) — `src/core/VideoGlue.cpp`
 - **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
-- **.busFaultN()** (16 connections) — `src/core/Bus.hpp`
-- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.stRamWindowEnd()** (14 connections) — `src/core/Bus.hpp`
-- **.busFaultNSlow()** (13 connections) — `src/core/Bus.hpp`
-- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
-- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
 - **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
-- **.ramAt()** (12 connections) — `src/core/Bus.hpp`
-- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
-- **.pokeRam8()** (11 connections) — `src/core/Bus.hpp`
-- **.novaMemorySelect()** (11 connections) — `src/core/Bus.hpp`
-- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
-- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
-- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
-- *... and 290 more nodes in this community*
+- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
+- **.rdDsp()** (9 connections) — `src/core/Bus.hpp`
+- **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
+- **.aciaOddByteIsChipCycle()** (8 connections) — `src/core/Bus.hpp`
+- **.wrDsp()** (8 connections) — `src/core/Bus.hpp`
+- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
+- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
+- **FalconMonitor** (7 connections) — `src/core/Bus.hpp`
+- **IoBlock** (6 connections) — `src/core/Bus.hpp`
+- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
+- **.wrCrossbar()** (6 connections) — `src/core/Bus.hpp`
+- **.wrVidel()** (6 connections) — `src/core/Bus.hpp`
+- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
+- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
+- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.write8()** (6 connections) — `src/core/Shifter.hpp`
+- **.active()** (6 connections) — `src/core/FalconTrace.hpp`
+- **HeatPause** (5 connections) — `src/core/Bus.hpp`
+- **MmioRange** (5 connections) — `src/core/Bus.hpp`
+- **.megaSteCacheable()** (5 connections) — `src/core/Bus.hpp`
+- *... and 199 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (59 shared connections)
-- [Community 405](Community_405.md) (37 shared connections)
-- [Community 27](Community_27.md) (35 shared connections)
-- [Community 575](Community_575.md) (23 shared connections)
-- [Community 314](Community_314.md) (18 shared connections)
-- [Community 592](Community_592.md) (14 shared connections)
-- [Community 412](Community_412.md) (13 shared connections)
-- [Community 186](Community_186.md) (13 shared connections)
-- [Community 81](Community_81.md) (11 shared connections)
-- [Community 18](Community_18.md) (11 shared connections)
-- [Community 71](Community_71.md) (10 shared connections)
-- [Community 6](Community_6.md) (10 shared connections)
+- [Community 28](Community_28.md) (122 shared connections)
+- [Community 405](Community_405.md) (17 shared connections)
+- [Community 575](Community_575.md) (17 shared connections)
+- [Community 27](Community_27.md) (15 shared connections)
+- [Community 10](Community_10.md) (10 shared connections)
+- [Community 248](Community_248.md) (10 shared connections)
+- [Community 46](Community_46.md) (10 shared connections)
+- [Community 5](Community_5.md) (8 shared connections)
+- [Community 133](Community_133.md) (7 shared connections)
+- [Community 273](Community_273.md) (6 shared connections)
+- [Community 419](Community_419.md) (6 shared connections)
+- [Community 541](Community_541.md) (6 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `DEV.md`
-- `docs/FALCON_BRINGUP.md`
-- `docs/HARDWARE_SOURCES.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/MAME_DIVERGENCES.md`
-- `docs/PERFORMANCE.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 - `src/core/BitmapView.cpp`
 - `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/DmaSound.cpp`
+- `src/core/CartDevice.hpp`
 - `src/core/FalconTrace.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/MmuGlue.hpp`
 - `src/core/Shifter.hpp`
-- `src/io/MidiAcia.hpp`
+- `src/core/VideoGlue.cpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 648 (58%)
-- INFERRED: 472 (42%)
+- EXTRACTED: 481 (76%)
+- INFERRED: 148 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

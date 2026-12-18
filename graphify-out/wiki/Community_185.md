@@ -1,61 +1,64 @@
 # Community 185
 
-> 27 nodes
+> 66 nodes
 
 ## Key Concepts
 
-- **SymbolTable** (23 connections) — `src/core/Symbols.hpp`
-- **Symbols.cpp** (19 connections) — `src/core/Symbols.cpp`
-- **.lookup()** (12 connections) — `src/core/Symbols.hpp`
-- **applyDebugLaunch()** (12 connections) — `src/gui/AppInit.cpp`
-- **.nameFor()** (10 connections) — `src/core/Symbols.hpp`
-- **.load()** (9 connections) — `src/core/Symbols.hpp`
+- **run()** (40 connections) — `src/headless/Server.cpp`
+- **.addressMask()** (29 connections) — `src/core/Bus.hpp`
+- **SymbolTable** (25 connections) — `src/core/Symbols.hpp`
+- **Debugger** (18 connections) — `src/headless/Server.cpp`
+- **.lookup()** (13 connections) — `src/core/Symbols.hpp`
+- **.describe()** (11 connections) — `src/headless/Server.cpp`
+- **string** (11 connections)
+- **.load()** (10 connections) — `src/core/Symbols.hpp`
+- **Machine** (9 connections)
+- **Slot** (8 connections) — `src/headless/Server.cpp`
+- **drawSymbolTool()** (8 connections) — `src/gui/DebugWindows.cpp`
 - **.loadTosProgram()** (7 connections) — `src/core/Symbols.hpp`
-- **.count()** (7 connections) — `src/core/Symbols.hpp`
+- **frameOrStop()** (7 connections) — `src/headless/Server.cpp`
+- **.watchRangeHit()** (6 connections) — `src/core/Cpu68k.hpp`
+- **applyJoy()** (6 connections) — `src/headless/Server.cpp`
 - **string** (6 connections)
 - **Sym** (5 connections) — `src/core/Symbols.hpp`
+- **StopInfo** (5 connections) — `src/headless/Server.cpp`
 - **.loadSymText()** (5 connections) — `src/core/Symbols.hpp`
+- **.resolve()** (5 connections) — `src/headless/Server.cpp`
 - **.all()** (5 connections) — `src/core/Symbols.hpp`
-- **lower()** (4 connections) — `src/core/Symbols.cpp`
-- **.finalize()** (3 connections) — `src/core/Symbols.hpp`
-- **SymbolTable::finalize()** (3 connections) — `src/core/Symbols.cpp`
-- **SymbolTable::clear()** (2 connections) — `src/core/Symbols.cpp`
-- **be16()** (2 connections) — `src/core/Symbols.cpp`
-- **be32()** (2 connections) — `src/core/Symbols.cpp`
-- **string** (2 connections)
-- **vector** (2 connections)
-- **.clear()** (1 connections) — `src/core/Symbols.hpp`
-- **unordered_map** (1 connections)
-- **addressMask_** (1 connections) — `src/core/Symbols.hpp`
-- **byName_** (1 connections) — `src/core/Symbols.hpp`
-- **addr** (1 connections) — `src/core/Symbols.hpp`
-- *... and 2 more nodes in this community*
+- **arity()** (5 connections) — `src/headless/Server.cpp`
+- **runningTextBase()** (5 connections) — `src/headless/Server.cpp`
+- **.digits()** (4 connections) — `src/headless/Server.cpp`
+- **.symToken()** (4 connections) — `src/headless/Server.cpp`
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [Community 186](Community_186.md) (10 shared connections)
-- [Community 121](Community_121.md) (6 shared connections)
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 41](Community_41.md) (4 shared connections)
-- [Community 592](Community_592.md) (4 shared connections)
+- [Community 757](Community_757.md) (17 shared connections)
+- [Community 186](Community_186.md) (15 shared connections)
+- [Community 739](Community_739.md) (9 shared connections)
+- [Community 27](Community_27.md) (8 shared connections)
+- [Community 121](Community_121.md) (7 shared connections)
+- [Community 541](Community_541.md) (7 shared connections)
+- [Community 98](Community_98.md) (5 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 182](Community_182.md) (4 shared connections)
+- [Community 505](Community_505.md) (4 shared connections)
 - [Community 221](Community_221.md) (3 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 505](Community_505.md) (2 shared connections)
-- [Community 575](Community_575.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 575](Community_575.md) (3 shared connections)
 
 ## Source Files
 
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/Symbols.cpp`
 - `src/core/Symbols.hpp`
-- `src/gui/AppInit.cpp`
+- `src/gui/DebugWindows.cpp`
+- `src/headless/Server.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 59 (61%)
-- INFERRED: 38 (39%)
+- EXTRACTED: 137 (62%)
+- INFERRED: 85 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

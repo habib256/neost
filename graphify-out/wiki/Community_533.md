@@ -1,54 +1,48 @@
 # Community 533
 
-> 15 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
-- **.retargetTimerB()** (18 connections) — `src/core/Machine.hpp`
-- **.armTbiEdge()** (9 connections) — `src/core/Machine.hpp`
-- **.onTbiPulseMode()** (9 connections) — `src/core/Machine.hpp`
-- **.tbiLevelAt()** (7 connections) — `src/core/Machine.hpp`
-- **.timerBEdgeCycle()** (7 connections) — `src/core/Machine.hpp`
-- **.onTimerB()** (5 connections) — `src/core/Machine.hpp`
-- **.acsiPartitionCount()** (4 connections) — `src/io/Fdc.hpp`
-- **.timerBEventCount()** (4 connections) — `src/io/Mfp.hpp`
-- **.partitionCount()** (4 connections) — `src/io/Ncr5380.hpp`
-- **machineIsMega()** (4 connections) — `src/core/MachineType.hpp`
-- **.onRender()** (2 connections) — `src/core/Machine.hpp`
-- **.onTbiEdge()** (2 connections) — `src/core/Machine.hpp`
-- **.claimsRtc()** (2 connections) — `src/core/Bus.hpp`
-- **.setTbiLevelQuiet()** (2 connections) — `src/io/Mfp.hpp`
+- **faune3d.py** (30 connections) — `neostmegademo/faune3d.py`
+- **compile_animal()** (8 connections) — `neostmegademo/faune3d.py`
+- **oriente()** (6 connections) — `neostmegademo/faune3d.py`
+- **sens()** (6 connections) — `neostmegademo/faune3d.py`
+- **donnees()** (5 connections) — `neostmegademo/faune3d.py`
+- **dot()** (5 connections) — `neostmegademo/faune3d.py`
+- **sub()** (5 connections) — `neostmegademo/faune3d.py`
+- **sources()** (4 connections) — `neostmegademo/faune3d.py`
+- **unit()** (4 connections) — `neostmegademo/faune3d.py`
+- **construit()** (3 connections) — `neostmegademo/faune3d.py`
+- **cross()** (3 connections) — `neostmegademo/faune3d.py`
+- **octet()** (3 connections) — `neostmegademo/faune3d.py`
+- **os2()** (3 connections) — `neostmegademo/faune3d.py`
+- **proche()** (3 connections) — `neostmegademo/faune3d.py`
+- **add()** (1 connections) — `neostmegademo/faune3d.py`
+- **directions()** (1 connections) — `neostmegademo/faune3d.py`
+- **Aigle, cheval et papillon en volumes pleins. Seize poses par cycle. Repère du…** (1 connections) — `neostmegademo/faune3d.py`
+- **Ordonner les sommets et noter la normale sortante d'une pose.** (1 connections) — `neostmegademo/faune3d.py`
+- **Permutation pour chaque face, choisie une fois pour toutes les poses.** (1 connections) — `neostmegademo/faune3d.py`
+- **Bloc lu par prepare() dans faune.h : uniquement des octets.** (1 connections) — `neostmegademo/faune3d.py`
+- **Palettes et dégradés au format de l'assembleur.** (1 connections) — `neostmegademo/faune3d.py`
+- **Articulation intermédiaire de deux os de a vers c.** (1 connections) — `neostmegademo/faune3d.py`
 
 ## Relationships
 
-- [Community 6](Community_6.md) (19 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 42](Community_42.md) (6 shared connections)
-- [Community 7](Community_7.md) (4 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 203](Community_203.md) (3 shared connections)
-- [Community 5](Community_5.md) (3 shared connections)
-- [Community 212](Community_212.md) (2 shared connections)
-- [Community 605](Community_605.md) (2 shared connections)
-- [Community 12](Community_12.md) (2 shared connections)
-- [Community 575](Community_575.md) (2 shared connections)
-- [Community 103](Community_103.md) (2 shared connections)
+- [Community 247](Community_247.md) (7 shared connections)
+- [Community 729](Community_729.md) (7 shared connections)
+- [Community 696](Community_696.md) (2 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/Ncr5380.hpp`
+- `neostmegademo/faune3d.py`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (35%)
-- INFERRED: 68 (65%)
+- EXTRACTED: 56 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

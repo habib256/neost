@@ -4,22 +4,23 @@
 
 ## Key Concepts
 
-- **retro_vr_reference_space** (4 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_REFERENCE_SPACE_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_REFERENCE_SPACE_LOCAL** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_REFERENCE_SPACE_STAGE** (1 connections) — `src/libretro/libretro.h`
+- **Steem SSE, second témoin** (5 connections) — `docs/STEEM_DIVERGENCES.md`
+- **Corrigé dans NeoST** (1 connections) — `docs/STEEM_DIVERGENCES.md`
+- **À instruire** (1 connections) — `docs/STEEM_DIVERGENCES.md`
+- **Écarté** (1 connections) — `docs/STEEM_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 823](Community_823.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `docs/STEEM_DIVERGENCES.md`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,53 +1,53 @@
 # Community 359
 
-> 23 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **WorkstationSession.cpp** (35 connections) — `src/gui/WorkstationSession.cpp`
-- **App** (15 connections)
-- **drawWorkstationSession()** (9 connections) — `src/gui/WorkstationSession.cpp`
-- **carryOn()** (7 connections) — `src/gui/WorkstationSession.cpp`
-- **drawQuestion()** (7 connections) — `src/gui/WorkstationSession.cpp`
-- **screenAnchor()** (6 connections) — `src/gui/WorkstationSession.cpp`
-- **drawHelp()** (5 connections) — `src/gui/WorkstationSession.cpp`
-- **drawPoweredOff()** (5 connections) — `src/gui/WorkstationSession.cpp`
-- **since()** (5 connections) — `src/gui/WorkstationSession.cpp`
-- **workstationFastPacing()** (5 connections) — `src/gui/WorkstationSession.cpp`
-- **xaaesUp()** (5 connections) — `src/gui/WorkstationSession.cpp`
-- **drawShutdownBanner()** (4 connections) — `src/gui/WorkstationSession.cpp`
-- **workstationHoldModelChange()** (4 connections) — `src/gui/WorkstationSession.cpp`
-- **App::workstationPersist()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **onWindowClose()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **workstationBeforeFrame()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **App::workstationBootBegin()** (2 connections) — `src/gui/WorkstationSession.cpp`
-- **App::workstationGuestUp()** (2 connections) — `src/gui/WorkstationSession.cpp`
-- **Clock** (1 connections) — `src/gui/WorkstationSession.cpp`
-- **GLFWwindow** (1 connections)
-- **ImVec2** (1 connections)
-- **time_point** (1 connections)
-- **Run** (1 connections) — `src/gui/WorkstationSession.cpp`
+- **showgen.py** (15 connections) — `neostmegademo/showgen.py`
+- **artwork.py** (14 connections) — `neostmegademo/artwork.py`
+- **construct()** (10 connections) — `neostmegademo/artwork.py`
+- **worlds.py** (7 connections) — `neostmegademo/worlds.py`
+- **rgb()** (6 connections) — `neostmegademo/artwork.py`
+- **lake()** (6 connections) — `neostmegademo/worlds.py`
+- **glyph()** (5 connections) — `neostmegademo/lettering.py`
+- **lettering.py** (5 connections) — `neostmegademo/lettering.py`
+- **convert()** (4 connections) — `neostmegademo/artwork.py`
+- **mini()** (4 connections) — `neostmegademo/artwork.py`
+- **letter()** (4 connections) — `neostmegademo/showgen.py`
+- **vortex()** (4 connections) — `neostmegademo/worlds.py`
+- **mark()** (3 connections) — `neostmegademo/artwork.py`
+- **droite()** (3 connections) — `neostmegademo/lettering.py`
+- **label()** (2 connections) — `neostmegademo/showgen.py`
+- **mot()** (1 connections) — `neostmegademo/artwork.py`
+- **planar()** (1 connections) — `neostmegademo/artwork.py`
+- **string()** (1 connections) — `neostmegademo/showgen.py`
+- **point()** (1 connections) — `neostmegademo/worlds.py`
+- **rect()** (1 connections) — `neostmegademo/worlds.py`
+- **Encodage de l'illustration et des six faces dans la palette ST commune.** (1 connections) — `neostmegademo/artwork.py`
+- **Alphabet du bandeau, sept lignes de six pixels décalées pour la chasse italique.** (1 connections) — `neostmegademo/lettering.py`
+- **Graphismes du spectacle. Les couleurs 1, 2 et 4 suivent les rasters.** (1 connections) — `neostmegademo/showgen.py`
+- **Pixels indexés des reliefs du lac et des parois du vortex.** (1 connections) — `neostmegademo/worlds.py`
 
 ## Relationships
 
-- [Community 377](Community_377.md) (9 shared connections)
-- [Community 472](Community_472.md) (9 shared connections)
-- [Community 1](Community_1.md) (8 shared connections)
-- [Community 757](Community_757.md) (8 shared connections)
-- [Community 734](Community_734.md) (4 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 195](Community_195.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
+- [Community 531](Community_531.md) (3 shared connections)
+- [Community 327](Community_327.md) (3 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 696](Community_696.md) (2 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/WorkstationSession.cpp`
+- `neostmegademo/artwork.py`
+- `neostmegademo/lettering.py`
+- `neostmegademo/showgen.py`
+- `neostmegademo/worlds.py`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (85%)
-- INFERRED: 13 (15%)
+- EXTRACTED: 54 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

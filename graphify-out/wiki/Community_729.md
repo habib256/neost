@@ -1,27 +1,36 @@
 # Community 729
 
-> 5 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Dest** (6 connections) — `src/core/Crossbar.hpp`
-- **Dac** (1 connections) — `src/core/Crossbar.hpp`
-- **DmaRecord** (1 connections) — `src/core/Crossbar.hpp`
-- **DspRecv** (1 connections) — `src/core/Crossbar.hpp`
-- **ExtOut** (1 connections) — `src/core/Crossbar.hpp`
+- **lerp()** (9 connections) — `neostmegademo/faune3d.py`
+- **ciels()** (8 connections) — `neostmegademo/faune3d.py`
+- **solide()** (6 connections) — `neostmegademo/faune3d.py`
+- **sabot()** (5 connections) — `neostmegademo/faune3d.py`
+- **douce()** (4 connections) — `neostmegademo/faune3d.py`
+- **sommet()** (4 connections) — `neostmegademo/faune3d.py`
+- **forme()** (3 connections) — `neostmegademo/faune3d.py`
+- **degrade()** (2 connections) — `neostmegademo/faune3d.py`
+- **Cube de 3 x 3 cases par face, déformé d'une figure à la suivante.** (1 connections) — `neostmegademo/faune3d.py`
+- **Dégradés de la couleur zéro : 4 tableaux, 8 niveaux, 30 bandes et 2 mots.** (1 connections) — `neostmegademo/faune3d.py`
+- **Position du sabot relative à la hanche, angle du paturon, appui.** (1 connections) — `neostmegademo/faune3d.py`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
+- [Community 247](Community_247.md) (8 shared connections)
+- [Community 533](Community_533.md) (7 shared connections)
+- [Community 531](Community_531.md) (2 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `neostmegademo/faune3d.py`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

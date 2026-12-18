@@ -1,12 +1,11 @@
 # Community 118
 
-> 71 nodes
+> 65 nodes
 
 ## Key Concepts
 
 - **GemdosHd.cpp** (125 connections) — `src/io/GemdosHd.cpp`
 - **.checkArea()** (19 connections) — `src/io/GemdosHd.hpp`
-- **.closeFileHandle()** (12 connections) — `src/io/GemdosHd.hpp`
 - **ProcPaths** (11 connections) — `src/io/GemdosHd.hpp`
 - **.readLong()** (11 connections) — `src/io/GemdosHd.hpp`
 - **.ensureEntry()** (10 connections) — `src/io/GemdosHd.hpp`
@@ -25,26 +24,27 @@
 - **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::flushCache()** (5 connections) — `src/io/GemdosHd.cpp`
 - **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
 - **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
 - **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
-- *... and 46 more nodes in this community*
+- **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
+- *... and 40 more nodes in this community*
 
 ## Relationships
 
-- [Community 17](Community_17.md) (55 shared connections)
-- [Community 114](Community_114.md) (35 shared connections)
-- [Community 20](Community_20.md) (10 shared connections)
-- [Community 424](Community_424.md) (9 shared connections)
-- [Community 757](Community_757.md) (9 shared connections)
-- [Community 405](Community_405.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
+- [Community 17](Community_17.md) (50 shared connections)
+- [Community 114](Community_114.md) (38 shared connections)
+- [Community 28](Community_28.md) (7 shared connections)
+- [Community 424](Community_424.md) (7 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 459](Community_459.md) (6 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
 - [Community 38](Community_38.md) (4 shared connections)
-- [Community 196](Community_196.md) (3 shared connections)
-- [Community 319](Community_319.md) (3 shared connections)
-- [Community 459](Community_459.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 739](Community_739.md) (3 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 216 (79%)
-- INFERRED: 59 (21%)
+- EXTRACTED: 209 (81%)
+- INFERRED: 50 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

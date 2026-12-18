@@ -1,46 +1,48 @@
 # Community 543
 
-> 15 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **CrtParams** (22 connections) — `src/gui/CrtParams.h`
-- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
-- **barrel** (1 connections) — `src/gui/CrtParams.h`
-- **brightness** (1 connections) — `src/gui/CrtParams.h`
-- **centerLighting** (1 connections) — `src/gui/CrtParams.h`
-- **contrast** (1 connections) — `src/gui/CrtParams.h`
-- **hue** (1 connections) — `src/gui/CrtParams.h`
-- **luminanceGain** (1 connections) — `src/gui/CrtParams.h`
-- **persistence** (1 connections) — `src/gui/CrtParams.h`
-- **phosphorGamma** (1 connections) — `src/gui/CrtParams.h`
-- **saturation** (1 connections) — `src/gui/CrtParams.h`
-- **scanlines** (1 connections) — `src/gui/CrtParams.h`
-- **shadowMaskStrength** (1 connections) — `src/gui/CrtParams.h`
-- **sharpness** (1 connections) — `src/gui/CrtParams.h`
+- **Rig** (23 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **live** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Relationships
 
-- [Community 43](Community_43.md) (3 shared connections)
-- [Community 835](Community_835.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
-- [Community 783](Community_783.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 823](Community_823.md) (1 shared connections)
-- [Community 571](Community_571.md) (1 shared connections)
+- [Community 206](Community_206.md) (5 shared connections)
+- [Community 605](Community_605.md) (3 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 419](Community_419.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtEffectStack.h`
-- `src/gui/CrtParams.h`
+- `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (88%)
-- INFERRED: 3 (12%)
+- EXTRACTED: 30 (77%)
+- INFERRED: 9 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

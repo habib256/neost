@@ -1,44 +1,50 @@
 # Community 442
 
-> 18 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **run_fx68k_bench.py** (22 connections) — `tools/run_fx68k_bench.py`
-- **main()** (14 connections) — `tools/run_fx68k_bench.py`
-- **ipl_sweep()** (7 connections) — `tools/run_fx68k_bench.py`
-- **compare()** (5 connections) — `tools/run_fx68k_bench.py`
-- **run_one()** (5 connections) — `tools/run_fx68k_bench.py`
-- **build_fx68k()** (4 connections) — `tools/run_fx68k_bench.py`
-- **parse()** (4 connections) — `tools/run_fx68k_bench.py`
-- **first_frame_write()** (3 connections) — `tools/run_fx68k_bench.py`
-- **cut()** (2 connections) — `tools/run_fx68k_bench.py`
-- **fmt()** (2 connections) — `tools/run_fx68k_bench.py`
-- **need_rebuild()** (2 connections) — `tools/run_fx68k_bench.py`
-- **signature()** (2 connections) — `tools/run_fx68k_bench.py`
-- **skip()** (2 connections) — `tools/run_fx68k_bench.py`
-- **variants()** (2 connections) — `tools/run_fx68k_bench.py`
-- **Path** (2 connections)
-- **Même suite d'accès, puis mêmes INTERVALLES entre accès consécutifs. Comparer…** (1 connections) — `tools/run_fx68k_bench.py`
-- **(PC empilé, date de la 1re écriture de trame), la date étant relative au 1er…** (1 connections) — `tools/run_fx68k_bench.py`
-- **Pour chaque instant T de montée de la broche : quelle frontière prend l'IRQ,…** (1 connections) — `tools/run_fx68k_bench.py`
+- **Rig** (27 connections) — `tests/stx_absent_track_logic.cpp`
+- **.reg()** (8 connections) — `tests/stx_absent_track_logic.cpp`
+- **.dma()** (7 connections) — `tests/stx_absent_track_logic.cpp`
+- **.finish()** (7 connections) — `tests/stx_absent_track_logic.cpp`
+- **.mode()** (6 connections) — `tests/stx_absent_track_logic.cpp`
+- **.data()** (6 connections) — `tests/stx_absent_track_logic.cpp`
+- **.writeTrack()** (6 connections) — `tests/stx_absent_track_logic.cpp`
+- **.writeSector()** (6 connections) — `tests/stx_absent_track_logic.cpp`
+- **.readSector()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **.seek()** (3 connections) — `tests/stx_absent_track_logic.cpp`
+- **.seekVerify()** (3 connections) — `tests/stx_absent_track_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_absent_track_logic.cpp`
+- **.select()** (2 connections) — `tests/stx_absent_track_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **live** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **psg** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **sched** (1 connections) — `tests/stx_absent_track_logic.cpp`
 
 ## Relationships
 
-- [Community 557](Community_557.md) (5 shared connections)
-- [Community 107](Community_107.md) (4 shared connections)
-- [Community 672](Community_672.md) (3 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
+- [Community 206](Community_206.md) (4 shared connections)
+- [Community 739](Community_739.md) (3 shared connections)
+- [Community 605](Community_605.md) (2 shared connections)
+- [Community 419](Community_419.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_fx68k_bench.py`
+- `tests/stx_absent_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 49 (89%)
+- INFERRED: 6 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

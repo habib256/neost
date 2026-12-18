@@ -48,10 +48,10 @@
 - .stepInstruction() `EXTRACTED`
 - .saveState() `EXTRACTED`
 - .loadStateBody_() `EXTRACTED`
+- .parkedInInstruction() `EXTRACTED`
 - .loadState() `EXTRACTED`
 - .loadStateWithMedia() `EXTRACTED`
 - .mouseEvent() `EXTRACTED`
-- .parkedInInstruction() `EXTRACTED`
 - .appendMediaState_() `EXTRACTED`
 - .scheduleFrameEvents() `EXTRACTED`
 - .runFrame() `EXTRACTED`
@@ -69,7 +69,6 @@
 - CartridgeKey `EXTRACTED`
 - EmuFiber `EXTRACTED`
 - retro_run() `INFERRED`
-- run() `INFERRED`
 - testStateLost() `INFERRED`
 - PsgAdcTap `EXTRACTED`
 - drawBeamInspector() `INFERRED`
@@ -78,6 +77,7 @@
 - testHostileStates() `INFERRED`
 - testDataCycle030() `INFERRED`
 - testDataCycleNested030() `INFERRED`
+- string `EXTRACTED`
 - *…and 65 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---

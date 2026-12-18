@@ -1,39 +1,30 @@
 # Community 789
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **StKeysSymbolic.cpp** (7 connections) — `src/gui/StKeysSymbolic.cpp`
-- **StKeys.cpp** (6 connections) — `src/gui/StKeys.cpp`
-- **scancodeFor()** (5 connections) — `src/gui/StKeys.cpp`
-- **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
-- **hostKeyName()** (3 connections) — `src/gui/StKeys.cpp`
-- **setCountryFromTos()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
-- **utf8First()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
-- **positionalScancode()** (2 connections) — `src/gui/StKeys.cpp`
-- **setKeyNameHook()** (2 connections) — `src/gui/StKeys.cpp`
-- **symbolicDefault()** (2 connections) — `src/gui/StKeysSymbolic.cpp`
-- **KeyNameHook** (2 connections) — `src/gui/StKeys.hpp`
-- **vector** (1 connections)
+- **Options** (8 connections) — `src/util/Spectrum512.hpp`
+- **calm** (1 connections) — `src/util/Spectrum512.hpp`
+- **dither** (1 connections) — `src/util/Spectrum512.hpp`
+- **effort** (1 connections) — `src/util/Spectrum512.hpp`
+- **flat** (1 connections) — `src/util/Spectrum512.hpp`
+- **keep** (1 connections) — `src/util/Spectrum512.hpp`
+- **optimize** (1 connections) — `src/util/Spectrum512.hpp`
+- **ste** (1 connections) — `src/util/Spectrum512.hpp`
 
 ## Relationships
 
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 592](Community_592.md) (3 shared connections)
-- [Community 745](Community_745.md) (1 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StKeys.cpp`
-- `src/gui/StKeys.hpp`
-- `src/gui/StKeysSymbolic.cpp`
+- `src/util/Spectrum512.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (76%)
-- INFERRED: 6 (24%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

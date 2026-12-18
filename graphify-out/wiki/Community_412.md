@@ -1,66 +1,48 @@
 # Community 412
 
-> 43 nodes
+> 14 nodes
 
 ## Key Concepts
 
 - **DEV.md — Guide développeur NeoST** (18 connections) — `DEV.md`
-- **Scu** (17 connections) — `src/io/Scu.hpp`
-- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
-- **Éditeur de dessin (`core/PaintModel`, `gui/PaintEditor`)** (10 connections) — `DEV.md`
 - **Architecture** (8 connections) — `DEV.md`
-- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
 - **Framing** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
-- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
-- **Disque dur GEMDOS (`GemdosHd`)** (5 connections) — `DEV.md`
-- **.wrScu()** (4 connections) — `src/core/Bus.hpp`
-- **.trap()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.rdScu()** (3 connections) — `src/core/Bus.hpp`
-- **.read8()** (3 connections) — `src/io/Scu.hpp`
-- **.flushCache()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.paletteChangedInDisplay()** (2 connections) — `src/core/Shifter.hpp`
-- **.read8()** (2 connections) — `src/core/MmuGlue.hpp`
-- **.write8()** (2 connections) — `src/core/MmuGlue.hpp`
-- **.write8()** (2 connections) — `src/io/Scu.hpp`
-- **Import et export** (2 connections) — `DEV.md`
-- **tag** (1 connections) — `src/core/Bus.hpp`
-- **valid** (1 connections) — `src/core/Bus.hpp`
-- **value** (1 connections) — `src/core/Bus.hpp`
-- **memConfig_** (1 connections) — `src/core/MmuGlue.hpp`
-- **gpr1** (1 connections) — `src/io/Scu.hpp`
-- *... and 18 more nodes in this community*
+- **Active** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Adaptive** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Crop240** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Crop270** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Full** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Ajouter / modifier un composant** (1 connections) — `DEV.md`
+- **Bisect** (1 connections) — `DEV.md`
+- **Campagnes locales ST et STE** (1 connections) — `DEV.md`
+- **Chaîne d'interruption (subtile)** (1 connections) — `DEV.md`
+- **Pièges matériels (vérifiés en debug)** (1 connections) — `DEV.md`
+- **Tester sans interrompre le bureau** (1 connections) — `DEV.md`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (13 shared connections)
-- [Community 153](Community_153.md) (3 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 17](Community_17.md) (2 shared connections)
-- [Community 106](Community_106.md) (2 shared connections)
-- [Community 103](Community_103.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 182](Community_182.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 518](Community_518.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `DEV.md`
-- `src/core/Bus.hpp`
-- `src/core/MmuGlue.hpp`
-- `src/core/Shifter.hpp`
-- `src/io/GemdosHd.hpp`
-- `src/io/Scu.hpp`
 - `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 59 (58%)
-- INFERRED: 43 (42%)
+- EXTRACTED: 24 (77%)
+- INFERRED: 7 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

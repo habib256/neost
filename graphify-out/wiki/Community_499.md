@@ -1,64 +1,53 @@
 # Community 499
 
-> 37 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **StateArchive** (37 connections) — `src/core/StateArchive.hpp`
-- **.appendMediaState_()** (20 connections) — `src/core/Machine.hpp`
-- **.saveStateWithMedia()** (16 connections) — `src/core/Machine.hpp`
-- **.appendState_()** (12 connections) — `src/core/Machine.hpp`
-- **.podVec()** (10 connections) — `src/core/StateArchive.hpp`
-- **.saveSize()** (9 connections) — `src/core/StateArchive.hpp`
-- **2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur** (9 connections) — `CHANGELOG.md`
-- **Machine::measureStateWithMedia()** (7 connections) — `src/core/Machine.cpp`
-- **vector** (7 connections)
-- **StateBases** (6 connections) — `src/core/Machine.hpp`
-- **neost_shared_probe()** (6 connections) — `tests/shared_probe.cpp`
-- **.appendBytes()** (5 connections) — `src/core/StateArchive.hpp`
-- **.backupSaver()** (5 connections) — `src/core/StateArchive.hpp`
-- **.backupLoader()** (4 connections) — `src/core/StateArchive.hpp`
-- **.blankSaver()** (4 connections) — `src/core/StateArchive.hpp`
-- **.saveData()** (4 connections) — `src/core/StateArchive.hpp`
-- **.trialLoader()** (4 connections) — `src/core/StateArchive.hpp`
-- **.stateBasesBytes()** (3 connections) — `src/core/Machine.hpp`
-- **.blankLoader()** (3 connections) — `src/core/StateArchive.hpp`
-- **.sizing()** (3 connections) — `src/core/StateArchive.hpp`
-- **StateArchive** (3 connections)
-- **2026-11-24 — Web : disques durs dans la page, lien de cours, états avec disquettes** (3 connections) — `CHANGELOG.md`
-- **.operator()()** (2 connections) — `src/core/StateArchive.hpp`
-- **.rejected()** (2 connections) — `src/core/StateArchive.hpp`
-- **.sizer()** (2 connections) — `src/core/StateArchive.hpp`
-- *... and 12 more nodes in this community*
+- **Fpu** (55 connections) — `src/io/Fpu.hpp`
+- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
+- **.trace()** (2 connections) — `src/io/Fpu.hpp`
+- **BASE** (1 connections) — `src/io/Fpu.hpp`
+- **buf_** (1 connections) — `src/io/Fpu.hpp`
+- **bufIn_** (1 connections) — `src/io/Fpu.hpp`
+- **bufLen_** (1 connections) — `src/io/Fpu.hpp`
+- **bufPos_** (1 connections) — `src/io/Fpu.hpp`
+- **cmd_** (1 connections) — `src/io/Fpu.hpp`
+- **END** (1 connections) — `src/io/Fpu.hpp`
+- **excVector_** (1 connections) — `src/io/Fpu.hpp`
+- **fp_** (1 connections) — `src/io/Fpu.hpp`
+- **fpcr_** (1 connections) — `src/io/Fpu.hpp`
+- **fpiar_** (1 connections) — `src/io/Fpu.hpp`
+- **fpsr_** (1 connections) — `src/io/Fpu.hpp`
+- **latch_** (1 connections) — `src/io/Fpu.hpp`
+- **pad0_** (1 connections) — `src/io/Fpu.hpp`
+- **pad1_** (1 connections) — `src/io/Fpu.hpp`
+- **pad2_** (1 connections) — `src/io/Fpu.hpp`
+- **pad3_** (1 connections) — `src/io/Fpu.hpp`
+- **present** (1 connections) — `src/io/Fpu.hpp`
+- **response_** (1 connections) — `src/io/Fpu.hpp`
+- **traceCount_** (1 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 292](Community_292.md) (20 shared connections)
-- [Community 42](Community_42.md) (18 shared connections)
-- [Community 605](Community_605.md) (7 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 823](Community_823.md) (5 shared connections)
-- [Community 655](Community_655.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 12](Community_12.md) (3 shared connections)
-- [Community 106](Community_106.md) (2 shared connections)
-- [Community 575](Community_575.md) (2 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
+- [Community 153](Community_153.md) (26 shared connections)
+- [Community 736](Community_736.md) (2 shared connections)
+- [Community 797](Community_797.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 802](Community_802.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
+- [Community 446](Community_446.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/StateArchive.hpp`
-- `tests/shared_probe.cpp`
-- `tests/shared_probe_run.cpp`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (63%)
-- INFERRED: 53 (37%)
+- EXTRACTED: 53 (93%)
+- INFERRED: 4 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,30 +1,32 @@
 # Community 738
 
-> 7 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Rig** (9 connections) — `tests/mfp_pulse_logic.cpp`
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **expiredA** (1 connections) — `tests/mfp_pulse_logic.cpp`
-- **expiredB** (1 connections) — `tests/mfp_pulse_logic.cpp`
-- **mfp** (1 connections) — `tests/mfp_pulse_logic.cpp`
-- **sched** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **HeatExecState** (11 connections) — `src/core/Cpu68k.cpp`
+- **epoch** (1 connections) — `src/core/Cpu68k.cpp`
+- **kLenSlots** (1 connections) — `src/core/Cpu68k.cpp`
+- **len** (1 connections) — `src/core/Cpu68k.cpp`
+- **pc** (1 connections) — `src/core/Cpu68k.cpp`
+- **pending** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotExt** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotLen** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotOp** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotPc** (1 connections) — `src/core/Cpu68k.cpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_pulse_logic.cpp`
+- `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

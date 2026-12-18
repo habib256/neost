@@ -1,35 +1,40 @@
 # Community 656
 
-> 10 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **testStxSectorRewrite()** (7 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **formattedTrack()** (3 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **main()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **SlotTable** (11 connections) — `src/util/Spectrum512.hpp`
+- **main()** (7 connections) — `tools/spectrum512.cpp`
+- **formatTable()** (5 connections) — `src/util/Spectrum512.cpp`
+- **Picture** (4 connections) — `src/util/Spectrum512.hpp`
+- **readPpm()** (3 connections) — `tools/spectrum512.cpp`
+- **readTable()** (3 connections) — `tools/spectrum512.cpp`
+- **writeFile()** (3 connections) — `tools/spectrum512.cpp`
+- **array** (2 connections)
+- **size_t** (1 connections)
 - **vector** (1 connections)
-- **count** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **failures** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **kWidth** (1 connections)
+- **bitmap** (1 connections) — `src/util/Spectrum512.hpp`
+- **palette** (1 connections) — `src/util/Spectrum512.hpp`
+- **slot** (1 connections) — `src/util/Spectrum512.hpp`
 
 ## Relationships
 
+- [Community 174](Community_174.md) (8 shared connections)
 - [Community 405](Community_405.md) (6 shared connections)
-- [Community 605](Community_605.md) (2 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 72](Community_72.md) (1 shared connections)
+- [Community 296](Community_296.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/stx_sector_rewrite_logic.cpp`
+- `src/util/Spectrum512.cpp`
+- `src/util/Spectrum512.hpp`
+- `tools/spectrum512.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 26 (87%)
+- INFERRED: 4 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

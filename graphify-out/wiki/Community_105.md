@@ -1,6 +1,6 @@
 # Community 105
 
-> 46 nodes
+> 45 nodes
 
 ## Key Concepts
 
@@ -15,7 +15,6 @@
 - **.startSchedule()** (5 connections) — `src/audio/MidiTimecode.hpp`
 - **.whenFor_()** (4 connections) — `src/audio/MidiOutHost.hpp`
 - **.setRate()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **fromFrames()** (4 connections) — `src/audio/MidiTimecode.hpp`
 - **realFps()** (4 connections) — `src/audio/MidiTimecode.hpp`
 - **.clockSeconds()** (3 connections) — `src/audio/MidiTimecode.hpp`
 - **.freewheel()** (3 connections) — `src/audio/MidiTimecode.hpp`
@@ -29,13 +28,14 @@
 - **validRate()** (2 connections) — `src/audio/MidiTimecode.hpp`
 - **time_point** (2 connections)
 - **.Generator()** (1 connections) — `src/audio/MidiTimecode.hpp`
-- *... and 21 more nodes in this community*
+- **.rate()** (1 connections) — `src/audio/MidiTimecode.hpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
 - [Community 44](Community_44.md) (9 shared connections)
 - [Community 415](Community_415.md) (7 shared connections)
-- [Community 195](Community_195.md) (2 shared connections)
+- [Community 575](Community_575.md) (2 shared connections)
 - [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
@@ -45,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 79 (88%)
+- EXTRACTED: 77 (88%)
 - INFERRED: 11 (12%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,26 +1,31 @@
 # Community 770
 
-> 5 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **retro_vr_hand** (5 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_COUNT** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_LEFT** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_RIGHT** (1 connections) — `src/libretro/libretro.h`
+- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
+- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
+- **.floppy()** (2 connections) — `tests/state_lost_logic.cpp`
+- **string** (2 connections)
+- **.Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
+- **.~Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
+- **vector** (1 connections)
+- **path** (1 connections)
+- **dir** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 739](Community_739.md) (2 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/state_lost_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

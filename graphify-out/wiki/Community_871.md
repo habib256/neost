@@ -1,23 +1,25 @@
 # Community 871
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **0.7.8.md** (2 connections) — `docs/release-notes/0.7.8.md`
-- **NeoST 0.7.8** (1 connections) — `docs/release-notes/0.7.8.md`
+- **Rgb** (4 connections) — `src/core/HeatMapView.hpp`
+- **b** (1 connections) — `src/core/HeatMapView.hpp`
+- **g** (1 connections) — `src/core/HeatMapView.hpp`
+- **r** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/release-notes/0.7.8.md`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

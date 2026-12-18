@@ -1,78 +1,78 @@
 # Community 405
 
-> 218 nodes
+> 230 nodes
 
 ## Key Concepts
 
 - **cstdio** (328 connections)
 - **vector** (287 connections)
-- **algorithm** (186 connections)
-- **cstring** (130 connections)
+- **algorithm** (187 connections)
 - **Bus.hpp** (113 connections) — `src/core/Bus.hpp`
 - **Mfp.hpp** (110 connections) — `src/io/Mfp.hpp`
 - **filesystem** (104 connections)
 - **Pacing.hpp** (70 connections) — `src/core/Pacing.hpp`
 - **StateArchive.hpp** (60 connections) — `src/core/StateArchive.hpp`
 - **Scheduler.hpp** (59 connections) — `src/core/Scheduler.hpp`
-- **array** (57 connections)
+- **Scc.hpp** (50 connections) — `src/io/Scc.hpp`
 - **YM2149.hpp** (48 connections) — `src/core/YM2149.hpp`
 - **Fdc.hpp** (48 connections) — `src/io/Fdc.hpp`
-- **functional** (42 connections)
+- **utility** (42 connections)
+- **Cpu68k.hpp** (40 connections) — `src/core/Cpu68k.hpp`
 - **Ikbd.hpp** (37 connections) — `src/io/Ikbd.hpp`
 - **Blitter.cpp** (32 connections) — `src/core/Blitter.cpp`
-- **Shifter.hpp** (26 connections) — `src/core/Shifter.hpp`
-- **Isp1160.cpp** (25 connections) — `src/io/Isp1160.cpp`
-- **stx_absent_track_logic.cpp** (23 connections) — `tests/stx_absent_track_logic.cpp`
+- **GemdosHd.hpp** (24 connections) — `src/io/GemdosHd.hpp`
 - **DmaSound.hpp** (22 connections) — `src/core/DmaSound.hpp`
-- **stx_read_address_crc_logic.cpp** (21 connections) — `tests/stx_read_address_crc_logic.cpp`
 - **MidiAcia.hpp** (21 connections) — `src/io/MidiAcia.hpp`
-- **Rtc.hpp** (19 connections) — `src/io/Rtc.hpp`
-- **cdrom_logic.cpp** (18 connections) — `tests/cdrom_logic.cpp`
-- **tt_scsi_overlay_logic.cpp** (18 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- *... and 193 more nodes in this community*
+- **stx_sector_dam_logic.cpp** (18 connections) — `tests/stx_sector_dam_logic.cpp`
+- **initializer_list** (18 connections)
+- **Audio.cpp** (17 connections) — `src/audio/Audio.cpp`
+- **Acsi.hpp** (17 connections) — `src/io/Acsi.hpp`
+- **fdc_timing_logic.cpp** (17 connections) — `tests/fdc_timing_logic.cpp`
+- **falcon_ide_logic.cpp** (17 connections) — `tests/falcon_ide_logic.cpp`
+- *... and 205 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (423 shared connections)
-- [Community 605](Community_605.md) (105 shared connections)
-- [Community 319](Community_319.md) (64 shared connections)
-- [Community 98](Community_98.md) (41 shared connections)
-- [Community 592](Community_592.md) (39 shared connections)
-- [Community 14](Community_14.md) (37 shared connections)
-- [Community 196](Community_196.md) (30 shared connections)
-- [Community 71](Community_71.md) (25 shared connections)
-- [Community 20](Community_20.md) (23 shared connections)
-- [Community 478](Community_478.md) (22 shared connections)
-- [Community 12](Community_12.md) (18 shared connections)
-- [Community 103](Community_103.md) (16 shared connections)
+- [Community 757](Community_757.md) (349 shared connections)
+- [Community 592](Community_592.md) (126 shared connections)
+- [Community 739](Community_739.md) (112 shared connections)
+- [Community 605](Community_605.md) (56 shared connections)
+- [Community 319](Community_319.md) (45 shared connections)
+- [Community 28](Community_28.md) (35 shared connections)
+- [Community 71](Community_71.md) (28 shared connections)
+- [Community 698](Community_698.md) (23 shared connections)
+- [Community 459](Community_459.md) (17 shared connections)
+- [Community 14](Community_14.md) (17 shared connections)
+- [Community 12](Community_12.md) (16 shared connections)
+- [Community 27](Community_27.md) (16 shared connections)
 
 ## Source Files
 
-- `src/WorkstationBoot.hpp`
+- `extern/moira/Moira/MoiraSerialization.h`
 - `src/audio/Audio.cpp`
 - `src/audio/DriveSound.cpp`
 - `src/core/AudioMix.cpp`
-- `src/core/AudioMix.hpp`
 - `src/core/Blitter.cpp`
 - `src/core/Blitter.hpp`
 - `src/core/Bus.hpp`
-- `src/core/CartDevice.hpp`
-- `src/core/Crossbar.hpp`
-- `src/core/DisasmNav.hpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/DmaSound.hpp`
-- `src/core/FalconTrace.hpp`
-- `src/core/NfVdi.hpp`
 - `src/core/Pacing.hpp`
 - `src/core/PsgAdcTap.hpp`
 - `src/core/Scheduler.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/ShifterPixels.hpp`
 - `src/core/StateArchive.hpp`
+- `src/core/YM2149.hpp`
+- `src/headless/YmDump.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Fpu.hpp`
+- `src/io/GemdosContent.hpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2534 (100%)
-- INFERRED: 9 (0%)
+- EXTRACTED: 2269 (99%)
+- INFERRED: 14 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

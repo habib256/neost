@@ -1,29 +1,41 @@
 # Community 613
 
-> 8 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **DateTime** (8 connections) — `src/io/Rtc.hpp`
-- **day** (1 connections) — `src/io/Rtc.hpp`
-- **hour** (1 connections) — `src/io/Rtc.hpp`
-- **min** (1 connections) — `src/io/Rtc.hpp`
-- **month** (1 connections) — `src/io/Rtc.hpp`
-- **sec** (1 connections) — `src/io/Rtc.hpp`
-- **wday** (1 connections) — `src/io/Rtc.hpp`
-- **year** (1 connections) — `src/io/Rtc.hpp`
+- **Entry** (12 connections) — `src/core/BreakList.hpp`
+- **Condition** (8 connections) — `src/core/BreakList.hpp`
+- **Kind** (7 connections) — `src/core/BreakList.hpp`
+- **on** (1 connections) — `src/core/BreakList.hpp`
+- **op** (1 connections) — `src/core/BreakList.hpp`
+- **reg** (1 connections) — `src/core/BreakList.hpp`
+- **value** (1 connections) — `src/core/BreakList.hpp`
+- **enabled** (1 connections) — `src/core/BreakList.hpp`
+- **hi** (1 connections) — `src/core/BreakList.hpp`
+- **hits** (1 connections) — `src/core/BreakList.hpp`
+- **kind** (1 connections) — `src/core/BreakList.hpp`
+- **lo** (1 connections) — `src/core/BreakList.hpp`
+- **pass** (1 connections) — `src/core/BreakList.hpp`
+- **Access** (1 connections) — `src/core/BreakList.hpp`
+- **Exec** (1 connections) — `src/core/BreakList.hpp`
+- **Read** (1 connections) — `src/core/BreakList.hpp`
+- **ReadWrite** (1 connections) — `src/core/BreakList.hpp`
+- **Write** (1 connections) — `src/core/BreakList.hpp`
 
 ## Relationships
 
-- [Community 177](Community_177.md) (1 shared connections)
+- [Community 186](Community_186.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Rtc.hpp`
+- `src/core/BreakList.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

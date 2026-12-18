@@ -1,66 +1,76 @@
 # Community 505
 
-> 40 nodes
+> 69 nodes
 
 ## Key Concepts
 
-- **Frontend & outillage** (34 connections) — `docs/IMPLEMENTED.md`
 - **stContentRegion()** (28 connections) — `src/core/Framing.cpp`
 - **.hasNativeFrame()** (27 connections) — `src/core/Shifter.hpp`
-- **drawBeamInspector()** (20 connections) — `src/gui/BeamInspector.cpp`
-- **Vidéo (Shifter)** (16 connections) — `docs/IMPLEMENTED.md`
+- **.width()** (22 connections) — `src/core/Shifter.hpp`
+- **.height()** (20 connections) — `src/core/Shifter.hpp`
+- **.onFrame()** (19 connections) — `src/core/Rewind.hpp`
+- **.pixels()** (18 connections) — `src/core/Shifter.hpp`
+- **paintScreenPreview()** (17 connections) — `src/gui/PaintEditor.cpp`
+- **beginDraw()** (16 connections) — `src/gui/AppLoop.cpp`
+- **Machine::finalizeFrame_()** (14 connections) — `src/core/Machine.cpp`
+- **drawStScreen()** (13 connections) — `src/gui/StScreenView.cpp`
+- **frameRect()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **paintLogState()** (11 connections) — `src/gui/PaintEditor.cpp`
+- **drawStKiosk()** (11 connections) — `src/gui/StScreenView.cpp`
+- **ContentRegion** (10 connections) — `src/core/Framing.hpp`
+- **ScreenFit** (10 connections) — `src/gui/StScreenView.cpp`
+- **.desktopMouseMove()** (10 connections) — `src/core/Machine.hpp`
+- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
+- **Éditeur de dessin (`core/PaintModel`, `gui/PaintEditor`)** (10 connections) — `DEV.md`
+- **.activeTop()** (9 connections) — `src/core/Shifter.hpp`
+- **applyPointer()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **.desktopMouse_()** (8 connections) — `src/core/Machine.hpp`
+- **Machine::beamPosition()** (8 connections) — `src/core/Machine.cpp`
+- **.activeWidth()** (8 connections) — `src/core/Shifter.hpp`
 - **.activeHeight()** (7 connections) — `src/core/Shifter.hpp`
-- **.inspectLine()** (6 connections) — `src/core/Shifter.hpp`
-- **displayScale()** (6 connections) — `src/core/Framing.cpp`
-- **startRun()** (6 connections) — `src/gui/BeamInspector.cpp`
-- **.commitAnchor()** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::commitScanline()** (5 connections) — `src/core/VideoCounter.cpp`
-- **.snapBordersOpen()** (5 connections) — `src/core/Shifter.hpp`
-- **.snapLiveTop()** (5 connections) — `src/core/Shifter.hpp`
-- **2026-11-25 — Libretro : le cœur `neost_libretro`** (5 connections) — `CHANGELOG.md`
-- **Shifter::paletteChangedInDisplay()** (4 connections) — `src/core/Shifter.cpp`
-- **Shifter::paletteChangedMidLine()** (4 connections) — `src/core/Shifter.cpp`
-- **.snapLiveHeight()** (4 connections) — `src/core/Shifter.hpp`
-- **.videlColumnUnits()** (4 connections) — `src/core/Shifter.hpp`
-- **crosshair()** (4 connections) — `src/gui/BeamInspector.cpp`
-- **stColour()** (4 connections) — `src/gui/BeamInspector.cpp`
-- **.frameInProgress()** (3 connections) — `src/core/Machine.hpp`
-- **.bordersOpen()** (3 connections) — `src/core/Shifter.hpp`
-- **.snapSideTrickLines()** (3 connections) — `src/core/Shifter.hpp`
-- **.videlRowUnits()** (3 connections) — `src/core/Shifter.hpp`
-- **App** (3 connections)
-- *... and 15 more nodes in this community*
+- **.activeLeft()** (7 connections) — `src/core/Shifter.hpp`
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (22 shared connections)
-- [Community 46](Community_46.md) (8 shared connections)
-- [Community 248](Community_248.md) (7 shared connections)
-- [Community 881](Community_881.md) (7 shared connections)
-- [Community 757](Community_757.md) (7 shared connections)
-- [Community 182](Community_182.md) (5 shared connections)
-- [Community 592](Community_592.md) (5 shared connections)
-- [Community 823](Community_823.md) (5 shared connections)
-- [Community 195](Community_195.md) (5 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 784](Community_784.md) (4 shared connections)
-- [Community 571](Community_571.md) (4 shared connections)
+- [Community 5](Community_5.md) (25 shared connections)
+- [Community 541](Community_541.md) (15 shared connections)
+- [Community 10](Community_10.md) (15 shared connections)
+- [Community 881](Community_881.md) (10 shared connections)
+- [Community 757](Community_757.md) (9 shared connections)
+- [Community 784](Community_784.md) (8 shared connections)
+- [Community 182](Community_182.md) (8 shared connections)
+- [Community 223](Community_223.md) (7 shared connections)
+- [Community 47](Community_47.md) (6 shared connections)
+- [Community 823](Community_823.md) (6 shared connections)
+- [Community 46](Community_46.md) (5 shared connections)
+- [Community 28](Community_28.md) (5 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
+- `DEV.md`
 - `src/core/Framing.cpp`
+- `src/core/Framing.hpp`
+- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
+- `src/core/Rewind.hpp`
 - `src/core/Shifter.cpp`
 - `src/core/Shifter.hpp`
-- `src/core/VideoCounter.cpp`
-- `src/gui/BeamInspector.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/PaintEditor.cpp`
+- `src/gui/StScreenView.cpp`
+- `src/gui/StScreenView.hpp`
+- `src/headless/Observe.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/GemdosHd.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 83 (44%)
-- INFERRED: 107 (56%)
+- EXTRACTED: 142 (44%)
+- INFERRED: 180 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

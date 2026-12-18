@@ -1,6 +1,6 @@
 # Community 56
 
-> 101 nodes
+> 97 nodes
 
 ## Key Concepts
 
@@ -29,27 +29,25 @@
 - **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
 - **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
 - **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
-- *... and 76 more nodes in this community*
+- *... and 72 more nodes in this community*
 
 ## Relationships
 
-- [Community 196](Community_196.md) (9 shared connections)
-- [Community 757](Community_757.md) (8 shared connections)
-- [Community 41](Community_41.md) (8 shared connections)
+- [Community 757](Community_757.md) (11 shared connections)
+- [Community 41](Community_41.md) (7 shared connections)
 - [Community 85](Community_85.md) (6 shared connections)
+- [Community 196](Community_196.md) (5 shared connections)
 - [Community 641](Community_641.md) (3 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
 - [Community 227](Community_227.md) (3 shared connections)
 - [Community 10](Community_10.md) (3 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 195](Community_195.md) (2 shared connections)
-- [Community 419](Community_419.md) (2 shared connections)
-- [Community 698](Community_698.md) (2 shared connections)
+- [Community 698](Community_698.md) (3 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 827](Community_827.md) (2 shared connections)
+- [Community 464](Community_464.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
 - `src/io/Scc.hpp`
 - `src/net/HayesModem.cpp`
@@ -58,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 192 (73%)
-- INFERRED: 72 (27%)
+- EXTRACTED: 187 (73%)
+- INFERRED: 68 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -44,11 +44,11 @@
 - .read8() `EXTRACTED`
 - .read16() `EXTRACTED`
 - .read8Slow() `EXTRACTED`
+- .addressMask() `EXTRACTED`
 - .normalizeAddress() `EXTRACTED`
 - .mmuTranslate() `EXTRACTED`
 - .peekMapped8() `EXTRACTED`
 - .videl() `EXTRACTED`
-- .addressMask() `EXTRACTED`
 - .wide32() `EXTRACTED`
 - .busFault() `EXTRACTED`
 - .peek8() `EXTRACTED`

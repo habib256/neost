@@ -1,37 +1,46 @@
 # Community 726
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
-- **printerApply()** (8 connections) — `src/gui/PrinterWindow.cpp`
-- **.pagePrinter()** (4 connections) — `src/core/Machine.hpp`
-- **printerPagesDefaultDir()** (4 connections) — `src/gui/PrinterWindow.cpp`
-- **.printerPagesDir()** (3 connections) — `src/core/Machine.hpp`
-- **App** (3 connections)
-- **Machine** (2 connections)
-- **string** (1 connections)
+- **render()** (10 connections) — `tests/ym_c10_noise_logic.cpp`
+- **ym_c10_noise_logic.cpp** (9 connections) — `tests/ym_c10_noise_logic.cpp`
+- **parallelPulse()** (7 connections) — `tests/ym_c10_noise_logic.cpp`
+- **Audit Hatari, 10ᵉ passe : le banc Super Hang-On, la chaîne son STE et sa chasse, en détail (2026-08-06/07)** (7 connections) — `CHANGELOG.md`
+- **.setHpfBypass()** (6 connections) — `src/core/YM2149.hpp`
+- **.setStfLowPass()** (5 connections) — `src/core/YM2149.hpp`
+- **setReg()** (5 connections) — `tests/ym_c10_noise_logic.cpp`
+- **testYmC10Noise()** (5 connections) — `tests/ym_c10_noise_logic.cpp`
+- **swing()** (3 connections) — `tests/ym_c10_noise_logic.cpp`
+- **vector** (3 connections)
+- **YM2149** (1 connections)
 
 ## Relationships
 
-- [Community 575](Community_575.md) (3 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
-- [Community 115](Community_115.md) (1 shared connections)
-- [Community 495](Community_495.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 592](Community_592.md) (4 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 36](Community_36.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 228](Community_228.md) (2 shared connections)
+- [Community 296](Community_296.md) (2 shared connections)
+- [Community 820](Community_820.md) (1 shared connections)
+- [Community 419](Community_419.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/gui/PrinterWindow.cpp`
+- `CHANGELOG.md`
+- `src/core/YM2149.hpp`
+- `tests/ym_c10_noise_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (67%)
-- INFERRED: 8 (33%)
+- EXTRACTED: 21 (48%)
+- INFERRED: 23 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

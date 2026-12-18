@@ -1,38 +1,30 @@
 # Community 840
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
-- **loadRtcFromConfig()** (9 connections) — `src/gui/App.cpp`
-- **snapshotRtc()** (9 connections) — `src/gui/App.cpp`
-- **Machine** (4 connections)
+- **case_load_unload_cycles()** (7 connections) — `tools/run_libretro.py`
+- **_live_heap_kb()** (4 connections) — `tools/run_libretro.py`
+- **_fd_count()** (2 connections) — `tools/run_libretro.py`
+- **cycle()** (1 connections) — `tools/run_libretro.py`
+- **Octets alloués et non rendus (pas la mémoire résidente, que l'allocateur garde)…** (1 connections) — `tools/run_libretro.py`
+- **Chargements, déchargements, deinit et init répétés : ni descripteur de fichier…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 575](Community_575.md) (3 shared connections)
-- [Community 177](Community_177.md) (3 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 172](Community_172.md) (2 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 784](Community_784.md) (2 shared connections)
-- [Community 21](Community_21.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 116](Community_116.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 124](Community_124.md) (1 shared connections)
-- [Community 533](Community_533.md) (1 shared connections)
+- [Community 646](Community_646.md) (4 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 73](Community_73.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/gui/App.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (33%)
-- INFERRED: 22 (67%)
+- EXTRACTED: 10 (91%)
+- INFERRED: 1 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

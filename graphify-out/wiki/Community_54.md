@@ -1,6 +1,6 @@
 # Community 54
 
-> 43 nodes
+> 39 nodes
 
 ## Key Concepts
 
@@ -26,30 +26,29 @@
 - **movepReg()** (8 connections) — `tests/crossbar_logic.cpp`
 - **testRates()** (8 connections) — `tests/crossbar_logic.cpp`
 - **testSerialize()** (7 connections) — `tests/crossbar_logic.cpp`
-- **Démos Falcon et TT (2026-12-04)** (6 connections) — `docs/CASE_STUDIES.md`
 - **checkNear()** (5 connections) — `tests/crossbar_logic.cpp`
 - **jclrPp()** (5 connections) — `tests/crossbar_logic.cpp`
-- *... and 18 more nodes in this community*
+- **Fresh** (4 connections) — `tests/dsp56001_logic.cpp`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 163](Community_163.md) (36 shared connections)
-- [Community 405](Community_405.md) (8 shared connections)
+- [Community 163](Community_163.md) (37 shared connections)
 - [Community 133](Community_133.md) (7 shared connections)
-- [Community 179](Community_179.md) (4 shared connections)
-- [Community 51](Community_51.md) (4 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 448](Community_448.md) (5 shared connections)
 - [Community 757](Community_757.md) (4 shared connections)
+- [Community 179](Community_179.md) (3 shared connections)
 - [Community 241](Community_241.md) (3 shared connections)
-- [Community 197](Community_197.md) (3 shared connections)
-- [Community 605](Community_605.md) (3 shared connections)
+- [Community 592](Community_592.md) (3 shared connections)
 - [Community 77](Community_77.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 605](Community_605.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/CASE_STUDIES.md`
 - `docs/FALCON_BRINGUP.md`
 - `src/io/Dsp56001.hpp`
 - `tests/crossbar_logic.cpp`
@@ -57,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 135 (59%)
-- INFERRED: 93 (41%)
+- EXTRACTED: 131 (59%)
+- INFERRED: 90 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

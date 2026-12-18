@@ -16,10 +16,10 @@
 - **run_ikbd_menus.py** (11 connections) — `tools/run_ikbd_menus.py`
 - **run_timed()** (10 connections) — `tools/run_etalons.py`
 - **oracle_scan_pick()** (8 connections) — `tools/run_etalons.py`
+- **run_one()** (8 connections) — `tools/run_selftests.py`
 - **capture()** (8 connections) — `tools/run_video_sequences.py`
 - **.check_cases()** (7 connections) — `tools/check_suite_result.py`
 - **headless_cmd()** (7 connections) — `tools/run_etalons.py`
-- **run_one()** (7 connections) — `tools/run_selftests.py`
 - **Path** (7 connections)
 - **Fat** (6 connections) — `tools/run_spec512_truth.py`
 - **run_headless_capture()** (6 connections) — `tools/run_etalons.py`
@@ -33,23 +33,22 @@
 
 ## Relationships
 
-- [Community 23](Community_23.md) (24 shared connections)
-- [Community 557](Community_557.md) (23 shared connections)
-- [Community 672](Community_672.md) (17 shared connections)
+- [Community 49](Community_49.md) (22 shared connections)
+- [Community 23](Community_23.md) (20 shared connections)
+- [Community 672](Community_672.md) (20 shared connections)
 - [Community 32](Community_32.md) (13 shared connections)
-- [Community 49](Community_49.md) (5 shared connections)
+- [Community 327](Community_327.md) (4 shared connections)
 - [Community 244](Community_244.md) (3 shared connections)
 - [Community 696](Community_696.md) (3 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 354](Community_354.md) (1 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
-- [Community 193](Community_193.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 61](Community_61.md) (3 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 253](Community_253.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/HATARI_AUTOMATION.md`
 - `tools/check_compare_titles.py`
 - `tools/check_suite_result.py`
 - `tools/run_etalons.py`
@@ -61,8 +60,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 257 (97%)
-- INFERRED: 7 (3%)
+- EXTRACTED: 257 (96%)
+- INFERRED: 10 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

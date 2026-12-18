@@ -1,26 +1,28 @@
 # Community 849
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **View** (4 connections) — `src/core/DisasmNav.hpp`
-- **cursor** (1 connections) — `src/core/DisasmNav.hpp`
-- **rows** (1 connections) — `src/core/DisasmNav.hpp`
-- **top** (1 connections) — `src/core/DisasmNav.hpp`
+- **ColorWrite** (6 connections) — `src/core/Shifter.hpp`
+- **colour** (1 connections) — `src/core/Shifter.hpp`
+- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
+- **index** (1 connections) — `src/core/Shifter.hpp`
+- **pc** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 471](Community_471.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DisasmNav.hpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (83%)
+- INFERRED: 1 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

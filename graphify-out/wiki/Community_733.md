@@ -1,31 +1,34 @@
 # Community 733
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
-- **cart** (1 connections) — `src/core/Machine.hpp`
-- **colorMonitor** (1 connections) — `src/core/Machine.hpp`
-- **falconBattery** (1 connections) — `src/core/Machine.hpp`
-- **falconMonitor** (1 connections) — `src/core/Machine.hpp`
-- **fpu** (1 connections) — `src/core/Machine.hpp`
-- **fpu68881** (1 connections) — `src/core/Machine.hpp`
-- **ttBattery** (1 connections) — `src/core/Machine.hpp`
+- **BreakCondition** (8 connections) — `src/core/Cpu68k.hpp`
+- **BreakCompare** (8 connections) — `src/core/Cpu68k.hpp`
+- **Equal** (1 connections) — `src/core/Cpu68k.hpp`
+- **Greater** (1 connections) — `src/core/Cpu68k.hpp`
+- **GreaterEqual** (1 connections) — `src/core/Cpu68k.hpp`
+- **Less** (1 connections) — `src/core/Cpu68k.hpp`
+- **LessEqual** (1 connections) — `src/core/Cpu68k.hpp`
+- **NotEqual** (1 connections) — `src/core/Cpu68k.hpp`
+- **op** (1 connections) — `src/core/Cpu68k.hpp`
+- **reg** (1 connections) — `src/core/Cpu68k.hpp`
+- **value** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 575](Community_575.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 186](Community_186.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,66 +1,57 @@
 # Community 230
 
-> 29 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **TtScsi** (39 connections) — `src/io/TtScsi.hpp`
-- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
-- **.mount()** (11 connections) — `src/io/TtScsi.hpp`
-- **.cdRom()** (9 connections) — `src/io/FalconIde.hpp`
-- **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
-- **.isCdRom()** (7 connections) — `src/io/FalconIde.hpp`
-- **.cdAudioRouteNamed()** (7 connections) — `src/core/Machine.hpp`
-- **.connectIdeCdRom()** (7 connections) — `src/core/Machine.hpp`
-- **Machine::cdAudioPlaying()** (6 connections) — `src/core/Machine.cpp`
-- **.disconnectScsiCdRom()** (5 connections) — `src/core/Machine.hpp`
-- **.resetDmac()** (4 connections) — `src/io/TtScsi.hpp`
-- **.setCdAudioRoute()** (4 connections) — `src/core/Machine.hpp`
-- **.dmaControlReg()** (2 connections) — `src/io/TtScsi.hpp`
-- **.dmaCount()** (2 connections) — `src/io/TtScsi.hpp`
-- **.dmaPointer()** (2 connections) — `src/io/TtScsi.hpp`
-- **TtScsi::resetDmac()** (2 connections) — `src/io/TtScsi.cpp`
-- **2026-12-04 — Falcon030 : SCSI 5380 par le DMA ST ; TT : MC68881 au choix** (2 connections) — `CHANGELOG.md`
-- **array** (1 connections)
-- **string** (1 connections)
-- **Ncr5380** (1 connections)
-- **AudioIn** (1 connections) — `src/core/Machine.hpp`
-- **Line** (1 connections) — `src/core/Machine.hpp`
-- **Mic** (1 connections) — `src/core/Machine.hpp`
-- **Off** (1 connections) — `src/core/Machine.hpp`
-- *... and 4 more nodes in this community*
+- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
+- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
+- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
+- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
+- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
+- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
+- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
+- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
+- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
+- **testHeatMap()** (5 connections) — `tests/heatmap_logic.cpp`
+- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
+- **check()** (4 connections) — `tests/heatmap_logic.cpp`
+- **program()** (3 connections) — `tests/heatmap_logic.cpp`
+- **vector** (3 connections)
+- **R** (3 connections) — `tests/heatmap_logic.cpp`
+- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
+- **size_t** (2 connections)
+- **unique_ptr** (2 connections)
+- **HeatMap** (2 connections)
+- **Kind** (2 connections)
+- **Machine** (2 connections)
+- **.Asm()** (1 connections) — `tests/heatmap_logic.cpp`
+- **.here()** (1 connections) — `tests/heatmap_logic.cpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (16 shared connections)
-- [Community 197](Community_197.md) (6 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 619](Community_619.md) (5 shared connections)
-- [Community 464](Community_464.md) (5 shared connections)
-- [Community 172](Community_172.md) (5 shared connections)
-- [Community 548](Community_548.md) (4 shared connections)
-- [Community 42](Community_42.md) (4 shared connections)
-- [Community 64](Community_64.md) (4 shared connections)
-- [Community 76](Community_76.md) (3 shared connections)
-- [Community 48](Community_48.md) (3 shared connections)
-- [Community 575](Community_575.md) (3 shared connections)
+- [Community 28](Community_28.md) (7 shared connections)
+- [Community 221](Community_221.md) (6 shared connections)
+- [Community 18](Community_18.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 383](Community_383.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
+- [Community 739](Community_739.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/DebugReport.cpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/io/FalconIde.hpp`
-- `src/io/TtScsi.cpp`
-- `src/io/TtScsi.hpp`
+- `tests/heatmap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 58 (50%)
-- INFERRED: 59 (50%)
+- EXTRACTED: 67 (81%)
+- INFERRED: 16 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

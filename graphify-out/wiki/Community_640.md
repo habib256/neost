@@ -1,44 +1,44 @@
 # Community 640
 
-> 10 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Limits** (24 connections) — `src/core/DisasmNav.hpp`
-- **.limits()** (2 connections) — `src/core/DisasmNav.hpp`
-- **limitsFor68000()** (2 connections) — `src/core/DisasmNav.cpp`
-- **limitsFor68030()** (2 connections) — `src/core/DisasmNav.cpp`
-- **hi** (1 connections) — `src/core/DisasmNav.hpp`
-- **knownReach** (1 connections) — `src/core/DisasmNav.hpp`
-- **lo** (1 connections) — `src/core/DisasmNav.hpp`
-- **maxLen** (1 connections) — `src/core/DisasmNav.hpp`
-- **minVotesInData** (1 connections) — `src/core/DisasmNav.hpp`
-- **window** (1 connections) — `src/core/DisasmNav.hpp`
+- **libretro_frontend.py** (17 connections) — `tools/libretro_frontend.py`
+- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
+- **read_controller_info()** (4 connections) — `tools/libretro_frontend.py`
+- **read_option_defs()** (4 connections) — `tools/libretro_frontend.py`
+- **._env()** (3 connections) — `tools/libretro_frontend.py`
+- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
+- **DiskControlExt** (1 connections) — `tools/libretro_frontend.py`
+- **Timing** (1 connections) — `tools/libretro_frontend.py`
+- **Variable** (1 connections) — `tools/libretro_frontend.py`
+- **midi_flush()** (1 connections) — `tools/libretro_frontend.py`
+- **midi_read()** (1 connections) — `tools/libretro_frontend.py`
+- **midi_write()** (1 connections) — `tools/libretro_frontend.py`
+- **Frontend libretro minimal, sans fenêtre, pour éprouver neost_libretro. Charge…** (1 connections) — `tools/libretro_frontend.py`
+- **retro_core_options_v2 → {clé: [valeurs]} (retro_core_option_v2_definition : six…** (1 connections) — `tools/libretro_frontend.py`
+- **retro_controller_info[] (terminé par types NULL) → {port: [(libellé, id)]}.** (1 connections) — `tools/libretro_frontend.py`
 
 ## Relationships
 
-- [Community 298](Community_298.md) (4 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 369](Community_369.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 53](Community_53.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 191](Community_191.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 631](Community_631.md) (1 shared connections)
+- [Community 39](Community_39.md) (5 shared connections)
+- [Community 19](Community_19.md) (3 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
+- [Community 212](Community_212.md) (1 shared connections)
+- [Community 80](Community_80.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DisasmNav.cpp`
-- `src/core/DisasmNav.hpp`
+- `tools/libretro_frontend.py`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (90%)
+- INFERRED: 3 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

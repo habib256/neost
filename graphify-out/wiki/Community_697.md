@@ -1,30 +1,35 @@
 # Community 697
 
-> 9 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Stage** (10 connections) — `src/WorkstationBoot.hpp`
-- **.label()** (2 connections) — `src/WorkstationBoot.hpp`
-- **Desktop** (1 connections) — `src/WorkstationBoot.hpp`
-- **EmuTos** (1 connections) — `src/WorkstationBoot.hpp`
-- **FreeMint** (1 connections) — `src/WorkstationBoot.hpp`
-- **GaveUp** (1 connections) — `src/WorkstationBoot.hpp`
-- **Off** (1 connections) — `src/WorkstationBoot.hpp`
-- **Ready** (1 connections) — `src/WorkstationBoot.hpp`
-- **Xaaes** (1 connections) — `src/WorkstationBoot.hpp`
+- **FileHandle** (14 connections) — `src/io/GemdosHd.hpp`
+- **FILE** (2 connections)
+- **actualName** (1 connections) — `src/io/GemdosHd.hpp`
+- **aliasOf** (1 connections) — `src/io/GemdosHd.hpp`
+- **basepage** (1 connections) — `src/io/GemdosHd.hpp`
+- **datime** (1 connections) — `src/io/GemdosHd.hpp`
+- **datimeSet** (1 connections) — `src/io/GemdosHd.hpp`
+- **deleted** (1 connections) — `src/io/GemdosHd.hpp`
+- **fp** (1 connections) — `src/io/GemdosHd.hpp`
+- **mode** (1 connections) — `src/io/GemdosHd.hpp`
+- **readOnly** (1 connections) — `src/io/GemdosHd.hpp`
+- **used** (1 connections) — `src/io/GemdosHd.hpp`
+- **written** (1 connections) — `src/io/GemdosHd.hpp`
 
 ## Relationships
 
-- [Community 472](Community_472.md) (3 shared connections)
+- [Community 17](Community_17.md) (2 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
 
 ## Source Files
 
-- `src/WorkstationBoot.hpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

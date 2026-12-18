@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **WatchSpec.hpp** (12 connections) — `src/core/WatchSpec.hpp`
+- **WatchSpec.hpp** (13 connections) — `src/core/WatchSpec.hpp`
 - **Spec** (6 connections) — `src/core/WatchSpec.hpp`
 - **parse()** (4 connections) — `src/core/WatchSpec.hpp`
 - **parseHex()** (4 connections) — `src/core/WatchSpec.hpp`
@@ -18,8 +18,8 @@
 
 ## Relationships
 
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 757](Community_757.md) (6 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 - [Community 315](Community_315.md) (1 shared connections)
 
 ## Source Files
@@ -28,7 +28,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 22 (100%)
+- EXTRACTED: 23 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

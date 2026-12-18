@@ -1,6 +1,6 @@
 # Community 127
 
-> 47 nodes
+> 45 nodes
 
 ## Key Concepts
 
@@ -25,24 +25,26 @@
 - **.pictureHorizontalSpan()** (6 connections) — `src/core/Videl.hpp`
 - **.renderAll()** (6 connections) — `src/core/Videl.hpp`
 - **beam_** (6 connections) — `src/core/Videl.hpp`
-- **.beamInDe()** (5 connections) — `src/core/Videl.hpp`
 - **.lineAddress()** (5 connections) — `src/core/Videl.hpp`
 - **.lineBordersAsFrame()** (5 connections) — `src/core/Videl.hpp`
 - **.paintBorderSpan()** (5 connections) — `src/core/Videl.hpp`
-- *... and 22 more nodes in this community*
+- **Videl::logBorder()** (5 connections) — `src/core/Videl.cpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 82](Community_82.md) (38 shared connections)
-- [Community 170](Community_170.md) (19 shared connections)
-- [Community 245](Community_245.md) (12 shared connections)
+- [Community 82](Community_82.md) (40 shared connections)
+- [Community 170](Community_170.md) (16 shared connections)
+- [Community 245](Community_245.md) (13 shared connections)
 - [Community 373](Community_373.md) (7 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
 - [Community 714](Community_714.md) (3 shared connections)
 - [Community 357](Community_357.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
 - [Community 319](Community_319.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 739](Community_739.md) (1 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 147 (74%)
-- INFERRED: 52 (26%)
+- EXTRACTED: 145 (75%)
+- INFERRED: 49 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

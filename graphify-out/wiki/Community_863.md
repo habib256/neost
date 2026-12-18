@@ -1,26 +1,25 @@
 # Community 863
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Dsp56001Disasm.cpp** (6 connections) — `src/io/Dsp56001Disasm.cpp`
-- **Dsp56001::disassemble()** (2 connections) — `src/io/Dsp56001Disasm.cpp`
-- **string** (1 connections)
+- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
+- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **saved** (1 connections) — `src/core/Bus.cpp`
 
 ## Relationships
 
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 307](Community_307.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001Disasm.cpp`
+- `src/core/Bus.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

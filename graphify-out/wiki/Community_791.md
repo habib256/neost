@@ -4,22 +4,22 @@
 
 ## Key Concepts
 
-- **Rig** (9 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **vector** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **mfp** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **scheduler** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **sent** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **pose()** (5 connections) — `neostmegademo/bestiaire.py`
+- **bestiaire.py** (5 connections) — `neostmegademo/bestiaire.py`
+- **animation()** (2 connections) — `neostmegademo/bestiaire.py`
+- **aile()** (1 connections) — `neostmegademo/bestiaire.py`
+- **cercle()** (1 connections) — `neostmegademo/bestiaire.py`
+- **ligne()** (1 connections) — `neostmegademo/bestiaire.py`
+- **Dessins articulés, 320 points de contour par pose, coordonnées signées.** (1 connections) — `neostmegademo/bestiaire.py`
 
 ## Relationships
 
-- [Community 605](Community_605.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 696](Community_696.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_internal_loopback_logic.cpp`
+- `neostmegademo/bestiaire.py`
 
 ## Audit Trail
 

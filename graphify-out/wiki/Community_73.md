@@ -5,9 +5,9 @@
 ## Key Concepts
 
 - **make_blitter_programs.py** (25 connections) — `tools/make_blitter_programs.py`
-- **start()** (16 connections) — `tools/make_blitter_programs.py`
 - **dump()** (15 connections) — `tools/make_blitter_programs.py`
 - **setup()** (15 connections) — `tools/make_blitter_programs.py`
+- **start()** (15 connections) — `tools/make_blitter_programs.py`
 - **wait_busy()** (15 connections) — `tools/make_blitter_programs.py`
 - **P** (10 connections) — `tools/make_blitter_programs.py`
 - **clavier()** (8 connections) — `neostmegademo/retouche.py`
@@ -35,10 +35,9 @@
 
 - [Community 23](Community_23.md) (8 shared connections)
 - [Community 193](Community_193.md) (3 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
+- [Community 840](Community_840.md) (1 shared connections)
 - [Community 696](Community_696.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,7 +47,7 @@
 ## Audit Trail
 
 - EXTRACTED: 116 (83%)
-- INFERRED: 24 (17%)
+- INFERRED: 23 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

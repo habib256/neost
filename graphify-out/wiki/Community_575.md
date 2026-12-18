@@ -1,74 +1,78 @@
 # Community 575
 
-> 99 nodes
+> 146 nodes
 
 ## Key Concepts
 
 - **appInit()** (110 connections) — `src/gui/AppInit.cpp`
+- **drawConfigWindow()** (52 connections) — `src/gui/ConfigWindow.cpp`
 - **App::applyConfig()** (44 connections) — `src/gui/App.cpp`
 - **.restartLostSession_()** (40 connections) — `src/core/Machine.hpp`
+- **consumeProfileRequests()** (31 connections) — `src/gui/AppLoop.cpp`
 - **string** (22 connections)
+- **App::midiOutApply()** (21 connections) — `src/gui/App.cpp`
 - **resolveData()** (19 connections) — `src/gui/App.cpp`
 - **machineName()** (17 connections) — `src/core/MachineType.hpp`
 - **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
+- **.falconFastRam()** (15 connections) — `src/core/Bus.hpp`
+- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
+- **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
 - **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
-- **string** (14 connections)
-- **.openWorkstationPreset()** (12 connections) — `src/gui/App.hpp`
+- **.falconNvram()** (14 connections) — `src/core/Bus.hpp`
+- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
 - **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
+- **applyDebugLaunch()** (12 connections) — `src/gui/AppInit.cpp`
 - **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
 - **romLoadable()** (11 connections) — `src/gui/App.cpp`
 - **parseCommandLine()** (11 connections) — `src/gui/AppInit.cpp`
 - **consumeApplyRequests()** (11 connections) — `src/gui/AppLoop.cpp`
-- **.sessionConfig()** (10 connections) — `src/core/Machine.hpp`
-- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
-- **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
-- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
-- **prepareWorkstation()** (10 connections) — `src/gui/AppInit.cpp`
-- **machineSummary()** (10 connections) — `src/gui/MachineSummary.hpp`
-- **size_t** (10 connections)
-- **.parseCore()** (9 connections) — `src/core/Cpu68k.hpp`
-- **tosUnsupportedMachine()** (9 connections) — `src/core/MachineType.hpp`
-- **fileExists()** (9 connections) — `src/gui/App.cpp`
-- *... and 74 more nodes in this community*
+- **consumeMixMidiRequests()** (11 connections) — `src/gui/AppLoop.cpp`
+- **Workstation** (10 connections) — `src/Workstation.hpp`
+- **CpuCore** (10 connections) — `src/core/Cpu68k.hpp`
+- *... and 121 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (85 shared connections)
-- [Community 757](Community_757.md) (50 shared connections)
-- [Community 14](Community_14.md) (23 shared connections)
+- [Community 541](Community_541.md) (109 shared connections)
+- [Community 757](Community_757.md) (62 shared connections)
+- [Community 10](Community_10.md) (46 shared connections)
+- [Community 273](Community_273.md) (21 shared connections)
+- [Community 1](Community_1.md) (20 shared connections)
 - [Community 27](Community_27.md) (18 shared connections)
-- [Community 42](Community_42.md) (16 shared connections)
-- [Community 1](Community_1.md) (15 shared connections)
-- [Community 273](Community_273.md) (15 shared connections)
-- [Community 592](Community_592.md) (12 shared connections)
-- [Community 10](Community_10.md) (12 shared connections)
-- [Community 48](Community_48.md) (11 shared connections)
-- [Community 195](Community_195.md) (9 shared connections)
-- [Community 151](Community_151.md) (8 shared connections)
+- [Community 14](Community_14.md) (17 shared connections)
+- [Community 28](Community_28.md) (17 shared connections)
+- [Community 820](Community_820.md) (15 shared connections)
+- [Community 151](Community_151.md) (13 shared connections)
+- [Community 48](Community_48.md) (12 shared connections)
+- [Community 100](Community_100.md) (12 shared connections)
 
 ## Source Files
 
+- `DEV.md`
 - `docs/HATARI_MAPPING.md`
 - `docs/HYPOTHESES_ST.md`
+- `src/Workstation.hpp`
+- `src/audio/Audio.hpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/MidiOutHost.cpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/audio/Mt32Synth.cpp`
+- `src/audio/Mt32Synth.hpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
 - `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
+- `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
 - `src/gui/App.hpp`
-- `src/gui/AppConfig.hpp`
 - `src/gui/AppInit.cpp`
 - `src/gui/AppLoop.cpp`
 - `src/gui/ConfigWindow.cpp`
-- `src/gui/HeatMapHarness.cpp`
-- `src/gui/MachineSummary.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 261 (43%)
-- INFERRED: 351 (57%)
+- EXTRACTED: 354 (42%)
+- INFERRED: 486 (58%)
 - AMBIGUOUS: 0 (0%)
 
 ---

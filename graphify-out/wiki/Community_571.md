@@ -1,47 +1,56 @@
 # Community 571
 
-> 13 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **drawStScreen()** (13 connections) — `src/gui/StScreenView.cpp`
-- **drawStKiosk()** (11 connections) — `src/gui/StScreenView.cpp`
-- **ContentRegion** (10 connections) — `src/core/Framing.hpp`
-- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
-- **fitScreen()** (6 connections) — `src/gui/StScreenView.cpp`
-- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
-- **GlScreen** (4 connections)
-- **App** (3 connections)
-- **h** (1 connections) — `src/core/Framing.hpp`
-- **w** (1 connections) — `src/core/Framing.hpp`
-- **x** (1 connections) — `src/core/Framing.hpp`
-- **y** (1 connections) — `src/core/Framing.hpp`
-- **GLuint** (1 connections)
+- **png_logic.cpp** (18 connections) — `tests/png_logic.cpp`
+- **Archive.hpp** (17 connections) — `src/util/Archive.hpp`
+- **archive_total_logic.cpp** (13 connections) — `tests/archive_total_logic.cpp`
+- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
+- **testStructure()** (6 connections) — `tests/png_logic.cpp`
+- **testEdges()** (5 connections) — `tests/png_logic.cpp`
+- **testPng()** (5 connections) — `tests/png_logic.cpp`
+- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
+- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
+- **check()** (4 connections) — `tests/png_logic.cpp`
+- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
+- **sample()** (4 connections) — `tests/png_logic.cpp`
+- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
+- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
+- **testDeflate()** (3 connections) — `tests/png_logic.cpp`
+- **stb_image** (3 connections)
+- **be32()** (2 connections) — `tests/png_logic.cpp`
+- **vector** (2 connections)
+- **size_t** (1 connections)
+- **string** (1 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 757](Community_757.md) (5 shared connections)
-- [Community 541](Community_541.md) (4 shared connections)
-- [Community 505](Community_505.md) (4 shared connections)
-- [Community 43](Community_43.md) (3 shared connections)
-- [Community 182](Community_182.md) (2 shared connections)
-- [Community 783](Community_783.md) (1 shared connections)
-- [Community 543](Community_543.md) (1 shared connections)
-- [Community 764](Community_764.md) (1 shared connections)
-- [Community 668](Community_668.md) (1 shared connections)
-- [Community 784](Community_784.md) (1 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
+- [Community 757](Community_757.md) (8 shared connections)
+- [Community 405](Community_405.md) (6 shared connections)
+- [Community 739](Community_739.md) (5 shared connections)
+- [Community 592](Community_592.md) (3 shared connections)
+- [Community 166](Community_166.md) (3 shared connections)
+- [Community 376](Community_376.md) (2 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 235](Community_235.md) (1 shared connections)
+- [Community 122](Community_122.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Framing.hpp`
-- `src/gui/CrtEffectStack.h`
-- `src/gui/StScreenView.cpp`
+- `src/util/Archive.hpp`
+- `tests/archive_total_logic.cpp`
+- `tests/png_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (64%)
-- INFERRED: 16 (36%)
+- EXTRACTED: 71 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

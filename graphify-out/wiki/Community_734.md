@@ -1,34 +1,38 @@
 # Community 734
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Then** (7 connections) — `src/gui/App.hpp`
-- **App::workstationShutDown()** (6 connections) — `src/gui/WorkstationSession.cpp`
-- **.workstationGuestUp()** (3 connections) — `src/gui/App.hpp`
-- **App::requestQuit()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **Model** (1 connections) — `src/gui/App.hpp`
-- **None** (1 connections) — `src/gui/App.hpp`
-- **Quit** (1 connections) — `src/gui/App.hpp`
-- **Stay** (1 connections) — `src/gui/App.hpp`
+- **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
+- **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
+- **.frame()** (4 connections) — `src/net/NatBackend.cpp`
+- **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
+- **.qname()** (3 connections) — `src/net/NatBackend.cpp`
+- **string** (3 connections)
+- **.rd16()** (2 connections) — `src/net/NatBackend.cpp`
+- **map** (1 connections)
+- **time_point** (1 connections)
+- **asked** (1 connections) — `src/net/NatBackend.cpp`
+- **on** (1 connections) — `src/net/NatBackend.cpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (4 shared connections)
-- [Community 1](Community_1.md) (3 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 706](Community_706.md) (3 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
+- [Community 711](Community_711.md) (1 shared connections)
+- [Community 575](Community_575.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
-- `src/gui/WorkstationSession.cpp`
+- `src/net/NatBackend.cpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 21 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

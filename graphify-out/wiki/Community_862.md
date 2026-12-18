@@ -1,24 +1,28 @@
 # Community 862
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_log_callback** (3 connections) — `src/libretro/libretro.h`
-- **retro_log_printf_t** (1 connections)
-- **log** (1 connections) — `src/libretro/libretro.h`
+- **FrameMixBuffers** (7 connections) — `src/core/AudioMix.hpp`
+- **vector** (1 connections)
+- **st** (1 connections) — `src/core/AudioMix.hpp`
+- **ym** (1 connections) — `src/core/AudioMix.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/AudioMix.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
