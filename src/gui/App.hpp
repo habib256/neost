@@ -24,6 +24,12 @@
 #pragma once
 #include "io/CompDisks.hpp"
 #include "util/DesktopPointer.hpp"
+#include "core/DisasmNav.hpp"
+#include "core/BreakList.hpp"
+#include "core/WatchList.hpp"
+#include "gui/UserLayouts.hpp"     // dispositions personnelles, « Previous layout »
+#include "core/BeamInspect.hpp"    // inspecteur du faisceau : cible « jusqu'à ce point »
+#include "core/VideoWriteLog.hpp"  // inspecteur du faisceau : écritures de la trame
 
 #include <array>
 #include <atomic>
@@ -34,6 +40,7 @@
 #include <filesystem>
 #include <map>
 #include <memory>
+#include <optional>
 #include <string>
 #include <thread>
 #include <utility>
@@ -332,6 +339,15 @@ struct App {
     const char* panelFocus = nullptr;      // fenêtre à amener devant (gui/Panels), et essais restants
     int         panelFocusTries = 0;
     const char* dockLayout = "play";       // disposition semée par applyDockLayout
+    // Dispositions personnelles (gui/UserLayouts, gui/Panels) : dossier layouts/ à côté de
+    // neost.cfg ; la disposition d'avant pour « Previous layout » ; celle à poser entre deux
+    // trames (LoadIniSettingsFromMemory n'est légal qu'avant NewFrame).
+    neost::layouts::Store layoutStore;
+    neost::layouts::Undo  layoutUndo;
+    std::optional<neost::layouts::Snapshot> layoutPending;
+    std::vector<std::string> layoutNames;  // relue à l'ouverture du menu
+    bool layoutsStarted = false;
+    bool layoutSaveReq = false;            // « Save layout as... » : la fenêtre du nom s'ouvre
     bool uiZoomResetReq = false;           // Ctrl+Alt+0, même si les menus débordent
     bool themeDirty = false;               // accent ou taille changés : reposés entre deux trames
     bool showBitmap = false;               // explorateur de bitmaps (RAM en plans ST)
@@ -404,12 +420,51 @@ struct App {
 
     // ─── Débogueur (fenêtré) : breakpoints PC + pause/continue/step ──────────
     bool showDbg      = false;             // fenêtre « Débogueur » visible
+    bool showWatch    = false;             // fenêtre Watch (valeurs, n'arrête jamais)
+    // Inspecteur du faisceau (gui/BeamInspector) : journal attaché au Shifter fenêtre ouverte
+    // seulement ; course à l'arrêt vers un point du faisceau. Ni dans neost.cfg ni dans l'état.
+    bool showBeam     = false;
+    neost::VideoWriteLog beamLog;
+    std::optional<neost::beaminspect::Target> beamRun;
+    neost::breaklist::List breaks;         // LA liste des points d'arrêt (core/BreakList)
+    neost::watchlist::List watches;        // la fenêtre Watch (core/WatchList), gardée dans neost.cfg
     bool dbgPaused    = false;             // émulation gelée (breakpoint atteint ou pause manuelle)
     bool dbgStepFrame = false;             // requête « avancer d'une trame » (traitée dans la boucle)
     bool dbgStepOver = false;
     bool dbgStepOut = false;
     bool dbgStepInstr = false;             // requête « avancer d'une instruction » (idem)
     SymbolTable symbols;                   // table de symboles (noms ↔ adresses)
+    // Démarrage en débogage (--load-state, --symbols, --break, --load, --stop), appliqué
+    // à la fin d'appInit, machine prête (core/DebugLaunch, gui/AppInit.cpp).
+    struct DebugLaunchCli {
+        std::string loadState, symbols;
+        std::vector<std::string> breaks;   // ADDR ou SYMBOLE
+        std::vector<std::string> loads;    // ADDR:fichier
+        bool stop = false;
+    } dbgCli;
+    // Vue du débogueur (gui/DebugWindows.cpp) : listing, curseur, mémo de la remontée,
+    // arrêts vus, compteurs de cycles. Ni dans neost.cfg ni dans l'état de la machine.
+    struct DebuggerUi {
+        neost::dasmnav::View view;         // première ligne, ligne choisie, lignes visibles
+        neost::dasmnav::Memo memo;         // débuts connus et mots forcés en donnée
+        bool     centerReq = true;         // centrer la ligne choisie à la prochaine trame
+        bool     wasPaused = false;
+        int64_t  stopClock = -1;           // horloge (Scheduler::now) au dernier arrêt vu
+        uint32_t stopPc = 0;
+        int64_t  lastRun = -1;             // cycles entre les deux derniers arrêts (pas ou exécution)
+        int64_t  mark = 0;                 // horloge du repère (bouton Reset)
+        std::array<uint32_t, 64> history{};   // PC des derniers arrêts : débuts sûrs pour remonter
+        int      historyN = 0;
+        float    wheelRest = 0.0f;         // reste de molette d'un trackpad
+        int      tool = 1;                 // sous le listing : 0 rien, 1 points d'arrêt, 2 surveillances, 3 symboles
+        bool     focusGoto = false;        // Ctrl+G : le champ « Go to » prend le clavier
+        bool     machineStop = false;      // arrêt venu de la machine (point d'arrêt, NatFeats) : focus
+        int      focusFrames = 0;          // trames restantes pour libérer le champ actif après un arrêt
+        std::vector<uint32_t> followStack; // Droite : lignes d'où l'on a suivi un saut (Gauche y revient)
+    } dbg;
+    // Ralenti : Ctrl+Alt+L bascule entre 100 % et la dernière autre vitesse.
+    bool speedToggleReq = false;
+    int  lastOtherSpeed = 10;
 
     // ─── Ancrage (docking) ───────────────────────────────────────────────────
     // Les fenêtres de debug deviennent des ONGLETS d'une disposition persistante au
@@ -639,6 +694,10 @@ void snapshotRtc(Machine& m, neost::appconfig::Config& c);
 // force=true : écrit la config MÊME en kiosk (normalement figé) — cf. la définition.
 void saveConfig(App& A, const std::string& exeDir, neost::appconfig::Config& c,
                 Machine* machine = nullptr, bool force = false);
+
+// Reprise d'un état depuis un fichier (--load-state), le wakestate de l'état adopté
+// comme pour les emplacements (gui/AppLoop.cpp). Faux : refusé, raison dans lastStateError.
+bool loadStateAdopting(App& A, const std::string& path);
 
 // ─── Le cycle de vie du frontend (chantier A9) ──────────────────────────────
 // appInit renvoie -1 pour « continuer », sinon le code de sortie du processus

@@ -84,7 +84,11 @@ void applyDockLayout(App& A) {
     // Trois dispositions (gui/Panels) : jouer laisse la place à l'écran ; la musique garde le clavier sous l'écran ;
     // déboguer partage la colonne de droite et le bas.
     const bool debug = !std::strcmp(A.dockLayout, "debug"), studio = !std::strcmp(A.dockLayout, "studio");
-    ImGuiID right  = ImGui::DockBuilderSplitNode(centre, ImGuiDir_Right, studio ? 0.40f : 0.30f, nullptr, &centre);
+    // Déboguer : le débogueur seul dans une colonne de toute la hauteur, assez large pour
+    // ses registres à côté du listing — le plus de lignes de code possible, même sur un
+    // portable ; mémoire et registres en onglets sous l'écran.
+    ImGuiID right  = ImGui::DockBuilderSplitNode(centre, ImGuiDir_Right, studio ? 0.40f : debug ? 0.46f : 0.30f,
+                                                 nullptr, &centre);
     // Un nœud sans fenêtre visible ne prend pas de place : mémoire et registres gardent le leur dans toutes les
     // dispositions, au lieu de s'empiler en onglets sur la bibliothèque.
     ImGuiID rlow   = ImGui::DockBuilderSplitNode(right, ImGuiDir_Down, 0.50f, nullptr, &right);
@@ -98,12 +102,15 @@ void applyDockLayout(App& A) {
     ImGui::DockBuilderDockWindow(ICON_FA_COG " Configuration", right);
     ImGui::DockBuilderDockWindow(kDiskLibraryWindowTitle, right);
     ImGui::DockBuilderDockWindow(kPaintWindowTitle, right);      // l'écran reste au centre, en vue
-    ImGui::DockBuilderDockWindow("CPU 68000",     debug ? right : rlow);
+    ImGui::DockBuilderDockWindow("CPU 68000",     debug ? bottom : rlow);
     if (studio) ImGui::DockBuilderDockWindow("Keyboard", bottom);
-    ImGui::DockBuilderDockWindow("Memory (hex)", rlow);
+    ImGui::DockBuilderDockWindow("Memory (hex)", debug ? bottom : rlow);
+    ImGui::DockBuilderDockWindow("Watch",        debug ? bottom : rlow);
+    // Inspecteur du faisceau : en onglet de l'écran ST, dont il montre l'image, en grand.
+    ImGui::DockBuilderDockWindow(ICON_FA_CROSSHAIRS " Beam inspector", centre);
     ImGui::DockBuilderDockWindow("Joystick",      rlow);
     ImGui::DockBuilderDockWindow("CRT Effects",    rlow);
-    ImGui::DockBuilderDockWindow(ICON_FA_BUG " Debugger",      bottom);
+    ImGui::DockBuilderDockWindow(ICON_FA_BUG " Debugger",      debug ? right : bottom);
     // Carte de chaleur : large plutôt que haute, à côté du débogueur.
     ImGui::DockBuilderDockWindow(ICON_FA_FIRE " Memory Heatmap", bottom);
     ImGui::DockBuilderFinish(A.dockId);

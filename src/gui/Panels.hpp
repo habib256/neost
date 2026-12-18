@@ -7,6 +7,8 @@
 // =============================================================================
 #pragma once
 #include <cstddef>
+#include <string>
+#include <vector>
 
 #include "imgui.h"
 
@@ -30,3 +32,16 @@ void         applyPanelFocus(App& A);                 // après la soumission de
 struct Layout { const char* id; const char* icon; const char* label; const char* tip; };
 const Layout* layouts(std::size_t& count);
 void          applyLayout(App& A, const char* id);
+
+// Dispositions personnelles (gui/UserLayouts) : la disposition de l'écran est gardée avant
+// chaque disposition choisie (prête ou personnelle), « Previous layout » la remet. La pose
+// est différée : applyPendingLayout, entre deux trames, AVANT NewFrame.
+void startUserLayouts(App& A);                               // dossier et liste, une fois
+const std::vector<std::string>& userLayoutNames(App& A);
+void applyUserLayout(App& A, const std::string& name);
+bool saveUserLayout(App& A, const std::string& name, std::string& err);
+void deleteUserLayout(App& A, const std::string& name);
+void previousLayout(App& A);
+void applyPendingLayout(App& A);
+void layoutMenuItems(App& A);                                // menu Window, sous les dispositions prêtes
+void drawLayoutDialogs(App& A);                              // « Save layout as... »

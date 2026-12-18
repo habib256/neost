@@ -55,6 +55,30 @@ CASES = {
     "palette-keyboard-window": (palette("open atari keyboard") + ["inwin Keyboard", "wait 2"], [], []),
     "layouts": (palette("debug layout") + ["inwin Debugger", "wait 2"] + palette("music layout")
                 + ["inwin Keyboard", "wait 2"] + palette("play layout") + ["inwin Disk", "wait 2"], [], []),
+    # Disposition personnelle : enregistrée sous un nom, rappelée depuis une autre, puis « Previous layout ».
+    "layouts-personal": (palette("debug layout") + ["inwin Debugger", "wait 2"] + palette("save layout as")
+                         + ["inwin Save layout", "wait 2", "type My debug", "wait 2", "key enter", "wait 6"]
+                         + palette("play layout") + ["inwin Disk", "wait 2"] + palette("my debug")
+                         + ["inwin Debugger", "wait 2"] + palette("previous layout") + ["inwin Disk", "wait 2"],
+                        ["[layout] saved 'My debug'", "[layout] applied 'My debug'", "[layout] previous layout"],
+                        ["[layout] FAILED"]),
+    # Démarrage en débogage : état, symboles, binaire injecté (vecteur VBL et routine), point d'arrêt sur un
+    # symbole, départ à l'arrêt ; on repart, l'arrêt tombe dans la routine injectée ; on efface et on repart.
+    "debugger-launch": (["wait 10", "state launched", "key ctrl+alt+p", "wait 20"] + click("Debugger>Clear all")
+                        + ["key ctrl+alt+p", "wait 5"],
+                        ["[debugger] state restored from", "[debugger] symbols: 1 loaded",
+                         "[debugger] loaded 4 bytes at $000070", "[debugger] loaded 10 bytes at $030000",
+                         "[debugger] breakpoint at $030000 (my_vbl)", "[debugger] started paused at pc=$",
+                         "[debugger] stop pc=$030000"], ["[debugger] state refused"]),
+    # Inspecteur du faisceau : à l'arrêt, ligne suivante, trame suivante, VBL, puis « Run to this beam position »
+    # par le clic droit sur l'image ; chaque course s'arrête au point visé.
+    "beam-inspector": (palette("beam inspector") + ["wait 20", "key ctrl+alt+p", "wait 6"]
+                       + click("Beam inspector>Next line") + click("Beam inspector>Next frame")
+                       + click("Beam inspector>Next VBL")
+                       + ["inwin Beam inspector 0.3 0.5", "wait 3", "click right", "wait 4"]
+                       + click("Run to this beam position") + ["key ctrl+alt+p", "wait 5"],
+                       ["[beam] next line ->", "[beam] next frame ->", "[beam] next vbl ->", "[beam] run to ->"],
+                       ["[beam] stop (breakpoint", "[beam] stop (watchpoint", "Beam run stopped"]),
     "accent-and-thanks": (palette("accent amber") + palette("open thank") + ["item thanks>##roll", "wait 2",
                                                                             "click left", "wait 4"], [], []),
     "configuration-interface": (palette("interface accent") + click("Configuration>Red (Fuji)")
@@ -114,6 +138,35 @@ CASES = {
                            + click("Breakpoint condition...") + click("Breakpoint condition>Remove condition")
                            + ["state condition-removed"] + click("##margin") + ["key ctrl+alt+p", "wait 5"],
                            ["state condition-applied", "bp=1 bpcond=1", "bp=1 bpcond=0"], []),
+    # Touches du débogueur : écran au premier plan, Espace, F7 et Tab vont à l'Atari ; à l'arrêt le
+    # débogueur prend le focus, centre le PC, et les mêmes touches pilotent le pas à pas sans rien
+    # envoyer à l'Atari. Puis le ralenti (Ctrl+Alt+L) aller et retour. Vérifié par debugger_checks.
+    "debugger-keys": (palette("debug layout") + ["wait 30", "stmargin", "wait 2", "click left", "wait 3",
+                      "state screen-before", "key space", "wait 3", "key f7", "wait 3", "key tab", "wait 3",
+                      "state screen-after", "key ctrl+alt+p", "wait 6", "state dbg-paused", "key space", "wait 4",
+                      "key f8", "wait 4", "key shift+space", "wait 8", "key down", "wait 3", "key up", "wait 3",
+                      "key tab", "wait 3", "state dbg-keys", "key ctrl+alt+l", "wait 4", "key ctrl+alt+l", "wait 4",
+                      "key ctrl+alt+p", "wait 5"],
+                      ["[debugger] key Space or F7", "[debugger] key Ctrl+Space or F8", "[debugger] key Shift+Space",
+                       "[debugger] key Down", "[debugger] key Up", "[debugger] key Tab", "[speed] 10%", "[speed] 100%"],
+                      []),
+    # Liste unique des points d'arrêt : clic droit sur une ligne, « Break on write », « Add to Watch » ;
+    # l'entrée désactivée quitte le moteur (wr=0) sans quitter la liste. Vérifié par breaklist_checks.
+    "debugger-breaklist": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 5",
+                           "item ##margin", "wait 2", "click right", "wait 3"] + click("*Break on write of")
+                           + ["item ##margin", "wait 2", "click right", "wait 3"] + click("*Add to Watch")
+                           + ["inwin Watch", "wait 2", "state bl-added"] + click("Debugger>##on")
+                           + ["state bl-disabled"] + click("Debugger>##on") + ["state bl-enabled",
+                              "key ctrl+alt+p", "wait 5"],
+                           ["state bl-added", "state bl-disabled"], []),
+    # Droite suit la cible de la ligne choisie, Gauche y revient, Maj+Gauche montre l'appelant ;
+    # Ctrl+G va au champ « go to ». (Page Haut/Bas : touches absentes du harnais, cf. selftest.)
+    # En tête de la ROM ($E00000, EmuTOS 256 Ko), « bra.s » vers le code de démarrage.
+    "debugger-follow": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 5", "key shift+space", "wait 8",
+                        "key shift+left", "wait 3", "key ctrl+g", "wait 3", "type e00000", "key enter", "wait 3",
+                        "key right", "wait 3", "key left", "wait 3", "key ctrl+alt+p", "wait 5"],
+                        ["[debugger] key Shift+Left", "[debugger] key Ctrl+G", "[debugger] goto $E00000",
+                         "[debugger] key Right -> cursor=$E00030", "[debugger] key Left -> cursor=$E00000"], []),
     # Symbole contenant « ## » : la ligne du désassembleur ne sert pas de libellé ImGui
     # (ImGui y masquerait la suite). Le symbole à $0 vaut pour toutes les lignes.
     "debugger-symbol-hash": (palette("debug layout") + ["wait 30", "key ctrl+alt+p", "wait 5", "reveal ##bplist", "wait 3"]
@@ -229,7 +282,7 @@ CASES = {
 # Cas lancés sur une autre ROM ou avec une variable d'environnement.
 CASE_ROM = {name: "roms/etos192uk.img" for name in ("wakestate-st", "wakestate-ws1", "wakestate-config", "wakestate-state",
                                                     "wakestate-tos-st-page", "wakestate-rewind-reset",
-                                                    "wakestate-broken-state")}
+                                                    "wakestate-broken-state", "debugger-launch")}
 CASE_ENV = {"wakestate-ws1": {"NEOST_WS": "1"}}
 # Disquette ouverte par Ctrl+Alt+O (disks/etalons/), cuddly_demos.msa sinon.
 CASE_DISK = {"paint-raster": "spec512_bands.st"}
@@ -242,7 +295,7 @@ FRAMES = {"paint-spectrum": 840, "paint-import": 800, "paint-editor": 900, "pain
           "record-video": 520, "game-setup": 650, "saved-game-setup": 520, "mounted-media-lock": 520,
           # Le rendu logiciel sous Xvfb peut présenter moins de trames que l’Atari en 4K.
           "interface-zoom": 1200}
-WORKERS = 4
+WORKERS = int(os.environ.get("NEOST_GUI_WORKERS", "4"))   # 1 sur une machine juste en mémoire
 # Échecs que le parcours provoque exprès.
 EXPECTED_FAILED = ("This slot is empty", "slot3.state : State refused")
 
@@ -253,8 +306,23 @@ def run(gui, name, commands, expected, forbidden):
         hostfs = Path(tmp) / "share"
         if name == "workstation-hostfs":
             hostfs.mkdir()
+        start = "60"
+        if name == "debugger-launch":
+            # État d'un 1040 ST de 1 Mo (le modèle de --no-config), fait par le headless voisin ; la machine
+            # démarre à l'arrêt : le script part de la trame 0.
+            cfg = Path(tmp) / "st.cfg"
+            cfg.write_text(f"machine=st\nmem=1m\nrom={ROOT / CASE_ROM[name]}\n")
+            state = Path(tmp) / "scene.state"
+            subprocess.run([str(Path(gui).resolve().parent / "neost-headless"), "--from-cfg", str(cfg), "--frames", "200",
+                            "--save-state", str(state)], capture_output=True, timeout=120)
+            (Path(tmp) / "fx.bin").write_bytes(bytes.fromhex("33fc0700ffff82404e73"))  # move.w #$700,$ffff8240 ; rte
+            (Path(tmp) / "vbl.bin").write_bytes(bytes.fromhex("00030000"))
+            (Path(tmp) / "fx.sym").write_text("00030000 T my_vbl\n")
+            args += ["--load-state", str(state), "--symbols", str(Path(tmp) / "fx.sym"), "--load", f"70:{Path(tmp) / 'vbl.bin'}",
+                     "--load", f"my_vbl:{Path(tmp) / 'fx.bin'}", "--break", "my_vbl", "--stop"]
+            start = "0"
         for command in commands + ["state journey-end"]:                    # une commande due attend la fin de la précédente
-            args += ["--heat-at", "60", command.replace("{hostfs}", str(hostfs)).replace("{symfile}", str(Path(tmp) / "hash.sym"))]
+            args += ["--heat-at", start, command.replace("{hostfs}", str(hostfs)).replace("{symfile}", str(Path(tmp) / "hash.sym"))]
         (Path(tmp) / "hash.sym").write_text("00000000 T a##b\n")
         cwd = ROOT
         disk_dir = Path(tmp)
@@ -364,10 +432,40 @@ def run(gui, name, commands, expected, forbidden):
                 errors.append(f"import {tag} : historique ou pause incorrects")
     if name == "paint-editor":
         errors += paint_checks(log)
+    if name == "debugger-keys":
+        errors += debugger_checks(log)
+    if name == "beam-inspector" and log.count("[beam] stop (reached)") != 4:
+        errors.append(f"courses du faisceau arrivées : {log.count('[beam] stop (reached)')} sur 4")
+    if name == "debugger-breaklist":
+        wr = dict(re.findall(r"\[heatmap\] state (bl-\S+):.*? wr=(\d+)", log))
+        if wr != {"bl-added": "1", "bl-disabled": "0", "bl-enabled": "1"}:
+            errors.append(f"plage d'écriture armée, désarmée, réarmée : {wr}")
     if name == "paint-raster" and paint_states(log).get("paint-raster", {}).get("palwarn") != "1":
         errors.append("rasters de palette non signalés")
     print(("ÉCHEC " if errors else "OK    ") + name + "".join(f"\n      {e}" for e in errors[:6]))
     return not errors
+
+
+def debugger_checks(log):
+    """Touches à l'Atari tant que l'écran a le focus, au débogueur seul ensuite ; un arrêt par pas, PC centré."""
+    stk = dict(re.findall(r"\[heatmap\] state (\S+):.*? stkeys=(\d+)", log))
+    e = []
+    if len(stk) < 4:
+        return [f"états absents : {sorted(stk)}"]
+    if int(stk["screen-after"]) - int(stk["screen-before"]) < 3:
+        e.append(f"écran au premier plan : Espace, F7, Tab ne sont pas allés à l'Atari ({stk})")
+    if stk["dbg-keys"] != stk["dbg-paused"]:
+        e.append(f"débogueur au premier plan : une touche est partie à l'Atari ({stk})")
+    stops = re.findall(r"\[debugger\] stop pc=\$([0-9A-F]+) last=(-?\d+) focus=(\d)", log)
+    if len(stops) < 4 or any(f != "1" for _, _, f in stops):
+        e.append(f"arrêts : {stops}")
+    # Après Tab, le curseur est revenu au PC du dernier arrêt, et la vue le suit.
+    tabs = re.findall(r"\[debugger\] key Tab -> cursor=\$([0-9A-F]+) top=\$([0-9A-F]+) follow=(\d)", log)
+    if not tabs or not stops or tabs[-1][0] != stops[-1][0] or tabs[-1][2] != "1":
+        e.append(f"Tab ne ramène pas au PC : {tabs[-1:]} / {stops[-1:]}")
+    elif int(tabs[-1][1], 16) >= int(tabs[-1][0], 16):
+        e.append("PC non centré : aucune ligne au-dessus")
+    return e
 
 
 def paint_states(log):

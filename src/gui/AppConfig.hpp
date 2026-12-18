@@ -193,6 +193,8 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 bool paintGrid = true;         // sa grille aux forts zooms
                 bool showChips = false;        // fenêtre Chips (vues des puces, débogueur)
                 bool showHeat = false;         // carte de chaleur des accès mémoire (débogueur)
+                bool showWatch = false;        // fenêtre Watch du débogueur (core/WatchList)
+                std::vector<std::string> watches;   // ses lignes « TEXTE,FORMAT » (watch=)
                 std::string heatOpts;          // ses options (core/HeatMapView optionsText), vide = défaut
                 bool showJoy = false;
                 bool showKbd = false;          // fenêtre clavier virtuel (dessiné, touches cliquables)

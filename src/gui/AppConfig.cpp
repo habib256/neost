@@ -276,6 +276,8 @@ void parseConfigLine(Config& c, std::string line) {
         if (input >> std::quoted(disk) >> std::quoted(rom) && !disk.empty() && !rom.empty())
             c.libraryBootRom[disk] = rom;
     }
+    else if (line.rfind("watch=", 0) == 0 && line.size() > 6 && c.watches.size() < 256)
+        c.watches.push_back(line.substr(6));
     else if (line.rfind("library_favorite=", 0) == 0 && line.size() > 17)
         c.libraryFavorites.push_back(line.substr(17));
     else if (line.rfind("library_recent=", 0) == 0 && line.size() > 15
@@ -512,6 +514,7 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("paint_grid=", 0) == 0) c.paintGrid = (line.substr(11) == "1");
     else if (line.rfind("showChips=", 0) == 0) c.showChips = (line.substr(10) == "1");
     else if (line.rfind("showHeat=", 0) == 0) c.showHeat = (line.substr(9) == "1");
+    else if (line.rfind("showWatch=", 0) == 0) c.showWatch = (line.substr(10) == "1");
     else if (line.rfind("heatmap=", 0) == 0) c.heatOpts = line.substr(8);
     else if (line.rfind("showJoy=", 0) == 0) c.showJoy = (line.substr(8) == "1");
     else if (line.rfind("showKbd=", 0) == 0) c.showKbd = (line.substr(8) == "1");
@@ -681,6 +684,7 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
             f << "library_boot=" << std::quoted(oneLine(disk)) << ' ' << std::quoted(oneLine(rom)) << "\n";
         for (const auto& path : w.libraryFavorites) f << "library_favorite=" << oneLine(path) << "\n";
         for (const auto& path : w.libraryRecent) f << "library_recent=" << oneLine(path) << "\n";
+        for (const auto& item : w.watches) f << "watch=" << oneLine(item) << "\n";
         f << "showHex=" << (w.showHex ? 1 : 0)
           << "\nshowCpu=" << (w.showCpu ? 1 : 0)
           << "\nshowBitmap=" << (w.showBitmap ? 1 : 0)
@@ -689,6 +693,7 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
           << "\npaint_grid=" << (w.paintGrid ? 1 : 0)
           << "\nshowChips=" << (w.showChips ? 1 : 0)
           << "\nshowHeat=" << (w.showHeat ? 1 : 0)
+          << "\nshowWatch=" << (w.showWatch ? 1 : 0)
           << "\nheatmap=" << w.heatOpts
           << "\nshowJoy=" << (w.showJoy ? 1 : 0)
           << "\nshowKbd=" << (w.showKbd ? 1 : 0)

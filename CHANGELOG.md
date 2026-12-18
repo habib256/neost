@@ -20,6 +20,84 @@ Bureau :
   à peine teinté par famille (ST-RAM, TT-RAM, périphériques), cadre fin, titre court jamais
   tronqué dans l'en-tête de l'étagère ; l'axe des adresses suit la tuile survolée ou
   sélectionnée, dont le cadre s'éclaircit. Options de `neost.cfg` inchangées.
+
+- **Inspecteur du faisceau** (18 décembre 2026, Developer ▸ Beam inspector, ST, STE et Mega).
+  L'image de la trame telle que NeoST l'affiche, en onglet de l'écran, avec le faisceau en
+  croix à deux tons ; sous le pointeur, les coordonnées, la ligne et le cycle, l'adresse vidéo
+  lue et ses mots (sur une ligne sans bordure ouverte ni défilement fin ; sinon l'adresse de
+  départ de la ligne). Ligne par ligne : résolution, bordures ouvertes (gauche, droite, haut,
+  bas, d'après le modèle de la GLUE), défilement fin du STE, octets lus, palette au début de la
+  ligne et les écritures vers le Shifter et la GLUE pendant la ligne, avec leur cycle et le PC ;
+  un clic sur une écriture montre ce PC dans le débogueur. Clic droit sur l'image : « Run to this
+  beam position » ; boutons Next line, Next frame, Next VBL. L'inspecteur observe : le journal
+  des écritures ne s'attache au Shifter que fenêtre ouverte, et les empreintes
+  `--arch-hash-every` d'un démarrage ST, STE, TT et Falcon sont identiques à celles d'avant ;
+  une machine journalisée finit dans le même état qu'une autre (`neost-selftest`). TT et
+  Falcon : l'image et la ligne seulement. À l'arrêt en milieu d'une trame à bordures ouvertes,
+  l'écran montre la dernière trame complète au lieu d'une ébauche (ses lignes ne sont justes
+  qu'au rejeu de la GLUE en fin de trame).
+- **Dispositions personnelles, démarrage en débogage** (18 décembre 2026). Window ▸ Layout
+  enregistre la disposition de l'écran sous un nom (« Save layout as... » : fenêtres ouvertes,
+  places et ancrages, taille de la fenêtre), la rappelle et la supprime ; elles vivent dans le
+  dossier `layouts/` à côté de `neost.cfg`, jamais dans le paquet. « Previous layout » remet
+  la disposition d'avant la dernière choisie, prête ou personnelle ; un second appel revient.
+  Aussi dans la palette de commandes. Nouvelles options du bureau : `--load-state FICHIER`,
+  `--symbols FICHIER`, `--load ADDR:fichier.bin` (binaire copié en RAM après l'état, adresse
+  hexadécimale ou symbole, répétable), `--break ADDR|SYMBOLE` (répétable) et `--stop`
+  (départ à l'arrêt, débogueur ouvert et au focus). Un codeur relance ainsi sa scène sur son
+  binaire frais : `neost --load-state scene.state --load 30000:fx.bin --break 30000 --stop`.
+  Fichier absent ou option mal formée : refus avant toute fenêtre (code 2) ; état refusé,
+  symbole inconnu ou octet hors RAM : dit sur le terminal et dans la barre du bas.
+- **Débogueur au clavier, PC centré** (18 décembre 2026). Quand sa fenêtre a le focus, et
+  seulement alors : Espace ou F7 fait un pas, Ctrl+Espace ou F8 passe par-dessus un appel,
+  Maj+Espace sort du sous-programme, F5 ou Ctrl+Bas exécute jusqu'à la ligne choisie, Tab
+  revient au PC, Haut et Bas choisissent une ligne, Page Haut et Page Bas tournent la page,
+  Ctrl+G va à une adresse ou un symbole. Aucune de ces touches ne part alors à l'Atari ;
+  l'écran au premier plan, elles y vont comme avant. À chaque arrêt (point d'arrêt,
+  surveillance, pause, fin de pas), le débogueur prend le focus et centre la ligne du PC, du
+  code au-dessus ; quand la machine repart, le clavier retourne à l'Atari. La molette fait
+  défiler ligne par ligne, vers le haut aussi : la remontée du 68000 et du 68030
+  (`core/DisasmNav`) ancre le décodage sur le PC, les arrêts passés, les lignes déjà vues et
+  les symboles, fait voter les départs possibles sinon, et ne tombe jamais au milieu de
+  l'instruction affichée dessous ; une ligne incertaine est grisée. Sur EmuTOS exécuté (ST et
+  Falcon, `neost-selftest`), aucune des quelque 28 000 lignes remontées depuis un PC ne coupe une
+  instruction exécutée. La disposition Debug donne au débogueur une colonne de toute la
+  hauteur, registres à côté du listing ; points d'arrêt, surveillances et symboles se partagent
+  une barre sous le listing. Le bandeau « Paused » ne vole plus le focus en apparaissant.
+- **Suivre un saut, adresse effective, branchement pris ou non** (18 décembre 2026). Dans le
+  listing, Droite suit la cible de la ligne choisie (Bcc, BRA, BSR, DBcc, JMP, JSR ; sur RTS,
+  RTE et RTR l'adresse de retour lue sur la pile ; sinon l'adresse de son opérande mémoire),
+  Gauche revient d'un cran, Maj+Gauche montre l'appelant (l'adresse de retour au sommet de la
+  pile, sur le BSR ou JSR qui la précède). La ligne du PC dit l'adresse effective et la valeur
+  de chaque opérande mémoire ((An), (An)+, -(An), (d16,An), (d8,An,Xn), absolu, relatif au
+  PC, index complet du 68030 sans indirection), lue sans effet de bord ; dans la zone d'E/S,
+  l'adresse sans la valeur ; ce qui n'est pas lu (indirection mémoire du 68030) n'affiche
+  rien. Un branchement conditionnel y est « taken » ou « not taken » d'après le CCR (et Dn pour
+  DBcc). Étiquettes de symboles en gris ; les drapeaux à 1 du SR restent en couleur.
+- **Une seule liste de points d'arrêt, fenêtre Watch, clic droit partout** (18 décembre 2026).
+  Exécution, lecture, écriture, lecture ou écriture (un octet ou une plage) et l'ancienne garde
+  d'un octet sont dans la même liste, chacun avec sa case d'activation (désactiver sans
+  effacer, la condition est gardée), son compteur de passages, « laisser passer N fois » et une
+  condition sur registre, lectures et écritures comprises. Le bandeau d'arrêt dit lequel a
+  déclenché et pourquoi (« Breakpoint 1: write to $000466 in $000466-$000469 (hit 2) »). Ce qui
+  est posé ailleurs (marge, carte de chaleur) y apparaît. Nouvelle fenêtre **Watch** : adresses
+  ou symboles en octet, mot, long ou binaire, valeur à l'arrêt, en couleur si elle a changé
+  depuis l'arrêt précédent ; elle n'arrête jamais la machine et sa liste est gardée dans
+  `neost.cfg` (`watch=`). Le même clic droit (Break on execute, read, write, Add to Watch) sur
+  une ligne du listing, sur son opérande quand son adresse ne dépend pas des registres
+  (absolue, relative au PC), sur un octet de la vue mémoire et sur une ligne de Watch.
+- **Écran à l'arrêt en milieu de trame** : un pas à pas sur ST montrait un écran uni (le fond
+  posé au début de chaque trame, déjà le cas en 0.7.8) ; il montre maintenant les lignes déjà
+  tracées par-dessus la dernière trame complète.
+- **Faisceau, cycles et ralenti dans le débogueur** (18 décembre 2026). Sous les registres :
+  ligne et cycle du faisceau dans la trame (512 cycles par ligne à 50 Hz, 508 à 60 Hz, 224 en
+  haute résolution), en couleur selon la zone (affichée, bordure gauche ou droite, bordure
+  haute ou basse), et le nombre de trames ; sur TT et Falcon la ligne seule. Compteur de
+  cycles total, cycles du dernier pas ou de la dernière exécution, et repère « Mark » remis à
+  zéro d'un bouton pour mesurer une portion de code. Lecture seule : les empreintes
+  `--arch-hash-every` d'un démarrage ST, TT et Falcon sont identiques avant et après.
+  Vitesses 1, 5 et 10 % ajoutées, son coupé sous 25 % ; Ctrl+Alt+L bascule entre 100 % et
+  la dernière autre vitesse.
 - **Paint editor** (18 décembre 2026). Dessin en mémoire sur ST et STE, ellipse, remplissage à
   motifs, texte, sélection et copie interne. Import de PNG, JPEG, BMP, Degas, NEOchrome et
   Spectrum 512 avec aperçu. Cadrage, réduction de palette et tramage réglables. Les imports

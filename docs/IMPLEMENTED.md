@@ -2912,6 +2912,65 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   inaccessible interrompt même un joker. La recherche utilise les mêmes
   lectures sans effet de bord que l’affichage. Inspiration pour les masques
   et la recherche successive, [memfind du fork Hatari de krona2k](https://github.com/krona2k/hatari_hrdb_gdb/blob/1af594f8edbe5978658306425a999522099c15ea/src/debug/remotedebug.c#L1173).
+- **Inspecteur du faisceau (2026-12-18, `core/BeamInspect`, `core/VideoWriteLog.hpp`,
+  `gui/BeamInspector`)** : rien de compté en double ; il lit la grille de
+  `Machine::beamPosition`, la géométrie du tampon (`Shifter::pixelMap`, même `visFirst` que
+  `renderGlueFrame`), l'état des lignes de la GLUE (`Shifter::inspectLine` : masque de bordures,
+  fenêtre DE, instantané du défilement fin) et un journal attaché fenêtre ouverte seulement :
+  écritures `$FF8200-$FF82FF` (cycle de la trame après l'écriture, PC de l'instruction, couleur
+  stockée pour la palette) et adresse de départ de chaque ligne lue (`endVideoLine`). Adresse
+  sous le pointeur seulement sur une ligne nominale. Course « jusqu'au faisceau » par
+  `Machine::stepInstruction`, arrêtée par un point d'arrêt d'exécution armé ou une
+  surveillance. TT et Falcon : image et ligne. Gardes `neost-selftest` (`testBeamInspect` :
+  logique pure, et machines ST, STE, TT, Falcon journalisées ou non, mêmes empreintes et même
+  état sauvegardé) et parcours `beam-inspector`.
+- **Dispositions personnelles et démarrage en débogage (2026-12-18, `gui/UserLayouts`,
+  `core/DebugLaunch`)** : une disposition = fenêtres ouvertes (`gui/Panels`) + texte
+  `SaveIniSettingsToMemory` d'ImGui, dans `<dossier de neost.cfg>/layouts/*.layout`, posée
+  entre deux trames avant `NewFrame` ; un `DockId` absent de l'arbre est retiré avant la pose.
+  « Previous layout » échange la disposition gardée et celle de l'écran (en mémoire). Bureau :
+  `--load-state`, `--symbols`, `--load ADDR:FICHIER` (après l'état ; RAM seulement par
+  `paint::BusMemory`, caches vidés), `--break ADDR|SYMBOLE` (un symbole passe avant une
+  lecture hexadécimale, `$`/`0x` forcent l'adresse), `--stop`. Gardes `neost-selftest`
+  (`testDebugLaunch`) et parcours `layouts-personal`, `debugger-launch`.
+- **Débogueur au clavier, listing centré sur le PC (2026-12-18, `core/DisasmNav`,
+  `gui/DebuggerKeys.hpp`)** : touches au focus de la fenêtre seulement (Espace/F7 pas,
+  Ctrl+Espace/F8 par-dessus, Maj+Espace sortie, F5/Ctrl+Bas jusqu'au curseur, Tab retour au
+  PC, flèches, pages, Ctrl+G) ; focus et PC centré à chaque arrêt ; molette, flèches et pages
+  vers le haut par remontée du 68000/68030 : début connu (PC, arrêts passés, lignes vues,
+  symboles), sinon vote des départs d'une fenêtre de 64 octets (96 sur 68030) parmi les
+  instructions vraisemblables (immédiat d'un octet à octet haut nul ou $FF, numéro de bit
+  statique 0-7 en mémoire, 0-31 sur registre : [B] M68000PM/AD § 2.2.18 et BCHG, [F] pour la
+  convention d'assembleur), sinon mot à mot en donnée. Chaque ligne s'enchaîne sur la
+  suivante ; aller-retour molette et page exacts. Garde `neost-selftest` (`testDisasmNav`,
+  EmuTOS exécuté sur ST et Falcon ; `testDebuggerLogic`) et parcours `debugger-keys` de
+  `tools/run_gui_windows.py`.
+- **Suivre, adresse effective, branchement (2026-12-18, `core/M68kOperand`)** : adresse
+  effective avant l'instruction depuis le texte de Moira et les registres (index sans échelle
+  sur 68000, [D] Moira `MoiraDataflow_cpp.h:112-133` et `:161-179` @ 990e3d57, computeEA hors C68020 ; base d'un
+  (d8,PC,Xn) retrouvée par son mot d'extension bref), conditions [B] M68000PM/AD rev. 1
+  table 3-19, DBcc (Dn.w − 1 ≠ −1), cibles de Bcc/JMP/JSR/RTS/RTE/RTR ; valeur lue par
+  `Bus::peekMapped8`, jamais dans `$FF8000-$FFFFFF` ni le port IDE du Falcon. Droite, Gauche,
+  Maj+Gauche dans le débogueur. Garde `neost-selftest` (`testOperandFlow`, texte réel de Moira
+  sur 68000 et 68030) et parcours `debugger-follow`.
+- **Liste unique des points d'arrêt, fenêtre Watch (2026-12-18, `core/BreakList`,
+  `core/WatchList`, `core/M68kOperand`)** : la liste ajoute au moteur de `Cpu68k` (points
+  d'arrêt du PC, gardes d'un octet, plages `WatchRanges`) l'activation sans effacement, le
+  compteur, « laisser passer N fois » et une condition sur registre pour les lectures et
+  écritures ; `reconcile` reprend ce qui est posé directement dans le moteur ; la boucle du
+  bureau repart aussitôt d'un arrêt à laisser passer (`AppLoop.cpp`, `passBreak`). Watch : lecture
+  sans effet de bord (`Bus::peekMapped8`), `watch=TEXTE,FORMAT` dans `neost.cfg`. Opérandes lus
+  dans le texte de Moira (absolu, (d16,PC) résolu par son commentaire). Gardes
+  `neost-selftest` (`testBreakList`, 68000 réel sur ROM synthétique) et parcours
+  `debugger-breaklist`.
+- **Faisceau et cycles dans le débogueur, ralenti (2026-12-18, `core/BeamPos.hpp`,
+  `Machine::beamPosition`)** : ligne et cycle de la grille de trame (même horloge que
+  `Shifter::beamPos`) ; 512/508/224 cycles par ligne, [D] Hatari `src/includes/video.h:47-48`
+  @ 36a8acf0 et [D] MiSTery `gstmcu/hdl/gstmcu.v:796-816` @ a00deb5 ; zone d'après la géométrie
+  nominale de la trame (bordures ouvertes non vues). TT et Falcon : ligne de la grille HBL
+  seule. Trames finies (compteur hors état), cycles à 8 MHz, dernier pas ou exécution, repère.
+  Aucun timing touché (empreintes identiques). Vitesses 1, 5, 10 % (`pacing::kMachineSpeeds`),
+  son muet sous `kMinAudibleSpeed` (25 %), Ctrl+Alt+L.
 - **Débogueur interactif — breakpoints, watchpoints, pas-à-pas, symboles (2026-07-11)** :
   réutilise le `Debugger` intégré de Moira (conteneur `Guards`). **Breakpoints PC**
   « break-before » (pré-check dans `Cpu68k::run`, coût nul si aucun ; skip-once à la

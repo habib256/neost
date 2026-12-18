@@ -33,6 +33,10 @@ const char* cpuWindowTitle(const Machine& m);
 void drawCpuState(App& A, Cpu68k& cpu, bool& reqReset);
 void drawJoystickWindow(App& A, GLFWwindow* win, uint8_t lastJoy0, uint8_t lastJoy1);
 void drawDebugger(App& A, Machine& machine);
+// Fenêtre Watch : valeurs d'adresses ou de symboles, jamais d'arrêt (core/WatchList).
+void drawWatchWindow(App& A, Machine& machine);
+// Clic droit commun (ligne, opérande, octet) : Break on execute/read/write, Add to Watch.
+void breakMenu(App& A, Machine& machine, uint32_t addr, int size, bool code);
 // Explorateur de bitmaps : la mémoire lue en plans ST (1, 2 ou 4), avec la palette
 // courante, depuis une adresse quelconque. Lecture seule, sans effet de bord.
 void drawBitmapExplorer(App& A, Machine& machine);

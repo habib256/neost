@@ -132,7 +132,12 @@ inline void setQuartzGlobal(Quartz q) {
 // 60 Hz de ~17 % — musique traînante et anneau audio affamé. Et elle suit le QUARTZ :
 // à 8,054 MHz la même trame dure 0,41 % de moins.
 // Vitesse de présentation. Le Scheduler et les quartz des puces gardent leurs unités.
-inline constexpr int kMachineSpeeds[] = {25, 50, 75, 100, 150, 200, 400};
+// 1, 5 et 10 % : le ralenti du débogueur (voir une boucle d'attente du faisceau à l'œil).
+// Sous kMinAudibleSpeed le son est coupé (Audio::produceFrame) : une trame de 20 ms
+// étirée à 2 s donnerait 96 000 échantillons par trame, plus que l'anneau n'en tient.
+inline constexpr int kMachineSpeeds[] = {1, 5, 10, 25, 50, 75, 100, 150, 200, 400};
+inline constexpr int kMinAudibleSpeed = 25;
+inline bool audibleSpeed(int percent) { return percent >= kMinAudibleSpeed; }
 inline bool validMachineSpeed(int percent) {
     for (int speed : kMachineSpeeds) if (speed == percent) return true;
     return false;

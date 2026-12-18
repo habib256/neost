@@ -641,6 +641,44 @@ FC0030: bra     $fc004e
   Protocole, limites et génération → `docs/HATARI_AUTOMATION.md`, section
   « Comparaison temporelle des IRQ ».
 
+## Débogueur du bureau : démarrer sur une scène, dispositions
+
+Relancer une scène sauvegardée avec une routine fraîchement assemblée, et s'arrêter dessus :
+
+```sh
+./build/neost --load-state scene.state --symbols fx.sym --load 30000:fx.bin --break my_fx --stop
+```
+
+Ordre appliqué à la fin d'`appInit` (`gui/AppInit.cpp`, `applyDebugLaunch`) : symboles, état
+(`--load-state`, même réglage de machine que l'état ; le wakestate de l'état est adopté comme
+pour les emplacements), binaires (`--load ADDR:FICHIER`, répétable, écrits en RAM seulement par
+`paint::BusMemory`, caches du 68030 et du Mega STE vidés), points d'arrêt d'exécution
+(`--break`, répétable), puis `--stop` (pause, débogueur au focus). Une adresse est hexadécimale
+(`$30000`, `0x30000`, `30000`) ou un symbole ; un symbole connu passe avant une lecture
+hexadécimale ambiguë (`add`), `$` ou `0x` forcent l'adresse (`core/DebugLaunch`). Un fichier
+absent arrête avant la fenêtre (code 2) ; un état refusé ou un octet hors RAM est dit sur le
+terminal (`[debugger] …`) et dans la barre du bas. À l'arrêt, `--heat-at 0 …` pilote quand
+même l'interface (le harnais compte alors les trames de l'interface).
+
+Dispositions : Window ▸ Layout ▸ Save layout as..., rappel par le nom, Delete layout, Previous
+layout (aussi dans la palette, Ctrl+Alt+K). Fichiers `layouts/<nom>.layout` à côté de
+`neost.cfg` (sous harnais, dans le dossier temporaire du harnais) : en-tête `NeoST layout 1`,
+`name=`, une ligne `panel=` par fenêtre ouverte, puis `[imgui]` et le texte d'ImGui
+(`gui/UserLayouts`).
+
+### Inspecteur du faisceau (`gui/BeamInspector`, `core/BeamInspect`)
+
+Developer ▸ Beam inspector, en onglet de l'écran ST. Il OBSERVE : `Shifter::setWriteLog` n'attache
+le journal (`core/VideoWriteLog.hpp`) que fenêtre ouverte (`AppLoop.cpp`, `runDueFrames`) ; fermé,
+un test de pointeur nul par écriture de registre vidéo. Le journal lit l'horloge vive et le PC,
+n'avance rien ; `testBeamInspect` le vérifie sur ST, STE, TT et Falcon (empreintes et état
+sauvegardé identiques avec et sans journal). Pixel ↔ faisceau : convention du tracé
+(`renderGlueFrame`), pas le retard mesuré du Shifter. Les lignes au-delà du faisceau gardent
+l'état de la trame précédente (grisées). « Run to this beam position », Next line/frame/VBL :
+pas d'instruction à l'arrêt (`beamRunStep`, au plus 250 000 par trame de l'interface), arrêt sur
+un point d'arrêt d'exécution armé (sans sa condition) ou une surveillance. Journal verbeux :
+`[beam] … -> frame F line L cycle C`, `[beam] stop (reached) …`.
+
 ## Carte de chaleur des accès mémoire (`core/HeatMap`, `core/HeatMapView`, `gui/HeatMapWindow`)
 
 Outil d'observation : qui touche quelle cellule de la mémoire, comment et quand. Il n'est

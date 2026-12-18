@@ -97,6 +97,8 @@ void loadCard(const App& A, int slot) {
 }
 }  // namespace
 
+std::string userFolder(const App& A, const char* name) { return userDir(A, name).string(); }
+
 std::string stateSlotPath(const App& A, int slot) {
     if (slot <= 0) return neost::appconfig::stateFilePath(A.exeDir);
     return (userDir(A, "states") / ("slot" + std::to_string(slot) + ".state")).string();

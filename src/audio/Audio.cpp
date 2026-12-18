@@ -117,6 +117,15 @@ void Audio::produceFrame(int64_t frameCycles, int64_t frameEndCycle, int speed) 
     }
 
     const neost::FalconAudio* falcon = falconSource_ ? falconSource_() : nullptr;
+    // Ralenti du débogueur (1 à 10 %) : silence, mais les journaux du PSG et du DMA sont
+    // vidés comme à l'anneau saturé ci-dessous (contrat de mixEmulatedFrame ; MT-32 et GM
+    // gardés de même, bornés par leur file). L'anneau s'assèche une fois, puis le rappel
+    // joue du silence sans compter d'autre décrochage ; au retour à 25 % et plus, il se
+    // regarnit comme après une pause.
+    if (!neost::pacing::audibleSpeed(speed)) {
+        neost::mixEmulatedFrame(psg_, dma_, false, 0, 0, frameCycles, mixBuf_, 1.0f, 1.0f, falcon);
+        return;
+    }
     const bool adaptive = falcon && falcon->crossbar;
     adaptiveFalcon_.store(adaptive, std::memory_order_relaxed);
     // Éviter de moduler le rendu du DAC d'une trame à l'autre. Le lecteur

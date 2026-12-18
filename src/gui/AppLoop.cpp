@@ -100,6 +100,7 @@ using namespace neost::appconfig;
 #include "imgui_impl_opengl2.h"
 #include "gui/InfoWindows.hpp"
 #include "gui/Panels.hpp"
+#include "gui/BeamInspector.hpp"   // fenêtre Beam inspector
 #include "gui/StateSlots.hpp"
 #include "gui/SettingsIndex.hpp"
 #include "gui/FileDialog.hpp"
@@ -258,6 +259,18 @@ static void feedMouse(App& A) {
 
 // Entrées (3/5) : raccourcis de sortie, de zoom et de joystick clavier.
 // Même reprise que dans le débogueur, y compris après un arrêt CPU ou DSP.
+// Point d'arrêt de la liste à laisser passer (« N fois », condition d'une lecture ou
+// d'une écriture, core/BreakList) : compté, puis la trame reprend aussitôt, sans pause.
+// La borne laisse tout passer plus bas ; un arrêt provisoire (pas par-dessus, jusqu'au
+// curseur) ou du DSP n'est pas à la liste et s'arrête.
+static bool passBreak(App& A, Machine& machine) {
+    if (A.kiosk || !machine.cpu.breakpointHit() || machine.nf.exiting || machine.nf.debugger) return false;
+    const neost::breaklist::Stop s = A.breaks.onStop(machine.cpu, machine.bus.addressMask() > 0xFFFFFFu ? 8 : 6);
+    if (!s.resume || (machine.bus.dsp && machine.dsp.breakHit())) return false;
+    machine.cpu.clearBreakpointHit();      // arme le passage unique de l'adresse courante
+    return true;
+}
+
 static void toggleDesktopPause(App& A) {
     if (A.dbgPaused) {
         A.machine->cpu.clearBreakpointHit();
@@ -268,6 +281,17 @@ static void toggleDesktopPause(App& A) {
 
 static void pollHotkeys(App& A) {
     if (std::exchange(A.pauseToggleReq, false)) toggleDesktopPause(A);
+    // Ralenti : 100 % ↔ la dernière autre vitesse choisie (10 % au départ).
+    if (A.machineSpeed != 100) A.lastOtherSpeed = A.machineSpeed;
+    if (std::exchange(A.speedToggleReq, false)) {
+        A.machineSpeed = A.machineSpeed == 100 ? A.lastOtherSpeed : 100;
+        A.emuNext = std::chrono::steady_clock::now();
+        char msg[48];
+        std::snprintf(msg, sizeof msg, "Speed %d %%", A.machineSpeed);
+        A.stateMsg = msg;
+        A.stateMsgFrames = 120;
+        if (neost::log::verbose()) std::fprintf(stderr, "[speed] %d%%\n", A.machineSpeed);
+    }
     Config& cfg = A.cfg;
     GLFWwindow* const window = A.window;
     // Sortie KIOSK. Deux moyens, toujours disponibles (sans menu ni bordure) :
@@ -438,6 +462,9 @@ static void runDueFrames(App& A) {
     const bool kioskPaused = A.kiosk && A.kioskDiskMenu && A.kioskPage != KIOSK_PAGE_KEYS;
     // La borne n'a pas de fenêtre Debugger, donc aucun moyen de reprendre : une pause
     // posée au bureau puis emportée par Ctrl+Alt+F gèlerait la borne pour de bon.
+    // Inspecteur du faisceau : journal des écritures attaché fenêtre ouverte seulement (observation).
+    machine.shifter.setWriteLog(A.showBeam && !A.kiosk ? &A.beamLog : nullptr);
+    if (!A.dbgPaused) A.beamRun.reset();
     if (A.dbgPaused) machine.cpu.cancelStepRun();
     if (A.kiosk && A.dbgPaused) {
         machine.cpu.clearBreakpointHit();   // skip-once : l'instruction du point d'arrêt passe
@@ -467,7 +494,7 @@ static void runDueFrames(App& A) {
             A.dbgStepFrame = false;
             machine.cpu.clearBreakpointHit();
             if (machine.bus.dsp) machine.dsp.resumeFromBreak();
-            machine.runFrame();
+            do machine.runFrame(); while (passBreak(A, machine));
             A.joyHold[0].frameDone(); A.joyHold[1].frameDone();
             audio.produceFrame(machine.frameCycles(), machine.sched.now(), A.machineSpeed);
         }
@@ -488,10 +515,13 @@ static void runDueFrames(App& A) {
                 A.stateMsgFrames = 180;
             } else {
                 machine.stepInstruction();
+                if (machine.cpu.breakpointHit()) (void)A.breaks.onStop(machine.cpu, machine.bus.addressMask() > 0xFFFFFFu ? 8 : 6);
                 machine.psg.clearEvents();
                 machine.dmasnd.clearEvents();
             }
         }
+        // Inspecteur du faisceau : course vers un point du faisceau, par pas d'instruction.
+        if (A.dbgPaused && A.beamRun) beamRunStep(A, machine);
         // Carte de chaleur : l'émulation est arrêtée (pause, pas, point d'arrêt ou
         // watchpoint) — la dernière instruction exécutée attendait sa retraite (l'annonce
         // de la suivante) pour être marquée Exec. Validée ici, une fois : heatFlush
@@ -552,7 +582,7 @@ static void runDueFrames(App& A) {
                     else if (ph == A.keyHold) machine.keyEvent(sl[idx], false);
                 }
             }
-            machine.runFrame();                          // une trame (timing + décodage)
+            do machine.runFrame(); while (passBreak(A, machine));   // une trame (timing + décodage)
             A.joyHold[0].frameDone(); A.joyHold[1].frameDone();
             if (machine.nf.exiting || machine.nf.debugger) break;
             audio.produceFrame(machine.frameCycles(), machine.sched.now(), A.machineSpeed);
@@ -629,6 +659,7 @@ static void runDueFrames(App& A) {
                     machine.cpu.cancelStepRun();
                     A.dbgPaused = true;
                     A.showDbg = true;
+                    A.dbg.machineStop = true;            // le débogueur prend le focus (DebugWindows)
                     if (machine.bus.dsp && machine.dsp.breakHit()) A.showChips = true;   // onglet DSP56001
                     break;
                 }
@@ -672,6 +703,11 @@ static bool loadAdoptingWakeState(App& A, const std::string& path) {
     A.rewind.clear();
     std::fprintf(stderr, "[state] wake state WS%d taken from the state (was WS%d)\n", ws, before);
     return true;
+}
+
+bool loadStateAdopting(App& A, const std::string& path) {
+    A.machine->lastStateError_.clear();
+    return loadAdoptingWakeState(A, path);
 }
 
 // Rechargement du slot de save-state (Ctrl+Alt+F7, menu Machine, page Emulation), avec la
@@ -819,7 +855,31 @@ static void beginDraw(App& A, Frame& F) {
         screen.update(painted, width, height);
         neost::displayScale(machine.shifter, screen.sx, screen.sy);
     } else {
-        screen.update(machine.shifter.pixels(), machine.shifter.width(), machine.shifter.height());
+        // Arrêt du débogueur en milieu de trame (pas à pas, point d'arrêt) : beginFrame a
+        // rempli le tampon du fond de bordure, et seules les lignes déjà passées sous le
+        // faisceau sont retracées. On montre ces lignes par-dessus la dernière trame
+        // complète, gardée tant que le débogueur est ouvert, au lieu d'un écran uni.
+        static std::vector<uint32_t> last, shown;
+        static uint64_t lastFrames = ~uint64_t(0);
+        const uint32_t* px = machine.shifter.pixels();
+        const int w = machine.shifter.width(), h = machine.shifter.height();
+        const std::size_t n = std::size_t(std::max(w, 0)) * std::size_t(std::max(h, 0));
+        const neost::BeamPosition beam = machine.beamPosition();
+        const bool keep = A.showDbg || A.showBeam;   // débogueur ou inspecteur du faisceau ouvert
+        if (keep && !machine.frameInProgress() && (beam.frames != lastFrames || last.size() != n)) {
+            last.assign(px, px + n);
+            lastFrames = beam.frames;
+        }
+        // Trame à bordures ouvertes (la précédente l'était) : ses lignes ne sont justes qu'après
+        // le rejeu de la GLUE en fin de trame ; en cours, le tampon n'en a qu'une ébauche. On
+        // montre alors la dernière trame complète (vu dans l'inspecteur du faisceau, 2026-12-18).
+        if (A.dbgPaused && machine.frameInProgress() && last.size() == n && machine.shifter.snapBordersOpen())
+            px = last.data();
+        else if (A.dbgPaused && machine.frameInProgress() && last.size() == n
+            && (shown.resize(n), neost::composeInProgress(px, last.data(), w, h, beam.drawnRows, shown.data())))
+            px = shown.data();
+        if (!keep && !last.empty()) { last.clear(); last.shrink_to_fit(); lastFrames = ~uint64_t(0); }
+        screen.update(px, w, h);
         neost::displayScale(machine.shifter, screen.sx, screen.sy);
     }
 
@@ -833,6 +893,7 @@ static void beginDraw(App& A, Frame& F) {
             machine.cpu.cancelStepRun();
             A.dbgPaused = true;
             A.showDbg = true;
+            A.dbg.machineStop = true;
         }
     }
     glfwGetFramebufferSize(window, &fbw, &fbh);
@@ -1062,7 +1123,7 @@ static void drawMenuBar(App& A, Frame& F) {
             if (ImGui::MenuItem("Step Out", nullptr, false, A.dbgPaused)) A.dbgStepOut = true;
             if (ImGui::MenuItem("Step frame", nullptr, false, A.dbgPaused)) A.dbgStepFrame = true;
             ImGui::Separator();
-            for (const char* id : {"cpu", "memory", "bitmap", "paint", "chips", "heatmap"}) panel(id);
+            for (const char* id : {"cpu", "memory", "bitmap", "paint", "chips", "beam", "heatmap"}) panel(id);
             ImGui::EndMenu();
         }
         if (ImGui::BeginMenu("Cheats")) {
@@ -1077,6 +1138,7 @@ static void drawMenuBar(App& A, Frame& F) {
                 if (ImGui::MenuItem((std::string(l->icon) + " " + l->label).c_str())) applyLayout(A, l->id);
                 theme::tooltip(l->tip);
             }
+            layoutMenuItems(A);   // Previous layout, dispositions personnelles (gui/Panels)
             ImGui::Separator();
             // Mode ancré : les fenêtres deviennent des onglets d'une disposition
             // persistante (imgui.ini). Décoché → ImGui DÉTRUIT ses nœuds (elles
@@ -1333,7 +1395,8 @@ static void drawToolbar(App& A, Frame& F) {
         ImGui::EndCombo();
     }
     if (ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip))
-        ImGui::SetTooltip("Speed of the whole machine, including peripherals");
+        ImGui::SetTooltip("Speed of the whole machine, including peripherals.\n"
+                          "Below 25%% the sound is muted. Ctrl+Alt+L: 100%% or the last other speed.");
     ImGui::SameLine();
 
     static float volBeforeMute = 1.0f;
@@ -2309,12 +2372,14 @@ static void drawSideWindows(App& A, Frame& F) {
     if (cfgUi.reqEjectB) { reqEjectB = true; cfgUi.reqEjectB = false; }
 
     if (A.showHex)  drawHexViewer(A, machine.bus);
+    if (A.showWatch) drawWatchWindow(A, machine);
     if (A.showCpu)  drawCpuState(A, machine.cpu, reqReset);
     if (A.showJoy)  drawJoystickWindow(A, window, A.lastJoy0, A.lastJoy1);
     if (A.showPrinter) drawPrinterWindow(A, machine);
     if (A.showKbd)  drawKeyboardWindow(&A.showKbd, machine);
     else            keyboardWindowReleaseAll(machine);   // fenêtre masquée : rien d'enfoncé
     if (A.showDbg)  drawDebugger(A, machine);
+    if (A.showBeam) drawBeamInspector(A, machine);
     if (A.showBitmap) drawBitmapExplorer(A, machine);
     if (A.showPaint) drawPaintEditor(A, machine);   // fermée : rien ne tourne
     if (A.showChips) drawChipsWindow(A, machine);
@@ -2389,6 +2454,10 @@ static std::vector<UiCommand> paletteCommands(App& A, Frame& F) {
             A.machineSpeed = percent; A.emuNext = std::chrono::steady_clock::now(); }, true, A.machineSpeed == percent);
     for (const Layout* l = layouts(n); n--; ++l)
         add("Layout", std::string(l->label) + " layout", "", [&A, l] { applyLayout(A, l->id); });
+    add("Layout", "Previous layout", "", [&A] { previousLayout(A); }, A.layoutUndo.available());
+    add("Layout", "Save layout as...", "", [&A] { A.layoutSaveReq = true; });
+    for (const std::string& name : userLayoutNames(A))
+        add("Layout", name + " (my layout)", "", [&A, name] { applyUserLayout(A, name); });
     for (const theme::Accent* a = theme::accents(n); n--; ++a)
         add("Look", std::string("Accent: ") + a->label, "", [&A, a] { A.cfg.uiAccent = a->id; A.themeDirty = true; },
             true, A.cfg.uiAccent == a->id);
@@ -2445,6 +2514,7 @@ static void drawDesktopChrome(App& A, Frame& F) {
     drawStateSwitch(A, cfgUi);
     drawMessagesWindow(A);
     drawCommandPalette(A, A.showPalette ? paletteCommands(A, F) : std::vector<UiCommand>());
+    drawLayoutDialogs(A);
     applyPanelFocus(A);
     if (A.themeDirty) saveConfig(A, A.exeDir, A.cfg, &machine);
 }
@@ -2956,10 +3026,12 @@ static void drawOverlays(App& A, Frame& F) {
             : ImVec2(io.DisplaySize.x * 0.5f, 40.0f);
         ImGui::SetNextWindowPos(at, ImGuiCond_Always, ImVec2(0.5f, 0.0f));
         ImGui::SetNextWindowBgAlpha(0.85f);
+        // NoFocusOnAppearing : en apparaissant, le bandeau prenait le focus au débogueur
+        // qui venait de le prendre pour l'arrêt — le premier Espace n'allait nulle part.
         ImGui::Begin("##dbgpaused", nullptr,
                      ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoInputs |
                      ImGuiWindowFlags_NoNav | ImGuiWindowFlags_NoSavedSettings |
-                     ImGuiWindowFlags_AlwaysAutoResize);
+                     ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoFocusOnAppearing);
         ImGui::TextColored(theme::palette().warn,
                            ICON_FA_PAUSE " Paused - PC=$%06X", machine.cpu.pc());
         if (A.fullscreen)
@@ -3990,6 +4062,7 @@ void appLoop(App& A) {
         prepareConfigUi(A, F);
         pollMidiDevices(A, F);                 // tous les modes (bureau, plein écran, borne)
         if (std::exchange(A.themeDirty, false)) theme::apply(A.cfg.uiAccent, A.cfg.uiScale);   // jamais en pleine trame
+        applyPendingLayout(A);                 // disposition choisie : entre deux trames (gui/Panels)
         ImGui_ImplOpenGL2_NewFrame();
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
@@ -4063,6 +4136,7 @@ void appShutdown(App& A) {
     cfg.showHex = A.showHex; cfg.showCpu = A.showCpu; cfg.showBitmap = A.showBitmap; cfg.showChips = A.showChips;
     cfg.showPaint = A.showPaint; cfg.paintZoom = A.paintZoom; cfg.paintGrid = A.paintGrid;
     cfg.showHeat = A.showHeat; cfg.heatOpts = A.heatOpts;
+    cfg.showWatch = A.showWatch; cfg.watches = A.watches.toConfig();
     cfg.showJoy = A.showJoy; cfg.showCfg = A.showCfg; cfg.showFloppy = A.showFloppy;
     cfg.showKbd = A.showKbd;
     cfg.showPrinter = A.showPrinter; cfg.printerFx80 = A.printerOn; cfg.printerModel = A.printerModel;

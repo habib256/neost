@@ -6,6 +6,7 @@
 
 #include "BuildInfo.hpp"
 #include "gui/App.hpp"
+#include "gui/DebuggerKeys.hpp"
 #include "gui/Credits.hpp"
 #include "gui/InfoWindows.hpp"
 #include "gui/Panels.hpp"
@@ -27,13 +28,14 @@ void drawShortcutsWindow(App& A) {
         {"Machine", "Ctrl+Alt+S", "take a picture of the screen"},
         {"Machine", "Ctrl+Alt+V", "start or stop recording a video"},
         {"Machine", "Ctrl+Alt+N", "next instruction, while paused"},
+        {"Machine", "Ctrl+Alt+L", "slow motion: switch between 100% and the last other speed (10% at first)"},
         {"Screen and mouse", "Alt+Enter", "full screen"},
         {"Screen and mouse", "Click", "on the Atari's screen: give it the mouse"},
         {"Screen and mouse", "Middle click", "take the mouse back, or give it to the Atari"},
         {"Screen and mouse", "Ctrl+Alt+G", "the same, without a middle button"},
         {"Screen and mouse", "Ctrl+Alt+0", "reset the interface zoom to 100%"},
         {"Keyboard", "F11", "play with the arrows and the right Alt key as a joystick"},
-        {"Keyboard", "F1 to F10", "go to the Atari"},
+        {"Keyboard", "F1 to F10", "go to the Atari, unless the Debugger window has the focus"},
         {"Kiosk", "Ctrl+Alt+F", "enter or leave kiosk mode"},
         {"Kiosk", "Ctrl+Alt+F9", "game menu"},
         {"Kiosk", "Ctrl+Alt+F10", "adaptive zoom"},
@@ -58,6 +60,25 @@ void drawShortcutsWindow(App& A) {
         ImGui::TextUnformatted(k.what);
         ImGui::PopTextWrapPos();
     }
+    // Débogueur : la même table que la fenêtre (gui/DebuggerKeys.hpp).
+    theme::heading("Debugger (window in front)");
+    std::size_t n = 0;
+    const neost::dbgkeys::Binding* b = neost::dbgkeys::bindings(n);
+    for (std::size_t i = 0; i < n; ++i) {
+        theme::chip(b[i].keys, theme::palette().accent);
+        ImGui::SameLine(ImGui::GetFontSize() * 9.5f);
+        ImGui::PushTextWrapPos(0.0f);
+        ImGui::TextUnformatted(b[i].what);
+        ImGui::PopTextWrapPos();
+    }
+    ImGui::TextDisabled("Right-click a line, its operand, a byte of Memory or a Watch line:");
+    ImGui::TextDisabled("break on execute, read or write, or add it to Watch.");
+    ImGui::TextDisabled("Start on a session: neost --load-state FILE --symbols FILE --load ADDR:FILE");
+    ImGui::TextDisabled("--break ADDR|SYMBOL --stop (neost --help). Window > Layout keeps your own layouts.");
+    ImGui::TextDisabled("Beam inspector: right-click the picture to run to that beam position; click a write");
+    ImGui::TextDisabled("to see its instruction in the Debugger.");
+    ImGui::TextDisabled("Ctrl is Cmd on a Mac too. With the Debugger in front, no key goes to the Atari:");
+    ImGui::TextDisabled("click the Atari screen to type into it again.");
     ImGui::End();
 }
 

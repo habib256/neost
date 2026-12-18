@@ -11,24 +11,31 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <functional>
+#include <utility>
 #include <string>
 #include <vector>
 
 #include "imgui.h"
+#include "imgui_internal.h"
 
 #include "core/HeatMapView.hpp"
 #include "core/WatchSpec.hpp"
 #include "core/MemorySearch.hpp"
 #include "core/BitmapView.hpp"
 #include "core/DebugReport.hpp"
+#include "core/DisasmNav.hpp"
+#include "core/M68kOperand.hpp"
 #include "core/Machine.hpp"
 #include "gui/App.hpp"
+#include "gui/DebuggerKeys.hpp"
 #include "gui/JoyMap.hpp"
 #include "gui/PaintEditor.hpp"
 #include "gui/StScreenView.hpp"
 #include "gui/Theme.hpp"
 #include "gui/UiCommon.hpp"
 #include "io/JoystickInput.hpp"
+#include "util/Log.hpp"
 
 void requestMemoryView(App& A, uint32_t addr) {
     A.gotoMemReq = true;
@@ -153,6 +160,7 @@ void drawHexViewer(App& A, Bus& bus) {
     base = std::min(base & mask, (mask - (page - 1)) & ~(kRowBytes - 1));
     A.hexBase = base;
     ImDrawList* dl = ImGui::GetWindowDrawList();
+    static uint32_t byteMenuAddr = 0;
     ImGui::PushFont(A.monoFont, 0.0f);
     for (uint32_t row = 0; row < kRows; ++row) {
         const uint32_t addr = base + row * kRowBytes;
@@ -183,8 +191,39 @@ void drawHexViewer(App& A, Bus& bus) {
                               IM_COL32(150, 120, 20, 200), 2.0f);
         }
         ImGui::TextUnformatted(line);
+        // Clic droit sur un octet (colonne hexadécimale ou ASCII) : menu commun du débogueur.
+        if (ImGui::IsItemHovered() && ImGui::IsMouseClicked(ImGuiMouseButton_Right) && A.machine) {
+            const float cw = ImGui::CalcTextSize("0").x;
+            const int c = int((ImGui::GetMousePos().x - at.x) / cw);
+            const int hexFrom = digits + 1, asciiFrom = hexFrom + int(kRowBytes) * 3 + 2;
+            int col = -1;
+            if (c >= hexFrom && c < hexFrom + int(kRowBytes) * 3) col = (c - hexFrom) / 3;
+            else if (c >= asciiFrom && c < asciiFrom + int(kRowBytes)) col = c - asciiFrom;
+            if (col >= 0) {
+                byteMenuAddr = addr + uint32_t(col);
+                ImGui::OpenPopup("hexbyte");
+            }
+        }
     }
     ImGui::PopFont();
+    if (ImGui::BeginPopup("hexbyte")) {
+        ImGui::TextDisabled("$%0*X", digits, byteMenuAddr);
+        ImGui::Separator();
+        breakMenu(A, *A.machine, byteMenuAddr, 1, false);
+        if (ImGui::BeginMenu("Word, long")) {
+            if (ImGui::MenuItem("Add the word to Watch"))
+                { char e[16]; std::snprintf(e, sizeof e, "$%0*X", digits, byteMenuAddr & ~1u);
+                  A.watches.add(e, neost::watchlist::Format::Word); A.showWatch = true; }
+            if (ImGui::MenuItem("Add the long to Watch"))
+                { char e[16]; std::snprintf(e, sizeof e, "$%0*X", digits, byteMenuAddr & ~1u);
+                  A.watches.add(e, neost::watchlist::Format::Long); A.showWatch = true; }
+            if (ImGui::MenuItem("Break on write of the word"))
+                A.breaks.add(A.machine->cpu, neost::breaklist::Kind::Write, byteMenuAddr & ~1u, (byteMenuAddr & ~1u) + 1);
+            ImGui::EndMenu();
+        }
+        if (ImGui::MenuItem("Show in the listing")) requestDisassembly(A, byteMenuAddr);
+        ImGui::EndPopup();
+    }
     ImGui::End();
 }
 
@@ -488,11 +527,26 @@ void drawJoystickWindow(App& A, GLFWwindow* win, uint8_t lastJoy0, uint8_t lastJ
     ImGui::End();
 }
 
-// Fenêtre « Débogueur » (fenêtré) : breakpoints PC + pause/continue/step-frame +
-// désassemblage autour du PC. Le moteur de breakpoints vit dans Cpu68k (conteneur
-// Guards de Moira) ; ici on ne fait qu'AFFICHER/piloter. Le gel effectif de
-// l'émulation (A.dbgPaused) et le pas-à-pas trame (A.dbgStepFrame) sont traités
-// dans la boucle principale. Les registres/mémoire ont déjà leurs propres fenêtres.
+// =============================================================================
+//  Fenêtre « Débogueur » : transport, listing, registres, faisceau, cycles, et sous le
+//  listing un outil à la fois (points d'arrêt, surveillances, symboles). Le moteur des
+//  points d'arrêt vit dans Cpu68k ; le gel (A.dbgPaused) et les pas (dbgStep*) sont
+//  traités par la boucle principale (AppLoop.cpp) ; ici on affiche et on pilote.
+//
+//  Listing (core/DisasmNav) : `A.dbg.view` garde la première ligne, la ligne choisie
+//  (curseur) et le nombre de lignes visibles. À chaque arrêt — point d'arrêt,
+//  surveillance, pause, fin de pas — la ligne du PC est choisie et CENTRÉE : on la
+//  cherche toujours au même endroit, du code au-dessus. La molette, les flèches, Page
+//  Haut/Bas et « Go to » regardent ailleurs (A.dbgFollowPc faux) jusqu'au prochain
+//  arrêt ou à Tab. Remonter ne tombe jamais au milieu de l'instruction affichée
+//  dessous (cf. DisasmNav.hpp).
+//
+//  Clavier : seulement quand la fenêtre a le focus (gui/DebuggerKeys.hpp). Elle demande
+//  alors tout le clavier (SetNextFrameWantCaptureKeyboard, lu par InputCallbacks onKey) :
+//  aucune touche ne part à l'Atari. À un arrêt elle prend le focus si l'utilisateur
+//  n'est pas dans une autre fenêtre (l'éditeur de dessin met lui aussi en pause), et
+//  toujours sur un point d'arrêt ; quand la machine repart, elle le rend à l'écran.
+// =============================================================================
 // Adresse hexadécimale saisie → valeur 32 bits. Analyse STRICTE (watchspec::parseHex) :
 // toute la saisie doit être hexadécimale, 8 chiffres au plus. strtoul lisait le préfixe
 // hexadécimal d'un mot (`fade1` → $FADE1, `start` → $0) et plus de 8 chiffres sur 64
@@ -501,58 +555,623 @@ static bool parseBpAddr(const char* txt, uint32_t& out) {
     return neost::watchspec::parseHex(txt, out);
 }
 
+namespace {
+namespace dn = neost::dasmnav;
+namespace dk = neost::dbgkeys;
+
+// Décodeur du listing : Cpu68k::disassemble (adresse logique, lecture sans effet de bord)
+// et les deux premiers mots lus en mémoire pour la vraisemblance (DisasmNav). Sous la
+// PMMU du 68030, l'adresse est traduite pour ces deux mots ; non traduite, la ligne est
+// une ligne sans mémoire.
+struct ListingSource {
+    Machine& m;
+    bool mmu = false;
+    uint8_t fc = 6;
+    explicit ListingSource(Machine& machine) : m(machine) {
+        const Cpu68k::Regs030 r = m.cpu.regs030();
+        mmu = r.cpu030 && r.mmuEnabled;
+        fc = (m.cpu.sr() & 0x2000) ? 6 : 2;              // programme superviseur ou utilisateur
+    }
+    bool physical(uint32_t a, uint32_t& p) const {
+        p = a;
+        if (mmu && !m.cpu.translate(a, fc, false, p)) return false;
+        uint8_t b = 0;
+        return m.bus.peekMapped8(p, b) && m.bus.peekMapped8(p + 1, b);
+    }
+    dn::Insn operator()(uint32_t a) const {
+        uint32_t p = 0;
+        if (!physical(a, p)) return {};
+        char text[256];
+        const int len = m.cpu.disassemble(text, a);
+        return dn::fromDisassembly(text, len, m.bus.peek16(p), m.bus.peek16(p + 2));
+    }
+    // Mots de l'instruction à `a` (11 au plus : 22 octets sur 68030), lus sans effet de bord.
+    int words(uint32_t a, uint16_t* out, int max) const {
+        int n = 0;
+        for (; n < max; ++n) {
+            uint32_t p = 0;
+            if (!physical(a + uint32_t(2 * n), p)) break;
+            out[n] = m.bus.peek16(p);
+        }
+        return n;
+    }
+    // Lecture d'un long sans effet de bord (pile des RTS, RTE ; valeur d'un opérande).
+    bool readBytes(uint32_t a, int n, uint32_t& v) const {
+        v = 0;
+        for (int i = 0; i < n; ++i) {
+            uint32_t p = a + uint32_t(i);
+            if (mmu && !m.cpu.translate(a + uint32_t(i), fc == 6 ? 5 : 1, false, p)) return false;   // données
+            uint8_t b = 0;
+            if (!m.bus.peekMapped8(p, b)) return false;
+            v = (v << 8) | b;
+        }
+        return true;
+    }
+    static bool readLong(void* ctx, uint32_t a, uint32_t& v) {
+        return static_cast<const ListingSource*>(ctx)->readBytes(a, 4, v);
+    }
+};
+
+// Registres du CPU pour la ligne du PC (core/M68kOperand).
+neost::m68kop::Regs regsOf(Machine& m) {
+    neost::m68kop::Regs r;
+    for (int i = 0; i < 8; ++i) { r.d[i] = m.cpu.reg(i); r.a[i] = m.cpu.reg(8 + i); }
+    r.sr = m.cpu.sr();
+    r.cpu030 = machineHas68030(m.machineType());
+    return r;
+}
+
+// Zone d'E/S : l'adresse se montre, jamais la valeur (une lecture y peut effacer un
+// drapeau, même si peek ne le fait pas). $FF8000-$FFFFFF des 24 bits bas, comme le décodage
+// du Bus (Bus.hpp, MMIO_BASE) ; port IDE du Falcon en $F00000.
+bool ioArea(uint32_t a) {
+    const uint32_t lo = a & 0xFFFFFFu;
+    return lo >= 0xFF8000u || (lo >= 0xF00000u && lo < 0xF10000u);
+}
+
+// Note de la ligne du PC : adresse effective et valeur de chaque opérande mémoire,
+// « taken » ou « not taken » d'un branchement conditionnel.
+std::string pcNote(const char* dis, uint32_t pc, Machine& m, const ListingSource& src) {
+    namespace mo = neost::m68kop;
+    const mo::Line line = mo::parse(dis);
+    if (!line.ok) return {};
+    uint16_t w[11];
+    const mo::Words words{pc, w, src.words(pc, w, 11)};
+    const mo::Regs r = regsOf(m);
+    const uint32_t mask = m.bus.addressMask();
+    std::string note;
+    char b[96];
+    const mo::Branch br = mo::branch(line, r, words, true, mask, &ListingSource::readLong, const_cast<ListingSource*>(&src));
+    if (br.is) {
+        if (br.taken) note += *br.taken ? "taken" : "not taken";
+        if (br.target && (line.mnemonic == "rts" || line.mnemonic == "rte" || line.mnemonic == "rtr"
+                          || line.mnemonic == "rtd" || line.mnemonic == "jmp" || line.mnemonic == "jsr")) {
+            std::snprintf(b, sizeof b, "%sto $%X", note.empty() ? "" : " ", *br.target);
+            note += b;
+        }
+        return note;
+    }
+    for (const mo::Operand& op : line.ops) {
+        const auto ea = mo::effectiveAddress(line, op, r, words, mask);
+        if (!ea) continue;
+        if (!note.empty()) note += ", ";
+        std::snprintf(b, sizeof b, "$%X", *ea);         // court : la ligne doit tenir
+        note += b;
+        uint32_t v = 0;
+        if (!mo::accessesOperand(line) || line.size == 0) continue;
+        if (ioArea(*ea)) { note += " (I/O)"; continue; }
+        if (src.readBytes(*ea, line.size, v)) {
+            std::snprintf(b, sizeof b, "=$%0*X", line.size * 2, v);
+            note += b;
+        }
+    }
+    return note;
+}
+
+// Où est le focus clavier de l'interface ? Libre = aucune fenêtre, l'écran de l'Atari ou
+// le débogueur lui-même : un arrêt peut alors amener le débogueur devant.
+bool focusIsFree() {
+    const ImGuiWindow* nav = GImGui->NavWindow;
+    if (!nav) return true;
+    const char* name = nav->RootWindow ? nav->RootWindow->Name : nav->Name;
+    return !name || std::strncmp(name, "Atari ST Screen", 15) == 0 || std::strstr(name, "Debugger");
+}
+
+// 1234567 → « 1 234 567 » : un compte de cycles se lit d'un coup d'œil.
+std::string grouped(int64_t v) {
+    char raw[32];
+    std::snprintf(raw, sizeof raw, "%lld", static_cast<long long>(v < 0 ? -v : v));
+    std::string out;
+    const std::size_t n = std::strlen(raw);
+    for (std::size_t i = 0; i < n; ++i) {
+        if (i && (n - i) % 3 == 0) out += ' ';
+        out += raw[i];
+    }
+    return (v < 0 ? "-" : "") + out;
+}
+
+const char* tipWithKeys(const char* what, dk::Action a, char* buf, std::size_t n) {
+    std::snprintf(buf, n, "%s (%s)", what, dk::keysFor(a));
+    return buf;
+}
+
+void recordStop(App::DebuggerUi& D, uint32_t pc) {
+    D.history[std::size_t(D.historyN) % D.history.size()] = pc;
+    ++D.historyN;
+}
+}  // namespace
+
+// Position du faisceau et compteurs de cycles, sous les registres. Lecture seule
+// (Machine::beamPosition, Scheduler::now) : rien n'y touche au timing.
+static void drawBeamAndCycles(App& A, Machine& machine) {
+    App::DebuggerUi& D = A.dbg;
+    const neost::BeamPosition b = machine.beamPosition();
+    const theme::Palette& p = theme::palette();
+    ImGui::PushFont(A.monoFont, 0.0f);
+    if (!b.valid) {
+        ImGui::TextDisabled("Beam   no frame yet");
+    } else {
+        const neost::BeamZone z = neost::beamZone(b);
+        const ImVec4 col = z == neost::BeamZone::Display ? p.ok
+                         : z == neost::BeamZone::Horizontal ? p.info
+                         : z == neost::BeamZone::Vertical ? p.warn : p.dim;
+        if (b.hasCycle) ImGui::Text("Beam   line %3d  cycle %3d", b.line, b.cycle);
+        else            ImGui::Text("Beam   line %3d", b.line);
+        if (ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip)) {
+            if (b.hasCycle)
+                ImGui::SetTooltip("Where the video beam is in the frame: %d lines of %d CPU cycles\n"
+                                  "(512 at 50 Hz, 508 at 60 Hz, 224 in high resolution).\n"
+                                  "Display window: lines %d-%d, cycles %d-%d - nominal, without\n"
+                                  "border tricks. Line 0 is the vertical blank interrupt.",
+                                  b.linesPerFrame, b.cyclesPerLine, b.firstDisplayLine,
+                                  b.firstDisplayLine + b.displayLines - 1, b.deStart, b.deEnd - 1);
+            else
+                ImGui::SetTooltip("The line the machine has started (%d lines in this frame).\n"
+                                  "The cycle within the line is not shown on TT and Falcon:\n"
+                                  "part of their video timing is not measured yet.", b.linesPerFrame);
+        }
+        ImGui::TextColored(col, "       %s", neost::beamZoneName(z));
+        ImGui::Text("Frame  %s", grouped(int64_t(b.frames)).c_str());
+        theme::tooltip("Frames completed since the machine was started.");
+    }
+    const int64_t now = machine.sched.now();
+    ImGui::Text("Cycles %s", grouped(now).c_str());
+    theme::tooltip("Machine clock cycles at 8 MHz since the start. A CPU at 16 or 32 MHz runs\n"
+                   "2 or 4 of its own cycles in each.");
+    if (D.lastRun >= 0) ImGui::Text("Last   +%s", grouped(D.lastRun).c_str());
+    else                ImGui::TextDisabled("Last   -");
+    theme::tooltip("Cycles between the last two stops: one step, or the last run.");
+    ImGui::Text("Mark   +%s", grouped(now - D.mark).c_str());
+    theme::tooltip("Cycles since the mark. Reset it, run some code, read the cost here.");
+    ImGui::PopFont();
+    ImGui::SameLine();
+    if (ImGui::SmallButton("Reset##mark")) D.mark = now;
+    theme::tooltip("Set the mark at this cycle.");
+}
+
+// Sous le listing : LA liste des points d'arrêt (core/BreakList) — exécution, lecture,
+// écriture, lecture+écriture, garde d'un octet. Case d'activation (désactiver sans
+// effacer), passages, « laisser passer N fois », condition.
+static void drawBreakpointTool(App& A, Machine& machine, int aw, int& addrTooLong,
+                               const std::function<std::string(uint32_t)>& symLabel,
+                               const std::function<void(int)>& editCondition) {
+    namespace bl = neost::breaklist;
+    Cpu68k& cpu = machine.cpu;
+    A.breaks.reconcile(cpu);
+    static constexpr const char* registers[] = {"D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7",
+                                                "A0", "A1", "A2", "A3", "A4", "A5", "A6", "A7"};
+    static constexpr const char* comparisons[] = {"==", "!=", "<", "<=", ">", ">="};
+    static constexpr const char* kinds[] = {"Execute", "Read", "Write", "Read or write", "Any access"};
+    static char bpBuf[40] = "";
+    static int kind = 0;
+    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 9);
+    const bool entered = ImGui::InputTextWithHint("##bpaddr", "address or lo-hi", bpBuf, sizeof bpBuf,
+                                                  ImGuiInputTextFlags_EnterReturnsTrue);
+    if (ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip))
+        ImGui::SetTooltip("Hex address or symbol. Read and write also take a range lo-hi\n"
+                          "(bounds included); a suffix :r, :w or :rw sets the kind.");
+    ImGui::SameLine();
+    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 7);
+    ImGui::Combo("##bpkind", &kind, kinds, IM_ARRAYSIZE(kinds));
+    ImGui::SameLine();
+    if ((ImGui::Button("Add") || entered) && bpBuf[0]) {
+        uint32_t a = 0;
+        neost::watchspec::Spec s;
+        addrTooLong = 0;
+        if (neost::watchspec::parseAddressOrSymbol(
+                bpBuf, [&](const std::string& n, uint32_t& o) { return A.symbols.lookup(n, o); }, a)) {
+            const bl::Kind k = bl::Kind(kind);
+            if (!A.breaks.add(cpu, k, a, a)) addrTooLong = 3;
+        } else if (neost::watchspec::parse(bpBuf, s) && s.range) {
+            const bool suffix = std::strchr(bpBuf, ':') != nullptr;
+            const bl::Kind k = suffix ? (s.kind == 1 ? bl::Kind::Read : s.kind == 2 ? bl::Kind::Write : bl::Kind::ReadWrite)
+                             : kind == 1 ? bl::Kind::Read : kind == 2 ? bl::Kind::Write : bl::Kind::ReadWrite;
+            if (!A.breaks.add(cpu, k, s.lo, s.hi)) addrTooLong = 3;
+        } else {
+            addrTooLong = 1;
+        }
+        if (!addrTooLong) bpBuf[0] = '\0';
+    }
+    ImGui::SameLine();
+    if (ImGui::Button("Clear all")) A.breaks.clear(cpu);
+    if (addrTooLong == 1)
+        ImGui::TextColored(theme::palette().danger, "Expected a hex address, a symbol or lo-hi[:r|w|rw].");
+    if (addrTooLong == 3)
+        ImGui::TextColored(theme::palette().danger, "This range wraps around the machine's address space: split it.");
+    if (ImGui::BeginChild("##bplist", ImVec2(0, 0), true)) {
+        const auto& entries = A.breaks.entries();
+        for (int i = 0; i < int(entries.size()); ++i) {
+            const bl::Entry e = entries[std::size_t(i)];
+            ImGui::PushID(i);
+            if (ImGui::SmallButton(ICON_FA_TIMES)) {   // retirer (les indices bougent → on sort)
+                A.breaks.remove(cpu, i);
+                ImGui::PopID();
+                break;
+            }
+            theme::tooltip("Remove");
+            ImGui::SameLine();
+            bool on = e.enabled;
+            if (ImGui::Checkbox("##on", &on)) A.breaks.setEnabled(cpu, i, on);
+            theme::tooltip(on ? "Enabled: untick to keep it without stopping" : "Disabled: tick to stop here again");
+            ImGui::SameLine();
+            if (ImGui::SmallButton(e.cond.on ? "if...##c" : "Condition")) editCondition(i);
+            ImGui::SameLine();
+            int pass = int(std::min<uint32_t>(e.pass, 999999));
+            ImGui::SetNextItemWidth(ImGui::GetFontSize() * 3.2f);
+            if (ImGui::DragInt("##pass", &pass, 0.2f, 0, 999999, pass ? "skip %d" : "skip 0"))
+                A.breaks.setPass(i, uint32_t(std::max(pass, 0)));
+            theme::tooltip("Let it pass this many times before stopping (drag or double-click to type).");
+            ImGui::SameLine();
+            char where[96];
+            if (e.lo == e.hi) std::snprintf(where, sizeof where, "$%0*X", aw, e.lo);
+            else std::snprintf(where, sizeof where, "$%0*X-$%0*X", aw, e.lo, aw, e.hi);
+            char cond[48] = "";
+            if (e.cond.on)
+                std::snprintf(cond, sizeof cond, "  if %s %s $%X", registers[e.cond.reg & 15],
+                              comparisons[std::min<int>(e.cond.op, 5)], e.cond.value);
+            ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(e.enabled ? ImGuiCol_Text : ImGuiCol_TextDisabled));
+            ImGui::Text("%d  %-10s %s%s%s  hits %llu", i + 1, bl::kindName(e.kind), where, symLabel(e.lo).c_str(), cond,
+                        static_cast<unsigned long long>(e.hits));
+            ImGui::PopStyleColor();
+            if (ImGui::IsItemClicked(ImGuiMouseButton_Left) && e.kind == bl::Kind::Exec) requestDisassembly(A, e.lo);
+            if (ImGui::IsItemClicked(ImGuiMouseButton_Right)) ImGui::OpenPopup("entry");
+            if (ImGui::BeginPopup("entry")) {
+                if (ImGui::MenuItem("Show in the listing")) requestDisassembly(A, e.lo);
+                if (ImGui::MenuItem("Show in memory")) requestMemoryView(A, e.lo);
+                if (ImGui::MenuItem("Reset the hit count")) A.breaks.resetHits(i);
+                ImGui::EndPopup();
+            }
+            ImGui::PopID();
+        }
+        if (entries.empty())
+            ImGui::TextDisabled("Click the margin of a line, right-click a line, an operand or a byte, or type above.");
+    }
+    ImGui::EndChild();
+}
+
+// Sous le listing : symboles (.sym nm-style ou exécutable TOS) et point d'arrêt par nom.
+static void drawSymbolTool(App& A, Machine& machine) {
+    static char symPath[512] = "";
+    static char symBaseBuf[16] = "";
+    ImGui::SetNextItemWidth(220.0f);
+    ImGui::InputTextWithHint("##sympath", ".sym or .TOS path", symPath, sizeof symPath);
+    ImGui::SameLine();
+    ImGui::SetNextItemWidth(80.0f);
+    ImGui::InputTextWithHint("##symbase", "hex base", symBaseBuf, sizeof symBaseBuf,
+                             ImGuiInputTextFlags_CharsHexadecimal);
+    ImGui::SameLine();
+    if (ImGui::Button("Load") && symPath[0]) {
+        const uint32_t base = (uint32_t)std::strtoul(symBaseBuf, nullptr, 16);
+        A.symbols.load(symPath, base, machine.bus.addressMask());
+    }
+    // Point d'arrêt par symbole (nom → adresse via la table).
+    static char symBp[64] = "";
+    ImGui::SetNextItemWidth(220.0f);
+    const bool symEnter = ImGui::InputTextWithHint("##symbp", "symbol name", symBp, sizeof symBp,
+                                                   ImGuiInputTextFlags_EnterReturnsTrue);
+    ImGui::SameLine();
+    if ((ImGui::Button("Symbol BP") || symEnter) && symBp[0]) {
+        uint32_t a = 0;
+        if (A.symbols.lookup(symBp, a)) { A.breaks.add(machine.cpu, neost::breaklist::Kind::Exec, a, a); symBp[0] = '\0'; }
+    }
+}
+
+// Clic droit commun : sur une ligne du listing, sur son opérande, sur un octet de la vue
+// mémoire. `size` : octets visés par une lecture ou une écriture (1, 2 ou 4).
+void breakMenu(App& A, Machine& machine, uint32_t addr, int size, bool code) {
+    namespace bl = neost::breaklist;
+    Cpu68k& cpu = machine.cpu;
+    A.breaks.reconcile(cpu);
+    const uint32_t mask = machine.bus.addressMask();
+    addr &= mask;
+    const uint32_t hi = (addr + uint32_t(std::max(size, 1)) - 1) & mask;
+    const int aw = mask > 0xFFFFFFu ? 8 : 6;
+    auto has = [&](bl::Kind k) {
+        const int i = A.breaks.find(k, addr, k == bl::Kind::Exec ? addr : hi);
+        return i >= 0 && A.breaks.entries()[std::size_t(i)].enabled && A.breaks.entries()[std::size_t(i)].kind == k;
+    };
+    char label[64];
+    if (code && ImGui::MenuItem("Break on execute", nullptr, has(bl::Kind::Exec))) A.breaks.toggleExec(cpu, addr);
+    auto rangeItem = [&](const char* what, bl::Kind k) {
+        if (hi == addr) std::snprintf(label, sizeof label, "Break on %s of $%0*X", what, aw, addr);
+        else std::snprintf(label, sizeof label, "Break on %s of $%0*X-$%0*X", what, aw, addr, aw, hi);
+        if (ImGui::MenuItem(label, nullptr, has(k))) {
+            if (has(k)) A.breaks.remove(cpu, A.breaks.find(k, addr, hi));
+            else A.breaks.add(cpu, k, addr, hi);
+        }
+    };
+    rangeItem("read", bl::Kind::Read);
+    rangeItem("write", bl::Kind::Write);
+    rangeItem("read or write", bl::Kind::ReadWrite);
+    if (ImGui::MenuItem("Add to Watch")) {
+        char expr[16];
+        std::snprintf(expr, sizeof expr, "$%0*X", aw, addr);
+        A.watches.add(expr, size >= 4 ? neost::watchlist::Format::Long
+                            : size == 2 ? neost::watchlist::Format::Word : neost::watchlist::Format::Byte);
+        A.showWatch = true;
+    }
+}
+
 void drawDebugger(App& A, Machine& machine) {
     Cpu68k& cpu = machine.cpu;
+    App::DebuggerUi& D = A.dbg;
+    const uint32_t mask = machine.bus.addressMask();
     // TT : bus de 32 bits (TT-RAM en $01000000+) → adresses sur 8 chiffres.
-    const int aw = machine.bus.addressMask() > 0xFFFFFFu ? 8 : 6;
+    const int aw = mask > 0xFFFFFFu ? 8 : 6;
+    const uint32_t pc = cpu.pc();
+    const int64_t clock = machine.sched.now();
+    const ImGuiIO& io = ImGui::GetIO();
     static int addrTooLong = 0;               // dernier ajout refusé (> 8 chiffres) : 1 = bp, 2 = wp
     // Étiquette symbolique « <nom+off> » d'une adresse (vide si aucun symbole).
-    auto symLabel = [&A](uint32_t a) -> std::string {
+    const std::function<std::string(uint32_t)> symLabel = [&A](uint32_t a) -> std::string {
         uint32_t off = 0;
         const std::string n = A.symbols.nameFor(a, &off);
         if (n.empty()) return {};
         char b[160]; std::snprintf(b, sizeof b, " <%s+%u>", n.c_str(), off);
         return b;
     };
-    ImGui::SetNextWindowSize(ImVec2(480, 560), ImGuiCond_FirstUseEver);
-    // Saut demandé (carte de chaleur) : la fenêtre passe devant et montre le code à
-    // cette adresse au lieu de suivre le PC.
+
+    // --- Arrêts : point d'arrêt, surveillance, pause, fin d'un pas ---------------------
+    const bool stop = A.dbgPaused && (!D.wasPaused || clock != D.stopClock || pc != D.stopPc);
+    const bool resumed = !A.dbgPaused && D.wasPaused;
+    D.wasPaused = A.dbgPaused;
+    bool takeFocus = false;
+    if (stop) {
+        D.lastRun = D.stopClock >= 0 && clock >= D.stopClock ? clock - D.stopClock : -1;
+        if (!cpu.breakpointHit()) A.breaks.forgetStop();   // pause ou pas : pas de raison de liste
+        if (D.stopClock < 0) D.mark = clock;   // premier arrêt : le repère part d'ici
+        D.stopClock = clock;
+        D.stopPc = pc;
+        // Le PC est du code : s'il avait été lu comme une donnée en remontant, plus maintenant.
+        // Le reste du mémo est gardé : la vue ne bouge pas d'un arrêt à l'autre.
+        if (D.memo.known.size() > dn::Memo::kCap / 2) D.memo.clear();
+        for (auto* v : {&D.memo.dataWords, &D.memo.uncertain})
+            v->erase(std::remove(v->begin(), v->end(), pc), v->end());
+        recordStop(D, pc);
+        A.dbgFollowPc = true;
+        D.view.cursor = pc;
+        D.centerReq = true;
+        takeFocus = D.machineStop || focusIsFree();
+        D.machineStop = false;
+        // La souris capturée par l'Atari ne servirait à rien à l'arrêt : elle revient.
+        if (takeFocus && A.mouseCaptured && !A.mouseCaptureToggleReq) A.mouseCaptureToggleReq = true;
+    }
+    // Saut demandé (carte de chaleur, liste des points d'arrêt) : la fenêtre passe devant
+    // et montre le code à cette adresse au lieu de suivre le PC.
     const bool jump = A.gotoDisasmReq;
-    if (jump) ImGui::SetNextWindowFocus();
-    ImGui::Begin(ICON_FA_BUG " Debugger", &A.showDbg);
+    if (takeFocus || jump) ImGui::SetNextWindowFocus();
+    ImGui::SetNextWindowSize(ImVec2(560, 620), ImGuiCond_FirstUseEver);
+    const bool visible = ImGui::Begin(ICON_FA_BUG " Debugger", &A.showDbg);
+    const bool focused = ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows);
+    if (takeFocus) D.focusFrames = 2;
+    // Un champ de la fenêtre resté en saisie mangerait le premier Espace : relâché.
+    if (D.focusFrames > 0) {
+        --D.focusFrames;
+        if (focused && ImGui::GetActiveID() && GImGui->ActiveIdWindow
+            && GImGui->ActiveIdWindow->RootWindow == ImGui::GetCurrentWindow()->RootWindow)
+            ImGui::ClearActiveID();
+    }
+    // La machine repart : le clavier retourne à l'Atari.
+    if (resumed && focused) ImGui::SetWindowFocus(nullptr);
     if (jump) {
         A.gotoDisasmReq = false;
         A.dbgFollowPc = false;
-        A.dbgViewAddr = A.gotoDisasmAddr & machine.bus.addressMask() & ~1u;   // instructions aux adresses paires
+        D.view.cursor = A.gotoDisasmAddr & mask & ~1u;   // instructions aux adresses paires
+        D.centerReq = true;
+    }
+    if (stop && neost::log::verbose())
+        std::fprintf(stderr, "[debugger] stop pc=$%0*X last=%lld focus=%d\n", aw, pc,
+                     static_cast<long long>(D.lastRun), takeFocus ? 1 : 0);
+    if (!visible) { ImGui::End(); return; }
+
+    // --- Listing : remontée et vue (core/DisasmNav) ----------------------------------
+    const dn::Limits lim = machineHas68030(machine.machineType()) ? dn::limitsFor68030(mask)
+                                                                   : dn::limitsFor68000(mask);
+    const ListingSource source(machine);
+    dn::Listing L([&source](uint32_t a) { return source(a); }, lim, &D.memo);
+    L.addKnown(pc);
+    for (int i = 0; i < std::min<int>(D.historyN, int(D.history.size())); ++i) L.addKnown(D.history[std::size_t(i)]);
+    {
+        // Symboles voisins de la vue : des débuts d'instruction probables.
+        const auto& syms = A.symbols.all();
+        const uint32_t from = D.view.top > 2048 ? D.view.top - 2048 : 0;
+        auto it = std::lower_bound(syms.begin(), syms.end(), from,
+                                   [](const SymbolTable::Sym& s, uint32_t a) { return s.addr < a; });
+        for (int n = 0; it != syms.end() && it->addr < D.view.top + 4096 && n < 256; ++it, ++n) L.addKnown(it->addr);
+    }
+    dn::remember(D.view, L);
+    if (A.dbgFollowPc && (D.centerReq || !A.dbgPaused)) {
+        D.view.cursor = pc;
+        dn::center(D.view, L, pc);
+        D.centerReq = false;
+    } else if (D.centerReq) {
+        dn::center(D.view, L, D.view.cursor);
+        D.centerReq = false;
     }
 
-    static constexpr const char* registers[] = {
-        "D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7",
-        "A0", "A1", "A2", "A3", "A4", "A5", "A6", "A7"
+    // --- Clavier : seulement fenêtre au premier plan (gui/DebuggerKeys.hpp) ---------------
+    auto resumeAt = [&](uint32_t addr) {
+        cpu.runToAddress(addr);
+        if (machine.bus.dsp) machine.dsp.resumeFromBreak();
+        A.dbgPaused = false;
     };
+    if (focused) {
+        ImGui::SetNextFrameWantCaptureKeyboard(true);   // aucune touche ne part à l'Atari
+        // Ctrl : Ctrl ou Cmd sur un Mac (ImGui y échange les deux).
+        const dk::Mods mods{io.KeyCtrl || (io.ConfigMacOSXBehaviors && io.KeySuper), io.KeyShift, io.KeyAlt};
+        static constexpr struct { ImGuiKey imgui; dk::Key key; bool repeat; } kKeys[] = {
+            {ImGuiKey_Space, dk::Key::Space, true},       {ImGuiKey_F7, dk::Key::F7, true},
+            {ImGuiKey_F8, dk::Key::F8, true},             {ImGuiKey_F5, dk::Key::F5, false},
+            {ImGuiKey_Tab, dk::Key::Tab, false},          {ImGuiKey_UpArrow, dk::Key::Up, true},
+            {ImGuiKey_DownArrow, dk::Key::Down, true},    {ImGuiKey_PageUp, dk::Key::PageUp, true},
+            {ImGuiKey_PageDown, dk::Key::PageDown, true}, {ImGuiKey_G, dk::Key::G, false},
+            {ImGuiKey_LeftArrow, dk::Key::Left, false},   {ImGuiKey_RightArrow, dk::Key::Right, false},
+        };
+        // Tab : ImGui a déjà demandé d'aller au premier champ ; sans cette annulation, le
+        // premier Espace suivant s'y écrirait.
+        if (!io.WantTextInput && ImGui::IsKeyPressed(ImGuiKey_Tab, false)) ImGui::NavMoveRequestCancel();
+        for (const auto& k : kKeys) {
+            if (io.WantTextInput || !ImGui::IsKeyPressed(k.imgui, k.repeat)) continue;
+            const dk::Action action = dk::actionFor(k.key, mods);
+            switch (action) {
+                case dk::Action::StepInto:    if (A.dbgPaused) A.dbgStepInstr = true; break;
+                case dk::Action::StepOver:    if (A.dbgPaused) A.dbgStepOver = true; break;
+                case dk::Action::StepOut:     if (A.dbgPaused) A.dbgStepOut = true; break;
+                case dk::Action::RunToCursor: if (A.dbgPaused && D.view.cursor != pc) resumeAt(D.view.cursor); break;
+                case dk::Action::BackToPc:
+                    A.dbgFollowPc = true;
+                    D.view.cursor = pc;
+                    dn::center(D.view, L, pc);
+                    break;
+                case dk::Action::CursorUp:   A.dbgFollowPc = false; dn::moveCursor(D.view, L, -1); break;
+                case dk::Action::CursorDown: A.dbgFollowPc = false; dn::moveCursor(D.view, L, 1); break;
+                case dk::Action::PageUp:     A.dbgFollowPc = false; dn::page(D.view, L, -1); break;
+                case dk::Action::PageDown:   A.dbgFollowPc = false; dn::page(D.view, L, 1); break;
+                case dk::Action::GoTo:       D.focusGoto = true; break;
+                case dk::Action::Follow: {
+                    // Cible de la ligne choisie : saut, appel, retour (pile), opérande mémoire.
+                    namespace mo = neost::m68kop;
+                    char text[256];
+                    cpu.disassemble(text, D.view.cursor);
+                    uint16_t w[11];
+                    const mo::Words words{D.view.cursor, w, source.words(D.view.cursor, w, 11)};
+                    const bool atPc = A.dbgPaused && D.view.cursor == pc;
+                    if (const auto t = mo::followTarget(mo::parse(text), regsOf(machine), words, atPc, mask,
+                                                        &ListingSource::readLong, const_cast<ListingSource*>(&source))) {
+                        if (D.followStack.size() >= 256) D.followStack.erase(D.followStack.begin());
+                        D.followStack.push_back(D.view.cursor);
+                        A.dbgFollowPc = false;
+                        D.view.cursor = *t & ~1u;
+                        dn::center(D.view, L, D.view.cursor);
+                    }
+                    break;
+                }
+                case dk::Action::FollowBack:
+                    if (!D.followStack.empty()) {
+                        A.dbgFollowPc = false;
+                        D.view.cursor = D.followStack.back();
+                        D.followStack.pop_back();
+                        dn::center(D.view, L, D.view.cursor);
+                    }
+                    break;
+                case dk::Action::Caller: {
+                    // Adresse de retour au sommet de la pile, si elle est plausible : paire, lisible,
+                    // et l'instruction juste avant est un BSR ou un JSR (alors c'est elle qu'on montre).
+                    uint32_t ret = 0, phys = 0;
+                    if (!source.readBytes(cpu.reg(15), 4, ret) || (ret & 1) || !source.physical(ret & mask, phys)) break;
+                    ret &= mask;
+                    const uint32_t call = L.previous(ret).addr;
+                    char text[256];
+                    cpu.disassemble(text, call);
+                    const std::string mn = neost::m68kop::parse(text).mnemonic;
+                    D.followStack.push_back(D.view.cursor);
+                    A.dbgFollowPc = false;
+                    D.view.cursor = (mn == "bsr" || mn == "jsr") ? call : ret;
+                    dn::center(D.view, L, D.view.cursor);
+                    break;
+                }
+                case dk::Action::None:       break;
+            }
+            if (action != dk::Action::None && neost::log::verbose())
+                std::fprintf(stderr, "[debugger] key %s -> cursor=$%0*X top=$%0*X follow=%d\n", dk::keysFor(action),
+                             aw, D.view.cursor, aw, D.view.top, A.dbgFollowPc ? 1 : 0);
+        }
+    }
+
+    static constexpr const char* registers[] = {"D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7",
+                                                "A0", "A1", "A2", "A3", "A4", "A5", "A6", "A7"};
     static constexpr const char* comparisons[] = {"==", "!=", "<", "<=", ">", ">="};
+    // Condition : d'une ligne (exécution, posée dans Cpu68k qui l'évalue avant l'arrêt)
+    // ou d'une entrée de la liste (lecture, écriture : évaluée par BreakList::onStop).
     static uint32_t conditionAddr = 0;
+    static int conditionEntry = -1;            // -1 : condition d'exécution à conditionAddr
     static int conditionReg = 0, conditionOp = 0;
     static char conditionValue[16];
     static bool invalidCondition = false;
     bool openCondition = false;
-    auto editCondition = [&](uint32_t addr) {
+    const std::function<void(uint32_t)> editCondition = [&](uint32_t addr) {
         Cpu68k::BreakCondition cond{0, Cpu68k::BreakCompare::Equal, 0};
         cpu.breakpointCondition(addr, cond);
         conditionAddr = addr;
+        conditionEntry = -1;
         conditionReg = int(cond.reg);
         conditionOp = int(cond.op);
         std::snprintf(conditionValue, sizeof conditionValue, "%X", cond.value);
         invalidCondition = false;
         openCondition = true;
     };
+    const std::function<void(int)> editEntryCondition = [&](int i) {
+        const auto& es = A.breaks.entries();
+        if (i < 0 || i >= int(es.size())) return;
+        const neost::breaklist::Entry& e = es[std::size_t(i)];
+        if (e.kind == neost::breaklist::Kind::Exec && e.enabled) { editCondition(e.lo); return; }
+        conditionAddr = e.lo;
+        conditionEntry = i;
+        conditionReg = int(e.cond.reg & 15);
+        conditionOp = std::min<int>(e.cond.op, 5);
+        std::snprintf(conditionValue, sizeof conditionValue, "%X", e.cond.value);
+        invalidCondition = false;
+        openCondition = true;
+    };
 
-    // --- État + transport -----------------------------------------------------
+    // --- Transport et état ---------------------------------------------------------
+    const float spacing = ImGui::GetStyle().ItemSpacing.x;
+    auto flow = [&](const char* label) {         // à la ligne quand le bouton ne tient plus
+        const float w = ImGui::CalcTextSize(label, nullptr, true).x + ImGui::GetStyle().FramePadding.x * 2;
+        if (ImGui::GetContentRegionAvail().x > w + spacing) ImGui::SameLine();
+    };
+    char tip[96];
     if (A.dbgPaused) {
-        ImGui::TextColored(theme::palette().warn,
-                           ICON_FA_PAUSE " PAUSED  \xe2\x80\x94  PC=$%0*X%s",
-                           aw, cpu.pc(), symLabel(cpu.pc()).c_str());
-        if (cpu.breakpointHit() && cpu.breakpointHitIsWatch()) {
+        if (ImGui::Button(ICON_FA_PLAY " Continue")) {
+            cpu.clearBreakpointHit();   // arme le skip-once de l'adresse courante
+            if (machine.bus.dsp) machine.dsp.resumeFromBreak();
+            A.dbgPaused = false;
+        }
+        theme::tooltip("Let the program run (Ctrl+Alt+P)");
+        flow("Step Into");
+        if (ImGui::Button("Step Into")) A.dbgStepInstr = true;
+        theme::tooltip(tipWithKeys("Run one instruction", dk::Action::StepInto, tip, sizeof tip));
+        flow("Step Over");
+        if (ImGui::Button("Step Over")) A.dbgStepOver = true;
+        theme::tooltip(tipWithKeys("Run through a BSR or JSR; other instructions step once", dk::Action::StepOver, tip, sizeof tip));
+        flow("Step Out");
+        if (ImGui::Button("Step Out")) A.dbgStepOut = true;
+        theme::tooltip(tipWithKeys("Continue until the current subroutine returns", dk::Action::StepOut, tip, sizeof tip));
+        flow("Run to cursor");
+        ImGui::BeginDisabled(D.view.cursor == pc);
+        if (ImGui::Button("Run to cursor")) resumeAt(D.view.cursor);
+        ImGui::EndDisabled();
+        theme::tooltip(tipWithKeys("Run until the selected line", dk::Action::RunToCursor, tip, sizeof tip));
+        flow("Step Frame");
+        if (ImGui::Button("Step Frame")) A.dbgStepFrame = true;
+        theme::tooltip("Run to the end of the video frame");
+        ImGui::TextColored(theme::palette().warn, ICON_FA_PAUSE " PAUSED  \xe2\x80\x94  PC=$%0*X%s",
+                           aw, pc, symLabel(pc).c_str());
+        // Raison de l'arrêt : l'entrée de la liste qui l'a déclenché (BreakList::onStop).
+        if (!A.breaks.lastReason().empty() && cpu.breakpointHit())
+            ImGui::TextColored(theme::palette().info, "  %s%s", A.breaks.lastReason().c_str(),
+                               symLabel(cpu.breakpointHitAddr()).c_str());
+        else if (cpu.breakpointHit() && cpu.breakpointHitIsWatch()) {
             uint32_t lo = 0, hi = 0;
             uint8_t kind = 0, access = 0;
             if (cpu.watchRangeHit(lo, hi, kind, &access))
@@ -567,80 +1186,99 @@ void drawDebugger(App& A, Machine& machine) {
         if (machine.bus.dsp && machine.dsp.breakHit())
             ImGui::TextColored(theme::palette().info, "  DSP breakpoint at P:%04X (see Chips > dsp)",
                                machine.dsp.breakHitPc());
-        if (ImGui::Button(ICON_FA_PLAY " Continue")) {
-            cpu.clearBreakpointHit();   // arme le skip-once de l'adresse courante
-            if (machine.bus.dsp) machine.dsp.resumeFromBreak();
-            A.dbgPaused = false;
-        }
-        ImGui::SameLine();
-        if (ImGui::Button("Step Into")) A.dbgStepInstr = true;
-        ImGui::SameLine();
-        if (ImGui::Button("Step Over")) A.dbgStepOver = true;
-        theme::tooltip("Run through a BSR or JSR. Other instructions step once.");
-        ImGui::SameLine();
-        if (ImGui::Button("Step Out")) A.dbgStepOut = true;
-        theme::tooltip("Continue until the current subroutine returns.");
-        ImGui::SameLine();
-        if (ImGui::Button("Step Frame")) A.dbgStepFrame = true;
     } else {
-        ImGui::TextColored(theme::palette().ok, ICON_FA_PLAY " Running");
         if (ImGui::Button(ICON_FA_PAUSE " Pause")) A.dbgPaused = true;
+        theme::tooltip("Stop the program here (Ctrl+Alt+P)");
+        ImGui::SameLine();
+        ImGui::TextColored(theme::palette().ok, ICON_FA_PLAY " Running");
     }
-    ImGui::Separator();
 
-    // --- Désassemblage, registres à côté (ou au-dessus quand la fenêtre est étroite) ---
-    // Autour du PC, ou à partir d'une adresse choisie (saut depuis la carte de
-    // chaleur, ou saisie) : « Follow PC » y revient. La lecture passe par
-    // Cpu68k::disassemble (peek, sans effet de bord) quelle que soit l'adresse.
-    // Clic dans la marge : point d'arrêt. Clic droit sur une ligne : ce qu'on peut en faire.
-    const uint32_t pc = cpu.pc();
+    // --- Aller à, suivre le PC, aide des touches ----------------------------------------
     static char viewBuf[24] = "";
-    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 13);
-    if (ImGui::InputTextWithHint("##dasmgoto", "show code at (hex/symbol)", viewBuf, sizeof viewBuf,
+    if (std::exchange(D.focusGoto, false)) ImGui::SetKeyboardFocusHere();
+    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 11);
+    if (ImGui::InputTextWithHint("##dasmgoto", "go to (hex/symbol)", viewBuf, sizeof viewBuf,
                                  ImGuiInputTextFlags_EnterReturnsTrue) && viewBuf[0]) {
         uint32_t a = 0;
         // Symbole chargé d'abord, puis hexadécimal strict (watchspec::parseAddressOrSymbol).
         if (neost::watchspec::parseAddressOrSymbol(
                 viewBuf, [&](const std::string& n, uint32_t& o) { return A.symbols.lookup(n, o); }, a)) {
             A.dbgFollowPc = false;
-            A.dbgViewAddr = a & machine.bus.addressMask() & ~1u;
+            D.view.cursor = a & mask & ~1u;
+            dn::center(D.view, L, D.view.cursor);
             viewBuf[0] = '\0';
+            if (neost::log::verbose()) std::fprintf(stderr, "[debugger] goto $%0*X\n", aw, D.view.cursor);
         }
     }
-    if (ImGui::IsItemDeactivated()) ImGui::SetWindowFocus(nullptr);   // rend le clavier au ST
+    theme::tooltip(tipWithKeys("Show the code at an address or a symbol", dk::Action::GoTo, tip, sizeof tip));
     ImGui::SameLine();
     if (A.dbgFollowPc) ImGui::TextDisabled("at the program counter");
     else {
-        if (ImGui::Button("Follow PC")) A.dbgFollowPc = true;
-        theme::tooltip("Show the code at the program counter again.");
+        if (ImGui::Button("Follow PC")) {
+            A.dbgFollowPc = true;
+            D.view.cursor = pc;
+            dn::center(D.view, L, pc);
+        }
+        theme::tooltip(tipWithKeys("Show the code at the program counter again", dk::Action::BackToPc, tip, sizeof tip));
     }
+    ImGui::SameLine();
+    ImGui::TextDisabled("Keys (?)");
+    if (ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip)) {
+        ImGui::BeginTooltip();
+        ImGui::TextUnformatted("While this window has the focus (Ctrl is Cmd on a Mac too):");
+        std::size_t n = 0;
+        const dk::Binding* b = dk::bindings(n);
+        ImGui::PushFont(A.monoFont, 0.0f);
+        for (std::size_t i = 0; i < n; ++i) ImGui::Text("  %-16s %s", b[i].keys, b[i].what);
+        ImGui::PopFont();
+        ImGui::TextUnformatted("Click the Atari screen to type into the machine again.");
+        ImGui::EndTooltip();
+    }
+
+    // --- Listing, registres à côté (ou au-dessus quand la fenêtre est étroite) ----------
     const float em = ImGui::GetFontSize(), charW = [&] {
         ImGui::PushFont(A.monoFont, 0.0f);
         const float w = ImGui::CalcTextSize("0").x;
         ImGui::PopFont();
         return w;
     }();
-    // Fenêtre haute : les listes de points d'arrêt restent visibles dessous. Fenêtre basse (ancrée) : tout au code.
-    const float regsW = charW * 28 + em * 2, room = ImGui::GetContentRegionAvail().y;
-    const float viewH = std::max(em * 10, room - (room > em * 24 ? em * 10 : em));
+    // Sous le listing : une barre d'outils, et l'outil ouvert. Tout le reste au code.
+    const float toolsH = ImGui::GetFrameHeightWithSpacing() + (D.tool ? em * 7.5f : 0.0f);
+    const float regsW = charW * 28 + em * 2;
     const bool side = ImGui::GetContentRegionAvail().x > regsW + charW * 44;
-    if (!side) drawRegisters(A, cpu);
-    if (ImGui::BeginChild("##disasm", ImVec2(side ? -regsW : 0.0f, viewH), ImGuiChildFlags_Borders)) {
+    if (!side) {
+        drawRegisters(A, cpu);
+        drawBeamAndCycles(A, machine);
+    }
+    const float viewH = std::max(em * 6, ImGui::GetContentRegionAvail().y - toolsH);
+    if (ImGui::BeginChild("##disasm", ImVec2(side ? -regsW : 0.0f, viewH), ImGuiChildFlags_Borders,
+                          ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse)) {
         ImGui::PushFont(A.monoFont, 0.0f);
-        uint32_t addr = A.dbgFollowPc ? pc : A.dbgViewAddr;
         const float rowH = ImGui::GetTextLineHeightWithSpacing(), margin = em * 1.3f;
-        const int rows = std::clamp(int(ImGui::GetContentRegionAvail().y / rowH), 8, 80);
+        D.view.rows = std::clamp(int(ImGui::GetContentRegionAvail().y / rowH), 4, 200);
+        // Molette : une ligne par cran, jamais au milieu d'une instruction.
+        if (ImGui::IsWindowHovered() && io.MouseWheel != 0.0f) {
+            if (const int n = dn::wheelLines(io.MouseWheel, D.wheelRest)) {
+                A.dbgFollowPc = false;
+                dn::scroll(D.view, L, -n);
+            }
+        }
         ImDrawList* draw = ImGui::GetWindowDrawList();
-        for (int i = 0; i < rows; ++i) {
+        const auto shown = L.lines(D.view.top, D.view.rows);
+        for (std::size_t i = 0; i < shown.size(); ++i) {
+            const uint32_t addr = shown[i];
+            const dn::Insn insn = L.at(addr);
             char dis[256];
-            int len = cpu.disassemble(dis, addr);
-            if (len <= 0) len = 2;
-            const bool isPc = addr == pc, isView = !A.dbgFollowPc && addr == A.dbgViewAddr, hasBp = cpu.hasBreakpoint(addr);
+            uint32_t phys = 0;
+            if (insn.data) std::snprintf(dis, sizeof dis, "dc.w    $%04X", machine.bus.peek16(addr));
+            else if (!source.physical(addr, phys)) std::snprintf(dis, sizeof dis, "--");
+            else cpu.disassemble(dis, addr);
+            const bool isPc = addr == pc, isCursor = addr == D.view.cursor, hasBp = cpu.hasBreakpoint(addr);
+            const bool unsure = std::binary_search(D.memo.uncertain.begin(), D.memo.uncertain.end(), addr);
             ImGui::PushID(int(i));
             const ImVec2 at = ImGui::GetCursorScreenPos();
-            if (ImGui::InvisibleButton("##margin", ImVec2(margin, ImGui::GetTextLineHeight()))) {
-                if (hasBp) cpu.clearBreakpoint(addr); else cpu.setBreakpoint(addr);
-            }
+            if (ImGui::InvisibleButton("##margin", ImVec2(margin, ImGui::GetTextLineHeight())))
+                A.breaks.toggleExec(cpu, addr);
             const bool over = ImGui::IsItemHovered();
             const bool openLineMenu = ImGui::IsItemClicked(ImGuiMouseButton_Right);
             if (hasBp || over)
@@ -648,113 +1286,98 @@ void drawDebugger(App& A, Machine& machine) {
                                       ImGui::GetColorU32(hasBp ? theme::palette().danger : theme::palette().ledOff));
             ImGui::SameLine(0.0f, 0.0f);
             char line[460];
+            // Adresse, étiquette en gris, instruction ; sur la ligne du PC à l'arrêt, la note
+            // (adresse effective et valeur, branchement pris ou non). Texte tracé à part :
+            // un symbole peut contenir « ## » (cf. theme::selectableText).
             const std::string sym = symLabel(addr);
-            std::snprintf(line, sizeof line, "%c %0*X%s  %s", isPc ? '>' : isView ? '*' : ' ', aw, addr, sym.c_str(), dis);
-            if (isPc) ImGui::PushStyleColor(ImGuiCol_Text, theme::palette().ok);
-            else if (isView) ImGui::PushStyleColor(ImGuiCol_Text, theme::palette().warn);
-            theme::selectableText(line, isPc);       // un symbole peut contenir « ## »
-            if (isPc || isView) ImGui::PopStyleColor();
+            const std::string note = isPc && A.dbgPaused && !insn.data ? pcNote(dis, pc, machine, source) : std::string();
+            std::snprintf(line, sizeof line, "%c %0*X", isPc ? '>' : ' ', aw, addr);
+            const ImVec2 p0 = ImGui::GetCursorScreenPos();
+            if (ImGui::Selectable("##text", isCursor, ImGuiSelectableFlags_None, ImVec2(0.0f, ImGui::GetTextLineHeight())))
+                D.view.cursor = addr;
+            {
+                const theme::Palette& tp = theme::palette();
+                const ImU32 main = ImGui::GetColorU32(isPc ? tp.ok : unsure ? tp.dim : ImGui::GetStyleColorVec4(ImGuiCol_Text));
+                float x = p0.x;
+                auto put = [&](const char* t, ImU32 col) {
+                    draw->AddText(ImVec2(x, p0.y), col, t);
+                    x += ImGui::CalcTextSize(t).x;
+                };
+                put(line, main);
+                if (!sym.empty()) put(sym.c_str(), ImGui::GetColorU32(ImGuiCol_TextDisabled));
+                put("  ", main);
+                put(dis, main);
+                if (!note.empty()) put(("  ; " + note).c_str(), ImGui::GetColorU32(tp.info));
+            }
+            if (unsure && ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip))
+                ImGui::SetTooltip("Uncertain line: nothing above anchors the decoding here (data?).");
             ImGui::PopFont();
-            if (openLineMenu) ImGui::OpenPopup("line");
-            if (ImGui::BeginPopupContextItem("line")) {
-                if (ImGui::MenuItem("Run to this line", nullptr, false, A.dbgPaused && !isPc)) {
-                    cpu.runToAddress(addr);
-                    if (machine.bus.dsp) machine.dsp.resumeFromBreak();
-                    A.dbgPaused = false;
-                }
-                if (ImGui::MenuItem(hasBp ? "Remove the breakpoint" : "Stop here every time")) {
-                    if (hasBp) cpu.clearBreakpoint(addr); else cpu.setBreakpoint(addr);
-                }
+            if (openLineMenu || ImGui::IsItemClicked(ImGuiMouseButton_Right)) {
+                D.view.cursor = addr;
+                ImGui::OpenPopup("line");
+            }
+            if (ImGui::BeginPopup("line")) {
+                if (ImGui::MenuItem("Run to this line", dk::keysFor(dk::Action::RunToCursor), false, A.dbgPaused && !isPc))
+                    resumeAt(addr);
+                if (ImGui::MenuItem(hasBp ? "Remove the breakpoint" : "Stop here every time")) A.breaks.toggleExec(cpu, addr);
                 // Sur une ligne sans point d'arrêt, la condition en pose un : le libellé le dit.
                 if (ImGui::MenuItem(hasBp ? "Breakpoint condition..." : "Stop here if..."))
-                    editCondition(addr & machine.bus.addressMask());
+                    editCondition(addr & mask);
+                // Menu commun à la ligne, à son opérande et à un octet de la vue mémoire.
+                ImGui::Separator();
+                breakMenu(A, machine, addr, 2, true);
                 if (ImGui::MenuItem("Show in memory")) requestMemoryView(A, addr);
+                // Opérandes dont l'adresse ne dépend pas des registres (absolue, relative au PC).
+                const neost::m68kop::Line parsed = neost::m68kop::parse(dis);
+                const auto targets = neost::m68kop::staticAddresses(parsed, mask);
+                for (std::size_t k = 0; k < targets.size(); ++k) {
+                    char label[64];
+                    std::snprintf(label, sizeof label, "Operand $%0*X%s", aw, targets[k], symLabel(targets[k]).c_str());
+                    ImGui::PushID(int(100 + k));
+                    if (ImGui::BeginMenu(label)) {
+                        breakMenu(A, machine, targets[k], parsed.size ? parsed.size : 1, false);
+                        if (ImGui::MenuItem("Show in the listing")) requestDisassembly(A, targets[k]);
+                        if (ImGui::MenuItem("Show in memory")) requestMemoryView(A, targets[k]);
+                        ImGui::EndMenu();
+                    }
+                    ImGui::PopID();
+                }
                 ImGui::EndPopup();
             }
             ImGui::PushFont(A.monoFont, 0.0f);
             ImGui::PopID();
-            addr += uint32_t(len);
         }
         ImGui::PopFont();
     }
     ImGui::EndChild();
     if (side) {
         ImGui::SameLine();
-        if (ImGui::BeginChild("##regs", ImVec2(0, viewH))) drawRegisters(A, cpu);
+        if (ImGui::BeginChild("##regs", ImVec2(0, viewH))) {
+            drawRegisters(A, cpu);
+            ImGui::Separator();
+            drawBeamAndCycles(A, machine);
+        }
         ImGui::EndChild();
     }
+    A.dbgViewAddr = D.view.top;               // harnais : première ligne du listing
 
-    // --- Symboles : chargement (.sym nm-style ou exécutable TOS) + bp par nom --
-    if (ImGui::CollapsingHeader(("Symbols (" + std::to_string(A.symbols.count()) + ")###symbols").c_str())) {
-    static char symPath[512] = "";
-    static char symBaseBuf[16] = "";
-    ImGui::SetNextItemWidth(220.0f);
-    ImGui::InputTextWithHint("##sympath", ".sym or .TOS path", symPath, sizeof symPath);
-    ImGui::SameLine();
-    ImGui::SetNextItemWidth(80.0f);
-    ImGui::InputTextWithHint("##symbase", "hex base", symBaseBuf, sizeof symBaseBuf,
-                             ImGuiInputTextFlags_CharsHexadecimal);
-    ImGui::SameLine();
-    if (ImGui::Button("Load") && symPath[0]) {
-        const uint32_t base = (uint32_t)std::strtoul(symBaseBuf, nullptr, 16);
-        A.symbols.load(symPath, base, machine.bus.addressMask());
-    }
-    // Breakpoint par symbole (nom → adresse via la table).
-    static char symBp[64] = "";
-    ImGui::SetNextItemWidth(220.0f);
-    const bool symEnter = ImGui::InputTextWithHint("##symbp", "symbol name", symBp, sizeof symBp,
-                                                   ImGuiInputTextFlags_EnterReturnsTrue);
-    ImGui::SameLine();
-    if ((ImGui::Button("Symbol BP") || symEnter) && symBp[0]) {
-        uint32_t a = 0;
-        if (A.symbols.lookup(symBp, a)) { cpu.setBreakpoint(a); symBp[0] = '\0'; }
-    }
-    }
-
-    // --- Breakpoints : ajout + liste ------------------------------------------
-    ImGui::Text("Breakpoints (%d)", cpu.breakpointCount());
-    static char bpBuf[16] = "";
-    ImGui::SetNextItemWidth(120.0f);
-    const bool entered = ImGui::InputText("##bpaddr", bpBuf, sizeof bpBuf,
-                                          ImGuiInputTextFlags_CharsHexadecimal |
-                                          ImGuiInputTextFlags_EnterReturnsTrue);
-    ImGui::SameLine();
-    if ((ImGui::Button("Add") || entered) && bpBuf[0]) {
-        uint32_t a = 0;
-        addrTooLong = parseBpAddr(bpBuf, a) ? 0 : 1;
-        if (!addrTooLong) { cpu.setBreakpoint(a); bpBuf[0] = '\0'; }
+    // --- Sous le listing : un outil à la fois --------------------------------------------
+    A.breaks.reconcile(cpu);
+    const std::string bpTab = "Breakpoints (" + std::to_string(A.breaks.entries().size()) + ")###bptab";
+    const std::string symTab = "Symbols (" + std::to_string(A.symbols.count()) + ")###symbols";
+    const struct { const char* label; int tool; } tabs[] = {{bpTab.c_str(), 1}, {symTab.c_str(), 3}};
+    for (std::size_t t = 0; t < std::size(tabs); ++t) {
+        if (t) ImGui::SameLine();
+        const bool open = D.tool == tabs[t].tool;
+        if (open) ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
+        if (ImGui::SmallButton(tabs[t].label)) D.tool = open ? 0 : tabs[t].tool;
+        if (open) ImGui::PopStyleColor();
     }
     ImGui::SameLine();
-    if (ImGui::Button("Clear all")) cpu.clearAllBreakpoints();
-    if (addrTooLong == 1)
-        ImGui::TextColored(theme::palette().danger, "Expected a hex address (8 digits at most).");
-
-    if (ImGui::BeginChild("##bplist", ImVec2(0, 120), true)) {
-        for (int i = 0; i < cpu.breakpointCount(); ++i) {
-            uint32_t a = 0;
-            if (!cpu.breakpointByIndex(i, a)) continue;
-            ImGui::PushID(i);
-            if (ImGui::SmallButton(ICON_FA_TIMES)) {   // retirer (les indices bougent → on sort)
-                cpu.clearBreakpoint(a);
-                ImGui::PopID();
-                break;
-            }
-            ImGui::SameLine();
-            if (ImGui::SmallButton("Condition")) editCondition(a);
-            ImGui::SameLine();
-            Cpu68k::BreakCondition cond{};
-            if (cpu.breakpointCondition(a, cond))
-                ImGui::Text("$%0*X%s  if %s %s $%X", aw, a, symLabel(a).c_str(),
-                            registers[cond.reg], comparisons[int(cond.op)], cond.value);
-            else {
-                char dis[256]; cpu.disassemble(dis, a);
-                ImGui::Text("$%0*X%s  %s", aw, a, symLabel(a).c_str(), dis);
-            }
-            ImGui::PopID();
-        }
-    }
-    ImGui::EndChild();
-    ImGui::Separator();
+    if (ImGui::SmallButton(ICON_FA_SEARCH " Watch")) A.showWatch = true;
+    theme::tooltip("Values of chosen addresses, highlighted when they change; never stops the machine.");
+    if (D.tool == 1) drawBreakpointTool(A, machine, aw, addrTooLong, symLabel, editEntryCondition);
+    else if (D.tool == 3) drawSymbolTool(A, machine);
 
     if (openCondition) ImGui::OpenPopup("Breakpoint condition");
     if (ImGui::BeginPopupModal("Breakpoint condition", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
@@ -770,16 +1393,23 @@ void drawDebugger(App& A, Machine& machine) {
             uint32_t value = 0;
             invalidCondition = !parseBpAddr(conditionValue, value);
             if (!invalidCondition) {
-                cpu.setBreakpointCondition(conditionAddr, {unsigned(conditionReg),
-                    Cpu68k::BreakCompare(conditionOp), value});
+                if (conditionEntry >= 0)
+                    A.breaks.setCondition(cpu, conditionEntry, {true, unsigned(conditionReg), uint8_t(conditionOp), value});
+                else
+                    cpu.setBreakpointCondition(conditionAddr, {unsigned(conditionReg),
+                        Cpu68k::BreakCompare(conditionOp), value});
                 ImGui::CloseCurrentPopup();
             }
         }
         ImGui::SameLine();
         Cpu68k::BreakCondition cond{};
-        ImGui::BeginDisabled(!cpu.breakpointCondition(conditionAddr, cond));
+        const bool hasCond = conditionEntry >= 0
+            ? conditionEntry < int(A.breaks.entries().size()) && A.breaks.entries()[std::size_t(conditionEntry)].cond.on
+            : cpu.breakpointCondition(conditionAddr, cond);
+        ImGui::BeginDisabled(!hasCond);
         if (ImGui::Button("Remove condition")) {
-            cpu.clearBreakpointCondition(conditionAddr);
+            if (conditionEntry >= 0) A.breaks.setCondition(cpu, conditionEntry, {});
+            else cpu.clearBreakpointCondition(conditionAddr);
             ImGui::CloseCurrentPopup();
         }
         ImGui::EndDisabled();
@@ -789,61 +1419,6 @@ void drawDebugger(App& A, Machine& machine) {
         if (invalidCondition) ImGui::TextColored(theme::palette().danger, "Expected 1 to 8 hex digits.");
         ImGui::EndPopup();
     }
-
-    // --- Watchpoints mémoire : un octet (toute lecture ou écriture) ou une plage
-    // typée « LO-HI[:r|w|rw] » (core/WatchSpec.hpp, même saisie que --watch).
-    ImGui::Text("Watchpoints (%d)", cpu.watchpointCount() + cpu.watchRangeCount());
-    static char wpBuf[40] = "";
-    ImGui::SetNextItemWidth(170.0f);
-    const bool wpEnter = ImGui::InputTextWithHint("##wpaddr", "addr or lo-hi[:r|w|rw]", wpBuf, sizeof wpBuf,
-                                                  ImGuiInputTextFlags_EnterReturnsTrue);
-    if (ImGui::IsItemHovered())
-        ImGui::SetTooltip("Hex address: break after any CPU access to that byte.\n"
-                          "Range lo-hi (bounds included): break after a read (:r), a write (:w)\n"
-                          "or either (:rw, default). Any size, same cost as one byte.");
-    ImGui::SameLine();
-    if ((ImGui::Button("Add##wp") || wpEnter) && wpBuf[0]) {
-        neost::watchspec::Spec s;
-        addrTooLong = neost::watchspec::parse(wpBuf, s) ? 0 : 2;
-        if (!addrTooLong) {
-            // Plage qui reboucle ou sort de l'espace d'adressage : refusée, comme --watch.
-            if (s.range && !cpu.setWatchRange(s.lo, s.hi, s.kind)) addrTooLong = 3;
-            else if (!s.range) cpu.setWatchpoint(s.lo);
-            if (!addrTooLong) wpBuf[0] = '\0';
-        }
-    }
-    ImGui::SameLine();
-    if (ImGui::Button("Clear all##wp")) cpu.clearAllWatchpoints();
-    if (addrTooLong == 2)
-        ImGui::TextColored(theme::palette().danger, "Expected addr, lo-hi or lo-hi:r|w|rw (8 hex digits at most).");
-    if (addrTooLong == 3)
-        ImGui::TextColored(theme::palette().danger, "This range wraps around the machine's address space: split it.");
-    if (ImGui::BeginChild("##wplist", ImVec2(0, 80), true)) {
-        for (int i = 0; i < cpu.watchpointCount(); ++i) {
-            uint32_t a = 0;
-            if (!cpu.watchpointByIndex(i, a)) continue;
-            ImGui::PushID(1000 + i);
-            if (ImGui::SmallButton(ICON_FA_TIMES)) { cpu.clearWatchpoint(a); ImGui::PopID(); break; }
-            ImGui::SameLine();
-            ImGui::Text("$%0*X%s", aw, a, symLabel(a).c_str());
-            ImGui::PopID();
-        }
-        for (int i = 0; i < cpu.watchRangeCount(); ++i) {
-            uint32_t lo = 0, hi = 0;
-            uint8_t kind = 0;
-            if (!cpu.watchRangeByIndex(i, lo, hi, kind)) continue;
-            ImGui::PushID(5000 + i);
-            if (ImGui::SmallButton(ICON_FA_TIMES "##wrdel")) { cpu.clearWatchRange(lo, hi); ImGui::PopID(); break; }
-            ImGui::SameLine();
-            // Taille sur 64 bits : 0-FFFFFFFF ferait 2³² octets, « 0 » sur 32 bits.
-            ImGui::Text("$%0*X-$%0*X %-2s (%llu bytes)%s", aw, lo, aw, hi, neost::watchspec::kindText(kind),
-                        static_cast<unsigned long long>(uint64_t(hi) - lo + 1), symLabel(lo).c_str());
-            ImGui::PopID();
-        }
-    }
-    ImGui::EndChild();
-    ImGui::Separator();
-
     ImGui::End();
 }
 
@@ -1066,5 +1641,108 @@ void drawBitmapExplorer(App& A, Machine& machine) {
         }
     }
     ImGui::EndChild();
+    ImGui::End();
+}
+
+// =============================================================================
+//  Fenêtre Watch — des adresses ou des symboles, leur valeur, et ce qui a changé depuis
+//  l'arrêt précédent (core/WatchList). Elle lit sans effet de bord (Bus::peekMapped8 :
+//  RAM, ROM, cartouche ; « -- » sur un trou ou un registre d'E/S) et n'arrête jamais la
+//  machine : pour cela, le clic droit pose un point d'arrêt de la liste.
+// =============================================================================
+void drawWatchWindow(App& A, Machine& machine) {
+    namespace wl = neost::watchlist;
+    static constexpr const char* formats[] = {"byte", "word", "long", "binary"};
+    const uint32_t mask = machine.bus.addressMask();
+    const int aw = mask > 0xFFFFFFu ? 8 : 6;
+    const wl::Resolve resolve = [&A](const std::string& e, uint32_t& out) {
+        return neost::watchspec::parseAddressOrSymbol(
+            e, [&](const std::string& n, uint32_t& o) { return A.symbols.lookup(n, o); }, out);
+    };
+    const wl::Peek peek = [&machine](uint32_t a, uint8_t& v) {
+        if (!machine.bus.peekMapped8(a, v)) return false;
+        if (a < 8) v = machine.bus.peek8(a);   // vecteurs de reset lus dans la ROM, comme la vue mémoire
+        return true;
+    };
+    // Arrêts : même détection que le débogueur (pause, pas, point d'arrêt).
+    static bool wasPaused = false;
+    static int64_t stopClock = -1;
+    const int64_t clock = machine.sched.now();
+    if (A.dbgPaused && (!wasPaused || clock != stopClock)) {
+        A.watches.onStop(resolve, peek, mask);
+        stopClock = clock;
+    }
+    wasPaused = A.dbgPaused;
+
+    ImGui::SetNextWindowSize(ImVec2(420, 300), ImGuiCond_FirstUseEver);
+    if (!ImGui::Begin("Watch", &A.showWatch)) { ImGui::End(); return; }
+    static char expr[48] = "";
+    static int format = 1;
+    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 10);
+    const bool enter = ImGui::InputTextWithHint("##watchexpr", "address or symbol", expr, sizeof expr,
+                                                ImGuiInputTextFlags_EnterReturnsTrue);
+    if (ImGui::IsItemDeactivated()) ImGui::SetWindowFocus(nullptr);   // rend le clavier à l'Atari
+    ImGui::SameLine();
+    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 5);
+    ImGui::Combo("##watchfmt", &format, formats, IM_ARRAYSIZE(formats));
+    ImGui::SameLine();
+    static bool bad = false;
+    if ((ImGui::Button("Add##watch") || enter) && expr[0]) {
+        uint32_t a = 0;
+        bad = !resolve(expr, a);
+        if (!bad) { A.watches.add(expr, wl::Format(format)); expr[0] = '\0'; }
+    }
+    if (bad) ImGui::TextColored(theme::palette().danger, "Expected a hex address or a loaded symbol.");
+    ImGui::TextDisabled(A.dbgPaused ? "Values at this stop; highlighted: changed since the stop before."
+                                    : "Live values. Never stops the machine: right-click to add a breakpoint.");
+    if (ImGui::BeginTable("##watchlist", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit
+                                                | ImGuiTableFlags_ScrollY | ImGuiTableFlags_BordersInnerV)) {
+        ImGui::TableSetupColumn("##del");
+        ImGui::TableSetupColumn("Watch");
+        ImGui::TableSetupColumn("Value", ImGuiTableColumnFlags_WidthStretch);
+        ImGui::TableSetupColumn("Format");
+        ImGui::TableHeadersRow();
+        auto& items = A.watches.items();
+        for (std::size_t i = 0; i < items.size(); ++i) {
+            wl::Item& it = items[i];
+            ImGui::PushID(int(i));
+            ImGui::TableNextRow();
+            ImGui::TableNextColumn();
+            if (ImGui::SmallButton(ICON_FA_TIMES)) { A.watches.remove(i); ImGui::PopID(); break; }
+            ImGui::TableNextColumn();
+            uint32_t addr = 0;
+            const auto live = wl::read(it, resolve, peek, mask, &addr);
+            ImGui::PushFont(A.monoFont, 0.0f);
+            ImGui::TextUnformatted(it.expr.c_str());
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip)) ImGui::SetTooltip("$%0*X", aw, addr);
+            ImGui::TableNextColumn();
+            const auto shown = A.dbgPaused && it.atStop ? it.atStop : live;
+            const bool changed = A.dbgPaused && A.watches.changed(i);
+            const std::string v = wl::text(it.format, shown);
+            if (changed) ImGui::TextColored(theme::palette().warn, "%s", v.c_str());
+            else ImGui::TextUnformatted(v.c_str());
+            if (changed && ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip))
+                ImGui::SetTooltip("Was %s at the stop before.", wl::text(it.format, it.beforeStop).c_str());
+            ImGui::PopFont();
+            if (ImGui::IsItemClicked(ImGuiMouseButton_Right)) ImGui::OpenPopup("watchrow");
+            if (ImGui::BeginPopup("watchrow")) {
+                breakMenu(A, machine, addr, wl::formatBytes(it.format), false);
+                if (ImGui::MenuItem("Show in memory")) requestMemoryView(A, addr);
+                ImGui::EndPopup();
+            }
+            ImGui::TableNextColumn();
+            int f = int(it.format);
+            ImGui::SetNextItemWidth(ImGui::GetFontSize() * 5);
+            if (ImGui::Combo("##fmt", &f, formats, IM_ARRAYSIZE(formats))) {
+                it.format = wl::Format(f);
+                it.atStop.reset();
+                it.beforeStop.reset();
+            }
+            ImGui::PopID();
+        }
+        ImGui::EndTable();
+    }
+    if (A.watches.items().empty())
+        ImGui::TextDisabled("Type an address above, or right-click a line, an operand or a byte: Add to Watch.");
     ImGui::End();
 }
