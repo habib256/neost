@@ -6,6 +6,26 @@ l'ordre inverse. Version courante : **0.7.9**.
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
 
+## 0.8.0 — En préparation
+
+Outils de développement :
+
+- **Débogage dans `neost-headless --server`** (19 décembre 2026). Nouvelles commandes :
+  `break` sur une adresse ou un symbole, `watch` (lecture, écriture, plage), `breaks` et
+  `delete`, `cont` jusqu'à l'arrêt avec sa raison, `step`, `next` (par-dessus un appel),
+  `finish`, `regs`, `poke` (en RAM seulement), `disasm`, `symbols FICHIER auto` (symboles du
+  programme qui tourne, à son adresse de chargement), `sym`, `heat` (zones les plus
+  sollicitées) ; `peek` accepte un symbole et `shot` écrit du PNG. Sans point d'arrêt, les
+  réponses sont celles d'avant, octet pour octet. Un arrêt au tuyau laisse le même état, au
+  bit près, que `--break` en ligne de commande, et s'arrêter puis repartir ne change rien à
+  la suite (`tools/run_server_equiv.py`, palier `fast`, avec un fuzz de 308 lignes).
+- **Serveur MCP** (19 décembre 2026). `tools/neost_mcp.py` (Python, bibliothèque standard)
+  expose ce débogueur à un agent de programmation par MCP, sur stdio, sans socket : lancer
+  un programme TOS, s'arrêter sur un symbole, lire registres et mémoire, désassembler,
+  avancer, capturer l'écran. Les images disque et dossiers sont copiés avant montage.
+  Scénario complet rejoué au palier `fast` (`tools/run_mcp_bridge.py`). Configuration d'un
+  client : `docs/SERVER.md` § 12.
+
 ## 0.7.9 — Paint editor, Workstation en un clic, cœur libretro prêt (2026-12-19)
 
 Vitesse :

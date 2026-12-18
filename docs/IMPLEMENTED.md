@@ -1053,6 +1053,18 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   `run`/`play`/`load`/`observe` répondent avec les champs d'observation : un rollout = UN
   aller-retour. Équivalence avec la boucle `--frames` vérifiée au palier `fast`
   (`tools/run_server_equiv.py`), verdict MUTATION-TESTÉ.
+- **Débogage au tuyau** (`--server`, 2026-12-19) : `break` (adresse ou symbole), `watch`
+  (grammaire de `--watch`, symbole permis), `breaks`/`delete` (identifiants stables), `cont`
+  (raison de l'arrêt en jetons `stop=`), `step`, `next`, `finish`, `regs`, `poke` (RAM
+  seulement, tout ou rien), `disasm`, `symbols FICHIER auto` (base du processus courant lue
+  dans `os_run`), `sym`, `heat` (cellules les plus sollicitées), `shot` en PNG. Un arrêt au
+  tuyau laisse le même état, au bit près, que `--break` dans la boucle `--frames` ; s'arrêter
+  et repartir ne change rien à la suite. Fuzz court au palier `fast`. → `docs/SERVER.md` § 5.
+- **Serveur MCP** (`tools/neost_mcp.py`, 2026-12-19) : pont stdio JSON-RPC 2.0 au-dessus de
+  `--server`, aucune socket ; 23 outils (lancer un programme, points d'arrêt, exécution, pas,
+  registres, mémoire, désassemblage, symboles, capture PNG, carte de chaleur). Médias copiés
+  avant montage. Scénario d'agent rejoué au palier `fast` (`tools/run_mcp_bridge.py`).
+  → `docs/SERVER.md` § 12.
 - **Point d'entrée unique** `tools/drive.py` (menu : `server`, `memdiff`, `explore`,
   `oracle`, `compile`, `equiv`, `hatari`, `doc`) et **`tools/drive_memdiff.py`** : trouver
   les variables d'un jeu en RAM par diff d'états pilotés par le serveur (candidats = « change

@@ -393,6 +393,10 @@ s'arrête au 32ᵉ mot au lieu du 33ᵉ ». Chaque table a été **vérifiée pa
 `kNonHogBusBlitter` de 64 à 63, retirer le masque 22 bits du pointeur son, inverser la
 polarité des entrées du WD1772 — les trois font rougir la ligne exacte.
 
+Le mode serveur (`--server`) porte aussi un débogueur au tuyau — points d'arrêt, pas à pas,
+registres, mémoire, désassemblage, symboles, carte de chaleur — et `tools/neost_mcp.py` l'expose
+à un agent par MCP : [serveur](docs/SERVER.md) § 5 et § 12.
+
 À côté, `./build/neost-fuzz-disk` (A30, 2026-08-28) martèle les **parseurs d'images
 disquette** — `decodeMsa`, `decodeDim`, `StxImage::parse`, `ipf::decode`/`ipf::toStx` — et,
 depuis le 2026-11-27, les **archives** (`listZip`/`extractZip`, `gunzip`, `archive::Reader` sur

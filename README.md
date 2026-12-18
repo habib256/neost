@@ -217,8 +217,10 @@ Save a picture or create a bootable disk in the pictures folder. *Boot picture* 
 replacing drive A and restarting the emulated machine.
 
 **Deterministic and scriptable.** `neost-headless` replays a boot identically, with
-traces and screenshots. Its `--server` mode lets an external program — a test harness, an
-MCP server — drive the machine over stdin/stdout, with memory probes
+traces and screenshots. Its `--server` mode lets an external program — a test harness, a
+fuzzer — drive the machine over stdin/stdout, with memory probes, breakpoints on addresses
+or symbols, stepping, registers, disassembly and a memory heat map; `tools/neost_mcp.py`
+exposes that debugger to coding agents as an MCP server over stdio
 ([`docs/SERVER.md`](docs/SERVER.md)). A tiered regression suite judges every reference at
 its rung on the [reference ladder](docs/REFERENCE_LADDER.md): real-hardware captures first,
 then primary documents, ROM disassembly, RTL models, Hatari, and plain snapshots last:
