@@ -2782,10 +2782,11 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
 - **Carte de chaleur des accès mémoire** (2026-11-29, débogueur et headless, `core/HeatMap`,
   `core/HeatMapView`) : lectures, écritures et exécution du CPU et accès des autres maîtres (blitter,
   DMA disque, son DMA, transferts hôte) par mot de ST-RAM, TT-RAM, ROM, cartouche et E/S ; grille de
-  tuiles d'1 Mio rangée selon la forme de la fenêtre (2026-12-18) ; fraîcheur ou cumul, zoom jusqu'aux valeurs, régions et variables système nommées, repère vidéo, gel, minicarte,
+  tuiles d'1 Mio rangée selon la forme de la fenêtre (2026-12-18 ; ST-RAM groupée comme la TT-RAM au-delà de 16 Mio) ; fraîcheur ou cumul, zoom jusqu'aux valeurs, régions et variables système nommées, repère vidéo, gel, minicarte,
   inspecteur (dernier lecteur/écrivain, les plus sollicitées), plage, sauts vers la vue mémoire et le
   désassembleur, export PNG (encodeur du cœur, `util/Png`) ou PPM, surveillance d'une cellule ou
-  d'une plage par watchpoint de plage. Branchée seulement tant que sa fenêtre est affichée ; ne change
+  d'une plage par watchpoint de plage, posée dans la liste unique du débogueur (`App::breaks`, clic droit
+  partagé `breakMenu`, 2026-12-18). Branchée seulement tant que sa fenêtre est affichée ; ne change
   pas la trajectoire de la machine. `neost-headless --heatmap`, `--heatmap-top`. → `DEV.md` § Carte de chaleur.
 - **Watchpoints de plage typés** (2026-11-30, débogueur et headless, patch Moira `WatchRanges`) :
   `[lo, hi]` de taille quelconque, arrêt après une lecture, une écriture ou les deux, un test
@@ -2920,8 +2921,12 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   écritures `$FF8200-$FF82FF` (cycle de la trame après l'écriture, PC de l'instruction, couleur
   stockée pour la palette) et adresse de départ de chaque ligne lue (`endVideoLine`). Adresse
   sous le pointeur seulement sur une ligne nominale. Course « jusqu'au faisceau » par
-  `Machine::stepInstruction`, arrêtée par un point d'arrêt d'exécution armé ou une
-  surveillance. TT et Falcon : image et ligne. Gardes `neost-selftest` (`testBeamInspect` :
+  `beaminspect::runToward` : pas d'instruction qui respectent les points d'arrêt
+  (`Machine::stepInstruction(true)`), chaque arrêt décidé par la liste unique comme en exécution
+  continue (condition, laisser passer N, compteur, raison), un point d'arrêt du DSP arrête ; garde
+  `testBeamRun` (même empreinte `archHash` qu'une exécution continue arrêtée au même point). À l'arrêt en milieu de trame, bordures ouvertes ou palette changée pendant les pixels
+  d'une ligne affichée (`Shifter::paletteChangedMidLine`, lecture seule : Spectrum 512), l'écran
+  montre la dernière trame complète. TT et Falcon : image et ligne. Gardes `neost-selftest` (`testBeamInspect` :
   logique pure, et machines ST, STE, TT, Falcon journalisées ou non, mêmes empreintes et même
   état sauvegardé) et parcours `beam-inspector`.
 - **Dispositions personnelles et démarrage en débogage (2026-12-18, `gui/UserLayouts`,

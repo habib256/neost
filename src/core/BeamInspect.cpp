@@ -4,6 +4,8 @@
 #include <algorithm>
 #include <cstdio>
 
+#include "core/BreakList.hpp"
+#include "core/Machine.hpp"
 #include "core/VideoGlue.hpp"
 
 namespace neost::beaminspect {
@@ -129,6 +131,36 @@ bool reached(const BeamPosition& now, const Target& t) {
     if (now.frames != t.frame) return now.frames > t.frame;
     if (now.line != t.line) return now.line > t.line;
     return !t.useCycle || now.cycle >= t.cycle;
+}
+
+RunStop runToward(Machine& m, breaklist::List& list, const Target& t, int budget, int aw) {
+    RunStop r;
+    for (; budget > 0; --budget) {
+        if (reached(m.beamPosition(), t)) { r.why = RunStop::Why::Reached; break; }
+        if (m.parkedInInstruction()) { r.why = RunStop::Why::Parked; break; }
+        m.stepInstruction(true);
+        if (m.bus.dsp && m.dsp.breakHit()) { r.why = RunStop::Why::DspBreakpoint; break; }
+        if (!m.cpu.breakpointHit()) continue;
+        // Même décision que la boucle du bureau (AppLoop passBreak) : la liste compte,
+        // évalue la condition d'une lecture ou d'une écriture, laisse passer N fois.
+        const breaklist::Stop s = list.onStop(m.cpu, aw);
+        if (s.resume) { m.cpu.clearBreakpointHit(); continue; }
+        r.why = RunStop::Why::Breakpoint;
+        r.reason = s.reason;
+        break;
+    }
+    return r;
+}
+
+const char* runStopName(RunStop::Why w) {
+    switch (w) {
+        case RunStop::Why::None:          return "running";
+        case RunStop::Why::Reached:       return "reached";
+        case RunStop::Why::Parked:        return "the CPU is held by a blitter transfer (use Step frame)";
+        case RunStop::Why::Breakpoint:    return "breakpoint";
+        case RunStop::Why::DspBreakpoint: return "DSP breakpoint";
+    }
+    return "";
 }
 
 }  // namespace neost::beaminspect

@@ -870,10 +870,13 @@ static void beginDraw(App& A, Frame& F) {
             last.assign(px, px + n);
             lastFrames = beam.frames;
         }
-        // Trame à bordures ouvertes (la précédente l'était) : ses lignes ne sont justes qu'après
-        // le rejeu de la GLUE en fin de trame ; en cours, le tampon n'en a qu'une ébauche. On
-        // montre alors la dernière trame complète (vu dans l'inspecteur du faisceau, 2026-12-18).
-        if (A.dbgPaused && machine.frameInProgress() && last.size() == n && machine.shifter.snapBordersOpen())
+        // Trame à bordures ouvertes (la précédente l'était), ou palette changée au milieu
+        // d'une ligne affichée (Spectrum 512) : ses lignes ne sont justes qu'après le rejeu de
+        // la GLUE ou le re-rendu de la palette en fin de trame ; en cours, le tampon n'en a
+        // qu'une ébauche. On montre alors la dernière trame complète (vu dans l'inspecteur du
+        // faisceau, 2026-12-18). Rien ne change en marche normale ni dans le timing.
+        if (A.dbgPaused && machine.frameInProgress() && last.size() == n
+            && (machine.shifter.snapBordersOpen() || machine.shifter.paletteChangedMidLine()))
             px = last.data();
         else if (A.dbgPaused && machine.frameInProgress() && last.size() == n
             && (shown.resize(n), neost::composeInProgress(px, last.data(), w, h, beam.drawnRows, shown.data())))
@@ -4066,6 +4069,12 @@ void appLoop(App& A) {
         ImGui_ImplOpenGL2_NewFrame();
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
+        // Tab appartient à l'Atari tant qu'aucun champ n'est en saisie : ImGui en ferait
+        // un saut vers le premier champ de la fenêtre au premier plan (Watch, débogueur,
+        // inspecteur, configuration…) qui garderait ensuite le clavier, touches ordinaires
+        // et texte compris. Un champ ne prend le clavier que cliqué ; en saisie, Tab passe
+        // toujours au champ suivant. Trouvé par le parcours watch-keyboard (2026-12-18).
+        if (!ImGui::GetIO().WantTextInput && ImGui::IsKeyPressed(ImGuiKey_Tab, true)) ImGui::NavMoveRequestCancel();
         if (!A.kiosk && !A.fullscreen) {
             drawDesktopChrome(A, F);                               // plein écran : aucun chrome ImGui
             restoreFrontTabs(A);                                   // onglets d'avant le plein écran

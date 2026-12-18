@@ -924,7 +924,7 @@ void inspector(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t 
         }
         // Surveillance : lecture, écriture ou les deux (watchpoint de plage du
         // débogueur, quelle que soit la taille), le type posé en surbrillance.
-        const uint8_t watched = heatWatchKind(m, mem, S.range);
+        const uint8_t watched = heatWatchKind(A, m, mem, S.range);
         ImGui::AlignTextToFramePadding();
         ImGui::TextUnformatted("Watch");
         static const struct { const char* label; uint8_t kind; const char* tip; } kWatch[] = {
@@ -937,7 +937,7 @@ void inspector(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t 
             ImGui::BeginDisabled(w.kind == 0 && !watched);
             const bool on = w.kind && watched == w.kind;
             if (on) ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
-            if (ImGui::SmallButton(w.label)) heatSetWatch(m, mem, S.range, w.kind);
+            if (ImGui::SmallButton(w.label)) heatSetWatch(A, m, mem, S.range, w.kind);
             if (on) ImGui::PopStyleColor();
             ImGui::EndDisabled();
             if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
@@ -1162,22 +1162,44 @@ void heatOpenCell(App& A, HeatWindow& S, const HeatMap* heat, hv::CellRef c, int
     else requestMemoryView(A, addr);
 }
 
-bool heatSetWatch(Machine& m, const hv::MemoryMap& mem, const hv::CellRange& r, uint8_t kind) {
+namespace {
+neost::breaklist::Kind heatListKind(uint8_t k) {
+    namespace bl = neost::breaklist;
+    return k == Cpu68k::WatchRead ? bl::Kind::Read : k == Cpu68k::WatchWrite ? bl::Kind::Write : bl::Kind::ReadWrite;
+}
+}  // namespace
+
+bool heatSetWatch(App& A, Machine& m, const hv::MemoryMap& mem, const hv::CellRange& r, uint8_t kind) {
+    // Par la liste unique du débogueur (désactivation, compteur, condition, raison de
+    // l'arrêt) : une plage n'y a qu'un type, poser un autre type le remplace.
+    A.breaks.reconcile(m.cpu);
     const std::vector<hv::WatchSpan> spans = hv::watchSpans(mem, r);
     bool ok = !spans.empty();
     for (const hv::WatchSpan& s : spans) {
-        if (kind) ok = m.cpu.setWatchRange(s.lo, s.hi, kind) && ok;   // plage d'un seul tenant
-        else m.cpu.clearWatchRange(s.lo, s.hi);
+        if (kind) {
+            ok = A.breaks.add(m.cpu, heatListKind(kind), s.lo, s.hi) && ok;   // plage d'un seul tenant
+        } else {
+            uint32_t lo = s.lo, hi = s.hi;
+            if (m.cpu.normalizeWatchRange(lo, hi)) A.breaks.remove(m.cpu, A.breaks.find(neost::breaklist::Kind::Read, lo, hi));
+        }
     }
     return ok;
 }
 
-uint8_t heatWatchKind(Machine& m, const hv::MemoryMap& mem, const hv::CellRange& r) {
+uint8_t heatWatchKind(App& A, Machine& m, const hv::MemoryMap& mem, const hv::CellRange& r) {
+    namespace bl = neost::breaklist;
+    A.breaks.reconcile(m.cpu);
     const std::vector<hv::WatchSpan> spans = hv::watchSpans(mem, r);
     uint8_t kind = 0;
     for (std::size_t i = 0; i < spans.size(); ++i) {
-        const uint8_t k = m.cpu.watchRangeKind(spans[i].lo, spans[i].hi);
-        if (!k || (i && k != kind)) return 0;
+        uint32_t lo = spans[i].lo, hi = spans[i].hi;
+        if (!m.cpu.normalizeWatchRange(lo, hi)) return 0;
+        const int at = A.breaks.find(bl::Kind::Read, lo, hi);
+        if (at < 0 || !A.breaks.entries()[std::size_t(at)].enabled) return 0;
+        const bl::Kind lk = A.breaks.entries()[std::size_t(at)].kind;
+        const uint8_t k = lk == bl::Kind::Read ? Cpu68k::WatchRead : lk == bl::Kind::Write ? Cpu68k::WatchWrite
+                                                                                           : Cpu68k::WatchReadWrite;
+        if (i && k != kind) return 0;
         kind = k;
     }
     return kind;
@@ -1369,7 +1391,7 @@ void drawHeatMapWindow(App& A, Machine& m) {
     if (S.pend.nav) { navigate(S, S.pend.nav); S.pend.nav = 0; }
     if (S.pend.open >= 0) { heatOpenCell(A, S, shown, S.sel, S.pend.open); S.pend.open = -1; }
     if (S.pend.watchRange >= 0) {
-        const bool ok = heatSetWatch(m, S.frozen ? S.frozenMem : S.map, S.range, uint8_t(S.pend.watchRange));
+        const bool ok = heatSetWatch(A, m, S.frozen ? S.frozenMem : S.map, S.range, uint8_t(S.pend.watchRange));
         S.pend.watchRange = -1;
         std::fprintf(stderr, "[heatmap] watch range: %s, %d range watchpoint(s) set\n", ok ? "done" : "refused (no range)",
                      m.cpu.watchRangeCount());

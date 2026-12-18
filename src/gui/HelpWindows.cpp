@@ -71,12 +71,12 @@ void drawShortcutsWindow(App& A) {
         ImGui::TextUnformatted(b[i].what);
         ImGui::PopTextWrapPos();
     }
-    ImGui::TextDisabled("Right-click a line, its operand, a byte of Memory or a Watch line:");
+    ImGui::TextDisabled("Right-click a line, its operand, a byte of Memory, a Watch line or a heatmap cell:");
     ImGui::TextDisabled("break on execute, read or write, or add it to Watch.");
     ImGui::TextDisabled("Start on a session: neost --load-state FILE --symbols FILE --load ADDR:FILE");
     ImGui::TextDisabled("--break ADDR|SYMBOL --stop (neost --help). Window > Layout keeps your own layouts.");
-    ImGui::TextDisabled("Beam inspector: right-click the picture to run to that beam position; click a write");
-    ImGui::TextDisabled("to see its instruction in the Debugger.");
+    ImGui::TextDisabled("Beam inspector: right-click the picture to run to that beam position (breakpoints stop");
+    ImGui::TextDisabled("it as they stop Continue); click a write to see its instruction in the Debugger.");
     ImGui::TextDisabled("Ctrl is Cmd on a Mac too. With the Debugger in front, no key goes to the Atari:");
     ImGui::TextDisabled("click the Atari screen to type into it again.");
     ImGui::End();

@@ -15,11 +15,16 @@ Bureau :
   une tuile (au-delà de 16 Mio de TT-RAM, des tuiles plus larges de 2, 4… Mio), rangée par
   adresse en étagères dont le nombre suit la forme de la fenêtre. Le TT 4 Mo + 16 Mo n'est
   plus écrasé en bas de la vue par sa TT-RAM, les 14 Mo du Falcon tiennent sur deux étagères
-  au lieu de quatorze colonnes filiformes, et la tuile ROM / cartouche / E/S prend une largeur
+  au lieu de quatorze colonnes filiformes ; à côté de grosses TT-RAM (TT 10 Mo + 64 Mo : tuiles de
+  4 Mio), la ST-RAM est groupée en tuiles de même largeur, titrées par adresse, et les étagères
+  sont régulières. La tuile ROM / cartouche / E/S prend une largeur
   de ligne propre qui l'amène à la hauteur des autres au lieu de laisser un grand vide. Fond
   à peine teinté par famille (ST-RAM, TT-RAM, périphériques), cadre fin, titre court jamais
   tronqué dans l'en-tête de l'étagère ; l'axe des adresses suit la tuile survolée ou
-  sélectionnée, dont le cadre s'éclaircit. Options de `neost.cfg` inchangées.
+  sélectionnée, dont le cadre s'éclaircit. Options de `neost.cfg` inchangées. Son clic droit
+  propose les entrées de celui du débogueur (Break on execute, read, write, read or write,
+  Add to Watch ; le sous-menu « The range » pour une plage) et pose dans sa liste unique et sa
+  fenêtre Watch, comme les boutons R / W / RW / Off de l'inspecteur de la carte.
 
 - **Inspecteur du faisceau** (18 décembre 2026, Developer ▸ Beam inspector, ST, STE et Mega).
   L'image de la trame telle que NeoST l'affiche, en onglet de l'écran, avec le faisceau en
@@ -29,13 +34,18 @@ Bureau :
   bas, d'après le modèle de la GLUE), défilement fin du STE, octets lus, palette au début de la
   ligne et les écritures vers le Shifter et la GLUE pendant la ligne, avec leur cycle et le PC ;
   un clic sur une écriture montre ce PC dans le débogueur. Clic droit sur l'image : « Run to this
-  beam position » ; boutons Next line, Next frame, Next VBL. L'inspecteur observe : le journal
+  beam position » ; boutons Next line, Next frame, Next VBL. Ces courses traitent les points
+  d'arrêt de la liste comme l'exécution continue (condition, « laisser passer N », compteur,
+  raison dans le bandeau ; lecture, écriture et DSP compris) et laissent la machine dans l'état
+  exact d'une exécution continue arrêtée au même point. L'inspecteur observe : le journal
   des écritures ne s'attache au Shifter que fenêtre ouverte, et les empreintes
   `--arch-hash-every` d'un démarrage ST, STE, TT et Falcon sont identiques à celles d'avant ;
   une machine journalisée finit dans le même état qu'une autre (`neost-selftest`). TT et
   Falcon : l'image et la ligne seulement. À l'arrêt en milieu d'une trame à bordures ouvertes,
-  l'écran montre la dernière trame complète au lieu d'une ébauche (ses lignes ne sont justes
-  qu'au rejeu de la GLUE en fin de trame).
+  ou d'une trame dont la palette a changé au milieu des lignes affichées (Spectrum 512),
+  l'écran et l'inspecteur montrent la dernière trame complète au lieu d'une ébauche brouillée,
+  et l'inspecteur le dit (ses lignes ne sont justes qu'au rejeu de la GLUE ou au re-rendu de la
+  palette en fin de trame).
 - **Dispositions personnelles, démarrage en débogage** (18 décembre 2026). Window ▸ Layout
   enregistre la disposition de l'écran sous un nom (« Save layout as... » : fenêtres ouvertes,
   places et ancrages, taille de la fenêtre), la rappelle et la supprime ; elles vivent dans le
@@ -83,7 +93,8 @@ Bureau :
   est posé ailleurs (marge, carte de chaleur) y apparaît. Nouvelle fenêtre **Watch** : adresses
   ou symboles en octet, mot, long ou binaire, valeur à l'arrêt, en couleur si elle a changé
   depuis l'arrêt précédent ; elle n'arrête jamais la machine et sa liste est gardée dans
-  `neost.cfg` (`watch=`). Le même clic droit (Break on execute, read, write, Add to Watch) sur
+  `neost.cfg` (`watch=`) ; elle ne prend le clavier que si l'on clique dans son champ (Tab, sur
+  n'importe quelle fenêtre au premier plan, va à l'Atari au lieu d'y sauter). Le même clic droit (Break on execute, read, write, Add to Watch) sur
   une ligne du listing, sur son opérande quand son adresse ne dépend pas des registres
   (absolue, relative au PC), sur un octet de la vue mémoire et sur une ligne de Watch.
 - **Écran à l'arrêt en milieu de trame** : un pas à pas sur ST montrait un écran uni (le fond

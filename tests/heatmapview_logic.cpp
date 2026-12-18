@@ -546,6 +546,47 @@ void testTileGrid() {
         for (const Column& c : l.columns)
             wide += c.seg[0].region == R::TtRam && c.rowCells == 4 * 512 && c.rows == 1024 && c.seg[0].cells == (2u << 20);
         check(wide == 16, "64 MB of TT-RAM: 16 tiles of 4 MiB, as tall as a 1 MiB tile");
+        // La ST-RAM à côté : groupée par blocs de 4 Mio, même largeur (4 + 4 + 2 Mio,
+        // le bloc partiel moitié moins haut), au lieu de dix tuiles quatre fois plus étroites.
+        int st = 0, stOk = 0, sameWidth = 0, ram = 0;
+        for (const Column& c : l.columns) {
+            if (!c.ram()) continue;
+            ++ram;
+            sameWidth += c.rowCells == 4 * 512;
+            if (c.seg[0].region != R::StRam) continue;
+            const uint32_t first = c.seg[0].firstCell << HeatMap::kCellShift, bytes = c.seg[0].cells << HeatMap::kCellShift;
+            stOk += (st == 0 && first == 0 && bytes == (4u << 20) && c.rows == 1024)
+                  || (st == 1 && first == (4u << 20) && bytes == (4u << 20) && c.rows == 1024)
+                  || (st == 2 && first == (8u << 20) && bytes == (2u << 20) && c.rows == 512);
+            ++st;
+        }
+        check(st == 3 && stOk == 3, "TT 10 MB + 64 MB: ST-RAM in blocks of 4 MiB (4 + 4 + 2)");
+        check(ram == 19 && sameWidth == ram, "TT 10 MB + 64 MB: every RAM tile has the same width");
+        // Étagères régulières : toutes pleines sauf la dernière, qui garde au moins la moitié.
+        std::vector<int> per(std::size_t(l.shelves), 0);
+        for (const Column& c : l.columns) ++per[std::size_t(c.shelf)];
+        bool regular = true;
+        for (int k = 0; k + 1 < l.shelves; ++k) regular = regular && per[std::size_t(k)] == per[0];
+        regular = regular && 2 * per.back() >= per[0];
+        check(l.shelves >= 2 && regular, "TT 10 MB + 64 MB: regular shelves");
+        // Un bloc groupé reste montré tant que l'un de ses Mio l'est.
+        Options o;
+        o.stRamBanks = 0xFFFF & ~uint16_t(0x00F0);   // Mio 4 à 7 cachés : le 2e bloc disparaît
+        int st2 = 0;
+        for (const Column& c : makeLayout(describeBus(m.bus), o).columns) st2 += c.ram() && c.seg[0].region == R::StRam;
+        o.stRamBanks = 0xFFFF & ~uint16_t(0x0070);   // Mio 4 à 6 cachés, le 7 montré : gardé
+        int st3 = 0;
+        for (const Column& c : makeLayout(describeBus(m.bus), o).columns) st3 += c.ram() && c.seg[0].region == R::StRam;
+        check(st2 == 2 && st3 == 3, "grouped ST-RAM block: shown while one of its MiB is");
+    }
+    // TT 4 Mo + 16 Mo : des blocs d'1 Mio partout, rien de groupé.
+    {
+        Machine m(4u << 20, CpuCore::Moira, MachineType::Tt);
+        m.bus.ttRam.resize(16u << 20);
+        int st = 0, narrow = 0;
+        for (const Column& c : makeLayout(describeBus(m.bus), Options{}).columns)
+            if (c.ram()) { st += c.seg[0].region == R::StRam; narrow += c.rowCells == 512; }
+        check(st == 4 && narrow == 20, "TT 4 MB + 16 MB: 1 MiB tiles, none grouped");
     }
     // La forme de la vue change le rangement : plus haute → plus d'étagères.
     {

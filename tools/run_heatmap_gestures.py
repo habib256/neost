@@ -72,25 +72,27 @@ def scenario(shots: str | None, export: str) -> list[str]:
                   f"menu {parent}/{entry}"])
         w(3); st(tag)
     menu("Copy address", "MC")
-    menu("PC breakpoint here", "MB")
-    menu("Remove PC breakpoint", "MB2")
-    submenu("Watchpoint on this word", "Read", "MWR")
-    submenu("Watchpoint on this word", "Write", "MWW")
-    submenu("Watchpoint on this word", "Remove", "MW0")
+    # Les entrées du clic droit du débogueur, posées dans sa liste unique.
+    menu("Break on execute", "MB")
+    menu("Break on execute", "MB2")             # cochée : un second clic la retire
+    menu("Break on read of", "MWR")
+    menu("Break on write of", "MWW")
+    menu("Break on write of", "MW0")            # cochée : retirée
+    st("MA0"); menu("Add to Watch", "MA")
     menu("Show in memory view", "MM", 4)
     menu("Show in disassembly", "MD", 4)
     menu("Zoom to this cell", "MZ")
     # 5. Maj + glisser : une plage ; sa surveillance typée (watchpoint de plage) ; Échap l'efface.
     s += ["point $4C4"]; w(2); s += ["drag shift+left 40 0 4"]; w(); st("SR"); shot("range")
-    submenu("Watch the range", "Write", "SWW")
-    submenu("Watch the range", "Read or write", "SWB")
+    submenu("The range", "Break on write", "SWW")
+    submenu("The range", "Break on read or write", "SWB")
     # La même surveillance, retirée par sa ligne dans la liste du débogueur (vrai clic).
     s += ["float 560 30 700 800"]; w(4)
     # Le débogueur est en bas, bas de plafond : sa liste se fait défiler à la molette.
     s += ["reveal Debugger/##bplist"]; w(3)
     s += ["item Debugger>*##bkdel"]; w(2); s += ["click"]; w(3); st("SWD")
     s += ["float 0 30 700 800"]; w(4)
-    submenu("Watch the range", "Read", "SWR")
+    submenu("The range", "Break on read", "SWR")
     s += ["item R##inspwatch"]; w(2); st("IWR0"); s += ["click"]; w(3); st("IWR")
     s += ["item W##inspwatch"]; w(2); s += ["click"]; w(3); st("IWW")
     s += ["item Off##inspwatch"]; w(2); s += ["click"]; w(3); st("IW0")
@@ -291,21 +293,31 @@ def checks(S: dict[str, dict[str, str]], T, D) -> list[tuple[str, bool]]:
     add("up arrow (address 0 at the bottom): next row", S["AU"]["sel"] == "$0008C6")
     add("Escape: no selection", S["ES"]["sel"] == "-")
     add("menu Copy address: clipboard", S["MC"]["clip"] == "$0004C4")
-    add("menu PC breakpoint here", S["MB"]["bp"] == "1")
-    add("menu Remove PC breakpoint", S["MB2"]["bp"] == "0")
-    add("menu Watchpoint on this word/Read: one read range watchpoint",
-        S["MWR"]["wr"] == "1" and S["MWR"]["wrkind"] == "1" and S["MWR"]["wp"] == "0")
-    add("menu .../Write: same range, kind changed", S["MWW"]["wr"] == "1" and S["MWW"]["wrkind"] == "2")
-    add("menu .../Remove", S["MW0"]["wr"] == "0")
+    add("menu Break on execute: armed, and in the Debugger's list",
+        S["MB"]["bp"] == "1" and S["MB"]["bl"] == "1" and S["MB"]["blkind"] == "x")
+    add("menu Break on execute (checked): removed from the engine and the list",
+        S["MB2"]["bp"] == "0" and S["MB2"]["bl"] == "0")
+    add("menu Break on read: one read range watchpoint, one list entry",
+        S["MWR"]["wr"] == "1" and S["MWR"]["wrkind"] == "1" and S["MWR"]["wp"] == "0"
+        and S["MWR"]["bl"] == "1" and S["MWR"]["blkind"] == "r")
+    add("menu Break on write: same range, kind changed, still one entry",
+        S["MWW"]["wr"] == "1" and S["MWW"]["wrkind"] == "2" and S["MWW"]["bl"] == "1" and S["MWW"]["blkind"] == "w")
+    add("menu Break on write (checked): removed", S["MW0"]["wr"] == "0" and S["MW0"]["bl"] == "0")
+    add("menu Add to Watch: one more Watch line, the Watch window shown",
+        int(S["MA"]["watch"]) == int(S["MA0"]["watch"]) + 1 and S["MA"]["watchwin"] == "1")
     add("menu Show in memory view: marked word", S["MM"]["mark"] == "$0004C4/2" and S["MM"]["hex"] == "$000480")
     add("menu Show in disassembly: code at the cell", S["MD"]["dbg"] == "addr" and S["MD"]["view"] == "$0004C4")
     add("the Debugger opens below the ST screen, not over it (map floated off its node)", S["MD"]["dbgcentral"] == "0")
     add("menu Zoom to this cell: selected, remembered", S["MZ"]["sel"] == "$0004C4" and int(S["MZ"]["nav"].split("/")[0]) >= 1)
     add("Shift+drag: a range from the pressed cell", S["SR"]["range"].startswith("$0004C4-"))
-    add("menu Watch the range/Write: ONE range watchpoint, write", S["SWW"]["wr"] == "1" and S["SWW"]["wrkind"] == "2")
-    add("menu Watch the range/Read or write", S["SWB"]["wr"] == "1" and S["SWB"]["wrkind"] == "3")
-    add("Debugger list: the range removed by its own button", S["SWD"]["wr"] == "0")
-    add("inspector R/W/Off buttons", S["IWR"]["wrkind"] == "1" and S["IWW"]["wrkind"] == "2" and S["IW0"]["wr"] == "0")
+    add("menu The range/Break on write: ONE range watchpoint, write, in the list",
+        S["SWW"]["wr"] == "1" and S["SWW"]["wrkind"] == "2" and S["SWW"]["bl"] == "1" and S["SWW"]["blkind"] == "w")
+    add("menu The range/Break on read or write", S["SWB"]["wr"] == "1" and S["SWB"]["wrkind"] == "3"
+        and S["SWB"]["bl"] == "1" and S["SWB"]["blkind"] == "b")
+    add("Debugger list: the range removed by its own button", S["SWD"]["wr"] == "0" and S["SWD"]["bl"] == "0")
+    add("inspector R/W/Off buttons, through the list",
+        S["IWR"]["wrkind"] == "1" and S["IWW"]["wrkind"] == "2" and S["IWW"]["blkind"] == "w"
+        and S["IW0"]["wr"] == "0" and S["IW0"]["bl"] == "0")
     add("Escape: the range goes first", S["SE"]["range"] == "-")
     add("+ zooms in x1.5", near(f("P1", "zoom"), min(64.0, f("P0", "zoom") * 1.5)))
     add("- zooms back", near(f("P2", "zoom"), f("P0", "zoom")))

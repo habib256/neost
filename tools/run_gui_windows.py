@@ -159,6 +159,16 @@ CASES = {
                            + ["state bl-disabled"] + click("Debugger>##on") + ["state bl-enabled",
                               "key ctrl+alt+p", "wait 5"],
                            ["state bl-added", "state bl-disabled"], []),
+    # Une fenêtre ouverte ne prend pas le clavier : Tab et les lettres vont à l'Atari, Ctrl+Alt+K ouvre la palette ;
+    # le champ de Watch ne le prend que cliqué. Même chose, inspecteur du faisceau au premier plan.
+    # Vérifié par keyboard_checks.
+    "watch-keyboard": (palette("open watch") + ["inwin Watch", "wait 2", "state wk-open", "key tab", "wait 4",
+                                                "state wk-tab", "key a", "wait 4", "state wk-a"]
+                       + click("Watch>##watchexpr") + ["type 4C4", "wait 2", "key enter", "wait 4", "state wk-typed"]
+                       + palette("open beam inspector") + ["inwin Beam inspector", "wait 2"]
+                       + click("Beam inspector>Follow beam") + ["state bi-open", "key tab", "wait 4", "key a", "wait 4",
+                                                                "state bi-keys"],
+                       [], []),
     # Droite suit la cible de la ligne choisie, Gauche y revient, Maj+Gauche montre l'appelant ;
     # Ctrl+G va au champ « go to ». (Page Haut/Bas : touches absentes du harnais, cf. selftest.)
     # En tête de la ROM ($E00000, EmuTOS 256 Ko), « bra.s » vers le code de démarrage.
@@ -436,6 +446,8 @@ def run(gui, name, commands, expected, forbidden):
         errors += debugger_checks(log)
     if name == "beam-inspector" and log.count("[beam] stop (reached)") != 4:
         errors.append(f"courses du faisceau arrivées : {log.count('[beam] stop (reached)')} sur 4")
+    if name == "watch-keyboard":
+        errors += keyboard_checks(log)
     if name == "debugger-breaklist":
         wr = dict(re.findall(r"\[heatmap\] state (bl-\S+):.*? wr=(\d+)", log))
         if wr != {"bl-added": "1", "bl-disabled": "0", "bl-enabled": "1"}:
@@ -465,6 +477,26 @@ def debugger_checks(log):
         e.append(f"Tab ne ramène pas au PC : {tabs[-1:]} / {stops[-1:]}")
     elif int(tabs[-1][1], 16) >= int(tabs[-1][0], 16):
         e.append("PC non centré : aucune ligne au-dessus")
+    return e
+
+
+def keyboard_checks(log):
+    """Watch et inspecteur du faisceau ouverts : Tab et A partent à l'Atari, aucun champ ne prend le clavier."""
+    st = {t: dict(kv.split("=", 1) for kv in rest.split() if "=" in kv)
+          for t, rest in re.findall(r"\[heatmap\] state (\S+): (.*)", log)}
+    need = ["wk-open", "wk-tab", "wk-a", "wk-typed", "bi-open", "bi-keys"]
+    if any(t not in st for t in need):
+        return [f"états absents : {sorted(st)}"]
+    k = {t: int(st[t]["stkeys"]) for t in need}
+    e = []
+    if k["wk-tab"] != k["wk-open"] + 1 or st["wk-tab"]["wantkbd"] != "0":
+        e.append(f"Watch ouverte : Tab a pris le champ au lieu d'aller à l'Atari ({k}, wantkbd={st['wk-tab']['wantkbd']})")
+    if k["wk-a"] != k["wk-tab"] + 1 or st["wk-a"]["wantkbd"] != "0":
+        e.append(f"Watch ouverte : A n'est pas allé à l'Atari ({k})")
+    if int(st["wk-typed"].get("watch", -9)) != int(st["wk-a"].get("watch", -9)) + 1:
+        e.append("champ de Watch cliqué : la saisie n'a pas ajouté de ligne")
+    if k["bi-keys"] != k["bi-open"] + 2 or st["bi-keys"]["wantkbd"] != "0":
+        e.append(f"inspecteur du faisceau au premier plan : Tab ou A n'est pas allé à l'Atari ({k})")
     return e
 
 

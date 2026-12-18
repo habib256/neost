@@ -1,6 +1,7 @@
 // Débogueur, lot 3 : la liste unique des points d'arrêt (core/BreakList) sur un 68000
 // réel, la fenêtre Watch (core/WatchList) et la lecture des opérandes du texte de Moira
 // (core/M68kOperand).
+#include "core/BeamInspect.hpp"
 #include "core/BreakList.hpp"
 #include "core/M68kOperand.hpp"
 #include "core/Machine.hpp"
@@ -206,12 +207,94 @@ void testOperands() {
     l = mo::parse("move.b  #$41, $ff8800.l");
     check(mo::staticAddresses(l, 0xFFFFFF) == std::vector<uint32_t>{0xFF8800}, "seule la destination est une adresse");
 }
+
+// « Run to this beam position » (core/BeamInspect runToward) : les points d'arrêt de la
+// liste traités comme en exécution continue, et la machine identique à celle d'une
+// exécution continue arrêtée au même point.
+void testBeamRun() {
+    namespace bi = neost::beaminspect;
+    using Why = bi::RunStop::Why;
+    auto hash = [](Machine& m) {
+        uint64_t a = 0, b = 0;
+        return m.archHash(a, b) ? a ^ (b * 0x9E3779B97F4A7C15ull) : 0ull;
+    };
+    auto warm = [](Machine& m) { for (int f = 0; f < 3; ++f) m.runFrame(); };
+    // 1. Condition fausse : pas d'arrêt, le point visé est atteint.
+    {
+        auto m = boot(); warm(*m);
+        bl::List list;
+        list.add(m->cpu, bl::Kind::Exec, 0x10008, 0x10008);
+        list.setCondition(m->cpu, 0, {true, 1, uint8_t(Cpu68k::BreakCompare::Equal), 0xFFFFFFFFu});
+        m->cpu.clearBreakpointHit();
+        const bi::Target t = bi::nextFrame(m->beamPosition());
+        const bi::RunStop r = bi::runToward(*m, list, t, 1000000, 6);
+        check(r.why == Why::Reached && list.entries()[0].hits == 0, "course du faisceau : condition fausse, pas d'arret");
+    }
+    // 2. Laisser passer 2 : arrêt au troisième passage, compteur 3, raison dite.
+    {
+        auto m = boot(); warm(*m);
+        bl::List list;
+        list.add(m->cpu, bl::Kind::Exec, 0x10008, 0x10008);
+        list.setPass(0, 2);
+        m->cpu.clearBreakpointHit();
+        const uint32_t d1 = m->cpu.reg(1);
+        const bi::RunStop r = bi::runToward(*m, list, bi::nextFrame(m->beamPosition()), 1000000, 6);
+        check(r.why == Why::Breakpoint && m->cpu.pc() == 0x10008 && list.entries()[0].hits == 3
+              && r.reason.find("execute $010008 (hit 3)") != std::string::npos && list.lastReason() == r.reason,
+              "course du faisceau : laisser passer 2, arret au 3e passage, raison de la liste");
+        // Les deux premiers passages sont vraiment passés : D1 incrémenté 2 fois au moins
+        // (la boucle était peut-être déjà après $10008 au départ).
+        check(uint16_t(m->cpu.reg(1) - d1) >= 2, "course du faisceau : les passages laisses ont execute la boucle");
+    }
+    // 3. Point d'arrêt en écriture : arrêt après l'écriture, sa raison.
+    {
+        auto m = boot(); warm(*m);
+        bl::List list;
+        list.add(m->cpu, bl::Kind::Write, 0x20000, 0x20001);
+        m->cpu.clearBreakpointHit();
+        const bi::RunStop r = bi::runToward(*m, list, bi::nextFrame(m->beamPosition()), 1000000, 6);
+        check(r.why == Why::Breakpoint && r.reason.find("write to $020000") != std::string::npos,
+              "course du faisceau : point d'arret en ecriture, raison « write to »");
+    }
+    // 4. Même machine qu'une exécution continue : arrêt au 3e passage (laisser passer 2).
+    {
+        auto a = boot(), b = boot(); warm(*a); warm(*b);
+        bl::List la, lb;
+        la.add(a->cpu, bl::Kind::Exec, 0x10008, 0x10008); la.setPass(0, 2);
+        lb.add(b->cpu, bl::Kind::Exec, 0x10008, 0x10008); lb.setPass(0, 2);
+        a->cpu.clearBreakpointHit(); b->cpu.clearBreakpointHit();
+        const bi::RunStop r = bi::runToward(*a, la, bi::nextFrame(a->beamPosition()), 1000000, 6);
+        const bl::Stop s = runUntilStop(*b, lb);
+        const uint64_t ha = hash(*a), hb = hash(*b);
+        check(r.why == Why::Breakpoint && s.known && la.entries()[0].hits == lb.entries()[0].hits && ha && ha == hb,
+              "course du faisceau = execution continue : meme empreinte d'etat au meme arret");
+        // Et l'on repart des deux côtés jusqu'à la fin de la trame : toujours identiques.
+        la.clear(a->cpu); lb.clear(b->cpu);
+        a->cpu.clearBreakpointHit(); b->cpu.clearBreakpointHit();
+        a->runFrame(); b->runFrame();
+        check(hash(*a) == hash(*b), "course du faisceau = execution continue : identiques a la fin de la trame");
+    }
+    // 5. Sans point d'arrêt, une course jusqu'au milieu d'une trame, puis la fin de la
+    //    trame, donne la machine d'une trame exécutée d'un trait.
+    {
+        auto a = boot(), b = boot(); warm(*a); warm(*b);
+        bl::List la;
+        const neost::BeamPosition p = a->beamPosition();
+        const bi::RunStop r = bi::runToward(*a, la, bi::targetAhead(p, p.linesPerFrame / 2, 200), 1000000, 6);
+        const uint64_t frames = a->beamPosition().frames;
+        a->runFrame();
+        while (b->beamPosition().frames < a->beamPosition().frames) b->runFrame();
+        check(r.why == Why::Reached && a->beamPosition().frames == frames + 1 && hash(*a) == hash(*b),
+              "course du faisceau puis fin de trame = trame d'un trait (meme empreinte)");
+    }
+}
 }  // namespace
 
 int testBreakList() {
     testList();
     testWatchList();
     testOperands();
+    testBeamRun();
     std::printf("[breaklist] %d checks, %d FAIL\n", g_checks, g_fail);
     return g_fail;
 }

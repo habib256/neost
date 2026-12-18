@@ -10,6 +10,8 @@
 #pragma once
 
 #include <cstdint>
+#include <functional>
+#include <string>
 
 struct App;
 struct GLFWwindow;
@@ -35,8 +37,12 @@ void drawJoystickWindow(App& A, GLFWwindow* win, uint8_t lastJoy0, uint8_t lastJ
 void drawDebugger(App& A, Machine& machine);
 // Fenêtre Watch : valeurs d'adresses ou de symboles, jamais d'arrêt (core/WatchList).
 void drawWatchWindow(App& A, Machine& machine);
-// Clic droit commun (ligne, opérande, octet) : Break on execute/read/write, Add to Watch.
-void breakMenu(App& A, Machine& machine, uint32_t addr, int size, bool code);
+// Clic droit commun (ligne, opérande, octet, cellule de la carte de chaleur) : Break on
+// execute/read/write, Add to Watch, posés dans la liste unique (App::breaks) et la
+// fenêtre Watch. `rec`, s'il est donné, reçoit le libellé de chaque entrée dessinée
+// (rectangle de l'élément courant : harnais de la carte de chaleur).
+void breakMenu(App& A, Machine& machine, uint32_t addr, int size, bool code,
+               const std::function<void(const std::string&)>& rec = {});
 // Explorateur de bitmaps : la mémoire lue en plans ST (1, 2 ou 4), avec la palette
 // courante, depuis une adresse quelconque. Lecture seule, sans effet de bord.
 void drawBitmapExplorer(App& A, Machine& machine);

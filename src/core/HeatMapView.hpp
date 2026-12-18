@@ -199,7 +199,8 @@ void glowImage(const HeatCell* cells, int w, int h, std::vector<uint32_t>& out, 
 // que le canevas ait à peu près le rapport largeur/hauteur de la vue : rien n'est
 // écrasé dans un coin, quelle que soit la mémoire (14 Mio de Falcon, 64 Mio de TT).
 // Toutes les tuiles de RAM d'1 Mio ont la même hauteur (largeur de ligne de l'option) ;
-// une tuile de TT-RAM de k Mio est k fois plus large, à la même hauteur ; la tuile des
+// une tuile de TT-RAM de k Mio est k fois plus large, à la même hauteur, et la ST-RAM est
+// alors groupée en tuiles de k Mio de la même largeur (TT 10 Mo + 64 Mo) ; la tuile des
 // périphériques prend sa propre largeur de ligne pour approcher cette hauteur.
 // Au-dessus de chaque étagère, une bande d'en-tête (gapY) reçoit les titres.
 inline bool registerRegion(Region region) { return region == Region::Io || region == Region::Ide; }

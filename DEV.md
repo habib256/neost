@@ -695,7 +695,8 @@ la même cellule), TT-RAM ou Fast RAM du Falcon 68040, ROM TOS, cartouche et E/S
 (`$FF8000`, plus le port IDE du Falcon à `$F00000`). La vue range la mémoire en
 **grille de tuiles** (`hv::makeLayout`) : une tuile par bloc de 1 Mio de ST-RAM, une par
 bloc de TT-RAM (1 Mio, ou k Mio sur k lignes de large au-delà de 16 Mio : au plus 16
-tuiles), puis la tuile ROM / cartouche / E/S, dont la largeur de ligne propre approche la
+tuiles ; la ST-RAM est alors groupée par blocs de k Mio aussi, de même largeur, un bloc
+partiel étant moins haut, et montrée si l'un de ses Mio l'est), puis la tuile ROM / cartouche / E/S, dont la largeur de ligne propre approche la
 hauteur d'une tuile d'1 Mio. Les tuiles se suivent par adresse, de gauche à droite puis
 d'étagère en étagère dans le sens de l'axe ; le nombre d'étagères est celui qui donne la
 plus grande échelle isotrope dans la forme de la vue (rangées à nouveau quand la fenêtre
@@ -751,8 +752,12 @@ ou `App::gotoDisasmReq` ; la vue mémoire (`drawHexViewer`, toute adresse CPU lu
 `Bus::peekMapped8`, E/S « -- ») et le débogueur (« Follow PC » pour revenir) les
 consomment et s'ouvrent si besoin.
 
-**Surveillance.** « Watchpoint on this word » et « Watch the range » (menu
-contextuel), et les boutons R / W / RW / Off de l'inspecteur, posent un
+**Surveillance.** Le menu contextuel d'une cellule propose les entrées du clic droit
+du débogueur (`breakMenu` : « Break on execute », « Break on read / write / read or
+write » du mot, « Add to Watch ») ; celui d'une plage, son sous-menu « The range »
+(mêmes types sur toute la plage, « Add to Watch »). Comme les boutons R / W / RW / Off
+de l'inspecteur (`heatSetWatch`), tout passe par la **liste unique** `App::breaks`
+(désactivation, compteur, laisser passer N, condition, raison de l'arrêt), qui arme un
 **watchpoint de plage** du débogueur (`Cpu68k::setWatchRange`, liste `WatchRanges`
 du patch Moira, `extern/moira/NEOST_VENDOR.md`) : lecture, écriture ou les deux,
 taille quelconque, une comparaison d'intervalle par accès, arrêt après l'instruction
@@ -773,7 +778,10 @@ Débogueur arrêté (pause, pas, point d'arrêt, watchpoint) : la boucle du GUI 
 l'instruction en attente de retraite (`heatFlush`), une seule fois.
 
 **Clavier.** Les autres fenêtres du débogueur ne retiennent une touche que pendant une
-saisie (`WantCaptureKeyboard`, consulté par `onKey`). La carte décide **par touche, dans
+saisie (`WantCaptureKeyboard`, consulté par `onKey`), et un champ n'entre en saisie que
+cliqué : hors saisie, la boucle annule le saut de Tab vers le premier champ de la fenêtre au
+premier plan (`NavMoveRequestCancel` après `NewFrame`, `AppLoop.cpp`), sans quoi Watch,
+inspecteur ou configuration gardaient ensuite le clavier (parcours `watch-keyboard`). La carte décide **par touche, dans
 `onKey`**, au moment où elle arrive (`heatMapClaimsKey`) : pointeur sur la carte → C,
 flèches (Alt+←/→ compris), + / =, −, Home, Échap, Entrée sont à elle ; Ctrl+G est à
 elle si la fenêtre est survolée ou focalisée ; Échap ferme un menu ouvert de la

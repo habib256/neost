@@ -26,6 +26,9 @@
 #include "core/BeamPos.hpp"
 #include "core/VideoWriteLog.hpp"
 
+class Machine;
+namespace neost::breaklist { class List; }
+
 namespace neost::beaminspect {
 
 // Tampon de l'image ↔ grille du faisceau, telle que NeoST TRACE l'image : la colonne x
@@ -86,5 +89,20 @@ Target nextLine(const BeamPosition& now);    // début de la ligne suivante
 Target nextFrame(const BeamPosition& now);   // même point, trame suivante
 Target nextVbl(const BeamPosition& now);     // début de la trame suivante
 bool   reached(const BeamPosition& now, const Target& t);
+
+// Course vers un point du faisceau, machine à l'arrêt, par pas d'instruction qui
+// respectent les points d'arrêt comme l'exécution continue (Machine::stepInstruction
+// avec honourBreakpoints) : chaque arrêt du CPU passe par la liste unique (`list`,
+// core/BreakList : condition des lectures et écritures, laisser passer N, compteur,
+// raison) et repart aussitôt s'il est à laisser passer ; un point d'arrêt du DSP arrête.
+// Avant la PREMIÈRE tranche, l'appelant fait cpu.clearBreakpointHit() comme « Continue »
+// (passage unique sur le point d'arrêt où la machine est arrêtée).
+struct RunStop {
+    enum class Why { None, Reached, Parked, Breakpoint, DspBreakpoint };
+    Why         why = Why::None;   // None : budget épuisé, la course continue à la tranche suivante
+    std::string reason;            // raison de la liste (bandeau du débogueur), si connue
+};
+RunStop runToward(Machine& m, breaklist::List& list, const Target& t, int budget, int addressDigits);
+const char* runStopName(RunStop::Why w);
 
 }  // namespace neost::beaminspect

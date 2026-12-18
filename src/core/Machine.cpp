@@ -1520,13 +1520,15 @@ void Machine::finalizeFrame_() {
 // l'ordonnanceur EN LOCKSTEP (sync() dispatche les événements au cycle pendant cpu.run) —
 // pas de finalisation prématurée ni de dérive d'horloge. Si le pas franchit frameEnd_, la
 // trame est finalisée ; la prochaine amorcera une trame neuve.
-void Machine::stepInstruction() {
+void Machine::stepInstruction(bool honourBreakpoints) {
     // Instruction garée : le pas-à-pas commencerait une AUTRE instruction au milieu de
     // celle-ci. Refusé ; runFrame la termine.
     if (parkedInInstruction()) return;
     if (!frameInProgress_) beginFrame_();
-    cpu.clearBreakpointHit();
-    cpu.skipBreakpointOnce();   // un pas exécute TOUJOURS l'instruction courante, BP ou non
+    if (!honourBreakpoints) {
+        cpu.clearBreakpointHit();
+        cpu.skipBreakpointOnce();   // un pas exécute TOUJOURS l'instruction courante, BP ou non
+    }
     // sync() n'avance QUE l'horloge — il faut dispatcher les événements échus ici,
     // comme la boucle de runFrame, sinon le pas-à-pas ne sert JAMAIS HBL/VBL/timers
     // (aucune IRQ) et tout se déverse d'un coup à la finalisation de trame —
