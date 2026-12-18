@@ -831,7 +831,25 @@ static void beginDraw(App& A, Frame& F) {
         screen.update(painted, width, height);
         neost::displayScale(machine.shifter, screen.sx, screen.sy);
     } else {
-        screen.update(machine.shifter.pixels(), machine.shifter.width(), machine.shifter.height());
+        // Arrêt du débogueur en milieu de trame (pas à pas, point d'arrêt) : beginFrame a
+        // rempli le tampon du fond de bordure, et seules les lignes déjà passées sous le
+        // faisceau sont retracées. On montre ces lignes par-dessus la dernière trame
+        // complète, gardée tant que le débogueur est ouvert, au lieu d'un écran uni.
+        static std::vector<uint32_t> last, shown;
+        static uint64_t lastFrames = ~uint64_t(0);
+        const uint32_t* px = machine.shifter.pixels();
+        const int w = machine.shifter.width(), h = machine.shifter.height();
+        const std::size_t n = std::size_t(std::max(w, 0)) * std::size_t(std::max(h, 0));
+        const neost::BeamPosition beam = machine.beamPosition();
+        if (A.showDbg && !machine.frameInProgress() && (beam.frames != lastFrames || last.size() != n)) {
+            last.assign(px, px + n);
+            lastFrames = beam.frames;
+        }
+        if (A.dbgPaused && machine.frameInProgress() && last.size() == n
+            && (shown.resize(n), neost::composeInProgress(px, last.data(), w, h, beam.drawnRows, shown.data())))
+            px = shown.data();
+        if (!A.showDbg && !last.empty()) { last.clear(); last.shrink_to_fit(); lastFrames = ~uint64_t(0); }
+        screen.update(px, w, h);
         neost::displayScale(machine.shifter, screen.sx, screen.sy);
     }
 

@@ -4,6 +4,7 @@
 #include "core/Machine.hpp"
 #include "gui/DebuggerKeys.hpp"
 
+#include <algorithm>
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
@@ -91,6 +92,21 @@ void testMachineBeam() {
         const neost::BeamPosition after = m->beamPosition();
         check(exact, "pas a pas : ligne x 512 + cycle = horloge - debut de trame");
         check(after.line > 0, "le faisceau a avance de quelques lignes");
+        check(b.drawnRows == -1, "trame finie : tout le tampon est a jour");
+        // Lignes actives décodées à la fin de leur Display-Enable : au plus celles que le
+        // faisceau a dépassées depuis la première ligne affichée.
+        const int passed = std::max(0, after.line - after.firstDisplayLine + (after.cycle >= after.deEnd ? 1 : 0));
+        if (after.drawnRows != m->shifter.activeTop() + passed)
+            std::fprintf(stderr, "[debugger] drawnRows=%d activeTop=%d line=%d cycle=%d\n", after.drawnRows,
+                         m->shifter.activeTop(), after.line, after.cycle);
+        check(after.drawnRows == m->shifter.activeTop() + passed,
+              "lignes tracees = bordure haute + lignes affichees que le faisceau a passees");
+        // Composition : lignes tracées de la trame en cours, le reste de la précédente.
+        const uint32_t cur[6] = {1, 1, 2, 2, 3, 3}, last[6] = {7, 7, 8, 8, 9, 9};
+        uint32_t out[6] = {};
+        check(neost::composeInProgress(cur, last, 2, 3, 1, out) && out[0] == 1 && out[1] == 1 && out[2] == 8 && out[5] == 9,
+              "composition : une ligne de la trame en cours, deux de la precedente");
+        check(!neost::composeInProgress(cur, last, 2, 3, -1, out), "trame finie : pas de composition");
     }
     {
         auto m = std::make_unique<Machine>(4u << 20, CpuCore::Moira, MachineType::Falcon);

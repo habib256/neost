@@ -21,6 +21,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #pragma once
+#include <cstddef>
 #include <cstdint>
 
 namespace neost {
@@ -35,7 +36,24 @@ struct BeamPosition {
     int      firstDisplayLine = 0, displayLines = 0;   // fenêtre verticale nominale
     int      deStart = 0, deEnd = 0;                    // fenêtre horizontale nominale (cycles)
     uint64_t frames = 0;         // trames finies depuis la création de la machine (hors état)
+    // Trame en cours (ST, STE, Mega) : lignes [0, drawnRows) du tampon de l'écran
+    // (Shifter::pixels) déjà tracées pour cette trame ; au-dessous, le fond posé par
+    // Shifter::beginFrame en attendant le faisceau. -1 : trame finie, ou sans objet (TT, Falcon).
+    int      drawnRows = -1;
 };
+
+// Image à montrer à l'arrêt en milieu de trame : les lignes déjà tracées de la trame en
+// cours par-dessus la dernière trame complète, au lieu du fond uni de beginFrame.
+// `last` : dernière trame complète, mêmes dimensions ; rien n'est composé sinon.
+inline bool composeInProgress(const uint32_t* current, const uint32_t* last, int width, int height,
+                              int drawnRows, uint32_t* out) {
+    if (!current || !last || width <= 0 || height <= 0 || drawnRows < 0 || drawnRows >= height) return false;
+    const std::size_t split = std::size_t(drawnRows) * std::size_t(width);
+    const std::size_t total = std::size_t(height) * std::size_t(width);
+    for (std::size_t i = 0; i < split; ++i) out[i] = current[i];
+    for (std::size_t i = split; i < total; ++i) out[i] = last[i];
+    return true;
+}
 
 enum class BeamZone { Display, Horizontal, Vertical, Unknown };
 

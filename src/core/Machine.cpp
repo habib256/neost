@@ -1479,6 +1479,9 @@ neost::BeamPosition Machine::beamPosition() const {
     b.cycle = int(fc % cpl_);
     b.deStart = g.lineStartCycle;
     b.deEnd = g.lineEndCycle;
+    // Lignes actives décodées (RENDER, fin de Display-Enable) sous la bordure haute.
+    if (frameInProgress_ && !shifter.hasNativeFrame())
+        b.drawnRows = std::max(0, shifter.activeTop() + renderLine_);
     return b;
 }
 
