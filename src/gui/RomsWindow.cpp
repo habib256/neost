@@ -10,6 +10,7 @@
 #include "gui/ConfigWindow.hpp"
 #include "gui/InfoWindows.hpp"
 #include "gui/Theme.hpp"
+#include "gui/TosInstall.hpp"
 #include "gui/UiCommon.hpp"
 #include "util/RomProbe.hpp"
 
@@ -20,8 +21,16 @@ namespace {
 struct Scan { bool done = false; std::string dir; std::vector<RomImage> roms; bool keyboard = false; };
 Scan g_scan;
 
-void rescan(const std::string& dir) {
+// Le dossier roms/ livré (ou celui du dépôt) et celui de l'utilisateur, où vont les TOS déposés
+// sur la fenêtre (TosInstall).
+void rescan(const std::string& dir, const std::string& user) {
     g_scan = {true, dir, scanRoms(dir), false};
+    if (!user.empty() && user != dir) {
+        std::error_code ec;
+        const bool same = fs::equivalent(dir, user, ec);
+        if (!same)
+            for (RomImage& r : scanRoms(user)) g_scan.roms.push_back(std::move(r));
+    }
     for (const char* name : {"ikbd.rom", "IKBD.ROM"}) {
         std::error_code ec;
         if (fs::exists(fs::path(dir) / name, ec)) g_scan.keyboard = true;
@@ -80,7 +89,8 @@ void drawRomsWindow(App& A, ConfigUi& ui) {
     ImGui::SetNextWindowSize(ImVec2(780, 700), ImGuiCond_FirstUseEver);
     centerOnce();
     if (!ImGui::Begin(kRomsWindowTitle, &A.showRoms)) { ImGui::End(); return; }
-    if (!g_scan.done || g_scan.dir != ui.romsDir) rescan(ui.romsDir);
+    const std::string user = userRomsDir(A);
+    if (!g_scan.done || g_scan.dir != ui.romsDir) rescan(ui.romsDir, user);
     const theme::Palette& p = theme::palette();
     const Config& cfg = *ui.cfg;
 
@@ -89,9 +99,10 @@ void drawRomsWindow(App& A, ConfigUi& ui) {
         damaged += r.verdict == RomVerdict::WrongSize;
         atari += !r.tos.emuTos && r.verdict != RomVerdict::Unreadable;
     }
-    theme::dimWrapped("NeoST starts with EmuTOS, a free TOS, and needs nothing else. To use Atari's own TOS, put your "
-                      "dumps in %s/ and rescan. NeoST supplies none.", ui.romsDir.c_str());
-    if (ImGui::Button(ICON_FA_REDO " Rescan")) rescan(ui.romsDir);
+    theme::dimWrapped("NeoST starts with EmuTOS, a free TOS, and needs nothing else. To use Atari's own TOS, drop "
+                      "your image on the NeoST window: it is recognised, kept in %s/ and offered to the models that "
+                      "accept it. NeoST supplies none.", user.c_str());
+    if (ImGui::Button(ICON_FA_REDO " Rescan")) rescan(ui.romsDir, user);
     ImGui::SameLine();
     ImGui::TextDisabled("%d images, %d from Atari", int(g_scan.roms.size()), atari);
     if (damaged) { ImGui::SameLine(); ImGui::TextColored(p.danger, ICON_FA_WARNING " %d damaged", damaged); }

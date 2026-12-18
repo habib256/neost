@@ -427,6 +427,15 @@ CASES = {
                         + click("Floppy drive sound") + click("Configuration>MAME##drivesoundset")
                         + ["wait 4", "shot {shots}/drive-sound-set"] + click("Configuration>Steem SSE##drivesoundset"),
                         ["[DriveSound] set mame loaded", "[DriveSound] set steem loaded"], []),
+    # TOS déposé sur la fenêtre (ici EmuTOS 192 Ko au dernier octet changé, par Ctrl+Alt+O) : reconnu, rangé dans le roms/ de
+    # l'utilisateur (dossier temporaire du harnais), puis proposé au ST ; le clic redémarre en ST.
+    # Déposé une seconde fois : déjà rangé, pas de copie.
+    "tos-install": (["wait 30", "key ctrl+alt+o", "wait 10", "state tos-offer", "shot {shots}/tos-install"]
+                    + click("Install a TOS>Not now") + ["key ctrl+alt+o", "wait 10"]
+                    + click("Install a TOS>ST") + ["wait 30"],
+                    ["[tos] dropped opened_a.img: EmuTOS 192 KB UK, unlisted checksum, copied to ",
+                     "[tos] dropped opened_a.img: EmuTOS 192 KB UK, unlisted checksum, already in ",
+                     "neost-harness/roms/opened_a.img on st", "live reconfigure"], ["apply refused"]),
     # Bandes Spectrum 512 : la palette change à chaque ligne, l'éditeur prévient.
     # Puis à l'arrêt, un trait : l'écran le montre avec la palette de chaque colonne (rasters).
     "paint-raster": (["key ctrl+alt+o", "wait 400"] + palette("open paint editor") + ["wait 20", "state paint-raster"]
@@ -443,7 +452,7 @@ CASE_ROM = {name: "roms/etos192uk.img" for name in ("wakestate-st", "wakestate-w
                                                     "debugger-dwarf")}
 CASE_ENV = {"wakestate-ws1": {"NEOST_WS": "1"}}
 # Disquette ouverte par Ctrl+Alt+O (disks/etalons/), cuddly_demos.msa sinon.
-CASE_DISK = {"net-disk-decline": "../sting_ethernec.st", "net-disk-plug": "../sting_ethernec.st",
+CASE_DISK = {"tos-install": "../../roms/etos192uk.img", "net-disk-decline": "../sting_ethernec.st", "net-disk-plug": "../sting_ethernec.st",
              "net-disk-port-taken": "../sting_ethernec.st", "paint-raster": "spec512_bands.st", "paint-ste-scroll": "scroll_336.st", "paint-overscan": "overscan_top.st"}
 # Configuration lue au lieu de --no-config (le modèle par défaut est le ST, même sous EmuTOS 256 Ko).
 CASE_CFG = {"net-disk-port-taken": f"machine=st\nuiVersion=5\ncart={ROOT / 'disks' / 'etalons' / 'selftest_cart.bin'}\n",
@@ -578,6 +587,11 @@ def run(gui, name, commands, expected, forbidden):
         if name == "saved-game-setup":
             (Path(tmp) / "neost").mkdir()
             (Path(tmp) / "neost" / "neost.cfg").write_text('library_boot="' + str(disk).replace("\\", "\\\\") + '" "roms/etos256uk.img"\n')
+        if name == "tos-install":
+            # Une image absente des dossiers roms/ : EmuTOS dont le dernier octet de remplissage change.
+            data = bytearray(disk.read_bytes())
+            data[-1] ^= 0x01
+            disk.write_bytes(bytes(data))
         if name == "paint-import":
             disk = ROOT / "neostmegademo/pilot.png"  # réponse au sélecteur d’images
         if name == "paint-spectrum":

@@ -932,9 +932,11 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   des descripteurs après chargement. Étudier le vecteur 8 pour les appels interdits et le pilote disque NF_SCSIDRV.
 - **Exemples par chaîne d'outils** · P3 ⭘ — vasm, gcc-m68k et rmac/rln : un projet minimal et une commande qui
   assemble, lance NeoST, s'arrête sur un symbole et lit une variable.
-- **Installer son TOS sans chercher** · P3 ⭘ *(proposé)* — les paquets livrent EmuTOS et aucun TOS d'Atari, sous droits :
-  « TOS intégré » ne sera pas annoncé. Guider plutôt l'utilisateur qui a son image : la déposer sur la fenêtre, la
-  reconnaître par son empreinte, la ranger dans `roms/` et proposer les modèles qui l'acceptent.
+- **Installer son TOS sans chercher : restes** · P3 ◐ — le dépôt sur la fenêtre reconnaît, range et propose
+  (0.7.9, `gui/TosInstall`). Restent : le sélecteur de ROM de la configuration et `pickTosForMachine` ne
+  parcourent que le `roms/` livré, pas celui de l'utilisateur (la fenêtre ROMs, si) ; le même geste sur
+  la page web, libretro et Android ; un TOS en `.rom` ou `.bin` d'une autre taille que celles d'une ROM
+  reste refusé. « TOS intégré » ne sera pas annoncé.
 - **Vidéo courte pour les annonces** · P3 ⭘ *(proposé)* — vingt secondes d'une démo STE ou Falcon difficile et du MIDI,
   produites par une commande reproductible. Vérifier d'abord l'autorisation des auteurs de la démo montrée.
 - **Retours de la scène démo** · P2 ⏸ auteur — l'avis technique qui compte sur ST et Falcon vient des codeurs bas niveau :

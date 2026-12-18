@@ -2774,6 +2774,11 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
 - **Explorateur de bitmaps** (2026-11-12, débogueur, `core/BitmapView`) : RAM en 1/2/4 plans, palette
   courante ou gris, zoom ×1-×8, suit l'écran (base vidéo, résolution, largeur STE) ; lecture sans effet de bord.
   Sur Falcon (2026-12-04), suit le VIDEL : 1/2/4/8 plans ou 16 bits RGB565, pas LWD + LOF, palette STE ou Falcon.
+- **TOS déposé sur la fenêtre** (2026-12-19, `gui/TosInstall`, `core/FirmwareCatalog::planRomInstall`) :
+  reconnu par son empreinte (somme connue de MAME, taille attendue), copié en `.img` dans le `roms/` du
+  dossier de configuration de l'utilisateur (suffixe si le nom est pris, pas de doublon), fenêtre « Install a
+  TOS » avec les modèles qui l'acceptent (`machinesForTos`) ; image abîmée refusée. La fenêtre ROMs parcourt
+  aussi ce dossier.
 - **Éditeur de dessin** (2026-12-18, *Tools › Paint editor*, `core/PaintModel`, `gui/PaintEditor`) : dessine
   dans la RAM d'un ST, Mega ST, STE, Mega STE, TT ou Falcon, en 1, 2, 4 ou 8 plans et en vrai-couleur
   (Falcon). Crayon et gomme (1 à 8 pixels), ligne,

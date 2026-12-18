@@ -76,6 +76,13 @@ Bureau :
   (aperçu natif) ; une ligne que la trame ne montre pas telle quelle (mode « smear » du TT,
   pixels doublés) attend la reprise, et la fenêtre le dit. L'import et l'export Degas ou
   NEOchrome restent au ST et au STE (palette du Shifter).
+- **Installer son TOS sans chercher** (19 décembre 2026). Une image TOS déposée sur la
+  fenêtre (ou ouverte par Ctrl+Alt+O) est reconnue par son empreinte (somme connue, taille
+  attendue), rangée dans le dossier `roms/` du dossier de configuration de l'utilisateur
+  (jamais le paquet ni le dépôt), puis la fenêtre « Install a TOS » propose les modèles qui
+  l'acceptent ; un clic redémarre sur l'un d'eux. Une image abîmée est refusée avec sa
+  raison ; une image déjà rangée n'est pas copiée deux fois. La fenêtre ROMs liste aussi ce
+  dossier. Auparavant, un TOS déposé remplaçait la ROM et redémarrait aussitôt.
 - **Bruits du lecteur au choix : Steem SSE ou MAME** (19 décembre 2026). Configuration ›
   Sound › Drive sounds : les échantillons de Steem SSE (vrai lecteur Epson SMD-480L, par
   Stefan jL, défaut) ou ceux du lecteur 3"½ de MAME (CC0 1.0, `samples/floppy` @

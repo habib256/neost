@@ -37,4 +37,20 @@ std::vector<RomImage> scanRoms(const std::string& dir);          // triées : ve
 std::string           romLabel(const RomImage& r);               // « TOS 1.62 France », « EmuTOS 256 KB UK »
 std::string           romMachines(const TosInfo& t);             // « ST, Mega ST »
 
+// Modèles qui font tourner ce TOS (tosRunsMachine), dans l'ordre ST, STE, Mega STE, TT, Falcon.
+std::vector<MachineType> machinesForTos(const TosInfo& t);
+
+// Image TOS déposée sur la fenêtre du bureau : la ranger dans le dossier roms/ de l'utilisateur
+// (`userRomsDir`, jamais le paquet ni le dépôt). Refus d'une image abîmée ou illisible ; rien à
+// copier si une image de même somme et de même taille est déjà dans `present` (cible : elle) ;
+// sinon copie sous son nom, extension .img (celle que scanRoms lit), suffixée « -2 », « -3 »…
+// si ce nom est pris dans le dossier par une autre image.
+struct RomInstall {
+    bool ok = false;          // l'image est un TOS utilisable
+    bool copy = false;        // à copier vers `target`
+    std::string target;       // chemin de l'image à utiliser
+    std::string why;          // refus, en anglais (interface)
+};
+RomInstall planRomInstall(const RomImage& dropped, const std::vector<RomImage>& present, const std::string& userRomsDir);
+
 }  // namespace neost

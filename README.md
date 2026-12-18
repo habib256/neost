@@ -128,8 +128,10 @@ NeoST boots **[EmuTOS](https://emutos.sourceforge.io/)** (GPL) out of the box, a
 packages and the web page carry nothing else: **no Atari TOS and no commercial game ships
 with NeoST**. Bring your own TOS dump if you own one — TOS 1.02 to 2.06 on the ST family,
 3.06 on the TT030, 4.02 and 4.04 on the Falcon030 — and NeoST picks the machine profile
-that fits the ROM. A model chosen in the toolbar uses its original TOS if it is in
-`roms/`, otherwise the EmuTOS of the right size.
+that fits the ROM. To install it, drop the image on the NeoST window: it is recognised by
+its checksum, kept in the `roms/` folder of your configuration folder (`~/.config/neost/roms`,
+`%APPDATA%\neost\roms`), and NeoST offers the models that accept it. A model chosen in the
+toolbar uses its original TOS if it is in `roms/`, otherwise the EmuTOS of the right size.
 
 The keyboard has its own processor and ROM. NeoST imitates it by default; with a dump of
 that 4 KB ROM in `roms/ikbd.rom`, *Machine → Emulation levels*

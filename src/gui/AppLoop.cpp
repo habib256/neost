@@ -68,6 +68,7 @@
 #include "gui/CrtUi.hpp"          // presets et réglages des effets CRT
 #include "gui/DebugWindows.hpp"   // hexa, CPU, joystick, débogueur
 #include "gui/NetDiskNotice.hpp"
+#include "gui/TosInstall.hpp"
 #include "gui/PaintEditor.hpp"
 #include "gui/PaintFiles.hpp"
 #include "gui/DockLayout.hpp"     // ancrage + taille de la fenêtre hôte
@@ -2478,6 +2479,7 @@ static void drawSideWindows(App& A, Frame& F) {
     if (A.showBitmap) drawBitmapExplorer(A, machine);
     if (A.showPaint) drawPaintEditor(A, machine);   // fermée : rien ne tourne
     drawNetDiskNotice(A, machine, cfgUi);           // disquette au pilote EtherNEC, carte absente
+    drawTosInstall(A, cfgUi);                       // TOS déposé : rangé, modèles proposés
     if (A.showChips) drawChipsWindow(A, machine);
     drawHeatMapWindow(A, machine);       // rend la main aussitôt si fermée (cf. heatMapWindowSync)
     if (A.showCrt) {                     // fenêtre de réglages CRT
@@ -3351,10 +3353,10 @@ static void handleDrops(App& A, Frame& F) {
                 const bool romSize = neost::romprobe::tosRomSize(sz);   // règle partagée, testée
                 const std::uintmax_t fsz = fs::file_size(d, ec);
                 if (tosHdr && romSize) {
-                    cfg.rom = d; saveConfig(A, exeDir, cfg, &machine); reqRebuild = true;
-                    // La fenêtre Configuration ressème ses champs « en attente » : sans
-                    // ça, « Apply and restart » remettait l'ANCIENNE ROM par-dessus.
-                    A.cfgUiResync = true;
+                    // Reconnue par son empreinte, rangée dans le roms/ de l'utilisateur ; la
+                    // fenêtre « Install a TOS » propose les modèles qui l'acceptent (TosInstall).
+                    // Rien ne redémarre sans clic.
+                    installDroppedTos(A, d);
                 } else if (tosHdr) {
                     A.stateMsg = "Looks like a TOS image but its size (" + std::to_string(sz)
                                + " bytes) is not a ROM size: not mounted ("

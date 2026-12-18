@@ -111,6 +111,8 @@ src/
     Theme.{hpp,cpp}         Couleurs, accents, échelle et briques communes (pastille, voyant, infobulle).
     Panels.{hpp,cpp}        Liste unique des fenêtres : menu Window, palette de commandes, dispositions.
     InfoWindows.hpp         Fenêtres ROMs, Emulation levels, Thank you, About, raccourcis ; palette.
+    TosInstall.cpp          TOS déposé : core/FirmwareCatalog::planRomInstall, copie dans le roms/ du
+                            dossier de configuration (cfgpath::userConfigDir), modèles proposés.
                             (RomsWindow.cpp, LevelsWindow.cpp, HelpWindows.cpp, Credits.hpp) ; accueil et
                             journal des messages (WelcomeWindow.cpp, MessagesWindow.cpp) ; frise du retour
                             arrière (RewindWindow.cpp, sur core/Rewind).
