@@ -58,6 +58,24 @@ std::string toGuest(const std::string& text) {
 }
 }
 
+// Messages des invités de la Workstation qui inquiètent sans signaler d'erreur. Le texte
+// exact est cherché : toute autre ligne, même voisine, passe sans commentaire.
+//   · EmuTOS 1.4 cherche NF_CONFIG, propre à ARAnyM, que NeoST ne fournit pas ;
+//   · FreeMiNT 816d5f70 cherche BOOTSTRAP (ARAnyM : noyau passé par l'hôte), idem ;
+//   · fVDI 57454496 (paquet 020, sans FreeType) ignore le dossier de polices de FVDI.SYS ;
+//   · mintara.prg démarre sans protection mémoire (docs/WORKSTATION.md, profil).
+const char* NatFeats::expectedNote(const std::string& text) {
+    static constexpr struct { const char* text; const char* note; } kExpected[] = {
+        {"NF_CONFIG not available", "EmuTOS looks for an ARAnyM feature that NeoST does not need"},
+        {"BOOTSTRAP natfeat not available", "FreeMiNT looks for an ARAnyM boot feature that NeoST does not need"},
+        {"Font directory specified without FreeType support!", "this fVDI build uses its built-in fonts"},
+        {"PMMU is requested but not present", "this FreeMiNT kernel runs without memory protection"},
+    };
+    for (const auto& e : kExpected)
+        if (text.find(e.text) != std::string::npos) return e.note;
+    return nullptr;
+}
+
 NatFeats::NatFeats(Bus& b, Cpu68k& c) : bus(b), cpu(c) { cpu.setNatFeats(this); }
 NatFeats::~NatFeats() { cpu.setNatFeats(nullptr); }
 NfVdiActivity NatFeats::vdiActivity() const { return vdi ? vdi->activity() : NfVdiActivity{}; }
@@ -206,6 +224,18 @@ int32_t NatFeats::dispatch(bool lookup, bool super, uint32_t cycles, NfArgs& a) 
         std::string s;
         if (sub || !readString(a, a[0], s, 65536)) return -1;
         std::fwrite(s.data(), 1, s.size(), stderr);
+        // Avertissements attendus des invités de la Workstation : une ligne d'explication sous
+        // la leur, le texte de l'invité intact (cf. expectedNote). EmuTOS et le noyau écrivent
+        // caractère par caractère : la ligne se reconstitue ici, bornée.
+        for (char c : s) {
+            if (c != '\n') {
+                if (stderrLine.size() < 256) stderrLine += c;
+                continue;
+            }
+            if (const char* note = expectedNote(stderrLine))
+                std::fprintf(stderr, "[natfeats] (expected on this profile: %s)\n", note);
+            stderrLine.clear();
+        }
         std::fflush(stderr);
         return int32_t(s.size());
     }

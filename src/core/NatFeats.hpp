@@ -48,6 +48,8 @@ private:
     enum class Clip { Closed, Read, Write };
     Clip clip = Clip::Closed;
     std::string buffer;
+    std::string stderrLine;                       // ligne en cours de NF_STDERR (cf. expectedNote)
+    static const char* expectedNote(const std::string& text);
     int32_t clipboard(unsigned, NfArgs&);
     int32_t ethernet(unsigned, NfArgs&);
     bool transfer(uint32_t, void*, size_t, bool, bool);
