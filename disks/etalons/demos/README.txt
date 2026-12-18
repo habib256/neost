@@ -45,7 +45,7 @@ Reset après l'intro, flèches pour choisir un écran, Help pour le lancer. Plei
 
 NeoST Megademo (2026), ajoutée le 2026-12-16, illustrations refaites le 2026-12-18 (48 couleurs
 par ligne ; planètes à anneau et clavier du 1040 ST retouchés) : construite par neostmegademo/build.sh, sources au même endroit.
-40c6b0e0744941345bb5fb421453efd1b14c0c5afe1d3b211ce19b0c98ca6d99.
+fa8fe72f6432c27df3b96d29bdd1ea1ceccc067a6fa09cb6708c0f8125c142e7.
 Dix minutes vingt, puis boucle ; Espace revient au bureau. Elle lit ses images sur des pistes fixes :
 garder l'image entière, ne pas recopier les fichiers.
 

@@ -66,6 +66,10 @@ Cœur libretro :
 
 NeoST Megademo et Spectrum 512 :
 
+- **Sortie des remerciements : plus de reste du bandeau.** Cet écran ouvre la bordure du bas et
+  montre 47 lignes de plus ; les volets n'en fermaient que 200, et le bas du bandeau « NeoST »
+  restait affiché pendant la lecture de l'image suivante. Ces lignes se ferment maintenant
+  d'abord (`Volets`, `neostmegademo/Spectrum.s`).
 - **Planètes à anneau et clavier du 1040 ST retouchés** (`neostmegademo/retouche.py`). Dans le
   portrait du titre et « NeoST en orbite », l'anneau passait devant la planète sur tout son
   tour : planète et anneau sont repeints par le calcul, moitié arrière cachée, ombres portées.

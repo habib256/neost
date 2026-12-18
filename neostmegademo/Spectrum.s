@@ -244,7 +244,7 @@ Volets
     and.l #65535,d0
     divu #3,d0
     cmp.w #100,d0
-    bhs .fin
+    bhs .bas
     moveq #0,d6
     bra.s .rangee
 .court
@@ -275,6 +275,26 @@ Volets
     rts
 .ferme
     st Rideau
+    rts
+.bas
+    ; Remerciements : la bordure du bas est ouverte et la page montre 47 lignes
+    ; de plus. Elles se ferment d'abord, douze par pas, avant les volets.
+    cmp.w #13524,Temps
+    blo .fin
+    cmp.w #17524,Temps
+    bhs .fin
+    cmp.w #104,d0
+    bhs .fin
+    sub.w #100,d0
+    mulu #12*160,d0
+    move.l face,a0
+    adda.l #32000,a0
+    adda.l d0,a0
+    moveq #0,d2
+    move.w #12*40-1,d1
+.sous
+    move.l d2,(a0)+
+    dbra d1,.sous
     rts
 Rayon
     move.w Attente,d0
