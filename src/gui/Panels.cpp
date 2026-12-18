@@ -44,6 +44,18 @@ const Panel kPanels[] = {
      "Registers and status of the processor", &App::showCpu},
     {"memory", ICON_FA_MEMORY, "Memory", "Developer", "Memory (hex)",
      "Hexadecimal view of the Atari's memory", &App::showHex},
+    {"memory2", ICON_FA_MEMORY, "Memory view 2", "Developer", "Memory 2",
+     "A second memory view, with its own address or followed expression", &App::showMem2},
+    {"memory3", ICON_FA_MEMORY, "Memory view 3", "Developer", "Memory 3",
+     "A third memory view, with its own address or followed expression", &App::showMem3},
+    {"memory4", ICON_FA_MEMORY, "Memory view 4", "Developer", "Memory 4",
+     "A fourth memory view, with its own address or followed expression", &App::showMem4},
+    {"disasm2", ICON_FA_BUG, "Disassembly view 2", "Developer", "Disassembly 2",
+     "A second disassembly, with its own address or followed expression", &App::showDasm2},
+    {"disasm3", ICON_FA_BUG, "Disassembly view 3", "Developer", "Disassembly 3",
+     "A third disassembly, with its own address or followed expression", &App::showDasm3},
+    {"disasm4", ICON_FA_BUG, "Disassembly view 4", "Developer", "Disassembly 4",
+     "A fourth disassembly, with its own address or followed expression", &App::showDasm4},
     {"bitmap", ICON_FA_PALETTE, "Bitmap explorer", "Developer", ICON_FA_PALETTE " Bitmap explorer",
      "Finds pictures in memory, in the Atari's bit planes", &App::showBitmap},
     {"paint", ICON_FA_BRUSH, "Paint editor", "Developer", kPaintWindowTitle,
@@ -106,6 +118,15 @@ lay::Snapshot captureLayout(App& A) {
         g.SettingsDirtyTimer = dirty;
     }
     for (const Panel& p : kPanels) if (A.*(p.open)) s.openPanels.emplace_back(p.id);
+    // Adresse et expression suivie de chaque vue supplémentaire ouverte.
+    for (int k = 0; k < 2; ++k)
+        for (int i = 0; i < App::kExtraViews; ++i) {
+            if (!(k ? A.dasmViewOpen(i) : A.memViewOpen(i))) continue;
+            const App::ExtraView& v = k ? A.dasmViews[std::size_t(i)] : A.memViews[std::size_t(i)];
+            char line[128];
+            std::snprintf(line, sizeof line, "%s%d %08X %s", k ? "disasm" : "memory", i + 2, v.addr, v.follow);
+            s.views.emplace_back(line);
+        }
     return s;
 }
 
@@ -183,8 +204,44 @@ void applyPendingLayout(App& A) {
     }
     for (const Panel& p : kPanels)
         A.*(p.open) = std::find(s.openPanels.begin(), s.openPanels.end(), p.id) != s.openPanels.end();
+    for (const std::string& line : s.views) {
+        char kind[16] = "";
+        int n = 0, used = 0;
+        unsigned addr = 0;
+        if (std::sscanf(line.c_str(), "%15[a-z]%d %x %n", kind, &n, &addr, &used) < 3 || n < 2 || n > App::kExtraViews + 1)
+            continue;
+        const bool dasm = !std::strcmp(kind, "disasm");
+        if (!dasm && std::strcmp(kind, "memory")) continue;
+        App::ExtraView& v = dasm ? A.dasmViews[std::size_t(n - 2)] : A.memViews[std::size_t(n - 2)];
+        v.addr = addr;
+        v.view.cursor = addr;
+        v.lastFollow = 0xFFFFFFFFu;
+        std::snprintf(v.follow, sizeof v.follow, "%s", used > 0 ? line.c_str() + used : "");
+        std::snprintf(v.addrBuf, sizeof v.addrBuf, "%X", addr);
+    }
     A.dockReset = false;
     A.dockBottomId = 0;   // l'arbre vient du texte : keepOffStScreen n'y touche pas
+}
+
+bool openExtraView(App& A, bool disasm) {
+    for (int i = 0; i < App::kExtraViews; ++i) {
+        bool& open = disasm ? A.dasmViewOpen(i) : A.memViewOpen(i);
+        if (open) continue;
+        App::ExtraView& v = disasm ? A.dasmViews[std::size_t(i)] : A.memViews[std::size_t(i)];
+        // Départ : là où regarde la vue principale.
+        v.addr = disasm ? A.dbgViewAddr : A.hexBase;
+        v.view.cursor = v.addr;
+        v.lastFollow = 0xFFFFFFFFu;
+        std::snprintf(v.addrBuf, sizeof v.addrBuf, "%X", v.addr);
+        char id[16];
+        std::snprintf(id, sizeof id, "%s%d", disasm ? "disasm" : "memory", i + 2);
+        showPanel(A, id);
+        std::fprintf(stderr, "[debugger] opened %s view %d at $%X\n", disasm ? "disassembly" : "memory", i + 2, v.addr);
+        return true;
+    }
+    A.stateMsg = disasm ? "All disassembly views are open" : "All memory views are open";
+    A.stateMsgFrames = 180;
+    return false;
 }
 
 void layoutMenuItems(App& A) {
@@ -246,6 +303,7 @@ void applyLayout(App& A, const char* id) {
     A.showRoms = A.showLevels = A.showShortcuts = A.showAbout = A.showThanks = false;
     A.showRewind = A.showStates = A.showMessages = A.showWelcome = false;
     A.showCodeWheel = false;
+    for (int i = 0; i < App::kExtraViews; ++i) A.memViewOpen(i) = A.dasmViewOpen(i) = false;
     if (studio) { A.cfgPage = kCfgMidi; showPanel(A, "config"); A.panelFocusTries = 5; }
     A.dockLayout = id;
     A.dockReset = A.dockOn;

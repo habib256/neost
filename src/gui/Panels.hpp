@@ -25,6 +25,9 @@ struct Panel {
 };
 const Panel* panels(std::size_t& count);
 const Panel* findPanel(const char* id);
+// « New memory view » / « New disassembly view » : ouvre la première vue supplémentaire
+// fermée (gui/DebugWindows.cpp), partie de l'adresse de la vue principale. Faux si toutes le sont.
+bool openExtraView(App& A, bool disasm);
 void         showPanel(App& A, const char* id);       // ouvre et met au premier plan
 void         applyPanelFocus(App& A);                 // après la soumission des fenêtres
 

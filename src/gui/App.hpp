@@ -389,6 +389,27 @@ struct App {
         std::string status;
         bool     statusError = false;
     } hexEdit;
+    // Vues supplémentaires du débogueur (gui/DebugWindows.cpp, « New memory view » et « New
+    // disassembly view ») : trois vues mémoire et trois listings indépendants. Chacune a son
+    // adresse, et peut suivre une expression réévaluée à chaque trame (« a7 », « [sp] »).
+    // Gardées par les dispositions (ligne « view= » de gui/UserLayouts) ; ni dans neost.cfg
+    // ni dans l'état de la machine.
+    struct ExtraView {
+        uint32_t addr = 0;
+        char follow[64] = "";              // vide : adresse fixe
+        char addrBuf[64] = "";
+        std::string error;
+        uint32_t lastFollow = 0xFFFFFFFFu; // dernière valeur suivie : le listing recentre s'il change
+        neost::dasmnav::View view;
+        neost::dasmnav::Memo memo;
+        float wheelRest = 0.0f;
+    };
+    static constexpr int kExtraViews = 3;
+    std::array<ExtraView, kExtraViews> memViews, dasmViews;
+    bool showMem2 = false, showMem3 = false, showMem4 = false;
+    bool showDasm2 = false, showDasm3 = false, showDasm4 = false;
+    bool& memViewOpen(int i) { return i == 0 ? showMem2 : i == 1 ? showMem3 : showMem4; }
+    bool& dasmViewOpen(int i) { return i == 0 ? showDasm2 : i == 1 ? showDasm3 : showDasm4; }
     // Désassembleur : suit le PC, ou montre le code autour de dbgViewAddr (la ligne choisie).
     bool     dbgFollowPc = true;
     uint32_t dbgViewAddr = 0;

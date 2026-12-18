@@ -1165,6 +1165,11 @@ static void drawMenuBar(App& A, Frame& F) {
             if (ImGui::MenuItem("Step frame", nullptr, false, A.dbgPaused)) A.dbgStepFrame = true;
             ImGui::Separator();
             for (const char* id : {"cpu", "memory", "bitmap", "paint", "chips", "beam", "heatmap"}) panel(id);
+            ImGui::Separator();
+            if (ImGui::MenuItem(ICON_FA_MEMORY " New memory view")) openExtraView(A, false);
+            theme::tooltip("Another memory window, with its own address or followed expression (a7, [sp]...)");
+            if (ImGui::MenuItem(ICON_FA_BUG " New disassembly view")) openExtraView(A, true);
+            theme::tooltip("Another disassembly window, with its own address or followed expression");
             ImGui::EndMenu();
         }
         if (ImGui::BeginMenu("Cheats")) {
@@ -2414,6 +2419,10 @@ static void drawSideWindows(App& A, Frame& F) {
 
     if (A.showHex)  drawHexViewer(A, machine.bus);
     if (A.showWatch) drawWatchWindow(A, machine);
+    for (int i = 0; i < App::kExtraViews; ++i) {
+        if (A.memViewOpen(i)) drawExtraMemoryView(A, machine, i);
+        if (A.dasmViewOpen(i)) drawExtraDisasmView(A, machine, i);
+    }
     if (A.showCpu)  drawCpuState(A, machine.cpu, reqReset);
     if (A.showJoy)  drawJoystickWindow(A, window, A.lastJoy0, A.lastJoy1);
     if (A.showPrinter) drawPrinterWindow(A, machine);
@@ -2454,6 +2463,8 @@ static std::vector<UiCommand> paletteCommands(App& A, Frame& F) {
             A.workstationGuestUp() && !A.ws.shutdown.active());
     add("Machine", "Quit NeoST", "", [&A] { A.requestQuit(); });
     add("Machine", "Back one second", "Ctrl+Alt+R", [&A] { A.rewindReq = true; }, A.rewind.count() > 0);
+    add("Developer", "New memory view", "", [&A] { openExtraView(A, false); });
+    add("Developer", "New disassembly view", "", [&A] { openExtraView(A, true); });
     add("Machine", "Save state", "Ctrl+Alt+F5", [&A] { saveQuickState(A, "State saved"); });
     add("Machine", "Load state", "Ctrl+Alt+F7", [&A] { loadQuickState(A, "State restored"); });
     for (int i = 1; i < kStateSlots; ++i) {

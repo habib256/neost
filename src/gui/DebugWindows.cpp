@@ -2065,3 +2065,184 @@ void drawWatchWindow(App& A, Machine& machine) {
         ImGui::TextDisabled("Type an address above, or right-click a line, an operand or a byte: Add to Watch.");
     ImGui::End();
 }
+
+// =============================================================================
+//  Vues supplémentaires : « Memory 2-4 » et « Disassembly 2-4 ». Chacune a son adresse
+//  (champ Address : une expression, appliquée par Entrée) et peut suivre une expression
+//  réévaluée à chaque trame (champ Follow : « a7 », « [sp] », « a0+$100 »). Lecture seule,
+//  sans effet de bord (Bus::peekMapped8, Cpu68k::disassemble) ; l'édition et l'assemblage
+//  restent dans la vue mémoire et le débogueur principaux.
+// =============================================================================
+namespace {
+
+// En-tête commun : adresse et expression suivie. Rend vrai si l'adresse vient d'être posée.
+bool extraViewHeader(App& A, Machine& m, App::ExtraView& V, bool disasm) {
+    const neost::dbgexpr::Context ctx = debugExprContext(A, m);
+    bool moved = false;
+    // Expression suivie : le champ d'adresse montre où elle pointe (sauf pendant la saisie).
+    if (V.follow[0] && ImGui::GetActiveID() != ImGui::GetID("##viewaddr"))
+        std::snprintf(V.addrBuf, sizeof V.addrBuf, "%X", V.addr);
+    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 9);
+    if (ImGui::InputTextWithHint("##viewaddr", "address", V.addrBuf, sizeof V.addrBuf,
+                                 ImGuiInputTextFlags_EnterReturnsTrue) && V.addrBuf[0]) {
+        uint32_t a = 0;
+        if (neost::dbgexpr::eval(V.addrBuf, ctx, a, &V.error)) {
+            V.addr = a & m.bus.addressMask();
+            V.follow[0] = '\0';
+            V.error.clear();
+            moved = true;
+            if (neost::log::verbose())
+                std::fprintf(stderr, "[debugger] %s view at $%X\n", disasm ? "disassembly" : "memory", V.addr);
+        }
+    }
+    if (ImGui::IsItemDeactivated()) ImGui::SetWindowFocus(nullptr);
+    theme::tooltip("An address, a symbol or an expression (a0+$10, [sp]); Enter moves the view there.");
+    ImGui::SameLine();
+    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 9);
+    ImGui::InputTextWithHint("##viewfollow", "follow (e.g. a7)", V.follow, sizeof V.follow);
+    if (ImGui::IsItemDeactivated()) ImGui::SetWindowFocus(nullptr);
+    theme::tooltip("An expression evaluated at every frame: the view keeps showing where it points\n"
+                   "(a7, [sp], a0+$100, a symbol). Empty: the address stays put.");
+    if (V.follow[0]) {
+        uint32_t a = 0;
+        if (neost::dbgexpr::eval(V.follow, ctx, a, &V.error)) {
+            V.error.clear();
+            a &= m.bus.addressMask();
+            if (a != V.lastFollow) { V.lastFollow = a; moved = true; }
+            V.addr = a;
+        }
+    }
+    if (!V.error.empty()) ImGui::TextColored(theme::palette().danger, "%s", V.error.c_str());
+    return moved;
+}
+
+}  // namespace
+
+void drawExtraMemoryView(App& A, Machine& m, int i) {
+    App::ExtraView& V = A.memViews[std::size_t(i)];
+    char title[32];
+    std::snprintf(title, sizeof title, "Memory %d", i + 2);
+    ImGui::SetNextWindowSize(ImVec2(620, 380), ImGuiCond_FirstUseEver);
+    if (!ImGui::Begin(title, &A.memViewOpen(i))) { ImGui::End(); return; }
+    Bus& bus = m.bus;
+    const uint32_t mask = bus.addressMask();
+    const int digits = mask > 0xFFFFFFu ? 8 : 6;
+    constexpr uint32_t kRowBytes = 16;
+    extraViewHeader(A, m, V, false);
+    if (!V.follow[0] && ImGui::IsWindowHovered(ImGuiHoveredFlags_ChildWindows) && ImGui::GetIO().MouseWheel != 0.0f) {
+        const int64_t d = -neost::heatview::wheelRows(ImGui::GetIO().MouseWheel * 3.0f, V.wheelRest) * int64_t(kRowBytes);
+        V.addr = uint32_t(std::clamp<int64_t>(int64_t(V.addr) + d, 0, int64_t(mask)));
+    }
+    const uint32_t base = V.addr & ~(kRowBytes - 1) & mask;
+    const int rows = std::clamp(int(ImGui::GetContentRegionAvail().y / ImGui::GetTextLineHeightWithSpacing()), 1, 64);
+    static uint32_t menuAddr = 0;
+    ImGui::PushFont(A.monoFont, 0.0f);
+    const float cw = ImGui::CalcTextSize("0").x;
+    for (int row = 0; row < rows; ++row) {
+        const uint32_t addr = base + uint32_t(row) * kRowBytes;
+        char line[160], ascii[kRowBytes + 1];
+        int n = std::snprintf(line, sizeof line, "%0*X:", digits, addr);
+        for (uint32_t col = 0; col < kRowBytes; ++col) {
+            uint8_t v = 0;
+            const bool ok = bus.peekMapped8(addr + col, v);
+            n += ok ? std::snprintf(line + n, sizeof line - std::size_t(n), " %02X", v)
+                    : std::snprintf(line + n, sizeof line - std::size_t(n), " --");
+            ascii[col] = ok && v >= 0x20 && v < 0x7F ? char(v) : '.';
+        }
+        ascii[kRowBytes] = '\0';
+        std::snprintf(line + n, sizeof line - std::size_t(n), "  %s", ascii);
+        const ImVec2 at = ImGui::GetCursorScreenPos();
+        if (V.follow[0] && V.addr - addr < kRowBytes) {    // l'octet suivi, encadré
+            const float x = at.x + cw * float(digits + 2 + 3 * int(V.addr - addr));
+            ImGui::GetWindowDrawList()->AddRect(ImVec2(x - 1, at.y), ImVec2(x + 2 * cw + 1, at.y + ImGui::GetTextLineHeight()),
+                                                ImGui::GetColorU32(theme::palette().accent), 2.0f);
+        }
+        ImGui::TextUnformatted(line);
+        if (ImGui::IsItemHovered() && ImGui::IsMouseClicked(ImGuiMouseButton_Right)) {
+            const int c = int((ImGui::GetMousePos().x - at.x) / cw) - (digits + 1);
+            if (c >= 0 && c < int(kRowBytes) * 3) { menuAddr = addr + uint32_t(c / 3); ImGui::OpenPopup("viewbyte"); }
+        }
+    }
+    ImGui::PopFont();
+    if (ImGui::BeginPopup("viewbyte")) {
+        ImGui::TextDisabled("$%0*X", digits, menuAddr);
+        ImGui::Separator();
+        breakMenu(A, m, menuAddr, 1, false);
+        if (ImGui::MenuItem("Edit in the main memory view")) requestMemoryView(A, menuAddr);
+        if (ImGui::MenuItem("Show in the listing")) requestDisassembly(A, menuAddr);
+        ImGui::EndPopup();
+    }
+    ImGui::End();
+}
+
+void drawExtraDisasmView(App& A, Machine& machine, int i) {
+    App::ExtraView& V = A.dasmViews[std::size_t(i)];
+    char title[32];
+    std::snprintf(title, sizeof title, "Disassembly %d", i + 2);
+    ImGui::SetNextWindowSize(ImVec2(520, 420), ImGuiCond_FirstUseEver);
+    if (!ImGui::Begin(title, &A.dasmViewOpen(i))) { ImGui::End(); return; }
+    Cpu68k& cpu = machine.cpu;
+    const uint32_t mask = machine.bus.addressMask();
+    const int aw = mask > 0xFFFFFFu ? 8 : 6;
+    const uint32_t pc = cpu.pc();
+    const bool moved = extraViewHeader(A, machine, V, true);
+    const dn::Limits lim = machineHas68030(machine.machineType()) ? dn::limitsFor68030(mask) : dn::limitsFor68000(mask);
+    const ListingSource source(machine);
+    dn::Listing L([&source](uint32_t a) { return source(a); }, lim, &V.memo);
+    L.addKnown(pc);
+    L.addKnown(V.addr & ~1u);
+    dn::remember(V.view, L);
+    if (moved) {
+        V.view.cursor = V.addr & ~1u;
+        dn::center(V.view, L, V.view.cursor);
+    }
+    if (ImGui::BeginChild("##xdasm", ImVec2(0, 0), ImGuiChildFlags_Borders,
+                          ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse)) {
+        ImGui::PushFont(A.monoFont, 0.0f);
+        const float em = ImGui::GetFontSize(), margin = em * 1.3f;
+        V.view.rows = std::clamp(int(ImGui::GetContentRegionAvail().y / ImGui::GetTextLineHeightWithSpacing()), 4, 200);
+        if (ImGui::IsWindowHovered() && ImGui::GetIO().MouseWheel != 0.0f)
+            if (const int n = dn::wheelLines(ImGui::GetIO().MouseWheel, V.wheelRest)) dn::scroll(V.view, L, -n);
+        ImDrawList* draw = ImGui::GetWindowDrawList();
+        static uint32_t menuAddr = 0;
+        const auto shown = L.lines(V.view.top, V.view.rows);
+        for (std::size_t k = 0; k < shown.size(); ++k) {
+            const uint32_t addr = shown[k];
+            const dn::Insn insn = L.at(addr);
+            char dis[256];
+            uint32_t phys = 0;
+            if (insn.data) std::snprintf(dis, sizeof dis, "dc.w    $%04X", machine.bus.peek16(addr));
+            else if (!source.physical(addr, phys)) std::snprintf(dis, sizeof dis, "--");
+            else cpu.disassemble(dis, addr);
+            const bool isPc = addr == pc, hasBp = cpu.hasBreakpoint(addr);
+            ImGui::PushID(int(k));
+            const ImVec2 at = ImGui::GetCursorScreenPos();
+            if (ImGui::InvisibleButton("##margin", ImVec2(margin, ImGui::GetTextLineHeight()))) A.breaks.toggleExec(cpu, addr);
+            if (hasBp || ImGui::IsItemHovered())
+                draw->AddCircleFilled(ImVec2(at.x + margin * 0.42f, at.y + ImGui::GetTextLineHeight() * 0.5f), em * 0.3f,
+                                      ImGui::GetColorU32(hasBp ? theme::palette().danger : theme::palette().ledOff));
+            ImGui::SameLine(0.0f, 0.0f);
+            const ImVec2 p0 = ImGui::GetCursorScreenPos();
+            if (ImGui::Selectable("##text", addr == V.view.cursor, ImGuiSelectableFlags_None,
+                                  ImVec2(0.0f, ImGui::GetTextLineHeight())))
+                V.view.cursor = addr;
+            if (ImGui::IsItemClicked(ImGuiMouseButton_Right)) { menuAddr = addr; ImGui::OpenPopup("xline"); }
+            uint32_t off = 0;
+            const std::string sym = A.symbols.nameFor(addr, &off);
+            char line[460];
+            std::snprintf(line, sizeof line, "%c %0*X%s%s%s  %s", isPc ? '>' : ' ', aw, addr, sym.empty() ? "" : " <",
+                          sym.empty() ? "" : (sym + "+" + std::to_string(off) + ">").c_str(), "", dis);
+            draw->AddText(p0, ImGui::GetColorU32(isPc ? theme::palette().ok : ImGui::GetStyleColorVec4(ImGuiCol_Text)), line);
+            ImGui::PopID();
+        }
+        ImGui::PopFont();
+        if (ImGui::BeginPopup("xline")) {
+            breakMenu(A, machine, menuAddr, 2, true);
+            if (ImGui::MenuItem("Show in the debugger")) requestDisassembly(A, menuAddr);
+            if (ImGui::MenuItem("Show in memory")) requestMemoryView(A, menuAddr);
+            ImGui::EndPopup();
+        }
+    }
+    ImGui::EndChild();
+    ImGui::End();
+}

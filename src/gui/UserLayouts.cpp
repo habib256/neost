@@ -54,6 +54,7 @@ std::string fileNameFor(const std::string& name) {
 std::string serialize(const std::string& name, const Snapshot& s) {
     std::string out = std::string(kMagic) + "\nname=" + trim(name) + "\n";
     for (const std::string& p : s.openPanels) out += "panel=" + p + "\n";
+    for (const std::string& v : s.views) out += "view=" + v + "\n";
     out += "[imgui]\n";
     out += s.imguiIni;
     return out;
@@ -81,6 +82,7 @@ bool parse(const std::string& text, std::string& name, Snapshot& s) {
         }
         if (line.rfind("name=", 0) == 0) name = trim(line.substr(5));
         else if (line.rfind("panel=", 0) == 0 && line.size() > 6) s.openPanels.push_back(line.substr(6));
+        else if (line.rfind("view=", 0) == 0 && line.size() > 5) s.views.push_back(line.substr(5));
     }
     return false;   // pas de section [imgui] : fichier tronqué
 }

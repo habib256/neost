@@ -27,6 +27,7 @@ namespace neost::layouts {
 struct Snapshot {
     std::vector<std::string> openPanels;   // identifiants de gui/Panels (« debugger », « cpu »…)
     std::string imguiIni;                  // texte de SaveIniSettingsToMemory, tel quel
+    std::vector<std::string> views;        // vues supplémentaires du débogueur : « memory2 ADDR EXPR »
 };
 
 // Nom affiché : 1 à 40 caractères imprimables, sans « / » ni « \ » ni « ## » (ImGui y

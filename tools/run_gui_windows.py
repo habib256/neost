@@ -217,6 +217,19 @@ CASES = {
                            "[debugger] assembled 2 byte(s) at $010004: nop",
                            "[debugger] assemble refused: Unknown or unsupported instruction: frobnicate",
                            "[debugger] assemble refused: $E0"], []),
+    # Vues supplémentaires : une vue mémoire qui suit A7, un listing qui suit le PC, gardés par une disposition
+    # personnelle et rouverts par elle après la disposition « Play ». Vérifié par views_checks.
+    "debugger-views": (palette("debug layout") + ["wait 20"] + palette("new memory view")
+                       + click("Memory 2>##viewfollow") + ["type a7", "key enter", "wait 4"]
+                       + palette("new disassembly view") + click("Disassembly 2>##viewfollow")
+                       + ["type pc", "key enter", "wait 4", "key ctrl+alt+p", "wait 6", "state views-open",
+                          "shot {shots}/views"]
+                       + palette("save layout as") + ["inwin Save layout", "wait 2", "type Views", "wait 2",
+                                                      "key enter", "wait 6"]
+                       + palette("play layout") + ["wait 6", "state views-closed"] + palette("views")
+                       + ["inwin Memory 2", "wait 4", "state views-back", "key ctrl+alt+p", "wait 5"],
+                       ["[debugger] opened memory view 2", "[debugger] opened disassembly view 2",
+                        "[layout] saved 'Views'", "[layout] applied 'Views'"], []),
     "choose-a-pad": (palette("open joysticks") + click("Joystick>Choose a pad for port 1") + click("Joystick>Cancel")
                      + ["item Joystick>Choose a pad for port 1", "wait 2"], [], []),
     # Deux disquettes « _a » et « _b » : la suivante, puis le retour à la première.
@@ -489,6 +502,8 @@ def run(gui, name, commands, expected, forbidden):
         errors += edit_checks(log)
     if name == "debugger-assemble" and not dbg_states(log).get("assembled", {}).get("mem", "").startswith("30 3C 12 34 4E 71"):
         errors.append(f"octets assemblés : {dbg_states(log).get('assembled')}")
+    if name == "debugger-views":
+        errors += views_checks(log)
     if name == "debugger-breaklist":
         wr = dict(re.findall(r"\[heatmap\] state (bl-\S+):.*? wr=(\d+)", log))
         if wr != {"bl-added": "1", "bl-disabled": "0", "bl-enabled": "1"}:
@@ -538,6 +553,21 @@ def edit_checks(log):
         e.append(f"D0 ≠ A0+$10 : {reg}")
     if st.get("pc-edited", {}).get("pc") != "$00010000":
         e.append(f"PC non posé : {st.get('pc-edited')}")
+    return e
+
+
+def views_checks(log):
+    """Vue mémoire sur A7, listing sur le PC ; fermées par « Play », rouvertes avec leur expression."""
+    st = {t: (a7, v) for t, a7, v in re.findall(r"\[heatmap\] dbgstate (\S+): .*? a7=\$([0-9A-F]+) .*? views=(\S+)", log)}
+    e = []
+    a7, v = st.get("views-open", ("", ""))
+    if f"m2@{int(a7 or '0', 16):X}:a7" not in v or "d2@" not in v or ":pc" not in v:
+        e.append(f"vues ouvertes : {v} (a7=${a7})")
+    if st.get("views-closed", ("", ""))[1] != "-":
+        e.append(f"« Play » n'a pas fermé les vues : {st.get('views-closed')}")
+    back = st.get("views-back", ("", ""))[1]
+    if ":a7" not in back or ":pc" not in back:
+        e.append(f"disposition rappelée sans ses vues : {back}")
     return e
 
 

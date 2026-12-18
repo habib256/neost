@@ -45,6 +45,9 @@ const char* cpuWindowTitle(const Machine& m);
 void drawCpuState(App& A, Cpu68k& cpu, bool& reqReset);
 void drawJoystickWindow(App& A, GLFWwindow* win, uint8_t lastJoy0, uint8_t lastJoy1);
 void drawDebugger(App& A, Machine& machine);
+// Vues supplémentaires (« Memory 2-4 », « Disassembly 2-4 ») : `i` de 0 à App::kExtraViews-1.
+void drawExtraMemoryView(App& A, Machine& m, int i);
+void drawExtraDisasmView(App& A, Machine& machine, int i);
 // Fenêtre Watch : valeurs d'adresses ou de symboles, jamais d'arrêt (core/WatchList).
 void drawWatchWindow(App& A, Machine& machine);
 // Clic droit commun (ligne, opérande, octet, cellule de la carte de chaleur) : Break on
