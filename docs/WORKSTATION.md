@@ -48,6 +48,35 @@ python3 tools/check_workstation_install.py          # compte neuf simulé, envir
 
 Le banc monte un paquet macOS factice et un `XDG_CONFIG_HOME` vide : la palette choisit Ocean, qui s’installe et démarre jusqu’au bureau ; bash a exécuté `wsboot.sh` et XaAES a lancé TOSWIN2 ; une sonde TOS propre au banc, ajoutée au disque installé, crée `C:\PERSIST.TXT` sous FreeMiNT et envoie un datagramme UDP par `eth0` ; NeoST relancé rouvre le même profil, et le fichier est toujours là. Graphite, choisi ensuite, s’installe et démarre en 1920 × 1080. Il vérifie aussi qu’un dossier étranger n’est pas remplacé et qu’**Open existing...** ouvre un profil installé. Il tourne au palier `full` (`workstation-install`) et se dit SKIP sans disque de départ ni mtools.
 
+### Démarrage accéléré, aide et arrêt propre
+
+**Démarrage accéléré.** Un profil Workstation (menu des modèles ou `--workstation DIR`) démarre au rythme de l'hôte, son coupé, jusqu'au bureau, puis revient à 100 % ; une touche ou un clic rend la main tout de suite. Seul le rythme change : la machine joue les mêmes trames dans le même ordre, et le son est produit comme à 100 % sous un volume maître nul. Réglage **Fast boot to the desktop** (Computer → Workstation, `workstation_fast_boot=` de `neost.cfg`, actif par défaut ; `--fast-boot 0|1` au lancement). Le bureau suit le démarrage par deux observations de l'hôte, hors état sauvegardé : les appels du pilote fVDI (`NfVdiActivity`) et les commandes reçues par le disque IDE (`FalconIde::commandCount`).
+
+| Étape du bandeau | Événement | Trame (Ocean, 60 Hz) |
+| --- | --- | --- |
+| EmuTOS | mise sous tension ou reset | 0 |
+| FreeMiNT | premier appel du pilote : `FVDI.PRG` du dossier AUTO, juste avant le noyau | ~529 |
+| XaAES | `OpenWk` : XaAES ouvre la station physique en haute résolution | ~895 |
+| Bureau | premier `TextArea` après `OpenWk` (barre de menus) | ~1327 |
+| Prêt | `OpenWk` vu, puis 2 s émulées sans appel fVDI (hors pointeur) ni commande disque | 1800 (Graphite 1831) |
+
+[D] Relevé sous NeoST @ 273c7d571 le 2026-12-18 (headless, profil Ocean) : entre `OpenWk` et la fin du dessin du fond (trame ~1690), le plus long silence commun au pilote et au disque mesure 29 trames ; 2 s en valent 4 fois. Garde : 150 s émulées sans bureau, retour à 100 %. Le bandeau s'affiche sous l'écran Atari, dans l'interface et non dans l'image, et disparaît à l'arrivée du bureau. Preuve d'équivalence (2026-12-18, `--arch-hash-every 100`, horloges de date figées comme au headless) : le champ `cpu=` est identique aux 24 relevés jusqu'à la trame 2400 entre deux démarrages accélérés et un démarrage à 100 % ; `machine=` l'est jusqu'à la trame 800, puis diffère aussi entre deux démarrages accélérés, car FreeMiNT écrit sur le disque vers la trame 850 et l'empreinte inclut la date du fichier.
+
+| Mesure (Mac M1 de 8 Go partagé avec d'autres builds, fenêtre, 3 passes, secondes) | Ocean 1440 × 900 | Graphite 1920 × 1080 |
+| --- | --- | --- |
+| Lancement → bureau, 0.7.8 (100 %) | 31,2 ; 32,0 ; 48,5 (1800 trames, 30,0 s au mieux) | 43,3 ; 47,4 ; 35,0 (1831 trames, 30,5 s au mieux) |
+| Lancement → bureau, démarrage accéléré | 9,7 ; 8,5 ; 8,8 | 9,1 ; 9,6 ; 10,7 |
+
+**Aide à l'arrivée.** Une fois le bureau prêt, la fenêtre **NeoST Workstation is ready** donne la taille du bureau, les boutons **Full screen** et **Maximize window**, la façon de donner la souris à l'Atari et la commande d'arrêt. Elle ne revient plus après **OK** (`workstation_help_shown=1`).
+
+**Arrêt propre.** **Machine → Shut down Workstation** (aussi dans la palette et la page Workstation) demande l'arrêt à XaAES comme le ferait l'utilisateur : Ctrl+Alt+H, puis la lettre O dans l'alerte « Halt System » (le bouton par défaut de cette alerte est Cancel). XaAES ferme les applications, puis FreeMiNT envoie SIGTERM, synchronise, démonte C: et appelle `NF_SHUTDOWN` : la machine s'éteint et le panneau **NeoST Workstation is shut down** propose **Start again** ou **Close NeoST**. Mesuré : 0,6 s entre la demande et l'extinction sur le bureau au repos. Fermer la fenêtre, **File → Quit**, **Quit NeoST** de la palette ou choisir un autre modèle pendant que FreeMiNT tourne demande d'abord : **Shut down cleanly** (puis ferme NeoST ou change de modèle), **Power off now** ou **Cancel**. Si XaAES ne montre pas son alerte en 5 s, ou si FreeMiNT n'a pas fini en 30 s (une application attend une réponse), NeoST le dit et propose d'attendre, de couper ou d'annuler. Un arrêt choisi dans XaAES lui-même éteint aussi la machine sans fermer NeoST.
+
+Sources [C] FreeMiNT 816d5f70 : `xaaes/src.km/k_keybd.c:835-856` (Ctrl+Alt+H), `k_main.c:1405-1440` (alerte, bouton 2 = OK), `init.c:733-734` (`s_hutdown(SHUT_POWER)`), `sys/dos.c:656-780`, `sys/arch/halt.c:80-83` (`hw_poweroff` → `nf_shutdown`). Le disque de départ n'est pas modifié. FreeMiNT retire le bit « propre » de la FAT de C: au montage et le repose au démontage ([C] `sys/fatfs.c:5672-5676` et `7830-7834`) : après **Shut down cleanly** il est posé, après une fermeture à chaud il reste retiré (le noyau signale alors un système de fichiers non vérifié). Le banc `check_workstation_install.py` le contrôle.
+
+**Journal.** Quatre messages des invités sont normaux sur ce profil ; NeoST ajoute sous chacun une ligne `[natfeats] (expected on this profile: …)`, le texte de l'invité restant intact : `NF_CONFIG not available` (EmuTOS), `BOOTSTRAP natfeat not available` (FreeMiNT), `Font directory specified without FreeType support!` (fVDI), `PMMU is requested but not present` (noyau `mintara.prg` sans protection mémoire). Toute autre ligne passe sans commentaire.
+
+**Limites.** Le démarrage accéléré, le bandeau, l'aide et l'arrêt propre existent dans l'application de bureau ; la page web garde son rythme et sa zone de progression. L'arrêt passe par le clavier de XaAES : un bureau occupé par une autre alerte, ou une disposition qui ne place pas O à la touche `$18`, le fait échouer proprement (message, puis choix).
+
 ### Installer et démarrer depuis les sources
 
 Depuis la racine du dépôt, disposer du binaire `build/neost`, de Python 3.10 ou plus récent et de mtools (sur macOS, `brew install mtools`). Le lanceur [NeoST Workstation.command](../NeoST%20Workstation.command) fonctionne par double-clic dans le Finder. Il installe Ocean si le dossier n’existe pas. En terminal, la variante `--graphite` installe et lance un second bureau indépendant.
@@ -69,7 +98,7 @@ python3 tools/workstation.py install --theme graphite --profile workstations/Gra
 python3 tools/workstation.py run --profile workstations/Graphite --share --write
 ```
 
-Chaque dossier contient le disque IDE personnel `workstation.img` de 31 Mio, le manifeste `workstation.ini`, la copie d’EmuTOS et le dossier `Shared`. L’installation refuse un répertoire existant. Les bureaux ont chacun leurs fichiers et leurs réglages. Quitter proprement FreeMiNT avant de fermer NeoST et sauvegarder le dossier quand la machine est arrêtée. Un verrou sur le manifeste empêche deux lancements simultanés du même profil par `--workstation`. Les fichiers personnels sous `workstations/` sont exclus de Git.
+Chaque dossier contient le disque IDE personnel `workstation.img` de 31 Mio, le manifeste `workstation.ini`, la copie d’EmuTOS et le dossier `Shared`. L’installation refuse un répertoire existant. Les bureaux ont chacun leurs fichiers et leurs réglages. Arrêter FreeMiNT par **Machine → Shut down Workstation** avant de fermer NeoST, et sauvegarder le dossier quand la machine est éteinte. Un verrou sur le manifeste empêche deux lancements simultanés du même profil par `--workstation`. Les fichiers personnels sous `workstations/` sont exclus de Git.
 
 Les anciens profils restent accessibles avec leur chemin, par exemple `./build/neost --workstation workstations/NeoST` pour l’ancien Ocean en Full HD. Le lancement direct accepte aussi les nouveaux dossiers. NeoST ignore les préférences usuelles et ne les réécrit pas. Les options de la table ci-dessous restent disponibles pour autoriser explicitement des services. L’activation de fVDI est automatique dans ce profil.
 

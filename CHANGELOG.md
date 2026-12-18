@@ -146,6 +146,23 @@ Bureau :
   `tools/check_workstation_install.py` (palier full) : compte neuf, installation d'Ocean puis
   de Graphite, bash et TOSWIN2 lancés, fichier créé sous FreeMiNT et retrouvé après
   redémarrage.
+  **Démarrage accéléré, aide et arrêt propre** (18 décembre 2026). Jusqu'au bureau, la
+  machine tourne au rythme de l'hôte, son coupé, puis revient à 100 % : bureau en 8,5 à 10,7 s après le lancement
+  au lieu de 31 à 48 s (Ocean et Graphite, trois passes, Mac M1).
+  Bureau prêt = XaAES a ouvert l'écran fVDI, puis 2 s émulées sans appel du pilote ni
+  commande disque ; garde de 150 s ; une touche ou un clic rend le rythme réel. Mêmes trames
+  qu'à 100 % : `cpu=` de `--arch-hash-every` identique jusqu'à la trame 2400. Réglage **Fast
+  boot to the desktop** (`workstation_fast_boot=`, `--fast-boot 0|1`). Un bandeau sous l'écran
+  Atari suit EmuTOS, FreeMiNT, XaAES et le bureau, puis s'efface ; à l'arrivée, une aide
+  (une fois) dit comment agrandir, donner la souris et arrêter. **Machine → Shut down
+  Workstation** (et la palette) demande l'arrêt à XaAES (Ctrl+Alt+H, puis OK) : FreeMiNT ferme
+  ses programmes, écrit et démonte C:, la machine s'éteint (0,6 s au repos), puis **Start
+  again** ou **Close NeoST**. Fermer la fenêtre ou changer de modèle pendant que FreeMiNT
+  tourne propose **Shut down cleanly / Power off now / Cancel**. Les quatre avertissements
+  normaux des invités (`NF_CONFIG`, `BOOTSTRAP`, polices de fVDI, PMMU) reçoivent une ligne
+  « expected on this profile ». Le banc vérifie aussi le démarrage accéléré, le bandeau,
+  l'arrêt par la palette et par la fermeture, et le bit « propre » de la FAT de C: après
+  chaque arrêt. Détail : `docs/WORKSTATION.md`.
 - **Effets CRT actifs au premier lancement** sur un ordinateur de bureau ; éteints sur un
   Raspberry Pi (reconnu par `/proc/device-tree/model`) et dans les runs pilotés des bancs. Un
   `neost.cfg` qui porte déjà une ligne `crt=` garde son réglage ; `--crt-preset off` les coupe
