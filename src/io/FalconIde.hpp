@@ -140,6 +140,10 @@ public:
     void serializeIdentity(StateArchive& ar) const;
     void serialize(StateArchive& ar);
 
+    // Commandes reçues depuis la création, toutes unités (activité du disque vue de l'hôte :
+    // suivi du démarrage de la Workstation). Hors état sauvegardé, sans effet sur l'émulation.
+    uint64_t commandCount() const { return commands_; }
+
     // Lecture sans effet de bord (débogueur, tests) : registre d'état de l'unité.
     uint8_t peekStatus(int unit) const { return dev_[unit & 1].status; }
     // Débogueur : fichier de registres et commande en cours d'une unité, unité choisie.
@@ -157,6 +161,7 @@ public:
     int selectedUnit() const { return drv_; }
 
 private:
+    uint64_t commands_ = 0;   // cf. commandCount()
     // Packet : DRQ du paquet de commande ATAPI (12 octets).
     enum class Phase : uint8_t { Idle, Busy, DataIn, DataOut, Packet };
     enum class Action : uint8_t { None, ResetDone, Complete, BlockIn, BlockOut, BlockWritten,

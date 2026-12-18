@@ -60,6 +60,7 @@ std::string toGuest(const std::string& text) {
 
 NatFeats::NatFeats(Bus& b, Cpu68k& c) : bus(b), cpu(c) { cpu.setNatFeats(this); }
 NatFeats::~NatFeats() { cpu.setNatFeats(nullptr); }
+NfVdiActivity NatFeats::vdiActivity() const { return vdi ? vdi->activity() : NfVdiActivity{}; }
 void NatFeats::enableVdi() { vdi = std::make_unique<NfVdi>(); enabled = true; }
 bool NatFeats::configure(bool basic, bool graphics, const std::string& folder,
                          bool writable, std::unique_ptr<NetBackend> backend) {

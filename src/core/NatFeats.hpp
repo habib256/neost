@@ -1,5 +1,6 @@
 #pragma once
 #include "NfArgs.hpp"
+#include "NfVdi.hpp"
 #include "net/NetBackend.hpp"
 #include <memory>
 #include <string>
@@ -19,6 +20,8 @@ public:
     void reset();
     void poll();
     bool hasVdi() const { return bool(vdi); }
+    // Activité du pilote fVDI (observation de l'hôte, cf. NfVdiActivity) ; nulle sans fVDI.
+    NfVdiActivity vdiActivity() const;
     void serializeDisplay(StateArchive& ar);
     void afterLoad();
     bool irq() const { return !packet.empty(); }
