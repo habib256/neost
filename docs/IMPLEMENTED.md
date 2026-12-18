@@ -2912,6 +2912,15 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   inaccessible interrompt même un joker. La recherche utilise les mêmes
   lectures sans effet de bord que l’affichage. Inspiration pour les masques
   et la recherche successive, [memfind du fork Hatari de krona2k](https://github.com/krona2k/hatari_hrdb_gdb/blob/1af594f8edbe5978658306425a999522099c15ea/src/debug/remotedebug.c#L1173).
+- **Dispositions personnelles et démarrage en débogage (2026-12-18, `gui/UserLayouts`,
+  `core/DebugLaunch`)** : une disposition = fenêtres ouvertes (`gui/Panels`) + texte
+  `SaveIniSettingsToMemory` d'ImGui, dans `<dossier de neost.cfg>/layouts/*.layout`, posée
+  entre deux trames avant `NewFrame` ; un `DockId` absent de l'arbre est retiré avant la pose.
+  « Previous layout » échange la disposition gardée et celle de l'écran (en mémoire). Bureau :
+  `--load-state`, `--symbols`, `--load ADDR:FICHIER` (après l'état ; RAM seulement par
+  `paint::BusMemory`, caches vidés), `--break ADDR|SYMBOLE` (un symbole passe avant une
+  lecture hexadécimale, `$`/`0x` forcent l'adresse), `--stop`. Gardes `neost-selftest`
+  (`testDebugLaunch`) et parcours `layouts-personal`, `debugger-launch`.
 - **Débogueur au clavier, listing centré sur le PC (2026-12-18, `core/DisasmNav`,
   `gui/DebuggerKeys.hpp`)** : touches au focus de la fenêtre seulement (Espace/F7 pas,
   Ctrl+Espace/F8 par-dessus, Maj+Espace sortie, F5/Ctrl+Bas jusqu'au curseur, Tab retour au

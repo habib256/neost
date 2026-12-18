@@ -27,6 +27,7 @@
 #include "core/DisasmNav.hpp"
 #include "core/BreakList.hpp"
 #include "core/WatchList.hpp"
+#include "gui/UserLayouts.hpp"     // dispositions personnelles, « Previous layout »
 
 #include <array>
 #include <atomic>
@@ -37,6 +38,7 @@
 #include <filesystem>
 #include <map>
 #include <memory>
+#include <optional>
 #include <string>
 #include <thread>
 #include <utility>
@@ -335,6 +337,15 @@ struct App {
     const char* panelFocus = nullptr;      // fenêtre à amener devant (gui/Panels), et essais restants
     int         panelFocusTries = 0;
     const char* dockLayout = "play";       // disposition semée par applyDockLayout
+    // Dispositions personnelles (gui/UserLayouts, gui/Panels) : dossier layouts/ à côté de
+    // neost.cfg ; la disposition d'avant pour « Previous layout » ; celle à poser entre deux
+    // trames (LoadIniSettingsFromMemory n'est légal qu'avant NewFrame).
+    neost::layouts::Store layoutStore;
+    neost::layouts::Undo  layoutUndo;
+    std::optional<neost::layouts::Snapshot> layoutPending;
+    std::vector<std::string> layoutNames;  // relue à l'ouverture du menu
+    bool layoutsStarted = false;
+    bool layoutSaveReq = false;            // « Save layout as... » : la fenêtre du nom s'ouvre
     bool uiZoomResetReq = false;           // Ctrl+Alt+0, même si les menus débordent
     bool themeDirty = false;               // accent ou taille changés : reposés entre deux trames
     bool showBitmap = false;               // explorateur de bitmaps (RAM en plans ST)
@@ -416,6 +427,14 @@ struct App {
     bool dbgStepOut = false;
     bool dbgStepInstr = false;             // requête « avancer d'une instruction » (idem)
     SymbolTable symbols;                   // table de symboles (noms ↔ adresses)
+    // Démarrage en débogage (--load-state, --symbols, --break, --load, --stop), appliqué
+    // à la fin d'appInit, machine prête (core/DebugLaunch, gui/AppInit.cpp).
+    struct DebugLaunchCli {
+        std::string loadState, symbols;
+        std::vector<std::string> breaks;   // ADDR ou SYMBOLE
+        std::vector<std::string> loads;    // ADDR:fichier
+        bool stop = false;
+    } dbgCli;
     // Vue du débogueur (gui/DebugWindows.cpp) : listing, curseur, mémo de la remontée,
     // arrêts vus, compteurs de cycles. Ni dans neost.cfg ni dans l'état de la machine.
     struct DebuggerUi {
@@ -668,6 +687,10 @@ void snapshotRtc(Machine& m, neost::appconfig::Config& c);
 // force=true : écrit la config MÊME en kiosk (normalement figé) — cf. la définition.
 void saveConfig(App& A, const std::string& exeDir, neost::appconfig::Config& c,
                 Machine* machine = nullptr, bool force = false);
+
+// Reprise d'un état depuis un fichier (--load-state), le wakestate de l'état adopté
+// comme pour les emplacements (gui/AppLoop.cpp). Faux : refusé, raison dans lastStateError.
+bool loadStateAdopting(App& A, const std::string& path);
 
 // ─── Le cycle de vie du frontend (chantier A9) ──────────────────────────────
 // appInit renvoie -1 pour « continuer », sinon le code de sortie du processus

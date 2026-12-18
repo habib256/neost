@@ -10,6 +10,18 @@ l'ordre inverse. Version courante : **0.7.8**.
 
 Bureau :
 
+- **Dispositions personnelles, démarrage en débogage** (18 décembre 2026). Window ▸ Layout
+  enregistre la disposition de l'écran sous un nom (« Save layout as... » : fenêtres ouvertes,
+  places et ancrages, taille de la fenêtre), la rappelle et la supprime ; elles vivent dans le
+  dossier `layouts/` à côté de `neost.cfg`, jamais dans le paquet. « Previous layout » remet
+  la disposition d'avant la dernière choisie, prête ou personnelle ; un second appel revient.
+  Aussi dans la palette de commandes. Nouvelles options du bureau : `--load-state FICHIER`,
+  `--symbols FICHIER`, `--load ADDR:fichier.bin` (binaire copié en RAM après l'état, adresse
+  hexadécimale ou symbole, répétable), `--break ADDR|SYMBOLE` (répétable) et `--stop`
+  (départ à l'arrêt, débogueur ouvert et au focus). Un codeur relance ainsi sa scène sur son
+  binaire frais : `neost --load-state scene.state --load 30000:fx.bin --break 30000 --stop`.
+  Fichier absent ou option mal formée : refus avant toute fenêtre (code 2) ; état refusé,
+  symbole inconnu ou octet hors RAM : dit sur le terminal et dans la barre du bas.
 - **Débogueur au clavier, PC centré** (18 décembre 2026). Quand sa fenêtre a le focus, et
   seulement alors : Espace ou F7 fait un pas, Ctrl+Espace ou F8 passe par-dessus un appel,
   Maj+Espace sort du sous-programme, F5 ou Ctrl+Bas exécute jusqu'à la ligne choisie, Tab

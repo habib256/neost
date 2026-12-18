@@ -55,6 +55,21 @@ CASES = {
     "palette-keyboard-window": (palette("open atari keyboard") + ["inwin Keyboard", "wait 2"], [], []),
     "layouts": (palette("debug layout") + ["inwin Debugger", "wait 2"] + palette("music layout")
                 + ["inwin Keyboard", "wait 2"] + palette("play layout") + ["inwin Disk", "wait 2"], [], []),
+    # Disposition personnelle : enregistrée sous un nom, rappelée depuis une autre, puis « Previous layout ».
+    "layouts-personal": (palette("debug layout") + ["inwin Debugger", "wait 2"] + palette("save layout as")
+                         + ["inwin Save layout", "wait 2", "type My debug", "wait 2", "key enter", "wait 6"]
+                         + palette("play layout") + ["inwin Disk", "wait 2"] + palette("my debug")
+                         + ["inwin Debugger", "wait 2"] + palette("previous layout") + ["inwin Disk", "wait 2"],
+                        ["[layout] saved 'My debug'", "[layout] applied 'My debug'", "[layout] previous layout"],
+                        ["[layout] FAILED"]),
+    # Démarrage en débogage : état, symboles, binaire injecté (vecteur VBL et routine), point d'arrêt sur un
+    # symbole, départ à l'arrêt ; on repart, l'arrêt tombe dans la routine injectée ; on efface et on repart.
+    "debugger-launch": (["wait 10", "state launched", "key ctrl+alt+p", "wait 20"] + click("Debugger>Clear all")
+                        + ["key ctrl+alt+p", "wait 5"],
+                        ["[debugger] state restored from", "[debugger] symbols: 1 loaded",
+                         "[debugger] loaded 4 bytes at $000070", "[debugger] loaded 10 bytes at $030000",
+                         "[debugger] breakpoint at $030000 (my_vbl)", "[debugger] started paused at pc=$",
+                         "[debugger] stop pc=$030000"], ["[debugger] state refused"]),
     "accent-and-thanks": (palette("accent amber") + palette("open thank") + ["item thanks>##roll", "wait 2",
                                                                             "click left", "wait 4"], [], []),
     "configuration-interface": (palette("interface accent") + click("Configuration>Red (Fuji)")
@@ -258,7 +273,7 @@ CASES = {
 # Cas lancés sur une autre ROM ou avec une variable d'environnement.
 CASE_ROM = {name: "roms/etos192uk.img" for name in ("wakestate-st", "wakestate-ws1", "wakestate-config", "wakestate-state",
                                                     "wakestate-tos-st-page", "wakestate-rewind-reset",
-                                                    "wakestate-broken-state")}
+                                                    "wakestate-broken-state", "debugger-launch")}
 CASE_ENV = {"wakestate-ws1": {"NEOST_WS": "1"}}
 # Disquette ouverte par Ctrl+Alt+O (disks/etalons/), cuddly_demos.msa sinon.
 CASE_DISK = {"paint-raster": "spec512_bands.st"}
@@ -271,7 +286,7 @@ FRAMES = {"paint-spectrum": 840, "paint-import": 800, "paint-editor": 900, "pain
           "record-video": 520, "game-setup": 650, "saved-game-setup": 520, "mounted-media-lock": 520,
           # Le rendu logiciel sous Xvfb peut présenter moins de trames que l’Atari en 4K.
           "interface-zoom": 1200}
-WORKERS = 4
+WORKERS = int(os.environ.get("NEOST_GUI_WORKERS", "4"))   # 1 sur une machine juste en mémoire
 # Échecs que le parcours provoque exprès.
 EXPECTED_FAILED = ("This slot is empty", "slot3.state : State refused")
 
@@ -282,8 +297,23 @@ def run(gui, name, commands, expected, forbidden):
         hostfs = Path(tmp) / "share"
         if name == "workstation-hostfs":
             hostfs.mkdir()
+        start = "60"
+        if name == "debugger-launch":
+            # État d'un 1040 ST de 1 Mo (le modèle de --no-config), fait par le headless voisin ; la machine
+            # démarre à l'arrêt : le script part de la trame 0.
+            cfg = Path(tmp) / "st.cfg"
+            cfg.write_text(f"machine=st\nmem=1m\nrom={ROOT / CASE_ROM[name]}\n")
+            state = Path(tmp) / "scene.state"
+            subprocess.run([str(Path(gui).resolve().parent / "neost-headless"), "--from-cfg", str(cfg), "--frames", "200",
+                            "--save-state", str(state)], capture_output=True, timeout=120)
+            (Path(tmp) / "fx.bin").write_bytes(bytes.fromhex("33fc0700ffff82404e73"))  # move.w #$700,$ffff8240 ; rte
+            (Path(tmp) / "vbl.bin").write_bytes(bytes.fromhex("00030000"))
+            (Path(tmp) / "fx.sym").write_text("00030000 T my_vbl\n")
+            args += ["--load-state", str(state), "--symbols", str(Path(tmp) / "fx.sym"), "--load", f"70:{Path(tmp) / 'vbl.bin'}",
+                     "--load", f"my_vbl:{Path(tmp) / 'fx.bin'}", "--break", "my_vbl", "--stop"]
+            start = "0"
         for command in commands + ["state journey-end"]:                    # une commande due attend la fin de la précédente
-            args += ["--heat-at", "60", command.replace("{hostfs}", str(hostfs)).replace("{symfile}", str(Path(tmp) / "hash.sym"))]
+            args += ["--heat-at", start, command.replace("{hostfs}", str(hostfs)).replace("{symfile}", str(Path(tmp) / "hash.sym"))]
         (Path(tmp) / "hash.sym").write_text("00000000 T a##b\n")
         cwd = ROOT
         disk_dir = Path(tmp)

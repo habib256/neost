@@ -699,6 +699,11 @@ static bool loadAdoptingWakeState(App& A, const std::string& path) {
     return true;
 }
 
+bool loadStateAdopting(App& A, const std::string& path) {
+    A.machine->lastStateError_.clear();
+    return loadAdoptingWakeState(A, path);
+}
+
 // Rechargement du slot de save-state (Ctrl+Alt+F7, menu Machine, page Emulation), avec la
 // RAISON d'un échec. Les trois sites affichaient « No state / failed » : depuis que
 // l'en-tête porte la clé, les ports et le FDC rapide (v60), un état se refuse pour bien
@@ -1121,6 +1126,7 @@ static void drawMenuBar(App& A, Frame& F) {
                 if (ImGui::MenuItem((std::string(l->icon) + " " + l->label).c_str())) applyLayout(A, l->id);
                 theme::tooltip(l->tip);
             }
+            layoutMenuItems(A);   // Previous layout, dispositions personnelles (gui/Panels)
             ImGui::Separator();
             // Mode ancré : les fenêtres deviennent des onglets d'une disposition
             // persistante (imgui.ini). Décoché → ImGui DÉTRUIT ses nœuds (elles
@@ -2435,6 +2441,10 @@ static std::vector<UiCommand> paletteCommands(App& A, Frame& F) {
             A.machineSpeed = percent; A.emuNext = std::chrono::steady_clock::now(); }, true, A.machineSpeed == percent);
     for (const Layout* l = layouts(n); n--; ++l)
         add("Layout", std::string(l->label) + " layout", "", [&A, l] { applyLayout(A, l->id); });
+    add("Layout", "Previous layout", "", [&A] { previousLayout(A); }, A.layoutUndo.available());
+    add("Layout", "Save layout as...", "", [&A] { A.layoutSaveReq = true; });
+    for (const std::string& name : userLayoutNames(A))
+        add("Layout", name + " (my layout)", "", [&A, name] { applyUserLayout(A, name); });
     for (const theme::Accent* a = theme::accents(n); n--; ++a)
         add("Look", std::string("Accent: ") + a->label, "", [&A, a] { A.cfg.uiAccent = a->id; A.themeDirty = true; },
             true, A.cfg.uiAccent == a->id);
@@ -2491,6 +2501,7 @@ static void drawDesktopChrome(App& A, Frame& F) {
     drawStateSwitch(A, cfgUi);
     drawMessagesWindow(A);
     drawCommandPalette(A, A.showPalette ? paletteCommands(A, F) : std::vector<UiCommand>());
+    drawLayoutDialogs(A);
     applyPanelFocus(A);
     if (A.themeDirty) saveConfig(A, A.exeDir, A.cfg, &machine);
 }
@@ -4038,6 +4049,7 @@ void appLoop(App& A) {
         prepareConfigUi(A, F);
         pollMidiDevices(A, F);                 // tous les modes (bureau, plein écran, borne)
         if (std::exchange(A.themeDirty, false)) theme::apply(A.cfg.uiAccent, A.cfg.uiScale);   // jamais en pleine trame
+        applyPendingLayout(A);                 // disposition choisie : entre deux trames (gui/Panels)
         ImGui_ImplOpenGL2_NewFrame();
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();

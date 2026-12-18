@@ -26,7 +26,9 @@ void        noteStateSaved(App& A, int slot);             // image et texte, apr
 void        drawStatesWindow(App& A);                     // pose A.saveSlotReq et A.loadSlotReq
 // Écran de l'Atari tel qu'on le voit, en PNG. `maxWidth` : réduit d'un facteur entier ; 0 = taille réelle.
 bool        writeScreenPng(App& A, const std::string& path, int maxWidth = 0);
-std::string userFileBase(const App& A, const char* dir);    // « …/recordings/closure-20261213-141500 », sans extension
+std::string userFileBase(const App& A, const char* dir);
+// Dossier « name » à côté de neost.cfg (créé), sous harnais dans le dossier temporaire du harnais.
+std::string userFolder(const App& A, const char* name);    // « …/recordings/closure-20261213-141500 », sans extension
 // Vignette d'une disquette de la bibliothèque, par chemin.
 std::string mediaPicturePath(const App& A, const std::string& media);
 void        autoMediaPicture(App& A);                     // une fois par tour : image de la disquette après une minute de jeu

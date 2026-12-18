@@ -30,6 +30,7 @@
 #include <cstring>
 #include <cctype>
 #include <fstream>
+#include <iterator>
 #include <filesystem>
 #include <algorithm>
 #include <cmath>
@@ -72,6 +73,9 @@
 #include "util/HostPath.hpp"   // chemins hôte : UNE définition d'« absolu »
 #include "util/RomProbe.hpp"   // argument positionnel : TOS, disquette ou refus
 #include "gui/App.hpp"      // état du frontend (ex-globaux g_*)
+#include "core/DebugLaunch.hpp"   // --break, --load : adresses, symboles, injection en RAM
+#include "core/PaintModel.hpp"    // paint::BusMemory : écriture en RAM seulement, caches vidés
+#include "util/Utf8Io.hpp"
 #include "gui/ConfigWindow.hpp"   // fenêtre Configuration + fenêtre Disquettes
 #include "gui/CrtUi.hpp"          // presets et réglages des effets CRT
 #include "gui/DebugWindows.hpp"   // hexa, CPU, joystick, débogueur
@@ -185,6 +189,14 @@ static int parseCommandLine(Workstation& ws, App& A, int argc, char** argv,
                 "  --hostfs-write        allow HostFS writes for this session (requires --hostfs DIR)\n"
                 "  --nf-ethernet         virtual Ethernet with built-in NAT (nfeth driver)\n"
                 "  --nf-clipboard        share desktop text clipboard with guest (read and write)\n"
+                "  --load-state FILE     restore a saved state at startup (same machine setup)\n"
+                "  --symbols FILE        debugger symbols (nm-style .sym or a TOS executable)\n"
+                "  --load ADDR:FILE      copy a binary into RAM at ADDR (hex or symbol), after\n"
+                "                        --load-state (repeatable)\n"
+                "  --break ADDR|SYMBOL   execution breakpoint (repeatable)\n"
+                "  --stop                start paused, debugger open and focused\n"
+                "                        e.g. neost --load-state a.state --load 30000:fx.bin\n"
+                "                             --break 30000 --stop\n"
                 "  --run-frames N        quit after N frames (hidden with --no-config or --heat-at)\n"
                 "  --printer-fx80        plug the Epson FX-80 printer and open its window; printed\n"
                 "                        sheets are saved as PNG in the printouts folder\n"
@@ -260,6 +272,31 @@ static int parseCommandLine(Workstation& ws, App& A, int argc, char** argv,
             }
             ws.hostfs = argv[++i];
         }
+        //   Démarrage en débogage (core/DebugLaunch) : fichiers vérifiés ICI, avant toute
+        //   fenêtre (code 2, comme une option inconnue) ; appliqués à la fin d'appInit.
+        else if (a == "--load-state" || a == "--symbols" || a == "--break" || a == "--load") {
+            if (i + 1 >= argc || !*argv[i + 1] || std::string(argv[i + 1]).rfind("--", 0) == 0) {
+                std::fprintf(stderr, "%s requires an argument\n", a.c_str());
+                return 2;
+            }
+            const std::string v = argv[++i];
+            std::string file = v;
+            if (a == "--load") {
+                neost::debuglaunch::LoadSpec spec;
+                std::string err;
+                if (!neost::debuglaunch::parseLoadSpec(v, spec, err)) { std::fprintf(stderr, "%s\n", err.c_str()); return 2; }
+                file = spec.path;
+            }
+            if (a != "--break" && !fileExists(file)) {
+                std::fprintf(stderr, "%s: file not found: %s\n", a.c_str(), file.c_str());
+                return 2;
+            }
+            if      (a == "--load-state") A.dbgCli.loadState = v;
+            else if (a == "--symbols")    A.dbgCli.symbols = v;
+            else if (a == "--break")      A.dbgCli.breaks.push_back(v);
+            else                          A.dbgCli.loads.push_back(v);
+        }
+        else if (a == "--stop") A.dbgCli.stop = true;
         else if (a == "--run-frames" && i + 1 < argc) { A.runFrames = std::atol(argv[++i]); A.harnessRun = true; }
         //   --no-config : un banc ne doit pas dépendre du neost.cfg de la machine. Le boot
         //   GUI du palier fast montait le dossier GEMDOS de l'utilisateur (C: tiré de son
@@ -505,6 +542,67 @@ static std::string defaultEmuTos(bool big, bool french, const std::string& exeDi
     const std::string base = big ? "roms/etos512" : "roms/etos192";
     const std::string wanted = base + (french ? "fr.img" : "uk.img");
     return fileExists(resolveData(wanted, exeDir)) ? wanted : base + "us.img";
+}
+
+// Démarrage en débogage (--symbols, --load-state, --load, --break, --stop), machine prête :
+// symboles d'abord (les adresses peuvent en être), puis l'état, PUIS les binaires (l'état
+// remplacerait la RAM), les points d'arrêt et l'arrêt. Un échec se dit sur le terminal et
+// dans la barre du bas ; le bureau démarre quand même, rien n'est deviné.
+static void applyDebugLaunch(App& A) {
+    namespace dl = neost::debuglaunch;
+    App::DebugLaunchCli& c = A.dbgCli;
+    Machine& m = *A.machine;
+    std::string problem;
+    auto fail = [&](const std::string& text) {
+        std::fprintf(stderr, "[debugger] %s\n", text.c_str());
+        if (problem.empty()) problem = text;
+    };
+    if (!c.symbols.empty()) {
+        if (A.symbols.load(c.symbols, 0, m.bus.addressMask()))
+            std::fprintf(stderr, "[debugger] symbols: %zu loaded from %s\n", A.symbols.count(), c.symbols.c_str());
+        else fail("symbols: failed to load " + c.symbols);
+    }
+    if (!c.loadState.empty()) {
+        if (loadStateAdopting(A, c.loadState)) std::fprintf(stderr, "[debugger] state restored from %s\n", c.loadState.c_str());
+        else fail("state refused: " + (m.lastStateError().empty() ? c.loadState : m.lastStateError()));
+    }
+    const dl::SymbolLookup lookup = [&A](const std::string& name, uint32_t& out) { return A.symbols.lookup(name, out); };
+    for (const std::string& spec : c.loads) {
+        dl::LoadSpec ls;
+        std::string err;
+        uint32_t addr = 0;
+        if (!dl::parseLoadSpec(spec, ls, err)) { fail(err); continue; }
+        if (!dl::resolveAddress(ls.where, lookup, addr)) { fail("--load: unknown address or symbol '" + ls.where + "'"); continue; }
+        std::ifstream f(neost::u8::path(ls.path), std::ios::binary);
+        const std::vector<uint8_t> bytes((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
+        if (!f && !f.eof()) { fail("--load: cannot read " + ls.path); continue; }
+        neost::paint::BusMemory mem(m.bus, &m.cpu);
+        const std::size_t n = dl::inject(mem, addr & m.bus.addressMask(), bytes);
+        if (n != bytes.size()) {
+            char t[128];
+            std::snprintf(t, sizeof t, "--load: %zu of %zu bytes written, $%06X is not RAM", n, bytes.size(),
+                          unsigned((addr + uint32_t(n)) & m.bus.addressMask()));
+            fail(t);
+        } else {
+            std::fprintf(stderr, "[debugger] loaded %zu bytes at $%06X from %s\n", n, unsigned(addr & m.bus.addressMask()),
+                         ls.path.c_str());
+        }
+    }
+    for (const std::string& b : c.breaks) {
+        uint32_t addr = 0;
+        if (!dl::resolveAddress(b, lookup, addr)) { fail("--break: unknown address or symbol '" + b + "'"); continue; }
+        addr &= m.bus.addressMask() & ~1u;
+        if (A.breaks.add(m.cpu, neost::breaklist::Kind::Exec, addr, addr))
+            std::fprintf(stderr, "[debugger] breakpoint at $%06X (%s)\n", unsigned(addr), b.c_str());
+        else fail("--break: refused at " + b);
+    }
+    if (c.stop || !c.breaks.empty() || !c.loads.empty()) A.showDbg = true;
+    if (c.stop) {
+        A.dbgPaused = true;
+        A.dbg.machineStop = true;   // le débogueur prend le focus, PC centré (DebugWindows)
+        std::fprintf(stderr, "[debugger] started paused at pc=$%06X\n", unsigned(m.cpu.pc()));
+    }
+    if (!problem.empty()) { A.stateMsg = problem; A.stateMsgFrames = 600; }
 }
 
 int appInit(App& A, int argc, char** argv) {
@@ -1243,6 +1341,7 @@ int appInit(App& A, int argc, char** argv) {
         A.winGeomValid = true;
     }
 
+    applyDebugLaunch(A);
 
     return -1;                    // rien à signaler : la boucle peut commencer
 }
