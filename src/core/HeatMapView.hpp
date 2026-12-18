@@ -190,10 +190,24 @@ void glowImage(const HeatCell* cells, int w, int h, std::vector<uint32_t>& out, 
 // =============================================================================
 //  Disposition (le « canevas », une unité = une cellule)
 // =============================================================================
-// Une colonne par bloc de ST-RAM visible, puis la RAM rapide et la colonne
-// ROM / cartouche / E/S (IDE inclus sur Falcon). Une gouttière sépare les colonnes.
+// La carte est une GRILLE DE TUILES rangées en étagères. Une tuile (« colonne » dans le
+// code) = un bloc de 1 Mio de ST-RAM, un bloc de TT-RAM (1 Mio, ou plus large quand
+// la TT-RAM dépasse 16 Mio : au plus 16 tuiles), puis la tuile ROM / cartouche / E/S
+// (IDE inclus sur Falcon). Les adresses croissent de gauche à droite, puis d'étagère
+// en étagère dans le sens de l'option bottomUp (l'étagère des adresses basses en bas
+// quand l'adresse basse est en bas). Le nombre de tuiles par étagère est choisi pour
+// que le canevas ait à peu près le rapport largeur/hauteur de la vue : rien n'est
+// écrasé dans un coin, quelle que soit la mémoire (14 Mio de Falcon, 64 Mio de TT).
+// Toutes les tuiles de RAM d'1 Mio ont la même hauteur (largeur de ligne de l'option) ;
+// une tuile de TT-RAM de k Mio est k fois plus large, à la même hauteur ; la tuile des
+// périphériques prend sa propre largeur de ligne pour approcher cette hauteur.
+// Au-dessus de chaque étagère, une bande d'en-tête (gapY) reçoit les titres.
 inline bool registerRegion(Region region) { return region == Region::Io || region == Region::Ide; }
 constexpr uint32_t kStRamBlockBytes = 1u << 20;
+// Au plus kMaxTtTiles tuiles de TT-RAM : au-delà, des blocs de 2, 4, 8… Mio.
+constexpr uint32_t kMaxTtTiles = 16;
+// Rapport largeur/hauteur de vue supposé sans fenêtre (headless, tests).
+constexpr double kDefaultAspect = 1.6;
 struct Segment {
     Region   region = Region::StRam;
     uint32_t firstCell = 0;  // index dans la région physique
@@ -204,20 +218,31 @@ struct Segment {
 };
 struct Column {
     double   x = 0;          // bord gauche, unités du canevas
+    double   y = 0;          // bord HAUT des lignes de la tuile, unités du canevas
+    int      rowCells = 512; // cellules par ligne de CETTE tuile
+    int      shelf = 0;      // étagère (0 = adresses les plus basses)
     uint32_t rows = 0;       // lignes de la colonne, segments et intervalle compris
     Segment  seg[4];  // ROM, cartouche, I/O et IDE partagent la dernière colonne
     int      segs = 0;
+    bool     ram() const { return segs == 1 && (seg[0].region == Region::StRam || seg[0].region == Region::TtRam); }
 };
 struct Layout {
-    int      rowCells = 512;
-    double   gutter = 64;
+    int      rowCells = 512;          // largeur de ligne de l'option (tuiles de ST-RAM)
+    double   gutter = 64;             // gouttière horizontale entre deux tuiles
+    double   gapY = 0;                // bande d'en-tête au-dessus de chaque étagère (0 : compacte)
     double   width = 0, height = 0;   // canevas
+    int      shelves = 0;
     bool     bottomUp = true;
     std::vector<Column> columns;
 };
-Layout makeLayout(const MemoryMap& map, const Options& o);
+// `aspect` = largeur / hauteur de la vue où la carte sera cadrée ; ≤ 0 → défaut.
+// `headerFrac` = part de la hauteur d'une étagère réservée à son en-tête (titres de
+// la fenêtre), bornée à [0,04 ; 0,35] ; ≤ 0 → pas d'en-tête : disposition compacte,
+// un simple intervalle entre deux étagères (une seule étagère : le canevas est
+// exactement la hauteur de la tuile la plus haute).
+Layout makeLayout(const MemoryMap& map, const Options& o, double aspect = kDefaultAspect, double headerFrac = 0);
 // Ordonnée canevas (haut) de la ligne `row` d'une colonne.
-double rowTop(const Layout& l, uint32_t row);
+double rowTop(const Layout& l, const Column& c, uint32_t row);
 
 // Une cellule repérée : colonne, région, index de cellule dans la région.
 struct CellRef {
@@ -459,7 +484,7 @@ ExportType exportType(std::string& path);
 CellRef stepCell(const Layout& l, CellRef c, int dx, int dy);
 // Ordonnée canevas de la FRONTIÈRE basse d'adresse de la ligne `row` d'une colonne
 // (la ligne `row` occupe l'intervalle entre rowEdge(row) et rowEdge(row + 1)).
-double rowEdge(const Layout& l, uint32_t row);
+double rowEdge(const Layout& l, const Column& c, uint32_t row);
 // Contour d'une plage de cellules [lo, hi] (bornes incluses) d'une région : polygone
 // en « escalier » de 4 à 8 sommets, en coordonnées du canevas. Vide si la région
 // n'est pas affichée ou la plage vide.

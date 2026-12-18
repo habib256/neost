@@ -325,14 +325,15 @@ void testRoundTrips() {
             o.rowCells = row;
             o.bottomUp = up;
             const Layout l = makeLayout(map, o);
-            all = all && l.columns.size() == 3 && l.columns[2].segs == 3;
+            // ST-RAM, quatre tuiles d'1 Mio de TT-RAM, la tuile des périphériques.
+            all = all && l.columns.size() == 6 && l.columns.back().segs == 3;
             const double w = 1100, h = 700;
             Transform zoomed = fit(l, w, h, true);
             for (int ri = 0; ri < kRegions; ++ri) {
                 const Region r = Region(ri);
                 const uint32_t cells = map[r].bytes >> 1;
                 if (!cells) continue;
-                const uint32_t W = uint32_t(l.rowCells);
+                const uint32_t W = uint32_t(l.columns[std::size_t(locateAddress(l, map, map[r].base).column)].rowCells);
                 for (uint32_t c : {0u, 1u, W - 1, W, W + 1, cells / 2, cells - W, cells - 2, cells - 1}) {
                     double cx = 0, cy = 0;
                     if (!cellOrigin(l, r, c, cx, cy)) { all = false; continue; }
@@ -359,19 +360,20 @@ void testRoundTrips() {
                       && cellOrigin(l, R::Cart, 0, x, cartY)
                       && cellOrigin(l, R::Io, 0, x, ioY)
                       && romY < cartY && romY < ioY;
-            // Hors colonne : gouttière, au-delà de la dernière ligne, intervalle cartouche/E/S.
-            outside = outside && !hit(l, l.columns[1].x - 0.5, l.height - 0.5).valid();
-            outside = outside && !hit(l, l.columns[0].x + 1, -0.5).valid();
-            outside = outside && !hit(l, l.columns[0].x + 1, l.height).valid();
+            // Hors tuile : gouttière, au-dessus et au-dessous des lignes, intervalle cartouche/E/S.
+            for (const Column& c : l.columns) {
+                outside = outside && !hit(l, c.x - 0.5, c.y + 0.5).valid();
+                outside = outside && !hit(l, c.x + 1, c.y - 0.5).valid();
+                outside = outside && !hit(l, c.x + 1, c.y + c.rows + 0.5).valid();
+            }
             outside = outside && !hit(l, l.width + 3, 0.5).valid();
-            const Column& ci = l.columns[2];
+            const Column& ci = l.columns.back();
             const uint32_t gapRow = ci.seg[0].row0 + ci.seg[0].rows;
             outside = outside && ci.seg[1].row0 > gapRow
-                   && !hit(l, ci.x + 1, rowTop(l, gapRow) + 0.5).valid();
-            // La colonne à droite est plus courte que la RAM.
-            const Column& cr = l.columns[2];
-            if (cr.rows < l.height)
-                outside = outside && !hit(l, cr.x + 1, rowTop(l, cr.rows) + 0.5).valid();
+                   && !hit(l, ci.x + 1, rowTop(l, ci, gapRow) + 0.5).valid();
+            // La tuile des périphériques a sa propre largeur de ligne, et n'est pas plus
+            // haute qu'une tuile d'1 Mio.
+            outside = outside && ci.rowCells % 16 == 0 && ci.rows <= l.columns[0].rows;
             outside = outside && !locateAddress(l, map, 0x00F00000u).valid();
         }
     check(all, "cell -> canvas -> cell on every region and edge, both axis senses");
@@ -385,7 +387,8 @@ void testRoundTrips() {
     double cx = 0, cy0 = 0, cy1 = 0;
     cellOrigin(up, R::StRam, 0, cx, cy0);
     cellOrigin(up, R::StRam, 512, cx, cy1);
-    check(cy0 == up.height - 1 && cy1 < cy0, "bottom-up: address 0 on the bottom row");
+    check(cy0 == up.columns[0].y + up.columns[0].rows - 1 && cy0 == up.height - 1 && cy1 < cy0,
+          "bottom-up: address 0 on the bottom row");
     o.bottomUp = false;
     const Layout down = makeLayout(map, o);
     cellOrigin(down, R::StRam, 0, cx, cy0);
@@ -451,6 +454,106 @@ void testZoom() {
     check(v.any && v.cell1 - v.cell0 == 10 && v.row1 - v.row0 == 5 && v.cell0 == 95 && v.row0 == 197,
           "visible span at full zoom");
     check(!visibleSpan(l, t, 640, 320, 3).any, "column out of view: nothing to compose");
+}
+
+// ---- Grille de tuiles : les cinq machines de référence -----------------------------------
+// ST 1 Mo, STE 4 Mo, Falcon 14 Mo, TT 4 Mo + 16 Mo, TT 10 Mo + 64 Mo : aucune tuile
+// n'en recouvre une autre (en-tête compris), l'ordre de lecture suit les adresses,
+// chaque adresse revient par locateAddress → cellOrigin → hit, et le cadrage isotrope
+// occupe une bonne part de la vue au lieu d'écraser la mémoire dans un coin.
+void testTileGrid() {
+    struct Cfg { const char* name; MachineType type; uint32_t st, tt; };
+    const Cfg cfgs[] = {{"ST 1 MB", MachineType::St, 1u << 20, 0},
+                        {"STE 4 MB", MachineType::Ste, 4u << 20, 0},
+                        {"Falcon 14 MB", MachineType::Falcon, 14u << 20, 0},
+                        {"TT 4 MB + 16 MB", MachineType::Tt, 4u << 20, 16u << 20},
+                        {"TT 10 MB + 64 MB", MachineType::Tt, 10u << 20, 64u << 20}};
+    int overlap = 0, outside = 0, order = 0, trip = 0, trips = 0, tooMany = 0, gutter = 0;
+    double worstUse = 1.0;
+    for (const Cfg& cfg : cfgs) {
+        Machine m(cfg.st, CpuCore::Moira, cfg.type);
+        if (cfg.tt) m.bus.ttRam.resize(cfg.tt);
+        const MemoryMap map = describeBus(m.bus);
+        for (bool up : {true, false})
+            for (double header : {0.0, 0.12})
+                for (double aspect : {0.6, 1.0, 1.6, 2.4}) {
+                    Options o;
+                    o.bottomUp = up;
+                    const Layout l = makeLayout(map, o, aspect, header);
+                    if (l.columns.size() > 16 + 16 + 1) ++tooMany;
+                    for (std::size_t i = 0; i < l.columns.size(); ++i) {
+                        const Column& a = l.columns[i];
+                        const double ax0 = a.x, ax1 = a.x + a.rowCells, ay0 = a.y - l.gapY, ay1 = a.y + a.rows;
+                        if (ax0 < 0 || ax1 > l.width || ay0 < 0 || ay1 > l.height) ++outside;
+                        for (std::size_t j = i + 1; j < l.columns.size(); ++j) {
+                            const Column& b = l.columns[j];
+                            if (ax0 < b.x + b.rowCells && b.x < ax1 && ay0 < b.y + b.rows && b.y - l.gapY < ay1) ++overlap;
+                        }
+                        if (i) {
+                            const Column& p = l.columns[i - 1];
+                            // Même étagère : à droite de la précédente, une gouttière entre les deux ;
+                            // étagère suivante : au-dessus si l'adresse basse est en bas.
+                            if (p.shelf == a.shelf) {
+                                if (!(a.x > p.x)) ++order;
+                                if (a.x - (p.x + p.rowCells) < l.gutter - 1e-9) ++gutter;
+                            } else if (a.shelf != p.shelf + 1 || (up ? !(a.y + a.rows <= p.y) : !(a.y >= p.y + p.rows))) {
+                                ++order;
+                            }
+                        }
+                        // Aller-retour : début, deuxième cellule, fin de la première ligne, milieu, fin.
+                        for (int s = 0; s < a.segs; ++s) {
+                            const Segment& g = a.seg[s];
+                            const uint32_t W = uint32_t(a.rowCells);
+                            for (uint32_t k : {0u, 1u, W - 1, W, g.cells / 2, g.cells - 1}) {
+                                if (k >= g.cells) continue;
+                                const uint32_t cell = g.firstCell + k;
+                                const uint32_t addr = cellAddress(map, g.region, cell);
+                                const CellRef at = locateAddress(l, map, addr);
+                                double cx = 0, cy = 0;
+                                const bool placed = at.valid() && cellOrigin(l, at.region, at.cell, cx, cy);
+                                const CellRef back = placed ? hit(l, cx + 0.5, cy + 0.5) : CellRef{};
+                                ++trips;
+                                if (!back.valid() || back.region != g.region || back.cell != cell || back.column != int(i)
+                                    || at.column != int(i))
+                                    ++trip;
+                            }
+                        }
+                    }
+                    // Part de la vue couverte par les tuiles au cadrage isotrope (sans fill).
+                    if (l.columns.size() >= 6) {
+                        const double vw = 600.0 * aspect, vh = 600.0;
+                        const Transform t = fit(l, vw, vh, false);
+                        double area = 0;
+                        for (const Column& c : l.columns) area += double(c.rowCells) * double(c.rows) * t.sx * t.sy;
+                        worstUse = std::min(worstUse, area / (vw * vh));
+                    }
+                }
+    }
+    std::printf("[heatview] tile grid: %d round trips, worst isotropic use of the view %.2f\n", trips, worstUse);
+    check(overlap == 0, "tile grid: no tile (title band included) overlaps another");
+    check(outside == 0, "tile grid: every tile inside the canvas");
+    check(order == 0, "tile grid: addresses grow left to right, then shelf by shelf in the axis sense");
+    check(gutter == 0, "tile grid: a full gutter between neighbouring tiles");
+    check(trip == 0, "tile grid: address -> cell -> canvas -> cell on every tile of the five machines");
+    check(tooMany == 0, "tile grid: at most 16 TT-RAM tiles");
+    check(worstUse >= 0.40, "tile grid: the fitted grid fills a good part of the view (Falcon, TT)");
+    // TT 64 Mo : des tuiles de 4 Mio, quatre fois plus larges, à la hauteur d'une tuile d'1 Mio.
+    {
+        Machine m(10u << 20, CpuCore::Moira, MachineType::Tt);
+        m.bus.ttRam.resize(64u << 20);
+        const Layout l = makeLayout(describeBus(m.bus), Options{});
+        int wide = 0;
+        for (const Column& c : l.columns)
+            wide += c.seg[0].region == R::TtRam && c.rowCells == 4 * 512 && c.rows == 1024 && c.seg[0].cells == (2u << 20);
+        check(wide == 16, "64 MB of TT-RAM: 16 tiles of 4 MiB, as tall as a 1 MiB tile");
+    }
+    // La forme de la vue change le rangement : plus haute → plus d'étagères.
+    {
+        Machine m(14u << 20, CpuCore::Moira, MachineType::Falcon);
+        const MemoryMap map = describeBus(m.bus);
+        const Layout tall = makeLayout(map, Options{}, 0.5), wide = makeLayout(map, Options{}, 3.0);
+        check(tall.shelves > wide.shelves && wide.shelves >= 1, "Falcon 14 MB: a taller view gets more shelves");
+    }
 }
 
 // ---- Pages froides ------------------------------------------------------------------
@@ -629,7 +732,9 @@ void testLargeMemory() {
     heat.note(HeatMap::Write, R::TtRam, (16u << 20) - 2, 2);  // dernière cellule
     heat.note(HeatMap::Exec, R::StRam, 0x400, 2);
     const Layout l = makeLayout(map, Options{});
-    check(l.height == 16384, "16 MB of TT-RAM = 16384 rows of 1 KB");
+    int ttTiles = 0;
+    for (const Column& c : l.columns) ttTiles += c.seg[0].region == R::TtRam && c.rows == 1024 && c.rowCells == 512;
+    check(ttTiles == 16 && l.columns.size() == 14 + 16 + 1, "16 MB of TT-RAM = 16 tiles of 1024 rows of 1 KB");
     LevelTable lv;
     lv.configure(25, kPalFrame, true);
     const double w = 1280, h = 800;
@@ -820,7 +925,7 @@ void testWindowRules() {
     // Contours : une ligne partielle = un rectangle ; trois lignes = l'escalier.
     const std::vector<CanvasPoint> r1 = rangeOutline(up, R::StRam, 4, 9);
     check(r1.size() == 4 && r1[0].x == up.columns[0].x + 4 && r1[1].x == up.columns[0].x + 10
-          && r1[0].y == up.height && r1[2].y == up.height - 1, "outline of a part of one row");
+          && r1[0].y == up.columns[0].y + up.columns[0].rows && r1[2].y == r1[0].y - 1, "outline of a part of one row");
     const std::vector<CanvasPoint> r3 = rangeOutline(up, R::StRam, 10, 2 * 512 + 3);
     check(r3.size() == 8, "outline of a range over three rows: eight corners");
     const std::vector<CanvasPoint> rf = rangeOutline(up, R::StRam, 0, 2 * 512 - 1);
@@ -1036,7 +1141,7 @@ void testLabelsAndMinimap() {
                 for (double zoom : {0.0, 0.7, 1.0, 1.6, 2.0, 3.0, 4.7, 8.0, 11.0, 16.0, 17.5, 24.0, 40.0, 64.0}) {
                     for (int c = 0; c < int(l.columns.size()); ++c) {
                         const Column& col = l.columns[std::size_t(c)];
-                        const double colTop = bottomUp ? l.height - col.rows : 0.0;
+                        const double colTop = col.y;
                         // Balayage vertical de la colonne, bords compris.
                         for (int k = 0; k <= 12; ++k) {
                             Transform t = fit(l, w, h, fill);
@@ -1062,8 +1167,8 @@ void testLabelsAndMinimap() {
                                 }
                                 // Le repère est là dès que son trait est à l'écran.
                                 if (f) {
-                                    const double ya = t.toScreenY(rowEdge(l, col.seg[0].row0 + fr));
-                                    const double yb = t.toScreenY(rowEdge(l, col.seg[0].row0 + fr + 1));
+                                    const double ya = t.toScreenY(rowEdge(l, col, col.seg[0].row0 + fr));
+                                    const double yb = t.toScreenY(rowEdge(l, col, col.seg[0].row0 + fr + 1));
                                     const double tick = std::fabs(yb - ya) >= lineH ? (ya + yb) * 0.5 : ya;
                                     if (tick >= 0 && tick <= h && !hasFocus) ++focusMissing;
                                 }
@@ -1325,7 +1430,7 @@ void testRangeAndHistory() {
     noTt.showTtRam = false;
     const Layout l2 = makeLayout(map, noTt);
     const CellRef moved = relocateCell(l2, rom);
-    check(rom.column == 2 && moved.column == 1 && moved.cell == rom.cell && moved.region == R::Rom,
+    check(rom.column == 5 && moved.column == 1 && moved.cell == rom.cell && moved.region == R::Rom,
           "relocate: same cell, new column");
     check(!relocateCell(l2, locateAddress(l, map, 0x01000000)).valid() && !relocateCell(l2, CellRef{}).valid(),
           "relocate: hidden region or nothing → invalid");
@@ -1381,8 +1486,11 @@ void testMinimap() {
     LevelTable lv;
     lv.configure(25, kPalFrame, true);
     ColumnImage one, two;
-    composeColumn(params(heat, map, l, lv, whole, w, h), 0, one);
-    composeColumn(params(heat, map, l, lv, scaledTransform(whole, 2.0), 2 * w, 2 * h), 0, two);
+    // Vue assez petite pour que les lignes restent réduites même au double.
+    const double sw = w / 3, sh = h / 3;
+    const Transform small = fit(l, sw, sh, true);
+    composeColumn(params(heat, map, l, lv, small, sw, sh), 0, one);
+    composeColumn(params(heat, map, l, lv, scaledTransform(small, 2.0), 2 * sw, 2 * sh), 0, two);
     check(one.pooledY && two.pooledY && std::abs(two.h - 2 * one.h) <= 2 && std::fabs(two.x0 / 2 - one.x0) <= 1.0
           && std::fabs(two.y1 / 2 - one.y1) <= 1.0, "framebuffer resolution: twice the texels, same place");
     const Transform s2 = scaledTransform(z, 2.0);
@@ -1753,6 +1861,7 @@ int testHeatMapView() {
     testRoundTrips();
     testStRamBanks();
     testZoom();
+    testTileGrid();
     testColdPages();
     testScreenSpot();
     testOptions();

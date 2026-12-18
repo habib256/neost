@@ -2781,8 +2781,8 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   en adresses 32 bits sur TT. Le rapport de `--break` montre les registres du 68030.
 - **Carte de chaleur des accès mémoire** (2026-11-29, débogueur et headless, `core/HeatMap`,
   `core/HeatMapView`) : lectures, écritures et exécution du CPU et accès des autres maîtres (blitter,
-  DMA disque, son DMA, transferts hôte) par mot de ST-RAM, TT-RAM, ROM, cartouche et E/S ; fraîcheur
-  ou cumul, zoom jusqu'aux valeurs, régions et variables système nommées, repère vidéo, gel, minicarte,
+  DMA disque, son DMA, transferts hôte) par mot de ST-RAM, TT-RAM, ROM, cartouche et E/S ; grille de
+  tuiles d'1 Mio rangée selon la forme de la fenêtre (2026-12-18) ; fraîcheur ou cumul, zoom jusqu'aux valeurs, régions et variables système nommées, repère vidéo, gel, minicarte,
   inspecteur (dernier lecteur/écrivain, les plus sollicitées), plage, sauts vers la vue mémoire et le
   désassembleur, export PNG (encodeur du cœur, `util/Png`) ou PPM, surveillance d'une cellule ou
   d'une plage par watchpoint de plage. Branchée seulement tant que sa fenêtre est affichée ; ne change

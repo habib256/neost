@@ -20,6 +20,7 @@
 #include <cmath>
 #include <cstdio>
 #include <string>
+#include <vector>
 
 #include "core/Machine.hpp"
 #include "gui/App.hpp"
@@ -39,6 +40,12 @@ constexpr ImU32 kSelect     = IM_COL32(255, 214, 64, 255);
 constexpr ImU32 kVideo      = IM_COL32(242, 242, 242, 255);
 constexpr ImU32 kSymbol     = IM_COL32(255, 120, 220, 235);
 constexpr ImU32 kRange      = IM_COL32(110, 255, 200, 235);
+// Cartes des tuiles, par famille : ST-RAM (bleu-gris), TT-RAM (violet-gris),
+// ROM / cartouche / E/S (brun-gris). Des teintes à peine marquées, sur le fond sombre.
+constexpr ImU32 kCardBg[3]    = {IM_COL32(29, 36, 50, 255), IM_COL32(40, 31, 52, 255), IM_COL32(46, 38, 28, 255)};
+constexpr ImU32 kCardEdge[3]  = {IM_COL32(66, 88, 128, 255), IM_COL32(104, 74, 136, 255), IM_COL32(128, 102, 62, 255)};
+constexpr ImU32 kTitleInk[3]  = {IM_COL32(146, 172, 220, 240), IM_COL32(190, 158, 228, 240), IM_COL32(222, 188, 132, 240)};
+constexpr ImU32 kCardFocus    = IM_COL32(200, 206, 222, 255);
 
 // Minicarte : un quart de la vue au plus, 300 px de grand côté, à 10 px du bord.
 constexpr double kMiniFrac = 0.24, kMiniMaxPx = 300.0, kMiniMargin = 10.0;
@@ -131,7 +138,7 @@ uint64_t composeSet(HeatWindow& S, std::vector<HeatColumnCache>& cols, const Hea
         HeatColumnCache& C = cols[c];
         HeatViewKey key;
         key.zoom = t.zoom; key.sx = t.sx; key.sy = t.sy; key.panX = t.panX; key.panY = t.panY;
-        key.w = w; key.h = h; key.layoutSig = S.layoutSig; key.epoch = epoch; key.horizon = S.levels.horizon();
+        key.w = w; key.h = h; key.layoutSig = S.layoutGen; key.epoch = epoch; key.horizon = S.levels.horizon();
         key.show = S.opt.show; key.cumulative = S.opt.cumulative; key.trail = S.opt.trail; key.frozen = S.frozen;
         uint32_t most = 0;
         for (int s = 0; s < L.columns[c].segs; ++s) most = std::max(most, S.regionMax[int(L.columns[c].seg[s].region)]);
@@ -188,6 +195,54 @@ const char* heatRegionName(Region r, const hv::MemoryMap& map) {
     }
     return "?";
 }
+
+namespace {
+// Libellés d'une tuile, du plus complet au plus court : le titre retient le premier
+// qui tient dans sa largeur (jamais tronqué).
+std::vector<std::string> heatTileTitles(const hv::Column& col, const hv::MemoryMap& mem, bool bottomUp) {
+    std::vector<std::string> v;
+    if (!col.segs) return v;
+    const hv::Segment& first = col.seg[0];
+    if (col.ram()) {
+        const bool tt = first.region == Region::TtRam;
+        const uint32_t addr = hv::cellAddress(mem, first.region, first.firstCell);
+        const uint32_t bytes = first.cells << HeatMap::kCellShift;
+        char a[16], size[24];
+        std::snprintf(a, sizeof a, "$%0*X", mem.addressDigits, addr);
+        if (bytes >= (1u << 20) && !(bytes & 0xFFFFF)) std::snprintf(size, sizeof size, "%u MiB", bytes >> 20);
+        else if (bytes >= 1024) std::snprintf(size, sizeof size, "%u KiB", bytes >> 10);
+        else std::snprintf(size, sizeof size, "%u B", bytes);
+        const std::string name = heatRegionName(first.region, mem);
+        const std::string tag = tt ? (mem.falconFastRam ? "Fast" : "TT") : "ST";
+        // Forme courte : la famille et le début du bloc en Mio (« ST 3M »).
+        char mib[24];
+        std::snprintf(mib, sizeof mib, "%s %uM", tag.c_str(), unsigned((first.firstCell << HeatMap::kCellShift) >> 20));
+        v.push_back(name + "  " + a + "  " + size);
+        v.push_back(tag + " " + a + "  " + size);
+        v.push_back(tag + " " + a);
+        v.push_back(a);
+        v.push_back(mib);
+        v.push_back(tag);
+        return v;
+    }
+    // Tuile des périphériques : les régions dans l'ordre d'affichage, de haut en bas.
+    std::string full, brief;
+    for (int i = 0; i < col.segs; ++i) {
+        const Region r = col.seg[bottomUp ? col.segs - 1 - i : i].region;
+        if (i) { full += " | "; brief += " "; }
+        full += heatRegionName(r, mem);
+        brief += r == Region::Cart ? "Cart" : heatRegionName(r, mem);
+    }
+    v.push_back(full);
+    v.push_back(brief);
+    if (col.segs > 1) {
+        const Region top = col.seg[bottomUp ? col.segs - 1 : 0].region;
+        v.push_back(top == Region::Rom ? "ROM, I/O" : "I/O, ROM");
+        v.push_back(heatRegionName(top, mem));
+    }
+    return v;
+}
+}  // namespace
 
 void heatFreeTextures(HeatWindow& S) {
     for (std::vector<HeatColumnCache>* set : {&S.cols, &S.miniCols})
@@ -477,6 +532,57 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
     const float inv = float(1.0 / fbs);
     dl->AddRectFilled(o, o1, kCanvasBg);
     dl->PushClipRect(o, o1, true);
+
+    // Tuile repère de l'axe des adresses : survolée, sinon sélectionnée, sinon (zoom) celle
+    // du centre de la vue, sinon la première visible. Son cadre est éclairci : on voit à
+    // quelle tuile l'axe se rapporte.
+    int focusCol = S.hover.valid() ? S.hover.column : S.sel.valid() ? S.sel.column : -1;
+    if (focusCol < 0 && !S.atFit) {
+        const double cx = S.t.toCanvasX(w * 0.5), cy = S.t.toCanvasY(h * 0.5);
+        for (std::size_t c = 0; c < L.columns.size() && focusCol < 0; ++c) {
+            const hv::Column& col = L.columns[c];
+            if (cx >= col.x && cx < col.x + col.rowCells && cy >= col.y && cy < col.y + col.rows) focusCol = int(c);
+        }
+    }
+    if (focusCol < 0)
+        for (std::size_t c = 0; c < L.columns.size() && focusCol < 0; ++c)
+            if (hv::visibleSpan(L, S.t, w, h, int(c)).any) focusCol = int(c);
+    if (focusCol >= int(L.columns.size())) focusCol = -1;
+
+    // Étendue d'une tuile à l'écran, et sa « carte » : un fond à peine teinté selon la
+    // famille (ST-RAM, TT-RAM, périphériques), l'en-tête du titre au-dessus quand la
+    // bande de l'étagère le permet, un cadre fin.
+    auto columnYs = [&](const hv::Column& col, float& yTop, float& yBot) {
+        yTop = SY(col.y);
+        yBot = SY(col.y + double(col.rows));
+    };
+    const float gutterPx = float(L.gutter * S.t.sx);
+    const float pad = std::clamp(gutterPx * 0.16f, 1.0f, 4.0f);
+    auto headerPx = [&](const hv::Column& col) {
+        // Place libre au-dessus des lignes de la tuile, jusqu'au bas de l'étagère d'au-dessus.
+        float room = float(L.gapY * S.t.sy);
+        for (const hv::Column& other : L.columns)
+            if (other.shelf == col.shelf) room = std::max(room, float((col.y - other.y + L.gapY) * S.t.sy));
+        return room - 2.0f;
+    };
+    auto cardRect = [&](const hv::Column& col, ImVec2& a, ImVec2& b, bool& titleAbove) {
+        float yTop, yBot;
+        columnYs(col, yTop, yBot);
+        titleAbove = headerPx(col) >= lineH + 4.0f;
+        a = ImVec2(SX(col.x) - pad, yTop - (titleAbove ? lineH + 4.0f : pad));
+        b = ImVec2(SX(col.x + col.rowCells) + pad, yBot + pad);
+    };
+    auto family = [](const hv::Column& col) {
+        return !col.ram() ? 2 : col.seg[0].region == Region::TtRam ? 1 : 0;
+    };
+    for (std::size_t c = 0; c < L.columns.size(); ++c) {
+        const hv::Column& col = L.columns[c];
+        ImVec2 a, b;
+        bool above = false;
+        cardRect(col, a, b, above);
+        if (a.x > o1.x || b.x < o.x || a.y > o1.y || b.y < o.y) continue;
+        dl->AddRectFilled(a, b, kCardBg[family(col)], 3.0f);
+    }
     for (const HeatColumnCache& C : S.cols) {
         if (!C.valid || C.img.w <= 0 || !C.tex) continue;
         dl->AddImage((ImTextureID)(intptr_t)C.tex, ImVec2(o.x + float(C.img.x0) * inv, o.y + float(C.img.y0) * inv),
@@ -498,13 +604,16 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
         }
     }
 
-    const uint32_t W = uint32_t(L.rowCells);
-    // Étendue verticale d'une colonne à l'écran.
-    auto columnYs = [&](const hv::Column& col, float& yTop, float& yBot) {
-        const double top = L.bottomUp ? L.height - double(col.rows) : 0.0;
-        yTop = SY(top);
-        yBot = SY(top + double(col.rows));
-    };
+    // Cadres : par-dessus les images, celui de la tuile repère plus clair.
+    for (std::size_t c = 0; c < L.columns.size(); ++c) {
+        const hv::Column& col = L.columns[c];
+        ImVec2 a, b;
+        bool above = false;
+        cardRect(col, a, b, above);
+        if (a.x > o1.x || b.x < o.x || a.y > o1.y || b.y < o.y) continue;
+        const bool focus = int(c) == focusCol;
+        dl->AddRect(a, b, focus ? kCardFocus : kCardEdge[family(col)], 3.0f, 0, 1.0f);
+    }
 
     // Grille : à partir de 2 px par cellule, pas adapté (≥ 8 px), une ligne sur huit
     // plus marquée.
@@ -514,7 +623,7 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
         if (!v.any) continue;
         float yTop, yBot;
         columnYs(col, yTop, yBot);
-        const float xl = SX(col.x), xr = SX(col.x + W);
+        const float xl = SX(col.x), xr = SX(col.x + col.rowCells);
         if (S.t.sx >= 2.0) {
             const uint32_t step = hv::gridStep(S.t.sx, 8.0);
             const int alpha = S.t.sx * step >= 24 ? 34 : 20;
@@ -529,7 +638,7 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
             const int alpha = S.t.sy * step >= 24 ? 34 : 20;
             for (uint32_t r = (v.row0 + step - 1) / step * step; r <= v.row1; r += step) {
                 const bool major = r % (step * 8) == 0;
-                const float y = SY(hv::rowEdge(L, r));
+                const float y = SY(hv::rowEdge(L, col, r));
                 dl->AddLine(ImVec2(xl, y), ImVec2(xr, y), IM_COL32(255, 255, 255, major ? alpha + 30 : alpha));
             }
         }
@@ -551,8 +660,9 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
                 const uint32_t first = std::max(span.first, seg.firstCell);
                 const uint32_t end = std::min(span.end, seg.firstCell + seg.cells);
                 if (end <= first) continue;
-                const float y0 = SY(hv::rowEdge(L, seg.row0 + (first - seg.firstCell) / W));
-                const float y1 = SY(hv::rowEdge(L, seg.row0 + (end - 1 - seg.firstCell) / W + 1));
+                const uint32_t W = uint32_t(col.rowCells);
+                const float y0 = SY(hv::rowEdge(L, col, seg.row0 + (first - seg.firstCell) / W));
+                const float y1 = SY(hv::rowEdge(L, col, seg.row0 + (end - 1 - seg.firstCell) / W + 1));
                 float x1 = SX(col.x - L.gutter * 0.12), x0 = SX(col.x - L.gutter * 0.35);
                 if (x1 - x0 < 3.0f) x0 = x1 - 3.0f;
                 dl->AddRectFilled(ImVec2(x0, std::min(y0, y1)), ImVec2(x1, std::max(y0, y1) + 1.0f), kVideo);
@@ -578,11 +688,12 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
             if (!seg) continue;
             if (ci != takenCol) { taken.clear(); takenCol = ci; }
             const hv::Column& col = L.columns[std::size_t(ci)];
+            const uint32_t W = uint32_t(col.rowCells);
             const uint32_t cellLo = first - seg->firstCell;
             const uint32_t row = seg->row0 + cellLo / W;
             const uint32_t rowHi = seg->row0 + std::min((n.hi >> HeatMap::kCellShift) - seg->firstCell, seg->cells - 1) / W;
-            const float ya = SY(hv::rowEdge(L, row)), yb = SY(hv::rowEdge(L, row + 1));
-            const float yc = SY(hv::rowEdge(L, rowHi)), yd = SY(hv::rowEdge(L, rowHi + 1));
+            const float ya = SY(hv::rowEdge(L, col, row)), yb = SY(hv::rowEdge(L, col, row + 1));
+            const float yc = SY(hv::rowEdge(L, col, rowHi)), yd = SY(hv::rowEdge(L, col, rowHi + 1));
             // Le libellé s'appuie sur la frontière basse de la plage, du côté de la plage,
             // jamais au-dessus du bord haut de la colonne (là vit son titre), et ENTIER
             // dans la vue (hv::placeTag : « VEC » n'est plus rogné en bas de carte).
@@ -595,6 +706,9 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
             const float y = float(placed);
             const float x = std::max(SX(col.x) + 3.0f, o.x + 3.0f);
             if (x > o1.x || SX(col.x + W) < o.x) continue;
+            // Le nom tient dans sa tuile (une tuile étroite de la grille : pas de nom
+            // débordant sur la voisine ni coupé au bord de la vue).
+            if (x + ImGui::CalcTextSize(n.tag).x + 2.0f > std::min(SX(col.x + W) + pad, o1.x)) continue;
             bool clash = false;
             for (const auto& tk : taken) clash = clash || (y < tk.second && y + lineH > tk.first);
             if (clash) continue;
@@ -658,6 +772,7 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
             const hv::VisibleSpan v = hv::visibleSpan(L, S.t, w, h, int(c));
             if (!v.any || C.img.w <= 0) continue;
             const hv::Column& col = L.columns[c];
+            const uint32_t W = uint32_t(col.rowCells);
             const double tw = (C.img.x1 - C.img.x0) / C.img.w, th = (C.img.y1 - C.img.y0) / C.img.h;
             for (int s = 0; s < col.segs; ++s) {
                 const hv::Segment& g = col.seg[s];
@@ -700,6 +815,7 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
             const hv::VisibleSpan v = hv::visibleSpan(L, S.t, w, h, int(c));
             if (!v.any) continue;
             const hv::Column& col = L.columns[c];
+            const uint32_t W = uint32_t(col.rowCells);
             for (int s = 0; s < col.segs && drawn < 400; ++s) {
                 const hv::Segment& g = col.seg[s];
                 const uint32_t r0 = std::max(v.row0, g.row0), r1 = std::min(v.row1, g.row0 + g.rows);
@@ -732,44 +848,28 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
         }
     }
 
-    // Titres des colonnes, au-dessus de leur bord haut quand il y a la place ; bord
-    // haut hors de la vue (zoom) : pas de titre, la règle des décalages le remplace.
-    for (const hv::Column& col : L.columns) {
+    // Titres des tuiles, dans l'en-tête de leur carte quand l'étagère en a la place,
+    // sinon en surimpression au haut de la tuile ; le plus long libellé qui tient dans
+    // la largeur de la tuile, jamais coupé. Bord haut hors de la vue (zoom) : pas de
+    // titre, la règle des décalages et l'axe le remplacent.
+    for (std::size_t c = 0; c < L.columns.size(); ++c) {
+        const hv::Column& col = L.columns[c];
+        ImVec2 ca, cb;
+        bool above = false;
+        cardRect(col, ca, cb, above);
         float yTop, yBot;
         columnYs(col, yTop, yBot);
-        const float x = SX(col.x);
-        if (x > o1.x || SX(col.x + W) < o.x || yTop < o.y - 1.0f) continue;
-        const hv::Segment& first = col.seg[0];
-        std::string name;
-        if (first.region == Region::StRam) {
-            char bank[32];
-            if (mem[Region::StRam].bytes > hv::kStRamBlockBytes)
-                std::snprintf(bank, sizeof bank, "ST $%06X", first.firstCell << HeatMap::kCellShift);
-            else
-                std::snprintf(bank, sizeof bank, "ST-RAM");
-            name = bank;
-        } else {
-            for (int i = 0; i < col.segs; ++i) {
-                if (i) name += " | ";
-                name += heatRegionName(col.seg[L.bottomUp ? col.segs - 1 - i : i].region, mem);
-            }
+        const float x0 = std::max(SX(col.x), o.x), x1 = std::min(SX(col.x + col.rowCells), o1.x);
+        if (x1 <= x0 || yTop < o.y - 1.0f) continue;
+        const float y = above ? yTop - lineH - 2.0f : yTop + 2.0f;
+        if (y < o.y || y + lineH > o1.y) continue;
+        for (const std::string& name : heatTileTitles(col, mem, L.bottomUp)) {
+            if (ImGui::CalcTextSize(name.c_str()).x + 6.0f > x1 - x0) continue;
+            const ImU32 ink = int(c) == focusCol ? kLabelInk : kTitleInk[family(col)];
+            if (above) dl->AddText(ImVec2(x0 + 3.0f, y), ink, name.c_str());
+            else labelBox(dl, ImVec2(x0 + 3.0f, y), name.c_str(), ink, IM_COL32(0, 0, 0, 150));
+            break;
         }
-        if (col.segs == 1) {
-            const uint32_t bytes = first.cells << HeatMap::kCellShift;
-            char size[24];
-            if (bytes >= (1u << 20))
-                std::snprintf(size, sizeof size, "  %u MiB", bytes >> 20);
-            else if (bytes >= 1024)
-                std::snprintf(size, sizeof size, "  %u KiB", bytes >> 10);
-            else
-                std::snprintf(size, sizeof size, "  %u B", bytes);
-            if (ImGui::CalcTextSize((name + size).c_str()).x + 6 <= SX(col.x + W) - x) name += size;
-        }
-        const float y = (yTop - lineH - 2.0f >= o.y) ? yTop - lineH - 2.0f : std::max(yTop, o.y) + 2.0f;
-        if (y + lineH > o1.y) continue;
-        dl->PushClipRect(ImVec2(std::max(x, o.x), o.y), ImVec2(std::min(SX(col.x + W), o1.x), o1.y), true);
-        labelBox(dl, ImVec2(std::max(x, o.x) + 3.0f, y), name.c_str(), kDimInk, IM_COL32(0, 0, 0, 120));
-        dl->PopClipRect();
     }
 
     // Règle des décalages dans la ligne (octets), en haut de la vue, dès qu'une cellule
@@ -894,16 +994,13 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
     // sinon la première visible ; une étiquette par pas adapté de lignes.
     const ImVec2 a0 = p0, a1(p0.x + S.axisW, p0.y + float(h));
     dl->AddRectFilled(a0, a1, kAxisBg);
-    int focusCol = S.hover.valid() ? S.hover.column : S.sel.valid() ? S.sel.column : -1;
-    if (focusCol < 0)
-        for (std::size_t c = 0; c < L.columns.size() && focusCol < 0; ++c)
-            if (hv::visibleSpan(L, S.t, w, h, int(c)).any) focusCol = int(c);
     if (focusCol >= 0) {
         // Étiquettes placées par hv::axisLabels : jamais coupées, jamais l'une sur
         // l'autre (celle du repère d'abord). Ligne assez haute : libellé centré sur la
         // ligne ; sinon sur sa frontière basse d'adresse, que la graduation désigne.
         dl->PushClipRect(a0, a1, true);
         const hv::Column& col = L.columns[std::size_t(focusCol)];
+        const uint32_t W = uint32_t(col.rowCells);
         const hv::CellRef focus = S.hover.valid() ? S.hover : S.sel;
         int focusSeg = -1;
         uint32_t focusRow = 0;

@@ -22,8 +22,8 @@
 
 namespace neost::heatreport {
 
-// Image de toute la mémoire au cadrage complet, par core/HeatMapView : colonnes
-// ST-RAM | TT-RAM | ROM | cartouche + E/S, `width` pixels de large. Dans la
+// Image de toute la mémoire au cadrage complet, par core/HeatMapView : grille de
+// tuiles ST-RAM, TT-RAM, puis ROM | cartouche + E/S, `width` pixels de large. Dans la
 // gouttière à gauche de chaque colonne, deux rails : les régions nommées (gris
 // alternés, une borne = un changement de gris) et, sur la ST-RAM, la mémoire que
 // la vidéo affiche (blanc). Pas de texte ni de lueur : ce sont les affaires de la
@@ -35,7 +35,9 @@ inline bool writeHeatImage(const HeatMap& heat, const Machine& machine, const ch
     namespace hv = heatview;
     const Bus& bus = machine.bus;
     const hv::MemoryMap map = hv::describeBus(bus);
-    const hv::Layout layout = hv::makeLayout(map, opt);
+    // Grille de tuiles rangée pour une image au rapport par défaut ; pas de titre ici,
+    // donc la disposition compacte (un simple intervalle entre deux étagères).
+    const hv::Layout layout = hv::makeLayout(map, opt, hv::kDefaultAspect, 0.0);
     if (layout.columns.empty()) return false;
     // Hauteur : celle qui garderait les cellules carrées, bornée à [512, width] —
     // au moins une ligne de 1 Ko par pixel pour 512 Ko de ST-RAM.
@@ -63,6 +65,13 @@ inline bool writeHeatImage(const HeatMap& heat, const Machine& machine, const ch
         for (int y = iy0; y < iy1; ++y)
             for (int x = ix0; x < ix1; ++x) px[std::size_t(y) * std::size_t(width) + std::size_t(x)] = c;
     };
+    // Fond des tuiles, à peine teinté par famille (ST-RAM, TT-RAM, périphériques),
+    // comme dans la fenêtre.
+    for (const hv::Column& col : layout.columns) {
+        const uint32_t tint = !col.ram() ? 0xFF2A251Eu : col.seg[0].region == hv::Region::TtRam ? 0xFF25202Eu : 0xFF1F232Cu;
+        fill(t.toScreenX(col.x) - 2, t.toScreenY(col.y) - 2, t.toScreenX(col.x + col.rowCells) + 2,
+             t.toScreenY(col.y + col.rows) + 2, tint);
+    }
     hv::ColumnImage img;
     bool missingDetail = false;
     for (std::size_t c = 0; c < layout.columns.size(); ++c) {
@@ -90,14 +99,19 @@ inline bool writeHeatImage(const HeatMap& heat, const Machine& machine, const ch
     }
     // Rails : régions nommées, puis mémoire écran (ST / STE seulement : le TT et
     // le Videl du Falcon ont leurs propres modes, cf. HeatMapView stScreenGeometry).
-    const double cell = layout.rowCells;
+    // Lignes d'une plage d'octets [lo, hi] dans une tuile (la part qui y tombe).
     auto rowsSpan = [&](const hv::Column& col, hv::Region r, uint32_t lo, uint32_t hi,
                         double& y0, double& y1) {
+        const uint32_t cell = uint32_t(col.rowCells);
         for (int s = 0; s < col.segs; ++s) {
-            if (col.seg[s].region != r) continue;
-            const uint32_t rLo = col.seg[s].row0 + (lo >> HeatMap::kCellShift) / uint32_t(cell);
-            const uint32_t rHi = col.seg[s].row0 + (hi >> HeatMap::kCellShift) / uint32_t(cell);
-            const double a = t.toScreenY(hv::rowTop(layout, rLo)), b = t.toScreenY(hv::rowTop(layout, rHi));
+            const hv::Segment& g = col.seg[s];
+            if (g.region != r || !g.cells) continue;
+            const uint32_t cLo = std::max(lo >> HeatMap::kCellShift, g.firstCell);
+            const uint32_t cHi = std::min(hi >> HeatMap::kCellShift, g.firstCell + g.cells - 1);
+            if (cHi < cLo) continue;
+            const uint32_t rLo = g.row0 + (cLo - g.firstCell) / cell;
+            const uint32_t rHi = g.row0 + (cHi - g.firstCell) / cell;
+            const double a = t.toScreenY(hv::rowTop(layout, col, rLo)), b = t.toScreenY(hv::rowTop(layout, col, rHi));
             y0 = std::min(a, b);
             y1 = std::max(a, b) + t.sy;
             return true;
@@ -121,12 +135,13 @@ inline bool writeHeatImage(const HeatMap& heat, const Machine& machine, const ch
         const hv::ScreenGeometry g = hv::stScreenGeometry(sh.videoBase, mode, sh.lineWidth,
                                                           sh.hwScrollCount, sh.hwScrollPrefetch);
         const hv::CellSpan s = hv::screenCells(g, bus.ram.size());
-        const hv::Column& col = layout.columns[0];
-        double y0 = 0, y1 = 0;
-        if (s.end > s.first && rowsSpan(col, hv::Region::StRam, s.first << HeatMap::kCellShift,
-                                        (s.end - 1) << HeatMap::kCellShift, y0, y1))
-            fill(t.toScreenX(col.x - layout.gutter * 0.35), y0, t.toScreenX(col.x - layout.gutter * 0.12), y1,
-                 0xFFF2F2F2u);
+        for (const hv::Column& col : layout.columns) {
+            double y0 = 0, y1 = 0;
+            if (s.end > s.first && rowsSpan(col, hv::Region::StRam, s.first << HeatMap::kCellShift,
+                                            (s.end - 1) << HeatMap::kCellShift, y0, y1))
+                fill(t.toScreenX(col.x - layout.gutter * 0.35), y0, t.toScreenX(col.x - layout.gutter * 0.12), y1,
+                     0xFFF2F2F2u);
+        }
     }
     if (missingDetail)
         std::fprintf(stderr, "[headless] heatmap: cumulative mode without counts (detail layer off)\n");

@@ -10,6 +10,16 @@ l'ordre inverse. Version courante : **0.7.8**.
 
 Bureau :
 
+- **Carte de chaleur en grille de tuiles** (18 décembre 2026). La mémoire n'est plus une
+  rangée de colonnes à la même échelle : chaque bloc d'1 Mio de ST-RAM et de TT-RAM devient
+  une tuile (au-delà de 16 Mio de TT-RAM, des tuiles plus larges de 2, 4… Mio), rangée par
+  adresse en étagères dont le nombre suit la forme de la fenêtre. Le TT 4 Mo + 16 Mo n'est
+  plus écrasé en bas de la vue par sa TT-RAM, les 14 Mo du Falcon tiennent sur deux étagères
+  au lieu de quatorze colonnes filiformes, et la tuile ROM / cartouche / E/S prend une largeur
+  de ligne propre qui l'amène à la hauteur des autres au lieu de laisser un grand vide. Fond
+  à peine teinté par famille (ST-RAM, TT-RAM, périphériques), cadre fin, titre court jamais
+  tronqué dans l'en-tête de l'étagère ; l'axe des adresses suit la tuile survolée ou
+  sélectionnée, dont le cadre s'éclaircit. Options de `neost.cfg` inchangées.
 - **Paint editor** (18 décembre 2026). Dessin en mémoire sur ST et STE, ellipse, remplissage à
   motifs, texte, sélection et copie interne. Import de PNG, JPEG, BMP, Degas, NEOchrome et
   Spectrum 512 avec aperçu. Cadrage, réduction de palette et tramage réglables. Les imports
