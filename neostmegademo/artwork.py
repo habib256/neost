@@ -4,6 +4,7 @@ from pathlib import Path
 import math
 from worlds import lake,vortex
 from lettering import glyph
+from police import masque
 palette=[0x001,0x577,0x026,0x777,0x102,0x215,0x336,0x547,
          0x301,0x512,0x733,0x754,0x766,0x134,0x157,0x775]
 def rgb(v):return tuple(((v>>s)&7)*34 for s in (8,4,0))
@@ -24,8 +25,19 @@ def construct(letter,planes,save):
                     for u in range(8*k):
                         if glyph(c,v//k,letter)&(128>>(u//k)):
                             im.putpixel((x+u+i*8*k+d,y+v+d),4 if d else dy[v*7//(7*k)])
-    mark(pilot,'NeoST',11,25,3,[3,1,14,6,7,12,3])
-    mark(pilot,'Megademo',11,54,2,[15]*7)
+    def titre(im,s,x,y,w,h,trait,pas,rampe,clair,sombre,jambage=False):
+        # Police originale (police.py) : chrome par rangée, filet clair en haut, sombre en bas.
+        for i,c in enumerate(s):
+            corps=masque(c,w,h,trait,jambage)
+            for d in (3,2,1):
+                for u,v in corps:im.putpixel((x+i*pas+u+d,y+v+d),4)
+            for u,v in corps:
+                col=rampe[v*len(rampe)//h]
+                if (u,v-1) not in corps:col=clair
+                elif (u,v+1) not in corps:col=sombre
+                im.putpixel((x+i*pas+u,y+v),col)
+    titre(pilot,'NeoST',10,18,22,28,6,25,[3,1,1,14,14,2,2,4,9,10,11,12,12,3],3,6)
+    titre(pilot,'Megademo',11,53,14,20,3,16,[15,15,15,11,11,10,10,9,9,9],3,8,True)
     def planar(pic):
         return [v for j in range(pic.height) for v in planes([pic.getpixel((x,j)) for x in range(pic.width)])]
     save('pilote',planar(pilot))
