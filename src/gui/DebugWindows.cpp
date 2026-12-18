@@ -1005,11 +1005,11 @@ static void drawBreakpointTool(App& A, Machine& machine, int aw, int& addrTooLon
     static char bpBuf[40] = "";
     static int kind = 0;
     ImGui::SetNextItemWidth(ImGui::GetFontSize() * 9);
-    const bool entered = ImGui::InputTextWithHint("##bpaddr", "address or lo-hi", bpBuf, sizeof bpBuf,
+    const bool entered = ImGui::InputTextWithHint("##bpaddr", "address, file.c:line or lo-hi", bpBuf, sizeof bpBuf,
                                                   ImGuiInputTextFlags_EnterReturnsTrue);
     if (ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip))
-        ImGui::SetTooltip("Hex address or symbol. Read and write also take a range lo-hi\n"
-                          "(bounds included); a suffix :r, :w or :rw sets the kind.");
+        ImGui::SetTooltip("Hex address, symbol, or file.c:line (ELF with DWARF lines). Read and write\n"
+                          "also take a range lo-hi (bounds included); a suffix :r, :w or :rw sets the kind.");
     ImGui::SameLine();
     ImGui::SetNextItemWidth(ImGui::GetFontSize() * 7);
     ImGui::Combo("##bpkind", &kind, kinds, IM_ARRAYSIZE(kinds));
@@ -1035,7 +1035,7 @@ static void drawBreakpointTool(App& A, Machine& machine, int aw, int& addrTooLon
     ImGui::SameLine();
     if (ImGui::Button("Clear all")) A.breaks.clear(cpu);
     if (addrTooLong == 1)
-        ImGui::TextColored(theme::palette().danger, "Expected a hex address, a symbol or lo-hi[:r|w|rw].");
+        ImGui::TextColored(theme::palette().danger, "Expected a hex address, a symbol, file.c:line or lo-hi[:r|w|rw].");
     if (addrTooLong == 3)
         ImGui::TextColored(theme::palette().danger, "This range wraps around the machine's address space: split it.");
     if (ImGui::BeginChild("##bplist", ImVec2(0, 0), true)) {
@@ -1094,16 +1094,23 @@ static void drawSymbolTool(App& A, Machine& machine) {
     static char symPath[512] = "";
     static char symBaseBuf[16] = "";
     ImGui::SetNextItemWidth(220.0f);
-    ImGui::InputTextWithHint("##sympath", ".sym or .TOS path", symPath, sizeof symPath);
+    ImGui::InputTextWithHint("##sympath", ".sym, .TOS or .elf path", symPath, sizeof symPath);
     ImGui::SameLine();
     ImGui::SetNextItemWidth(80.0f);
     ImGui::InputTextWithHint("##symbase", "hex base", symBaseBuf, sizeof symBaseBuf,
                              ImGuiInputTextFlags_CharsHexadecimal);
     ImGui::SameLine();
+    static std::string symError;
     if (ImGui::Button("Load") && symPath[0]) {
         const uint32_t base = (uint32_t)std::strtoul(symBaseBuf, nullptr, 16);
-        A.symbols.load(symPath, base, machine.bus.addressMask());
+        symError.clear();
+        if (!A.symbols.load(symPath, base, machine.bus.addressMask()))
+            symError = "Cannot load " + std::string(symPath) + (A.symbols.lastError().empty() ? "" : ": " + A.symbols.lastError());
     }
+    theme::tooltip("An nm-style .sym file, a TOS executable (DRI/GST symbols), or an ELF with DWARF\n"
+                   "line information: the listing then shows file:line, and breakpoints accept main.c:42.");
+    if (!symError.empty()) ImGui::TextColored(theme::palette().danger, "%s", symError.c_str());
+    else if (A.symbols.lineCount()) ImGui::TextDisabled("%zu source lines", A.symbols.lineCount());
     // Point d'arrêt par symbole (nom → adresse via la table).
     static char symBp[64] = "";
     ImGui::SetNextItemWidth(220.0f);
@@ -1575,7 +1582,17 @@ void drawDebugger(App& A, Machine& machine) {
             // Adresse, étiquette en gris, instruction ; sur la ligne du PC à l'arrêt, la note
             // (adresse effective et valeur, branchement pris ou non). Texte tracé à part :
             // un symbole peut contenir « ## » (cf. theme::selectableText).
-            const std::string sym = symLabel(addr);
+            std::string sym = symLabel(addr);
+            // Ligne de source (ELF avec DWARF) : à l'instruction où elle commence.
+            if (A.symbols.lineCount()) {
+                std::string file;
+                uint32_t srcLine = 0;
+                bool exact = false;
+                if (A.symbols.lineFor(addr, file, srcLine, &exact) && exact) {
+                    const std::size_t slash = file.find_last_of("/\\");
+                    sym += "  " + (slash == std::string::npos ? file : file.substr(slash + 1)) + ":" + std::to_string(srcLine);
+                }
+            }
             const std::string note = isPc && A.dbgPaused && !insn.data ? pcNote(dis, pc, machine, source) : std::string();
             std::snprintf(line, sizeof line, "%c %0*X", isPc ? '>' : ' ', aw, addr);
             const ImVec2 p0 = ImGui::GetCursorScreenPos();

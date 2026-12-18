@@ -22,6 +22,36 @@ ROOT = Path(__file__).resolve().parent.parent
 ROM = "roms/etos256fr.img"
 
 
+def dwarf_elf(base):
+    """ELF 68000 minimal : symbole « my_vbl » à BASE et des lignes DWARF 3 de « src/fx.c » (10 à BASE, 12 à BASE+8)."""
+    import struct
+    shstr = b"\0.shstrtab\0.strtab\0.symtab\0.debug_line\0"
+    strtab = b"\0my_vbl\0"
+    symtab = bytes(16) + struct.pack(">IIIBBH", 1, base, 10, 0x12, 0, 1)
+    header = bytes([2, 1, 0xFB, 14, 13, 0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1]) + b"src\0\0" + b"fx.c\0\x01\0\0\0"
+    program = (b"\0\x05\x02" + struct.pack(">I", base) + b"\x03\x09\x01"   # $BASE ligne 10
+               + b"\x02\x04\x03\x02\x01"                                    # +8 octets, ligne 12
+               + b"\x02\x01\0\x01\x01")                                     # fin à +10
+    body = struct.pack(">HI", 3, len(header)) + header + program
+    line = struct.pack(">I", len(body)) + body
+    head = bytes([0x7F, ord("E"), ord("L"), ord("F"), 1, 2, 1]) + bytes(9)
+    offs, data = [], b""
+    for blob in (shstr, strtab, symtab, line):
+        while (52 + len(data)) % 4:
+            data += b"\0"
+        offs.append(52 + len(data))
+        data += blob
+    while (52 + len(data)) % 4:
+        data += b"\0"
+    shoff = 52 + len(data)
+    elf = head + struct.pack(">HHIIIIIHHHHHH", 2, 4, 1, base, 0, shoff, 0, 52, 0, 0, 40, 5, 1) + data
+    def sh(name, typ, off, size, link, ent):
+        return struct.pack(">IIIIIIIIII", name, typ, 0, 0, off, size, link, 0, 1, ent)
+    elf += sh(0, 0, 0, 0, 0, 0) + sh(1, 3, offs[0], len(shstr), 0, 0) + sh(11, 3, offs[1], len(strtab), 0, 0)
+    elf += sh(19, 2, offs[2], len(symtab), 2, 16) + sh(27, 1, offs[3], len(line), 0, 0)
+    return elf
+
+
 def palette(text):
     """Ouvre la palette, tape, valide : Ctrl+Alt+K vient du rappel clavier du GUI."""
     return ["key ctrl+alt+k", "wait 4", f"type {text}", "wait 3", "key enter", "wait 6"]
@@ -247,6 +277,13 @@ CASES = {
                           + click("Debugger>*Pause") + ["state sb-run"] + click("Debugger>Step Back") + ["wait 4", "state sb-run-back",
                           "shot {shots}/stepback", "key ctrl+alt+p", "wait 5"],
                           ["[debugger] step back refused: Nothing to step back to"], []),
+    # Symboles DWARF : un ELF fabriqué par le banc (my_vbl, src/fx.c lignes 10 et 12) ; --break fx.c:12 arrête
+    # sur la deuxième instruction de la routine injectée ; « fx.c:10 » s'ajoute dans la liste des points d'arrêt.
+    "debugger-dwarf": (["wait 10", "key ctrl+alt+p", "wait 20", "state dwarf-stop", "shot {shots}/dwarf"]
+                       + click("Debugger>##bpaddr") + ["type fx.c:10", "key enter", "wait 4", "state dwarf-bp"]
+                       + click("Debugger>Clear all") + ["key ctrl+alt+p", "wait 5"],
+                       ["[debugger] symbols: 1 loaded from", ", 3 source lines", "[debugger] breakpoint at $030008 (fx.c:12)",
+                        "[debugger] stop pc=$030008"], ["[debugger] state refused", "--break: unknown"]),
     "choose-a-pad": (palette("open joysticks") + click("Joystick>Choose a pad for port 1") + click("Joystick>Cancel")
                      + ["item Joystick>Choose a pad for port 1", "wait 2"], [], []),
     # Deux disquettes « _a » et « _b » : la suivante, puis le retour à la première.
@@ -356,7 +393,8 @@ CASES = {
 # Cas lancés sur une autre ROM ou avec une variable d'environnement.
 CASE_ROM = {name: "roms/etos192uk.img" for name in ("wakestate-st", "wakestate-ws1", "wakestate-config", "wakestate-state",
                                                     "wakestate-tos-st-page", "wakestate-rewind-reset",
-                                                    "wakestate-broken-state", "debugger-launch")}
+                                                    "wakestate-broken-state", "debugger-launch",
+                                                    "debugger-dwarf")}
 CASE_ENV = {"wakestate-ws1": {"NEOST_WS": "1"}}
 # Disquette ouverte par Ctrl+Alt+O (disks/etalons/), cuddly_demos.msa sinon.
 CASE_DISK = {"paint-raster": "spec512_bands.st"}
@@ -396,6 +434,19 @@ def run(gui, name, commands, expected, forbidden):
             (Path(tmp) / "fx.sym").write_text("00030000 T my_vbl\n")
             args += ["--load-state", str(state), "--symbols", str(Path(tmp) / "fx.sym"), "--load", f"70:{Path(tmp) / 'vbl.bin'}",
                      "--load", f"my_vbl:{Path(tmp) / 'fx.bin'}", "--break", "my_vbl", "--stop"]
+            start = "0"
+        if name == "debugger-dwarf":
+            # Même scène que debugger-launch, symboles et lignes lus dans un ELF.
+            cfg = Path(tmp) / "st.cfg"
+            cfg.write_text(f"machine=st\nmem=1m\nrom={ROOT / CASE_ROM[name]}\n")
+            state = Path(tmp) / "scene.state"
+            subprocess.run([str(Path(gui).resolve().parent / "neost-headless"), "--from-cfg", str(cfg), "--frames", "200",
+                            "--save-state", str(state)], capture_output=True, timeout=120)
+            (Path(tmp) / "fx.bin").write_bytes(bytes.fromhex("33fc0700ffff82404e73"))  # move.w #$700,$ffff8240 ; rte
+            (Path(tmp) / "vbl.bin").write_bytes(bytes.fromhex("00030000"))
+            (Path(tmp) / "fx.elf").write_bytes(dwarf_elf(0x30000))
+            args += ["--load-state", str(state), "--symbols", str(Path(tmp) / "fx.elf"), "--load", f"70:{Path(tmp) / 'vbl.bin'}",
+                     "--load", f"my_vbl:{Path(tmp) / 'fx.bin'}", "--break", "fx.c:12", "--stop"]
             start = "0"
         for command in commands + ["state journey-end"]:                    # une commande due attend la fin de la précédente
             args += ["--heat-at", start, command.replace("{hostfs}", str(hostfs)).replace("{symfile}", str(Path(tmp) / "hash.sym"))
@@ -528,6 +579,8 @@ def run(gui, name, commands, expected, forbidden):
             errors.append(f"(instructions, cycles) d'une trame puis de l'intervalle : {runs}")
     if name == "debugger-stepback":
         errors += stepback_checks(log)
+    if name == "debugger-dwarf" and dict(re.findall(r"\[heatmap\] state (dwarf-\S+):.*? bp=(\d+)", log)).get("dwarf-bp") != "2":
+        errors.append("fx.c:10 non ajouté à la liste des points d'arrêt")
     if name == "debugger-breaklist":
         wr = dict(re.findall(r"\[heatmap\] state (bl-\S+):.*? wr=(\d+)", log))
         if wr != {"bl-added": "1", "bl-disabled": "0", "bl-enabled": "1"}:

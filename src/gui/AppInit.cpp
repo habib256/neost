@@ -190,10 +190,10 @@ static int parseCommandLine(Workstation& ws, App& A, int argc, char** argv,
                 "  --nf-ethernet         virtual Ethernet with built-in NAT (nfeth driver)\n"
                 "  --nf-clipboard        share desktop text clipboard with guest (read and write)\n"
                 "  --load-state FILE     restore a saved state at startup (same machine setup)\n"
-                "  --symbols FILE        debugger symbols (nm-style .sym or a TOS executable)\n"
+                "  --symbols FILE        debugger symbols (nm-style .sym, a TOS executable, or an ELF with DWARF lines)\n"
                 "  --load ADDR:FILE      copy a binary into RAM at ADDR (hex or symbol), after\n"
                 "                        --load-state (repeatable)\n"
-                "  --break ADDR|SYMBOL   execution breakpoint (repeatable)\n"
+                "  --break ADDR|SYMBOL|FILE.c:LINE  execution breakpoint (repeatable)\n"
                 "  --stop                start paused, debugger open and focused\n"
                 "                        e.g. neost --load-state a.state --load 30000:fx.bin\n"
                 "                             --break 30000 --stop\n"
@@ -564,8 +564,9 @@ static void applyDebugLaunch(App& A) {
     };
     if (!c.symbols.empty()) {
         if (A.symbols.load(c.symbols, 0, m.bus.addressMask()))
-            std::fprintf(stderr, "[debugger] symbols: %zu loaded from %s\n", A.symbols.count(), c.symbols.c_str());
-        else fail("symbols: failed to load " + c.symbols);
+            std::fprintf(stderr, "[debugger] symbols: %zu loaded from %s%s\n", A.symbols.count(), c.symbols.c_str(),
+                         A.symbols.lineCount() ? (", " + std::to_string(A.symbols.lineCount()) + " source lines").c_str() : "");
+        else fail("symbols: failed to load " + c.symbols + (A.symbols.lastError().empty() ? "" : ": " + A.symbols.lastError()));
     }
     if (!c.loadState.empty()) {
         if (loadStateAdopting(A, c.loadState)) std::fprintf(stderr, "[debugger] state restored from %s\n", c.loadState.c_str());

@@ -21,7 +21,7 @@ uint32_t be32(const uint8_t* p) {
 }
 } // namespace
 
-void SymbolTable::clear() { syms_.clear(); byName_.clear(); }
+void SymbolTable::clear() { syms_.clear(); byName_.clear(); files_.clear(); lines_.clear(); }
 
 void SymbolTable::finalize() {
     std::stable_sort(syms_.begin(), syms_.end(),
@@ -37,16 +37,17 @@ bool SymbolTable::load(const std::string& path, uint32_t baseOffset, uint32_t ad
     // l'appelant (la GUI ignore le retour) puisse le dire. On charge dans une table
     // TEMPORAIRE et on n'échange qu'en cas de succès — cf. plus bas.
 
-    uint8_t magic[2] = {0, 0};
-    f.read(reinterpret_cast<char*>(magic), 2);
+    uint8_t magic[4] = {0, 0, 0, 0};
+    f.read(reinterpret_cast<char*>(magic), 4);
     f.close();
     // $601A = branche courte de tête d'un exécutable TOS → symboles DRI/GST embarqués.
     SymbolTable tmp;
     tmp.addressMask_ = addressMask;
-    const bool ok = (magic[0] == 0x60 && magic[1] == 0x1A)
+    const bool ok = neost::elfdebug::isElf(magic, 4) ? tmp.loadElf(path, baseOffset)
+                  : (magic[0] == 0x60 && magic[1] == 0x1A)
                   ? tmp.loadTosProgram(path, baseOffset)
                   : tmp.loadSymText(path);
-    if (!ok) return false;              // table courante intacte
+    if (!ok) { lastError_ = tmp.lastError_; return false; }   // table courante intacte
     *this = std::move(tmp);             // remplace (ne CUMULE pas : recharger doublait le compte)
     return true;
 }
@@ -183,8 +184,68 @@ bool SymbolTable::loadTosProgram(const std::string& path, uint32_t base) {
 
 bool SymbolTable::lookup(const std::string& name, uint32_t& outAddr) const {
     const auto it = byName_.find(lower(name));
-    if (it == byName_.end()) return false;
+    if (it == byName_.end()) return addressOfLine(name, outAddr);   // « fichier.c:ligne »
     outAddr = it->second;
+    return true;
+}
+
+bool SymbolTable::loadElf(const std::string& path, uint32_t base) {
+    std::ifstream f(neost::u8::path(path), std::ios::binary | std::ios::ate);
+    if (!f) { lastError_ = "Cannot open " + path; return false; }
+    const std::streamoff sz = f.tellg();
+    if (sz <= 0 || sz > (std::streamoff(256) << 20)) { lastError_ = "ELF file too large"; return false; }
+    std::vector<uint8_t> data(static_cast<size_t>(sz));
+    f.seekg(0);
+    f.read(reinterpret_cast<char*>(data.data()), sz);
+    neost::elfdebug::Info info;
+    if (!f || !neost::elfdebug::read(data, base, info, lastError_)) return false;
+    for (auto& s : info.symbols) syms_.push_back({std::move(s.name), s.addr & addressMask_});
+    files_ = std::move(info.files);
+    lines_ = std::move(info.lines);
+    for (auto& l : lines_) l.addr &= addressMask_;
+    finalize();
+    return true;
+}
+
+bool SymbolTable::lineFor(uint32_t addr, std::string& file, uint32_t& line, bool* exact) const {
+    addr &= addressMask_;
+    auto it = std::upper_bound(lines_.begin(), lines_.end(), addr,
+                               [](uint32_t a, const neost::elfdebug::LineRow& r) { return a < r.addr; });
+    if (it == lines_.begin()) return false;
+    --it;
+    // À adresse égale, une ligne qui commence passe avant la fin d'une séquence.
+    auto first = it;
+    while (first != lines_.begin() && (first - 1)->addr == it->addr) --first;
+    for (auto k = first; k <= it; ++k) if (!k->end) { it = k; break; }
+    if (it->end || it->file >= files_.size()) return false;
+    file = files_[it->file];
+    line = it->line;
+    if (exact) *exact = it->addr == addr;
+    return true;
+}
+
+bool SymbolTable::addressOfLine(const std::string& spec, uint32_t& outAddr) const {
+    const std::size_t colon = spec.rfind(':');
+    if (lines_.empty() || colon == std::string::npos || colon == 0 || colon + 1 >= spec.size()) return false;
+    uint32_t want = 0;
+    for (std::size_t k = colon + 1; k < spec.size(); ++k) {
+        if (spec[k] < '0' || spec[k] > '9' || want > 10000000) return false;
+        want = want * 10 + uint32_t(spec[k] - '0');
+    }
+    const std::string name = lower(spec.substr(0, colon));
+    std::vector<bool> match(files_.size());
+    for (std::size_t k = 0; k < files_.size(); ++k) {
+        const std::string f = lower(files_[k]);
+        match[k] = f == name || (f.size() > name.size() && f.compare(f.size() - name.size(), name.size(), name) == 0
+                                 && (f[f.size() - name.size() - 1] == '/' || f[f.size() - name.size() - 1] == '\\'));
+    }
+    const neost::elfdebug::LineRow* best = nullptr;
+    for (const auto& r : lines_) {
+        if (r.end || r.file >= files_.size() || !match[r.file] || r.line < want) continue;
+        if (!best || r.line < best->line || (r.line == best->line && r.addr < best->addr)) best = &r;
+    }
+    if (!best) return false;
+    outAddr = best->addr;
     return true;
 }
 

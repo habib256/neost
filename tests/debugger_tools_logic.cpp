@@ -5,6 +5,7 @@
 #include "core/Machine.hpp"
 #include "core/Profiler.hpp"
 #include "core/StepBack.hpp"
+#include "core/ElfDebug.hpp"
 #include "core/Symbols.hpp"
 
 #include <cstdio>
@@ -280,6 +281,130 @@ void testStepBack(MachineType type, uint32_t ram, const char* rom, int frames, c
     check(hashOf(*m) == present || !diverged, n + " : refus du rejeu, le present est rendu");
     m->keyEvent(0x39, false);
 }
+// ELF 68000 fabriqué ici, octet par octet : sections nulle, .shstrtab, .strtab, .symtab,
+// .debug_line (DWARF 3 : un fichier « src/main.c », lignes 10, 12, 13). Aucune chaîne
+// d'outils m68k n'est nécessaire.
+struct Bytes {
+    std::vector<uint8_t> v;
+    void u8(uint32_t x) { v.push_back(uint8_t(x)); }
+    void u16(uint32_t x) { u8(x >> 8); u8(x); }
+    void u32(uint32_t x) { u16(x >> 16); u16(x); }
+    void str(const char* s) { while (*s) u8(uint8_t(*s++)); u8(0); }
+    void put32(std::size_t at, uint32_t x) { for (int k = 0; k < 4; ++k) v[at + std::size_t(k)] = uint8_t(x >> (24 - 8 * k)); }
+};
+
+std::vector<uint8_t> makeElf() {
+    Bytes shstr;                        // noms de sections
+    shstr.u8(0);
+    const uint32_t nShstr = uint32_t(shstr.v.size()); shstr.str(".shstrtab");
+    const uint32_t nStr = uint32_t(shstr.v.size()); shstr.str(".strtab");
+    const uint32_t nSym = uint32_t(shstr.v.size()); shstr.str(".symtab");
+    const uint32_t nLine = uint32_t(shstr.v.size()); shstr.str(".debug_line");
+    Bytes strtab;
+    strtab.u8(0);
+    const uint32_t sMain = uint32_t(strtab.v.size()); strtab.str("main");
+    const uint32_t sLoop = uint32_t(strtab.v.size()); strtab.str("loop");
+    Bytes symtab;                       // entrée nulle, puis deux fonctions de .text (section 1)
+    for (int k = 0; k < 16; ++k) symtab.u8(0);
+    symtab.u32(sMain); symtab.u32(0x10000); symtab.u32(10); symtab.u8(0x12); symtab.u8(0); symtab.u16(1);
+    symtab.u32(sLoop); symtab.u32(0x10006); symtab.u32(4); symtab.u8(0x12); symtab.u8(0); symtab.u16(1);
+    Bytes line;
+    line.u32(0);                        // longueur de l'unité, posée à la fin
+    line.u16(3);                        // version
+    line.u32(0);                        // longueur de l'en-tête, posée plus bas
+    const std::size_t headerStart = line.v.size();
+    line.u8(2);                         // instruction minimale : 2 octets
+    line.u8(1);                         // is_stmt par défaut
+    line.u8(uint8_t(-5));               // line_base
+    line.u8(14);                        // line_range
+    line.u8(13);                        // opcode_base
+    for (uint8_t a : {0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1}) line.u8(a);
+    line.str("src");                    // dossier 1
+    line.u8(0);
+    line.str("main.c"); line.u8(1); line.u8(0); line.u8(0);   // fichier 1, dossier 1
+    line.u8(0);
+    line.put32(headerStart - 4, uint32_t(line.v.size() - headerStart));
+    line.u8(0); line.u8(5); line.u8(2); line.u32(0x10000);    // DW_LNE_set_address $10000
+    line.u8(3); line.u8(9);                                   // advance_line +9 → 10
+    line.u8(1);                                               // copy : $10000 ligne 10
+    line.u8(2); line.u8(2);                                   // advance_pc 2×2 → $10004
+    line.u8(3); line.u8(2);                                   // advance_line +2 → 12
+    line.u8(1);                                               // copy : $10004 ligne 12
+    line.u8(33);                                              // spécial : +2 octets, +1 ligne → $10006 ligne 13
+    line.u8(2); line.u8(2);                                   // advance_pc → $1000A
+    line.u8(0); line.u8(1); line.u8(1);                       // DW_LNE_end_sequence
+    line.put32(0, uint32_t(line.v.size() - 4));
+    Bytes elf;
+    static const uint8_t ident[] = {0x7F, 'E', 'L', 'F', 1, 2, 1, 0};
+    for (uint8_t b : ident) elf.u8(b);
+    while (elf.v.size() < 16) elf.u8(0);
+    elf.u16(2); elf.u16(4); elf.u32(1);                       // ET_EXEC, EM_68K, version
+    elf.u32(0x10000); elf.u32(0); elf.u32(0);                 // entrée, phoff, shoff (posé plus bas)
+    elf.u32(0); elf.u16(52); elf.u16(0); elf.u16(0);          // drapeaux, ehsize, phentsize, phnum
+    elf.u16(40); elf.u16(5); elf.u16(1);                      // shentsize, shnum, shstrndx
+    const std::size_t offShstr = elf.v.size(); elf.v.insert(elf.v.end(), shstr.v.begin(), shstr.v.end());
+    const std::size_t offStr = elf.v.size(); elf.v.insert(elf.v.end(), strtab.v.begin(), strtab.v.end());
+    while (elf.v.size() & 3) elf.u8(0);
+    const std::size_t offSym = elf.v.size(); elf.v.insert(elf.v.end(), symtab.v.begin(), symtab.v.end());
+    const std::size_t offLine = elf.v.size(); elf.v.insert(elf.v.end(), line.v.begin(), line.v.end());
+    while (elf.v.size() & 3) elf.u8(0);
+    elf.put32(32, uint32_t(elf.v.size()));
+    auto section = [&](uint32_t name, uint32_t type, std::size_t off, std::size_t size, uint32_t link, uint32_t entsize) {
+        elf.u32(name); elf.u32(type); elf.u32(0); elf.u32(0); elf.u32(uint32_t(off)); elf.u32(uint32_t(size));
+        elf.u32(link); elf.u32(0); elf.u32(1); elf.u32(entsize);
+    };
+    section(0, 0, 0, 0, 0, 0);
+    section(nShstr, 3, offShstr, shstr.v.size(), 0, 0);
+    section(nStr, 3, offStr, strtab.v.size(), 0, 0);
+    section(nSym, 2, offSym, symtab.v.size(), 2, 16);
+    section(nLine, 1, offLine, line.v.size(), 0, 0);
+    return elf.v;
+}
+
+void testElfDwarf() {
+    namespace ed = neost::elfdebug;
+    const std::vector<uint8_t> elf = makeElf();
+    ed::Info info;
+    std::string err;
+    check(ed::read(elf, 0, info, err), "ELF lu : " + err);
+    check(info.symbols.size() == 2 && info.symbols[0].name == "main" && info.symbols[1].addr == 0x10006, "ELF : .symtab");
+    check(info.lines.size() == 4 && info.lines[0].addr == 0x10000 && info.lines[0].line == 10 && info.lines[2].line == 13
+              && info.lines[3].end && info.lines[3].addr == 0x1000A, "DWARF : programme de lignes");
+    // Par la table de symboles, comme --symbols prog.elf.
+    const std::string path = (std::filesystem::temp_directory_path() / "neost_selftest_dwarf.elf").string();
+    if (std::FILE* f = std::fopen(path.c_str(), "wb")) { std::fwrite(elf.data(), 1, elf.size(), f); std::fclose(f); }
+    SymbolTable t;
+    check(t.load(path, 0, 0xFFFFFF) && t.count() == 2 && t.lineCount() == 4, "SymbolTable::load reconnait l'ELF");
+    std::string file;
+    uint32_t line = 0, a = 0;
+    bool exact = false;
+    check(t.lineFor(0x10000, file, line, &exact) && file == "src/main.c" && line == 10 && exact, "$10000 = src/main.c:10");
+    check(t.lineFor(0x10002, file, line, &exact) && line == 10 && !exact, "$10002 : toujours la ligne 10");
+    check(t.lineFor(0x10008, file, line) && line == 13, "$10008 = ligne 13");
+    check(!t.lineFor(0x1000A, file, line) && !t.lineFor(0xFFFE, file, line), "hors des sequences : aucune ligne");
+    check(t.lookup("main.c:12", a) && a == 0x10004, "main.c:12 -> $10004");
+    check(t.lookup("src/main.c:13", a) && a == 0x10006, "src/main.c:13 -> $10006");
+    check(t.lookup("main.c:11", a) && a == 0x10004, "ligne sans code : la suivante");
+    check(t.lookup("MAIN.C:10", a) && a == 0x10000, "nom de fichier insensible a la casse");
+    check(!t.lookup("main.c:14", a) && !t.lookup("other.c:10", a) && !t.lookup("ain.c:10", a), "lignes ou fichiers inconnus");
+    check(t.lookup("loop", a) && a == 0x10006, "symbole de l'ELF");
+    check(t.nameFor(0x10008) == "loop", "nom le plus proche");
+    // Relogé : base ajoutée aux symboles et aux lignes.
+    SymbolTable r;
+    check(r.load(path, 0x20000, 0xFFFFFF) && r.lookup("main.c:12", a) && a == 0x30004, "ELF reloge par la base");
+    std::remove(path.c_str());
+    // Fichiers abîmés : refus, jamais de lecture hors du tampon.
+    std::vector<uint8_t> cut(elf.begin(), elf.begin() + 60);
+    check(!ed::read(cut, 0, info, err), "ELF tronque refuse");
+    std::vector<uint8_t> le = elf;
+    le[5] = 1;
+    check(!ed::read(le, 0, info, err) && err.find("big-endian") != std::string::npos, "ELF petit-boutiste refuse");
+    for (std::size_t k = 52; k < elf.size(); k += 7) {          // octets altérés un à un : pas de plantage
+        std::vector<uint8_t> bad = elf;
+        bad[k] ^= 0xFF;
+        (void)ed::read(bad, 0, info, err);
+    }
+}
 }  // namespace
 
 int testDebuggerTools() {
@@ -291,6 +416,7 @@ int testDebuggerTools() {
     testProfilerObservation(MachineType::Ste, 1u << 20, "roms/etos256uk.img", 120, "STE");
     testProfilerObservation(MachineType::Tt, 2u << 20, "roms/etos512uk.img", 30, "TT");
     testProfilerObservation(MachineType::Falcon, 4u << 20, "roms/etos512uk.img", 30, "Falcon");
+    testElfDwarf();
     testStepBack(MachineType::St, 1u << 20, "roms/etos192uk.img", 100, "ST");
     testStepBack(MachineType::Falcon, 4u << 20, "roms/etos512uk.img", 40, "Falcon");
     std::printf("[debugger-tools] %d checks, %d FAIL\n", g_checks, g_fail);
